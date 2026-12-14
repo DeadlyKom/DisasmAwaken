@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "purchase_ship_type_and_credits_fixture": true,
+  "map_key_selected_via_center_command": true,
+  "flight_request_state_patched": false,
+  "irq_executed_during_frames": true,
+  "irq_executed_during_request_or_warmup": false,
+  "trdos_calls_substituted": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "profiles": [
+    {
+      "initial_stock": [
+        9,
+        0
+      ],
+      "purchased_trail": 254,
+      "fuel_prices": [
+        4,
+        10
+      ],
+      "initial_context": "384bf34a00",
+      "selected_context": "384bfa4401",
+      "measured_cost": 3,
+      "selected_fuel_index": 0,
+      "required_fuel": 6,
+      "accepted": true,
+      "rejected_other_fuel_row": null,
+      "final_stock": [
+        3,
+        0
+      ],
+      "warmup_iterations": 128,
+      "relay_entries": [
+        29046,
+        16896
+      ],
+      "reload_data_sectors": 321,
+      "complete_frames_after_reload": 1,
+      "fixed_legacy_accesses_before_dos": 0,
+      "old_control_code_fetches_before_dos": 0,
+      "variant_selection": {
+        "panel": 20,
+        "origin": 3861,
+        "pointer": 42949,
+        "original_cursor_points": [
+          2550,
+          2298,
+          1794,
+          1008
+        ],
+        "system_planets": 4,
+        "selected_index": 1,
+        "original_selection_entry": 30799,
+        "pointer_prepared_at_selection_entry": true
+      },
+      "wide_vector_publication": {
+        "row_address": 39731,
+        "projected_components": "0000f0"
+      }
+    },
+    {
+      "initial_stock": [
+        9,
+        0
+      ],
+      "purchased_trail": 254,
+      "fuel_prices": [
+        4,
+        10
+      ],
+      "initial_context": "384bf34a00",
+      "selected_context": "384bfa4403",
+      "measured_cost": 3,
+      "selected_fuel_index": 0,
+      "required_fuel": 6,
+      "accepted": true,
+      "rejected_other_fuel_row": null,
+      "final_stock": [
+        3,
+        0
+      ],
+      "warmup_iterations": 128,
+      "relay_entries": [
+        29046,
+        16896
+      ],
+      "reload_data_sectors": 321,
+      "complete_frames_after_reload": 1,
+      "fixed_legacy_accesses_before_dos": 0,
+      "old_control_code_fetches_before_dos": 0,
+      "variant_selection": {
+        "panel": 20,
+        "origin": 3861,
+        "pointer": 41659,
+        "original_cursor_points": [
+          2550,
+          2298,
+          1794,
+          1008
+        ],
+        "system_planets": 4,
+        "selected_index": 3,
+        "original_selection_entry": 30799,
+        "pointer_prepared_at_selection_entry": true
+      },
+      "wide_vector_publication": {
+        "row_address": 39755,
+        "projected_components": "00f8f8"
+      }
+    }
+  ]
+}

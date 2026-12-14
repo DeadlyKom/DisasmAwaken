@@ -7,10 +7,12 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from CheckControlsArchivedHyperEffect import read_entry
+from CheckActionArchivedFileEnd import read_space_file
+from CheckControlsAuthorDemoHyperJump import MAIN, unpack
 from CheckCoordinateDistance import reference
 from CheckStationFlightCycle import ROOT, payload
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import A, B, C, D, E, R, T, xB, xC, xD, xE, get_registers
+from skoolkit.simutils import A, B, C, D, E, H, L, PC, SP, R, T, xB, xC, xD, xE, get_registers
 
 
 def check_layout(author, flight):
@@ -62,6 +64,80 @@ def check_consumers(station):
                 route_dispatch=0xC140, route_consumer=0xD1AC,
                 saved_lookup_base_before_record=[0x9903, 0x9905], first_saved_points=first_points,
                 route_points=[0x993B, 0x993D], route_order=[0x996E, 0x9970])
+
+
+def check_route_and_geometry_modes(flight):
+    archives = ROOT/'Tools/Disasm/Research/References/AuthorArchives'
+    demo_archive = archives/'ArchiveAwakenAuthor.zip'
+    with ZipFile(demo_archive) as bundle:
+        demo = unpack(bundle.read('AWAKEN_D.SCL'), MAIN)
+    space, _ = read_space_file(archives/'ArchiveAwakenSpace.zip')
+    old_origin, old_flight, _ = read_entry(flight, b'SP      C')
+    cases = (
+        ('AWAKEN_D.SCL:MAIN', 0x6000, demo, 0xE546, 0x995A, 0xD0),
+        ('SPACE.SCL:SPACE.C', 0x6000, space, 0xE5DF, 0x8D5A, 0xB0),
+        ('awk5.trd:SP.C', old_origin, old_flight, 0xDC23, 0x8D5A, 0x10),
+        ('Awakenv02:ACTION', 0x6000, payload(17), 0xDC21, 0x8D5A, 0x10),
+        ('Awakenv02:D3D', 0xC000, payload(6), 0xDC4D, 0xC27B, 0xB0),
+    )
+    rows = []
+    modes = bytes.fromhex('05 7E 23 E6 30 28 0C FE 10 28 10 11 A9 38')
+    initial = get_registers(dict(HL=0x7400, SP=0x5FFE), None, False)
+    for name, origin, image, entry, gate, raster_mode in cases:
+        index = entry-origin
+        gate_code = bytes.fromhex('E6 0F 47 CB 76 28 06 3A')+gate.to_bytes(2,'little')+b'\xA7\x20\xEB'
+        assert image[index:index+len(gate_code)] == gate_code
+        assert image[index+13:index+13+len(modes)] == modes
+        assert image[index+27] == 0x3E and image[index+28] == raster_mode
+        memory = [0]*65536
+        memory[origin:origin+len(image)] = image
+        cpu = Simulator(memory)
+        accepted, skipped = entry+13, entry-8
+        outcomes = dict(mode_selector=0, record_skip=0)
+        for header in range(128,256):
+            memory[0x7400] = header
+            for value in range(256):
+                memory[gate] = value
+                cpu.registers[:] = initial
+                cpu.registers[A] = header
+                cpu.registers[PC] = entry
+                for _ in range(8):
+                    if cpu.registers[PC] in (accepted,skipped):
+                        break
+                    cpu.run()
+                else:
+                    raise AssertionError((name,header,value,cpu.registers[PC]))
+                reject = bool(header & 0x40 and value)
+                assert cpu.registers[PC] == (skipped if reject else accepted)
+                assert cpu.registers[B] == (header & 15)
+                assert (cpu.registers[H],cpu.registers[L],cpu.registers[SP]) == (0x74,0,0x5FFE)
+                outcomes['record_skip' if reject else 'mode_selector'] += 1
+        assert outcomes == dict(mode_selector=16448,record_skip=16320)
+        rows.append(dict(source=name, entry=entry, gate=gate, accept=accepted, skip=skipped,
+            asset_sha256=sha256(image).hexdigest(), gate_hex=gate_code.hex(), outcomes=outcomes))
+
+    route = payload(7)
+    origin, entry = 0xC000, 0xD1F7
+    index = entry-origin
+    assert route[index:index+4] == b'\x7E\xE6\x0F\x47'
+    assert route[index+4:index+4+len(modes)] == modes
+    memory = [0]*65536
+    memory[origin:origin+len(route)] = route
+    cpu = Simulator(memory)
+    for layout in range(256):
+        memory[0x7400] = layout
+        cpu.registers[:] = initial
+        cpu.run(start=entry,stop=0xD21B)
+        mode = (layout >> 4) & 3
+        expected = ((0x30A1,0x28),(0x38B1,0x20),(0x38A9,0x20),(0x38A9,0x20))[mode]
+        assert (cpu.registers[D] << 8 | cpu.registers[E],cpu.registers[A]) == expected
+        assert (cpu.registers[H],cpu.registers[L],cpu.registers[SP]) == (0x74,1,0x5FFE)
+        assert cpu.registers[B] == ((layout & 15)-1) & 255
+    return dict(geometry=rows, geometry_CPU_cases=5*128*256,
+        shared_mode_prefix_hex=modes.hex(), route_entry=entry, route_mode_store=0xD21B,
+        route_CPU_cases=256, route_entered_after_count_and_geometry_validation=True,
+        route_bit6_geometry_gate_absent=True, route_bit7_geometry_dispatch_absent=True,
+        global_route_upper_bits_role_established=False)
 
 
 def check_distance(station):
@@ -127,9 +203,11 @@ def main():
     args = parser.parse_args()
     with ZipFile(args.source_archive) as archive:
         station = archive.read('awk6.trd')
+        flight = archive.read('awk5.trd')
         result = dict(passed=True, archive_sha256=sha256(args.source_archive.read_bytes()).hexdigest(),
-                      layout=check_layout(archive.read('awk1.trd'), archive.read('awk5.trd')),
+                      layout=check_layout(archive.read('awk1.trd'), flight),
                       consumers=check_consumers(station), distance=check_distance(station),
+                      route_and_geometry_modes=check_route_and_geometry_modes(flight),
                       assembly_executed=False, native_execution=False)
     path = ROOT / 'Tools/Disasm/Reports/ArchivedMapPointRolesVerification.json'
     path.write_text(json.dumps(result, indent=2) + '\n', 'utf-8')

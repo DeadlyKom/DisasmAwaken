@@ -1,0 +1,386 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "scl_sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+  "STAT_C_sha256": "a6ffe1fc46cbb6f43e26f4af4da077e8d726049f25ce6ffa8547ffc34fa4e4cd",
+  "packed_offset": 116790,
+  "origin": 27136,
+  "accepted_start": 47825,
+  "available_start": 47910,
+  "accepted_empty_record_matches_current_disks": true,
+  "instruction_spans": {
+    "0x9a0a": "3E00 3C 320B9A FE28 D8 AF 320B9A 2A51BA 7D C601 27 6F 7C CE00 27 67 2251BA EB 2A4FBA 7D CE00 27 6F 7C CE00 27 67 224FBA",
+    "0x8121": "DD2126BB 11DD9D 060A",
+    "0x818a": "DD21D1BA D9 111000 0604 D9 DD7E00 6F 3C 284C DD6601 A7 ED52 202E DD6E02 DD6603 ED42 2024 3A5BBA DDBE0F 201C CD2182 DD3600FF",
+    "0x81bf": "DD6E0C DD660D CD4CA5",
+    "0x8221": "D5 DD6E04 DD6605 ED5B4FBA A7 ED52 380D DD6E06 DD6607 ED5B51BA A7 ED52 D1 C9",
+    "0x9de7": "210DCD CDCA9C CDBF9D DD21D1BA 0604 C5 CDC39E C1 10F9",
+    "0x9e31": "DD6E04 DD6605 ED5B4FBA A7 ED52 DA569E 2016 DD6E06 DD6607 ED5B51BA A7 ED52 CA569E D2599E",
+    "0x9e6f": "07 07 07 07 4F 0604 111000 21D1BA 7E 3C 2805 19 10F9 1838 EB 0600 2126BB 09 E5 DDE1 3A62BA DD860E 4F 3A63BA B9 3821 011000 EDB0 DD360500 DD3600FF",
+    "0x9ec3": "DD7E00 3C C8 C5 3D 5F DD5601 ED53FBE6 DD6E02 DD6603 22F8E6 CDC4E0",
+    "0x9ee9": "DD7E0F 3D 2807 F5 CDF7E6 F1 18F6 CD85DA",
+    "0x9efe": "DD7E0E CD30B3",
+    "0x9f5b": "DD6E0C DD660D CD89B2",
+    "0x9f77": "C5 2A4FBA DD7508 DD7409 3A52BA DD770B DD360A99",
+    "0xa083": "DD770F",
+    "0xa0b5": "DD7E0B 85 27 DD7707 DD7E08 8C 27 DD7704 DD7E09 CE00 27 DD7705 DD7300 DD7201 DD7102 DD7003",
+    "0xa102": "DD750C DD740D DD730E C1 C9"
+  },
+  "expiry_machine_pattern_found_in_STAT_C_only_relative_to_raw_original": true,
+  "archive_machine_forms": {
+    "sources": [
+      {
+        "file": "original.trd",
+        "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+        "decoded_streams": 35,
+        "matches": []
+      },
+      {
+        "file": "AWAKEN_D.SCL",
+        "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+        "decoded_streams": 24,
+        "matches": [
+          {
+            "packed_offset": 116790,
+            "codec": "HR",
+            "forms": {
+              "accepted_deadline": [
+                6178
+              ],
+              "proposal_deadline": [
+                13361
+              ],
+              "creation_timestamp": [
+                13687
+              ],
+              "accept_record": [
+                13445
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "file": "AWAK_SDC.SCL",
+        "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+        "decoded_streams": 20,
+        "matches": []
+      },
+      {
+        "file": "awk1.trd",
+        "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+        "decoded_streams": 5,
+        "matches": []
+      },
+      {
+        "file": "awk2.trd",
+        "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+        "decoded_streams": 3,
+        "matches": []
+      },
+      {
+        "file": "awk3.trd",
+        "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+        "decoded_streams": 0,
+        "matches": []
+      },
+      {
+        "file": "awk4.trd",
+        "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+        "decoded_streams": 0,
+        "matches": []
+      },
+      {
+        "file": "awk5.trd",
+        "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+        "decoded_streams": 19,
+        "matches": []
+      },
+      {
+        "file": "awk6.trd",
+        "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+        "decoded_streams": 16,
+        "matches": []
+      },
+      {
+        "file": "SPACE.SCL",
+        "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+        "decoded_streams": 0,
+        "matches": []
+      },
+      {
+        "file": "CITY53.SCL",
+        "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+        "decoded_streams": 22,
+        "matches": []
+      },
+      {
+        "file": "MKDEMO2.SCL",
+        "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+        "decoded_streams": 0,
+        "matches": []
+      }
+    ],
+    "absolute_addresses_and_branch_displacements_variable": true,
+    "alternative_machine_implementations_excluded": false
+  },
+  "key_cases": 12,
+  "deadline_cases": 625,
+  "proposal_refresh_cases": 625,
+  "clock_cases": 72,
+  "acceptance_cases": 100,
+  "current_clock_tick_and_flight_swap_cases": 24,
+  "common_clock_and_location_initial_bytes": "22011010384bf34a",
+  "archived_TIME_source": {
+    "member": "awk6.trd",
+    "file": "BLOCK2  a",
+    "sha256": "abb127ad0c421155ef9f9d416fb151786ac723de156096087ca39fb16f5a5da4",
+    "original_line_tokens": {
+      "77": "068c05200683037c2c03832b3429 068c05200683037b2c03832b3529 068c05200683038b2c2854494d4529",
+      "82": "068c0533068303782c4e574a 068c0535068303932c4e58544a",
+      "84": "068c05200683037c2c03832b3629 068c05200683037b2c03832b3729 068c05200683038b2c2854494d452b3229",
+      "89": "068c0533068303942c4e574a 068c0533068303952c4e58544a",
+      "393": "068c05200683038c2c2854494d4529 068c0520068303832b38292c057c 068c0520068303832b39292c057b 068c05200683037e2c2854494d452b3329 068c0520068303832b3131292c057e 068c0520068303832b3130292c233939",
+      "612": "068c05200683037e2c03832b313129 068c05250682037e2c057c 068c054b 068c0520068303832b37292c057e 068c05200683037e2c03832b3829 068c05260682037e2c057b 068c054b 068c0520068303832b34292c057e 068c05200683037e2c03832b3929 068c05260682037e2c30 068c054b 068c0520068303832b35292c057e"
+    },
+    "source_TIME_initializer": [
+      "54494d4506880568068323303132323b84858d9c",
+      "068c056706832331302c2331303b9780919b2c8c888d93929b"
+    ]
+  },
+  "demo_delivery_map": {
+    "instruction_spans": {
+      "0xd46f": "AF 3234A2",
+      "0xd4f7": "067F ED78 CB57 CAE0D5 AF 32E1D5",
+      "0xd5e0": "3E00 A7 C2A9D4 3E01 32E1D5 3A34A2 EE01 3234A2 C3A9D4",
+      "0xa22d": "0604 DD21D1BA 3E00 A7 2806 DD2126BB 060A",
+      "0xa248": "DD7E00 3C C45CA2 DDE1 111000 DD19 D1 E1 C1 10E3 C9 D9 DD6E00 DD6601 DD4E02 DD4603",
+      "0xdced": "0604 DD21D1BA 3A34A2 A7 2806 DD2126BB 060A DD7E00 5F 3C 2821 DD5601 2AFBE6 A7 ED52 2016 DD5E02 DD5603 2AF8E6 A7 ED52 2008 DD7E0F 325CBA 180A 111000 DD19 10D1 3A5CBA 3243DD 324BDD"
+    },
+    "mode_operand": 41524,
+    "hold_latch": 54753,
+    "planet_lookup_profiles": [
+      {
+        "mode": 0,
+        "first_matching_row": 0,
+        "selected_planet": 1
+      },
+      {
+        "mode": 0,
+        "first_matching_row": 1,
+        "selected_planet": 2
+      },
+      {
+        "mode": 0,
+        "first_matching_row": 2,
+        "selected_planet": 3
+      },
+      {
+        "mode": 0,
+        "first_matching_row": 3,
+        "selected_planet": 4
+      },
+      {
+        "mode": 0,
+        "first_matching_row": null,
+        "selected_planet": 15
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 0,
+        "selected_planet": 1
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 1,
+        "selected_planet": 2
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 2,
+        "selected_planet": 3
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 3,
+        "selected_planet": 4
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 4,
+        "selected_planet": 5
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 5,
+        "selected_planet": 6
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 6,
+        "selected_planet": 7
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 7,
+        "selected_planet": 8
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 8,
+        "selected_planet": 9
+      },
+      {
+        "mode": 1,
+        "first_matching_row": 9,
+        "selected_planet": 10
+      },
+      {
+        "mode": 1,
+        "first_matching_row": null,
+        "selected_planet": 15
+      }
+    ],
+    "first_matching_record_wins": true,
+    "markers_projected": false,
+    "keyboard_polling_executed": false
+  },
+  "banked_delivery_lookup": {
+    "binary_sha256": "761231ad270985b5771beddfbd836ddfe127f161e593f1b6e2d711eeddc0a744",
+    "scan_images": 12,
+    "decoded_streams": 144,
+    "hits": [
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 116790,
+        "unpacked_offset": 29439
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 181811,
+        "unpacked_offset": 4837
+      },
+      {
+        "member": "CITY53.SCL",
+        "packed_offset": 252142,
+        "unpacked_offset": 4837
+      }
+    ],
+    "banked_load": {
+      "packed_bank": 6,
+      "executable_bank": 1,
+      "executable_load_address": 49152,
+      "station_order_records": 47825,
+      "flight_order_records": 37554,
+      "unpacked_order_records": 49291,
+      "offered_row": 2,
+      "accepted_row": 0,
+      "accepted_order_hex": "384b5224000000000000000000000507",
+      "first_handoff_copy_bytes": 512,
+      "first_handoff_order_offset": 130,
+      "original_acceptance_and_station_export_executed": true,
+      "original_flight_import_executed": true,
+      "context_bytes_copied": 198,
+      "checkpoints": {
+        "41031": [
+          27,
+          25
+        ],
+        "41038": [
+          167198,
+          25
+        ],
+        "41049": [
+          167202,
+          25
+        ]
+      },
+      "selected_planet": 7,
+      "reverse_map_copy_pc": 40935,
+      "reverse_flight_copy_pc": 62433,
+      "reverse_station_copy_pc": 32829,
+      "reverse_bytes_copied": [
+        198,
+        512,
+        215
+      ],
+      "selected_planet_reaches_station_byte": 47708,
+      "accepted_rows_preserved_on_return": true,
+      "archived_subscriber_context": {
+        "offsets": [
+          198,
+          215
+        ],
+        "station_range": [
+          47893,
+          47910
+        ],
+        "flight_range": [
+          37622,
+          37639
+        ],
+        "bytes_hex": "02010103010102030201010101010101ff",
+        "starts_at_exclusive_end_of_banked_map_context": true,
+        "preserved_by_original_station_flight_roundtrip": true,
+        "corresponding_current_station_range": [
+          39169,
+          39186
+        ],
+        "corresponding_current_bytes_hex": "ffffff50ff64000000ffffffffffffffff",
+        "current_marker_key_and_code_offsets": [
+          320,
+          360
+        ],
+        "same_relative_context_offsets_as_current_markers": false
+      },
+      "native_UI_entry_executed": false,
+      "original_decoder_executed": true,
+      "primary_ROM_disk_sectors": 101
+    },
+    "accepted_records": 49291,
+    "selected_planet": 49174,
+    "saved_context_relative_offset": 139,
+    "lookup_cases": [
+      {
+        "row": 0,
+        "planet": 1
+      },
+      {
+        "row": 1,
+        "planet": 2
+      },
+      {
+        "row": 2,
+        "planet": 3
+      },
+      {
+        "row": 3,
+        "planet": 4
+      },
+      {
+        "row": null,
+        "planet": 15
+      }
+    ],
+    "literal_CP866_subscriber_names_checked": 16,
+    "subscriber_names_present_in_STAT_C_and_absent_from_banked_map": true,
+    "observed_static_paths": {
+      "0xd2df": "0604 DD218BC0 DD7E00 5F 3C 2821 DD5601 2A43DF A7 ED52 2016 DD5E02 DD5603 2A40DF A7 ED52 2008 DD7E0F 3216C0 180A 111000 DD19 10D1 3A16C0 3228D3 3230D3",
+      "0xc9ce": "DD218BC0 0604 C5 CD19F5 C1 10F9",
+      "0xdb05": "0604 DD218BC0 C5 E5 D5 DDE5 DD7E00 3C C424DB DDE1 111000 DD19 D1 E1 C1 10E8 C9",
+      "0xdb24": "D9 DD6E00 DD6601 DD4E02 DD4603 CD86DB",
+      "0xf519": "DD7E00 3C C8 C5 3D 5F DD5601 ED5343DF DD6E02 DD6603 2240DF",
+      "0xf53f": "DD7E0F",
+      "0xf554": "DD7E0E",
+      "0xf5b1": "DD6E0C DD660D"
+    },
+    "first_matching_record_wins": true,
+    "earlier_rows_with_same_first_word_rejected": true,
+    "CPU_execution": true,
+    "archived_display_not_executed": true,
+    "current_order_readers_proved": false
+  },
+  "current_ACTION_delivery_consumer_established": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

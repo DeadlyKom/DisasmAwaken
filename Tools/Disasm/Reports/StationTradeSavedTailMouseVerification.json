@@ -1,0 +1,1136 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "opening_key": 6,
+      "opening_frames": 8,
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "panel": 38,
+      "pixels": [
+        32,
+        60
+      ],
+      "ports": [
+        16,
+        226
+      ],
+      "frames": [
+        {
+          "frame": 1,
+          "buttons": 255,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 2,
+          "buttons": 255,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 3,
+          "buttons": 255,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 4,
+          "buttons": 253,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 5,
+          "buttons": 253,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 6,
+          "buttons": 252,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 7,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 8,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 9,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 10,
+          "buttons": 253,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 11,
+          "buttons": 253,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 12,
+          "buttons": 252,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 13,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 14,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 15,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 16,
+          "buttons": 253,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 5,
+          "credits": 1980
+        },
+        {
+          "frame": 17,
+          "buttons": 253,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 5,
+          "credits": 1980
+        },
+        {
+          "frame": 18,
+          "buttons": 252,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 5,
+          "credits": 1980
+        },
+        {
+          "frame": 19,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 5,
+          "credits": 1980
+        },
+        {
+          "frame": 20,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 5,
+          "credits": 1980
+        },
+        {
+          "frame": 21,
+          "buttons": 255,
+          "selected_row": 4,
+          "scroll_base": 0,
+          "description_index": 4,
+          "event": 5,
+          "credits": 1980
+        }
+      ],
+      "tail": "50ff64000000",
+      "purchase_writes": [
+        {
+          "frame": 16,
+          "address": 39058,
+          "PC": 50914,
+          "raw_quantity": 1
+        }
+      ],
+      "accessed_sites": [
+        {
+          "access": "read",
+          "address": 29045,
+          "PC": 29045,
+          "count": 9
+        },
+        {
+          "access": "read",
+          "address": 29260,
+          "PC": 29260,
+          "count": 3
+        },
+        {
+          "access": "read",
+          "address": 38970,
+          "PC": 49755,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39058,
+          "PC": 29341,
+          "count": 3
+        },
+        {
+          "access": "read",
+          "address": 39058,
+          "PC": 49628,
+          "count": 2
+        },
+        {
+          "access": "read",
+          "address": 39058,
+          "PC": 50560,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 39058,
+          "PC": 50908,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 39058,
+          "PC": 51376,
+          "count": 2
+        },
+        {
+          "access": "read",
+          "address": 49152,
+          "PC": 49152,
+          "count": 1
+        },
+        {
+          "access": "write",
+          "address": 38970,
+          "PC": 29171,
+          "count": 1
+        },
+        {
+          "access": "write",
+          "address": 39058,
+          "PC": 50914,
+          "count": 1
+        }
+      ],
+      "observer_controls": {
+        "separate_memory": true,
+        "unchanged_value_writes_detected": true,
+        "wrong_upper_banks_excluded": true,
+        "all_RAM_preserved": true,
+        "profiles": [
+          {
+            "upper_bank": 0,
+            "isolated_CPU_operations": 394,
+            "observed_reads": 197,
+            "observed_writes": 197
+          },
+          {
+            "upper_bank": 1,
+            "isolated_CPU_operations": 394,
+            "observed_reads": 197,
+            "observed_writes": 197
+          },
+          {
+            "upper_bank": 2,
+            "isolated_CPU_operations": 394,
+            "observed_reads": 197,
+            "observed_writes": 197
+          }
+        ]
+      },
+      "secondary_range": [
+        29535,
+        29726
+      ],
+      "tail_accesses": 0,
+      "secondary_range_accesses": 0
+    },
+    {
+      "opening_key": 5,
+      "opening_frames": 8,
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "panel": 34,
+      "pixels": [
+        156,
+        116
+      ],
+      "ports": [
+        78,
+        198
+      ],
+      "frames": [
+        {
+          "frame": 1,
+          "buttons": 255,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 2,
+          "buttons": 255,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 3,
+          "buttons": 255,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 4,
+          "buttons": 253,
+          "selected_row": 255,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 5,
+          "buttons": 253,
+          "selected_row": 10,
+          "scroll_base": 0,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 6,
+          "buttons": 252,
+          "selected_row": 255,
+          "scroll_base": 1,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 7,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 1,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 8,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 1,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 9,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 1,
+          "description_index": 0,
+          "event": 15,
+          "credits": 2000
+        },
+        {
+          "frame": 10,
+          "buttons": 253,
+          "selected_row": 255,
+          "scroll_base": 1,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1937
+        },
+        {
+          "frame": 11,
+          "buttons": 253,
+          "selected_row": 10,
+          "scroll_base": 1,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1937
+        },
+        {
+          "frame": 12,
+          "buttons": 252,
+          "selected_row": 255,
+          "scroll_base": 2,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1937
+        },
+        {
+          "frame": 13,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 2,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1937
+        },
+        {
+          "frame": 14,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 2,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1937
+        },
+        {
+          "frame": 15,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 2,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1937
+        },
+        {
+          "frame": 16,
+          "buttons": 253,
+          "selected_row": 255,
+          "scroll_base": 2,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1878
+        },
+        {
+          "frame": 17,
+          "buttons": 253,
+          "selected_row": 10,
+          "scroll_base": 2,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1878
+        },
+        {
+          "frame": 18,
+          "buttons": 252,
+          "selected_row": 255,
+          "scroll_base": 3,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1878
+        },
+        {
+          "frame": 19,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 3,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1878
+        },
+        {
+          "frame": 20,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 3,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1878
+        },
+        {
+          "frame": 21,
+          "buttons": 255,
+          "selected_row": 10,
+          "scroll_base": 3,
+          "description_index": 0,
+          "event": 9,
+          "credits": 1878
+        }
+      ],
+      "tail": "50ff64000000",
+      "purchase_writes": [
+        {
+          "frame": 10,
+          "address": 39016,
+          "PC": 50868,
+          "raw_quantity": 1
+        },
+        {
+          "frame": 16,
+          "address": 39018,
+          "PC": 50868,
+          "raw_quantity": 1
+        }
+      ],
+      "accessed_sites": [
+        {
+          "access": "read",
+          "address": 28657,
+          "PC": 28657,
+          "count": 9
+        },
+        {
+          "access": "read",
+          "address": 28814,
+          "PC": 28814,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 38970,
+          "PC": 49755,
+          "count": 2
+        },
+        {
+          "access": "read",
+          "address": 38994,
+          "PC": 28934,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 38994,
+          "PC": 28961,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 38994,
+          "PC": 32640,
+          "count": 2
+        },
+        {
+          "access": "read",
+          "address": 38994,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 38995,
+          "PC": 28982,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 38996,
+          "PC": 28934,
+          "count": 3
+        },
+        {
+          "access": "read",
+          "address": 38996,
+          "PC": 28961,
+          "count": 3
+        },
+        {
+          "access": "read",
+          "address": 38996,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 38997,
+          "PC": 28982,
+          "count": 3
+        },
+        {
+          "access": "read",
+          "address": 38998,
+          "PC": 28934,
+          "count": 5
+        },
+        {
+          "access": "read",
+          "address": 38998,
+          "PC": 28961,
+          "count": 5
+        },
+        {
+          "access": "read",
+          "address": 38998,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 38999,
+          "PC": 28982,
+          "count": 5
+        },
+        {
+          "access": "read",
+          "address": 39000,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39000,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39000,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39001,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39002,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39002,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39002,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39003,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39004,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39004,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39004,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39005,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39006,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39006,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39006,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39007,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39008,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39008,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39008,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39009,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39010,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39010,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39010,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39011,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39012,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39012,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39012,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39013,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39014,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39014,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39014,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39015,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39016,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39016,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39016,
+          "PC": 49951,
+          "count": 2
+        },
+        {
+          "access": "read",
+          "address": 39016,
+          "PC": 50864,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 39016,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39017,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39018,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39018,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39018,
+          "PC": 49951,
+          "count": 2
+        },
+        {
+          "access": "read",
+          "address": 39018,
+          "PC": 50864,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 39018,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39019,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39020,
+          "PC": 28934,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39020,
+          "PC": 28961,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39020,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39021,
+          "PC": 28982,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39022,
+          "PC": 28934,
+          "count": 5
+        },
+        {
+          "access": "read",
+          "address": 39022,
+          "PC": 28961,
+          "count": 5
+        },
+        {
+          "access": "read",
+          "address": 39022,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39023,
+          "PC": 28982,
+          "count": 5
+        },
+        {
+          "access": "read",
+          "address": 39024,
+          "PC": 28934,
+          "count": 3
+        },
+        {
+          "access": "read",
+          "address": 39024,
+          "PC": 28961,
+          "count": 3
+        },
+        {
+          "access": "read",
+          "address": 39024,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39025,
+          "PC": 28982,
+          "count": 3
+        },
+        {
+          "access": "read",
+          "address": 39026,
+          "PC": 28934,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 39026,
+          "PC": 28961,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 39026,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39027,
+          "PC": 28982,
+          "count": 1
+        },
+        {
+          "access": "read",
+          "address": 39028,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39030,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39032,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39034,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39036,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39038,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39040,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39042,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39044,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39046,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39048,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39050,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 39052,
+          "PC": 51327,
+          "count": 6
+        },
+        {
+          "access": "read",
+          "address": 49152,
+          "PC": 49152,
+          "count": 2
+        },
+        {
+          "access": "write",
+          "address": 38970,
+          "PC": 28740,
+          "count": 2
+        },
+        {
+          "access": "write",
+          "address": 39016,
+          "PC": 50868,
+          "count": 1
+        },
+        {
+          "access": "write",
+          "address": 39018,
+          "PC": 50868,
+          "count": 1
+        }
+      ],
+      "observer_controls": {
+        "separate_memory": true,
+        "unchanged_value_writes_detected": true,
+        "wrong_upper_banks_excluded": true,
+        "all_RAM_preserved": true,
+        "profiles": [
+          {
+            "upper_bank": 0,
+            "isolated_CPU_operations": 394,
+            "observed_reads": 197,
+            "observed_writes": 197
+          },
+          {
+            "upper_bank": 1,
+            "isolated_CPU_operations": 394,
+            "observed_reads": 197,
+            "observed_writes": 197
+          },
+          {
+            "upper_bank": 2,
+            "isolated_CPU_operations": 394,
+            "observed_reads": 197,
+            "observed_writes": 197
+          }
+        ]
+      },
+      "secondary_range": [
+        29535,
+        29726
+      ],
+      "tail_accesses": 0,
+      "secondary_range_accesses": 0
+    }
+  ],
+  "physical_tail_bank": 2,
+  "input_ports_only": true,
+  "original_station_and_TRDOS_ROM_executed": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

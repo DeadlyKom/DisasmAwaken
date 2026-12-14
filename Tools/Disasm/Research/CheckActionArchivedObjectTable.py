@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
+from ArchivedSourceInventory import load_sources
 from CheckActionParameterActivation import flat_action
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckStationFlightCycle import DISK, ROOT, payload
@@ -77,6 +78,114 @@ def check_station_templates(disk, table_rows):
                 matched_template_bytes=160, rows=template_rows, alias_indices=[11])
 
 
+def check_tail_selectors(sources, table_rows):
+    names = [row['index'] for row in table_rows[64:]]
+    identifiers = b'|'.join(name.encode('ascii') for name in names)
+    pattern = re.compile(rb'(?<![A-Z_0-9])(?:' + identifiers + rb')(?![A-Z_0-9])', re.I)
+    references = {name: [] for name in names}
+    for source in sources:
+        for number, line in enumerate(source['content'].split(b'\r'), 1):
+            for hit in pattern.finditer(line):
+                name = hit[0].decode('ascii').upper()
+                references[name].append(dict(image=source['member'], file=source['name'],
+                                             line=number))
+
+    for name in names:
+        expected = ['3DTABS  a', 'LABELS  a']
+        if name == 'IST16':
+            expected.append('OBJGENERa')
+        assert sorted(ref['file'] for ref in references[name]) == expected
+        assert all(ref['image'] == 'awk1.trd' for ref in references[name])
+    return dict(text_entries_searched=len(sources), references_by_selector=references)
+
+
+def check_current_tail_literals():
+    flow_path = ROOT / 'Tools/Disasm/Reports/ControlFlow.json'
+    flow = json.loads(flow_path.read_bytes())
+    word_literal = re.compile(r'#([0-9A-F]{4})\b')
+    matches = []
+    for group in flow:
+        for instruction in group['instructions']:
+            values = word_literal.findall(instruction['operation'])
+            if any(0x9F00 <= int(value, 16) < 0x9F1C for value in values):
+                matches.append(dict(module=group['name'], address=instruction['address'],
+                                    operation=instruction['operation']))
+    assert matches == [dict(module='Station', address=0x9F14, operation='JR C,#9F18')]
+    return dict(instructions_scanned=sum(len(group['instructions']) for group in flow),
+                target_range=[0x9F00, 0x9F1C], end_exclusive=True, numeric_matches=matches)
+
+
+def check_spawn_model_rows(source_disk, table_rows, compiled):
+    source = read_entry(source_disk, b'OBJGENERa')[1].split(b'\r')
+    names = (b'TPIRAT', b'TTRADER', b'TARMY', b'TPOLICE', b'THUNTER', b'TUFO', b'TOTSHEL', b'KREYSERS')
+    pointers = source.index(b'INDTABK') + 1
+    expected_names = [names[index] for index in (0, 1, 2, 3, 4, 0, 5, 5, 6)]
+    assert source[pointers:pointers + 9] == [WORD + name for name in expected_names]
+    selectors = {row['index'].encode('ascii'): row['byte_selector'] for row in table_rows}
+    memory = bytes(flat_action())
+    compiled_origin = 0x6000
+    shift = 0xA1
+    reference = {}
+    for name, address in zip(names, range(0x7AD8, 0x7B58, 16), strict=True):
+        first = source.index(name) + 1
+        authored = bytearray()
+        for line in source[first:first + 8]:
+            match = re.fullmatch(re.escape(BYTE) + rb'(\w+),(\d+)', line)
+            assert match
+            authored.extend((selectors[match[1]], int(match[2])))
+        assert len(authored) == 16 and authored == memory[address:address + 16]
+        old_offset = address + shift - compiled_origin
+        old_data = compiled[old_offset:old_offset + 16]
+        differences = [(offset, old_data[offset], authored[offset])
+                       for offset in range(16) if old_data[offset] != authored[offset]]
+        assert differences == ([(offset, 0xAC, 0xB0) for offset in (2, 6, 10, 14)]
+                               if name == b'TOTSHEL' else [])
+        reference[name] = dict(address=address, SP_C_data_address=address + shift,
+                               original_bytes=authored.hex(), SP_C_differences=differences)
+    current_pointers = [int.from_bytes(memory[pc:pc + 2], 'little') for pc in range(0x7AC6, 0x7AD8, 2)]
+    old_pointers = [int.from_bytes(compiled[pc:pc + 2], 'little')
+                    for pc in range(0x7AC6 + shift - compiled_origin, 0x7AD8 + shift - compiled_origin, 2)]
+    assert current_pointers == [reference[name]['address'] for name in expected_names]
+    assert old_pointers == [reference[name]['SP_C_data_address'] - 0x23D for name in expected_names]
+    return dict(author_source='awk1.trd:OBJGENER.a', current_pointers=current_pointers,
+                author_pointer_targets=[name.decode('ascii') for name in expected_names],
+                SP_C_stored_pointers=old_pointers, SP_C_row_displacement_from_stored_pointer=0x23D,
+                rows={name.decode('ascii'): row for name, row in reference.items()},
+                detached_current_row='KREYSERS', current_bytes_matched=128)
+
+
+def check_cruiser_row_references(sources, spawn_rows):
+    pattern = re.compile(rb'(?<![A-Z_0-9])KREYSERS(?![A-Z_0-9])', re.I)
+    symbolic_references = [(row['member'], row['name'], number, line)
+                           for row in sources for number, line in enumerate(row['content'].split(b'\r'), 1)
+                           if pattern.search(line)]
+    assert symbolic_references == [('awk1.trd', 'OBJGENERa', 10, b'\xfeKREYSERS'),
+                                   ('awk1.trd', 'OBJGENERa', 504, b'KREYSERS')]
+    reports = ROOT / 'Tools/Disasm/Reports'
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    word_literal = re.compile(r'#([0-9A-F]{4})\b')
+    matches = [(group['name'], row['address'], row['operation'])
+               for group in json.loads(flow_bytes) for row in group['instructions']
+               if any(0x7B47 <= int(value, 16) < 0x7B58 for value in word_literal.findall(row['operation']))]
+    assert matches == [('Station', 0x6C21, 'LD DE,(#7B52)'), ('Station', 0x7AC9, 'LD HL,#7B51'),
+                       ('Station', 0x7B46, 'JP #7B49'), ('Station', 0x7B49, 'LD HL,#7B50')]
+    cruiser_row = bytes.fromhex(spawn_rows['rows']['KREYSERS']['original_bytes'])
+    models = set(cruiser_row[::2])
+    assert models == {0x78, 0x7C, 0x80, 0x84}
+    memory = bytes(flat_action())
+    assert memory[0x79D7:0x79E7] == bytes.fromhex('7DAC E61C F640 C600 DD7706 6F DD360F64')
+    assert memory[0x79B7:0x79C9] == bytes.fromhex('ED5F 1F 3E20 3802 3E00 32DE79 3E06 3802 3E00')
+    scheduled = {memory[address + offset] for address in spawn_rows['current_pointers'] for offset in range(0, 16, 2)}
+    assert not scheduled & models
+    alternate = {(0x40 | masked) + bias for masked in range(0, 0x20, 4) for bias in (0, 0x20)}
+    assert alternate & models == {0x78, 0x7C}
+    return dict(author_identifier_locations=[row[:3] for row in symbolic_references],
+                current_registered_literal_matches=matches, raw_model_offsets=sorted(models),
+                schedule_spawn_cruiser_offsets=[], spawn_alternate_cruiser_offsets=sorted(alternate & models),
+                spawn_alternate_model_writer=0x79DF, spawn_alternate_record_byte_0F=0x64,
+                range_end_exclusive=0x7B58, preceding_word_start_included=True)
+
+
 def check_alignment(archive_path):
     with ZipFile(archive_path) as archive:
         source_disk = archive.read('awk1.trd')
@@ -115,6 +224,8 @@ def check_alignment(archive_path):
     aliases = [dict(tail_index=row['index'], selector=row['byte_selector'],
                     selected_index=rows[row['byte_selector'] // 4]['index']) for row in rows[64:]]
     assert [row['selector'] for row in aliases] == list(range(0, 28, 4))
+    sources, _, _ = load_sources(archive_path)
+    spawn_rows = check_spawn_model_rows(source_disk, rows, sp)
     return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
                 archive_sha256=sha256(archive_path.read_bytes()).hexdigest(), macro='ADRXX00',
                 source='awk1.trd:3DTABS.a', label_source='awk1.trd:LABELS.a',
@@ -122,6 +233,10 @@ def check_alignment(archive_path):
                 alignment_ranges=ranges, published_ranges=[[0x3DBD, 0x3E00]],
                 current_alignment_bytes_inside_state_transfer=29, current_alignment_bytes_after_state_transfer=67,
                 original_table_rows=rows, byte_selector_aliases=aliases,
+                tail_selector_text_references=check_tail_selectors(sources, rows),
+                current_tail_literal_scan=check_current_tail_literals(),
+                spawn_model_rows=spawn_rows,
+                cruiser_row_references=check_cruiser_row_references(sources, spawn_rows),
                 station_templates=check_station_templates(source_disk, rows), assembly_executed=False)
 
 

@@ -1,20 +1,25 @@
-"""Достигнутое ракетное поражение, сто шумовых кадров и первый кадр станции.
+"""Достигнутый выход из полёта, сто шумовых кадров и первый кадр станции.
 
 Документация: ../../../Docs/ActionNoiseExit.md#шумовое-продолжение-достигнутого-поражения
 """
 from collections import Counter
 from copy import deepcopy
 from hashlib import sha256
+import argparse
 import json
 from pathlib import Path
 
 import CheckActionNoiseExit as noise
-from CheckReachedFlightAimKey import check
+import CheckReachedFlightAimKey as reached_flight
+from CheckActionRecordTail import RECORDS_START, RECORD_COUNT, RECORD_SIZE, TAIL_OFFSET
+from CheckActionRefreshDiskPath import RefreshProbe
 from CheckAwakenBasicRun import BasicLoadMemory, BasicReadPorts
+from CheckBootBankFileReads import watch_addresses
 from CheckControlsLegacySectorRead import run_with_rom
 from CheckMusic import Simulator, PC, SP
 from CheckStationFlightCycle import run_to, payload, ENTRIES
-from skoolkit.simutils import IFF, IM, T
+from CheckStationMapStackOrigin import observer_controls
+from skoolkit.simutils import IFF, IM, R, T
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -73,6 +78,9 @@ def continue_station(cpu, ports):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--initial-r-bit7', type=int, choices=(0, 1), default=0)
+    args = parser.parse_args()
     captured = []
 
     def capture(cpu, event):
@@ -112,11 +120,24 @@ def main():
         disk_ports.continuation_mouse_values = mouse_values
         captured.append((continuation, dict(event), ay_input, disk_ports))
 
-    reached = check(steer_negative_xy=True, on_mode_exit=capture)
+    refresh = RefreshProbe(args.initial_r_bit7)
+    loader = reached_flight.parent.check_intro_transition
+
+    def observe_basic(*args, **kwargs):
+        assert 'basic_cpu_probe' not in kwargs
+        return loader(*args, **kwargs, basic_cpu_probe=refresh.attach)
+
+    reached_flight.parent.check_intro_transition = observe_basic
+    try:
+        reached = reached_flight.check(steer_negative_xy=True, on_mode_exit=capture)
+    finally:
+        reached_flight.parent.check_intro_transition = loader
     assert reached['passed'] and len(captured) == 1
     cpu, event, ay_input, disk_ports = captured[0]
     memory, registers = cpu.memory, cpu.registers
-    assert event['source_PC'] == 0xA95A and event['frame'] == 106
+    expected_exit = (0xA91D, 86) if args.initial_r_bit7 else (0xA95A, 106)
+    assert (event['source_PC'], event['frame']) == expected_exit
+    assert not refresh.events and registers[R] >> 7 == args.initial_r_bit7
     assert (registers[PC], registers[SP], memory.o7ffd, registers[IM], registers[IFF]) == (
         0x6054, 0xBFFC, 0x10, 1, 0)
     initial_registers = registers.copy()
@@ -137,6 +158,11 @@ def main():
     cpu.set_tracer(ports)
     previous_period = noise.PERIOD
     frames, irq_paths = [], []
+    tails = {RECORDS_START + RECORD_SIZE * record + offset
+             for record in range(RECORD_COUNT) for offset in range(TAIL_OFFSET, RECORD_SIZE)}
+    tail_banks = dict.fromkeys(tails | {address + 0x4000 for address in tails}, 2)
+    tail_before = bytes(memory.banks[2][address - 0x8000] for address in sorted(tails))
+    tail_events = []
     low_sp = registers[SP]
     try:
         # Сохраняется период достигнутой машины, временная фаза T не сбрасывается.
@@ -144,8 +170,12 @@ def main():
         for frame in range(1, 101):
             previous_iy = 0x5C3A if frame == 1 else next_iy
             irq_pcs = set()
-            seed, next_iy, frame_sp, increment = noise.irq_noise_frame(
-                cpu, previous_iy, observe_irq=irq_pcs.add)
+            with watch_addresses(cpu, tail_banks, tail_banks) as accesses:
+                seed, next_iy, frame_sp, increment = noise.irq_noise_frame(
+                    cpu, previous_iy, observe_irq=irq_pcs.add)
+            assert seed >> 7 == args.initial_r_bit7
+            for operation, address, pc in accesses:
+                tail_events.append(dict(frame=frame, operation=operation, address=address, PC=pc))
             low_sp = min(low_sp, frame_sp)
             frames.append(dict(frame=frame, seed=seed, IRQ_IY=previous_iy,
                                next_IY=next_iy, lowest_SP=frame_sp,
@@ -165,6 +195,16 @@ def main():
     assert final_frames == (initial_frames + 100) & 0xFFFFFF
     assert not any(row['FRAMES_wrap_increment'] for row in frames)
     assert bytes(memory[0x9BBD:0x9DBD]) == flight_context
+    tail_after = bytes(memory.banks[2][address - 0x8000] for address in sorted(tails))
+    assert tail_after == tail_before
+    expected_tail = dict(frame=36, operation='read', address=0xA72C, PC=0x3870)
+    if args.initial_r_bit7:
+        assert tail_events == [expected_tail]
+        assert frames[34]['seed'] == 0x95 and frames[35]['IRQ_IY'] == 0xA72B
+        assert bytes(memory.roms[1][0x3870:0x3874]) == bytes.fromhex('FD CB 01 66')
+        assert memory.banks[2][0x272C] == 0
+    else:
+        assert not tail_events
     loader = bytes(memory.banks[1][0x1CA9:0x1DA9])
     run_to(cpu, 0x4000)
     assert registers[SP] == 0xBFFC and memory.o7ffd == 0x11
@@ -179,12 +219,17 @@ def main():
         reached_exit=event, reached_flight_frames=reached['visited_flight_frame_starts'],
         snapshot_registers_and_all_banks_equal=True,
         initial_T=initial_registers[T], final_T=registers[T],
+        initial_refresh_provenance=refresh.checkpoints,
+        refresh_at_noise_entry=initial_registers[R], executed_LD_R_A_before_noise=refresh.events,
         period=cpu.frame_duration, pulse=cpu.int_active,
         ROM1_sha256=sha256(bytes(memory.roms[1])).hexdigest(),
         initial_FRAMES=initial_frames, final_FRAMES=final_frames,
         flight_context_preserved_during_noise=True,
         flight_context_sha256=sha256(flight_context).hexdigest(),
         noise_frames=frames, IRQ_instruction_PC_union=sorted(set.union(*irq_paths)),
+        record_tails=dict(physical_bank=2, watched_bytes=len(tails), observed_accesses=tail_events,
+            values_preserved=True, initial_sha256=sha256(tail_before).hexdigest(),
+            observer_controls=observer_controls(bytes(memory.roms[1]), tail_banks)),
         lowest_SP=low_sp, general_keyboard_reads=ports.reads,
         ROM_space_reads=ports.space_reads, paging=paging,
         input_port_reads=[dict(port=port, count=count) for port, count in sorted(ports.all_reads.items())],
@@ -198,7 +243,9 @@ def main():
         relocated_loader_executed=True, full_station_reload_proved=True,
         assembly_executed=False, native_execution=False)
     result['station_reload'] = continue_station(cpu, disk_ports)
-    target = ROOT / 'Tools/Disasm/Reports/ReachedMissileNoiseContinuationVerification.json'
+    name = ('ReachedHighRefreshNoiseContinuationVerification.json' if args.initial_r_bit7
+            else 'ReachedMissileNoiseContinuationVerification.json')
+    target = ROOT / 'Tools/Disasm/Reports' / name
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(dict(passed=True, noise_frames=len(frames), period=cpu.frame_duration,
         initial_FRAMES=initial_frames, final_FRAMES=final_frames,

@@ -51,7 +51,7 @@ def name_operands(region, address, operation):
                                           f'(@ActionComponentWork.Component{index}.{field})')
         operation = operation.replace(f'(#{0x9B87 + index:04X})', f'(@ActionWideProjectionLoopState.Published{index})')
     for operand, alias in (('(#688B)', '(@ControlsParameterTablesState.SeedIndex)'),
-                           ('(#9BCA)', '(@ActionWideProjectionLoopState.SelectedIndex)'),
+                           ('(#9BCA)', '(@ActionWideProjectionLoopState.PlanetIndex)'),
                            ('#9B27', '@ActionWideVectors.Vector00'),
                            ('(#D9B7)', '(@ActionPatchedVectorState.Output0 + 1)'),
                            ('(#D7C5)', '(@ActionPatchedVectorState.Output1 + 1)'),

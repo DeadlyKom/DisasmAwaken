@@ -1,0 +1,378 @@
+{
+  "passed": true,
+  "tail_sha256": "4d841eda99631435719dc4f6e0d6af3e719c6f906c0a4d0a97e428cc2df16889",
+  "tail_length": 720,
+  "logical_CPU_range": [
+    64680,
+    65400
+  ],
+  "controls": [
+    {
+      "descriptor": "02a8fc063c",
+      "match": {
+        "offset": 0,
+        "address": 64680,
+        "width": 6,
+        "height": 60,
+        "aligned_with_mask_pixel_pairs": true,
+        "overlapping_mask_and_pixel_pairs": 0
+      }
+    },
+    {
+      "descriptor": "02b5fc0115",
+      "match": {
+        "offset": 0,
+        "address": 64693,
+        "width": 1,
+        "height": 21,
+        "aligned_with_mask_pixel_pairs": false,
+        "overlapping_mask_and_pixel_pairs": 4
+      }
+    },
+    {
+      "descriptor": "02bcfc0237",
+      "match": {
+        "offset": 0,
+        "address": 64700,
+        "width": 2,
+        "height": 55,
+        "aligned_with_mask_pixel_pairs": true,
+        "overlapping_mask_and_pixel_pairs": 0
+      }
+    }
+  ],
+  "original": {
+    "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "bytes": 655360,
+    "direct": [
+      {
+        "offset": 142381,
+        "address": 65231,
+        "width": 1,
+        "height": 40,
+        "aligned_with_mask_pixel_pairs": false,
+        "overlapping_mask_and_pixel_pairs": 7,
+        "slot": 6,
+        "file": "D3D",
+        "disassembly_PC": 60972,
+        "meaning": "instruction_boundary_overlap",
+        "original_instructions": [
+          "LD A,(#CF02)",
+          "CP #01",
+          "JR Z,#EE93"
+        ]
+      },
+      {
+        "offset": 185145,
+        "address": 64787,
+        "width": 1,
+        "height": 21,
+        "aligned_with_mask_pixel_pairs": false,
+        "overlapping_mask_and_pixel_pairs": 0,
+        "slot": 9,
+        "file": "stscr",
+        "screen_index": 6,
+        "screen_packed_offset": 2873,
+        "meaning": "compressed_screen_bytes",
+        "equivalent_archive_file": "awk5.trd:s7.p",
+        "equivalent_archive_file_sha256": "9539eedfa6c974d9f6be4cf2bf8d8bf610288d737b9e53a058e6cf4251692dc4"
+      }
+    ],
+    "exact_tail_copies": [
+      540584
+    ],
+    "packed": [],
+    "decoded_streams": 35
+  },
+  "members": [
+    {
+      "archive": "ArchiveAwakenAuthor.zip",
+      "member": "AWAKEN_D.SCL",
+      "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+      "bytes": 195127,
+      "direct": [],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 24
+    },
+    {
+      "archive": "ArchiveAwakenSDC.zip",
+      "member": "AWAK_SDC.SCL",
+      "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "bytes": 303253,
+      "direct": [
+        {
+          "offset": 68798,
+          "address": 65231,
+          "width": 1,
+          "height": 40,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 7
+        },
+        {
+          "offset": 111562,
+          "address": 64787,
+          "width": 1,
+          "height": 21,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 0
+        }
+      ],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 20
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk1.trd",
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "bytes": 655360,
+      "direct": [],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 5
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk2.trd",
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "bytes": 655360,
+      "direct": [
+        {
+          "offset": 135837,
+          "address": 64894,
+          "width": 2,
+          "height": 55,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 136675,
+          "address": 64889,
+          "width": 2,
+          "height": 55,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 8
+        },
+        {
+          "offset": 143539,
+          "address": 64848,
+          "width": 2,
+          "height": 97,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 309561,
+          "address": 64848,
+          "width": 2,
+          "height": 97,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        }
+      ],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 3
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk3.trd",
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "bytes": 655360,
+      "direct": [],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 0
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk4.trd",
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "bytes": 655360,
+      "direct": [],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 0
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk5.trd",
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "bytes": 655360,
+      "direct": [
+        {
+          "offset": 176421,
+          "address": 65282,
+          "width": 12,
+          "height": 2,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 178126,
+          "address": 65286,
+          "width": 3,
+          "height": 3,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 181519,
+          "address": 65281,
+          "width": 5,
+          "height": 2,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 2
+        },
+        {
+          "offset": 182111,
+          "address": 65281,
+          "width": 4,
+          "height": 5,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 4
+        },
+        {
+          "offset": 203138,
+          "address": 65029,
+          "width": 4,
+          "height": 28,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 24
+        },
+        {
+          "offset": 217651,
+          "address": 65024,
+          "width": 2,
+          "height": 10,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 219584,
+          "address": 65019,
+          "width": 1,
+          "height": 10,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 221341,
+          "address": 64766,
+          "width": 6,
+          "height": 4,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 221896,
+          "address": 65276,
+          "width": 3,
+          "height": 3,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 226153,
+          "address": 65280,
+          "width": 1,
+          "height": 7,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 289112,
+          "address": 64839,
+          "width": 126,
+          "height": 1,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 5
+        },
+        {
+          "offset": 290321,
+          "address": 64776,
+          "width": 126,
+          "height": 1,
+          "aligned_with_mask_pixel_pairs": true,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 451385,
+          "address": 64787,
+          "width": 1,
+          "height": 21,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 0
+        }
+      ],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 19
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk6.trd",
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "bytes": 655360,
+      "direct": [
+        {
+          "offset": 263737,
+          "address": 64787,
+          "width": 1,
+          "height": 21,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 0
+        },
+        {
+          "offset": 514093,
+          "address": 65231,
+          "width": 1,
+          "height": 40,
+          "aligned_with_mask_pixel_pairs": false,
+          "overlapping_mask_and_pixel_pairs": 7
+        }
+      ],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 16
+    },
+    {
+      "archive": "ArchiveAwakenSpace.zip",
+      "member": "SPACE.SCL",
+      "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "bytes": 67681,
+      "direct": [],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 0
+    },
+    {
+      "archive": "ArchiveMortalKombatDemo02.zip",
+      "member": "MKDEMO2.SCL",
+      "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+      "bytes": 249623,
+      "direct": [],
+      "exact_tail_copies": [
+        182715
+      ],
+      "packed": [],
+      "decoded_streams": 0
+    },
+    {
+      "archive": "ArchiveCity53.zip",
+      "member": "CITY53.SCL",
+      "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+      "bytes": 265569,
+      "direct": [],
+      "exact_tail_copies": [],
+      "packed": [],
+      "decoded_streams": 22
+    }
+  ],
+  "decoded_streams": 144,
+  "BD2_geometry_established": false,
+  "multi_image_layout_excluded": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

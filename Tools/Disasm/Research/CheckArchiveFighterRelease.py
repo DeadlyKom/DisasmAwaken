@@ -7,7 +7,8 @@ import re
 from zipfile import ZipFile
 
 from CheckArchiveMenuHandoff import ARCHIVE_ROWS
-from CheckStationFlightCycle import DISK, ROOT
+from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
+from CheckStationFlightCycle import DISK, ENTRIES, ROOT, payload
 
 
 KEY_ROWS = {
@@ -67,6 +68,68 @@ def check_controls(engine, readme):
     return profiles
 
 
+def inspect_pose_header_variants():
+    bar = payload(39)
+    offsets = {int.from_bytes(bar[index:index + 2], 'little') for index in range(0, 72, 2)}
+    offsets.add(0x04DC)
+    assert len(offsets) == 37
+    expected = {offset: bar[offset + 1] for offset in sorted(offsets)}
+    assert set(expected.values()) == {0, 0x40}
+
+    def groups(image):
+        copies = {}
+        for offset in expected:
+            count, _, repeat, next_action = bar[offset:offset + 4]
+            body = bar[offset + 4:offset + 4 + 14 * count]
+            assert count and len(body) == 14 * count
+            for position in find_all(image, body):
+                if position < 4:
+                    continue
+                steps, flags, repeat_index, following = image[position - 4:position]
+                if (steps, repeat_index, following) == (count, repeat, next_action):
+                    copies.setdefault(position - 4 - offset, {})[offset] = flags
+        return copies
+
+    def scan(name, image):
+        decoded = list(iter_packed_streams(image))
+        assert all(not groups(data) for _, _, data in decoded), name
+        copies = groups(image)
+        if name == 'original.trd':
+            assert copies == {ENTRIES[39]['offset']: expected}
+        elif name == 'MKDEMO2.SCL':
+            header = image[9 + 14 * 9:23 + 14 * 9]
+            start = 9 + 14 * image[8] + sum(image[22 + 14 * slot] for slot in range(9)) * 256
+            assert header[:9] == b'BAR     C' and copies == {start: expected}
+        else:
+            assert not copies, name
+        return dict(image=name, sha256=sha256(image).hexdigest(),
+                    decoded_streams=len(decoded), groups_by_file_base=copies)
+
+    # Проверка обнаруживает копию с изменёнными битами флага и другим смещением.
+    prefix_size = 13
+    edited = bytearray(bytes(prefix_size) + bar)
+    changed = {offset: flags ^ 0xBF for offset, flags in expected.items()}
+    for offset, flags in changed.items():
+        edited[prefix_size + offset + 1] = flags
+    assert groups(edited) == {prefix_size: changed}
+
+    scans = [scan('original.trd', DISK)]
+    manifest_path = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/Manifest.json'
+    for release in json.loads(manifest_path.read_bytes())['archives']:
+        archive = ROOT / release['path']
+        assert sha256(archive.read_bytes()).hexdigest() == release['sha256']
+        with ZipFile(archive) as bundle:
+            for member in release['members']:
+                name = member['name']
+                if name.lower().endswith(('.trd', '.scl')):
+                    image = bundle.read(name)
+                    assert sha256(image).hexdigest() == member['sha256']
+                    scans.append(scan(name, image))
+    assert len(scans) == 12 and sum(row['decoded_streams'] for row in scans) == 144
+    return dict(pose_groups=len(expected), flag_bytes_checked_per_detected_copy=len(expected),
+                shifted_changed_control=changed, scans=scans, changed_pose_bodies_excluded_by_match=True)
+
+
 def compare_release(archive_path):
     member = 'MKDEMO2.SCL'
     with ZipFile(archive_path) as bundle:
@@ -75,6 +138,7 @@ def compare_release(archive_path):
     archive_keys = {slot: key for slot, key, *_ in ARCHIVE_ROWS}
     position = 9 + 14 * scl[8]
     rows = []
+    start_suffix = None
     for index, slot in enumerate(range(30, 48)):
         header = scl[9 + 14 * index:23 + 14 * index]
         entry = DISK[16 * slot:16 * (slot + 1)]
@@ -89,6 +153,19 @@ def compare_release(archive_path):
         assert len(physical) == size and physical == DISK[offset:offset + size]
         if slot == 46:
             engine = physical
+        if slot == 47:
+            length = int.from_bytes(header[11:13], 'little')
+            suffix = physical[length:]
+            assert length == 0x80C7 and offset + length == 0x942C7
+            assert len(suffix) == 57
+            assert suffix[:9] == bytes.fromhex('20430BC0EB00010525')
+            assert [suffix[i:i + 9] for i in (9, 25, 41)] == [
+                b'OFILD   C', b'MKCOD   C', b'selnumb s',
+            ]
+            start_suffix = dict(scl_offset=position + length, trd_offset=offset + length,
+                                bytes=len(suffix), sha256=sha256(suffix).hexdigest(),
+                                surviving_partial_descriptor_bytes=9,
+                                intact_descriptor_count=3)
         rows.append(dict(scl_index=index, trd_slot=slot, published_key=key.decode('ascii'),
                          original_header_hex=entry.hex(), original_disk_offset=offset,
                          logical_bytes=int.from_bytes(header[11:13], 'little'), allocated_bytes=size,
@@ -101,12 +178,14 @@ def compare_release(archive_path):
     readme = scl[position:position + readme_length]
     assert readme not in DISK
     matched = sum(row['allocated_bytes'] for row in rows)
-    assert matched == 972 * 256 and len(rows) == 18
+    assert matched == 972 * 256 and len(rows) == 18 and start_suffix is not None
     return dict(passed=True, archive_sha256=sha256(archive_path.read_bytes()).hexdigest(), scl_member=member,
                 scl_sha256=sha256(scl).hexdigest(), original_disk_sha256=sha256(DISK).hexdigest(),
                 scl_checksum_verified=True, matching_allocated_bytes=matched, files=rows,
+                START_catalogue_suffix=start_suffix,
                 readme_sha256=sha256(readme).hexdigest(), readme_logical_bytes=readme_length,
-                readme_exact_copy_in_trd=False, controls=check_controls(engine, readme), assembly_executed=False)
+                readme_exact_copy_in_trd=False, controls=check_controls(engine, readme),
+                pose_header_variant_search=inspect_pose_header_variants(), assembly_executed=False)
 
 
 def main():

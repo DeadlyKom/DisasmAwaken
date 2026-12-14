@@ -2,7 +2,10 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "cases": 178,
-  "physical_station_tail": "Source/Resources/04_STATIONF/Unclassified94DE_A000.bin",
+  "physical_station_tail": [
+    "Source/Station/Resources/InitialConditionalLongDrawListTail.bin",
+    "Source/Resources/04_STATIONF/Unclassified94F4_A000.bin"
+  ],
   "station_bank_context": 0,
   "original_interface_records": 46,
   "cell_owner_code": 1,

@@ -327,6 +327,58 @@
     }
   ],
   "named_consumer_text_found": false,
+  "machine_literal_operands": [
+    {
+      "member": "awk1.trd",
+      "name": "DATAS   C",
+      "logical_bytes": 7469,
+      "operand_range": [
+        39998,
+        40069
+      ],
+      "matches": [],
+      "nearby_positive_control": null,
+      "raw_word_matches": [],
+      "raw_word_overlap": null
+    },
+    {
+      "member": "awk5.trd",
+      "name": "SP      C",
+      "logical_bytes": 38987,
+      "operand_range": [
+        39996,
+        40067
+      ],
+      "matches": [],
+      "nearby_positive_control": {
+        "instruction_address": 29304,
+        "relocated_instruction_address": 28731,
+        "operand_address": 40070,
+        "field": "DALNO"
+      },
+      "raw_word_matches": [
+        [
+          31606,
+          40057
+        ]
+      ],
+      "raw_word_overlap": {
+        "file_address": 31606,
+        "relocated_address": 31033,
+        "table_runtime_address": 31018,
+        "table_reader_runtime_address": 31295,
+        "class_slots": [
+          7,
+          8
+        ],
+        "aligned_words": [
+          31116,
+          31132
+        ],
+        "raw_word": 40057
+      }
+    }
+  ],
   "numeric_or_aliased_references_excluded": false,
   "current_game_consumer_proved": false,
   "assembly_executed": false,

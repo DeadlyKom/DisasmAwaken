@@ -22,6 +22,37 @@ def declarations(lines, label, following):
     return rows
 
 
+def check_consumer_bounds(archive_disk, station):
+    source = read_entry(archive_disk, b'DOPPROC a')[1].split(b'\r')
+    constants = read_entry(archive_disk, b'EQUS    a')[1].split(b'\r')
+    assert constants[30] == bytes.fromhex('544b4f4c0688056606823330')
+    assert [row.hex() for row in source[1153:1159]] == [
+        '068c05200683038c2c53504543544f', '068c054a', '068c05200683038d2c43454e5332',
+        '068c05200683038c2c545752532b31', '068c0520068303772c544b4f4c2d33', '52544231']
+    assert [row.hex() for row in source[1243:1246]] == [
+        '068c053006820577', '068c0533068303932c52544231', '068c05300682058c']
+    assert [source[index].hex() for index in (1247, 1250, 1253)] == [
+        '068c05200683037e2c03832b3029', '068c05200683037e2c03832b3229', '068c05200683037e2c03832b3429']
+    assert station[0x493F:0x494C] == bytes.fromhex('21DC94 D9 DD211895 215695 061B')
+    assert station[0x49D2:0x49F3] == bytes.fromhex(
+        'DD23 DD23 05 C24CA9 2B 3600 23 DD7E00 77 23 3600 23 DD7E02 77 23 3600 23 DD7E04 77 C9')
+    flow_bytes = (ROOT / 'Tools/Disasm/Reports/ControlFlow.json').read_bytes()
+    pattern = re.compile(r'#([0-9A-F]{4})\b')
+    matches = [(group['name'], row['address'], row['operation'])
+               for group in json.loads(flow_bytes) for row in group['instructions']
+               if any(0x94F6 <= int(value, 16) <= 0x94FA or 0x9552 <= int(value, 16) <= 0x9555
+                      for value in pattern.findall(row['operation']))]
+    assert matches == [('Station', 0x70AE, 'LD HL,#9555'), ('Station', 0xA90D, 'LD HL,#9555'),
+                       ('Text', 0xC27E, 'LD DE,#9555'), ('Text', 0xC5D0, 'LD DE,#9555'),
+                       ('Text', 0xC877, 'LD HL,#94FA')]
+    return dict(author_loop_source='awk6.trd:DOPPROC.a:RTB1', author_TKOL=30,
+                author_ordinary_row_count=27, author_final_IX_offsets=[0, 2, 4],
+                current_ordinary_row_count=27, current_final_base_price_addresses=[0x954E, 0x9550, 0x9552],
+                current_registered_literal_matches=matches, current_only_neighbour_bases_and_last_price_in_literal_window=True,
+                control_flow_sha256=sha256(flow_bytes).hexdigest(),
+                other_indirect_consumers_excluded=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
@@ -29,7 +60,8 @@ def main():
     digest = sha256(args.archive.read_bytes()).hexdigest()
     assert digest == 'd3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
     with ZipFile(args.archive) as archive:
-        _, source, _ = read_entry(archive.read('awk6.trd'), b'DATA_M  a')
+        archive_disk = archive.read('awk6.trd')
+        _, source, _ = read_entry(archive_disk, b'DATA_M  a')
     _, station, _ = read_entry((ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes(), b'STATIONFC')
     lines = source.split(b'\r')
     categories = declarations(lines, b'SPECTO', b'TWRM')
@@ -51,6 +83,7 @@ def main():
                   declared_trailing_zero_offset=0x3554, authored_market_rows=30,
                   goods=[name for _, name in categories],
                   final_categories=list(station[0x34F7:0x34FA]),
+                  consumer_bounds=check_consumer_bounds(archive_disk, station),
                   assembly_executed=False, native_execution=False)
     path = ROOT / 'Tools/Disasm/Reports/StationArchivedMarketVerification.json'
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', 'utf-8')

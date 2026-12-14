@@ -68,6 +68,8 @@ def inspect_engine_layout():
     assert (pitch,width,max_x,height,max_y)==(92,90,58,203,11)
     assert len(data)==pitch*height and max_x+32==width and max_y+192==height
     assert pitch==2*facts.ROW_BYTES and facts.WIDTH==368 and height==facts.HEIGHT
+    trailing = b''.join(data[y * pitch + width:(y + 1) * pitch] for y in range(height))
+    assert trailing == bytes((pitch - width) * height)
     prior_bytes=(ROOT/'Tools/Disasm/Reports/Scene1ArchiveConsumerVerification.json').read_bytes()
     prior=json.loads(prior_bytes)
     assert prior['passed'] and prior['original_sha256']==manifest['sha256']
@@ -105,6 +107,7 @@ def inspect_engine_layout():
         study_plane_width=facts.WIDTH,study_plane_consumed_width=4*width,
         camera_windows=(max_x+1)*(max_y+1),distinct_source_bytes=len(selected),
         selected_pixel_bits_checked=8*len(selected),row_trailing_bytes=pitch-width,
+        all_original_row_trailing_bytes_zero=True,
         trailing_bytes_not_read_by_ShowViewport=(pitch-width)*height,
         screen_bit_formula='offset=92*(ViewY+191-y)+ViewX+(x//8), mask=0x80>>(x&7)',
         plane_formula='p=(ViewX+(x//8))&1, plane_x=8*((ViewX+(x//8))//2)+(x&7)',

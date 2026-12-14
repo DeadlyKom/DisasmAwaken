@@ -238,9 +238,154 @@
     169,
     170
   ],
+  "archived_layout": {
+    "member": "awk5.trd",
+    "file": "SP.C",
+    "table_bytes_equal": 512,
+    "seen_flags_operand": 36142,
+    "corner_block_operand": 36143,
+    "operand_sites": [
+      {
+        "address": 49153,
+        "instruction": "LD (#CF03),A",
+        "archive_operand": 36143
+      },
+      {
+        "address": 49159,
+        "instruction": "LD (#CF07),A",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49290,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49316,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49342,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49368,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49688,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49723,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49742,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49792,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49817,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49854,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49884,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 49915,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50049,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50065,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50109,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50146,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50178,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50206,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50265,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50278,
+        "instruction": "LD HL,#CF07",
+        "archive_operand": 36142
+      },
+      {
+        "address": 50753,
+        "instruction": "LD A,(#CF03)",
+        "archive_operand": 36143
+      },
+      {
+        "address": 50764,
+        "instruction": "LD A,(#CF03)",
+        "archive_operand": 36143
+      },
+      {
+        "address": 50775,
+        "instruction": "LD A,(#CF03)",
+        "archive_operand": 36143
+      },
+      {
+        "address": 50786,
+        "instruction": "LD A,(#CF03)",
+        "archive_operand": 36143
+      },
+      {
+        "address": 51523,
+        "instruction": "LD (#CF03),A",
+        "archive_operand": 36143
+      }
+    ],
+    "table_lookup_tail_equal": true
+  },
   "original_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "script_sha256": "e634703a4a93863c54857650c160c4fd83a60d810a1ed193718c6a92a20d8b3a",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "script_sha256": "53001e4447ae5dc62eb0f8347445afcec3a363a552020a45bd28864290724f72",
   "scope": {
     "prepared_invalid_clip_codes": true,
     "selected_flat_overlays": true,

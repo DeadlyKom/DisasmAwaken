@@ -19,6 +19,44 @@ def transform(raw, width, height, mirror, flip):
     return b''.join(rows[::-1] if flip else rows)
 
 
+def compare_silhouettes(tail, banks, sprites, candidate_width):
+    """Сравнение непрозрачности при небольших сдвигах для выбранной ширины."""
+    reverse = bytes(int(f'{value:08b}'[::-1], 2) for value in range(256))
+
+    def rows(raw, width):
+        pitch = 2 * width
+        bit_limit = (1 << (8 * width)) - 1
+        return [
+            (~int.from_bytes(raw[i:i + pitch:2].translate(reverse), 'little') & bit_limit,
+             int.from_bytes(raw[i + 1:i + pitch:2].translate(reverse), 'little'))
+            for i in range(0, len(raw), pitch)
+        ]
+
+    target = rows(tail, candidate_width)
+    target_area = sum(mask.bit_count() for mask, _ in target)
+    results = []
+    for bank, offset, width, height in sprites:
+        image = rows(banks[bank][offset:offset + 2 * width * height], width)
+        area = target_area + sum(mask.bit_count() for mask, _ in image)
+        best = (0, 0, 0, 0)
+        for dx in range(-16, 17):
+            shifted = [(mask << (16 + dx), pixels << (16 + dx)) for mask, pixels in image]
+            for dy in range(-24, 25):
+                overlap = pixels_changed = 0
+                for y in range(max(0, dy), min(len(target), height + dy)):
+                    mask, pixels = target[y]
+                    source_mask, source_pixels = shifted[y - dy]
+                    common = (mask << 16) & source_mask
+                    overlap += common.bit_count()
+                    pixels_changed += (((pixels << 16) ^ source_pixels) & common).bit_count()
+                best = max(best, (overlap, -pixels_changed, dx, dy))
+        overlap, negative_changes, dx, dy = best
+        results.append(dict(bank=bank, file_offset=offset, width_bytes=width, height=height,
+                            overlap=overlap, union=area - overlap, changed_pixels_in_overlap=-negative_changes,
+                            dx=dx, dy=dy))
+    return sorted(results, key=lambda row: row['overlap'] / row['union'], reverse=True)
+
+
 def main():
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -78,6 +116,19 @@ def main():
             same_extent.append(dict(bank=bank, file_offset=offset, width_bytes=width, height=height,
                                     differing_bits=sum((a ^ b).bit_count() for a, b in zip(data, tail))))
     assert same_extent == [dict(bank=0, file_offset=0x2F7A, width_bytes=6, height=60, differing_bits=1069)]
+    similarities = compare_silhouettes(tail, banks, sprites, 6)
+    assert len(similarities) == 56
+    assert similarities[0] == dict(bank=1, file_offset=0x2BDC, width_bytes=6, height=57,
+        overlap=1228, union=1539, changed_pixels_in_overlap=317, dx=0, dy=0)
+    geometry_scores = []
+    for candidate in parent['single_frame_extent_candidates']:
+        width = candidate['width_bytes']
+        frames = similarities if width == 6 else compare_silhouettes(tail, banks, sprites, width)
+        geometry_scores.append(dict(candidate_width_bytes=width, candidate_height=360 // width,
+                                    best_indexed_frame=frames[0]))
+    geometry_scores.sort(key=lambda row: row['best_indexed_frame']['overlap'] /
+                         row['best_indexed_frame']['union'], reverse=True)
+    assert len(geometry_scores) == 22 and geometry_scores[0]['candidate_width_bytes'] == 6
     result = dict(passed=True, original_disk_sha256=manifest['sha256'],
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         parent_geometry_report_sha256=sha256(parent_bytes).hexdigest(),
@@ -85,6 +136,9 @@ def main():
         image_path=image_path.relative_to(ROOT).as_posix(), image_sha256=sha256(image_path.read_bytes()).hexdigest(),
         row_order_displayed='bottom_up_single_frame_hypothesis', scale=2,
         transforms_of_6_by_60_hypothesis=matches, known_frames_with_same_byte_length=same_extent,
+        silhouette_comparison=dict(dx_range=[-16, 16], stored_row_dy_range=[-24, 24],
+                                   metric='opaque_intersection_over_union', candidates=similarities,
+                                   geometry_scores=geometry_scores),
         visual_6_by_60_candidate_is_not_geometry_proof=True, descriptor_or_consumer_for_tail_proved=False,
         original_resources_modified=False, CPU_execution=False, assembly_executed=False, native_execution=False)
     (reports / 'Bd2TailVisualCandidatesInspection.json').write_text(

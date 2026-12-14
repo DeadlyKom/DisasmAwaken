@@ -71,6 +71,14 @@
   "direct_switch_changes_next_opcode": true,
   "stored_opcode": 217,
   "bank6_panel_opcode": 4,
+  "isolated_zero_counter_contract": {
+    "iterations": 65536,
+    "cycle_count": 1376251,
+    "first_remaining_BC": 65535,
+    "final_BC": 0,
+    "original_instruction_bytes_preserved": true,
+    "equal_source_and_destination": true
+  },
   "zero_count_reaches_destination_bank1": true,
   "relocated_cases_are_hypothetical": true,
   "unpack_and_temporary_code_executed": false,

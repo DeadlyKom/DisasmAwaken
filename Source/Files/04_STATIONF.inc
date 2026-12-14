@@ -1217,8 +1217,9 @@
                 ent
                 assert $ == #3904
                 ; Второй печататель читает #9904 и #9905 после 14 кодов количества
-                ; Исходное назначение пары открыто [условия чтения](../../Docs/SecondaryContextAliases.md)
-                incbin "../Resources/04_STATIONF/Unclassified3904_3906.bin"
+                ; При индексе груза 89 продажа меняет первый байт, обе условные роли [описаны](../../Docs/SavedStateLayout.md#как-исходный-код-получает-индекс-89)
+                ; Самостоятельное исходное назначение пары остаётся открытым
+                incbin "../Station/Resources/SavedQuantityAliasPair.bin"
                 assert $ == #3906
                 disp #9906
                 include "../Station/Data/TransitionCounter.asm"
@@ -2247,8 +2248,13 @@
                 ; Хвост чтения удаления 64-го указателя, штатная длина не установлена
                 incbin "../Station/Resources/InitialConditionalPopupShiftTail.bin"
                 assert $ == #94DE
-                ; Unknown, 2850 нулевых байтов внутри логической длины STATIONF, это не секторное выравнивание.
-                ; После загрузки по #6000 диапазон расположен по #F4DE..#FFFF в банке 0, неиспользуемость не доказана.
+                ; Исходные байты условного продолжения списка по #F4DE..#F4F3.
+                ; Первые четыре читаются при сдвиге списка из 66 указателей, в сохранённой трассе добавления записан весь диапазон.
+                ; [Границы записей](../../Docs/UnclassifiedRanges.md#граница-размеченного-продолжения-списка).
+                incbin "../Station/Resources/InitialConditionalLongDrawListTail.bin"
+                assert $ == #94F4
+                ; Unknown, 2828 нулевых байтов внутри логической длины STATIONF.
+                ; После загрузки по #6000 диапазон расположен по #F4F4..#FFFF в банке 0, неиспользуемость не доказана.
                 ; [Граница файла и условные обращения](../../Docs/UnclassifiedRanges.md#логическая-граница-нулевого-хвоста-stationf).
-                incbin "../Resources/04_STATIONF/Unclassified94DE_A000.bin"
+                incbin "../Resources/04_STATIONF/Unclassified94F4_A000.bin"
                 assert $ == #A000

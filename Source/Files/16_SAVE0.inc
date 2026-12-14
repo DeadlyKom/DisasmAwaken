@@ -50,8 +50,8 @@
                 include "../Resources/16_SAVE0/SecondaryQuantities.asm"
                 ent
                 assert $ == #00C9
-                ; Unknown, соседние байты не объявляются свободными
-                incbin "../Resources/16_SAVE0/Unclassified00C9_00CB.bin"
+                ; Копия пары #9904..#9905, условные чтения и записи происходят после загрузки блока в RAM
+                incbin "../Resources/16_SAVE0/SavedQuantityAliasPair.bin"
                 assert $ == #00CB
                 disp #00CB
                 include "../Resources/16_SAVE0/TransitionCounter.asm"

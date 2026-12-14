@@ -1,9 +1,13 @@
 """Три входа E506, E51F и E54A, реальные инверсия и банковая передача, цель DCE3 не исполняется."""
 from collections import Counter
+from hashlib import sha256
 from itertools import product
 import json
+from zipfile import ZipFile
+from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256
 from ClassifyControlsTextDisplay import ROOT
 from CheckActionParameterActivation import RecordedBanks,flat_action
+from CheckControlsArchivedHyperEffect import read_entry
 from CheckControlsTextQueue import base_memory
 from CheckScreenUpdate import PortTrace,put
 from CheckMusic import Simulator,get_registers,PC,SP
@@ -12,6 +16,86 @@ from CheckMusicGateTicks import xor_flags
 from CheckActionTypeDelta import cp_flags
 from ReferenceControlsPointRespawn import refresh
 COMPONENTS=(0xE5B3,0xE5D2,0xE5ED)
+
+
+def compare_archived_docking(flat):
+    assert sha256(ARCHIVE.read_bytes()).hexdigest() == ARCHIVE_SHA256
+    with ZipFile(ARCHIVE) as archive:
+        source_disk = archive.read('awk1.trd')
+        source = read_entry(source_disk, b'3D-I    a')[1].split(b'\r')
+        symbols = read_entry(source_disk, b'EQUS    a')[1].split(b'\r')
+        origin, old, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
+    assert source[698:704] == [bytes.fromhex(value) for value in (
+        '068c052c0683545f53544154494f4e', '068c05c32043525348',
+        '8e8f908584858b858d88852091929b8a8e828a8820918e209192808d96888589',
+        '068c053f0682342c03832b534554555029', '068c05c2068243525348', '91929b8a8e828e978d9b8920818b8e8a')]
+    assert symbols[342].endswith(b'#12\xfe' + 'ЧАСТЬ СТАНЦИИ'.encode('cp866'))
+    assert symbols[379].startswith(b'SETUP') and symbols[379].endswith(b'24')
+    assert origin == 0x6000
+    older_code = old[0xE50E-origin:0xE54F-origin]
+    current_code = bytes(flat[0xE506:0xE54A])
+    assert len(older_code) == 65 and len(current_code) == 68
+    normalized = bytearray(older_code)
+    adjustments = ((0xE523, 0x2B, 0x2E), (0xE52F, 0x32, 0x2D), (0xE53B, 0x3E, 0x39),
+                   (0xE547, 0x4A, 0x45), (0xE54D, 0x13, 0xE4))
+    for pc, before, after in adjustments:
+        offset = pc - 0xE50E
+        assert normalized[offset] == before
+        normalized[offset] = after
+    normalized[0x16:0x16] = bytes.fromhex('C3 E4 6C')
+    assert normalized == current_code
+
+    record = 0xA100
+    # Две версии пересекаются по адресам, поэтому размещаются в отдельных моделях.
+    old_memory = bytearray(65536)
+    current_memory = bytearray(65536)
+    old_memory[0xE50E:0xE54F] = older_code
+    current_memory[0xE506:0xE54A] = current_code
+    profiles = ((Simulator(old_memory), 0xE50E, 0xE524, 0xE54F, 0x6C13),
+                (Simulator(current_memory), 0xE506, 0xE51F, 0xE54A, 0x6CE4))
+    samples = {(18, reuse, (0, 0, 0), 0) for reuse in range(256)}
+    samples.update((18, reuse, highs, 0) for reuse in (0, 16)
+                   for highs in product((0, 3, 4, 127, 128, 251, 252, 255), repeat=3))
+    samples.update((class_code, 16, (0, 3, 255), 0) for class_code in range(256))
+    samples.update((class_code, 16, (0, 3, 255), gate)
+                   for class_code in (0, 17, 18, 20) for gate in (1, 255))
+    counts = Counter()
+    for class_code, reuse, highs, gate in sorted(samples):
+        outcomes = []
+        for index, (sim, entry, check_bit, reverse, transfer) in enumerate(profiles):
+            sim.memory[entry + 1] = gate
+            sim.memory[0xBFFE:0xC000] = bytes.fromhex('FF 3F')
+            sim.memory[record + 0x12], sim.memory[record + 0x18] = class_code, reuse
+            for offset, high in zip((1, 3, 5), highs, strict=True):
+                sim.memory[record + offset] = high
+            sim.registers[:] = get_registers({'^HL':record, 'IX':0x1234, 'SP':0xBFFE, 'PC':entry}, None, False)
+            visited = []
+            for _ in range(80):
+                pc = sim.registers[PC]
+                if pc in (0x3FFF, reverse, transfer):
+                    break
+                visited.append(pc)
+                sim.run()
+            else:
+                raise AssertionError('Не достигнута граница проверки стыковки')
+            ignored = bool(gate) or class_code in (17, 20)
+            eligible = class_code == 18 and (index == 1 or
+                (bool(reuse & 0x10) and all(high < 4 or high >= 252 for high in highs)))
+            assert pc == (0x3FFF if ignored else transfer if eligible else reverse)
+            assert (check_bit in visited) == (index == 0 and not ignored and class_code == 18)
+            assert sim.registers[SP] == (0xC000 if ignored else 0xBFFE)
+            outcomes.append('return' if ignored else 'transfer' if eligible else 'reverse')
+        counts[' → '.join(outcomes)] += 1
+    return dict(paired_profiles=len(samples), transitions=sorted(counts.items()),
+        archived_source='awk1.trd:3D-I.a', archived_source_lines=list(range(699, 705)),
+        archived_source_hex=[line.hex() for line in source[698:704]], archived_class='T_STATION',
+        archived_class_definition_hex=symbols[342].hex(), archived_machine_file='awk5.trd:SP.C',
+        archived_comparison_start=0xE50E, current_comparison_start=0xE506,
+        archived_instruction_bytes=65, current_instruction_bytes=68,
+        archived_code_hex=older_code.hex(), current_code_hex=current_code.hex(),
+        normalized_byte_differences=list(adjustments), inserted_jump=dict(PC=0xE51C, target=0x6CE4),
+        original_class12_checked_bit4=True, current_root_bypasses_bit4_and_components=True,
+        CPU_stops_before_transfer_or_reverse=True, historical_source_assembly_executed=False)
 
 
 def main():
@@ -124,6 +208,7 @@ def main():
         all_class_and_inhibit_bytes=True,all_reuse_bytes_and_component_high_bytes=True,
         three_distinct_entry_contracts_checked=True,auxiliary_entry_native_caller_proved=False,
         nonreturning_bank1_transfer_boundary_checked=True,station_disk_load_executed=False,
+        archived_docking_gate=compare_archived_docking(flat),
         maximum_additional_stack_bytes=4,real_out_and_eight_banks=True,
         all_joint_inputs_exhausted=False,assembly_executed=False,irq_executed=False,native_execution=False)
     (ROOT/'Tools/Disasm/Reports/ActionCloseRecordVerification.json').write_bytes((json.dumps(report,indent=2)+'\n').encode('utf-8'))

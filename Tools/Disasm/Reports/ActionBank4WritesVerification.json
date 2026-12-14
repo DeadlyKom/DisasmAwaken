@@ -17,6 +17,41 @@
   "target_bank": 4,
   "action_bank0_preserved": true,
   "maximum_additional_stack_bytes": 4,
+  "original_material_states": {
+    "consecutive_blocks": 6,
+    "physical_model_packets": 102,
+    "face_headers": 1704,
+    "original_trd_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "original_resource_matches_trd": true,
+    "disjoint_groups_with_own_source": true,
+    "exact_period_two_after_first_block": true,
+    "even_state_differs_from_disk": true,
+    "material_counts": {
+      "disk": {
+        "0": 48,
+        "1": 543,
+        "2": 624,
+        "3": 395,
+        "4": 94
+      },
+      "odd": {
+        "0": 48,
+        "1": 543,
+        "2": 562,
+        "3": 385,
+        "4": 166
+      },
+      "even": {
+        "0": 48,
+        "1": 543,
+        "2": 640,
+        "3": 385,
+        "4": 88
+      }
+    },
+    "modes_5_7_invariant_for_this_block_only": true,
+    "other_runtime_writers_excluded": false
+  },
   "remaining_object_byte_meanings_proved": false,
   "whole_update_frame_proved": false,
   "assembly_executed": false,

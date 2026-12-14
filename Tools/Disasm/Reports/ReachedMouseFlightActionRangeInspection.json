@@ -1,0 +1,606 @@
+{
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_map_sha256": "fc3ea4bbcfcb66cf18f36ca59d377a49a0bbbc1eb24ce7d21969049c8643f093",
+  "producer_sha256": "98e80f47fbd93821a4bc52eb2c2bccc46b1bc71453dd0256290cf877b272371c",
+  "departure_producer_sha256": "374da3702616785eeb80caf67fe6452f2b491c1e62972f19b89bcbf8932b7946",
+  "departure_evidence": {
+    "passed": true,
+    "producer_sha256": "374da3702616785eeb80caf67fe6452f2b491c1e62972f19b89bcbf8932b7946",
+    "loader_sha256": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "symbols_sha256": "91c7927f27cb25f07961a75667e57bd2002ade05d0b5f071295bcaca564234c1",
+    "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+    "trdos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+    "baseline_result_sha256": "1fe2ca0897560b2be6b94a8db69297fff1d571dfcc4c73637a574b672aaa4353",
+    "station_baseline_frames": 7,
+    "mouse_ports": {
+      "X": 10,
+      "Y": 168
+    },
+    "mouse_frames": [
+      {
+        "stage": 1,
+        "button": 255,
+        "PC": 39553,
+        "SP": 24575,
+        "page": 16
+      },
+      {
+        "stage": 2,
+        "button": 253,
+        "PC": 16896,
+        "SP": 24573,
+        "page": 31
+      }
+    ],
+    "flight": {
+      "frames": 256,
+      "PC": 43102,
+      "SP": 49148,
+      "page": 16,
+      "tail_bytes_before": "0000000000000000000000000000000000000000000000000000000000000000",
+      "tail_bytes_after": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "flight_instructions": 6627456,
+    "radar_entries": 256,
+    "observer_controls": {
+      "separate_memory": true,
+      "all_targets_tested": 58,
+      "upper_banks": [
+        0,
+        1,
+        2
+      ],
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "isolated_instruction_executions": 348
+    },
+    "initial_clear_tails_match_original_CONTROL": true,
+    "clear_tail_accesses": [],
+    "class_accesses": [
+      {
+        "mode": "read",
+        "address": 41234,
+        "PC": 58563,
+        "value": 18,
+        "count": 249
+      },
+      {
+        "mode": "read",
+        "address": 41234,
+        "PC": 58720,
+        "value": 18,
+        "count": 249
+      },
+      {
+        "mode": "read",
+        "address": 41234,
+        "PC": 58869,
+        "value": 18,
+        "count": 249
+      },
+      {
+        "mode": "read",
+        "address": 41234,
+        "PC": 59013,
+        "value": 18,
+        "count": 249
+      },
+      {
+        "mode": "read",
+        "address": 41234,
+        "PC": 59800,
+        "value": 18,
+        "count": 1352
+      },
+      {
+        "mode": "read",
+        "address": 41234,
+        "PC": 63298,
+        "value": 18,
+        "count": 249
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 25823,
+        "value": 2,
+        "count": 15
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 31745,
+        "value": 2,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 32289,
+        "value": 2,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 32322,
+        "value": 2,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 32363,
+        "value": 2,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 58563,
+        "value": 2,
+        "count": 185
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 58720,
+        "value": 2,
+        "count": 185
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 58869,
+        "value": 2,
+        "count": 185
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 59013,
+        "value": 2,
+        "count": 185
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 59800,
+        "value": 2,
+        "count": 555
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 59904,
+        "value": 2,
+        "count": 3
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 61660,
+        "value": 2,
+        "count": 14
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 61728,
+        "value": 2,
+        "count": 185
+      },
+      {
+        "mode": "read",
+        "address": 41298,
+        "PC": 63298,
+        "value": 2,
+        "count": 185
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 25823,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 31745,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 32289,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 32322,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 32363,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 58720,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 58975,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 59013,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 59800,
+        "value": 1,
+        "count": 3
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 61660,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 61728,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "address": 41362,
+        "PC": 63298,
+        "value": 1,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "address": 41234,
+        "PC": 30997,
+        "value": 18,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "address": 41298,
+        "PC": 31707,
+        "value": 2,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "address": 41362,
+        "PC": 31707,
+        "value": 1,
+        "count": 1
+      }
+    ],
+    "watch_record_fields": false,
+    "record_field_bindings": [],
+    "record_field_accesses": [],
+    "record_field_totals": [],
+    "structure_source_sha256": "d06d5361cefd09dfc86622b0b81a93a16dcbdfa30938a033d6e9748a61cca850",
+    "class_values_read": [
+      1,
+      2,
+      18
+    ],
+    "ports_only_changed_after_station": true,
+    "scene_stack_and_PC_not_assigned": true,
+    "TRDOS_calls_substituted": false,
+    "all_class_writers_or_future_frames_proved": false,
+    "CPU_execution": true,
+    "assembly_executed": false,
+    "native_execution": false
+  },
+  "ranges": [
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+      "bank": 0,
+      "start": 63590,
+      "end_exclusive": 64033
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+      "bank": 0,
+      "start": 64034,
+      "end_exclusive": 64039
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+      "bank": 0,
+      "start": 64040,
+      "end_exclusive": 64096
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+      "bank": 0,
+      "start": 64097,
+      "end_exclusive": 64769
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+      "bank": 0,
+      "start": 64770,
+      "end_exclusive": 64772
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+      "bank": 0,
+      "start": 64773,
+      "end_exclusive": 64775
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+      "bank": 0,
+      "start": 64776,
+      "end_exclusive": 64778
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+      "bank": 0,
+      "start": 64779,
+      "end_exclusive": 64782
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+      "bank": 0,
+      "start": 64783,
+      "end_exclusive": 64788
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+      "bank": 0,
+      "start": 64789,
+      "end_exclusive": 64829
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+      "bank": 0,
+      "start": 64830,
+      "end_exclusive": 64832
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+      "bank": 0,
+      "start": 64833,
+      "end_exclusive": 64835
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+      "bank": 0,
+      "start": 64836,
+      "end_exclusive": 64845
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+      "bank": 0,
+      "start": 64846,
+      "end_exclusive": 64861
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+      "bank": 0,
+      "start": 64862,
+      "end_exclusive": 64867
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+      "bank": 0,
+      "start": 64868,
+      "end_exclusive": 64892
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+      "bank": 0,
+      "start": 64893,
+      "end_exclusive": 64898
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+      "bank": 0,
+      "start": 64899,
+      "end_exclusive": 64924
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+      "bank": 0,
+      "start": 64925,
+      "end_exclusive": 64927
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+      "bank": 0,
+      "start": 64928,
+      "end_exclusive": 64933
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+      "bank": 0,
+      "start": 64934,
+      "end_exclusive": 64939
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+      "bank": 0,
+      "start": 64940,
+      "end_exclusive": 64955
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+      "bank": 0,
+      "start": 64956,
+      "end_exclusive": 64990
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+      "bank": 0,
+      "start": 64991,
+      "end_exclusive": 65060
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+      "bank": 0,
+      "start": 65061,
+      "end_exclusive": 65066
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+      "bank": 0,
+      "start": 65067,
+      "end_exclusive": 65119
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+      "bank": 0,
+      "start": 65120,
+      "end_exclusive": 65123
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+      "bank": 0,
+      "start": 65124,
+      "end_exclusive": 65125
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+      "bank": 0,
+      "start": 65126,
+      "end_exclusive": 65151
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+      "bank": 0,
+      "start": 65152,
+      "end_exclusive": 65157
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+      "bank": 0,
+      "start": 65158,
+      "end_exclusive": 65182
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+      "bank": 0,
+      "start": 65183,
+      "end_exclusive": 65214
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+      "bank": 0,
+      "start": 65215,
+      "end_exclusive": 65236
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+      "bank": 0,
+      "start": 65237,
+      "end_exclusive": 65242
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+      "bank": 0,
+      "start": 65243,
+      "end_exclusive": 65281
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+      "bank": 0,
+      "start": 65282,
+      "end_exclusive": 65287
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+      "bank": 0,
+      "start": 65288,
+      "end_exclusive": 65299
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+      "bank": 0,
+      "start": 65300,
+      "end_exclusive": 65343
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+      "bank": 0,
+      "start": 65345,
+      "end_exclusive": 65349
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+      "bank": 0,
+      "start": 65350,
+      "end_exclusive": 65406
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+      "bank": 0,
+      "start": 65407,
+      "end_exclusive": 65502
+    }
+  ],
+  "watched_bytes": 1871,
+  "complete_flight_frames": 256,
+  "observer_controls": {
+    "separate_memory": true,
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "all_RAM_preserved": true,
+    "profiles": [
+      {
+        "upper_bank": 0,
+        "isolated_CPU_operations": 3742,
+        "observed_reads": 1871,
+        "observed_writes": 1871
+      },
+      {
+        "upper_bank": 1,
+        "isolated_CPU_operations": 3742,
+        "observed_reads": 0,
+        "observed_writes": 0
+      },
+      {
+        "upper_bank": 2,
+        "isolated_CPU_operations": 3742,
+        "observed_reads": 0,
+        "observed_writes": 0
+      }
+    ]
+  },
+  "access_events": [],
+  "bytes_matched_disk_at_every_frame_boundary": true,
+  "native_execution": false,
+  "assembly_executed": false,
+  "global_nonuse_proved": false
+}

@@ -62,7 +62,8 @@ def resize_axis(position,size,delta,screen,minimum):
     return max(1-position,min(screen-position,value))
 
 
-def main(trade_panel_only=False, trade_panel_growth_only=False, return_growth_memory=False):
+def main(trade_panel_only=False, trade_panel_growth_only=False, return_growth_memory=False, *, trade_height=23):
+    assert 3 <= trade_height <= 24 and (trade_height == 23 or trade_panel_growth_only)
     manifest = json.loads((ROOT / "Tools/Disasm/Disk/Manifest.json").read_text(encoding="utf-8"))
     entry = next(e for e in manifest["entries"] if e["slot"] == 4)
     source = (ROOT / (entry["path"]+".sectors.bin")).read_bytes()
@@ -229,16 +230,16 @@ def main(trade_panel_only=False, trade_panel_growth_only=False, return_growth_me
                     final_pointer=memory[0x6307:0x6309],modeled_wakeups=local_wakes)
 
     if trade_panel_growth_only:
-        # Проверка роста настоящего Item34 с исходными сохранёнными координатами и размерами.
+        # Изменение высоты Item34 с исходными сохранёнными координатами и размерами.
         physical_record=source[0x931D:0x932D]
         assert list(physical_record[4:5])==[1] and list(physical_record[8:12])==[0,0,25,19]
         profiles=[]
         for flags in (1,3):
-            profiles.append(execute((0,0,25,19),(0,144),flags,True,[(128,104)],key=34,
+            profiles.append(execute((0,0,25,19),(0,144),flags,True,[(128,96+2*(trade_height-19))],key=34,
                                     physical_tail=[flags]+list(physical_record[5:])))
             if flags==1:
                 growth_memory=bytes(memory)
-        assert profiles[0]['action']=='resize' and profiles[0]['final_geometry']==[0,0,25,23]
+        assert profiles[0]['action']=='resize' and profiles[0]['final_geometry']==[0,0,25,trade_height]
         assert profiles[1]['action']=='none' and profiles[1]['final_geometry']==[0,0,25,19]
         report=dict(passed=True,profiles=profiles,full_tracker_executed=True,
                     original_disk_sha256=manifest['sha256'],
@@ -254,9 +255,10 @@ def main(trade_panel_only=False, trade_panel_growth_only=False, return_growth_me
                     hardware_IRQ_and_HALT_wakeup_executed=False,
                     subsequent_trade_redraw_hover_or_script_executed=False,
                     assembly_executed=False,native_execution=False)
-        destination=ROOT/'Tools/Disasm/Reports/TradePanelGrowthGeometryVerification.json'
-        destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        print(json.dumps(dict(passed=True,profiles=len(profiles),height=23)))
+        if trade_height == 23:
+            destination=ROOT/'Tools/Disasm/Reports/TradePanelGrowthGeometryVerification.json'
+            destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(dict(passed=True,profiles=len(profiles),height=trade_height)))
         return (report,growth_memory) if return_growth_memory else report
 
     if trade_panel_only:

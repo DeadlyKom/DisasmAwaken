@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "editions": [
+    {
+      "file": "SPACE.C",
+      "sha256": "303fed86f53e1e161443064f504a01ded35969e80f41cd4335e9b97077ac84ee",
+      "phase_producer": 53490,
+      "phase_addresses": [
+        39584,
+        39586
+      ],
+      "header": 39582,
+      "producer_body": "3aa29a473aa09ab03e012801af329e9a",
+      "phase_pairs_checked": 65536,
+      "producer_results": [
+        0,
+        1
+      ],
+      "bit7_writer": 53752,
+      "tested_bit7_writer_cases": 512,
+      "queue_readers": [
+        {
+          "PC": 54803,
+          "index_register": "IX",
+          "skip_depth_comparison": 54826,
+          "tested_byte_pairs": 65536,
+          "taken": 49152
+        },
+        {
+          "PC": 54849,
+          "index_register": "IY",
+          "skip_depth_comparison": 54876,
+          "tested_byte_pairs": 65536,
+          "taken": 49152
+        }
+      ],
+      "early_bit7_writer": 53752
+    },
+    {
+      "file": "AWAKEN_D",
+      "sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+      "phase_producer": 53484,
+      "phase_addresses": [
+        37406,
+        37408
+      ],
+      "header": 42285,
+      "producer_body": "3a2092473a1e92b03e012801af322da5",
+      "phase_pairs_checked": 65536,
+      "producer_results": [
+        0,
+        1
+      ],
+      "bit7_writer": 53753,
+      "tested_bit7_writer_cases": 512,
+      "queue_readers": [
+        {
+          "PC": 54376,
+          "index_register": "IX",
+          "skip_depth_comparison": 54399,
+          "tested_byte_pairs": 65536,
+          "taken": 49152
+        },
+        {
+          "PC": 54422,
+          "index_register": "IY",
+          "skip_depth_comparison": 54449,
+          "tested_byte_pairs": 65536,
+          "taken": 49152
+        }
+      ],
+      "early_bit7_writer": 53753
+    },
+    {
+      "file": "SP.C",
+      "sha256": "906e6d09858ad6a18d4e2b1afddafc0493e7b933daabd93e0544da91b0e66b04",
+      "phase_producer": 57661,
+      "phase_addresses": [
+        39698,
+        39700
+      ],
+      "header": 39820,
+      "producer_body": "3a149b473a129bb03e012801af328c9b",
+      "phase_pairs_checked": 65536,
+      "producer_results": [
+        0,
+        1
+      ]
+    },
+    {
+      "file": "ACTION",
+      "sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+      "phase_producer": 57653,
+      "phase_addresses": [
+        39698,
+        39700
+      ],
+      "header": 39821,
+      "producer_body": "3a149b473a129bb03e012801af328d9b",
+      "phase_pairs_checked": 65536,
+      "producer_results": [
+        0,
+        1
+      ]
+    }
+  ],
+  "current_D3D_queue": {
+    "file": "D3D",
+    "slot": 6,
+    "sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+    "physical_bank": 4,
+    "header": 52986,
+    "second_key_offset_in_node": 12,
+    "first_key_offset_in_node": 10,
+    "key_comparisons": {
+      "60993": "DD6E0A DD660B ED42",
+      "61007": "DD6E0C DD660D ED52",
+      "61039": "FD6E0A FD660B ED42",
+      "61057": "FD6E0C FD660D ED52"
+    },
+    "bit7_writer": 60738,
+    "tested_bit7_writer_cases": 512,
+    "queue_readers": [
+      {
+        "PC": 60984,
+        "index_register": "IX",
+        "skip_depth_comparison": 61007,
+        "tested_byte_pairs": 65536,
+        "taken": 49152
+      },
+      {
+        "PC": 61030,
+        "index_register": "IY",
+        "skip_depth_comparison": 61057,
+        "tested_byte_pairs": 65536,
+        "taken": 49152
+      }
+    ]
+  },
+  "ordinary_phase_producer_shared": true,
+  "early_flag_from_model_header": true,
+  "current_upper_bits_global_semantics_proved": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

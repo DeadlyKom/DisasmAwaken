@@ -16,6 +16,127 @@
   "original_literal_hits": [
     218450
   ],
+  "archived_source_references": {
+    "records_checked": 129,
+    "case_insensitive_identifier_matches": [
+      {
+        "name": "INIMIS",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 2,
+        "raw_hex": "fe494e494d4953"
+      },
+      {
+        "name": "OMLIN",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 3,
+        "raw_hex": "fe4f4d4c494e"
+      },
+      {
+        "name": "NEWJ",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 7,
+        "raw_hex": "fe4e45574a"
+      },
+      {
+        "name": "JLIST",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 23,
+        "raw_hex": "fe4a4c495354"
+      },
+      {
+        "name": "INIMIS",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 38,
+        "raw_hex": "494e494d4953"
+      },
+      {
+        "name": "JLIST",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 42,
+        "raw_hex": "068c05200683038d2c4a4c495354"
+      },
+      {
+        "name": "NEWJ",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 56,
+        "raw_hex": "068c0534204e45574a"
+      },
+      {
+        "name": "JLIST",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 65,
+        "raw_hex": "068c05200683038d2c4a4c495354"
+      },
+      {
+        "name": "NEWJ",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 92,
+        "raw_hex": "068c0534204e45574a"
+      },
+      {
+        "name": "OMLIN",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 94,
+        "raw_hex": "068c0534204f4d4c494e"
+      },
+      {
+        "name": "OMLIN",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 103,
+        "raw_hex": "4f4d4c494e"
+      },
+      {
+        "name": "NEWJ",
+        "file": "BLOCK2  a",
+        "image": "awk6.trd",
+        "line": 388,
+        "raw_hex": "4e45574a"
+      },
+      {
+        "name": "JLIST",
+        "file": "DATA_M  a",
+        "image": "awk6.trd",
+        "line": 677,
+        "raw_hex": "4a4c495354"
+      }
+    ]
+  },
+  "current_interval_references": {
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "checked_literal_interval": [
+      38753,
+      38914
+    ],
+    "end_exclusive": true,
+    "literal_matches": [
+      [
+        "Intro",
+        27894,
+        "LD HL,#9800"
+      ]
+    ],
+    "intro_lookup_writer": 27904,
+    "intro_lookup_overlapping_addresses": [
+      38912,
+      38913
+    ],
+    "intro_lookup_overlapping_values": [
+      0,
+      0
+    ],
+    "station_record_access_from_intro_literal_proved": false
+  },
   "current_game_consumer_proved": false,
   "assembly_executed": false,
   "native_execution": false

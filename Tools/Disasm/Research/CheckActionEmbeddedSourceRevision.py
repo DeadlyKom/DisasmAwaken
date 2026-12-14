@@ -83,6 +83,24 @@ def compare_machine_data(disk, archived_source, embedded, action):
                 equal_news_and_order_bytes=71)
 
 
+def compare_preceding_code(archive_disk, action, origin):
+    """Прежнее положение вычислителя и пространство между ним и C000."""
+    earlier_origin, earlier, _ = read_entry(archive_disk, b'SP      C')
+    earlier_start, earlier_stop = 0xB174, 0xB1FA
+    current_start, current_stop = 0xB0E9, origin + ACTION_START
+    old_code = earlier[earlier_start - earlier_origin:earlier_stop - earlier_origin]
+    new_code = action[current_start - origin:current_stop - origin]
+    assert old_code == new_code and len(new_code) == 134 and new_code[-1] == 0xC9
+    old_tail = earlier[earlier_stop - earlier_origin:0xC000 - earlier_origin]
+    assert old_tail == bytes(3590)
+    return dict(member='awk5.trd', file='SP.C',
+                old_code_range=[earlier_start, earlier_stop - 1],
+                current_code_range=[current_start, current_stop - 1],
+                identical_code_bytes=len(new_code), old_zero_bytes_before_C000=len(old_tail),
+                current_notes_bytes_before_C000=0xC000 - current_stop,
+                code_relocation_delta=current_start - earlier_start)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
@@ -91,6 +109,7 @@ def main():
     assert archive_hash == 'd3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
     with ZipFile(args.archive) as archive:
         disk = archive.read('awk1.trd')
+        earlier_disk = archive.read('awk5.trd')
     _, source, _ = read_entry(disk, b'3DTABS  a')
     original = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     origin, action, _ = read_entry(original, b'ACTION  C')
@@ -106,6 +125,7 @@ def main():
     report = dict(passed=True, archive_sha256=archive_hash, archive_file='awk1.trd:3DTABS.a',
                   archive_range=[ARCHIVE_START, ARCHIVE_END], action_range=[ACTION_START, ACTION_END],
                   exact_reconstruction_bytes=len(embedded), revision=revision, machine_data=machine_data,
+                  preceding_machine_code=compare_preceding_code(earlier_disk, action, origin),
                   data_is_tokenized_author_source=True, placement_cause_proved=False,
                   live_consumer_proved=False, assembly_executed=False, native_execution=False)
     (ROOT / 'Tools/Disasm/Reports/ActionEmbeddedSourceRevisionVerification.json').write_text(

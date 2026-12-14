@@ -4,7 +4,7 @@
   "producer_sha256": "af5aa8ab11ba03548df40aaa1d9e814dbf06664f211ebe7921b8c12819e93940",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
-  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "source_map_sha256": "fc3ea4bbcfcb66cf18f36ca59d377a49a0bbbc1eb24ce7d21969049c8643f093",
   "recognized_text_sources_checked": 129,
   "declarations": [
     {
@@ -417,7 +417,7 @@
       "slot": 4,
       "file_offset": 14596,
       "disk_offset": 100100,
-      "path": "Source/Resources/04_STATIONF/Unclassified3904_3906.bin",
+      "path": "Source/Station/Resources/SavedQuantityAliasPair.bin",
       "bytes_hex": "50ff",
       "matches_archived_boundary_byte": false
     },
@@ -425,7 +425,7 @@
       "slot": 11,
       "file_offset": 201,
       "disk_offset": 233417,
-      "path": "Source/Resources/11_SAVE1/Unclassified00C9_00CB.bin",
+      "path": "Source/Resources/11_SAVE1/SavedQuantityAliasPair.bin",
       "bytes_hex": "50ff",
       "matches_archived_boundary_byte": false
     },
@@ -433,7 +433,7 @@
       "slot": 12,
       "file_offset": 201,
       "disk_offset": 233929,
-      "path": "Source/Resources/12_SAVE2/Unclassified00C9_00CB.bin",
+      "path": "Source/Resources/12_SAVE2/SavedQuantityAliasPair.bin",
       "bytes_hex": "50ff",
       "matches_archived_boundary_byte": false
     },
@@ -441,7 +441,7 @@
       "slot": 13,
       "file_offset": 201,
       "disk_offset": 234441,
-      "path": "Source/Resources/13_SAVE3/Unclassified00C9_00CB.bin",
+      "path": "Source/Resources/13_SAVE3/SavedQuantityAliasPair.bin",
       "bytes_hex": "50ff",
       "matches_archived_boundary_byte": false
     },
@@ -449,7 +449,7 @@
       "slot": 14,
       "file_offset": 201,
       "disk_offset": 234953,
-      "path": "Source/Resources/14_SAVE4/Unclassified00C9_00CB.bin",
+      "path": "Source/Resources/14_SAVE4/SavedQuantityAliasPair.bin",
       "bytes_hex": "50ff",
       "matches_archived_boundary_byte": false
     },
@@ -457,7 +457,7 @@
       "slot": 15,
       "file_offset": 201,
       "disk_offset": 235465,
-      "path": "Source/Resources/15_SAVE5/Unclassified00C9_00CB.bin",
+      "path": "Source/Resources/15_SAVE5/SavedQuantityAliasPair.bin",
       "bytes_hex": "0000",
       "matches_archived_boundary_byte": false
     },
@@ -465,7 +465,7 @@
       "slot": 16,
       "file_offset": 201,
       "disk_offset": 235977,
-      "path": "Source/Resources/16_SAVE0/Unclassified00C9_00CB.bin",
+      "path": "Source/Resources/16_SAVE0/SavedQuantityAliasPair.bin",
       "bytes_hex": "50ff",
       "matches_archived_boundary_byte": false
     }

@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "explicit_separation_of_format_proof_and_game_use_proof",
-  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
   "groups": [
     {
       "name": "bank_screen_strips",
@@ -957,6 +957,34 @@
       "all_game_consumers_and_writers_proved": false
     },
     {
+      "name": "station_conditional_long_draw_list_tail",
+      "physical_bytes": 22,
+      "ranges": 1,
+      "source_paths": [
+        "Source/Station/Resources/InitialConditionalLongDrawListTail.bin"
+      ],
+      "limit": "22 байта условного продолжения списка, исходные команды в сохранённой трассе записали все 22 и прочитали первые 20",
+      "document": "Docs/UnclassifiedRanges.md",
+      "all_game_consumers_and_writers_proved": false
+    },
+    {
+      "name": "station_saved_quantity_alias_pair",
+      "physical_bytes": 14,
+      "ranges": 7,
+      "source_paths": [
+        "Source/Station/Resources/SavedQuantityAliasPair.bin",
+        "Source/Resources/11_SAVE1/SavedQuantityAliasPair.bin",
+        "Source/Resources/12_SAVE2/SavedQuantityAliasPair.bin",
+        "Source/Resources/13_SAVE3/SavedQuantityAliasPair.bin",
+        "Source/Resources/14_SAVE4/SavedQuantityAliasPair.bin",
+        "Source/Resources/15_SAVE5/SavedQuantityAliasPair.bin",
+        "Source/Resources/16_SAVE0/SavedQuantityAliasPair.bin"
+      ],
+      "limit": "условные чтения второго списка и запись #9904 исходной продажей при индексе 89, самостоятельное авторское назначение открыто",
+      "document": "Docs/SavedStateLayout.md",
+      "all_game_consumers_and_writers_proved": false
+    },
+    {
       "name": "action_object_table_alignment",
       "physical_bytes": 67,
       "ranges": 1,
@@ -992,12 +1020,12 @@
       43
     ],
     "comparison_script": "Tools/Disasm/Research/CheckArchiveFighterRelease.py",
-    "comparison_script_sha256": "d7dc3cf2b810ac6e87a11d72fe40a562d2fb9a936bf5a5e63362c23a23a25f7e",
+    "comparison_script_sha256": "b5cd5c32af6ef4b1157e3525e30a17cecea777123ba5c309e8479346befb134c",
     "active_Awaken_entry_proved": false,
     "native_execution": false
   },
-  "classified_format_or_extent_bytes_with_unproved_game_use": 123645,
-  "unclassified_bytes": 4749,
+  "classified_format_or_extent_bytes_with_unproved_game_use": 123681,
+  "unclassified_bytes": 4713,
   "adjacent_control_header": {
     "control_header_offset": 328,
     "station_header_offset": 14409,

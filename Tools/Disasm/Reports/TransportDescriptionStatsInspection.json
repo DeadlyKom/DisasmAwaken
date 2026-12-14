@@ -1,13 +1,13 @@
 {
   "passed": true,
-  "producer_sha256": "09d8084bdad1f98913afd582d92f5591319d0599e9f3177c2d680d106d29e3aa",
+  "producer_sha256": "6d8e4dccaf47baca3aa551fba52383703f4432d2a58c2bffda5cac5b0cc4a1e9",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "source_sha256": {
     "Source/D3D/Data/ShipDescriptions.asm": "546c5d4aae6656ab047119a6c612ea60c3e88d8d4f0a1db8df12ca7c341db498",
-    "Source/Station/Data/ShipTradeRows.asm": "6596321b3e33dfa3cd19525f7a546f686a6543c78ca0b5daeafe7211421a2f33",
+    "Source/Station/Data/ShipTradeRows.asm": "c03a7607196ec0e84b886d17360ae545967fd57a67b4b1248e15ccc335883bf4",
     "Source/D3D/Data/SkimmerDescriptions.asm": "d7406630ce355433e3da1426647fc4303a553ff57859ecfdd450c28be921bfd4",
-    "Source/Station/Data/SkimmerTradeRows.asm": "2765bfe57f2b548c59a1e31d62d11ad77dc8dfd82c9e72bc7c1e54268eaf892a"
+    "Source/Station/Data/SkimmerTradeRows.asm": "7e2308e09617e69bf5930e8a31080bfc7489384984ffa215967dccc592432001"
   },
   "groups": [
     {
@@ -241,6 +241,67 @@
       }
     }
   ],
+  "authored_text_packaging": {
+    "converter": "awk6.trd:PEREKOD.a",
+    "catalog_parameter": 28019,
+    "converter_sha256": "c31551a7cea11e298ccdd33ef26d3487437cdcfe37e2b825623891185ec05c65",
+    "converter_declared_input": "help.t",
+    "files": [
+      {
+        "source": "ship.t",
+        "compiled": "ship.T",
+        "source_bytes": 1683,
+        "compiled_bytes": 1623,
+        "source_sha256": "c1466a6b62bdc86ec7eb4de05d83498a509a9d47642d61c3f02b87ef8a87856e",
+        "compiled_sha256": "c7788fd8aa415e5acc96f345ecee065c5336a9759c443ef76ddee7be55ae7123",
+        "operations": {
+          "unchanged_bytes": 1538,
+          "paragraph_markers": 49,
+          "line_breaks": 29,
+          "entry_markers": 6
+        },
+        "exact_match": true
+      },
+      {
+        "source": "skim.t",
+        "compiled": "skim.T",
+        "source_bytes": 686,
+        "compiled_bytes": 657,
+        "source_sha256": "377d909fd092b94327c3e00f56a336d90a896e22d4d18e6409beb28a26f20c5b",
+        "compiled_sha256": "20a6e6f3c5dacf534c9516ea0b13214bb1fef3646eed82467efdf01177a67190",
+        "operations": {
+          "unchanged_bytes": 617,
+          "paragraph_markers": 24,
+          "line_breaks": 12,
+          "entry_markers": 3
+        },
+        "exact_match": true
+      },
+      {
+        "source": "help.t",
+        "compiled": "help.T",
+        "source_bytes": 3758,
+        "compiled_bytes": 3646,
+        "source_sha256": "9b572d0492fafc3ab2f20bc1af910854112a1969e69c9e3350f8a6935a347490",
+        "compiled_sha256": "9ded87d2b9836556d89ab39983b15dfa182ee91a4fa74121df1501833de75696",
+        "operations": {
+          "unchanged_bytes": 3486,
+          "paragraph_markers": 99,
+          "line_breaks": 53,
+          "entry_markers": 7
+        },
+        "exact_match": true
+      }
+    ],
+    "converter_executed": false,
+    "original_help_t_suffix": {
+      "slot": 8,
+      "file_offset": 2275,
+      "disk_offset": 160739,
+      "bytes": 3646,
+      "sha256": "9ded87d2b9836556d89ab39983b15dfa182ee91a4fa74121df1501833de75696"
+    }
+  },
   "current_description_bytes": 2281,
   "current_trade_table_bytes": 55,
   "exact_archive_identity": "combined current descriptions = LF + archived ship.T + archived skim.T",
@@ -257,6 +318,122 @@
     5
   ],
   "all_four_skimmer_speeds_and_weights_match": true,
+  "table_variant_search": {
+    "images": [
+      {
+        "member": "original.trd",
+        "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+        "direct": [
+          {
+            "table": "ship",
+            "offset": 99842,
+            "raw": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600",
+            "matches_current": true
+          },
+          {
+            "table": "skimmer",
+            "offset": 99877,
+            "raw": "003075aa05007869960400c05d82030050466402",
+            "matches_current": true
+          }
+        ],
+        "packed": [],
+        "decoded_streams": 35
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 24
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+        "direct": [
+          {
+            "table": "ship",
+            "offset": 26259,
+            "raw": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600",
+            "matches_current": true
+          },
+          {
+            "table": "skimmer",
+            "offset": 26294,
+            "raw": "003075aa05007869960400c05d82030050466402",
+            "matches_current": true
+          }
+        ],
+        "packed": [],
+        "decoded_streams": 20
+      },
+      {
+        "member": "awk1.trd",
+        "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 5
+      },
+      {
+        "member": "awk2.trd",
+        "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 3
+      },
+      {
+        "member": "awk3.trd",
+        "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "member": "awk4.trd",
+        "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "member": "awk5.trd",
+        "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 19
+      },
+      {
+        "member": "awk6.trd",
+        "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 16
+      },
+      {
+        "member": "SPACE.SCL",
+        "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "member": "CITY53.SCL",
+        "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 22
+      },
+      {
+        "member": "MKDEMO2.SCL",
+        "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 0
+      }
+    ],
+    "capacity_and_speed_bytes_ignored_in_search": true,
+    "changed_value_positive_controls": 2
+  },
   "gameplay_speed_consumer_units_or_preferred_value_not_proved": true,
   "source_game_instructions_data_and_field_names_changed": false,
   "CPU_execution": false,

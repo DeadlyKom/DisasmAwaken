@@ -1,24 +1,24 @@
 {
   "passed": true,
   "method": "physical_range_integrity_and_registered_region_and_fixed_window_literal_candidates",
-  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
-  "ranges": 63,
-  "unclassified_bytes": 4749,
+  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+  "ranges": 56,
+  "unclassified_bytes": 4713,
   "entries": [
     {
       "slot": 4,
-      "offset": 38110,
-      "length": 2850,
-      "path": "Source/Resources/04_STATIONF/Unclassified94DE_A000.bin",
-      "sha256": "12d7defbd58807134cb2e31923b59e598ed8ea7db415cd21e8a9d17c3faa9bff",
+      "offset": 38132,
+      "length": 2828,
+      "path": "Source/Resources/04_STATIONF/Unclassified94F4_A000.bin",
+      "sha256": "f1aa62389348c6f25dd117b86e2767bfae481c4c78d575deeca6bbc625375575",
       "kind": "unclassified",
       "origin": null,
       "runtime_contexts": [
         {
           "region": "Station",
-          "file_offset": 38110,
-          "length": 2850,
-          "start_address": 62686,
+          "file_offset": 38132,
+          "length": 2828,
+          "start_address": 62708,
           "end_exclusive": 65536,
           "bank_context_not_added_by_this_check": true
         }
@@ -170,7 +170,7 @@
       ],
       "candidate_reference_count": 13,
       "semantic_purpose_proved": false,
-      "original_disk_offset": 123614,
+      "original_disk_offset": 123636,
       "original_disk_bytes_matched": true,
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
@@ -347,54 +347,6 @@
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
-    },
-    {
-      "slot": 4,
-      "offset": 14596,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/04_STATIONF/Unclassified3904_3906.bin",
-      "origin": null,
-      "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
-      "runtime_contexts": [
-        {
-          "region": "Station",
-          "file_offset": 14596,
-          "length": 2,
-          "start_address": 39172,
-          "end_exclusive": 39174,
-          "bank_context_not_added_by_this_check": true
-        }
-      ],
-      "candidate_literal_references": [
-        {
-          "address": 50191,
-          "slot": 7,
-          "offset": 1039,
-          "operation": "LD IX,#9905",
-          "function_path": "Source/Map/ReadStoredMapVariant.asm",
-          "region": "Map",
-          "literal": 39173,
-          "candidate_target_offset": 14597,
-          "use_context": "stored_map_points_before_first"
-        }
-      ],
-      "candidate_reference_count": 1,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 100100,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": false,
-      "nonzero_byte_count": 2,
-      "nonzero_file_bytes": [
-        {
-          "file_offset": 14596,
-          "value": 80
-        },
-        {
-          "file_offset": 14597,
-          "value": 255
-        }
-      ]
     },
     {
       "slot": 17,
@@ -1234,159 +1186,6 @@
       "nonzero_file_bytes": []
     },
     {
-      "slot": 11,
-      "offset": 201,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/11_SAVE1/Unclassified00C9_00CB.bin",
-      "origin": null,
-      "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 233417,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": false,
-      "nonzero_byte_count": 2,
-      "nonzero_file_bytes": [
-        {
-          "file_offset": 201,
-          "value": 80
-        },
-        {
-          "file_offset": 202,
-          "value": 255
-        }
-      ]
-    },
-    {
-      "slot": 12,
-      "offset": 201,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/12_SAVE2/Unclassified00C9_00CB.bin",
-      "origin": null,
-      "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 233929,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": false,
-      "nonzero_byte_count": 2,
-      "nonzero_file_bytes": [
-        {
-          "file_offset": 201,
-          "value": 80
-        },
-        {
-          "file_offset": 202,
-          "value": 255
-        }
-      ]
-    },
-    {
-      "slot": 13,
-      "offset": 201,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/13_SAVE3/Unclassified00C9_00CB.bin",
-      "origin": null,
-      "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 234441,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": false,
-      "nonzero_byte_count": 2,
-      "nonzero_file_bytes": [
-        {
-          "file_offset": 201,
-          "value": 80
-        },
-        {
-          "file_offset": 202,
-          "value": 255
-        }
-      ]
-    },
-    {
-      "slot": 14,
-      "offset": 201,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/14_SAVE4/Unclassified00C9_00CB.bin",
-      "origin": null,
-      "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 234953,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": false,
-      "nonzero_byte_count": 2,
-      "nonzero_file_bytes": [
-        {
-          "file_offset": 201,
-          "value": 80
-        },
-        {
-          "file_offset": 202,
-          "value": 255
-        }
-      ]
-    },
-    {
-      "slot": 15,
-      "offset": 201,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/15_SAVE5/Unclassified00C9_00CB.bin",
-      "origin": null,
-      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 235465,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 16,
-      "offset": 201,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/16_SAVE0/Unclassified00C9_00CB.bin",
-      "origin": null,
-      "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 235977,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": false,
-      "nonzero_byte_count": 2,
-      "nonzero_file_bytes": [
-        {
-          "file_offset": 201,
-          "value": 80
-        },
-        {
-          "file_offset": 202,
-          "value": 255
-        }
-      ]
-    },
-    {
       "slot": 17,
       "offset": 40194,
       "length": 2,
@@ -1854,11 +1653,11 @@
   "assembly_executed": false,
   "native_execution": false,
   "byte_contents": {
-    "all_zero_ranges": 57,
-    "all_zero_range_bytes": 4737,
-    "ranges_containing_nonzero_bytes": 6,
-    "mixed_or_nonzero_range_bytes": 12,
-    "nonzero_bytes": 12,
+    "all_zero_ranges": 56,
+    "all_zero_range_bytes": 4713,
+    "ranges_containing_nonzero_bytes": 0,
+    "mixed_or_nonzero_range_bytes": 0,
+    "nonzero_bytes": 0,
     "zero_bytes_in_nonzero_ranges": 0,
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
     "original_disk_bytes_matched": true,
@@ -1870,8 +1669,7 @@
     "d3d_bank4": 2,
     "io_port": 4,
     "numeric_value": 14,
-    "voxel_bank3": 1,
-    "stored_map_points_before_first": 1
+    "voxel_bank3": 1
   },
   "unresolved_literal_candidates": 0
 }

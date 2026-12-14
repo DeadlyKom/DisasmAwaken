@@ -65,6 +65,84 @@
     "extra_tstates": 13,
     "other_fixed_ram_preserved_relative_to_archive": true
   },
+  "route_and_geometry_modes": {
+    "geometry": [
+      {
+        "source": "AWAKEN_D.SCL:MAIN",
+        "entry": 58694,
+        "gate": 39258,
+        "accept": 58707,
+        "skip": 58686,
+        "asset_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+        "gate_hex": "e60f47cb7628063a5a99a720eb",
+        "outcomes": {
+          "mode_selector": 16448,
+          "record_skip": 16320
+        }
+      },
+      {
+        "source": "SPACE.SCL:SPACE.C",
+        "entry": 58847,
+        "gate": 36186,
+        "accept": 58860,
+        "skip": 58839,
+        "asset_sha256": "303fed86f53e1e161443064f504a01ded35969e80f41cd4335e9b97077ac84ee",
+        "gate_hex": "e60f47cb7628063a5a8da720eb",
+        "outcomes": {
+          "mode_selector": 16448,
+          "record_skip": 16320
+        }
+      },
+      {
+        "source": "awk5.trd:SP.C",
+        "entry": 56355,
+        "gate": 36186,
+        "accept": 56368,
+        "skip": 56347,
+        "asset_sha256": "906e6d09858ad6a18d4e2b1afddafc0493e7b933daabd93e0544da91b0e66b04",
+        "gate_hex": "e60f47cb7628063a5a8da720eb",
+        "outcomes": {
+          "mode_selector": 16448,
+          "record_skip": 16320
+        }
+      },
+      {
+        "source": "Awakenv02:ACTION",
+        "entry": 56353,
+        "gate": 36186,
+        "accept": 56366,
+        "skip": 56345,
+        "asset_sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+        "gate_hex": "e60f47cb7628063a5a8da720eb",
+        "outcomes": {
+          "mode_selector": 16448,
+          "record_skip": 16320
+        }
+      },
+      {
+        "source": "Awakenv02:D3D",
+        "entry": 56397,
+        "gate": 49787,
+        "accept": 56410,
+        "skip": 56389,
+        "asset_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+        "gate_hex": "e60f47cb7628063a7bc2a720eb",
+        "outcomes": {
+          "mode_selector": 16448,
+          "record_skip": 16320
+        }
+      }
+    ],
+    "geometry_CPU_cases": 163840,
+    "shared_mode_prefix_hex": "057e23e630280cfe10281011a938",
+    "route_entry": 53751,
+    "route_mode_store": 53787,
+    "route_CPU_cases": 256,
+    "route_entered_after_count_and_geometry_validation": true,
+    "route_bit6_geometry_gate_absent": true,
+    "route_bit7_geometry_dispatch_absent": true,
+    "global_route_upper_bits_role_established": false
+  },
   "assembly_executed": false,
   "native_execution": false
 }

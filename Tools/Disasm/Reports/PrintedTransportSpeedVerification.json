@@ -1,0 +1,628 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "d3d_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+  "models": [
+    {
+      "selector": 0,
+      "index": 0,
+      "table_address": 38917,
+      "table_speed": 130,
+      "literal": 130,
+      "digit_addresses": [
+        63022,
+        63023,
+        63024
+      ],
+      "modified_literal": 930,
+      "screen_sha256": "ac42029cb69253e1c89c80590e6a8a5200544f7e5ea128af35302d81b7e0050d",
+      "changed_screen_sha256": "bce7bc74f1ce1b391cfa3b0b451e1dc95cbb6f4608f3009be1e23293193142c8",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63022,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63023,
+          "value": 51,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63024,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63022,
+          "value": 49,
+          "count": 3
+        },
+        {
+          "PC": 48556,
+          "address": 63023,
+          "value": 51,
+          "count": 3
+        },
+        {
+          "PC": 48556,
+          "address": 63024,
+          "value": 48,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "selector": 0,
+      "index": 1,
+      "table_address": 38922,
+      "table_speed": 120,
+      "literal": 110,
+      "digit_addresses": [
+        63247,
+        63248,
+        63249
+      ],
+      "modified_literal": 910,
+      "screen_sha256": "eb86bb4b2e3105aca71b3aae4f6cb130a2c96af3a6cd2f98c9f6ff8ad6570abc",
+      "changed_screen_sha256": "509bcde2c821998d8c211ce5d9cf3e090e007d87c350955960088472cf5cb5c3",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63247,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63248,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63249,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63247,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63248,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63249,
+          "value": 48,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "selector": 0,
+      "index": 2,
+      "table_address": 38927,
+      "table_speed": 140,
+      "literal": 140,
+      "digit_addresses": [
+        63488,
+        63489,
+        63490
+      ],
+      "modified_literal": 940,
+      "screen_sha256": "419da40bfa46e869954976d3628105078d1ec8a9b73c68f65a0885051f9019cf",
+      "changed_screen_sha256": "24590ce9c6b5ea79f6996e7ec0c31e5aff81fad15d0bd584dfe4c7c89c71e3fe",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63488,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63489,
+          "value": 52,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63490,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63488,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63489,
+          "value": 52,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63490,
+          "value": 48,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "selector": 0,
+      "index": 3,
+      "table_address": 38932,
+      "table_speed": 110,
+      "literal": 110,
+      "digit_addresses": [
+        63767,
+        63768,
+        63769
+      ],
+      "modified_literal": 910,
+      "screen_sha256": "26838a48cb3a8eb34038a2089a5bb8f9845cb386c95452a8bf74bf1be31c0e06",
+      "changed_screen_sha256": "f021baee82ac182b717804711124f3273560069df3feeb7bb179635b5c16e510",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63767,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63768,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63769,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63767,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63768,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63769,
+          "value": 48,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "selector": 0,
+      "index": 4,
+      "table_address": 38937,
+      "table_speed": 90,
+      "literal": 90,
+      "digit_addresses": [
+        63966,
+        63967
+      ],
+      "modified_literal": 80,
+      "screen_sha256": "daa26f890a7078cb6b129f5edc6404bf6d0d6ab403e5013a76659fb039b70f08",
+      "changed_screen_sha256": "667e07641299be5de68fea42354fa6d064333a80ee3a6fcf7cb3e56b9e4bd2cc",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63966,
+          "value": 57,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63967,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63966,
+          "value": 57,
+          "count": 3
+        },
+        {
+          "PC": 48556,
+          "address": 63967,
+          "value": 48,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "selector": 0,
+      "index": 5,
+      "table_address": 38942,
+      "table_speed": 100,
+      "literal": 100,
+      "digit_addresses": [
+        64191,
+        64192,
+        64193
+      ],
+      "modified_literal": 900,
+      "screen_sha256": "66c9013304237d3e73995f098df6daf41806dc2d56fcd79ab4eba45c1a9150d8",
+      "changed_screen_sha256": "d8f2441c1e6fa301f229d8852219d774ceaacbdfa19e165b48f1db4ebc55c892",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64191,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64192,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64193,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64191,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64192,
+          "value": 48,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64193,
+          "value": 48,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "selector": 0,
+      "index": 6,
+      "table_address": 38947,
+      "table_speed": 70,
+      "literal": 60,
+      "digit_addresses": [
+        64452,
+        64453
+      ],
+      "modified_literal": 90,
+      "screen_sha256": "a815950ee5a0e8ae3129e36d2b352c9eec070d0bf238a8c43a04c4a402d17723",
+      "changed_screen_sha256": "a219d5d5e43384ab0c8408eedc87476ff6175d38e44a4086d0961bf3a488e003",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64452,
+          "value": 54,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64453,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64452,
+          "value": 54,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64453,
+          "value": 48,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "selector": 1,
+      "index": 0,
+      "table_address": 38952,
+      "table_speed": 170,
+      "literal": 170,
+      "digit_addresses": [
+        64637,
+        64638,
+        64639
+      ],
+      "modified_literal": 970,
+      "screen_sha256": "75a74636d7d21f64d45814c79daece4f094556c416bc05d4f628b9a108b431c9",
+      "changed_screen_sha256": "6f7e527f5cbad1a9e5bbd822a30499c8ad56f0b4c5317e78159433e4d71eedfc",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64637,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64638,
+          "value": 55,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64639,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64637,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64638,
+          "value": 55,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64639,
+          "value": 48,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "selector": 1,
+      "index": 1,
+      "table_address": 38957,
+      "table_speed": 150,
+      "literal": 150,
+      "digit_addresses": [
+        64805,
+        64806,
+        64807
+      ],
+      "modified_literal": 950,
+      "screen_sha256": "3cbbae0687709ecd5d4bf81f0008138a1f907228244515e348f8642ec20c0235",
+      "changed_screen_sha256": "6b938b5fdee09fda41d06dbf29e57e7c3c7212fd9a5546f113a5c824a152a7d1",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64805,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64806,
+          "value": 53,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64807,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64805,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64806,
+          "value": 53,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64807,
+          "value": 48,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "selector": 1,
+      "index": 2,
+      "table_address": 38962,
+      "table_speed": 130,
+      "literal": 130,
+      "digit_addresses": [
+        64971,
+        64972,
+        64973
+      ],
+      "modified_literal": 930,
+      "screen_sha256": "8a04579f61fc48cb8a95be8c41c4eef8a2a661f295957c2e70db2b73ba960e9e",
+      "changed_screen_sha256": "6bac1602f508d4242c2814d0586a5390fac503de21510b45064c0be729375e33",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64971,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64972,
+          "value": 51,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64973,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64971,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64972,
+          "value": 51,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 64973,
+          "value": 48,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "selector": 1,
+      "index": 3,
+      "table_address": 38967,
+      "table_speed": 100,
+      "literal": 100,
+      "digit_addresses": [
+        65119,
+        65120,
+        65121
+      ],
+      "modified_literal": 900,
+      "screen_sha256": "6efc5571051403b6ad54e837ce76cac8300685baac54a633f3fbd82e03d86e21",
+      "changed_screen_sha256": "90acf50ef3c3c9a64e5ec5925e001b432c896a602509171ed34fa8eb6456e557",
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 65119,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 65120,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 65121,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 65119,
+          "value": 49,
+          "count": 3
+        },
+        {
+          "PC": 48556,
+          "address": 65120,
+          "value": 48,
+          "count": 3
+        },
+        {
+          "PC": 48556,
+          "address": 65121,
+          "value": 48,
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "print_calls": 33,
+  "station_table_byte_addresses_watched": [
+    38914,
+    38915,
+    38916,
+    38917,
+    38918,
+    38919,
+    38920,
+    38921,
+    38922,
+    38923,
+    38924,
+    38925,
+    38926,
+    38927,
+    38928,
+    38929,
+    38930,
+    38931,
+    38932,
+    38933,
+    38934,
+    38935,
+    38936,
+    38937,
+    38938,
+    38939,
+    38940,
+    38941,
+    38942,
+    38943,
+    38944,
+    38945,
+    38946,
+    38947,
+    38948,
+    38949,
+    38950,
+    38951,
+    38952,
+    38953,
+    38954,
+    38955,
+    38956,
+    38957,
+    38958,
+    38959,
+    38960,
+    38961,
+    38962,
+    38963,
+    38964,
+    38965,
+    38966,
+    38967,
+    38968
+  ],
+  "full_registers_and_RAM_equal_with_inverted_table_speeds": true,
+  "every_speed_digit_observed": true,
+  "viewport_and_selection_prepared": true,
+  "native_execution": false,
+  "assembly_executed": false,
+  "IRQ_executed": false
+}

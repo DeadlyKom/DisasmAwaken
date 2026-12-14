@@ -66,10 +66,40 @@
       "reason": "банковый или динамический вход"
     }
   ],
-  "instruction_count": 2532,
-  "code_bytes": 4686,
+  "instruction_count": 4086,
+  "code_bytes": 7830,
   "overlaps": [],
   "unresolved": [
+    {
+      "address": 53865,
+      "operation": "JP (HL)",
+      "reason": "косвенный переход"
+    },
+    {
+      "address": 56270,
+      "operation": "JP (HL)",
+      "reason": "косвенный переход"
+    },
+    {
+      "address": 56259,
+      "operation": "JP (HL)",
+      "reason": "косвенный переход"
+    },
+    {
+      "address": 56280,
+      "operation": "JP (HL)",
+      "reason": "косвенный переход"
+    },
+    {
+      "address": 57825,
+      "operation": "JP (HL)",
+      "reason": "косвенный переход"
+    },
+    {
+      "address": 60167,
+      "operation": "JP (HL)",
+      "reason": "косвенный переход"
+    },
     {
       "address": 57521,
       "operation": "CALL #6364",
@@ -83,21 +113,6 @@
       "target": 0,
       "bank": 4,
       "reason": "вне текущего представления памяти"
-    },
-    {
-      "address": 53865,
-      "operation": "JP (HL)",
-      "reason": "косвенный переход"
-    },
-    {
-      "address": 57825,
-      "operation": "JP (HL)",
-      "reason": "косвенный переход"
-    },
-    {
-      "address": 60167,
-      "operation": "JP (HL)",
-      "reason": "косвенный переход"
     },
     {
       "address": 57557,
@@ -161,9 +176,14 @@
       "target": 43075,
       "bank": 4,
       "reason": "вне текущего представления памяти"
+    },
+    {
+      "address": 60454,
+      "operation": "JP (IY)",
+      "reason": "косвенный переход"
     }
   ],
-  "decoded_sequence_sha256": "75a97d9a2a2e637567cbebdf91ebad8bdd92dc48e2f9bdbfdcdfc8cfc65ab8a2",
+  "decoded_sequence_sha256": "b2f39c0b9f95ed20c1cb1c757adecc311d089d699c4b8d1b2a887151be2e6cf3",
   "preview_tail": [
     {
       "address": 57517,
@@ -254,5 +274,244 @@
   "helper_6364_observed_positive_face_header_roles_proved": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "archive_comparison": {
+    "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+    "archived_file": "awk6.trd:D3D.C",
+    "logical_bytes": 15978,
+    "archived_sha256": "4ac947f5c2bd27e62346d233d04384629c53b1c5b8e0e95e4fd69ce7d52edeee",
+    "current_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+    "different_addresses": [
+      57558,
+      57559,
+      57597,
+      57598,
+      57610,
+      57611,
+      57621,
+      57622,
+      57654,
+      57655,
+      57657,
+      57658,
+      57703,
+      57704,
+      57710,
+      57711
+    ],
+    "retargeted_calls": [
+      {
+        "PC": 57557,
+        "function": "DrawPreviewPrices",
+        "old_target": 47870,
+        "current_target": 48392,
+        "current_target_function": "PrintText",
+        "original_hex": "cdfeba",
+        "current_hex": "cd08bd"
+      },
+      {
+        "PC": 57596,
+        "function": "DrawPreviewPrices",
+        "old_target": 42104,
+        "current_target": 41856,
+        "current_target_function": "SkipCrRecords",
+        "original_hex": "cd78a4",
+        "current_hex": "cd80a3"
+      },
+      {
+        "PC": 57609,
+        "function": "DrawPreviewPrices",
+        "old_target": 42086,
+        "current_target": 41838,
+        "current_target_function": "PrintAfterCR",
+        "original_hex": "cd66a4",
+        "current_hex": "cd6ea3"
+      },
+      {
+        "PC": 57620,
+        "function": "DrawPreviewPrices",
+        "old_target": 42086,
+        "current_target": 41838,
+        "current_target_function": "PrintAfterCR",
+        "original_hex": "cd66a4",
+        "current_hex": "cd6ea3"
+      },
+      {
+        "PC": 57653,
+        "function": "CountPreviewTextRows",
+        "old_target": 42120,
+        "current_target": 41872,
+        "current_target_function": "SkipLfRecords",
+        "original_hex": "cd88a4",
+        "current_hex": "cd90a3"
+      },
+      {
+        "PC": 57656,
+        "function": "CountPreviewTextRows",
+        "old_target": 43301,
+        "current_target": 43053,
+        "current_target_function": "CountTextRows",
+        "original_hex": "cd25a9",
+        "current_hex": "cd2da8"
+      },
+      {
+        "PC": 57702,
+        "function": "PrintPreviewTextRows",
+        "old_target": 42120,
+        "current_target": 41872,
+        "current_target_function": "SkipLfRecords",
+        "original_hex": "cd88a4",
+        "current_hex": "cd90a3"
+      },
+      {
+        "PC": 57709,
+        "function": "PrintPreviewTextRows",
+        "old_target": 43323,
+        "current_target": 43075,
+        "current_target_function": "PrintFromRow",
+        "original_hex": "cd3ba9",
+        "current_hex": "cd43a8"
+      }
+    ],
+    "reconstructed_current_file_is_byte_identical": true,
+    "original_catalogue_headers": [
+      {
+        "pointer_offset": 0,
+        "model_address": 61795,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 2,
+        "model_address": 61795,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 4,
+        "model_address": 62144,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 6,
+        "model_address": 62144,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 8,
+        "model_address": 61686,
+        "size": 96,
+        "header": 2
+      },
+      {
+        "pointer_offset": 10,
+        "model_address": 61686,
+        "size": 96,
+        "header": 2
+      },
+      {
+        "pointer_offset": 12,
+        "model_address": 62065,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 14,
+        "model_address": 62065,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 16,
+        "model_address": 61526,
+        "size": 120,
+        "header": 2
+      },
+      {
+        "pointer_offset": 18,
+        "model_address": 61526,
+        "size": 120,
+        "header": 2
+      },
+      {
+        "pointer_offset": 20,
+        "model_address": 61942,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 22,
+        "model_address": 61942,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 24,
+        "model_address": 61795,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 26,
+        "model_address": 61795,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 28,
+        "model_address": 62673,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 30,
+        "model_address": 62673,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 32,
+        "model_address": 62271,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 34,
+        "model_address": 62271,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 36,
+        "model_address": 62567,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 38,
+        "model_address": 62567,
+        "size": 109,
+        "header": 2
+      },
+      {
+        "pointer_offset": 40,
+        "model_address": 62379,
+        "size": 109,
+        "header": 3
+      },
+      {
+        "pointer_offset": 42,
+        "model_address": 62379,
+        "size": 109,
+        "header": 3
+      }
+    ],
+    "original_catalogue_bit7_set_count": 0,
+    "queue_flags_for_unchanged_catalogue": [
+      0,
+      1
+    ]
+  }
 }

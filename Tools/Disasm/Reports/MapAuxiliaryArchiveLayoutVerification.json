@@ -62,6 +62,260 @@
     "irq_executed": false,
     "native_execution": false
   },
+  "flight_marker_boundary": {
+    "passed": true,
+    "copies": [
+      {
+        "archive_member": "awk1.trd",
+        "entry": "DATAS   C",
+        "original_origin": 35840,
+        "keys": 40187,
+        "codes": 40387,
+        "terminator": 40437,
+        "compared_source_range": [
+          39998,
+          40647
+        ]
+      },
+      {
+        "archive_member": "awk5.trd",
+        "entry": "SP      C",
+        "original_origin": 24576,
+        "keys": 40185,
+        "codes": 40385,
+        "terminator": 40435,
+        "compared_source_range": [
+          39996,
+          40645
+        ]
+      }
+    ],
+    "matched_bytes": 449,
+    "matching_prefix_bytes": 189,
+    "matching_suffix_bytes": 209,
+    "removed_keys": 40,
+    "removed_codes": 40,
+    "ACTION_range": [
+      40000,
+      40449
+    ],
+    "ACTION_terminator": 40239,
+    "ACTION_terminator_value": 128,
+    "station_same_offset_value": 0,
+    "station_following_mouse_option": 129
+  },
+  "entire_KARTA_logical_file_delta": {
+    "logical_bytes": 11776,
+    "unchanged_logical_bytes": 11600,
+    "byte_differences": 176,
+    "byte_difference_runs": 29,
+    "reconstructed_current_map_is_byte_identical": true,
+    "archived_map_sha256": "1c1d8ef6ddb93e7330f009656e25ae5d3fb042680ac74e36a97ff780cba005a3",
+    "current_map_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+    "changed_word_operands": [
+      {
+        "PC": 49155,
+        "word_address": 49156,
+        "old": 39052,
+        "new": 39054,
+        "current_operation": "LD HL,(#988E)"
+      },
+      {
+        "PC": 49364,
+        "word_address": 49365,
+        "old": 39176,
+        "new": 39178,
+        "current_operation": "LD HL,#990A"
+      },
+      {
+        "PC": 49401,
+        "word_address": 49403,
+        "old": 39289,
+        "new": 39291,
+        "current_operation": "LD IX,#997B"
+      },
+      {
+        "PC": 49405,
+        "word_address": 49406,
+        "old": 39489,
+        "new": 39331,
+        "current_operation": "LD HL,#99A3"
+      },
+      {
+        "PC": 49444,
+        "word_address": 49445,
+        "old": 39227,
+        "new": 39229,
+        "current_operation": "LD HL,#993D"
+      },
+      {
+        "PC": 49472,
+        "word_address": 49473,
+        "old": 39227,
+        "new": 39229,
+        "current_operation": "LD HL,#993D"
+      },
+      {
+        "PC": 49475,
+        "word_address": 49476,
+        "old": 39278,
+        "new": 39280,
+        "current_operation": "LD DE,#9970"
+      },
+      {
+        "PC": 50191,
+        "word_address": 50193,
+        "old": 39171,
+        "new": 39173,
+        "current_operation": "LD IX,#9905"
+      },
+      {
+        "PC": 51178,
+        "word_address": 51180,
+        "old": 39222,
+        "new": 39224,
+        "current_operation": "LD IX,#9938"
+      },
+      {
+        "PC": 51343,
+        "word_address": 51344,
+        "old": 39227,
+        "new": 39229,
+        "current_operation": "LD DE,#993D"
+      },
+      {
+        "PC": 51348,
+        "word_address": 51349,
+        "old": 39176,
+        "new": 39178,
+        "current_operation": "LD DE,#990A"
+      },
+      {
+        "PC": 51426,
+        "word_address": 51427,
+        "old": 44163,
+        "new": 44685,
+        "current_operation": "CALL #AE8D"
+      },
+      {
+        "PC": 51430,
+        "word_address": 51431,
+        "old": 43755,
+        "new": 43507,
+        "current_operation": "CALL #A9F3"
+      },
+      {
+        "PC": 51440,
+        "word_address": 51441,
+        "old": 44163,
+        "new": 44685,
+        "current_operation": "CALL #AE8D"
+      },
+      {
+        "PC": 51445,
+        "word_address": 51446,
+        "old": 44163,
+        "new": 44685,
+        "current_operation": "CALL #AE8D"
+      },
+      {
+        "PC": 51461,
+        "word_address": 51462,
+        "old": 47607,
+        "new": 48129,
+        "current_operation": "JP #BC01"
+      },
+      {
+        "PC": 51675,
+        "word_address": 51676,
+        "old": 43755,
+        "new": 43507,
+        "current_operation": "CALL #A9F3"
+      },
+      {
+        "PC": 51724,
+        "word_address": 51725,
+        "old": 39227,
+        "new": 39229,
+        "current_operation": "LD DE,#993D"
+      },
+      {
+        "PC": 51739,
+        "word_address": 51740,
+        "old": 39227,
+        "new": 39229,
+        "current_operation": "LD HL,#993D"
+      },
+      {
+        "PC": 51758,
+        "word_address": 51759,
+        "old": 39278,
+        "new": 39280,
+        "current_operation": "LD A,(#9970)"
+      },
+      {
+        "PC": 51764,
+        "word_address": 51765,
+        "old": 39278,
+        "new": 39280,
+        "current_operation": "LD (#9970),A"
+      },
+      {
+        "PC": 51770,
+        "word_address": 51771,
+        "old": 39279,
+        "new": 39281,
+        "current_operation": "LD HL,#9971"
+      },
+      {
+        "PC": 59058,
+        "word_address": 59059,
+        "old": 42120,
+        "new": 41872,
+        "current_operation": "CALL #A390"
+      }
+    ],
+    "adjusted_JR_sites": [
+      [
+        59392,
+        59392,
+        59441,
+        59444
+      ],
+      [
+        59405,
+        59405,
+        59441,
+        59444
+      ],
+      [
+        59408,
+        59408,
+        59441,
+        59444
+      ],
+      [
+        59443,
+        59446,
+        59432,
+        59432
+      ]
+    ],
+    "adjusted_root_call": {
+      "PC": 59425,
+      "old_target": 59445,
+      "new_target": 59448
+    },
+    "measured_distance_store": {
+      "PC": 59440,
+      "bytes_hex": "320899",
+      "target": 39176
+    },
+    "root_bytes_relocated": 134,
+    "consumed_zero_padding_bytes": 3,
+    "square_table_start": 59648,
+    "subscriber_name_index_added_to_KARTA": false
+  },
   "current_contact_gameplay_proved": false,
   "current_unknown_code_roles_proved": false,
   "assembly_executed": false,

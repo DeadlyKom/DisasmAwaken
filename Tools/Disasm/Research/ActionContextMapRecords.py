@@ -59,7 +59,10 @@ def render(action, station):
                 literal = f'#{value:0{width * 2}X}'
                 if kind:
                     comma = ',' if field_index + 1 < len(fields) else ''
-                    lines.append((' ' * 20 + literal + comma).ljust(80) + '; ' + field + ', исходное значение ACTION')
+                    description = 'исходное значение ACTION'
+                    if kind == 'FMapMarkerCodes' and field == 'Unknown10':
+                        description = 'сохранённый ограничитель сокращённой таблицы ACTION'
+                    lines.append((' ' * 20 + literal + comma).ljust(80) + '; ' + field + ', ' + description)
                 else:
                     lines.append(((label + ':').ljust(16) + 'db ' + literal).ljust(80) + '; граница станционного списка')
             if kind:

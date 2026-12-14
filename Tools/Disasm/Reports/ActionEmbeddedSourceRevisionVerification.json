@@ -152,6 +152,22 @@
     ],
     "equal_news_and_order_bytes": 71
   },
+  "preceding_machine_code": {
+    "member": "awk5.trd",
+    "file": "SP.C",
+    "old_code_range": [
+      45428,
+      45561
+    ],
+    "current_code_range": [
+      45289,
+      45422
+    ],
+    "identical_code_bytes": 134,
+    "old_zero_bytes_before_C000": 3590,
+    "current_notes_bytes_before_C000": 3729,
+    "code_relocation_delta": -139
+  },
   "data_is_tokenized_author_source": true,
   "placement_cause_proved": false,
   "live_consumer_proved": false,

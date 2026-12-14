@@ -81,7 +81,7 @@ class DemoPorts(SectorPorts):
         return super().read_port(registers, port)
 
 
-def initialize(scl, main, control0, control, objects, basic, dos):
+def initialize(scl, main, control0, control, objects, basic, dos, *, station_context=None):
     memory = SliceableMemory(out7ffd=0x10)
     memory.roms = (basic, basic)
     memory.memory[0] = basic
@@ -90,6 +90,9 @@ def initialize(scl, main, control0, control, objects, basic, dos):
     memory[0x5D16] = 0xC7
     put(memory, 0x5CF4, sector_word(CONTROL0))
     put(memory, 0x5CF7, sector_word(MAIN))
+    if station_context is not None:
+        assert len(station_context) == 0x200
+        put(memory, 0x4000, station_context)
     put(memory, 0x6000, main)
     ports = DemoPorts(scl, memory)
     cpu = Simulator(memory, {'PC': 0x6000, 'SP': 0x5FFF, 'IY': 0x5C3A},

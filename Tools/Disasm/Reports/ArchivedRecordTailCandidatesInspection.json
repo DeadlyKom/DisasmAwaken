@@ -1,0 +1,297 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "copies": [
+    {
+      "copy": "awk5.trd:SP.C",
+      "origin": 24576,
+      "size": 38987,
+      "sha256": "906e6d09858ad6a18d4e2b1afddafc0493e7b933daabd93e0544da91b0e66b04",
+      "candidates": {
+        "29107": {
+          "operation": "LD (IY+#38),E",
+          "bytes": "fd7338",
+          "address_words": [
+            29693,
+            29752
+          ],
+          "first_target_opcode": "BIT 7,H"
+        }
+      }
+    },
+    {
+      "copy": "AWAKEN_D.SCL:SPACE.C",
+      "origin": 24576,
+      "size": 40840,
+      "sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+      "candidates": {
+        "56818": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f69",
+          "actual_opcode_pc": 56816,
+          "absolute_address": 56576,
+          "first_two_opcodes": "3a00ddcb2f"
+        },
+        "56846": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f6a",
+          "actual_opcode_pc": 56844,
+          "absolute_address": 56603,
+          "first_two_opcodes": "3a1bddcb2f"
+        },
+        "56875": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f68",
+          "actual_opcode_pc": 56873,
+          "absolute_address": 56631,
+          "first_two_opcodes": "3a37ddcb2f"
+        },
+        "56898": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f69",
+          "actual_opcode_pc": 56896,
+          "absolute_address": 56653,
+          "first_two_opcodes": "3a4dddcb2f"
+        },
+        "56926": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f6a",
+          "actual_opcode_pc": 56924,
+          "absolute_address": 56680,
+          "first_two_opcodes": "3a68ddcb2f"
+        },
+        "57059": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f69",
+          "actual_opcode_pc": 57057,
+          "absolute_address": 56576,
+          "first_two_opcodes": "3a00ddcb2f"
+        },
+        "57087": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f6a",
+          "actual_opcode_pc": 57085,
+          "absolute_address": 56603,
+          "first_two_opcodes": "3a1bddcb2f"
+        },
+        "57116": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f68",
+          "actual_opcode_pc": 57114,
+          "absolute_address": 56631,
+          "first_two_opcodes": "3a37ddcb2f"
+        },
+        "57133": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f69",
+          "actual_opcode_pc": 57131,
+          "absolute_address": 56653,
+          "first_two_opcodes": "3a4dddcb2f"
+        },
+        "57161": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f6a",
+          "actual_opcode_pc": 57159,
+          "absolute_address": 56680,
+          "first_two_opcodes": "3a68ddcb2f"
+        }
+      }
+    }
+  ],
+  "physical_record_copies": {
+    "images_checked": 12,
+    "decoded_streams": 144,
+    "layouts": [
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 252928,
+        "step": 64,
+        "empty_slots": 25,
+        "bytes_sha256": "93da646eb5c6cdab1d3408da1f9dc23cc421984d88fe8a4969c13f1f55d2258b",
+        "nonzero_body_bytes": 0
+      },
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 282624,
+        "step": 64,
+        "empty_slots": 25,
+        "bytes_sha256": "93da646eb5c6cdab1d3408da1f9dc23cc421984d88fe8a4969c13f1f55d2258b",
+        "nonzero_body_bytes": 0
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 149046,
+        "codec": "HR",
+        "offset": 18432,
+        "step": 64,
+        "empty_slots": 25,
+        "bytes_sha256": "93da646eb5c6cdab1d3408da1f9dc23cc421984d88fe8a4969c13f1f55d2258b",
+        "nonzero_body_bytes": 0
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 179345,
+        "step": 64,
+        "empty_slots": 25,
+        "bytes_sha256": "93da646eb5c6cdab1d3408da1f9dc23cc421984d88fe8a4969c13f1f55d2258b",
+        "nonzero_body_bytes": 0
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 209041,
+        "step": 64,
+        "empty_slots": 25,
+        "bytes_sha256": "93da646eb5c6cdab1d3408da1f9dc23cc421984d88fe8a4969c13f1f55d2258b",
+        "nonzero_body_bytes": 0
+      },
+      {
+        "member": "awk1.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 524032,
+        "step": 64,
+        "empty_slots": 25,
+        "bytes_sha256": "93da646eb5c6cdab1d3408da1f9dc23cc421984d88fe8a4969c13f1f55d2258b",
+        "nonzero_body_bytes": 0
+      },
+      {
+        "member": "awk5.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 508928,
+        "step": 64,
+        "empty_slots": 25,
+        "bytes_sha256": "93da646eb5c6cdab1d3408da1f9dc23cc421984d88fe8a4969c13f1f55d2258b",
+        "nonzero_body_bytes": 0
+      },
+      {
+        "member": "SPACE.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 26205,
+        "step": 32,
+        "empty_slots": 25,
+        "bytes_sha256": "877d77cd51f7480509a85518897124de4892173099c1242c58229d5d7a37c4df",
+        "nonzero_body_bytes": 0
+      },
+      {
+        "member": "CITY53.SCL",
+        "packed_offset": 219377,
+        "codec": "HR",
+        "offset": 18432,
+        "step": 64,
+        "empty_slots": 25,
+        "bytes_sha256": "93da646eb5c6cdab1d3408da1f9dc23cc421984d88fe8a4969c13f1f55d2258b",
+        "nonzero_body_bytes": 0
+      }
+    ],
+    "stride_aliases": [
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 252992,
+        "step": 128,
+        "empty_slots": 12,
+        "bytes_sha256": "a057214c9f7695a7edf19c28d6a4d798517bb41ead15fbb809ee184e2ee3460b",
+        "real_array_step": 64
+      },
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 282688,
+        "step": 128,
+        "empty_slots": 12,
+        "bytes_sha256": "a057214c9f7695a7edf19c28d6a4d798517bb41ead15fbb809ee184e2ee3460b",
+        "real_array_step": 64
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 149046,
+        "codec": "HR",
+        "offset": 18496,
+        "step": 128,
+        "empty_slots": 12,
+        "bytes_sha256": "010f406813136e9f12f28a5fa76b90024d73879fe2872634048850d8c407272b",
+        "real_array_step": 64
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 179409,
+        "step": 128,
+        "empty_slots": 12,
+        "bytes_sha256": "a057214c9f7695a7edf19c28d6a4d798517bb41ead15fbb809ee184e2ee3460b",
+        "real_array_step": 64
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 209105,
+        "step": 128,
+        "empty_slots": 12,
+        "bytes_sha256": "a057214c9f7695a7edf19c28d6a4d798517bb41ead15fbb809ee184e2ee3460b",
+        "real_array_step": 64
+      },
+      {
+        "member": "awk1.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 524096,
+        "step": 128,
+        "empty_slots": 12,
+        "bytes_sha256": "a057214c9f7695a7edf19c28d6a4d798517bb41ead15fbb809ee184e2ee3460b",
+        "real_array_step": 64
+      },
+      {
+        "member": "awk5.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 508992,
+        "step": 128,
+        "empty_slots": 12,
+        "bytes_sha256": "a057214c9f7695a7edf19c28d6a4d798517bb41ead15fbb809ee184e2ee3460b",
+        "real_array_step": 64
+      },
+      {
+        "member": "SPACE.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 26237,
+        "step": 64,
+        "empty_slots": 12,
+        "bytes_sha256": "516fa730a165d2641ebe6c3161c0c1f4ce91ec6781533d3971488799fff48dbe",
+        "real_array_step": 32
+      },
+      {
+        "member": "CITY53.SCL",
+        "packed_offset": 219377,
+        "codec": "HR",
+        "offset": 18496,
+        "step": 128,
+        "empty_slots": 12,
+        "bytes_sha256": "010f406813136e9f12f28a5fa76b90024d73879fe2872634048850d8c407272b",
+        "real_array_step": 64
+      }
+    ],
+    "body_pattern_allows_arbitrary_bytes": true,
+    "positive_control_detected_nonzero_tail": true,
+    "demo_main_binaries_identical": true,
+    "demo_main_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+    "demo_main_bytes": 40840,
+    "current_runtime_accesses_resolved": false
+  },
+  "complete_consumer_graph_proved": false,
+  "assembly_executed": false
+}

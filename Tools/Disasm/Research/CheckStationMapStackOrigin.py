@@ -47,9 +47,13 @@ def observer_controls(basic, watched_banks):
         wrong_upper_banks_excluded=True, all_RAM_preserved=True, profiles=controls)
 
 
-def check(*, add_route_point=False, second_route_point=False, fill_route=False):
+def check(*, add_route_point=False, second_route_point=False, fill_route=False,
+          layout_high_bits=0, observe_frame=None, publish=True):
     assert not second_route_point or add_route_point
     assert not fill_route or second_route_point
+    assert layout_high_bits in (0, 0x40, 0x80, 0xC0)
+    if layout_high_bits:
+        assert not publish
     reports = ROOT / 'Tools/Disasm/Reports'
     basic_path = 'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom'
     dos_path = 'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom'
@@ -171,6 +175,9 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False):
         cpu.set_tracer(mouse)
         disk_reads_before = len(mouse.attempts)
         tail_values = bytes(memory.banks[1][address & 0x3FFF] for address in sorted(tails))
+        if layout_high_bits:
+            assert memory.banks[2][0x1970] == 0x22
+            memory.banks[2][0x1970] |= layout_high_bits
         active = True
         segments = 22 if fill_route else 4 if second_route_point else 2 if add_route_point else 1
         buttons_by_stage = (255, 253, 255, 255, 255, 255) * segments
@@ -218,7 +225,7 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False):
                 count = 3 + (stage - 25) // 12
                 if count <= 10:
                     records = [bytes(memory[0x993D + 5 * index:0x9942 + 5 * index]) for index in range(count)]
-                    assert memory[0x9970] == 0x20 | count
+                    assert memory[0x9970] == layout_high_bits | 0x20 | count
                     assert len({row[:4] for row in records}) == count
                     assert records[-1] == bytes(memory[0x9844:0x9849])
                     assert memory[0x996F] == 0x80
@@ -242,6 +249,8 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False):
                 marker_tail_accesses=len(tail_accesses), marker_tail_bytes_preserved=True,
                 panel_calls=sum(row['name'] == 'DrawMapPanelContents' for row in entries),
                 scene_calls=sum(row['name'] == 'DrawMapScene' for row in entries)))
+            if observe_frame is not None:
+                observe_frame(stage, cpu)
         active = False
         assert len(mouse.attempts) == disk_reads_before
         scenes = [row for row in entries if row['name'] == 'DrawMapScene']
@@ -289,18 +298,20 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False):
             assert len(chain_decisions) == 2
         changed = frames[8]
         assert changed['selected_point'] == changed['secondary_first_point'] == [0x38, 0x4B, 0xF3, 0x4A, 0]
-        assert changed['Layout_before'] == 0x22 and changed['Layout_after'] == 0x21
+        assert changed['Layout_before'] == (layout_high_bits | 0x22)
+        assert changed['Layout_after'] == (layout_high_bits | 0x21)
         assert changed['Layout_accesses'] == [
             dict(operation='read', address=0x9970, PC=0xCA2E, count=1),
             dict(operation='read', address=0x9970, PC=0xD1AC, count=1),
             dict(operation='write', address=0x9970, PC=0xCA34, count=1)]
-        assert all(frame['Layout_after'] == 0x21 for frame in frames[8:20])
+        assert all(frame['Layout_after'] == (layout_high_bits | 0x21) for frame in frames[8:20])
         if second_route_point:
-            assert frames[20]['Layout_before'] == 0x21 and frames[20]['Layout_after'] == 0x22
+            assert frames[20]['Layout_before'] == (layout_high_bits | 0x21)
+            assert frames[20]['Layout_after'] == (layout_high_bits | 0x22)
             assert frames[20]['secondary_first_point'] != frames[20]['secondary_second_point']
             assert frames[20]['secondary_second_point'] == frames[20]['selected_point']
             assert frames[20]['secondary_second_point'] == [0x38, 0x4B, 0xC3, 0x36, 0]
-            assert all(frame['Layout_after'] == 0x22 for frame in frames[20:32])
+            assert all(frame['Layout_after'] == (layout_high_bits | 0x22) for frame in frames[20:32])
             assert any(row['name'] == 'SelectMapPointAndRefresh' for row in entries)
             lines = [row for row in entries if row['name'] == 'RasterizeMapLine']
             assert lines and lines[0]['stage'] == 21
@@ -311,7 +322,7 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False):
             assert len(line_checks) == len(lines) and active_line is None
             if fill_route:
                 assert [row['count'] for row in capacity_additions] == list(range(3, 11))
-                assert frames[-1]['Layout_after'] == 0x2A
+                assert frames[-1]['Layout_after'] == (layout_high_bits | 0x2A)
                 assert capacity_limit_attempt['ten_records_terminator_and_layout_unchanged']
     result = dict(passed=True, producer_sha256=sha256((ROOT / 'Tools/Disasm/Research/CheckStationMapStackOrigin.py').read_bytes()).hexdigest(),
         loader_harness_sha256=sha256((ROOT / 'Tools/Disasm/Research/CheckBootBankFileReads.py').read_bytes()).hexdigest(),
@@ -350,8 +361,9 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False):
     report_name = ('StationMapRouteCapacityVerification.json' if fill_route else
         'StationMapRouteEdgeVerification.json' if second_route_point else
         'StationMapRoutePointVerification.json' if add_route_point else 'StationMapStackOriginVerification.json')
-    (reports / report_name).write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if publish:
+        (reports / report_name).write_text(
+            json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(dict(passed=True, entries=entries, final=result['final_station'])))
     return result
 

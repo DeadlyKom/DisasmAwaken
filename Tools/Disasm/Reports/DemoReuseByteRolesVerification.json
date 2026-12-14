@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "demo_scl_sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+  "demo_payload_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+  "runs": 1536,
+  "resolved_bits": [
+    2,
+    3,
+    4
+  ],
+  "upper_bits_tested_but_roles_not_assigned": [
+    5,
+    6,
+    7
+  ],
+  "old_effect_branch": 62992,
+  "current_effect_branch": 61495,
+  "old_releases_first_word_and_keeps_reuse_byte": true,
+  "current_releases_first_word_and_writes_reuse_FF": true,
+  "old_res2_register": "IX",
+  "current_res2_register": "IY",
+  "initial_effect_reserve": [
+    10,
+    50
+  ],
+  "verified_instruction_prefixes": [
+    {
+      "copy": "AWAKEN_D",
+      "PC": 62977,
+      "raw": "fd360180 fd360000 fdcb1866 cae3f5 cd26fe"
+    },
+    {
+      "copy": "ACTION",
+      "PC": 61485,
+      "raw": "fdcb1866 cd3df0 ca03f0 cd29ea"
+    },
+    {
+      "copy": "ACTION",
+      "PC": 61501,
+      "raw": "fd360180 fd360000 fd3618ff c9"
+    },
+    {
+      "copy": "AWAKEN_D",
+      "PC": 63024,
+      "raw": "ddcb1896 c3f9fe"
+    },
+    {
+      "copy": "ACTION",
+      "PC": 61544,
+      "raw": "fdcb1896 c394f3"
+    },
+    {
+      "copy": "AWAKEN_D",
+      "PC": 64153,
+      "raw": "ddcb185e 3e0a 2802 3e32 c3f7a3"
+    },
+    {
+      "copy": "ACTION",
+      "PC": 62067,
+      "raw": "ddcb185e 3e0a 2802 3e32"
+    }
+  ],
+  "external_effects_and_IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

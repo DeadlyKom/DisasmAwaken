@@ -44,6 +44,52 @@
     0,
     0
   ],
+  "consumer_bounds": {
+    "author_loop_source": "awk6.trd:DOPPROC.a:RTB1",
+    "author_TKOL": 30,
+    "author_ordinary_row_count": 27,
+    "author_final_IX_offsets": [
+      0,
+      2,
+      4
+    ],
+    "current_ordinary_row_count": 27,
+    "current_final_base_price_addresses": [
+      38222,
+      38224,
+      38226
+    ],
+    "current_registered_literal_matches": [
+      [
+        "Station",
+        28846,
+        "LD HL,#9555"
+      ],
+      [
+        "Station",
+        43277,
+        "LD HL,#9555"
+      ],
+      [
+        "Text",
+        49790,
+        "LD DE,#9555"
+      ],
+      [
+        "Text",
+        50640,
+        "LD DE,#9555"
+      ],
+      [
+        "Text",
+        51319,
+        "LD HL,#94FA"
+      ]
+    ],
+    "current_only_neighbour_bases_and_last_price_in_literal_window": true,
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "other_indirect_consumers_excluded": false
+  },
   "assembly_executed": false,
   "native_execution": false
 }

@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "copies": [
+    {
+      "copy": "SPACE.SCL:SPACE.C",
+      "sha256": "303fed86f53e1e161443064f504a01ded35969e80f41cd4335e9b97077ac84ee",
+      "entry": 64101,
+      "player": 42048,
+      "ordinary_object_base": 41216,
+      "special_code": 26,
+      "alternate_branch_entry": 64150,
+      "written_words": [
+        58513,
+        52145,
+        52254,
+        52368,
+        58323,
+        58289
+      ],
+      "compared_codes": 256,
+      "panel_reads_in_prefix": 0,
+      "initial_panel": "000000000000000000000000000000000000ff002e"
+    },
+    {
+      "copy": "AWAKEN_D.SCL:SPACE.C",
+      "sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+      "entry": 63481,
+      "player": 44672,
+      "ordinary_object_base": 43008,
+      "special_code": 26,
+      "alternate_branch_entry": 63530,
+      "written_words": [
+        58311,
+        52145,
+        52254,
+        52368,
+        58070,
+        58036
+      ],
+      "compared_codes": 256,
+      "panel_reads_in_prefix": 0,
+      "initial_panel": "00000000000000000000ff00000000000000ff002e"
+    },
+    {
+      "copy": "awk5.trd:SP.C",
+      "sha256": "906e6d09858ad6a18d4e2b1afddafc0493e7b933daabd93e0544da91b0e66b04",
+      "entry": 59301,
+      "player": 43136,
+      "ordinary_object_base": 41472,
+      "special_code": 26,
+      "alternate_branch_entry": 59350,
+      "written_words": [
+        55736,
+        45011,
+        45025,
+        45044,
+        55238,
+        55204
+      ],
+      "compared_codes": 256,
+      "panel_reads_in_prefix": 0,
+      "initial_panel": "00000000000000000000ff00000000140000ff002e"
+    },
+    {
+      "copy": "Awakenv02:ACTION",
+      "sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+      "entry": 59284,
+      "player": 42880,
+      "ordinary_object_base": 41216,
+      "special_code": 26,
+      "alternate_branch_entry": 59333,
+      "written_words": [
+        55734,
+        44872,
+        44886,
+        44905,
+        55236,
+        55202
+      ],
+      "compared_codes": 256,
+      "panel_reads_in_prefix": 0,
+      "initial_panel": "00000000000000000000ff00000000140000ff002e"
+    }
+  ],
+  "test_cases": 1024,
+  "branch_after_non_special_entry_executed": false,
+  "known_player_fields_preserved": true,
+  "independent_player_data_usage_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

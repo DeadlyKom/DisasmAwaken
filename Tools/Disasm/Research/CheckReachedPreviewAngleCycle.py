@@ -15,7 +15,7 @@ from CheckAwakenBasicRun import BasicReadPorts
 from CheckStationPreviewStackOrigin import verify_preview_watch_controls
 from CheckIntro import ROOT
 from PreviewModelGroups import records
-from skoolkit.simutils import PC, SP, T, IFF
+from skoolkit.simutils import A, E, PC, SP, T, IFF
 
 
 def main():
@@ -38,7 +38,17 @@ def main():
             assert count
             cursor += count + 1
     assert len(headers) == 223
-    watched = frozenset(range(0xC000, 0xC200)) | headers
+    working_flags = 0xCEFA
+    node_flags = {0xC701 + index * 14 for index in range(18)}
+    flag_addresses = node_flags | {working_flags}
+    flag_sites = {
+        0xED07: '32face', 0xED48: 'b6', 0xED49: '77',
+        0xEEE7: '2aface', 0xEEEA: 'e5', 0xEEFB: '5e', 0xEEFF: 'ed53face',
+    }
+    for pc, opcodes in flag_sites.items():
+        expected = bytes.fromhex(opcodes)
+        assert d3d[pc-0xC000:pc-0xC000+len(expected)] == expected
+    watched = frozenset(range(0xC000, 0xC200)) | headers | flag_addresses
     controls = verify_preview_watch_controls(basic, watched)
     frames, modes, stack_values, irqs = [], Counter(), Counter(), Counter()
     mask_reads = header_writes = 0
@@ -47,6 +57,7 @@ def main():
     continuation = {}
     music_calls, irq_modes, irq_times = Counter(), Counter(), Counter()
     packing_phases, packing_offsets = Counter(), Counter()
+    flag_accesses = Counter()
     irq_pending = None
     flow_raw = (ROOT / 'Tools/Disasm/Reports/ControlFlow.json').read_bytes()
     music_callers = {row['address'] + 3 for group in json.loads(flow_raw) if group['name'] == 'Station'
@@ -131,7 +142,31 @@ def main():
                     stack_values[stack] += 1
                 if bank == 4 and pc == 0xD41B:
                     modes[memory[0xC23B]] += 1
+                if bank == 4 and pc in flag_sites:
+                    assert active is not None
+                    # Чтение физического банка напрямую не добавляет обращения CPU.
+                    flags_before = memory.banks[4][working_flags-0xC000]
+                    input_a = cpu.registers[A]
                 operation()
+                if bank == 4 and pc in flag_sites:
+                    flags_after = memory.banks[4][working_flags-0xC000]
+                    first_node_flags = memory.banks[4][0x701]
+                    trace = active.setdefault('flag_trace', [])
+                    assert pc == tuple(flag_sites)[len(trace)]
+                    if pc == 0xED07:
+                        assert flags_after == input_a and flags_after in (0, 1)
+                    if pc == 0xED48:
+                        assert input_a in (0, 0x80)
+                        assert cpu.registers[A] == flags_before | input_a
+                    if pc == 0xED49:
+                        assert flags_after == flags_before | (input_a & 0x80)
+                        assert flags_after in (0, 1, 0x80, 0x81)
+                    if pc in (0xEEEA, 0xEEFB, 0xEEFF):
+                        assert first_node_flags == flags_after
+                    if pc in (0xEEFB, 0xEEFF):
+                        assert cpu.registers[E] == first_node_flags
+                    trace.append(dict(PC=pc, working_flags=flags_after,
+                                      node_flags=first_node_flags))
                 if bank == 4 and pc == 0xEEEA:
                     # Проверка действительного SP и фазы именно после последнего PUSH первого узла.
                     assert active is not None and cpu.registers[SP] == 0xC701
@@ -158,14 +193,30 @@ def main():
                     assert address % 16 < 10, (stage, address, pc)
                     mask_reads += 1
                 elif mode == 'write':
-                    assert 0x6364 <= pc < 0x6396, (stage, address, pc)
-                    header_writes += 1
+                    if address in headers:
+                        assert 0x6364 <= pc < 0x6396, (stage, address, pc)
+                        header_writes += 1
+                if address in flag_addresses:
+                    flag_accesses[mode, address, pc] += 1
             if stage % 32 == 0:
                 print(json.dumps(dict(station_passes=stage, preview_frames=len(frames))), flush=True)
         assert len(mouse.attempts) == initial_reads
         assert irq_pending is None and sum(irq_times.values()) == irqs['all']
         assert music_calls['all'] == irq_modes[0x81]
         assert len(frames) == 260 and header_writes == 260 * 13
+        assert all(len(row['flag_trace']) == len(flag_sites) for row in frames)
+        assert {key: count for key, count in flag_accesses.items() if key[0] == 'write'} == {
+            ('write', working_flags, 0xED07): 260, ('write', working_flags, 0xED49): 260,
+            ('write', 0xC701, 0xEEEA): 260, ('write', working_flags, 0xEEFF): 260,
+        }
+        assert {key: count for key, count in flag_accesses.items()
+                if key[0] == 'read' and key[1] in node_flags} == {('read', 0xC701, 0xEEFB): 260}
+        assert {pc: count for (mode, address, pc), count in flag_accesses.items()
+                if mode == 'read' and address == working_flags} == {
+            0xED48: 260, 0xEEE7: 260, 0xEF61: 260, 0xD552: 260,
+            0xD56D: 259, 0xD59F: 259, 0xD5D1: 259, 0xD60A: 259,
+            0xD63F: 259, 0xD674: 259, 0xD6A1: 259,
+        }
         assert sum(packing_phases.values()) == 260
         assert [row['SP'] for row in frames[:4]] == [0x5FF7, 0x5FF9, 0x5FFB, 0x5FFB]
         cycle = frames[4:]
@@ -204,6 +255,14 @@ def main():
         control_flow_sha256=sha256(flow_raw).hexdigest(),
         mask_reads=mask_reads, extra_mask_reads=0, mask_writes=0, header_writes=header_writes,
         watch_controls=controls, continuation=continuation, final=underlying['flight_transition'],
+        Flags=dict(working_address=working_flags, physical_node_field_addresses=sorted(node_flags),
+            original_D3D_opcodes={f'{pc:04X}': raw for pc, raw in flag_sites.items()},
+            accesses=[dict(operation=op, address=address, PC=pc, count=count)
+                      for (op, address, pc), count in sorted(flag_accesses.items())],
+            built_values=dict(Counter(row['flag_trace'][2]['working_flags'] for row in frames)),
+            returned_values=dict(Counter(row['flag_trace'][-1]['working_flags'] for row in frames)),
+            observed_flags_preserved_through_pack_and_reload=True,
+            upper_bits_6_to_1_observed_nonzero=False),
         underlying_result_sha256=sha256(json.dumps(underlying, sort_keys=True).encode()).hexdigest(),
         additional_disk_reads=0, stack_scene_angles_callback_not_assigned=True,
         original_ROM_and_DOS_calls_executed=True, continuous_original_IRQ_clock=True,

@@ -27,8 +27,9 @@ def inspect_station_tail_flag_aliases():
     station,_,banks=make_context()
     assert bytes(station)==disk[entry['offset']:entry['offset']+entry['allocated_length']]
     layout=json.loads((ROOT/'Tools/Disasm/Reports/SourceMap.json').read_bytes())
-    tail=next(row for row in layout if row['slot']==4 and row['kind']=='unclassified' and row['offset']==0x94DE)
-    assert tail['length']==0x10000-0xF4DE
+    tail=[row for row in layout if row['slot']==4 and 0x94DE<=row['offset']<0xA000]
+    assert [(row['offset'],row['length']) for row in tail]==[(0x94DE,22),(0x94F4,2828)]
+    assert b''.join((ROOT/row['path']).read_bytes() for row in tail)==station[0x94DE:]
     physical=next(row for row in layout if row['path']=='Source/Station/Data/InterfaceItems.asm')
     assert physical['offset']==0x90FD and physical['length']==46*16+1
     assert station[0x93DD]==0x80
@@ -70,7 +71,7 @@ def inspect_station_tail_flag_aliases():
         assert memory[0xF4DE:]==template[0xF4DE:]
         results.append(dict(owner_table_index=index,address=address,value=cpu.registers[A]))
     report=dict(passed=True,original_disk_sha256=manifest['sha256'],cases=len(results),
-        physical_station_tail=tail['path'],station_bank_context=0,original_interface_records=46,
+        physical_station_tail=[row['path'] for row in tail],station_bank_context=0,original_interface_records=46,
         cell_owner_code=1,index_pair_high_byte=0,original_DrawPointer_start=0x6413,
         first_flag_read_PC=0x6430,stop_PC=0x6431,reads=results,tail_writes=0,
         original_tail_bytes_preserved=True,invalid_owner_indices_supplied=True,

@@ -17,6 +17,11 @@ B044 читает три пары из страницы 9900. Для каждо�
 [Исходник](../Source/Action/BuildObjectOffsetCoefficients.asm).
 [Отчёт](../Tools/Disasm/Reports/ActionObjectOffsetVectorVerification.json).
 
+В `SPACE.C` этот расчёт занимал последние 165 логических байтов по
+`#FE63..#FF07`. Общие команды, таблицы и адреса изменяемых операндов
+сопоставлены с исходным ACTION.
+[Сравнение с SPACE](ActionArchivedFileEnd.md#конец-spacec-до-размещения-процедур-в-action).
+
 
 ## Регистры и собственные записи
 

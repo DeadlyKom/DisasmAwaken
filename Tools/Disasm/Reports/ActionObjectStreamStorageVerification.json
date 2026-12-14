@@ -632,6 +632,18 @@
         "pointer": 227
       }
     ],
+    "odd_aliases_into_tail_packet": {
+      "indices": [
+        179,
+        181
+      ],
+      "packet": "GipPl",
+      "primitive_index": 19,
+      "alias_start": 59609,
+      "interpreted_header": 6452,
+      "bytes_copied": 123,
+      "source_end_exclusive": 59732
+    },
     "physical_tail_pointer_fixtures": [
       {
         "index": 0,

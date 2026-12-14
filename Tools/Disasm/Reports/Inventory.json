@@ -5,18 +5,18 @@
   "instructions": 50957,
   "physical_bytes_by_kind": {
     "typed_data": 150329,
-    "code": 89432,
-    "binary_resource": 161464,
+    "code": 89434,
+    "binary_resource": 161498,
     "resource": 73728,
-    "unclassified": 4749,
+    "unclassified": 4713,
     "typed": 42
   },
   "ranges_by_kind": {
     "typed_data": 724,
-    "code": 1440,
-    "binary_resource": 257,
+    "code": 1442,
+    "binary_resource": 264,
     "resource": 6,
-    "unclassified": 63,
+    "unclassified": 56,
     "typed": 6
   },
   "full_semantic_analysis_complete": false

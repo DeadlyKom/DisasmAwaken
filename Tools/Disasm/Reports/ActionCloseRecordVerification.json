@@ -24,6 +24,88 @@
   "auxiliary_entry_native_caller_proved": false,
   "nonreturning_bank1_transfer_boundary_checked": true,
   "station_disk_load_executed": false,
+  "archived_docking_gate": {
+    "paired_profiles": 1541,
+    "transitions": [
+      [
+        "return \u2192 return",
+        10
+      ],
+      [
+        "reverse \u2192 reverse",
+        253
+      ],
+      [
+        "reverse \u2192 transfer",
+        1087
+      ],
+      [
+        "transfer \u2192 transfer",
+        191
+      ]
+    ],
+    "archived_source": "awk1.trd:3D-I.a",
+    "archived_source_lines": [
+      699,
+      700,
+      701,
+      702,
+      703,
+      704
+    ],
+    "archived_source_hex": [
+      "068c052c0683545f53544154494f4e",
+      "068c05c32043525348",
+      "8e8f908584858b858d88852091929b8a8e828a8820918e209192808d96888589",
+      "068c053f0682342c03832b534554555029",
+      "068c05c2068243525348",
+      "91929b8a8e828e978d9b8920818b8e8a"
+    ],
+    "archived_class": "T_STATION",
+    "archived_class_definition_hex": "545f53544154494f4e068305660682233132fe978091929c209192808d968888",
+    "archived_machine_file": "awk5.trd:SP.C",
+    "archived_comparison_start": 58638,
+    "current_comparison_start": 58630,
+    "archived_instruction_bytes": 65,
+    "current_instruction_bytes": 68,
+    "archived_code_hex": "3e00a7c0d9e5d9dde1dd7e12fe11c8fe14c8fe12202bddcb18662825dd7e01b7f232e52ffe043019dd7e03b7f23ee52ffe04300ddd7e05b7f24ae52ffe04da136c",
+    "current_code_hex": "3e00a7c0d9e5d9dde1dd7e12fe11c8fe14c8fe12202ec3e46cddcb18662825dd7e01b7f22de52ffe043019dd7e03b7f239e52ffe04300ddd7e05b7f245e52ffe04dae46c",
+    "normalized_byte_differences": [
+      [
+        58659,
+        43,
+        46
+      ],
+      [
+        58671,
+        50,
+        45
+      ],
+      [
+        58683,
+        62,
+        57
+      ],
+      [
+        58695,
+        74,
+        69
+      ],
+      [
+        58701,
+        19,
+        228
+      ]
+    ],
+    "inserted_jump": {
+      "PC": 58652,
+      "target": 27876
+    },
+    "original_class12_checked_bit4": true,
+    "current_root_bypasses_bit4_and_components": true,
+    "CPU_stops_before_transfer_or_reverse": true,
+    "historical_source_assembly_executed": false
+  },
   "maximum_additional_stack_bytes": 4,
   "real_out_and_eight_banks": true,
   "all_joint_inputs_exhausted": false,

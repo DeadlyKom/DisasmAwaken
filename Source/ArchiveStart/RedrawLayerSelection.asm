@@ -5,13 +5,18 @@
                 ; обновление операндов растровых слоёв для прежнего варианта
                 ; In:
                 ;   AF - A, номер варианта 0..11, базовые координаты и пропуски пары уже записаны
+                ;   MaskOffsetPatch равен нулю для записи смежных растров, под входным SP доступны шестнадцать временных байтов
                 ;   выполнены условия WriteLayerVariant и ApplyLayerMasks, исходные таблицы и слои доступны, IRQ и NMI не вмешиваются
                 ; Out:
                 ;   при разных селекторах записаны общие и завершающие плитки, при равных записана пара плиток и стёрта маска
+                ;   при равных селекторах MaskOffsetPatch равен #60, при разных остаётся прежним
+                ;   HL', DE', BC', IY, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
                 ;   HL, DE, BC, AF, AF', IX, SP, R
                 ;   ArchiveStartLayerWork.VariantOffset, OriginX и OriginY, BlendLayerTile.DestPatch, InvertPatch и BlendPatch
                 ;   ApplyOffsetTile.MaskOffsetPatch, ApplyLayerMasks.EndPairPatch, операнды трёх растровых слоёв и временный CPU-стек
+                ; Note:
+                ;   после смены селектора CommitLeftRoute либо CommitRightRoute вызывает RebuildLayerMasks, который снова обнуляет MaskOffsetPatch
                 ; -----------------------------------------
                 ; вычисление смещения варианта как 256 × A / 2 + 256 × A / 4, то есть 192 × A
 Entry:          LD H, A

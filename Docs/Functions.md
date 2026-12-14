@@ -1241,7 +1241,7 @@
 | #D9B0 | [Controls.BuildSmallBodyMasks](../Source/Controls/BuildSmallBodyMasks.asm) | Подготовка строковых масок малой фигуры из упакованной затравки радиуса |
 | #D9DE | [Controls.DrawSmallBody](../Source/Controls/DrawSmallBody.asm) | Рисование малой симметричной фигуры радиуса 2..8 строковыми масками в линейном растре |
 | #DAB9 | [Controls.CompareComponents](../Source/Controls/CompareComponents.asm) | Сравнение двух компонентов после перехода IY к следующей трёхбайтовой записи |
-| #DADE | [Controls.RunTemporaryModule](../Source/Controls/RunTemporaryModule.asm) | Сохранение памяти по банкам, распаковка временного модуля и восстановление полётного кода |
+| #DADE | [Controls.RunTemporaryModule](../Source/Controls/RunTemporaryModule.asm) | Неиспользуемая обёртка сохранения памяти, распаковки временного модуля и восстановления полётного кода |
 | #DC9B | [Controls.RelocateStationReload](../Source/Controls/RelocateStationReload.asm) | Копирование 256 байтов блока загрузки STATIONF в общую RAM и передача управления 4000 |
 | #DCE3 | [Controls.PrepareStationReload](../Source/Controls/PrepareStationReload.asm) | Очистка атрибутов, сохранение 512 байтов состояния и перенос следующей стадии загрузки станции |
 | #DD5D | [Controls.StepWordRandom](../Source/Controls/StepWordRandom.asm) | Обновление двухсловного состояния генератора и возврат XOR его четырёх байтов |

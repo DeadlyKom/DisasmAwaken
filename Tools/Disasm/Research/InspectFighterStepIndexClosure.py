@@ -1,0 +1,125 @@
+"""Замыкание индексов кадров BAR при всех допустимых запросах действий.
+
+Документация: ../../../Docs/FighterAssets.md#область-шагов-при-произвольной-смене-действия
+"""
+
+from collections import defaultdict, deque
+from hashlib import sha256
+import json
+
+from CheckArchiveEngineSource import DISK_OFFSET, PHYSICAL_SIZE, compare_source
+from CheckStationFlightCycle import DISK, ROOT, payload
+from FighterAssetData import decode
+
+
+ORPHAN = range(0x04DC, 0x04EE)
+KEEP_INDEX = range(0x1C, 0x22)
+
+
+def code_context():
+    raw = DISK[DISK_OFFSET:DISK_OFFSET + PHYSICAL_SIZE]
+    instructions = []
+    assert compare_source(raw, instructions_out=instructions) == (1325, 653)
+    operations = dict(instructions)
+    for pc, encoding in (
+        (0x4211, 'DD770F DD BE 18 D8 DD CB 1D 76'),
+        (0x4221, 'DD770F C9 DD7E4F DD7705 AF DD770F C9'),
+        (0x4283, '0600 FE01 CC5842 FE02 CC4E42'),
+        (0x428F, 'FE1C CC4A42 FE1D CC4A42 FE1E CC4A42 FE1F CC4A42 FE20 CC4A42 FE21 CC4A42'),
+        (0x42D4, '1919 5E23 56E1 19'),
+        (0x42DD, 'DD7718 7E23 DD771D 7E23 DD7748 7E23 DD774F'),
+        (0x42F1, 'DD7319 DD721A DD700F'),
+        (0x4309, 'DD5E0F 1600 CB23 CB12 62 6B 292929 B7 ED52 DD5E19 DD561A 19'),
+    ):
+        opcode = bytes.fromhex(encoding)
+        assert pc in operations and raw[pc - 0x4000:pc - 0x4000 + len(opcode)] == opcode
+    states = []
+    for fighter, base in ((0x4842, 0xC000), (0x4895, 0xD000)):
+        offset = fighter - 0x4000
+        assert tuple(raw[offset + item] for item in (5, 6, 15, 16, 24)) == (0, 0xFF, 0, 0, 0)
+        assert int.from_bytes(raw[offset + 13:offset + 15], 'little') == base
+        states.append(dict(address=fighter, BarBase=base, initial_request=0, initial_loaded=0xFF, initial_index=0))
+    return raw, states
+
+
+def load_index(previous_action, index, request):
+    if request in KEEP_INDEX:
+        return index
+    if (previous_action, request) in ((1, 2), (2, 1)):
+        return 9 - index if 1 <= index <= 9 else 8
+    return 0
+
+
+def closure(groups):
+    reached = {(action, 0) for action in range(len(groups))}
+    queue = deque(reached)
+    while queue:
+        action, index = queue.popleft()
+        group = groups[action]
+        # Истечение шага, ожидание сохраняет пару и не расширяет множество.
+        following = (index + 1) & 255
+        if following < group['count']:
+            successors = [(action, following)]
+        elif group['flags'] & 64:
+            successors = [(action, group['repeat'])]
+        else:
+            successors = [(group['next_action'], 0)]
+        # Любой другой допустимый запрос заведомо включает все варианты клавиш.
+        successors.extend((request, load_index(action, index, request))
+                          for request in range(len(groups)) if request != action)
+        for successor in successors:
+            if successor not in reached:
+                reached.add(successor)
+                queue.append(successor)
+    return reached
+
+
+def inspect():
+    raw, physical_fighters = code_context()
+    bar = payload(39)
+    pointers, groups, _, _ = decode(bar, [payload(slot) for slot in range(40, 44)])
+    group_by_offset = {group['offset']: group for group in groups}
+    action_groups = []
+    for action, offset in enumerate(pointers):
+        group = group_by_offset[offset]
+        count, flags, repeat, next_action = bar[offset:offset + 4]
+        assert group['count'] == count and flags in (0, 64)
+        assert next_action < 36 and (not flags or repeat < count)
+        action_groups.append(dict(action=action, offset=offset, count=count, flags=flags,
+                                  repeat=repeat, next_action=next_action))
+    assert len(set(pointers)) == 36 and set(group_by_offset) - set(pointers) == {ORPHAN.start}
+    assert group_by_offset[ORPHAN.start]['end'] == ORPHAN.stop
+    reached = closure(action_groups)
+    checked = defaultdict(list)
+    out_of_group = []
+    for action, index in sorted(reached):
+        group = action_groups[action]
+        offset = group['offset'] + 4 + 14 * index
+        touched = range(offset, offset + 14)
+        assert len(touched) == 14 and all(byte not in ORPHAN for byte in touched)
+        checked[action].append(index)
+        if index >= group['count']:
+            assert action in KEEP_INDEX
+            out_of_group.append(dict(action=action, index=index, file_offset=offset))
+    assert len(reached) == 225 and len(out_of_group) == 22
+    assert max(index for _, index in reached) == 16
+    # Без предела счётчика группа перед #04DC дала бы то же смещение как шаг 2.
+    preceding = action_groups[11]
+    assert preceding['offset'] + 4 + 14 * preceding['count'] == ORPHAN.start
+    assert preceding['count'] == 2 and checked[11] == [0, 1]
+    return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                archive_engine_sha256=sha256(raw).hexdigest(), BAR_sha256=sha256(bar).hexdigest(),
+                physical_fighters=physical_fighters, pairs=len(reached), header_pointer_count=len(pointers),
+                groups=[row | dict(indices=checked[row['action']]) for row in action_groups],
+                out_of_group_read_windows=out_of_group, unindexed_window=[ORPHAN.start, ORPHAN.stop],
+                immediately_preceding_action=11, header_and_step_reads_into_unindexed_window=0,
+                includes_all_requests_0_to_35=True, intact_BAR_fighter_fields_and_bases_required=True,
+                excludes_all_other_accesses_to_unindexed_window=False, CPU_execution=False,
+                assembly_executed=False, native_execution=False)
+
+
+if __name__ == '__main__':
+    result = inspect()
+    report = ROOT / 'Tools/Disasm/Reports/FighterStepIndexClosureInspection.json'
+    report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    print('Проверены 225 пар действия и шага, окно группы #04DC счётчиком не выбирается')

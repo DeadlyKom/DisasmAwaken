@@ -1,0 +1,277 @@
+{
+  "passed": true,
+  "field_span": [
+    4,
+    12
+  ],
+  "exact_record": "394b06000000000000000000e8030f01",
+  "patterns": {
+    "inner": {
+      "left": "394b0600",
+      "gap": 8,
+      "right": "e8030f01",
+      "record_shift": 0
+    },
+    "outer": {
+      "left": "ffffffffffffffffff00ff80",
+      "gap": 16,
+      "right": "000000000001ff0000000000",
+      "record_shift": 12
+    }
+  },
+  "controls": {
+    "nonzero_middle": "394b06005678123401020304e8030f01",
+    "different_outer_record": "314188765678123401020304f4010800",
+    "record_without_context": true,
+    "truncated_context_rejected": true
+  },
+  "original_slots": [
+    {
+      "slot": 4,
+      "name": "STATIONF",
+      "file_offset": 14512,
+      "disk_offset": 100016,
+      "record": "394b06000000000000000000e8030f01"
+    },
+    {
+      "slot": 11,
+      "name": "SAVE1",
+      "file_offset": 117,
+      "disk_offset": 233333,
+      "record": "394b06000000000000000000e8030f01"
+    },
+    {
+      "slot": 12,
+      "name": "SAVE2",
+      "file_offset": 117,
+      "disk_offset": 233845,
+      "record": "394b06000000000000000000e8030f01"
+    },
+    {
+      "slot": 13,
+      "name": "SAVE3",
+      "file_offset": 117,
+      "disk_offset": 234357,
+      "record": "394b06000000000000000000e8030f01"
+    },
+    {
+      "slot": 14,
+      "name": "SAVE4",
+      "file_offset": 117,
+      "disk_offset": 234869,
+      "record": "394b06000000000000000000e8030f01"
+    },
+    {
+      "slot": 15,
+      "name": "SAVE5",
+      "file_offset": 117,
+      "disk_offset": 235381,
+      "record": "00000000000000000000000000000000"
+    },
+    {
+      "slot": 16,
+      "name": "SAVE0",
+      "file_offset": 117,
+      "disk_offset": 235893,
+      "record": "394b06000000000000000000e8030f01"
+    }
+  ],
+  "original": {
+    "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "direct": [
+      {
+        "offset": 100016,
+        "record": "394b06000000000000000000e8030f01",
+        "matched_anchors": [
+          "inner",
+          "outer"
+        ]
+      },
+      {
+        "offset": 233333,
+        "record": "394b06000000000000000000e8030f01",
+        "matched_anchors": [
+          "inner",
+          "outer"
+        ]
+      },
+      {
+        "offset": 233845,
+        "record": "394b06000000000000000000e8030f01",
+        "matched_anchors": [
+          "inner",
+          "outer"
+        ]
+      },
+      {
+        "offset": 234357,
+        "record": "394b06000000000000000000e8030f01",
+        "matched_anchors": [
+          "inner",
+          "outer"
+        ]
+      },
+      {
+        "offset": 234869,
+        "record": "394b06000000000000000000e8030f01",
+        "matched_anchors": [
+          "inner",
+          "outer"
+        ]
+      },
+      {
+        "offset": 235893,
+        "record": "394b06000000000000000000e8030f01",
+        "matched_anchors": [
+          "inner",
+          "outer"
+        ]
+      }
+    ],
+    "decoded_streams": 35,
+    "packed": []
+  },
+  "members": [
+    {
+      "archive": "ArchiveAwakenAuthor.zip",
+      "member": "AWAKEN_D.SCL",
+      "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+      "direct": [],
+      "decoded_streams": 24,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSDC.zip",
+      "member": "AWAK_SDC.SCL",
+      "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "direct": [
+        {
+          "offset": 26433,
+          "record": "394b06000000000000000000e8030f01",
+          "matched_anchors": [
+            "inner",
+            "outer"
+          ]
+        },
+        {
+          "offset": 159750,
+          "record": "394b06000000000000000000e8030f01",
+          "matched_anchors": [
+            "inner",
+            "outer"
+          ]
+        },
+        {
+          "offset": 160262,
+          "record": "394b06000000000000000000e8030f01",
+          "matched_anchors": [
+            "inner",
+            "outer"
+          ]
+        },
+        {
+          "offset": 160774,
+          "record": "394b06000000000000000000e8030f01",
+          "matched_anchors": [
+            "inner",
+            "outer"
+          ]
+        },
+        {
+          "offset": 161286,
+          "record": "394b06000000000000000000e8030f01",
+          "matched_anchors": [
+            "inner",
+            "outer"
+          ]
+        },
+        {
+          "offset": 162310,
+          "record": "394b06000000000000000000e8030f01",
+          "matched_anchors": [
+            "inner",
+            "outer"
+          ]
+        }
+      ],
+      "decoded_streams": 20,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk1.trd",
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "direct": [],
+      "decoded_streams": 5,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk2.trd",
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "direct": [],
+      "decoded_streams": 3,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk3.trd",
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk4.trd",
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk5.trd",
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "direct": [],
+      "decoded_streams": 19,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk6.trd",
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "direct": [],
+      "decoded_streams": 16,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSpace.zip",
+      "member": "SPACE.SCL",
+      "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveMortalKombatDemo02.zip",
+      "member": "MKDEMO2.SCL",
+      "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveCity53.zip",
+      "member": "CITY53.SCL",
+      "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+      "direct": [],
+      "decoded_streams": 22,
+      "packed": []
+    }
+  ],
+  "decoded_streams": 144,
+  "both_contexts_changed_not_covered": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

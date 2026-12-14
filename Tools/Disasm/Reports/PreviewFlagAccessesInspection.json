@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "5a73250cc78c03a1d45f187f2919e989338bcbdc5c586e5d4fb43476dc97c28e",
+  "producer_sha256": "c5e6d0efbd361e6cad0d334da450d3e5d1bf2e6b13255eb4b1ac46bec3468b20",
   "input_sha256": {
     "ControlFlow.json": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
     "Functions.json": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4"
@@ -12,12 +12,12 @@
     "Source/D3D/BuildPreviewModelMatrix.asm": "803b80f5c36c9fa2069bc9f3f972863b3b47adf17805f24a2d62452b26817641",
     "Source/D3D/BuildPreviewQueue.asm": "aa7371803599f57bebdd2add6bb0312d2b8638d11d1a0da5a155dbe4e7d9e0bc",
     "Source/D3D/ComposePreviewMatrix.asm": "29aac371304a6bdf53db81516b659700ed2209c09d49e110f6bacff58b23947e",
-    "Source/D3D/InsertPreviewQueue.asm": "0bbf37fa52434e3356101b9491a1f734011b049b37c7cc8a0fcf43f4824f38a4",
+    "Source/D3D/InsertPreviewQueue.asm": "87a05189e89177df0b20cb82ef465c58342d49209f79cb0aafc58bf7f6dc29ff",
     "Source/D3D/LookupPreviewProductB.asm": "eee09afee26f27b61b1106e6a792de01e12b187c6ecb423e890533028cf1d317",
     "Source/D3D/LookupPreviewProductC.asm": "0d47edfe5806a8e11f6c26147bfb4db24ef180e40696ea9a38750687fff1f254",
     "Source/D3D/LookupPreviewProductD.asm": "159ec9fe6d4c01df98e80b9bab952894b1681fa74c129e8cee23e03128604ea4",
     "Source/D3D/LookupPreviewProductE.asm": "fc115855aa8366935141bd29415292dff1428e0ffb398b50e89ceb3338d4fdbe",
-    "Source/D3D/RenderPreviewQueue.asm": "ac102e32ef89dcf9557cd8a664eb33102437f404b19711c88d2b79322bcc3a1b"
+    "Source/D3D/RenderPreviewQueue.asm": "bb4ad92c587e781c45108b14642167d0f5c0b955d43001ff43ad84ade4fe3fa3"
   },
   "physically_checked_instructions": 50959,
   "checked_by_region": {
@@ -134,6 +134,33 @@
       "role": "model_matrix_base"
     }
   ],
+  "queue_node_flags": {
+    "addresses": [
+      50945,
+      50959,
+      50973,
+      50987,
+      51001,
+      51015,
+      51029,
+      51043,
+      51057,
+      51071,
+      51085,
+      51099,
+      51113,
+      51127,
+      51141,
+      51155,
+      51169,
+      51183
+    ],
+    "all_initial_flags_zero": true,
+    "absolute_references": [],
+    "immediate_pointers": [],
+    "overlapping_word_read_control_passed": true,
+    "runtime_use_through_indexed_and_stack_operands_unchanged": true
+  },
   "reader_writer_prefixes": {
     "seed": [
       {

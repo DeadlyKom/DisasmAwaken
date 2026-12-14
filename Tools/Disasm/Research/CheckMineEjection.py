@@ -3,6 +3,7 @@
 Документация: ../../../Docs/ActionObjectRecords.md
 """
 import contextlib
+from collections import Counter
 from hashlib import sha256
 import io
 import json
@@ -45,6 +46,26 @@ def inspect():
         for name, branch in results.items()}
     assert field11_reads['idle'] == 0 and field11_reads['eject_mine'] > 0
     assert eject['watched_entry_visits']['Action.HandleLinkedTargetState.CheckLinked'] > 0
+    traces = {name:branch['field11_branch_trace'] for name,branch in results.items()}
+    comparisons = traces['eject_mine']['comparisons']
+    assert not traces['idle']['comparisons']
+    branches = Counter()
+    for row in comparisons:
+        branches[row['threshold'],row['next_PC']] += row['count']
+    overlay_returns = traces['eject_mine']['linked_overlay_returns']
+    missile_window = traces['eject_mine']['initial_missile_window_test']
+    assert sum(branches.values()) == field11_reads['eject_mine'] == 118
+    assert sum(row['count'] for row in overlay_returns) == sum(
+        count for (_,pc),count in branches.items() if pc==0xF217)
+    assert sum(row['count'] for row in missile_window) == sum(
+        count for (_,pc),count in branches.items() if pc==0xF222)
+    idle_panel, eject_panel = idle['player_panel_trace'], eject['player_panel_trace']
+    assert idle_panel['before_hex'] == idle_panel['after_hex'] == eject_panel['before_hex'] == eject_panel['after_hex']
+    extra_panel_reads = [row for row in eject_panel['accesses'] if row not in idle_panel['accesses']]
+    assert extra_panel_reads == [dict(operation='read',address=0xA790,PC=0x6494,code_bank=5,value=0,count=1)]
+    assert [row for row in eject_panel['accesses'] if row not in extra_panel_reads] == idle_panel['accesses']
+    assert all(row['operation']=='read' and row['address'] in (0xA78C,0xA78F,0xA790,0xA794)
+               for row in eject_panel['accesses'])
     # Проверка фактического чтения производного адреса, код списка не указывает созданную мину.
     indirection = eject['candidate_indirection']
     assert indirection['enabled'] and indirection['alias_base'] == 0xAE80
@@ -72,6 +93,12 @@ def inspect():
         checkpoint_RAM_sha256=eject['checkpoint_RAM_sha256'],
         original_disk_sha256=eject['original_disk_sha256'], keyboard_binding=binding,
         field11_reads=field11_reads, mine_record_at_frame_512=child,
+        field11_branch_counts=[dict(threshold=threshold,next_PC=pc,count=count)
+                               for (threshold,pc),count in sorted(branches.items())],
+        linked_overlay_returns=overlay_returns, initial_missile_window_test=missile_window,
+        later_missile_window_checks=traces['eject_mine']['later_missile_window_checks'],
+        player_panel_extra_reads_after_ejection=extra_panel_reads,
+        player_panel_unchanged_in_both_profiles=True,
         candidate_code=0x36, candidate_address=0xAE80, mine_address=0xA180,
         availability_reads=availability, candidate_link_stores=stores,
         candidate_alias_matches_original_code_at_start_and_end=True,

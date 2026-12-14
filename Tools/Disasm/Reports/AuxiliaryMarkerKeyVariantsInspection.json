@@ -1,0 +1,509 @@
+{
+  "passed": true,
+  "first_key_anchor": "394b0600",
+  "controls": [
+    {
+      "format": "early50",
+      "keys_at_start_and_slot2": {
+        "0": "394b0600",
+        "2": "fedcba98"
+      },
+      "changed_positive_code_detected": true,
+      "incompatible_final_code_rejected": true
+    },
+    {
+      "format": "late50",
+      "keys_at_start_and_slot2": {
+        "0": "394b0600",
+        "2": "fedcba98"
+      },
+      "changed_positive_code_detected": true,
+      "incompatible_final_code_rejected": true
+    },
+    {
+      "format": "current10",
+      "keys_at_start_and_slot2": {
+        "0": "394b0600",
+        "2": "fedcba98"
+      },
+      "changed_positive_code_detected": true,
+      "incompatible_final_code_rejected": true
+    },
+    {
+      "format": "neighbors10",
+      "all_keys_and_codes_replaced": true,
+      "clipped_first_or_last_anchor_rejected": true
+    },
+    {
+      "format": "neighbors50",
+      "all_keys_and_codes_replaced": true,
+      "clipped_first_or_last_anchor_rejected": true
+    }
+  ],
+  "original": {
+    "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "bytes": 655360,
+    "direct": [
+      {
+        "kind": "current10",
+        "offset": 100219,
+        "codes_offset": 100259,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "current10",
+        "offset": 233536,
+        "codes_offset": 233576,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "current10",
+        "offset": 234048,
+        "codes_offset": 234088,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "current10",
+        "offset": 234560,
+        "codes_offset": 234600,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "current10",
+        "offset": 235072,
+        "codes_offset": 235112,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "current10",
+        "offset": 236096,
+        "codes_offset": 236136,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "neighbors10",
+        "offset": 100219,
+        "codes_offset": 100259,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "neighbors10",
+        "offset": 233536,
+        "codes_offset": 233576,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "neighbors10",
+        "offset": 234048,
+        "codes_offset": 234088,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "neighbors10",
+        "offset": 234560,
+        "codes_offset": 234600,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "neighbors10",
+        "offset": 235072,
+        "codes_offset": 235112,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "neighbors10",
+        "offset": 236096,
+        "codes_offset": 236136,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "000001010101010101010081"
+      },
+      {
+        "kind": "neighbors10",
+        "offset": 251901,
+        "codes_offset": 251941,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "010000000000000000008081"
+      },
+      {
+        "kind": "neighbors10",
+        "offset": 281597,
+        "codes_offset": 281637,
+        "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+        "nonzero_keys": {
+          "0": "394b0600"
+        },
+        "codes": "010000000000000000008081"
+      }
+    ],
+    "decoded_streams": 35,
+    "packed": [],
+    "member": "original"
+  },
+  "members": [
+    {
+      "archive": "ArchiveAwakenAuthor.zip",
+      "member": "AWAKEN_D.SCL",
+      "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+      "bytes": 195127,
+      "direct": [],
+      "decoded_streams": 24,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSDC.zip",
+      "member": "AWAK_SDC.SCL",
+      "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "bytes": 303253,
+      "direct": [
+        {
+          "kind": "current10",
+          "offset": 26636,
+          "codes_offset": 26676,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "current10",
+          "offset": 159953,
+          "codes_offset": 159993,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "current10",
+          "offset": 160465,
+          "codes_offset": 160505,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "current10",
+          "offset": 160977,
+          "codes_offset": 161017,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "current10",
+          "offset": 161489,
+          "codes_offset": 161529,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "current10",
+          "offset": 162513,
+          "codes_offset": 162553,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "neighbors10",
+          "offset": 26636,
+          "codes_offset": 26676,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "neighbors10",
+          "offset": 159953,
+          "codes_offset": 159993,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "neighbors10",
+          "offset": 160465,
+          "codes_offset": 160505,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "neighbors10",
+          "offset": 160977,
+          "codes_offset": 161017,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "neighbors10",
+          "offset": 161489,
+          "codes_offset": 161529,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "neighbors10",
+          "offset": 162513,
+          "codes_offset": 162553,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "000001010101010101010081"
+        },
+        {
+          "kind": "neighbors10",
+          "offset": 178318,
+          "codes_offset": 178358,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "010000000000000000008081"
+        },
+        {
+          "kind": "neighbors10",
+          "offset": 208014,
+          "codes_offset": 208054,
+          "keys_sha256": "3ea3738e1b49592accbd3d8f9e37e6d35dada820c619de035653c64c765d0f8b",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "010000000000000000008081"
+        }
+      ],
+      "decoded_streams": 20,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk1.trd",
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "bytes": 655360,
+      "direct": [
+        {
+          "kind": "early50",
+          "offset": 522747,
+          "codes_offset": 522947,
+          "keys_sha256": "107e95fa263d992e8c24dcd2c973936d063e1a0acfbf78a8706a265f1c47f3f3",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080"
+        },
+        {
+          "kind": "neighbors50",
+          "offset": 522747,
+          "codes_offset": 522947,
+          "keys_sha256": "107e95fa263d992e8c24dcd2c973936d063e1a0acfbf78a8706a265f1c47f3f3",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080"
+        }
+      ],
+      "decoded_streams": 5,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk2.trd",
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "bytes": 655360,
+      "direct": [],
+      "decoded_streams": 3,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk3.trd",
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "bytes": 655360,
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk4.trd",
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "bytes": 655360,
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk5.trd",
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "bytes": 655360,
+      "direct": [
+        {
+          "kind": "early50",
+          "offset": 507641,
+          "codes_offset": 507841,
+          "keys_sha256": "107e95fa263d992e8c24dcd2c973936d063e1a0acfbf78a8706a265f1c47f3f3",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080"
+        },
+        {
+          "kind": "neighbors50",
+          "offset": 507641,
+          "codes_offset": 507841,
+          "keys_sha256": "107e95fa263d992e8c24dcd2c973936d063e1a0acfbf78a8706a265f1c47f3f3",
+          "nonzero_keys": {
+            "0": "394b0600"
+          },
+          "codes": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080"
+        }
+      ],
+      "decoded_streams": 19,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk6.trd",
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "bytes": 655360,
+      "direct": [],
+      "decoded_streams": 16,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSpace.zip",
+      "member": "SPACE.SCL",
+      "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "bytes": 67681,
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveMortalKombatDemo02.zip",
+      "member": "MKDEMO2.SCL",
+      "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+      "bytes": 249623,
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveCity53.zip",
+      "member": "CITY53.SCL",
+      "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+      "bytes": 265569,
+      "direct": [],
+      "decoded_streams": 22,
+      "packed": []
+    }
+  ],
+  "decoded_streams": 144,
+  "both_keys_and_codes_can_vary_within_checked_layout": true,
+  "neighbor_anchors": {
+    "before": "ffffffffffffffffffffffff802200000000000000000000",
+    "after": "00800081008000fb01fd01df02df017f017f040000050000008100fd02fe04"
+  },
+  "additional_matches_without_key_or_code_constraints": 4,
+  "additional_archive_matches_by_scl_file": {
+    "ACTION": {
+      "archived_slot": 14,
+      "original_slot": 17,
+      "file_offset": 15613,
+      "archive_offset": 178318,
+      "sha256": "91b318ebb8bd9242188d38c1440bfb42a55838eedac376e70a4b7adcf25eed79"
+    },
+    "DATAS": {
+      "archived_slot": 15,
+      "original_slot": 18,
+      "file_offset": 4349,
+      "archive_offset": 208014,
+      "sha256": "91b318ebb8bd9242188d38c1440bfb42a55838eedac376e70a4b7adcf25eed79"
+    }
+  },
+  "save5_catalog_checked_separately": {
+    "slot": 15,
+    "file_offset": 320,
+    "bytes_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "changed_first_keys_and_codes_covered_when_both_neighbors_match": true,
+  "changed_size_or_both_neighbors_changed_covered": false,
+  "current_slot_entity_names_established": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

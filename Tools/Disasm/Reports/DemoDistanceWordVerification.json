@@ -1,0 +1,187 @@
+{
+  "passed": true,
+  "demo_scl_sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+  "uncompressed_payload_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+  "physical_prefix_offset": 5244,
+  "runtime_prefix": 29097,
+  "prefix_bytes": "2a61921e007ca720041e017d1fa7c84f2af4927ca7c079bdd8",
+  "distance": 37620,
+  "after_check": 29122,
+  "profiles": [
+    {
+      "fallback": 0,
+      "preferred": 0,
+      "available": 0,
+      "low_values": [
+        0,
+        1,
+        127,
+        128,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "empty_fuel": 1280
+      }
+    },
+    {
+      "fallback": 1,
+      "preferred": 0,
+      "available": 0,
+      "low_values": [
+        0,
+        1,
+        127,
+        128,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "empty_fuel": 1280
+      }
+    },
+    {
+      "fallback": 2,
+      "preferred": 0,
+      "available": 1,
+      "low_values": [
+        0,
+        1,
+        2,
+        127,
+        128,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "accepted": 2,
+        "high_distance_byte": 1530,
+        "low_byte_over_available": 4
+      }
+    },
+    {
+      "fallback": 14,
+      "preferred": 0,
+      "available": 7,
+      "low_values": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        127,
+        128,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "accepted": 4,
+        "high_distance_byte": 2040,
+        "low_byte_over_available": 4
+      }
+    },
+    {
+      "fallback": 255,
+      "preferred": 0,
+      "available": 127,
+      "low_values": [
+        0,
+        1,
+        126,
+        127,
+        128,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "accepted": 4,
+        "high_distance_byte": 1530,
+        "low_byte_over_available": 2
+      }
+    },
+    {
+      "fallback": 255,
+      "preferred": 1,
+      "available": 1,
+      "low_values": [
+        0,
+        1,
+        2,
+        127,
+        128,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "accepted": 2,
+        "high_distance_byte": 1530,
+        "low_byte_over_available": 4
+      }
+    },
+    {
+      "fallback": 255,
+      "preferred": 7,
+      "available": 7,
+      "low_values": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        127,
+        128,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "accepted": 4,
+        "high_distance_byte": 2040,
+        "low_byte_over_available": 4
+      }
+    },
+    {
+      "fallback": 0,
+      "preferred": 128,
+      "available": 128,
+      "low_values": [
+        0,
+        1,
+        127,
+        128,
+        129,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "accepted": 4,
+        "high_distance_byte": 1530,
+        "low_byte_over_available": 2
+      }
+    },
+    {
+      "fallback": 0,
+      "preferred": 255,
+      "available": 255,
+      "low_values": [
+        0,
+        1,
+        127,
+        128,
+        254,
+        255
+      ],
+      "high_values": 256,
+      "outcomes": {
+        "accepted": 6,
+        "high_distance_byte": 1530
+      }
+    }
+  ],
+  "runs": 14336,
+  "original_prefix_steps": true,
+  "host_prepared_CPU_and_RAM": true,
+  "transfer_and_effect_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

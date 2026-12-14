@@ -36,9 +36,18 @@ def main():
         '6E C6 74 0E C1 70 77 C1 76 81 C1 6D 89 C1 65 91 C1 4B 99 C1 52 A7 C1')
     assert current[0x0A67:0x0A8F] == old[0x0A67:0x0A8F] == bytes(40)
     assert current[0x0A8F:0x0AA5] == old[0x0A8F:0x0AA5] == script[:22]
+    assert old[0x0A8F:] == script + b'\x00' and len(script) == 1500
+    for offset, prefix in ((0x003A, '2167CAD9CDD0C7'), (0x00A1, '217BCAD9CDC3C7')):
+        raw = bytes.fromhex(prefix)
+        assert old[offset:offset + len(raw)] == current[offset:offset + len(raw)] == raw
+    archived_brackets = [(0xCA8F + index, chr(value)) for index, value in enumerate(script)
+                         if value in b'()']
+    assert archived_brackets == [(0xCBC1, '('), (0xCBC7, ')'), (0xCFDE, '('), (0xCFE4, ')')]
     result = dict(passed=True, archive_sha256=digest, source='awk6.trd:LANG.a',
                   argument_buffer=[0xCA67, 0xCA7B], additional_buffer=[0xCA7B, 0xCA8F],
                   known_assignment_words_bytes=10, published_tail=[0xCA85, 0xCA8F],
+                  archived_script_bytes=len(script), archived_brackets=archived_brackets,
+                  archived_expression_entry_prefixes_match=True,
                   script_start=0xCA8F, assembly_executed=False, native_execution=False)
     path = ROOT / 'Tools/Disasm/Reports/LangArchivedBuffersVerification.json'
     path.write_text(json.dumps(result, indent=2) + '\n', 'utf-8')

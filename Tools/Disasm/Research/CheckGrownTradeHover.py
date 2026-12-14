@@ -13,7 +13,161 @@ from CheckMusic import PC, SP
 from CheckTradeMapOrderAlias import Memory
 from CheckTradePanelHover import make_late_mouse_interrupt
 from ProbeShipPreviewCallbacks import Trace, Fixture
+from CheckStationFlightCycle import payload
 from types import SimpleNamespace
+
+
+def inspect_original_cargo_field_width(lang, script_end):
+    """Границы обращений строчной команды g исходного сценария."""
+    instructions = {
+        0xC30A: 'd90601d91110cacd18c9211ac3c3eec7',
+        0xC31A: '29115298195e1600c9',
+        0xC4E6: 'e1260029195e1600c9',
+        0xC5C1: '115398c3e6c4',
+        0xC685: 'cd0ac3',
+        0xC6B4: '77',
+        0xC7F7: 'fe2e',
+        0xCA13: '63c1c5',
+    }
+    for pc, opcodes in instructions.items():
+        expected = bytes.fromhex(opcodes)
+        offset = pc - 0xC000
+        assert lang[offset:offset+len(expected)] == expected
+
+    script = lang[0xA8F:script_end]
+    next_symbols = b']+=-,-=-,*),-,'
+    offsets = [offset for offset, byte in enumerate(script) if byte == ord('g')]
+    actual_symbols = bytes(script[offset+1] for offset in offsets)
+    assert actual_symbols == next_symbols
+    assert not any(symbol == ord('.') or 48 <= symbol <= 57 for symbol in actual_symbols)
+
+    watched = set(range(0x9904, 0x990A))
+    quantity_addresses = {0x9852+2*index for index in range(256)}
+    price_addresses = {0x9853+2*index for index in range(256)}
+    assert watched & quantity_addresses == {0x9904, 0x9906, 0x9908}
+    assert watched & price_addresses == {0x9905, 0x9907, 0x9909}
+    return dict(
+        original_g_tokens=[dict(address=0xCA8F+offset, next_symbol=chr(symbol))
+                           for offset, symbol in zip(offsets, actual_symbols)],
+        byte_indices_checked=256, original_opcode_and_suffix_table_checked=True,
+        direct_quantity_addresses_in_window=sorted(watched & quantity_addresses),
+        price_suffix_addresses_in_window=sorted(watched & price_addresses),
+        price_suffix_present_in_original_g_tokens=False,
+        applies_only_to_cargo_field_reads_and_same_address_writes=True,
+    )
+
+
+def check_saved_quantity_tail():
+    class ObservedMemory(Memory):
+        recording = False
+
+        def __setitem__(self,address,value):
+            if self.recording and isinstance(address,int) and 0x9904 <= address <= 0x9909:
+                self.tail_writes.append((self.registers[PC],address,value))
+            super().__setitem__(address,value)
+
+    _,_,base = make_context()
+    lang = payload(5)
+    base[6][:len(lang)] = lang
+    script_end = lang.index(0,0xA8F)+1
+    assert script_end-0xA8F == 1161
+    field_width = inspect_original_cargo_field_width(lang, script_end)
+    cases = []
+    for height,cargo_base,expected_extent in ((14,17,72),(15,9,80),(16,1,88),(19,17,104)):
+        tracker,snapshot = grow_panel(trade_panel_growth_only=True,return_growth_memory=True,trade_height=height)
+        for leaves in (False,True):
+            banks = [bank.copy() for bank in base]
+            for bank,origin in ((5,0x4000),(2,0x8000),(0,0xC000)):
+                banks[bank][:] = snapshot[origin:origin+0x4000]
+            fixture = Fixture(banks,memory_type=ObservedMemory)
+            memory,cpu = fixture.memory,fixture.sim
+            memory.registers = cpu.registers
+            geometry = bytes(memory[0xF31D:0xF32D])
+            assert geometry[:4] == bytes((0,0,25,height))
+            initial_tail = bytes(memory[0x9904:0x990A])
+            assert initial_tail == bytes.fromhex('50 FF 64 00 00 00')
+            put(memory,0x9CA6,[0,0xE0])
+            put(memory,0xE000,[0x71,0x70,1,1])
+            put(memory,0x7026,[cargo_base,0])
+            memory[0x7068] = 0xFF
+
+            def until(stop,wake=False):
+                previous = None
+                for _ in range(220000):
+                    pc = cpu.registers[PC]
+                    if pc == stop:
+                        return previous
+                    previous = pc
+                    if wake and memory[pc] == 0x76:
+                        fixture.wake(pc)
+                    else:
+                        cpu.run()
+                raise AssertionError((height,cargo_base,leaves,hex(stop),hex(cpu.registers[PC])))
+
+            def begin(address,**registers):
+                put(memory,0x7FFE,[0xFF,0x3F])
+                cpu.registers[:] = get_registers(dict(PC=address,SP=0x7FFE,IY=0x5C3A,I=0x80,**registers),
+                                                {'iff':1,'im':2},False)
+
+            begin(0xC233,BC=0,DE=(height << 8)|25)
+            until(0x3FFF)
+            begin(0x7154)
+            until(0x3FFF)
+            begin(0x708E,HL=cargo_base)
+            until(0x3FFF)
+            hover_rows = memory[0x7063]
+            assert hover_rows*8 == expected_extent
+            put(memory,0x6307,[50,35])
+            begin(0x6FEE,IX=0xF31D)
+            previous_pc = until(0xA337)
+            assert cpu.registers[4] == expected_extent
+            interrupt = make_late_mouse_interrupt(fixture,leaves)
+            interrupt(previous_pc)
+            assert memory[0x6308] == (0 if leaves else 35)
+            until(0x3FFF)
+            row = memory[0x7068]
+            assert row == (expected_extent if leaves else 0)
+            assert bytes(memory[0xF31D:0xF32D]) == geometry and memory[0x7026:0x7028] == [cargo_base,0]
+            index = cargo_base+row
+            memory[0x984A],memory[0x9851] = 255,255
+            put(memory,0x9852,bytes(60))
+            put(memory,0x988E,bytes(52))
+            put(memory,0x98F6,bytes(14))
+            put(memory,0x984E,bytes(2))
+            put(memory,0x9555+2*index,[1,1])
+            put(memory,0x6E8B,[10,0])
+            put(memory,0x9CA6,[0xDE,0xF3])
+            put(memory,0xF3DE,[0x8A,0x6E,1,1])
+            put(memory,0xF0FD,[0,0,31,8])
+            put(memory,0x7F36,[0,0])
+            assert bytes(memory[0x9904:0x990A]) == initial_tail
+            cargo_before = memory[0x9852+2*index]
+            memory.tail_writes,memory.order_writes,memory.recording = [],[],True
+            begin(0x7044,A=10)
+            until(0x3FFF,wake=True)
+            memory.recording = False
+            changed = index == 89
+            assert cpu.registers[SP] == 0x8000 and memory.o7ffd == memory[0x6306] == 0x10
+            assert memory.tail_writes == ([(0xC6B4,0x9904,0x4F)] if changed else [])
+            assert bytes(memory[0x9904:0x990A]) == ((b'\x4F'+initial_tail[1:]) if changed else initial_tail)
+            assert memory[0x984E:0x9850] == [int(bool(cargo_before & 0x7F)),0], (height,index,cargo_before)
+            assert bytes(memory.banks[6][0xA8F:script_end]) == lang[0xA8F:script_end]
+            cases.append(dict(height=height,cargo_base=cargo_base,hover_rows=hover_rows,cargo_row=row,
+                index=index,pointer_leaves=leaves,cargo_before=cargo_before,
+                IRQ_steps=interrupt.observation['steps'],tail_writes=memory.tail_writes,
+                full_trade_wrapper_returned=True))
+    assert sum(bool(row['tail_writes']) for row in cases)==3
+    result = dict(passed=True,original_disk_sha256=tracker['original_disk_sha256'],cases=cases,
+                  producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                  geometry_producer_sha256=tracker['source_script_sha256'],
+                  original_cargo_field_width=field_width,
+                  original_tracker_and_IRQ_executed=True,original_script_preserved=True,
+                  geometry_cargo_row_and_hover_rows_not_injected=True,
+                  cargo_base_external_frames_and_first_hit_prepared=True,complete_game_setup_executed=False,
+                  original_author_usage_proved=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/TradeSavedQuantityTailVerification.json').write_text(
+        json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(dict(passed=True,cases=len(cases),writes=3)))
 
 
 def check(real_irq=False, dispatch_click=False, finish_redraw=False):

@@ -1,0 +1,635 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "map_callback": [
+    {
+      "callback_PC": 40586,
+      "callback": 31428,
+      "callback_SP": 24559,
+      "close_caller_return": 52222,
+      "incoming_DE": 45,
+      "saved_HL": 31051,
+      "mouse_input": {
+        "phase": "first_press_chord",
+        "frame": 4,
+        "ports": [
+          66,
+          218,
+          252
+        ],
+        "release_after_button_samples": 8
+      },
+      "MainLoop_close_input": null,
+      "active_key": 3,
+      "list_before_callback": [
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        }
+      ],
+      "entered_original_callback": true,
+      "close_return_SP": 24565,
+      "list_after_callback": [
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31569,
+          "key": 21
+        },
+        {
+          "pointer": 31992,
+          "key": 18
+        },
+        {
+          "pointer": 30351,
+          "key": 19
+        },
+        {
+          "pointer": 31656,
+          "key": 12
+        },
+        {
+          "pointer": 31774,
+          "key": 13
+        },
+        {
+          "pointer": 31870,
+          "key": 14
+        },
+        {
+          "pointer": 31926,
+          "key": 15
+        },
+        {
+          "pointer": 32036,
+          "key": 17
+        },
+        {
+          "pointer": 32083,
+          "key": 16
+        },
+        {
+          "pointer": 28072,
+          "key": 11
+        },
+        {
+          "pointer": 30860,
+          "key": 20
+        }
+      ],
+      "returned_to_RepaintItemCore": true
+    }
+  ],
+  "contract_choice": {
+    "frames": [
+      {
+        "ports": [
+          46,
+          166,
+          255
+        ],
+        "button_samples": [
+          255
+        ]
+      },
+      {
+        "ports": [
+          46,
+          166,
+          253
+        ],
+        "button_samples": [
+          253,
+          253,
+          253
+        ]
+      },
+      {
+        "ports": [
+          66,
+          218,
+          253
+        ],
+        "button_samples": [
+          253
+        ]
+      },
+      {
+        "ports": [
+          66,
+          218,
+          252
+        ],
+        "button_samples": [
+          252,
+          252,
+          252,
+          252,
+          252,
+          252,
+          252,
+          252,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "ports": [
+          66,
+          218,
+          255
+        ],
+        "button_samples": [
+          255
+        ]
+      },
+      {
+        "ports": [
+          66,
+          218,
+          255
+        ],
+        "button_samples": [
+          255
+        ]
+      }
+    ],
+    "contract_button_ports": [
+      46,
+      166
+    ],
+    "contract_reads": [
+      [
+        31951,
+        1
+      ],
+      [
+        31966,
+        1
+      ],
+      [
+        31982,
+        39088
+      ],
+      [
+        31984,
+        39089
+      ],
+      [
+        31986,
+        39090
+      ],
+      [
+        31988,
+        39091
+      ]
+    ],
+    "subscriber_accesses": 0,
+    "auxiliary_slot_reads": [
+      {
+        "pc": 49408,
+        "address": 39333,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39334,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39335,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39336,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39337,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39338,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39339,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39340,
+        "count": 1
+      }
+    ]
+  },
+  "changed_item_flags": 46,
+  "changed_bit": 3,
+  "changed_only_model_RAM": true,
+  "stack_writer": {
+    "PC": 39670,
+    "opcode": "f5",
+    "instruction": "PUSH AF",
+    "physical_bank": 2
+  },
+  "seeded_before_opening": true,
+  "frames": [
+    {
+      "frame": 1,
+      "execution_path_sha256": "627460360ae690f2f8eb572a2bcbea7e6edba5787254dee5c15dca5ddc3acb0f",
+      "screen_sha256": "7ba8f1754a96073797c1036f8e2d6241e5ebbd49b1f0627a9cdde1ae7624ecbc",
+      "cached_flags_bit3_differs": false,
+      "stack_differences": []
+    },
+    {
+      "frame": 2,
+      "execution_path_sha256": "95a722ac9a7bff47a4eb5d6303d7625208d3be214c822f3ccb056b501e551846",
+      "screen_sha256": "eca490acf2c3827bbe3b8f568e92cef37d4ceb6821ef0a49dbdd6abf901fc20a",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": [
+        {
+          "address": 39997,
+          "PC": 39670,
+          "SP_at_write": 39997,
+          "original": 4,
+          "bit3_set": 8,
+          "diff_mask": 12
+        },
+        {
+          "address": 39998,
+          "PC": 39670,
+          "SP_at_write": 39997,
+          "original": 65,
+          "bit3_set": 73,
+          "diff_mask": 8
+        }
+      ],
+      "AF_source": {
+        "item": 3,
+        "address": 61745,
+        "original_reader": 40620,
+        "last_AF_producer": 25556,
+        "interrupted_HALT": 40633,
+        "traces": [
+          {
+            "flag_byte": 64,
+            "before_IRQ_AF": [
+              65,
+              4
+            ],
+            "PCs_until_IRQ_save": [
+              25556,
+              25557,
+              25559,
+              40631,
+              40632,
+              40633,
+              33153,
+              39658,
+              39659,
+              39663,
+              39666,
+              39668
+            ]
+          },
+          {
+            "flag_byte": 72,
+            "before_IRQ_AF": [
+              73,
+              8
+            ],
+            "PCs_until_IRQ_save": [
+              25556,
+              25557,
+              25559,
+              40631,
+              40632,
+              40633,
+              33153,
+              39658,
+              39659,
+              39663,
+              39666,
+              39668
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame": 3,
+      "execution_path_sha256": "38593b764a15ab146f2221557c3f8b47569f0a380d7a4fbc1e3fae0692f4ad0a",
+      "screen_sha256": "b47dd8ee993d9c0d23361783eccc66a39699bb5e2d87fc1d5c9ff97f7dc19b3f",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 4,
+      "execution_path_sha256": "c62a9c430309a668e6f88f676d47c008b14eceb95e0973e07bc3814f2044027b",
+      "screen_sha256": "8a0bf5dbe35ec2b77f77d364674e1ce2dc3f20157cb37ac89507175f16f79c4f",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 5,
+      "execution_path_sha256": "42034cf147a2a98eb2c0d167030a0189a22f9623ef1fffe33d5765d03a8d5bbc",
+      "screen_sha256": "6dfebee8dff29eec6b448ba0fb0a566437cc1d04af7110dad71a3962c7ff3290",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": [
+        {
+          "address": 39998,
+          "PC": 39670,
+          "SP_at_write": 39997,
+          "original": 2,
+          "bit3_set": 10,
+          "diff_mask": 8
+        }
+      ],
+      "AF_source": {
+        "item": 20,
+        "address": 62017,
+        "original_reader": 49826,
+        "last_AF_producer": 49826,
+        "interrupted_HALT": 49289,
+        "traces": [
+          {
+            "flag_byte": 2,
+            "before_IRQ_AF": [
+              2,
+              136
+            ],
+            "PCs_until_IRQ_save": [
+              49826,
+              49827,
+              49828,
+              49284,
+              49285,
+              49286,
+              49287,
+              49288,
+              49289,
+              33153,
+              39658,
+              39659,
+              39663,
+              39666,
+              39668
+            ]
+          },
+          {
+            "flag_byte": 10,
+            "before_IRQ_AF": [
+              10,
+              136
+            ],
+            "PCs_until_IRQ_save": [
+              49826,
+              49827,
+              49828,
+              49284,
+              49285,
+              49286,
+              49287,
+              49288,
+              49289,
+              33153,
+              39658,
+              39659,
+              39663,
+              39666,
+              39668
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame": 6,
+      "execution_path_sha256": "11f63416d16194fec47c0f097ee9336c5d0bc1d6f1e02aeeca03f718efb734c5",
+      "screen_sha256": "6dfebee8dff29eec6b448ba0fb0a566437cc1d04af7110dad71a3962c7ff3290",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 7,
+      "execution_path_sha256": "c9ff4fb1bce2ecca123e4c957f903aedd97c0cd7cec5cff342442c6a9e9c6a28",
+      "screen_sha256": "6dfebee8dff29eec6b448ba0fb0a566437cc1d04af7110dad71a3962c7ff3290",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 8,
+      "execution_path_sha256": "6d618b51b9fa3b372a4206cc20c68050fbf432603302a817207b2e565705bc14",
+      "screen_sha256": "6dfebee8dff29eec6b448ba0fb0a566437cc1d04af7110dad71a3962c7ff3290",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 9,
+      "execution_path_sha256": "ad6752a9943ae2eb58cca46a754eb933aa8db0dd7a5492d75ffbc5b15d971ac2",
+      "screen_sha256": "79f8e8a386e5ddd9ceb58e862bdbdd116e83557b6bb6f5ed8961a3d586843218",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 10,
+      "execution_path_sha256": "0250a2dd6b9d4416f7262f82449637f68909d39c38751826faf7769c44c8e0ae",
+      "screen_sha256": "a91844f24b22828f8105bcc38d964d63858df4a4b691d7c3657dac0c804a70ca",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": [
+        {
+          "address": 39997,
+          "PC": 39670,
+          "SP_at_write": 39997,
+          "original": 32,
+          "bit3_set": 44,
+          "diff_mask": 12
+        },
+        {
+          "address": 39998,
+          "PC": 39670,
+          "SP_at_write": 39997,
+          "original": 97,
+          "bit3_set": 105,
+          "diff_mask": 8
+        }
+      ],
+      "AF_source": {
+        "item": 18,
+        "address": 61985,
+        "original_reader": 40620,
+        "last_AF_producer": 25556,
+        "interrupted_HALT": 40633,
+        "traces": [
+          {
+            "flag_byte": 96,
+            "before_IRQ_AF": [
+              97,
+              32
+            ],
+            "PCs_until_IRQ_save": [
+              25556,
+              25557,
+              25559,
+              40631,
+              40632,
+              40633,
+              33153,
+              39658,
+              39659,
+              39663,
+              39666,
+              39668
+            ]
+          },
+          {
+            "flag_byte": 104,
+            "before_IRQ_AF": [
+              105,
+              44
+            ],
+            "PCs_until_IRQ_save": [
+              25556,
+              25557,
+              25559,
+              40631,
+              40632,
+              40633,
+              33153,
+              39658,
+              39659,
+              39663,
+              39666,
+              39668
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame": 11,
+      "execution_path_sha256": "abd43c5082708179ef65df1e03461fbd4f02ed31291e3d9ced3447da5df44bc9",
+      "screen_sha256": "a3bd3c711b162721976456178f242364fd3ba91a7cd3ff771b13597c23e0711f",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 12,
+      "execution_path_sha256": "48285efac36b8fb58dc2ab650eb3fa5fb5e4cd4480f037f4fb3024066f8e24de",
+      "screen_sha256": "de9ce76c8b8b828dfafd20a93af843aac702e43cbab7b8f1a60389b149914573",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 13,
+      "execution_path_sha256": "a077544b4ac9e3495be955128e3c6848fea2bd2a9e40d974d97500e18fd4cfd5",
+      "screen_sha256": "4717bbfbabe53287c55c7cffd852b827aaec0b0ccc6b2241cb8879b43dac7ea5",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    },
+    {
+      "frame": 14,
+      "execution_path_sha256": "0932ba75859adf36ca54b1538df6e97abfca5e85bc39bb5419dedc8b97b90fd9",
+      "screen_sha256": "4717bbfbabe53287c55c7cffd852b827aaec0b0ccc6b2241cb8879b43dac7ea5",
+      "cached_flags_bit3_differs": true,
+      "stack_differences": []
+    }
+  ],
+  "global_bit3_role_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

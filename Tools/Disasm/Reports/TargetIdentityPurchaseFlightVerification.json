@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "b1ecd0620d3c7b65abf2e4d8e8c7c463d9e94bcb5bf8ef41567728f69c167180",
+  "profiles": {
+    "absent": {
+      "purchase": null,
+      "complete_frames": 64,
+      "code_at_station": 255,
+      "code_after_flight": 255,
+      "tail_accesses": 0,
+      "pointer_reads": [
+        {
+          "ClassCode": 18,
+          "address": 58975,
+          "count": 57
+        }
+      ]
+    },
+    "purchased": {
+      "purchase": {
+        "row": 27,
+        "messages": [],
+        "credits": 200
+      },
+      "complete_frames": 64,
+      "code_at_station": 254,
+      "code_after_flight": 254,
+      "tail_accesses": 0,
+      "pointer_reads": [
+        {
+          "ClassCode": 18,
+          "address": 59009,
+          "count": 57
+        }
+      ]
+    }
+  },
+  "observed_classes_in_both": [
+    18
+  ],
+  "observer_controls": {
+    "separate_memory": true,
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "all_RAM_preserved": true,
+    "profiles": [
+      {
+        "upper_bank": 0,
+        "isolated_CPU_operations": 144,
+        "observed_reads": 0,
+        "observed_writes": 0
+      },
+      {
+        "upper_bank": 1,
+        "isolated_CPU_operations": 144,
+        "observed_reads": 72,
+        "observed_writes": 72
+      },
+      {
+        "upper_bank": 2,
+        "isolated_CPU_operations": 144,
+        "observed_reads": 0,
+        "observed_writes": 0
+      }
+    ]
+  },
+  "ship_model_prepared": 0,
+  "starting_credits_from_original": true,
+  "equipment_byte_assigned": false,
+  "purchase_uses_original_LANG": true,
+  "departure_entry_prepared": true,
+  "TRDOS_calls_substituted": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

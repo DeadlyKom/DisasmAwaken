@@ -343,6 +343,10 @@ def main():
        'два RET соответствуют раскладке WMISS2 перед пустым наведением, штатный вход в текущей версии не установлен','Docs/PassivePanelHovers.md'),
       ('station_conditional_popup_shift_tail',lambda r:r.get('format')=='INITIAL_STATION_CONDITIONAL_POPUP_SHIFT_TAIL',
        'чтение подтверждено при удалении последнего из 64 исходных указателей с повторами, штатная достижимость неизвестна','Docs/PopupItems.md'),
+      ('station_conditional_long_draw_list_tail',lambda r:r.get('format')=='INITIAL_STATION_CONDITIONAL_LONG_DRAW_LIST_TAIL',
+       '22 байта условного продолжения списка, исходные команды в сохранённой трассе записали все 22 и прочитали первые 20','Docs/UnclassifiedRanges.md'),
+      ('station_saved_quantity_alias_pair',lambda r:r.get('format')=='STATION_SAVED_QUANTITY_ALIAS_PAIR',
+       'условные чтения второго списка и запись #9904 исходной продажей при индексе 89, самостоятельное авторское назначение открыто','Docs/SavedStateLayout.md'),
       ('action_object_table_alignment',lambda r:r.get('format')=='ACTION_OBJECT_TABLE_ALIGNMENT',
        'выравнивание подтверждено макросом ADRXX00 и тремя машинными версиями, косвенные обращения в игре остаются открытыми','Docs/ActionObjectPointers.md'))
     covered=set()
@@ -381,7 +385,7 @@ def main():
                 later_disk_sector_reads_excluded=False,source_bytes_provenance_established=False,
                 whole_game_unusedness_proved=False,native_execution=False)
             groups[-1]['published_copy_provenance']=basic_buffer_tail_release_provenance(sources,manifest)
-    assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,67]
+    assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,22,14,67]
     result=dict(passed=True,method='explicit_separation_of_format_proof_and_game_use_proof',
         source_map_sha256=hashlib.sha256(raw).hexdigest(),groups=groups,
         archive_release_provenance=archive_provenance,

@@ -5,11 +5,300 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
+from zipfile import ZipFile
 
-from ArchivedSourceInventory import ARCHIVE_SHA256, load_sources
+from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
+from CheckControlsAuthorDemoHyperJump import unpack
+from CheckMissionOfferArchivePresence import iter_packed_streams
+from skoolkit.simulator import Simulator
+from skoolkit.simutils import D, E, H, L, PC, SP, get_registers
 
 ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / 'Tools/Disasm/Reports'
+
+
+def inspect_machine_signatures(original):
+    # В BNABO сохраняем форму выбора ключа, оба адреса могут отличаться.
+    selector_pattern = re.compile(
+        rb'\x11(..)\xED\x52\x29\x29\x11(..)\x19\x5E\x23\x56\x23\x7E\x23\x66\x6F',
+        re.S)
+    # В WABON сохраняем начало счётчика, порядок чтения, перенос индекса в A и вызов.
+    # Коды двух условных переходов и их операнды здесь намеренно не фиксируются.
+    renderer_pattern = re.compile(
+        rb'\x11(..)\x0E\xFF\x0C\x1A\x13[\xA7\xB7].{2,6}\x79\x21(..)\xCD(..)',
+        re.S)
+    demo_renderer_pattern = re.compile(
+        rb'\x11(..)\x06\x00\xD9\x0E\xFF\xD9\x1A\x13\x04\xA7\xFA..'
+        rb'\x28.\x3D\x28.\xC5\x21(..)\x3E\x23\x0E\xFF\xED\xB1\x10.\xD5\xCD(..)',
+        re.S)
+    demo_selector_pattern = re.compile(
+        rb'\x32(..)\xDA(..)\x3C\x47\x11(..)\x13\x1A\xA7\x28.'
+        rb'\x3D\x28.\x10.\x3C\xFE\x02\x20.\x21(..)\xCD(..)', re.S)
+    demo_menu_pattern = re.compile(
+        rb'\x21(..)\xCD(..)\x01\x03\x06\x11(..)\xCD(..)\x32(..)\xDA(..)'
+        rb'\xA7\xCA(..)\x3D\xCA(..)', re.S)
+    demo_mail_pattern = re.compile(
+        rb'\x3A(..)\xA7\xFA(..)\x3A(..)\x3C\x5F\x21(..)\x01\x00\x00\x3E\x40'
+        rb'\xED\xB1\x1D\x20.\xCD(..)', re.S)
+    demo_news_pattern = re.compile(
+        rb'\x3A(..)\x21(..)\x01\x00\x00\x3E\x40\xED\xB1\x1D\x20.\xCD(..)'
+        rb'\xCD(..)\xCD(..)\x20.\xC3(..)', re.S)
+
+    def scan(data):
+        hits = {}
+        for name, pattern in (('key_selector', selector_pattern), ('name_renderer', renderer_pattern),
+                              ('demo_name_renderer', demo_renderer_pattern),
+                              ('demo_name_selector', demo_selector_pattern),
+                              ('demo_menu', demo_menu_pattern), ('demo_mail', demo_mail_pattern),
+                              ('demo_news', demo_news_pattern)):
+            hits[name] = [dict(offset=match.start(), raw=match[0].hex(),
+                               words=[int.from_bytes(word, 'little') for word in match.groups()])
+                          for match in pattern.finditer(data)]
+        return hits
+
+    # Положительные контроли проверяют, что свободные адреса не требуют нынешних баз.
+    selector = bytes.fromhex('11 41 9A ED 52 29 29 11 79 99 19 5E 23 56 23 7E 23 66 6F')
+    renderer = bytes.fromhex('11 41 9A 0E FF 0C 1A 13 B7 F2 00 80 28 00 79 21 FC E0 CD 00 85')
+    assert scan(selector)['key_selector'][0]['words'] == [0x9A41, 0x9979]
+    assert scan(renderer)['name_renderer'][0]['words'] == [0x9A41, 0xE0FC, 0x8500]
+
+    images = [('original.trd', original)]
+    for path in sorted(ARCHIVE.parent.glob('*.zip')):
+        with ZipFile(path) as archive:
+            images.extend((member, archive.read(member)) for member in archive.namelist()
+                          if member.lower().endswith(('.scl', '.trd')))
+    rows = []
+    for member, data in images:
+        streams = list(iter_packed_streams(data))
+        packed = [dict(offset=offset, codec=codec, matches=hits)
+                  for offset, codec, expanded in streams if any((hits := scan(expanded)).values())]
+        rows.append(dict(member=member, sha256=sha256(data).hexdigest(),
+                         direct=scan(data), packed=packed, decoded_streams=len(streams)))
+    assert len(rows) == 12
+    assert [(row['member'], hit['offset'], hit['words']) for row in rows
+            for hit in row['direct']['key_selector']] == [
+        ('original.trd', 0x16D8F, [0x99A3, 0x98B0]),
+        ('AWAK_SDC.SCL', 0x4E20, [0x99A3, 0x98B0])]
+    assert not any(row['direct']['name_renderer'] or row['direct']['demo_name_renderer']
+                   or row['direct']['demo_name_selector'] for row in rows)
+    assert [(row['member'], stream['offset'], hit['offset'], hit['words'])
+            for row in rows for stream in row['packed'] for hit in stream['matches']['demo_name_renderer']] == [
+                ('AWAKEN_D.SCL', 0x1C836, 0x334B, [0xBB15, 0xD309, 0xB58E])]
+    assert [(row['member'], stream['offset'], hit['offset'], hit['words'])
+            for row in rows for stream in row['packed'] for hit in stream['matches']['demo_name_selector']] == [
+                ('AWAKEN_D.SCL', 0x1C836, 0x3381, [0x9D7B, 0x9CE3, 0xBB14, 0xCF62, 0x9CBA])]
+    assert not any(stream['matches']['key_selector'] or stream['matches']['name_renderer']
+                   for row in rows for stream in row['packed'])
+    menu_signatures = {'demo_menu': 0x32E3, 'demo_mail': 0x3300, 'demo_news': 0x3327}
+    for kind, expected_offset in menu_signatures.items():
+        assert not any(row['direct'][kind] for row in rows)
+        assert [(row['member'], stream['offset'], hit['offset'])
+                for row in rows for stream in row['packed'] for hit in stream['matches'][kind]] == [
+                    ('AWAKEN_D.SCL', 0x1C836, expected_offset)]
+    return dict(images=rows, synthetic_controls=2,
+                known_current_selector_copies=2, decoded_demo_variant_hits=2,
+                earlier_communications_menu_signatures=menu_signatures,
+                equivalent_machine_forms_not_exhausted=True)
+
+
+def check_demo_subscriber_selection(memory, rows):
+    entry, menu, message_call = 0x9D81, 0x9CE3, 0x9D9E
+    assert memory[0x9D77:entry] == bytes.fromhex('D9 0606 110000 0C CDC1AD')
+    assert memory[entry:0x9D9B] == bytes.fromhex(
+        '327B9D DAE39C 3C 47 1114BB 13 1A A7 28FB 3D 28F8 10F6 3C FE02 2011')
+    assert memory[0x9D9B:0x9DAF] == bytes.fromhex(
+        '2162CF CDBA9C CDDFB1 CDC4B4 20FB C3E39C C3E39C')
+    assert memory[0x8093:0x809D] == bytes.fromhex('AF 32639B 32749C 327B9D')
+    assert memory[0xCF62:memory.index(0x40, 0xCF62)].decode('cp866') == 'Абонент вне зоны досягаемости'
+    visible = [row for row in rows if row['title_action_PC'] == 0x9D6D]
+    original = memory[:]
+    cpu = Simulator(memory)
+    evidence = []
+    for ordinal, row in enumerate(visible):
+        for cancel in (False, True):
+            memory[:] = original
+            cpu.registers[:] = get_registers(dict(PC=entry, SP=0x5FFE,
+                                                  AF=(ordinal << 8) | int(cancel)), None, False)
+            for _ in range(120):
+                if cpu.registers[PC] in (menu, message_call):
+                    break
+                cpu.run()
+            else:
+                raise AssertionError((ordinal, cancel))
+            registers = cpu.registers
+            target = message_call if not cancel and row['original_code'] == 2 else menu
+            assert registers[PC] == target and registers[SP] == 0x5FFE
+            assert memory[0x9D7B] == ordinal
+            assert memory[:0x9D7B] == original[:0x9D7B] and memory[0x9D7C:] == original[0x9D7C:]
+            if not cancel:
+                assert (registers[D] << 8 | registers[E]) == row['code_address']
+            if target == message_call:
+                assert (registers[H] << 8 | registers[L]) == 0xCF62
+            evidence.append(dict(visible_ordinal=ordinal, raw_index=row['index'], cancel=cancel,
+                                 original_code=row['original_code'], next_PC=target))
+    return dict(picker_return_prepared=True, picker_executed=False, text_display_executed=False,
+                visible_count=len(visible), selected_ordinal_operand=0x9D7B, profiles=evidence)
+
+
+def inspect_demo_communications_menu(original):
+    instructions = {
+        0x9CE3: '21DBCE CDCA9C 010306 110000 CDC1AD 32ED9C DA619C A7 CA459D 3D CA279D',
+        0x9D00: '3AC9BA A7 FA619C 3AC9BA 3C 5F 2133D2 010000 3E40 EDB1 1D 20FB',
+        0x9D27: '3ACBBA 21A4D2 010000 3E40 EDB1 1D 20FB',
+        0xAE51: '79 5F C9',
+    }
+    for pc, hex_code in instructions.items():
+        expected = bytes.fromhex(hex_code)
+        assert original[pc:pc + len(expected)] == expected
+
+    def rows(start, stop):
+        return [row.decode('cp866') for row in original[start:stop].strip(b'@').split(b'@')]
+
+    menu_text = original[0xCEDB:0xCF2C].strip(b'#@').decode('cp866')
+    menu = [row for row in menu_text.split('#') if row]
+    assert menu == ['Интерактивная связь', 'Вызов Абонента', 'Галактические Новости', 'Персональная Почта']
+    mail, news = rows(0xD233, 0xD2A4), rows(0xD2A4, 0xD309)
+    assert mail == ['Вся почта в следующей версии', *[f'СООБЩЕНИЕ {index}' for index in range(2, 9)]]
+    assert news == ['Все новости в следующей версии', *[f'НОВОСТЬ {index}' for index in range(2, 9)]]
+    assert original[0xBAC9] == original[0xBACB] == 0
+    memory = bytearray(original)
+    cpu = Simulator(memory)
+
+    def dispatch(choice, *, cancel=False, mailbox=0, news_state=0):
+        memory[0xBAC9], memory[0xBACB] = mailbox, news_state
+        # Возврат выбора переносит C в A и E, см. #AE51.
+        cpu.registers[:] = get_registers(dict(PC=0x9CF2, SP=0x5FFE, DE=choice,
+                                              AF=(choice << 8) | int(cancel)), None, False)
+        for _ in range(1000):
+            registers = cpu.registers
+            if registers[PC] in (0x9C61, 0x9D45, 0x9D19, 0x9D37):
+                assert registers[SP] == 0x5FFE and memory[0x9CED] == choice
+                return registers[PC], (registers[H] << 8) | registers[L]
+            cpu.run()
+        raise AssertionError((choice, cancel, mailbox))
+
+    for choice in range(3):
+        assert dispatch(choice, cancel=True)[0] == 0x9C61
+    assert dispatch(0)[0] == 0x9D45
+    assert all(dispatch(1, news_state=state) == (0x9D37, 0xD2A5) for state in range(256))
+    for index, row in enumerate(mail):
+        target, text = dispatch(2, mailbox=index)
+        assert target == 0x9D19
+        assert text == 0xD234 + sum(len(previous.encode('cp866')) + 1 for previous in mail[:index])
+        assert memory[text:text + len(row.encode('cp866'))] == row.encode('cp866')
+    assert all(dispatch(2, mailbox=value)[0] == 0x9C61 for value in (0x80, 0xFF))
+    return dict(menu_address=0xCEDB, menu_labels=menu, rows_mail=mail, rows_news=news,
+                original_choice_target=[0x9D45, 0x9D37, 0x9D19],
+                first_news_text_address=0xD2A5, first_mail_text_address=0xD234,
+                news_state_values_checked=256, mail_rows_checked=8, negative_mail_gate_cases=2,
+                cancelled_entries_checked=3, text_renderer_executed=False,
+                original_dispatch_executed=True, current_marker_association_proved=False)
+
+
+def inspect_demo_subscribers(associations):
+    """Машинный выбор строки абонента из распакованного STAT.C."""
+    archive_path = ARCHIVE.parent / 'ArchiveAwakenAuthor.zip'
+    with ZipFile(archive_path) as archive:
+        scl = archive.read('AWAKEN_D.SCL')
+    packed, origin = 0x1C836, 0x6A00
+    data = unpack(scl, packed)
+    assert len(data) == 0x926B and scl[0x20CC0:0x20CCD] == b'STAT.C  C\x00\x6a\x6b\x92'
+    memory = bytearray(0x10000)
+    memory[origin:origin + len(data)] = data
+    entry, print_call, end = 0x9D54, 0x9D6D, 0x9D77
+    assert memory[0x9D4B:entry] == bytes.fromhex('11 15 BB 06 00 D9 0E FF D9')
+    assert memory[entry:print_call + 3] == bytes.fromhex(
+        '1A 13 04 A7 FA779D 28F7 3D 28F4 C5 2109D3 3E23 0EFF EDB1 10FA D5 CD8EB5')
+    assert memory[print_call + 3:end] == bytes.fromhex('D1 C1 D9 0C D9 18DD')
+    code_base, text = 0xBB15, 0xD309
+    initial_codes = bytes(memory[code_base:code_base + 17])
+    assert initial_codes == bytes.fromhex('02010103010102030201010101010101ff')
+    cpu = Simulator(memory)
+    rows = []
+    for index, association in enumerate(associations):
+        assert memory[text] == 0x23
+        next_text = memory.index(0x23, text + 1)
+        name, system = memory[text + 1:next_text].split(bytes((0x60,)))
+        assert name.decode('cp866') == association['archived_name'].rstrip('`')
+        assert system[1:].decode('cp866') == association['archived_system']
+        address = code_base + index
+        outcomes = {}
+        for value in (0, 1, 2, 3, 0x7F, 0x80, 0xFF):
+            memory[address] = value
+            cpu.registers[:] = get_registers(dict(PC=entry, SP=0x5FFE, DE=address, BC=index << 8), None, False)
+            for _ in range(600):
+                cpu.run()
+                if cpu.registers[PC] in (entry, print_call, end):
+                    break
+            else:
+                raise AssertionError((index, value))
+            registers = cpu.registers
+            target = end if value & 0x80 else entry if value < 2 else print_call
+            assert registers[PC] == target and (registers[D] << 8 | registers[E]) == address + 1
+            assert registers[SP] == (0x5FFA if target == print_call else 0x5FFE)
+            if target == print_call:
+                assert (registers[H] << 8 | registers[L]) == text + 1
+            outcomes[value] = target
+        memory[address] = initial_codes[index]
+        rows.append(dict(index=index, code_address=address, original_code=initial_codes[index],
+                         text_separator=text, print_pointer=text + 1, name=name.decode('cp866'),
+                         system=system[1:].decode('cp866'), column_padding=system[0],
+                         title_action_PC=outcomes[initial_codes[index]], tested_exit_PCs=outcomes))
+        text = next_text
+    assert text == 0xD46E
+    assert [row['index'] for row in rows if row['title_action_PC'] == print_call] == [0, 3, 6, 7, 8]
+    return dict(packed_offset=packed, origin=origin, scl_sha256=sha256(scl).hexdigest(),
+                decompressed_sha256=sha256(data).hexdigest(), code_base=code_base, text_base=0xD309,
+                original_codes=initial_codes.hex(), rows=rows, cpu_cases=len(rows) * 7,
+                printed_row_call=print_call, text_renderer_executed=False,
+                communications_menu=inspect_demo_communications_menu(memory),
+                original_selection_dispatch=check_demo_subscriber_selection(memory, rows),
+                initial_cursor_and_index_prepared=True, current_marker_association_proved=False)
+
+
+def inspect_s3d_subscriber_fragment(disk, associations):
+    with ZipFile(ARCHIVE) as archive:
+        image = archive.read('awk2.trd')
+    slot = 63
+    entry = image[slot * 16:(slot + 1) * 16]
+    assert entry[:9] == b'S3D.C   C'
+    base = int.from_bytes(entry[9:11], 'little')
+    size = int.from_bytes(entry[11:13], 'little')
+    offset = 256 * (16 * entry[15] + entry[14])
+    assert (base, size, offset) == (0xC000, 0x3F17, 0x41000)
+    binary = image[offset:offset + size]
+
+    # В ранней копии разделители #02 и #01,#00 отделяют систему и следующую строку.
+    cursor = 0x1BAB
+    fragments = []
+    for index, name_start, length in ((1, 11, 10), (2, 0, 21), (3, 0, 20), (4, 0, 23), (5, 0, 11)):
+        row = associations[index]
+        name = row['archived_name']
+        encoded = (name[name_start:] + '\x02' + row['archived_system']).encode('cp866') + b'\x01\x00'
+        fragment = encoded[:length]
+        assert binary[cursor:cursor + length] == fragment
+        assert image.count(fragment) == 1
+        address = base + cursor
+        operand = address.to_bytes(2, 'little')
+        occurrences = [index for index in range(len(binary) - 1) if binary.startswith(operand, index)]
+        fragments.append(dict(archived_NABONS_text_row=index, file_offset=cursor, load_address=address,
+            disk_offset=offset + cursor, bytes_hex=fragment.hex(),
+            full_name_and_system=name_start == 0 and length == len(encoded),
+            literal_address_word_file_offsets=occurrences))
+        cursor += length
+    assert cursor == 0x1C00 and binary[cursor] == 0xE3
+    assert [row['literal_address_word_file_offsets'] for row in fragments] == [[], [], [], [0x48B], []]
+
+    # Единственное совпадение адреса начинается в 256-байтной таблице синуса, а не в операнде.
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    action = next(row for row in manifest['entries'] if row['slot'] == 17)
+    sine_disk = action['offset'] + 0x3900
+    assert binary[0x400:0x500] == disk[sine_disk:sine_disk + 0x100]
+    return dict(member='awk2.trd', member_sha256=sha256(image).hexdigest(),
+        file='S3D.C', slot=slot, load_address=base, disk_offset=offset, fragments=fragments,
+        divergent_byte_load_address=base + cursor, divergent_byte=binary[cursor],
+        sole_literal_word_is_within_identical_sine_table=True, current_marker_binding_proved=False)
 
 
 def current_selector(disk):
@@ -45,6 +334,25 @@ def current_selector(disk):
     selected_offset = (0x99A3 - 0x99A3) & 0xFFFF
     selected_key = (0x98B0 + 4 * selected_offset) & 0xFFFF
     assert selected_key == 0x98B0
+    # Сопоставление всех возможных выровненных чтений с физическими ключами карты.
+    code_base, marker_base, offer_base = 0x99A3, 0x997B, 0x98B0
+    marker_starts = range(marker_base + 8, marker_base + 40, 4)
+    marker_bytes = set(range(marker_starts.start, marker_starts.stop))
+    selected_starts = {(offer_base + 4 * (cursor - code_base)) & 0xFFFF for cursor in range(0x10000)}
+    assert selected_starts == set(range(0, 0x10000, 4))
+    assert selected_starts.isdisjoint(marker_starts)
+    natural_cursor_keys = [offer_base + 4 * index for index in range(11)]
+    assert not any(marker_bytes.intersection(range(start, start + 4)) for start in natural_cursor_keys)
+    windows = []
+    for start in range(0x9980, 0x99A4, 4):
+        covered = marker_bytes.intersection(range(start, start + 4))
+        assert start in selected_starts and covered
+        file_offset = station['offset'] + start - 0x6000
+        windows.append(dict(address=start, key_bytes_in_window=sorted(covered),
+                            original_hex=disk[file_offset:file_offset + 4].hex(),
+                            first_cursor_from_base=code_base + (start - offer_base) // 4))
+    assert set().union(*(row['key_bytes_in_window'] for row in windows)) == marker_bytes
+    assert [len(row['key_bytes_in_window']) for row in windows] == [1, *([4] * 7), 3]
     return dict(control_flow_sha256=sha256(flow_bytes).hexdigest(),
         manifest_sha256=sha256(manifest_bytes).hexdigest(),
         instructions_checked=28, original_body_hex=expected.hex(),
@@ -55,6 +363,11 @@ def current_selector(disk):
         stable_negative_ROM_case=dict(domain='128..255, unchanged between both reads',
             input_cursor_domain='all 65536 words', selected_cursor=0x99A3,
             selected_key_byte_addresses=list(range(selected_key, selected_key + 4))),
+        auxiliary_key_alignment=dict(all_possible_read_start_count=len(selected_starts),
+            auxiliary_key_start_residue_mod4=marker_base % 4, selected_key_start_residue_mod4=offer_base % 4,
+            auxiliary_entity_key_starts=list(marker_starts), exact_entity_key_reads_possible=False,
+            emitted_keys_for_cursor_inside_current_code_array=natural_cursor_keys,
+            overlapping_read_windows=windows),
         archived_ABONS_PSTARS_link_not_preserved_by_this_handler=True,
         other_handlers_or_indirect_links_excluded=False,
         current_entities_established=False, CPU_execution=False)
@@ -119,10 +432,13 @@ def inspect():
         historical_index_role='raw ABONS position, not ordinal among visible rows',
         historical_defined_text_rows=associations,
         current_selector_comparison=selector,
+        machine_signature_search=inspect_machine_signatures(disk),
+        demo_machine_subscriber_index=inspect_demo_subscribers(associations),
+        s3d_machine_subscriber_fragment=inspect_s3d_subscriber_fragment(disk, associations),
         historical_selected_pointer_within_ABONS_and_defined_NABONS_rows_required=True,
         current_ABONS_index_to_name_link_proved=False,
         current_eight_marker_entities_established=False,
-        archived_source_not_assembled=True, CPU_execution=False,
+        archived_source_not_assembled=True, CPU_execution=True,
         assembly_executed=False, native_execution=False)
     (REPORTS / 'CharacterArchivedIndexLinkInspection.json').write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "source_script_sha256": "e84fccae860ce66e408e9e982df406dfa6f947cf5b56bb310346e663ef17b353",
+  "source_script_sha256": "b9f27144d4617ad2b540449d75e80c7475c10dfe38e87bf192f3ff4a517b75cb",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "SAVE5_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
   "SAVE5_slot": 15,
   "context_start": 38971,
@@ -26332,6 +26332,396 @@
     }
   ],
   "original_membership_code_positions_checked": 34,
+  "auxiliary_slots_02_to_09_search_aliases": [
+    {
+      "entry": 50191,
+      "overlapping_five_byte_record_starts": [
+        39298,
+        39303,
+        39308,
+        39313,
+        39318,
+        39323,
+        39328,
+        39333,
+        39338
+      ],
+      "selected_record_starts": [
+        39178
+      ],
+      "zero_key_selected_record_start": 39178,
+      "observed_marker_addresses": [
+        39299,
+        39300,
+        39301,
+        39303,
+        39304,
+        39305,
+        39306,
+        39308,
+        39309,
+        39310,
+        39311,
+        39313,
+        39314,
+        39315,
+        39316,
+        39318,
+        39319,
+        39320,
+        39321,
+        39323,
+        39324,
+        39325,
+        39326,
+        39328,
+        39329,
+        39330,
+        39333,
+        39334,
+        39335,
+        39336,
+        39338,
+        39339,
+        39340
+      ],
+      "reads_by_marker_slot": [
+        {
+          "slot": 2,
+          "read_addresses": [
+            39299,
+            39300,
+            39301,
+            39333
+          ]
+        },
+        {
+          "slot": 3,
+          "read_addresses": [
+            39303,
+            39304,
+            39305,
+            39306,
+            39334
+          ]
+        },
+        {
+          "slot": 4,
+          "read_addresses": [
+            39308,
+            39309,
+            39310,
+            39335
+          ]
+        },
+        {
+          "slot": 5,
+          "read_addresses": [
+            39311,
+            39313,
+            39314,
+            39336
+          ]
+        },
+        {
+          "slot": 6,
+          "read_addresses": [
+            39315,
+            39316,
+            39318
+          ]
+        },
+        {
+          "slot": 7,
+          "read_addresses": [
+            39319,
+            39320,
+            39321,
+            39338
+          ]
+        },
+        {
+          "slot": 8,
+          "read_addresses": [
+            39323,
+            39324,
+            39325,
+            39326,
+            39339
+          ]
+        },
+        {
+          "slot": 9,
+          "read_addresses": [
+            39328,
+            39329,
+            39330,
+            39340
+          ]
+        }
+      ]
+    },
+    {
+      "entry": 51348,
+      "overlapping_five_byte_record_starts": [
+        39298,
+        39303,
+        39308,
+        39313,
+        39318,
+        39323,
+        39328,
+        39333,
+        39338
+      ],
+      "selected_record_starts": [
+        39178
+      ],
+      "zero_key_selected_record_start": 39178,
+      "observed_marker_addresses": [
+        39299,
+        39300,
+        39301,
+        39303,
+        39304,
+        39305,
+        39306,
+        39308,
+        39309,
+        39310,
+        39311,
+        39313,
+        39314,
+        39315,
+        39316,
+        39318,
+        39319,
+        39320,
+        39321,
+        39323,
+        39324,
+        39325,
+        39326,
+        39328,
+        39329,
+        39330,
+        39333,
+        39334,
+        39335,
+        39336,
+        39338,
+        39339,
+        39340
+      ],
+      "reads_by_marker_slot": [
+        {
+          "slot": 2,
+          "read_addresses": [
+            39299,
+            39300,
+            39301,
+            39333
+          ]
+        },
+        {
+          "slot": 3,
+          "read_addresses": [
+            39303,
+            39304,
+            39305,
+            39306,
+            39334
+          ]
+        },
+        {
+          "slot": 4,
+          "read_addresses": [
+            39308,
+            39309,
+            39310,
+            39335
+          ]
+        },
+        {
+          "slot": 5,
+          "read_addresses": [
+            39311,
+            39313,
+            39314,
+            39336
+          ]
+        },
+        {
+          "slot": 6,
+          "read_addresses": [
+            39315,
+            39316,
+            39318
+          ]
+        },
+        {
+          "slot": 7,
+          "read_addresses": [
+            39319,
+            39320,
+            39321,
+            39338
+          ]
+        },
+        {
+          "slot": 8,
+          "read_addresses": [
+            39323,
+            39324,
+            39325,
+            39326,
+            39339
+          ]
+        },
+        {
+          "slot": 9,
+          "read_addresses": [
+            39328,
+            39329,
+            39330,
+            39340
+          ]
+        }
+      ]
+    },
+    {
+      "entry": 51343,
+      "overlapping_five_byte_record_starts": [
+        39299,
+        39304,
+        39309,
+        39314,
+        39319,
+        39324,
+        39329,
+        39334,
+        39339
+      ],
+      "selected_record_starts": [
+        39229,
+        39494,
+        39499,
+        39504,
+        39509,
+        39514
+      ],
+      "zero_key_selected_record_start": 39229,
+      "observed_marker_addresses": [
+        39299,
+        39300,
+        39301,
+        39302,
+        39304,
+        39305,
+        39306,
+        39307,
+        39309,
+        39310,
+        39311,
+        39312,
+        39314,
+        39315,
+        39316,
+        39317,
+        39319,
+        39320,
+        39321,
+        39322,
+        39324,
+        39325,
+        39326,
+        39327,
+        39329,
+        39330,
+        39334,
+        39335,
+        39336,
+        39337,
+        39339,
+        39340
+      ],
+      "reads_by_marker_slot": [
+        {
+          "slot": 2,
+          "read_addresses": [
+            39299,
+            39300,
+            39301,
+            39302
+          ]
+        },
+        {
+          "slot": 3,
+          "read_addresses": [
+            39304,
+            39305,
+            39306,
+            39334
+          ]
+        },
+        {
+          "slot": 4,
+          "read_addresses": [
+            39307,
+            39309,
+            39310,
+            39335
+          ]
+        },
+        {
+          "slot": 5,
+          "read_addresses": [
+            39311,
+            39312,
+            39314,
+            39336
+          ]
+        },
+        {
+          "slot": 6,
+          "read_addresses": [
+            39315,
+            39316,
+            39317,
+            39337
+          ]
+        },
+        {
+          "slot": 7,
+          "read_addresses": [
+            39319,
+            39320,
+            39321,
+            39322
+          ]
+        },
+        {
+          "slot": 8,
+          "read_addresses": [
+            39324,
+            39325,
+            39326,
+            39339
+          ]
+        },
+        {
+          "slot": 9,
+          "read_addresses": [
+            39327,
+            39329,
+            39330,
+            39340
+          ]
+        }
+      ]
+    }
+  ],
+  "no_overlapping_marker_record_selected_for_any_key_in_fixed_save5": true,
   "second_list_terminal_is_operand_of_station_instruction": {
     "address": 39517,
     "operation": "LD (#9A99),A",

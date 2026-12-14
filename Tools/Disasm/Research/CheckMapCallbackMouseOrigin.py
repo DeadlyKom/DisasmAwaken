@@ -4,24 +4,139 @@
 Документация: ../../../Docs/HelpNewsOpening.md#callback-справки-внутри-repaint-после-rom-загрузки
 Документация: ../../../Docs/HelpNewsOpening.md#callback-новостей-внутри-repaint-после-rom-загрузки
 Документация: ../../../Docs/MarketPanelHelpers.md#callback-контрактов-внутри-repaint-после-rom-загрузки
+Документация: ../../../Docs/MissionOffer.md#новая-миссия-через-исходный-интерфейс
 Документация: ../../../Docs/ControlPanelGroups.md#callbacks-торговли-оснащения-и-корабля-внутри-repaint
 """
 from copy import deepcopy
+from collections import Counter
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
 
 from CheckAwakenBasicRun import BasicReadPorts
-from CheckBootBankFileReads import check_intro_transition
+from CheckBootBankFileReads import check_intro_transition, watch_addresses
+from CheckStationFlightCycle import DISK, ENTRIES
 from skoolkit.simutils import PC, SP, H, L, D, E, F
 
 
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3):
+def follow_contract_button(cpu, mouse, owner_key, *, release_key=45):
+    memory = cpu.memory
+
+    def owner_ports(key):
+        cells = [(x, y) for y in range(24) for x in range(32) if owner_key(memory, x, y) == key]
+        assert cells, ('no visible cell', key)
+        column, row = cells[len(cells) // 2]
+        return (4 * column + 2, (-4 * row - 2) & 255)
+
+    contract = owner_ports(18)
+    release = owner_ports(release_key)
+    addresses = (1, *range(0x98B0, 0x98C0), *range(0x997B, 0x99AE), *range(0xE0E4, 0xE262))
+    events, frames = [], []
+    for (x, y), buttons, release_after in ((contract, 255, None), (contract, 253, None),
+            (release, 253, None), (release, 252, 8), (release, 255, None), (release, 255, None)):
+        mouse.x, mouse.y, mouse.buttons = x, y, buttons
+        mouse.release_after_samples, mouse.button_samples = release_after, []
+        with watch_addresses(cpu, addresses, 0) as accesses:
+            cpu.run(0x9A81, 0x9A81, interrupts=True)
+        assert (cpu.registers[PC], cpu.registers[SP], memory.o7ffd) == (0x9A81, 0x5FFF, 0x10)
+        events.extend(accesses)
+        frames.append(dict(ports=[x, y, buttons], button_samples=mouse.button_samples))
+    reads = [item for item in events if item[0] == 'read']
+    contract_reads = [(pc, address) for _, address, pc in reads if 0x7CC6 <= pc < 0x7CF8]
+    assert contract_reads == [(0x7CCF, 1), (0x7CDE, 1), (0x7CEE, 0x98B0),
+                              (0x7CF0, 0x98B1), (0x7CF2, 0x98B2), (0x7CF4, 0x98B3)]
+    subscriber_events = [event for event in events if event[1] >= 0xE0E4]
+    assert not subscriber_events
+    auxiliary_codes = Counter((pc, address) for _, address, pc in reads if 0x99A5 <= address < 0x99AD)
+    assert set(auxiliary_codes) == {(0xC100, address) for address in range(0x99A5, 0x99AD)}
+    return dict(frames=frames, contract_button_ports=list(contract), contract_reads=contract_reads,
+                subscriber_accesses=0, auxiliary_slot_reads=[dict(pc=pc, address=address, count=count)
+                    for (pc, address), count in sorted(auxiliary_codes.items())])
+
+
+def follow_new_mission_button(cpu, mouse, owner_key, basic_rom):
+    """Два нажатия «Новая миссия» после штатного открытия группы."""
+    from CheckCoordinateDistance import reference as distance
+    from CheckRandomState import reference as random_step
+    from CheckStationMapStackOrigin import observer_controls
+
+    memory = cpu.memory
+    fields = range(0x98B0,0x98C0)
+    controls = observer_controls(basic_rom, dict.fromkeys(fields,2))
+    expected_stores = {0x98B0:0xAC17, 0x98B1:0xAC17, 0x98B2:0xAC25, 0x98B3:0xAC25,
+                       0x98BC:0xAC67, 0x98BD:0xAC67, 0x98BE:0xAC39, 0x98BF:0xAC29}
+
+    def at_key(key):
+        cells = [(x,y) for y in range(24) for x in range(32) if owner_key(memory,x,y)==key]
+        assert cells, ('Нет видимой ячейки элемента',key)
+        x,y = cells[len(cells)//2]
+        return (4*x+2,(-4*y-2)&255)
+
+    def snapshot():
+        return bytes(memory.banks[2][0x18B0:0x18C0])
+
+    initial = snapshot()
+    assert initial == bytes.fromhex('394b06000000000000000000e8030f01')
+    map_entry = ENTRIES[7]
+    map_code = DISK[map_entry['offset']:map_entry['offset']+map_entry['length']]
+    attempts = []
+    for _ in range(2):
+        before = snapshot()
+        mission_ports, welcome_ports = at_key(33), at_key(45)
+        events, frames = [], []
+        inputs = ((mission_ports,255,None), (mission_ports,253,None),
+                  (welcome_ports,253,None), (welcome_ports,252,8),
+                  (welcome_ports,255,None), (welcome_ports,255,None))
+        for stage,((x,y),buttons,release_after) in enumerate(inputs,1):
+            mouse.x,mouse.y,mouse.buttons = x,y,buttons
+            mouse.release_after_samples,mouse.button_samples = release_after,[]
+            if stage==4:
+                first = int.from_bytes(memory.banks[2][0x183F:0x1841],'little')
+                second = int.from_bytes(memory.banks[2][0x1841:0x1843],'little')
+                seed = memory.banks[2][0x28AF]
+            with watch_addresses(cpu,fields,2) as accesses:
+                cpu.run(0x9A81,0x9A81,interrupts=True)
+            assert (cpu.registers[PC],cpu.registers[SP],memory.o7ffd)==(0x9A81,0x5FFF,0x10)
+            if stage==2:
+                assert memory[0x9E78]==255 and list(memory[0x9E7E:0x9E80])==[33,0]
+                assert list(memory[0x9E8B:0x9E8D])==[0x3D,0xAA]
+            assert snapshot()[4:12]==initial[4:12]
+            frames.append(dict(stage=stage,ports=[x,y,buttons],button_samples=mouse.button_samples))
+            events.extend((stage,operation,address,pc) for operation,address,pc in accesses)
+        assert not any(0x98B4<=address<=0x98BB for _,_,address,_ in events)
+        writes = Counter((stage,address,pc) for stage,op,address,pc in events if op=='write')
+        assert {(stage,address,pc) for stage,address,pc in writes} == {
+            (4,address,pc) for address,pc in expected_stores.items()}, writes
+        after = snapshot()
+        rng_word, _, _, rom_address = random_step(seed | ((second&255)<<8), second>>8)
+        assert all(writes[4,address,expected_stores[address]]==1 for address in expected_stores)
+        assert after[:4] == first.to_bytes(2,'little')+rng_word.to_bytes(2,'little')
+        tonnage = basic_rom[rom_address]>>3
+        assert 1<=tonnage<=31 and after[14]==tonnage and after[15]==0 and after[:4]!=before[:4]
+        base_x, base_y = (first&255)<<8, first & 0xFF00
+        measured, *_ = distance(map_code, base_x | (rng_word&255), base_y | (rng_word>>8),
+                                base_x | (second&255), base_y | (second>>8), 1)
+        assert int.from_bytes(after[12:14],'little')==(measured*20*tonnage)&65535
+        attempts.append(dict(frames=frames,before=before.hex(),after=after.hex(),
+            current_key=[first,second], seed_before=seed, predicted_rng_word=rng_word,
+            predicted_ROM_address=rom_address, predicted_required_tonnage=tonnage,
+            predicted_distance=measured, generated_offer_matches_formula=True,
+            events=[dict(stage=stage,operation=op,address=address,PC=pc,count=count)
+                    for (stage,op,address,pc),count in sorted(Counter(events).items())]))
+    return dict(attempts=attempts,physical_bank=2,unknown_words_untouched=True,
+                observer_controls=controls)
+
+
+def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
+          then_center_contract=False, then_generate_mission=False):
     assert not (hold_and_chord and first_press_chord)
     assert activation_key in (2, 3, 4, 5, 6, 7, 9) and (activation_key == 3 or first_press_chord)
+    assert not then_center_contract or activation_key == 3 and first_press_chord
+    assert not then_generate_mission or activation_key == 4 and first_press_chord
     installer_PC, callback_target, group_keys = {
         3: (0x7AC0, 0x7AC4, [21, 18, 19, 12, 13, 14, 15, 17, 16, 11, 20]),
         9: (0x7A8E, 0x7A92, [23, 22]),
@@ -46,6 +161,10 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3):
     map_button_visible_cells = None
     welcome_target = {}
     activation_target = {}
+    help_bank_audit = {}
+    news_text_audit = {}
+    contract_button_audit = {}
+    new_mission_audit = {}
 
     def word(memory, address):
         return memory[address] + 256 * memory[address + 1]
@@ -171,6 +290,23 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3):
                 setattr(mouse, name, deepcopy(value))
         cpu.set_tracer(mouse)
         before_reads = len(mouse.attempts)
+        watch_help = activation_key == 9
+        watch_news = activation_key == 2
+        ui_accesses = Counter()
+        watched_range = range(0xDB00, 0x10000) if watch_help else range(0xE0E4, 0xE32E)
+        if watch_help:
+            help_entry = ENTRIES[8]
+            assert help_entry['parameter'] == 0xDB00
+            start = help_entry['offset']
+            help_sectors = DISK[start:start + help_entry['allocated_length']]
+            assert len(help_sectors) == 0x1800
+            assert bytes(memory.banks[7][0x1B00:0x3300]) == help_sectors
+            tail_before = bytes(memory.banks[7][0x3300:])
+        if watch_news:
+            entry = ENTRIES[4]
+            start = entry['offset'] + 0x80E4
+            station_text = DISK[start:start + len(watched_range)]
+            assert bytes(memory.banks[0][0x20E4:0x232E]) == station_text
         active = True
         # Открытие карты прежней последовательностью, затем отдельный клик внутри её основной панели.
         sequence = [(phase, x, y, buttons, None)
@@ -227,7 +363,11 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3):
             frame_steps = 0
             current_input.update(phase=phase, frame=len(frames) + 1, ports=[x, y, buttons],
                                  release_after_button_samples=release_after)
-            cpu.run(0x9A81, 0x9A81, interrupts=True)
+            watch = (watch_addresses(cpu, watched_range, 7 if watch_help else 0)
+                     if watch_help or watch_news else nullcontext(()))
+            with watch as accesses:
+                cpu.run(0x9A81, 0x9A81, interrupts=True)
+            ui_accesses.update(accesses)
             assert registers_state(cpu) == (0x9A81, 0x5FFF, 0x10)
             frames.append(dict(phase=phase, ports=[x, y, buttons], instructions=frame_steps,
                 cell_owner_key_before_frame=before_owner,
@@ -239,6 +379,46 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3):
         active = False
         assert pending is None and repaint is None and callbacks and repaints
         assert len(mouse.attempts) == before_reads
+        if watch_help:
+            assert ui_accesses, 'Нет контрольных чтений загруженной HELP'
+            assert bytes(memory.banks[7][0x2700:0x3300]) == help_sectors[0xC00:]
+            assert bytes(memory.banks[7][0x3300:]) == tail_before
+            assert not any(kind == 'write' and address >= 0xE700 for kind, address, _ in ui_accesses)
+            photo_reads = Counter()
+            for (kind, address, pc), count in ui_accesses.items():
+                if kind == 'read' and address >= 0xE700:
+                    assert address < 0xF300
+                    photo_reads[pc] += count
+            assert set(photo_reads) == {0xADA7, 0xBDAC}
+            sites = {}
+            for (kind, address, pc), count in ui_accesses.items():
+                sites.setdefault((kind, pc), Counter())[address] += count
+            help_bank_audit.update(
+                loaded_sector_bytes=len(help_sectors), frames=len(frames), bank=7,
+                help_window_start=0xDB00, former_photos_start=0xE700, help_sector_end_exclusive=0xF300,
+                read_count=sum(count for (kind, _, _), count in ui_accesses.items() if kind == 'read'),
+                former_photo_range_reads=photo_reads.total(), former_photo_range_read_sites=dict(photo_reads),
+                reads_past_loaded_help=0,
+                former_photo_range_writes=0, former_photo_range_contents_unchanged=True,
+                sites=[dict(access=kind, pc=pc, first=min(addresses), last=max(addresses),
+                            unique_addresses=len(addresses), count=addresses.total())
+                       for (kind, pc), addresses in sorted(sites.items())])
+        if watch_news:
+            assert bytes(memory.banks[0][0x20E4:0x232E]) == station_text
+            assert ui_accesses and all(kind == 'read' and address >= 0xE262 for kind, address, _ in ui_accesses)
+            read_pcs = Counter()
+            for (_, _, pc), count in ui_accesses.items():
+                read_pcs[pc] += count
+            assert set(read_pcs) == {0xA398, 0xBD08}
+            news_text_audit.update(bank=0, frames=len(frames), subscriber_rows=[0xE0E4, 0xE262],
+                decoded_messages=[0xE262, 0xE32E], end_exclusive=True, subscriber_reads=0,
+                writes=0, decoded_message_reads=read_pcs.total(), reader_pcs=dict(read_pcs),
+                first_read_address=min(address for _, address, _ in ui_accesses),
+                last_read_address=max(address for _, address, _ in ui_accesses))
+        if then_center_contract:
+            contract_button_audit.update(follow_contract_button(cpu, mouse, owner_key))
+        if then_generate_mission:
+            new_mission_audit.update(follow_new_mission_button(cpu, mouse, owner_key, basic_rom))
         return dict(PC=cpu.registers[PC], SP=cpu.registers[SP], page=memory.o7ffd,
                     mouse_frames=len(frames), observed_callback_returns=len(callbacks))
 
@@ -297,7 +477,17 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3):
         UI_ISR_entries=ISR_entries,
         all_mouse_inputs_callbacks_or_IRQ_schedules_proved=False,
         assembly_executed=False, native_execution=False)
-    report_name = ('TradeCallbackFirstPressChordVerification.json' if activation_key == 5 else
+    if help_bank_audit:
+        result['help_bank_trace'] = help_bank_audit
+    if news_text_audit:
+        result['news_text_trace'] = news_text_audit
+    if contract_button_audit:
+        result['contract_button_trace'] = contract_button_audit
+    if new_mission_audit:
+        result['new_mission_trace'] = new_mission_audit
+    report_name = ('NewMissionButtonMouseVerification.json' if then_generate_mission else
+                   'ContractMapButtonMouseVerification.json' if then_center_contract else
+                   'TradeCallbackFirstPressChordVerification.json' if activation_key == 5 else
                    'EquipmentCallbackFirstPressChordVerification.json' if activation_key == 6 else
                    'ShipCallbackFirstPressChordVerification.json' if activation_key == 7 else
                    'ContractCallbackFirstPressChordVerification.json' if activation_key == 4 else

@@ -180,7 +180,7 @@ Codes00:        FMapMarkerCodes {
                     #00,                                                        ; Unknown07, исходное значение ACTION
                     #00,                                                        ; Unknown08, исходное значение ACTION
                     #00,                                                        ; Unknown09, исходное значение ACTION
-                    #80                                                         ; Unknown10, исходное значение ACTION
+                    #80                                                         ; Unknown10, сохранённый ограничитель сокращённой таблицы ACTION
                 }
                 ; -----------------------------------------
                 ; Переносимая группа InterfaceChoices

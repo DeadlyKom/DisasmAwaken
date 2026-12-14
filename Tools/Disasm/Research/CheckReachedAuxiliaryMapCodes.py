@@ -16,7 +16,7 @@ from skoolkit.simutils import B, C, D, E, H, L, PC, SP
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def inspect():
+def inspect(*, fill_route=False):
     reports = ROOT / 'Tools/Disasm/Reports'
     flow_bytes = (reports / 'ControlFlow.json').read_bytes()
     flow = json.loads(flow_bytes)
@@ -36,11 +36,15 @@ def inspect():
     marker_calls = []
     in_auxiliary = False
     marker_active = None
+    game_cpu = None
+    route_frames = []
 
     def loader(*args, **kwargs):
         original_probe = kwargs['cpu_probe']
 
         def probe(cpu):
+            nonlocal game_cpu
+            game_cpu = cpu
             original_probe(cpu)
             for opcode, operation in enumerate(tuple(cpu.opcodes)):
                 def execute(operation=operation):
@@ -94,17 +98,23 @@ def inspect():
             yield filtered
         filtered.extend(row for row in accesses if row[1] in selected)
         relevant = [row for row in accesses if row[1] in extra]
+        if fill_route and cpu is game_cpu:
+            route_frames.append(dict(stage=len(route_frames)+1,
+                accesses=relevant, bytes_after=list(cpu.memory[0x997B:0x99AF])))
         if relevant:
             captured.append(dict(accesses=relevant,
                 bytes_after=list(cpu.memory[0x997B:0x99AF])))
 
-    parent_report = reports / 'StationMapStackOriginVerification.json'
+    parent_report_name = ('StationMapRouteCapacityVerification.json' if fill_route else
+                          'StationMapStackOriginVerification.json')
+    parent_report = reports / parent_report_name
     previous_parent = parent_report.read_bytes()
     parent.watch_addresses = observed
     parent.check_intro_transition = loader
     try:
         with redirect_stdout(io.StringIO()):
-            reached = parent.check()
+            reached = parent.check(add_route_point=fill_route, second_route_point=fill_route,
+                                   fill_route=fill_route)
     finally:
         parent.watch_addresses = original_watch
         parent.check_intro_transition = original_loader
@@ -138,8 +148,32 @@ def inspect():
         assert row['returned_DE']>>8 or row['returned_HL']>>8
         assert row['return_PC']==0xC255 and row['return_operation']=='RET NZ'
         assert row['changed_screen_bytes']==0
+    route_observation = {}
+    if fill_route:
+        controls = parent.observer_controls((ROOT / reached['basic_rom']).read_bytes(),
+                                           dict.fromkeys(extra, 2))
+        assert all(profile['observed_reads'] == profile['observed_writes'] == len(extra)
+                   for profile in controls['profiles'])
+        assert len(route_frames) == len(reached['input_frames']) == 132
+        assert all(frame['bytes_after'] == final for frame in route_frames)
+        assert [row['count'] for row in reached['capacity_additions']] == list(range(3, 11))
+        denied = reached['capacity_limit_attempt']
+        assert denied['stage'] == 129 and denied['ten_records_terminator_and_layout_unchanged']
+        assert route_frames[128]['stage'] == denied['stage']
+        assert not route_frames[128]['accesses']
+        renders = Counter(row['stage'] for row in reached['observed_entries'] if row['name'] == 'DrawMapScene')
+        observed_passes = {frame['stage']: count for frame in route_frames
+                           if (count := sum(mode == 'read' and address == 0x99A3 and pc == reader
+                                            for mode, address, pc in frame['accesses']))}
+        assert observed_passes == renders and sum(observed_passes.values()) == passes == 31
+        route_observation = dict(stage_count=len(route_frames), map_draw_passes=observed_passes,
+            filled_route_records=10, denied_addition_stage=denied['stage'],
+            denied_addition_touched_auxiliary_fields=False,
+            auxiliary_fields_remained_identical_after_every_input_stage=True,
+            auxiliary_address_observer_controls=controls)
     return dict(passed=True, producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         parent_script_sha256=sha256(Path(parent.__file__).read_bytes()).hexdigest(),
+        parent_report=parent_report_name, reached_route_capacity=route_observation,
         parent_report_sha256=sha256(previous_parent).hexdigest(),
         control_flow_sha256=sha256(flow_bytes).hexdigest(),
         original_disk_sha256=sha256((ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()).hexdigest(),
@@ -160,8 +194,14 @@ def inspect():
 
 
 if __name__ == '__main__':
-    result = inspect()
-    (ROOT / 'Tools/Disasm/Reports/ReachedAuxiliaryMapCodesVerification.json').write_text(
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fill-route', action='store_true')
+    args = parser.parse_args()
+    result = inspect(fill_route=args.fill_route)
+    report_name = ('ReachedRouteAuxiliaryMapCodesVerification.json' if args.fill_route else
+                   'ReachedAuxiliaryMapCodesVerification.json')
+    (ROOT / 'Tools/Disasm/Reports' / report_name).write_text(
         json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(dict(passed=True,passes=result['observed_auxiliary_passes'],
         codes=result['code_reads'],keys=result['key_byte_reads'])))

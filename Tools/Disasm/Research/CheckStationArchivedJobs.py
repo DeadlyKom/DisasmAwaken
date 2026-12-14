@@ -6,9 +6,58 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
+from ArchivedSourceInventory import load_sources
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckIntro import ROOT
 from StationArchivedJobs import START, END, ORIGIN
+
+
+def inspect_current_interval(disk):
+    reports = ROOT / 'Tools/Disasm/Reports'
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    flow = json.loads(flow_bytes)
+    pattern = re.compile(r'#([0-9A-F]{4})\b')
+    matches = [(group['name'], row['address'], row['operation'])
+               for group in flow for row in group['instructions']
+               if any(ORIGIN - 1 <= int(word, 16) < ORIGIN + 160 for word in pattern.findall(row['operation']))]
+    assert matches == [('Intro', 0x6CF6, 'LD HL,#9800')]
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entry = next(row for row in manifest['entries'] if row['slot'] == 3)
+    intro = next(group for group in flow if group['name'] == 'Intro')
+    instructions = [row for row in intro['instructions'] if 0x6CF6 <= row['address'] < 0x6D04]
+    raw = bytearray()
+    for row in instructions:
+        encoded = bytes.fromhex(row['hex'])
+        offset = entry['offset'] + row['offset']
+        assert row['slot'] == 3 and row['address'] == 0x6CF6 + len(raw)
+        assert encoded == disk[offset:offset + len(encoded)]
+        raw.extend(encoded)
+    assert raw == bytes.fromhex('210098 7D 0F0F0F0F E60F 77 2C 20F5')
+    overlap = set(range(0x9800, 0x9900)) & set(range(ORIGIN, ORIGIN + 160))
+    assert sorted(overlap) == [0x9800, 0x9801]
+    return dict(control_flow_sha256=sha256(flow_bytes).hexdigest(), checked_literal_interval=[ORIGIN - 1, ORIGIN + 160],
+                end_exclusive=True, literal_matches=matches,
+                intro_lookup_writer=0x6D00, intro_lookup_overlapping_addresses=sorted(overlap),
+                intro_lookup_overlapping_values=[(address - 0x9800) >> 4 for address in sorted(overlap)],
+                station_record_access_from_intro_literal_proved=False)
+
+
+def inspect_archived_uses(archive):
+    sources, _, _ = load_sources(archive)
+    names = re.compile(rb'(?<![A-Z_0-9])(?:JLIST|INIMIS|OMLIN|NEWJ)(?![A-Z_0-9])', re.I)
+    uses = []
+    for row in sources:
+        for number, line in enumerate(row['content'].split(b'\r'), 1):
+            for hit in names.finditer(line):
+                uses.append(dict(name=hit[0].decode('ascii'), file=row['name'],
+                                 image=row['member'], line=number, raw_hex=line.hex()))
+    assert len(uses) == 13 and all(row['image'] == 'awk6.trd' for row in uses)
+    assert [(row['file'], row['line']) for row in uses if row['name'] == 'INIMIS'] == [
+        ('BLOCK2  a', 2), ('BLOCK2  a', 38)]
+    assert [(row['file'], row['line']) for row in uses if row['name'] == 'JLIST'] == [
+        ('BLOCK2  a', 23), ('BLOCK2  a', 42), ('BLOCK2  a', 65), ('DATA_M  a', 677)]
+    return dict(records_checked=len(sources), case_insensitive_identifier_matches=uses)
 
 
 def main():
@@ -59,6 +108,8 @@ def main():
                   archived_jobs_code='awk6.trd:BLOCK2.a', before_exact_bytes=58, after_exact_bytes=15,
                   start=ORIGIN, end_exclusive=ORIGIN + 160, record_count=10, record_bytes=16,
                   original_file_offsets=[START, END], original_literal_hits=[0x35552],
+                  archived_source_references=inspect_archived_uses(args.archive),
+                  current_interval_references=inspect_current_interval(original),
                   current_game_consumer_proved=False, assembly_executed=False, native_execution=False)
     path = ROOT / 'Tools/Disasm/Reports/StationArchivedJobsVerification.json'
     path.write_text(json.dumps(result, indent=2) + '\n', 'utf-8')

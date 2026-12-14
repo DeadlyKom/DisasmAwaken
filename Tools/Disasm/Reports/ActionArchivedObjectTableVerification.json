@@ -1139,6 +1139,276 @@
       "selected_index": "IPLS3"
     }
   ],
+  "tail_selector_text_references": {
+    "text_entries_searched": 129,
+    "references_by_selector": {
+      "IST16": [
+        {
+          "image": "awk1.trd",
+          "file": "OBJGENERa",
+          "line": 111
+        },
+        {
+          "image": "awk1.trd",
+          "file": "3DTABS  a",
+          "line": 708
+        },
+        {
+          "image": "awk1.trd",
+          "file": "LABELS  a",
+          "line": 277
+        }
+      ],
+      "IST_PIRAT": [
+        {
+          "image": "awk1.trd",
+          "file": "3DTABS  a",
+          "line": 711
+        },
+        {
+          "image": "awk1.trd",
+          "file": "LABELS  a",
+          "line": 256
+        }
+      ],
+      "IPRISON": [
+        {
+          "image": "awk1.trd",
+          "file": "3DTABS  a",
+          "line": 714
+        },
+        {
+          "image": "awk1.trd",
+          "file": "LABELS  a",
+          "line": 109
+        }
+      ],
+      "IST_U1": [
+        {
+          "image": "awk1.trd",
+          "file": "3DTABS  a",
+          "line": 717
+        },
+        {
+          "image": "awk1.trd",
+          "file": "LABELS  a",
+          "line": 270
+        }
+      ],
+      "IST_U2": [
+        {
+          "image": "awk1.trd",
+          "file": "3DTABS  a",
+          "line": 720
+        },
+        {
+          "image": "awk1.trd",
+          "file": "LABELS  a",
+          "line": 274
+        }
+      ],
+      "IST_SCINCE": [
+        {
+          "image": "awk1.trd",
+          "file": "3DTABS  a",
+          "line": 723
+        },
+        {
+          "image": "awk1.trd",
+          "file": "LABELS  a",
+          "line": 29
+        }
+      ],
+      "IGIP_PL": [
+        {
+          "image": "awk1.trd",
+          "file": "3DTABS  a",
+          "line": 726
+        },
+        {
+          "image": "awk1.trd",
+          "file": "LABELS  a",
+          "line": 110
+        }
+      ]
+    }
+  },
+  "current_tail_literal_scan": {
+    "instructions_scanned": 50959,
+    "target_range": [
+      40704,
+      40732
+    ],
+    "end_exclusive": true,
+    "numeric_matches": [
+      {
+        "module": "Station",
+        "address": 40724,
+        "operation": "JR C,#9F18"
+      }
+    ]
+  },
+  "spawn_model_rows": {
+    "author_source": "awk1.trd:OBJGENER.a",
+    "current_pointers": [
+      31448,
+      31464,
+      31480,
+      31496,
+      31512,
+      31448,
+      31528,
+      31528,
+      31544
+    ],
+    "author_pointer_targets": [
+      "TPIRAT",
+      "TTRADER",
+      "TARMY",
+      "TPOLICE",
+      "THUNTER",
+      "TPIRAT",
+      "TUFO",
+      "TUFO",
+      "TOTSHEL"
+    ],
+    "SP_C_stored_pointers": [
+      31036,
+      31052,
+      31068,
+      31084,
+      31100,
+      31036,
+      31116,
+      31116,
+      31132
+    ],
+    "SP_C_row_displacement_from_stored_pointer": 573,
+    "rows": {
+      "TPIRAT": {
+        "address": 31448,
+        "SP_C_data_address": 31609,
+        "original_bytes": "40644478485f4c46505f54642c3c3046",
+        "SP_C_differences": []
+      },
+      "TTRADER": {
+        "address": 31464,
+        "SP_C_data_address": 31625,
+        "original_bytes": "4064505f54462c3c3046343c38463c3c",
+        "SP_C_differences": []
+      },
+      "TARMY": {
+        "address": 31480,
+        "SP_C_data_address": 31641,
+        "original_bytes": "1c641c6e206e20782482248528852887",
+        "SP_C_differences": []
+      },
+      "TPOLICE": {
+        "address": 31496,
+        "SP_C_data_address": 31657,
+        "original_bytes": "0078046e08640c5a005a0464086e0c78",
+        "SP_C_differences": []
+      },
+      "THUNTER": {
+        "address": 31512,
+        "SP_C_data_address": 31673,
+        "original_bytes": "406454644c46505f4478485f5464505f",
+        "SP_C_differences": []
+      },
+      "TUFO": {
+        "address": 31528,
+        "SP_C_data_address": 31689,
+        "original_bytes": "588c5c826032646e68646c6e70827096",
+        "SP_C_differences": []
+      },
+      "TOTSHEL": {
+        "address": 31544,
+        "SP_C_data_address": 31705,
+        "original_bytes": "ac3cb050ac46b032ac28b03cac5ab046",
+        "SP_C_differences": [
+          [
+            2,
+            172,
+            176
+          ],
+          [
+            6,
+            172,
+            176
+          ],
+          [
+            10,
+            172,
+            176
+          ],
+          [
+            14,
+            172,
+            176
+          ]
+        ]
+      },
+      "KREYSERS": {
+        "address": 31560,
+        "SP_C_data_address": 31721,
+        "original_bytes": "780a7c14800a840578047c0a80028401",
+        "SP_C_differences": []
+      }
+    },
+    "detached_current_row": "KREYSERS",
+    "current_bytes_matched": 128
+  },
+  "cruiser_row_references": {
+    "author_identifier_locations": [
+      [
+        "awk1.trd",
+        "OBJGENERa",
+        10
+      ],
+      [
+        "awk1.trd",
+        "OBJGENERa",
+        504
+      ]
+    ],
+    "current_registered_literal_matches": [
+      [
+        "Station",
+        27681,
+        "LD DE,(#7B52)"
+      ],
+      [
+        "Station",
+        31433,
+        "LD HL,#7B51"
+      ],
+      [
+        "Station",
+        31558,
+        "JP #7B49"
+      ],
+      [
+        "Station",
+        31561,
+        "LD HL,#7B50"
+      ]
+    ],
+    "raw_model_offsets": [
+      120,
+      124,
+      128,
+      132
+    ],
+    "schedule_spawn_cruiser_offsets": [],
+    "spawn_alternate_cruiser_offsets": [
+      120,
+      124
+    ],
+    "spawn_alternate_model_writer": 31199,
+    "spawn_alternate_record_byte_0F": 100,
+    "range_end_exclusive": 31576,
+    "preceding_word_start_included": true
+  },
   "station_templates": {
     "source": "awk1.trd:OBJGENER.a:STATTB",
     "table_address": 30617,

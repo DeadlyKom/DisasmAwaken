@@ -9,6 +9,205 @@
   "exact_registers_flags_r_and_sp": true,
   "every_ram_byte_and_write_checked": true,
   "original_action_core_relocation": true,
+  "author_source_and_binary_field_layouts": [
+    {
+      "index": 0,
+      "author_note": "\u041c\u041e\u0429\u041d\u041e\u0421\u0422\u042c \u041b\u0410\u0417\u0415\u0420\u0410 \u0418\u0413\u0420\u041e\u041a\u0410",
+      "author_symbols": [
+        "PMLI"
+      ],
+      "archived_SP_C_destinations": [
+        63365
+      ],
+      "current_ACTION_destinations": [
+        63388
+      ]
+    },
+    {
+      "index": 1,
+      "author_note": "\u041c\u041e\u0429\u041d\u041e\u0421\u0422\u042c \u041b\u0410\u0417\u0415\u0420\u0410 \u041f\u0420\u041e\u0422\u0418\u0412\u041d\u0418\u041a\u0410 \u041f\u041e \u0418\u0413\u0420\u041e\u041a\u0423",
+      "author_symbols": [
+        "PMLPI"
+      ],
+      "archived_SP_C_destinations": [
+        43509
+      ],
+      "current_ACTION_destinations": []
+    },
+    {
+      "index": 2,
+      "author_note": "\u041c\u041e\u0429\u041d\u041e\u0421\u0422\u042c \u041b\u0410\u0417\u0415\u0420\u0410 \u041f\u0420\u041e\u0422\u0418\u0412\u041d\u0418\u041a\u0410 \u041f\u041e \u041e\u0411\u042a\u0415\u041a\u0422\u0423",
+      "author_symbols": [
+        "PMLPL"
+      ],
+      "archived_SP_C_destinations": [
+        63361
+      ],
+      "current_ACTION_destinations": [
+        63384
+      ]
+    },
+    {
+      "index": 3,
+      "author_note": "\u0421\u041a\u041e\u0420\u041e\u0421\u0422\u042c \u0420\u0415\u0413\u0415\u041d\u0415\u0420\u0410\u0426\u0418\u0418 \u0417\u0410\u0429\u0418\u0422\u042b \u0418\u0413\u0420\u041e\u041a\u0410",
+      "author_symbols": [
+        "PSRZI"
+      ],
+      "archived_SP_C_destinations": [
+        43579
+      ],
+      "current_ACTION_destinations": [
+        43368
+      ]
+    },
+    {
+      "index": 4,
+      "author_note": "\u0421\u041a\u041e\u0420\u041e\u0421\u0422\u0420\u0415\u041b\u042c\u041d\u041e\u0421\u0422\u042c \u041b\u0410\u0417\u0415\u0420\u0410 \u0418\u0413\u0420\u041e\u041a\u0410",
+      "author_symbols": [
+        "PSTLI"
+      ],
+      "archived_SP_C_destinations": [
+        25529
+      ],
+      "current_ACTION_destinations": [
+        25529
+      ]
+    },
+    {
+      "index": 5,
+      "author_note": "\u0421\u041a\u041e\u0420\u041e\u0421\u0422\u042c \u0420\u0415\u0413\u0415\u041d\u0415\u0420\u0410\u0426\u0418\u0418 \u041b\u0410\u0417\u0415\u0420\u0410 \u0418\u0413\u0420\u041e\u041a\u0410",
+      "author_symbols": [
+        "PSRLI"
+      ],
+      "archived_SP_C_destinations": [
+        43433
+      ],
+      "current_ACTION_destinations": [
+        43189
+      ]
+    },
+    {
+      "index": 6,
+      "author_note": "\u0412\u0415\u0420\u041e\u042f\u0422\u041d\u041e\u0421\u0422\u042c \u041f\u041e\u042f\u0412\u041b\u0415\u041d\u0418\u042f \u041a\u041e\u0420\u0410\u0411\u041b\u0415\u0419 \u0412 \u041e\u0411\u0429\u0415\u041c",
+      "author_symbols": [
+        "PWPKO",
+        "GNUM_"
+      ],
+      "archived_SP_C_destinations": [
+        31183,
+        26740
+      ],
+      "current_ACTION_destinations": [
+        31595,
+        26740
+      ]
+    },
+    {
+      "index": 7,
+      "author_note": "\u0412\u0415\u0420\u041e\u042f\u0422\u041d\u041e\u0421\u0422\u042c \u041d\u0410\u041f\u0410\u0414\u0415\u041d\u0418\u042f \u041f\u0418\u0420\u0410\u0422\u0410 \u041d\u0410 \u041c\u0418\u0420\u041d\u041e\u0413\u041e",
+      "author_symbols": [
+        "PWNPM"
+      ],
+      "archived_SP_C_destinations": [
+        26133
+      ],
+      "current_ACTION_destinations": [
+        26133
+      ]
+    },
+    {
+      "index": 8,
+      "author_note": "\u0412\u0415\u0420\u041e\u042f\u0422\u041d\u041e\u0421\u0422\u042c \u041d\u0410\u041f\u0410\u0414\u0415\u041d\u0418\u042f \u041f\u0418\u0420\u0410\u0422\u0410 \u041d\u0410 \u0418\u0413\u0420\u041e\u041a\u0410",
+      "author_symbols": [
+        "PWNPI"
+      ],
+      "archived_SP_C_destinations": [
+        59128
+      ],
+      "current_ACTION_destinations": [
+        59111
+      ]
+    },
+    {
+      "index": 9,
+      "author_note": "\u0412\u0415\u0420\u041e\u042f\u0422\u041d\u041e\u0421\u0422\u042c \u041f\u041e\u041f\u0410\u0414\u0410\u041d\u0418\u042f \u041f\u0418\u0420\u0410\u0422\u0410 \u0412 \u0418\u0413\u0420\u041e\u041a\u0410",
+      "author_symbols": [
+        "PWPPI"
+      ],
+      "archived_SP_C_destinations": [
+        59444
+      ],
+      "current_ACTION_destinations": [
+        59427
+      ]
+    },
+    {
+      "index": 10,
+      "author_note": "\u0412\u0415\u0420\u041e\u042f\u0422\u041d\u041e\u0421\u0422\u042c \u041d\u0410\u041f\u0410\u0414\u0415\u041d\u0418\u042f \u041f\u041e\u041b\u0418\u0426\u0418\u0418 \u041d\u0410 \u041f\u0418\u0420\u0410\u0422\u0410",
+      "author_symbols": [
+        "PWNPP"
+      ],
+      "archived_SP_C_destinations": [
+        26085
+      ],
+      "current_ACTION_destinations": [
+        26085
+      ]
+    },
+    {
+      "index": 11,
+      "author_note": "\u0412\u0415\u0420\u041e\u042f\u0422\u041d\u041e\u0421\u0422\u042c \u041f\u041e\u042f\u0412\u041b\u0415\u041d\u0418\u042f \u0420\u0415\u0419\u0414\u0410",
+      "author_symbols": [
+        "PWPR"
+      ],
+      "archived_SP_C_destinations": [
+        30728
+      ],
+      "current_ACTION_destinations": [
+        31140
+      ]
+    },
+    {
+      "index": 12,
+      "author_note": "\u0421\u0420\u0415\u0414\u041d\u0418\u0419 \u0423\u0420\u041e\u0412\u0415\u041d\u042c \u042d\u041d\u0415\u0420\u0413\u0418\u0418 \u041a\u041e\u0420\u0410\u0411\u041b\u0415\u0419",
+      "author_symbols": [
+        "PSUEK"
+      ],
+      "archived_SP_C_destinations": [
+        31851
+      ],
+      "current_ACTION_destinations": [
+        32263
+      ]
+    },
+    {
+      "index": 13,
+      "author_note": "\u041c\u0410\u041a\u0421\u0418\u041c\u0410\u041b\u042c\u041d\u042b\u0419 \u0423\u0420\u041e\u0412\u0415\u041d\u042c \u042d\u041d\u0415\u0420\u0413\u0418\u0418 \u041a\u041e\u0420\u0410\u0411\u041b\u0415\u0419",
+      "author_symbols": [
+        "PMUEK"
+      ],
+      "archived_SP_C_destinations": [
+        31853
+      ],
+      "current_ACTION_destinations": [
+        32265
+      ]
+    },
+    {
+      "index": 14,
+      "author_note": "\u0421\u0420\u0415\u0414\u041d\u042f\u042f \u0421\u041a\u041e\u0420\u041e\u0421\u0422\u0420\u0415\u041b\u042c\u041d\u041e\u0421\u0422\u042c \u041a\u041e\u0420\u0410\u0411\u041b\u0415\u0419",
+      "author_symbols": [
+        "PSSK"
+      ],
+      "archived_SP_C_destinations": [
+        31816
+      ],
+      "current_ACTION_destinations": [
+        32228
+      ]
+    }
+  ],
+  "author_notes_do_not_assign_current_game_roles": true,
   "game_field_names_proved": false,
   "assembly_executed": false,
   "irq_executed": false,

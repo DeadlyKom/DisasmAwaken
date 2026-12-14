@@ -1,0 +1,1402 @@
+{
+  "frames": 572,
+  "instruction_steps": 16837398,
+  "input_schedule": [
+    {
+      "frames": 32,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        64510,
+        2
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "W",
+        "role": "jump"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        2
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "S",
+        "role": "crouch"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        4
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "D",
+        "role": "right"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        1
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "A",
+        "role": "left"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65278,
+        16
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "V",
+        "role": "block"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65278,
+        8
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "C",
+        "role": "low punch"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        8
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "F",
+        "role": "high punch"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        32766,
+        16
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "B",
+        "role": "low kick"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        16
+      ],
+      "published_key": {
+        "fighter": 18498,
+        "name": "G",
+        "role": "high kick"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        61438,
+        8
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "7",
+        "role": "jump"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        8
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "U",
+        "role": "crouch"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        4
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "I",
+        "role": "right"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        16
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "Y",
+        "role": "left"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        49150,
+        1
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "En",
+        "role": "block"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        49150,
+        4
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "K",
+        "role": "low punch"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        2
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "O",
+        "role": "high punch"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        49150,
+        2
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "L",
+        "role": "low kick"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        1
+      ],
+      "published_key": {
+        "fighter": 18581,
+        "name": "P",
+        "role": "high kick"
+      }
+    },
+    {
+      "frames": 16,
+      "key": null,
+      "published_key": null
+    }
+  ],
+  "pressed_key_reads": [
+    {
+      "phase": 1,
+      "PC": 17491,
+      "port": 64510,
+      "value": 253,
+      "count": 14
+    },
+    {
+      "phase": 3,
+      "PC": 17491,
+      "port": 65022,
+      "value": 253,
+      "count": 42
+    },
+    {
+      "phase": 3,
+      "PC": 17527,
+      "port": 65022,
+      "value": 253,
+      "count": 28
+    },
+    {
+      "phase": 5,
+      "PC": 17491,
+      "port": 65022,
+      "value": 251,
+      "count": 42
+    },
+    {
+      "phase": 5,
+      "PC": 17527,
+      "port": 65022,
+      "value": 251,
+      "count": 28
+    },
+    {
+      "phase": 7,
+      "PC": 17491,
+      "port": 65022,
+      "value": 254,
+      "count": 42
+    },
+    {
+      "phase": 7,
+      "PC": 17527,
+      "port": 65022,
+      "value": 254,
+      "count": 28
+    },
+    {
+      "phase": 9,
+      "PC": 17491,
+      "port": 65278,
+      "value": 239,
+      "count": 14
+    },
+    {
+      "phase": 9,
+      "PC": 17527,
+      "port": 65278,
+      "value": 239,
+      "count": 14
+    },
+    {
+      "phase": 11,
+      "PC": 17491,
+      "port": 65278,
+      "value": 247,
+      "count": 14
+    },
+    {
+      "phase": 11,
+      "PC": 17527,
+      "port": 65278,
+      "value": 247,
+      "count": 14
+    },
+    {
+      "phase": 13,
+      "PC": 17491,
+      "port": 65022,
+      "value": 247,
+      "count": 42
+    },
+    {
+      "phase": 13,
+      "PC": 17527,
+      "port": 65022,
+      "value": 247,
+      "count": 28
+    },
+    {
+      "phase": 15,
+      "PC": 17448,
+      "port": 32766,
+      "value": 239,
+      "count": 14
+    },
+    {
+      "phase": 15,
+      "PC": 17527,
+      "port": 32766,
+      "value": 239,
+      "count": 14
+    },
+    {
+      "phase": 17,
+      "PC": 17491,
+      "port": 65022,
+      "value": 239,
+      "count": 42
+    },
+    {
+      "phase": 17,
+      "PC": 17527,
+      "port": 65022,
+      "value": 239,
+      "count": 28
+    },
+    {
+      "phase": 19,
+      "PC": 17491,
+      "port": 61438,
+      "value": 247,
+      "count": 14
+    },
+    {
+      "phase": 21,
+      "PC": 17491,
+      "port": 57342,
+      "value": 247,
+      "count": 42
+    },
+    {
+      "phase": 21,
+      "PC": 17527,
+      "port": 57342,
+      "value": 247,
+      "count": 28
+    },
+    {
+      "phase": 23,
+      "PC": 17491,
+      "port": 57342,
+      "value": 251,
+      "count": 42
+    },
+    {
+      "phase": 23,
+      "PC": 17527,
+      "port": 57342,
+      "value": 251,
+      "count": 28
+    },
+    {
+      "phase": 25,
+      "PC": 17491,
+      "port": 57342,
+      "value": 239,
+      "count": 42
+    },
+    {
+      "phase": 25,
+      "PC": 17527,
+      "port": 57342,
+      "value": 239,
+      "count": 28
+    },
+    {
+      "phase": 27,
+      "PC": 17491,
+      "port": 49150,
+      "value": 254,
+      "count": 14
+    },
+    {
+      "phase": 27,
+      "PC": 17527,
+      "port": 49150,
+      "value": 254,
+      "count": 28
+    },
+    {
+      "phase": 29,
+      "PC": 17491,
+      "port": 49150,
+      "value": 251,
+      "count": 14
+    },
+    {
+      "phase": 29,
+      "PC": 17527,
+      "port": 49150,
+      "value": 251,
+      "count": 28
+    },
+    {
+      "phase": 31,
+      "PC": 17491,
+      "port": 57342,
+      "value": 253,
+      "count": 42
+    },
+    {
+      "phase": 31,
+      "PC": 17527,
+      "port": 57342,
+      "value": 253,
+      "count": 28
+    },
+    {
+      "phase": 33,
+      "PC": 17491,
+      "port": 49150,
+      "value": 253,
+      "count": 14
+    },
+    {
+      "phase": 33,
+      "PC": 17527,
+      "port": 49150,
+      "value": 253,
+      "count": 28
+    },
+    {
+      "phase": 35,
+      "PC": 17491,
+      "port": 57342,
+      "value": 254,
+      "count": 42
+    },
+    {
+      "phase": 35,
+      "PC": 17527,
+      "port": 57342,
+      "value": 254,
+      "count": 28
+    }
+  ],
+  "BAR_headers_by_input_phase": [
+    {
+      "phase": 1,
+      "IX": 18498,
+      "action": 3,
+      "count": 1
+    },
+    {
+      "phase": 2,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 3,
+      "IX": 18498,
+      "action": 4,
+      "count": 1
+    },
+    {
+      "phase": 3,
+      "IX": 18498,
+      "action": 18,
+      "count": 1
+    },
+    {
+      "phase": 4,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 4,
+      "IX": 18498,
+      "action": 6,
+      "count": 1
+    },
+    {
+      "phase": 5,
+      "IX": 18498,
+      "action": 1,
+      "count": 1
+    },
+    {
+      "phase": 6,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 7,
+      "IX": 18498,
+      "action": 2,
+      "count": 1
+    },
+    {
+      "phase": 8,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 9,
+      "IX": 18498,
+      "action": 9,
+      "count": 1
+    },
+    {
+      "phase": 10,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 10,
+      "IX": 18498,
+      "action": 10,
+      "count": 1
+    },
+    {
+      "phase": 11,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 11,
+      "IX": 18498,
+      "action": 12,
+      "count": 1
+    },
+    {
+      "phase": 11,
+      "IX": 18498,
+      "action": 22,
+      "count": 1
+    },
+    {
+      "phase": 13,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 13,
+      "IX": 18498,
+      "action": 13,
+      "count": 1
+    },
+    {
+      "phase": 13,
+      "IX": 18498,
+      "action": 22,
+      "count": 1
+    },
+    {
+      "phase": 15,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 15,
+      "IX": 18498,
+      "action": 14,
+      "count": 1
+    },
+    {
+      "phase": 17,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 17,
+      "IX": 18498,
+      "action": 15,
+      "count": 1
+    },
+    {
+      "phase": 19,
+      "IX": 18581,
+      "action": 3,
+      "count": 1
+    },
+    {
+      "phase": 20,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 21,
+      "IX": 18581,
+      "action": 4,
+      "count": 1
+    },
+    {
+      "phase": 21,
+      "IX": 18581,
+      "action": 18,
+      "count": 1
+    },
+    {
+      "phase": 22,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 22,
+      "IX": 18581,
+      "action": 6,
+      "count": 1
+    },
+    {
+      "phase": 23,
+      "IX": 18581,
+      "action": 2,
+      "count": 1
+    },
+    {
+      "phase": 24,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 25,
+      "IX": 18581,
+      "action": 1,
+      "count": 1
+    },
+    {
+      "phase": 26,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 27,
+      "IX": 18581,
+      "action": 9,
+      "count": 1
+    },
+    {
+      "phase": 28,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 28,
+      "IX": 18581,
+      "action": 10,
+      "count": 1
+    },
+    {
+      "phase": 29,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 29,
+      "IX": 18581,
+      "action": 12,
+      "count": 1
+    },
+    {
+      "phase": 29,
+      "IX": 18581,
+      "action": 22,
+      "count": 1
+    },
+    {
+      "phase": 31,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 31,
+      "IX": 18581,
+      "action": 13,
+      "count": 1
+    },
+    {
+      "phase": 31,
+      "IX": 18581,
+      "action": 22,
+      "count": 1
+    },
+    {
+      "phase": 33,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 33,
+      "IX": 18581,
+      "action": 14,
+      "count": 1
+    },
+    {
+      "phase": 35,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 35,
+      "IX": 18581,
+      "action": 15,
+      "count": 1
+    }
+  ],
+  "ActionFlags_accesses": [
+    {
+      "operation": "read",
+      "PC": 16920,
+      "address": 18527,
+      "value": 0,
+      "count": 53
+    },
+    {
+      "operation": "read",
+      "PC": 16920,
+      "address": 18527,
+      "value": 64,
+      "count": 26
+    },
+    {
+      "operation": "read",
+      "PC": 16920,
+      "address": 18610,
+      "value": 0,
+      "count": 53
+    },
+    {
+      "operation": "read",
+      "PC": 16920,
+      "address": 18610,
+      "value": 64,
+      "count": 26
+    },
+    {
+      "operation": "write",
+      "PC": 17122,
+      "address": 18527,
+      "value": 0,
+      "count": 19
+    },
+    {
+      "operation": "write",
+      "PC": 17122,
+      "address": 18527,
+      "value": 64,
+      "count": 4
+    },
+    {
+      "operation": "write",
+      "PC": 17122,
+      "address": 18610,
+      "value": 0,
+      "count": 19
+    },
+    {
+      "operation": "write",
+      "PC": 17122,
+      "address": 18610,
+      "value": 64,
+      "count": 4
+    }
+  ],
+  "BAR_headers": [
+    {
+      "IX": 18498,
+      "action": 0,
+      "flags": 0,
+      "count": 9
+    },
+    {
+      "IX": 18498,
+      "action": 1,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 2,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 3,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 4,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 6,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 9,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 10,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 12,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 13,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 14,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 15,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 18,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 22,
+      "flags": 0,
+      "count": 2
+    },
+    {
+      "IX": 18581,
+      "action": 0,
+      "flags": 0,
+      "count": 9
+    },
+    {
+      "IX": 18581,
+      "action": 1,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 2,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 3,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 4,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 6,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 9,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 10,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 12,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 13,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 14,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 15,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 18,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 22,
+      "flags": 0,
+      "count": 2
+    }
+  ],
+  "completed_groups": [
+    {
+      "IX": 18498,
+      "action": 0,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 43
+    },
+    {
+      "IX": 18498,
+      "action": 1,
+      "flags": 64,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16926,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 2,
+      "flags": 64,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16926,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 3,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 4,
+      "flags": 0,
+      "repeat_step_or_next_action": 18,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 6,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 9,
+      "flags": 64,
+      "repeat_step_or_next_action": 1,
+      "next_PC": 16926,
+      "count": 12
+    },
+    {
+      "IX": 18498,
+      "action": 10,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 12,
+      "flags": 0,
+      "repeat_step_or_next_action": 22,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 13,
+      "flags": 0,
+      "repeat_step_or_next_action": 22,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 14,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 15,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 18,
+      "flags": 64,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16926,
+      "count": 12
+    },
+    {
+      "IX": 18498,
+      "action": 22,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 2
+    },
+    {
+      "IX": 18581,
+      "action": 0,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 43
+    },
+    {
+      "IX": 18581,
+      "action": 1,
+      "flags": 64,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16926,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 2,
+      "flags": 64,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16926,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 3,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 4,
+      "flags": 0,
+      "repeat_step_or_next_action": 18,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 6,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 9,
+      "flags": 64,
+      "repeat_step_or_next_action": 1,
+      "next_PC": 16926,
+      "count": 12
+    },
+    {
+      "IX": 18581,
+      "action": 10,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 12,
+      "flags": 0,
+      "repeat_step_or_next_action": 22,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 13,
+      "flags": 0,
+      "repeat_step_or_next_action": 22,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 14,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 15,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 18,
+      "flags": 64,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16926,
+      "count": 12
+    },
+    {
+      "IX": 18581,
+      "action": 22,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 2
+    }
+  ],
+  "completed_group_stores": [
+    {
+      "IX": 18498,
+      "PC": 16929,
+      "address": 18513,
+      "value": 0,
+      "count": 14
+    },
+    {
+      "IX": 18498,
+      "PC": 16929,
+      "address": 18513,
+      "value": 1,
+      "count": 12
+    },
+    {
+      "IX": 18498,
+      "PC": 16936,
+      "address": 18503,
+      "value": 0,
+      "count": 50
+    },
+    {
+      "IX": 18498,
+      "PC": 16936,
+      "address": 18503,
+      "value": 18,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "PC": 16936,
+      "address": 18503,
+      "value": 22,
+      "count": 2
+    },
+    {
+      "IX": 18498,
+      "PC": 16940,
+      "address": 18513,
+      "value": 0,
+      "count": 53
+    },
+    {
+      "IX": 18581,
+      "PC": 16929,
+      "address": 18596,
+      "value": 0,
+      "count": 14
+    },
+    {
+      "IX": 18581,
+      "PC": 16929,
+      "address": 18596,
+      "value": 1,
+      "count": 12
+    },
+    {
+      "IX": 18581,
+      "PC": 16936,
+      "address": 18586,
+      "value": 0,
+      "count": 50
+    },
+    {
+      "IX": 18581,
+      "PC": 16936,
+      "address": 18586,
+      "value": 18,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "PC": 16936,
+      "address": 18586,
+      "value": 22,
+      "count": 2
+    },
+    {
+      "IX": 18581,
+      "PC": 16940,
+      "address": 18596,
+      "value": 0,
+      "count": 53
+    }
+  ],
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "2d7e7d6c4d9a91da4ba6b6e509da18a597fe74b0cf96780f7b07bb67688193ee",
+  "boot_script_sha256": "56c46c7dd9bb80c963ab4fe5044d37da50393de20555e27d730e47e86b802375",
+  "initial_bank_sha256": [
+    "bda5b03d3a554020267f7bbf0aee8ecfb79c0286657f7869cd08dfc6a13ea06a",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "07e6edfbf4724cdcc55791cac0b7f7220a9fc40fd0b8c5d025e9290f69224323",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "f01c86e59273162787ead574d6719652ad8a0dd49eaa73fd7432a67327b5bf9a",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "b3838d2f0cbeacc180f428e9e44432f029c3a5c759f5d8610f749396d3362e9d",
+    "bc507349ecd5dfc9cbc36ea65d76661e193512e095bb40a33b8552b50242942e",
+    "0dac62a9238486ee7c653f3719324f23e6d1d79fb28aba880e9a7a5a528cb668",
+    "fb76d71168d8464acc5c8697f7166c3444e52d8534673a167829007225262b84",
+    "d996d3d0e2f9a1867102c7a330e3ec874ce304dcc0321aa8ec5f51a0586f0e1f",
+    "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3",
+    "facd053d84f984eee7c5f9352ca251cd72ddaec7f8c68bc334b8ff58b5738462",
+    "b058cf6df4fa4eb343db55c37232b3864e37a92e20ba3bd9fc77cb6b7d5896d4",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  ],
+  "IRQ_scheduled_at_frame_boundaries": true,
+  "fighter_fields_not_assigned": true,
+  "restored_catalogue_fixture": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

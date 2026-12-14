@@ -32,6 +32,134 @@
   "current_header_offset": 3,
   "archived_extra_tail_word_offset": 12,
   "archived_extra_push": "DE",
+  "archived_header_low_symbol": "SETS",
+  "archived_header_high_symbol": "INDX",
+  "archived_header_symbol_evidence": [
+    {
+      "member": "awk1.trd",
+      "name": "3DTABS  a",
+      "lines": [
+        120,
+        121
+      ],
+      "original_hex": [
+        "534554533a06870567068330",
+        "494e44583a06870567068330"
+      ]
+    },
+    {
+      "member": "awk3.trd",
+      "name": "3DTABS_ a",
+      "lines": [
+        92,
+        93
+      ],
+      "original_hex": [
+        "534554533a06870567068330",
+        "494e44583a06870567068330"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "name": "S3D     a",
+      "lines": [
+        288,
+        289
+      ],
+      "original_hex": [
+        "536574730684056730",
+        "496e64780684056730"
+      ]
+    },
+    {
+      "member": "awk6.trd",
+      "name": "DATA3D  a",
+      "lines": [
+        315,
+        316
+      ],
+      "original_hex": [
+        "5365747306880567068330",
+        "496e647806880567068330"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "name": "XR1     C",
+      "lines": [
+        559,
+        560
+      ],
+      "original_hex": [
+        "2020202020202020504f5020484c",
+        "20202020202020204c44202853657473292c484c3b424954532f494e44"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "name": "XR1     C",
+      "lines": [
+        579,
+        581
+      ],
+      "original_hex": [
+        "20202020202020204c4420412c28536574732b31293b494e444558",
+        "20202020202020204f522041",
+        "20202020202020204a50204d2c564f584f424a"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "name": "XR1     C",
+      "lines": [
+        585,
+        587
+      ],
+      "original_hex": [
+        "20202020202020204c4420412c285365747329",
+        "202020202020202042495420322c41",
+        "20202020202020204a52205a2c4c61333236"
+      ]
+    }
+  ],
+  "earlier_s3d_writer_and_reader": {
+    "member": "awk2.trd",
+    "file": "S3D.C",
+    "slot": 63,
+    "physical_offset": 266240,
+    "file_sha256": "7d9371ca937e7867e47663880e1cc2a984cd5d3a7b9865bf012aab5a261d9687",
+    "origin": 49152,
+    "cases": 4608,
+    "node_page": 199,
+    "writer": 59836,
+    "reader": 59879,
+    "normal_SP_restored_at": 59915,
+    "header_word": 56513,
+    "flag_bit_2_test": 59931,
+    "index_sign_test": 59921,
+    "observed_node_reads": [
+      3,
+      4,
+      5,
+      6,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "header_offset": 3,
+    "payload_bytes": 11,
+    "skipped_offsets": [
+      1,
+      2
+    ],
+    "IRQ_executed": false,
+    "later_children_executed": false
+  },
   "archived_final_sp_offset": 1,
   "current_final_sp_offset": 3,
   "current_bytes_1_2_preserved": true,

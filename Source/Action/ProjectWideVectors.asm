@@ -31,9 +31,9 @@ Entry:          LD A, #80
                 RET Z                                                           ; выход, если список широких векторов пуст
 
                 LD B, A
-                ; Сравнение двух пар контекста перед выбором номера публикации.
+                ; Сравнение ключей системы и выбранной точки перед публикацией вектора планеты.
                 CALL @Action.CompareContextWordPairs.Entry
-                LD A, (@ActionWideProjectionLoopState.SelectedIndex)
+                LD A, (@ActionWideProjectionLoopState.PlanetIndex)
                 JR Z, @Action.ProjectWideVectors.SetCountdown                   ; переход, если обе пары контекста совпали
 
                 LD A, #FE

@@ -52,7 +52,7 @@
       },
       "original_disk_offset": 150467,
       "current_source_path": "Source/Map/Resources/MarkerActiveAux.asm",
-      "current_source_sha256": "53a593a4014ac7d1c48bec7e7e1cbcee7d5c1e67b84f76ca21dc1e9cbf494125",
+      "current_source_sha256": "01ab555147e89838a4b12bd0ea8fa4d1e3fe2ea35f2ecb6fd17f4250af338e0a",
       "current_initializer_bytes_matched": true
     },
     {
@@ -120,6 +120,1493 @@
   "source_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "all_authored_DB_bytes_matched": true,
   "exact_archived_compiled_marker_block_matched": true,
+  "exact_archived_renderer": {
+    "source": "awk6.trd:KARTA.C",
+    "address": 49713,
+    "end_exclusive": 49957,
+    "bytes_checked": 244,
+    "sha256": "406caf6f6bc769d5ec15ee89f6d3392b6e4527b675283986a905254c85b523c6"
+  },
+  "space_target_diamond": {
+    "archive_sha256": "820b68e42a71ebcfb4a89f227bea5901466fb2d89354d0a8ffed1220864ddeda",
+    "scl_sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+    "scl_slot": 3,
+    "origin": 24576,
+    "logical_length": 40712,
+    "archived_asset_address": 62918,
+    "current_asset_address": 52931,
+    "matched_asset_bytes": 128,
+    "archived_shape_selection": 62658,
+    "archived_capture_slots": [
+      25613,
+      25530,
+      25447
+    ],
+    "capture_cases": 200,
+    "raster_cases": 2000,
+    "first_free_slot_verified": true,
+    "raster_rows": 8,
+    "role_in_space": "highlight_for_selected_missile_target",
+    "current_character_identity_proved": false
+  },
+  "author_demo_clipping": {
+    "archive_sha256": "9f58746be8a339575234f0823d41d0e2481eb75910d9439a10aff90eef4b87a6",
+    "scl_sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+    "object_stream_offset": 181811,
+    "object_stream_storage_bank": 6,
+    "object_block_executable_bank": 1,
+    "main_stream_offset": 149046,
+    "active_aux_main_address": 61480,
+    "matching_decompressed_bytes": 384,
+    "space_raster_body_bytes_matched": 78,
+    "second_marker_copy": {
+      "scl_compressed_offset": 116790,
+      "physical_sector": {
+        "track": 29,
+        "sector_zero_based": 8
+      },
+      "packed_bytes": 17546,
+      "expanded_bytes": 37483,
+      "expanded_sha256": "a6ffe1fc46cbb6f43e26f4af4da077e8d726049f25ce6ffa8547ffc34fa4e4cd",
+      "physical_parts": [
+        {
+          "slot": 1,
+          "name": "Demo    R",
+          "scl_range": [
+            116790,
+            130611
+          ],
+          "logical_end": 72690,
+          "part_inside_logical_file": false
+        },
+        {
+          "slot": 2,
+          "name": "Version T",
+          "scl_range": [
+            130611,
+            134336
+          ],
+          "logical_end": 139423,
+          "part_inside_logical_file": true
+        }
+      ],
+      "nested_expanded_sizes": {
+        "0": 768,
+        "1698": 6912,
+        "3425": 6912,
+        "5164": 659
+      },
+      "shared_objects_range": [
+        1544,
+        2474
+      ],
+      "shared_range": [
+        768,
+        1698
+      ],
+      "selected_offset": 1442,
+      "primary_offset": 1570,
+      "stored_name": "STAT.C  C",
+      "stored_origin": 27136,
+      "clipped_renderers": [
+        {
+          "resource": "Selected",
+          "asset_address": 28578,
+          "entry": 57883,
+          "cases": 23296,
+          "clipped_row_counts": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "eighth_pair_reads": 0
+        },
+        {
+          "resource": "Primary",
+          "asset_address": 28706,
+          "entry": 55235,
+          "cases": 25252,
+          "clipped_row_counts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "eighth_pair_reads": 0
+        }
+      ],
+      "cursor_keyboard": {
+        "keyboard_entry": 56076,
+        "erase_then_draw_entry": 56057,
+        "halt_boundary": 56056,
+        "cursor_operand": 57884,
+        "previous_operand": 56058,
+        "observations": [
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              1,
+              0
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              104,
+              55
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              206,
+              109
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              110
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              1,
+              0
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              104,
+              54
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              206,
+              108
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              109
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              1,
+              0
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              104,
+              53
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              206,
+              107
+            ]
+          },
+          {
+            "key": "S",
+            "port": 65022,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              108
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              1
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              1,
+              2
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              104,
+              57
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              206,
+              111
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              111
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              2
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              1,
+              3
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              104,
+              58
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              206,
+              111
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              111
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              3
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              1,
+              4
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              104,
+              59
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              206,
+              111
+            ]
+          },
+          {
+            "key": "X",
+            "port": 65278,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              111
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              0,
+              1
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              103,
+              56
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              205,
+              110
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 1,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              206,
+              111
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              0,
+              1
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              102,
+              56
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              204,
+              110
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 2,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              205,
+              111
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              0,
+              0
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              0,
+              1
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              101,
+              56
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              203,
+              110
+            ]
+          },
+          {
+            "key": "K",
+            "port": 49150,
+            "bit": 2,
+            "step": 3,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              204,
+              111
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              1,
+              0
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              2,
+              1
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              105,
+              56
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              207,
+              110
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 1,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              111
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              2,
+              0
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              3,
+              1
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              106,
+              56
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              207,
+              110
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 2,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              111
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              0,
+              0
+            ],
+            "new": [
+              3,
+              0
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              1,
+              1
+            ],
+            "new": [
+              4,
+              1
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              104,
+              56
+            ],
+            "new": [
+              107,
+              56
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              206,
+              110
+            ],
+            "new": [
+              207,
+              110
+            ]
+          },
+          {
+            "key": "L",
+            "port": 49150,
+            "bit": 1,
+            "step": 3,
+            "old": [
+              207,
+              111
+            ],
+            "new": [
+              207,
+              111
+            ]
+          }
+        ],
+        "IRQ_executed": false,
+        "historical_role": "keyboard map cursor"
+      },
+      "launch_path_executed": false
+    },
+    "prepared_input_domain": true,
+    "clipped_renderers": [
+      {
+        "resource": "Selected",
+        "asset_address": 51370,
+        "entry": 55260,
+        "cases": 23296,
+        "clipped_row_counts": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "eighth_pair_reads": 0
+      },
+      {
+        "resource": "Primary",
+        "asset_address": 51498,
+        "entry": 52636,
+        "cases": 25252,
+        "clipped_row_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "eighth_pair_reads": 0
+      }
+    ],
+    "current_global_uses_proved": false
+  },
+  "current_diamond_consumers": {
+    "raw_pattern_hits": {
+      "Selected": [
+        150211
+      ],
+      "Secondary": [
+        150339
+      ],
+      "ActiveAux": [
+        150467,
+        319408
+      ],
+      "Cursor": [
+        150595
+      ],
+      "Primary": [
+        150723
+      ],
+      "Stored": [
+        150851
+      ]
+    },
+    "recognized_packed_streams": [
+      {
+        "offset": 4867,
+        "codec": "HR",
+        "bytes": 40960,
+        "sha256": "78caa956344744b8e1e31182c59c7bc3c57e79f2ecf4274c5c8982ff240e9686",
+        "matches": {}
+      },
+      {
+        "offset": 14848,
+        "codec": "hr21",
+        "bytes": 2775,
+        "sha256": "f8cf98f884397d9a41168786b595702ab2a5aac355ab3375c58b2f411a439100",
+        "matches": {}
+      },
+      {
+        "offset": 16384,
+        "codec": "hr21",
+        "bytes": 4972,
+        "sha256": "2e2207e18718b0417050d26a24c06b28f6e44adf1d81cba8249f47af0a16f40d",
+        "matches": {}
+      },
+      {
+        "offset": 18944,
+        "codec": "hr21",
+        "bytes": 4034,
+        "sha256": "6feadadb72cb7b78489c7534320c380b13403ec08455ebec9bec1c5f93ec50a3",
+        "matches": {}
+      },
+      {
+        "offset": 20992,
+        "codec": "hr21",
+        "bytes": 5138,
+        "sha256": "deff74b61b2bd81538b588a918d8c9973cc6255f4c3b96e2c931a2a7d21f291d",
+        "matches": {}
+      },
+      {
+        "offset": 24320,
+        "codec": "hr21",
+        "bytes": 6808,
+        "sha256": "6eaf3bda2f593fd39fd845482124842a429a6d8f22893f0b6a1bec1fcbed332e",
+        "matches": {}
+      },
+      {
+        "offset": 28672,
+        "codec": "hr21",
+        "bytes": 18876,
+        "sha256": "66986cfb4b5a2908ba66648233b2ec0f551905ec1c27b273c0fca443475f2b71",
+        "matches": {}
+      },
+      {
+        "offset": 40192,
+        "codec": "hr21",
+        "bytes": 4574,
+        "sha256": "22c5c5c9fac4c8b905e2f547574b7337f901ec4626ee0db74ebc6ffcf4b41535",
+        "matches": {}
+      },
+      {
+        "offset": 43264,
+        "codec": "hr21",
+        "bytes": 2684,
+        "sha256": "f2ead2224b1b86624defbb110ce9013ec92c43da69f3a11c7b46e9fab6177ebd",
+        "matches": {}
+      },
+      {
+        "offset": 45312,
+        "codec": "hr21",
+        "bytes": 6628,
+        "sha256": "dffab3ac032f81a3e8c5c2452750bc9ca1ab66dc879becffad8d7975790ee8fa",
+        "matches": {}
+      },
+      {
+        "offset": 49920,
+        "codec": "hr21",
+        "bytes": 10828,
+        "sha256": "2bf9824bd8b4e9aab921e47e71d261aaa1f6017eb3c0a1395820c96923e5dd4a",
+        "matches": {}
+      },
+      {
+        "offset": 56576,
+        "codec": "hr21",
+        "bytes": 737,
+        "sha256": "b2f349bc816d94d652088db074763a7b5f63def4381c1fa4ddb84b4e600c6fe1",
+        "matches": {}
+      },
+      {
+        "offset": 57344,
+        "codec": "hr21",
+        "bytes": 4096,
+        "sha256": "b42f0338a271dd9355c90c57f924e9eef87276717f7a2a4d1ecc689a01abe0cd",
+        "matches": {}
+      },
+      {
+        "offset": 58880,
+        "codec": "hr21",
+        "bytes": 4096,
+        "sha256": "7c704e8d734ef99e2419879deef7da7b55683bde7be53e0eb1f079311c32c65b",
+        "matches": {}
+      },
+      {
+        "offset": 60928,
+        "codec": "hr21",
+        "bytes": 7324,
+        "sha256": "316e24fbafcd8cadb41ce9040cc6194b2c48f4e635901e064f7e5103725df6fd",
+        "matches": {}
+      },
+      {
+        "offset": 164608,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "da399f2940b2e17114eec2aaf7fc33e1eedbb8ba0da70dccddb7bcdc5f26130f",
+        "matches": {}
+      },
+      {
+        "offset": 167936,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "519ba4782e7bacb65056007e2dbf42f17e0a25e1cc0729832b1cc378015e5d27",
+        "matches": {}
+      },
+      {
+        "offset": 170752,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "51983d524e243776a734fce42bddadf7f0de034d9c4c782ac954b6e8c3e3e3ed",
+        "matches": {}
+      },
+      {
+        "offset": 173568,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "36fefbc9e13cbb06411d04bca740284d0be1412dd52e8adb93fae5d861ffc050",
+        "matches": {}
+      },
+      {
+        "offset": 176640,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "a107cd1bba08818374ce427c3c58c3a29063fe0645c77e169978d4d08989228e",
+        "matches": {}
+      },
+      {
+        "offset": 178688,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "e597250ef149848f9a58b2eb41d375863210946c99d39a4627f80ac25e78a52a",
+        "matches": {}
+      },
+      {
+        "offset": 182272,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "5ac91ad32f3bdec0e1e2cd3f9f02fb07ea8f6f5a553f31cab2abf79015aa34a1",
+        "matches": {}
+      },
+      {
+        "offset": 187136,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "d456e7107e22e60e63ae0eebf763cc937af1b7fa5d9cf4fb0b0efaecf5a818db",
+        "matches": {}
+      },
+      {
+        "offset": 190976,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "b76e9c63c25c677182983fa49ea15db23c9c2ae6fb06b6328be13eef76c91fea",
+        "matches": {}
+      },
+      {
+        "offset": 194816,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "f3ea50f558db33327812f23173ecae90f3f2ba7f9f86d7d1af20973e645883c9",
+        "matches": {}
+      },
+      {
+        "offset": 198144,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "f41bfb54f66dbb8b14cfa34d9bd9c0ae579352e3f24c7a67ac8ad3acb4916685",
+        "matches": {}
+      },
+      {
+        "offset": 203008,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "f4462efadf7afb78ff41d83e9932525a821bdcb817697deb14895e11e4f200fb",
+        "matches": {}
+      },
+      {
+        "offset": 206080,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "9909f2216708dd5d8491fc1becc02d35dc2e7795ce40a8b5e501a3a7eb0cfa5e",
+        "matches": {}
+      },
+      {
+        "offset": 210176,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "ae2f84d5f27f2707e830a91c62afe5e1286011fafbd0a1c024ecf87ffc09eb58",
+        "matches": {}
+      },
+      {
+        "offset": 215296,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "799658674ded908e9f0d02a4507f1f7c1699b371829de2812834bad017dccebe",
+        "matches": {}
+      },
+      {
+        "offset": 220672,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "c34c60518313d24d212d018622c3e39a58f57597706accfb33626d0b1b7a0b42",
+        "matches": {}
+      },
+      {
+        "offset": 332544,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "baad62078fd18c517dc1b8ccdca49f1fb6cb909b99b9ba44a458b73d328dad54",
+        "matches": {}
+      },
+      {
+        "offset": 334080,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "ffd369da519723a9a7309c4e1d71f5718dd6dd50e22e0c5149c4df3009758a1e",
+        "matches": {}
+      },
+      {
+        "offset": 335616,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "5a41024f80493fa7f7e732b584db2bce41720422781bc326bdbe85e2a565311e",
+        "matches": {}
+      },
+      {
+        "offset": 337152,
+        "codec": "HR",
+        "bytes": 6912,
+        "sha256": "1d33aa9dc91f442a8ef7bbddbb8fe2bf3430122ba4ba88f0dbda3c26a9610551",
+        "matches": {}
+      }
+    ],
+    "runtime_copies": [
+      {
+        "slot": 7,
+        "bank": 1,
+        "address": 52931
+      },
+      {
+        "slot": 23,
+        "bank": 1,
+        "address": 60302
+      }
+    ],
+    "prepared_raster_cases": [
+      {
+        "region": "Map",
+        "phase": 0,
+        "tail_hex": "0000",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 0,
+        "tail_hex": "a55a",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 1,
+        "tail_hex": "0000",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 1,
+        "tail_hex": "a55a",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 2,
+        "tail_hex": "0000",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 2,
+        "tail_hex": "a55a",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 3,
+        "tail_hex": "0000",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 3,
+        "tail_hex": "a55a",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 4,
+        "tail_hex": "0000",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 4,
+        "tail_hex": "a55a",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 5,
+        "tail_hex": "0000",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 5,
+        "tail_hex": "a55a",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 6,
+        "tail_hex": "0000",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 6,
+        "tail_hex": "a55a",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 7,
+        "tail_hex": "0000",
+        "reads": 14
+      },
+      {
+        "region": "Map",
+        "phase": 7,
+        "tail_hex": "a55a",
+        "reads": 14
+      },
+      {
+        "region": "Controls",
+        "phase": 0,
+        "tail_hex": "0000",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 0,
+        "tail_hex": "a55a",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 1,
+        "tail_hex": "0000",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 1,
+        "tail_hex": "a55a",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 2,
+        "tail_hex": "0000",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 2,
+        "tail_hex": "a55a",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 3,
+        "tail_hex": "0000",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 3,
+        "tail_hex": "a55a",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 4,
+        "tail_hex": "0000",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 4,
+        "tail_hex": "a55a",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 5,
+        "tail_hex": "0000",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 5,
+        "tail_hex": "a55a",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 6,
+        "tail_hex": "0000",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 6,
+        "tail_hex": "a55a",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 7,
+        "tail_hex": "0000",
+        "reads": 16
+      },
+      {
+        "region": "Controls",
+        "phase": 7,
+        "tail_hex": "a55a",
+        "reads": 16
+      }
+    ],
+    "controls_linear_tail_XOR_confirmed": true,
+    "karta_bitmap_independent_of_tail": true,
+    "independent_program_contexts": true,
+    "full_parent_calls_and_IRQ_executed": false,
+    "global_KARTA_tail_consumers_exhausted": false
+  },
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "original_KARTA_payload": {
     "slot": 7,
@@ -131,11 +1618,11 @@
     "whole_allocated_payload_matches_original": true
   },
   "altered_extracted_marker_byte_rejected": true,
-  "source_script_sha256": "0ba2cb81d931f653e595dc1b7e83c5a7534dd23eca2ffcef585cc12293f0a558",
+  "source_script_sha256": "fbbe3018c7443c4250f4cf4f737bd37044bd373243c0bd216826639d095d122f",
   "current_initializer_bytes_checked": 768,
   "current_phase_records_checked": 48,
   "current_structure_path": "Includes/Structs/Include.inc",
-  "current_structure_sha256": "1d0292694deaa7b2e7e1f8001f980bd2c334b51b738c6e14680686d55ea9b1ee",
+  "current_structure_sha256": "2fb9ebf2c60a1a30efd6901a3d60cd22dcf576524fbe0a5959b31da06168f161",
   "current_structure_fields": [
     "Row0Left",
     "Row0Right",

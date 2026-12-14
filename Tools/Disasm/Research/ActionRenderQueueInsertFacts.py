@@ -97,8 +97,8 @@ def structure_text():
              '                struct FActionRenderNode']
     for name, declaration, note in (
         ('Next', 'db #00', 'младший байт следующего узла в странице 8F, 01 конец'),
-        ('Unknown01', 'db #00', 'позиция младшего байта SETS архивного узла, текущая вставка сохраняет'),
-        ('Unknown02', 'db #00', 'позиция старшего байта SETS архивного узла, текущая вставка сохраняет'),
+        ('Unknown01', 'db #00', 'позиция SETS архивного узла, текущая вставка сохраняет'),
+        ('Unknown02', 'db #00', 'позиция INDX архивного узла, текущая вставка сохраняет'),
         ('HeaderWord0', 'dw #0000', 'снимок ModeBits и ModelByteOffset по 9B8D, порядок байтов сохранён'),
         ('Phases', 'FRenderPhases', 'Phase0, Phase1 и Phase2, снимок 9B12..9B14'),
         ('Components', 'FActionComponents', 'снимок Output0, Output1 и Output2, глубина по +0C')):

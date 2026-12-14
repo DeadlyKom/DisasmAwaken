@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "candidate_inventory_sha256": "a5d30091e7ce029c085bb0c2361820385973903a80c602b210efcb3809149aa3",
+  "pairs": [
+    {
+      "keyboard_flag_address": 64033,
+      "case_bit_address": 64080
+    },
+    {
+      "keyboard_flag_address": 64769,
+      "case_bit_address": 64816
+    },
+    {
+      "keyboard_flag_address": 64772,
+      "case_bit_address": 64819
+    },
+    {
+      "keyboard_flag_address": 64829,
+      "case_bit_address": 64876
+    },
+    {
+      "keyboard_flag_address": 64861,
+      "case_bit_address": 64908
+    },
+    {
+      "keyboard_flag_address": 64927,
+      "case_bit_address": 64974
+    },
+    {
+      "keyboard_flag_address": 65060,
+      "case_bit_address": 65107
+    },
+    {
+      "keyboard_flag_address": 65119,
+      "case_bit_address": 65166
+    },
+    {
+      "keyboard_flag_address": 65151,
+      "case_bit_address": 65198
+    },
+    {
+      "keyboard_flag_address": 65236,
+      "case_bit_address": 65283
+    },
+    {
+      "keyboard_flag_address": 65281,
+      "case_bit_address": 65328
+    },
+    {
+      "keyboard_flag_address": 65343,
+      "case_bit_address": 65390
+    }
+  ],
+  "profiles": [
+    {
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "checked_cases": 24576,
+      "original_rom_branch_executed": true
+    },
+    {
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "checked_cases": 24576,
+      "original_rom_branch_executed": true
+    }
+  ],
+  "total_cases": 49152,
+  "variable_RAM_value_and_prepared_keyboard_state": true,
+  "read_pc": 858,
+  "used_bit": 3,
+  "continuous_game_and_interrupt_route_executed": false,
+  "game_writers_established": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -143,14 +143,21 @@ def check_rom(path, action, *, extended):
     for address in (0xFE63, 0xFE64, 0xFE65):
         readers = [row['pc'] for row in iy_rows if address in row['effective_addresses']]
         writers = [row['pc'] for row in iy_rows if row['writes'] and address in row['effective_addresses']]
+        sources = [dict(pc=pc, R=seed, IY=iy, reads_ROM_word_at=0x10FE + seed)
+                   for pc in readers for seed, iy in enumerate(words[:256])
+                   if ((iy + INDEXED_IY[pc]) & 65535) == address]
+        assert all(((words[-1] + offset) & 65535) != address for offset in INDEXED_IY.values())
         assert all(not first <= address <= last for _, (first, last), _ in OTHER_INDIRECT)
         assert address < stack_bottom or address >= HALT_SP
         assert all(address not in (row['address'], row['address'] + 1) for row in absolute_rows)
         adjacent.append(dict(address=address, original_byte=action[address],
                              possible_indexed_readers=readers, possible_indexed_writers=writers,
+                             ROM_word_sources=sources,
                              other_irq_addressing_excluded=True))
     assert [row['possible_indexed_readers'] for row in adjacent] == [[0x0045], [], [0x02FC]]
     assert [row['possible_indexed_writers'] for row in adjacent] == [[0x0045], [], []]
+    assert [[(source['pc'], source['R'], source['IY']) for source in row['ROM_word_sources']]
+            for row in adjacent] == [[(0x0045, 0xB3, 0xFE23)], [], [(0x02FC, 0x6C, 0xFE5E)]]
     return dict(rom=Path(path).name, sha256=digest, instructions=len(instructions),
                 control_states=states, stack_bytes_including_irq_pc=2 * max_words, stack_bottom=stack_bottom,
                 iy_accesses=iy_rows, other_indirect_accesses=other_rows, absolute_accesses=absolute_rows,
@@ -176,6 +183,8 @@ def target_accesses(profile, address):
 
 
 def main():
+    from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+
     action = flat_action()
     assert bytes(action[0x606C:NOISE_DI + 1]) == bytes.fromhex(
         'C5 11 00 80 ED 5F 6F 26 05 01 00 0C ED B0 FB 76 F3'
@@ -201,7 +210,33 @@ def main():
             else:
                 candidate['absolute_accesses'][0]['address'] = 0xDB00
             assert target_accesses(candidate, 0xDB01)['access_possible'], addressing
+    reports = ROOT / 'Tools/Disasm/Reports'
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entries = {row['slot']: row for row in manifest['entries']}
+    absolute_adjacent = []
+    checked_instructions = 0
+    for region in json.loads(flow_bytes):
+        for row in region['instructions']:
+            checked_instructions += 1
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset'] + row['offset']
+            assert disk[offset:offset + len(raw)] == raw
+            decoded = absolute_operand(raw)
+            if decoded is None:
+                continue
+            _, address, width = decoded
+            if any(0xFE63 <= ((address + i) & 65535) <= 0xFE65 for i in range(width)):
+                absolute_adjacent.append((region['name'], row['address'], row['operation']))
+    assert checked_instructions == 50959 and not absolute_adjacent
+    assert absolute_operand(bytes.fromhex('2A62FE')) == ('read', 0xFE62, 2)
+
     report = dict(passed=True, profiles=profiles, noise_entry_sp=NOISE_ENTRY_SP, noise_halt_sp=HALT_SP,
+                  original_disk_sha256=manifest['sha256'], control_flow_sha256=sha256(flow_bytes).hexdigest(),
+                  checked_registered_instructions=checked_instructions,
+                  registered_absolute_accesses_to_FE63_FE65=absolute_adjacent,
                   tail_start=TAIL_START,
                   all_conditional_control_outcomes_followed=True, all_noise_iy_words_enumerated=True,
                   rom_irq_tail_access_possible_with_verified_frame=False,

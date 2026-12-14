@@ -7,10 +7,12 @@ import re
 from zipfile import ZipFile
 
 from CheckActionParameterActivation import flat_action
+from CheckActionArchivedFileEnd import read_space_file
 from CheckActionTextQueueCalls import Memory, Ports
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckControlsTextQueue import base_memory
 from CheckMusic import PC, SP, Simulator, get_registers
+from CheckMusicGateTicks import Memory as WriteMemory
 from CheckIntro import ROOT
 from ProbeShipPreviewCallbacks import payload
 
@@ -21,7 +23,7 @@ def compare_player(archive_path):
         origin, datas, _ = read_entry(original, b'DATAS   C')
         _, declarations, _ = read_entry(original, b'3DTABS  a')
         _, labels, _ = read_entry(original, b'LABELS  a')
-        _, sp, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
+        sp_origin, sp, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
         _, plain_equ, _ = read_entry(archive.read('awk4.trd'), b'EQUS    C')
     label_names = (b'PLAYER', b'ACTION', b'Speed', b'SHILD', b'VOXCOR')
     addresses = (0xA880, 0xA88C, 0xA88F, 0xA894, 0xA895)
@@ -51,6 +53,13 @@ def compare_player(archive_path):
     assert b';#FF-' + 'ИГРОК'.encode('cp866') + b'\r' in plain_equ
     assert b'Olen    EQU #20\r' in plain_equ
     assert type_offset == 0x12 and authored[type_offset] == 0xFF
+    # Ищем даже невыровненные пары, чтобы проверка не зависела от разметки SP.C.
+    literal_sites = {
+        address: [sp_origin + offset for offset in range(len(sp) - 1)
+                  if sp.startswith(address.to_bytes(2, 'little'), offset)]
+        for address in range(0xA88C, 0xA895)
+    }
+    assert [len(sites) for sites in literal_sites.values()] == [5, 0, 0, 13, 0, 0, 0, 0, 10]
     return dict(archive_sha256=sha256(archive_path.read_bytes()).hexdigest(), authored_bytes=len(authored),
                 archived_player=0xA880, archived_type_offset=type_offset, current_player=0xA780,
                 current_type=0xA792, panel_hex=authored.hex(), labels_in_archive=len(addresses),
@@ -61,7 +70,99 @@ def compare_player(archive_path):
                 archived_player_class_code=0xFF, archived_class_code_offset=0x12,
                 current_same_type_byte=0xA792,
                 archived_EQUS_record_bytes=0x20, current_record_bytes=0x40,
+                archived_sp_player_literal_scan=dict(
+                    payload_bytes=len(sp), origin=f'{sp_origin:04X}',
+                    pair_sites={f'{address:04X}': [f'{site:04X}' for site in sites]
+                                for address, sites in literal_sites.items()}),
                 current_type_consumer_proved_by_provenance_only=False)
+
+
+def check_space_player_status(source_archive):
+    archive = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSpace.zip'
+    space, metadata = read_space_file(archive)
+    with ZipFile(source_archive) as bundle:
+        sp_origin, sp, _ = read_entry(bundle.read('awk5.trd'), b'SP      C')
+    assert sp_origin == metadata['origin'] == 0x6000
+    current = bytes(flat_action())
+    memory = WriteMemory(list(bytes(0x6000) + space))
+    assert bytes(memory[0xA440:0xA455]) == bytes(0x12) + b'\xFF\x00\x2E'
+    assert current[0xA780:0xA795] == bytes(10) + b'\xFF' + bytes(4) + b'\x14\x00\x00\xFF\x00\x2E'
+    assert 0xA100 + 0x20 * 0x1A == 0xA440 and 0xA100 + 0x40 * 0x1A == 0xA780
+    assert bytes(memory[0x78CA:0x78E2]) == current[0x635B:0x6373]
+    assert bytes(memory[0x78EB:0x78F7]) == bytes.fromhex('79 FE1A C8 68 2600 01C178 09 4E')
+    deltas = bytes(memory[0x78C1:0x78CA])
+    assert deltas == bytes.fromhex('FF 0A 0F 11 0A FF 05 FF 07')
+    assert bytes(memory[0x78F7:0x7908]) == bytes.fromhex('3A51A4 81 E20079 3E7F F20479 AF 3251A4 C9')
+    assert bytes(memory[0x7A89:0x7A94]) == bytes.fromhex('3A51A4 FE28 D8 DD360B1A C9')
+    assert bytes(memory[0xD555:0xD55A]) == bytes.fromhex('D9 22CB78 D9')
+    assert bytes(memory[0x954D:0x9550]) == bytes.fromhex('CDCA78')
+    # Сопоставляем три действующих операнда статуса в двух поздних редакциях.
+    for pc, opcode in ((0x639A, 0x3A), (0x63B2, 0x32), (0x65F8, 0x3A)):
+        offset = pc + 0x23D - sp_origin
+        assert sp[offset:offset + 3] == bytes((opcode, 0xCB, 0x9B))
+        assert current[pc:pc + 3] == bytes((opcode, 0xCD, 0x9B))
+    assert bytes(memory[0x7A77:0x7A7F]) == current[0x65E6:0x65EE]
+    assert bytes(memory[0x7A8F:0x7A94]) == current[0x6609:0x660E]
+    assert bytes(memory[0xFA22:0xFA41]) == bytes.fromhex(
+        'DD7E0B 3C 2005 2140A4 1814 3D 67 AF CB3C CB1F CB3C CB1F CB3C CB1F 6F 1100A1 19')
+
+    def expected_status(status, delta):
+        signed_total = (status if status < 128 else status - 256) + (delta if delta < 128 else delta - 256)
+        sign_after_add = (signed_total & 255) >= 128
+        if sign_after_add:
+            return 0
+        return 127 if signed_total < -128 or signed_total > 127 else signed_total
+
+    cpu = Simulator(memory)
+    memory[0xBFFE:0xC000] = [0xFF, 0x3F]
+
+    def run(entry, *, c=0):
+        cpu.registers[:] = get_registers({'BC':c, 'IX':0xA100, 'SP':0xBFFE, 'PC':entry}, None, False)
+        memory.writes = []
+        memory.recording = True
+        for _ in range(35):
+            if cpu.registers[PC] == 0x3FFF:
+                break
+            cpu.run()
+        memory.recording = False
+        assert (cpu.registers[PC], cpu.registers[SP]) == (0x3FFF, 0xC000)
+        return memory.writes
+
+    for status in range(256):
+        for delta in range(256):
+            memory[0xA451] = status
+            assert run(0x78F7, c=delta) == [(0xA451, expected_status(status, delta))]
+        memory[0xA451] = status
+        assert run(0x7A89) == ([(0xA10B, 0x1A)] if status >= 0x28 else [])
+    for link in range(256):
+        memory[0xA10B] = link
+        cpu.registers[:] = get_registers({'IX':0xA100, 'SP':0xBFFE, 'PC':0xFA22}, None, False)
+        for _ in range(20):
+            if cpu.registers[PC] == 0xFA41:
+                break
+            cpu.run()
+        high, low = cpu.registers[6:8]
+        assert (cpu.registers[PC], cpu.registers[SP]) == (0xFA41, 0xBFFE)
+        assert high * 256 + low == (0xA440 if link == 0xFF else 0xA100 + 32 * link)
+    for status in (0, 0x27, 0x28, 0x7F, 0x80, 0xFF):
+        for object_class, delta in enumerate(deltas):
+            for previous_link in (0, 0x1A, 0xFF):
+                memory[0x78CB:0x78CD] = [0, 0xA1]
+                memory[0xA10B:0xA10D] = [previous_link, 0xA4]
+                memory[0xA112] = object_class
+                memory[0xA451] = status
+                expected = [(0xA10C, 0xA5), (0xA10B, 0x1A), (0x78CB, 0), (0x78CC, 0),
+                            (0xE8C1, 0x12), (0xE8C2, 0xEB)]
+                if previous_link != 0x1A:
+                    expected.append((0xA451, expected_status(status, delta)))
+                assert run(0x78CA) == expected
+    return dict(**metadata, space_player=0xA440, space_player_status=0xA451,
+                space_status_reader=0x7A89, space_status_writer=0x7904, space_class_deltas=list(deltas),
+                sp_player=0xA880, sp_status_outside_player=0x9BCB,
+                action_player=0xA780, action_status_outside_player=0x9BCD,
+                status_sum_cases=65536, special_target_cases=256, target_address_cases=256,
+                pending_record_cases=162,
+                current_player_Byte0_meaning_established=False)
 
 
 class PanelMemory(Memory):
@@ -246,6 +347,7 @@ def main():
     parser.add_argument('archive', type=Path)
     args = parser.parse_args()
     report = dict(passed=True, **compare_player(args.archive), **check_ejections(),
+                  space_player_status=check_space_player_status(args.archive),
                   all_current_game_consumers_proved=False, assembly_executed=False, native_execution=False)
     (ROOT / 'Tools/Disasm/Reports/ActionArchivedPlayerPanelVerification.json').write_text(
         json.dumps(report, indent=2) + '\n', 'utf-8')

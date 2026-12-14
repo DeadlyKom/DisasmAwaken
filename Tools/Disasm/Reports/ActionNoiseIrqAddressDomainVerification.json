@@ -1287,6 +1287,14 @@
           "possible_indexed_writers": [
             69
           ],
+          "ROM_word_sources": [
+            {
+              "pc": 69,
+              "R": 179,
+              "IY": 65059,
+              "reads_ROM_word_at": 4529
+            }
+          ],
           "other_irq_addressing_excluded": true
         },
         {
@@ -1294,6 +1302,7 @@
           "original_byte": 0,
           "possible_indexed_readers": [],
           "possible_indexed_writers": [],
+          "ROM_word_sources": [],
           "other_irq_addressing_excluded": true
         },
         {
@@ -1303,6 +1312,14 @@
             764
           ],
           "possible_indexed_writers": [],
+          "ROM_word_sources": [
+            {
+              "pc": 764,
+              "R": 108,
+              "IY": 65118,
+              "reads_ROM_word_at": 4458
+            }
+          ],
           "other_irq_addressing_excluded": true
         }
       ],
@@ -2976,6 +2993,14 @@
           "possible_indexed_writers": [
             69
           ],
+          "ROM_word_sources": [
+            {
+              "pc": 69,
+              "R": 179,
+              "IY": 65059,
+              "reads_ROM_word_at": 4529
+            }
+          ],
           "other_irq_addressing_excluded": true
         },
         {
@@ -2983,6 +3008,7 @@
           "original_byte": 0,
           "possible_indexed_readers": [],
           "possible_indexed_writers": [],
+          "ROM_word_sources": [],
           "other_irq_addressing_excluded": true
         },
         {
@@ -2992,6 +3018,14 @@
             764
           ],
           "possible_indexed_writers": [],
+          "ROM_word_sources": [
+            {
+              "pc": 764,
+              "R": 108,
+              "IY": 65118,
+              "reads_ROM_word_at": 4458
+            }
+          ],
           "other_irq_addressing_excluded": true
         }
       ],
@@ -3018,6 +3052,10 @@
   ],
   "noise_entry_sp": 49148,
   "noise_halt_sp": 49146,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "checked_registered_instructions": 50959,
+  "registered_absolute_accesses_to_FE63_FE65": [],
   "tail_start": 65504,
   "all_conditional_control_outcomes_followed": true,
   "all_noise_iy_words_enumerated": true,

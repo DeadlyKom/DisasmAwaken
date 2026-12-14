@@ -9,9 +9,33 @@ from CheckIntro import ROOT
 from CheckMusic import PC, SP, Simulator, get_registers
 from CheckScreenUpdate import PortTrace, put
 from PackedResourceCodec import decode
+from skoolkit.simutils import B, C, D, E, H, L, T
+
+
+def check_zero_ldir_count():
+    # Совпадающие источник и назначение сохраняют каждый байт, в том числе ED B0.
+    memory = bytearray(range(256)) * 256
+    pc = 0x5000
+    memory[pc:pc + 2] = bytes.fromhex('ED B0')
+    before = bytes(memory)
+    cpu = Simulator(memory)
+    cpu.registers[:] = get_registers(dict(PC=pc, HL=0x8000, DE=0x8000, BC=0), None, False)
+    r = cpu.registers
+    assert r[T] == 0
+    for iteration in range(1, 0x10001):
+        assert r[PC] == pc
+        cpu.run()
+        remaining = (-iteration) & 0xFFFF
+        pointer = (0x8000 + iteration) & 0xFFFF
+        assert (r[B] << 8 | r[C], r[D] << 8 | r[E], r[H] << 8 | r[L]) == (remaining, pointer, pointer)
+    assert r[PC] == pc + 2 and r[T] == 21 * 0xFFFF + 16
+    assert bytes(memory) == before
+    return dict(iterations=iteration, cycle_count=r[T], first_remaining_BC=0xFFFF, final_BC=0,
+                original_instruction_bytes_preserved=True, equal_source_and_destination=True)
 
 
 def main():
+    zero_ldir_count = check_zero_ldir_count()
     flat = flat_action()
     baseline = [bytearray(0x4000) for _ in range(8)]
     for bank, start in ((5, 0x4000), (2, 0x8000), (0, 0xC000)):
@@ -151,6 +175,7 @@ def main():
                   entry_prefix_full_input_cartesian_product_checked=False,
                   entry_prefix_hardware_bus_order_verified=False,
                   direct_switch_changes_next_opcode=True, stored_opcode=0xD9, bank6_panel_opcode=0x04,
+                  isolated_zero_counter_contract=zero_ldir_count,
                   zero_count_reaches_destination_bank1=True, relocated_cases_are_hypothetical=True,
                   unpack_and_temporary_code_executed=False, assembly_executed=False)
     payload = json.dumps(report, indent=2) + '\n'

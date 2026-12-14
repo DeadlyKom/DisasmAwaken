@@ -1,0 +1,608 @@
+{
+  "passed": true,
+  "original": {
+    "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "bytes": 655360,
+    "direct": [
+      {
+        "name": "Selected",
+        "layout": "16",
+        "offset": 150211,
+        "tails": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      },
+      {
+        "name": "Secondary",
+        "layout": "16",
+        "offset": 150339,
+        "tails": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      },
+      {
+        "name": "ActiveAux",
+        "layout": "16",
+        "offset": 150467,
+        "tails": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      },
+      {
+        "name": "ActiveAux",
+        "layout": "16",
+        "offset": 319408,
+        "tails": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      },
+      {
+        "name": "Cursor",
+        "layout": "16",
+        "offset": 150595,
+        "tails": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      },
+      {
+        "name": "Primary",
+        "layout": "16",
+        "offset": 150723,
+        "tails": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      },
+      {
+        "name": "Stored",
+        "layout": "16",
+        "offset": 150851,
+        "tails": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      }
+    ],
+    "packed": [],
+    "stream_count": 35
+  },
+  "members": [
+    {
+      "archive": "ArchiveAwakenAuthor.zip",
+      "member": "AWAKEN_D.SCL",
+      "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+      "bytes": 195127,
+      "direct": [],
+      "packed": [
+        {
+          "offset": 116790,
+          "codec": "HR",
+          "expanded_sha256": "a6ffe1fc46cbb6f43e26f4af4da077e8d726049f25ce6ffa8547ffc34fa4e4cd",
+          "matches": [
+            {
+              "name": "Selected",
+              "layout": "16",
+              "offset": 1442,
+              "tails": [
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000"
+              ]
+            },
+            {
+              "name": "Primary",
+              "layout": "16",
+              "offset": 1570,
+              "tails": [
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000"
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 149046,
+          "codec": "HR",
+          "expanded_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+          "matches": [
+            {
+              "name": "ActiveAux",
+              "layout": "16",
+              "offset": 36904,
+              "tails": [
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000"
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 181811,
+          "codec": "HR",
+          "expanded_sha256": "761231ad270985b5771beddfbd836ddfe127f161e593f1b6e2d711eeddc0a744",
+          "matches": [
+            {
+              "name": "Selected",
+              "layout": "16",
+              "offset": 2218,
+              "tails": [
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000"
+              ]
+            },
+            {
+              "name": "Primary",
+              "layout": "16",
+              "offset": 2346,
+              "tails": [
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000"
+              ]
+            }
+          ]
+        }
+      ],
+      "stream_count": 24
+    },
+    {
+      "archive": "ArchiveAwakenSDC.zip",
+      "member": "AWAK_SDC.SCL",
+      "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "bytes": 303253,
+      "direct": [
+        {
+          "name": "Selected",
+          "layout": "16",
+          "offset": 76628,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "Secondary",
+          "layout": "16",
+          "offset": 76756,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "ActiveAux",
+          "layout": "16",
+          "offset": 76884,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "ActiveAux",
+          "layout": "16",
+          "offset": 245825,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "Cursor",
+          "layout": "16",
+          "offset": 77012,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "Primary",
+          "layout": "16",
+          "offset": 77140,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "Stored",
+          "layout": "16",
+          "offset": 77268,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        }
+      ],
+      "packed": [],
+      "stream_count": 20
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk1.trd",
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "bytes": 655360,
+      "direct": [
+        {
+          "name": "ActiveAux",
+          "layout": "16",
+          "offset": 562546,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        }
+      ],
+      "packed": [],
+      "stream_count": 5
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk2.trd",
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "bytes": 655360,
+      "direct": [],
+      "packed": [],
+      "stream_count": 3
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk3.trd",
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "bytes": 655360,
+      "direct": [],
+      "packed": [],
+      "stream_count": 0
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk4.trd",
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "bytes": 655360,
+      "direct": [],
+      "packed": [],
+      "stream_count": 0
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk5.trd",
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "bytes": 655360,
+      "direct": [],
+      "packed": [],
+      "stream_count": 19
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk6.trd",
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "bytes": 655360,
+      "direct": [
+        {
+          "name": "Selected",
+          "layout": "16",
+          "offset": 521923,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "Secondary",
+          "layout": "16",
+          "offset": 522051,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "ActiveAux",
+          "layout": "16",
+          "offset": 522179,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "Cursor",
+          "layout": "16",
+          "offset": 522307,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "Primary",
+          "layout": "16",
+          "offset": 522435,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        },
+        {
+          "name": "Stored",
+          "layout": "16",
+          "offset": 522563,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        }
+      ],
+      "packed": [],
+      "stream_count": 16
+    },
+    {
+      "archive": "ArchiveAwakenSpace.zip",
+      "member": "SPACE.SCL",
+      "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "bytes": 67681,
+      "direct": [
+        {
+          "name": "ActiveAux",
+          "layout": "16",
+          "offset": 47907,
+          "tails": [
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000",
+            "0000"
+          ]
+        }
+      ],
+      "packed": [],
+      "stream_count": 0
+    },
+    {
+      "archive": "ArchiveCity53.zip",
+      "member": "CITY53.SCL",
+      "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+      "bytes": 265569,
+      "direct": [],
+      "packed": [
+        {
+          "offset": 219377,
+          "codec": "HR",
+          "expanded_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+          "matches": [
+            {
+              "name": "ActiveAux",
+              "layout": "16",
+              "offset": 36904,
+              "tails": [
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000"
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 252142,
+          "codec": "HR",
+          "expanded_sha256": "761231ad270985b5771beddfbd836ddfe127f161e593f1b6e2d711eeddc0a744",
+          "matches": [
+            {
+              "name": "Selected",
+              "layout": "16",
+              "offset": 2218,
+              "tails": [
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000"
+              ]
+            },
+            {
+              "name": "Primary",
+              "layout": "16",
+              "offset": 2346,
+              "tails": [
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000",
+                "0000"
+              ]
+            }
+          ]
+        }
+      ],
+      "stream_count": 22
+    },
+    {
+      "archive": "ArchiveMortalKombatDemo02.zip",
+      "member": "MKDEMO2.SCL",
+      "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+      "bytes": 249623,
+      "direct": [],
+      "packed": [],
+      "stream_count": 0
+    }
+  ],
+  "phase_matches": 30,
+  "compact_matches": 0,
+  "nonzero_tail_matches": 0,
+  "changed_tail_and_compact_controls": 12,
+  "assembly_executed": false
+}

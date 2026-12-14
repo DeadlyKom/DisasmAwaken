@@ -1,0 +1,1751 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_station_callback_executed": true,
+  "purchased_fuel_written_by_original_LANG": true,
+  "fuel_market_entry_prepared": true,
+  "only_fuel_bytes_carried_into_mouse_run": true,
+  "original_quadrant": 15,
+  "variant_quadrant": 255,
+  "trace_and_final_state_equal_for_changed_quadrant": true,
+  "observer_controls": {
+    "separate_memory": true,
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "all_RAM_preserved": true,
+    "profiles": [
+      {
+        "upper_bank": 0,
+        "isolated_CPU_operations": 4,
+        "observed_reads": 0,
+        "observed_writes": 0
+      },
+      {
+        "upper_bank": 1,
+        "isolated_CPU_operations": 4,
+        "observed_reads": 2,
+        "observed_writes": 2
+      },
+      {
+        "upper_bank": 2,
+        "isolated_CPU_operations": 4,
+        "observed_reads": 0,
+        "observed_writes": 0
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "purchased_stock": 2,
+      "fuel_price": 10,
+      "radius": 6,
+      "arc_reads_and_writes": [
+        [
+          "write",
+          57262,
+          49167
+        ],
+        [
+          "read",
+          57262,
+          49220
+        ],
+        [
+          "read",
+          57262,
+          49277
+        ],
+        [
+          "write",
+          57261,
+          49310
+        ],
+        [
+          "read",
+          57262,
+          57304
+        ]
+      ],
+      "final_quadrant": 3,
+      "final_registers": [
+        0,
+        68,
+        1,
+        0,
+        0,
+        5,
+        0,
+        1,
+        243,
+        205,
+        92,
+        58,
+        24575,
+        0,
+        128,
+        62,
+        9,
+        2,
+        133,
+        56,
+        219,
+        0,
+        91,
+        0,
+        39553,
+        54046221,
+        1,
+        2,
+        0,
+        0
+      ],
+      "final_ram_sha256": "c4076506082529ec938ac50a0f90c1061d3f02c9294993db0eec19fc2ae7272d",
+      "input_frames": [
+        {
+          "phase": "initial_idle",
+          "ports": [
+            16,
+            176,
+            255
+          ],
+          "instructions": 15417,
+          "cell_owner_key_before_frame": 3,
+          "actual_button_samples": [
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            32,
+            160
+          ],
+          "active": 0,
+          "active_key": 0,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            }
+          ]
+        },
+        {
+          "phase": "initial_press_button",
+          "ports": [
+            16,
+            176,
+            253
+          ],
+          "instructions": 44440,
+          "cell_owner_key_before_frame": 3,
+          "actual_button_samples": [
+            253,
+            253,
+            253
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            32,
+            160
+          ],
+          "active": 255,
+          "active_key": 3,
+          "callback": 31428,
+          "draw_list": [
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 31499,
+              "key": 3
+            }
+          ]
+        },
+        {
+          "phase": "hold_before_release",
+          "ports": [
+            66,
+            218,
+            253
+          ],
+          "instructions": 15622,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            253
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 255,
+          "active_key": 3,
+          "callback": 31428,
+          "draw_list": [
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 31499,
+              "key": 3
+            }
+          ]
+        },
+        {
+          "phase": "first_press_chord",
+          "ports": [
+            66,
+            218,
+            252
+          ],
+          "instructions": 104023,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            255,
+            255
+          ],
+          "release_after_button_samples": 8,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            }
+          ]
+        },
+        {
+          "phase": "release_after_first_chord",
+          "ports": [
+            66,
+            218,
+            255
+          ],
+          "instructions": 378318,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            }
+          ]
+        },
+        {
+          "phase": "idle_after_first_chord",
+          "ports": [
+            66,
+            218,
+            255
+          ],
+          "instructions": 4449,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            }
+          ]
+        },
+        {
+          "phase": "idle_after_first_chord",
+          "ports": [
+            66,
+            218,
+            255
+          ],
+          "instructions": 15019,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            }
+          ]
+        },
+        {
+          "phase": "idle_after_first_chord",
+          "ports": [
+            66,
+            218,
+            255
+          ],
+          "instructions": 15090,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purchased_stock": 3,
+      "fuel_price": 10,
+      "radius": 9,
+      "arc_reads_and_writes": [
+        [
+          "write",
+          57262,
+          49167
+        ],
+        [
+          "read",
+          57262,
+          49220
+        ],
+        [
+          "read",
+          57262,
+          49277
+        ],
+        [
+          "write",
+          57261,
+          49310
+        ],
+        [
+          "read",
+          57262,
+          57304
+        ],
+        [
+          "read",
+          57261,
+          57318
+        ],
+        [
+          "read",
+          57262,
+          57318
+        ],
+        [
+          "read",
+          57261,
+          57868
+        ],
+        [
+          "read",
+          57262,
+          57868
+        ],
+        [
+          "read",
+          57261,
+          57868
+        ],
+        [
+          "read",
+          57262,
+          57868
+        ]
+      ],
+      "final_quadrant": 3,
+      "final_registers": [
+        0,
+        68,
+        1,
+        0,
+        0,
+        5,
+        0,
+        1,
+        243,
+        205,
+        92,
+        58,
+        24575,
+        0,
+        128,
+        14,
+        9,
+        2,
+        133,
+        56,
+        219,
+        0,
+        91,
+        0,
+        39553,
+        54046222,
+        1,
+        2,
+        0,
+        0
+      ],
+      "final_ram_sha256": "6797866525560849229336d5139a0bd7a5c9db740c320d649cd388b343e84ec5",
+      "input_frames": [
+        {
+          "phase": "initial_idle",
+          "ports": [
+            16,
+            176,
+            255
+          ],
+          "instructions": 15417,
+          "cell_owner_key_before_frame": 3,
+          "actual_button_samples": [
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            32,
+            160
+          ],
+          "active": 0,
+          "active_key": 0,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            }
+          ]
+        },
+        {
+          "phase": "initial_press_button",
+          "ports": [
+            16,
+            176,
+            253
+          ],
+          "instructions": 44440,
+          "cell_owner_key_before_frame": 3,
+          "actual_button_samples": [
+            253,
+            253,
+            253
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            32,
+            160
+          ],
+          "active": 255,
+          "active_key": 3,
+          "callback": 31428,
+          "draw_list": [
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 31499,
+              "key": 3
+            }
+          ]
+        },
+        {
+          "phase": "hold_before_release",
+          "ports": [
+            66,
+            218,
+            253
+          ],
+          "instructions": 15622,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            253
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 255,
+          "active_key": 3,
+          "callback": 31428,
+          "draw_list": [
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 31499,
+              "key": 3
+            }
+          ]
+        },
+        {
+          "phase": "first_press_chord",
+          "ports": [
+            66,
+            218,
+            252
+          ],
+          "instructions": 104023,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            252,
+            255,
+            255
+          ],
+          "release_after_button_samples": 8,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            }
+          ]
+        },
+        {
+          "phase": "release_after_first_chord",
+          "ports": [
+            66,
+            218,
+            255
+          ],
+          "instructions": 377378,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            }
+          ]
+        },
+        {
+          "phase": "idle_after_first_chord",
+          "ports": [
+            66,
+            218,
+            255
+          ],
+          "instructions": 4450,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            }
+          ]
+        },
+        {
+          "phase": "idle_after_first_chord",
+          "ports": [
+            66,
+            218,
+            255
+          ],
+          "instructions": 15018,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            }
+          ]
+        },
+        {
+          "phase": "idle_after_first_chord",
+          "ports": [
+            66,
+            218,
+            255
+          ],
+          "instructions": 15091,
+          "cell_owner_key_before_frame": 45,
+          "actual_button_samples": [
+            255
+          ],
+          "release_after_button_samples": null,
+          "pointer": [
+            132,
+            76
+          ],
+          "active": 0,
+          "active_key": 3,
+          "callback": 39512,
+          "draw_list": [
+            {
+              "pointer": 31499,
+              "key": 3
+            },
+            {
+              "pointer": 31412,
+              "key": 2
+            },
+            {
+              "pointer": 32153,
+              "key": 4
+            },
+            {
+              "pointer": 32181,
+              "key": 5
+            },
+            {
+              "pointer": 32225,
+              "key": 6
+            },
+            {
+              "pointer": 32281,
+              "key": 7
+            },
+            {
+              "pointer": 32529,
+              "key": 8
+            },
+            {
+              "pointer": 31390,
+              "key": 9
+            },
+            {
+              "pointer": 32565,
+              "key": 0
+            },
+            {
+              "pointer": 31569,
+              "key": 21
+            },
+            {
+              "pointer": 31992,
+              "key": 18
+            },
+            {
+              "pointer": 30351,
+              "key": 19
+            },
+            {
+              "pointer": 31656,
+              "key": 12
+            },
+            {
+              "pointer": 31774,
+              "key": 13
+            },
+            {
+              "pointer": 31870,
+              "key": 14
+            },
+            {
+              "pointer": 31926,
+              "key": 15
+            },
+            {
+              "pointer": 32036,
+              "key": 17
+            },
+            {
+              "pointer": 32083,
+              "key": 16
+            },
+            {
+              "pointer": 28072,
+              "key": 11
+            },
+            {
+              "pointer": 31061,
+              "key": 45
+            },
+            {
+              "pointer": 30860,
+              "key": 20
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "native_execution": false,
+  "assembly_executed": false
+}

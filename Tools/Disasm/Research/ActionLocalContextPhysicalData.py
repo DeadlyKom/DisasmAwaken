@@ -2,7 +2,7 @@
 from PreviewSceneTables import render as render_records,parse as parse_records
 
 PAIR_FIELDS=(('OtherFirst',2,'первое слово для сравнения с SeedFirst'),('OtherSecond',2,'второе слово для сравнения с SeedSecond'))
-INDEX_FIELDS=(('SelectedIndex',1,'байт публикации при совпадении обеих пар контекста'),)
+INDEX_FIELDS=(('PlanetIndex',1,'индекс выбранной планеты с нуля, при совпадении ключей выбирает публикуемый широкий вектор'),)
 STATUS_FIELDS=(('Code',1,'статус игрока, переносится на станцию для сценария штрафов'),)
 ARRIVAL_FIELDS=(('Value',2,'очки ранга за уничтожение целей учитываемых классов, исходное значение ACTION'),)
 TONNAGE_FIELDS=(('Used',1,'учтённый тоннаж, изменяется в полёте по модулю 256'),
@@ -16,7 +16,7 @@ TABLES=(
 )
 BINDINGS=(('ActionContextWordPairsState','OtherFirst',0x9BC6,'ActionOtherContext.Value.OtherFirst'),
           ('ActionContextWordPairsState','OtherSecond',0x9BC8,'ActionOtherContext.Value.OtherSecond'),
-          ('ActionWideProjectionLoopState','SelectedIndex',0x9BCA,'ActionContextIndex.Value.SelectedIndex'),
+          ('ActionWideProjectionLoopState','PlanetIndex',0x9BCA,'ActionContextIndex.Value.PlanetIndex'),
           ('ActionPreferredChanceState','StatusCode',0x9BCD,'ActionFlightStatus.Value.Code'),
           ('ActionArrivalState','RankScore',0x9BCE,'ActionRankScore.Value.Value'))
 REQUIRED_REPORTS=('ActionContextWordPairsVerification','ActionWideProjectionLoopVerification',

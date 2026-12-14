@@ -1,0 +1,260 @@
+{
+  "passed": true,
+  "first_pairs": [
+    "1fff",
+    "8fff",
+    "c7ff",
+    "e3ff",
+    "f1ff",
+    "f8ff",
+    "fc7f",
+    "fe3f"
+  ],
+  "searched_strides": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "cleared_column_patterns": [
+    57344,
+    28672,
+    14336,
+    7168,
+    3584,
+    1792,
+    896,
+    448
+  ],
+  "controls": [
+    {
+      "stride": 2,
+      "valid_layout_detected": true,
+      "changed_mask_rejected": true
+    },
+    {
+      "stride": 4,
+      "valid_layout_detected": true,
+      "changed_mask_rejected": true
+    },
+    {
+      "stride": 6,
+      "valid_layout_detected": true,
+      "changed_mask_rejected": true
+    },
+    {
+      "stride": 8,
+      "valid_layout_detected": true,
+      "changed_mask_rejected": true
+    }
+  ],
+  "original": {
+    "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "direct": [
+      {
+        "stride": 6,
+        "offset": 318127,
+        "tails": [
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ]
+      }
+    ],
+    "decoded_streams": 35,
+    "packed": []
+  },
+  "members": [
+    {
+      "archive": "ArchiveAwakenAuthor.zip",
+      "name": "AWAKEN_D.SCL",
+      "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+      "direct": [],
+      "decoded_streams": 24,
+      "packed": [
+        {
+          "offset": 176179,
+          "codec": "HR",
+          "expanded_sha256": "6046a3cbd95a2a86092165606ac77f9230f0764e9cdeb0217bae96a882e1ea4c",
+          "matches": [
+            {
+              "stride": 6,
+              "offset": 3812,
+              "tails": [
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archive": "ArchiveAwakenSDC.zip",
+      "name": "AWAK_SDC.SCL",
+      "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "direct": [
+        {
+          "stride": 6,
+          "offset": 244544,
+          "tails": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ]
+        }
+      ],
+      "decoded_streams": 20,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "name": "awk1.trd",
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "direct": [
+        {
+          "stride": 6,
+          "offset": 561265,
+          "tails": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ]
+        }
+      ],
+      "decoded_streams": 5,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "name": "awk2.trd",
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "direct": [],
+      "decoded_streams": 3,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "name": "awk3.trd",
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "name": "awk4.trd",
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "name": "awk5.trd",
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "direct": [],
+      "decoded_streams": 19,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "name": "awk6.trd",
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "direct": [],
+      "decoded_streams": 16,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveAwakenSpace.zip",
+      "name": "SPACE.SCL",
+      "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "direct": [
+        {
+          "stride": 6,
+          "offset": 1804,
+          "tails": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ]
+        }
+      ],
+      "decoded_streams": 0,
+      "packed": []
+    },
+    {
+      "archive": "ArchiveCity53.zip",
+      "name": "CITY53.SCL",
+      "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+      "direct": [],
+      "decoded_streams": 22,
+      "packed": [
+        {
+          "offset": 246510,
+          "codec": "HR",
+          "expanded_sha256": "6046a3cbd95a2a86092165606ac77f9230f0764e9cdeb0217bae96a882e1ea4c",
+          "matches": [
+            {
+              "stride": 6,
+              "offset": 3812,
+              "tails": [
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archive": "ArchiveMortalKombatDemo02.zip",
+      "name": "MKDEMO2.SCL",
+      "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+      "direct": [],
+      "decoded_streams": 0,
+      "packed": []
+    }
+  ],
+  "match_counts_by_stride": {
+    "2": 0,
+    "4": 0,
+    "6": 6,
+    "8": 0
+  },
+  "nonzero_tails": 0,
+  "assembly_executed": false,
+  "native_execution": false
+}

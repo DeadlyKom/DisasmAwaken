@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "historical_CONTROL_seeded_routine": 58513,
+  "current_CONTROL_seeded_routine": 56986,
+  "all_66_bytes_match_after_substitutions": [
+    [
+      10,
+      58526,
+      56999
+    ],
+    [
+      24,
+      28212,
+      28203
+    ],
+    [
+      36,
+      58196,
+      56669
+    ]
+  ],
+  "old_and_current_Counter_destination": 26763,
+  "current_KARTA_routine": 51641,
+  "matching_normalized_prefix_bytes": 26,
+  "matching_suffix_bytes": 26,
+  "identical_classifier_bytes": 65,
+  "matched_generator_bytes": 42,
+  "generator_data_operand_substitutions": [
+    [
+      2,
+      25372,
+      39701
+    ],
+    [
+      6,
+      25374,
+      39703
+    ],
+    [
+      30,
+      25372,
+      39701
+    ],
+    [
+      34,
+      25374,
+      39703
+    ]
+  ],
+  "first_and_destination_keys_hex": [
+    "384bf34a",
+    "384bfa44"
+  ],
+  "first_and_destination_counts": [
+    1,
+    4
+  ],
+  "retained_flight_report_sha256": "5c09fcad28b7fa89af8a496abfc46865879f5478001fc57d73ee848a7ef10b4b",
+  "other_runtime_counter_writers_excluded": false,
+  "wide_vector_identity_for_each_planet_proved": false,
+  "CPU_execution": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "script_sha256": "8353f4074fff11fee5a79f763642e4016407c75f81895a6a2c411444050aebd9",
-  "continuation_script_sha256": "1891249c6dd892b57040ef12a3ca5c0fd7744047f300d69d37595dd3b286650c",
+  "script_sha256": "a9f8bcec801a34c33961fa76ce7e56847cf2165b8450a774fe4604c1f3b3af00",
+  "continuation_script_sha256": "0c506d59a11bfc5294113200b5cb805eda6dd0c659793d6f9cce9a1980b66af0",
   "purchase_report_sha256": "1e82e97e76380424ab16103163e66cff86ba19eafba171457d09727aff5b2e4c",
-  "idle_report_sha256": "70c3e82499026091af51eb0311fc185670fa7d8c218166bb90bfb40c3f958bd7",
-  "eject_report_sha256": "aa3e93dde8c1c6da9735ad078cc3a16c7986fdae29ee1fca5bfec904eb38b1c6",
+  "idle_report_sha256": "d7c6dc6a5632408ecb16c3774d907a000f771b99e39a02fadc418116ac092709",
+  "eject_report_sha256": "1a2aeb7fb7679e13abddb4f1bcf8c29a56c71ec6c963819735b3762e2451ce12",
   "checkpoint_RAM_sha256": "acfe357f59d2eeea875f6f4ae183a2745f56d5ce0e18ea9fbe072d0a39424ab8",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "keyboard_binding": {
@@ -25,6 +25,426 @@
     "LinkFlags": 0,
     "Unknown11": 1
   },
+  "field11_branch_counts": [
+    {
+      "threshold": 68,
+      "next_PC": 61975,
+      "count": 22
+    },
+    {
+      "threshold": 68,
+      "next_PC": 61986,
+      "count": 49
+    },
+    {
+      "threshold": 70,
+      "next_PC": 61975,
+      "count": 14
+    },
+    {
+      "threshold": 70,
+      "next_PC": 61986,
+      "count": 33
+    }
+  ],
+  "linked_overlay_returns": [
+    {
+      "carry": false,
+      "next_PC": 61983,
+      "count": 36
+    }
+  ],
+  "initial_missile_window_test": [
+    {
+      "random_L": 74,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 76,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 77,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 79,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 80,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 81,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 84,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 86,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 87,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 88,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 91,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 99,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 100,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 101,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 102,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 103,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 107,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 108,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 109,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 112,
+      "next_PC": 61688,
+      "count": 3
+    },
+    {
+      "random_L": 113,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 114,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 118,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 120,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 121,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 122,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 125,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 127,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 131,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 132,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 133,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 135,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 140,
+      "next_PC": 61688,
+      "count": 2
+    },
+    {
+      "random_L": 149,
+      "next_PC": 61688,
+      "count": 2
+    },
+    {
+      "random_L": 151,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 154,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 156,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 157,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 158,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 160,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 167,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 168,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 169,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 174,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 175,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 177,
+      "next_PC": 61688,
+      "count": 2
+    },
+    {
+      "random_L": 179,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 186,
+      "next_PC": 61688,
+      "count": 2
+    },
+    {
+      "random_L": 191,
+      "next_PC": 61688,
+      "count": 2
+    },
+    {
+      "random_L": 192,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 193,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 197,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 198,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 200,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 201,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 202,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 206,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 207,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 208,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 212,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 216,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 217,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 223,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 225,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 226,
+      "next_PC": 61688,
+      "count": 2
+    },
+    {
+      "random_L": 227,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 228,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 230,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 236,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 240,
+      "next_PC": 61991,
+      "count": 1
+    },
+    {
+      "random_L": 245,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 246,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 251,
+      "next_PC": 61688,
+      "count": 1
+    },
+    {
+      "random_L": 252,
+      "next_PC": 61688,
+      "count": 1
+    }
+  ],
+  "later_missile_window_checks": [
+    {
+      "PC": 61994,
+      "A": 48,
+      "next_PC": 61688,
+      "count": 1
+    }
+  ],
+  "player_panel_extra_reads_after_ejection": [
+    {
+      "operation": "read",
+      "address": 42896,
+      "PC": 25748,
+      "code_bank": 5,
+      "value": 0,
+      "count": 1
+    }
+  ],
+  "player_panel_unchanged_in_both_profiles": true,
   "candidate_code": 54,
   "candidate_address": 44672,
   "mine_address": 41344,

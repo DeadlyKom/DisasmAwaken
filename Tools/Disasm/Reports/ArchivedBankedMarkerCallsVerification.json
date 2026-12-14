@@ -1,0 +1,194 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "scl_sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+  "decoded_map_sha256": "761231ad270985b5771beddfbd836ddfe127f161e593f1b6e2d711eeddc0a744",
+  "packed_bank": 6,
+  "executable_bank": 1,
+  "archive_boot_sectors": 101,
+  "station_context_from_original_archived_STAT_C": true,
+  "map_wrapper": 40833,
+  "original_map_opening_and_cursor_key_executed": true,
+  "scheduled_ROM_interrupts": 9,
+  "keyboard_reads_with_A_pressed": [
+    662,
+    662,
+    51954,
+    662,
+    662,
+    662,
+    662,
+    662,
+    662,
+    662
+  ],
+  "calls": [
+    {
+      "marker": "Primary",
+      "entry": 52636,
+      "base": 51498,
+      "entry_sp": 49145,
+      "return_address": 51933,
+      "physical_bank": 1,
+      "memory_page": 25,
+      "reads": [
+        [
+          52733,
+          51578,
+          4
+        ],
+        [
+          52738,
+          51579,
+          16
+        ],
+        [
+          52733,
+          51580,
+          2
+        ],
+        [
+          52738,
+          51581,
+          32
+        ],
+        [
+          52733,
+          51582,
+          0
+        ],
+        [
+          52738,
+          51583,
+          0
+        ],
+        [
+          52733,
+          51584,
+          0
+        ],
+        [
+          52738,
+          51585,
+          0
+        ],
+        [
+          52733,
+          51586,
+          0
+        ],
+        [
+          52738,
+          51587,
+          0
+        ],
+        [
+          52733,
+          51588,
+          2
+        ],
+        [
+          52738,
+          51589,
+          32
+        ],
+        [
+          52733,
+          51590,
+          4
+        ],
+        [
+          52738,
+          51591,
+          16
+        ]
+      ]
+    },
+    {
+      "marker": "Selected",
+      "entry": 55260,
+      "base": 51370,
+      "entry_sp": 49145,
+      "return_address": 53451,
+      "physical_bank": 1,
+      "memory_page": 17,
+      "reads": [
+        [
+          55354,
+          51450,
+          0
+        ],
+        [
+          55359,
+          51451,
+          128
+        ],
+        [
+          55354,
+          51452,
+          0
+        ],
+        [
+          55359,
+          51453,
+          128
+        ],
+        [
+          55354,
+          51454,
+          0
+        ],
+        [
+          55359,
+          51455,
+          0
+        ],
+        [
+          55354,
+          51456,
+          6
+        ],
+        [
+          55359,
+          51457,
+          48
+        ],
+        [
+          55354,
+          51458,
+          0
+        ],
+        [
+          55359,
+          51459,
+          0
+        ],
+        [
+          55354,
+          51460,
+          0
+        ],
+        [
+          55359,
+          51461,
+          128
+        ],
+        [
+          55354,
+          51462,
+          0
+        ],
+        [
+          55359,
+          51463,
+          128
+        ]
+      ]
+    }
+  ],
+  "no_eighth_pair_reads_in_observed_calls": true,
+  "dispatcher_before_map_wrapper_not_executed": true,
+  "current_KARTA_tail_global_use_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -188,6 +188,14 @@
       "physical_sha256": "2cb9d7b7b3660f0a1fc78b0482c54564218fa4b5953217407d10729781f9fde8"
     }
   ],
+  "START_catalogue_suffix": {
+    "scl_offset": 249050,
+    "trd_offset": 606919,
+    "bytes": 57,
+    "sha256": "110ee9043525b7b449a6a0a979fabc456d0845dc41dd9b6b3683c688bbbb1835",
+    "surviving_partial_descriptor_bytes": 9,
+    "intact_descriptor_count": 3
+  },
   "readme_sha256": "f14421c92183f0ceeeae3f8e6d486474d67ed87f4e71f397c6402de5b89829ea",
   "readme_logical_bytes": 439,
   "readme_exact_copy_in_trd": false,
@@ -347,5 +355,203 @@
       ]
     }
   ],
+  "pose_header_variant_search": {
+    "pose_groups": 37,
+    "flag_bytes_checked_per_detected_copy": 37,
+    "shifted_changed_control": {
+      "72": 191,
+      "216": 255,
+      "346": 255,
+      "476": 191,
+      "718": 191,
+      "736": 191,
+      "754": 255,
+      "772": 191,
+      "790": 191,
+      "976": 191,
+      "1162": 255,
+      "1194": 191,
+      "1212": 255,
+      "1244": 191,
+      "1262": 191,
+      "1294": 191,
+      "1312": 191,
+      "1344": 191,
+      "1418": 191,
+      "1492": 191,
+      "1538": 191,
+      "1584": 191,
+      "1630": 191,
+      "1690": 191,
+      "1750": 191,
+      "1796": 191,
+      "1842": 191,
+      "1860": 191,
+      "1878": 191,
+      "1896": 191,
+      "2124": 191,
+      "2296": 191,
+      "2468": 191,
+      "2696": 191,
+      "2868": 191,
+      "3040": 191,
+      "3058": 191
+    },
+    "scans": [
+      {
+        "image": "original.trd",
+        "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+        "decoded_streams": 35,
+        "groups_by_file_base": {
+          "488960": {
+            "72": 0,
+            "216": 64,
+            "346": 64,
+            "476": 0,
+            "718": 0,
+            "736": 0,
+            "754": 64,
+            "772": 0,
+            "790": 0,
+            "976": 0,
+            "1162": 64,
+            "1194": 0,
+            "1212": 64,
+            "1244": 0,
+            "1262": 0,
+            "1294": 0,
+            "1312": 0,
+            "1344": 0,
+            "1418": 0,
+            "1492": 0,
+            "1538": 0,
+            "1584": 0,
+            "1630": 0,
+            "1690": 0,
+            "1750": 0,
+            "1796": 0,
+            "1842": 0,
+            "1860": 0,
+            "1878": 0,
+            "1896": 0,
+            "2124": 0,
+            "2296": 0,
+            "2468": 0,
+            "2696": 0,
+            "2868": 0,
+            "3040": 0,
+            "3058": 0
+          }
+        }
+      },
+      {
+        "image": "AWAKEN_D.SCL",
+        "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+        "decoded_streams": 24,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "AWAK_SDC.SCL",
+        "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+        "decoded_streams": 20,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "awk1.trd",
+        "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+        "decoded_streams": 5,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "awk2.trd",
+        "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+        "decoded_streams": 3,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "awk3.trd",
+        "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+        "decoded_streams": 0,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "awk4.trd",
+        "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+        "decoded_streams": 0,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "awk5.trd",
+        "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+        "decoded_streams": 19,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "awk6.trd",
+        "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+        "decoded_streams": 16,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "SPACE.SCL",
+        "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+        "decoded_streams": 0,
+        "groups_by_file_base": {}
+      },
+      {
+        "image": "MKDEMO2.SCL",
+        "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+        "decoded_streams": 0,
+        "groups_by_file_base": {
+          "131091": {
+            "72": 0,
+            "216": 64,
+            "346": 64,
+            "476": 0,
+            "718": 0,
+            "736": 0,
+            "754": 64,
+            "772": 0,
+            "790": 0,
+            "976": 0,
+            "1162": 64,
+            "1194": 0,
+            "1212": 64,
+            "1244": 0,
+            "1262": 0,
+            "1294": 0,
+            "1312": 0,
+            "1344": 0,
+            "1418": 0,
+            "1492": 0,
+            "1538": 0,
+            "1584": 0,
+            "1630": 0,
+            "1690": 0,
+            "1750": 0,
+            "1796": 0,
+            "1842": 0,
+            "1860": 0,
+            "1878": 0,
+            "1896": 0,
+            "2124": 0,
+            "2296": 0,
+            "2468": 0,
+            "2696": 0,
+            "2868": 0,
+            "3040": 0,
+            "3058": 0
+          }
+        }
+      },
+      {
+        "image": "CITY53.SCL",
+        "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+        "decoded_streams": 22,
+        "groups_by_file_base": {}
+      }
+    ],
+    "changed_pose_bodies_excluded_by_match": true
+  },
   "assembly_executed": false
 }

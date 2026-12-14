@@ -1,0 +1,224 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_map_sha256": "fc3ea4bbcfcb66cf18f36ca59d377a49a0bbbc1eb24ce7d21969049c8643f093",
+  "ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "unknown_ranges": 41,
+  "unknown_bytes": 1871,
+  "flag_addresses": [
+    64033,
+    64769,
+    64772,
+    64782,
+    64829,
+    64861,
+    64892,
+    64927,
+    65060,
+    65119,
+    65151,
+    65236,
+    65281,
+    65343
+  ],
+  "observer_controls": {
+    "separate_memory": true,
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "all_RAM_preserved": true,
+    "profiles": [
+      {
+        "upper_bank": 0,
+        "isolated_CPU_operations": 3770,
+        "observed_reads": 1885,
+        "observed_writes": 1885
+      },
+      {
+        "upper_bank": 1,
+        "isolated_CPU_operations": 3770,
+        "observed_reads": 0,
+        "observed_writes": 0
+      },
+      {
+        "upper_bank": 2,
+        "isolated_CPU_operations": 3770,
+        "observed_reads": 0,
+        "observed_writes": 0
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "initial_R_bit7": 0,
+      "source_report": "ReachedMissileNoiseContinuationVerification.json",
+      "frames": 100,
+      "frame_of_flight_exit": 106,
+      "all_unknown_bytes_unchanged": true,
+      "unknown_byte_reads": 0,
+      "unknown_byte_writes": 0,
+      "flag_accesses": [
+        {
+          "frame": 2,
+          "operation": "read",
+          "address": 64892,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 12,
+          "operation": "read",
+          "address": 64782,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 47,
+          "operation": "read",
+          "address": 64829,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 51,
+          "operation": "read",
+          "address": 64829,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 68,
+          "operation": "read",
+          "address": 64892,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 70,
+          "operation": "read",
+          "address": 65281,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 74,
+          "operation": "read",
+          "address": 64782,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 84,
+          "operation": "read",
+          "address": 64769,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 86,
+          "operation": "read",
+          "address": 65281,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 90,
+          "operation": "read",
+          "address": 64782,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 98,
+          "operation": "read",
+          "address": 64769,
+          "PC": 14448,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "initial_R_bit7": 1,
+      "source_report": "ReachedHighRefreshNoiseContinuationVerification.json",
+      "frames": 100,
+      "frame_of_flight_exit": 86,
+      "all_unknown_bytes_unchanged": true,
+      "unknown_byte_reads": 0,
+      "unknown_byte_writes": 0,
+      "flag_accesses": [
+        {
+          "frame": 10,
+          "operation": "read",
+          "address": 65236,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 11,
+          "operation": "read",
+          "address": 65151,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 13,
+          "operation": "read",
+          "address": 65343,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 28,
+          "operation": "read",
+          "address": 64861,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 35,
+          "operation": "read",
+          "address": 65236,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 45,
+          "operation": "read",
+          "address": 65236,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 52,
+          "operation": "read",
+          "address": 65060,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 53,
+          "operation": "read",
+          "address": 65343,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 73,
+          "operation": "read",
+          "address": 65343,
+          "PC": 14448,
+          "count": 1
+        },
+        {
+          "frame": 99,
+          "operation": "read",
+          "address": 64861,
+          "PC": 14448,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "assembly_executed": false,
+  "native_execution": false,
+  "whole_game_tail_usage_proved": false
+}

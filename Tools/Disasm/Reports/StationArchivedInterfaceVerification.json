@@ -90,6 +90,27 @@
   "sentinel": 257,
   "author_object_source_ends_at_list": true,
   "current_bytes_after_draw_list": 3084,
+  "archived_source_boundary": {
+    "root": "awk6.trd:DOS.a",
+    "object_include_line": 35,
+    "object_terminator_line": 557,
+    "end_label_line": 38,
+    "next_output_line": 40,
+    "next_output": "LANG.C",
+    "root_context_hex": [
+      "068c056e224f424a22",
+      "068c056e22444154415422",
+      "",
+      "4f626a766563",
+      "068c056e224f424a45435422",
+      "",
+      "",
+      "454e44",
+      "b1b1b1b1b1b1b1b1b1b1b1b1",
+      "068c0576224c414e472e43222c2343303030",
+      "068c056e224c414e4722"
+    ]
+  },
   "original_purpose_of_entire_tail_proved": false,
   "assembly_executed": false
 }

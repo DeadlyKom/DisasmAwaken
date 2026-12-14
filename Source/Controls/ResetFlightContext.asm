@@ -13,7 +13,7 @@
                 ;   старшие слова первых двух компонент ActionTransformWorkVector обнулены, третье получает 0200 при HyperDiablo.Value=FF и 1100 иначе
                 ;   в ActionWideVectors скопирован один из двух исходных шаблонов, FF выбирает DF91, прочие значения DFD9
                 ;   до маркера объектов каждая запись получает Component0=8000 и ReuseByte=FF, до отрицательного маркера эффектов обнуляются State
-                ;   OtherContext и SelectedIndex скопированы в ParameterSeeds, по ScheduleSpawn.OpcodeGate записан XOR четырёх байтов ключа AND 7 либо C9 при нуле
+                ;   OtherContext и PlanetIndex скопированы в ParameterSeeds, по ScheduleSpawn.OpcodeGate записан XOR четырёх байтов ключа AND 7 либо C9 при нуле
                 ;   на границе DE0A HL=OtherSecond, DE=OtherFirst, BC=значение опкода, A равен этому же байту, F от AND 07, даже при подстановке C9
                 ;   HL', DE', BC', AF' сохранены до DE0A, IX указывает маркер эффектов, IY указывает маркер объектов, SP и банк 1 на этой границе сохранены
                 ;   полный выход через BuildAndActivateParameters: HL=0000, DE=входной DE', BC=средний четырёхбитный индекс BuildSeededIndices, AF=0044
@@ -97,7 +97,7 @@ CopyContext:    LD HL, (@ActionOtherContext.Value.OtherFirst)
                 EX DE, HL
                 LD HL, (@ActionOtherContext.Value.OtherSecond)
                 LD (@ActionParameterSeeds.Value.SeedSecond), HL
-                LD A, (@ActionContextIndex.Value.SelectedIndex)
+                LD A, (@ActionContextIndex.Value.PlanetIndex)
                 LD (@ActionParameterSeeds.Value.StepControl), A
                 ; Расчёт трёхбитной свёртки четырёх байтов двух слов.
                 LD A, L

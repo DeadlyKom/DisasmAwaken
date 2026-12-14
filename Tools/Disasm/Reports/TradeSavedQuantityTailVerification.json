@@ -1,0 +1,204 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": [
+    {
+      "height": 14,
+      "cargo_base": 17,
+      "hover_rows": 9,
+      "cargo_row": 0,
+      "index": 17,
+      "pointer_leaves": false,
+      "cargo_before": 0,
+      "IRQ_steps": 307,
+      "tail_writes": [],
+      "full_trade_wrapper_returned": true
+    },
+    {
+      "height": 14,
+      "cargo_base": 17,
+      "hover_rows": 9,
+      "cargo_row": 72,
+      "index": 89,
+      "pointer_leaves": true,
+      "cargo_before": 80,
+      "IRQ_steps": 316,
+      "tail_writes": [
+        [
+          50868,
+          39172,
+          79
+        ]
+      ],
+      "full_trade_wrapper_returned": true
+    },
+    {
+      "height": 15,
+      "cargo_base": 9,
+      "hover_rows": 10,
+      "cargo_row": 0,
+      "index": 9,
+      "pointer_leaves": false,
+      "cargo_before": 0,
+      "IRQ_steps": 307,
+      "tail_writes": [],
+      "full_trade_wrapper_returned": true
+    },
+    {
+      "height": 15,
+      "cargo_base": 9,
+      "hover_rows": 10,
+      "cargo_row": 80,
+      "index": 89,
+      "pointer_leaves": true,
+      "cargo_before": 80,
+      "IRQ_steps": 316,
+      "tail_writes": [
+        [
+          50868,
+          39172,
+          79
+        ]
+      ],
+      "full_trade_wrapper_returned": true
+    },
+    {
+      "height": 16,
+      "cargo_base": 1,
+      "hover_rows": 11,
+      "cargo_row": 0,
+      "index": 1,
+      "pointer_leaves": false,
+      "cargo_before": 0,
+      "IRQ_steps": 307,
+      "tail_writes": [],
+      "full_trade_wrapper_returned": true
+    },
+    {
+      "height": 16,
+      "cargo_base": 1,
+      "hover_rows": 11,
+      "cargo_row": 88,
+      "index": 89,
+      "pointer_leaves": true,
+      "cargo_before": 80,
+      "IRQ_steps": 316,
+      "tail_writes": [
+        [
+          50868,
+          39172,
+          79
+        ]
+      ],
+      "full_trade_wrapper_returned": true
+    },
+    {
+      "height": 19,
+      "cargo_base": 17,
+      "hover_rows": 13,
+      "cargo_row": 0,
+      "index": 17,
+      "pointer_leaves": false,
+      "cargo_before": 0,
+      "IRQ_steps": 307,
+      "tail_writes": [],
+      "full_trade_wrapper_returned": true
+    },
+    {
+      "height": 19,
+      "cargo_base": 17,
+      "hover_rows": 13,
+      "cargo_row": 104,
+      "index": 121,
+      "pointer_leaves": true,
+      "cargo_before": 255,
+      "IRQ_steps": 316,
+      "tail_writes": [],
+      "full_trade_wrapper_returned": true
+    }
+  ],
+  "producer_sha256": "6fe344c4ecf05c68767c8267860297db1b4e40e0526ae0ea5c2f2456611583cd",
+  "geometry_producer_sha256": "610e3cf160374ac8dc89274cfc4d684639c5669246b8901e37b35292f0a43049",
+  "original_cargo_field_width": {
+    "original_g_tokens": [
+      {
+        "address": 51930,
+        "next_symbol": "]"
+      },
+      {
+        "address": 51941,
+        "next_symbol": "+"
+      },
+      {
+        "address": 51990,
+        "next_symbol": "="
+      },
+      {
+        "address": 52018,
+        "next_symbol": "-"
+      },
+      {
+        "address": 52020,
+        "next_symbol": ","
+      },
+      {
+        "address": 52042,
+        "next_symbol": "-"
+      },
+      {
+        "address": 52105,
+        "next_symbol": "="
+      },
+      {
+        "address": 52133,
+        "next_symbol": "-"
+      },
+      {
+        "address": 52135,
+        "next_symbol": ","
+      },
+      {
+        "address": 52140,
+        "next_symbol": "*"
+      },
+      {
+        "address": 52166,
+        "next_symbol": ")"
+      },
+      {
+        "address": 52172,
+        "next_symbol": ","
+      },
+      {
+        "address": 52175,
+        "next_symbol": "-"
+      },
+      {
+        "address": 52177,
+        "next_symbol": ","
+      }
+    ],
+    "byte_indices_checked": 256,
+    "original_opcode_and_suffix_table_checked": true,
+    "direct_quantity_addresses_in_window": [
+      39172,
+      39174,
+      39176
+    ],
+    "price_suffix_addresses_in_window": [
+      39173,
+      39175,
+      39177
+    ],
+    "price_suffix_present_in_original_g_tokens": false,
+    "applies_only_to_cargo_field_reads_and_same_address_writes": true
+  },
+  "original_tracker_and_IRQ_executed": true,
+  "original_script_preserved": true,
+  "geometry_cargo_row_and_hover_rows_not_injected": true,
+  "cargo_base_external_frames_and_first_hit_prepared": true,
+  "complete_game_setup_executed": false,
+  "original_author_usage_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

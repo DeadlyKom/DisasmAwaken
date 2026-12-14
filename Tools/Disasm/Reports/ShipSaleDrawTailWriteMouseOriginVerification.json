@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "producer_sha256": "cc56745048117b185494561285fafa92ae65e13f082039d89c8140388e2ed243",
+  "producer_sha256": "8521ec999b0625e4a5d513336116bd415534b44b280a3b61f300e8d0d8c6b3a3",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "original_BASIC_intro_station_boot_and_UI_executed": true,
-  "opening_scenario_sha256": "28537b9160f9a8c87dd41deba82fd05ea0596fdfb2c06407891df380dd585762",
-  "opening_result_sha256": "0c08855ae8d9eb1c21eb20f29848e5fc2c6596fc82b37f35b1d74fb17a355cd9",
+  "opening_scenario_sha256": "1dc2363ab100b7fa204cac9ba543aa14583bb6f0fa46c1b678ff0a386fe9b223",
+  "opening_result_sha256": "6076cf2709af1319352d9b4c0af02c22978afe65a2dd959796b3c1d951b29bd9",
   "retained_opening_report_sha256": "1777b4be5235919db7f999751050289d2be4f3c81e426cdb302cbfc065aa65f3",
   "transaction": {
     "original_ship": 6,
@@ -3757,9 +3757,9 @@
       ],
       "original_slot": 4,
       "original_file_offset": 38110,
-      "source_resource": "Source/Resources/04_STATIONF/Unclassified94DE_A000.bin",
-      "source_resource_sha256": "12d7defbd58807134cb2e31923b59e598ed8ea7db415cd21e8a9d17c3faa9bff",
-      "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+      "source_resource": "Source/Station/Resources/InitialConditionalLongDrawListTail.bin",
+      "source_resource_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "source_map_sha256": "dc415dd6d1767a2f0b2803cc9cb5922f4e1c143c10babb6b85abe3f0894ddd05",
       "reached_error_path_not_global_tail_semantic_classification": true
     },
     "original_input_origin_proved_in_ROM_CPU_model": true,

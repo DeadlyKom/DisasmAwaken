@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "99694aff6044fee0616476d36ca528bf67658aed4f7c8975fa4b7e5cfb408db6",
+  "producer_sha256": "4cad1bf99434f1b4abd8736260e9171ce94688d897d3bc0b79643dd328e59242",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "basic_ROM": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom",
   "basic_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
@@ -279,35 +279,35 @@
   "mask_writes": 0,
   "header_writes": 3380,
   "watch_controls": {
-    "addresses": 735,
+    "addresses": 754,
     "controls": [
       {
         "bank": 4,
         "operation": "read",
         "ROM_byte_offset": 27,
         "opcode": 126,
-        "executions": 735
+        "executions": 754
       },
       {
         "bank": 4,
         "operation": "write",
         "ROM_byte_offset": 754,
         "opcode": 119,
-        "executions": 735
+        "executions": 754
       },
       {
         "bank": 0,
         "operation": "read",
         "ROM_byte_offset": 27,
         "opcode": 126,
-        "executions": 735
+        "executions": 754
       },
       {
         "bank": 0,
         "operation": "write",
         "ROM_byte_offset": 754,
         "opcode": 119,
-        "executions": 735
+        "executions": 754
       }
     ],
     "unchanged_value_writes_detected": true,
@@ -346,6 +346,43 @@
         "entry_T": 52491938,
         "IRQs": 3,
         "music_ticks": 3,
+        "flag_trace": [
+          {
+            "PC": 60679,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 60744,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 60745,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61159,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61162,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61179,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61183,
+            "working_flags": 0,
+            "node_flags": 0
+          }
+        ],
         "packing_phase": 11734,
         "packing_offset_T": 5684,
         "elapsed_T": 227706,
@@ -368,6 +405,43 @@
         "entry_T": 53819699,
         "IRQs": 3,
         "music_ticks": 3,
+        "flag_trace": [
+          {
+            "PC": 60679,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 60744,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 60745,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61159,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61162,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61179,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61183,
+            "working_flags": 0,
+            "node_flags": 0
+          }
+        ],
         "packing_phase": 11623,
         "packing_offset_T": 5684,
         "elapsed_T": 220672,
@@ -390,6 +464,43 @@
         "entry_T": 54239158,
         "IRQs": 3,
         "music_ticks": 3,
+        "flag_trace": [
+          {
+            "PC": 60679,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 60744,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 60745,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61159,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61162,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61179,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61183,
+            "working_flags": 0,
+            "node_flags": 0
+          }
+        ],
         "packing_phase": 11754,
         "packing_offset_T": 5684,
         "elapsed_T": 217803,
@@ -412,6 +523,43 @@
         "entry_T": 54658487,
         "IRQs": 3,
         "music_ticks": 3,
+        "flag_trace": [
+          {
+            "PC": 60679,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 60744,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 60745,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61159,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61162,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61179,
+            "working_flags": 0,
+            "node_flags": 0
+          },
+          {
+            "PC": 61183,
+            "working_flags": 0,
+            "node_flags": 0
+          }
+        ],
         "packing_phase": 11755,
         "packing_offset_T": 5684,
         "elapsed_T": 218092,
@@ -435,6 +583,43 @@
       "entry_T": 55077813,
       "IRQs": 3,
       "music_ticks": 3,
+      "flag_trace": [
+        {
+          "PC": 60679,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 60744,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 60745,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 61159,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 61162,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 61179,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 61183,
+          "working_flags": 0,
+          "node_flags": 0
+        }
+      ],
       "packing_phase": 11753,
       "packing_offset_T": 5684,
       "elapsed_T": 221768,
@@ -457,6 +642,43 @@
       "entry_T": 168296266,
       "IRQs": 3,
       "music_ticks": 3,
+      "flag_trace": [
+        {
+          "PC": 60679,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 60744,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 60745,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 61159,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 61162,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 61179,
+          "working_flags": 0,
+          "node_flags": 0
+        },
+        {
+          "PC": 61183,
+          "working_flags": 0,
+          "node_flags": 0
+        }
+      ],
       "packing_phase": 11646,
       "packing_offset_T": 5684,
       "elapsed_T": 219654,
@@ -500,6 +722,146 @@
     "PC": 39553,
     "SP": 24575,
     "page": 16
+  },
+  "Flags": {
+    "working_address": 52986,
+    "physical_node_field_addresses": [
+      50945,
+      50959,
+      50973,
+      50987,
+      51001,
+      51015,
+      51029,
+      51043,
+      51057,
+      51071,
+      51085,
+      51099,
+      51113,
+      51127,
+      51141,
+      51155,
+      51169,
+      51183
+    ],
+    "original_D3D_opcodes": {
+      "ED07": "32face",
+      "ED48": "b6",
+      "ED49": "77",
+      "EEE7": "2aface",
+      "EEEA": "e5",
+      "EEFB": "5e",
+      "EEFF": "ed53face"
+    },
+    "accesses": [
+      {
+        "operation": "read",
+        "address": 50945,
+        "PC": 61179,
+        "count": 260
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 54610,
+        "count": 260
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 54637,
+        "count": 259
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 54687,
+        "count": 259
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 54737,
+        "count": 259
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 54794,
+        "count": 259
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 54847,
+        "count": 259
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 54900,
+        "count": 259
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 54945,
+        "count": 259
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 60744,
+        "count": 260
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 61159,
+        "count": 260
+      },
+      {
+        "operation": "read",
+        "address": 52986,
+        "PC": 61281,
+        "count": 260
+      },
+      {
+        "operation": "write",
+        "address": 50945,
+        "PC": 61162,
+        "count": 260
+      },
+      {
+        "operation": "write",
+        "address": 52986,
+        "PC": 60679,
+        "count": 260
+      },
+      {
+        "operation": "write",
+        "address": 52986,
+        "PC": 60745,
+        "count": 260
+      },
+      {
+        "operation": "write",
+        "address": 52986,
+        "PC": 61183,
+        "count": 260
+      }
+    ],
+    "built_values": {
+      "0": 259,
+      "1": 1
+    },
+    "returned_values": {
+      "0": 259,
+      "1": 1
+    },
+    "observed_flags_preserved_through_pack_and_reload": true,
+    "upper_bits_6_to_1_observed_nonzero": false
   },
   "underlying_result_sha256": "9ae3f3d2d24f58ffe79aa0d02569f948e3fcc6fa451231dc606a9e22a5dbe476",
   "additional_disk_reads": 0,

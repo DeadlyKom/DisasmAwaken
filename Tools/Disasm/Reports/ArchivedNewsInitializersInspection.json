@@ -1,0 +1,221 @@
+{
+  "passed": true,
+  "original": {
+    "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "copies": [
+      {
+        "kind": "station",
+        "offset": 100031,
+        "news": "01000000000001"
+      },
+      {
+        "kind": "station",
+        "offset": 233348,
+        "news": "01000000000001"
+      },
+      {
+        "kind": "station",
+        "offset": 233860,
+        "news": "01000000000001"
+      },
+      {
+        "kind": "station",
+        "offset": 234372,
+        "news": "01000000000001"
+      },
+      {
+        "kind": "station",
+        "offset": 234884,
+        "news": "01000000000001"
+      },
+      {
+        "kind": "station",
+        "offset": 235908,
+        "news": "01000000000001"
+      },
+      {
+        "kind": "flight",
+        "offset": 251713,
+        "news": "01000000000000"
+      },
+      {
+        "kind": "flight",
+        "offset": 281409,
+        "news": "01000000000000"
+      }
+    ],
+    "decoded_streams": 35,
+    "packed_matches": []
+  },
+  "archives": {
+    "AWAKEN_D.SCL": {
+      "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+      "copies": [],
+      "decoded_streams": 24,
+      "packed_matches": []
+    },
+    "AWAK_SDC.SCL": {
+      "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "copies": [
+        {
+          "kind": "station",
+          "offset": 26448,
+          "news": "01000000000001"
+        },
+        {
+          "kind": "station",
+          "offset": 159765,
+          "news": "01000000000001"
+        },
+        {
+          "kind": "station",
+          "offset": 160277,
+          "news": "01000000000001"
+        },
+        {
+          "kind": "station",
+          "offset": 160789,
+          "news": "01000000000001"
+        },
+        {
+          "kind": "station",
+          "offset": 161301,
+          "news": "01000000000001"
+        },
+        {
+          "kind": "station",
+          "offset": 162325,
+          "news": "01000000000001"
+        },
+        {
+          "kind": "flight",
+          "offset": 178130,
+          "news": "01000000000000"
+        },
+        {
+          "kind": "flight",
+          "offset": 207826,
+          "news": "01000000000000"
+        }
+      ],
+      "decoded_streams": 20,
+      "packed_matches": []
+    },
+    "awk1.trd": {
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "copies": [
+        {
+          "kind": "flight",
+          "offset": 522559,
+          "news": "01000000000000"
+        }
+      ],
+      "decoded_streams": 5,
+      "packed_matches": []
+    },
+    "awk2.trd": {
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "copies": [],
+      "decoded_streams": 3,
+      "packed_matches": []
+    },
+    "awk3.trd": {
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "copies": [],
+      "decoded_streams": 0,
+      "packed_matches": []
+    },
+    "awk4.trd": {
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "copies": [],
+      "decoded_streams": 0,
+      "packed_matches": []
+    },
+    "awk5.trd": {
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "copies": [
+        {
+          "kind": "flight",
+          "offset": 507453,
+          "news": "01000000000000"
+        }
+      ],
+      "decoded_streams": 19,
+      "packed_matches": []
+    },
+    "awk6.trd": {
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "copies": [],
+      "decoded_streams": 16,
+      "packed_matches": []
+    },
+    "SPACE.SCL": {
+      "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "copies": [],
+      "decoded_streams": 0,
+      "packed_matches": []
+    },
+    "MKDEMO2.SCL": {
+      "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+      "copies": [],
+      "decoded_streams": 0,
+      "packed_matches": []
+    },
+    "CITY53.SCL": {
+      "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+      "copies": [],
+      "decoded_streams": 22,
+      "packed_matches": []
+    }
+  },
+  "structured_source": {
+    "member": "awk2.trd",
+    "slot": 48,
+    "sha256": "f45a34cf3c9df53b68d30a88da503882ce41b0f320e215516a176e1a3e9302bb",
+    "declaration": [
+      {
+        "line": 131,
+        "raw": "cd50229e6cdedd",
+        "directive": "DB",
+        "values": [
+          1,
+          0
+        ]
+      },
+      {
+        "line": 132,
+        "raw": "6ddddd",
+        "directive": "DW",
+        "values": [
+          0,
+          0
+        ]
+      },
+      {
+        "line": 133,
+        "raw": "6cdd",
+        "directive": "DB",
+        "values": [
+          0
+        ]
+      }
+    ],
+    "comments": [
+      ";СООБЩЕНИЕ (НОМЕР),",
+      ";ВРЕМЯ (ЧАС) ДО КОТ. ДЕРЖИТЬСЯ",
+      ";ДАННЫЕ О СИСТЕМЕ И НОМЕР ПЛАНЕТЫ",
+      ";ГДЕ ЧТО."
+    ],
+    "initializer": "01000000000000"
+  },
+  "fixed_anchor_lengths": {
+    "station_before": 29,
+    "station_after": 54,
+    "flight_after": 20
+  },
+  "original_empty_save5_news_hex": "00000000000000",
+  "controls_accept_nonzero_body_and_reject_truncated_anchor": true,
+  "current_gameplay_role_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

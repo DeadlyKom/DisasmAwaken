@@ -6,9 +6,12 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
+from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256
 from CheckActionParameterActivation import flat_action
 from CheckActionClipTableAlias import ClipMemory
+from CheckControlsArchivedHyperEffect import read_entry
 from CheckMusic import PC, SP, Simulator
 from skoolkit.simutils import H, L
 
@@ -25,6 +28,36 @@ class ObservedMemory(ClipMemory):
             assert isinstance(address, int)
             self.writes.append((address, value))
         super().__setitem__(address, value)
+
+
+def compare_archived_layout(flow, current, overlay):
+    """Архив держит рабочие байты отдельно от тех же страниц переходов."""
+    assert sha256(ARCHIVE.read_bytes()).hexdigest() == ARCHIVE_SHA256
+    with ZipFile(ARCHIVE) as archive:
+        origin, archived, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
+    assert origin == 0x6000
+    old = bytes(origin) + archived
+    assert old[0xCF00:0xD100] == current[0xCF00:0xD100] == overlay[0x0F00:0x1100]
+    assert old[0x8D2E:0x8D30] == bytes(2)
+    relocations = {'#CF07': 0x8D2E, '#CF03': 0x8D2F}
+    sites = []
+    for row in flow:
+        operation = row['operation']
+        address = row['address']
+        for symbol, previous in relocations.items():
+            if symbol not in operation:
+                continue
+            opcode, low, high = bytes.fromhex(row['hex'])
+            assert current[address:address + 3] == bytes((opcode, low, high))
+            assert old[address:address + 3] == bytes((opcode,)) + previous.to_bytes(2, 'little')
+            sites.append(dict(address=address, instruction=operation, archive_operand=previous))
+            if operation == 'LD HL,#CF07':
+                assert old[address + 3:address + 5] == current[address + 3:address + 5]
+    assert Counter(row['archive_operand'] for row in sites) == {0x8D2E: 21, 0x8D2F: 6}
+    assert old[0xC987:0xC993] == current[0xC987:0xC993]
+    return dict(member='awk5.trd', file='SP.C', table_bytes_equal=512,
+                seen_flags_operand=0x8D2E, corner_block_operand=0x8D2F,
+                operand_sites=sites, table_lookup_tail_equal=True)
 
 
 def inspect():
@@ -119,7 +152,12 @@ def inspect():
     codes = [((side ^ 15) << 4) | side for side in (0, 1, 2, 4, 5, 6, 8, 9, 10)]
     valid_indices = sorted({((~a)&0xF0)|(b&15) for a in codes for b in codes})
     assert len(valid_indices) == 81 and not {3, 7} & set(valid_indices)
+    action_flow = next(part['instructions'] for part in flow if part['name'] == 'Action')
+    overlay = entries[19]
+    archived_layout = compare_archived_layout(
+        action_flow, bytes(flat_action()), disk[overlay['offset']:overlay['offset'] + overlay['length']])
     report = dict(passed=True, cases=1024, groups=groups, valid_indices=valid_indices,
+                  archived_layout=archived_layout,
                   original_sha256=sha256(disk).hexdigest(),
                   control_flow_sha256=sha256(flow_bytes).hexdigest(),
                   script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),

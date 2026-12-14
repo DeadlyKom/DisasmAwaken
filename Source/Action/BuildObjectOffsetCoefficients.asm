@@ -1,6 +1,7 @@
                 module Action
                 module BuildObjectOffsetCoefficients
                 ; Документация [алгоритм и проверка](../../Docs/ActionObjectOffsetCoefficients.md)
+                ; Документация [адреса и операнды в SPACE](../../Docs/ActionArchivedFileEnd.md#конец-spacec-до-размещения-процедур-в-action)
                 ; -----------------------------------------
                 ; Подготовка коэффициентов смещения по трём фазовым парам
                 ; исходная запись 17, адреса B044..B0E8

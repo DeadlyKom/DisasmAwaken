@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "ae3e8127bc6c91bbfd73cd2a9271a58c33e211883e1e09509af97c6e2550eede",
+  "source_script_sha256": "146c1869df725680a29994698ba2892f15666e73053c032d080fa19ec1496770",
   "parent_geometry_report_sha256": "f987acc4761e746c1830ccf2138e76a86d709e0417a77a20a5d063f3d841e54a",
   "tail_sha256": "4d841eda99631435719dc4f6e0d6af3e719c6f906c0a4d0a97e428cc2df16889",
   "displayed_width_bytes": [
@@ -55,6 +55,967 @@
       "differing_bits": 1069
     }
   ],
+  "silhouette_comparison": {
+    "dx_range": [
+      -16,
+      16
+    ],
+    "stored_row_dy_range": [
+      -24,
+      24
+    ],
+    "metric": "opaque_intersection_over_union",
+    "candidates": [
+      {
+        "bank": 1,
+        "file_offset": 11228,
+        "width_bytes": 6,
+        "height": 57,
+        "overlap": 1228,
+        "union": 1539,
+        "changed_pixels_in_overlap": 317,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "bank": 1,
+        "file_offset": 11912,
+        "width_bytes": 6,
+        "height": 50,
+        "overlap": 1126,
+        "union": 1474,
+        "changed_pixels_in_overlap": 316,
+        "dx": 1,
+        "dy": 2
+      },
+      {
+        "bank": 0,
+        "file_offset": 11470,
+        "width_bytes": 6,
+        "height": 57,
+        "overlap": 1157,
+        "union": 1669,
+        "changed_pixels_in_overlap": 292,
+        "dx": 0,
+        "dy": 3
+      },
+      {
+        "bank": 0,
+        "file_offset": 12154,
+        "width_bytes": 6,
+        "height": 60,
+        "overlap": 1153,
+        "union": 1719,
+        "changed_pixels_in_overlap": 269,
+        "dx": 2,
+        "dy": 1
+      },
+      {
+        "bank": 1,
+        "file_offset": 13328,
+        "width_bytes": 5,
+        "height": 42,
+        "overlap": 935,
+        "union": 1494,
+        "changed_pixels_in_overlap": 405,
+        "dx": 1,
+        "dy": 15
+      },
+      {
+        "bank": 3,
+        "file_offset": 2520,
+        "width_bytes": 6,
+        "height": 42,
+        "overlap": 1074,
+        "union": 1748,
+        "changed_pixels_in_overlap": 305,
+        "dx": -5,
+        "dy": 6
+      },
+      {
+        "bank": 3,
+        "file_offset": 4740,
+        "width_bytes": 7,
+        "height": 74,
+        "overlap": 1187,
+        "union": 1979,
+        "changed_pixels_in_overlap": 296,
+        "dx": -10,
+        "dy": -6
+      },
+      {
+        "bank": 0,
+        "file_offset": 14458,
+        "width_bytes": 9,
+        "height": 50,
+        "overlap": 1056,
+        "union": 1805,
+        "changed_pixels_in_overlap": 272,
+        "dx": 2,
+        "dy": 3
+      },
+      {
+        "bank": 0,
+        "file_offset": 7520,
+        "width_bytes": 8,
+        "height": 65,
+        "overlap": 1148,
+        "union": 1964,
+        "changed_pixels_in_overlap": 257,
+        "dx": 0,
+        "dy": -5
+      },
+      {
+        "bank": 0,
+        "file_offset": 8560,
+        "width_bytes": 6,
+        "height": 72,
+        "overlap": 1128,
+        "union": 1991,
+        "changed_pixels_in_overlap": 331,
+        "dx": 2,
+        "dy": -10
+      },
+      {
+        "bank": 3,
+        "file_offset": 3984,
+        "width_bytes": 7,
+        "height": 54,
+        "overlap": 979,
+        "union": 1740,
+        "changed_pixels_in_overlap": 274,
+        "dx": -8,
+        "dy": -5
+      },
+      {
+        "bank": 1,
+        "file_offset": 12932,
+        "width_bytes": 6,
+        "height": 33,
+        "overlap": 877,
+        "union": 1564,
+        "changed_pixels_in_overlap": 310,
+        "dx": -2,
+        "dy": 12
+      },
+      {
+        "bank": 0,
+        "file_offset": 12874,
+        "width_bytes": 6,
+        "height": 48,
+        "overlap": 919,
+        "union": 1684,
+        "changed_pixels_in_overlap": 282,
+        "dx": -1,
+        "dy": 1
+      },
+      {
+        "bank": 0,
+        "file_offset": 13450,
+        "width_bytes": 9,
+        "height": 56,
+        "overlap": 1002,
+        "union": 1857,
+        "changed_pixels_in_overlap": 264,
+        "dx": -1,
+        "dy": 2
+      },
+      {
+        "bank": 1,
+        "file_offset": 12512,
+        "width_bytes": 5,
+        "height": 42,
+        "overlap": 833,
+        "union": 1591,
+        "changed_pixels_in_overlap": 305,
+        "dx": 2,
+        "dy": 7
+      },
+      {
+        "bank": 1,
+        "file_offset": 13748,
+        "width_bytes": 6,
+        "height": 32,
+        "overlap": 810,
+        "union": 1594,
+        "changed_pixels_in_overlap": 285,
+        "dx": 6,
+        "dy": 17
+      },
+      {
+        "bank": 0,
+        "file_offset": 0,
+        "width_bytes": 6,
+        "height": 84,
+        "overlap": 1023,
+        "union": 2163,
+        "changed_pixels_in_overlap": 335,
+        "dx": 3,
+        "dy": -16
+      },
+      {
+        "bank": 0,
+        "file_offset": 1008,
+        "width_bytes": 6,
+        "height": 85,
+        "overlap": 1020,
+        "union": 2180,
+        "changed_pixels_in_overlap": 313,
+        "dx": 0,
+        "dy": -15
+      },
+      {
+        "bank": 3,
+        "file_offset": 3024,
+        "width_bytes": 12,
+        "height": 40,
+        "overlap": 944,
+        "union": 2026,
+        "changed_pixels_in_overlap": 280,
+        "dx": -5,
+        "dy": 7
+      },
+      {
+        "bank": 2,
+        "file_offset": 14472,
+        "width_bytes": 6,
+        "height": 88,
+        "overlap": 1049,
+        "union": 2252,
+        "changed_pixels_in_overlap": 347,
+        "dx": 2,
+        "dy": -24
+      },
+      {
+        "bank": 0,
+        "file_offset": 3060,
+        "width_bytes": 6,
+        "height": 86,
+        "overlap": 1015,
+        "union": 2207,
+        "changed_pixels_in_overlap": 304,
+        "dx": -1,
+        "dy": -17
+      },
+      {
+        "bank": 0,
+        "file_offset": 2028,
+        "width_bytes": 6,
+        "height": 86,
+        "overlap": 1013,
+        "union": 2205,
+        "changed_pixels_in_overlap": 328,
+        "dx": 0,
+        "dy": -17
+      },
+      {
+        "bank": 0,
+        "file_offset": 4092,
+        "width_bytes": 6,
+        "height": 88,
+        "overlap": 1006,
+        "union": 2236,
+        "changed_pixels_in_overlap": 292,
+        "dx": -1,
+        "dy": -19
+      },
+      {
+        "bank": 0,
+        "file_offset": 5148,
+        "width_bytes": 6,
+        "height": 88,
+        "overlap": 1012,
+        "union": 2253,
+        "changed_pixels_in_overlap": 331,
+        "dx": -2,
+        "dy": -21
+      },
+      {
+        "bank": 3,
+        "file_offset": 0,
+        "width_bytes": 7,
+        "height": 90,
+        "overlap": 996,
+        "union": 2240,
+        "changed_pixels_in_overlap": 341,
+        "dx": -12,
+        "dy": -13
+      },
+      {
+        "bank": 1,
+        "file_offset": 15252,
+        "width_bytes": 10,
+        "height": 45,
+        "overlap": 958,
+        "union": 2199,
+        "changed_pixels_in_overlap": 275,
+        "dx": 0,
+        "dy": 4
+      },
+      {
+        "bank": 2,
+        "file_offset": 8284,
+        "width_bytes": 9,
+        "height": 85,
+        "overlap": 974,
+        "union": 2278,
+        "changed_pixels_in_overlap": 274,
+        "dx": 1,
+        "dy": -18
+      },
+      {
+        "bank": 2,
+        "file_offset": 9814,
+        "width_bytes": 7,
+        "height": 77,
+        "overlap": 900,
+        "union": 2159,
+        "changed_pixels_in_overlap": 300,
+        "dx": 0,
+        "dy": -24
+      },
+      {
+        "bank": 1,
+        "file_offset": 9996,
+        "width_bytes": 7,
+        "height": 88,
+        "overlap": 972,
+        "union": 2352,
+        "changed_pixels_in_overlap": 281,
+        "dx": -2,
+        "dy": 1
+      },
+      {
+        "bank": 1,
+        "file_offset": 14132,
+        "width_bytes": 10,
+        "height": 56,
+        "overlap": 959,
+        "union": 2323,
+        "changed_pixels_in_overlap": 282,
+        "dx": -16,
+        "dy": -1
+      },
+      {
+        "bank": 0,
+        "file_offset": 10540,
+        "width_bytes": 5,
+        "height": 93,
+        "overlap": 932,
+        "union": 2258,
+        "changed_pixels_in_overlap": 266,
+        "dx": 4,
+        "dy": 2
+      },
+      {
+        "bank": 2,
+        "file_offset": 4752,
+        "width_bytes": 4,
+        "height": 89,
+        "overlap": 893,
+        "union": 2169,
+        "changed_pixels_in_overlap": 323,
+        "dx": 8,
+        "dy": -24
+      },
+      {
+        "bank": 2,
+        "file_offset": 6904,
+        "width_bytes": 10,
+        "height": 69,
+        "overlap": 965,
+        "union": 2347,
+        "changed_pixels_in_overlap": 279,
+        "dx": 0,
+        "dy": -23
+      },
+      {
+        "bank": 1,
+        "file_offset": 0,
+        "width_bytes": 7,
+        "height": 91,
+        "overlap": 970,
+        "union": 2367,
+        "changed_pixels_in_overlap": 257,
+        "dx": 0,
+        "dy": -7
+      },
+      {
+        "bank": 1,
+        "file_offset": 8764,
+        "width_bytes": 7,
+        "height": 88,
+        "overlap": 955,
+        "union": 2347,
+        "changed_pixels_in_overlap": 243,
+        "dx": -4,
+        "dy": 0
+      },
+      {
+        "bank": 2,
+        "file_offset": 5464,
+        "width_bytes": 9,
+        "height": 80,
+        "overlap": 893,
+        "union": 2243,
+        "changed_pixels_in_overlap": 295,
+        "dx": 4,
+        "dy": -24
+      },
+      {
+        "bank": 0,
+        "file_offset": 9424,
+        "width_bytes": 6,
+        "height": 93,
+        "overlap": 915,
+        "union": 2305,
+        "changed_pixels_in_overlap": 263,
+        "dx": 4,
+        "dy": 2
+      },
+      {
+        "bank": 2,
+        "file_offset": 12188,
+        "width_bytes": 6,
+        "height": 77,
+        "overlap": 753,
+        "union": 1904,
+        "changed_pixels_in_overlap": 247,
+        "dx": -7,
+        "dy": -12
+      },
+      {
+        "bank": 1,
+        "file_offset": 7518,
+        "width_bytes": 7,
+        "height": 89,
+        "overlap": 922,
+        "union": 2369,
+        "changed_pixels_in_overlap": 247,
+        "dx": -1,
+        "dy": -2
+      },
+      {
+        "bank": 3,
+        "file_offset": 10482,
+        "width_bytes": 9,
+        "height": 87,
+        "overlap": 953,
+        "union": 2453,
+        "changed_pixels_in_overlap": 268,
+        "dx": -1,
+        "dy": -11
+      },
+      {
+        "bank": 3,
+        "file_offset": 7152,
+        "width_bytes": 9,
+        "height": 86,
+        "overlap": 903,
+        "union": 2330,
+        "changed_pixels_in_overlap": 260,
+        "dx": -15,
+        "dy": -18
+      },
+      {
+        "bank": 3,
+        "file_offset": 8700,
+        "width_bytes": 11,
+        "height": 81,
+        "overlap": 937,
+        "union": 2462,
+        "changed_pixels_in_overlap": 240,
+        "dx": -8,
+        "dy": -10
+      },
+      {
+        "bank": 2,
+        "file_offset": 0,
+        "width_bytes": 8,
+        "height": 87,
+        "overlap": 888,
+        "union": 2337,
+        "changed_pixels_in_overlap": 294,
+        "dx": -16,
+        "dy": -19
+      },
+      {
+        "bank": 3,
+        "file_offset": 5776,
+        "width_bytes": 8,
+        "height": 86,
+        "overlap": 869,
+        "union": 2303,
+        "changed_pixels_in_overlap": 245,
+        "dx": -16,
+        "dy": -17
+      },
+      {
+        "bank": 1,
+        "file_offset": 1274,
+        "width_bytes": 7,
+        "height": 90,
+        "overlap": 883,
+        "union": 2365,
+        "changed_pixels_in_overlap": 252,
+        "dx": -2,
+        "dy": -3
+      },
+      {
+        "bank": 0,
+        "file_offset": 6204,
+        "width_bytes": 7,
+        "height": 94,
+        "overlap": 952,
+        "union": 2555,
+        "changed_pixels_in_overlap": 252,
+        "dx": -3,
+        "dy": -5
+      },
+      {
+        "bank": 2,
+        "file_offset": 10892,
+        "width_bytes": 8,
+        "height": 81,
+        "overlap": 763,
+        "union": 2050,
+        "changed_pixels_in_overlap": 215,
+        "dx": 7,
+        "dy": -15
+      },
+      {
+        "bank": 2,
+        "file_offset": 13112,
+        "width_bytes": 8,
+        "height": 85,
+        "overlap": 818,
+        "union": 2233,
+        "changed_pixels_in_overlap": 206,
+        "dx": -16,
+        "dy": -22
+      },
+      {
+        "bank": 2,
+        "file_offset": 1392,
+        "width_bytes": 10,
+        "height": 82,
+        "overlap": 897,
+        "union": 2470,
+        "changed_pixels_in_overlap": 299,
+        "dx": -13,
+        "dy": -15
+      },
+      {
+        "bank": 2,
+        "file_offset": 3032,
+        "width_bytes": 10,
+        "height": 86,
+        "overlap": 885,
+        "union": 2466,
+        "changed_pixels_in_overlap": 307,
+        "dx": -15,
+        "dy": -17
+      },
+      {
+        "bank": 1,
+        "file_offset": 6272,
+        "width_bytes": 7,
+        "height": 89,
+        "overlap": 792,
+        "union": 2330,
+        "changed_pixels_in_overlap": 256,
+        "dx": 3,
+        "dy": -19
+      },
+      {
+        "bank": 1,
+        "file_offset": 2534,
+        "width_bytes": 7,
+        "height": 91,
+        "overlap": 745,
+        "union": 2284,
+        "changed_pixels_in_overlap": 247,
+        "dx": -2,
+        "dy": -24
+      },
+      {
+        "bank": 1,
+        "file_offset": 5040,
+        "width_bytes": 7,
+        "height": 88,
+        "overlap": 753,
+        "union": 2362,
+        "changed_pixels_in_overlap": 217,
+        "dx": -6,
+        "dy": 0
+      },
+      {
+        "bank": 3,
+        "file_offset": 1260,
+        "width_bytes": 6,
+        "height": 105,
+        "overlap": 814,
+        "union": 2567,
+        "changed_pixels_in_overlap": 266,
+        "dx": -8,
+        "dy": -15
+      },
+      {
+        "bank": 1,
+        "file_offset": 3808,
+        "width_bytes": 7,
+        "height": 88,
+        "overlap": 746,
+        "union": 2400,
+        "changed_pixels_in_overlap": 242,
+        "dx": -6,
+        "dy": -24
+      },
+      {
+        "bank": 0,
+        "file_offset": 15358,
+        "width_bytes": 13,
+        "height": 35,
+        "overlap": 524,
+        "union": 2323,
+        "changed_pixels_in_overlap": 44,
+        "dx": -16,
+        "dy": 2
+      }
+    ],
+    "geometry_scores": [
+      {
+        "candidate_width_bytes": 6,
+        "candidate_height": 60,
+        "best_indexed_frame": {
+          "bank": 1,
+          "file_offset": 11228,
+          "width_bytes": 6,
+          "height": 57,
+          "overlap": 1228,
+          "union": 1539,
+          "changed_pixels_in_overlap": 317,
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "candidate_width_bytes": 3,
+        "candidate_height": 120,
+        "best_indexed_frame": {
+          "bank": 2,
+          "file_offset": 4752,
+          "width_bytes": 4,
+          "height": 89,
+          "overlap": 997,
+          "union": 2065,
+          "changed_pixels_in_overlap": 257,
+          "dx": -7,
+          "dy": 5
+        }
+      },
+      {
+        "candidate_width_bytes": 4,
+        "candidate_height": 90,
+        "best_indexed_frame": {
+          "bank": 2,
+          "file_offset": 14472,
+          "width_bytes": 6,
+          "height": 88,
+          "overlap": 1033,
+          "union": 2268,
+          "changed_pixels_in_overlap": 251,
+          "dx": -4,
+          "dy": -5
+        }
+      },
+      {
+        "candidate_width_bytes": 5,
+        "candidate_height": 72,
+        "best_indexed_frame": {
+          "bank": 3,
+          "file_offset": 2520,
+          "width_bytes": 6,
+          "height": 42,
+          "overlap": 872,
+          "union": 1950,
+          "changed_pixels_in_overlap": 253,
+          "dx": -8,
+          "dy": 13
+        }
+      },
+      {
+        "candidate_width_bytes": 8,
+        "candidate_height": 45,
+        "best_indexed_frame": {
+          "bank": 1,
+          "file_offset": 15252,
+          "width_bytes": 10,
+          "height": 45,
+          "overlap": 956,
+          "union": 2201,
+          "changed_pixels_in_overlap": 228,
+          "dx": -3,
+          "dy": 2
+        }
+      },
+      {
+        "candidate_width_bytes": 12,
+        "candidate_height": 30,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 845,
+          "union": 2002,
+          "changed_pixels_in_overlap": 291,
+          "dx": 7,
+          "dy": -8
+        }
+      },
+      {
+        "candidate_width_bytes": 9,
+        "candidate_height": 40,
+        "best_indexed_frame": {
+          "bank": 1,
+          "file_offset": 15252,
+          "width_bytes": 10,
+          "height": 45,
+          "overlap": 914,
+          "union": 2243,
+          "changed_pixels_in_overlap": 234,
+          "dx": 1,
+          "dy": -1
+        }
+      },
+      {
+        "candidate_width_bytes": 10,
+        "candidate_height": 36,
+        "best_indexed_frame": {
+          "bank": 3,
+          "file_offset": 3024,
+          "width_bytes": 12,
+          "height": 40,
+          "overlap": 836,
+          "union": 2134,
+          "changed_pixels_in_overlap": 191,
+          "dx": -6,
+          "dy": -2
+        }
+      },
+      {
+        "candidate_width_bytes": 2,
+        "candidate_height": 180,
+        "best_indexed_frame": {
+          "bank": 2,
+          "file_offset": 4752,
+          "width_bytes": 4,
+          "height": 89,
+          "overlap": 836,
+          "union": 2226,
+          "changed_pixels_in_overlap": 243,
+          "dx": -10,
+          "dy": 24
+        }
+      },
+      {
+        "candidate_width_bytes": 15,
+        "candidate_height": 24,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 725,
+          "union": 2122,
+          "changed_pixels_in_overlap": 211,
+          "dx": 3,
+          "dy": -11
+        }
+      },
+      {
+        "candidate_width_bytes": 18,
+        "candidate_height": 20,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 691,
+          "union": 2156,
+          "changed_pixels_in_overlap": 243,
+          "dx": 8,
+          "dy": -14
+        }
+      },
+      {
+        "candidate_width_bytes": 20,
+        "candidate_height": 18,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 601,
+          "union": 2246,
+          "changed_pixels_in_overlap": 205,
+          "dx": 16,
+          "dy": -14
+        }
+      },
+      {
+        "candidate_width_bytes": 24,
+        "candidate_height": 15,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 569,
+          "union": 2278,
+          "changed_pixels_in_overlap": 209,
+          "dx": 16,
+          "dy": -16
+        }
+      },
+      {
+        "candidate_width_bytes": 30,
+        "candidate_height": 12,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 468,
+          "union": 2379,
+          "changed_pixels_in_overlap": 165,
+          "dx": 15,
+          "dy": -17
+        }
+      },
+      {
+        "candidate_width_bytes": 36,
+        "candidate_height": 10,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 412,
+          "union": 2435,
+          "changed_pixels_in_overlap": 158,
+          "dx": 16,
+          "dy": -19
+        }
+      },
+      {
+        "candidate_width_bytes": 40,
+        "candidate_height": 9,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 352,
+          "union": 2495,
+          "changed_pixels_in_overlap": 121,
+          "dx": 2,
+          "dy": -19
+        }
+      },
+      {
+        "candidate_width_bytes": 45,
+        "candidate_height": 8,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 305,
+          "union": 2542,
+          "changed_pixels_in_overlap": 94,
+          "dx": 2,
+          "dy": -19
+        }
+      },
+      {
+        "candidate_width_bytes": 60,
+        "candidate_height": 6,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 236,
+          "union": 2611,
+          "changed_pixels_in_overlap": 84,
+          "dx": 5,
+          "dy": -20
+        }
+      },
+      {
+        "candidate_width_bytes": 72,
+        "candidate_height": 5,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 204,
+          "union": 2643,
+          "changed_pixels_in_overlap": 76,
+          "dx": 3,
+          "dy": -20
+        }
+      },
+      {
+        "candidate_width_bytes": 90,
+        "candidate_height": 4,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 155,
+          "union": 2692,
+          "changed_pixels_in_overlap": 47,
+          "dx": 5,
+          "dy": -21
+        }
+      },
+      {
+        "candidate_width_bytes": 120,
+        "candidate_height": 3,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 144,
+          "union": 2703,
+          "changed_pixels_in_overlap": 63,
+          "dx": 3,
+          "dy": -21
+        }
+      },
+      {
+        "candidate_width_bytes": 180,
+        "candidate_height": 2,
+        "best_indexed_frame": {
+          "bank": 0,
+          "file_offset": 15358,
+          "width_bytes": 13,
+          "height": 35,
+          "overlap": 71,
+          "union": 2776,
+          "changed_pixels_in_overlap": 20,
+          "dx": 2,
+          "dy": -22
+        }
+      }
+    ]
+  },
   "visual_6_by_60_candidate_is_not_geometry_proof": true,
   "descriptor_or_consumer_for_tail_proved": false,
   "original_resources_modified": false,

@@ -53,6 +53,66 @@ def inspect_m_exports(sources):
                 whole_editor_format_decoded=False, editor_or_assembler_executed=False)
 
 
+def inspect_single_bit_operations(sources):
+    # Пары исходных строк и обычных экспортов подтверждают коды команд и вид числового операнда.
+    controls = []
+    examples = (('XCLP', 110, 111, '053f332c057d', 'BIT 3,(HL)'),
+                ('XCLP', 112, 113, '0541332c057d', 'SET 3,(HL)'),
+                ('S3D', 689, 689, '0540372c0577', 'RES 7,B'),
+                ('XCLP', 54, 55, '0529234630', 'AND #F0'),
+                ('XCLP', 58, 59, '052b057c', 'OR L'),
+                ('S3D', 499, 499, '052a234630', 'XOR #F0'))
+    for name, encoded_line, plain_line, token, printed in examples:
+        encoded, plain = [next(row for row in sources if row['member'] == 'awk4.trd'
+                               and row['name'] == name.ljust(8) + kind) for kind in ('a', 'C')]
+        raw = encoded['content'].split(b'\r')[encoded_line - 1]
+        text = plain['content'].split(b'\r')[plain_line - 1].strip()
+        assert raw == bytes.fromhex('0688' + token) and text == printed.encode('ascii')
+        controls.append(dict(source=name, encoded_line=encoded_line, plain_line=plain_line,
+                             encoded_hex=raw.hex(), instruction=printed))
+
+    value3 = rb'(?:0*3|#0*3|%0*11)'
+    value8 = rb'(?:0*8|#0*8|%0*1000)'
+    inverse8 = rb'(?:0*247|#0*[Ff]7|%0*11110111)'
+    operations = {
+        'BIT': rb'\x05\x3F' + value3 + rb'\s*,',
+        'RES': rb'\x05\x40' + value3 + rb'\s*,',
+        'SET': rb'\x05\x41' + value3 + rb'\s*,',
+        'AND': rb'\x05\x29(?:' + value8 + b'|' + inverse8 + rb')(?![A-Za-z0-9_])',
+        'XOR': rb'\x05\x2A' + value8 + rb'(?![A-Za-z0-9_])',
+        'OR': rb'\x05\x2B' + value8 + rb'(?![A-Za-z0-9_])',
+    }
+    patterns = {name: re.compile(pattern) for name, pattern in operations.items()}
+    assert patterns['BIT'].search(bytes.fromhex(controls[0]['encoded_hex']))
+    assert patterns['SET'].search(bytes.fromhex(controls[1]['encoded_hex']))
+    assert not patterns['RES'].search(bytes.fromhex(controls[2]['encoded_hex']))
+    assert all(patterns[name].search(bytes.fromhex(opcode) + operand)
+               for name, opcode, operand in (('RES', '0540', b'#03,(IX+4)'), ('AND', '0529', b'#F7'),
+                                             ('AND', '0529', b'8'), ('XOR', '052A', b'%00001000'),
+                                             ('OR', '052B', b'#08')))
+    archive_rows, hits = [], []
+    for source in sources:
+        if not source['name'].endswith('a'):
+            continue
+        lines = source['content'].split(b'\r')
+        archive_rows.append(dict(member=source['member'], slot=source['slot'], name=source['name'],
+                                 encoded_lines=len(lines), sha256=source['sha256']))
+        for number, line in enumerate(lines, 1):
+            if line.startswith(b'\xFE'):
+                continue
+            code = line.partition(b';')[0]
+            hits.extend(dict(member=source['member'], slot=source['slot'], name=source['name'],
+                             line=number, mnemonic=name, operand_fragment_hex=match[0].hex(),
+                             raw_hex=line.hex()) for name, pattern in patterns.items() for match in pattern.finditer(code))
+    assert len(archive_rows) == 97 and sum(row['member'] == 'awk6.trd' for row in archive_rows) == 27
+    assert len(hits) == 13, hits
+    assert {(row['member'], row['name']) for row in hits} == {
+        ('awk4.trd', 'XCLP    a'), ('awk4.trd', 'S3D     a'), ('awk4.trd', 'XR2     a')}
+    return dict(paired_export_controls=controls, searched_sources=archive_rows, hits=hits,
+                awk6_exact_literal_hits=0, computed_masks_and_multi_bit_literals_excluded=False,
+                usage_of_current_interface_flag_proved=False)
+
+
 def inspect():
     sources, _, _ = load_sources()
     source = next(row for row in sources
@@ -83,6 +143,17 @@ def inspect():
     assert symbols['FINTERFACEITEM.RESERVED'] == 14
     diagram = lines[4][2:].decode('ascii')
     assert len(diagram) == 8 and diagram[7 - 3] == 'X'
+    flags_literals = []
+    for index, line in enumerate(lines[31:-1], 31):
+        literal = re.search(rb'\x05g\x06\x83%([01]{8})(?![01])', line)
+        if literal is None:
+            continue
+        assert lines[index - 1].startswith(bytes.fromhex('068C05680683'))
+        assert lines[index + 1].startswith(bytes.fromhex('068C05670683'))
+        value = int(literal[1], 2)
+        assert value & 8 == 0
+        flags_literals.append(dict(line=index + 1, value=value, raw_hex=line.hex()))
+    assert len(flags_literals) == 51
     return dict(passed=True, archive_sha256=ARCHIVE_SHA256,
         source={key: source[key] for key in ('member', 'slot', 'name', 'bytes', 'disk_offset', 'sha256')},
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -101,6 +172,9 @@ def inspect():
         absence_of_X_explanation_elsewhere_proved=False,
         archive_letter_X_is_current_game_bit3_name_proved=False,
         current_record_bytes=16, current_flags_offset=4,
+        archived_binary_status_literals=flags_literals,
+        archived_binary_status_literal_bit3_set_count=0,
+        literal_operations_on_single_bit=inspect_single_bit_operations(sources),
         current_bit3_purpose_proved=False, current_bit3_unused_proved=False,
         archived_legend_is_current_binary_specification=False,
         game_instructions_or_resources_modified=False,

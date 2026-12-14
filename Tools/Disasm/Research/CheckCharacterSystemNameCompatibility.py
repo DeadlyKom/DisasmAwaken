@@ -5,9 +5,15 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
+from zipfile import ZipFile
 
+from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256
+from CheckControlsArchivedHyperEffect import read_entry
+from CheckDeletedArticleLoader import decode_hr21
 from CheckRowHighlight import make_context
 from CheckSystemName import Simulator, SliceableMemory, get_registers, PC, SP, D, E, put
+from PackedResourceCodec import decode
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -57,6 +63,74 @@ def separator_paths(code):
         every_normal_return_executes_all_three_stores=True, omitted_store_controls_rejected=3,
         callee_normal_return_and_forward_only_decimal_output_required=True,
         IRQ_and_external_buffer_writers_excluded=True)
+
+
+def compare_archived_name_format(current):
+    """Сравнение архивного тела и таблицы префиксов, без исполнения старого CALL."""
+    assert sha256(ARCHIVE.read_bytes()).hexdigest() == ARCHIVE_SHA256
+    with ZipFile(ARCHIVE) as archive:
+        origin, old, _ = read_entry(archive.read('awk6.trd'), b'KARTA   C')
+    assert origin == 0xC000
+    start, stop = 0xE6AB, 0xE779
+    old_bytes = old[start - origin:stop - origin]
+    new_bytes = current[start - origin:stop - origin]
+    differences = [
+        (start + index, before, after)
+        for index, (before, after) in enumerate(zip(old_bytes, new_bytes))
+        if before != after
+    ]
+    assert len(old_bytes) == len(new_bytes) == stop - start
+    assert differences == [(0xE6B3, 0x88, 0x90), (0xE6B4, 0xA4, 0xA3)]
+    assert old[0xE6B2 - origin] == new_bytes[0xE6B2 - start] == 0xCD
+    return dict(member='awk6.trd', file='KARTA.C', address_range=[start, stop - 1],
+                compared_bytes=len(old_bytes), differences=differences,
+                prefix_bytes=87, decimal_formatter_bytes=44,
+                archived_prefix_call_target=0xA488, current_prefix_call_target=0xA390)
+
+
+def inspect_packed_names(disk, identity_rows, resource):
+    stems = []
+    for row in identity_rows[2:10]:
+        surname = row['name'].split()[-1].lower()
+        if surname in ('покровский', 'опорский'):
+            surname = surname[:-2]
+        stems.extend((surname, row['system'].lower()))
+    needles = [value.encode('cp866') for value in stems]
+    control = resource.decode('cp866').lower().encode('cp866')
+    assert len(set(needles)) == 16 and all(control.count(needle) == 1 for needle in needles)
+    with ZipFile(ARCHIVE) as archive:
+        images = [('original.trd', disk), *((name, archive.read(name))
+                   for name in sorted(archive.namelist()) if name.endswith('.trd'))]
+    scans = []
+    for name, image in images:
+        streams, rejected = [], 0
+        for marker in re.finditer(rb'HR|hr21', image):
+            position = marker.start()
+            old = marker[0] == b'hr21'
+            field = position + (4 if old else 2)
+            expanded = int.from_bytes(image[field:field + 2], 'little')
+            packed = int.from_bytes(image[field + 2:field + 4], 'little')
+            end = position + packed + (8 if old else 0)
+            if not (7 <= expanded <= 65535 and packed >= 15 and end <= len(image)):
+                rejected += 1
+                continue
+            try:
+                data = decode_hr21(image[position:end]) if old else decode(image[position:end], image[end:end+2])['data']
+            except (AssertionError, IndexError, ValueError):
+                rejected += 1
+                continue
+            assert len(data) == expanded
+            normalized = data.decode('cp866').lower().encode('cp866')
+            matches = [stem for stem, needle in zip(stems, needles, strict=True) if needle in normalized]
+            assert not matches, (name, position, matches)
+            streams.append(dict(offset=position, codec=marker[0].decode('ascii'),
+                                decoded_bytes=len(data), decoded_sha256=sha256(data).hexdigest()))
+        scans.append(dict(image=name, streams=streams, rejected_header_candidates=rejected))
+    assert [len(row['streams']) for row in scans] == [35, 5, 3, 0, 0, 19, 16]
+    assert sum(stream['decoded_bytes'] for scan in scans for stream in scan['streams']) == 612935
+    return dict(case_insensitive_CP866_fragments=stems, original_NABONS_positive_controls=len(needles),
+                total_successful_streams=78, total_decoded_bytes=612935, matches=0, images=scans,
+                other_formats_or_rendered_pixels_scanned=False)
 
 
 def check():
@@ -129,6 +203,8 @@ def check():
         original_disk_sha256=manifest['sha256'], identity_report_sha256=sha256(identity_bytes).hexdigest(),
         control_flow_sha256=sha256(flow_bytes).hexdigest(), executed_instructions_physically_verified=True,
         full_name_separator_paths=separators,
+        archived_name_format=compare_archived_name_format(bytes(source)),
+        packed_character_name_scan=inspect_packed_names(disk, identity['rows'], resource),
         current_prefixes=[value.decode('cp866') for value in prefixes], subscriber_systems=rows,
         zero_key_slots=list(range(2, 10)), zero_key_name_hex=generated.hex(),
         zero_key_name=generated[:-1].decode('cp866'), CPU_instructions=instructions,

@@ -17,11 +17,14 @@ POSITIVE = {0x4A4B, 0x4A55, 0x4A57, 0x4A58}
 WATCHED = UNKNOWN | POSITIVE
 
 
-def check(*, mode=0, watch_aliases=False, record_ROM_context=False):
+def check(*, mode=0, watch_aliases=False, record_ROM_context=False, record_extra_row=False):
     assert not record_ROM_context or (mode==0 and not watch_aliases), 'Контекст ROM ограничен прежним профилем Pentagon'
+    assert not record_extra_row or (mode == 0 and not watch_aliases and not record_ROM_context)
     accesses = Counter()
     alias_accesses = Counter()
     executed = Counter()
+    extra_row = range(0xC950, 0xC9AC)
+    extra_row_accesses = Counter()
     instances = []
     rom_index_bases, rom_stack_values = set(), set()
     base_memory, base_simulator = model.HandoffMemory, model.Simulator
@@ -32,6 +35,8 @@ def check(*, mode=0, watch_aliases=False, record_ROM_context=False):
                 return
             addresses = (address,) if isinstance(address, int) else range(*address.indices(65536))
             for target in addresses:
+                if record_extra_row and target in extra_row and self.memory[3] is self.banks[14]:
+                    extra_row_accesses[kind, self.cpu.registers[PC], target] += 1
                 if target in WATCHED:
                     accesses[kind, self.cpu.registers[PC], target] += 1
                 elif (watch_aliases and 0xC000 <= target < 0x10000
@@ -200,6 +205,14 @@ def check(*, mode=0, watch_aliases=False, record_ROM_context=False):
             full_ROM_register_state_space_exhausted=False,
             ROM_other_indirect_address_domains_exhausted=False)
         report_name=f'ArchiveSceneFieldsRomContextMode{mode}Verification.json'
+    if record_extra_row:
+        expected = Counter(('write', 0x4971, address) for address in extra_row)
+        assert extra_row_accesses == expected
+        result['extra_scene_row'] = dict(bank=14, start=extra_row.start, end_exclusive=extra_row.stop,
+            row_index=203, writer=0x4971, observed_writes=sum(extra_row_accesses.values()),
+            observed_reads=0, selected_bank_checked_by_memory_identity=True,
+            runtime_uses_outside_observed_frames_excluded=False)
+        report_name = 'ArchiveSceneExtraRowRomTraceVerification.json'
     (ROOT / 'Tools/Disasm/Reports' / report_name).write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return result
@@ -208,7 +221,8 @@ def check(*, mode=0, watch_aliases=False, record_ROM_context=False):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rom-context',action='store_true')
+    parser.add_argument('--extra-row', action='store_true')
     args=parser.parse_args()
-    report = check(record_ROM_context=args.rom_context)
+    report = check(record_ROM_context=args.rom_context, record_extra_row=args.extra_row)
     print('ROM TR-DOS, входов:', report['observed_DOS_entries'],
           'кадров:', report['engine_frames'], 'обращений к неизвестным:', len(report['unknown_accesses']))

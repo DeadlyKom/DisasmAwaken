@@ -205,6 +205,93 @@ def inspect_literal_record11_aliases():
     return result
 
 
+def check_archived_spawn_field(archive):
+    source_disk = archive.read('awk1.trd')
+    generator = read_entry(source_disk, b'OBJGENERa')[1].split(b'\r')
+    setter = read_entry(source_disk, b'BODY    a')[1].split(b'\r')
+    parameters = read_entry(source_disk, b'3DTABS  a')[1].split(b'\r')
+    assert generator[374:377] == [b'\x06\x8c\x05 \x06\x83\x03~,(PSSK+1)',
+        b'\x06\x8c\x05+\x06\x83\x05|', b'\x06\x8c\x05 \x06\x83\x03\x83+LZS),\x05~']
+    assert generator[890:892] == [b'PSSK\x06\x88\x05+\x06\x83#20',
+        b'\x06\x8c\x05 \x06\x83\x03\x83+LZS),\x05~']
+    assert setter[667] == b'\x06\x8c\x05 \x06\x83(PSSK+1),\x05~'
+    comment = 'СРЕДНЯЯ СКОРОСТРЕЛЬНОСТЬ КОРАБЛЕЙ'
+    assert parameters[159] == comment.encode('cp866')
+    energy_comments = ['СРЕДНИЙ УРОВЕНЬ ЭНЕРГИИ КОРАБЛЕЙ', 'МАКСИМАЛЬНЫЙ УРОВЕНЬ ЭНЕРГИИ КОРАБЛЕЙ']
+    assert parameters[157:159] == [value.encode('cp866') for value in energy_comments]
+    assert setter[661] == b'\x06\x8c\x05 \x06\x83(PSUEK+1),\x05~'
+    assert setter[664] == b'\x06\x8c\x05 \x06\x83(PMUEK+1),\x05~'
+    assert generator[387] == b'\x06\x8c\x05 \x06\x83\x03~,(PSUEK+1)'
+    assert generator[390] == b'\x06\x8c\x05 \x06\x83\x03~,(PMUEK+1)'
+    assert generator[902:904] == [b'PSUEK\x06\x87\x05+\x06\x8350',
+                                  b'PMUEK\x06\x87\x05 \x06\x83\x03{,100']
+
+    origin, archived, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
+    current = bytes(flat_action())
+    assert origin == 0x6000
+    old_creator = archived[0x7E75-origin:0x7F3E-origin]
+    new_creator = current[0x7DD4:0x7E9D]
+    assert len(old_creator) == len(new_creator) == 201
+    relocations = [(0x7DD4 + index, old, new)
+                   for index, (old, new) in enumerate(zip(old_creator, new_creator)) if old != new]
+    assert relocations == [(0x7DD9, 0xD7, 0xC6), (0x7DF9, 0xEC, 0xDB), (0x7E02, 0xDE, 0xCD),
+                          (0x7E1F, 0xEE, 0xDD), (0x7E8D, 0xB0, 0xCC), (0x7E8E, 0xAB, 0xAA)]
+    assert archived[0x7E84-origin:0x7E89-origin] == current[0x7DE3:0x7DE8] == bytes.fromhex('F620DD7711')
+    assert archived[0x7C47-origin:0x7C49-origin] == current[0x7BA6:0x7BA8] == bytes.fromhex('3826')
+    assert archived[0xAD79-origin:0xAD7D-origin] == bytes.fromhex('7E32487C')
+    assert current[0xACA6:0xACAA] == bytes.fromhex('7E32E47D')
+    assert archived[0x7AFE-origin:0x7B05-origin] == bytes.fromhex('3A487CB5DD7711')
+    assert current[0x7A5D:0x7A64] == bytes.fromhex('3AE47DB5DD7711')
+    assert archived[0x7C6B-origin:0x7C6F-origin] == current[0x7BCA:0x7BCE] == bytes.fromhex('3802D1C9')
+    assert archived[0xAD6F-origin:0xAD79-origin] == bytes.fromhex('7E326B7C237E326D7C23')
+    assert current[0xAC9C:0xACA6] == bytes.fromhex('7E32077E237E32097E23')
+    assert archived[0x7B28-origin:0x7B30-origin] == bytes.fromhex('3A6B7CB56F3A6D7C')
+    assert current[0x7A87:0x7A8F] == bytes.fromhex('3A077EB56F3A097E')
+    assert archived[0x7EA7-origin:0x7EB5-origin] == current[0x7E06:0x7E14] == bytes.fromhex(
+        'F6322664BC38027C3DDD77137BF6')
+    classes = read_entry(source_disk, b'EQUS    a')[1].split(b'\r')
+    assert classes[336:338] == [bytes.fromhex(value) for value in (
+        '545f55464f068705660682233036fe93948e', '545f55464f32068605660682233037fe93948e32')]
+    ufo_source = generator[929:939]
+    assert ufo_source == [bytes.fromhex(value) for value in (
+        '068c05200683037e2c05832b5459504529', '068c052c0683545f55464f',
+        '068c05c320474e523139', '068c052c068337', '068c05c320474e523139',
+        '068c0520068303832b454e45524759292c323430', '068c0520068303832b4d454e45292c323530',
+        '068c0520068303832b4c5a53292c313130', '068c0520068303832b464f52534147292c30',
+        '474e523139')]
+    ufo_code = bytes.fromhex('DD7E12 FE06 2014 FE07 2010 DD3613F0 DD3622FA DD36116E DD362400')
+    assert archived[0x7EE3-origin:0x7EFE-origin] == current[0x7E42:0x7E5D] == ufo_code
+    assert archived.count(ufo_code) == 1
+    return dict(author_symbol='PSSK', author_parameter_comment=comment,
+                author_lines=dict(OBJGENER=[375, 891], BODY=668, three_d_tables=160),
+                compared_initializer_bytes=201, differing_address_bytes=relocations,
+                archived=dict(member='awk5.trd', file='SP.C', writer=0xAD7A,
+                              alternate_reader=0x7AFE, stored_to_relative_offset=0x7C48,
+                              fixed_OR_operand=0x7E85),
+                current=dict(writer=0xACA7, alternate_reader=0x7A5D,
+                             stored_to_OR_operand=0x7DE4, corresponding_relative_offset=0x7BA7),
+                energy_pair=dict(field_offsets=[12, 13], author_symbols=['PSUEK', 'PMUEK'],
+                    author_comments=energy_comments,
+                    archived_writer_pcs=[0xAD70, 0xAD75], archived_alternate_reader_pcs=[0x7B28, 0x7B2D],
+                    archived_targets=[0x7C6B, 0x7C6D], archived_target_opcodes=['JR C', 'POP DE'],
+                    archived_initializer_operands=[0x7EA8, 0x7EAA],
+                    current_writer_pcs=[0xAC9D, 0xACA2], current_alternate_reader_pcs=[0x7A87, 0x7A8C],
+                    current_targets=[0x7E07, 0x7E09], current_target_initial_values=[50, 100]),
+                incompatible_class_initializers=dict(source='awk1.trd:OBJGENER.a',
+                    source_lines=list(range(930, 940)), source_hex=[line.hex() for line in ufo_source],
+                    class_definition_lines=[337, 338], class_symbols={'T_UFO': 6, 'T_UFO2': 7},
+                    class_definition_hex=[line.hex() for line in classes[336:338]],
+                    original_machine_bytes_hex=ufo_code.hex(), archived_start=0x7EE3,
+                    current_start=0x7E42, byte_count=len(ufo_code),
+                    writes=[dict(archived_field='ENERGY', current_field='EffectReserve', immediate=0xF0),
+                            dict(archived_field='MENE', current_field='ReserveCeiling', immediate=0xFA),
+                            dict(archived_field='LZS', current_field='Unknown11', immediate=0x6E),
+                            dict(archived_field='FORSAG', current_field='OffsetScaleHigh', immediate=0)],
+                    sequential_branches_must_match_both_classes=True),
+                historical_source_and_compiled_destinations_differ=True,
+                author_comment_used_as_current_global_field_name=False)
+
+
 def main():
     reports = ROOT / 'Tools/Disasm/Reports'
     flow_bytes = (reports / 'ControlFlow.json').read_bytes()
@@ -249,6 +336,7 @@ def main():
     assert archive_hash == 'd3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
     with ZipFile(archive_path) as archive:
         _, equs, _ = read_entry(archive.read('awk1.trd'), b'EQUS    a')
+        archived_spawn_field = check_archived_spawn_field(archive)
     source_lines = equs.split(b'\r')
     assert b'LZS\x06\x89\x05f\x06\x8217' in source_lines
     owner_note = 'П LZS'.encode('cp866') + b'\x06\x820 ' + 'РАКЕТА ПЕРСОНАЖА <>0 ИГРОКА'.encode('cp866')
@@ -283,6 +371,7 @@ def main():
                   indexed_object_accesses=rows, excluded_visual_effect_access=0x6DF4,
                   indirect_pickup_reader=indirect + 8, indexed_contexts_audited=True,
                   unused_sequential_class_6_and_7_block=contradictory_tests,
+                  archived_spawn_field=archived_spawn_field,
                   archived_lzs_ownership=dict(archive_sha256=archive_hash,
                       source='awk1.trd:EQUS.a', field_offset=17, note_cp866_hex=owner_note.hex(),
                       player_initializer_value=1, character_initializer_value=0,

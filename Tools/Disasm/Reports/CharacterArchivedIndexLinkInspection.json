@@ -1,7 +1,7 @@
 {
   "passed": true,
   "author_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
-  "producer_sha256": "86cd21334c13cc4114655c548dcef0977b38164cc8ff0f529a9159cf9a9b35cc",
+  "producer_sha256": "ed1f51505bfcc6d63635611cbf4903320ae83a7d4a07548a69ff1d19ecb8f151",
   "identity_report_sha256": "48abd9ee4b908f4182de77aecaf32ff7e300c0d2ee16239f7e28ac991cfe86df",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_evidence": [
@@ -251,16 +251,948 @@
         39091
       ]
     },
+    "auxiliary_key_alignment": {
+      "all_possible_read_start_count": 16384,
+      "auxiliary_key_start_residue_mod4": 3,
+      "selected_key_start_residue_mod4": 0,
+      "auxiliary_entity_key_starts": [
+        39299,
+        39303,
+        39307,
+        39311,
+        39315,
+        39319,
+        39323,
+        39327
+      ],
+      "exact_entity_key_reads_possible": false,
+      "emitted_keys_for_cursor_inside_current_code_array": [
+        39088,
+        39092,
+        39096,
+        39100,
+        39104,
+        39108,
+        39112,
+        39116,
+        39120,
+        39124,
+        39128
+      ],
+      "overlapping_read_windows": [
+        {
+          "address": 39296,
+          "key_bytes_in_window": [
+            39299
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39383
+        },
+        {
+          "address": 39300,
+          "key_bytes_in_window": [
+            39300,
+            39301,
+            39302,
+            39303
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39384
+        },
+        {
+          "address": 39304,
+          "key_bytes_in_window": [
+            39304,
+            39305,
+            39306,
+            39307
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39385
+        },
+        {
+          "address": 39308,
+          "key_bytes_in_window": [
+            39308,
+            39309,
+            39310,
+            39311
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39386
+        },
+        {
+          "address": 39312,
+          "key_bytes_in_window": [
+            39312,
+            39313,
+            39314,
+            39315
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39387
+        },
+        {
+          "address": 39316,
+          "key_bytes_in_window": [
+            39316,
+            39317,
+            39318,
+            39319
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39388
+        },
+        {
+          "address": 39320,
+          "key_bytes_in_window": [
+            39320,
+            39321,
+            39322,
+            39323
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39389
+        },
+        {
+          "address": 39324,
+          "key_bytes_in_window": [
+            39324,
+            39325,
+            39326,
+            39327
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39390
+        },
+        {
+          "address": 39328,
+          "key_bytes_in_window": [
+            39328,
+            39329,
+            39330
+          ],
+          "original_hex": "00000000",
+          "first_cursor_from_base": 39391
+        }
+      ]
+    },
     "archived_ABONS_PSTARS_link_not_preserved_by_this_handler": true,
     "other_handlers_or_indirect_links_excluded": false,
     "current_entities_established": false,
     "CPU_execution": false
   },
+  "machine_signature_search": {
+    "images": [
+      {
+        "member": "original.trd",
+        "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+        "direct": {
+          "key_selector": [
+            {
+              "offset": 93583,
+              "raw": "11a399ed52292911b098195e2356237e23666f",
+              "words": [
+                39331,
+                39088
+              ]
+            }
+          ],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 35
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [
+          {
+            "offset": 116790,
+            "codec": "HR",
+            "matches": {
+              "key_selector": [],
+              "name_renderer": [],
+              "demo_name_renderer": [
+                {
+                  "offset": 13131,
+                  "raw": "1115bb0600d90effd91a1304a7fa779d28f73d28f4c52109d33e230effedb110fad5cd8eb5",
+                  "words": [
+                    47893,
+                    54025,
+                    46478
+                  ]
+                }
+              ],
+              "demo_name_selector": [
+                {
+                  "offset": 13185,
+                  "raw": "327b9ddae39c3c471114bb131aa728fb3d28f810f63cfe0220112162cfcdba9c",
+                  "words": [
+                    40315,
+                    40163,
+                    47892,
+                    53090,
+                    40122
+                  ]
+                }
+              ],
+              "demo_menu": [
+                {
+                  "offset": 13027,
+                  "raw": "21dbcecdca9c010306110000cdc1ad32ed9cda619ca7ca459d3dca279d",
+                  "words": [
+                    52955,
+                    40138,
+                    0,
+                    44481,
+                    40173,
+                    40033,
+                    40261,
+                    40231
+                  ]
+                }
+              ],
+              "demo_mail": [
+                {
+                  "offset": 13056,
+                  "raw": "3ac9baa7fa619c3ac9ba3c5f2133d20100003e40edb11d20fbcdba9c",
+                  "words": [
+                    47817,
+                    40033,
+                    47817,
+                    53811,
+                    40122
+                  ]
+                }
+              ],
+              "demo_news": [
+                {
+                  "offset": 13095,
+                  "raw": "3acbba21a4d20100003e40edb11d20fbcdba9ccddfb1cdc4b420fbc3e39c",
+                  "words": [
+                    47819,
+                    53924,
+                    40122,
+                    45535,
+                    46276,
+                    40163
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "decoded_streams": 24
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+        "direct": {
+          "key_selector": [
+            {
+              "offset": 20000,
+              "raw": "11a399ed52292911b098195e2356237e23666f",
+              "words": [
+                39331,
+                39088
+              ]
+            }
+          ],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 20
+      },
+      {
+        "member": "awk1.trd",
+        "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 5
+      },
+      {
+        "member": "awk2.trd",
+        "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 3
+      },
+      {
+        "member": "awk3.trd",
+        "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "member": "awk4.trd",
+        "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "member": "awk5.trd",
+        "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 19
+      },
+      {
+        "member": "awk6.trd",
+        "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 16
+      },
+      {
+        "member": "SPACE.SCL",
+        "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "member": "CITY53.SCL",
+        "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 22
+      },
+      {
+        "member": "MKDEMO2.SCL",
+        "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+        "direct": {
+          "key_selector": [],
+          "name_renderer": [],
+          "demo_name_renderer": [],
+          "demo_name_selector": [],
+          "demo_menu": [],
+          "demo_mail": [],
+          "demo_news": []
+        },
+        "packed": [],
+        "decoded_streams": 0
+      }
+    ],
+    "synthetic_controls": 2,
+    "known_current_selector_copies": 2,
+    "decoded_demo_variant_hits": 2,
+    "earlier_communications_menu_signatures": {
+      "demo_menu": 13027,
+      "demo_mail": 13056,
+      "demo_news": 13095
+    },
+    "equivalent_machine_forms_not_exhausted": true
+  },
+  "demo_machine_subscriber_index": {
+    "packed_offset": 116790,
+    "origin": 27136,
+    "scl_sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+    "decompressed_sha256": "a6ffe1fc46cbb6f43e26f4af4da077e8d726049f25ce6ffa8547ffc34fa4e4cd",
+    "code_base": 47893,
+    "text_base": 54025,
+    "original_codes": "02010103010102030201010101010101ff",
+    "rows": [
+      {
+        "index": 0,
+        "code_address": 47893,
+        "original_code": 2,
+        "text_separator": 54025,
+        "print_pointer": 54026,
+        "name": "Петр Грек",
+        "system": "Миир",
+        "column_padding": 12,
+        "title_action_PC": 40301,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 1,
+        "code_address": 47894,
+        "original_code": 1,
+        "text_separator": 54041,
+        "print_pointer": 54042,
+        "name": "Алексей Ворсин",
+        "system": "Пика",
+        "column_padding": 7,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 2,
+        "code_address": 47895,
+        "original_code": 1,
+        "text_separator": 54062,
+        "print_pointer": 54063,
+        "name": "Николай Громов",
+        "system": "Сули",
+        "column_padding": 7,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 3,
+        "code_address": 47896,
+        "original_code": 3,
+        "text_separator": 54083,
+        "print_pointer": 54084,
+        "name": "Борис Симонов",
+        "system": "Лолэ",
+        "column_padding": 8,
+        "title_action_PC": 40301,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 4,
+        "code_address": 47897,
+        "original_code": 1,
+        "text_separator": 54103,
+        "print_pointer": 54104,
+        "name": "Сергей Еремеев",
+        "system": "Редиво",
+        "column_padding": 7,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 5,
+        "code_address": 47898,
+        "original_code": 1,
+        "text_separator": 54126,
+        "print_pointer": 54127,
+        "name": "Евгений Покровский",
+        "system": "Каалис",
+        "column_padding": 3,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 6,
+        "code_address": 47899,
+        "original_code": 2,
+        "text_separator": 54153,
+        "print_pointer": 54154,
+        "name": "Григорий Опорский",
+        "system": "Амиго",
+        "column_padding": 4,
+        "title_action_PC": 40301,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 7,
+        "code_address": 47900,
+        "original_code": 3,
+        "text_separator": 54178,
+        "print_pointer": 54179,
+        "name": "Дмитрий Смирнов",
+        "system": "Руокр",
+        "column_padding": 6,
+        "title_action_PC": 40301,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 8,
+        "code_address": 47901,
+        "original_code": 2,
+        "text_separator": 54201,
+        "print_pointer": 54202,
+        "name": "Максим Руслов",
+        "system": "Ювегацз",
+        "column_padding": 8,
+        "title_action_PC": 40301,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 9,
+        "code_address": 47902,
+        "original_code": 1,
+        "text_separator": 54224,
+        "print_pointer": 54225,
+        "name": "Вадим Хлопотин",
+        "system": "Пикасо",
+        "column_padding": 7,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 10,
+        "code_address": 47903,
+        "original_code": 1,
+        "text_separator": 54247,
+        "print_pointer": 54248,
+        "name": "Виталий Бордов",
+        "system": "Тера",
+        "column_padding": 7,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 11,
+        "code_address": 47904,
+        "original_code": 1,
+        "text_separator": 54268,
+        "print_pointer": 54269,
+        "name": "Владимир Земерский",
+        "system": "Аргона",
+        "column_padding": 3,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 12,
+        "code_address": 47905,
+        "original_code": 1,
+        "text_separator": 54295,
+        "print_pointer": 54296,
+        "name": "Денис Типовский",
+        "system": "Цоки",
+        "column_padding": 6,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 13,
+        "code_address": 47906,
+        "original_code": 1,
+        "text_separator": 54317,
+        "print_pointer": 54318,
+        "name": "Павел Ворожин",
+        "system": "Резера",
+        "column_padding": 8,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 14,
+        "code_address": 47907,
+        "original_code": 1,
+        "text_separator": 54339,
+        "print_pointer": 54340,
+        "name": "Кирил Риманов",
+        "system": "Рубина",
+        "column_padding": 8,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      },
+      {
+        "index": 15,
+        "code_address": 47908,
+        "original_code": 1,
+        "text_separator": 54361,
+        "print_pointer": 54362,
+        "name": "Иван Ефремов",
+        "system": "Ипраби",
+        "column_padding": 9,
+        "title_action_PC": 40276,
+        "tested_exit_PCs": {
+          "0": 40276,
+          "1": 40276,
+          "2": 40301,
+          "3": 40301,
+          "127": 40301,
+          "128": 40311,
+          "255": 40311
+        }
+      }
+    ],
+    "cpu_cases": 112,
+    "printed_row_call": 40301,
+    "text_renderer_executed": false,
+    "communications_menu": {
+      "menu_address": 52955,
+      "menu_labels": [
+        "Интерактивная связь",
+        "Вызов Абонента",
+        "Галактические Новости",
+        "Персональная Почта"
+      ],
+      "rows_mail": [
+        "Вся почта в следующей версии",
+        "СООБЩЕНИЕ 2",
+        "СООБЩЕНИЕ 3",
+        "СООБЩЕНИЕ 4",
+        "СООБЩЕНИЕ 5",
+        "СООБЩЕНИЕ 6",
+        "СООБЩЕНИЕ 7",
+        "СООБЩЕНИЕ 8"
+      ],
+      "rows_news": [
+        "Все новости в следующей версии",
+        "НОВОСТЬ 2",
+        "НОВОСТЬ 3",
+        "НОВОСТЬ 4",
+        "НОВОСТЬ 5",
+        "НОВОСТЬ 6",
+        "НОВОСТЬ 7",
+        "НОВОСТЬ 8"
+      ],
+      "original_choice_target": [
+        40261,
+        40247,
+        40217
+      ],
+      "first_news_text_address": 53925,
+      "first_mail_text_address": 53812,
+      "news_state_values_checked": 256,
+      "mail_rows_checked": 8,
+      "negative_mail_gate_cases": 2,
+      "cancelled_entries_checked": 3,
+      "text_renderer_executed": false,
+      "original_dispatch_executed": true,
+      "current_marker_association_proved": false
+    },
+    "original_selection_dispatch": {
+      "picker_return_prepared": true,
+      "picker_executed": false,
+      "text_display_executed": false,
+      "visible_count": 5,
+      "selected_ordinal_operand": 40315,
+      "profiles": [
+        {
+          "visible_ordinal": 0,
+          "raw_index": 0,
+          "cancel": false,
+          "original_code": 2,
+          "next_PC": 40350
+        },
+        {
+          "visible_ordinal": 0,
+          "raw_index": 0,
+          "cancel": true,
+          "original_code": 2,
+          "next_PC": 40163
+        },
+        {
+          "visible_ordinal": 1,
+          "raw_index": 3,
+          "cancel": false,
+          "original_code": 3,
+          "next_PC": 40163
+        },
+        {
+          "visible_ordinal": 1,
+          "raw_index": 3,
+          "cancel": true,
+          "original_code": 3,
+          "next_PC": 40163
+        },
+        {
+          "visible_ordinal": 2,
+          "raw_index": 6,
+          "cancel": false,
+          "original_code": 2,
+          "next_PC": 40350
+        },
+        {
+          "visible_ordinal": 2,
+          "raw_index": 6,
+          "cancel": true,
+          "original_code": 2,
+          "next_PC": 40163
+        },
+        {
+          "visible_ordinal": 3,
+          "raw_index": 7,
+          "cancel": false,
+          "original_code": 3,
+          "next_PC": 40163
+        },
+        {
+          "visible_ordinal": 3,
+          "raw_index": 7,
+          "cancel": true,
+          "original_code": 3,
+          "next_PC": 40163
+        },
+        {
+          "visible_ordinal": 4,
+          "raw_index": 8,
+          "cancel": false,
+          "original_code": 2,
+          "next_PC": 40350
+        },
+        {
+          "visible_ordinal": 4,
+          "raw_index": 8,
+          "cancel": true,
+          "original_code": 2,
+          "next_PC": 40163
+        }
+      ]
+    },
+    "initial_cursor_and_index_prepared": true,
+    "current_marker_association_proved": false
+  },
+  "s3d_machine_subscriber_fragment": {
+    "member": "awk2.trd",
+    "member_sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+    "file": "S3D.C",
+    "slot": 63,
+    "load_address": 49152,
+    "disk_offset": 266240,
+    "fragments": [
+      {
+        "archived_NABONS_text_row": 1,
+        "file_offset": 7083,
+        "load_address": 56235,
+        "disk_offset": 273323,
+        "bytes_hex": "e1a8ad028fa8aaa00100",
+        "full_name_and_system": false,
+        "literal_address_word_file_offsets": []
+      },
+      {
+        "archived_NABONS_text_row": 2,
+        "file_offset": 7093,
+        "load_address": 56245,
+        "disk_offset": 273333,
+        "bytes_hex": "8da8aaaeaba0a92083e0aeacaea20291e3aba80100",
+        "full_name_and_system": true,
+        "literal_address_word_file_offsets": []
+      },
+      {
+        "archived_NABONS_text_row": 3,
+        "file_offset": 7114,
+        "load_address": 56266,
+        "disk_offset": 273354,
+        "bytes_hex": "81aee0a8e12091a8acaeadaea2028baeabed0100",
+        "full_name_and_system": true,
+        "literal_address_word_file_offsets": []
+      },
+      {
+        "archived_NABONS_text_row": 4,
+        "file_offset": 7134,
+        "load_address": 56286,
+        "disk_offset": 273374,
+        "bytes_hex": "91a5e0a3a5a92085e0a5aca5a5a20290a5a4a8a2ae0100",
+        "full_name_and_system": true,
+        "literal_address_word_file_offsets": [
+          1163
+        ]
+      },
+      {
+        "archived_NABONS_text_row": 5,
+        "file_offset": 7157,
+        "load_address": 56309,
+        "disk_offset": 273397,
+        "bytes_hex": "85a2a3a5ada8a9208faeaa",
+        "full_name_and_system": false,
+        "literal_address_word_file_offsets": []
+      }
+    ],
+    "divergent_byte_load_address": 56320,
+    "divergent_byte": 227,
+    "sole_literal_word_is_within_identical_sine_table": true,
+    "current_marker_binding_proved": false
+  },
   "historical_selected_pointer_within_ABONS_and_defined_NABONS_rows_required": true,
   "current_ABONS_index_to_name_link_proved": false,
   "current_eight_marker_entities_established": false,
   "archived_source_not_assembled": true,
-  "CPU_execution": false,
+  "CPU_execution": true,
   "assembly_executed": false,
   "native_execution": false
 }

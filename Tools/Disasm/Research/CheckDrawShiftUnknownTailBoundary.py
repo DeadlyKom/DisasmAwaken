@@ -12,6 +12,57 @@ from CheckMusic import Simulator, get_registers, PC, SP
 ROOT = Path(__file__).resolve().parents[3]
 HEAD = 0xF3DE
 FIRST = 0xF4DE
+CLASSIFIED_END = 0xF4F4
+
+
+def verify_observed_draw_list_extent(reports, disk_hash, original):
+    trace_path = reports / 'ShipSaleDrawStackBoundaryMouseOriginVerification.json'
+    raw_trace = trace_path.read_bytes()
+    trace = json.loads(raw_trace)
+    assert trace['passed'] and trace['original_disk_sha256'] == disk_hash
+    witness = trace['held_selection_witness']
+    events = [event for frame in witness['tail_access_frames'] for event in frame['accesses']]
+    reads = {address for mode, address, _ in events if mode == 'read'}
+    writes = {address for mode, address, _ in events if mode == 'write'}
+    assert reads == set(range(FIRST, CLASSIFIED_END - 2))
+    assert writes == set(range(FIRST, CLASSIFIED_END))
+    operations = {0xBE3E: ('read', '4E'), 0xBE40: ('read', '46'), 0xBE80: ('write', '70'),
+                  0xBE82: ('write', '71'), 0xBE85: ('write', '3601'), 0xBE88: ('write', '3601')}
+    assert {(pc, mode) for mode, _, pc in events} == {(pc, mode) for pc, (mode, _) in operations.items()}
+    for pc, (_, opcode) in operations.items():
+        expected = bytes.fromhex(opcode)
+        assert original[pc - 0x6000:pc - 0x6000 + len(expected)] == expected
+    assert witness['screen_stack_boundary']['stopped_before_frame_PUSH_and_screen_copy']
+    # Возвращаемый HL равен BC, из которого записаны оба байта указателя.
+    append_code = bytes.fromhex('C1702B71232336012336016069C1D1AF3CC9')
+    assert original[0xBE7F - 0x6000:0xBE7F - 0x6000 + len(append_code)] == append_code
+    expected_events = []
+    records = []
+    for completed in witness['completed_appends']:
+        count = completed['count']
+        marker = HEAD + 2 * count
+        if marker < FIRST:
+            continue
+        # Поиск читает от начала наблюдаемого хвоста до предыдущего ограничителя включительно.
+        for address in range(FIRST, marker, 2):
+            expected_events.extend((['read', address, 0xBE3E], ['read', address + 1, 0xBE40]))
+        if marker > FIRST:
+            expected_events.extend((['write', marker - 1, 0xBE80], ['write', marker - 2, 0xBE82]))
+            records.append(dict(address=marker - 2, value=completed['HL'], list_count=count))
+        expected_events.extend((['write', marker, 0xBE85], ['write', marker + 1, 0xBE88]))
+    assert events == expected_events
+    assert [row['address'] for row in records] == list(range(FIRST, CLASSIFIED_END - 2, 2))
+    assert {row['value'] for row in records} == {witness['first_tail_write']['pointer_prefix'][-1]['pointer']}
+    final_marker = dict(address=marker, value=0x0101)
+    assert final_marker['address'] == CLASSIFIED_END - 2
+    return dict(trace=trace_path.name, trace_sha256=sha256(raw_trace).hexdigest(),
+                read_extent=[min(reads), max(reads) + 1], written_extent=[min(writes), max(writes) + 1],
+                physical_bank=0, events=len(events), first_unclassified=CLASSIFIED_END,
+                original_opcodes={hex(pc): opcode for pc, (_, opcode) in operations.items()},
+                ordered_events_match_completed_appends=True,
+                final_pointer_words_derived_from_returned_HL=records,
+                final_marker=final_marker,
+                no_new_reproduction_attempted=True)
 
 
 def check():
@@ -33,8 +84,10 @@ def check():
     for row in code.values():
         raw = bytes.fromhex(row['hex'])
         assert raw == original[row['offset']:row['offset'] + len(raw)]
-    resource = ROOT / 'Source/Resources/04_STATIONF/Unclassified94DE_A000.bin'
-    assert resource.read_bytes() == original[FIRST - 0x6000:]
+    classified = (ROOT / 'Source/Station/Resources/InitialConditionalLongDrawListTail.bin').read_bytes()
+    remainder = (ROOT / 'Source/Resources/04_STATIONF/Unclassified94F4_A000.bin').read_bytes()
+    resource = classified + remainder
+    assert len(classified) == CLASSIFIED_END - FIRST and resource == original[FIRST - 0x6000:]
 
     class Memory(list):
         running = False
@@ -119,7 +172,8 @@ def check():
                   function_registry_sha256=sha256((reports / 'Functions.json').read_bytes()).hexdigest(),
                   source_sha256={owners[name]['path']: sha256((ROOT / owners[name]['path']).read_bytes()).hexdigest()
                                  for name in names},
-                  original_unknown_tail_sha256=sha256(resource.read_bytes()).hexdigest(), profiles=profiles,
+                  original_unknown_tail_sha256=sha256(resource).hexdigest(), profiles=profiles,
+                  observed_draw_list_extent=verify_observed_draw_list_extent(reports, manifest['sha256'], original),
                   original_list_base_used=True, synthetic_unique_wrappers_prepared=True,
                   lengths_above_original_wrapper_count_are_conditional_probes=True,
                   long_list_game_reachability_proved=False, unknown_tail_global_role_or_nonuse_proved=False,

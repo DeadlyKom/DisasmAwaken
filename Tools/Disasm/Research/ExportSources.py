@@ -1465,6 +1465,15 @@ def main():
     for start,end,path,kind,_ in STATION_POPUP_SHIFT_TAIL:
         if kind is not None:binary_resources[4,start]=(end,path,kind)
 
+    binary_resources[4,0x94DE] = (0x94F4, 'Source/Station/Resources/InitialConditionalLongDrawListTail.bin',
+                                 'INITIAL_STATION_CONDITIONAL_LONG_DRAW_LIST_TAIL')
+
+    binary_resources[4,0x3904] = (0x3906, 'Source/Station/Resources/SavedQuantityAliasPair.bin',
+                                 'STATION_SAVED_QUANTITY_ALIAS_PAIR')
+    for slot, save in enumerate((1,2,3,4,5,0),11):
+        binary_resources[slot,0xC9] = (0xCB, f'Source/Resources/{slot:02d}_SAVE{save}/SavedQuantityAliasPair.bin',
+                                       'STATION_SAVED_QUANTITY_ALIAS_PAIR')
+
     from ClassifyActionObjectTableAlignment import RESOURCES as ACTION_OBJECT_TABLE_ALIGNMENT
     for start,end,path,kind,_ in ACTION_OBJECT_TABLE_ALIGNMENT:
         if kind is not None:binary_resources[17,start]=(end,path,kind)

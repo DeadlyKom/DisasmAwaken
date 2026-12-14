@@ -1,0 +1,468 @@
+{
+  "passed": true,
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "explicit_speed_plus_one": [
+    [
+      "awk6.trd",
+      "BODYOCURa",
+      130
+    ]
+  ],
+  "text_sources": 129,
+  "cursor_step": {
+    "member": "awk6.trd",
+    "name": "BODYOCURa",
+    "source_sha256": "3a17ab69c75e89d03ba3abf7fe05f51a0e0bfb72a19e47bffa428714c40f3a48",
+    "lines": {
+      "128": "988083208a9390918e9080",
+      "129": "068c05200683037e2c32",
+      "130": "068c052006832853706565642b31292c057e",
+      "828": "5370656564068705200683037a2c31"
+    }
+  },
+  "saved_state": {
+    "member": "awk6.trd",
+    "name": "DATA_M  a",
+    "source_sha256": "3fa64e86ce68bf92757fff2e2384a3c681e9537ccb105c20f0a39cc4dc9fe3bf",
+    "lines": {
+      "896": "5350454544",
+      "897": "918a8e908e91929c208a938f8b858d8d8e838e208a8e9080818b9f2c918a888c859080",
+      "898": "068c05670683302c30",
+      "900": "84808b9c8d8e91929c208f8e918b85848d858920829b8190808d8d8e892087828587849b",
+      "901": "44414c4e4f06870568068330"
+    }
+  },
+  "legacy_player_action_speed": {
+    "member": "awk4.trd",
+    "name": "EQUS    C",
+    "source_sha256": "a1d78397c2e2da944d945d4955578512f9e72fa80ba401dd93a32c8748935407",
+    "lines": {
+      "95": "4f6c656e2020202045515520233230",
+      "96": "41334420202020204551552034303b8a8e8b2e203344208e819a858a928e82208220918f88918a85",
+      "106": "5641525320202020455155202336373030",
+      "107": "43617273622020204551552056415253",
+      "108": "504c4159455220204551552043617273622b4f6c656e2a284133442d3129",
+      "112": "414354494f4e202045515520504c415945522b3132",
+      "113": "535045454420202045515520414354494f4e2b33"
+    },
+    "speed_address": 27631
+  },
+  "legacy_land_reader": {
+    "member": "awk4.trd",
+    "name": "LAND2   C",
+    "source_sha256": "1cf587ed29fce71e088def9e3b08a302e92d667e3379332774bede6d41132a69",
+    "lines": {
+      "405": "20202020202020204c4420484c2c28535045454429"
+    }
+  },
+  "separate_s3d_word": {
+    "member": "awk4.trd",
+    "name": "S3D     C",
+    "source_sha256": "4ebad3763d98f6412a7ba834ca0f72cf478157ad74bf03f8f8c60b2470bf3c1e",
+    "lines": {
+      "293": "537065656420202044572030",
+      "310": "20202020202020204c4420412c28535045454429",
+      "314": "20202020202020204c4420285370656564292c484c"
+    }
+  },
+  "compiled_s3d": {
+    "member": "awk2.trd",
+    "PC": 60026,
+    "bytes": "3aef6bb72600f284ea256f29292929292922c9dc",
+    "input_address": 27631,
+    "output_address": 56521,
+    "scale": 64
+  },
+  "storm_source_entries": 31,
+  "storm_mentions": [
+    {
+      "member": "awk2.trd",
+      "slot": 21,
+      "source": "BLK1    C",
+      "line": 16,
+      "file_offset": 185,
+      "original_record_hex": "3eabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 21,
+      "source": "BLK1    C",
+      "line": 41,
+      "file_offset": 263,
+      "original_record_hex": "abd2352a2aa93e",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 21,
+      "source": "BLK1    C",
+      "line": 76,
+      "file_offset": 416,
+      "original_record_hex": "3eabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 21,
+      "source": "BLK1    C",
+      "line": 87,
+      "file_offset": 452,
+      "original_record_hex": "abd2352a2aa93e",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 21,
+      "source": "BLK1    C",
+      "line": 284,
+      "file_offset": 2019,
+      "original_record_hex": "abd2352a2aa93e",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 21,
+      "source": "BLK1    C",
+      "line": 633,
+      "file_offset": 4105,
+      "original_record_hex": "3dabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 21,
+      "source": "BLK1    C",
+      "line": 639,
+      "file_offset": 4149,
+      "original_record_hex": "3dabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 21,
+      "source": "BLK1    C",
+      "line": 645,
+      "file_offset": 4193,
+      "original_record_hex": "3dabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 22,
+      "source": "BLK2    C",
+      "line": 786,
+      "file_offset": 5074,
+      "original_record_hex": "3eabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 22,
+      "source": "BLK2    C",
+      "line": 816,
+      "file_offset": 5203,
+      "original_record_hex": "2f44452d535045454400",
+      "kind": "comment",
+      "byte_offset": 0,
+      "name": "SPEED",
+      "text": ";DE-SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 26,
+      "source": "BLK7    C",
+      "line": 319,
+      "file_offset": 1540,
+      "original_record_hex": "72372f535045454400",
+      "kind": "comment",
+      "byte_offset": 2,
+      "name": "SPEED",
+      "text": ";SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 48,
+      "source": "DATAM   C",
+      "line": 159,
+      "file_offset": 2972,
+      "original_record_hex": "c34c17199a6ddd",
+      "kind": "definition",
+      "byte_offset": 0,
+      "name": "DALNO"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 49,
+      "source": "EQUS    C",
+      "line": 113,
+      "file_offset": 1536,
+      "original_record_hex": "d25b10108f0a83c00e1f141a990a03",
+      "kind": "definition",
+      "byte_offset": 0,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 49,
+      "source": "EQUS    C",
+      "line": 114,
+      "file_offset": 1552,
+      "original_record_hex": "d25314178f0a83d21b10108f0a05",
+      "kind": "operand_symbol",
+      "byte_offset": 7,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 64,
+      "source": "LAND    C",
+      "line": 182,
+      "file_offset": 1053,
+      "original_record_hex": "5b372aabd21b10108f37",
+      "kind": "operand_symbol",
+      "byte_offset": 4,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 64,
+      "source": "LAND    C",
+      "line": 390,
+      "file_offset": 2401,
+      "original_record_hex": "37abd21b10108f",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 64,
+      "source": "LAND    C",
+      "line": 394,
+      "file_offset": 2427,
+      "original_record_hex": "abd21b10108f37",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 64,
+      "source": "LAND    C",
+      "line": 401,
+      "file_offset": 2476,
+      "original_record_hex": "37abd21b10108f",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 64,
+      "source": "LAND    C",
+      "line": 406,
+      "file_offset": 2501,
+      "original_record_hex": "abd21b10108f37",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 64,
+      "source": "LAND    C",
+      "line": 1368,
+      "file_offset": 7830,
+      "original_record_hex": "3eabd21b10108f",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 66,
+      "source": "VSPRITE C",
+      "line": 612,
+      "file_offset": 5512,
+      "original_record_hex": "37abd21b10108f",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 293,
+      "file_offset": 2386,
+      "original_record_hex": "d2752a2aa96ddd",
+      "kind": "definition",
+      "byte_offset": 0,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 310,
+      "file_offset": 2462,
+      "original_record_hex": "37abd21b10108f",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 314,
+      "file_offset": 2492,
+      "original_record_hex": "abd2352a2aa93e",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 346,
+      "file_offset": 2772,
+      "original_record_hex": "37abd21b10108f2a29",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 347,
+      "file_offset": 2782,
+      "original_record_hex": "abd21b10108f37",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "SPEED"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 348,
+      "file_offset": 2790,
+      "original_record_hex": "3eabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 350,
+      "file_offset": 2805,
+      "original_record_hex": "abd2352a2aa93e",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 371,
+      "file_offset": 2946,
+      "original_record_hex": "3dabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 383,
+      "file_offset": 3030,
+      "original_record_hex": "3dabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 395,
+      "file_offset": 3114,
+      "original_record_hex": "3dabd2352a2aa9",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Speed"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 69,
+      "source": "BLOK1   C",
+      "line": 184,
+      "file_offset": 836,
+      "original_record_hex": "2f44452d535045454400",
+      "kind": "comment",
+      "byte_offset": 0,
+      "name": "SPEED",
+      "text": ";DE-SPEED"
+    }
+  ],
+  "archived_machine_files": [
+    {
+      "member": "awk1.trd",
+      "name": "DATAS   C",
+      "logical_bytes": 7469,
+      "block_sha256": "1b1d81326be3e6d26ea198588848cba43297c59343687bc015c77cada6ce328d",
+      "speed_and_dalno_address": 40070,
+      "candidate_operands": []
+    },
+    {
+      "member": "awk5.trd",
+      "name": "SP      C",
+      "logical_bytes": 38987,
+      "block_sha256": "906e6d09858ad6a18d4e2b1afddafc0493e7b933daabd93e0544da91b0e66b04",
+      "speed_and_dalno_address": 40068,
+      "candidate_operands": [
+        {
+          "file_PC": 29304,
+          "address": 40070,
+          "width": 2,
+          "overlap": [
+            40070,
+            40071
+          ],
+          "bytes": "2a869c",
+          "PC_after_transfer": 28731
+        }
+      ]
+    }
+  ],
+  "adjacent_word_control": true,
+  "current_fields_semantics_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

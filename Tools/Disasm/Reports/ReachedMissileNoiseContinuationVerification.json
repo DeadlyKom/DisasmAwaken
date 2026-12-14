@@ -2,7 +2,7 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "producer_sha256": "75a1df30cbc671c742bf68a97c91d6bfc6d1921e5a6ff591c911db552528f34f",
+  "producer_sha256": "381be9a5d16bec53cc221d1647ada11f7bcc132af29d61bf76ad2b166154ff09",
   "reached_flight_producer_sha256": "c4bd39194dbb8ccd74cb0eef9a4c3eba1f88ac7173af282b93792164d1b5e140",
   "noise_helper_sha256": "e18f9915b3bb507845f198303a0d18e494f2139e3073560bed423133ea1fb222",
   "reached_exit": {
@@ -24,6 +24,16 @@
   "snapshot_registers_and_all_banks_equal": true,
   "initial_T": 101910823,
   "final_T": 115927782,
+  "initial_refresh_provenance": [
+    {
+      "name": "before_BASIC_load",
+      "pc": 764,
+      "R": 0,
+      "bit7": 0
+    }
+  ],
+  "refresh_at_noise_entry": 32,
+  "executed_LD_R_A_before_noise": [],
   "period": 69888,
   "pulse": 32,
   "ROM1_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
@@ -1006,6 +1016,39 @@
     15061,
     15062
   ],
+  "record_tails": {
+    "physical_bank": 2,
+    "watched_bytes": 650,
+    "observed_accesses": [],
+    "values_preserved": true,
+    "initial_sha256": "eaaf24595832984b62df6b0affecd5ae0330d83e1f030c0ab67a761800ee4ab6",
+    "observer_controls": {
+      "separate_memory": true,
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "all_RAM_preserved": true,
+      "profiles": [
+        {
+          "upper_bank": 0,
+          "isolated_CPU_operations": 2600,
+          "observed_reads": 650,
+          "observed_writes": 650
+        },
+        {
+          "upper_bank": 1,
+          "isolated_CPU_operations": 2600,
+          "observed_reads": 650,
+          "observed_writes": 650
+        },
+        {
+          "upper_bank": 2,
+          "isolated_CPU_operations": 2600,
+          "observed_reads": 1300,
+          "observed_writes": 1300
+        }
+      ]
+    }
+  },
   "lowest_SP": 49124,
   "general_keyboard_reads": [
     255,

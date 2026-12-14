@@ -65,7 +65,7 @@ def name_operands(region,function_address,operation):
       '(#9BC5)':'(@ActionParameterSeeds.Value.StepControl)',
       '(#9BC6)':'(@ActionOtherContext.Value.OtherFirst)',
       '(#9BC8)':'(@ActionOtherContext.Value.OtherSecond)',
-      '(#9BCA)':'(@ActionContextIndex.Value.SelectedIndex)'}
+      '(#9BCA)':'(@ActionContextIndex.Value.PlanetIndex)'}
     for address,name in LOCAL.items():replacements['#'+format(address,'04X')]='@Action.RequestHyperJump.'+name
     for before,after in replacements.items():operation=operation.replace(before,after)
     return operation

@@ -4,7 +4,7 @@
 Исторические снимки не участвуют в проверке текущего графа include.
 """
 
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from collections import Counter
 import argparse
 import ast
@@ -20,6 +20,79 @@ from InspectPreviewStackCoverageSummary import inspect as preview_stack_coverage
 
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def project_build_path(base, operand):
+    spelling = PureWindowsPath(operand)
+    if spelling.drive or spelling.root or '://' in operand or not operand:
+        raise ValueError('Ожидается относительный путь сборки')
+    target = (base / operand.replace('\\', '/')).resolve()
+    if not target.is_relative_to(ROOT):
+        raise ValueError('Путь сборки выходит за корень проекта')
+    return target
+
+
+def build_paths(findings):
+    tasks_path = '.vscode/tasks.json'
+    config = json.loads((ROOT / tasks_path).read_text('utf-8'))
+    task, = [item for item in config['tasks']
+             if item.get('group') == {'kind': 'build', 'isDefault': True}]
+    builder = 'Builder/Main.asm'
+    packer = 'Tools/pack.lua'
+    layout = 'Tools/Disasm/Disk/Layout.lua'
+    inputs = []
+    outputs = []
+
+    def check(owner, operand, collection, *, output=False):
+        try:
+            target = project_build_path(ROOT, operand)
+        except ValueError:
+            findings.append(dict(path=owner, issue='nonrelative_build_path', operand=operand))
+            return
+        collection.append(target.relative_to(ROOT).as_posix())
+        if not (target.parent.is_dir() if output else target.is_file()):
+            findings.append(dict(path=owner, issue='missing_build_path', operand=operand))
+
+    def command_paths(command, arguments):
+        check(tasks_path, command, inputs)
+        for argument in arguments:
+            if not argument.startswith('--'):
+                check(tasks_path, argument, inputs)
+            elif argument.partition('=')[0] in ('--lst', '--sym', '--sld'):
+                check(tasks_path, argument.partition('=')[2], outputs, output=True)
+
+    command_paths(task['command'], task['args'])
+    windows = task['windows']
+    if task['options']['cwd'] != '${workspaceFolder}' or windows['command'] != 'cmd.exe' or windows['args'][:3] != ['/d', '/s', '/c']:
+        findings.append(dict(path=tasks_path, issue='build_working_directory_or_shell'))
+    else:
+        prefix, separator, invocation = windows['args'][3].partition(' && ')
+        words = invocation.split()
+        if prefix == 'chcp 65001 >nul' and separator and words:
+            command, *args = words
+            command_paths(command, args)
+            if (command.replace('\\', '/').removeprefix('./') != task['command'].removeprefix('./')
+                    or args != task['args']):
+                findings.append(dict(path=tasks_path, issue='windows_build_inputs_differ'))
+        else:
+            findings.append(dict(path=tasks_path, issue='unrecognized_windows_build_invocation'))
+
+    for owner in (builder, packer):
+        text = (ROOT / owner).read_text('utf-8')
+        for operand in re.findall(r'\b(?:dofile|read_file)\("([^"]+)"\)', text):
+            check(owner, operand, inputs)
+        if owner == builder:
+            destinations = re.findall(r'^\s*(?:EMPTYTRD|SAVETRD)\s+"([^"]+)"', text, re.M | re.I)
+        else:
+            destinations = re.findall(r'^\s*local (?:image|report)_path\s*=\s*"([^"]+)"', text, re.M)
+        for destination in destinations:
+            check(owner, destination, outputs, output=True)
+
+    for operand in re.findall(r'\bpath="([^"]+)"', (ROOT / layout).read_text('utf-8')):
+        check(layout, operand, inputs)
+    return dict(inputs=sorted(set(inputs)), outputs=sorted(set(outputs)),
+                input_operands_checked=len(inputs), output_operands_checked=len(outputs),
+                working_directory='workspace root', dynamic_lua_executed=False)
 
 
 def has_code_documentation_link(text):
@@ -236,6 +309,8 @@ def audit():
     files = set()
     missing = []
     incbins = set()
+    findings = []
+    include_operands = Counter()
 
     def walk(path):
         path = path.resolve()
@@ -248,7 +323,13 @@ def audit():
             return
         files.add(path)
         for kind, name in re.findall(r'^\s*(?:\w+:\s*)?(include|incbin)\s+"([^"]+)"', path.read_text(encoding="utf-8"), re.M | re.I):
-            target = (path.parent / name).resolve()
+            include_operands[kind.lower()] += 1
+            try:
+                target = project_build_path(path.parent, name)
+            except ValueError:
+                findings.append(dict(path=path.relative_to(ROOT).as_posix(),
+                                     issue='nonrelative_build_path', operand=name))
+                continue
             if kind.lower() == "include":
                 walk(target)
             elif not target.is_relative_to(ROOT) or not target.is_file():
@@ -258,7 +339,7 @@ def audit():
 
     # Проверка фактического графа включений от единственной точки сборки.
     walk(ROOT / "Builder/Main.asm")
-    findings = []
+    build_path_inventory = build_paths(findings)
     numeric_indices = []
     totals = Counter()
     unlinked = []
@@ -450,6 +531,7 @@ def audit():
     return {
         "method": "static_source_audit_without_assembly",
         "documentation_link_targets": documentation_targets,
+        "relative_build_paths": dict(include_operands=include_operands, **build_path_inventory),
         "modified_code_path_errors": modified_paths["errors"],
         "modified_code_physical_target_ranges": modified_paths["physical_target_ranges_checked"],
         "unregistered_object_state_callbacks": object_states["unregistered_targets"],

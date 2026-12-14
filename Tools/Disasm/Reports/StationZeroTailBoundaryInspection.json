@@ -14,7 +14,6 @@
   "relocated_runtime_context": "Station, upper bank 0, initial load origin 6000",
   "CPU_start": 62686,
   "CPU_end_exclusive": 65536,
-  "resource": "Source/Resources/04_STATIONF/Unclassified94DE_A000.bin",
   "resource_sha256": "12d7defbd58807134cb2e31923b59e598ed8ea7db415cd21e8a9d17c3faa9bff",
   "original_bytes_all_zero": true,
   "range_inside_logical_file": true,
@@ -33,5 +32,9 @@
   "global_unusedness_proved": false,
   "CPU_execution": false,
   "assembly_executed": false,
-  "native_execution": false
+  "native_execution": false,
+  "resources": [
+    "Source/Station/Resources/InitialConditionalLongDrawListTail.bin",
+    "Source/Resources/04_STATIONF/Unclassified94E2_A000.bin"
+  ]
 }

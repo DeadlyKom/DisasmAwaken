@@ -1,0 +1,1465 @@
+{
+  "passed": true,
+  "producer_sha256": "f1dec3f853db3f20f70ce54448bd7ea4a40b3ebdffb8bbe10db54ea2408d7a38",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "parent_report": "Tools/Disasm/Reports/StationMapRouteCapacityVerification.json",
+  "parent_report_sha256": "84fbb2161893902c1fd4fd18fc2f2963ab76adaa9d9bbb28886841947e660f45",
+  "parent_script_sha256": "906132537e2edd946e89e0d9cd7a522d4ee4c3dd8a85a90ecb88de67eb6a5b8a",
+  "current_symbols_sha256": "91c7927f27cb25f07961a75667e57bd2002ade05d0b5f071295bcaca564234c1",
+  "baseline_parent_script_sha256": "65594d4046faeec6cdfd6e99eb0351962381c510778b450ed9b6a49c410e2c28",
+  "parent_report_provenance_fields_changed": [
+    "producer_sha256",
+    "symbols_sha256",
+    "underlying_result_sha256"
+  ],
+  "baseline_parent_frames": 132,
+  "clear_filled_route": {
+    "mouse_ports": [
+      74,
+      182
+    ],
+    "frames": [
+      {
+        "stage": 1,
+        "buttons": 255,
+        "layout": 42
+      },
+      {
+        "stage": 2,
+        "buttons": 253,
+        "layout": 42
+      },
+      {
+        "stage": 3,
+        "buttons": 255,
+        "layout": 32
+      },
+      {
+        "stage": 4,
+        "buttons": 255,
+        "layout": 32
+      },
+      {
+        "stage": 5,
+        "buttons": 255,
+        "layout": 32
+      },
+      {
+        "stage": 6,
+        "buttons": 255,
+        "layout": 32
+      }
+    ],
+    "before": "384bf34a00384bc33600384bdc4f00384bfa4400384bba5400384bda5800384bcd3200384bc22a00384bea5500384bf92f00802a00050a0f14191e23282d",
+    "after": "ff4bf34a00ff4bc33600ff4bdc4f00ff4bfa4400ff4bba5400ff4bda5800ff4bcd3200ff4bc22a00ff4bea5500ff4bf92f00802000050a0f14191e23282d",
+    "writes": [
+      {
+        "stage": 3,
+        "address": 39229,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39234,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39239,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39244,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39249,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39254,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39259,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39264,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39269,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39274,
+        "PC": 31863
+      },
+      {
+        "stage": 3,
+        "address": 39280,
+        "PC": 51764
+      }
+    ],
+    "read_sites": [
+      {
+        "stage": 3,
+        "address": 39229,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39229,
+        "PC": 49347,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39229,
+        "PC": 49447,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39229,
+        "PC": 49478,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39229,
+        "PC": 51713,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39229,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39234,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39234,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39239,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39239,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39244,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39244,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39249,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39249,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39254,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39254,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39259,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39259,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39264,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39264,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39269,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39269,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39274,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39274,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39279,
+        "PC": 31858,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39279,
+        "PC": 51747,
+        "count": 1
+      },
+      {
+        "stage": 3,
+        "address": 39280,
+        "PC": 51758,
+        "count": 1
+      },
+      {
+        "stage": 4,
+        "address": 39229,
+        "PC": 51191,
+        "count": 5
+      }
+    ],
+    "stale_order_bytes_preserved": true,
+    "observer_controls": {
+      "separate_memory": true,
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "all_RAM_preserved": true,
+      "profiles": [
+        {
+          "upper_bank": 0,
+          "isolated_CPU_operations": 124,
+          "observed_reads": 62,
+          "observed_writes": 62
+        },
+        {
+          "upper_bank": 1,
+          "isolated_CPU_operations": 124,
+          "observed_reads": 62,
+          "observed_writes": 62
+        },
+        {
+          "upper_bank": 2,
+          "isolated_CPU_operations": 124,
+          "observed_reads": 62,
+          "observed_writes": 62
+        }
+      ]
+    }
+  },
+  "continued_original_controller_and_RAM": true,
+  "interface_flags": {
+    "bank": 0,
+    "frames": 138,
+    "watched_addresses": [
+      61697,
+      61713,
+      61729,
+      61745,
+      61761,
+      61777,
+      61793,
+      61809,
+      61825,
+      61841,
+      61857,
+      61873,
+      61889,
+      61905,
+      61921,
+      61937,
+      61953,
+      61969,
+      61985,
+      62001,
+      62017,
+      62033,
+      62049,
+      62065,
+      62081,
+      62097,
+      62113,
+      62129,
+      62145,
+      62161,
+      62177,
+      62193,
+      62209,
+      62225,
+      62241,
+      62257,
+      62273,
+      62289,
+      62305,
+      62321,
+      62337,
+      62353,
+      62369,
+      62385,
+      62401,
+      62417
+    ],
+    "original_flags": "80804040404040404040210160606060606060010260010101010101707160010160016070710101260101262603",
+    "first_flags": "80804040404040404040210160606060606060010260010101010101707160010160016070710101260101262603",
+    "final_flags": "80804040404040404040210160606060606060010260010101010101707160010160016070710101260101262603",
+    "all_bits_except_frame_bit_preserved": true,
+    "toggle_writer_bytes_match_original": true,
+    "toggle_counts_by_item": {
+      "3": 2,
+      "13": 22,
+      "14": 2
+    },
+    "access_sites": [
+      {
+        "operation": "read",
+        "pc": 25648,
+        "count": 94
+      },
+      {
+        "operation": "read",
+        "pc": 25653,
+        "count": 32
+      },
+      {
+        "operation": "read",
+        "pc": 25726,
+        "count": 47
+      },
+      {
+        "operation": "read",
+        "pc": 40149,
+        "count": 20
+      },
+      {
+        "operation": "read",
+        "pc": 40439,
+        "count": 23
+      },
+      {
+        "operation": "read",
+        "pc": 40509,
+        "count": 449
+      },
+      {
+        "operation": "read",
+        "pc": 40606,
+        "count": 13
+      },
+      {
+        "operation": "read",
+        "pc": 40620,
+        "count": 26
+      },
+      {
+        "operation": "read",
+        "pc": 49826,
+        "count": 69
+      },
+      {
+        "operation": "read",
+        "pc": 49916,
+        "count": 42
+      },
+      {
+        "operation": "read",
+        "pc": 51376,
+        "count": 10
+      },
+      {
+        "operation": "write",
+        "pc": 40627,
+        "count": 26
+      }
+    ],
+    "observer_controls": {
+      "separate_memory": true,
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "all_RAM_preserved": true,
+      "profiles": [
+        {
+          "upper_bank": 0,
+          "isolated_CPU_operations": 92,
+          "observed_reads": 46,
+          "observed_writes": 46
+        },
+        {
+          "upper_bank": 1,
+          "isolated_CPU_operations": 92,
+          "observed_reads": 0,
+          "observed_writes": 0
+        },
+        {
+          "upper_bank": 2,
+          "isolated_CPU_operations": 92,
+          "observed_reads": 0,
+          "observed_writes": 0
+        }
+      ]
+    }
+  },
+  "draw_list_tail": {
+    "bank": 0,
+    "frames": 138,
+    "watched_start": 62452,
+    "watched_end_exclusive": 65536,
+    "unclassified_start": 62690,
+    "unclassified_bytes_match_original_at_frame_boundaries": true,
+    "unclassified_reads": 0,
+    "unclassified_writes": 0,
+    "three_block_instructions_match_disk": true,
+    "access_sites": [
+      {
+        "operation": "read",
+        "pc": 40025,
+        "count": 11,
+        "lowest_address": 62452,
+        "highest_address": 62472
+      },
+      {
+        "operation": "read",
+        "pc": 40028,
+        "count": 11,
+        "lowest_address": 62453,
+        "highest_address": 62473
+      },
+      {
+        "operation": "read",
+        "pc": 40040,
+        "count": 11,
+        "lowest_address": 62452,
+        "highest_address": 62472
+      },
+      {
+        "operation": "read",
+        "pc": 40043,
+        "count": 11,
+        "lowest_address": 62453,
+        "highest_address": 62473
+      },
+      {
+        "operation": "read",
+        "pc": 40128,
+        "count": 11,
+        "lowest_address": 62453,
+        "highest_address": 62473
+      },
+      {
+        "operation": "read",
+        "pc": 40133,
+        "count": 9,
+        "lowest_address": 62453,
+        "highest_address": 62469
+      },
+      {
+        "operation": "read",
+        "pc": 40136,
+        "count": 9,
+        "lowest_address": 62452,
+        "highest_address": 62468
+      },
+      {
+        "operation": "read",
+        "pc": 40175,
+        "count": 848,
+        "lowest_address": 62452,
+        "highest_address": 62557
+      },
+      {
+        "operation": "read",
+        "pc": 40194,
+        "count": 940,
+        "lowest_address": 62452,
+        "highest_address": 62579
+      },
+      {
+        "operation": "read",
+        "pc": 40208,
+        "count": 11,
+        "lowest_address": 62452,
+        "highest_address": 62472
+      },
+      {
+        "operation": "read",
+        "pc": 40210,
+        "count": 11,
+        "lowest_address": 62453,
+        "highest_address": 62473
+      },
+      {
+        "operation": "read",
+        "pc": 40483,
+        "count": 242,
+        "lowest_address": 62453,
+        "highest_address": 62473
+      },
+      {
+        "operation": "read",
+        "pc": 40488,
+        "count": 220,
+        "lowest_address": 62452,
+        "highest_address": 62470
+      },
+      {
+        "operation": "read",
+        "pc": 48702,
+        "count": 551,
+        "lowest_address": 62452,
+        "highest_address": 62470
+      },
+      {
+        "operation": "read",
+        "pc": 48704,
+        "count": 551,
+        "lowest_address": 62453,
+        "highest_address": 62471
+      },
+      {
+        "operation": "read",
+        "pc": 48734,
+        "count": 7542,
+        "lowest_address": 62452,
+        "highest_address": 62599
+      },
+      {
+        "operation": "read",
+        "pc": 48743,
+        "count": 131,
+        "lowest_address": 62459,
+        "highest_address": 62471
+      },
+      {
+        "operation": "read",
+        "pc": 52054,
+        "count": 1166,
+        "lowest_address": 62453,
+        "highest_address": 62473
+      },
+      {
+        "operation": "read",
+        "pc": 52063,
+        "count": 106,
+        "lowest_address": 62471,
+        "highest_address": 62471
+      },
+      {
+        "operation": "read",
+        "pc": 52065,
+        "count": 106,
+        "lowest_address": 62470,
+        "highest_address": 62470
+      },
+      {
+        "operation": "read",
+        "pc": 52073,
+        "count": 362,
+        "lowest_address": 62453,
+        "highest_address": 62471
+      },
+      {
+        "operation": "read",
+        "pc": 52084,
+        "count": 54,
+        "lowest_address": 62454,
+        "highest_address": 62470
+      },
+      {
+        "operation": "write",
+        "pc": 40175,
+        "count": 864,
+        "lowest_address": 62452,
+        "highest_address": 62559
+      },
+      {
+        "operation": "write",
+        "pc": 40194,
+        "count": 924,
+        "lowest_address": 62452,
+        "highest_address": 62577
+      },
+      {
+        "operation": "write",
+        "pc": 48734,
+        "count": 7538,
+        "lowest_address": 62452,
+        "highest_address": 62597
+      },
+      {
+        "operation": "write",
+        "pc": 48751,
+        "count": 57,
+        "lowest_address": 62472,
+        "highest_address": 62472
+      },
+      {
+        "operation": "write",
+        "pc": 48754,
+        "count": 57,
+        "lowest_address": 62473,
+        "highest_address": 62473
+      },
+      {
+        "operation": "write",
+        "pc": 48758,
+        "count": 57,
+        "lowest_address": 62471,
+        "highest_address": 62471
+      },
+      {
+        "operation": "write",
+        "pc": 48760,
+        "count": 57,
+        "lowest_address": 62470,
+        "highest_address": 62470
+      },
+      {
+        "operation": "write",
+        "pc": 48768,
+        "count": 10,
+        "lowest_address": 62453,
+        "highest_address": 62471
+      },
+      {
+        "operation": "write",
+        "pc": 48770,
+        "count": 10,
+        "lowest_address": 62452,
+        "highest_address": 62470
+      },
+      {
+        "operation": "write",
+        "pc": 48773,
+        "count": 11,
+        "lowest_address": 62452,
+        "highest_address": 62472
+      },
+      {
+        "operation": "write",
+        "pc": 48776,
+        "count": 11,
+        "lowest_address": 62453,
+        "highest_address": 62473
+      }
+    ],
+    "observer_controls": {
+      "separate_memory": true,
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "all_RAM_preserved": true,
+      "profiles": [
+        {
+          "upper_bank": 0,
+          "isolated_CPU_operations": 6168,
+          "observed_reads": 3084,
+          "observed_writes": 3084
+        },
+        {
+          "upper_bank": 1,
+          "isolated_CPU_operations": 6168,
+          "observed_reads": 0,
+          "observed_writes": 0
+        },
+        {
+          "upper_bank": 2,
+          "isolated_CPU_operations": 6168,
+          "observed_reads": 0,
+          "observed_writes": 0
+        }
+      ]
+    }
+  },
+  "arc_workspace": {
+    "bank": 1,
+    "frames": 138,
+    "original_quadrant": 15,
+    "quadrant_reads": 0,
+    "quadrant_writes": 32,
+    "frames_with_writes": [
+      {
+        "frame": 4,
+        "writer_calls": 1,
+        "quadrant_before": 15,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 9,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 14,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 21,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 26,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 33,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 38,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 45,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 50,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 57,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 62,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 69,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 74,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 81,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 86,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 93,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 98,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 105,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 110,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 117,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 122,
+        "writer_calls": 2,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      },
+      {
+        "frame": 135,
+        "writer_calls": 1,
+        "quadrant_before": 3,
+        "quadrant_after": 3,
+        "radius_at_frame_end": 0
+      }
+    ],
+    "access_sites": [
+      {
+        "operation": "read",
+        "address": 57262,
+        "pc": 49220,
+        "count": 32
+      },
+      {
+        "operation": "read",
+        "address": 57262,
+        "pc": 49277,
+        "count": 32
+      },
+      {
+        "operation": "read",
+        "address": 57262,
+        "pc": 57304,
+        "count": 32
+      },
+      {
+        "operation": "write",
+        "address": 57261,
+        "pc": 49310,
+        "count": 32
+      },
+      {
+        "operation": "write",
+        "address": 57262,
+        "pc": 49167,
+        "count": 32
+      }
+    ],
+    "observer_controls": {
+      "separate_memory": true,
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "all_RAM_preserved": true,
+      "profiles": [
+        {
+          "upper_bank": 0,
+          "isolated_CPU_operations": 4,
+          "observed_reads": 0,
+          "observed_writes": 0
+        },
+        {
+          "upper_bank": 1,
+          "isolated_CPU_operations": 4,
+          "observed_reads": 2,
+          "observed_writes": 2
+        },
+        {
+          "upper_bank": 2,
+          "isolated_CPU_operations": 4,
+          "observed_reads": 0,
+          "observed_writes": 0
+        }
+      ]
+    }
+  },
+  "auxiliary_marker_slots": {
+    "bank": 2,
+    "marker_slots": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "frames": 138,
+    "original_keys_and_codes_hex": "00000000000000000000000000000000000000000000000000000000000000000101010101010101",
+    "original_bytes_at_all_frame_boundaries": true,
+    "read_events": 1280,
+    "writes": 0,
+    "visits_per_byte": [
+      {
+        "address": 39299,
+        "PC": 49417,
+        "count": 32
+      },
+      {
+        "address": 39300,
+        "PC": 49420,
+        "count": 32
+      },
+      {
+        "address": 39301,
+        "PC": 49423,
+        "count": 32
+      },
+      {
+        "address": 39302,
+        "PC": 49426,
+        "count": 32
+      },
+      {
+        "address": 39303,
+        "PC": 49417,
+        "count": 32
+      },
+      {
+        "address": 39304,
+        "PC": 49420,
+        "count": 32
+      },
+      {
+        "address": 39305,
+        "PC": 49423,
+        "count": 32
+      },
+      {
+        "address": 39306,
+        "PC": 49426,
+        "count": 32
+      },
+      {
+        "address": 39307,
+        "PC": 49417,
+        "count": 32
+      },
+      {
+        "address": 39308,
+        "PC": 49420,
+        "count": 32
+      },
+      {
+        "address": 39309,
+        "PC": 49423,
+        "count": 32
+      },
+      {
+        "address": 39310,
+        "PC": 49426,
+        "count": 32
+      },
+      {
+        "address": 39311,
+        "PC": 49417,
+        "count": 32
+      },
+      {
+        "address": 39312,
+        "PC": 49420,
+        "count": 32
+      },
+      {
+        "address": 39313,
+        "PC": 49423,
+        "count": 32
+      },
+      {
+        "address": 39314,
+        "PC": 49426,
+        "count": 32
+      },
+      {
+        "address": 39315,
+        "PC": 49417,
+        "count": 32
+      },
+      {
+        "address": 39316,
+        "PC": 49420,
+        "count": 32
+      },
+      {
+        "address": 39317,
+        "PC": 49423,
+        "count": 32
+      },
+      {
+        "address": 39318,
+        "PC": 49426,
+        "count": 32
+      },
+      {
+        "address": 39319,
+        "PC": 49417,
+        "count": 32
+      },
+      {
+        "address": 39320,
+        "PC": 49420,
+        "count": 32
+      },
+      {
+        "address": 39321,
+        "PC": 49423,
+        "count": 32
+      },
+      {
+        "address": 39322,
+        "PC": 49426,
+        "count": 32
+      },
+      {
+        "address": 39323,
+        "PC": 49417,
+        "count": 32
+      },
+      {
+        "address": 39324,
+        "PC": 49420,
+        "count": 32
+      },
+      {
+        "address": 39325,
+        "PC": 49423,
+        "count": 32
+      },
+      {
+        "address": 39326,
+        "PC": 49426,
+        "count": 32
+      },
+      {
+        "address": 39327,
+        "PC": 49417,
+        "count": 32
+      },
+      {
+        "address": 39328,
+        "PC": 49420,
+        "count": 32
+      },
+      {
+        "address": 39329,
+        "PC": 49423,
+        "count": 32
+      },
+      {
+        "address": 39330,
+        "PC": 49426,
+        "count": 32
+      },
+      {
+        "address": 39333,
+        "PC": 49408,
+        "count": 32
+      },
+      {
+        "address": 39334,
+        "PC": 49408,
+        "count": 32
+      },
+      {
+        "address": 39335,
+        "PC": 49408,
+        "count": 32
+      },
+      {
+        "address": 39336,
+        "PC": 49408,
+        "count": 32
+      },
+      {
+        "address": 39337,
+        "PC": 49408,
+        "count": 32
+      },
+      {
+        "address": 39338,
+        "PC": 49408,
+        "count": 32
+      },
+      {
+        "address": 39339,
+        "PC": 49408,
+        "count": 32
+      },
+      {
+        "address": 39340,
+        "PC": 49408,
+        "count": 32
+      }
+    ],
+    "same_original_marker_reads_in_every_scene": true,
+    "observer_controls": {
+      "separate_memory": true,
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "all_RAM_preserved": true,
+      "profiles": [
+        {
+          "upper_bank": 0,
+          "isolated_CPU_operations": 80,
+          "observed_reads": 40,
+          "observed_writes": 40
+        },
+        {
+          "upper_bank": 1,
+          "isolated_CPU_operations": 80,
+          "observed_reads": 40,
+          "observed_writes": 40
+        },
+        {
+          "upper_bank": 2,
+          "isolated_CPU_operations": 80,
+          "observed_reads": 40,
+          "observed_writes": 40
+        }
+      ]
+    }
+  },
+  "route_scene_stack_contexts": {
+    "entries": [
+      {
+        "frame": 4,
+        "SP": 24567,
+        "fixed_stack_bytes": [
+          24543,
+          24568
+        ]
+      },
+      {
+        "frame": 9,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 14,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 14,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 21,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 26,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 26,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 33,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 38,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 38,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 45,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 50,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 50,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 57,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 62,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 62,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 69,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 74,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 74,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 81,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 86,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 86,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 93,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 98,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 98,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 105,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 110,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 110,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      },
+      {
+        "frame": 117,
+        "SP": 24563,
+        "fixed_stack_bytes": [
+          24539,
+          24564
+        ]
+      },
+      {
+        "frame": 122,
+        "SP": 24561,
+        "fixed_stack_bytes": [
+          24537,
+          24562
+        ]
+      },
+      {
+        "frame": 122,
+        "SP": 24569,
+        "fixed_stack_bytes": [
+          24545,
+          24570
+        ]
+      }
+    ],
+    "symbolic_report_sha256": "c737040265a3f2c9d6c3fd47d68bb40cadbceb4d4ab618c3890100d8447d61d4",
+    "fixed_stack_envelope": [
+      24537,
+      24570
+    ],
+    "borrowed_sector_POP_read_interval": [
+      61950,
+      62975
+    ],
+    "independent_IRQ_stack_effects_proved": false,
+    "existing_saved_CPU_SP_and_symbolic_preconditions_required": true
+  },
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

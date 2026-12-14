@@ -4,10 +4,70 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from zipfile import ZipFile
 
 from CheckIntro import ROOT
 from ArchivedSourceInventory import ARCHIVE, load_sources
+from CheckControlsArchivedHyperEffect import read_entry
 from InspectUnresolvedAuthorSymbols import inspect as inspect_storm_symbols
+
+
+def inspect_machine_blocks(archive_path):
+    """Поиск буквальных операндов, включая слово перед границей NEWS."""
+    operand_opcodes = tuple(bytes.fromhex(value) for value in (
+        '01', '11', '21', '22', '2A', '31', '32', '3A',
+        'DD21', 'FD21', 'DD22', 'FD22', 'DD2A', 'FD2A',
+        'ED43', 'ED4B', 'ED53', 'ED5B', 'ED63', 'ED6B', 'ED73', 'ED7B',
+    ))
+    expected = b'\x01' + bytes(6) + (b'\xFF' + bytes(15)) * 4
+    results = []
+    with ZipFile(archive_path) as archive:
+        for member, name, first in (
+            ('awk1.trd', b'DATAS   C', 0x9C3F),
+            ('awk5.trd', b'SP      C', 0x9C3D),
+        ):
+            origin, block, _ = read_entry(archive.read(member), name)
+            assert block[first - origin:first - origin + len(expected)] == expected
+            matches = []
+            for target in range(first - 1, first + len(expected)):
+                for opcode in operand_opcodes:
+                    pattern = opcode + target.to_bytes(2, 'little')
+                    offset = block.find(pattern)
+                    if offset != -1:
+                        matches.append((origin + offset, pattern.hex()))
+            assert not matches, (member, matches)
+            raw_words = []
+            for offset in range(len(block) - 1):
+                value = int.from_bytes(block[offset:offset + 2], 'little')
+                if first - 1 <= value < first + len(expected):
+                    raw_words.append((origin + offset, value))
+            control = None
+            raw_overlap = None
+            if name == b'SP      C':
+                position = 0x7278
+                assert block[position - origin:position - origin + 3] == bytes.fromhex('2A869C')
+                control = dict(instruction_address=position, relocated_instruction_address=position - 0x23D,
+                               operand_address=0x9C86, field='DALNO')
+                assert raw_words == [(0x7B76, 0x9C79)]
+                # Сверяем границы слов по исходному индексированному читателю INDTABK.
+                reader, table, relocation = 0x7C7C, 0x7B67, 0x23D
+                assert block[reader - origin:reader - origin + 15] == bytes.fromhex(
+                    'DD7112 CB21 0600 212A79 09 7E 23 66 6F')
+                assert table - relocation == 0x792A
+                pointers = [int.from_bytes(block[site - origin:site - origin + 2], 'little')
+                            for site in range(table, table + 18, 2)]
+                assert pointers == [0x793C, 0x794C, 0x795C, 0x796C, 0x797C, 0x793C, 0x798C, 0x798C, 0x799C]
+                raw_overlap = dict(file_address=0x7B76, relocated_address=0x7B76 - relocation,
+                                   table_runtime_address=table - relocation,
+                                   table_reader_runtime_address=reader - relocation,
+                                   class_slots=[7, 8], aligned_words=pointers[7:9], raw_word=0x9C79)
+            else:
+                assert not raw_words
+            results.append(dict(member=member, name=name.decode('ascii'), logical_bytes=len(block),
+                                operand_range=[first - 1, first + len(expected) - 1],
+                                matches=matches, nearby_positive_control=control,
+                                raw_word_matches=raw_words, raw_word_overlap=raw_overlap))
+    return results
 
 
 def main():
@@ -50,6 +110,7 @@ def main():
                   active_source_entries_checked=checked, total_text_and_storm_sources_checked=checked+storm['source_entries'],
                   structured_storm_inspection=storm, identifier='ORDER',
                   identifier_occurrences=hits, named_consumer_text_found=False,
+                  machine_literal_operands=inspect_machine_blocks(args.source_archive),
                   numeric_or_aliased_references_excluded=False,
                   current_game_consumer_proved=False, assembly_executed=False,
                   native_execution=False)

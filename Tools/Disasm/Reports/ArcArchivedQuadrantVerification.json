@@ -13,6 +13,246 @@
   ],
   "source_prescribes_bits_2_and_3_set": true,
   "active_sources_checked": 129,
+  "machine_readers": {
+    "address_range": [
+      57283,
+      59058
+    ],
+    "identical_bytes": 1776,
+    "reads": [
+      {
+        "address": 57318,
+        "register": "DE",
+        "source_line": 83,
+        "hex": "ed5baddf"
+      },
+      {
+        "address": 57412,
+        "register": "A",
+        "source_line": 149,
+        "hex": "3aaddf"
+      },
+      {
+        "address": 57439,
+        "register": "A",
+        "source_line": 159,
+        "hex": "3aaddf"
+      },
+      {
+        "address": 57542,
+        "register": "DE",
+        "source_line": 239,
+        "hex": "ed5baddf"
+      },
+      {
+        "address": 57593,
+        "register": "A",
+        "source_line": 266,
+        "hex": "3aaddf"
+      },
+      {
+        "address": 57630,
+        "register": "A",
+        "source_line": 288,
+        "hex": "3aaddf"
+      },
+      {
+        "address": 57642,
+        "register": "DE",
+        "source_line": 295,
+        "hex": "ed5baddf"
+      },
+      {
+        "address": 57701,
+        "register": "A",
+        "source_line": 324,
+        "hex": "3aaddf"
+      },
+      {
+        "address": 57718,
+        "register": "DE",
+        "source_line": 335,
+        "hex": "ed5baddf"
+      },
+      {
+        "address": 57748,
+        "register": "A",
+        "source_line": 348,
+        "hex": "3aaddf"
+      },
+      {
+        "address": 57772,
+        "register": "A",
+        "source_line": 359,
+        "hex": "3aaddf"
+      },
+      {
+        "address": 57868,
+        "register": "DE",
+        "source_line": 431,
+        "hex": "ed5baddf"
+      },
+      {
+        "address": 57980,
+        "register": "DE",
+        "source_line": 513,
+        "hex": "ed5baddf"
+      }
+    ]
+  },
+  "starhide_quadrant": {
+    "archive_sha256": "820b68e42a71ebcfb4a89f227bea5901466fb2d89354d0a8ffed1220864ddeda",
+    "scl_sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+    "scl_slot": 4,
+    "origin": 49152,
+    "logical_length": 15452,
+    "source_name": "STARHIDE.C",
+    "flag_address": 57635,
+    "initial_flag": 0,
+    "square_table_matches_karta_bytes": 512,
+    "compare_cases": 131088,
+    "clip_dispatch_cases": 9216,
+    "bit2_writer": 57526,
+    "bit3_writer": 57535,
+    "bit2_reader": 57891,
+    "bit3_reader": 57885,
+    "compares_abs_component_to_depth_unsigned_24bit": true,
+    "full_arc_rasterizer_executed": false,
+    "current_high_bit_use_proved": false
+  },
+  "projection_flag_lineage": {
+    "images_checked": 12,
+    "decoded_streams": 144,
+    "signature_matches": [
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "codec": null,
+        "matches": {
+          "write_depth_flags": [
+            312583
+          ],
+          "read_depth_flags": [
+            312926
+          ],
+          "map_sign_writer": [
+            146835
+          ]
+        }
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 169267,
+        "codec": "HR",
+        "matches": {
+          "write_depth_flags": [
+            8107
+          ],
+          "read_depth_flags": [
+            8450
+          ],
+          "map_sign_writer": []
+        }
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "matches": {
+          "write_depth_flags": [
+            239000
+          ],
+          "read_depth_flags": [
+            239343
+          ],
+          "map_sign_writer": [
+            73252
+          ]
+        }
+      },
+      {
+        "member": "awk1.trd",
+        "packed_offset": null,
+        "codec": null,
+        "matches": {
+          "write_depth_flags": [
+            555324
+          ],
+          "read_depth_flags": [
+            555667
+          ],
+          "map_sign_writer": []
+        }
+      },
+      {
+        "member": "awk6.trd",
+        "packed_offset": null,
+        "codec": null,
+        "matches": {
+          "write_depth_flags": [],
+          "read_depth_flags": [],
+          "map_sign_writer": [
+            518547
+          ]
+        }
+      },
+      {
+        "member": "SPACE.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "matches": {
+          "write_depth_flags": [
+            58888
+          ],
+          "read_depth_flags": [
+            59255
+          ],
+          "map_sign_writer": []
+        }
+      },
+      {
+        "member": "CITY53.SCL",
+        "packed_offset": 239598,
+        "codec": "HR",
+        "matches": {
+          "write_depth_flags": [
+            8107
+          ],
+          "read_depth_flags": [
+            8450
+          ],
+          "map_sign_writer": []
+        }
+      }
+    ],
+    "current_controls_slot": 22,
+    "controls_equal_comparison_bytes": 24,
+    "controls_absolute_operand_relocations": [
+      53520,
+      53525
+    ],
+    "controls_identical_clip_dispatch_bytes": 36,
+    "controls_bit_writers": [
+      53522,
+      53531
+    ],
+    "controls_bit_readers": [
+      53863,
+      53857
+    ],
+    "controls_runtime_flag_address": 53631,
+    "controls_runtime_flag_writers": [
+      53099,
+      53317
+    ],
+    "controls_runtime_flag_load_before_bit_readers": 53826,
+    "map_runtime_flag_address": 57261,
+    "map_runtime_flag_writer": 49310,
+    "map_example_runtime_flag_load": 57318,
+    "current_map_has_only_the_sign_writer_signature": true,
+    "current_map_uses_same_runtime_flag_record": false,
+    "source_assembly_executed": false
+  },
   "named_references": [
     {
       "member": "awk6.trd",

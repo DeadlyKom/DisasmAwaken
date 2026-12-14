@@ -93,6 +93,7 @@ CheckClassSix:  LD A, (IX + @FActionRecord.ClassCode)
                 JR NZ, @Action.FinishSpawnRecord.StoreState                     ; переход, если тот же класс отличается от #07, после предыдущей проверки переход всегда выполняется
 
                 ; недостижимый по исходным последовательным проверкам блок сохранён с первоначальными байтами
+                ; В OBJGENER этот набор следует за проверками класса #06 T_UFO и класса #07 T_UFO2.
                 LD (IX + @FActionRecord.EffectReserve), #F0
                 LD (IX + @FActionRecord.ReserveCeiling), #FA
                 LD (IX + @FActionRecord.Unknown11), #6E

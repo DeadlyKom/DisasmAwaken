@@ -134,6 +134,10 @@ def inspect():
     entries = {row['slot']: row for row in manifest['entries']}
     references = []
     checked = Counter()
+    node_flags = set(range(0xC701, 0xC7FC, 14))
+    assert len(node_flags) == 18
+    node_absolute_references = []
+    node_literal_pointers = []
     for group in flow:
         for row in group['instructions']:
             raw = bytes.fromhex(row['hex'])
@@ -145,6 +149,13 @@ def inspect():
             if operand is None:
                 continue
             mode, address, width = operand
+            touched_nodes = sorted(node_flags.intersection((address + i) & 0xFFFF for i in range(width)))
+            if touched_nodes:
+                node_absolute_references.append(dict(region=group['name'], PC=row['address'],
+                    operation=row['operation'], width=width, touched_nodes=touched_nodes))
+            if mode == 'immediate_word' and address in node_flags:
+                node_literal_pointers.append(dict(region=group['name'], PC=row['address'],
+                    operation=row['operation'], target=address))
             if not ((mode == 'immediate_word' and address == 0xCEFA)
                     or (mode != 'immediate_word' and address <= 0xCEFA < address + width)):
                 continue
@@ -157,6 +168,11 @@ def inspect():
     assert len(references) == len(EXPECTED)
     assert {row['PC'] for row in references} == set(EXPECTED)
     assert all(row['region'] == 'D3D' and row['slot'] == 6 for row in references)
+    assert sum(checked.values()) == 50959
+    assert not node_absolute_references and not node_literal_pointers
+    # Словное чтение с базы узла захватывает Flags вторым байтом.
+    assert absolute_operand(bytes.fromhex('2A00C7')) == ('read', 0xC700, 2)
+    assert node_flags.intersection(range(0xC700, 0xC702)) == {0xC701}
     code = {row['address']: row for group in flow if group['name'] == 'D3D'
             for row in group['instructions']}
 
@@ -191,6 +207,7 @@ def inspect():
 
     entry = entries[6]
     payload = disk[entry['offset']:entry['offset'] + entry['length']]
+    assert all(payload[address - 0xC000] == 0 for address in node_flags)
     word_matches = []
     for offset in range(len(payload) - 1):
         if payload[offset:offset + 2] != bytes.fromhex('face'):
@@ -240,6 +257,10 @@ def inspect():
                                  for path in sorted(source_paths)},
                   physically_checked_instructions=sum(checked.values()),
                   checked_by_region=dict(checked), references=references,
+                  queue_node_flags=dict(addresses=sorted(node_flags), all_initial_flags_zero=True,
+                      absolute_references=node_absolute_references, immediate_pointers=node_literal_pointers,
+                      overlapping_word_read_control_passed=True,
+                      runtime_use_through_indexed_and_stack_operands_unchanged=True),
                   reader_writer_prefixes=paths, compose_indexed_tests=indexed_tests,
                   matrix_indirect_pointer_domains=matrix_domains,
                   D3D_literal_word_matches=word_matches,

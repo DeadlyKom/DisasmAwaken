@@ -15,6 +15,26 @@
     51845,
     51855
   ],
+  "archived_script_bytes": 1500,
+  "archived_brackets": [
+    [
+      52161,
+      "("
+    ],
+    [
+      52167,
+      ")"
+    ],
+    [
+      53214,
+      "("
+    ],
+    [
+      53220,
+      ")"
+    ]
+  ],
+  "archived_expression_entry_prefixes_match": true,
   "script_start": 51855,
   "assembly_executed": false,
   "native_execution": false

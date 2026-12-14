@@ -296,6 +296,33 @@ def check_original_save5_search():
       read_addresses=sorted(used),executed_instruction_positions=sorted(executed),
       cartesian_equality_partition_complete_for_fixed_table=True,
       predecessor_bytes_9904_9909_read=False))
+ # Смещения ключей и кодов совпадают с таблицами маркеров, но поиск идёт с шагом пять.
+ marker_slots={slot:set(range(0x997B+4*slot,0x997B+4*(slot+1)))|{0x99A3+slot}
+               for slot in range(2,10)}
+ marker_bytes=set().union(*marker_slots.values())
+ assert len(marker_bytes)==40 and all(image[address]==0 for address in marker_bytes)
+ marker_aliases=[]
+ search_entries=[(0xC40F,0x990A,end,profiles,'IX',0)]
+ search_entries.extend((row['entry'],row['base'],row['terminal'],row['profiles'],'DE',3)
+                       for row in membership)
+ for search,base,terminal,cases,pair,delta in search_entries:
+  overlapped=[address for address in range(base,terminal,5)
+              if marker_bytes.intersection(range(address,address+5))]
+  assert len(overlapped)==9
+  assert all(image[address:address+5]==bytes(5) for address in overlapped)
+  hits=sorted({case[pair]-delta for case in cases if case['found']})
+  assert not set(hits).intersection(overlapped)
+  assert next(case[pair]-delta for case in cases if case['first']==case['second']==0)==base
+  observed={read['address'] for case in cases for read in case['reads']}
+  assert len(observed&marker_bytes)==(32 if search==0xC88F else 33)
+  per_slot=[]
+  for slot,watched in marker_slots.items():
+   reads=sorted(watched&observed)
+   assert reads
+   per_slot.append(dict(slot=slot,read_addresses=reads))
+  marker_aliases.append(dict(entry=search,overlapping_five_byte_record_starts=overlapped,
+      selected_record_starts=hits,zero_key_selected_record_start=base,
+      observed_marker_addresses=sorted(observed&marker_bytes),reads_by_marker_slot=per_slot))
  station_code=next(region['instructions'] for region in json.loads(flow_bytes) if region['name']=='Station')
  terminal_owner=next(row for row in station_code
      if row['address']<=0x9A5F<row['address']+len(bytes.fromhex(row['hex'])))
@@ -317,6 +344,8 @@ def check_original_save5_search():
   original_LD_positive_controls_for_each_predecessor_byte=6,
   original_LD_DE_positive_controls_for_each_predecessor_byte=6,
   membership_searches=membership,original_membership_code_positions_checked=len(find_code),
+  auxiliary_slots_02_to_09_search_aliases=marker_aliases,
+  no_overlapping_marker_record_selected_for_any_key_in_fixed_save5=True,
   second_list_terminal_is_operand_of_station_instruction=terminal_owner,
   reads_outside_CPU_step_excluded_by_control=True,
   original_zero_list_markers_not_replaced=True,outer_call_stack_prepared=True,

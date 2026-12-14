@@ -5,12 +5,135 @@
 from hashlib import sha256
 import json
 import re
+from zipfile import ZipFile
 
 from ArchivedSourceInventory import load_sources
 from CheckActionParameterActivation import flat_action
+from CheckControlsArchivedHyperEffect import read_entry
 from CheckIntro import ROOT
+from CheckMusic import PC, SP, Simulator, get_registers
+from skoolkit.simutils import IXh, IXl, IYh, IYl
 from SpawnPhysicalRows import parse
 from VerifySources import structure_symbols
+
+
+def inspect_sp_spawn_rows(old, relocated, pointers, templates):
+    memory = [0] * 65536
+    memory[0x6000:0x6000+len(old)] = old
+    memory[0x6000:len(relocated)] = relocated[0x6000:]
+    assert bytes(memory[0xE9B2:0xE9BB]) == bytes.fromhex('FD 21 C0 A1 11 40 00 FD 19')
+    assert bytes(memory[0x7705:0x770E]) == bytes.fromhex('CD B2 E9 C8 D9 E5 D5 C5 C5')
+    assert bytes(memory[0x778F:0x7796]) == bytes.fromhex('FD 36 18 10 32 92 77')
+    slots = list(range(0xA200, 0xA840, 0x40))
+    assert all(memory[a:a+2] == [0, 0x80] and memory[a+0x18] == 0 for a in slots)
+    assert memory[0xA840:0xA842] == [0x80, 0x80]
+    memory[0xBFFE:0xC000] = [0xFF, 0x3F]
+    main = (0x2345, 0x3456, 0x4567)
+    cases = []
+    for selector, start in enumerate(pointers):
+        rows = [bytes.fromhex(raw) for raw in templates[start]['rows']]
+        for free_count in (0, 1, 25):
+            for base_y in (0x0102, 0x7D8F, 0x7D90):
+                alternate = (0x1234, base_y, 0x0506)
+                initial = memory.copy()
+                for address in slots[:len(slots)-free_count]:
+                    initial[address+1] = 0
+                cpu = Simulator(initial.copy())
+                cpu.registers[:] = get_registers(dict(IX=start, SP=0xBFFE,
+                    HL=main[0], DE=main[1], BC=main[2],
+                    **{'^HL': alternate[0], '^DE': alternate[1], '^BC': alternate[2]}), None, False)
+                cpu.run(start=0x7705, stop=0x3FFF)
+                assert cpu.registers[PC] == 0x3FFF and cpu.registers[SP] == 0xC000
+                assert cpu.memory[0xA840:0xA880] == initial[0xA840:0xA880]
+                free = slots[len(slots)-free_count:]
+                overflow = bool(free and len(rows) == 2 and base_y == 0x7D90)
+                produced = []
+                expected_pool = initial[0xA200:0xA840]
+                for index, (address, row) in enumerate(zip(free, rows)):
+                    relative = address-0xA200
+                    base = alternate if index == 0 else (main[0], 0x0040, main[2])
+                    position = [(value+int.from_bytes(row[i:i+2], 'little')) & 0xFFFF
+                                for i, value in zip((0, 2, 4), base)]
+                    physical = expected_pool[relative:relative+0x40]
+                    x, y, z = [list(word.to_bytes(2, 'little')) for word in position]
+                    if overflow:
+                        physical[:4] = [0, 0x80, *y]
+                        physical[0x18] = 0xFF
+                    else:
+                        physical[:0x0E] = [*x, *y, *z, row[6], 0, row[7], 0, 9, 0, 0, 0]
+                        physical[0x0F:0x19] = [0, 0, 0, 0x12, 0xFF, 0xFF, 0xFF, 0, 0, 0x10 if index == 0 else 0]
+                        physical[0x24] = 0
+                        produced.append(dict(address=address, coordinates=position, model_offset=row[6], phase=row[7]))
+                    expected_pool[relative:relative+0x40] = physical
+                    if overflow:
+                        break
+                assert cpu.memory[0xA200:0xA840] == expected_pool, (selector, free_count, base_y)
+                assert cpu.memory[0x7792] == (0 if produced else 0x10)
+                assert (cpu.registers[IXh] << 8 | cpu.registers[IXl]) == start+8*len(produced)
+                if free and not overflow and len(produced) == len(rows):
+                    assert (cpu.registers[IYh] << 8 | cpu.registers[IYl]) == free[len(rows)-1]
+                cases.append(dict(selector=selector, free_slots=free_count, alternate_y=base_y,
+                    overflow_release=overflow, records=produced))
+    assert len(cases) == 144
+    assert [(case['selector'], case['alternate_y']) for case in cases if len(case['records']) == 2] == [
+        (7, 0x0102), (7, 0x7D8F)]
+    return dict(start=0x7705, main_coordinates=list(main), free_record_range=[0xA200, 0xA840],
+                cases=cases, scenario_count=len(cases), IRQ_modelled=False)
+
+
+def inspect_sp_table(archive, current):
+    with ZipFile(archive) as bundle:
+        origin, old, _ = read_entry(bundle.read('awk5.trd'), b'SP      C')
+    assert origin == 0x6000
+    # Первый перенос оставляет HL у начала второго блока, который возвращается на #6000.
+    assert old[0x36:0x43] == bytes.fromhex('21 43 60 11 00 42 D5 01 FA 01 ED B0 C9')
+    assert old[0x43:0x4F] == bytes.fromhex('31 00 C0 E5 11 00 60 01 95 1D ED B0')
+    shift = 0x6043 + 0x01FA - origin
+    memory = bytes(origin) + old[shift:shift + 0x1D95]
+    assert memory[0x76F7:0x7705] == bytes.fromhex('26 00 29 11 0A 76 19 7E 23 DD 6F 7E DD 67')
+    assert memory[0x7799:0x77A7] == current[0x7935:0x7943]
+    pointers = [int.from_bytes(memory[a:a+2], 'little') for a in range(0x760A, 0x762A, 2)]
+    cpu = Simulator(list(memory) + [0] * (65536-len(memory)))
+    for index, pointer in enumerate(pointers):
+        cpu.registers[:] = get_registers(dict(HL=0xFF00+index, SP=0xBFFE), None, False)
+        cpu.run(start=0x76F7, stop=0x7705)
+        assert cpu.registers[PC] == 0x7705 and cpu.registers[SP] == 0xBFFE
+        assert (cpu.registers[IXh] << 8 | cpu.registers[IXl]) == pointer
+    starts = sorted(set(pointers))
+    assert starts == [0x762A, 0x7634, *range(0x7646, 0x76BE, 10)]
+    templates = {}
+    for start, end in zip(starts, starts[1:] + [0x76BE]):
+        body = memory[start:end-2]
+        assert len(body) in (8, 16) and memory[end-2:end] == b'\xFF\x80'
+        templates[start] = dict(address=start, file_offset=start-origin+shift,
+            rows=[body[i:i+8].hex() for i in range(0, len(body), 8)],
+            model_offsets=list(body[6::8]), terminator_address=end-2)
+    assert templates[0x762A]['rows'] == ['000000000000bc00']
+    assert templates[0x7634]['rows'] == ['000070020000c000', '0000c4fc0000c42a']
+    common = memory[0x7646:0x76BE]
+    assert len(common) == 120 and common == current[0x77C3:0x783B]
+    cpu.memory[0xBFF8:0xC000] = [0x68, 0x24, 0x9C, 0x36, 0xD0, 0x47, 0xFF, 0x3F]
+    tail_cases = []
+    for template in templates.values():
+        for index in range(len(template['rows'])):
+            address = template['address']+8*index
+            terminal = address+8 == template['terminator_address']
+            stop = 0x3FFF if terminal else 0x7705
+            cpu.registers[:] = get_registers(dict(IX=address, SP=0xBFF8), None, False)
+            cpu.run(start=0x7799, stop=stop)
+            assert cpu.registers[PC] == stop and cpu.registers[SP] == (0xC000 if terminal else 0xBFFE)
+            assert (cpu.registers[IXh] << 8 | cpu.registers[IXl]) == address+8
+            tail_cases.append(dict(row_address=address, checked_address=address+9,
+                checked_value=memory[address+9], stop_PC=stop))
+    assert len(tail_cases) == 15 and sum(case['stop_PC'] == 0x7705 for case in tail_cases) == 1
+    return dict(member='awk5.trd', name='SP.C', sha256=sha256(old).hexdigest(),
+        origin=origin, relocated_source=origin+shift, relocated_bytes=0x1D95,
+        table_address=0x760A, table_file_offset=0x1847, selectors=pointers,
+        selector_cpu_cases=len(pointers), selector_cpu_start=0x76F7, selector_cpu_stop=0x7705,
+        templates=list(templates.values()), common_contiguous_bytes=len(common),
+        old_common_start=0x7646, current_common_start=0x77C3,
+        terminator_check=0x7799, current_terminator_check=0x7935, tail_cpu_cases=tail_cases,
+        observed_spawn_rows=inspect_sp_spawn_rows(old, memory, pointers, templates))
 
 
 def main():
@@ -124,16 +247,21 @@ def main():
         normalized_current_base=base,archived_absolute_addresses_proved=False,
         bytes_matched=192,serialized_sha256=sha256(serialized).hexdigest(),
         archived_word_terminators=16,terminator_word=0x80FF,rows=rows,declarations=declarations,
+        archived_sp_relocated_templates=inspect_sp_table(archive, bytes(memory)),
         current_model_names_match_count=sum(r['current_selector_matches_authored_name'] for r in rows),
         IST16_byte_alias_to_KN01pol1_preserved=True,
         current_EndCode_read=dict(address=read['address'],offset=read['offset'],hex='dd7e01fe80'),
         direct_terminator_predicate_reads_high_only=True,header_reader_byte_index_in_9e_proved=True,
         header_reader_prefix_hex='6f269e7e2c666f',
         standalone_low_FF_role_proved=False,all_indirect_consumers_excluded=False,
-        execution_model_run=False,native_execution=False,assembly_executed=False)
+        execution_model_run=True,native_execution=False,assembly_executed=False)
     path = ROOT/'Tools/Disasm/Reports/ArchivedStationTemplatesVerification.json'
     data = (json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode()
-    if path.exists():assert all(json.loads(data)[k] == v for k,v in json.loads(path.read_bytes()).items())
+    if path.exists():
+        previous = json.loads(path.read_bytes())
+        old_fields = previous.pop('archived_sp_relocated_templates', {})
+        assert all(result['archived_sp_relocated_templates'][key] == value for key, value in old_fields.items())
+        assert all(result[key] == value for key, value in previous.items() if key != 'execution_model_run')
     path.write_bytes(data)
     print(json.dumps(dict(passed=True,bytes=192,templates=16,word_terminators=16,matching_authored_models=15,IST16_current_model='KN01pol1'),ensure_ascii=False))
 

@@ -270,6 +270,7 @@ Template11:     FSpawnTemplateRow {
                     #00                                                         ; FSpawnTemplateRow.OffsetPhase1, исходное значение
                 }
                 ; Авторское DW #80FF, EndCode=80 завершает обход, роль младшего FF не установлена.
+                ; Чтение EndCode для ST16k в [достигнутом полёте](../../../Docs/ActionSpawnPhysicalRows.md#ограничители-при-достигнутом-создании-станции)
 End11:          FSpawnTemplateEnd {
                     #FF,                                                        ; младший FF слова #80FF, форматная роль не установлена, условный LD A,(BC) по #7B61 читает этот байт
                     #80                                                         ; код 80 завершает обход, это числовой код

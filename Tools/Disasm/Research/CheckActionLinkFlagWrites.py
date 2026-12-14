@@ -8,6 +8,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 import re
+from zipfile import ZipFile
 
 from CheckIntro import ROOT
 from CheckActionParameterActivation import flat_action
@@ -220,6 +221,52 @@ def inspect_indexed_operand_domain():
     return report
 
 
+def compare_pending_link_writers(disk, entry):
+    from CheckActionArchivedFileEnd import read_space_file
+    from CheckControlsArchivedHyperEffect import read_entry
+    from CheckControlsAuthorDemoHyperJump import MAIN, unpack
+
+    archives = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    space, _ = read_space_file(archives / 'ArchiveAwakenSpace.zip')
+    with ZipFile(archives / 'ArchiveAwakenAuthor.zip') as archive:
+        demo = unpack(archive.read('AWAKEN_D.SCL'), MAIN)
+    with ZipFile(archives / 'ArchiveAwakenSources.zip') as archive:
+        origin, sp, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
+    assert origin == 0x6000
+    start = entry['offset'] + 0x598
+    current = disk[start:start + 0x25]
+    fragment = bytes.fromhex('010C0009 CBC6 2B 4E361A 7DC6076F46')
+    assert current[:6] == bytes.fromhex('2100007DB4C8') and current[6:6 + len(fragment)] == fragment
+    assert current[-4:] == bytes.fromhex('79FE1AC8')
+
+    # Три слова после формирования связи зависят от раскладки кода и потоков AY.
+    offsets = (0x19, 0x1C, 0x1F)
+    new_operands = (0x635C, 0xEF3B, 0xECA9)
+    revisions = (
+        ('SPACE.SCL:SPACE.C', space, 0x78CA, (0x78CB, 0xEB12, 0xE8C1)),
+        ('AWAKEN_D.SCL:SPACE.C', demo, 0x6847, (0x6575, 0xF33B, 0xF0A9)),
+        ('awk5.trd:SP.C', sp, 0x6598, (0x635C, 0xEF4C, 0xECBA)),
+    )
+    comparisons = []
+    for name, image, address, old_operands in revisions:
+        block = bytearray(image[address - origin:address - origin + len(current)])
+        replacements = []
+        for offset, old, new in zip(offsets, old_operands, new_operands):
+            assert block[offset:offset + 2] == old.to_bytes(2, 'little')
+            assert current[offset:offset + 2] == new.to_bytes(2, 'little')
+            if old != new:
+                replacements.append(dict(archived_operand=address + offset, before=old, after=new))
+            block[offset:offset + 2] = new.to_bytes(2, 'little')
+        assert block == current
+        comparisons.append(dict(file=name, archived_storage_address=address,
+            set_bit0_storage_address=address + 10, normalized_operands=replacements,
+            matched_bytes=len(current), source_payload_sha256=sha256(image).hexdigest()))
+    return dict(current_runtime_entry=0x635B, current_runtime_set_bit0=0x6365,
+                current_file_offset=0x598, revisions=comparisons,
+                historical_storage_addresses_are_not_asserted_execution_addresses=True,
+                establishes_roles_of_high_bits=False)
+
+
 def main():
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -274,6 +321,7 @@ def main():
         source_map_sha256=sha256((ROOT / 'Tools/Disasm/Reports/SourceMap.json').read_bytes()).hexdigest(),
         qualified_writer_sites=17, named_indexed_reader_sites=2, writers=writers, readers=readers,
         bit_constants=BITS, cases=sum(counts.values()), case_counts=dict(counts),
+        pending_link_writer_lineage=compare_pending_link_writers(disk, entries[17]),
         all_256_old_flag_bytes=True, record_slots=[0, 12, 24],
         CPU_write_probe_passed=True, single_writer_exact_write_and_preserved_registers_checked=True,
         R_T_and_bus_cycle_sequence_not_independently_checked=True,

@@ -102,7 +102,7 @@ CompareContexts:LD HL, (@ActionOtherContext.Value.OtherFirst)
                 ; Проверка пятого байта при двух совпавших словах.
                 LD A, (@ActionParameterSeeds.Value.StepControl)
                 LD B, A
-                LD A, (@ActionContextIndex.Value.SelectedIndex)
+                LD A, (@ActionContextIndex.Value.PlanetIndex)
                 SBC A, B
                 JP NZ, @Action.RequestHyperJump.CopyContext                     ; переход, если пятые байты различаются, скопировать новый контекст
 
@@ -113,7 +113,7 @@ CopyContext:    LD HL, (@ActionOtherContext.Value.OtherFirst)
                 LD (@ActionParameterSeeds.Value.SeedFirst), HL
                 LD HL, (@ActionOtherContext.Value.OtherSecond)
                 LD (@ActionParameterSeeds.Value.SeedSecond), HL
-                LD A, (@ActionContextIndex.Value.SelectedIndex)
+                LD A, (@ActionContextIndex.Value.PlanetIndex)
                 LD (@ActionParameterSeeds.Value.StepControl), A
                 ; JP @Action.PrepareHyperJumpRelay.Entry, продолжение в PrepareHyperJumpRelay.asm
 

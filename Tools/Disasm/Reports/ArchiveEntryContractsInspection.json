@@ -362,7 +362,7 @@
     {
       "path": "Source/ArchiveStart/MultiplyByteWord.asm",
       "entry": "ArchiveStart.MultiplyByteWord.Entry",
-      "source_sha256": "a3d2743f91741206c515ee8816d61e7ba967018a6a0f2dfb708ca1f3bf09f6a6",
+      "source_sha256": "e040f15d0fbffdb830681e15c187f58112eafd6e7830e87218fe1afd02c19afd",
       "sections": {
         "In": true,
         "Out": true,
@@ -398,7 +398,7 @@
     {
       "path": "Source/ArchiveStart/PrepareLeftLayerUpdate.asm",
       "entry": "ArchiveStart.PrepareLeftLayerUpdate.Entry",
-      "source_sha256": "c062f3303455eec7f7d7e435b6611d27b69e5b13639534f5b79d697858068fd6",
+      "source_sha256": "8a311e7bd26f2df32dd9996ad141e52de2f1b42cef4acc4712716eb16b4ac0af",
       "sections": {
         "In": true,
         "Out": true,
@@ -410,7 +410,7 @@
     {
       "path": "Source/ArchiveStart/PrepareRightLayerUpdate.asm",
       "entry": "ArchiveStart.PrepareRightLayerUpdate.Entry",
-      "source_sha256": "347dcf9ba6f6596d0159f86ca1a7e9a25216f63620d7fd3526baa2c2a780fb4f",
+      "source_sha256": "53a1b5536c1fb0306c83500504ec6f046a53aa1df75a5cd98e4dc18906adf95f",
       "sections": {
         "In": true,
         "Out": true,
@@ -434,7 +434,7 @@
     {
       "path": "Source/ArchiveStart/RedrawLayerSelection.asm",
       "entry": "ArchiveStart.RedrawLayerSelection.Entry",
-      "source_sha256": "6b95fc31901acde2f6ac055df98ab0aa71b1c76b85f801ca8648a520fa3100ed",
+      "source_sha256": "8bdd3aca865f3cdb612fd0a6627278bb9834df28763e5516843131ea3bd3c6bf",
       "sections": {
         "In": true,
         "Out": true,
@@ -650,7 +650,7 @@
     {
       "path": "Source/ArchiveStart/WriteLastLayerTiles.asm",
       "entry": "ArchiveStart.WriteLastLayerTiles.Entry",
-      "source_sha256": "38f0e8233a243a37c9d7659e8b2022c5be51591d4645435268dbe21290dd0d76",
+      "source_sha256": "141555ea6d247301bc95a21ed1e63572d9dff0f9506e4cb8550bf30467e98052",
       "sections": {
         "In": true,
         "Out": true,

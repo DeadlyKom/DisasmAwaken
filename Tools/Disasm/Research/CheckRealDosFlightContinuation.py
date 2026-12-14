@@ -48,8 +48,12 @@ def inspect(total_frames=256, *, aim_input=False, mine_input=False, checkpoint=N
     candidate_events, state02_entries, state02_gates = {}, Counter(), Counter()
     candidate_queries = Counter()
     candidate_conversions, candidate_results, alias_reads, link_stores = Counter(), Counter(), Counter(), Counter()
+    field11_choices, overlay_returns, missile_window = Counter(), Counter(), Counter()
+    later_missile_checks = Counter()
+    player_panel_events = Counter()
     candidate_last = {offset: saved['banks'][2][offset] for offset in range(0x201C, 0x2027)}
     previous_pc = None
+    missile_window_from_field11 = False
     active = False
     frames = 64
     instruction_count = frame_instructions = accepted_interrupts = 0
@@ -72,6 +76,8 @@ def inspect(total_frames=256, *, aim_input=False, mine_input=False, checkpoint=N
         if trace_candidate_links:
             pc = cpu.registers[PC]
             code_bank = 5 if pc < 0x8000 else 2 if pc < 0xC000 else memory.o7ffd & 7
+            if 0x278C <= offset < 0x2795:
+                player_panel_events[kind,address,pc,code_bank,value] += 1
             if kind == 'read' and 0x2E80 <= offset < 0x2EC0:
                 alias_reads[(pc, code_bank, 0x8000 + offset, value)] += 1
             if kind == 'write' and 0x210B <= offset <= 0x270B and (offset - 0x210B) % 64 == 0:
@@ -178,6 +184,7 @@ def inspect(total_frames=256, *, aim_input=False, mine_input=False, checkpoint=N
     for opcode, operation in enumerate(tuple(cpu.opcodes)):
         def execute(operation=operation):
             nonlocal active, instruction_count, frame_instructions, previous_pc
+            nonlocal missile_window_from_field11
             pc = cpu.registers[PC]
             bank = 5 if pc < 0x8000 else 2 if pc < 0xC000 else memory.o7ffd & 7
             if (pc, bank) in entry_keys:
@@ -213,6 +220,33 @@ def inspect(total_frames=256, *, aim_input=False, mine_input=False, checkpoint=N
                 operation()
             finally:
                 active = False
+            if trace_candidate_links and bank == 0:
+                next_pc = cpu.registers[PC]
+                if pc == 0xF215:
+                    ix, cls, state, link = record_context()
+                    assert previous_pc == 0xF212 and cls>=0
+                    threshold = memory.banks[2][ix-0x8000+0x11]
+                    sample = cpu.registers[A]
+                    assert sample == cpu.registers[L]
+                    carry = bool(cpu.registers[F] & 1)
+                    assert carry == (sample<threshold)
+                    assert next_pc == (0xF217 if carry else 0xF222)
+                    field11_choices[ix,cls,state,link,threshold,sample,next_pc] += 1
+                elif pc == 0xF21A:
+                    carry = bool(cpu.registers[F] & 1)
+                    assert next_pc == (0xF21C if carry else 0xF21F)
+                    overlay_returns[carry,next_pc] += 1
+                elif pc == 0xF222:
+                    missile_window_from_field11 = previous_pc == 0xF215
+                elif pc == 0xF224 and missile_window_from_field11:
+                    sample = cpu.registers[A]
+                    assert next_pc == (0xF227 if sample==0xF0 else 0xF0F8)
+                    missile_window[sample,next_pc] += 1
+                    missile_window_from_field11 = next_pc == 0xF227
+                elif missile_window_from_field11 and pc in (0xF22A,0xF232,0xF239,0xF23C):
+                    later_missile_checks[pc,cpu.registers[A],next_pc] += 1
+                    if next_pc==0xF0F8 or pc==0xF23C:
+                        missile_window_from_field11 = False
             previous_pc = pc
         cpu.opcodes[opcode] = execute
     for frame in range(65, total_frames + 1):
@@ -227,6 +261,12 @@ def inspect(total_frames=256, *, aim_input=False, mine_input=False, checkpoint=N
         assert all(memory.banks[2][offset] == value for offset, value in candidate_last.items())
     assert len(ports.attempts) == initial_disk_reads
     assert (bytes(memory[0x9D4C:0x9D82]), bytes(memory[0x7017:0x704B])) == initial_key_tables
+    panel_start = bytes(saved['banks'][2][0x278C:0x2795])
+    panel_end = bytes(memory.banks[2][0x278C:0x2795])
+    if trace_candidate_links:
+        written_addresses = {address & 0x3FFF for kind,address,_,_,_ in player_panel_events if kind=='write'}
+        assert all(before==after or 0x278C+index in written_addresses
+                   for index,(before,after) in enumerate(zip(panel_start,panel_end,strict=True)))
     result = dict(passed=True, checkpoint_complete_frames=64, final_complete_frames=frames,
         additional_complete_frames=frames - 64, continuation_instructions=instruction_count,
         checkpoint_RAM_sha256=sha256(b''.join(saved['banks'])).hexdigest(),
@@ -271,6 +311,20 @@ def inspect(total_frames=256, *, aim_input=False, mine_input=False, checkpoint=N
             for (ix, cls, state, link, value, carry, from_cp, operand), count in sorted(state02_gates.items())],
         candidate_query_contexts=[dict(IX=ix, ClassCode=cls, StateCode=state, LinkedIndex=link, count=count)
             for (ix, cls, state, link), count in sorted(candidate_queries.items())],
+        field11_branch_trace=dict(enabled=trace_candidate_links,
+            comparisons=[dict(IX=ix,ClassCode=cls,StateCode=state,LinkedIndex=link,
+                threshold=threshold,random_L=sample,next_PC=next_pc,count=count)
+                for (ix,cls,state,link,threshold,sample,next_pc),count in sorted(field11_choices.items())],
+            linked_overlay_returns=[dict(carry=carry,next_PC=next_pc,count=count)
+                for (carry,next_pc),count in sorted(overlay_returns.items())],
+            initial_missile_window_test=[dict(random_L=sample,next_PC=next_pc,count=count)
+                for (sample,next_pc),count in sorted(missile_window.items())],
+            later_missile_window_checks=[dict(PC=pc,A=a,next_PC=next_pc,count=count)
+                for (pc,a,next_pc),count in sorted(later_missile_checks.items())]),
+        player_panel_trace=dict(enabled=trace_candidate_links,physical_bank=2,
+            before_hex=panel_start.hex(),after_hex=panel_end.hex(),
+            accesses=[dict(operation=kind,address=address,PC=pc,code_bank=bank,value=value,count=count)
+                      for (kind,address,pc,bank,value),count in sorted(player_panel_events.items())]),
         candidate_indirection=dict(enabled=trace_candidate_links,
             alias_base=0xAE80, initial_alias_hex=initial_alias,
             final_alias_hex=bytes(memory.banks[2][0x2E80:0x2EC0]).hex(),

@@ -195,7 +195,21 @@ def check_extended_original_copies(flat, objects, baseline):
     assert len(odd_cases) == 20 and len(odd_outside_file) == 108 and len(tail_cases) == 14
     assert max(row['destination_end'] for row in odd_cases) == 0xA016
     assert max(row['destination_end'] for row in tail_cases) == 0xA017
+    gip_start, gip_end = 0xE859, 0xE954
+    tail_aliases = [row for row in odd_cases if 0xE469 <= row['pointer'] < gip_end]
+    assert [(row['index'], row['pointer'], row['size']) for row in tail_aliases] == [
+        (0xB3, 0xE8D9, 123), (0xB5, 0xE8D9, 123)]
+    gip_stream, _, primitive_lengths = packet(objects, gip_start - origin)
+    assert len(gip_stream) == gip_end - gip_start
+    first_primitive = gip_start + 2 + 9 * 4 + 1
+    alias_start = first_primitive + sum(primitive_lengths[:0x13])
+    assert alias_start == 0xE8D9
+    assert objects[alias_start-origin:alias_start-origin+5] == bytes.fromhex('34 19 4B 41 05')
+    assert all(row['pointer'] + row['size'] == gip_end for row in tail_aliases)
     return dict(original_odd_entries_in_file=odd_cases, odd_entries_outside_logical_file=odd_outside_file,
+                odd_aliases_into_tail_packet=dict(indices=[row['index'] for row in tail_aliases],
+                    packet='GipPl', primitive_index=0x13, alias_start=alias_start,
+                    interpreted_header=0x1934, bytes_copied=123, source_end_exclusive=gip_end),
                 physical_tail_pointer_fixtures=tail_cases, game_reachability_proved=False,
                 bytes_compared_in_original_order=True)
 

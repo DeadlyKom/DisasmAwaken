@@ -371,13 +371,13 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
                     # Связь достигнутого CPU-адреса с неизменённым физическим ресурсом оригинального TRD.
                     source_map_bytes = (reports / 'SourceMap.json').read_bytes()
                     span = next(item for item in json.loads(source_map_bytes) if item['slot'] == 4 and item['offset'] == 0x94DE)
-                    assert span['kind'] == 'unclassified' and span['length'] == 2850
+                    assert span['kind'] == 'binary_resource' and span['length'] == 4
                     resource = (ROOT / span['path']).read_bytes()
                     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
                     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
                     source_entry = next(item for item in manifest['entries'] if item['slot'] == 4)
                     start = source_entry['offset'] + span['offset']
-                    assert resource == bytes(2850) == disk[start:start + len(resource)]
+                    assert resource == bytes(4) == disk[start:start + len(resource)]
                     assert sha256(disk).hexdigest() == manifest['sha256']
                     held_witness['first_tail_write'].update(original_slot=4, original_file_offset=0x94DE,
                         source_resource=span['path'], source_resource_sha256=sha256(resource).hexdigest(),

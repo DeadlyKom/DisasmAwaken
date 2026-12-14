@@ -184,7 +184,7 @@ def main():
     addresses = [(0x9802+5*index)&65535 for index in range(256)]
     target_fields = {0x9825+5*index:index for index in range(4)}
     aliases = [dict(ship_index=index,address=address,skimmer_index=target_fields[address],
-        field='FStationSkimmerTradeRow.Unknown00',original_value=sources[4][address-0x6000])
+        field='FStationSkimmerTradeRow.TableTonnage',original_value=sources[4][address-0x6000])
         for index,address in enumerate(addresses) if address in target_fields]
     assert [row['ship_index'] for row in aliases] == [7,8,9,10]
     assert addresses[6] == 0x9820 and addresses[11] == 0x9839
@@ -305,7 +305,7 @@ def main():
         aliases=aliases,previous_CPU_model=model_path.relative_to(ROOT).as_posix(),
         previous_CPU_model_sha256=sha256(model_path.read_bytes()).hexdigest(),
         current_reader_has_no_table_count_check=True,
-        conditional_current_reader_of_all_four_Unknown00_proved=True,
+        conditional_current_reader_of_all_four_TableTonnage_proved=True,
         ordinary_ship_selection_reaches_indices_7_to_10_proved=False,
         actual_skimmer_purchase_or_capacity_use_proved=False,
         fixed_base_reader_speed_exclusion=readers,
@@ -322,7 +322,7 @@ def main():
         assembly_executed=False,native_execution=False)
     (ROOT/'Tools/Disasm/Reports/ShipCapacitySkimmerAliasVerification.json').write_text(
         json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('Индексы корабельного читателя 7..10 читают Unknown00 четырёх CNSK, штатная достижимость не утверждается.')
+    print('Индексы корабельного читателя 7..10 читают TableTonnage четырёх CNSK, штатная достижимость не утверждается.')
 
 
 if __name__ == '__main__':

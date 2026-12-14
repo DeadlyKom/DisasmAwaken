@@ -10,14 +10,20 @@
 | Адрес | Физическая запись | Поля и исходные значения |
 |---|---|---|
 | 9BC6..9BC9 | [OtherContext](../Source/Action/Data/OtherContext.asm) | FContextWordPair, OtherFirst=4B38, OtherSecond=4AF4 |
-| 9BCA | [ContextIndex](../Source/Action/Data/ContextIndex.asm) | FContextPublishIndex.SelectedIndex=02 |
+| 9BCA | [ContextIndex](../Source/Action/Data/ContextIndex.asm) | FContextPublishIndex.PlanetIndex=02 |
 | 9BCD | [FlightStatus](../Source/Action/Data/FlightStatus.asm) | FFlightStatus.Code=00 |
 | 9BCE..9BCF | [RankScore](../Source/Action/Data/RankScore.asm) | FActionRankScore.Value=0000 |
 | 9BD2..9BD3 | [FlightTonnage](../Source/Action/Data/FlightTonnage.asm) | FFlightTonnage, Used=00, Capacity=28 |
 
 ## Сравнение и публикация
 
-[CompareContextWordPairs](../Source/Action/CompareContextWordPairs.asm) сравнивает OtherFirst с SeedFirst, при неравенстве сразу возвращает первую разность. Только при равенстве сравниваются OtherSecond и SeedSecond, с новым очищенным Carry. [ProjectWideVectors](../Source/Action/ProjectWideVectors.asm) при совпадении обеих пар использует SelectedIndex и затем увеличивает его на один для обратного счётчика. При несовпадении выбирает FE и также увеличивает на один. Эти локальные роли не доказывают названия планет, координат или допустимую игровую ёмкость.
+[CompareContextWordPairs](../Source/Action/CompareContextWordPairs.asm) сравнивает OtherFirst с SeedFirst, при неравенстве сразу возвращает первую разность. Только при равенстве сравниваются OtherSecond и SeedSecond, с новым очищенным Carry. [ProjectWideVectors](../Source/Action/ProjectWideVectors.asm) при совпадении обеих пар использует PlanetIndex и увеличивает его на один для обратного счётчика. При несовпадении выбирает FE и также увеличивает на один.
+
+PlanetIndex получает выбранный на станции номер планеты с нуля.
+Индексы 1 и 3 переданы исходной загрузкой после гиперперехода
+и выбрали соответствующие широкие векторы. Названия конкретных
+планет из этого поля не выводятся.
+[Подтверждённая адресация](ActionWideVectors.md#записи-выбранные-ключом-системы-в-полёте).
 
 ## Байт поправок и порогов
 

@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "28537b9160f9a8c87dd41deba82fd05ea0596fdfb2c06407891df380dd585762",
+  "producer_sha256": "f52465f7b623f6dca25467d80910ec1d6d01eaa8cf3a97212f29d632cde911e0",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "ROM_sha256": {
     "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
@@ -853,5 +853,27 @@
   "UI_ISR_entries": 41,
   "all_mouse_inputs_callbacks_or_IRQ_schedules_proved": false,
   "assembly_executed": false,
-  "native_execution": false
+  "native_execution": false,
+  "news_text_trace": {
+    "bank": 0,
+    "frames": 8,
+    "subscriber_rows": [
+      57572,
+      57954
+    ],
+    "decoded_messages": [
+      57954,
+      58158
+    ],
+    "end_exclusive": true,
+    "subscriber_reads": 0,
+    "writes": 0,
+    "decoded_message_reads": 209,
+    "reader_pcs": {
+      "41880": 36,
+      "48392": 173
+    },
+    "first_read_address": 57954,
+    "last_read_address": 58157
+  }
 }

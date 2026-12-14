@@ -2000,8 +2000,8 @@ Coefficient2    equ #6D2A                                                       
 Published0      equ #9B87                                                       ; старший байт первого результата выбранной записи
 Published1      equ #9B88                                                       ; старший байт второго результата выбранной записи
 Published2      equ #9B89                                                       ; старший байт третьего результата выбранной записи
-SelectedIndex   equ #9BCA                                                       ; индекс для публикации при совпадении пар контекста
-                assert SelectedIndex == @ActionContextIndex.Value.SelectedIndex
+PlanetIndex     equ #9BCA                                                       ; индекс выбранной планеты, задаёт строку публикации при совпадении ключей
+                assert PlanetIndex == @ActionContextIndex.Value.PlanetIndex
                 endmodule
 
 

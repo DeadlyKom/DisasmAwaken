@@ -4,6 +4,9 @@
 
 [InstallContractMapCallback](../Source/Station/InstallContractMapCallback.asm) устанавливает адрес [CenterContractMap](../Source/Station/CenterContractMap.asm) через общий ActivateInterfaceCallback. Само центрирование здесь не вызывается. [DrawContractButton](../Source/Station/DrawContractButton.asm) является изменяемой индексной обёрткой DrawCenteredItem.
 
+Место и индекс подписи унаследованы от прежней кнопки перехода
+к системе следующего абонента. [Сверка с архивной таблицей и исходным HELP](AuxiliaryMapPoints.md#заголовок-абонента-и-исходная-таблица-интерфейса).
+
 ## Локальный алгоритм
 
 CenterContractMap сначала записывает `DecodedMessageConst.AlienSignal=1` в `MissionOffer.Entry.MessageIndex`, затем читает изменяемый курсор из операнда `ContractMapState.Cursor`, исходно `#99A3`. При каждой попытке увеличивает HL и читает **абсолютный адрес ROM `#0001`**. Исходные инструкции `3A 01 00` не заменены чтением через HL.
@@ -21,6 +24,19 @@ CenterContractMap сначала записывает `DecodedMessageConst.Alien
 Из четырёх байтов читаются FirstWord в DE и SecondWord в HL. Исходный JR передаёт их в [CenterKeyAndRefreshMap](../Source/Station/CenterKeyAndRefreshMap.asm). Тот выбирает систему, получает вариант из первого совпадения списка A либо ноль, центрирует начало и выполняет [RefreshStoredMapPanels](../Source/Station/RefreshStoredMapPanels.asm), условную панель сведений и полный рисунок карты. Собственного запроса Pending в CenterContractMap нет.
 
 ## Две страницы локального 128.rom
+
+При [сквозном выборе кнопки мышью](../Tools/Disasm/Reports/ContractMapButtonMouseVerification.json)
+исходный BASIC запускает станцию через ПЗУ TR-DOS. Сначала
+мышь открывает карту, затем выбирает её кнопку «Контракт»
+в точке X=92, Y=180. Обработчик читает `#0001` дважды,
+затем четыре байта ключа предложения по `#98B0..#98B3`.
+Перерисовка читает каждый из восьми кодов по `#99A5..#99AC`
+ровно один раз из цикла `#C100`. Строки абонентов в банке 0
+в этом маршруте не читаются. Подготовка курсора, ключей и SP
+не подставляется моделью, ввод подаётся через порты мыши.
+
+Далее приведены отдельные локальные прогоны, в которых
+страница ROM выбирается на входной границе обработчика.
 
 [CheckContractMapRomPages.py](../Tools/Disasm/Research/CheckContractMapRomPages.py)
 исполняет локальный обработчик с обеими полными 16-килобайтными

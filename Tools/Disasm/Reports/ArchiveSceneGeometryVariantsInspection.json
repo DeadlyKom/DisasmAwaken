@@ -1,0 +1,229 @@
+{
+  "passed": true,
+  "original": {
+    "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "checked_streams": 35,
+    "direct": [
+      {
+        "image_offset": 572235,
+        "hex": "5c005a003a00cb000b00000000a10b0000",
+        "row_bytes": 92,
+        "usable_width": 90,
+        "max_x": 58,
+        "rows": 203,
+        "max_y": 11,
+        "initial_y": 0,
+        "unknown_0B": 0,
+        "initial_column": 41216,
+        "sprite_y_bias": 11,
+        "meter_gap_source": 0,
+        "geometry_consistent": true
+      }
+    ],
+    "packed": [],
+    "fighter_pairs": [
+      {
+        "image_offset": 571714,
+        "hex": "000000000000ff00000000000000c00000000000250c0000000000230000fefb02fefd02fefd04fefd01fefe10fefb02fefd02fefd01fefd04fefe10fefe08fefd08fe7f10fefd10000000de44000000000000010000000000ff00000000000000d00000000000340c0000000000360000feef08fedf08fedf04fedf10febf01feef08fedf08fedf10fedf04febf01febf04fedf02febf02fedf01000000de44000000000000",
+        "fighters": [
+          {
+            "side": 0,
+            "previous_width": 0,
+            "unknown08": 0,
+            "previous_height": 0,
+            "unknown0A": 0,
+            "bar_base": 49152,
+            "action_flags": 0
+          },
+          {
+            "side": 1,
+            "previous_width": 0,
+            "unknown08": 0,
+            "previous_height": 0,
+            "unknown0A": 0,
+            "bar_base": 53248,
+            "action_flags": 0
+          }
+        ]
+      }
+    ],
+    "packed_fighter_pairs": []
+  },
+  "members": [
+    {
+      "archive": "ArchiveAwakenAuthor.zip",
+      "member": "AWAKEN_D.SCL",
+      "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+      "checked_streams": 24,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveAwakenSDC.zip",
+      "member": "AWAK_SDC.SCL",
+      "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "checked_streams": 20,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk1.trd",
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "checked_streams": 5,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk2.trd",
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "checked_streams": 3,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk3.trd",
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "checked_streams": 0,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk4.trd",
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "checked_streams": 0,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk5.trd",
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "checked_streams": 19,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveAwakenSources.zip",
+      "member": "awk6.trd",
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "checked_streams": 16,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveAwakenSpace.zip",
+      "member": "SPACE.SCL",
+      "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "checked_streams": 0,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    },
+    {
+      "archive": "ArchiveMortalKombatDemo02.zip",
+      "member": "MKDEMO2.SCL",
+      "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+      "checked_streams": 0,
+      "direct": [
+        {
+          "image_offset": 214366,
+          "hex": "5c005a003a00cb000b00000000a10b0000",
+          "row_bytes": 92,
+          "usable_width": 90,
+          "max_x": 58,
+          "rows": 203,
+          "max_y": 11,
+          "initial_y": 0,
+          "unknown_0B": 0,
+          "initial_column": 41216,
+          "sprite_y_bias": 11,
+          "meter_gap_source": 0,
+          "geometry_consistent": true
+        }
+      ],
+      "packed": [],
+      "fighter_pairs": [
+        {
+          "image_offset": 213845,
+          "hex": "000000000000ff00000000000000c00000000000250c0000000000230000fefb02fefd02fefd04fefd01fefe10fefb02fefd02fefd01fefd04fefe10fefe08fefd08fe7f10fefd10000000de44000000000000010000000000ff00000000000000d00000000000340c0000000000360000feef08fedf08fedf04fedf10febf01feef08fedf08fedf10fedf04febf01febf04fedf02febf02fedf01000000de44000000000000",
+          "fighters": [
+            {
+              "side": 0,
+              "previous_width": 0,
+              "unknown08": 0,
+              "previous_height": 0,
+              "unknown0A": 0,
+              "bar_base": 49152,
+              "action_flags": 0
+            },
+            {
+              "side": 1,
+              "previous_width": 0,
+              "unknown08": 0,
+              "previous_height": 0,
+              "unknown0A": 0,
+              "bar_base": 53248,
+              "action_flags": 0
+            }
+          ]
+        }
+      ],
+      "packed_fighter_pairs": [],
+      "fighter_pair_catalogue_owner": {
+        "slot": 16,
+        "name": "ENGINE.C",
+        "file_start": 211731,
+        "file_offset": 2114,
+        "catalogue_parameter": 32768,
+        "runtime_origin": 16384
+      }
+    },
+    {
+      "archive": "ArchiveCity53.zip",
+      "member": "CITY53.SCL",
+      "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+      "checked_streams": 22,
+      "direct": [],
+      "packed": [],
+      "fighter_pairs": [],
+      "packed_fighter_pairs": []
+    }
+  ],
+  "scene_address": 19019,
+  "left_anchor": "eda0eda0eda0d115010000093d20b6c9",
+  "right_anchor": "3a8b4c3db72804328b4cc93e32328b4c",
+  "scene_parameters_wildcard_bytes": 17,
+  "new_height_and_nonzero_offset_0B_detected": true,
+  "fighter_anchors": [
+    "32202020202043424433202020202043",
+    "3a574a214f4abed03c32574ac93a554a"
+  ],
+  "fighter_pair_address": 18498,
+  "fighter_pair_wildcard_bytes": 166,
+  "control_both_records_accept_altered_unknown_bytes_and_flags": true,
+  "initial_scene_raster_bytes": 18676,
+  "all_possible_formats_covered": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -34,7 +34,9 @@ def read_descriptors(lines):
 
 def compare_interface(archive_path):
     with ZipFile(archive_path) as archive:
-        _, data, _ = read_entry(archive.read('awk6.trd'), b'OBJECT  a')
+        disk = archive.read('awk6.trd')
+        _, data, _ = read_entry(disk, b'OBJECT  a')
+        _, station_source, _ = read_entry(disk, b'DOS     a')
     lines = data.split(b'\r')
     marker = lines.index(b'Sur1')
     older = read_descriptors(lines[:marker])
@@ -42,7 +44,15 @@ def compare_interface(archive_path):
                   for line in lines[marker + 1:] if line.startswith(WORD)]
     assert len(list_words) == 14 and list_words[-1] == '#0101'
     assert set(list_words[:-1]) <= set(older)
-    assert not any(lines[marker + 19:])
+    terminator = lines.index(WORD + b'#0101;END', marker)
+    assert not any(lines[terminator + 1:])
+    root_lines = station_source.split(b'\r')
+    include = root_lines.index(b'\x06\x8c\x05n"OBJECT"')
+    assert root_lines[include - 4:include + 7] == [
+        b'\x06\x8c\x05n"OBJ"', b'\x06\x8c\x05n"DATAT"', b'', b'Objvec',
+        b'\x06\x8c\x05n"OBJECT"', b'', b'', b'END', b'\xb1' * 12,
+        b'\x06\x8c\x05v"LANG.C",#C000', b'\x06\x8c\x05n"LANG"',
+    ]
 
     station = payload(4)
     base, list_start = 0x90FD, 0x93DE
@@ -77,6 +87,10 @@ def compare_interface(archive_path):
                 authored_draw_handlers=list_words[:-1], current_draw_indices=indices,
                 exact_descriptor_matches_in_both_draw_lists=common, sentinel=words[-1],
                 author_object_source_ends_at_list=True, current_bytes_after_draw_list=len(station) - 0x93F4,
+                archived_source_boundary=dict(root='awk6.trd:DOS.a', object_include_line=include + 1,
+                    object_terminator_line=terminator + 1, end_label_line=include + 4,
+                    next_output_line=include + 6, next_output='LANG.C',
+                    root_context_hex=[line.hex() for line in root_lines[include - 4:include + 7]]),
                 original_purpose_of_entire_tail_proved=False, assembly_executed=False)
 
 

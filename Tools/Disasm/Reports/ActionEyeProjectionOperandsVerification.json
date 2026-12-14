@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "trace_model": "CheckSpawnCounterEyeContinuation.py",
+  "reproduced_trace_sha256": "fc4aaa12c98c3f82da9fc6f69482972762c660d38aeb3765b7ea9d076b5ed90a",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "near_guard_reads": [
+    {
+      "pc": 27200,
+      "address": 39834,
+      "value": 0,
+      "bank": 2
+    },
+    {
+      "pc": 27203,
+      "address": 39833,
+      "value": 0,
+      "bank": 2
+    },
+    {
+      "pc": 27223,
+      "address": 39838,
+      "value": 0,
+      "bank": 2
+    },
+    {
+      "pc": 27226,
+      "address": 39837,
+      "value": 0,
+      "bank": 2
+    }
+  ],
+  "near_copy_routing": [
+    {
+      "row_index": 9,
+      "row_address": 39827,
+      "EYE_STP_destinations": {
+        "39832": {
+          "copy_pc": 27662,
+          "work_address": 39714,
+          "matrix_operand_byte": 44886,
+          "work_byte_zeroed_before_matrix": false
+        },
+        "39833": {
+          "copy_pc": 27664,
+          "work_address": 39715,
+          "matrix_operand_byte": 44887,
+          "work_byte_zeroed_before_matrix": false
+        },
+        "39835": {
+          "copy_pc": 27667,
+          "work_address": 39716,
+          "matrix_operand_byte": null,
+          "work_byte_zeroed_before_matrix": true
+        },
+        "39836": {
+          "copy_pc": 27669,
+          "work_address": 39717,
+          "matrix_operand_byte": 44905,
+          "work_byte_zeroed_before_matrix": false
+        },
+        "39837": {
+          "copy_pc": 27671,
+          "work_address": 39718,
+          "matrix_operand_byte": 44906,
+          "work_byte_zeroed_before_matrix": false
+        }
+      }
+    },
+    {
+      "row_index": 10,
+      "row_address": 39839,
+      "EYE_STP_destinations": {
+        "39839": {
+          "copy_pc": 27653,
+          "work_address": 39710,
+          "matrix_operand_byte": null,
+          "work_byte_zeroed_before_matrix": true
+        },
+        "39840": {
+          "copy_pc": 27655,
+          "work_address": 39711,
+          "matrix_operand_byte": 44872,
+          "work_byte_zeroed_before_matrix": false
+        }
+      }
+    }
+  ],
+  "matrix_entry": 44867,
+  "evidence": "reproduced CPU reads and straight-line original instructions",
+  "CPU_execution": true,
+  "current_standalone_field_purpose_proved": false,
+  "normal_reachability_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

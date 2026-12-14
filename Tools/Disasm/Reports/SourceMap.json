@@ -3252,10 +3252,11 @@
     "slot": 4,
     "offset": 14596,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/04_STATIONF/Unclassified3904_3906.bin",
-    "origin": null,
-    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead"
+    "kind": "binary_resource",
+    "path": "Source/Station/Resources/SavedQuantityAliasPair.bin",
+    "origin": 39172,
+    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
+    "format": "STATION_SAVED_QUANTITY_ALIAS_PAIR"
   },
   {
     "slot": 4,
@@ -5613,9 +5614,19 @@
   {
     "slot": 4,
     "offset": 38110,
-    "length": 2850,
-    "path": "Source/Resources/04_STATIONF/Unclassified94DE_A000.bin",
-    "sha256": "12d7defbd58807134cb2e31923b59e598ed8ea7db415cd21e8a9d17c3faa9bff",
+    "length": 22,
+    "path": "Source/Station/Resources/InitialConditionalLongDrawListTail.bin",
+    "sha256": "6a4875ddaceaa91fb3369f0f6d962f77442daf1b1d97733457d12bcabdf79441",
+    "kind": "binary_resource",
+    "origin": 62686,
+    "format": "INITIAL_STATION_CONDITIONAL_LONG_DRAW_LIST_TAIL"
+  },
+  {
+    "slot": 4,
+    "offset": 38132,
+    "length": 2828,
+    "path": "Source/Resources/04_STATIONF/Unclassified94F4_A000.bin",
+    "sha256": "f1aa62389348c6f25dd117b86e2767bfae481c4c78d575deeca6bbc625375575",
     "kind": "unclassified",
     "origin": null
   },
@@ -10818,10 +10829,11 @@
     "slot": 11,
     "offset": 201,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/11_SAVE1/Unclassified00C9_00CB.bin",
-    "origin": null,
-    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead"
+    "kind": "binary_resource",
+    "path": "Source/Resources/11_SAVE1/SavedQuantityAliasPair.bin",
+    "origin": 201,
+    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
+    "format": "STATION_SAVED_QUANTITY_ALIAS_PAIR"
   },
   {
     "slot": 11,
@@ -11044,10 +11056,11 @@
     "slot": 12,
     "offset": 201,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/12_SAVE2/Unclassified00C9_00CB.bin",
-    "origin": null,
-    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead"
+    "kind": "binary_resource",
+    "path": "Source/Resources/12_SAVE2/SavedQuantityAliasPair.bin",
+    "origin": 201,
+    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
+    "format": "STATION_SAVED_QUANTITY_ALIAS_PAIR"
   },
   {
     "slot": 12,
@@ -11270,10 +11283,11 @@
     "slot": 13,
     "offset": 201,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/13_SAVE3/Unclassified00C9_00CB.bin",
-    "origin": null,
-    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead"
+    "kind": "binary_resource",
+    "path": "Source/Resources/13_SAVE3/SavedQuantityAliasPair.bin",
+    "origin": 201,
+    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
+    "format": "STATION_SAVED_QUANTITY_ALIAS_PAIR"
   },
   {
     "slot": 13,
@@ -11496,10 +11510,11 @@
     "slot": 14,
     "offset": 201,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/14_SAVE4/Unclassified00C9_00CB.bin",
-    "origin": null,
-    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead"
+    "kind": "binary_resource",
+    "path": "Source/Resources/14_SAVE4/SavedQuantityAliasPair.bin",
+    "origin": 201,
+    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
+    "format": "STATION_SAVED_QUANTITY_ALIAS_PAIR"
   },
   {
     "slot": 14,
@@ -11722,10 +11737,11 @@
     "slot": 15,
     "offset": 201,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/15_SAVE5/Unclassified00C9_00CB.bin",
-    "origin": null,
-    "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    "kind": "binary_resource",
+    "path": "Source/Resources/15_SAVE5/SavedQuantityAliasPair.bin",
+    "origin": 201,
+    "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+    "format": "STATION_SAVED_QUANTITY_ALIAS_PAIR"
   },
   {
     "slot": 15,
@@ -11948,10 +11964,11 @@
     "slot": 16,
     "offset": 201,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/16_SAVE0/Unclassified00C9_00CB.bin",
-    "origin": null,
-    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead"
+    "kind": "binary_resource",
+    "path": "Source/Resources/16_SAVE0/SavedQuantityAliasPair.bin",
+    "origin": 201,
+    "sha256": "b6222f1f408481f0b9bb1f659401253cdd9a9d9fd30c0517a223664875d50ead",
+    "format": "STATION_SAVED_QUANTITY_ALIAS_PAIR"
   },
   {
     "slot": 16,

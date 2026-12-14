@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "490e85172521b6e6bd5f6df879376181a3d9de94ccda6cd3eac2656135e1e321",
+  "producer_sha256": "695e10d9404a3bce6d6057243d5eaeca771394d9da599294f4d0e836195c1a58",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
@@ -745,6 +745,452 @@
       ]
     }
   ],
+  "centered_subscriber_paragraph": {
+    "address": 58539,
+    "TextIndex": 0,
+    "text": "Абонент\rВызов абонента с последующей интерактивной связью.",
+    "source_sha256": "eff2d07abc4e617e57e7f5f1797162bbc6a0e6bd69dafcc8ee696c5a25b82e79",
+    "news_button_selects_next_record": true,
+    "direct_callers": [
+      {
+        "PC": 31256,
+        "operation": "JP #C2DF",
+        "owner": "DrawShipTradeConfirmButton",
+        "path": "Source/Station/DrawShipTradeConfirmButton.asm",
+        "original_bound_item_indices": [
+          30
+        ],
+        "original_bound_TextIndex": [
+          22
+        ]
+      },
+      {
+        "PC": 31320,
+        "operation": "JP #C2DF",
+        "owner": "DrawSaleModeButton",
+        "path": "Source/Station/DrawSaleModeButton.asm",
+        "original_bound_item_indices": [
+          28
+        ],
+        "original_bound_TextIndex": [
+          10
+        ]
+      },
+      {
+        "PC": 31365,
+        "operation": "JP #C2DF",
+        "owner": "DrawPurchaseModeButton",
+        "path": "Source/Station/DrawPurchaseModeButton.asm",
+        "original_bound_item_indices": [
+          29
+        ],
+        "original_bound_TextIndex": [
+          11
+        ]
+      },
+      {
+        "PC": 31393,
+        "operation": "JP #C2DF",
+        "owner": "DrawHelpButton",
+        "path": "Source/Station/DrawHelpButton.asm",
+        "original_bound_item_indices": [
+          9
+        ],
+        "original_bound_TextIndex": [
+          21
+        ]
+      },
+      {
+        "PC": 31415,
+        "operation": "JP #C2DF",
+        "owner": "DrawGalaxyNewsButton",
+        "path": "Source/Station/DrawGalaxyNewsButton.asm",
+        "original_bound_item_indices": [
+          2
+        ],
+        "original_bound_TextIndex": [
+          1
+        ]
+      },
+      {
+        "PC": 31502,
+        "operation": "JP #C2DF",
+        "owner": "DrawGalaxyMapButton",
+        "path": "Source/Station/DrawGalaxyMapButton.asm",
+        "original_bound_item_indices": [
+          3
+        ],
+        "original_bound_TextIndex": [
+          2
+        ]
+      },
+      {
+        "PC": 31528,
+        "operation": "JP #C2DF",
+        "owner": "DrawEquipmentPurchase",
+        "path": "Source/Station/DrawEquipmentPurchase.asm",
+        "original_bound_item_indices": [
+          37
+        ],
+        "original_bound_TextIndex": [
+          11
+        ]
+      },
+      {
+        "PC": 31555,
+        "operation": "JP #C2DF",
+        "owner": "DrawEquipmentSale",
+        "path": "Source/Station/DrawEquipmentSale.asm",
+        "original_bound_item_indices": [
+          36
+        ],
+        "original_bound_TextIndex": [
+          10
+        ]
+      },
+      {
+        "PC": 31572,
+        "operation": "JP #C2DF",
+        "owner": "DrawFlightButton",
+        "path": "Source/Station/DrawFlightButton.asm",
+        "original_bound_item_indices": [
+          21
+        ],
+        "original_bound_TextIndex": [
+          40
+        ]
+      },
+      {
+        "PC": 31659,
+        "operation": "JP #C2DF",
+        "owner": "DrawStoredPointToggle",
+        "path": "Source/Station/DrawStoredPointToggle.asm",
+        "original_bound_item_indices": [
+          12
+        ],
+        "original_bound_TextIndex": [
+          14
+        ]
+      },
+      {
+        "PC": 31777,
+        "operation": "JP #C2DF",
+        "owner": "DrawSecondaryPointToggle",
+        "path": "Source/Station/DrawSecondaryPointToggle.asm",
+        "original_bound_item_indices": [
+          13
+        ],
+        "original_bound_TextIndex": [
+          15
+        ]
+      },
+      {
+        "PC": 31873,
+        "operation": "JP #C2DF",
+        "owner": "DrawClearRouteButton",
+        "path": "Source/Station/DrawClearRouteButton.asm",
+        "original_bound_item_indices": [
+          14
+        ],
+        "original_bound_TextIndex": [
+          16
+        ]
+      },
+      {
+        "PC": 31929,
+        "operation": "JP #C2DF",
+        "owner": "DrawStoredPointCycleButton",
+        "path": "Source/Station/DrawStoredPointCycleButton.asm",
+        "original_bound_item_indices": [
+          15
+        ],
+        "original_bound_TextIndex": [
+          17
+        ]
+      },
+      {
+        "PC": 31995,
+        "operation": "JP #C2DF",
+        "owner": "DrawContractButton",
+        "path": "Source/Station/DrawContractButton.asm",
+        "original_bound_item_indices": [
+          18
+        ],
+        "original_bound_TextIndex": [
+          20
+        ]
+      },
+      {
+        "PC": 32039,
+        "operation": "JP #C2DF",
+        "owner": "DrawCurrentMapCenterButton",
+        "path": "Source/Station/DrawCurrentMapCenterButton.asm",
+        "original_bound_item_indices": [
+          17
+        ],
+        "original_bound_TextIndex": [
+          19
+        ]
+      },
+      {
+        "PC": 32086,
+        "operation": "JP #C2DF",
+        "owner": "DrawRoutePositionButton",
+        "path": "Source/Station/DrawRoutePositionButton.asm",
+        "original_bound_item_indices": [
+          16
+        ],
+        "original_bound_TextIndex": [
+          18
+        ]
+      },
+      {
+        "PC": 32122,
+        "operation": "JP #C2DF",
+        "owner": "DrawSellControl",
+        "path": "Source/Station/DrawSellControl.asm",
+        "original_bound_item_indices": [
+          35
+        ],
+        "original_bound_TextIndex": [
+          13
+        ]
+      },
+      {
+        "PC": 32156,
+        "operation": "JP #C2DF",
+        "owner": "DrawContractPanelsButton",
+        "path": "Source/Station/DrawContractPanelsButton.asm",
+        "original_bound_item_indices": [
+          4
+        ],
+        "original_bound_TextIndex": [
+          3
+        ]
+      },
+      {
+        "PC": 32184,
+        "operation": "JP #C2DF",
+        "owner": "DrawTradePanelsButton",
+        "path": "Source/Station/DrawTradePanelsButton.asm",
+        "original_bound_item_indices": [
+          5
+        ],
+        "original_bound_TextIndex": [
+          4
+        ]
+      },
+      {
+        "PC": 32228,
+        "operation": "JP #C2DF",
+        "owner": "DrawEquipmentPanelsButton",
+        "path": "Source/Station/DrawEquipmentPanelsButton.asm",
+        "original_bound_item_indices": [
+          6
+        ],
+        "original_bound_TextIndex": [
+          5
+        ]
+      },
+      {
+        "PC": 32284,
+        "operation": "JP #C2DF",
+        "owner": "DrawShipControl",
+        "path": "Source/Station/DrawShipControl.asm",
+        "original_bound_item_indices": [
+          7
+        ],
+        "original_bound_TextIndex": [
+          7
+        ]
+      },
+      {
+        "PC": 32532,
+        "operation": "JP #C2DF",
+        "owner": "DrawLaunchButton",
+        "path": "Source/Station/DrawLaunchButton.asm",
+        "original_bound_item_indices": [
+          8
+        ],
+        "original_bound_TextIndex": [
+          9
+        ]
+      },
+      {
+        "PC": 40634,
+        "operation": "CALL #C2DF",
+        "owner": "ToggleItemFrame",
+        "path": "Source/Station/ToggleItemFrame.asm",
+        "original_bound_item_indices": [],
+        "original_bound_TextIndex": []
+      },
+      {
+        "PC": 43027,
+        "operation": "CALL #C2DF",
+        "owner": "SwitchItemContour",
+        "path": "Source/Station/SwitchItemContour.asm",
+        "original_bound_item_indices": [],
+        "original_bound_TextIndex": []
+      },
+      {
+        "PC": 43046,
+        "operation": "CALL #C2DF",
+        "owner": "SwitchItemContour",
+        "path": "Source/Station/SwitchItemContour.asm",
+        "original_bound_item_indices": [],
+        "original_bound_TextIndex": []
+      },
+      {
+        "PC": 43602,
+        "operation": "JP #C2DF",
+        "owner": "DrawNewMissionOfferButton",
+        "path": "Source/Station/DrawNewMissionOfferButton.asm",
+        "original_bound_item_indices": [
+          33
+        ],
+        "original_bound_TextIndex": [
+          6
+        ]
+      },
+      {
+        "PC": 49875,
+        "operation": "CALL #C2DF",
+        "owner": "DrawCenteredWithoutOwner",
+        "path": "Source/Station/DrawCenteredWithoutOwner.asm",
+        "original_bound_item_indices": [],
+        "original_bound_TextIndex": []
+      }
+    ],
+    "original_bound_callers_selecting_zero": [],
+    "generic_unbound_callers_possible": true
+  },
+  "demo_caption_text_scan": {
+    "encoding": "CP866",
+    "case_insensitive": true,
+    "disk_hits": {
+      "Вызов абонента": [
+        119195,
+        119475
+      ],
+      "Имя и Фамилия": [],
+      "Звездная Система": [],
+      "Абонент вне зоны досягаемости": [],
+      "Связь прервана": [],
+      "Вы арестованы спецслужбами": []
+    },
+    "decoded_streams": 35,
+    "decoded_hits": 0
+  },
+  "archived_subscriber_binding": {
+    "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+    "archive_member": "awk6.trd",
+    "archived_subscriber_button_bounds": [
+      10,
+      19,
+      5,
+      2
+    ],
+    "archived_news_button_bounds": [
+      15,
+      19,
+      5,
+      2
+    ],
+    "archived_subscriber_panel_bounds": [
+      0,
+      0,
+      15,
+      12
+    ],
+    "archived_callback": "BABON",
+    "registered_draw_handlers": [
+      "WFOTO_",
+      "WABON_"
+    ],
+    "renderer_caption_table": "TABON1",
+    "renderer_row_table": "NABONS",
+    "archived_photo_layout": {
+      "bank": 7,
+      "base": 59136,
+      "bytes_per_photo": 128,
+      "scanlines": 32,
+      "bytes_per_scanline": 4,
+      "addressing_slots": 50,
+      "end_exclusive": 65536,
+      "current_help_logical_end_exclusive": 61985,
+      "current_help_sector_end_exclusive": 62208,
+      "current_help_complete_logical_slots": 22,
+      "current_help_next_slot_logical_bytes": 33,
+      "current_help_complete_sector_slots": 24
+    },
+    "current_item_at_old_subscriber_button": 2,
+    "current_old_news_button_geometry_present": false,
+    "current_old_subscriber_panel_geometry_present": false
+  },
+  "archived_map_button_binding": {
+    "archived_declaration_lines": [
+      217,
+      218,
+      219,
+      220,
+      221,
+      222
+    ],
+    "archived_declaration_hex": [
+      "068c05680683302c30",
+      "068c05670683253031313030303030",
+      "068c056706833230",
+      "068c05680683424e41424f",
+      "068c0568068323313530422c2330323035",
+      "068c05680683424e41424f5f2c30"
+    ],
+    "archived_map_opener_line": 215,
+    "archived_map_opener_hex": "068c05200683038c2c424e41424f5f3a05344e45574f424a",
+    "archived_EventHandler": "BNABO",
+    "archived_DrawHandler": "BNABO_",
+    "archived_text_table": "Buttxt",
+    "archived_text_lines": [
+      470,
+      471,
+      472,
+      473
+    ],
+    "archived_text_hex": [
+      "2005672280a1aeada5ade2222c4352",
+      "068105672296a5ade2e0e3a5e220a8a7aea1e0a0a6a5ada8a520aaa0e0e2eb22",
+      "0681056722aee2adaee1a8e2a5abecadae20a7a2a5a7a4eb20e1aba5a4e3eee9a5a3ae2022",
+      "20056722a4aee1e2e3afadaea3ae20a0a1aeada5ade2a02e222c4554"
+    ],
+    "shared_saved_bounds": [
+      11,
+      21,
+      5,
+      2
+    ],
+    "shared_Flags": 96,
+    "shared_TextIndex": 20,
+    "current_item": {
+      "index": 18,
+      "address": 61981,
+      "bytes_hex": "000000006014bc7c0b150502f87c0000",
+      "TextIndex": 20,
+      "EventHandler": 31932,
+      "DrawHandler": 31992,
+      "event_function": "InstallContractMapCallback",
+      "draw_function": "DrawContractButton"
+    },
+    "current_registration_address": 31439,
+    "current_registration_hex": "21f87ccda9cb",
+    "current_event_code_hex": "c3bf7c21c67ccd21ccc9",
+    "current_draw_code_hex": "210000c3dfc2",
+    "current_callback": "CenterContractMap",
+    "current_text": "Контракт\rЦентрует изображение картыотносительно звезды следующего выбранного контракта.",
+    "current_text_address": 59736,
+    "current_help_historic_button_text": "АБОНЕНТ - переходит к следующей системе следующего абонента.",
+    "current_help_file_offset": 4443,
+    "current_help_disk_offset": 162907,
+    "current_help_historic_button_text_hex": "80818e8d858d92202d20afa5e0a5e5aea4a8e220aa20e1aba5a4e3eee9a5a920e1a8e1e2a5aca520e1aba5a4e3eee9a5a3ae20a0a1aeada5ade2a02e"
+  },
   "caption_index1_original_item": 2,
   "caption_index1_item_original_draw_tail": "210000c3dfc2",
   "caption_index1_item_uses_DrawCenteredItem": true,

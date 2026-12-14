@@ -1,22 +1,22 @@
 {
   "passed": true,
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "producer_sha256": "efb79a36fec0b68d97e70926e234fc6b994ba3c96a9e7d633f68765d76e3f628",
+  "producer_sha256": "66940d56a066b67305ae5c61ec83f9fb5fa62eeac8ef441b9ac08ad538783275",
   "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "indexed_source_sha256": {
     "Source/Action/ApproachTargetRecordAndResolve.asm": "139f42e21d33cb6a0ec5f68621a1d9941b3123c6da138bb924933f5f800505f9",
     "Source/Action/CreateCargoAndUpdateList.asm": "03c8022336e5087911b9c5aa2edd6f5126af061f64aeb632ae31d4ddf60e3686",
     "Source/Action/CreateLinkedMissileRecord.asm": "287033fe9eb4aa59f3eabf9b15b26529069a021c9eece79ca9b9a97a871177ae",
-    "Source/Action/FinishSpawnRecord.asm": "7e1a694632bfc0c1b28bd8fe51e87aebc3f3c7214e63cd0587cdd568614c3744",
-    "Source/Action/HandleLinkedTargetState.asm": "c6ef227ea58fa497d12397e5458ff2b9d2afcefb404fc471332e34e060e1fcd4",
+    "Source/Action/FinishSpawnRecord.asm": "b2fcfa6ac990aebbedc5e9286f83d227fb2518f55ac16921f2b7d9aea57fbeee",
+    "Source/Action/HandleLinkedTargetState.asm": "e7b126eb3db358d041760c4a7e7addfe92fe61f338d13fb0f458b5980b86efee",
     "Source/Action/ResumeVisualEffect.asm": "b295080b4fa71e397dbf1e9db281e14655c64e8e9281aaf7b7fb5ee28bb617b5",
     "Source/Action/SpawnAlternate.asm": "900f3e3be7ed9f38121fc73e4c691a489837e3691cefcf664feebf36eb89ab39",
     "Source/Action/SpawnLinkedClass9Records.asm": "4881473926d6edd42324a12919b0f50381db727954e027df96d2acf4cedb3e82",
-    "Source/Action/SpawnPeriodicClass3Record.asm": "1311acc938be43f0f25794272d52373f7eb7fa48a5ce6d9b02dee73be73ba80c",
+    "Source/Action/SpawnPeriodicClass3Record.asm": "5e86425162157029f36abd2be03a5ba774da9a3c669dfdf32a2ed34d49bad242",
     "Source/Action/StartSmallRecordEffect.asm": "7347e1977e976e2e70548810c53ff8d0b998c6f263324a0c855dd3656cc25249",
-    "Source/Action/StepTimedLinkedOverlay.asm": "130cc462c5c95568b3232283a2f48d79f2c6a76efe2a886d2505ffc90b2f4840",
-    "Source/Action/StepTimedRecordDecay.asm": "e1903acf0faa6af3c3db3fa2672724951f89d5d1cde415fb97236959ee364990",
+    "Source/Action/StepTimedLinkedOverlay.asm": "4e04c95cd2d101691d74f1266e79c9ba238250b88b83b7e982b8c90921e24088",
+    "Source/Action/StepTimedRecordDecay.asm": "6c16d365b4acbe388abbf966ec93eb76fa2c8e2dcf62f400665230500c35b6c7",
     "Source/Voxel/AllocateEffect.asm": "c43cd2e6f14efe78976b7917c03b50106674a6816af280ad87fc37c144e2cccf"
   },
   "cross_bank_indexed_operand_audit": {
@@ -267,12 +267,189 @@
         "operation": "JP #7E5A"
       }
     ],
-    "modified_code_registry_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
+    "modified_code_registry_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
     "registered_modifications": [],
     "initial_CP_flags_overwrite_verified": true,
     "original_code_and_no_IRQ_required": true,
     "computed_entries_returns_and_unregistered_code_writers_not_excluded": true,
     "globally_unreachable_in_all_contexts_proved": false
+  },
+  "archived_spawn_field": {
+    "author_symbol": "PSSK",
+    "author_parameter_comment": "СРЕДНЯЯ СКОРОСТРЕЛЬНОСТЬ КОРАБЛЕЙ",
+    "author_lines": {
+      "OBJGENER": [
+        375,
+        891
+      ],
+      "BODY": 668,
+      "three_d_tables": 160
+    },
+    "compared_initializer_bytes": 201,
+    "differing_address_bytes": [
+      [
+        32217,
+        215,
+        198
+      ],
+      [
+        32249,
+        236,
+        219
+      ],
+      [
+        32258,
+        222,
+        205
+      ],
+      [
+        32287,
+        238,
+        221
+      ],
+      [
+        32397,
+        176,
+        204
+      ],
+      [
+        32398,
+        171,
+        170
+      ]
+    ],
+    "archived": {
+      "member": "awk5.trd",
+      "file": "SP.C",
+      "writer": 44410,
+      "alternate_reader": 31486,
+      "stored_to_relative_offset": 31816,
+      "fixed_OR_operand": 32389
+    },
+    "current": {
+      "writer": 44199,
+      "alternate_reader": 31325,
+      "stored_to_OR_operand": 32228,
+      "corresponding_relative_offset": 31655
+    },
+    "energy_pair": {
+      "field_offsets": [
+        12,
+        13
+      ],
+      "author_symbols": [
+        "PSUEK",
+        "PMUEK"
+      ],
+      "author_comments": [
+        "СРЕДНИЙ УРОВЕНЬ ЭНЕРГИИ КОРАБЛЕЙ",
+        "МАКСИМАЛЬНЫЙ УРОВЕНЬ ЭНЕРГИИ КОРАБЛЕЙ"
+      ],
+      "archived_writer_pcs": [
+        44400,
+        44405
+      ],
+      "archived_alternate_reader_pcs": [
+        31528,
+        31533
+      ],
+      "archived_targets": [
+        31851,
+        31853
+      ],
+      "archived_target_opcodes": [
+        "JR C",
+        "POP DE"
+      ],
+      "archived_initializer_operands": [
+        32424,
+        32426
+      ],
+      "current_writer_pcs": [
+        44189,
+        44194
+      ],
+      "current_alternate_reader_pcs": [
+        31367,
+        31372
+      ],
+      "current_targets": [
+        32263,
+        32265
+      ],
+      "current_target_initial_values": [
+        50,
+        100
+      ]
+    },
+    "incompatible_class_initializers": {
+      "source": "awk1.trd:OBJGENER.a",
+      "source_lines": [
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939
+      ],
+      "source_hex": [
+        "068c05200683037e2c05832b5459504529",
+        "068c052c0683545f55464f",
+        "068c05c320474e523139",
+        "068c052c068337",
+        "068c05c320474e523139",
+        "068c0520068303832b454e45524759292c323430",
+        "068c0520068303832b4d454e45292c323530",
+        "068c0520068303832b4c5a53292c313130",
+        "068c0520068303832b464f52534147292c30",
+        "474e523139"
+      ],
+      "class_definition_lines": [
+        337,
+        338
+      ],
+      "class_symbols": {
+        "T_UFO": 6,
+        "T_UFO2": 7
+      },
+      "class_definition_hex": [
+        "545f55464f068705660682233036fe93948e",
+        "545f55464f32068605660682233037fe93948e32"
+      ],
+      "original_machine_bytes_hex": "dd7e12fe062014fe072010dd3613f0dd3622fadd36116edd362400",
+      "archived_start": 32483,
+      "current_start": 32322,
+      "byte_count": 27,
+      "writes": [
+        {
+          "archived_field": "ENERGY",
+          "current_field": "EffectReserve",
+          "immediate": 240
+        },
+        {
+          "archived_field": "MENE",
+          "current_field": "ReserveCeiling",
+          "immediate": 250
+        },
+        {
+          "archived_field": "LZS",
+          "current_field": "Unknown11",
+          "immediate": 110
+        },
+        {
+          "archived_field": "FORSAG",
+          "current_field": "OffsetScaleHigh",
+          "immediate": 0
+        }
+      ],
+      "sequential_branches_must_match_both_classes": true
+    },
+    "historical_source_and_compiled_destinations_differ": true,
+    "author_comment_used_as_current_global_field_name": false
   },
   "archived_lzs_ownership": {
     "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",

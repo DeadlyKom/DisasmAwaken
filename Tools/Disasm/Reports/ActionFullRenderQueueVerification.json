@@ -1,0 +1,523 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "modelled_active_records": 19,
+  "queue_capacity": 18,
+  "positive_control_CPU_accesses": 72,
+  "profiles": [
+    {
+      "extra_record_depth": 13312,
+      "refused_at": "Head",
+      "consumed": [
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "rendered": [
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "pool_unchanged_on_refusal": true,
+      "raster_sha256": "b07a51474f55c334b62425fdb0d5f4c9e9175cad22e4a8549d4e2d4007a744c0",
+      "preserved_bytes": 36,
+      "pool_tail": "00000000",
+      "accesses": [
+        {
+          "kind": "read",
+          "offset": 0,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 3,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 4,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 5,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 6,
+          "count": 36
+        },
+        {
+          "kind": "read",
+          "offset": 7,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 8,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 9,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 10,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 11,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 12,
+          "count": 36
+        },
+        {
+          "kind": "read",
+          "offset": 13,
+          "count": 36
+        },
+        {
+          "kind": "write",
+          "offset": 0,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 3,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 4,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 5,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 6,
+          "count": 36
+        },
+        {
+          "kind": "write",
+          "offset": 7,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 8,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 9,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 10,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 11,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 12,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 13,
+          "count": 18
+        }
+      ]
+    },
+    {
+      "extra_record_depth": 10560,
+      "refused_at": "Middle",
+      "consumed": [
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "rendered": [
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "pool_unchanged_on_refusal": true,
+      "raster_sha256": "b07a51474f55c334b62425fdb0d5f4c9e9175cad22e4a8549d4e2d4007a744c0",
+      "preserved_bytes": 36,
+      "pool_tail": "00000000",
+      "accesses": [
+        {
+          "kind": "read",
+          "offset": 0,
+          "count": 27
+        },
+        {
+          "kind": "read",
+          "offset": 3,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 4,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 5,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 6,
+          "count": 36
+        },
+        {
+          "kind": "read",
+          "offset": 7,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 8,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 9,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 10,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 11,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 12,
+          "count": 45
+        },
+        {
+          "kind": "read",
+          "offset": 13,
+          "count": 45
+        },
+        {
+          "kind": "write",
+          "offset": 0,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 3,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 4,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 5,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 6,
+          "count": 36
+        },
+        {
+          "kind": "write",
+          "offset": 7,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 8,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 9,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 10,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 11,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 12,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 13,
+          "count": 18
+        }
+      ]
+    },
+    {
+      "extra_record_depth": 8192,
+      "refused_at": "Tail",
+      "consumed": [
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "rendered": [
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "pool_unchanged_on_refusal": true,
+      "raster_sha256": "b07a51474f55c334b62425fdb0d5f4c9e9175cad22e4a8549d4e2d4007a744c0",
+      "preserved_bytes": 36,
+      "pool_tail": "00000000",
+      "accesses": [
+        {
+          "kind": "read",
+          "offset": 0,
+          "count": 36
+        },
+        {
+          "kind": "read",
+          "offset": 3,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 4,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 5,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 6,
+          "count": 36
+        },
+        {
+          "kind": "read",
+          "offset": 7,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 8,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 9,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 10,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 11,
+          "count": 18
+        },
+        {
+          "kind": "read",
+          "offset": 12,
+          "count": 53
+        },
+        {
+          "kind": "read",
+          "offset": 13,
+          "count": 53
+        },
+        {
+          "kind": "write",
+          "offset": 0,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 3,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 4,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 5,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 6,
+          "count": 36
+        },
+        {
+          "kind": "write",
+          "offset": 7,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 8,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 9,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 10,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 11,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 12,
+          "count": 18
+        },
+        {
+          "kind": "write",
+          "offset": 13,
+          "count": 18
+        }
+      ]
+    }
+  ],
+  "original_model_bank": true,
+  "prepared_records": true,
+  "native_execution": false,
+  "assembly_executed": false
+}

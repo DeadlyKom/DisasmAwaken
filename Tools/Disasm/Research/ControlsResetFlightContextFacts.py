@@ -95,7 +95,7 @@ def name_operands(region, address, operation):
         '(IX+#07)': '(IX + @FVisualEffect.State)',
         '(#9BC6)': '(@ActionOtherContext.Value.OtherFirst)',
         '(#9BC8)': '(@ActionOtherContext.Value.OtherSecond)',
-        '(#9BCA)': '(@ActionContextIndex.Value.SelectedIndex)',
+        '(#9BCA)': '(@ActionContextIndex.Value.PlanetIndex)',
         '(#9BC1)': '(@ActionParameterSeeds.Value.SeedFirst)',
         '(#9BC3)': '(@ActionParameterSeeds.Value.SeedSecond)',
         '(#9BC5)': '(@ActionParameterSeeds.Value.StepControl)',
