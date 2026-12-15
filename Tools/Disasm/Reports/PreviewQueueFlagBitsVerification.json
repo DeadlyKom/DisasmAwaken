@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "3d4417f28c84cc9c60e9c5876890ae75be7a8b06f19336bab760ae0660686264",
+  "producer_sha256": "4a19edaedaf20d67b3cccf2bdce106a3e391a2c88187876b65ade150a49518b1",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "original_D3D_payload_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
   "context_helper_sha256": {
@@ -227,6 +227,24 @@
   "queue_sorting_not_executed": true,
   "all_positions_angles_or_other_entry_paths_proved": false,
   "global_bits_unused_proved": false,
+  "two_node_flag_pairs": {
+    "passed": true,
+    "cases": 4096,
+    "visit_order": [
+      50958,
+      50944
+    ],
+    "transferred_pairs_checked_at_PC": 61187,
+    "distinct_flags0_and7_between_nodes": true,
+    "all_final_registers_and_RAM_except_three_literal_flag_copies_equal": true,
+    "literal_flag_copy_addresses": [
+      50945,
+      50959,
+      52986
+    ],
+    "prepared_two_node_queue": true,
+    "insertion_and_IRQ_executed": false
+  },
   "IRQ_executed": false,
   "assembly_executed": false,
   "native_execution": false

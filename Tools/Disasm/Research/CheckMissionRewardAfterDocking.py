@@ -11,9 +11,10 @@ import json
 from unittest.mock import patch
 
 import CheckActionStationTemplateFlight as flight
+from CheckAuxiliaryMarkerDockingRoundTrip import install
 from CheckAwakenBasicRun import BasicReadPorts
 from CheckBootBankFileReads import check_intro_transition, watch_addresses
-from CheckStationFlightCycle import DISK, ROOT, put
+from CheckStationFlightCycle import DISK, ROOT, payload, put
 from CheckStationTradeSavedTailMouse import owner_at, word
 from skoolkit.simutils import PC, SP
 
@@ -21,6 +22,8 @@ from skoolkit.simutils import PC, SP
 MISSION_BODY = bytes.fromhex('99 01 22 02 33 03 44 04')
 OFFER = range(0x98B0, 0x98C0)
 BODY = range(0x98B4, 0x98BC)
+FLIGHT_BODY = range(0x9C36, 0x9C3E)
+BUFFER_BODY = range(0x4079, 0x4081)
 WATCHED = dict.fromkeys((*OFFER, 0x984E, 0x984F, 0x9850, 0x9852, 0x99A3, 0x99A4), 2)
 
 
@@ -96,17 +99,26 @@ def inspect():
     dos = (ROOT / 'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom').read_bytes()
     symbols = json.loads((ROOT / 'Tools/Disasm/Reports/Symbols.json').read_bytes())
     dock = flight.dock_from_navigation
+    pre_docking_events = Counter()
+    body_events = Counter()
 
     def seed(cpu, *args, **kwargs):
         memory = cpu.memory
         assert bytes(memory[0x9BC1:0x9BC6]).hex() == flight.DESTINATION
-        put(memory, 0x9C32, bytes(memory[0x9BC1:0x9BC5]) + MISSION_BODY)
+        assert bytes(memory[FLIGHT_BODY.start:FLIGHT_BODY.stop]) == MISSION_BODY
+        pre_docking_events.update(body_events)
+        body_events.clear()
+        put(memory, 0x9C32, bytes(memory[0x9BC1:0x9BC5]))
         put(memory, 0x9D25, (1, 0))
         memory[0x9BD4] = 15
         assert memory[0x9C40] == 15
+        assert BODY.start - 0x983B == FLIGHT_BODY.start - 0x9BBD == BUFFER_BODY.start - 0x4000
         return dock(cpu, *args, **kwargs)
 
     def follow(cpu, ports, basic_rom, dos_rom, set_rom, *, mark_context):
+        assert bytes(cpu.memory[BODY.start:BODY.stop]) == bytes(len(BODY))
+        put(cpu.memory, BODY.start, MISSION_BODY)
+        install(cpu, body_events, set(BODY) | set(FLIGHT_BODY) | set(BUFFER_BODY))
         with patch.object(flight, 'dock_from_navigation', seed), \
                 patch.object(flight, 'open_news_after_docking', open_contracts):
             return flight.check_route(cpu, ports, basic_rom, dos_rom, set_rom,
@@ -116,9 +128,44 @@ def inspect():
         route = check_intro_transition(basic, dos, 0, mark_context=False, flight_check=follow)['flight_transition']
     result = route['docking']
     assert route['hyperjump']['accepted'] and result['docking_frame'] == 246
+    outbound = ((0x7EB0, BODY, BUFFER_BODY), (0x4240, BUFFER_BODY, FLIGHT_BODY),
+                (0x421E, FLIGHT_BODY, BUFFER_BODY), (0x423E, BUFFER_BODY, FLIGHT_BODY))
+    inbound = ((0xDD09, FLIGHT_BODY, BUFFER_BODY), (0x4229, BUFFER_BODY, BODY))
+
+    def check_transfers(transfers, events):
+        for pc, source, destination in transfers:
+            expected = Counter((mode, pc, address, value)
+                               for mode, region in (('read', source), ('write', destination))
+                               for address, value in zip(region, MISSION_BODY, strict=True))
+            observed = Counter({key: count for key, count in events.items()
+                                if key[1] == pc and (key[0] == 'read' and key[2] in source
+                                                    or key[0] == 'write' and key[2] in destination)})
+            assert observed == expected, (hex(pc), observed, expected)
+        return [dict(PC=pc, source=source.start, destination=destination.start, bytes=len(source))
+                for pc, source, destination in transfers]
+
+    outbound_transfers = check_transfers(outbound, pre_docking_events)
+    inbound_transfers = check_transfers(inbound, body_events)
+    flight_other_reads = Counter()
+    for (mode, pc, address, _), count in body_events.items():
+        if mode == 'read' and address in FLIGHT_BODY and pc != 0xDD09:
+            flight_other_reads[pc, address] += count
+    station_pops = ((0x9C02, 0xF1, "A'", (0x9C36,)), (0x9C04, 0xC1, 'BC', (0x9C37, 0x9C38)),
+                    (0x9C05, 0xD1, 'DE', (0x9C39, 0x9C3A)), (0x9C06, 0xE1, 'HL', (0x9C3B, 0x9C3C)),
+                    (0x9C07, 0xF1, 'F', (0x9C3D,)))
+    station = payload(4)
+    assert all(station[pc - 0x6000] == opcode for pc, opcode, _, _ in station_pops)
+    assert flight_other_reads == {(pc, address): 69 for pc, _, _, addresses in station_pops for address in addresses}
     return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
                 docking_frame=result['docking_frame'], arrived_system=flight.DESTINATION,
-                mission_seeded_after_navigation=True, source_docking_transfers_executed=True,
+                offer_body_prepared_before_departure=True, target_active_cargo_prepared_after_navigation=True,
+                offer_body_at_navigation_end=MISSION_BODY.hex(),
+                outbound_offer_body_transfers=outbound_transfers,
+                source_docking_transfers_executed=True, offer_body_transfers=inbound_transfers,
+                other_reads_at_flight_body_addresses=[dict(PC=pc, address=address, count=count)
+                                                      for (pc, address), count in sorted(flight_other_reads.items())],
+                station_irq_stack_aliases=[dict(PC=pc, restored=register, addresses=addresses)
+                                           for pc, _, register, addresses in station_pops],
                 original_station_callback_input=True, original_ROM_executed=True,
                 mission=result['station_news_panel_after_docking'], assembly_executed=False, native_execution=False)
 

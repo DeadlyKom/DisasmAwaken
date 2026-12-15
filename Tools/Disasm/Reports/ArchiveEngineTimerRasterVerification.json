@@ -11,6 +11,47 @@
     16
   ],
   "integrated_viewport_cases": 6,
+  "complete_timer_viewport_geometry": {
+    "viewports_per_metadata_value": 708,
+    "checked_viewports": 1416,
+    "compared_screen_bytes": 6144,
+    "source_metadata_profiles": [
+      [
+        203,
+        0,
+        0
+      ],
+      [
+        226,
+        199,
+        93
+      ]
+    ],
+    "timer_relative_scene_rows": [
+      174,
+      189
+    ],
+    "total_timer_scene_rows": [
+      174,
+      200
+    ],
+    "total_timer_scene_columns": [
+      15,
+      74
+    ],
+    "timer_full_width_screen_rows": [
+      2,
+      14
+    ],
+    "timer_meter_gap_screen_rows": [
+      15,
+      17
+    ],
+    "timer_BCD": 137,
+    "entire_bitmap_compared": true,
+    "original_scene_restored_after_every_case": true,
+    "keyboard_and_automatic_scene_start_executed": false
+  },
   "assembly_executed": false,
   "native_execution": false
 }

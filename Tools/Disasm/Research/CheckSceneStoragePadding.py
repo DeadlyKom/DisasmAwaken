@@ -41,7 +41,11 @@ def inspect():
     assert all(snapshot['banks'][bank][offset] == 0 for bank, offset in linear_padding | banked_padding)
     metadata = {(5, address - 0x4000): value for address, value in zip(FIELDS, (0xE2, 0xC7, 0x5D), strict=True)}
     values = {place: ((index * 17) % 255) + 1 for index, place in enumerate(sorted(source_guards))} | metadata
-    before = {place: snapshot['banks'][place[0]][place[1]] for place in values}
+    fighter_fields = (0x484A, 0x484C, 0x489D, 0x489F)
+    fighter_values = {(5, address - 0x4000): value
+                      for address, value in zip(fighter_fields, (0x41, 0x82, 0xC3, 0xFF), strict=True)}
+    before = {place: snapshot['banks'][place[0]][place[1]] for place in values.keys() | fighter_values.keys()}
+    assert all(before[place] == 0 for place in fighter_values)
 
     def profile(replacements):
         banks = [bytearray(bank) for bank in snapshot['banks']]
@@ -49,6 +53,7 @@ def inspect():
             banks[bank][offset] = value
         initial = before | replacements
         frames = []
+        dimension_pairs = set()
 
         def watch(cpu):
             normalized = [bytearray(bank) for bank in cpu.memory.banks]
@@ -56,20 +61,26 @@ def inspect():
                 assert normalized[bank][offset] == expected
                 normalized[bank][offset] = before[bank, offset]
             frames.append((list(cpu.registers), cpu.memory.o7ffd, sha256(b''.join(normalized)).hexdigest()))
+            dimension_pairs.add(tuple(normalized[5][address - 0x4000]
+                                      for address in (0x4849, 0x484B, 0x489C, 0x489E)))
 
         result = observe(snapshot | {'banks': banks}, EDGE_JUMPS,
-                         watched_storage=source_guards, frame_observer=watch)
+                         watched_storage=source_guards | fighter_values.keys(), frame_observer=watch)
         assert len(frames) == result['frame_count'] == 288
-        return result, frames
+        return result, frames, dimension_pairs
 
-    baseline, frames = profile({})
-    changed, variant = profile(values)
-    assert changed == baseline and variant == frames
+    baseline, frames, dimensions = profile({})
+    assert profile(values) == (baseline, frames, dimensions)
+    assert profile(fighter_values) == (baseline, frames, dimensions)
+    assert len(dimensions) > 1
     return dict(passed=True, original_disk_sha256=boot['original_disk_sha256'], frames_per_profile=len(frames),
                 linear_padding_bytes=len(linear_padding), banked_padding_bytes=len(banked_padding),
                 extra_row_bytes=len(extra_row), modified_metadata_value=list(metadata.values()),
                 all_addresses_unchanged_in_both_profiles=True, storage_reads=0, storage_writes=0,
                 equal_registers_and_normalized_RAM_per_frame=True,
+                previous_dimension_neighbour_comparison=dict(addresses=list(fighter_fields),
+                    modified_values=list(fighter_values.values()), frames=len(frames), accesses=0,
+                    observed_width_height_pairs_for_both_fighters=sorted(dimensions)),
                 frame_state_sha256=sha256(json.dumps(frames).encode()).hexdigest(),
                 positions=baseline['phases'], assembly_executed=False, native_execution=False)
 

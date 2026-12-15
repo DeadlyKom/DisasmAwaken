@@ -4,6 +4,7 @@ import hashlib
 import json
 
 from CheckInitialZeroTailAccesses import WatchedCPU
+from CheckUnclassifiedInitialAccesses import canonical_load_address
 from TraceFlight import Memory, PC, ROOT, main as trace
 
 
@@ -17,9 +18,9 @@ class RelocatedMemory(Memory):
         self.accesses = Counter()
 
     def observe(self, mode, address, value):
-        if not self.active or (address >= 0xC000 and self.o7ffd & 7 != 0):
+        if not self.active:
             return
-        binding = self.lookup.get(address)
+        binding = self.lookup.get(canonical_load_address(address, self.o7ffd & 7))
         if binding is None:
             return
         path, file_offset, original = binding
@@ -86,6 +87,7 @@ def main():
     )
     report = dict(passed=True, source_map_sha256=hashlib.sha256(source_map).hexdigest(), profiles=profiles,
                   real_core_relocations_verified=True, trdos_stub=True, no_keys=True,
+                  upper_window_fixed_bank_aliases_tracked=True,
                   complete_runtime_provenance=False, assembly_executed=False, native_execution=False)
     (reports / 'RelocatedUnclassifiedAccesses.json').write_text(json.dumps(report, indent=2) + '\n', 'utf-8')
     print(json.dumps({name: dict(watched=profile['watched_addresses'], accessed=len(profile['first']),

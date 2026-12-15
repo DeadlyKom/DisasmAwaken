@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from CheckArchiveEngineSource import ARCHIVE, ROOT, compare_source
+from CheckArchiveMenuHandoff import HandoffMemory, HandoffPorts, catalogue_fixture, check_handoff, model_rom_context
 from CheckArchiveResidualSpriteCode import check as boot_check
 from CheckBankStripArchiveConsumer import ArchivePorts, ExtendedMemory
 from CheckMusic import Simulator
@@ -38,7 +39,10 @@ def observe(snapshot, schedule=SCHEDULE, *, watched_storage=(), frame_observer=N
     field_accesses = Counter()
     storage_accesses = Counter()
 
-    class Memory(ExtendedMemory):
+    mode = snapshot.get('mode', 0)
+    memory_type = HandoffMemory if mode else ExtendedMemory
+
+    class Memory(memory_type):
         tracing = False
 
         def watch(self, mode, address):
@@ -62,17 +66,23 @@ def observe(snapshot, schedule=SCHEDULE, *, watched_storage=(), frame_observer=N
             self.watch('write', address)
             super().__setitem__(address, value)
 
-    class Keys(ArchivePorts):
+    port_type = HandoffPorts if mode else ArchivePorts
+
+    class Keys(port_type):
         keys = {}
 
         def read_port(self, registers, port):
             return 255 ^ self.keys.get(port, 0)
 
-    memory = Memory()
+    memory = Memory(mode) if mode else Memory()
     for bank, data in zip(memory.banks, snapshot['banks'], strict=True):
         bank[:] = data
     memory.roms = tuple(bytearray(rom) for rom in snapshot['roms'])
-    memory.out7ffd(snapshot['page'])
+    if mode:
+        memory.extended_page_bit = snapshot['extended_page_bit']
+        memory.atm_window_pages[:] = snapshot['atm_window_pages']
+    memory.out7ffd(snapshot.get('raw_7ffd', snapshot['page']))
+    assert memory.o7ffd == snapshot['page']
     metadata_before = bytes(memory.banks[5][address - 0x4000] for address in FIELDS)
     cpu = Simulator(memory)
     memory.cpu = cpu
@@ -83,6 +93,7 @@ def observe(snapshot, schedule=SCHEDULE, *, watched_storage=(), frame_observer=N
     phases = []
     background_reads = Counter()
     restored_rows = Counter()
+    dos_paged = False
     for count, keys in schedule:
         ports.keys = keys
         columns = Counter()
@@ -95,6 +106,14 @@ def observe(snapshot, schedule=SCHEDULE, *, watched_storage=(), frame_observer=N
             offset = column = None
             for _ in range(500000):
                 pc = regs[PC]
+                if mode == 2:
+                    # Отображение ROM меняется по адресу выборки, как при загрузке ENGINE.
+                    if dos_paged and pc >= 0x4000:
+                        memory.memory[0] = snapshot['basic_rom']
+                        dos_paged = False
+                    elif not dos_paged and 0x3D00 <= pc < 0x3E00:
+                        memory.memory[0] = snapshot['dos_rom']
+                        dos_paged = True
                 if pc == 0x4974:
                     assert offset is None
                     offset = memory[0x4A55]
@@ -143,7 +162,7 @@ def observe(snapshot, schedule=SCHEDULE, *, watched_storage=(), frame_observer=N
             assert positions == {(boundary, y): count for y, count in expected_offsets.items()}, phase
         assert {row for page, row in restored_rows if page == 14} == set(range(178, 188))
         assert sum(count for (page, _), count in restored_rows.items() if page == 14) == 960
-    return dict(phases=phases, frame_count=sum(row['frames'] for row in phases),
+    result = dict(phases=phases, frame_count=sum(row['frames'] for row in phases),
                 source_rows=ROWS, source_columns=STRIDE, viewport_columns_traced=59,
                 background_reads_472C=[dict(bank=page, column=column, reads=count)
                                        for (page, column), count in sorted(background_reads.items())],
@@ -151,12 +170,59 @@ def observe(snapshot, schedule=SCHEDULE, *, watched_storage=(), frame_observer=N
                                       for (page, row), count in sorted(restored_rows.items())],
                 background_padding_reads=padding_reads,
                 scene_metadata_accesses=0, SourceRows_and_Unknown0B_preserved=True)
+    if mode == 1:
+        assert {value for _, port, value in ports.paging_writes if port == 0x1FFD} == {0, 0x10}
+    if mode == 2:
+        assert {pc for pc, port, _ in ports.paging_writes if port == 0xFFF7} == {0x2A53}
+        assert not dos_paged
+    if mode:
+        result['paging_writes'] = [dict(PC=pc, port=port, value=value, count=count)
+                                   for (pc, port, value), count in sorted(ports.paging_writes.items())]
+    return result
+
+
+def inspect_machine_edge_jumps(mode):
+    captured = []
+    rom = model_rom_context(ROOT / 'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom')
+
+    def capture(cpu):
+        memory = cpu.memory
+        assert cpu.registers[PC] == 0x4030 and memory.mode == mode and memory[0x5F5E] == mode
+        captured.append(dict(banks=tuple(bytes(bank) for bank in memory.banks),
+            roms=tuple(bytes(image) for image in memory.roms), page=memory.o7ffd,
+            registers=tuple(cpu.registers), mode=mode, raw_7ffd=memory.raw_7ffd,
+            extended_page_bit=memory.extended_page_bit, atm_window_pages=tuple(memory.atm_window_pages),
+            basic_rom=rom[0], dos_rom=rom[1]))
+
+    disk, entries = catalogue_fixture()
+    boot = check_handoff(rom, disk, entries, mode=mode, engine_entry_observer=capture)
+    assert len(captured) == 1 and boot['mode_at_both_entries'] == mode
+    result = observe(captured[0], EDGE_JUMPS)
+    pentagon = json.loads((ROOT / 'Tools/Disasm/Reports/ReachedArchiveSceneEdgeJumpVerification.json').read_bytes())
+    for key in ('phases', 'background_reads_472C', 'background_rows_472C'):
+        assert json.loads(json.dumps(result[key])) == pentagon[key]
+    return result | dict(passed=True, machine='Scorpion' if mode == 1 else 'ATM-2', restored_catalogue_fixture=True,
+                         viewport_positions_and_background_reads_match_pentagon=True,
+                         original_disk_sha256=sha256((ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()).hexdigest(),
+                         initial_bank_sha256=[sha256(bank).hexdigest() for bank in captured[0]['banks']],
+                         assembly_executed=False, native_execution=False)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--edge-jumps', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--edge-jumps', action='store_true')
+    modes.add_argument('--scorpion-edge-jumps', action='store_true')
+    modes.add_argument('--atm-edge-jumps', action='store_true')
     args = parser.parse_args()
+    if args.scorpion_edge_jumps or args.atm_edge_jumps:
+        mode = 1 if args.scorpion_edge_jumps else 2
+        result = inspect_machine_edge_jumps(mode)
+        tag = 'Scorpion' if mode == 1 else 'Atm'
+        report = ROOT / 'Tools/Disasm/Reports' / f'ReachedArchiveScene{tag}EdgeJumpVerification.json'
+        report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        print(f"{result['machine']}: {result['frame_count']} кадров, истоки и границы фона проверены")
+        raise SystemExit(0)
     result = {}
 
     def capture(snapshot):

@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_wrapper_sha256": "6d8cc143ae413835506dfc5491943eef87583fd8508533bcf2f5169e3f0c443c",
+  "copies": [
+    {
+      "pc": 56053,
+      "file_offset": 23,
+      "source": 35840,
+      "source_bank": 2,
+      "destination": 49152,
+      "destination_bank": 6,
+      "initial_BC": 13312,
+      "count_source": "literal",
+      "transfers_if_opcode_survives": 13312
+    },
+    {
+      "pc": 56072,
+      "file_offset": 42,
+      "source": 50688,
+      "source_bank": 1,
+      "destination": 32768,
+      "destination_bank": 2,
+      "initial_BC": 0,
+      "count_source": "PackedLength",
+      "transfers_if_opcode_survives": 65536
+    },
+    {
+      "pc": 56083,
+      "file_offset": 53,
+      "source": 24576,
+      "source_bank": 5,
+      "destination": 57344,
+      "destination_bank": 1,
+      "initial_BC": 8192,
+      "count_source": "literal",
+      "transfers_if_opcode_survives": 8192
+    },
+    {
+      "pc": 56091,
+      "file_offset": 61,
+      "source": 32768,
+      "source_bank": 2,
+      "destination": 25600,
+      "destination_bank": 5,
+      "initial_BC": 0,
+      "count_source": "PackedLength",
+      "transfers_if_opcode_survives": 65536
+    },
+    {
+      "pc": 56123,
+      "file_offset": 93,
+      "source": 49152,
+      "source_bank": 6,
+      "destination": 35840,
+      "destination_bank": 2,
+      "initial_BC": 13312,
+      "count_source": "literal",
+      "transfers_if_opcode_survives": 13312
+    },
+    {
+      "pc": 56152,
+      "file_offset": 122,
+      "source": 57344,
+      "source_bank": 1,
+      "destination": 24576,
+      "destination_bank": 5,
+      "initial_BC": 8192,
+      "count_source": "literal",
+      "transfers_if_opcode_survives": 8192
+    }
+  ],
+  "direct_entry_only_until_first_OUT": true,
+  "later_bank_transfers_require_fixed_copy": true,
+  "bank_numbers_apply_to_start_addresses_only": true,
+  "zero_length_does_not_guarantee_completion": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -111,6 +111,62 @@ def check_companion_regions(flow, functions):
                 distinct_visual_effect_accesses=2, unregistered_indirect_accesses_excluded=False)
 
 
+def inspect_decay_state_initializers(flow, functions):
+    """Индексные записи по #0A и связь непосредственного State07 с таймером."""
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entries = {row['slot']: row for row in manifest['entries']}
+    regions = {'Action', 'ActionBoot', 'Controls', 'Voxel', 'ThreeD'}
+    aliases = {('Action', 0x6940): 'FActionWideVector.Component2.Byte2',
+               ('Voxel', 0xEC61): 'FVisualEffect.SavedHL',
+               ('Controls', 0xEC36): 'ControlsScrollPatchConst.TargetLow'}
+    register_writers = {0x65CD: 'SavedStateCode, проверен на равенство #0D',
+                        0xEFAF: 'SavedStateCode', 0xEFF9: 'SavedStateCode',
+                        0xF3D4: 'TimedResumeCode', 0xF840: 'выбор между #02 и #05'}
+    by_kind = {'direct_value': [], 'register_value': [], 'other_layout': []}
+    checked = 0
+    for region in flow:
+        if region['name'] not in regions:
+            continue
+        for row in region['instructions']:
+            checked += 1
+            data = bytes.fromhex(row['hex'])
+            start = entries[row['slot']]['offset'] + row['offset']
+            assert disk[start:start + len(data)] == data
+            match = re.fullmatch(r'LD \((IX|IY)\+#0A\),(#\w{2}|[ABCDEHL])', row['operation'])
+            if not match:
+                continue
+            site = region['name'], row['address']
+            function = next(item for item in functions if item['slot'] == row['slot']
+                            and item['offset'] <= row['offset'] < item['end_offset'])
+            name = aliases.get(site, 'FActionRecord.StateCode')
+            assert name in (ROOT / function['path']).read_text(encoding='utf-8'), (site, name)
+            fact = dict(region=site[0], pc=site[1], bytes=row['hex'], path=function['path'], field=name)
+            operand = match[2]
+            if site in aliases:
+                by_kind['other_layout'].append(fact)
+            elif operand.startswith('#'):
+                by_kind['direct_value'].append(dict(fact, value=int(operand[1:], 16)))
+            else:
+                by_kind['register_value'].append(dict(fact, operand=operand, source=register_writers[site[1]]))
+
+    assert {row['pc'] for row in by_kind['register_value']} == set(register_writers)
+    assert {(row['region'], row['pc']) for row in by_kind['other_layout']} == set(aliases)
+    assert [row['pc'] for row in by_kind['direct_value'] if row['value'] & 0x7F == 7] == [0xF720]
+    action = {row['address']: row for region in flow if region['name'] == 'Action'
+              for row in region['instructions']}
+    assert [action[pc]['hex'] for pc in (0xF720, 0xF724, 0xF728, 0xF66A)] == [
+        'dd360a07', 'dd361112', 'c9', 'dd3511']
+    table_entry = 0xEF50 + 2 * 7
+    runtime = flat_action()
+    assert int.from_bytes(bytes(runtime[table_entry:table_entry + 2]), 'little') == 0xF66A
+    return dict(instructions_checked=checked, sites=by_kind,
+                direct_state07_writer=0xF720, initial_counter_writer=0xF724, initial_counter=18,
+                state07_dispatch_word=table_entry, state07_target=0xF66A,
+                indirect_and_register_derived_state07_writes_excluded=False)
+
+
 def inspect_literal_record11_aliases():
     """Абсолютные байтовые/словные операнды и непосредственные указатели к #11 всех исходных слотов."""
     reports = ROOT / 'Tools/Disasm/Reports'
@@ -368,6 +424,7 @@ def main():
                   indexed_source_sha256={path: sha256((ROOT / path).read_bytes()).hexdigest()
                       for path in sorted({row['path'] for row in companion_regions['indexed_accesses']})},
                   cross_bank_indexed_operand_audit=companion_regions,
+                  indexed_decay_state_initializers=inspect_decay_state_initializers(flow, all_functions),
                   indexed_object_accesses=rows, excluded_visual_effect_access=0x6DF4,
                   indirect_pickup_reader=indirect + 8, indexed_contexts_audited=True,
                   unused_sequential_class_6_and_7_block=contradictory_tests,

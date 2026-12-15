@@ -590,5 +590,57 @@ def inspect_eye_state_bytes():
     return result
 
 
+def inspect_link_field_addresses():
+    """LinkFlags, Unknown11 и ReuseByte в шумовом ROM IRQ и верхних окнах."""
+    reports = ROOT / 'Tools/Disasm/Reports'
+    symbols = json.loads((reports / 'Symbols.json').read_bytes())
+    port_bytes = (reports / 'ActionNoiseRom128IrqOutputPortsInspection.json').read_bytes()
+    ports = json.loads(port_bytes)
+    assert ports['passed'] and ports['no_output_matching_7FFD_decode_mask_8002']
+    start = symbols['ActionObjectRecords.Record00']
+    marker = symbols['ActionObjectRecords.EndMarker']
+    assert (start, marker) == (0xA100, 0xA740)
+    offsets = {name: symbols[f'ActionObjectRecords.Record00.{name}'] - start
+               for name in ('LinkFlags', 'Unknown11', 'ReuseByte')}
+    assert offsets == {'LinkFlags': 0x0C, 'Unknown11': 0x11, 'ReuseByte': 0x18}
+    fixed = {name: [base + offset for base in range(start, marker + 1, 0x40)]
+             for name, offset in offsets.items()}
+    assert all(len(addresses) == 26 for addresses in fixed.values())
+    expected_aliases = {
+        'LinkFlags': {0xE38C: [0x035A], 0xE58C: [0x035A]},
+        'Unknown11': {0xE211: [0x0045, 0x035A], 0xE551: [0x0045]},
+        'ReuseByte': {0xE1D8: [0x02FC], 0xE518: [0x02FC]},
+    }
+    profiles = []
+    action = flat_action()
+    for path, extended in ((ROM48, False), (ROM128[1], True)):
+        profile = check_rom(path, action, extended=extended)
+        if extended:
+            assert profile['sha256'] == ports['rom_sha256']
+        fields = {}
+        for name, addresses in fixed.items():
+            assert all(not target_accesses(profile, address)['access_possible'] for address in addresses)
+            aliases = [row for address in addresses
+                       if (row := target_accesses(profile, address + 0x4000))['access_possible']]
+            assert {row['address']: row['indexed_pcs'] for row in aliases} == expected_aliases[name]
+            assert all(not (row['other_indirect_pcs'] or row['absolute_pcs'] or row['stack_access_possible'])
+                       for row in aliases)
+            fields[name] = [row | {'indexed_writers': sorted(IY_WRITERS.intersection(row['indexed_pcs']))}
+                            for row in aliases]
+        assert all(not row['indexed_writers'] for row in fields['LinkFlags'])
+        assert target_accesses(profile, 0xA72C)['access_possible']
+        profiles.append(dict(rom=profile['rom'], rom_sha256=profile['sha256'], upper_addresses=fields,
+                             adjacent_object_tail_positive_control=0xA72C, fixed_window_matches=[]))
+    digest = sha256((ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()).hexdigest()
+    result = dict(passed=True, original_disk_sha256=digest, addresses_by_field=fixed,
+                  checked_upper_shadow_offset=0x4000, profiles=profiles,
+                  upper_bank_for_noise_HALT=0, required_stack=HALT_SP,
+                  original_ROM_and_noise_IY_domain_required=True, reused_port_report_sha256=sha256(port_bytes).hexdigest(),
+                  other_IRQ_profiles_exhausted=False, CPU_executed=False, assembly_executed=False, native_execution=False)
+    output = reports / 'ActionNoiseIrqLinkedFieldsInspection.json'
+    output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    return result
+
+
 if __name__ == '__main__':
     main()

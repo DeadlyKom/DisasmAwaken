@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "ec9578cbb4df2563f956e3e749c251406e6865a4bff280af58378a4d61628c67",
+  "producer_sha256": "ec4b5a3b62afe3335b61c6fb38c009f260903a3ec0eb7fb6d37fc7b2e0f3cf59",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "author_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "archived_source": "awk6.trd:DATAT.a",
@@ -219,11 +219,382 @@
       "current_map_code_index_assigned": false
     }
   ],
+  "prepared_station_text_execution": {
+    "print_PC": 48392,
+    "glyph_PC": 44685,
+    "case_count": 34,
+    "profiles": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "records": [
+          {
+            "start": 57572,
+            "terminator": 57596,
+            "glyphs": 21,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              16
+            ]
+          },
+          {
+            "start": 57597,
+            "terminator": 57612,
+            "glyphs": 13,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              24
+            ]
+          },
+          {
+            "start": 57613,
+            "terminator": 57633,
+            "glyphs": 18,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              32
+            ]
+          },
+          {
+            "start": 57634,
+            "terminator": 57654,
+            "glyphs": 18,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              40
+            ]
+          },
+          {
+            "start": 57655,
+            "terminator": 57674,
+            "glyphs": 17,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              48
+            ]
+          },
+          {
+            "start": 57675,
+            "terminator": 57697,
+            "glyphs": 20,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              56
+            ]
+          },
+          {
+            "start": 57698,
+            "terminator": 57724,
+            "glyphs": 24,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              64
+            ]
+          },
+          {
+            "start": 57725,
+            "terminator": 57749,
+            "glyphs": 22,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              72
+            ]
+          },
+          {
+            "start": 57750,
+            "terminator": 57772,
+            "glyphs": 20,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              80
+            ]
+          },
+          {
+            "start": 57773,
+            "terminator": 57795,
+            "glyphs": 20,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              88
+            ]
+          },
+          {
+            "start": 57796,
+            "terminator": 57818,
+            "glyphs": 20,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              96
+            ]
+          },
+          {
+            "start": 57819,
+            "terminator": 57839,
+            "glyphs": 18,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              104
+            ]
+          },
+          {
+            "start": 57840,
+            "terminator": 57866,
+            "glyphs": 24,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              112
+            ]
+          },
+          {
+            "start": 57867,
+            "terminator": 57888,
+            "glyphs": 19,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              120
+            ]
+          },
+          {
+            "start": 57889,
+            "terminator": 57910,
+            "glyphs": 19,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              128
+            ]
+          },
+          {
+            "start": 57911,
+            "terminator": 57933,
+            "glyphs": 20,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              136
+            ]
+          },
+          {
+            "start": 57934,
+            "terminator": 57954,
+            "glyphs": 18,
+            "column_2": 112,
+            "cursor_after_LF": [
+              0,
+              144
+            ]
+          }
+        ],
+        "bitmap_sha256": "c8c7dfe65553245655c2770b173bbef0f72951c743d609f5f07a6b89ac88253e"
+      },
+      {
+        "origin": [
+          3,
+          5
+        ],
+        "records": [
+          {
+            "start": 57572,
+            "terminator": 57596,
+            "glyphs": 21,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              16
+            ]
+          },
+          {
+            "start": 57597,
+            "terminator": 57612,
+            "glyphs": 13,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              24
+            ]
+          },
+          {
+            "start": 57613,
+            "terminator": 57633,
+            "glyphs": 18,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              32
+            ]
+          },
+          {
+            "start": 57634,
+            "terminator": 57654,
+            "glyphs": 18,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              40
+            ]
+          },
+          {
+            "start": 57655,
+            "terminator": 57674,
+            "glyphs": 17,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              48
+            ]
+          },
+          {
+            "start": 57675,
+            "terminator": 57697,
+            "glyphs": 20,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              56
+            ]
+          },
+          {
+            "start": 57698,
+            "terminator": 57724,
+            "glyphs": 24,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              64
+            ]
+          },
+          {
+            "start": 57725,
+            "terminator": 57749,
+            "glyphs": 22,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              72
+            ]
+          },
+          {
+            "start": 57750,
+            "terminator": 57772,
+            "glyphs": 20,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              80
+            ]
+          },
+          {
+            "start": 57773,
+            "terminator": 57795,
+            "glyphs": 20,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              88
+            ]
+          },
+          {
+            "start": 57796,
+            "terminator": 57818,
+            "glyphs": 20,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              96
+            ]
+          },
+          {
+            "start": 57819,
+            "terminator": 57839,
+            "glyphs": 18,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              104
+            ]
+          },
+          {
+            "start": 57840,
+            "terminator": 57866,
+            "glyphs": 24,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              112
+            ]
+          },
+          {
+            "start": 57867,
+            "terminator": 57888,
+            "glyphs": 19,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              120
+            ]
+          },
+          {
+            "start": 57889,
+            "terminator": 57910,
+            "glyphs": 19,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              128
+            ]
+          },
+          {
+            "start": 57911,
+            "terminator": 57933,
+            "glyphs": 20,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              136
+            ]
+          },
+          {
+            "start": 57934,
+            "terminator": 57954,
+            "glyphs": 18,
+            "column_2": 144,
+            "cursor_after_LF": [
+              0,
+              144
+            ]
+          }
+        ],
+        "bitmap_sha256": "786151dc2ee5cfe0a3c5b0d544e6e1767e7f055ddb65377d1180ab166e7058d9"
+      }
+    ],
+    "final_row_external_LF": 57954,
+    "final_HL": 57955,
+    "original_bitmap_rasterization_checked": true,
+    "original_text_pointers_preserved": true,
+    "text_window_prepared": true,
+    "current_gameplay_caller_executed": false
+  },
   "current_NABONS_start": 57596,
   "current_NABONS_bytes": 358,
   "current_first_name_start": 57597,
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "constant_HL_prefix_inspection": {
     "method": "constant_only_straight_line_HL_prefixes",
@@ -5522,7 +5893,7 @@
   "current_ABONS_slot_to_text_row_association_proved": false,
   "Unknown02_to_Unknown09_gameplay_entities_established": false,
   "CPU_execution": true,
-  "game_CPU_execution": false,
+  "prepared_original_text_routine_executed": true,
   "assembly_executed": false,
   "native_execution": false
 }

@@ -52,6 +52,26 @@
       "case_bit_address": 65390
     }
   ],
+  "original_game_operands": {
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "original_instruction_count": 50959,
+    "absolute_load_and_store_count": 4315,
+    "both_bytes_of_word_and_address_wrap_checked": true,
+    "absolute_overlaps": [],
+    "hit_as_immediate_only": [
+      {
+        "region": "IntroUnpack",
+        "instruction": {
+          "address": 29844,
+          "operation": "LD DE,#FF01",
+          "hex": "1101ff",
+          "slot": 3,
+          "offset": 11412
+        }
+      }
+    ],
+    "other_indirect_writers_exhaustively_checked": false
+  },
   "profiles": [
     {
       "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",

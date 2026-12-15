@@ -934,6 +934,33 @@ def main():
                 assert mask(parity, column, mode, True) == (
                     255 >> column, pattern & ((255 << (8 - column)) & 255))
 
+    # У каждого бита три возможных действия: сбросить, оставить или установить.
+    # Для общего байта сведены только допустимые пары фаз левого и правого края.
+    edge_effects = Counter()
+    for parity in range(2):
+        for mode in range(8):
+            for left_phase in range(8):
+                left_keep, left_set = mask(parity, left_phase, mode, False)
+                right_keep, right_set = mask(parity, left_phase, mode, True)
+                left_outside = (255 << (8 - left_phase)) & 255
+                right_outside = 255 >> left_phase
+                for kind, keep, set_bits, outside in (
+                        ('left', left_keep, left_set, left_outside),
+                        ('right', right_keep, right_set, right_outside)):
+                    edge_effects[mode, kind, 'cases'] += 1
+                    edge_effects[mode, kind, 'outside_set_bits'] += (outside & set_bits).bit_count()
+                    edge_effects[mode, kind, 'outside_clear_bits'] += (outside & ~(keep | set_bits)).bit_count()
+                for right_phase in range(left_phase, 8):
+                    right_keep, right_set = mask(parity, right_phase, mode, True)
+                    keep = left_keep | right_keep
+                    set_bits = right_set & ~keep
+                    outside = left_outside | (255 >> right_phase)
+                    edge_effects[mode, 'shared', 'cases'] += 1
+                    edge_effects[mode, 'shared', 'outside_set_bits'] += (outside & set_bits).bit_count()
+                    edge_effects[mode, 'shared', 'outside_clear_bits'] += (outside & ~(keep | set_bits)).bit_count()
+    assert all(not edge_effects[mode, kind, name] for mode in range(5)
+               for kind in ('left', 'right', 'shared') for name in ('outside_set_bits', 'outside_clear_bits'))
+
     cases = 0
     effects_outside_span = 0
     for mode, (first, delta) in enumerate(PATTERNS):
@@ -978,6 +1005,10 @@ def main():
     report = dict(passed=True, cases=cases, literal_pairs=256, regular_pairs=160, irregular_pairs=96,
                   all_mode_indices_and_edge_pixel_phases=True, both_mask_pages_per_contour=True,
                   same_byte_and_separate_edges=True, changed_bits_outside_span=effects_outside_span,
+                  outside_span_by_mode=[dict(mode=mode, edge=kind, cases=edge_effects[mode, kind, 'cases'],
+                     force_set=edge_effects[mode, kind, 'outside_set_bits'],
+                     force_clear=edge_effects[mode, kind, 'outside_clear_bits'])
+                     for mode in range(8) for kind in ('left', 'right', 'shared')],
                   original_bitmap_and_literal_masks_agree=True, normal_game_use_of_modes_5_to_7_proved=False,
                   assembly_executed=False, native_execution=False)
     (ROOT / 'Tools/Disasm/Reports/PreviewEdgeMaskPagesVerification.json').write_text(

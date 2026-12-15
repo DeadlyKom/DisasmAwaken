@@ -11,6 +11,15 @@ from CheckInitialZeroTailAccesses import WatchedCPU
 from TraceFlight import Memory, PC, ROOT, main as trace
 
 
+def canonical_load_address(address, page):
+    """Адрес исходного отображения физического байта на момент загрузки файла."""
+    if address < 0xC000 or page == 0:
+        return address
+    if page in (2, 5):
+        return (0x8000 if page == 2 else 0x4000) + address - 0xC000
+    return None
+
+
 class RangeMemory(Memory):
     active = False
 
@@ -26,15 +35,17 @@ class RangeMemory(Memory):
                 self.lookup[address] = index
 
     def observe(self, address, mode, value):
-        if not self.active or (address >= 0xC000 and self.o7ffd & 7):
+        if not self.active:
             return
-        index = self.lookup[address]
+        source_address = canonical_load_address(address, self.o7ffd & 7)
+        index = self.lookup[source_address] if source_address is not None else None
         if index is None:
             return
         pc = self.registers[PC]
         code_bank = (self.o7ffd & 7) if pc >= 0xC000 else None
         self.visits[index][mode, pc, code_bank] += 1
-        self.first[index].setdefault(address, (mode, pc, value, self.source[address - 0x6000]))
+        self.first[index].setdefault(address, (mode, pc, value, self.source[source_address - 0x6000]))
+
 
     def __getitem__(self, address):
         value = super().__getitem__(address)
@@ -55,6 +66,19 @@ def main(*, report_name='UnclassifiedInitialAccesses.json'):
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
     assert hashlib.sha256(disk).hexdigest() == manifest['sha256']
     entries = {row['slot']: row for row in manifest['entries']}
+    # Команда CPU обращается через верхнее окно к нижнему физическому адресу банка 2.
+    controls = RangeMemory(bytes(0xA000), [dict(offset=0x3907, length=1)])
+    controls_cpu = WatchedCPU(controls, {'PC': 0x6100})
+    controls.registers = controls_cpu.registers
+    for location, value in enumerate(bytes.fromhex('3A 07 D9 32 07 D9'), 0x6100):
+        controls[location] = value
+    for page in (0, 1, 2, 5):
+        controls.out7ffd(0x10 | page)
+        controls_cpu.registers[PC] = 0x6100
+        controls_cpu.run()
+        controls_cpu.run()
+    assert dict(controls.visits) == {0: Counter({('read', 0x6100, None): 1, ('write', 0x6103, None): 1})}
+    assert controls.first[0] == {0xD907: ('read', 0x6100, 0, 0)}
     profiles = {}
     for profile, slot, filename, entry, frames in (
         ('station', 4, '04_STATIONF.C.bin', 0x6300, 8),
@@ -96,6 +120,9 @@ def main(*, report_name='UnclassifiedInitialAccesses.json'):
                  trace_harness_sha256=hashlib.sha256((Path(__file__).parent / 'TraceFlight.py').read_bytes()).hexdigest(),
                  CPU_observer_sha256=hashlib.sha256((Path(__file__).parent / 'CheckInitialZeroTailAccesses.py').read_bytes()).hexdigest(),
                  all_runtime_aliases_tracked=False, semantic_classification_performed=False,
+                 upper_window_fixed_bank_aliases_tracked=True,
+                 alias_controls=dict(cpu_read_and_same_value_write_address=0xD907, matching_page=2,
+                                     nonmatching_pages=[0, 1, 5]),
                  trdos_stub=True, native_execution=False, assembly_executed=False)
     (reports / report_name).write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(profiles, indent=2))

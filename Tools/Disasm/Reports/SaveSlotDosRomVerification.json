@@ -18,7 +18,53 @@
         ]
       ],
       "bytes_transferred": 512,
-      "final_iff": 1
+      "final_iff": 1,
+      "offsets_with_unresolved_role": [
+        204,
+        206
+      ],
+      "original_read": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 0
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 0
+        }
+      ],
+      "patterned_write": [
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39175,
+          "value": 252
+        },
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39177,
+          "value": 70
+        }
+      ],
+      "patterned_reload": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 252
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 70
+        }
+      ]
     },
     {
       "row": 1,
@@ -34,7 +80,53 @@
         ]
       ],
       "bytes_transferred": 512,
-      "final_iff": 1
+      "final_iff": 1,
+      "offsets_with_unresolved_role": [
+        204,
+        206
+      ],
+      "original_read": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 0
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 0
+        }
+      ],
+      "patterned_write": [
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39175,
+          "value": 7
+        },
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39177,
+          "value": 81
+        }
+      ],
+      "patterned_reload": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 7
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 81
+        }
+      ]
     },
     {
       "row": 2,
@@ -50,7 +142,53 @@
         ]
       ],
       "bytes_transferred": 512,
-      "final_iff": 1
+      "final_iff": 1,
+      "offsets_with_unresolved_role": [
+        204,
+        206
+      ],
+      "original_read": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 0
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 0
+        }
+      ],
+      "patterned_write": [
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39175,
+          "value": 18
+        },
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39177,
+          "value": 92
+        }
+      ],
+      "patterned_reload": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 18
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 92
+        }
+      ]
     },
     {
       "row": 3,
@@ -66,7 +204,53 @@
         ]
       ],
       "bytes_transferred": 512,
-      "final_iff": 1
+      "final_iff": 1,
+      "offsets_with_unresolved_role": [
+        204,
+        206
+      ],
+      "original_read": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 0
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 0
+        }
+      ],
+      "patterned_write": [
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39175,
+          "value": 29
+        },
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39177,
+          "value": 103
+        }
+      ],
+      "patterned_reload": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 29
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 103
+        }
+      ]
     },
     {
       "row": 4,
@@ -82,7 +266,53 @@
         ]
       ],
       "bytes_transferred": 512,
-      "final_iff": 1
+      "final_iff": 1,
+      "offsets_with_unresolved_role": [
+        204,
+        206
+      ],
+      "original_read": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 0
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 0
+        }
+      ],
+      "patterned_write": [
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39175,
+          "value": 40
+        },
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39177,
+          "value": 114
+        }
+      ],
+      "patterned_reload": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 40
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 114
+        }
+      ]
     },
     {
       "row": 5,
@@ -98,7 +328,53 @@
         ]
       ],
       "bytes_transferred": 512,
-      "final_iff": 1
+      "final_iff": 1,
+      "offsets_with_unresolved_role": [
+        204,
+        206
+      ],
+      "original_read": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 0
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 0
+        }
+      ],
+      "patterned_write": [
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39175,
+          "value": 51
+        },
+        {
+          "operation": "read",
+          "pc": 16337,
+          "address": 39177,
+          "value": 125
+        }
+      ],
+      "patterned_reload": [
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39175,
+          "value": 51
+        },
+        {
+          "operation": "write",
+          "pc": 16364,
+          "address": 39177,
+          "value": 125
+        }
+      ]
     }
   ],
   "missing_file_profiles": [
@@ -313,6 +589,113 @@
         }
       ]
     }
+  },
+  "reached_route_save_roundtrip": {
+    "SAVE_slot": 16,
+    "sectors": [
+      [
+        57,
+        10
+      ],
+      [
+        57,
+        11
+      ]
+    ],
+    "results": [
+      {
+        "Layout": 42,
+        "record_starts": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "order_bytes": "00050a0f14191e23282d",
+        "restored_block_sha256": "8db0fd82f6426b2b1a557b51d9fa05980024e63319838f5a27585cb0af873f0d"
+      },
+      {
+        "Layout": 32,
+        "record_starts": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "order_bytes": "00050a0f14191e23282d",
+        "restored_block_sha256": "bfb11700f6538b8f05540bcbc27e60cff938adb591fd0ce8fb2a6a44c74b1565"
+      }
+    ],
+    "route_input_ports_only": true,
+    "menu_save_and_load_entrances_prepared": true,
+    "full_512_bytes_restored_in_each_profile": true
+  },
+  "map_clip_state_isolation": {
+    "SAVE_slot": 16,
+    "sector_transfers": [
+      [
+        57,
+        10
+      ],
+      [
+        57,
+        11
+      ]
+    ],
+    "state_block_sha256": "c6581623844f5d7300a6148605a9f89a6870db88672d6726b85a6787ff2c6c73",
+    "profiles": [
+      {
+        "initial_seen_flags": 8,
+        "operations": [
+          {
+            "command": 6,
+            "full_bank1_preserved": true,
+            "seen_flags": 8,
+            "block_code": 1
+          },
+          {
+            "command": 5,
+            "full_bank1_preserved": true,
+            "seen_flags": 8,
+            "block_code": 1
+          }
+        ]
+      },
+      {
+        "initial_seen_flags": 0,
+        "operations": [
+          {
+            "command": 6,
+            "full_bank1_preserved": true,
+            "seen_flags": 0,
+            "block_code": 1
+          },
+          {
+            "command": 5,
+            "full_bank1_preserved": true,
+            "seen_flags": 0,
+            "block_code": 1
+          }
+        ]
+      }
+    ],
+    "original_mark_generated_by_mouse": true,
+    "second_profile_uses_original_zero_mark_as_control": true,
+    "same_disk_contents_for_both_seen_flag_values": true,
+    "prepared_save_load_entries": true,
+    "writes_in_memory_only": true
   },
   "rom_interrupt_enablers": [
     16123,

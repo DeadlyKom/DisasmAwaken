@@ -1,9 +1,11 @@
 """Проверка прямых блоковых переносов, пересекающих окна старого загрузчика."""
 from collections import Counter
+from hashlib import sha256
 import json
 import re
 
 from CheckIntro import ROOT, execute, original_memory
+from CheckStationFlightCycle import DISK, payload
 
 
 PAIRS = ('HL', 'DE', 'BC')
@@ -114,6 +116,48 @@ def check_intro_overlap(transfers):
                 saved_sp_position_hex=bytes(memory[0x5E33:0x5E35]).hex())
 
 
+def inspect_wrapper_copies(flow):
+    base = 0xDADE
+    original = payload(23)[:127]
+    controls = next(region for region in flow if region['name'] == 'Controls')
+    code = [row for row in controls['instructions'] if base <= row['address'] < base + len(original)]
+    assert b''.join(bytes.fromhex(row['hex']) for row in code) == original
+    instructions = {row['address']: row['operation'] for row in code}
+    pages = ((0xDAE9, 0xDAE4, 0x16), (0xDAFA, 0xDAF8, 0x11), (0xDB2F, 0xDB2D, 0x16),
+             (0xDB40, 0xDB3E, 0x10), (0xDB49, 0xDB47, 0x11))
+    assert {pc for pc, op in instructions.items() if op == 'OUT (C),A'} == {pc for pc, _, _ in pages}
+    assert all(instructions[load] == f'LD A,#{value:02X}' for _, load, value in pages)
+    assert [instructions[pc] for pc in (0xDB06, 0xDB07, 0xDB15, 0xDB16, 0xDB17, 0xDB1A)] == [
+        'PUSH BC', 'PUSH DE', 'POP HL', 'POP BC', 'LD DE,#6400', 'PUSH DE']
+    assert [instructions[pc] for pc in (0xDB20, 0xDB26, 0xDB43, 0xDB4C, 0xDB5A)] == [
+        'CALL #AB23', 'CALL #6500', 'CALL #D10A', 'CALL #C870', 'JP #6000']
+    source_and_target = {
+        0xDAF5: (0x8C00, 0xC000, 0x3400), 0xDB08: (0xC600, 0x8000, 0),
+        0xDB13: (0x6000, 0xE000, 0x2000), 0xDB1B: (0x8000, 0x6400, 0),
+        0xDB3B: (0xC000, 0x8C00, 0x3400), 0xDB58: (0xE000, 0x6000, 0x2000),
+    }
+    copies = [row for row in scan([controls]) if base <= row['pc'] < base + len(original)]
+    assert [row['pc'] for row in copies] == list(source_and_target)
+    records = []
+    for row in copies:
+        pc = row['pc']
+        source, target, count = source_and_target[pc]
+        expected = (None, target, None) if pc == 0xDB1B else (source, target, count or 65536)
+        assert (row['source'], row['target'], row['size']) == expected
+        upper_bank = next(value & 7 for out, _, value in reversed(pages) if out < pc)
+        source_bank = upper_bank if source >= 0xC000 else 2 if source >= 0x8000 else 5
+        target_bank = upper_bank if target >= 0xC000 else 2 if target >= 0x8000 else 5
+        records.append(dict(pc=pc, file_offset=pc - base, source=source, source_bank=source_bank,
+                            destination=target, destination_bank=target_bank, initial_BC=count,
+                            count_source='PackedLength' if count == 0 else 'literal',
+                            transfers_if_opcode_survives=count or 65536))
+    return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                original_wrapper_sha256=sha256(original).hexdigest(), copies=records,
+                direct_entry_only_until_first_OUT=True, later_bank_transfers_require_fixed_copy=True,
+                bank_numbers_apply_to_start_addresses_only=True, zero_length_does_not_guarantee_completion=True,
+                assembly_executed=False, native_execution=False)
+
+
 def main():
     reports = ROOT / 'Tools/Disasm/Reports'
     flow = json.loads((reports / 'ControlFlow.json').read_bytes())
@@ -136,6 +180,8 @@ def main():
                   ordinary_game_caller_proved=False, assembly_executed=False)
     (reports / 'TemporaryModuleTransferSpansVerification.json').write_text(
         json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    (reports / 'TemporaryModuleWrapperTransfersInspection.json').write_text(
+        json.dumps(inspect_wrapper_copies(flow), indent=2) + '\n', encoding='utf-8')
     for row in matches:
         print(f"{row['region']} #{row['pc']:04X} {row['operation']} "
               f"{row['source']!r} -> {row['target']!r}, {row['size']}: "

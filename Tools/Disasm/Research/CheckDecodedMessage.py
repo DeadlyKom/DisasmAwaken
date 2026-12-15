@@ -22,6 +22,7 @@ def main():
    rows.append(dict(address=row['address'],hex=raw[:size].hex()))
    if 0x6E76<=row['address']<0x6E7F:assert station[row['offset']:row['offset']+len(raw)]==raw
  refresh=FrameRefreshTrace(rows,0);seeds={0:set(),1:set()};costs=set()
+ search_profiles={}
  starts=[];cursor=0xE262
  for text in texts:
   assert m[cursor]==10;start=cursor+1;end=m.index(10,start);assert bytes(m[start:end]).decode('cp866')==text;starts.append((start,bytes(m[start:end+1])));cursor=end
@@ -50,14 +51,25 @@ def main():
        m[0xBD4F]=0xC3;m[0x98BF]=selector;m[0x4000:0x5B00]=baseline;m[0x7FFE:0x8000]=bytes([255,63]);s.registers[:]=initial;r=s.registers
        seed=cases&255;r[15]=seed;r[14]=seed^0xA5;r[26]=seed&1;r[27]=seed%3;r[F]=seed^0xA5;r[24]=0x6E76;before=r.copy()
        refresh.initial_r=seed;refresh.m1=refresh.steps=0;refresh.prefix_counts.clear();own=0
+       search_addresses=[];print_start=None
        # Проверка R и opcode каждого исходного помощника, изменяемые непосредственные операнды не сравниваются с диском.
        for _ in range(300000):
         pc=r[24]
         if pc==0x3FFF:break
+        if pc==0xA398:
+         assert m[pc:pc+2]==bytes.fromhex('ED B1')
+         search_addresses.append(r[H]*256+r[L])
+        if pc==0xBD08 and print_start is None:
+         print_start=r[H]*256+r[L]
         refresh.before(m,pc,r[15]);own+=refresh.increment if 0x6E76<=pc<0x6E7F else 0
         s.run();refresh.after(r[15])
        else:raise AssertionError('decoded_message_did_not_return')
        refresh.finish(r[15]);assert own==3;seeds[selector].add(seed);costs.add(refresh.m1)
+       assert search_addresses==list(range(0xE262,start)) and print_start==start
+       if selector not in search_profiles:
+        search_profiles[selector]=dict(CPIR_first=search_addresses[0],CPIR_last=search_addresses[-1],
+         CPIR_count=len(search_addresses),first_PrintText_HL=print_start,cases=0)
+       search_profiles[selector]['cases']+=1
        assert (r[H]*256+r[L],m[0x6320],m[0x6321],r[A],r[F])==(start+offset,ex,ey,a,f),(selector,width,height,mode,x,y,origin)
        assert m[0x4000:0x5B00]==expected and m[0x98BF]==selector
        assert r[D:E+1]==initial[D:E+1] and r[B:C+1]==initial[B:C+1] and r[8:12]==initial[8:12] and r[16:24]==initial[16:24] and r[SP]==0x8000
@@ -67,6 +79,8 @@ def main():
  report=dict(passed=True,cases=cases,independently_composed_glyphs=accepted,early_stream_stops=clipped,message_selectors=[0,1],real_text_and_glyph_code=True,all_bitmap_and_attribute_bytes_compared=True,unknown_selector_values_not_assigned_meanings=True,method='original_6E76_and_PrintAfterLF_PrintText_DrawGlyph_against_text_cursor_and_font_xor_models',irq_executed=False,native_execution=False,assembly_executed=False)
  assert all(v==set(range(256)) for v in seeds.values())
  report.update(all_registers_except_T_checked=True,every_instruction_opcode_prefix_and_R_checked=True,
+  shared_leading_LF=0xE262,selector_search_profiles=search_profiles,
+  subscriber_source_byte_read_by_LF_search=False,
   mutable_immediate_operands_checked_per_instruction=False,own_physical_bytes_checked=True,own_M1=3,
   all_initial_R_per_message=True,varied_I_IM_IFF_preserved=True,R_bit7_preserved=True,
   full_M1_range=[min(costs),max(costs)],all_input_register_values_proved=False)

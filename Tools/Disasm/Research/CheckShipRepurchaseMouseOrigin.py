@@ -9,6 +9,7 @@ from hashlib import sha256
 import io
 import json
 from pathlib import Path
+import sys
 
 import CheckShipSaleMouseOrigin as sale
 from skoolkit.simutils import PC, SP
@@ -16,13 +17,15 @@ from skoolkit.simutils import PC, SP
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def check():
+def check(*, purchase_budget=None):
+    assert purchase_budget in (None,43999,44000)
     reports = ROOT/'Tools/Disasm/Reports'
     parent_path = reports/'ShipSaleMouseOriginVerification.json'
     previous = parent_path.read_bytes()
     original_loader = sale.opening.check_intro_transition
     running = active = False
     events, frames = [], []
+    capacity_indices = []
     mask_events = Counter()
     mask_snapshots = {}
     state = {}
@@ -61,6 +64,8 @@ def check():
                     if active:
                         frame_steps[0] += 1
                         assert frame_steps[0]<2000000,('frame_instruction_limit',hex(cpu.registers[PC]))
+                        if cpu.registers[PC]==0xC5F9 and memory.o7ffd&7==6:
+                            capacity_indices.append(word(memory,cpu.registers[SP]))
                     running = True
                     try:
                         operation()
@@ -75,6 +80,9 @@ def check():
             state.update(before_ship=memory[0x9849],before_money=word(memory,0x984E),
                          before_capacity=memory[0x9851],table_before=bytes(memory[0x9802:0x9839]).hex())
             assert state['before_ship']==255 and state['before_money']==14000
+            if purchase_budget is not None:
+                memory[0x984E],memory[0x984F]=purchase_budget&255,purchase_budget>>8
+                state['prepared_purchase_budget']=purchase_budget
             mask_snapshots['before'] = bytes(memory.banks[4][:512])
             active = True
 
@@ -146,11 +154,16 @@ def check():
     finally:
         sale.opening.check_intro_transition = original_loader
         parent_path.write_bytes(previous)
-    assert state['after_ship']==255 and state['after_money']==14000 and state['after_capacity']==50,state
+    successful = purchase_budget == 44000
+    expected_state=(1,0,90) if successful else (255,14000 if purchase_budget is None else purchase_budget,50)
+    assert (state['after_ship'],state['after_money'],state['after_capacity'])==expected_state,(state,events)
     assert state['table_before']==state['table_after']
     assert events and not any(row[0]=='write' for row in events)
-    assert Counter(events)==Counter({('read',0x9808,0xC5F5,0xE0):1,
-                                     ('read',0x9809,0xC5F7,0xAB):1})
+    price_reads=[('read',0x9808,0xC5F5,0xE0),('read',0x9809,0xC5F7,0xAB)]
+    capacity_read=('read',0x9807,0xC605,90)
+    expected_reads=price_reads+[capacity_read]+price_reads+[capacity_read] if successful else price_reads
+    assert events==expected_reads, events
+    assert capacity_indices==([1,1] if successful else [])
     unresolved = {0x9805+5*i for i in range(11)}|{0x9825+5*i for i in range(4)}
     assert not any(row[1] in unresolved for row in events)
     # Проверка физических таблиц и достигнутых читателей по исходному TRD.
@@ -200,15 +213,23 @@ def check():
             for (m,a,p,v),n in sorted(Counter(events).items())],
         unknown_speed_and_skimmer_capacity_not_accessed=True,
         parent_report_byte_identical=True,physical_table_and_reader_bytes_checked=True,
-        successful_purchase_proved=False,selected_row_before_confirmation=0,
+        successful_purchase_proved=successful,selected_row_before_confirmation=0,capacity_indices_at_entry=capacity_indices,
         preview_mask_accesses=mask_result,
-        only_mouse_inputs_changed=True,CPU_registers_or_trade_fields_not_assigned=True,
+        only_mouse_inputs_changed=purchase_budget is None,CPU_registers_or_trade_fields_not_assigned=purchase_budget is None,
         observation_scope='after_sale_return_through_purchase_UI',
         full_game_or_all_other_consumers_proved=False,assembly_executed=False,native_execution=False)
 
 
 if __name__=='__main__':
-    result = check()
-    (ROOT/'Tools/Disasm/Reports/ShipRepurchaseMouseOriginVerification.json').write_text(
+    purchase_profiles = sys.argv[1:]==['--price-boundary']
+    assert purchase_profiles or not sys.argv[1:]
+    if purchase_profiles:
+        result = dict(passed=True,profiles=[check(purchase_budget=budget) for budget in (43999,44000)])
+        filename = 'ShipRepurchasePriceBoundaryVerification.json'
+    else:
+        result = check()
+        filename = 'ShipRepurchaseMouseOriginVerification.json'
+    (ROOT/'Tools/Disasm/Reports'/filename).write_text(
         json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps(dict(passed=True,state=result['state'],accesses=result['observed_accesses'])))
+    print(json.dumps(dict(passed=True,profiles=2) if purchase_profiles else
+                     dict(passed=True,state=result['state'],accesses=result['observed_accesses'])))

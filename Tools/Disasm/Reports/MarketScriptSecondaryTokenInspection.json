@@ -2,7 +2,7 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source": "Source/Text/Data/MarketScript.asm",
   "source_sha256": "7ea9bb07cbdfcbf84d99bf13b5acfc64feb8e9a859b765acdd4332d448c7001d",
-  "inspection_script_sha256": "22685abe2961ede6ca83267e5dfef1ba18e967a75165820a60c981591f078697",
+  "inspection_script_sha256": "79fc2c7d8de726ea4c0290e4e0186e9db08bb982b8a2aaf5e2513cadc593365c",
   "slot": 5,
   "origin": 51855,
   "length": 1161,
@@ -1443,6 +1443,72 @@
         }
       }
     ],
+    "auxiliary_marker_address_overlap": [
+      {
+        "symbol": "G",
+        "key_bytes": [],
+        "code_bytes": []
+      },
+      {
+        "symbol": "J",
+        "key_bytes": [],
+        "code_bytes": []
+      },
+      {
+        "symbol": "c",
+        "key_bytes": [],
+        "code_bytes": []
+      },
+      {
+        "symbol": "g",
+        "key_bytes": [
+          39300,
+          39302,
+          39304,
+          39306,
+          39308,
+          39310,
+          39312,
+          39314,
+          39316,
+          39318,
+          39320,
+          39322,
+          39324,
+          39326,
+          39328,
+          39330
+        ],
+        "code_bytes": [
+          39334,
+          39336,
+          39338,
+          39340
+        ]
+      },
+      {
+        "symbol": "o",
+        "key_bytes": [
+          39299,
+          39300,
+          39301,
+          39302,
+          39303,
+          39304,
+          39305,
+          39306,
+          39307,
+          39308,
+          39309
+        ],
+        "code_bytes": []
+      },
+      {
+        "symbol": "u",
+        "key_bytes": [],
+        "code_bytes": []
+      }
+    ],
     "verified_functions": {
       "DispatchWriteField": {
         "source": "Source/Text/DispatchWriteField.asm",
@@ -2265,7 +2331,7 @@
             "Invoke_source": "PushByteJWriter"
           }
         ],
-        "symbols_registry_sha256": "493b6e8e20ed6737a04a13cdd2c8f7a023b17b1c45d70fe3fe34c060e078c232",
+        "symbols_registry_sha256": "8e99b2bcd4b400309576a2ad34f51bcbe1b02f6d8f4c5c9fb5709d2a43a4ddcb",
         "abstract_states": 2401,
         "call_units": 37,
         "call_unit_summaries": [
@@ -3624,7 +3690,7 @@
           "Source/Station/SumBank4Index.asm": "d4c96891336c46866ea96dffb166ce996290e7335d9b7f49d7f40b31ebc1a44f",
           "Source/Text/CheckEquipmentThreshold.asm": "e5f7934e1515f6f886c5452aa7a71adfdca5f7446104d296880bd5f0d28fc7a2",
           "Source/Text/CheckThresholdSet30.asm": "ff56dc447de38ca1aae8a1960f3831dbc70010384d90e5e04ea5de37c145a347",
-          "Source/Text/ComputeWeightedLoad.asm": "0fe4f430fafc43d1671b366cab24c86d973fff5e080772cda79b9df6bfad8240",
+          "Source/Text/ComputeWeightedLoad.asm": "0044cc36ab78c90c444f65ace22e48f9eb88c45ae084785dfda3813cdfb7d4ff",
           "Source/Text/DescribeKeyChoice.asm": "65c2bedff9f0f133668190b0a5cfd801c0d939a6af6422903d5b2ff78c1892d5",
           "Source/Text/DispatchToken.asm": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7",
           "Source/Text/FindDelimitedRecord.asm": "809ccac99ef7916e4c4600d8c51bbfb6d6bf5b72826ce934226bbe1f7a018e51",
@@ -3667,7 +3733,7 @@
           "Source/Text/ReadSelectedPrimaryFields.asm": "f8911ebef2c3d87ac2086b7bab596003db9f59dc3dd5fc52cb13a405e1004e8f",
           "Source/Text/ReadShipEquipmentLimit.asm": "14d77f95c7068a7a6d630dd0e10332bc367f2d108ab8861b518901059315cfa1",
           "Source/Text/ReadShipSaleField.asm": "d9897df1d0e190a40ad12c64fe04c9307a6ec35b4c06c613dd784fd4818d4d11",
-          "Source/Text/ReadStrideFiveByte.asm": "21d85e201eb24248d9476fd5451d9889c37d3d6377d6a0cb154580e5e642b709",
+          "Source/Text/ReadStrideFiveByte.asm": "e90eb001abad23522a653272f0e3cc5efd9583e0e2029551b82228e9beb0a164",
           "Source/Text/ReadStrideFiveWord.asm": "a0e2c8ccf0fb3fdc5c8f04867a9dc7bb0c5e6c8b304a5974aa3b7076902d97dd",
           "Source/Text/ReadStridedByte.asm": "6e198afa5f4f5940e237dadb61abd1384732f6a238c5594449308182c10b6c8d",
           "Source/Text/ReadStridedWord.asm": "529551e18c53d9ba39a2c16411a50b8e9a8ba2e2a23aba216ca781ba73045066"
@@ -4158,7 +4224,7 @@
       "Source/Text/ApplyInverseCondition.asm": "ae686b2785a27cc5554c052102b1a22b29fd1bb0d8c527a9084a80b18ea1edf6",
       "Source/Text/ApplyRemoveFieldOperation.asm": "027c8b34f30400cf3c3f9ef049e027bbc0e6213ad4b62643d3193a8d6289c16c",
       "Source/Text/BeginBlock.asm": "431926c2acdf9a6d6972cccffc0c20be126d49455a3bbdb5f845527a0f2a7975",
-      "Source/Text/ComputeWeightedLoad.asm": "0fe4f430fafc43d1671b366cab24c86d973fff5e080772cda79b9df6bfad8240",
+      "Source/Text/ComputeWeightedLoad.asm": "0044cc36ab78c90c444f65ace22e48f9eb88c45ae084785dfda3813cdfb7d4ff",
       "Source/Text/ContinueAfterComma.asm": "eb95757587cedb2291593c0dac3468d620c0c3ee4a689036fc0d5f6d9139c868",
       "Source/Text/ContinueAfterHash.asm": "790b9a242f2e3ec0406a83be125f3a064b07e7c5fd1fb4d6acb84d28fc135395",
       "Source/Text/DispatchToken.asm": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7",
@@ -4170,7 +4236,7 @@
       "Source/Text/QueueTextAndStopAtLine.asm": "ab9f61698f3f6ec7a6bcaea6e70e8d9877a827685ec6368464b74edaec650a5f",
       "Source/Text/QueueTextCommand.asm": "dd38f18740357fe175a5de3ba08b0c13c0d6dde398acd5446134b6f6a49ff291",
       "Source/Text/ReadDecimal5.asm": "87f1b31899819e915de13eda33123a339df9c4b5826f287699aaa7251124aa1a",
-      "Source/Text/RecomputeTonnage.asm": "3ea17bcb07a60b5d83e985523c0e7d0d84d4d9b3334883f6c2fa9fb2a7282b46",
+      "Source/Text/RecomputeTonnage.asm": "8eb042c3960b9463a795762bd9b149edeebbbfb153e04983c833ca0ab3aaccd2",
       "Source/Text/RequestFlightTransition.asm": "c5fcf1f1fc2b1daeb57ea4607c07f103135b8e1b4adf0893ac21e1cbcb063f90",
       "Source/Text/RunMarketScript.asm": "030fc13643a7c9250ba809e3c8a138eb61857320cad27ef149d4feff97fca93a",
       "Source/Text/SetPrimarySelection.asm": "804d49688d74fb9abb506963f94f0c23f8dd44dd682d192ff587c9b726a8f6ed",

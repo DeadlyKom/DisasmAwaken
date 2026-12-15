@@ -31,6 +31,49 @@ SITES = (
 )
 
 
+def inspect_state0b_counter_activation(code, flat):
+    """Проверяет парные записи состояния и счётчика, затем хвост успешного создания."""
+    activations = ((0xF504, 0xF511, 'IX'), (0xF566, 0xF572, 'IY'), (0xF778, 0xF785, 'IX'))
+    immediate = {pc for pc, row in code.items()
+                 if re.fullmatch(r'LD \((IX|IY)\+#0A\),#0B', row['operation'])}
+    assert immediate == {start for start, _, _ in activations}
+    base = 0xA100
+    result = []
+    for start, end, register in activations:
+        prefix = [row for pc, row in sorted(code.items()) if start <= pc < end]
+        assert all(not row['operation'].startswith(('JP ', 'JR ', 'CALL ', 'RET', 'RST ')) for row in prefix)
+        for row in prefix:
+            raw = bytes.fromhex(row['hex'])
+            assert bytes(flat[row['address']:row['address'] + len(raw)]) == raw
+        allowed_counts = {2} if register == 'IY' else {2, 3}
+        traces = set()
+        for value in range(256):
+            banks = [bytearray(0x4000) for _ in range(8)]
+            banks[5], banks[2], banks[0] = (bytearray(flat[0x4000:0x8000]),
+                                           bytearray(flat[0x8000:0xC000]), bytearray(flat[0xC000:]))
+            memory = RecordedBanks(banks=banks, out7ffd=0x10)
+            memory[base + 0x0A] = memory[base + 0x16] = value
+            cpu = Simulator(memory, {'IX': base, 'IY': base, 'SP': 0xBFFE, 'R': value})
+            cpu.run(start, end)
+            count = memory[base + 0x16]
+            assert memory[base + 0x0A] == 0x0B and count in allowed_counts
+            trace = [(0x0B, count)]
+            for expected in reversed(range(count)):
+                cpu.run(0xF48C, 0xF499)
+                state, count = memory[base + 0x0A], memory[base + 0x16]
+                assert count == expected and state == (0x0B if count else 0x09)
+                trace.append((state, count))
+            assert memory.o7ffd == 0x10 and cpu.registers[SP] == 0xBFFE
+            traces.add(tuple(trace))
+        assert {trace[0][1] for trace in traces} == allowed_counts
+        result.append(dict(state_write=start, counter_write=prefix[-1]['address'], register=register,
+                           CPU_cases=256, state_and_counter_paths=sorted(traces)))
+    return dict(passed=True, activations=result, initial_0B_store_positions=sorted(immediate),
+                CPU_cases=768, successful_spawn_tail_entry=0xF48C,
+                F490_decrement_underflow_on_tested_paths=False,
+                previously_saved_or_indirect_0B_entries_exhausted=False)
+
+
 def inspect():
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -103,6 +146,7 @@ def inspect():
         control_flow_sha256=sha256(flow_bytes).hexdigest(),
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_Action_instructions_checked=len(code), CPU_cases=3072, writers=results,
+        state0B_counter_activation=inspect_state0b_counter_activation(code, flat),
         IX_IY_valid_record_and_original_code_required=True, IRQ_executed=False,
         no_OUT_and_SP_unchanged=True, writes_confined_to_prepared_record=True,
         counter_decrement_profile_stops_before_conditional_state_change=True,

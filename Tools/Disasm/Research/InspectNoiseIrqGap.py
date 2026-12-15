@@ -5,17 +5,21 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from CheckActionNoiseIrqAddressDomain import check_rom,target_accesses,flat_action,ROM48,ROM128,ROOT,HALT_SP
 from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+from InspectVoxelSpriteRowEntries import inspect as inspect_voxel_row_entries
 
 
-def original_absolute_accesses(disk, manifest):
+def original_absolute_accesses(disk, manifest, mapping):
     """Абсолютные пересечения во всех фазах с отдельной проверкой банкового контекста VOXAL."""
     folder = ROOT/'Tools/Disasm/Reports'
     flow_bytes = (folder/'ControlFlow.json').read_bytes()
     flow = json.loads(flow_bytes)
     entries = {row['slot']: row for row in manifest['entries']}
-    watched = set(range(0xFA61, 0xFD01))
+    watched = {offset + 0x6000: row['path'] for row in mapping
+               if row['slot'] == 17 and row['kind'] == 'unclassified' and row['offset'] >= 0x9866
+               for offset in range(row['offset'], row['offset'] + row['length'])}
     hits = []
     checked = absolute = 0
     regions = {}
@@ -32,13 +36,23 @@ def original_absolute_accesses(disk, manifest):
                 continue
             absolute += 1
             mode, address, width = operand
-            touched = sorted(watched.intersection((address + index) & 65535 for index in range(width)))
+            touched = sorted(watched.keys() & {(address + index) & 65535 for index in range(width)})
             if touched:
                 hits.append(dict(region=group['name'], instruction=row, mode=mode,
                                  touched_addresses=touched))
     assert checked == 50959 and absolute == 4315
+    owners = {
+        0xEDD3: 'VoxelSpriteState.SavedSP', 0xEDD7: 'VoxelSpriteState.SourceStride',
+        0xEE13: 'VoxelSpriteState.RowStepHigh', 0xEE27: 'VoxelSpriteState.RightMaskFull',
+        0xEE2A: 'VoxelSpriteState.RightMaskOnly', 0xEE47: 'VoxelSpriteState.FirstPair',
+        0xEE67: 'VoxelSpriteState.RowHalfOp', 0xEE6B: 'VoxelSpriteState.PalettePage',
+        0xFA3E: 'VoxelProjectionState.VerticalSkip', 0xFA41: 'VoxelProjectionState.HorizontalSkip',
+        0xFA4A: 'VoxelProjectionState.Horizontal', 0xFA4D: 'VoxelProjectionState.Vertical',
+        0xFA51: 'VoxelProjectionState.Depth',
+    }
+    assert len(watched) == 1871
     assert [(row['region'], row['instruction']['address'], row['mode']) for row in hits] == [
-        ('Voxel', 0xFA4A, 'write'), ('Voxel', 0xFA4D, 'write'), ('Voxel', 0xFA51, 'write')]
+        ('Voxel', pc, 'write') for pc in owners]
 
     def sequence(region, pc, expected):
         rows = []
@@ -59,12 +73,41 @@ def original_absolute_accesses(disk, manifest):
                       'LD (#FA67),HL', 'LD (#FA6D),BC', 'LD (#FA6A),DE'])
     assert all(row['slot'] == 21 for row in prefix)
     assert 0x13 & 7 == 3 and not 0x13 & 0x20
-    for hit, name in zip(hits, ('Horizontal', 'Vertical', 'Depth')):
+    # Внутри Voxel внешние CALL ведут только в фиксированный делитель ACTION.
+    # Исходный JP #0000 получает допустимый адрес развёрнутой строки в том же банке.
+    voxel = regions['Voxel']
+    divider = {pc: row for pc, row in regions['Action'].items() if 0xAE73 <= pc <= 0xAF42}
+    assert len(voxel) == 3451 and {row['slot'] for row in voxel.values()} == {20, 21}
+    assert len(divider) == 138 and divider[0xAF42]['operation'] == 'RET'
+    assert all(hit['instruction']['slot'] == 21 for hit in hits)
+    flow_pattern = re.compile(r'(?:CALL|JP|JR|DJNZ) (?:[A-Z]+,)?#([0-9A-F]{4})')
+    for code in (voxel, divider):
+        assert all(not row['operation'].startswith(('OUT', 'OTIR', 'OTDR', 'EI', 'RST', 'JP ('))
+                   for row in code.values())
+    external = {pc: int(match[1], 16) for pc, row in voxel.items()
+                if (match := flow_pattern.fullmatch(row['operation'])) and int(match[1], 16) not in voxel}
+    assert external == {0xEE77: 0, 0xFA06: 0xAE73, 0xFA28: 0xAE73}
+    assert all(int(match[1], 16) in divider for row in divider.values()
+               if (match := flow_pattern.fullmatch(row['operation'])))
+    assert all(not row['operation'].startswith('CALL') for row in divider.values())
+    row_entries = inspect_voxel_row_entries()
+    assert row_entries['dynamic_targets'] == 64
+    assert all(row[field] in voxel for row in row_entries['targets'] for field in ('even_entry', 'odd_entry'))
+    variables = (ROOT / 'Includes/Variables/Include.inc').read_text('utf-8-sig')
+    for hit in hits:
+        name = owners[hit['instruction']['address']]
+        module, symbol = name.split('.')
+        block = re.search(r'^\s*module ' + module + r'\s*$(.*?)^\s*endmodule\b', variables, re.M | re.S)[1]
+        assert re.search(r'^' + symbol + r'\s+equ #' + f"{hit['touched_addresses'][0]:04X}" + r'\b', block, re.M)
         hit.update(required_physical_bank=3, physical_gap_bank=0,
-                   target='VoxelProjectionState.' + name,
+                   target=name, numeric_alias_resources=sorted({watched[a] for a in hit['touched_addresses']}),
                    gap_written_in_verified_caller_context=False)
     return dict(instructions_physically_checked=checked, absolute_memory_operands_checked=absolute,
-                control_flow_sha256=sha256(flow_bytes).hexdigest(), numeric_overlaps=hits,
+                control_flow_sha256=sha256(flow_bytes).hexdigest(),
+                numeric_overlaps=[hit for hit in hits if hit['instruction']['address'] >= 0xFA4A],
+                all_unclassified_ACTION_bytes_checked=len(watched), all_ACTION_tail_numeric_overlaps=hits,
+                voxel_phase_physical_instruction_count=len(voxel), fixed_divider_instruction_count=len(divider),
+                external_VOXAL_control_targets=external, verified_in_bank_row_entry_targets=row_entries['dynamic_targets'],
                 original_bank_selecting_caller=caller, original_selector=selector,
                 original_projection_prefix=prefix, word_predecessor_and_16bit_wrap_checked=True,
                 absolute_decoder_source_sha256=sha256((Path(__file__).parent/'InspectRenderHeaderAbsoluteAccesses.py').read_bytes()).hexdigest(),
@@ -85,7 +128,7 @@ def inspect():
     entry=next(e for e in manifest['entries'] if e['slot']==17)
     data=(ROOT/resource['path']).read_bytes();offset=entry['offset']+resource['offset']
     assert sha256(data).hexdigest()==resource['sha256'] and data==original[offset:offset+672]
-    direct = original_absolute_accesses(original, manifest)
+    direct = original_absolute_accesses(original, manifest, mapping)
     action=flat_action();assert bytes(action[0xFA61:0xFD01])==data
     profiles=[]
     # Проверка каждого байта всеми формами адресации, отсутствие прямой ссылки не подменяет её.

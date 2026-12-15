@@ -1235,9 +1235,14 @@
   },
   "current_tail_literal_scan": {
     "instructions_scanned": 50959,
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
     "target_range": [
       40704,
       40732
+    ],
+    "numeric_bank2_alias_range": [
+      57088,
+      57116
     ],
     "end_exclusive": true,
     "numeric_matches": [
@@ -1246,7 +1251,206 @@
         "address": 40724,
         "operation": "JR C,#9F18"
       }
-    ]
+    ],
+    "absolute_targets": [
+      {
+        "module": "Music",
+        "address": 58294,
+        "operation": "LD (#DF00),A",
+        "kind": "write",
+        "target": 57088,
+        "width": 1,
+        "intersection": [
+          57088
+        ],
+        "bytes": "3200df"
+      },
+      {
+        "module": "Music",
+        "address": 58975,
+        "operation": "LD (#DF08),A",
+        "kind": "write",
+        "target": 57096,
+        "width": 1,
+        "intersection": [
+          57096
+        ],
+        "bytes": "3208df"
+      },
+      {
+        "module": "Music",
+        "address": 58984,
+        "operation": "LD (#DF10),HL",
+        "kind": "write",
+        "target": 57104,
+        "width": 2,
+        "intersection": [
+          57104,
+          57105
+        ],
+        "bytes": "2210df"
+      },
+      {
+        "module": "Music",
+        "address": 58989,
+        "operation": "LD (#DF16),A",
+        "kind": "write",
+        "target": 57110,
+        "width": 1,
+        "intersection": [
+          57110
+        ],
+        "bytes": "3216df"
+      },
+      {
+        "module": "Music",
+        "address": 58998,
+        "operation": "LD (#DF08),A",
+        "kind": "write",
+        "target": 57096,
+        "width": 1,
+        "intersection": [
+          57096
+        ],
+        "bytes": "3208df"
+      },
+      {
+        "module": "Music",
+        "address": 59009,
+        "operation": "LD (#DF10),HL",
+        "kind": "write",
+        "target": 57104,
+        "width": 2,
+        "intersection": [
+          57104,
+          57105
+        ],
+        "bytes": "2210df"
+      },
+      {
+        "module": "Music",
+        "address": 59014,
+        "operation": "LD (#DF16),A",
+        "kind": "write",
+        "target": 57110,
+        "width": 1,
+        "intersection": [
+          57110
+        ],
+        "bytes": "3216df"
+      },
+      {
+        "module": "Music",
+        "address": 59021,
+        "operation": "LD (#DF03),A",
+        "kind": "write",
+        "target": 57091,
+        "width": 1,
+        "intersection": [
+          57091
+        ],
+        "bytes": "3203df"
+      }
+    ],
+    "music_bank": 3,
+    "exact_constant_prefixes": {
+      "HL": {
+        "method": "constant_only_straight_line_HL_prefixes",
+        "candidates": [],
+        "supported_instruction_positions": 16588,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": true,
+        "EX_DE_HL": true,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false
+      },
+      "DE": {
+        "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+        "candidates": [],
+        "supported_instruction_positions": 15111,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": false,
+        "EX_DE_HL": false,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false,
+        "observed_original_pair": "DE",
+        "permutation": {
+          "H": "D",
+          "L": "E",
+          "D": "H",
+          "E": "L",
+          "HL": "DE",
+          "DE": "HL"
+        },
+        "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+        "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+        "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+        "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+      },
+      "BC": {
+        "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+        "candidates": [],
+        "supported_instruction_positions": 15111,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": false,
+        "EX_DE_HL": false,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false,
+        "observed_original_pair": "BC",
+        "permutation": {
+          "H": "B",
+          "L": "C",
+          "B": "H",
+          "C": "L",
+          "HL": "BC",
+          "BC": "HL"
+        },
+        "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+        "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+        "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+        "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+      }
+    },
+    "adjacent_copy_destination": {
+      "module": "Action",
+      "address": 43757,
+      "operation": "LD DE,#9F1C",
+      "bytes": "111c9feda0eda0"
+    },
+    "computed_addresses_and_other_entries_excluded": false
   },
   "spawn_model_rows": {
     "author_source": "awk1.trd:OBJGENER.a",

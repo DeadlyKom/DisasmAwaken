@@ -632,7 +632,7 @@ def check_forced_transfer(cpu, advance):
                 final_page=0, sp=sp, iff=iff)
 
 
-def check_handoff(rom, disk, entries, *, mode=0, change_selection=False):
+def check_handoff(rom, disk, entries, *, mode=0, change_selection=False, engine_entry_observer=None):
     basic, dos, system = rom
     basic_row, run_row, engine_row, start_row = entries
     bootstrap_report = {}
@@ -796,6 +796,8 @@ def check_handoff(rom, disk, entries, *, mode=0, change_selection=False):
         loads = service_requests(cpu, requests, (basic, dos), advance=advance)
         advance(cpu, 0x4030)
         assert registers[IM] == 2 and registers[IFF] and registers[SP] == 0x6000
+        if engine_entry_observer is not None:
+            engine_entry_observer(cpu)
         gaps_at_frame_entry = memory.gap_lifetime()
         hashes = []
         for _ in range(32):

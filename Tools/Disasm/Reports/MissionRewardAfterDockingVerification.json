@@ -3,8 +3,132 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "docking_frame": 246,
   "arrived_system": "384bfa4400",
-  "mission_seeded_after_navigation": true,
+  "offer_body_prepared_before_departure": true,
+  "target_active_cargo_prepared_after_navigation": true,
+  "offer_body_at_navigation_end": "9901220233034404",
+  "outbound_offer_body_transfers": [
+    {
+      "PC": 32432,
+      "source": 39092,
+      "destination": 16505,
+      "bytes": 8
+    },
+    {
+      "PC": 16960,
+      "source": 16505,
+      "destination": 39990,
+      "bytes": 8
+    },
+    {
+      "PC": 16926,
+      "source": 39990,
+      "destination": 16505,
+      "bytes": 8
+    },
+    {
+      "PC": 16958,
+      "source": 16505,
+      "destination": 39990,
+      "bytes": 8
+    }
+  ],
   "source_docking_transfers_executed": true,
+  "offer_body_transfers": [
+    {
+      "PC": 56585,
+      "source": 39990,
+      "destination": 16505,
+      "bytes": 8
+    },
+    {
+      "PC": 16937,
+      "source": 16505,
+      "destination": 39092,
+      "bytes": 8
+    }
+  ],
+  "other_reads_at_flight_body_addresses": [
+    {
+      "PC": 39938,
+      "address": 39990,
+      "count": 69
+    },
+    {
+      "PC": 39940,
+      "address": 39991,
+      "count": 69
+    },
+    {
+      "PC": 39940,
+      "address": 39992,
+      "count": 69
+    },
+    {
+      "PC": 39941,
+      "address": 39993,
+      "count": 69
+    },
+    {
+      "PC": 39941,
+      "address": 39994,
+      "count": 69
+    },
+    {
+      "PC": 39942,
+      "address": 39995,
+      "count": 69
+    },
+    {
+      "PC": 39942,
+      "address": 39996,
+      "count": 69
+    },
+    {
+      "PC": 39943,
+      "address": 39997,
+      "count": 69
+    }
+  ],
+  "station_irq_stack_aliases": [
+    {
+      "PC": 39938,
+      "restored": "A'",
+      "addresses": [
+        39990
+      ]
+    },
+    {
+      "PC": 39940,
+      "restored": "BC",
+      "addresses": [
+        39991,
+        39992
+      ]
+    },
+    {
+      "PC": 39941,
+      "restored": "DE",
+      "addresses": [
+        39993,
+        39994
+      ]
+    },
+    {
+      "PC": 39942,
+      "restored": "HL",
+      "addresses": [
+        39995,
+        39996
+      ]
+    },
+    {
+      "PC": 39943,
+      "restored": "F",
+      "addresses": [
+        39997
+      ]
+    }
+  ],
   "original_station_callback_input": true,
   "original_ROM_executed": true,
   "mission": {

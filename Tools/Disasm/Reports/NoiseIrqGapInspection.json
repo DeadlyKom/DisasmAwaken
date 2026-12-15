@@ -1,9 +1,9 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "361ea2108f9e24fdaa89f52e0686b3a9c8c3e5a735b3830046a540228443eb61",
-  "IRQ_domain_source_sha256": "336ff029af5b29cbc34f1d857f439a52986c430b3d619035c6cfddb01768f9ff",
-  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "source_script_sha256": "0cdc04abd1472ca54412b2f6e153ff8730a3ec4652cfc15153023e296c7fd2bf",
+  "IRQ_domain_source_sha256": "03931a30a11ef8a3c1b10541f105b9c11ffe327f8349569320897306b7e24d12",
+  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
   "source_resource": {
     "slot": 17,
     "offset": 39521,
@@ -120,6 +120,9 @@
         "required_physical_bank": 3,
         "physical_gap_bank": 0,
         "target": "VoxelProjectionState.Horizontal",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin"
+        ],
         "gap_written_in_verified_caller_context": false
       },
       {
@@ -139,6 +142,9 @@
         "required_physical_bank": 3,
         "physical_gap_bank": 0,
         "target": "VoxelProjectionState.Vertical",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin"
+        ],
         "gap_written_in_verified_caller_context": false
       },
       {
@@ -158,9 +164,301 @@
         "required_physical_bank": 3,
         "physical_gap_bank": 0,
         "target": "VoxelProjectionState.Depth",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin"
+        ],
         "gap_written_in_verified_caller_context": false
       }
     ],
+    "all_unclassified_ACTION_bytes_checked": 1871,
+    "all_ACTION_tail_numeric_overlaps": [
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 60883,
+          "operation": "LD (#F92A),SP",
+          "hex": "ed732af9",
+          "slot": 21,
+          "offset": 467
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63786,
+          63787
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelSpriteState.SavedSP",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 60887,
+          "operation": "LD (#F910),A",
+          "hex": "3210f9",
+          "slot": 21,
+          "offset": 471
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63760
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelSpriteState.SourceStride",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 60947,
+          "operation": "LD (#F918),A",
+          "hex": "3218f9",
+          "slot": 21,
+          "offset": 531
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63768
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelSpriteState.RowStepHigh",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 60967,
+          "operation": "LD (#F8B5),A",
+          "hex": "32b5f8",
+          "slot": 21,
+          "offset": 551
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63669
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelSpriteState.RightMaskFull",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 60970,
+          "operation": "LD (#F8DB),A",
+          "hex": "32dbf8",
+          "slot": 21,
+          "offset": 554
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63707
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelSpriteState.RightMaskOnly",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 60999,
+          "operation": "LD (#F921),HL",
+          "hex": "2221f9",
+          "slot": 21,
+          "offset": 583
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63777,
+          63778
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelSpriteState.FirstPair",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 61031,
+          "operation": "LD (#F905),A",
+          "hex": "3205f9",
+          "slot": 21,
+          "offset": 615
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63749
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelSpriteState.RowHalfOp",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 61035,
+          "operation": "LD (#F907),A",
+          "hex": "3207f9",
+          "slot": 21,
+          "offset": 619
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63751
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelSpriteState.PalettePage",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 64062,
+          "operation": "LD (#F9FA),A",
+          "hex": "32faf9",
+          "slot": 21,
+          "offset": 3646
+        },
+        "mode": "write",
+        "touched_addresses": [
+          63994
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelProjectionState.VerticalSkip",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 64065,
+          "operation": "LD (#FA1D),A",
+          "hex": "321dfa",
+          "slot": 21,
+          "offset": 3649
+        },
+        "mode": "write",
+        "touched_addresses": [
+          64029
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelProjectionState.HorizontalSkip",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 64074,
+          "operation": "LD (#FA67),HL",
+          "hex": "2267fa",
+          "slot": 21,
+          "offset": 3658
+        },
+        "mode": "write",
+        "touched_addresses": [
+          64103,
+          64104
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelProjectionState.Horizontal",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 64077,
+          "operation": "LD (#FA6D),BC",
+          "hex": "ed436dfa",
+          "slot": 21,
+          "offset": 3661
+        },
+        "mode": "write",
+        "touched_addresses": [
+          64109,
+          64110
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelProjectionState.Vertical",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 64081,
+          "operation": "LD (#FA6A),DE",
+          "hex": "ed536afa",
+          "slot": 21,
+          "offset": 3665
+        },
+        "mode": "write",
+        "touched_addresses": [
+          64106,
+          64107
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelProjectionState.Depth",
+        "numeric_alias_resources": [
+          "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin"
+        ],
+        "gap_written_in_verified_caller_context": false
+      }
+    ],
+    "voxel_phase_physical_instruction_count": 3451,
+    "fixed_divider_instruction_count": 138,
+    "external_VOXAL_control_targets": {
+      "61047": 0,
+      "64006": 44659,
+      "64040": 44659
+    },
+    "verified_in_bank_row_entry_targets": 64,
     "original_bank_selecting_caller": [
       {
         "address": 28182,

@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "b986bba342081b5a0478639fff1a8f3b48e8e8a43a3c89c82d35aa5417dec404",
+  "producer_sha256": "285d54a0107fb43625c7cc3aba6734107123355456eabb935a97f41cc2a079c5",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "archived_file": {
@@ -19,7 +19,7 @@
     "file_offset": 2274,
     "original_disk_offset": 160738
   },
-  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
   "exact_identity": "current SectionTexts = LF followed by all 3646 archived help bytes",
   "manual_subscriber_marker_phrase": "маркеры систем пребывания абонентов записной книжки инфосферсвязи",
   "original_phrase_hex": "aca0e0aaa5e0eb20e1a8e1e2a5ac20afe0a5a1eba2a0ada8ef20a0a1aeada5ade2aea220a7a0afa8e1adaea920aaada8a6aaa820a8ade4aee1e4a5e0e1a2efa7a8",
@@ -33,10 +33,37 @@
   "manual_subscriber_marker_phrase_preserved_in_current_image": true,
   "current_eight_slot_to_character_link_proved": false,
   "manual_statement_does_not_identify_specific_eight_slots": true,
-  "runtime_manual_selection_and_display_executed": false,
+  "runtime_manual_selection_and_display_executed": true,
+  "rendered_caption": {
+    "selector": 1,
+    "bank": 7,
+    "select_PC": 56151,
+    "index_PC": 56064,
+    "print_PC": 56130,
+    "glyph_PC": 44685,
+    "width": 168,
+    "height": 192,
+    "indexed_lines": 47,
+    "caption_lines": [
+      15,
+      16,
+      17
+    ],
+    "caption_line_starts": [
+      59899,
+      59940,
+      59977
+    ],
+    "caption_start_address": 59932,
+    "caption_end_exclusive": 59997,
+    "original_caption_matched_glyph_calls": true,
+    "physical_bitmap_written": true,
+    "selected_in_prepared_context": true,
+    "loader_and_mouse_executed": false
+  },
   "current_help_load_address_and_bank_not_reproved_by_this_comparison": true,
   "field_names_and_bytes_changed": false,
-  "CPU_execution": false,
+  "CPU_execution": true,
   "assembly_executed": false,
   "native_execution": false
 }

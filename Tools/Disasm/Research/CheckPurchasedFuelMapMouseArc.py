@@ -2,8 +2,9 @@
 
 Документация: ../../../Docs/ArcWorkspace.md#первая-дуга-при-открытии-мышью-с-купленным-топливом
 """
+import argparse
 from collections import Counter
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from hashlib import sha256
 import io
 import json
@@ -11,12 +12,14 @@ from pathlib import Path
 from unittest.mock import patch
 
 import CheckMapCallbackMouseOrigin as mouse
+import CheckStationMapStackOrigin as route_map
 from CheckBootBankFileReads import watch_addresses
 from CheckPurchasedFuelMapQuadrant import BANKS, QUADRANT, RADIUS
 from CheckPurchasedHyperJump import purchase
+from CheckReachedMapRouteClear import observe_route_clear
 from CheckStationFlightCycle import DISK, ROOT, payload
 from CheckStationMapStackOrigin import observer_controls
-from skoolkit.simutils import PC, SP
+from skoolkit.simutils import A, PC, SP
 
 
 def inspect():
@@ -94,8 +97,95 @@ def inspect():
                 profiles=[small, visible], native_execution=False, assembly_executed=False)
 
 
+def inspect_fueled_route():
+    original_loader = route_map.check_intro_transition
+    frames, quadrant_writes = [], []
+    fuel = 3
+
+    @contextmanager
+    def watch(cpu, addresses, banks):
+        if cpu.registers[PC] != 0x9A81:
+            with watch_addresses(cpu, addresses, banks) as accesses:
+                yield accesses
+            return
+        original_banks = dict(banks) if isinstance(banks, dict) else dict.fromkeys(addresses, banks)
+        assert not original_banks.keys() & BANKS.keys()
+        watched = original_banks | BANKS
+        forwarded = []
+        with watch_addresses(cpu, watched, watched) as accesses:
+            yield forwarded
+        forwarded.extend(event for event in accesses if event[1] in original_banks)
+        frames.append([event for event in accesses if event[1] in BANKS])
+
+    def boot(*args, **kwargs):
+        itinerary = kwargs['flight_check']
+
+        def finish(cpu, ports, basic, dos, set_rom, *, mark_context):
+            memory = cpu.memory
+            arrival = cpu.registers.copy()
+            banks = [bytes(bank) for bank in memory.banks]
+            purchase(cpu, (0, fuel))
+            stock = bytes(memory[0x988E:0x9890])
+            for bank, prior in zip(memory.banks, banks, strict=True):
+                bank[:] = prior
+            cpu.registers[:] = arrival
+            memory.banks[2][0x188E:0x1890] = stock
+            assert stock == bytes((0, fuel))
+            original_store = cpu.opcodes[0x32]
+
+            def observe_store():
+                if cpu.registers[PC] == 0xC09E and memory.o7ffd & 7 == 1:
+                    result = cpu.registers[A]
+                    assert 0 <= result <= 3
+                    assert memory.banks[1][RADIUS - 0xC000] == 3 * fuel
+                    quadrant_writes.append((len(frames) + 1, result))
+                return original_store()
+
+            cpu.opcodes[0x32] = observe_store
+            try:
+                result = itinerary(cpu, ports, basic, dos, set_rom, mark_context=mark_context)
+                observe_route_clear(cpu, cpu.tracer, watch=watch)
+            finally:
+                cpu.opcodes[0x32] = original_store
+            return result
+
+        return original_loader(*args, **(kwargs | {'flight_check': finish}))
+
+    with patch.object(route_map, 'check_intro_transition', boot), patch.object(route_map, 'watch_addresses', watch), \
+            redirect_stdout(io.StringIO()):
+        base = route_map.check(add_route_point=True, second_route_point=True, fill_route=True, publish=False)
+    assert base['passed'] and len(base['input_frames']) == 132 and len(frames) == 138, (
+        base['passed'], len(base['input_frames']), len(frames))
+    quadrant_orders = [tuple((kind, pc) for kind, address, pc in frame if address == QUADRANT) for frame in frames]
+    expected_order = (('write', 0xC09E), ('read', 0xDFE6), ('read', 0xE20C), ('read', 0xE20C))
+    for frame, order in enumerate(quadrant_orders, 1):
+        writes_in_frame = sum(number == frame for number, _ in quadrant_writes)
+        assert order == expected_order * writes_in_frame
+    assert len(quadrant_writes) == 32 and {value for _, value in quadrant_writes} == {3}
+    assert {pc for frame in frames for kind, address, pc in frame
+            if (kind, address) == ('write', RADIUS)} == {0xC00F}
+    return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(), complete_frames=len(frames),
+                light_fuel_from_LANG=fuel, radius=3 * fuel, quadrant_writes=quadrant_writes,
+                frames=[dict(frame=number, accesses=[dict(access=mode, address=address, PC=pc, count=count)
+                            for (mode, address, pc), count in sorted(Counter(accesses).items())])
+                        for number, accesses in enumerate(frames, 1) if accesses],
+                layout_at_capacity=base['input_frames'][-1]['Layout_after'],
+                only_purchased_fuel_carried_into_mouse_run=True, assembly_executed=False, native_execution=False)
+
+
 if __name__ == '__main__':
-    result = inspect()
-    report = ROOT / 'Tools/Disasm/Reports/PurchasedFuelMapMouseArcVerification.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fill-route', action='store_true')
+    args = parser.parse_args()
+    if args.fill_route:
+        result = inspect_fueled_route()
+        name = 'PurchasedFuelMapFilledRouteArcVerification.json'
+    else:
+        result = inspect()
+        name = 'PurchasedFuelMapMouseArcVerification.json'
+    report = ROOT / 'Tools/Disasm/Reports' / name
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print('Проверено открытие карты мышью с радиусами 6 и 9, включая изменённый исходный квадрант')
+    if args.fill_route:
+        print('Проверены дуги при заполнении и очистке маршрута с купленным топливом')
+    else:
+        print('Проверено открытие карты мышью с радиусами 6 и 9, включая изменённый исходный квадрант')

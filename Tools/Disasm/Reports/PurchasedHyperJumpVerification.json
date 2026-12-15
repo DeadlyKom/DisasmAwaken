@@ -40,7 +40,64 @@
       "reload_data_sectors": 321,
       "complete_frames_after_reload": 1,
       "fixed_legacy_accesses_before_dos": 0,
-      "old_control_code_fetches_before_dos": 0
+      "old_control_code_fetches_before_dos": 0,
+      "context_and_physical_disk_tail_boundary": {
+        "last_context_address": 40349,
+        "last_buffer_address": 16864,
+        "snapshot_saved": 16,
+        "next_context_address": 40350,
+        "next_context_after_rom": 0,
+        "original_disk_tail_offset": 40349,
+        "disk_tail_bank": 0,
+        "disk_tail_addresses": [
+          64925,
+          64926
+        ],
+        "warmup": [
+          {
+            "operation": "read",
+            "address": 40349,
+            "pc": 16926
+          },
+          {
+            "operation": "write",
+            "address": 16864,
+            "pc": 16926
+          }
+        ],
+        "reload": [
+          {
+            "operation": "write",
+            "address": 40349,
+            "pc": 16364
+          },
+          {
+            "operation": "write",
+            "address": 40350,
+            "pc": 16364
+          },
+          {
+            "operation": "write",
+            "address": 64925,
+            "pc": 16364
+          },
+          {
+            "operation": "write",
+            "address": 64926,
+            "pc": 16364
+          },
+          {
+            "operation": "read",
+            "address": 16864,
+            "pc": 16958
+          },
+          {
+            "operation": "write",
+            "address": 40349,
+            "pc": 16958
+          }
+        ]
+      }
     },
     {
       "initial_stock": [
@@ -71,7 +128,64 @@
       "reload_data_sectors": 321,
       "complete_frames_after_reload": 1,
       "fixed_legacy_accesses_before_dos": 0,
-      "old_control_code_fetches_before_dos": 0
+      "old_control_code_fetches_before_dos": 0,
+      "context_and_physical_disk_tail_boundary": {
+        "last_context_address": 40349,
+        "last_buffer_address": 16864,
+        "snapshot_saved": 16,
+        "next_context_address": 40350,
+        "next_context_after_rom": 0,
+        "original_disk_tail_offset": 40349,
+        "disk_tail_bank": 0,
+        "disk_tail_addresses": [
+          64925,
+          64926
+        ],
+        "warmup": [
+          {
+            "operation": "read",
+            "address": 40349,
+            "pc": 16926
+          },
+          {
+            "operation": "write",
+            "address": 16864,
+            "pc": 16926
+          }
+        ],
+        "reload": [
+          {
+            "operation": "write",
+            "address": 40349,
+            "pc": 16364
+          },
+          {
+            "operation": "write",
+            "address": 40350,
+            "pc": 16364
+          },
+          {
+            "operation": "write",
+            "address": 64925,
+            "pc": 16364
+          },
+          {
+            "operation": "write",
+            "address": 64926,
+            "pc": 16364
+          },
+          {
+            "operation": "read",
+            "address": 16864,
+            "pc": 16958
+          },
+          {
+            "operation": "write",
+            "address": 40349,
+            "pc": 16958
+          }
+        ]
+      }
     },
     {
       "initial_stock": [

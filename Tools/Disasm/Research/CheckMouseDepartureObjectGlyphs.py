@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from CheckAwakenBasicRun import BasicLoadMemory, BasicReadPorts
-from CheckBootBankFileReads import check_intro_transition, run_with_rom
+from CheckBootBankFileReads import check_intro_transition, run_with_rom, watch_addresses
 from CheckMusic import Simulator
 from skoolkit.simutils import H, L, PC, SP
 
@@ -21,6 +21,31 @@ ROOT=Path(__file__).resolve().parents[3]
 
 class DepartureReached(Exception):
     pass
+
+
+def check_template_boot_reads(action, template_pairs, events):
+    """Различает запись ROM, чтение переноса и использование готового ограничителя."""
+    displacement = 0x23D
+    cases = []
+    for pair in template_pairs:
+        for delta, initial in enumerate((0xFF, 0x80)):
+            target = pair + delta
+            source = target + displacement
+            assert action[source - 0x6000] == initial
+            wanted = [
+                ('write', 0x3FEC, target, action[target - 0x6000]),
+                ('write', 0x3FEC, source, initial),
+                ('read', 0x420A, target, action[target - 0x6000]),
+                ('read', 0x420A, source, initial),
+                ('write', 0x420A, target, initial),
+                ('write', 0x420A, source, action[source - 0x6000 + displacement]),
+            ]
+            observed = [row for row in events if row[2] in (target, source)]
+            assert observed == wanted, (hex(target), observed, wanted)
+            cases.append(dict(original_file_offset=source - 0x6000, load_address=source, final_address=target,
+                              value=initial, events=[dict(operation=op, PC=pc, address=address, value=value)
+                                                     for op, pc, address, value in observed]))
+    return dict(pairs=len(template_pairs), physical_bank=5, fields=cases, reads_of_relocated_markers_before_first_frame=0)
 
 
 def inspect(frames=256, *, watch_record_fields=False):
@@ -34,7 +59,8 @@ def inspect(frames=256, *, watch_record_fields=False):
     symbols_bytes=(reports/'Symbols.json').read_bytes()
     symbols=json.loads(symbols_bytes)
     radar=symbols['Controls.DrawRadar.Entry']
-    tails={0xE68D+6*phase+offset for phase in range(8) for offset in range(2,6)}
+    masks=range(0xE68D,0xE6BD)
+    tails={address for address in masks if (address-masks.start)%6>=2}
     classes={0xA100+64*index+0x12 for index in range(25)}|{0xA792}
     bindings={}
     fields=[]
@@ -54,8 +80,11 @@ def inspect(frames=256, *, watch_record_fields=False):
                 assert symbols[name+'.'+field]==address
                 bindings[address]=dict(instance=name,base=base,field=field,offset=offset)
     fixed_targets=classes|set(bindings)
-    running=flight=armed=False
+    running=flight=armed=loading_flight=False
     events=Counter()
+    mask_load_writes=[]
+    template_load_accesses=[]
+    template_frame_accesses=Counter()
     radar_entries=0
     flight_steps=0
     mouse_frames=[]
@@ -64,7 +93,22 @@ def inspect(frames=256, *, watch_record_fields=False):
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
     assert sha256(disk).hexdigest()==manifest['sha256']
     control=next(row for row in manifest['entries'] if row['slot']==23)
+    action_entry=next(row for row in manifest['entries'] if row['slot']==17)
+    action=disk[action_entry['offset']:action_entry['offset']+action_entry['length']]
+    pointer_offset=0x7799-0x6000+0x23D
+    template_pairs=sorted(int.from_bytes(action[offset:offset+2],'little')+8
+                          for offset in range(pointer_offset,pointer_offset+32,2))
+    template_addresses={address+displacement+part for address in template_pairs
+                        for displacement in (0,0x23D) for part in (0,1)}
+    template_final_addresses={address+part for address in template_pairs for part in (0,1)}
+    assert len(template_addresses)==64 and all(0x6000<=address<0x8000 for address in template_addresses)
     expected_tail=bytes(disk[control['offset']+address-0xDADE] for address in sorted(tails))
+    mask_offset=control['offset']+masks.start-0xDADE
+    exact_masks=disk[mask_offset:mask_offset+len(masks)]
+    sector_number,in_sector=divmod(mask_offset,256)
+    track,sector_index=divmod(sector_number,16)
+    mask_sector=(track,sector_index+1)
+    assert in_sector+len(masks)<=256 and dos[0x3FEC:0x3FEE]==bytes.fromhex('ED A2')
 
     def probe(cpu):
         memory=cpu.memory
@@ -72,15 +116,26 @@ def inspect(frames=256, *, watch_record_fields=False):
         class Watched(type(memory)):
             def __getitem__(self,address):
                 value=super().__getitem__(address)
+                if running and loading_flight and isinstance(address,int) and address in template_addresses:
+                    template_load_accesses.append(('read',cpu.registers[PC],address,value))
                 if running and flight and isinstance(address,int):
                     if address in fixed_targets or address in tails and self.o7ffd&7==1:
                         events['read',address,cpu.registers[PC],value]+=1
+                    if address in template_final_addresses:
+                        template_frame_accesses['read',cpu.registers[PC],address,value]+=1
                 return value
 
             def __setitem__(self,address,value):
+                if running and loading_flight and isinstance(address,int):
+                    if address in masks and self.o7ffd&7==1:
+                        mask_load_writes.append((address,cpu.registers[PC],value,cpu.tracer.attempts[-1]))
+                    if address in template_addresses:
+                        template_load_accesses.append(('write',cpu.registers[PC],address,value))
                 if running and flight and isinstance(address,int):
                     if address in fixed_targets or address in tails and self.o7ffd&7==1:
                         events['write',address,cpu.registers[PC],value]+=1
+                    if address in template_final_addresses:
+                        template_frame_accesses['write',cpu.registers[PC],address,value]+=1
                 return super().__setitem__(address,value)
 
         memory.__class__=Watched
@@ -102,7 +157,7 @@ def inspect(frames=256, *, watch_record_fields=False):
             cpu.opcodes[opcode]=execute
 
     def mouse_departure(cpu,ports,basic_rom,dos_rom,set_rom,*,mark_context):
-        nonlocal armed,flight
+        nonlocal armed,flight,loading_flight
         assert not mark_context
         memory=cpu.memory
         assert list(memory[0xF17D:0xF181])==[1,21,4,2]
@@ -136,7 +191,21 @@ def inspect(frames=256, *, watch_record_fields=False):
         armed=False
         mouse.buttons=255
         # Исходный перенесённый загрузчик и ROM, без подстановки файлов или кадров вызова.
-        run_with_rom(cpu,basic_rom,dos_rom,set_rom,0xA85E,step_limit=8000000)
+        prior_masks=bytes(memory.banks[1][masks.start-0xC000:masks.stop-0xC000])
+        destinations_before=len(mouse.read_destinations)
+        loading_flight=True
+        try:
+            with watch_addresses(cpu,masks,1) as mask_load_accesses:
+                run_with_rom(cpu,basic_rom,dos_rom,set_rom,0xA85E,step_limit=8000000)
+        finally:
+            loading_flight=False
+        template_boot = check_template_boot_reads(action,template_pairs,template_load_accesses)
+        assert all(bytes(memory[address:address+2])==bytes.fromhex('FF 80') for address in template_pairs)
+        assert mask_load_accesses==[('write',address,0x3FEC) for address in masks]
+        assert mask_load_writes==[(address,0x3FEC,value,mask_sector)
+                                  for address,value in zip(masks,exact_masks,strict=True)]
+        assert (mask_sector,masks.start-in_sector) in mouse.read_destinations[destinations_before:]
+        assert bytes(memory.banks[1][masks.start-0xC000:masks.stop-0xC000])==exact_masks
         assert memory.o7ffd==0x10 and cpu.registers[SP]==0xBFFC
         before=bytes(memory.banks[1][address&0x3FFF] for address in sorted(tails))
         assert before==expected_tail
@@ -151,7 +220,14 @@ def inspect(frames=256, *, watch_record_fields=False):
         assert before==after
         assert len(mouse.attempts)==reads_before
         flight_summary.update(frames=frames,PC=cpu.registers[PC],SP=cpu.registers[SP],
-            page=memory.o7ffd,tail_bytes_before=before.hex(),tail_bytes_after=after.hex())
+            page=memory.o7ffd,tail_bytes_before=before.hex(),tail_bytes_after=after.hex(),
+            spawn_template_marker_load=template_boot,
+            spawn_template_frame_accesses=[dict(operation=op,PC=pc,address=address,value=value,count=count)
+                                          for (op,pc,address,value),count in sorted(template_frame_accesses.items())],
+            mask_load=dict(bank=1, slot=23, physical_sector=mask_sector, sector_load_start=masks.start-in_sector,
+                prior_bytes=prior_masks.hex(), loaded_bytes=exact_masks.hex(),
+                writes=[dict(address=address,PC=pc,value=value) for address,pc,value,_ in mask_load_writes],
+                other_accesses_to_mask_bytes_in_bank1=0))
         if bindings:
             flight_summary['record_values_changed']=[dict(address=address,**binding,
                 before=record_before[address],after=memory[address])

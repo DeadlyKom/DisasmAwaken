@@ -1735,6 +1735,807 @@
   },
   "frames_per_profile": 32,
   "arrival_at_flight_and_all_frame_boundaries_identical": true,
+  "held_speed_increase": {
+    "port": 32766,
+    "cleared_bit": 0,
+    "frame_speed_trace": [
+      {
+        "speed": 28,
+        "limit": 136,
+        "polls": 5
+      },
+      {
+        "speed": 36,
+        "limit": 136,
+        "polls": 10
+      },
+      {
+        "speed": 44,
+        "limit": 136,
+        "polls": 15
+      },
+      {
+        "speed": 52,
+        "limit": 136,
+        "polls": 20
+      },
+      {
+        "speed": 60,
+        "limit": 136,
+        "polls": 25
+      },
+      {
+        "speed": 68,
+        "limit": 136,
+        "polls": 30
+      },
+      {
+        "speed": 76,
+        "limit": 136,
+        "polls": 35
+      },
+      {
+        "speed": 84,
+        "limit": 136,
+        "polls": 40
+      },
+      {
+        "speed": 92,
+        "limit": 136,
+        "polls": 45
+      },
+      {
+        "speed": 100,
+        "limit": 136,
+        "polls": 50
+      },
+      {
+        "speed": 108,
+        "limit": 136,
+        "polls": 55
+      },
+      {
+        "speed": 116,
+        "limit": 136,
+        "polls": 60
+      },
+      {
+        "speed": 124,
+        "limit": 136,
+        "polls": 65
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 70
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 75
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 80
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 85
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 90
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 95
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 100
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 105
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 110
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 115
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 120
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 125
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 130
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 135
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 140
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 145
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 150
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 155
+      },
+      {
+        "speed": 132,
+        "limit": 136,
+        "polls": 160
+      }
+    ],
+    "all_frame_CPU_and_RAM_snapshots_equal_between_table_variants": true,
+    "table_field_addresses_replaced_before_first_input": true
+  },
+  "ship_index_speed_profiles": {
+    "station_ship_index_address": 38985,
+    "ACTION_ship_index_address": 39883,
+    "frames_per_profile": 16,
+    "all_seven_defined_indices": [
+      {
+        "station_ship_index": 0,
+        "transferred_ACTION_ship_index": 0,
+        "field_bytes_after_load": "000001030407090a0c0d0f11131517",
+        "speed_trace": [
+          {
+            "speed": 28,
+            "limit": 136,
+            "polls": 5
+          },
+          {
+            "speed": 36,
+            "limit": 136,
+            "polls": 10
+          },
+          {
+            "speed": 44,
+            "limit": 136,
+            "polls": 15
+          },
+          {
+            "speed": 52,
+            "limit": 136,
+            "polls": 20
+          },
+          {
+            "speed": 60,
+            "limit": 136,
+            "polls": 25
+          },
+          {
+            "speed": 68,
+            "limit": 136,
+            "polls": 30
+          },
+          {
+            "speed": 76,
+            "limit": 136,
+            "polls": 35
+          },
+          {
+            "speed": 84,
+            "limit": 136,
+            "polls": 40
+          },
+          {
+            "speed": 92,
+            "limit": 136,
+            "polls": 45
+          },
+          {
+            "speed": 100,
+            "limit": 136,
+            "polls": 50
+          },
+          {
+            "speed": 108,
+            "limit": 136,
+            "polls": 55
+          },
+          {
+            "speed": 116,
+            "limit": 136,
+            "polls": 60
+          },
+          {
+            "speed": 124,
+            "limit": 136,
+            "polls": 65
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 70
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 75
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 80
+          }
+        ],
+        "original_mouse_departure_and_ROM_load": true,
+        "original_purchase_not_executed": true
+      },
+      {
+        "station_ship_index": 1,
+        "transferred_ACTION_ship_index": 1,
+        "field_bytes_after_load": "000001030407090a0c0d0f11131517",
+        "speed_trace": [
+          {
+            "speed": 28,
+            "limit": 136,
+            "polls": 5
+          },
+          {
+            "speed": 36,
+            "limit": 136,
+            "polls": 10
+          },
+          {
+            "speed": 44,
+            "limit": 136,
+            "polls": 15
+          },
+          {
+            "speed": 52,
+            "limit": 136,
+            "polls": 20
+          },
+          {
+            "speed": 60,
+            "limit": 136,
+            "polls": 25
+          },
+          {
+            "speed": 68,
+            "limit": 136,
+            "polls": 30
+          },
+          {
+            "speed": 76,
+            "limit": 136,
+            "polls": 35
+          },
+          {
+            "speed": 84,
+            "limit": 136,
+            "polls": 40
+          },
+          {
+            "speed": 92,
+            "limit": 136,
+            "polls": 45
+          },
+          {
+            "speed": 100,
+            "limit": 136,
+            "polls": 50
+          },
+          {
+            "speed": 108,
+            "limit": 136,
+            "polls": 55
+          },
+          {
+            "speed": 116,
+            "limit": 136,
+            "polls": 60
+          },
+          {
+            "speed": 124,
+            "limit": 136,
+            "polls": 65
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 70
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 75
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 80
+          }
+        ],
+        "original_mouse_departure_and_ROM_load": true,
+        "original_purchase_not_executed": true
+      },
+      {
+        "station_ship_index": 2,
+        "transferred_ACTION_ship_index": 2,
+        "field_bytes_after_load": "000001030407090a0c0d0f11131517",
+        "speed_trace": [
+          {
+            "speed": 28,
+            "limit": 136,
+            "polls": 5
+          },
+          {
+            "speed": 36,
+            "limit": 136,
+            "polls": 10
+          },
+          {
+            "speed": 44,
+            "limit": 136,
+            "polls": 15
+          },
+          {
+            "speed": 52,
+            "limit": 136,
+            "polls": 20
+          },
+          {
+            "speed": 60,
+            "limit": 136,
+            "polls": 25
+          },
+          {
+            "speed": 68,
+            "limit": 136,
+            "polls": 30
+          },
+          {
+            "speed": 76,
+            "limit": 136,
+            "polls": 35
+          },
+          {
+            "speed": 84,
+            "limit": 136,
+            "polls": 40
+          },
+          {
+            "speed": 92,
+            "limit": 136,
+            "polls": 45
+          },
+          {
+            "speed": 100,
+            "limit": 136,
+            "polls": 50
+          },
+          {
+            "speed": 108,
+            "limit": 136,
+            "polls": 55
+          },
+          {
+            "speed": 116,
+            "limit": 136,
+            "polls": 60
+          },
+          {
+            "speed": 124,
+            "limit": 136,
+            "polls": 65
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 70
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 75
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 80
+          }
+        ],
+        "original_mouse_departure_and_ROM_load": true,
+        "original_purchase_not_executed": true
+      },
+      {
+        "station_ship_index": 3,
+        "transferred_ACTION_ship_index": 3,
+        "field_bytes_after_load": "000001030407090a0c0d0f11131517",
+        "speed_trace": [
+          {
+            "speed": 28,
+            "limit": 136,
+            "polls": 5
+          },
+          {
+            "speed": 36,
+            "limit": 136,
+            "polls": 10
+          },
+          {
+            "speed": 44,
+            "limit": 136,
+            "polls": 15
+          },
+          {
+            "speed": 52,
+            "limit": 136,
+            "polls": 20
+          },
+          {
+            "speed": 60,
+            "limit": 136,
+            "polls": 25
+          },
+          {
+            "speed": 68,
+            "limit": 136,
+            "polls": 30
+          },
+          {
+            "speed": 76,
+            "limit": 136,
+            "polls": 35
+          },
+          {
+            "speed": 84,
+            "limit": 136,
+            "polls": 40
+          },
+          {
+            "speed": 92,
+            "limit": 136,
+            "polls": 45
+          },
+          {
+            "speed": 100,
+            "limit": 136,
+            "polls": 50
+          },
+          {
+            "speed": 108,
+            "limit": 136,
+            "polls": 55
+          },
+          {
+            "speed": 116,
+            "limit": 136,
+            "polls": 60
+          },
+          {
+            "speed": 124,
+            "limit": 136,
+            "polls": 65
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 70
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 75
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 80
+          }
+        ],
+        "original_mouse_departure_and_ROM_load": true,
+        "original_purchase_not_executed": true
+      },
+      {
+        "station_ship_index": 4,
+        "transferred_ACTION_ship_index": 4,
+        "field_bytes_after_load": "000001030407090a0c0d0f11131517",
+        "speed_trace": [
+          {
+            "speed": 28,
+            "limit": 136,
+            "polls": 5
+          },
+          {
+            "speed": 36,
+            "limit": 136,
+            "polls": 10
+          },
+          {
+            "speed": 44,
+            "limit": 136,
+            "polls": 15
+          },
+          {
+            "speed": 52,
+            "limit": 136,
+            "polls": 20
+          },
+          {
+            "speed": 60,
+            "limit": 136,
+            "polls": 25
+          },
+          {
+            "speed": 68,
+            "limit": 136,
+            "polls": 30
+          },
+          {
+            "speed": 76,
+            "limit": 136,
+            "polls": 35
+          },
+          {
+            "speed": 84,
+            "limit": 136,
+            "polls": 40
+          },
+          {
+            "speed": 92,
+            "limit": 136,
+            "polls": 45
+          },
+          {
+            "speed": 100,
+            "limit": 136,
+            "polls": 50
+          },
+          {
+            "speed": 108,
+            "limit": 136,
+            "polls": 55
+          },
+          {
+            "speed": 116,
+            "limit": 136,
+            "polls": 60
+          },
+          {
+            "speed": 124,
+            "limit": 136,
+            "polls": 65
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 70
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 75
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 80
+          }
+        ],
+        "original_mouse_departure_and_ROM_load": true,
+        "original_purchase_not_executed": true
+      },
+      {
+        "station_ship_index": 5,
+        "transferred_ACTION_ship_index": 5,
+        "field_bytes_after_load": "000001030407090a0c0d0f11131517",
+        "speed_trace": [
+          {
+            "speed": 28,
+            "limit": 136,
+            "polls": 5
+          },
+          {
+            "speed": 36,
+            "limit": 136,
+            "polls": 10
+          },
+          {
+            "speed": 44,
+            "limit": 136,
+            "polls": 15
+          },
+          {
+            "speed": 52,
+            "limit": 136,
+            "polls": 20
+          },
+          {
+            "speed": 60,
+            "limit": 136,
+            "polls": 25
+          },
+          {
+            "speed": 68,
+            "limit": 136,
+            "polls": 30
+          },
+          {
+            "speed": 76,
+            "limit": 136,
+            "polls": 35
+          },
+          {
+            "speed": 84,
+            "limit": 136,
+            "polls": 40
+          },
+          {
+            "speed": 92,
+            "limit": 136,
+            "polls": 45
+          },
+          {
+            "speed": 100,
+            "limit": 136,
+            "polls": 50
+          },
+          {
+            "speed": 108,
+            "limit": 136,
+            "polls": 55
+          },
+          {
+            "speed": 116,
+            "limit": 136,
+            "polls": 60
+          },
+          {
+            "speed": 124,
+            "limit": 136,
+            "polls": 65
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 70
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 75
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 80
+          }
+        ],
+        "original_mouse_departure_and_ROM_load": true,
+        "original_purchase_not_executed": true
+      },
+      {
+        "station_ship_index": 6,
+        "transferred_ACTION_ship_index": 6,
+        "field_bytes_after_load": "000001030407090a0c0d0f11131517",
+        "speed_trace": [
+          {
+            "speed": 28,
+            "limit": 136,
+            "polls": 5
+          },
+          {
+            "speed": 36,
+            "limit": 136,
+            "polls": 10
+          },
+          {
+            "speed": 44,
+            "limit": 136,
+            "polls": 15
+          },
+          {
+            "speed": 52,
+            "limit": 136,
+            "polls": 20
+          },
+          {
+            "speed": 60,
+            "limit": 136,
+            "polls": 25
+          },
+          {
+            "speed": 68,
+            "limit": 136,
+            "polls": 30
+          },
+          {
+            "speed": 76,
+            "limit": 136,
+            "polls": 35
+          },
+          {
+            "speed": 84,
+            "limit": 136,
+            "polls": 40
+          },
+          {
+            "speed": 92,
+            "limit": 136,
+            "polls": 45
+          },
+          {
+            "speed": 100,
+            "limit": 136,
+            "polls": 50
+          },
+          {
+            "speed": 108,
+            "limit": 136,
+            "polls": 55
+          },
+          {
+            "speed": 116,
+            "limit": 136,
+            "polls": 60
+          },
+          {
+            "speed": 124,
+            "limit": 136,
+            "polls": 65
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 70
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 75
+          },
+          {
+            "speed": 132,
+            "limit": 136,
+            "polls": 80
+          }
+        ],
+        "original_mouse_departure_and_ROM_load": true,
+        "original_purchase_not_executed": true
+      }
+    ],
+    "only_station_ship_index_prepared": true,
+    "editor_or_purchase_gives_all_indices_proved": false,
+    "speed_and_limit_equal_per_frame": true
+  },
   "all_possible_consumers_proved": false,
   "assembly_executed": false,
   "native_execution": false

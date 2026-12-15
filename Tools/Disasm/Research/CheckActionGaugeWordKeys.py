@@ -4,7 +4,8 @@ import json,random,sys
 from hashlib import sha256
 from CheckIntro import ROOT
 from CheckActionParameterActivation import RecordedBanks,flat_action
-from CheckMusic import Simulator,get_registers
+from CheckMusic import PC, SP, Simulator, get_registers
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 from ReferenceActionGaugeWordKeys import evaluate
 
 
@@ -60,6 +61,85 @@ def main():
     assert counts.total()==729088
     (ROOT/'Tools/Disasm/Reports/ActionGaugeWordKeysVerification.json').write_text(json.dumps(report,indent=2)+'\n','utf-8')
     print(json.dumps(report,indent=2))
+
+
+def inspect_speed_limit_word(flow, entries, disk, flat):
+    """Физическое слово ограничителя, оригинальные читатели и оба прямых обновления."""
+    target = {0x7693, 0x7694}
+    sites, checked, op_count = [], 0, 0
+    for region in flow:
+        for row in region['instructions']:
+            data = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset'] + row['offset']
+            assert disk[offset:offset + len(data)] == data
+            checked += 1
+            operand = absolute_operand(data)
+            if operand is None or operand[0] not in ('read', 'write'):
+                continue
+            op_count += 1
+            mode, address, width = operand
+            touched = sorted(target.intersection((address + index) & 0xFFFF for index in range(width)))
+            if touched:
+                sites.append(dict(region=region['name'], PC=row['address'], mode=mode,
+                                  addresses=touched, bytes_hex=row['hex']))
+    assert (checked, op_count) == (50959, 4315)
+    assert [(row['region'], row['PC'], row['mode'], row['addresses']) for row in sites] == [
+        ('Action', 0x6F68, 'write', sorted(target)),
+        ('Action', 0x753F, 'write', sorted(target)),
+        ('Action', 0x755B, 'read', sorted(target))]
+    assert bytes(flat[0x7692:0x7695]) == b'\x11\x88\x00'
+    assert bytes(flat[0x755B:0x755E]) == b'\x2A\x93\x76'
+    assert sorted(target) == [0x7692 + 1, 0x7692 + 2]
+    writes = []
+    for start, expected in ((0x6F65, 0x0088), (0x753C, 0x1000)):
+        original = b'\x21' + expected.to_bytes(2, 'little') + b'\x22\x93\x76'
+        assert bytes(flat[start:start + len(original)]) == original
+        words = []
+        for initial in (0x0000, 0x0088, 0x1000, 0xFFFF):
+            memory = bytearray(flat)
+            memory[0x7693:0x7695] = initial.to_bytes(2, 'little')
+            cpu = Simulator(memory, {'PC': start, 'HL': 0x4BCD, 'DE': 0x5CDE, 'SP': 0xBFFE})
+            cpu.run()
+            cpu.run()
+            assert cpu.registers[PC] == start + 6
+            retained = cpu.registers[:]
+            cpu.run(start=0x7692)
+            assert cpu.registers[4] * 256 + cpu.registers[5] == expected
+            cpu.run(start=0x755B)
+            assert cpu.registers[6] * 256 + cpu.registers[7] == expected
+            assert cpu.registers[SP] == retained[SP] == 0xBFFE
+            assert memory[0x7693:0x7695] == expected.to_bytes(2, 'little')
+            words.append(initial)
+        writes.append(dict(start_PC=start, source_constant=expected, verified_previous_words=words))
+    # Композиция после допуска ускорения, затем участок уже допущенного сброса.
+    memory = bytearray(flat)
+    memory[0xA78F:0xA791] = b'\x88\x00'
+    memory[0xBFFE:0xC000] = b'\xFF\x3F'
+    cpu = Simulator(memory, {'PC': 0x753C, 'SP': 0xBFFE})
+    boost_steps = []
+    for _ in range(500):
+        if cpu.registers[PC] == 0x3FFF:
+            break
+        if cpu.registers[PC] == 0x7685:
+            boost_steps.append(int.from_bytes(memory[0xA78F:0xA791], 'little'))
+        cpu.run()
+    else:
+        raise AssertionError('Нет возврата после шестнадцати шагов ускорения')
+    assert int.from_bytes(memory[0x7693:0x7695], 'little') == 0x1000
+    assert boost_steps == list(range(136, 264, 8))
+    after_boost = int.from_bytes(memory[0xA78F:0xA791], 'little')
+    assert after_boost == 264
+    cpu.run(start=0x6F65, stop=0x6F71)
+    assert memory[0xA78F:0xA791] == memory[0x7693:0x7695] == b'\x88\x00'
+    return dict(instruction_count=checked, absolute_operand_count=op_count, physical_slot=17,
+                initial_limit=136, absolute_sites=sites, immediate_consumer_PC=0x7692,
+                verified_constant_store_and_both_readers=writes,
+                prepared_boost_and_reset_sequence=dict(
+                    boost_start_PC=0x753C, motion_gate_entry_speed_words=boost_steps,
+                    speed_after_boost=after_boost, limit_after_boost=0x1000,
+                    reset_start_PC=0x6F65, reset_stop_PC=0x6F71,
+                    speed_and_limit_after_reset=136),
+                outer_entry_conditions_and_other_writers_exhausted=False)
 
 
 def inspect_two_key_reachability():
@@ -129,6 +209,7 @@ def inspect_two_key_reachability():
         exact_write_order_checked=True,ordinary_returns_and_page_preserved=True,
         only_two_key_handlers_enabled=True,other_speed_writers_executed=False,
         key_dispatch_and_frames_executed=False,physical_speed_unit_proved=False,
+        physical_limit_word=inspect_speed_limit_word(flow, entries, disk, flat),
         irq_executed=False,assembly_executed=False,native_execution=False)
     (ROOT/'Tools/Disasm/Reports/ActionSpeedTwoKeyReachabilityVerification.json').write_text(
         json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')

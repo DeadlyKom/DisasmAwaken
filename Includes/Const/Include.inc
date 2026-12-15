@@ -1958,35 +1958,35 @@ CopyLength      equ #0063                                                       
 
                 ; Документация [строки текстовой очереди полёта](../../Docs/ControlsFlightMessages.md)
                 module ControlsFlightText
-SystemsReady    equ #F1AB                                                       ; Все системы готовы. / 
-SystemsNormal   equ #F1C0                                                       ; Все системы работают / нормально. / 
-ModeEnabled     equ #F1E1                                                       ; Включен режим / 
-ModeDisabled    equ #F1F0                                                       ; Выключен режим / 
-FreeFlight      equ #F200                                                       ; свободного полета. / 
-Targeting       equ #F214                                                       ; наведения на цель. / 
-ForwardView     equ #F228                                                       ; переднего вида. / 
-RearView        equ #F239                                                       ; заднего вида. / 
-TargetLost      equ #F248                                                       ; Цель потеряна. / 
-TargetsLocked   equ #F258                                                       ; Все цели захвачены. / 
-MissilePrefix   equ #F26D                                                       ; Осталось 
-MissileSuffix   equ #F277                                                       ;  ракет. / 
-NoMissiles      equ #F280                                                       ; Ракеты исчерпаны. / 
-TargetDestroyed equ #F293                                                       ; Цель уничтожена. / 
-ShipDestroyed   equ #F2A5                                                       ; Корабль уничтожен. / Конец игры. / 
-TargetNotLocked equ #F2C5                                                       ; Цель не захвачена. / 
-TractorBeam     equ #F2D9                                                       ; силового луча. / 
-MissileDeparted equ #F2E9                                                       ; Ракета ушла. / 
-SystemDamaged   equ #F2F7                                                       ; Выведена из строя / система / 
-SystemsDamaged  equ #F312                                                       ; Выведены из строя / системы / 
-AntimissileOn   equ #F32D                                                       ; Противоракетная система / активирована. / 
-TargetsForgot   equ #F354                                                       ; Наведенные цели забыты. / 
-ObjectCollected equ #F36D                                                       ; Объект подобран. / 
-HyperWarmup     equ #F37F                                                       ; Разогрев реактора. / Подготовка к совершению / гипер прыжка. / 
-DockApproach    equ #F3B9                                                       ; Корабль в зоне стыковки / со станцией. / Уменьшить скорость. / 
-CargoEjected    equ #F3F3                                                       ; Груз сброшен. / 
-MineEjected     equ #F402                                                       ; Мина сброшена. / 
-NoMines         equ #F412                                                       ; Нет мин. / 
-NoCargo         equ #F41C                                                       ; Нет груза. / 
+SystemsReady    equ #F1AB                                                       ; Все системы готовы. /
+SystemsNormal   equ #F1C0                                                       ; Все системы работают / нормально. /
+ModeEnabled     equ #F1E1                                                       ; Включен режим /
+ModeDisabled    equ #F1F0                                                       ; Выключен режим /
+FreeFlight      equ #F200                                                       ; свободного полета. /
+Targeting       equ #F214                                                       ; наведения на цель. /
+ForwardView     equ #F228                                                       ; переднего вида. /
+RearView        equ #F239                                                       ; заднего вида. /
+TargetLost      equ #F248                                                       ; Цель потеряна. /
+TargetsLocked   equ #F258                                                       ; Все цели захвачены. /
+MissilePrefix   equ #F26D                                                       ; Осталось
+MissileSuffix   equ #F277                                                       ;  ракет. /
+NoMissiles      equ #F280                                                       ; Ракеты исчерпаны. /
+TargetDestroyed equ #F293                                                       ; Цель уничтожена. /
+ShipDestroyed   equ #F2A5                                                       ; Корабль уничтожен. / Конец игры. /
+TargetNotLocked equ #F2C5                                                       ; Цель не захвачена. /
+TractorBeam     equ #F2D9                                                       ; силового луча. /
+MissileDeparted equ #F2E9                                                       ; Ракета ушла. /
+SystemDamaged   equ #F2F7                                                       ; Выведена из строя / система /
+SystemsDamaged  equ #F312                                                       ; Выведены из строя / системы /
+AntimissileOn   equ #F32D                                                       ; Противоракетная система / активирована. /
+TargetsForgot   equ #F354                                                       ; Наведенные цели забыты. /
+ObjectCollected equ #F36D                                                       ; Объект подобран. /
+HyperWarmup     equ #F37F                                                       ; Разогрев реактора. / Подготовка к совершению / гипер прыжка. /
+DockApproach    equ #F3B9                                                       ; Корабль в зоне стыковки / со станцией. / Уменьшить скорость. /
+CargoEjected    equ #F3F3                                                       ; Груз сброшен. /
+MineEjected     equ #F402                                                       ; Мина сброшена. /
+NoMines         equ #F412                                                       ; Нет мин. /
+NoCargo         equ #F41C                                                       ; Нет груза. /
                 endmodule
 
                 ; Документация [пары знаков 4x6](../../Docs/ControlsTextFont.md)

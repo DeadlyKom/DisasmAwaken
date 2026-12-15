@@ -317,10 +317,84 @@ def check_viewport_contract():
     print(json.dumps(contract,ensure_ascii=False,indent=2));return report
 
 
+def check_scene_length_sources(rom_profile):
+    """Сопоставляет слово сцены и длину каталога на выводе исходного ROM-загрузчика."""
+    basic, dos, sysvars = rom_profile
+    raw = payload(SLOT)
+    length_offset = 16 * SLOT + 11
+    assert int.from_bytes(DISK[length_offset:length_offset + 2], 'little') == len(raw) == ROW_BYTES * HEIGHT
+    short_length = len(raw) - ROW_BYTES
+    assert len(raw) // 256 == short_length // 256
+    short_disk = DISK[:length_offset] + short_length.to_bytes(2, 'little') + DISK[length_offset + 2:]
+    retained_row = bytes(value ^ 255 for value in raw[-ROW_BYTES:])
+    last_row_address = INPUT + short_length
+    copied_last_row = 0x54 + (HEIGHT - 1 - 178) * ROW_BYTES
+    profiles = []
+
+    def profile(source_rows, logical_length, disk):
+        memory = SceneArchiveMemory()
+        put(memory, 0x4000, DISK[FIXED_OFFSET:FIXED_OFFSET + 0x1100])
+        put(memory, 0x4A51, source_rows.to_bytes(2, 'little'))
+        put(memory, 0x4FB6, memory[0x5018:0x501A])
+        put(memory, 0x5C00, sysvars)
+        memory[0x5D06] = 9
+        put(memory, last_row_address, retained_row)
+        cpu = Simulator(memory)
+        memory.cpu = cpu
+        controller = BasicReadPorts(memory)
+        controller.disk = disk
+        cpu.set_tracer(controller)
+
+        def set_rom(rom):
+            memory.memory[0] = rom
+
+        set_rom(basic)
+        start_call(cpu, 0x4916, IY=0x5C3A, stack=0x5FFD)
+        run_with_rom(cpu, basic, dos, set_rom, RETURN_SENTINEL)
+        expected = raw if logical_length == len(raw) else raw[:short_length] + retained_row
+        assert bytes(memory[INPUT:INPUT + len(raw)]) == expected
+        ports = ArchivePorts(memory)
+        cpu.set_tracer(ports)
+        start_call(cpu, 0x492D)
+        run_to(cpu, RETURN_SENTINEL)
+        assert bytes(memory.banks[14][copied_last_row:copied_last_row + ROW_BYTES]) == expected[-ROW_BYTES:]
+        assert ports.pages == [0x5D, 0x5E]
+        assert bytes(memory[0x4A51:0x4A53]) == source_rows.to_bytes(2, 'little')
+        snapshots = [bytearray(bank) for bank in memory.banks]
+        snapshots[5][0xA51:0xA53] = bytes(2)
+        profiles.append(dict(source_rows=source_rows, catalogue_length=logical_length,
+                             sector_reads=controller.read_destinations,
+                             final_row_sha256=hashlib.sha256(expected[-ROW_BYTES:]).hexdigest(),
+                             banks_normalized_sha256=[hashlib.sha256(bank).hexdigest() for bank in snapshots]))
+        return tuple(cpu.registers), ports.pages
+
+    baseline = profile(HEIGHT, len(raw), DISK)
+    for source_rows in (0, 0xFFFF):
+        assert profile(source_rows, len(raw), DISK) == baseline
+        assert profiles[-1]['banks_normalized_sha256'] == profiles[0]['banks_normalized_sha256']
+    profile(HEIGHT, short_length, short_disk)
+    assert all(row['sector_reads'] == profiles[0]['sector_reads'] for row in profiles)
+    assert profiles[-1]['final_row_sha256'] != profiles[0]['final_row_sha256']
+    return dict(passed=True, original_disk_sha256=hashlib.sha256(DISK).hexdigest(),
+                original_scene_bytes=len(raw), catalogue_length_offset=length_offset,
+                final_row_address=last_row_address, final_row_offset_in_page14=copied_last_row,
+                profiles=profiles, original_trdos_executed=True, test_disk_in_memory_only=True,
+                assembly_executed=False, native_execution=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dos-rom', type=Path)
+    parser.add_argument('--scene-length-sources', action='store_true')
     args = parser.parse_args()
+    if args.scene_length_sources:
+        if args.dos_rom is None:
+            parser.error('--scene-length-sources требует --dos-rom')
+        result = check_scene_length_sources(model_rom_context(args.dos_rom))
+        report = ROOT / 'Tools/Disasm/Reports/SceneLengthSourcesVerification.json'
+        report.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+        print('Сверены исходная загрузка фона, два варианта SourceRows и укороченная запись каталога')
+        return
     cases = [exercise(False, check_full_background=args.dos_rom is None), exercise(True)]
     rom_hash = None
     if args.dos_rom:

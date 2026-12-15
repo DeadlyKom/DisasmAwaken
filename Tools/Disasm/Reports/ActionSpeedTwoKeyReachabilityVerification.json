@@ -284,6 +284,94 @@
   "other_speed_writers_executed": false,
   "key_dispatch_and_frames_executed": false,
   "physical_speed_unit_proved": false,
+  "physical_limit_word": {
+    "instruction_count": 50959,
+    "absolute_operand_count": 4315,
+    "physical_slot": 17,
+    "initial_limit": 136,
+    "absolute_sites": [
+      {
+        "region": "Action",
+        "PC": 28520,
+        "mode": "write",
+        "addresses": [
+          30355,
+          30356
+        ],
+        "bytes_hex": "229376"
+      },
+      {
+        "region": "Action",
+        "PC": 30015,
+        "mode": "write",
+        "addresses": [
+          30355,
+          30356
+        ],
+        "bytes_hex": "229376"
+      },
+      {
+        "region": "Action",
+        "PC": 30043,
+        "mode": "read",
+        "addresses": [
+          30355,
+          30356
+        ],
+        "bytes_hex": "2a9376"
+      }
+    ],
+    "immediate_consumer_PC": 30354,
+    "verified_constant_store_and_both_readers": [
+      {
+        "start_PC": 28517,
+        "source_constant": 136,
+        "verified_previous_words": [
+          0,
+          136,
+          4096,
+          65535
+        ]
+      },
+      {
+        "start_PC": 30012,
+        "source_constant": 4096,
+        "verified_previous_words": [
+          0,
+          136,
+          4096,
+          65535
+        ]
+      }
+    ],
+    "prepared_boost_and_reset_sequence": {
+      "boost_start_PC": 30012,
+      "motion_gate_entry_speed_words": [
+        136,
+        144,
+        152,
+        160,
+        168,
+        176,
+        184,
+        192,
+        200,
+        208,
+        216,
+        224,
+        232,
+        240,
+        248,
+        256
+      ],
+      "speed_after_boost": 264,
+      "limit_after_boost": 4096,
+      "reset_start_PC": 28517,
+      "reset_stop_PC": 28529,
+      "speed_and_limit_after_reset": 136
+    },
+    "outer_entry_conditions_and_other_writers_exhausted": false
+  },
   "irq_executed": false,
   "assembly_executed": false,
   "native_execution": false

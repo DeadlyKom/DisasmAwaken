@@ -4,7 +4,7 @@
   "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
   "basic_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
   "dos_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
-  "source_script_sha256": "04e9b1c7df9687beff68bb6f31c1f46ca9a4024cdc30cba805c839228792d1b5",
+  "source_script_sha256": "2184cd889f9cebb0fb7fbe0ef338f3e8e45a175b76dc0317bc304f41bee8031e",
   "loader_model_sha256": "cdf5faef00fcd0b4322d63c88afe3bde541b3c6c425f439ecc17795e311e0b5d",
   "field_addresses": [
     18506,
@@ -113,6 +113,414 @@
     }
   ],
   "observed_ROM_steps": 2616535,
+  "bar_repeat_flags": {
+    "physical_bank": 0,
+    "physical_headers_per_copy": 37,
+    "connected_headers_at_boot": 2,
+    "loaded_flag_bytes": 74,
+    "loaded_value_counts": {
+      "0": 64,
+      "64": 10
+    },
+    "locations": [
+      {
+        "pc": 16364,
+        "address": 49225,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 49369,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 49499,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 49629,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 49871,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 49889,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 49907,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 49925,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 49943,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50129,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50315,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 50347,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50365,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 50397,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50415,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50447,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50465,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50497,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50571,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50645,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50691,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50737,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50783,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50843,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50903,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50949,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 50995,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 51013,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 51031,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 51049,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 51277,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 51449,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 51621,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 51849,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 52021,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 52193,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 52211,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 53321,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 53465,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 53595,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 53725,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 53967,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 53985,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54003,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 54021,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54039,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54225,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54411,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 54443,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54461,
+        "value": 64
+      },
+      {
+        "pc": 16364,
+        "address": 54493,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54511,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54543,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54561,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54593,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54667,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54741,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54787,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54833,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54879,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54939,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 54999,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55045,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55091,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55109,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55127,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55145,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55373,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55545,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55717,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 55945,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 56117,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 56289,
+        "value": 0
+      },
+      {
+        "pc": 16364,
+        "address": 56307,
+        "value": 0
+      }
+    ],
+    "initial_reads": [
+      {
+        "pc": 17120,
+        "address": 49225,
+        "count": 1
+      },
+      {
+        "pc": 17120,
+        "address": 53321,
+        "count": 1
+      }
+    ],
+    "action_flags_writers": [
+      {
+        "pc": 17122,
+        "address": 18527,
+        "count": 1,
+        "value": 0
+      },
+      {
+        "pc": 17122,
+        "address": 18610,
+        "count": 1,
+        "value": 0
+      }
+    ]
+  },
   "field_accesses": [],
   "physical_alias_accesses": [],
   "fields_preserved": true,

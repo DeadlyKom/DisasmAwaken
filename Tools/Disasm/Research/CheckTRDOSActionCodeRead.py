@@ -7,8 +7,10 @@ import json
 from pathlib import Path
 
 from CheckBasicIntroDiskRead import FileReadPorts, prepare_memory
+from CheckActionTailRomCaseOperands import PAIRS
 from CheckControlsLegacySectorRead import run_with_rom
 from CheckMusic import PC, SP, IFF, Simulator
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 
 ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / 'Tools/Disasm/Reports'
@@ -25,7 +27,8 @@ def inspect(*, from_game_prefix=False, through_context_restore=False):
     # Сверка игровых команд, задающих системный IY и нулевые параметры файлового запроса.
     entries = {row['slot']: row for row in manifest['entries']}
     flow_bytes = (REPORTS / 'ControlFlow.json').read_bytes()
-    exit_code = {row['address']: row for group in json.loads(flow_bytes) if group['name'] == 'StationExit'
+    flow = json.loads(flow_bytes)
+    exit_code = {row['address']: row for group in flow if group['name'] == 'StationExit'
                  for row in group['instructions']}
     caller_setup = [exit_code[pc] for pc in (0x421E, 0x422D, 0x422E, 0x4231, 0x4233)]
     assert [row['operation'] for row in caller_setup] == [
@@ -34,18 +37,40 @@ def inspect(*, from_game_prefix=False, through_context_restore=False):
         start = entries[row['slot']]['offset'] + row['offset']
         raw = bytes.fromhex(row['hex'])
         assert disk[start:start + len(raw)] == raw
+    skimmer_addresses = range(0x9C32, 0x9C41)
+    render_header_addresses = (0x9B8D, 0x9B8E)
+    render_header_tags = dict(zip(render_header_addresses, (0xA6, 0x59), strict=True))
+    explicit_count = 0
+    for region in flow:
+        for row in region['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            start = entries[row['slot']]['offset'] + row['offset']
+            assert disk[start:start + len(raw)] == raw
+            operand = absolute_operand(raw)
+            if operand is not None and operand[0] in ('read', 'write'):
+                _, address, width = operand
+                assert all((address + index) & 65535 not in skimmer_addresses for index in range(width))
+                explicit_count += 1
+    assert explicit_count == 4315
     basic_path = ROOT / 'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom'
     dos_path = ROOT / 'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom'
     basic, dos = basic_path.read_bytes(), dos_path.read_bytes()
     assert sha256(dos).hexdigest() == 'e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13'
     assert dos[0x2923:0x2926] == bytes.fromhex('c32119')
     assert dos[0x198E] == 0x1A and dos[0x1943:0x1945] == bytes.fromhex('3680')
+    assert dos[0x3FEC:0x3FEE] == bytes.fromhex('ED A2')
     profiles = []
+    tagged_addresses = set(range(0xFF01, 0xFF08)) | {address for pair in PAIRS for address in pair}
+    tags = {address: 0x80 + index for index, address in enumerate(sorted(tagged_addresses))}
+    assert len(tags) == 29
     for cylinder in (0, 9):
         active = False
         events, visited, buffer_snapshots = [], set(), []
         visited_contexts = set()
         end_markers, reader_buffers, tail_writes = [], [], []
+        prior_phase_tail_overwrites = []
+        skimmer_overlay_events = []
+        render_header_events = []
         header_inputs = []
         action_before_restore = None
         tail_loaded = False
@@ -56,6 +81,10 @@ def inspect(*, from_game_prefix=False, through_context_restore=False):
                 value = super().__getitem__(address)
                 if active and isinstance(address, int) and 0x9C41 <= address < 0x9C88:
                     events.append(dict(kind='read', pc=cpu.registers[PC], address=address, value=value))
+                if active and isinstance(address, int) and address in skimmer_addresses:
+                    skimmer_overlay_events.append(dict(kind='read', pc=cpu.registers[PC], address=address, value=value))
+                if active and isinstance(address, int) and address in render_header_addresses:
+                    render_header_events.append(dict(kind='read', pc=cpu.registers[PC], address=address, value=value))
                 return value
 
             def __setitem__(self, address, value):
@@ -65,10 +94,22 @@ def inspect(*, from_game_prefix=False, through_context_restore=False):
                         old_value=super().__getitem__(address), value=value))
                 if active and isinstance(address, int) and 0x9C41 <= address < 0x9C88:
                     events.append(dict(kind='write', pc=cpu.registers[PC], address=address, value=value))
+                if active and isinstance(address, int) and address in skimmer_addresses:
+                    skimmer_overlay_events.append(dict(kind='write', pc=cpu.registers[PC], address=address, value=value))
+                if active and isinstance(address, int) and address in render_header_addresses:
+                    render_header_events.append(dict(kind='write', pc=cpu.registers[PC], address=address,
+                        previous_value=super().__getitem__(address), value=value, physical_sector=ports.attempts[-1]))
+                if active and isinstance(address, int) and address in tags:
+                    prior_phase_tail_overwrites.append(dict(pc=cpu.registers[PC], address=address,
+                        previous_value=super().__getitem__(address), value=value))
                 return super().__setitem__(address, value)
 
         # Подготовка системных переменных, заголовка либо исходного игрового префикса.
         memory = Memory(prepare_memory(basic))
+        for address, tag in tags.items():
+            memory[address] = tag
+        for address, tag in render_header_tags.items():
+            memory[address] = tag
         memory[0x5D06] = 9
         context = None
         if through_context_restore:
@@ -139,6 +180,29 @@ def inspect(*, from_game_prefix=False, through_context_restore=False):
         run_with_rom(cpu, basic, dos, set_rom, stop_pc, initial_dos=not from_game_prefix)
         expected = disk[entry['offset']:entry['offset'] + entry['allocated_length']]
         assert (action_before_restore if through_context_restore else bytes(memory[0x6000:])) == expected
+        assert all(expected[address - 0x6000] == 0 == memory[address] for address in render_header_addresses)
+        sector_number = (entry['offset'] + render_header_addresses[0] - 0x6000) // 256
+        track, sector_index = divmod(sector_number, 16)
+        render_header_sector = (track, sector_index + 1)
+        assert render_header_events == [dict(kind='write', pc=0x3FEC, address=address, previous_value=tag,
+                                            value=0, physical_sector=render_header_sector)
+                                        for address, tag in render_header_tags.items()]
+        initial_skimmer_bytes = expected[0x3C32:0x3C41]
+        assert initial_skimmer_bytes == bytes.fromhex('C8 00 0A FF FF FE FF FE FF FE FE FE FE FE 80')
+        expected_skimmer_events = [dict(kind='write', pc=0x3FEC, address=address, value=value)
+                                   for address, value in zip(skimmer_addresses, initial_skimmer_bytes, strict=True)]
+        if through_context_restore:
+            offer_bytes = context[0x75:0x84]
+            assert offer_bytes[4:12] == bytes(8)
+            expected_skimmer_events.extend(dict(kind='write', pc=0x4240, address=address, value=value)
+                                           for address, value in zip(skimmer_addresses, offer_bytes, strict=True))
+            assert bytes(memory[0x9C32:0x9C41]) == offer_bytes
+        assert skimmer_overlay_events == expected_skimmer_events
+        # Успешная загрузка заменяет каждый контрольный байт прежней фазы настоящей командой INI.
+        assert prior_phase_tail_overwrites == [
+            dict(pc=0x3FEC, address=address, previous_value=tag, value=expected[address - 0x6000])
+            for address, tag in tags.items()]
+        assert all(memory[address] == expected[address - 0x6000] == 0 for address in tags)
         if through_context_restore:
             restored = bytearray(expected)
             restored[0x3BBD:0x3DBD] = context
@@ -229,6 +293,10 @@ def inspect(*, from_game_prefix=False, through_context_restore=False):
             observer_controls=dict(addresses=71, CPU_reads=71, CPU_same_value_writes=71,
                 control_registers_and_RAM_restored=True, controls_excluded_from_main_trace=True),
             original_NEWS_ORDER_events=events[:71], context_restore_NEWS_ORDER_events=events[71:],
+            prior_phase_tail_overwrites=prior_phase_tail_overwrites,
+            skimmer_initial_bytes_and_offer_overlay=skimmer_overlay_events,
+            render_header_initialization=dict(bank=2, field_file_offsets=[address - 0x6000 for address in render_header_addresses],
+                                              events=render_header_events),
             restored_context_sha256=sha256(context).hexdigest() if context is not None else None,
             original_ACTION_verified_before_context_restore=through_context_restore,
             visited_instruction_addresses=sorted(visited), loaded_ACTION_sha256=sha256(expected).hexdigest()))
@@ -241,6 +309,8 @@ def inspect(*, from_game_prefix=False, through_context_restore=False):
         basic_rom_sha256=sha256(basic).hexdigest(), dos_rom_sha256=sha256(dos).hexdigest(),
         original_CODE_header_hex=header.hex(), profiles=profiles,
         control_flow_sha256=sha256(flow_bytes).hexdigest(),
+        no_registered_absolute_memory_operands_to_skimmer_overlay=dict(
+            target_start=0x9C32, target_end_exclusive=0x9C41, absolute_memory_operations=explicit_count),
         original_StationExit_parameter_setup=caller_setup,
         StationExit_parameter_setup_checked_statically=True,
         StationExit_parameter_setup_executed=from_game_prefix,

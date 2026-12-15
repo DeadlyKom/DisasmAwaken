@@ -267,6 +267,89 @@ def compare_pending_link_writers(disk, entry):
                 establishes_roles_of_high_bits=False)
 
 
+def inspect_paired_writer_closure(original, writers):
+    """Замыкание значений при последовательном выполнении противоракетной пары."""
+    pair = [writer for writer in writers if writer.get('bit') == 3]
+    assert len(pair) == 1 and pair[0]['pc'] == 0x727B
+    assert original[0x7277:0x727F] == bytes.fromhex('DD CB 0C C6 DD CB 0C DE')
+    initial_bytes = [original[0xA10C + 64 * slot] for slot in range(26)]
+    assert initial_bytes == [0] * 26
+    memory = WriteMemory(original)
+    cpu = Simulator(memory)
+    for value in range(256):
+        memory[0xA10C] = value
+        cpu.registers[:] = get_registers(dict(PC=0x7277, IX=0xA100, SP=0xBFFE), None, False)
+        memory.writes, memory.recording = [], True
+        cpu.run()
+        assert cpu.registers[PC] == 0x727B
+        cpu.run()
+        memory.recording = False
+        assert cpu.registers[PC] == 0x727F
+        assert memory.writes == [(0xA10C, value | 1), (0xA10C, value | 9)]
+
+    masks = {1 << writer['bit'] for writer in writers if writer.get('kind') == 'set_bit' and writer['bit'] != 3}
+    assert masks == {1, 2, 4}
+
+    def closure(or_masks):
+        values = {0}
+        while True:
+            next_values = values | {value | mask for value in values for mask in or_masks}
+            if next_values == values:
+                return sorted(values)
+            values = next_values
+
+    values = closure(masks | {9})
+    assert values == [0, 1, 2, 3, 4, 5, 6, 7, 9, 11, 13, 15]
+    assert closure(masks | {8, 9}) == list(range(16))
+    return dict(initial_slot_bytes=initial_bytes, includes_end_marker_as_physical_byte=True,
+        consecutive_pair_pcs=[0x7277, 0x727B], pair_CPU_cases=256, independent_OR_masks=sorted(masks),
+        pair_OR_mask=9, reset_value=0, closure_values=values, isolated_SET3_control_values=list(range(16)),
+        isolated_entry_at_second_SET_excluded_by_precondition_only=True,
+        game_reachability_of_combinations_proved=False, other_writers_excluded_by_model_only=True)
+
+
+def inspect_pair_entries(disk, entries, original):
+    """Проверка целей, которые могли бы пропустить первый SET или начать внутри пары."""
+    reports = ROOT / 'Tools/Disasm/Reports'
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    functions_bytes = (reports / 'Functions.json').read_bytes()
+    flow = json.loads(flow_bytes)
+    interior = range(0x7278, 0x727F)
+    operand = re.compile(r'#727[89A-E]\b')
+    instruction_count = 0
+    straight_line = []
+    for region in flow:
+        assert not any(target in interior for kind in ('roots', 'calls', 'branches') for target in region[kind])
+        assert all(row.get('target') not in interior for row in region['unresolved'])
+        for row in region['instructions']:
+            data = bytes.fromhex(row['hex'])
+            address = entries[row['slot']]['offset'] + row['offset']
+            assert disk[address:address + len(data)] == data
+            assert not operand.search(row['operation']), (region['name'], row)
+            instruction_count += 1
+            if region['name'] == 'Action' and 0x7275 <= row['address'] < 0x727F:
+                straight_line.append(row)
+    assert [(row['address'], row['hex']) for row in straight_line] == [
+        (0x7275, 'dde1'), (0x7277, 'ddcb0cc6'), (0x727B, 'ddcb0cde')]
+    assert not any(row['region'] == 'Action' and row['address'] in interior for row in json.loads(functions_bytes))
+
+    entry = entries[17]['offset']
+    table_targets = {}
+    for name, address, offset, count in (('keyboard', 0x7017, 0x1254, 27),
+            ('classes', 0x64F0, 0x072D, 26), ('states', 0xEF50, 0x8F50, 22)):
+        data = bytes(original[address:address + count * 2])
+        assert data == disk[entry + offset:entry + offset + count * 2]
+        targets = [int.from_bytes(data[i:i + 2], 'little') for i in range(0, len(data), 2)]
+        assert all(target not in interior for target in targets)
+        table_targets[name] = targets
+    assert table_targets['keyboard'].count(0x722E) == 1
+    return dict(control_flow_sha256=sha256(flow_bytes).hexdigest(),
+        functions_sha256=sha256(functions_bytes).hexdigest(), verified_instruction_count=instruction_count,
+        candidate_target_interval_inclusive=[interior.start, interior.stop - 1], verified_original_predecessors=straight_line,
+        direct_targets_or_registered_action_entries_in_interval=[], original_callback_table_targets=table_targets,
+        computed_or_generated_targets_exhaustively_checked=False)
+
+
 def main():
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -321,6 +404,8 @@ def main():
         source_map_sha256=sha256((ROOT / 'Tools/Disasm/Reports/SourceMap.json').read_bytes()).hexdigest(),
         qualified_writer_sites=17, named_indexed_reader_sites=2, writers=writers, readers=readers,
         bit_constants=BITS, cases=sum(counts.values()), case_counts=dict(counts),
+        paired_writer_closure=inspect_paired_writer_closure(original, writers),
+        paired_writer_entry_audit=inspect_pair_entries(disk, entries, original),
         pending_link_writer_lineage=compare_pending_link_writers(disk, entries[17]),
         all_256_old_flag_bytes=True, record_slots=[0, 12, 24],
         CPU_write_probe_passed=True, single_writer_exact_write_and_preserved_registers_checked=True,

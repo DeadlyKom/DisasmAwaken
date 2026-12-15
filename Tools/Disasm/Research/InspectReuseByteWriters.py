@@ -40,6 +40,33 @@ RULES={
 }
 
 
+def inspect_indexed_value_closure():
+    """Замыкает значения обычной записи по отдельным правилам индексных писателей."""
+    inventory = flight_accesses()
+    positions = {(row['region'], row['PC']) for row in inventory['sites']
+                 if row['displacement'] == 24 and row['mode'] != 'read'}
+    assert positions == set(RULES)
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == inventory['original_disk_sha256'] == manifest['sha256']
+    action = next(row for row in manifest['entries'] if row['slot'] == 17)
+    initial = [disk[action['offset'] + 0x4118 + 0x40 * record] for record in range(26)]
+    assert initial == [0] * 26
+    values = set(initial) | set(range(0x10)) | {0x10, 0xFF}
+    while True:
+        widened = values | {old | 4 for old in values} | {old & 0xFB for old in values}
+        widened |= {(old & 0xFC) | ((old & 3) - 1) for old in values if old & 3}
+        if values == widened:
+            break
+        values = widened
+    assert values == set(range(0x11)) | {0x14} | set(range(0xF8, 0x100))
+    assert {value >> 5 for value in values} == {0, 7}
+    return dict(initial_regular_record_values=initial, possible_value_superset=sorted(values),
+                possible_top_three_bits=[0, 7],
+                fully_set_top_bits_not_equal_to_skip_code=sorted(values & set(range(0xE0, 0xFF))),
+                arbitrary_order_of_listed_rules_covered=True, game_reachability_of_each_value_proved=False)
+
+
 def inspect():
     inventory=flight_accesses()
     all_sites=[s for s in inventory['sites'] if s['displacement']==24]
@@ -415,6 +442,7 @@ def inspect():
         displacement_18_sites=20,displacement_18_writers=12,read_only_sites=8,
         writers=writers,InitialReuse_registered_writers=patches,
         canonical_fixed_field_addresses=fields,separate_PLAYER_numeric_address=player,
+        indexed_writer_value_closure=inspect_indexed_value_closure(),
         PLAYER_field_type_not_inferred_from_pool_structure=True,
         upper_bank2_numeric_alias_addresses=sorted(upper),
         absolute_and_immediate_word_candidates=literals,

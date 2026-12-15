@@ -1125,7 +1125,86 @@
         29726
       ],
       "tail_accesses": 0,
-      "secondary_range_accesses": 0
+      "secondary_range_accesses": 0,
+      "ejected_purchase": {
+        "cargo_slots": [
+          11,
+          12
+        ],
+        "input_row": 251,
+        "input_mask": 2,
+        "handler": 30100,
+        "station_credits_carried_to_action": 1878,
+        "ejected_cargo_byte": 39914,
+        "created_cargo_record": {
+          "address": 41280,
+          "ClassCode": 19,
+          "Unknown11": 1,
+          "PickupKind": 22
+        },
+        "cargo_slot_12_preserved": true,
+        "watched_player_accesses": [
+          [
+            "read",
+            42896,
+            25748
+          ],
+          [
+            "read",
+            42895,
+            28279
+          ],
+          [
+            "read",
+            42896,
+            28279
+          ],
+          [
+            "read",
+            42895,
+            28298
+          ],
+          [
+            "read",
+            42896,
+            28298
+          ],
+          [
+            "read",
+            42895,
+            28317
+          ],
+          [
+            "read",
+            42896,
+            28317
+          ],
+          [
+            "read",
+            42892,
+            43243
+          ],
+          [
+            "read",
+            42895,
+            58009
+          ],
+          [
+            "read",
+            42896,
+            58009
+          ]
+        ],
+        "watched_cargo_writes": [
+          [
+            "write",
+            39914,
+            30137
+          ]
+        ],
+        "selected_departure_entry": 32346,
+        "complete_flight_frames_before_press": 64
+      }
     }
   ],
   "physical_tail_bank": 2,

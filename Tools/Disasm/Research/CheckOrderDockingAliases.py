@@ -72,12 +72,38 @@ def inspect():
         instruction_reads.append(dict(pc=pc, STATIONF_instruction=instruction,
                                       addresses=sorted(addresses), count=sum(addresses.values())))
     assert len(instruction_reads) == 11
+
+    # Те же фиксированные адреса до возврата принадлежат двум таблицам ACTION.
+    action_functions = [row for row in json.loads((ROOT / 'Tools/Disasm/Reports/Functions.json').read_bytes())
+                        if row['region'] == 'Action']
+    table_windows = {'ProjectionSquares': range(0x9800, 0x9900), 'SineTable': range(0x9900, 0x9A00)}
+    table_reads = {name: Counter() for name in table_windows}
+    table_reader_functions = Counter()
+    for (mode, pc, window), addresses in sites.items():
+        if (mode, window) != ('read', 'station') or pc in (0x7EB0, 0xC8D2):
+            continue
+        owner, = [row for row in action_functions
+                  if row['address'] <= pc < row['address'] + row['end_offset'] - row['offset']]
+        for address, count in addresses.items():
+            expected_byte = action[address - 0x6000]
+            assert events['read', pc, address, expected_byte] == count
+            if pc >= 0xC000:
+                assert banks_seen['read', pc, address] == {0}
+            name, = [name for name, window in table_windows.items() if address in window]
+            table_reads[name][address] += count
+            table_reader_functions[owner['name']] += count
+    assert dict(table_reader_functions) == dict(PrepareRenderVertexProducts=8941, ComposeRenderMatrix=3793,
+        BuildObjectOffsetCoefficients=3535, BuildRenderCoefficients=3147)
+    assert [(len(rows), sum(rows.values())) for rows in table_reads.values()] == [(58, 18297), (3, 1119)]
     return dict(passed=True, disk_sha256=sha256(DISK).hexdigest(), TRDOS_ROM_sha256=sha256(dos).hexdigest(),
                 original_station_and_returned_bytes=expected_order.hex(), disk_ACTION_initial_bytes=disk_order.hex(),
                 docking_frame=route['docking']['docking_frame'], hardware_interrupt_dispatch_observed=False,
                 copy_instructions=[dict(pc=pc, source=source.start, destination=target.start, size=len(source))
                                    for pc, source, target in TRANSFERS],
                 station_instruction_operand_reads_at_flight_addresses=instruction_reads,
+                action_table_reads_at_station_addresses=[dict(table=name, addresses=sorted(rows), reads=sum(rows.values()))
+                                                         for name, rows in table_reads.items()],
+                action_table_reads_by_function=dict(table_reader_functions),
                 quantity_reader=dict(pc=0xC8D2, upper_bank=6, addresses=quantity_addresses,
                                      reads=sum(quantity_reads.values())),
                 sites=[dict(access=mode, pc=pc, window=window, addresses=sorted(addresses), count=sum(addresses.values()))

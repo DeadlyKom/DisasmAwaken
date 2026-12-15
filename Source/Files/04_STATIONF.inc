@@ -2169,6 +2169,8 @@
                 incbin "../Station/Resources/GameSettingsLabels.bin"
                 assert $ == #80E4
                 ; заголовок и 16 строк абонентов с разделителем второй колонки 02
+                ; последняя строка заканчивается CR, PrintText потребляет следующий LF по #E262 из DecodedMessages
+                ; Документация [формат и граница списка абонентов](../../Docs/AuxiliaryMapPoints.md#печать-сохранившегося-списка)
                 incbin "../Station/Resources/SubscriberSystemRows.bin"
                 assert $ == #8262
                 ; исходный поток CP866, переводы и управляющие коды не исправляются

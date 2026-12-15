@@ -1,6 +1,7 @@
                 module Controls
                 module RunTemporaryModule
                 ; Документация [банки и ограничения входа](../../Docs/ControlsTemporaryModule.md)
+                ; [Источники и приёмники шести пересылок](../../Docs/ControlsTemporaryModule.md#шесть-пересылок-в-перенесённой-обёртке)
                 ; Пары клавиш [проверенная область поиска входа](../../Docs/ControlsTemporaryModule.md#пары-клавиш-в-одном-проходе-сканера)
                 ; Документация [работающий предшественник в авторском демо](../../Docs/ControlsAuthorDemoHyperJump.md)
                 ; [Косвенные переходы и возвраты по тем же адресам](../../Docs/ControlsTemporaryModule.md#цели-косвенных-переходов-и-возвраты-рисователя)

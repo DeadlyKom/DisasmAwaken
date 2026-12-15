@@ -9,7 +9,10 @@ from zipfile import ZipFile
 from ArchivedSourceInventory import load_sources
 from CheckActionParameterActivation import flat_action
 from CheckControlsArchivedHyperEffect import read_entry
+from CheckMapCharacterTextIdentity import constant_HL_candidates
 from CheckStationFlightCycle import DISK, ROOT, payload
+from InspectActionRecordByte11Accesses import constant_pair_candidates
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 
 
 WORD = b'\x06\x8c\x05h\x06\x83'
@@ -100,19 +103,53 @@ def check_tail_selectors(sources, table_rows):
 
 
 def check_current_tail_literals():
-    flow_path = ROOT / 'Tools/Disasm/Reports/ControlFlow.json'
-    flow = json.loads(flow_path.read_bytes())
+    reports = ROOT / 'Tools/Disasm/Reports'
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    flow = json.loads(flow_bytes)
+    functions = json.loads((reports / 'Functions.json').read_bytes())
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest() == manifest['sha256']
+    entry_offsets = {entry['slot']: entry['offset'] for entry in manifest['entries']}
+    addresses = set(range(0x9F00, 0x9F1C)) | set(range(0xDF00, 0xDF1C))
     word_literal = re.compile(r'#([0-9A-F]{4})\b')
-    matches = []
+    matches, absolute_targets, neighbors = [], [], []
     for group in flow:
         for instruction in group['instructions']:
+            raw = bytes.fromhex(instruction['hex'])
+            offset = entry_offsets[instruction['slot']] + instruction['offset']
+            assert DISK[offset:offset + len(raw)] == raw
             values = word_literal.findall(instruction['operation'])
+            site = dict(module=group['name'], address=instruction['address'], operation=instruction['operation'])
             if any(0x9F00 <= int(value, 16) < 0x9F1C for value in values):
-                matches.append(dict(module=group['name'], address=instruction['address'],
-                                    operation=instruction['operation']))
+                matches.append(site)
+            operand = absolute_operand(raw)
+            if operand is None:
+                continue
+            kind, target, width = operand
+            touched = sorted(addresses.intersection(range(target, target + max(width, 1))))
+            if touched:
+                absolute_targets.append(dict(site, kind=kind, target=target, width=width,
+                                             intersection=touched, bytes=instruction['hex']))
+            if target in (0x9EFF, 0x9F1C, 0xDEFF, 0xDF1C):
+                neighbors.append(site)
     assert matches == [dict(module='Station', address=0x9F14, operation='JR C,#9F18')]
+    assert neighbors == [dict(module='Action', address=0xAAED, operation='LD DE,#9F1C')]
+    assert [row['address'] for row in absolute_targets] == [
+        0xE3B6, 0xE65F, 0xE668, 0xE66D, 0xE676, 0xE681, 0xE686, 0xE68D]
+    assert all(row['module'] == 'Music' and row['kind'] == 'write' for row in absolute_targets)
+    action_bytes = bytes(flat_action())
+    assert action_bytes[0xAAED:0xAAF4] == bytes.fromhex('11 1C 9F ED A0 ED A0')
+    constant_prefixes = dict(HL=constant_HL_candidates(flow, functions, addresses),
+                             DE=constant_pair_candidates(flow, functions, addresses, 'DE'),
+                             BC=constant_pair_candidates(flow, functions, addresses, 'BC'))
+    assert all(not result['candidates'] for result in constant_prefixes.values())
     return dict(instructions_scanned=sum(len(group['instructions']) for group in flow),
-                target_range=[0x9F00, 0x9F1C], end_exclusive=True, numeric_matches=matches)
+                control_flow_sha256=sha256(flow_bytes).hexdigest(),
+                target_range=[0x9F00, 0x9F1C], numeric_bank2_alias_range=[0xDF00, 0xDF1C],
+                end_exclusive=True, numeric_matches=matches, absolute_targets=absolute_targets,
+                music_bank=3, exact_constant_prefixes=constant_prefixes,
+                adjacent_copy_destination=dict(neighbors[0], bytes=action_bytes[0xAAED:0xAAF4].hex()),
+                computed_addresses_and_other_entries_excluded=False)
 
 
 def check_spawn_model_rows(source_disk, table_rows, compiled):

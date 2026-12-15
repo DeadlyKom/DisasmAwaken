@@ -59,6 +59,45 @@ def draw(cpu, base, seconds, original):
     return expected
 
 
+def check_viewport_geometry(cpu, original):
+    """Сверяет весь растр с таймером во всех штатных окнах и с двумя наборами метаданных."""
+    memory = cpu.memory
+    metadata = (0x4A51, 0x4A52, 0x4A56)
+    original_metadata = tuple(memory[address] for address in metadata)
+    assert original_metadata == (203, 0, 0)
+    geometry = [[(screen_offset(row, column), row, column)
+                 for column in ((15, 16) if 15 <= row <= 24 else range(32))] for row in range(192)]
+    compared = 0
+    for values in (original_metadata, (0xE2, 0xC7, 0x5D)):
+        for address, value in zip(metadata, values, strict=True):
+            memory[address] = value
+        for y in range(12):
+            for x in range(59):
+                base = locate(cpu, x, y)
+                scene = draw(cpu, base, 89, original)
+                expected = bytearray(memory.banks[7][:6144])
+                for entries in geometry:
+                    for screen, row, column in entries:
+                        offset = (y + 191 - row) * STRIDE + x + column
+                        expected[screen] = scene[offset]
+                call(cpu, 0x4974)
+                assert bytes(memory.banks[7][:6144]) == expected
+                call(cpu, 0x4B0B)
+                assert bytes(memory[SCENE:SCENE + len(original)]) == original
+                assert tuple(memory[address] for address in metadata) == values
+                compared += 1
+    for address, value in zip(metadata, original_metadata, strict=True):
+        memory[address] = value
+    assert compared == 1416
+    return dict(viewports_per_metadata_value=708, checked_viewports=compared, compared_screen_bytes=6144,
+                source_metadata_profiles=[original_metadata, (0xE2, 0xC7, 0x5D)],
+                timer_relative_scene_rows=[174, 189], total_timer_scene_rows=[174, 200],
+                total_timer_scene_columns=[15, 74], timer_full_width_screen_rows=[2, 14],
+                timer_meter_gap_screen_rows=[15, 17], timer_BCD=0x89,
+                entire_bitmap_compared=True, original_scene_restored_after_every_case=True,
+                keyboard_and_automatic_scene_start_executed=False)
+
+
 def main():
     cpu = init_prefix(0)
     memory = cpu.memory
@@ -88,7 +127,8 @@ def main():
     result = dict(passed=True, multiply_cases=multiply_cases, timer_address_cases=708,
                   timer_draw_and_restore_cases=draw_cases, font_bytes=len(FONT),
                   first_screen_row=2, last_screen_row=17, screen_columns=[15, 16],
-                  integrated_viewport_cases=6, assembly_executed=False, native_execution=False)
+                  integrated_viewport_cases=6, complete_timer_viewport_geometry=check_viewport_geometry(cpu, original),
+                  assembly_executed=False, native_execution=False)
     (ROOT / 'Tools/Disasm/Reports/ArchiveEngineTimerRasterVerification.json').write_text(
         json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result, indent=2))

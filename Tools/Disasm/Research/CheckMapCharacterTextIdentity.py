@@ -266,6 +266,92 @@ def full_text_address_inventory(flow, functions, manifest, disk):
         character_slot_binding_established=False)
 
 
+def trace_subscriber_text(resource, station):
+    """Проверяет управляющие коды ресурса через исходный PrintText и DrawGlyph."""
+    from CheckInsetFrame import bitmap_address
+    from CheckRowHighlight import make_context
+    from CheckScreenUpdate import put
+    from skoolkit.pagingtracer import SliceableMemory
+    from skoolkit.simulator import Simulator
+    from skoolkit.simutils import A, F, H, L, PC, SP, get_registers
+
+    original_station, _, banks = make_context()
+    assert original_station == station
+    # Последний CR находится в таблице, завершающий LF принадлежит смежному ресурсу.
+    stream = station[0x80E4:0x8263]
+    assert stream == resource + b'\n' and resource.endswith(b'\r')
+    records = [record + b'\n' for record in stream[:-1].split(b'\n')]
+    assert len(records) == 17 and b''.join(records) == stream
+    profiles = []
+    for column, origin_x, origin_y in ((112, 0, 0), (144, 3, 5)):
+        memory = SliceableMemory(banks=[bank.copy() for bank in banks], out7ffd=0x10)
+        cpu = Simulator(memory)
+        put(memory, 0x4000, bytes(6912))
+        for address, value in ((0x6320, 0), (0x6321, 0), (0xAEAB, 184), (0xAEB3, 230),
+                (0xAEBB, origin_x), (0xAEBF, 0), (0xAEC7, origin_y), (0xAECB, 0),
+                (0xBD26, 0), (0xBD73, column)):
+            memory[address] = value
+        assert bytes(memory[0xAED5:0xAED8]) == bytes.fromhex('68 48 26')
+        assert memory[0xBD4F] == 0xC3
+        expected_bitmap = bytearray(6144)
+        pointer = 0xE0E4
+        x = y = 0
+        placements = []
+        for record in records:
+            assert record.count(2) == 1 and record.endswith(b'\n')
+            expected_glyphs = []
+            for value in record[:-1]:
+                if value == 2:
+                    x = column
+                elif value == 13:
+                    x = 0
+                    y += 8
+                else:
+                    assert value >= 32
+                    expected_glyphs.append((value, x, y))
+                    for row, raster in enumerate(station[0x2A00 + value * 8:0x2A08 + value * 8]):
+                        for bit in range(8):
+                            if raster & (0x80 >> bit):
+                                px = origin_x + x + bit
+                                py = origin_y + y + row
+                                target = bitmap_address(py, px // 8) - 0x4000
+                                expected_bitmap[target] ^= 0x80 >> (px % 8)
+                    x += station[0x2900 + value]
+            assert bytes(memory[pointer:pointer + len(record)]) == record
+            put(memory, 0x5FF0, bytes.fromhex('FF3F'))
+            cpu.registers[:] = get_registers({'PC': 0xBD08, 'HL': pointer, 'SP': 0x5FF0}, None, False)
+            glyphs = []
+            visited_stream_addresses = []
+            for _ in range(20000):
+                pc = cpu.registers[PC]
+                if pc == 0x3FFF:
+                    break
+                if pc == 0xAE8D:
+                    glyphs.append((cpu.registers[A], memory[0x6320], memory[0x6321]))
+                if pc == 0xBD08:
+                    visited_stream_addresses.append(cpu.registers[H] * 256 + cpu.registers[L])
+                cpu.run()
+            else:
+                raise AssertionError(('Нет возврата после печати записи', pointer))
+            assert glyphs == expected_glyphs
+            assert visited_stream_addresses == list(range(pointer, pointer + len(record)))
+            assert (cpu.registers[A], cpu.registers[F], cpu.registers[SP]) == (10, 0x4A, 0x5FF2)
+            assert bytes(memory.banks[5][:6144]) == expected_bitmap
+            placements.append(dict(start=pointer, terminator=visited_stream_addresses[-1],
+                                   glyphs=len(glyphs), column_2=column,
+                                   cursor_after_LF=[x, y]))
+            pointer += len(record)
+            assert (cpu.registers[H] * 256 + cpu.registers[L], memory[0x6320], memory[0x6321]) == (pointer, x, y)
+        assert pointer == 0xE263 and bytes(memory[0xE0E4:pointer]) == stream
+        assert memory.o7ffd == 0x10 and any(expected_bitmap)
+        profiles.append(dict(origin=[origin_x, origin_y], records=placements,
+                             bitmap_sha256=sha256(expected_bitmap).hexdigest()))
+    return dict(print_PC=0xBD08, glyph_PC=0xAE8D, case_count=34, profiles=profiles,
+                final_row_external_LF=0xE262, final_HL=0xE263,
+                original_bitmap_rasterization_checked=True, original_text_pointers_preserved=True,
+                text_window_prepared=True, current_gameplay_caller_executed=False)
+
+
 def check():
     sources, _, _ = load_sources()
     source = next(row for row in sources if row['member'] == 'awk6.trd' and row['slot'] == 57)
@@ -307,6 +393,9 @@ def check():
     flow_bytes = (reports / 'ControlFlow.json').read_bytes()
     source_map_bytes = (reports / 'SourceMap.json').read_bytes()
     source_ranges = json.loads(source_map_bytes)
+    following = next(row for row in source_ranges if row['slot'] == 4 and row['offset'] == 0x8262)
+    assert following['path'] == 'Source/Station/Resources/DecodedMessages.bin'
+    assert (ROOT / following['path']).read_bytes()[0] == disk[entry['offset'] + 0x8262] == 10
     entries = {row['slot']: row for row in manifest['entries']}
     numeric_references = []
     checked = 0
@@ -458,6 +547,8 @@ def check():
                   archived_source='awk6.trd:DATAT.a', archived_source_sha256=sha256(source['content']).hexdigest(),
                   current_resource=path, current_resource_sha256=sha256(resource).hexdigest(),
                   current_resource_bytes=382, matched_archived_row_bytes=len(body), rows=rows,
+                  prepared_station_text_execution=trace_subscriber_text(resource,
+                      disk[entry['offset']:entry['offset'] + entry['length']]),
                   current_NABONS_start=table_entry, current_NABONS_bytes=1 + len(body),
                   current_first_name_start=table_entry + 1,
                   control_flow_sha256=sha256(flow_bytes).hexdigest(),
@@ -479,7 +570,7 @@ def check():
                   current_character_window_caller_proved=False,
                   current_ABONS_slot_to_text_row_association_proved=False,
                   Unknown02_to_Unknown09_gameplay_entities_established=False,
-                  CPU_execution=True, game_CPU_execution=False,
+                  CPU_execution=True, prepared_original_text_routine_executed=True,
                   assembly_executed=False, native_execution=False)
     target = ROOT / 'Tools/Disasm/Reports/MapCharacterTextIdentityVerification.json'
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

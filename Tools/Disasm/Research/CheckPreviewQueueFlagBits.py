@@ -11,6 +11,48 @@ from ProbePreviewPolygon import context, ROOT
 from skoolkit.simutils import PC
 
 
+def check_two_nodes(memory, cpu, initial, prepared):
+    """Проверяет перенос флагов двух узлов в обратном порядке размещения."""
+    expected = None
+    cases = 0
+    bitmap = bytes((0x55, 0xAA)) * 3072
+    for first_middle_bits in range(0, 0x80, 2):
+        for second_middle_bits in range(0, 0x80, 2):
+            memory[:] = prepared
+            first_flags = 0x81 | first_middle_bits
+            second_flags = second_middle_bits
+            memory[0xC700:0xC70E] = struct.pack('<6B4H', 1, first_flags, 0, 0, 39, 0, 0, 0, 800, 0)
+            memory[0xC70E:0xC71C] = struct.pack('<6B4H', 0, second_flags, 4, 19, 39, 57, 0, 0, 800, 0)
+            pool = bytes(memory[0xC700:0xC71C])
+            memory[0xCF02:0xCF04] = bytes((14, 28))
+            memory[0x4000:0x5800] = bitmap
+            memory[0x7FFE:0x8000] = bytes((255, 63))
+            cpu.registers[:] = initial
+            cpu.run(0xEEF1, 0xEF03)
+            assert bytes(memory[0xCEFA:0xCEFC]) == bytes((second_flags, 4))
+            cpu.run(0xEF03, 0xEF03)
+            assert bytes(memory[0xCEFA:0xCEFC]) == bytes((first_flags, 0))
+            cpu.run(0xEF03, 0x3FFF)
+            assert bytes(memory[0xC700:0xC71C]) == pool
+            assert bytes(memory[0xCF02:0xCF04]) == bytes((14, 28))
+            assert memory[0xCEFA] == first_flags
+            normalized = bytearray(memory)
+            normalized[0xC701] &= 0x81
+            normalized[0xC70F] &= 0x81
+            normalized[0xCEFA] &= 0x81
+            result = (bytes(normalized), tuple(cpu.registers))
+            if expected is None:
+                assert result[0][0x4000:0x5800] != bitmap
+                expected = result
+            assert result == expected, (first_flags, second_flags)
+            cases += 1
+    return dict(passed=True, cases=cases, visit_order=[0xC70E, 0xC700],
+                transferred_pairs_checked_at_PC=0xEF03, distinct_flags0_and7_between_nodes=True,
+                all_final_registers_and_RAM_except_three_literal_flag_copies_equal=True,
+                literal_flag_copy_addresses=[0xC701, 0xC70F, 0xCEFA],
+                prepared_two_node_queue=True, insertion_and_IRQ_executed=False)
+
+
 def check():
     memory, cpu, initial = context()
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -88,6 +130,7 @@ def check():
                   queue_sorting_not_executed=True,
                   all_positions_angles_or_other_entry_paths_proved=False,
                   global_bits_unused_proved=False,
+                  two_node_flag_pairs=check_two_nodes(memory, cpu, initial, prepared),
                   IRQ_executed=False, assembly_executed=False, native_execution=False)
     (ROOT / 'Tools/Disasm/Reports/PreviewQueueFlagBitsVerification.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

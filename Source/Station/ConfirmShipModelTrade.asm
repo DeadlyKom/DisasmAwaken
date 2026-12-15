@@ -68,6 +68,7 @@ SelectCategory: LD A, (@ShipPanelState.Selector)
                 ; расчёт события второй категории добавлением двух по модулю 256
                 ADD A, #02
                 ; обновление события перед входом в исходный LANG
+                ; [Селектор и событие при подтверждении мышью](../../Docs/StationTransportTradeTables.md#селектор-категории-при-продаже-мышью)
 RunEvent:       LD (@ScriptCallState.EventCode), A
                 ; выбор банка LANG, исходные события 3 и 4 отдельных ветвей не имеют
                 LD A, #16

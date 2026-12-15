@@ -1,9 +1,14 @@
 """Запись и чтение SAVE оригинальным ПЗУ через контроллер в памяти."""
 import argparse
+from collections import Counter
+from contextlib import redirect_stdout
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
+from unittest.mock import patch
 
+from CheckAuxiliaryMarkerDockingRoundTrip import install
 from CheckAwakenBasicRun import model_rom_context
 from CheckBasicIntroDiskRead import FileReadPorts
 from CheckControlsLegacySectorRead import run_with_rom
@@ -13,6 +18,10 @@ from CheckStationFlightCycle import DISK, ENTRIES, ROOT, payload
 from ProbeShipPreviewCallbacks import Fixture, make_context, put
 from skoolkit.simulator import Simulator
 from skoolkit.simutils import A, B, C, D, E, H, I, IFF, IM, L, PC, SP
+
+
+UNRESOLVED_SAVE_OFFSETS = (0xCC, 0xCE)
+UNRESOLVED_SAVE_ADDRESSES = tuple(0x983B + offset for offset in UNRESOLVED_SAVE_OFFSETS)
 
 
 class SaveSlotPorts(FileReadPorts):
@@ -112,9 +121,11 @@ def run_slot(cpu, basic, dos):
     run_with_rom(cpu, basic, dos, set_rom, 0x3FFF, step_limit=250000)
 
 
-def transfer(banks, sysvars, basic, dos, mode, row, disk, block, slot):
+def transfer(banks, sysvars, basic, dos, mode, row, disk, block, slot, *, byte_trace=None):
     cpu, ports = prepare_slot(banks, sysvars, mode, row, disk, block)
     memory, registers, command = cpu.memory, cpu.registers, mode[-1]
+    if byte_trace is not None:
+        install(cpu, byte_trace, set(UNRESOLVED_SAVE_ADDRESSES))
     try:
         run_slot(cpu, basic, dos)
     except (AssertionError, IndexError) as error:
@@ -130,6 +141,16 @@ def transfer(banks, sysvars, basic, dos, mode, row, disk, block, slot):
     assert cpu.transfer_requests == [dict(track=descriptor[15], sector=descriptor[14],
                                           count=2, buffer=0x983B, descriptor=descriptor.hex())]
     return bytes(memory[0x983B:0x9A3B]), ports
+
+
+def check_unresolved_save_trace(trace, data, command, dos):
+    operation, pc, opcode = ('write', 0x3FEC, b'\xED\xA2') if command == 5 else ('read', 0x3FD1, b'\xED\xA3')
+    assert dos[pc:pc + 2] == opcode
+    expected = [(operation, pc, address, data[offset])
+                for address, offset in zip(UNRESOLVED_SAVE_ADDRESSES, UNRESOLVED_SAVE_OFFSETS, strict=True)]
+    assert trace == Counter(expected), (command, trace, expected)
+    return [dict(operation=kind, pc=pc, address=address, value=value)
+            for kind, pc, address, value in expected]
 
 
 def check_missing_slot(banks, sysvars, basic, dos, row, *, deleted_slot=None):
@@ -219,6 +240,99 @@ def check_panel_selection(banks, sysvars, basic, dos):
                                               loaded_state_unchanged=True, profiles=redraws))
 
 
+def check_reached_route_save(banks, sysvars, basic, dos):
+    import CheckStationMapStackOrigin as route
+    from CheckReachedMapRouteClear import observe_route_clear
+
+    blocks = []
+    loader = route.check_intro_transition
+
+    def observe_load(*args, **kwargs):
+        run_route = kwargs['flight_check']
+
+        def filled_and_cleared(cpu, *rom_args, **options):
+            result = run_route(cpu, *rom_args, **options)
+            memory = cpu.memory
+            blocks.append(bytes(memory[0x983B:0x9A3B]))
+            observe_route_clear(cpu, cpu.tracer)
+            blocks.append(bytes(memory[0x983B:0x9A3B]))
+            return result
+
+        return loader(*args, **(kwargs | {'flight_check': filled_and_cleared}))
+
+    with patch.object(route, 'check_intro_transition', observe_load), redirect_stdout(io.StringIO()):
+        reached = route.check(add_route_point=True, second_route_point=True, fill_route=True, publish=False)
+    assert reached['passed'] and len(blocks) == 2
+    assert [block[0x135] for block in blocks] == [0x2A, 0x20]
+    assert all(block[0x136:0x140] == bytes(range(0, 50, 5)) for block in blocks)
+
+    entry = next(row for row in ENTRIES.values() if row['name'] == 'SAVE0')
+    offset, slot = entry['offset'], entry['slot']
+    sectors = [(track, sector + 1) for track, sector in (divmod(offset // 256 + i, 16) for i in range(2))]
+    effects = []
+    for data, previous in zip(blocks, reversed(blocks), strict=True):
+        disk = bytearray(DISK)
+        saved, write_ports = transfer(banks, sysvars, basic, dos, MODES[0], 0, disk, data, slot)
+        assert saved == data and disk == DISK[:offset] + data + DISK[offset + 512:]
+        assert write_ports.written_sectors == sectors and write_ports.pending_offset is None
+        loaded, read_ports = transfer(banks, sysvars, basic, dos, MODES[1], 0, disk, previous, slot)
+        assert loaded == data and not read_ports.written_sectors and read_ports.attempts[-2:] == sectors
+        effects.append(dict(Layout=loaded[0x135], record_starts=list(loaded[0x102:0x134:5]),
+                            order_bytes=loaded[0x136:0x140].hex(), restored_block_sha256=sha256(loaded).hexdigest()))
+    return dict(SAVE_slot=slot, sectors=sectors, results=effects, route_input_ports_only=True,
+                menu_save_and_load_entrances_prepared=True, full_512_bytes_restored_in_each_profile=True)
+
+
+def check_clip_state_not_transferred(sysvars, basic, dos):
+    """Сверяет два переноса SAVE0 при отличающемся только байте отметок KARTA."""
+    from CheckReachedMapRouteClear import inspect_route_pan
+
+    snapshot = []
+
+    def remember(cpu):
+        snapshot.extend(bytes(bank) for bank in cpu.memory.banks)
+
+    reached = inspect_route_pan(after_pan=remember)
+    assert reached['closed_and_reopened']['top_left_mark_retained'] and len(snapshot) == 8
+    destination = ENTRIES[16]
+    assert destination['name'] == 'SAVE0'
+    offset = destination['offset']
+    sectors = [(track, sector + 1) for track, sector in (divmod(offset // 256 + i, 16) for i in range(2))]
+    block = snapshot[2][0x183B:0x1A3B]
+    previous_block = payload(16)
+    assert block != previous_block and block[0x135] == 0x2A
+    assert snapshot[1][0x1E39:0x1E3B] == bytes((8, 1))
+    profiles = []
+    for initial_mark in (8, 0):
+        banks = [bytearray(bank) for bank in snapshot]
+        banks[1][0x1E39] = initial_mark
+        disk = bytearray(DISK)
+        runs = []
+        for mode, initial_block in zip(MODES, (block, previous_block), strict=True):
+            board, ports = prepare_slot(banks, sysvars, mode, 0, disk, initial_block)
+            before = bytes(board.memory.banks[1])
+            assert before == banks[1]
+            run_slot(board, basic, dos)
+            command = mode[-1]
+            assert [number for number, _ in board.dos_calls] == [0x0A, 0x08, command]
+            assert board.dos_calls[1] == (0x08, 16)
+            assert board.registers[SP] == 0x8000 and board.memory.o7ffd == 0x10
+            assert bytes(board.memory.banks[1]) == before
+            assert bytes(board.memory[0x983B:0x9A3B]) == block
+            assert disk == DISK[:offset] + block + DISK[offset + 512:]
+            assert ports.written_sectors == (sectors if command == 6 else [])
+            if command == 5:
+                assert ports.attempts[-2:] == sectors
+            runs.append(dict(command=command, full_bank1_preserved=True,
+                seen_flags=board.memory.banks[1][0x1E39], block_code=board.memory.banks[1][0x1E3A]))
+        profiles.append(dict(initial_seen_flags=initial_mark, operations=runs))
+    return dict(SAVE_slot=16, sector_transfers=sectors, state_block_sha256=sha256(block).hexdigest(),
+                profiles=profiles, original_mark_generated_by_mouse=True,
+                second_profile_uses_original_zero_mark_as_control=True,
+                same_disk_contents_for_both_seen_flag_values=True,
+                prepared_save_load_entries=True, writes_in_memory_only=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dos_rom', type=Path)
@@ -234,15 +348,26 @@ def main():
         disk = bytearray(DISK)
         pattern = bytes((index * 37 + row * 11 + 0x80) & 255 for index in range(512))
         slot = entry['slot']
-        data, reads = transfer(banks, sysvars, basic, dos, MODES[1], row, disk, pattern, slot)
+        original_read, patterned_write, patterned_read = Counter(), Counter(), Counter()
+        data, reads = transfer(banks, sysvars, basic, dos, MODES[1], row, disk, pattern, slot,
+                               byte_trace=original_read)
         assert data == payload(entry['slot']) and bytes(disk) == DISK
+        assert all(data[offset] == 0 for offset in UNRESOLVED_SAVE_OFFSETS)
+        original_events = check_unresolved_save_trace(original_read, data, 5, dos)
         assert reads.attempts[-2:] == sectors and not reads.written_sectors
-        data, writes = transfer(banks, sysvars, basic, dos, MODES[0], row, disk, pattern, slot)
+        data, writes = transfer(banks, sysvars, basic, dos, MODES[0], row, disk, pattern, slot,
+                                byte_trace=patterned_write)
         assert data == pattern and bytes(disk) == DISK[:offset] + pattern + DISK[offset + 512:]
         assert writes.written_sectors == sectors and writes.pending_offset is None
-        data, reload = transfer(banks, sysvars, basic, dos, MODES[1], row, disk, bytes(512), slot)
+        written_events = check_unresolved_save_trace(patterned_write, pattern, 6, dos)
+        data, reload = transfer(banks, sysvars, basic, dos, MODES[1], row, disk, bytes(512), slot,
+                                byte_trace=patterned_read)
         assert data == pattern and reload.attempts[-2:] == sectors and not reload.written_sectors
-        profiles.append(dict(row=row, slot=slot, sectors=sectors, bytes_transferred=512, final_iff=1))
+        reloaded_events = check_unresolved_save_trace(patterned_read, pattern, 5, dos)
+        profiles.append(dict(row=row, slot=slot, sectors=sectors, bytes_transferred=512, final_iff=1,
+                             offsets_with_unresolved_role=UNRESOLVED_SAVE_OFFSETS,
+                             original_read=original_events, patterned_write=written_events,
+                             patterned_reload=reloaded_events))
     save2 = next(entry['slot'] for entry in ENTRIES.values() if entry['name'] == 'SAVE2')
     missing = [check_missing_slot(banks, sysvars, basic, dos, 0xFF),
                check_missing_slot(banks, sysvars, basic, dos, 2, deleted_slot=save2)]
@@ -250,6 +375,8 @@ def main():
     report = dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
                   dos_rom_sha256=sha256(dos).hexdigest(), basic_rom_sha256=sha256(basic).hexdigest(),
                   profiles=profiles, missing_file_profiles=missing, panel_selection=panel_selection,
+                  reached_route_save_roundtrip=check_reached_route_save(banks, sysvars, basic, dos),
+                  map_clip_state_isolation=check_clip_state_not_transferred(sysvars, basic, dos),
                   rom_interrupt_enablers=[0x3EFB, 0x3F32], real_dos_entry=True,
                   controller_model=True, writes_in_memory_only=True,
                   original_files_unchanged=True, native_execution=False, assembly_executed=False)

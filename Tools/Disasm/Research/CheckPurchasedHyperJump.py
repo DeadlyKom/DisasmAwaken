@@ -25,6 +25,8 @@ FIXED_START, FIXED_END = 0x5DA0, 0x5F5D
 CONTROL_START, CONTROL_END = 0x1ADE, 0x1C9B
 QUEUE_START, QUEUE_END = 0x8F00, 0x8FFC
 QUEUE_ROW_BYTES = 14
+CONTEXT_BOUNDARY = (0x9D9D, 0x9D9E, 0x41E0, 0x41E1)
+DISK_TAIL_PAIR = (0xFD9D, 0xFD9E)
 
 
 def file_sectors(slot):
@@ -173,20 +175,16 @@ def check_flight(cpu, ports, basic, dos, set_rom, *, mark_context, stock, symbol
         if pc == 0x719A:
             wait_cycles += 1
 
-    memory.registers = registers
-    memory.watched_accesses.clear()
-    memory.watched_addresses = frozenset(range(FIXED_START, FIXED_END))
-    try:
+    fixed_legacy = range(FIXED_START, FIXED_END)
+    with watch_addresses(cpu, (*fixed_legacy, *CONTEXT_BOUNDARY, *DISK_TAIL_PAIR), 0) as warmup_accesses:
         run_to(cpu, 0x3D13 if accepted else 0x6F4E, observe)
-        assert not memory.watched_accesses
-    finally:
-        memory.watched_addresses = frozenset()
-        memory.registers = None
+    assert not any(address in fixed_legacy for _, address, _ in warmup_accesses)
     assert bytes(memory[FIXED_START:FIXED_END]) == before_fixed
     assert bytes(memory.banks[1][CONTROL_START:CONTROL_END]) == before_control
     expected_stock = list(stock)
     reload_sectors = 0
     frames = 0
+    boundary = None
     if accepted:
         expected_stock[spending_index] -= spending
         assert sites == [0x7176, 0x4200] and wait_cycles == 128
@@ -197,8 +195,25 @@ def check_flight(cpu, ports, basic, dos, set_rom, *, mark_context, stock, symbol
         assert bytes(memory[0x5CDD:0x5CE6]) == b'ACTION  C'
         cpu.set_tracer(ports)
         first = len(ports.attempts)
-        run_with_rom(cpu, basic, dos, set_rom, 0x6000, step_limit=5_500_000)
+        with watch_addresses(cpu, (*CONTEXT_BOUNDARY, *DISK_TAIL_PAIR), 0) as reload_accesses:
+            run_with_rom(cpu, basic, dos, set_rom, 0x6000, step_limit=5_500_000)
         assert bytes(memory[0x9BBD:0x9D9E]) == saved
+        assert [event for event in warmup_accesses if event[2] == 0x421E] == [
+            ('read', 0x9D9D, 0x421E), ('write', 0x41E0, 0x421E)]
+        assert [event for event in reload_accesses if event[2] == 0x423E] == [
+            ('read', 0x41E0, 0x423E), ('write', 0x9D9D, 0x423E)]
+        assert [event for event in reload_accesses if event[1] in DISK_TAIL_PAIR] == [
+            ('write', address, 0x3FEC) for address in DISK_TAIL_PAIR]
+        action = payload(17)
+        assert dos[0x3FEC:0x3FEE] == b'\xED\xA2'
+        assert bytes(memory[0xFD9D:0xFD9F]) == action[0x9D9D:0x9D9F] == bytes(2)
+        assert memory[0x9D9E] == action[0x3D9E]
+        boundary = dict(last_context_address=0x9D9D, last_buffer_address=0x41E0,
+                        snapshot_saved=saved[-1], next_context_address=0x9D9E,
+                        next_context_after_rom=memory[0x9D9E], original_disk_tail_offset=0x9D9D,
+                        disk_tail_bank=0, disk_tail_addresses=DISK_TAIL_PAIR,
+                        warmup=[dict(operation=op, address=address, pc=pc) for op, address, pc in warmup_accesses],
+                        reload=[dict(operation=op, address=address, pc=pc) for op, address, pc in reload_accesses])
         set_rom(basic)
         run_with_rom(cpu, basic, dos, set_rom, 0xA82D, step_limit=5_500_000)
         expected_reads = file_sectors(17) + file_sectors(18)[:1]
@@ -256,6 +271,8 @@ def check_flight(cpu, ports, basic, dos, set_rom, *, mark_context, stock, symbol
                 final_stock=expected_stock, warmup_iterations=wait_cycles, relay_entries=sites,
                 reload_data_sectors=reload_sectors, complete_frames_after_reload=frames,
                 fixed_legacy_accesses_before_dos=0, old_control_code_fetches_before_dos=0)
+    if boundary is not None:
+        result['context_and_physical_disk_tail_boundary'] = boundary
     if variant_selection is not None:
         assert accepted
         assert bytes(memory[0x9BC1:0x9BC6]) == bytes(memory[0x9BC6:0x9BCB]) == destination

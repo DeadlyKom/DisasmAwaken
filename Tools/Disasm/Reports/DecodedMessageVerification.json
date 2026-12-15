@@ -16,6 +16,24 @@
   "assembly_executed": false,
   "all_registers_except_T_checked": true,
   "every_instruction_opcode_prefix_and_R_checked": true,
+  "shared_leading_LF": 57954,
+  "selector_search_profiles": {
+    "0": {
+      "CPIR_first": 57954,
+      "CPIR_last": 57954,
+      "CPIR_count": 1,
+      "first_PrintText_HL": 57955,
+      "cases": 432
+    },
+    "1": {
+      "CPIR_first": 57954,
+      "CPIR_last": 57989,
+      "CPIR_count": 36,
+      "first_PrintText_HL": 57990,
+      "cases": 432
+    }
+  },
+  "subscriber_source_byte_read_by_LF_search": false,
   "mutable_immediate_operands_checked_per_instruction": false,
   "own_physical_bytes_checked": true,
   "own_M1": 3,

@@ -516,6 +516,13 @@ def inspect_assignment_field_domains(script, lang, disk, manifest):
                  g=(0x9852, 256, 2, 1), G=(0x9555, 256, 2, 1), o=(0x988E, 256, 1, 1))
     speeds = {0x9805 + 5 * index for index in range(11)}
     domains = []
+    # В STATIONF восьми одинаковым исходным кодам соответствуют восемь нулевых ключей.
+    auxiliary_keys = range(0x9983, 0x99A3)
+    auxiliary_codes = range(0x99A5, 0x99AD)
+    station_offset = entries[4]['offset'] - 0x6000
+    assert disk[station_offset + auxiliary_keys.start:station_offset + auxiliary_keys.stop] == bytes(32)
+    assert disk[station_offset + auxiliary_codes.start:station_offset + auxiliary_codes.stop] == bytes([1]) * 8
+    overlap = {}
     for symbol in possible:
         base, count, stride, width = specs[symbol]
         touched = {base + stride * index + byte for index in range(count) for byte in range(width)}
@@ -525,6 +532,13 @@ def inspect_assignment_field_domains(script, lang, disk, manifest):
         domains.append(dict(symbol=symbol, first=min(touched), last=max(touched),
                             target_count=count, target_stride=stride, store_width=width,
                             writer_binding=bindings[symbol]))
+        overlap[symbol] = dict(key_bytes=sorted(touched.intersection(auxiliary_keys)),
+                               code_bytes=sorted(touched.intersection(auxiliary_codes)))
+    assert overlap['g'] == dict(key_bytes=list(range(0x9984, 0x99A3, 2)),
+                                code_bytes=list(range(0x99A6, 0x99AD, 2)))
+    assert overlap['o'] == dict(key_bytes=list(range(0x9983, 0x998E)), code_bytes=[])
+    assert all(not hits['key_bytes'] and not hits['code_bytes']
+               for symbol, hits in overlap.items() if symbol not in ('g', 'o'))
     field_functions = dict(selected_functions)
     expression_storage = inspect_original_expression_storage(script, operations)
     expression_storage['verified_functions'] = {
@@ -554,7 +568,9 @@ def inspect_assignment_field_domains(script, lang, disk, manifest):
                 control_flow_sha256=sha256((reports / 'ControlFlow.json').read_bytes()).hexdigest(),
                 candidates=candidates, possible_writer_symbols=possible,
                 nonwriter_candidate_symbols=sorted({row['symbol'] for row in candidates} - set(bindings)),
-                final_field_store_domains=domains, verified_functions=field_functions,
+                final_field_store_domains=domains,
+                auxiliary_marker_address_overlap=[dict(symbol=symbol, **hits) for symbol, hits in overlap.items()],
+                verified_functions=field_functions,
                 original_expression_storage_bound=expression_storage,
                 all_default_byte_selector_values_covered=True,
                 literal_equipment_indices_covered=True,

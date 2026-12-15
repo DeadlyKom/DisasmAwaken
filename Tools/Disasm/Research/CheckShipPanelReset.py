@@ -86,7 +86,7 @@ def inspect_selector_origins():
     address=int(match[1],16);width=1 if match[2]=='A' else 2
     if any((address+i)&65535==0x6906 for i in range(width)):
      absolute_writes.append(dict(**record,width=width))
- assert count==50957
+ assert count==50959
  station_incoming=[row for row in incoming if row['region']=='Station']
  other_phase_targets=[row for row in incoming if row['region']!='Station']
  assert len(entry_literals)==len(station_incoming)==len(absolute_writes)==1

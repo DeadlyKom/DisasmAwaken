@@ -12,8 +12,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 from CheckBootBankFileReads import watch_addresses
+from CheckControlsLegacySectorRead import run_with_rom
 import CheckMapCallbackMouseOrigin as opening
 from CheckStationMapStackOrigin import observer_controls
+from VerifySources import structure_symbols
 from skoolkit.simutils import PC, SP
 
 
@@ -100,7 +102,66 @@ def follow_row(cpu, mouse, activation, basic):
                 tail_accesses=0, secondary_range_accesses=0)
 
 
-def inspect():
+def eject_purchased_cargo(cpu, ports, basic, dos, set_rom):
+    memory = cpu.memory
+    cpu.set_tracer(ports)
+    cpu.registers[PC] = 0x7E5A
+    run_with_rom(cpu, basic, dos, set_rom, 0xA82D, step_limit=10000000)
+    set_rom(basic)
+    cpu.run(0xA82D, 0xA85E, interrupts=True)
+    for _ in range(64):
+        cpu.run(0xA85E, 0xA85E, interrupts=True)
+        assert (cpu.registers[SP], memory.o7ffd) == (0xBFFC, 0x10)
+
+    cargo = 0x9BD4
+    expected_prefix = bytearray(30)
+    expected_prefix[22] = expected_prefix[24] = 1
+    assert bytes(memory[cargo:cargo + 30]) == expected_prefix
+    assert word(memory, 0x9BD0) == 1878
+    symbols = structure_symbols()
+    fields = {name: symbols[f'FACTIONRECORD.{name.upper()}']
+              for name in ('ClassCode', 'Unknown11', 'PickupKind')}
+    records = range(0xA100, 0xA740, symbols['FACTIONRECORD'])
+    prior_cargo = {base for base in records if memory[base + fields['ClassCode']] == 0x13}
+    index = 0x15
+    row, mask = memory[0x9D4C + 2 * index:0x9D4E + 2 * index]
+    handler = word(memory, 0x7017 + 2 * index)
+    assert (row, mask, handler) == (0xFB, 2, 0x7594)
+    player = range(0xA78C, 0xA795)
+    watched = dict.fromkeys((*player, *range(cargo, cargo + 30)), 2)
+    watched[handler] = 5
+    read_port = ports.read_port
+    presses = []
+
+    def pressed_key(registers, port, offset=0):
+        value = read_port(registers, port, offset)
+        if port & 255 == 0xFE and not (port >> 8) & (row ^ 255):
+            presses.append(registers[PC])
+            return value & (mask ^ 255)
+        return value
+
+    with patch.object(ports, 'read_port', pressed_key), watch_addresses(cpu, watched, watched) as accesses:
+        cpu.set_tracer(ports)
+        cpu.run(0xA85E, 0xA85E, interrupts=True)
+    cpu.set_tracer(ports)
+    assert presses and ('read', handler, handler) in accesses
+    assert (cpu.registers[SP], memory.o7ffd) == (0xBFFC, 0x10)
+    expected_prefix[22] = 0
+    assert bytes(memory[cargo:cargo + 30]) == expected_prefix
+    assert ('read', 0xA790, 0x6494) in accesses
+    assert not any(address in (0xA78D, 0xA78E, 0xA791, 0xA793) for _, address, _ in accesses)
+    child, = [base for base in records if memory[base + fields['ClassCode']] == 0x13 and base not in prior_cargo]
+    child_fields = {name: memory[child + offset] for name, offset in fields.items()}
+    assert child_fields == dict(ClassCode=0x13, Unknown11=1, PickupKind=22)
+    return dict(cargo_slots=[11, 12], input_row=row, input_mask=mask, handler=handler,
+                station_credits_carried_to_action=1878, ejected_cargo_byte=cargo + 22,
+                created_cargo_record=dict(address=child, **child_fields),
+                cargo_slot_12_preserved=True, watched_player_accesses=[event for event in accesses if event[1] in player],
+                watched_cargo_writes=[event for event in accesses if event[0] == 'write' and cargo <= event[1] < cargo + 30],
+                selected_departure_entry=0x7E5A, complete_flight_frames_before_press=64)
+
+
+def inspect(*, departure_after_trade=False):
     original = opening.check_intro_transition
     original_write = Path.write_text
     profiles = []
@@ -115,6 +176,8 @@ def inspect():
             def at_station(cpu, ports, basic, dos, set_rom, *, mark_context):
                 result = station_fn(cpu, ports, basic, dos, set_rom, mark_context=mark_context)
                 observed.update(follow_row(cpu, cpu.tracer, key, basic))
+                if key == 5 and departure_after_trade:
+                    observed['ejected_purchase'] = eject_purchased_cargo(cpu, ports, basic, dos, set_rom)
                 return result
 
             kwargs['flight_check'] = at_station
@@ -136,7 +199,7 @@ def inspect():
 
 
 if __name__ == '__main__':
-    result = inspect()
+    result = inspect(departure_after_trade=True)
     report = opening.ROOT / 'Tools/Disasm/Reports/StationTradeSavedTailMouseVerification.json'
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print('Проверены две торговые панели станции и шесть байтов сохраняемого хвоста')

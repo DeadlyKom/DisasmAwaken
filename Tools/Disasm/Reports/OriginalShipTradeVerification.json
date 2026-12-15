@@ -26,6 +26,92 @@
   "events_3_and_4_have_no_matching_block": true,
   "real_bank_switching": true,
   "station_display_not_executed": true,
+  "capacity_input_observation": {
+    "profiles": 1644,
+    "calls": [
+      {
+        "event": 1,
+        "index": 0,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "index": 1,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "index": 2,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "index": 3,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "index": 4,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "index": 5,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "index": 6,
+        "count": 17
+      }
+    ],
+    "reads": [
+      {
+        "event": 1,
+        "pc": 50693,
+        "address": 38914,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "pc": 50693,
+        "address": 38919,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "pc": 50693,
+        "address": 38924,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "pc": 50693,
+        "address": 38929,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "pc": 50693,
+        "address": 38934,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "pc": 50693,
+        "address": 38939,
+        "count": 17
+      },
+      {
+        "event": 1,
+        "pc": 50693,
+        "address": 38944,
+        "count": 17
+      }
+    ],
+    "skimmer_tonnage_reads": 0,
+    "model_row_explicitly_prepared": true
+  },
   "transport_speed_field_observation": {
     "profiles": 1644,
     "addresses": [

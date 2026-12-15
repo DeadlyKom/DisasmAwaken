@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "source_map_sha256": "bcd710dc4cfe475648917d5a21eb1e299c2457c979fea86eed91b731db7b99f2",
+  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
   "profiles": {
     "station": {
       "frame_entries": 8,
-      "watched_addresses": 2854,
+      "watched_addresses": 2830,
       "first": [],
       "accesses": []
     },
@@ -18,6 +18,7 @@
   "real_core_relocations_verified": true,
   "trdos_stub": true,
   "no_keys": true,
+  "upper_window_fixed_bank_aliases_tracked": true,
   "complete_runtime_provenance": false,
   "assembly_executed": false,
   "native_execution": false

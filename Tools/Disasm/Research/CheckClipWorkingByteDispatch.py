@@ -13,6 +13,7 @@ from CheckActionParameterActivation import flat_action
 from CheckActionClipTableAlias import ClipMemory
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckMusic import PC, SP, Simulator
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 from skoolkit.simutils import H, L
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -58,6 +59,82 @@ def compare_archived_layout(flow, current, overlay):
     return dict(member='awk5.trd', file='SP.C', table_bytes_equal=512,
                 seen_flags_operand=0x8D2E, corner_block_operand=0x8D2F,
                 operand_sites=sites, table_lookup_tail_equal=True)
+
+
+def inspect_absolute_working_byte_accesses(flow, disk, entries):
+    """Различает абсолютные обращения к совпавшим CPU-адресам отсечения и очереди."""
+    targets = (0xCF03, 0xCF07, 0xC24F, 0xDE39)
+    accesses = {address: [] for address in targets}
+    checked = 0
+    for group in flow:
+        for row in group['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            physical = entries[row['slot']]['offset'] + row['offset']
+            assert disk[physical:physical + len(raw)] == raw
+            checked += 1
+            decoded = absolute_operand(raw)
+            if decoded is None:
+                continue
+            operation, start, width = decoded
+            for address in accesses.keys() & set(range(start, start + width)):
+                accesses[address].append(dict(region=group['name'], PC=row['address'], slot=row['slot'],
+                    operation=operation, start=start, width=width, original_hex=raw.hex()))
+    assert {(row['region'], row['PC'], row['operation']) for row in accesses[0xCF07]} == {
+        ('Action', 0xC007, 'write'), ('ThreeD', 0xC007, 'write')}
+    assert {(row['region'], row['PC'], row['operation']) for row in accesses[0xC24F]} == {
+        ('D3D', 0xE178, 'write')}
+    assert not accesses[0xDE39]
+    d3d_queue = [row for row in accesses[0xCF03] if row['region'] == 'D3D']
+    assert {row['PC'] for row in d3d_queue} == {0xEC9A, 0xEE93, 0xEEA9, 0xEEBB, 0xEECF}
+    assert [(row['PC'], row['start']) for row in d3d_queue if row['width'] == 2] == [(0xEC9A, 0xCF02)]
+    for region in ('Action', 'ThreeD'):
+        assert {row['PC'] for row in accesses[0xCF03] if row['region'] == region} == {
+            0xC001, 0xC641, 0xC64C, 0xC657, 0xC662, 0xC943}
+    return dict(instructions_verified=checked,
+                addresses=[dict(address=target, accesses=rows) for target, rows in accesses.items()],
+                includes_second_byte_of_absolute_words=True, indirect_and_interrupt_accesses_exhausted=False)
+
+
+def inspect_preview_seen_flag_writers(disk, entry, absolute_inventory):
+    """Замыкание SeenFlags по собственным нестековым писателям D3D."""
+    from CheckPreviewStateDirectWriters import inspect_indirect_domains
+
+    field = 0xC24F
+    own_absolute, = next(row['accesses'] for row in absolute_inventory['addresses'] if row['address'] == field)
+    assert own_absolute['region'] == 'D3D' and own_absolute['PC'] == 0xE178
+    domains = inspect_indirect_domains()
+    sites = domains['sites']
+    hits = [row for row in sites if row['domain_inclusive'][0] <= field <= row['domain_inclusive'][1]]
+    assert len(sites) == 97 and len(hits) == 20
+    assert all(row['domain_inclusive'] == [field, field] for row in hits)
+    assert Counter(row['operation'] for row in hits) == {f'SET {bit},(HL)': 5 for bit in range(4)}
+
+    # Полигон сбрасывает SeenFlags вместе с размером и запретом перед чтением его вершин.
+    original = bytearray(0x10000)
+    original[0xC000:0xC000 + entry['length']] = disk[entry['offset']:entry['offset'] + entry['length']]
+    assert original[field] == 0
+    assert original[0xE171:0xE17B] == bytes.fromhex('AF 32 50 C2 32 2B C2 32 4F C2')
+    memory = ObservedMemory(original)
+    cpu = Simulator(memory)
+    byte_controls = 0
+    for previous in range(256):
+        memory[0xC250], memory[0xC22B], memory[field] = 0xA7, 0x5C, previous
+        cpu.registers[PC], cpu.registers[SP] = 0xE171, 0xBFFE
+        cpu.registers[0], cpu.registers[1] = previous ^ 255, previous
+        memory.writes = []
+        memory.registers = cpu.registers
+        for _ in range(4):
+            cpu.run()
+        memory.registers = None
+        assert cpu.registers[PC] == 0xE17B and cpu.registers[SP] == 0xBFFE
+        assert memory.writes == [(0xC250, 0), (0xC22B, 0), (field, 0)]
+        byte_controls += 1
+    return dict(physical_D3D_initial_value=0, original_polygon_reset_PC=0xE178,
+                original_polygon_reset_tested_for_all_input_bytes=byte_controls,
+                explicit_indirect_sites_checked=len(sites), excluded_indirect_sites=len(sites) - len(hits),
+                original_SET_sites=hits, local_evidence_sha256=domains['reused_report_sha256'],
+                conditional_values_from_zero=list(range(16)), geometry_reaches_every_value_proved=False,
+                additional_stack_helper_and_IRQ_writers_excluded=False)
 
 
 def inspect():
@@ -156,8 +233,11 @@ def inspect():
     overlay = entries[19]
     archived_layout = compare_archived_layout(
         action_flow, bytes(flat_action()), disk[overlay['offset']:overlay['offset'] + overlay['length']])
+    absolute_inventory = inspect_absolute_working_byte_accesses(flow, disk, entries)
     report = dict(passed=True, cases=1024, groups=groups, valid_indices=valid_indices,
                   archived_layout=archived_layout,
+                  absolute_address_inventory=absolute_inventory,
+                  preview_seen_flag_writer_domain=inspect_preview_seen_flag_writers(disk, entries[6], absolute_inventory),
                   original_sha256=sha256(disk).hexdigest(),
                   control_flow_sha256=sha256(flow_bytes).hexdigest(),
                   script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),

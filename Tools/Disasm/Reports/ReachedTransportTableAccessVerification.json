@@ -1,11 +1,11 @@
 {
   "passed": true,
-  "producer_sha256": "320b28259e30055bc0d8ae2b3fdb93fbd32f0bd26116027bc9b85e4f4ca9714c",
-  "parent_script_sha256": "eb7a3214d72bd0e933510bb33fb4187b7a0a6f25b5e56370fcfe5fcdb3e13153",
-  "opening_script_sha256": "28537b9160f9a8c87dd41deba82fd05ea0596fdfb2c06407891df380dd585762",
-  "parent_report_sha256": "56ad85fadc7826a866d18612a99d21a00b1d800fae5aa6f877eb552237b07aaf",
+  "producer_sha256": "4e96c87efedc403b8cdea7dac2e1b9878f8c432262227b88e4cc13ce5dddab22",
+  "parent_script_sha256": "8521ec999b0625e4a5d513336116bd415534b44b280a3b61f300e8d0d8c6b3a3",
+  "opening_script_sha256": "f92f218b1615c9333f921a720b71329688a092ff34813d63a63543b85bf76e89",
+  "parent_report_sha256": "f2336f8a9b9785911f20f39cd50a4009c6cfe0dfeb108b70db3c8863b8d5898f",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "observation_starts_at_station_entry": 39513,
   "cpu_only_scalar_accesses": true,
   "host_observer_reads_excluded": true,
@@ -177,6 +177,158 @@
     "final_ship": 255,
     "final_money": 14000,
     "final_capacity": 50
+  },
+  "ship_panel_selector": {
+    "fixed_address": 26886,
+    "upper_alias_in_bank5": 59654,
+    "original_instruction_count": 50959,
+    "absolute_operands": [
+      {
+        "region": "Station",
+        "PC": 26618,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 26645,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 26663,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 26798,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 26816,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 26967,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 26984,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 31204,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 31288,
+        "mode": "read",
+        "target": 26886,
+        "bytes": "3a0669"
+      },
+      {
+        "region": "Station",
+        "PC": 32287,
+        "mode": "write",
+        "target": 26886,
+        "bytes": "320669"
+      }
+    ],
+    "observed": [
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 26618,
+        "value": 0,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 26645,
+        "value": 0,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 26663,
+        "value": 0,
+        "count": 4
+      },
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 26798,
+        "value": 0,
+        "count": 3
+      },
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 26816,
+        "value": 0,
+        "count": 3
+      },
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 26885,
+        "value": 0,
+        "count": 10
+      },
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 26967,
+        "value": 0,
+        "count": 3
+      },
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 31204,
+        "value": 0,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 26886,
+        "PC": 31288,
+        "value": 0,
+        "count": 2
+      },
+      {
+        "operation": "write",
+        "address": 26886,
+        "PC": 32287,
+        "value": 0,
+        "count": 1
+      }
+    ],
+    "trade_event_codes": [
+      2
+    ]
   },
   "all_transport_bytes_preserved": true,
   "parent_report_byte_identical": true,

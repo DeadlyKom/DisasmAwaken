@@ -1,8 +1,8 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "source_script_sha256": "92acc5989f3ff495024bb66be524f2984871e23bd637285a328307d47b54e83d",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "source_script_sha256": "fc564ad1e6f2a3ec3994c56c86f90bd3f484ef714f86b5761cf890081fb51b97",
   "original_Action_instructions_checked": 12040,
   "CPU_cases": 3072,
   "writers": [
@@ -171,6 +171,122 @@
       "domain_is_contiguous_interval": false
     }
   ],
+  "state0B_counter_activation": {
+    "passed": true,
+    "activations": [
+      {
+        "state_write": 62724,
+        "counter_write": 62734,
+        "register": "IX",
+        "CPU_cases": 256,
+        "state_and_counter_paths": [
+          [
+            [
+              11,
+              2
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          [
+            [
+              11,
+              3
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              9,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "state_write": 62822,
+        "counter_write": 62830,
+        "register": "IY",
+        "CPU_cases": 256,
+        "state_and_counter_paths": [
+          [
+            [
+              11,
+              2
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              9,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "state_write": 63352,
+        "counter_write": 63362,
+        "register": "IX",
+        "CPU_cases": 256,
+        "state_and_counter_paths": [
+          [
+            [
+              11,
+              2
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          [
+            [
+              11,
+              3
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              9,
+              0
+            ]
+          ]
+        ]
+      }
+    ],
+    "initial_0B_store_positions": [
+      62724,
+      62822,
+      63352
+    ],
+    "CPU_cases": 768,
+    "successful_spawn_tail_entry": 62604,
+    "F490_decrement_underflow_on_tested_paths": false,
+    "previously_saved_or_indirect_0B_entries_exhausted": false
+  },
   "IX_IY_valid_record_and_original_code_required": true,
   "IRQ_executed": false,
   "no_OUT_and_SP_unchanged": true,

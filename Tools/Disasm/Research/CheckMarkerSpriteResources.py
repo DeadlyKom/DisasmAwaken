@@ -432,6 +432,7 @@ def main():
  source=(ROOT/(entry['path']+'.sectors.bin')).read_bytes();rows=0;records=[]
  disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
  original_payload=verify_original_payload(disk,manifest,entry,source)
+ assert source[0x270:0x276]==bytes.fromhex('E6 07 07 07 07 07')
  # Проверка отказа сверки при изменении первого байта маркеров только в контрольной копии.
  changed=bytearray(source);changed[RESOURCES[0][1]-0xC000]^=1
  try:verify_original_payload(disk,manifest,entry,changed)
@@ -447,18 +448,30 @@ def main():
   path='Source/Map/Resources/Marker'+name+'.asm';current=(ROOT/path).read_bytes()
   # Сверка текущих физических инициализаторов с исходными байтами KARTA.
   assert current_resource_bytes(current.decode('utf-8-sig'),name,address)==data,(path,'current source bytes')
+  visible_phases=[]
   # Проверка каждой двухбайтовой строки относительно нулевой фазы, включая сохранённый конец.
   for phase in range(8):
    for row in range(8):
     base=int.from_bytes(data[2*row:2*row+2],'big');actual=int.from_bytes(data[phase*16+2*row:phase*16+2*row+2],'big')
     assert actual==base>>phase,(name,phase,row);rows+=1
    assert data[phase*16+14:phase*16+16]==bytes(2)
+   visible=data[phase*16:phase*16+14]
+   pairs=[visible[i:i+2] for i in range(0,14,2)]
+   assert pairs==pairs[::-1]
+   visible_phases.append(visible)
+  # Удаление пары нарушает исходную адресацию, которая умножает номер фазы на 16.
+  compact=b''.join(visible_phases)
+  assert compact[:14]==visible_phases[0]
+  assert all(compact[phase*16:phase*16+14]!=visible_phases[phase] for phase in range(1,7))
+  assert len(compact)==8*14 and 7*16==len(compact)
   records.append(dict(name=name,address=address,sha256=hashlib.sha256(data).hexdigest(),archived_provenance=provenance,
    original_disk_offset=entry['offset']+address-0xC000,
    current_source_path=path,current_source_sha256=hashlib.sha256(current).hexdigest(),current_initializer_bytes_matched=True))
  report=dict(passed=True,resources=records,bytes_checked=768,phase_records=48,row_words_checked=rows,
   method='all_original_marker_phase_words_against_independent_16_bit_right_shifts',
   renderer_reads_seven_rows=True,preserved_unknown_tail_bytes=96,global_tail_purpose_proved=False,
+  centred_vertical_phase_symmetry_count=48,
+  compacted_phase_control=dict(phase_0_preserved=6, phase_1_to_6_changed=36, phase_7_starts_outside_resource=6),
   source_archive_sha256=ARCHIVE_SHA256,all_authored_DB_bytes_matched=True,
   exact_archived_compiled_marker_block_matched=True,
   exact_archived_renderer=archived_renderer,

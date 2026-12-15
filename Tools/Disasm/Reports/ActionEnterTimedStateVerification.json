@@ -21,8 +21,8 @@
     "13": 4096
   },
   "timed_state_sequence": {
-    "profiles": 64,
-    "dispatched_ticks": 5280,
+    "profiles": 96,
+    "dispatched_ticks": 7920,
     "states": [
       17,
       16
@@ -34,7 +34,490 @@
     "phase_10_duration": 70,
     "previous_code_restored": true,
     "unavailable_link_fixture": true,
+    "byte_11_preserved_through_both_timed_states": true,
+    "resumed_decay": [
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 5,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 5,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 6,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 6,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 7,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 7,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 8,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 8,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 9,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 9,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 10,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 10,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 11,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 11,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 12,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 12,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 13,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 13,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 14,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 14,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 15,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 15,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 16,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 16,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 17,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 17,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 18,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 18,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 19,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 19,
+        "counter_before": 18,
+        "counter_after": 17,
+        "released": false,
+        "handler": 63082,
+        "stop": 61688
+      },
+      {
+        "previous_state": 7,
+        "object_class": 3,
+        "phase11_ticks": 20,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      },
+      {
+        "previous_state": 135,
+        "object_class": 16,
+        "phase11_ticks": 20,
+        "counter_before": 1,
+        "counter_after": 0,
+        "released": true,
+        "handler": 63082,
+        "stop": 63582
+      }
+    ],
+    "class03_control_replaces_state87_with_state05": 16,
     "common_tail_executed": false
+  },
+  "near_motion_callers": {
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "numeric_direct_targets": [
+      {
+        "region": "Action",
+        "pc": 24943,
+        "operation": "JP #F142",
+        "bytes": "c342f1",
+        "target_region": "Controls",
+        "page": 1,
+        "preceding_page_select_bytes": "3e11cd1bab2abf9bed5bbd9b06ffc342f1"
+      },
+      {
+        "region": "Action",
+        "pc": 25184,
+        "operation": "JR C,#62B5",
+        "bytes": "3853"
+      },
+      {
+        "region": "Action",
+        "pc": 61953,
+        "operation": "CALL #624B",
+        "bytes": "cd4b62"
+      },
+      {
+        "region": "Action",
+        "pc": 62291,
+        "operation": "JP #F201",
+        "bytes": "c301f2"
+      },
+      {
+        "region": "Voxel",
+        "pc": 61734,
+        "operation": "JR Z,#F14D",
+        "bytes": "2825"
+      },
+      {
+        "region": "Voxel",
+        "pc": 61737,
+        "operation": "JR Z,#F149",
+        "bytes": "281e"
+      },
+      {
+        "region": "Controls",
+        "pc": 61748,
+        "operation": "JR NC,#F138",
+        "bytes": "3002"
+      }
+    ],
+    "action_links": [
+      62291,
+      61953,
+      25184
+    ],
+    "preceding_action_instructions": [
+      {
+        "region": "Action",
+        "pc": 25162,
+        "operation": "RET",
+        "bytes": "c9"
+      },
+      {
+        "region": "Action",
+        "pc": 25268,
+        "operation": "RET",
+        "bytes": "c9"
+      },
+      {
+        "region": "Action",
+        "pc": 61749,
+        "operation": "JP #6D06",
+        "bytes": "c3066d"
+      }
+    ],
+    "table_address": 61264,
+    "table_handlers": [
+      63103,
+      61630,
+      61752,
+      61569,
+      63147,
+      62089,
+      63212,
+      63082,
+      62847,
+      62750,
+      62620,
+      62448,
+      62294,
+      61514,
+      61449,
+      61564,
+      62408,
+      62369,
+      63165,
+      61365,
+      61309,
+      61338
+    ],
+    "prepared_object_profiles": [
+      {
+        "state": 2,
+        "target_component0_high": 1,
+        "edges": [
+          61953,
+          25163,
+          25184
+        ],
+        "boundary": 25269,
+        "timed_resume_code": 2
+      },
+      {
+        "state": 2,
+        "target_component0_high": 11,
+        "edges": [
+          61953,
+          25163,
+          25184
+        ],
+        "boundary": 25189
+      },
+      {
+        "state": 2,
+        "target_component0_high": 128,
+        "edges": [],
+        "boundary": 61688
+      },
+      {
+        "state": 5,
+        "target_component0_high": 1,
+        "edges": [
+          62291,
+          61953,
+          25163,
+          25184
+        ],
+        "boundary": 25269,
+        "timed_resume_code": 5
+      },
+      {
+        "state": 5,
+        "target_component0_high": 11,
+        "edges": [
+          62291,
+          61953,
+          25163,
+          25184
+        ],
+        "boundary": 25189
+      },
+      {
+        "state": 5,
+        "target_component0_high": 128,
+        "edges": [],
+        "boundary": 61688
+      }
+    ],
+    "indirect_entries_excluded": false
   },
   "exact_registers_flags_r_sp": true,
   "full_eight_bank_ram_and_write_multiplicity_compared": true,

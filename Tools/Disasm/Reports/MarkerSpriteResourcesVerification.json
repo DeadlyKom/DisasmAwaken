@@ -117,6 +117,12 @@
   "renderer_reads_seven_rows": true,
   "preserved_unknown_tail_bytes": 96,
   "global_tail_purpose_proved": false,
+  "centred_vertical_phase_symmetry_count": 48,
+  "compacted_phase_control": {
+    "phase_0_preserved": 6,
+    "phase_1_to_6_changed": 36,
+    "phase_7_starts_outside_resource": 6
+  },
   "source_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "all_authored_DB_bytes_matched": true,
   "exact_archived_compiled_marker_block_matched": true,
@@ -1618,11 +1624,11 @@
     "whole_allocated_payload_matches_original": true
   },
   "altered_extracted_marker_byte_rejected": true,
-  "source_script_sha256": "fbbe3018c7443c4250f4cf4f737bd37044bd373243c0bd216826639d095d122f",
+  "source_script_sha256": "a4de3c6320069da8139ee84f8f27723400c518df5076debd5aa313e96d0ccae9",
   "current_initializer_bytes_checked": 768,
   "current_phase_records_checked": 48,
   "current_structure_path": "Includes/Structs/Include.inc",
-  "current_structure_sha256": "2fb9ebf2c60a1a30efd6901a3d60cd22dcf576524fbe0a5959b31da06168f161",
+  "current_structure_sha256": "2637aa6ba2efe0ea68ed3edc9b86bc07cf4d56614f2cfaab75132f09debde40f",
   "current_structure_fields": [
     "Row0Left",
     "Row0Right",

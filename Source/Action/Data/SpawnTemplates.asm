@@ -1,5 +1,6 @@
                 module ActionSpawnTemplates
                 ; Документация [физические таблицы создания](../../../Docs/ActionSpawnPhysicalRows.md)
+                ; [Загрузка и перенос обеих половин ограничителей](../../../Docs/ActionSpawnPhysicalRows.md#обе-половины-ограничителей-при-вылете-через-rom)
                 ; [Условный читатель младших байтов ограничителей](../../../Docs/ActionSpawnPhysicalRows.md#счётчик-как-вторая-команда-допуска)
                 assert $ == #7799
                 ; Блок станции ST9k, Template00, адрес #7809.
