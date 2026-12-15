@@ -1,8 +1,8 @@
                 module Station
                 module SetupGameSettingsText
-                ; Документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
+                ; документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
                 ; -----------------------------------------
-                ; Запрет переноса установок игры и выбор колонки значений X=110
+                ; запрет переноса установок игры и выбор колонки значений X=110
                 ; исходная запись 4, файловые смещения #1918..#1921
                 ; In:
                 ;   нет регистровых параметров, существующие операнды Style и Column2X доступны для записи
@@ -19,9 +19,9 @@
                 ; -----------------------------------------
                 ; отключение переноса и выбор колонки игровых значений X=110
 Entry:          XOR A
-                LD (@TextWindow.Style), A
-                LD A, @SettingsRowConst.GameColumn
-                LD (@TextStreamState.Column2X), A
+                LD (TextWindow.Style), A
+                LD A, SettingsRowConst.GameColumn
+                LD (TextStreamState.Column2X), A
                 RET
 
                 endmodule

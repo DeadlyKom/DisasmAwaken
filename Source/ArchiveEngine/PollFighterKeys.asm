@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module PollFighterKeys
-                ; Документация [клавиши и выбор действия](../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
-                ; Договор [регистры, порты и накопление](../../Docs/FighterAssets.md#договор-опроса-клавиш-бойца)
+                ; документация [клавиши и выбор действия](../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
+                ; договор [регистры, порты и накопление](../../Docs/FighterAssets.md#договор-опроса-клавиш-бойца)
                 ; -----------------------------------------
                 ; преобразование девяти клавиш в биты двух накопителей бойца
                 ; In:
@@ -25,16 +25,16 @@
                 ;   R увеличивается на число M1 с сохранением бита 7, подавление повторных дополнительных клавиш делает селектор
                 ; -----------------------------------------
                 ; проверка стороны и выбор первой строки раскладки
-Entry:          LD HL, @FArchiveEngineFighter.Primary0
-                LD A, (IX + @FArchiveEngineFighter.Side)
+Entry:          LD HL, FArchiveEngineFighter.Primary0
+                LD A, (IX + FArchiveEngineFighter.Side)
                 OR A
-                JR Z, @ArchiveEngine.PollFighterKeys.Primary                    ; переход, если сторона прямая, оставить исходный порядок клавиш
+                JR Z, ArchiveEngine.PollFighterKeys.Primary                     ; переход, если сторона прямая, оставить исходный порядок клавиш
 
-                LD HL, @FArchiveEngineFighter.Mirror0
+                LD HL, FArchiveEngineFighter.Mirror0
 Primary:        LD D, IXH
                 LD E, IXL
                 ADD HL, DE
-                LD A, @ArchiveEngineConst.PrimaryKeyCount
+                LD A, ArchiveEngineConst.PrimaryKeyCount
                 LD E, #01
 
                 ; чтение порта основной клавиши и проверка её активного нуля
@@ -46,22 +46,22 @@ PrimaryKey:     EX AF, AF'
                 IN A, (C)
                 AND (HL)
                 INC HL
-                JR NZ, @ArchiveEngine.PollFighterKeys.NextPrimary               ; переход, если основная клавиша отпущена, пропустить запись бита
+                JR NZ, ArchiveEngine.PollFighterKeys.NextPrimary                ; переход, если основная клавиша отпущена, пропустить запись бита
 
                 LD A, E
-                OR (IX + @FArchiveEngineFighter.PrimaryBits)
-                LD (IX + @FArchiveEngineFighter.PrimaryBits), A
+                OR (IX + FArchiveEngineFighter.PrimaryBits)
+                LD (IX + FArchiveEngineFighter.PrimaryBits), A
 NextPrimary:    SLA E
                 EX AF, AF'
                 DEC A
-                JR NZ, @ArchiveEngine.PollFighterKeys.PrimaryKey                ; переход, если остались основные клавиши
+                JR NZ, ArchiveEngine.PollFighterKeys.PrimaryKey                 ; переход, если остались основные клавиши
 
                 ; дополнительная группа использует одну раскладку для обеих сторон
-                LD HL, @FArchiveEngineFighter.Extra0
+                LD HL, FArchiveEngineFighter.Extra0
                 LD D, IXH
                 LD E, IXL
                 ADD HL, DE
-                LD A, @ArchiveEngineConst.ExtraKeyCount
+                LD A, ArchiveEngineConst.ExtraKeyCount
                 LD E, #01
 
                 ; чтение дополнительной клавиши и проверка её активного нуля
@@ -73,15 +73,15 @@ ExtraKey:       EX AF, AF'
                 IN A, (C)
                 AND (HL)
                 INC HL
-                JR NZ, @ArchiveEngine.PollFighterKeys.NextExtra                 ; переход, если дополнительная клавиша отпущена, пропустить запись бита
+                JR NZ, ArchiveEngine.PollFighterKeys.NextExtra                  ; переход, если дополнительная клавиша отпущена, пропустить запись бита
 
                 LD A, E
-                OR (IX + @FArchiveEngineFighter.ExtraBits)
-                LD (IX + @FArchiveEngineFighter.ExtraBits), A
+                OR (IX + FArchiveEngineFighter.ExtraBits)
+                LD (IX + FArchiveEngineFighter.ExtraBits), A
 NextExtra:      SLA E
                 EX AF, AF'
                 DEC A
-                JR NZ, @ArchiveEngine.PollFighterKeys.ExtraKey                  ; переход, если остались дополнительные клавиши
+                JR NZ, ArchiveEngine.PollFighterKeys.ExtraKey                   ; переход, если остались дополнительные клавиши
 
                 RET
 

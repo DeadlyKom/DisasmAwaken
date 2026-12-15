@@ -1,8 +1,8 @@
                 module Action
                 module ClearWorkBuffer
-                ; Документация [алгоритм и проверка](../../Docs/ActionWorkBuffer.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionWorkBuffer.md)
                 ; -----------------------------------------
-                ; Заполнение линейного буфера 8000..8BFF байтами FF через временный SP с восстановлением CPU-стека
+                ; заполнение линейного буфера 8000..8BFF байтами FF через временный SP с восстановлением CPU-стека
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #710A..#712B
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, входные C и AF должны сохраниться
@@ -28,15 +28,15 @@
                 ; -----------------------------------------
                 ; -----------------------------------------
                 ; CPU-стек и граница буфера
-                ; Сохранение обычного SP перед заменой его на исключённый верхний адрес буфера.
-Entry:          LD (@ActionWorkBufferState.SavedSP), SP
-                LD SP, @ActionWorkBufferConst.BufferEnd
-                ; Выбор исходного слова FF/FF и 96 блоков по 32 байта.
-                LD HL, @ActionWorkBufferConst.FillWord
-                LD B, @ActionWorkBufferConst.BlockCount
+                ; сохранение обычного SP перед заменой его на исключённый верхний адрес буфера.
+Entry:          LD (ActionWorkBufferState.SavedSP), SP
+                LD SP, ActionWorkBufferConst.BufferEnd
+                ; выбор исходного слова FF/FF и 96 блоков по 32 байта.
+                LD HL, ActionWorkBufferConst.FillWord
+                LD B, ActionWorkBufferConst.BlockCount
                 ; -----------------------------------------
-                ; Нисходящая запись одного блока
-                ; Шестнадцать PUSH заполняют одну линейную строку, флаги и AF остаются входными.
+                ; нисходящая запись одного блока
+                ; шестнадцать PUSH заполняют одну линейную строку, флаги и AF остаются входными.
 WriteBlock:     PUSH HL
                 PUSH HL
                 PUSH HL
@@ -53,11 +53,11 @@ WriteBlock:     PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
-                DJNZ @Action.ClearWorkBuffer.WriteBlock
+                DJNZ Action.ClearWorkBuffer.WriteBlock
 
                 ; -----------------------------------------
-                ; Восстановление CPU-возврата
-                ; Возврат исходного SP из изменяемого операнда перед RET.
+                ; восстановление CPU-возврата
+                ; возврат исходного SP из изменяемого операнда перед RET.
 RestoreStack:   LD SP, #0000
                 RET
 

@@ -1,8 +1,8 @@
                 module Action
                 module ReadWordFromIX
-                ; Документация [алгоритм и проверка](../../Docs/ActionParameterActivation.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionParameterActivation.md)
                 ; -----------------------------------------
-                ; Чтение слова младшим байтом вперёд через IX, продвижение IX на два и копирование C в B
+                ; чтение слова младшим байтом вперёд через IX, продвижение IX на два и копирование C в B
                 ; исходная запись 17, общий код фиксированного банка 2, смещения #4C38..#4C43
                 ; In:
                 ;   HL входных аргументов не задаёт, DE сохраняется, BC задаёт C для копирования в B, AF сохраняется
@@ -21,10 +21,10 @@
                 ; восстановление B из сохранённого C перед чтением следующего двухбайтового элемента
 Entry:          LD B, C
                 ; чтение младшего байта и продвижение к старшему в текущем отображении памяти
-                LD L, (IX + @PackedResourceConst.CursorByte)
+                LD L, (IX + PackedResourceConst.CursorByte)
                 INC IX
                 ; чтение старшего байта и продвижение IX за прочитанное слово
-                LD H, (IX + @PackedResourceConst.CursorByte)
+                LD H, (IX + PackedResourceConst.CursorByte)
                 INC IX
                 RET
 

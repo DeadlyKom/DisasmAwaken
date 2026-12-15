@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module BlendLayerTile
-                ; Документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
+                ; документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
                 ; -----------------------------------------
                 ; объединение восьми растровых строк с операндами одного знакоместа
                 ; In:
@@ -22,15 +22,15 @@
 Entry:          PUSH BC
 
                 ; получение адреса слоя из изменяемого операнда
-DestPatch:      LD BC, @ArchiveStartLayerPrograms.Third.Entry
+DestPatch:      LD BC, ArchiveStartLayerPrograms.Third.Entry
 
                 ; вычисление адреса ряда знакоместа, начало слоя + 339 × Y
                 LD A, E
                 EX AF, AF'
                 LD A, D
-                LD DE, @ArchiveStartConst.LayerCellStride
+                LD DE, ArchiveStartConst.LayerCellStride
                 PUSH BC
-                CALL @ArchiveStart.MultiplyByteWord.Entry
+                CALL ArchiveStart.MultiplyByteWord.Entry
                 POP BC
                 ADD HL, BC
 
@@ -51,8 +51,8 @@ DestPatch:      LD BC, @ArchiveStartLayerPrograms.Third.Entry
 
                 ; восстановление адреса источника и настройка восьми строк с шагом 42 байта
                 POP DE
-                LD BC, @ArchiveStartConst.LayerLineStride
-                LD A, @ArchiveStartConst.TileHeight
+                LD BC, ArchiveStartConst.LayerLineStride
+                LD A, ArchiveStartConst.TileHeight
 
                 ; перенос исходного байта и переключение на регистр данных
 NextRow:        EX AF, AF'
@@ -70,7 +70,7 @@ BlendPatch:     OR (HL)
                 ADD HL, BC
                 EX AF, AF'
                 DEC A
-                JR NZ, @ArchiveStart.BlendLayerTile.NextRow                     ; переход, если остались строки плитки, обработать следующий байт
+                JR NZ, ArchiveStart.BlendLayerTile.NextRow                      ; переход, если остались строки плитки, обработать следующий байт
 
                 RET
 

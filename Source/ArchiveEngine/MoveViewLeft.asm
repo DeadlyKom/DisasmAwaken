@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module MoveViewLeft
-                ; Документация [границы окна](../../Docs/FighterAssets.md#горизонтальные-границы-сцены)
-                ; Договор и проверка [горизонтальный сдвиг и полный AF](../../Docs/ArchiveEngineAnimation.md#договоры-горизонтального-сдвига-окна)
+                ; документация [границы окна](../../Docs/FighterAssets.md#горизонтальные-границы-сцены)
+                ; договор и проверка [горизонтальный сдвиг и полный AF](../../Docs/ArchiveEngineAnimation.md#договоры-горизонтального-сдвига-окна)
                 ; -----------------------------------------
                 ; сдвиг начала окна на один байт влево до нулевого смещения
                 ; In:
@@ -22,12 +22,12 @@
                 ;   R сохраняет старший бит и увеличивает младшие семь на число M1 по модулю 128
                 ; -----------------------------------------
                 ; проверка левой границы перед уменьшением смещения
-Entry:          LD A, (@ArchiveEngineScene.View.ViewColumn)
+Entry:          LD A, (ArchiveEngineScene.View.ViewColumn)
                 OR A
                 RET Z                                                           ; выход, если окно уже у левой границы
 
                 DEC A
-                LD (@ArchiveEngineScene.View.ViewColumn), A
+                LD (ArchiveEngineScene.View.ViewColumn), A
                 RET
 
                 endmodule

@@ -1,9 +1,9 @@
                 module Text
                 module QueueTextAndStopAtLine
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [числовой номер строки, M/m и отложенная перерисовка](../../Docs/QueuedText.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [числовой номер строки, M/m и отложенная перерисовка](../../Docs/QueuedText.md)
                 ; -----------------------------------------
-                ; Подготовка строки текста с завершением сценария на следующем CR
+                ; подготовка строки текста с завершением сценария на следующем CR
                 ; исходная запись 5, файловые смещения #00EC..#00FF
                 ; In:
                 ;   IX у первой проверенной цифры номера строки, действует ReadDecimal5
@@ -29,19 +29,19 @@
                 ; выбор завершения сценария на следующем обработанном CR
 Entry:          LD A, #01
                 ; обновление исходного операнда StopAtLine в SkipLine
-                LD (@ScriptRuntimeState.StopAtLine), A
+                LD (ScriptRuntimeState.StopAtLine), A
                 ; чтение номера строки в диапазоне одной-пяти цифр без насыщения
-ReadRow:        CALL @Text.ReadDecimal5.Entry
+ReadRow:        CALL Text.ReadDecimal5.Entry
                 ; расчёт нулевого байтового индекса строки, заём в H не переносится
                 DEC L
                 LD A, L
                 ; сохранение курсора после числа перед станционным вызовом
                 PUSH IX
                 ; подготовка текстовой строки с настоящими переключениями страниц
-                CALL @Station.QueueTextRowForLang.Entry
+                CALL Station.QueueTextRowForLang.Entry
                 ; восстановление курсора для следующей команды сценария
                 POP IX
-                JP @Text.NextCommand.Entry
+                JP Text.NextCommand.Entry
 
                 endmodule
                 endmodule

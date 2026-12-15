@@ -1,5 +1,5 @@
                 module PreviewModelAlgol
-                ; Документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
+                ; документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
                 assert $ == #F3AB
                 ; размер и показатель сохранены из фактического заголовка
 Header:         FPreviewModelHeader {

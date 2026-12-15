@@ -1,8 +1,8 @@
                 module Station
                 module ConfirmShipModelTrade
-                ; Документация [события 1..4, фактический сценарий, ранний FF и завершение интерфейса](../../Docs/ShipTrade.md)
+                ; документация [события 1..4, фактический сценарий, ранний FF и завершение интерфейса](../../Docs/ShipTrade.md)
                 ; -----------------------------------------
-                ; Передача выбранной модели событию LANG и закрытие списка с пятью связанными панелями
+                ; передача выбранной модели событию LANG и закрытие списка с пятью связанными панелями
                 ; исходная запись 4, файловые смещения #1C73..#1CC0
                 ; In:
                 ;   HL, DE, BC и AF не задают действие, строка берётся из PanelHoverState.ShipsRow
@@ -36,62 +36,62 @@
                 ;   изменяемый OwnedMode проверен по всем байтам и вычисленному событию, при исполнении его инструкции сверяется только opcode
                 ; -----------------------------------------
                 ; чтение строки подтверждаемой модели независимо от входного селектора A
-Entry:          LD A, (@PanelHoverState.ShipsRow)
+Entry:          LD A, (PanelHoverState.ShipsRow)
                 ; проверка отсутствия наведения по переполнению FF в ноль
                 INC A
                 RET Z                                                           ; выход, если строка равна FF, модель и банки не менять
 
                 ; выбор банка D3D для обновления исходного операнда строки
                 LD A, #14
-                CALL @Station.SelectRamBank.Entry
-                LD A, (@PanelHoverState.ShipsRow)
+                CALL Station.SelectRamBank.Entry
+                LD A, (PanelHoverState.ShipsRow)
                 ; обновление компонента строки, смещение списка BaseOperand сохраняется
-                LD (@D3DPreviewState.RowOperand), A
+                LD (D3DPreviewState.RowOperand), A
                 ; возврат банка станции перед чтением режимов интерфейса
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; чтение изменяемого полного режима покупки либо продажи
                 LD A, #00
                 ; проверка нулевого режима покупки
                 OR A
                 LD C, #01
-                JR Z, @Station.ConfirmShipModelTrade.SelectCategory             ; переход, если OwnedMode равен нулю, оставить событие покупки 1
+                JR Z, Station.ConfirmShipModelTrade.SelectCategory              ; переход, если OwnedMode равен нулю, оставить событие покупки 1
 
                 ; расчёт события продажи 2 для ненулевого режима
                 INC C
-SelectCategory: LD A, (@ShipPanelState.Selector)
+SelectCategory: LD A, (ShipPanelState.Selector)
                 ; проверка полного селектора категории модели
                 OR A
                 LD A, C
-                JR Z, @Station.ConfirmShipModelTrade.RunEvent                   ; переход, если Selector равен нулю, оставить корабельное событие 1 либо 2
+                JR Z, Station.ConfirmShipModelTrade.RunEvent                    ; переход, если Selector равен нулю, оставить корабельное событие 1 либо 2
 
                 ; расчёт события второй категории добавлением двух по модулю 256
                 ADD A, #02
                 ; обновление события перед входом в исходный LANG
                 ; [Селектор и событие при подтверждении мышью](../../Docs/StationTransportTradeTables.md#селектор-категории-при-продаже-мышью)
-RunEvent:       LD (@ScriptCallState.EventCode), A
+RunEvent:       LD (ScriptCallState.EventCode), A
                 ; выбор банка LANG, исходные события 3 и 4 отдельных ветвей не имеют
                 LD A, #16
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; выполнение исходного сценария, отказ сделки не отменяет следующие действия интерфейса
-                CALL @Text.RunMarketScript.Entry
+                CALL Text.RunMarketScript.Entry
                 ; возврат банка станции после нормального выхода интерпретатора
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; создание снимка экрана перед обновлением статуса игрока
-                CALL @Station.BeginScreenUpdate.Entry
-                CALL @Station.DrawPlayerStatus.Entry
+                CALL Station.BeginScreenUpdate.Entry
+                CALL Station.DrawPlayerStatus.Entry
                 ; показ обновлённого статуса с возобновлением указателя
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.EndScreenUpdate.Entry
                 ; чтение изменяемого индекса списка моделей для удаления
-                LD DE, (@ModelListState.ItemIndex)
+                LD DE, (ModelListState.ItemIndex)
                 ; удаление списка моделей независимо от результата сделки
-                CALL @Station.DropItemDraw.Entry
+                CALL Station.DropItemDraw.Entry
                 ; удаление пяти связанных панелей с отключением периодического просмотра
-                CALL @Station.DropShipDetailPanels.Entry
+                CALL Station.DropShipDetailPanels.Entry
                 ; обновление активности в ноль после завершения группы
                 XOR A
-                LD (@ActiveItemState.Active), A
+                LD (ActiveItemState.Active), A
                 RET
 
                 endmodule

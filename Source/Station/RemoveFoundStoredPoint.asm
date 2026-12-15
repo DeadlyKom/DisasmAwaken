@@ -1,9 +1,9 @@
                 module Station
                 module RemoveFoundStoredPoint
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
                 ; -----------------------------------------
-                ; Освобождение первой записи по результату поиска без стирания остальных четырёх байтов
+                ; освобождение первой записи по результату поиска без стирания остальных четырёх байтов
                 ; исходная запись 4, файловые смещения #1E5A..#1E61
                 ; In:
                 ;   DE - адрес старшего байта SecondWord совпавшей записи A, как от Map.FindStoredMapPoint, действуют условия общего рисунка
@@ -26,9 +26,9 @@ Entry:          DEC DE
                 DEC DE
                 DEC DE
                 ; освобождение только первого байта записи, остальные поля остаются прежними
-                LD A, @StoredPointConst.Empty
+                LD A, StoredPointConst.Empty
                 LD (DE), A
-                JR @Station.RefreshStoredMapPanels.Entry
+                JR Station.RefreshStoredMapPanels.Entry
 
                 endmodule
                 endmodule

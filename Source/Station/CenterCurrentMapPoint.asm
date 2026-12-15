@@ -1,9 +1,9 @@
                 module Station
                 module CenterCurrentMapPoint
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
                 ; -----------------------------------------
-                ; Чтение двух слов текущего ключа перед общим выбором и центрированием карты
+                ; чтение двух слов текущего ключа перед общим выбором и центрированием карты
                 ; исходная запись 4, файловые смещения #1FB4..#1FBF
                 ; In:
                 ;   SignatureInput.Entry содержит читаемые FirstWord и SecondWord текущего ключа
@@ -25,11 +25,11 @@
                 ; -----------------------------------------
                 ; запрос отложенного обновления планет до выбора текущего ключа
 Entry:          LD A, #01
-                LD (@VariantPanelState.RefreshPending), A
+                LD (VariantPanelState.RefreshPending), A
                 ; чтение FirstWord и SecondWord текущего ключа без его Variant
-                LD DE, (@SignatureInput.Entry + FSignatureInput.FirstWord)
-                LD HL, (@SignatureInput.Entry + FSignatureInput.SecondWord)
-                ; JP @Station.CenterKeyAndRefreshMap.Entry, продолжение в CenterKeyAndRefreshMap.asm
+                LD DE, (SignatureInput.Entry + FSignatureInput.FirstWord)
+                LD HL, (SignatureInput.Entry + FSignatureInput.SecondWord)
+                ; JP Station.CenterKeyAndRefreshMap.Entry, продолжение в CenterKeyAndRefreshMap.asm
 
                 endmodule
                 endmodule

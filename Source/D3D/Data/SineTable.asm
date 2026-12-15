@@ -1,5 +1,5 @@
                 module PreviewSineTable
-                ; Документация [таблицы проекции](../../../Docs/OverlayPreviewTables.md)
+                ; документация [таблицы проекции](../../../Docs/OverlayPreviewTables.md)
                 assert $ == #C400
 Angle00:        FFixedSineValue {
                     #00                                                         ; FFixedSineValue.Value, исходный байт

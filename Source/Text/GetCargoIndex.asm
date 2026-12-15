@@ -1,9 +1,9 @@
                 module Text
                 module GetCargoIndex
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
                 ; -----------------------------------------
-                ; Сложение выбранной строки и смещения списка товаров, байтовый индекс возвращается в BC
+                ; сложение выбранной строки и смещения списка товаров, байтовый индекс возвращается в BC
                 ; исходная запись 5, файловые смещения #0918..#0923
                 ; In:
                 ;   ScriptSelection.CargoRow и CargoBase доступны в общей памяти станции
@@ -18,9 +18,9 @@
                 ;   значение #FF выбранной строки отдельно не проверяется, границы таблицы не проверяются
                 ; -----------------------------------------
                 ; чтение выбранной строки и компоненты смещения списка товаров
-Entry:          LD A, (@ScriptSelection.CargoRow)
+Entry:          LD A, (ScriptSelection.CargoRow)
                 LD C, A
-                LD A, (@ScriptSelection.CargoBase)
+                LD A, (ScriptSelection.CargoBase)
                 ; расчёт байтового индекса товара, переполнение не расширяет результат до слова
                 ADD A, C
                 LD C, A

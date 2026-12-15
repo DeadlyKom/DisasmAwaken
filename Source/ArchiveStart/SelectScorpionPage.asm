@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module SelectScorpionPage
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; переключение страницы Scorpion двумя записями портов
                 ; In:
@@ -20,24 +20,24 @@
                 ;   портовая последовательность не доказывает физическую схему отображения расширенной памяти Scorpion
                 ; -----------------------------------------
                 ; сохранение кода и запись дополнительного разряда страницы
-Entry:          LD (@ArchiveStartData.Page.CurrentCode), A
+Entry:          LD (ArchiveStartData.Page.CurrentCode), A
                 PUSH AF
                 AND #08
                 SLA A
-                LD BC, @ArchiveEngineConst.ScorpionPort
+                LD BC, ArchiveEngineConst.ScorpionPort
                 OUT (C), A
                 POP AF
 
                 ; объединение младшего номера страницы с битом показа
                 AND #07
                 LD B, A
-                LD A, (@ArchiveStartData.Page.Visible)
+                LD A, (ArchiveStartData.Page.Visible)
                 SLA A
                 SLA A
                 SLA A
-                OR @ArchiveStartConst.BaseRomBit
+                OR ArchiveStartConst.BaseRomBit
                 OR B
-                LD BC, @Hardware.PagingPort
+                LD BC, Hardware.PagingPort
                 OUT (C), A
                 RET
 

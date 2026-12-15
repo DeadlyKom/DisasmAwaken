@@ -1,8 +1,8 @@
                 module Station
                 module HandleHelpIndexHover
-                ; Документация [тот же CPU-возврат, полный договор получателя и изменяемые счётчики строк](../../Docs/ListHoverAdapters.md)
+                ; документация [тот же CPU-возврат, полный договор получателя и изменяемые счётчики строк](../../Docs/ListHoverAdapters.md)
                 ; -----------------------------------------
-                ; Хвостовая передача наведения разделов справки в UpdateIndexListHover
+                ; хвостовая передача наведения разделов справки в UpdateIndexListHover
                 ; исходная запись 4, файловые смещения #0C89..#0C8B
                 ; In:
                 ;   IX - допустимая FInterfaceItem списка Индекс, подготовлены указатель, шрифт, таблицы адресации и банковое XOR-ядро
@@ -33,7 +33,7 @@
                 ;   JP передаёт исходный внешний CPU-возврат в UpdateIndexListHover, нового CALL и сохранённых слов нет
                 ; -----------------------------------------
                 ; передача наведения разделов справки в UpdateIndexListHover с исходным адресом возврата
-Entry:          JP @Station.UpdateIndexListHover.Entry
+Entry:          JP Station.UpdateIndexListHover.Entry
 
                 endmodule
                 endmodule

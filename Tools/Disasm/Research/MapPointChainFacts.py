@@ -4,7 +4,7 @@ DOCUMENTS={('Map',0xD1AC):('MapPointChain','формат заголовка, п�
 LABELS={('Map',a):n for a,n in ((0xD1B7,'ConvertPoint'),(0xD20E,'SelectClear'),(0xD216,'SelectSet'),(0xD21B,'StoreMode'),
  (0xD243,'NextEdge'),(0xD2A0,'DrawEdge'),(0xD2A3,'FinishEdge'),(0xD2A8,'ClipEdge'))}
 CONTRACTS={('Map',0xD1AC):(
- ['HL - начало пятибайтовых FStoredMapPoint, FirstWord содержит старшие X,Y, SecondWord младшие X,Y',
+ ['HL - начало пятибайтовых FStoredMapPoint, FirstWord содержит старшие X, Y, SecondWord младшие X, Y',
   'DE - FStoredMapOrder либо совместимый заголовок с N индексами, N=Layout AND 0F, известный экземпляр имеет ёмкость 10',
   'каждый индекс есть смещение 5*k выбранной точки, 0<=k<N, Variant в расчёте координат не используется',
   'MapViewState.OriginLow/OriginHigh задают вычитаемое начало, KARTA выбран, действуют условия RasterizeMapLine',
@@ -12,7 +12,7 @@ CONTRACTS={('Map',0xD1AC):(
   'при подсчёте R отсутствуют принятые IRQ и NMI'],
  ['N=0 или N=1 даёт ранний выход без изменения HL, DE, BC, альтернативных и индексных регистров',
   'у этого раннего выхода A=0, F=54 для N=0 и F=42 для N=1, рабочие поля и режим линии не меняются',
-  'при N>=2 сформированы N FProjectedPoint по F800 с 16-битными X,Y относительно начала и исходными ClipCodes',
+  'при N>=2 сформированы N FProjectedPoint по F800 с 16-битными X, Y относительно начала и исходными ClipCodes',
   'если все точки имеют общую внешнюю сторону, выполнен ранний возврат с обменёнными HL/DE/BC и HL\'/DE\'/BC\'',
   'для этого выхода HL=F801+5*N, DE=входной DE\', BC=(G SHL 8)|последний младший код, A=K SHL 4, F от AND F0',
   'HL\'=входной DE, DE\'=F800+5*N, BC\'=(входной B SHL 8)|старший Y начала, A\'=5*N, F\'=42 OR((5*N)AND 28)',
@@ -22,7 +22,7 @@ CONTRACTS={('Map',0xD1AC):(
   "HL'=F801+5*N, DE'=входной DE', BC'=(G SHL 8)|последний младший код",
   "при последней паре с общей внешней стороной DE равен полному Y новой точки, A=Kpair SHL 4, F от AND F0, AF' этой парой сохраняется",
   'Kpair есть AND младших кодов двух концов последней пары',
-  "при принятом непустом последнем отрезке DE=(M SHL 8)|m, M=max(abs(dx),abs(dy)), m=min(abs(dx),abs(dy)), AF и AF' по RasterizeMapLine",
+  "при принятом непустом последнем отрезке DE=(M SHL 8)|m, M=max(abs(dx), abs(dy)), m=min(abs(dx), abs(dy)), AF и AF' по RasterizeMapLine",
   "при принятом последнем отрезке с равными концами DE=Y*256+X, A=Y, F=42, AF' сохранён рисователем",
   "если отсечение выполнило пересечение, AF' до рисования задаётся последним DivideSigned32To16, иначе AF' сохранён, нулевой рисователь его сохраняет",
   'при отказе обычного хвоста отсечения последней пары DE=Map.MapClipCases.Entry, A=OutputSize, F от CP 4',

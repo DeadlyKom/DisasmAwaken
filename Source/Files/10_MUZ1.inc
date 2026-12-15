@@ -47,7 +47,6 @@
                 include "../Music/Data/Periods.asm"
                 ent
                 assert $ == #02C0
-                assert $ == #02C0
                 disp #DDC0
                 include "../Music/Data/EffectsA.asm"
                 ent
@@ -99,7 +98,6 @@
                 disp #DE1E
                 include "../Music/Data/RowCounterA.asm"
                 ent
-                assert $ == #031F
                 assert $ == #031F
                 disp #DE1F
                 include "../Music/TickDispatch.asm"                             ; (0) жёсткий порядок, последовательное исполнение
@@ -257,7 +255,7 @@
                 include "../Music/SetRowTempo.asm"
                 ent
                 assert $ == #0C00
-                ; Исходная композиция, физический порядок записей сохранён
+                ; исходная композиция, физический порядок записей сохранён
                 disp #E700
                 include "../Music/Composition/Header.asm"
                 ent
@@ -546,7 +544,6 @@
                 include "../Music/Composition/Ornaments/Ornament0D.asm"
                 ent
                 assert $ == #1C29
-                assert $ == #1C29
-                ; Исходные 215 байтов секторного хвоста за логическим концом MUZ1.C, сохраняются целиком
+                ; исходные 215 байтов секторного хвоста за логическим концом MUZ1.C, сохраняются целиком
                 incbin "../Music/Resources/SectorTail.bin"
                 assert $ == #1D00

@@ -1,5 +1,5 @@
                 module SecondEquipmentPrices
-                ; Документация [физические таблицы оснащения](../../../Docs/EquipmentPhysicalTables.md)
+                ; документация [физические таблицы оснащения](../../../Docs/EquipmentPhysicalTables.md)
                 assert $ == #95D4
                 ; -----------------------------------------
                 ; исходная физическая запись Row00

@@ -1,8 +1,8 @@
                 module Action
                 module RequestTurnNegative
-                ; Документация [алгоритм и проверка](../../Docs/ActionKeyTurnNegative.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionKeyTurnNegative.md)
                 ; -----------------------------------------
-                ; Запрос уменьшения управления Turn с накопителем повтора и исходной знаковой границей
+                ; запрос уменьшения управления Turn с накопителем повтора и исходной знаковой границей
                 ; исходная запись 17, адреса 76C7..76E9
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают
@@ -25,31 +25,31 @@
                 ;   повтор клавиши зависит от числа вызовов и накопленного остатка, период в игровых кадрах здесь не устанавливается
                 ;   совместное пространство остальных входных регистров, IRQ, точные T, сборка и нативный запуск не проверялись
                 ; -----------------------------------------
-                ; Создание запрета затухания Turn на текущий проход, даже без готовности накопителя.
-Entry:          LD A, @ActionControlKeyConst.One
-                LD (@ActionControlDecayState.TurnPrev), A
-                ; Расчёт накопленного повтора клавиши с сохранением остатка по модулю 256.
+                ; создание запрета затухания Turn на текущий проход, даже без готовности накопителя.
+Entry:          LD A, ActionControlKeyConst.One
+                LD (ActionControlDecayState.TurnPrev), A
+                ; расчёт накопленного повтора клавиши с сохранением остатка по модулю 256.
                 LD A, #00
-                ADD A, @ActionControlKeyConst.TurnAdd
-                LD (@ActionControlDecayState.TurnStep0), A
-                ; Обновление накопителя противоположного направления, флаги текущего ADD сохраняются.
-                LD A, @ActionControlKeyConst.OppositeReset
-                LD (@ActionControlDecayState.TurnStep1), A
+                ADD A, ActionControlKeyConst.TurnAdd
+                LD (ActionControlDecayState.TurnStep0), A
+                ; обновление накопителя противоположного направления, флаги текущего ADD сохраняются.
+                LD A, ActionControlKeyConst.OppositeReset
+                LD (ActionControlDecayState.TurnStep1), A
                 RET NC                                                          ; выход, если накопитель не переполнился, управление пока не изменяется
 
-                ; Расчёт кандидата уменьшения signed8 на единицу.
-                LD A, (@ControlsPointMotionState.TurnControl)
-                SUB @ActionControlKeyConst.One
-                JP M, @Action.RequestTurnNegative.CheckLimit                    ; переход, если кандидат отрицательный, проверить его границу без подстановки
+                ; расчёт кандидата уменьшения signed8 на единицу.
+                LD A, (ControlsPointMotionState.TurnControl)
+                SUB ActionControlKeyConst.One
+                JP M, .CheckLimit                                               ; переход, если кандидат отрицательный, проверить его границу без подстановки
 
-                ; Создание исходного первого значения направления после смены знака либо его переполнения.
-                LD A, @ActionControlKeyConst.NegativeFirst
-                ; Проверка кандидата на исходную границу направления, прежнее значение при отказе сохраняется.
-CheckLimit:     CP @ActionControlKeyConst.TurnNegative
+                ; создание исходного первого значения направления после смены знака либо его переполнения.
+                LD A, ActionControlKeyConst.NegativeFirst
+                ; проверка кандидата на исходную границу направления, прежнее значение при отказе сохраняется.
+.CheckLimit     CP ActionControlKeyConst.TurnNegative
                 RET C                                                           ; выход, если кандидат меньше разрешённой отрицательной границы, сохранить управление
 
-                ; Обновление управления разрешённым кандидатом без изменения флагов CP.
-                LD (@ControlsPointMotionState.TurnControl), A
+                ; обновление управления разрешённым кандидатом без изменения флагов CP.
+                LD (ControlsPointMotionState.TurnControl), A
                 RET
 
                 endmodule

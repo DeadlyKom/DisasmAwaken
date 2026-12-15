@@ -1,8 +1,8 @@
                 module Action
                 module AdvanceBoost
-                ; Документация [общий хвост ускорения, расход и шестнадцать шагов шкалы](../../Docs/ActionBoostAdvance.md)
+                ; документация [общий хвост ускорения, расход и шестнадцать шагов шкалы](../../Docs/ActionBoostAdvance.md)
                 ; -----------------------------------------
-                ; Общий хвост ускорения с фазовым расходом выбранного байта, созданием класса 20 и шестнадцатью шагами шкалы
+                ; общий хвост ускорения с фазовым расходом выбранного байта, созданием класса 20 и шестнадцатью шагами шкалы
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 7504..754B
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, вызывающий RequestBoost уже установил Request и не обнаружил препятствия
@@ -32,55 +32,55 @@
                 ;   сверены регистры кроме R и тактов, все банки RAM и кратность записей вне тридцати двух временных байтов стека
                 ;   полное произведение входов, IRQ, сборка и нативная игра не проверялись
                 ; -----------------------------------------
-                ; Выбор существующего ненулевого Preferred либо Fallback вместе с адресом его физического байта.
-Entry:          CALL @Action.SelectFuelStock.Entry
+                ; выбор существующего ненулевого Preferred либо Fallback вместе с адресом его физического байта.
+Entry:          CALL Action.SelectFuelStock.Entry
                 LD C, A
-                ; Проверка знака выбранного значения после уменьшения, допускаются только исходные байты 1..128.
+                ; проверка знака выбранного значения после уменьшения, допускаются только исходные байты 1..128.
                 DEC C
-                JP M, @Action.ReleaseBoostDebrisRecords.Entry                   ; переход, если A-1 имеет бит 7, освободить класс 14 без расхода и шагов шкалы
+                JP M, Action.ReleaseBoostDebrisRecords.Entry                    ; переход, если A-1 имеет бит 7, освободить класс 14 без расхода и шагов шкалы
 
-                ; Обновление быстрого фазового операнда по модулю 256.
+                ; обновление быстрого фазового операнда по модулю 256.
 StepFastPhase:  LD A, #00
                 INC A
-                LD (@ActionBoostState.FastPhase), A
-                JR NZ, @Action.AdvanceBoost.RotateFirst                         ; переход, если FastPhase не перешёл в ноль, пропустить медленный шаг и расход
+                LD (ActionBoostState.FastPhase), A
+                JR NZ, Action.AdvanceBoost.RotateFirst                          ; переход, если FastPhase не перешёл в ноль, пропустить медленный шаг и расход
 
-                ; Расчёт следующей медленной фазы, старшие пять битов отбрасываются маской 07.
+                ; расчёт следующей медленной фазы, старшие пять битов отбрасываются маской 07.
 StepSlowPhase:  LD A, #00
                 INC A
                 AND #07
-                LD (@ActionBoostState.SlowPhase), A
-                JR NZ, @Action.AdvanceBoost.RotateFirst                         ; переход, если SlowPhase ненулевой, пропустить расход выбранного байта
+                LD (ActionBoostState.SlowPhase), A
+                JR NZ, Action.AdvanceBoost.RotateFirst                          ; переход, если SlowPhase ненулевой, пропустить расход выбранного байта
 
-                ; Обновление выбранного байта и Used только при совпавшем нуле обеих фаз.
+                ; обновление выбранного байта и Used только при совпавшем нуле обеих фаз.
                 LD (HL), C
-                LD A, (@ActionFlightTonnage.Value.Used)
+                LD A, (ActionFlightTonnage.Value.Used)
                 DEC A
-                LD (@ActionFlightTonnage.Value.Used), A
-                ; Создание запроса второй шкалы после расхода, нулевой Used исходно оборачивается в FF.
+                LD (ActionFlightTonnage.Value.Used), A
+                ; создание запроса второй шкалы после расхода, нулевой Used исходно оборачивается в FF.
                 LD A, #01
-                LD (@ActionPanelGaugesState.SecondRequest), A
-                ; Расчёт первого кольцевого вращения, Carry содержит старый бит 0.
+                LD (ActionPanelGaugesState.SecondRequest), A
+                ; расчёт первого кольцевого вращения, Carry содержит старый бит 0.
 RotateFirst:    LD A, #11
                 RRCA
-                LD (@ActionBoostState.FirstRotation), A
-                JR NC, @Action.AdvanceBoost.SetBoostLimit                       ; переход, если старый бит 0 FirstRotation сброшен, пропустить второе вращение и создание
+                LD (ActionBoostState.FirstRotation), A
+                JR NC, Action.AdvanceBoost.SetBoostLimit                        ; переход, если старый бит 0 FirstRotation сброшен, пропустить второе вращение и создание
 
-                ; Расчёт второго вращения, его старый бит 0 допускает создание класса 20.
+                ; расчёт второго вращения, его старый бит 0 допускает создание класса 20.
 RotateSecond:   LD A, #88
                 RRCA
-                LD (@ActionBoostState.SecondRotation), A
-                CALL C, @Action.CreateBoostDebrisRecord.Entry                   ; вызов, если старый бит 0 SecondRotation установлен, создать запись класса 20
-                ; Обновление существующего LimitWord перед шестнадцатью шагами, новое размещение памяти не создаётся.
+                LD (ActionBoostState.SecondRotation), A
+                CALL C, Action.CreateBoostDebrisRecord.Entry                    ; вызов, если старый бит 0 SecondRotation установлен, создать запись класса 20
+                ; обновление существующего LimitWord перед шестнадцатью шагами, новое размещение памяти не создаётся.
 SetBoostLimit:  LD HL, #1000
-                LD (@ActionControlDecayState.LimitWord), HL
-                ; Подготовка шестнадцати вызовов внутреннего входа шкалы, проверка SkipDetail пропускается.
+                LD (ActionControlDecayState.LimitWord), HL
+                ; подготовка шестнадцати вызовов внутреннего входа шкалы, проверка SkipDetail пропускается.
                 LD B, #10
-                ; Сохранение счётчика и младшего C вокруг каждого настоящего шага шкалы.
+                ; сохранение счётчика и младшего C вокруг каждого настоящего шага шкалы.
 IncreaseLoop:   PUSH BC
-                CALL @Action.IncreaseGaugeWord.MotionGate
+                CALL Action.IncreaseGaugeWord.MotionGate
                 POP BC
-                DJNZ @Action.AdvanceBoost.IncreaseLoop
+                DJNZ Action.AdvanceBoost.IncreaseLoop
 
                 RET
 

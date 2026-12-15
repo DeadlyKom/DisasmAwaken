@@ -1,9 +1,9 @@
                 module Station
                 module PrintJustified
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выравнивание текста по ширине](../../Docs/JustifiedText.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выравнивание текста по ширине](../../Docs/JustifiedText.md)
                 ; -----------------------------------------
-                ; Вывод текста с распределением свободной ширины между словами каждой строки
+                ; вывод текста с распределением свободной ширины между словами каждой строки
                 ; исходная запись 4, файловые смещения #4DCD..#4E29
                 ; In:
                 ;   HL - текст с читаемым запасом для предварительного просмотра слов
@@ -29,57 +29,57 @@
                 ;   пиксели выводит DrawGlyph, сам выравниватель меняет курсор и непосредственный операнд кэшированной ширины
                 ; -----------------------------------------
                 ; чтение высоты перед проверкой минимального размера окна
-Entry:          LD A, (@TextWindow.Height)
+Entry:          LD A, (TextWindow.Height)
                 ; проверка минимальной высоты 14 для работы выравнивателя
-                CP @JustifyConst.MinHeight
+                CP JustifyConst.MinHeight
                 RET C                                                           ; выход, если высота окна меньше 14, выравнивание не начинается
 
                 ; сохранение ширины окна в непосредственном операнде прохода
-                LD A, (@TextWindow.Width)
-                LD (@JustifyState.PrintWidth), A
+                LD A, (TextWindow.Width)
+                LD (JustifyState.PrintWidth), A
 Row:            LD C, #00
-                LD B, @TextConst.Space
+                LD B, TextConst.Space
                 LD E, #00
                 ; сохранение начала строки перед просмотром будущих слов
                 PUSH HL
                 XOR A
                 ; сохранение ширины уже принятого набора перед измерением очередного слова
 FitWords:       LD D, A
-                CALL @Station.MeasureTextRun.Entry
+                CALL Station.MeasureTextRun.Entry
                 ; расчёт ширины слова с минимальным промежутком 2, переполнение этого сложения не проверяется
-                ADD A, @JustifyConst.MinGap
+                ADD A, JustifyConst.MinGap
                 ; пропуск ограничителя измеренного слова даже для CR либо LF
                 INC HL
                 INC E
                 ; расчёт суммарной ширины просмотренных слов с интервалами
                 ADD A, D
-                JR C, @Station.PrintJustified.FinishFit                         ; переход, если сумма набора переполнила байт, очередное слово не включается
+                JR C, Station.PrintJustified.FinishFit                          ; переход, если сумма набора переполнила байт, очередное слово не включается
 
                 ; проверка суммарной ширины относительно ширины окна
                 CP C
-                JR C, @Station.PrintJustified.FitWords                          ; переход, если набор с промежутками ещё уже окна, просмотреть следующее слово
+                JR C, Station.PrintJustified.FitWords                           ; переход, если набор с промежутками ещё уже окна, просмотреть следующее слово
 
                 ; расчёт ширины без последнего обязательного промежутка
-                SUB @JustifyConst.MinGap
+                SUB JustifyConst.MinGap
                 ; проверка ширины последнего слова без конечного промежутка
                 CP C
-                JR NC, @Station.PrintJustified.FinishFit                        ; переход, если слово без конечного промежутка достигает ширины окна либо превышает её
+                JR NC, Station.PrintJustified.FinishFit                         ; переход, если слово без конечного промежутка достигает ширины окна либо превышает её
 
                 ; проверка особого случая первого слова, помещающегося без конечного промежутка
                 DEC E
-                JR NZ, @Station.PrintJustified.KeepFirst                        ; переход, если просмотрено больше одного слова, сохранить обычный выбор предыдущих слов
+                JR NZ, Station.PrintJustified.KeepFirst                         ; переход, если просмотрено больше одного слова, сохранить обычный выбор предыдущих слов
 
                 INC E
 KeepFirst:      INC E
                 ; выбор количества слов перед последним просмотренным, затем возврат к началу строки
 FinishFit:      DEC E
                 POP HL
-                JR NZ, @Station.PrintJustified.Gap                              ; переход, если выбран непустой набор слов, рассчитать выравнивающий промежуток
+                JR NZ, Station.PrintJustified.Gap                               ; переход, если выбран непустой набор слов, рассчитать выравнивающий промежуток
 
-                CALL @Station.PrintWrapWord.Entry
+                CALL Station.PrintWrapWord.Entry
                 RET Z                                                           ; выход, если PrintWrapWord вернул Z, продолжение текста остановлено
 
-                JP @Station.PrintJustified.Row
+                JP Station.PrintJustified.Row
 
                 ; расчёт свободной ширины относительно последнего принятого набора
 Gap:            LD A, C
@@ -87,32 +87,32 @@ Gap:            LD A, C
                 LD D, A
                 ; расчёт количества межсловных интервалов, одиночное слово обрабатывается отдельно
                 DEC E
-                JR Z, @Station.PrintJustified.WordCount                         ; переход, если выбрано одно слово, деление промежутка не требуется
+                JR Z, Station.PrintJustified.WordCount                          ; переход, если выбрано одно слово, деление промежутка не требуется
 
                 ; расчёт целой доли свободной ширины повторным вычитанием числа интервалов
                 LD D, #FF
 DivideGap:      INC D
                 SUB E
-                JP NC, @Station.PrintJustified.DivideGap                        ; переход, если свободная ширина допускает ещё одну целую долю на каждый интервал
+                JP NC, Station.PrintJustified.DivideGap                         ; переход, если свободная ширина допускает ещё одну целую долю на каждый интервал
 
 WordCount:      INC E
-Word:           CALL @Station.PrintWrapWord.Entry
+Word:           CALL Station.PrintWrapWord.Entry
                 RET Z                                                           ; выход, если печататель слова вернул Z, оставшаяся группа не обрабатывается
 
                 ; чтение позиции после слова для добавления выравнивающего промежутка
-                LD A, (@TextWindow.CursorX)
+                LD A, (TextWindow.CursorX)
                 ; расчёт следующего X с минимальным промежутком 2 и дополнительной долей D
-                ADD A, @JustifyConst.MinGap
+                ADD A, JustifyConst.MinGap
                 ADD A, D
-                LD (@TextWindow.CursorX), A
+                LD (TextWindow.CursorX), A
                 ; проверка остатка группы слов после продвижения курсора
                 DEC E
-                JP NZ, @Station.PrintJustified.Word                             ; переход, если в группе остаются слова, вывести следующее
+                JP NZ, Station.PrintJustified.Word                              ; переход, если в группе остаются слова, вывести следующее
 
-                CALL @Station.AdvanceTextRow.Entry
+                CALL Station.AdvanceTextRow.Entry
                 RET C                                                           ; выход, если завершающий перенос достиг высоты окна
 
-                JP @Station.PrintJustified.Row
+                JP Station.PrintJustified.Row
 
                 endmodule
                 endmodule

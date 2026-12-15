@@ -1,8 +1,8 @@
                 module D3D
                 module PreparePreviewVertexProducts
-                ; Документация [девять физических операндов, порядок столбцов, точные регистры и переход в генератор](../../Docs/PreviewVertexProducts.md)
+                ; документация [девять физических операндов, порядок столбцов, точные регистры и переход в генератор](../../Docs/PreviewVertexProducts.md)
                 ; -----------------------------------------
-                ; Девять табличных произведений общей матрицы с последовательным продолжением в генератор группы
+                ; девять табличных произведений общей матрицы с последовательным продолжением в генератор группы
                 ; исходная запись 6, банк 4, файловые смещения #18BE..#1907
                 ; In:
                 ;   DE - D третий байтовый параметр группы, входной E не используется
@@ -23,9 +23,9 @@
                 ; Corrupt:
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IX, IY, R, два байта под CPU-SP, девять произведений и рабочие записи генератора
                 ; Note:
-                ;   столбцы общей матрицы читаются в физическом порядке 1,3,2, первые две строки упаковываются в слова
+                ;   столбцы общей матрицы читаются в физическом порядке 1, 3, 2, первые две строки упаковываются в слова
                 ;   каждое P является исходной разностью свёрнутых квадратов, не заменяется математическим умножением
-                ;   последний LD переходит в ProjectPreviewVertexGroup без настоящего JP, порядок include 0,1 обязателен
+                ;   последний LD переходит в ProjectPreviewVertexGroup без настоящего JP, порядок include 0, 1 обязателен
                 ;   собственного RET здесь нет, обычный CPU-стек восстанавливает и читает генератор группы
                 ;   физический обход групп D896 исследуется отдельно от этой композиции
                 ;   собственный код содержит 28 непрефиксных команд и 28 M1, команды вызванных помощников и генератора сюда не входят
@@ -33,62 +33,62 @@
                 ;   для каждого входа покрыты все начальные R, конечные изменяемые операнды и границы записей сверены прежними независимыми оракулами
                 ; -----------------------------------------
                 ; выбор исходной таблицы квадратов для общей матрицы
-Entry:          LD H, @PreviewModelMatrixConst.ProductPage
+Entry:          LD H, PreviewModelMatrixConst.ProductPage
                 ; -----------------------------------------
-                ; Произведения строки 1
+                ; произведения строки 1
                 ; -----------------------------------------
-                ; расчёт P(Coeff11,B), первый параметр группы
+                ; расчёт P(Coeff11, B), первый параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductB.Entry
+                CALL D3D.LookupPreviewProductB.Entry
                 ; обновление произведения PackedFirst старший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedFirst+#01), A
-                ; расчёт P(Coeff13,C), второй параметр группы
+                LD (PreviewVertexGroupState.PackedFirst+#01), A
+                ; расчёт P(Coeff13, C), второй параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductC.Entry
+                CALL D3D.LookupPreviewProductC.Entry
                 ; обновление произведения PackedSecond старший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedSecond+#01), A
-                ; расчёт P(Coeff12,D), третий параметр группы
+                LD (PreviewVertexGroupState.PackedSecond+#01), A
+                ; расчёт P(Coeff12, D), третий параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductD.Entry
+                CALL D3D.LookupPreviewProductD.Entry
                 ; обновление произведения PackedThird старший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedThird+#01), A
+                LD (PreviewVertexGroupState.PackedThird+#01), A
                 ; -----------------------------------------
-                ; Произведения строки 2
+                ; произведения строки 2
                 ; -----------------------------------------
-                ; расчёт P(Coeff21,B), первый параметр группы
+                ; расчёт P(Coeff21, B), первый параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductB.Entry
+                CALL D3D.LookupPreviewProductB.Entry
                 ; обновление произведения PackedFirst младший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedFirst), A
-                ; расчёт P(Coeff23,C), второй параметр группы
+                LD (PreviewVertexGroupState.PackedFirst), A
+                ; расчёт P(Coeff23, C), второй параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductC.Entry
+                CALL D3D.LookupPreviewProductC.Entry
                 ; обновление произведения PackedSecond младший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedSecond), A
-                ; расчёт P(Coeff22,D), третий параметр группы
+                LD (PreviewVertexGroupState.PackedSecond), A
+                ; расчёт P(Coeff22, D), третий параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductD.Entry
+                CALL D3D.LookupPreviewProductD.Entry
                 ; обновление произведения PackedThird младший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedThird), A
+                LD (PreviewVertexGroupState.PackedThird), A
                 ; -----------------------------------------
-                ; Произведения строки 3
+                ; произведения строки 3
                 ; -----------------------------------------
-                ; расчёт P(Coeff31,B), первый параметр группы
+                ; расчёт P(Coeff31, B), первый параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductB.Entry
+                CALL D3D.LookupPreviewProductB.Entry
                 ; обновление произведения DepthFirst в операнде генератора
-                LD (@PreviewVertexGroupState.DepthFirst), A
-                ; расчёт P(Coeff33,C), второй параметр группы
+                LD (PreviewVertexGroupState.DepthFirst), A
+                ; расчёт P(Coeff33, C), второй параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductC.Entry
+                CALL D3D.LookupPreviewProductC.Entry
                 ; обновление произведения DepthSecond в операнде генератора
-                LD (@PreviewVertexGroupState.DepthSecond), A
-                ; расчёт P(Coeff32,D), третий параметр группы
+                LD (PreviewVertexGroupState.DepthSecond), A
+                ; расчёт P(Coeff32, D), третий параметр группы
                 LD A, #00
-                CALL @D3D.LookupPreviewProductD.Entry
+                CALL D3D.LookupPreviewProductD.Entry
                 ; обновление произведения DepthThird в операнде генератора
-                LD (@PreviewVertexGroupState.DepthThird), A
-                ; JP @D3D.ProjectPreviewVertexGroup.Entry, продолжение в ProjectPreviewVertexGroup.asm
+                LD (PreviewVertexGroupState.DepthThird), A
+                ; JP D3D.ProjectPreviewVertexGroup.Entry, продолжение в ProjectPreviewVertexGroup.asm
 
                 ; -----------------------------------------
                 endmodule

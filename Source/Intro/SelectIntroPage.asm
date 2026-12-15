@@ -1,9 +1,9 @@
                 module Intro
                 module SelectIntroPage
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Подробный разбор [два входа управления 7FFD](../../Docs/IntroPaging.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; подробный разбор [два входа управления 7FFD](../../Docs/IntroPaging.md)
                 ; -----------------------------------------
-                ; Выбор банка 1 через общий хвост управления 7FFD
+                ; выбор банка 1 через общий хвост управления 7FFD
                 ; исходная запись 3, файловые смещения #070B..#070C
                 ; In:
                 ;   числовые аргументы не нужны, входной A заменяется, F сохраняется
@@ -22,7 +22,7 @@
                 ;   выход общий, RET снимает внешний адрес, новый кадр возврата и временные записи CPU-стека не создаются
                 ; -----------------------------------------
 Entry:          LD A, #11
-                ; JP @Intro.SelectMemoryPage.Entry, продолжение в SelectMemoryPage.asm
+                ; JP Intro.SelectMemoryPage.Entry, продолжение в SelectMemoryPage.asm
 
                 endmodule
                 endmodule

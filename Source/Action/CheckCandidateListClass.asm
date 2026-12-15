@@ -1,8 +1,8 @@
                 module Action
                 module CheckCandidateListClass
-                ; Документация [алгоритм и проверка](../../Docs/ActionCandidateClass.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionCandidateClass.md)
                 ; -----------------------------------------
-                ; Проверка принадлежности полного класса списку допуска выбора цели
+                ; проверка принадлежности полного класса списку допуска выбора цели
                 ; исходная запись 17, адреса EA00..EA14
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает запись с доступным ClassCode
@@ -20,25 +20,29 @@
                 ;   проверены все 65536 сочетаний полного класса и исходных флагов, записи RAM отсутствуют
                 ;   входные флаги не влияют на результат, сборка, IRQ и нативный запуск не выполнялись
                 ; -----------------------------------------
-                ; Проверка полного класса для допуска к списку кандидатов, порядок сравнений исходный.
-Entry:          LD A, (IX + @FActionRecord.ClassCode)
-                CP @ActionCandidateListConst.AllowedClass0
+                ; проверка полного класса для допуска к списку кандидатов, порядок сравнений исходный.
+Entry:          LD A, (IX + FActionRecord.ClassCode)
+                CP ActionCandidateListConst.AllowedClass0
                 RET Z                                                           ; выход, если ClassCode равен 0, установить Z для допуска к просмотру списка
 
-                CP @ActionCandidateListConst.AllowedClass4
+                ; проверка допуска класса 4 к просмотру списка кандидатов
+                CP ActionCandidateListConst.AllowedClass4
                 RET Z                                                           ; выход, если ClassCode равен 4, установить Z для допуска к просмотру списка
 
-                CP @ActionCandidateListConst.AllowedClass5
+                ; проверка допуска класса 5 к просмотру списка кандидатов
+                CP ActionCandidateListConst.AllowedClass5
                 RET Z                                                           ; выход, если ClassCode равен 5, установить Z для допуска к просмотру списка
 
-                CP @ActionCandidateListConst.AllowedClass8
+                ; проверка допуска класса 8 к просмотру списка кандидатов
+                CP ActionCandidateListConst.AllowedClass8
                 RET Z                                                           ; выход, если ClassCode равен 8, установить Z для допуска к просмотру списка
 
-                CP @ActionCandidateListConst.AllowedClass1
+                ; проверка допуска класса 1 к просмотру списка кандидатов
+                CP ActionCandidateListConst.AllowedClass1
                 RET Z                                                           ; выход, если ClassCode равен 1, установить Z для допуска к просмотру списка
 
-                ; Проверка последнего допустимого кода 9, NZ означает отказ для остальных полных кодов.
-                CP @ActionCandidateListConst.AllowedClass9
+                ; проверка последнего допустимого кода 9, NZ означает отказ для остальных полных кодов.
+                CP ActionCandidateListConst.AllowedClass9
                 RET
 
                 endmodule

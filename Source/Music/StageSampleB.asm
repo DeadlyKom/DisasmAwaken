@@ -1,8 +1,8 @@
                 module Music
                 module StageSampleB
-                ; Документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
+                ; документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
                 ; -----------------------------------------
-                ; Применение отложенной позиции сэмпла канала B
+                ; применение отложенной позиции сэмпла канала B
                 ; исходная запись 10, файловые смещения #0431..#043B
                 ; In:
                 ;   HL, DE и C сохраняются, E=18 требуется для восстановления JR после отложенной команды
@@ -19,15 +19,15 @@
                 ;   позиция сэмпла копируется без проверки его заголовка, последующий синтез не входит в локальный договор
                 ; -----------------------------------------
                 ; изменяемый JR пропускает команду позиции сэмпла B, код 06 открывает её тело
-Entry:          JR @Music.StageOrnamentB.Entry
+Entry:          JR Music.StageOrnamentB.Entry
 
                 ; перенос ожидающей позиции сэмпла в курсор синтеза канала B
                 LD A, #00
-                LD (@MusicChannelBState.SampleCursor), A
+                LD (MusicChannelBState.SampleCursor), A
                 ; выключение однократной команды позиции сэмпла кодом JR из E
                 LD A, E
-                LD (@MusicChannelBState.SampleCommand), A
-                ; JP @Music.StageOrnamentB.Entry, продолжение в StageOrnamentB.asm
+                LD (MusicChannelBState.SampleCommand), A
+                ; JP Music.StageOrnamentB.Entry, продолжение в StageOrnamentB.asm
 
                 endmodule
                 endmodule

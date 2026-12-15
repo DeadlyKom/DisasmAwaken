@@ -1,9 +1,9 @@
                 module Map
                 module SeekRasterRowDown
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [табличные координаты краёв и ограниченный поиск без замены SP](../../Docs/RasterPreparation.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [табличные координаты краёв и ограниченный поиск без замены SP](../../Docs/RasterPreparation.md)
                 ; -----------------------------------------
-                ; Обычный поиск до B строк вниз с адресом исключённой нижней границы
+                ; обычный поиск до B строк вниз с адресом исключённой нижней границы
                 ; исходная запись 7, файловые смещения #2621..#265C
                 ; In:
                 ;   BC - B максимальное число шагов 0..255, входной C игнорируется, AF - A исходный относительный Y и сохраняемый F
@@ -35,7 +35,7 @@ Entry:          LD C, A
                 PUSH BC
                 ; поиск исходного адреса строки с изменяемым OR Column
                 LD L, A
-                LD H, @MapMarkerConst.RowHighPage
+                LD H, MapMarkerConst.RowHighPage
                 LD B, (HL)
                 INC H
                 LD A, (HL)
@@ -47,15 +47,15 @@ Entry:          LD C, A
                 PUSH BC
                 DEC B
                 INC B
-                JR Z, @Map.SeekRasterRowDown.RestoreInput                       ; переход, если исходное число шагов B равно нулю, восстановить AF и BC
+                JR Z, Map.SeekRasterRowDown.RestoreInput                        ; переход, если исходное число шагов B равно нулю, восстановить AF и BC
 
                 ; расчёт следующей пиксельной строки до перехода восьмистрочного блока
 StepDown:       INC H
                 LD A, H
                 AND #07
-                JR Z, @Map.SeekRasterRowDown.NextBlock                          ; переход, если младшие три разряда нового H обнулились, перейти к следующему блоку
+                JR Z, Map.SeekRasterRowDown.NextBlock                           ; переход, если младшие три разряда нового H обнулились, перейти к следующему блоку
 
-                DJNZ @Map.SeekRasterRowDown.StepDown
+                DJNZ Map.SeekRasterRowDown.StepDown
 
                 ; восстановление исходного B, заменённого C и полного входного AF перед обычным RET
 RestoreInput:   POP BC
@@ -66,7 +66,7 @@ RestoreInput:   POP BC
 NextBlock:      LD A, L
                 ADD A, #20
                 LD L, A
-                JR C, @Map.SeekRasterRowDown.TestLower                          ; переход, если прибавление 20 переполнило L, адрес уже перешёл в следующую треть
+                JR C, Map.SeekRasterRowDown.TestLower                           ; переход, если прибавление 20 переполнило L, адрес уже перешёл в следующую треть
 
                 ; коррекция H при переходе строки без переноса младшего байта
                 LD A, H
@@ -77,15 +77,15 @@ TestLower:      PUSH HL
                 LD A, L
                 AND #E0
                 LD L, A
-                LD DE, (@MapState.LowerRow)
+                LD DE, (MapState.LowerRow)
                 OR A
                 SBC HL, DE
                 POP HL
-                JR Z, @Map.SeekRasterRowDown.RestoreInput                       ; переход, если рассчитанная строка равна LowerRow, вернуть адрес исключённой границы
+                JR Z, Map.SeekRasterRowDown.RestoreInput                        ; переход, если рассчитанная строка равна LowerRow, вернуть адрес исключённой границы
 
-                DJNZ @Map.SeekRasterRowDown.StepDown
+                DJNZ Map.SeekRasterRowDown.StepDown
 
-                JR @Map.SeekRasterRowDown.RestoreInput
+                JR Map.SeekRasterRowDown.RestoreInput
 
                 endmodule
                 endmodule

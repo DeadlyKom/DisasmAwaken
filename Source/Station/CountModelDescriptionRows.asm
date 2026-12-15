@@ -1,9 +1,9 @@
                 module Station
                 module CountModelDescriptionRows
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [реальные страницы, выходной AF выбора банка и сохранённая граница прокрутки](../../Docs/DescriptionBankCalls.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [реальные страницы, выходной AF выбора банка и сохранённая граница прокрутки](../../Docs/DescriptionBankCalls.md)
                 ; -----------------------------------------
-                ; Банковый подсчёт описания модели с записью полного слова границы прокрутки
+                ; банковый подсчёт описания модели с записью полного слова границы прокрутки
                 ; исходная запись 4, файловые смещения #0C0F..#0C23
                 ; In:
                 ;   ShipPanelState.Selector, RowOperand, BaseOperand и окно подготовлены по договору D3D.CountPreviewTextRows
@@ -12,7 +12,7 @@
                 ;   исходные команды сохранены, IRQ и NMI не вмешиваются
                 ; Out:
                 ;   HL, DE, BC - результат настоящего D3D.CountPreviewTextRows, DE полное 16-битное число сухих проходов
-                ;   ModelDescriptionState.RowCount получает DE после возврата в банк 0, это операнд будущего LD HL,nn перед ScrollState.EndLimit
+                ;   ModelDescriptionState.RowCount получает DE после возврата в банк 0, это операнд будущего LD HL, nn перед ScrollState.EndLimit
                 ;   AF - A=(исходная CurrentPage AND F8) OR 10, F от логического OR страницы, флаги подсчёта не возвращаются
                 ;   все альтернативные и индексные регистры, I, IM и IFF сохраняются, SP обычного возврата равен входному SP+2
                 ;   до входа D3D выполняется 17 M1, после его возврата R сохраняет бит 7 и увеличивает младшие семь бит на 18 по модулю 128
@@ -27,16 +27,16 @@
                 ; -----------------------------------------
                 ; выбор банка 4 для подсчёта исходного описания
 Entry:          LD A, #14
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; чтение того же полного селектора, что использует печататель
-                LD A, (@ShipPanelState.Selector)
+                LD A, (ShipPanelState.Selector)
                 ; подсчёт реальных выровненных строк через D3D
-                CALL @D3D.CountPreviewTextRows.Entry
+                CALL D3D.CountPreviewTextRows.Entry
                 ; возврат в станционный банк до изменения его операнда прокрутки
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; сохранение полного DE в существующем слове границы прокрутки
-                LD (@ModelDescriptionState.RowCount), DE
+                LD (ModelDescriptionState.RowCount), DE
                 RET
 
                 endmodule

@@ -1,9 +1,9 @@
                 module Station
                 module RememberItemBounds
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
                 ; -----------------------------------------
-                ; Копирование текущей геометрии всех записей в SavedX..SavedHeight
+                ; копирование текущей геометрии всех записей в SavedX..SavedHeight
                 ; исходная запись 4, файловые смещения #47B7..#47DF
                 ; In:
                 ;   StationState.Items содержит достижимый X=#80, все предшествующие физические записи доступны для записи
@@ -20,12 +20,12 @@
                 ;   SavedX=#80 допустим как данные, исходный текущий X=#80 уже завершает проход
                 ; -----------------------------------------
                 ; поиск всех физических элементов от начала StationState.Items
-Entry:          LD IX, @StationState.Items
+Entry:          LD IX, StationState.Items
                 ; выбор исходного шестнадцатибайтового шага записи
                 LD DE, FInterfaceItem
                 ; проверка текущего X на ограничитель таблицы элементов
 NextItem:       LD A, (IX + FInterfaceItem.X)
-                CP @InterfaceTable.EndX
+                CP InterfaceTable.EndX
                 RET Z                                                           ; выход, если текущий X равен #80, ограничитель не копировать
 
                 ; сохранение текущих четырёх полей геометрии в SavedX..SavedHeight
@@ -39,7 +39,7 @@ NextItem:       LD A, (IX + FInterfaceItem.X)
                 LD (IX + FInterfaceItem.SavedHeight), A
                 ; переход к следующему физическому FInterfaceItem
                 ADD IX, DE
-                JR @Station.RememberItemBounds.NextItem
+                JR Station.RememberItemBounds.NextItem
 
                 endmodule
                 endmodule

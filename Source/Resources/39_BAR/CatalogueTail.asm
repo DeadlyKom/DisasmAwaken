@@ -1,4 +1,4 @@
-                ; Документация [каталог в хвосте BAR](../../../Docs/AllocatedSectorSuffixes.md#кандидат-физической-разметки-каталога-bar)
+                ; документация [каталог в хвосте BAR](../../../Docs/AllocatedSectorSuffixes.md#кандидат-физической-разметки-каталога-bar)
                 module BARCatalogueFragment
                 assert $ == #0C04
 PartialRecord:  FTrDosPartialEntry {

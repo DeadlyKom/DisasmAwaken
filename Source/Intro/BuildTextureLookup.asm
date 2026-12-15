@@ -1,14 +1,14 @@
                 module Intro
                 module BuildTextureLookup
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
-                ; Таблица и пропуски [разбор](../../Docs/IntroGeneratedEffects.md#построение-и-заполнение-таблицы-выборок)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
+                ; таблица и пропуски [разбор](../../Docs/IntroGeneratedEffects.md#построение-и-заполнение-таблицы-выборок)
                 ; -----------------------------------------
-                ; Построение двухбайтовой таблицы выборок по координатам из #6400 и заполнение её пропусков
+                ; построение двухбайтовой таблицы выборок по координатам из #6400 и заполнение её пропусков
                 ; исходная запись 3, файловые смещения #0463..#04F0
                 ; In:
                 ;   HL - поток 63 параметров в общей RAM ниже #8000 вне кода, координат и временного стека
-                ;   AF - A равен #6F для LD IYL,A либо #2C для INC IYL, IY - исходный IYL второго варианта
+                ;   AF - A равен #6F для LD IYL, A либо #2C для INC IYL, IY - исходный IYL второго варианта
                 ;   страница #6400 содержит 256 байтов координат, 7FFD разблокирован, банки 1 и 2 доступны
                 ;   внешний возврат и два байта под SP находятся в общей RAM ниже #8000 вне изменяемых областей
                 ;   локальный договор предполагает отсутствие вмешательства IRQ/NMI, IFF процедура не меняет
@@ -41,7 +41,7 @@
                 ; настройка указателя параметров и варианта изменения регистра IYL в теле цикла
 Entry:          LD (#6786), HL
                 LD (#678E), A
-                CALL @Intro.SelectIntroPage.Entry
+                CALL Intro.SelectIntroPage.Entry
                 LD HL, #0000
                 LD (#6793), HL
                 LD HL, #4000
@@ -50,7 +50,7 @@ Entry:          LD (#6786), HL
                 LD HL, #8000
                 LD BC, #7FFF
                 LD A, C
-                CALL @Intro.FillForward.Entry
+                CALL Intro.FillForward.Entry
                 LD B, #3F
 NextParameter:  PUSH BC
                 LD HL, #2121
@@ -75,7 +75,7 @@ Accumulate:     LD A, H
                 ADD HL, DE
                 INC C
                 BIT 7, C
-                JP Z, @Intro.BuildTextureLookup.Accumulate                      ; переход, если ещё не записаны 128 координат
+                JP Z, Intro.BuildTextureLookup.Accumulate                       ; переход, если ещё не записаны 128 координат
 
 
                 LD BC, #6400
@@ -86,7 +86,7 @@ StoreLookup:    LD H, #80
                 LD L, A
                 SRL L
                 LD E, (HL)
-                LD L, (IX + @IntroConst.TextureCoord)
+                LD L, (IX + IntroConst.TextureCoord)
                 SRL L
                 LD D, (HL)
                 ; расчёт адреса двухбайтовой записи, младшая координата умножается на два
@@ -99,18 +99,18 @@ StoreLookup:    LD H, #80
                 LD (DE), A
                 INC IXL
                 INC C
-                JR NZ, @Intro.BuildTextureLookup.StoreLookup                    ; переход, если ещё не обработаны все 256 индексов исходной таблицы
+                JR NZ, Intro.BuildTextureLookup.StoreLookup                     ; переход, если ещё не обработаны все 256 индексов исходной таблицы
 
 
                 POP BC
-                DJNZ @Intro.BuildTextureLookup.NextParameter
+                DJNZ Intro.BuildTextureLookup.NextParameter
 
                 LD IXL, #02
 BeginGapPass:   LD HL, #8100
 CheckGap:       INC L
                 LD A, (HL)
                 CP #FF
-                JR NZ, @Intro.BuildTextureLookup.NextPair                       ; переход, если второй байт записи уже отличается от #FF
+                JR NZ, Intro.BuildTextureLookup.NextPair                        ; переход, если второй байт записи уже отличается от #FF
 
 
                 ; восстановление пропуска парой байтов из следующей страницы таблицы
@@ -124,11 +124,11 @@ CheckGap:       INC L
                 LD (HL), D
 NextPair:       INC HL
                 BIT 7, H
-                JR NZ, @Intro.BuildTextureLookup.CheckGap                       ; переход, если адрес таблицы ещё не переполнил #FFFF
+                JR NZ, Intro.BuildTextureLookup.CheckGap                        ; переход, если адрес таблицы ещё не переполнил #FFFF
 
 
                 DEC IXL
-                JR NZ, @Intro.BuildTextureLookup.BeginGapPass                   ; переход, если остался второй проход заполнения пропусков
+                JR NZ, Intro.BuildTextureLookup.BeginGapPass                    ; переход, если остался второй проход заполнения пропусков
 
 
                 RET

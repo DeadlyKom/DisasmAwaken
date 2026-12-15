@@ -33,10 +33,10 @@ def render_tail(source):
 def parse_tail(text, symbols):
     targets = tail_targets()
     assert all(symbols[label.upper()] == address for label, address in targets.items())
-    names = re.findall(r'^ {20}@([\w.]+) *;', text, re.M)
+    names = re.findall(r'^ {20}@?([\w.]+) *;', text, re.M)
     assert names == [label for label in targets for _ in range(2)]
     for label, address in targets.items():
-        text = text.replace('@' + label, f'#{address:04X}')
+        text = re.sub(r'@?' + re.escape(label) + r'(?![\w.])', f'#{address:04X}', text)
     return parse_records(text, TAIL_TABLE, 0x6000)
 
 
@@ -66,10 +66,10 @@ def parse(text):
     for label in TABLE[-1]:
         assert clean.pop(0) == label + ':'.ljust(16 - len(label)) + 'FObjectDataPointer {'
         reference = clean.pop(0)
-        assert reference.startswith('@') and reference[1:] in targets
+        assert reference.lstrip('@') in targets
         assert clean.pop(0) == '}'
     assert clean == ['assert $ == #9F00', 'endmodule']
-    text = re.sub(r'^ {20}@([\w.]+) *(;.*)$',
+    text = re.sub(r'^ {20}@?([\w.]+) *(;.*)$',
         lambda match: (' ' * 20 + f'#{targets[match[1]]:04X}').ljust(80) + match[2], text, flags=re.M)
     return parse_records(text, TABLE, 0x6000)
 

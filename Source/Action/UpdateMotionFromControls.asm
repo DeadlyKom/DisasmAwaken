@@ -1,8 +1,8 @@
                 module Action
                 module UpdateMotionFromControls
-                ; Документация [алгоритм и проверка](../../Docs/ActionMotionVectorTail.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionMotionVectorTail.md)
                 ; -----------------------------------------
-                ; Обработка управления и расчёт трёх смещений из знакового слова
+                ; обработка управления и расчёт трёх смещений из знакового слова
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #10A9..#10E8
                 ; In:
                 ;   SpeedWord, коэффициенты C20..C22 и состояние управления доступны, банк 0 выбран, пары направления согласованы как 0000 либо ED44
@@ -23,39 +23,39 @@
                 ;   произвольный опкод не покрывается договором, [команда свободного полёта](../../Docs/ActionFreeFlightCommand.md) записывает только 3A или C9
                 ;   [переключатель вида](../../Docs/ActionViewDirectionCommand.md) создаёт три согласованные пары, задний хвост проверен отдельно на всех 65536 словах
                 ; -----------------------------------------
-                ; Обработка слова около нуля и опрос клавиатуры перед расчётом смещений.
-Entry:          CALL @Action.StepNearZeroWord.Entry
-                CALL @Action.ScanActionKeys.Entry
-                ; Масштабирование слова первым коэффициентом третьей строки.
-ScaleMotion:    LD A, (@ActionPatchedVectorCoeffs.C20)
-                ; Пара изменяемого кода, 0000 даёт две NOP, ED44 даёт NEG загруженного коэффициента.
+                ; обработка слова около нуля и опрос клавиатуры перед расчётом смещений.
+Entry:          CALL Action.StepNearZeroWord.Entry
+                CALL Action.ScanActionKeys.Entry
+                ; масштабирование слова первым коэффициентом третьей строки.
+ScaleMotion:    LD A, (ActionPatchedVectorCoeffs.C20)
+                ; пара изменяемого кода, 0000 даёт две NOP, ED44 даёт NEG загруженного коэффициента.
 NegateFirst:    NOP
                 NOP
-                LD DE, (@ActionPanelGaugesState.SpeedWord)
-                LD IX, @Action.UpdateMotionFromControls.StoreFirst
-                JP @Action.MultiplySignedScaled.Entry
+                LD DE, (ActionPanelGaugesState.SpeedWord)
+                LD IX, Action.UpdateMotionFromControls.StoreFirst
+                JP Action.MultiplySignedScaled.Entry
 
-StoreFirst:     LD (@ActionScaledVectorState.Component0), HL
-                ; Масштабирование того же слова вторым коэффициентом.
-                LD A, (@ActionPatchedVectorCoeffs.C21)
-                ; Пара изменяемого кода, 0000 даёт две NOP, ED44 даёт NEG загруженного коэффициента.
+StoreFirst:     LD (ActionScaledVectorState.Component0), HL
+                ; масштабирование того же слова вторым коэффициентом.
+                LD A, (ActionPatchedVectorCoeffs.C21)
+                ; пара изменяемого кода, 0000 даёт две NOP, ED44 даёт NEG загруженного коэффициента.
 NegateSecond:   NOP
                 NOP
-                LD DE, (@ActionPanelGaugesState.SpeedWord)
-                LD IX, @Action.UpdateMotionFromControls.StoreSecond
-                JP @Action.MultiplySignedScaled.Entry
+                LD DE, (ActionPanelGaugesState.SpeedWord)
+                LD IX, Action.UpdateMotionFromControls.StoreSecond
+                JP Action.MultiplySignedScaled.Entry
 
-StoreSecond:    LD (@ActionScaledVectorState.Component1), HL
-                ; Масштабирование того же слова третьим коэффициентом.
-                LD A, (@ActionPatchedVectorCoeffs.C22)
-                ; Пара изменяемого кода, 0000 даёт две NOP, ED44 даёт NEG загруженного коэффициента.
+StoreSecond:    LD (ActionScaledVectorState.Component1), HL
+                ; масштабирование того же слова третьим коэффициентом.
+                LD A, (ActionPatchedVectorCoeffs.C22)
+                ; пара изменяемого кода, 0000 даёт две NOP, ED44 даёт NEG загруженного коэффициента.
 NegateThird:    NOP
                 NOP
-                LD DE, (@ActionPanelGaugesState.SpeedWord)
-                LD IX, @Action.UpdateMotionFromControls.StoreThird
-                JP @Action.MultiplySignedScaled.Entry
+                LD DE, (ActionPanelGaugesState.SpeedWord)
+                LD IX, Action.UpdateMotionFromControls.StoreThird
+                JP Action.MultiplySignedScaled.Entry
 
-StoreThird:     LD (@ActionScaledVectorState.Component2), HL
+StoreThird:     LD (ActionScaledVectorState.Component2), HL
                 RET
 
                 endmodule

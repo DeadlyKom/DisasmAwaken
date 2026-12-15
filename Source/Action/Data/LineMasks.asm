@@ -1,5 +1,5 @@
                 module ActionLineMasks
-                ; Документация [растеризатор и маски](../../../Docs/ActionLineRaster.md)
+                ; документация [растеризатор и маски](../../../Docs/ActionLineRaster.md)
                 assert $ == #E010
 Set0:           FLinePixelMask {
                     #80                                                         ; Mask, единица выбирает пиксель, фаза 0

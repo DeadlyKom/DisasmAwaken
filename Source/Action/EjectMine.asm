@@ -1,8 +1,8 @@
                 module Action
                 module EjectMine
-                ; Документация [выброс груза и мины](../../Docs/ActionEjectCommands.md)
+                ; документация [выброс груза и мины](../../Docs/ActionEjectCommands.md)
                 ; -----------------------------------------
-                ; Списание одной мины и попытка создания помеченной записи класса 19
+                ; списание одной мины и попытка создания помеченной записи класса 19
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 75CF..7605
                 ; In:
                 ;   HL, DE, BC и AF входных числовых аргументов не задают, C сохраняемый контекст
@@ -30,41 +30,41 @@
                 ;   при отказе поиска мина уже списана, при отказе очереди созданная запись класса 13 не удаляется
                 ;   все 256 полных значений запаса проверены с четырьмя вариантами поиска и шестью вариантами списка
                 ; -----------------------------------------
-                ; Проверка задержки перед списанием мины.
-Entry:          LD A, (@ActionMissileLaunchState.CommandDelay)
+                ; проверка задержки перед списанием мины.
+Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 AND A
                 RET NZ                                                          ; выход, если CommandDelay ненулевой, запас мин и состояние сохранить
 
-                ; Выбор исходного звукового потока до проверки запаса мин.
-                LD HL, @ActionEjectConst.Sound
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Обновление задержки принятой команды даже при отсутствии мин.
-                LD A, @ActionEjectConst.Delay
-                LD (@ActionMissileLaunchState.CommandDelay), A
-                ; Проверка полного восьмибитового счётчика мин, FF не является запретом.
-                LD A, (@ActionShipEquipment.MineMx1.Value)
+                ; выбор исходного звукового потока до проверки запаса мин.
+                LD HL, ActionEjectConst.Sound
+                LD (ActionAyEffectState.CursorA), HL
+                ; обновление задержки принятой команды даже при отсутствии мин.
+                LD A, ActionEjectConst.Delay
+                LD (ActionMissileLaunchState.CommandDelay), A
+                ; проверка полного восьмибитового счётчика мин, FF не является запретом.
+                LD A, (ActionShipEquipment.MineMx1.Value)
                 AND A
-                JR Z, @Action.EjectMine.NoMines                                 ; переход, если запас мин равен нулю, передать сообщение об отсутствии
+                JR Z, .NoMines                                                  ; переход, если запас мин равен нулю, передать сообщение об отсутствии
 
-                ; Списание одной мины до попытки выделения объекта.
+                ; списание одной мины до попытки выделения объекта.
                 DEC A
-                LD (@ActionShipEquipment.MineMx1.Value), A
-                ; Создание подготовленного вида 80 с единичным значением Unknown11, H сохраняется равным EE.
+                LD (ActionShipEquipment.MineMx1.Value), A
+                ; создание подготовленного вида 80 с единичным значением Unknown11, H сохраняется равным EE.
                 LD A, #01
                 LD L, #80
-                LD IX, @ActionLinkedContextConst.SpecialRecord
-                CALL @Action.CreateCargoAndUpdateList.SpawnPrepared
-                ; Передача сообщения о сброшенной мине даже при отказе выделения объекта.
+                LD IX, ActionLinkedContextConst.SpecialRecord
+                CALL Action.CreateCargoAndUpdateList.SpawnPrepared
+                ; передача сообщения о сброшенной мине даже при отказе выделения объекта.
                 PUSH DE
-                LD DE, @ControlsFlightText.MineEjected
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.MineEjected
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 RET
 
-                ; Передача сообщения об отсутствии мин с сохранением DE.
-NoMines:        PUSH DE
-                LD DE, @ControlsFlightText.NoMines
-                CALL @Action.QueueTextItemBank1.Entry
+                ; передача сообщения об отсутствии мин с сохранением DE.
+.NoMines        PUSH DE
+                LD DE, ControlsFlightText.NoMines
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 RET
 

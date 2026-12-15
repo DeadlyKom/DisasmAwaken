@@ -1,9 +1,9 @@
                 module Text
                 module ReadShipSaleField
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [общие входы чтения, пятибайтовый шаг и полный договор флагов](../../Docs/StrideFive.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [общие входы чтения, пятибайтовый шаг и полный договор флагов](../../Docs/StrideFive.md)
                 ; -----------------------------------------
-                ; Чтение байта по индексу из CPU-стека с шагом пять и базой #9806
+                ; чтение байта по индексу из CPU-стека с шагом пять и базой #9806
                 ; исходная запись 5, файловые смещения #0609..#060E
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним адрес возврата, старший байт индекса игнорируется
@@ -24,8 +24,8 @@
                 ;   свойство k.s в исходном сценарии выбирает особый путь продажи корабля при нулевом байте
                 ; -----------------------------------------
                 ; выбор базы поля продажи корабля перед общим пятибайтовым чтением
-Entry:          LD DE, @StationShipTradeRows.Ship0.SaleField
-                JP @Text.ReadStrideFiveByte.ReadAtBase
+Entry:          LD DE, StationShipTradeRows.Ship0.SaleField
+                JP Text.ReadStrideFiveByte.ReadAtBase
 
                 endmodule
                 endmodule

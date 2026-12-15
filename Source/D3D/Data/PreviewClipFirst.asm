@@ -1,5 +1,5 @@
                 module PreviewClipFirst
-                ; Документация [концы и состояние отсечения](../../../Docs/PreviewClipSegment.md)
+                ; документация [концы и состояние отсечения](../../../Docs/PreviewClipSegment.md)
                 assert $ == #C22C
                 ; -----------------------------------------
                 ; исходная физическая запись Value

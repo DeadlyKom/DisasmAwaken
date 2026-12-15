@@ -1,9 +1,9 @@
                 module Station
                 module ReadMatrixKey
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [одиночный ввод и физическая таблица кодов](../../Docs/MatrixKey.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [одиночный ввод и физическая таблица кодов](../../Docs/MatrixKey.md)
                 ; -----------------------------------------
-                ; Ожидание десяти пробуждений HALT и первой нажатой клавиши с табличным кодом
+                ; ожидание десяти пробуждений HALT и первой нажатой клавиши с табличным кодом
                 ; исходная запись 4, файловые смещения #4116..#4149
                 ; In:
                 ;   порты матрицы доступны по строкам #7F, #BF, #DF, #EF, #F7, #FB, #FD, #FE и младшему адресу #FE
@@ -36,50 +36,50 @@ Entry:          PUSH BC
                 PUSH HL
                 PUSH DE
                 ; выбор задержки в десять пробуждений HALT до опроса нажатия
-                LD B, @KeyboardConst.DelayTicks
+                LD B, KeyboardConst.DelayTicks
                 ; ожидание очередного пробуждения, фактическое время определяется источником IRQ
 Delay:          HALT
-                DJNZ @Station.ReadMatrixKey.Delay
+                DJNZ Station.ReadMatrixKey.Delay
 
                 ; выбор первой строки матрицы с младшим адресом порта FE
-                LD BC, @KeyboardConst.FirstPort
+                LD BC, KeyboardConst.FirstPort
                 ; обнуление позиции внутри очередной строки через исходную вращаемую маску #80
-NextRow:        LD E, @KeyboardConst.MaskSeed
+NextRow:        LD E, KeyboardConst.MaskSeed
                 ; чтение пяти проверяемых активных низких разрядов текущей строки
                 IN A, (C)
                 ; выбор маски бита 0 и проверка его активного низкого уровня
                 RLC E
                 RRCA
-                JR NC, @Station.ReadMatrixKey.Found                             ; переход, если разряд 0 строки нулевой, вернуть код этой клавиши
+                JR NC, Station.ReadMatrixKey.Found                              ; переход, если разряд 0 строки нулевой, вернуть код этой клавиши
 
                 ; выбор маски бита 1 и проверка его активного низкого уровня
                 RLC E
                 RRCA
-                JR NC, @Station.ReadMatrixKey.Found                             ; переход, если разряд 1 строки нулевой, вернуть код этой клавиши
+                JR NC, Station.ReadMatrixKey.Found                              ; переход, если разряд 1 строки нулевой, вернуть код этой клавиши
 
                 ; выбор маски бита 2 и проверка его активного низкого уровня
                 RLC E
                 RRCA
-                JR NC, @Station.ReadMatrixKey.Found                             ; переход, если разряд 2 строки нулевой, вернуть код этой клавиши
+                JR NC, Station.ReadMatrixKey.Found                              ; переход, если разряд 2 строки нулевой, вернуть код этой клавиши
 
                 ; выбор маски бита 3 и проверка его активного низкого уровня
                 RLC E
                 RRCA
-                JR NC, @Station.ReadMatrixKey.Found                             ; переход, если разряд 3 строки нулевой, вернуть код этой клавиши
+                JR NC, Station.ReadMatrixKey.Found                              ; переход, если разряд 3 строки нулевой, вернуть код этой клавиши
 
                 ; выбор маски бита 4 и проверка его активного низкого уровня
                 RLC E
                 RRCA
-                JR NC, @Station.ReadMatrixKey.Found                             ; переход, если разряд 4 строки нулевой, вернуть код этой клавиши
+                JR NC, Station.ReadMatrixKey.Found                              ; переход, если разряд 4 строки нулевой, вернуть код этой клавиши
 
                 ; выбор следующей строки циклическим сдвигом нулевого бита старшего адреса порта
                 RRC B
-                JR @Station.ReadMatrixKey.NextRow
+                JR Station.ReadMatrixKey.NextRow
 
                 ; создание сигнатуры RowMask=B, KeyMask=E для поиска кода
 Found:          LD C, E
                 ; поиск табличного кода первой найденной аппаратной сигнатуры
-                CALL @Station.LookupMatrixKey.Entry
+                CALL Station.LookupMatrixKey.Entry
                 ; снятие FMatrixKeyFrame с восстановлением DE, HL и BC поверх результата поиска
                 POP DE
                 POP HL

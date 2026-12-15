@@ -1,5 +1,5 @@
                 module ActionVisualEffects
-                ; Документация [обход визуальных эффектов](../../../Docs/ActionVisualEffectWalk.md)
+                ; документация [обход визуальных эффектов](../../../Docs/ActionVisualEffectWalk.md)
                 assert $ == #A795
 Effect0:        FVisualEffect {
                         #0000,                                                  ; SavedHL, сохранённое слово HL
@@ -113,7 +113,7 @@ Effect7:        FVisualEffect {
                         #00,                                                    ; FrameWidth, ширина исходного кадра для проекции
                         #00                                                     ; FrameHeight, высота исходного кадра для проекции
                 }
-                ; Только префикс маркера, State отрицателен по смещению 7.
+                ; только префикс маркера, State отрицателен по смещению 7.
 EndMarker:      db #00, #00, #00, #00, #00, #00, #00, #FF
                 assert $ == #A82D
                 endmodule

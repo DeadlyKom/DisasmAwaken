@@ -1,9 +1,9 @@
                 module Map
                 module BuildSystemName
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [префиксы, упакованные поля, пропущенные нули и выходной обмен регистров](../../Docs/SystemName.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [префиксы, упакованные поля, пропущенные нули и выходной обмен регистров](../../Docs/SystemName.md)
                 ; -----------------------------------------
-                ; Формирование LF-имени системы в старом буфере загрузчика с обменом наборов
+                ; формирование LF-имени системы в старом буфере загрузчика с обменом наборов
                 ; исходная запись 7, файловые смещения #26AB..#26F5
                 ; In:
                 ;   HL первое слово ключа, DE второе слово ключа, BC контекст, который перейдёт в альтернативный набор
@@ -35,75 +35,75 @@
                 ; -----------------------------------------
                 ; расчёт индекса одного из шестнадцати префиксов по младшему полубайту второго слова
 Entry:          LD A, E
-                AND @SystemNameConst.LowNibble
+                AND SystemNameConst.LowNibble
                 ; выбор рабочего альтернативного набора, исходные слова ключа пока остаются в противоположном наборе
                 EXX
                 ; поиск выбранного префикса по исходной LF-таблице с начальным ограничителем
-                LD HL, @SystemPrefixes.Entry
-                CALL @Station.SkipLfRecords.Entry
+                LD HL, SystemPrefixes.Entry
+                CALL Station.SkipLfRecords.Entry
                 ; выбор общего буфера поверх уже отработавшего первоначального загрузчика
-                LD DE, @SystemNameState.Buffer
+                LD DE, SystemNameState.Buffer
                 ; копирование очередного байта непустого префикса, BC уменьшается, но не ограничивает цикл
 CopyPrefix:     LDI
                 ; проверка следующего исходного байта, ограничитель LF не копируется этим циклом
                 LD A, (HL)
                 CP #0A
-                JR NZ, @Map.BuildSystemName.CopyPrefix                          ; переход, если следующий исходный байт не LF, продолжить копирование префикса
+                JR NZ, Map.BuildSystemName.CopyPrefix                           ; переход, если следующий исходный байт не LF, продолжить копирование префикса
 
                 ; добавление первого дефиса после выбранного префикса
-                LD A, @SystemNameConst.Dash
+                LD A, SystemNameConst.Dash
                 LD (DE), A
                 INC DE
                 ; возврат к исходным словам ключа для сборки первого числового поля
                 EXX
                 ; расчёт первого байта из старшего полубайта E и младшего полубайта H
                 LD A, E
-                AND @SystemNameConst.HighNibble
+                AND SystemNameConst.HighNibble
                 LD E, A
                 LD A, H
-                AND @SystemNameConst.LowNibble
+                AND SystemNameConst.LowNibble
                 OR E
                 ; возврат в рабочий набор с указателем буфера в DE
                 EXX
                 ; запись первого числового поля с исходным подавлением нулевых десятков
-                CALL @Map.AppendCompactDecimal.Entry
+                CALL Map.AppendCompactDecimal.Entry
                 ; добавление косой черты между двумя числовыми полями
-                LD A, @SystemNameConst.Slash
+                LD A, SystemNameConst.Slash
                 LD (DE), A
                 INC DE
                 ; выбор исходных слов для второго числового поля
                 EXX
                 ; расчёт второго байта из старшего полубайта H и младшего полубайта D
                 LD A, H
-                AND @SystemNameConst.HighNibble
+                AND SystemNameConst.HighNibble
                 LD H, A
                 LD A, D
-                AND @SystemNameConst.LowNibble
+                AND SystemNameConst.LowNibble
                 OR H
                 ; возврат в рабочий набор для продолжения записи строки
                 EXX
                 ; запись второго числового поля тем же компактным алгоритмом
-                CALL @Map.AppendCompactDecimal.Entry
+                CALL Map.AppendCompactDecimal.Entry
                 ; добавление дефиса перед завершающей буквой
-                LD A, @SystemNameConst.Dash
+                LD A, SystemNameConst.Dash
                 LD (DE), A
                 INC DE
                 ; выбор исходного D для завершающей буквы системы
                 EXX
                 ; расчёт кода буквы 80..8F из старшего полубайта D
                 LD A, D
-                AND @SystemNameConst.HighNibble
+                AND SystemNameConst.HighNibble
                 RRCA
                 RRCA
                 RRCA
                 RRCA
-                ADD A, @SystemNameConst.FirstLetter
+                ADD A, SystemNameConst.FirstLetter
                 ; последний обмен в рабочий набор, он останется основным на возврате
                 EXX
                 ; запись буквы и последующего LF, окончательный DE остаётся на LF
                 LD (DE), A
                 INC DE
-                LD A, @TextConst.LineFeed
+                LD A, TextConst.LineFeed
                 LD (DE), A
                 RET
 

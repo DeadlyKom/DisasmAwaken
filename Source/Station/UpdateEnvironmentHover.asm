@@ -1,9 +1,9 @@
                 module Station
                 module UpdateEnvironmentHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
                 ; -----------------------------------------
-                ; Обновление XOR-полосы установок среды с сохранением номера только по Z=0
+                ; обновление XOR-полосы установок среды с сохранением номера только по Z=0
                 ; исходная запись 4, файловые смещения #0E3A..#0E49
                 ; In:
                 ;   IX - допустимая FInterfaceItem установок среды, подготовлены указатель, шрифт, таблицы адресации и банковое XOR-ядро
@@ -32,17 +32,17 @@
                 ;   названия списков взяты из исходных заголовков и текстов, назначение действий их строк этим контрактом не устанавливается
                 ; -----------------------------------------
                 ; выбор запроса 30 строк и отступа 11 для установок среды
-Entry:          LD DE, @PanelHoverConst.Rows
+Entry:          LD DE, PanelHoverConst.Rows
                 ; выбор точного рисователя, который должен быть последним в списке
-                LD HL, @Station.DrawEnvironmentPanel.Entry
+                LD HL, Station.DrawEnvironmentPanel.Entry
                 ; чтение изменяемого номера прежней XOR-полосы, FF означает её отсутствие
                 LD A, #FF
                 ; проверка положения указателя и обновление полосы через UpdateRowHover
-                CALL @Station.UpdateRowHover.Entry
+                CALL Station.UpdateRowHover.Entry
                 RET Z                                                           ; выход, если UpdateRowHover вернул Z=1, сохранить прежний номер
 
                 ; сохранение полного результата A только по Z=0, нулевая строка тоже допустима
-                LD (@PanelHoverState.EnvironmentRow), A
+                LD (PanelHoverState.EnvironmentRow), A
                 RET
 
                 endmodule

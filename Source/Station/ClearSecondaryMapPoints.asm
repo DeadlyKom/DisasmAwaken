@@ -1,10 +1,10 @@
                 module Station
                 module ClearSecondaryMapPoints
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
-                ; Достигнутый ввод [очистка десяти точек, Layout и прежние смещения](../../Docs/SecondaryPointOrder.md#очистка-заполненного-маршрута)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
+                ; достигнутый ввод [очистка десяти точек, Layout и прежние смещения](../../Docs/SecondaryPointOrder.md#очистка-заполненного-маршрута)
                 ; -----------------------------------------
-                ; Очистка первых байтов второго списка до точного маркера 80 и обновление панелей
+                ; очистка первых байтов второго списка до точного маркера 80 и обновление панелей
                 ; исходная запись 4, файловые смещения #1F10..#1F29
                 ; In:
                 ;   в B достижим именно первый байт 80 по шагу FStoredMapPoint, для другого отрицательного маркера этот проход не имеет такого договора
@@ -20,30 +20,30 @@
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IX, R, bitmap и рабочие данные общего рисунка, первые байты B, Cursor, порядок и Pending
                 ;   временные кадры CPU-стека банковых вызовов, вставки и общего рисунка по достигнутому пути
                 ; Note:
-                ;   это точное сравнение CP 80, коды 7F,81..FE сами по себе не заканчивают очистку
+                ;   это точное сравнение CP 80, коды 7F, 81..FE сами по себе не заканчивают очистку
                 ;   после очистки нормализатор сначала читает назад и лишь потом ограничивает адрес снизу, предшествующая читаемая память является обязательным условием
                 ;   модель сверяет полные исходные команды и каждый собственный шаг R до входа обновления, вклад банкового поиска и рисунка отдельно
                 ;   собственный вклад до RefreshSecondaryListPanels равен 9+6*N M1, N записей до точного 80, в модели N от 0 до 10
                 ; -----------------------------------------
                 ; запрос обновления планет перед очисткой B
 Entry:          LD A, #01
-                LD (@VariantPanelState.RefreshPending), A
+                LD (VariantPanelState.RefreshPending), A
                 ; установка Cursor к началу второго списка до прохода очистки
-                LD HL, @StoredMapPointsB.Point00
-                LD (@SecondaryPointState.Cursor), HL
+                LD HL, StoredMapPointsB.Point00
+                LD (SecondaryPointState.Cursor), HL
                 LD BC, FStoredMapPoint
                 ; проверка именно маркера 80, остальные отрицательные коды здесь не заканчивают проход
 ClearNext:      LD A, (HL)
-                CP @StoredPointConst.EndMarker
-                JR Z, @Station.ClearSecondaryMapPoints.Refresh                  ; переход, если первый байт равен ровно 80, закончить очистку и нормализовать B
+                CP StoredPointConst.EndMarker
+                JR Z, Station.ClearSecondaryMapPoints.Refresh                   ; переход, если первый байт равен ровно 80, закончить очистку и нормализовать B
 
                 ; освобождение только первого байта очередной записи
-                LD (HL), @StoredPointConst.Empty
+                LD (HL), StoredPointConst.Empty
                 ; расчёт адреса следующей пятибайтовой записи B
                 ADD HL, BC
-                JR @Station.ClearSecondaryMapPoints.ClearNext
+                JR Station.ClearSecondaryMapPoints.ClearNext
 
-Refresh:        JR @Station.RefreshSecondaryListPanels.Entry
+Refresh:        JR Station.RefreshSecondaryListPanels.Entry
 
                 endmodule
                 endmodule

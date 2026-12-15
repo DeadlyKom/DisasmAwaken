@@ -1,9 +1,9 @@
                 module Text
                 module ReadOtherKeyCodes
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [точные таблицы s/c/u и p/g, явный индекс и путь без точки](../../Docs/KeyFieldSelectors.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [точные таблицы s/c/u и p/g, явный индекс и путь без точки](../../Docs/KeyFieldSelectors.md)
                 ; -----------------------------------------
-                ; Выбор второго ключа по умолчанию и группы p, g
+                ; выбор второго ключа по умолчанию и группы p, g
                 ; исходная запись 5, файловые смещения #03C5..#03D4
                 ; In:
                 ;   IX - начало необязательного числового выбора либо точки, B сохраняемый контекст до диспетчера
@@ -39,8 +39,8 @@ Entry:          EXX
                 ; выбор адреса за одной записью до группы p/g
                 LD DE, #CA2E
                 ; выбор локального RET для пути без точки, DE остаётся адресом таблицы
-                LD HL, @Text.ReadOtherKeyCodes.NoSuffix
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.ReadOtherKeyCodes.NoSuffix
+                JP Text.ParseFieldSuffix.Entry
 
                 ; возврат без суффикса, поле характеристики не вычислялось
 NoSuffix:       RET

@@ -53,7 +53,7 @@ for start,branch,defaults,phase,phase_branch,load,zero,positive,add,negative,red
     COMMENTS[negative]=([], 'переход, если результат прибавления ещё отрицательный, записать его')
     COMMENTS[reduce]=(['Расчёт шага положительного signed8 к нулю.'],None)
     COMMENTS[reduce_branch]=([], 'переход, если результат вычитания неотрицательный, записать его')
-    COMMENTS[store]=(['Обновление соответствующего байта управления с сохранением флагов выбранного арифметического пути.'],None)
+    COMMENTS[store]=(['Сохранение ослабленного '+label+'Control с флагами выбранной ветви затухания'],None)
 CONST_BLOCK='\n                ; Исходные значения сброса управления и накопителей клавиатурных каналов\n                module ActionControlDecayConst\n'
 for name,value,note in (('ResetWord',0x88,'значение LimitWord и SpeedWord на падающем фронте'),('RequestOn',1,'запрос перерисовки шкалы'),
     ('XYReset',200,'исходный байт сброса двух накопителей X либо Y'),('TurnReset',250,'исходный байт сброса накопителей поворота'),

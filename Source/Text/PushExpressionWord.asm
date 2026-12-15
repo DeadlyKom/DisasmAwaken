@@ -1,9 +1,9 @@
                 module Text
                 module PushExpressionWord
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
                 ; -----------------------------------------
-                ; Запись DE по указателю HL альтернативного набора и продвижение стека выражений
+                ; запись DE по указателю HL альтернативного набора и продвижение стека выражений
                 ; исходная запись 5, файловые смещения #01B9..#01C1
                 ; In:
                 ;   DE - слово результата, HL' - следующая свободная позиция стека выражений

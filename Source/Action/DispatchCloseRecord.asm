@@ -1,8 +1,8 @@
                 module Action
                 module DispatchCloseRecord
-                ; Документация [три входа обработки записи](../../Docs/ActionCloseRecord.md)
+                ; документация [три входа обработки записи](../../Docs/ActionCloseRecord.md)
                 ; -----------------------------------------
-                ; Отбор близкой записи по коду запрета и классу с передачей в следующий режим либо инвертированием компонент
+                ; отбор близкой записи по коду запрета и классу с передачей в следующий режим либо инвертированием компонент
                 ; исходная запись 17, код ACTION банка 0, адреса E506..E51E
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, при первом отказе HL, DE и BC сохраняются
@@ -25,30 +25,31 @@
                 ;   класс 11 совпадает с подтверждённым ClassCode создаваемой ракеты, игровой смысл класса 14 здесь не выдумывается
                 ;   передача к подготовке STATIONF не является подтверждённой дисковой загрузкой или возвратом в текущий кадр
                 ; -----------------------------------------
-                ; Проверка полного InhibitCode, ноль допускает обработку записи, любые другие значения завершают её.
+                ; проверка полного InhibitCode, ноль допускает обработку записи, любые другие значения завершают её.
 Entry:          LD A, #00
                 AND A
                 RET NZ                                                          ; выход, если InhibitCode ненулевой, запись и состояние не обрабатывать
 
-                ; Получение адреса записи из альтернативного HL в IX с сохранением обоих регистровых наборов.
+                ; получение адреса записи из альтернативного HL в IX с сохранением обоих регистровых наборов.
                 EXX
                 PUSH HL
                 EXX
                 POP IX
-                ; Проверка ClassCode, корневой вход игнорирует класс создаваемой ракеты 11 и отдельный класс 14.
+                ; проверка ClassCode, корневой вход игнорирует класс создаваемой ракеты 11 и отдельный класс 14.
                 LD A, (IX + FActionRecord.ClassCode)
-                CP @ActionMissileCreateConst.MissileClass
+                CP ActionMissileCreateConst.MissileClass
                 RET Z                                                           ; выход, если ClassCode равен классу ракеты 11, состояние сохранить
 
-                CP @ActionCloseRecordConst.IgnoredClass
+                ; проверка второго класса, для которого близость не меняет состояние
+                CP ActionCloseRecordConst.IgnoredClass
                 RET Z                                                           ; выход, если ClassCode равен IgnoredClass 14, состояние сохранить
 
-                ; Проверка класса передачи следующему режиму, другие классы направляются в общий хвост инверсии.
-                CP @ActionCloseRecordConst.TransferClass
-                JR NZ, @Action.ReverseCloseRecordState.Entry                    ; переход, если ClassCode не равен TransferClass 12, выполнить ReverseCloseRecordState
+                ; проверка класса передачи следующему режиму, другие классы направляются в общий хвост инверсии.
+                CP ActionCloseRecordConst.TransferClass
+                JR NZ, Action.ReverseCloseRecordState.Entry                     ; переход, если ClassCode не равен TransferClass 12, выполнить ReverseCloseRecordState
 
-                ; Передача через TransferToStationLoader без дополнительного адреса возврата, в E51F прохода нет.
-                JP @Action.TransferToStationLoader.Entry
+                ; передача через TransferToStationLoader без дополнительного адреса возврата, в E51F прохода нет.
+                JP Action.TransferToStationLoader.Entry
 
                 endmodule
                 endmodule

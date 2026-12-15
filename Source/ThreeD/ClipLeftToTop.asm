@@ -1,8 +1,8 @@
                 module ThreeD
                 module ClipLeftToTop
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Отсечение ребра, первая точка слева, вторая сверху
+                ; отсечение ребра, первая точка слева, вторая сверху
                 ; исходная запись 19, банк 0, смещения #017B..#018C
                 ; In:
                 ;   FirstPoint и SecondPoint содержат согласованные signed16 координаты и парные ClipCode зон имени функции
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   порядок пересечений, углов, второй точки и отметок задаётся всеми явными условиями этого входа в ActionClipCases.md
                 ;   OutputSize увеличен на два за каждую добавленную точку, SeenFlags меняется только установкой младших четырёх битов
-                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера,4, DE=C993
+                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера, 4, DE=C993
                 ;   при специальном возврате через ExitClipContour HL=CA5B, BC=00C8, AF=C989
                 ;   при обычном возврате HL, BC, AF' и IX определяются точной последовательностью договоров помощников, числовая композиция приведена в ReferenceActionClipping.py
                 ;   HL', DE', BC', IY, I, IM, IFF и paging сохраняются, SP после полного возврата равен входному SP+8, R меняется
@@ -30,15 +30,15 @@
                 ; -----------------------------------------
                 ; вход таблицы, первая точка слева, вторая сверху
                 ; вычисление кэшированного числителя LeftProduct для левой границы
-Entry:          CALL @ThreeD.ComputeLeftClipProduct.Entry
+Entry:          CALL ThreeD.ComputeLeftClipProduct.Entry
                 ; вычисление кэшированного числителя TopProduct для верхней границы
-FinishLtoT:     CALL @ThreeD.ComputeTopClipProduct.Entry
+FinishLtoT:     CALL ThreeD.ComputeTopClipProduct.Entry
                 ; проверка порядка пересечений по разности TopProduct минус LeftProduct
-                CALL @ThreeD.CompareTopLeftProducts.Entry
-                JP P, @ThreeD.AppendTopLeftClipCorner.Entry                     ; переход, если бит 31 разности TopProduct минус LeftProduct сброшен
+                CALL ThreeD.CompareTopLeftProducts.Entry
+                JP P, ThreeD.AppendTopLeftClipCorner.Entry                      ; переход, если бит 31 разности TopProduct минус LeftProduct сброшен
 
-                CALL @ThreeD.AppendLeftClipIntersection.Entry
-                JP @ThreeD.AppendTopClipIntersection.Entry
+                CALL ThreeD.AppendLeftClipIntersection.Entry
+                JP ThreeD.AppendTopClipIntersection.Entry
 
                 endmodule
                 endmodule

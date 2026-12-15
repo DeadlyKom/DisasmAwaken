@@ -1,10 +1,10 @@
                 module Intro
                 module RunTimedEffect
-                ; Документация [рамка шага и два выхода](../../Docs/IntroStationTransition.md#счётчик-и-два-выхода-runtimedeffect)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
+                ; документация [рамка шага и два выхода](../../Docs/IntroStationTransition.md#счётчик-и-два-выхода-runtimedeffect)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
                 ; -----------------------------------------
-                ; Повторение обработчика HL в течение BC шагов с проверкой клавиши Space
+                ; повторение обработчика HL в течение BC шагов с проверкой клавиши Space
                 ; исходная запись 3, файловые смещения #074B..#0766
                 ; In:
                 ;   HL адрес обработчика шага, DE его контекст, BC шестнадцатибитное число шагов, AF передаётся первому вызову после проверки порта
@@ -32,7 +32,7 @@
                 ;   нулевой входной BC, произвольный обработчик, все моменты IRQ, точный R всего контроллера и нативное нажатие этим прогоном не проверены
                 ; -----------------------------------------
                 ; установка адреса обработчика в существующий CALL перед первым шагом
-Entry:          LD (@Intro.RunTimedEffect.StepCall + 1), HL
+Entry:          LD (Intro.RunTimedEffect.StepCall + 1), HL
                 ; сохранение счётчика и контекста AF до опроса, ранний выход намеренно оставляет оба слова
 CheckSpace:     PUSH BC
                 PUSH AF
@@ -40,7 +40,7 @@ CheckSpace:     PUSH BC
                 LD BC, #7FFE
                 IN A, (C)
                 CP #BE
-                JP Z, @Intro.InitializeIntro.EnterStation                       ; переход, если строка клавиатуры равна #BE и вступление нужно завершить
+                JP Z, Intro.InitializeIntro.EnterStation                        ; переход, если строка клавиатуры равна #BE и вступление нужно завершить
 
 
                 ; восстановление AF и счётчика, обработчик не получает результат сравнения клавиатурного порта
@@ -49,7 +49,7 @@ CheckSpace:     PUSH BC
                 ; отдельная защита счётчика от изменения BC внутри вызываемого эффекта
                 PUSH BC
                 ; вызов адреса, установленного первым присваиванием Entry, исходное CDCD заменено перед исполнением
-StepCall:       CALL @ModifiedCodeTemplateConst.TimedCallTarget
+StepCall:       CALL ModifiedCodeTemplateConst.TimedCallTarget
                 ; восстановление текущего счётчика независимо от регистрового результата обработчика
                 POP BC
                 ; расчёт оставшегося числа шагов по полному слову, исходный ноль оборачивается в FFFF
@@ -57,12 +57,12 @@ StepCall:       CALL @ModifiedCodeTemplateConst.TimedCallTarget
                 ; проверка обеих половин счётчика, этот результат AF сохраняется перед следующим опросом
                 LD A, B
                 OR C
-                JR NZ, @Intro.RunTimedEffect.CheckSpace                         ; переход, если счётчик шагов эффекта BC ещё не обнулился
+                JR NZ, Intro.RunTimedEffect.CheckSpace                          ; переход, если счётчик шагов эффекта BC ещё не обнулился
 
 
                 ; разрешение IRQ перед обычной очисткой, ранний переход в загрузчик не исполняет этот хвост
                 EI
-                ; JP @Intro.FillBitmap.Entry, продолжение в FillBitmap.asm
+                ; JP Intro.FillBitmap.Entry, продолжение в FillBitmap.asm
 
                 endmodule
                 endmodule

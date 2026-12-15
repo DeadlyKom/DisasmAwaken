@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ApplyCombatInput
-                ; Документация [клавиши и выбор действия](../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
-                ; Договор [два селектора и перенос AF'](../../Docs/FighterAssets.md#составной-договор-применения-ввода)
+                ; документация [клавиши и выбор действия](../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
+                ; договор [два селектора и перенос AF'](../../Docs/FighterAssets.md#составной-договор-применения-ввода)
                 ; -----------------------------------------
                 ; применение накопленного ввода обоих бойцов к запросам действий
                 ; In:
@@ -24,10 +24,10 @@
                 ;   собственная обёртка добавляет 7 M1 и 72 базовых такта к сумме двух SelectFighterAction
                 ;   R сохраняет бит 7, младшие семь увеличены на общее число M1 по модулю 128
                 ; -----------------------------------------
-Entry:          LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.SelectFighterAction.Entry
-                LD IX, @ArchiveFighters.Second
-                CALL @ArchiveEngine.SelectFighterAction.Entry
+Entry:          LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.SelectFighterAction.Entry
+                LD IX, ArchiveFighters.Second
+                CALL ArchiveEngine.SelectFighterAction.Entry
                 RET
 
                 endmodule

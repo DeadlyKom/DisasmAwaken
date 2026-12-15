@@ -1,9 +1,9 @@
                 module Text
                 module SetPrimarySelection
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
                 ; -----------------------------------------
-                ; Выбор первичной записи по индексу банка 4 либо коду FF
+                ; выбор первичной записи по индексу банка 4 либо коду FF
                 ; исходная запись 5, файловые смещения #0199..#01A6
                 ; In:
                 ;   A' - режим, 0 выбирает FF, любое ненулевое значение индекс SumBank4Index
@@ -24,19 +24,19 @@
                 ;   команда числовой аргумент не читает, IX сохраняется
                 ; -----------------------------------------
                 ; получение индекса банка 4 даже для нулевого режима выбора
-Entry:          CALL @Station.SumBank4Index.Entry
+Entry:          CALL Station.SumBank4Index.Entry
                 ; получение режима из альтернативного A после банкового запроса
                 EX AF, AF'
                 ; проверка ненулевого режима выбора записи
                 OR A
                 ; выбор суммы C как записываемого индекса без изменения флагов режима
                 LD A, C
-                JR NZ, @Text.SetPrimarySelection.StoreSelection                 ; переход, если режим ненулевой, записать индекс банка 4
+                JR NZ, Text.SetPrimarySelection.StoreSelection                  ; переход, если режим ненулевой, записать индекс банка 4
 
                 ; выбор кода FF при нулевом режиме
                 LD A, #FF
                 ; обновление CurrentModels.ShipIndex без изменения F
-StoreSelection: LD (@CurrentModels.ShipIndex), A
+StoreSelection: LD (CurrentModels.ShipIndex), A
                 RET
 
                 endmodule

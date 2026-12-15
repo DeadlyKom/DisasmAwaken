@@ -1,8 +1,8 @@
                 module Action
                 module CheckCloseRecordBounds
-                ; Документация [алгоритм и проверка](../../Docs/ActionCloseBounds.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionCloseBounds.md)
                 ; -----------------------------------------
-                ; Проверка трёх исходных компонент с цепочкой Carry и условная обработка близкой записи
+                ; проверка трёх исходных компонент с цепочкой Carry и условная обработка близкой записи
                 ; исходная запись 17, код ACTION банка 0, адреса E1D1..E212, при обычном выходе продолжение в ClipProjectionBounds, смещения #81D1..#8212
                 ; In:
                 ;   HL исходное слово границы, DE числового аргумента не задаёт, BC сохраняется на обычном выходе
@@ -32,67 +32,67 @@
                 ;   передача следующему режиму использует до десяти дополнительных байтов, сохранённые BC, граница и E211 не извлекаются
                 ;   продолжения E213 и DCE3 не исполнялись локальной моделью, полный обход и дисковая загрузка этим договором не доказываются
                 ; -----------------------------------------
-                ; Сохранение входного BC и полного слова границы перед тремя проверками.
+                ; сохранение входного BC и полного слова границы перед тремя проверками.
 Entry:          PUSH BC
                 PUSH HL
-                ; Расчёт unsigned-половины границы, младший бит исходного слова становится Carry первого сравнения.
+                ; расчёт unsigned-половины границы, младший бит исходного слова становится Carry первого сравнения.
                 SRL H
                 RR L
-                ; Проверка знака Input0, BIT сохраняет Carry от RR L.
-                LD DE, (@ActionPatchedVectorState.Input0)
+                ; проверка знака Input0, BIT сохраняет Carry от RR L.
+                LD DE, (ActionPatchedVectorState.Input0)
                 BIT 7, D
-                JR Z, @Action.CheckCloseRecordBounds.SubtractFirst              ; переход, если Input0 неотрицателен, вычесть его вместе с текущим Carry
+                JR Z, .SubtractFirst                                            ; переход, если Input0 неотрицателен, вычесть его вместе с текущим Carry
 
-                ; Расчёт половины границы плюс отрицательный Input0 и входной Carry, перенос дальше не сбрасывается.
+                ; расчёт половины границы плюс отрицательный Input0 и входной Carry, перенос дальше не сбрасывается.
                 ADC HL, DE
-                JP @Action.CheckCloseRecordBounds.CheckFirst
+                JP .CheckFirst
 
-                ; Расчёт половины границы минус неотрицательный Input0 и входной заём.
-SubtractFirst:  SBC HL, DE
-                ; Проверка знакового бита первого результата, без отдельной обработки Overflow.
-CheckFirst:     JP M, @Action.CheckCloseRecordBounds.RestoreFrame               ; переход, если знаковый бит первой проверки установлен, восстановить рамку без диспетчера
+                ; расчёт половины границы минус неотрицательный Input0 и входной заём.
+.SubtractFirst  SBC HL, DE
+                ; проверка знакового бита первого результата, без отдельной обработки Overflow.
+.CheckFirst     JP M, .RestoreFrame                                             ; переход, если знаковый бит первой проверки установлен, восстановить рамку без диспетчера
 
                 ; -----------------------------------------
-                ; Проверка Input2
-                ; Восстановление полной границы, POP и PUSH не изменяют Carry предыдущего сравнения.
+                ; проверка Input2
+                ; восстановление полной границы, POP и PUSH не изменяют Carry предыдущего сравнения.
                 POP HL
                 PUSH HL
-                ; Проверка знака Input2 с сохранением цепочки Carry.
-                LD DE, (@ActionPatchedVectorState.Input2)
+                ; проверка знака Input2 с сохранением цепочки Carry.
+                LD DE, (ActionPatchedVectorState.Input2)
                 BIT 7, D
-                JR Z, @Action.CheckCloseRecordBounds.SubtractThird              ; переход, если Input2 неотрицателен, вычесть его с текущим займом
+                JR Z, .SubtractThird                                            ; переход, если Input2 неотрицателен, вычесть его с текущим займом
 
-                ; Расчёт полной границы плюс отрицательный Input2 и текущий Carry.
+                ; расчёт полной границы плюс отрицательный Input2 и текущий Carry.
                 ADC HL, DE
-                JP @Action.CheckCloseRecordBounds.CheckThird
+                JP .CheckThird
 
-                ; Расчёт полной границы минус неотрицательный Input2 и текущий заём.
-SubtractThird:  SBC HL, DE
-CheckThird:     JP M, @Action.CheckCloseRecordBounds.RestoreFrame               ; переход, если знаковый бит проверки Input2 установлен, восстановить рамку без диспетчера
+                ; расчёт полной границы минус неотрицательный Input2 и текущий заём.
+.SubtractThird  SBC HL, DE
+.CheckThird     JP M, .RestoreFrame                                             ; переход, если знаковый бит проверки Input2 установлен, восстановить рамку без диспетчера
 
                 ; -----------------------------------------
-                ; Проверка Input1
-                ; Повторное восстановление полной границы с сохранением Carry второй проверки.
+                ; проверка Input1
+                ; повторное восстановление полной границы с сохранением Carry второй проверки.
                 POP HL
                 PUSH HL
-                ; Проверка знака Input1, текущий Carry поступит в последний ADC либо SBC.
-                LD DE, (@ActionPatchedVectorState.Input1)
+                ; проверка знака Input1, текущий Carry поступит в последний ADC либо SBC.
+                LD DE, (ActionPatchedVectorState.Input1)
                 BIT 7, D
-                JR Z, @Action.CheckCloseRecordBounds.SubtractSecond             ; переход, если Input1 неотрицателен, вычесть его с текущим займом
+                JR Z, .SubtractSecond                                           ; переход, если Input1 неотрицателен, вычесть его с текущим займом
 
-                ; Расчёт полной границы плюс отрицательный Input1 и текущий Carry.
+                ; расчёт полной границы плюс отрицательный Input1 и текущий Carry.
                 ADC HL, DE
-                JP @Action.CheckCloseRecordBounds.DispatchRecord
+                JP .DispatchRecord
 
-                ; Расчёт полной границы минус неотрицательный Input1 и текущий заём.
-SubtractSecond: SBC HL, DE
-DispatchRecord: CALL P, @Action.DispatchCloseRecord.Entry                       ; вызов, если знаковый бит третьей проверки сброшен, выполнить DispatchCloseRecord
+                ; расчёт полной границы минус неотрицательный Input1 и текущий заём.
+.SubtractSecond SBC HL, DE
+.DispatchRecord CALL P, Action.DispatchCloseRecord.Entry                        ; вызов, если знаковый бит третьей проверки сброшен, выполнить DispatchCloseRecord
                 ; -----------------------------------------
-                ; Обычное продолжение после проверок
-                ; Восстановление полной границы в DE и входного BC, путь передачи режима сюда не возвращается.
-RestoreFrame:   POP DE
+                ; обычное продолжение после проверок
+                ; восстановление полной границы в DE и входного BC, путь передачи режима сюда не возвращается.
+.RestoreFrame   POP DE
                 POP BC
-                ; JP @Action.ClipProjectionBounds.Entry, продолжение в ClipProjectionBounds.asm
+                ; JP Action.ClipProjectionBounds.Entry, продолжение в ClipProjectionBounds.asm
 
                 ; -----------------------------------------
                 endmodule

@@ -1,9 +1,9 @@
                 module Station
                 module SetCutoutPattern
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Выбор заполненной середины и краёв с раздельными пропусками по AF'
+                ; выбор заполненной середины и краёв с раздельными пропусками по AF'
                 ; исходная запись 4, файловые смещения #61CF..#61DD
                 ; In:
                 ;   AF' - Z=1 заменяет левый край серединой, Carry=1 заменяет правый край серединой
@@ -19,13 +19,13 @@
                 ; -----------------------------------------
                 ; выбор крайних образцов по альтернативному AF с сохранением обоих AF
 Entry:          EX AF, AF'
-                LD E, @SpanPattern.Solid
-                LD D, @SpanPattern.CutoutLeft
-                JR NZ, @Station.SetCutoutPattern.KeepLeft                       ; переход, если входной Z' сброшен и левый край сохраняет собственный образец
+                LD E, SpanPattern.Solid
+                LD D, SpanPattern.CutoutLeft
+                JR NZ, Station.SetCutoutPattern.KeepLeft                        ; переход, если входной Z' сброшен и левый край сохраняет собственный образец
 
                 LD D, E
-KeepLeft:       LD C, @SpanPattern.CutoutRight
-                JR NC, @Station.SetCutoutPattern.KeepRight                      ; переход, если входной Carry' сброшен и правый край сохраняет собственный образец
+KeepLeft:       LD C, SpanPattern.CutoutRight
+                JR NC, Station.SetCutoutPattern.KeepRight                       ; переход, если входной Carry' сброшен и правый край сохраняет собственный образец
 
                 LD C, E
 KeepRight:      EX AF, AF'

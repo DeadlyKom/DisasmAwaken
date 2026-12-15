@@ -1,5 +1,5 @@
                 module ActionAyStreams
-                ; Документация [строки звуковых потоков](../../../Docs/ActionAyStreams.md)
+                ; документация [строки звуковых потоков](../../../Docs/ActionAyStreams.md)
                 assert $ == #EE02
 CaptureRow00:   FActionAyFrame {
                     #28,                                                        ; ToneLow, младший байт периода

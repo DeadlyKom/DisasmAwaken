@@ -1,16 +1,16 @@
                 module Station
                 module DescribeCurrentKey
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [точная формула ключа и банковый договор](../../Docs/WorldSignature.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [точная формула ключа и банковый договор](../../Docs/WorldSignature.md)
                 ; -----------------------------------------
-                ; Чтение текущего пятибайтового ключа и получение его банковой характеристики
+                ; чтение текущего пятибайтового ключа и получение его банковой характеристики
                 ; исходная запись 4, файловые смещения #4464..#446D
                 ; In:
                 ;   SignatureInput.Entry содержит физический FSignatureInput, выполняется договор DescribeKeyBanked
                 ; Out:
                 ;   HL - H код строя 0..3 внутри трёх политических областей либо 4 вне них, L уровень 1..16
                 ;   DE - D код политической области 0..3, E код типа экономики 0..3, BC сохранён
-                ;   AF - A число планет системы 0..6, max((((FirstWord.high XOR FirstWord.low XOR SecondWord.high XOR SecondWord.low) AND 7)-1),0)
+                ;   AF - A число планет системы 0..6, max((((FirstWord.high XOR FirstWord.low XOR SecondWord.high XOR SecondWord.low) AND 7)-1), 0)
                 ;   если XOR AND 7 равен 0, F=#44, если 1, F=#42, иначе F=#02, Z означает A=0
                 ;   рабочий FSignatureKey по #631C содержит состояние после Variant+1 шагов
                 ;   HL', DE', BC' сохранены
@@ -28,11 +28,11 @@
                 ;   H=0..4 выбирает Демократия, Диктатура, Анархия, Необитаемая, Неизвестный, E=0..3 выбирает агрокультурная, культурная, технологическая, общая
                 ; -----------------------------------------
                 ; чтение двух исходных слов текущего пятибайтового ключа
-Entry:          LD HL, (@SignatureInput.Entry + FSignatureInput.FirstWord)
-                LD DE, (@SignatureInput.Entry + FSignatureInput.SecondWord)
+Entry:          LD HL, (SignatureInput.Entry + FSignatureInput.FirstWord)
+                LD DE, (SignatureInput.Entry + FSignatureInput.SecondWord)
                 ; чтение Variant, задающего 1..256 шагов характеристики
-                LD A, (@SignatureInput.Entry + FSignatureInput.Variant)
-                ; JP @Station.DescribeKeyBanked.Entry, продолжение в DescribeKeyBanked.asm
+                LD A, (SignatureInput.Entry + FSignatureInput.Variant)
+                ; JP Station.DescribeKeyBanked.Entry, продолжение в DescribeKeyBanked.asm
 
                 endmodule
                 endmodule

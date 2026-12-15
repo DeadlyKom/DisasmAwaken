@@ -1,8 +1,8 @@
                 module Action
                 module CheckAndToggleLinkedOverlay
-                ; Документация [алгоритм и проверка](../../Docs/ActionLinkedOverlay.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLinkedOverlay.md)
                 ; -----------------------------------------
-                ; Проверка связанных векторов, обновление обратной связи и XOR-вывод сегмента
+                ; проверка связанных векторов, обновление обратной связи и XOR-вывод сегмента
                 ; исходная запись 17, адреса E804..E862
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, альтернативные пары учитываются ранними отказами
@@ -35,40 +35,40 @@
                 ;   проверены настоящие дети до внешнего RET, регистры кроме R на путях растеризатора, все восемь банков и кратность записей
                 ;   на остальных путях R сверяется точно, R/T растеризатора, полное произведение входов, IRQ, сборка и нативный вывод не проверялись
                 ; -----------------------------------------
-                ; Проверка полного старшего байта первого слова контекста текущей записи до любых обменов регистров.
-Entry:          LD A, (IX + @FActionRecord.ViewPosition.X.High)
-                CP @ActionReuseConst.ReusableHigh
+                ; проверка полного старшего байта первого слова контекста текущей записи до любых обменов регистров.
+Entry:          LD A, (IX + FActionRecord.ViewPosition.X.High)
+                CP ActionReuseConst.ReusableHigh
                 SCF
                 RET Z                                                           ; выход, если ViewPosition.X.High равен 80, вернуть Carry без изменения векторных контекстов
 
-                ; Подготовка BC, HL и DE из трёх слов текущей записи с сохранением в альтернативном наборе.
+                ; подготовка BC, HL и DE из трёх слов текущей записи с сохранением в альтернативном наборе.
                 LD B, A
-                LD C, (IX + @FActionRecord.ViewPosition.X.Low)
-                LD L, (IX + @FActionRecord.ViewPosition.Y.Low)
-                LD H, (IX + @FActionRecord.ViewPosition.Y.High)
-                LD E, (IX + @FActionRecord.ViewPosition.Depth.Low)
-                LD D, (IX + @FActionRecord.ViewPosition.Depth.High)
+                LD C, (IX + FActionRecord.ViewPosition.X.Low)
+                LD L, (IX + FActionRecord.ViewPosition.Y.Low)
+                LD H, (IX + FActionRecord.ViewPosition.Y.High)
+                LD E, (IX + FActionRecord.ViewPosition.Depth.Low)
+                LD D, (IX + FActionRecord.ViewPosition.Depth.High)
                 EXX
-                ; Чтение выбранного контекста либо фиксированного контекста особой связи 1A.
-                CALL @Action.LoadLinkedRecordVectors.Entry
+                ; чтение выбранного контекста либо фиксированного контекста особой связи 1A.
+                CALL Action.LoadLinkedRecordVectors.Entry
                 RET C                                                           ; выход, если выбранный контекст вернул Carry, сохранить выполненный EXX
 
-                ; Проверка аппаратного R перед обновлением обратной связи выбранной записи.
+                ; проверка аппаратного R перед обновлением обратной связи выбранной записи.
                 LD A, R
                 CP #4A
-                JR C, @Action.CheckAndToggleLinkedOverlay.CheckDepthSigns       ; переход, если прочитанный R меньше LinkRLimit, сохранить прежнюю обратную связь
+                JR C, Action.CheckAndToggleLinkedOverlay.CheckDepthSigns        ; переход, если прочитанный R меньше LinkRLimit, сохранить прежнюю обратную связь
 
-                ; Обновление бита обратной связи и LinkedIndex выбранной IY индексом текущего IX.
-                SET @ActionLinkFlagsConst.BackLinkBit, (IY + @FActionRecord.LinkFlags)
+                ; обновление бита обратной связи и LinkedIndex выбранной IY индексом текущего IX.
+                SET ActionLinkFlagsConst.BackLinkBit, (IY + FActionRecord.LinkFlags)
                 PUSH HL
                 PUSH IX
                 POP HL
-                CALL @Action.RecordAddressToIndex.Entry
+                CALL Action.RecordAddressToIndex.Entry
                 POP HL
-                LD (IY + @FActionRecord.LinkedIndex), A
-                ; Проверка совместного знака двух глубин, один отрицательный конец сам по себе не завершает обработку.
-                ; Внутренний вход CheckDepthSigns, самостоятельный CALL из ActivateAntimissileSystem.
-                ; Документация [противоракетный вызов](../../Docs/ActionAntimissileCommand.md).
+                LD (IY + FActionRecord.LinkedIndex), A
+                ; проверка совместного знака двух глубин, один отрицательный конец сам по себе не завершает обработку.
+                ; внутренний вход CheckDepthSigns, самостоятельный CALL из ActivateAntimissileSystem.
+                ; документация [противоракетный вызов](../../Docs/ActionAntimissileCommand.md).
                 ; In:
                 ;   HL, DE, BC задают первый выбранный контекст, HL', DE', BC' второй, AF числового аргумента не задаёт
                 ;   Output0, Output1 и Output2 подготовлены, действуют договоры ToggleTargetOverlay и его детей
@@ -86,28 +86,28 @@ CheckDepthSigns:LD A, D
                 AND D
                 RET M                                                           ; выход, если обе глубины отрицательны, вернуть Carry=0 без проекции
 
-                ; Проверка signed16-переполнения первой разности Output0-BC с сохранением HL.
+                ; проверка signed16-переполнения первой разности Output0-BC с сохранением HL.
                 PUSH HL
-                LD HL, (@ActionPatchedVectorState.Output0)
+                LD HL, (ActionPatchedVectorState.Output0)
                 OR A
                 SBC HL, BC
                 POP HL
                 SCF
                 RET PE                                                          ; выход, если первая signed16-разность переполнилась, вернуть Carry=1
 
-                ; Проверка signed16-переполнения разности Output2-DE без изменения рабочих векторов.
+                ; проверка signed16-переполнения разности Output2-DE без изменения рабочих векторов.
                 PUSH HL
-                LD HL, (@ActionPatchedVectorState.Output2)
+                LD HL, (ActionPatchedVectorState.Output2)
                 OR A
                 SBC HL, DE
                 POP HL
                 SCF
                 RET PE                                                          ; выход, если разность глубин signed16 переполнилась, вернуть Carry=1
 
-                ; Проверка signed16-переполнения разности HL-Output1 с сохранением HL и DE.
+                ; проверка signed16-переполнения разности HL-Output1 с сохранением HL и DE.
                 PUSH HL
                 PUSH DE
-                LD DE, (@ActionPatchedVectorState.Output1)
+                LD DE, (ActionPatchedVectorState.Output1)
                 OR A
                 SBC HL, DE
                 POP DE
@@ -115,11 +115,11 @@ CheckDepthSigns:LD A, D
                 SCF
                 RET PE                                                          ; выход, если третья signed16-разность переполнилась, вернуть Carry=1
 
-                ; Сохранение IX вокруг полного XOR-вывода сегмента между подготовленными векторами.
+                ; сохранение IX вокруг полного XOR-вывода сегмента между подготовленными векторами.
                 PUSH IX
-                CALL @Action.ToggleTargetOverlay.Entry
+                CALL Action.ToggleTargetOverlay.Entry
                 POP IX
-                ; Обновление итоговых флагов A, Carry очищается даже при раннем отказе экранного вывода.
+                ; обновление итоговых флагов A, Carry очищается даже при раннем отказе экранного вывода.
                 AND A
                 RET
 

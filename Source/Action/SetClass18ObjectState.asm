@@ -1,8 +1,8 @@
                 module Action
                 module SetClass18ObjectState
-                ; Документация [алгоритм и проверка](../../Docs/ActionObjectStateDispatch.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionObjectStateDispatch.md)
                 ; -----------------------------------------
-                ; Установка состояния 0A у записи класса 12h перед диспетчеризацией
+                ; установка состояния 0A у записи класса 12h перед диспетчеризацией
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #9075..#907B
                 ; In:
                 ;   IX указывает запись FActionRecord, ветвь F7C6 передаёт сюда ClassCode=12h
@@ -13,9 +13,9 @@
                 ; Note:
                 ;   три M1 до диспетчера, исполнение целевого обработчика проверяется отдельно
                 ; -----------------------------------------
-                ; Назначение состояния 0A перед общей косвенной передачей.
-Entry:          LD (IX + @FActionRecord.StateCode), #0A
-                JP @Action.DispatchObjectState.CallHandler
+                ; назначение состояния 0A перед общей косвенной передачей.
+Entry:          LD (IX + FActionRecord.StateCode), #0A
+                JP Action.DispatchObjectState.CallHandler
 
                 endmodule
                 endmodule

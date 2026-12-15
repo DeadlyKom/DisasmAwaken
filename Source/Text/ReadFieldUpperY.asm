@@ -1,9 +1,9 @@
                 module Text
                 module ReadFieldUpperY
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [композиция ReadCurrentKeyCodes и PushExpressionWord](../../Docs/ExpressionPushes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [композиция ReadCurrentKeyCodes и PushExpressionWord](../../Docs/ExpressionPushes.md)
                 ; -----------------------------------------
-                ; Получение результата через ReadCurrentKeyCodes и запись слова в стек выражений
+                ; получение результата через ReadCurrentKeyCodes и запись слова в стек выражений
                 ; исходная запись 5, файловые смещения #03A9..#03AE
                 ; In:
                 ;   HL' - адрес следующих двух доступных для записи байтов стека выражений, без перекрытия текущего кода и CPU-стека
@@ -25,9 +25,9 @@
                 ;   если читатель передаёт управление SkipLine вместо возврата, запись результата не достигается
                 ; -----------------------------------------
                 ; получение результата DE через ReadCurrentKeyCodes с его исходными побочными эффектами
-Entry:          CALL @Text.ReadCurrentKeyCodes.Entry
+Entry:          CALL Text.ReadCurrentKeyCodes.Entry
                 ; добавление слова DE через общий PushExpressionWord, новый CALL не создаётся
-                JP @Text.PushExpressionWord.Entry
+                JP Text.PushExpressionWord.Entry
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Station
                 module SelectSaleMode
-                ; Документация [исходные кнопки продажи и покупки, FF собственного типа, банк 4 и общий вход](../../Docs/ModelTradeMode.md)
+                ; документация [исходные кнопки продажи и покупки, FF собственного типа, банк 4 и общий вход](../../Docs/ModelTradeMode.md)
                 ; -----------------------------------------
-                ; Выбор продажи собственного корабля либо скимера с возвратом к покупке при типе FF
+                ; выбор продажи собственного корабля либо скимера с возвратом к покупке при типе FF
                 ; исходная запись 4, файловые смещения #1CD0..#1D00
                 ; In:
                 ;   DE содержит индекс выбранной новой кнопки, штатно 28, HL входа отдельного параметра не задаёт
@@ -34,38 +34,38 @@
 Entry:          RET C                                                           ; выход, если входной Carry установлен, действие запрещено
 
                 ; выбор реального банка 4 перед сбросом существующего операнда номера модели
-                LD A, @ShipPreviewConst.PreviewPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, ShipPreviewConst.PreviewPage
+                CALL Station.SelectRamBank.Entry
                 ; обновление строки будущего просмотра нулём, это байт кода D3D банка 4
                 XOR A
-                LD (@D3DPreviewState.RowOperand), A
+                LD (D3DPreviewState.RowOperand), A
                 ; возврат банка станции 0 с сохранением бита экранной страницы
-                LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, StationIrqConst.StationPage
+                CALL Station.SelectRamBank.Entry
                 ; установка отложенного запроса, 3D-кадр здесь не исполняется
                 LD A, #01
-                LD (@ShipPanelState.PendingRedraw), A
+                LD (ShipPanelState.PendingRedraw), A
                 ; проверка полного селектора, ноль относится к собственному кораблю, прочие байты к скимеру
-                LD A, (@ShipPanelState.Selector)
+                LD A, (ShipPanelState.Selector)
                 OR A
-                LD A, (@CurrentModels.ShipIndex)
-                JR Z, @Station.SelectSaleMode.CheckOwnedType                    ; переход, если Selector равен нулю, проверить прочитанный ShipIndex
+                LD A, (CurrentModels.ShipIndex)
+                JR Z, Station.SelectSaleMode.CheckOwnedType                     ; переход, если Selector равен нулю, проверить прочитанный ShipIndex
 
                 ; чтение собственного скимера для любого ненулевого Selector
-                LD A, (@CurrentModels.SkimmerIndex)
+                LD A, (CurrentModels.SkimmerIndex)
                 ; проверка FF собственного типа через исходный байтовый INC
 CheckOwnedType: INC A
                 ; сохранение входного нового индекса и чтение ключа кнопки покупки
                 EX DE, HL
-                LD DE, (@DrawItemState.Index29)
-                JR Z, @Station.SelectPurchaseMode.ApplyMode                     ; переход, если собственный тип равен FF, выбрать покупку через общий хвост
+                LD DE, (DrawItemState.Index29)
+                JR Z, Station.SelectPurchaseMode.ApplyMode                      ; переход, если собственный тип равен FF, выбрать покупку через общий хвост
 
                 ; обновление полного байта режима, единица выбирает продажу собственного объекта
                 LD A, #01
-                LD (@ShipPanelState.OwnedMode), A
+                LD (ShipPanelState.OwnedMode), A
                 ; подготовка старой кнопки покупки и входного нового индекса продажи
                 EX DE, HL
-                JP @Station.SwitchItemContour.Entry
+                JP Station.SwitchItemContour.Entry
 
                 endmodule
                 endmodule

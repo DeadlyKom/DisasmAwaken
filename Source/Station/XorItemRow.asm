@@ -1,9 +1,9 @@
                 module Station
                 module XorItemRow
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [отсечение строки и физический банковый вызов XOR-ядра](../../Docs/RowHighlight.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [отсечение строки и физический банковый вызов XOR-ядра](../../Docs/RowHighlight.md)
                 ; -----------------------------------------
-                ; Инверсия заданной строки элемента с горизонтальным отсечением через банк 1
+                ; инверсия заданной строки элемента с горизонтальным отсечением через банк 1
                 ; исходная запись 4, файловые смещения #42BB..#4310
                 ; In:
                 ;   DE - E пиксельный отступ, исходный D заменяется номером из A
@@ -24,7 +24,7 @@
                 ;   bitmap полосы, MapHighlightState.WidthSkip банка 1, StationState.CurrentPage, управление 7FFD и временные слова CPU-стека
                 ; Note:
                 ;   общая точка FromHitData принимает B начало области и D номер, номер вращается RLCA трижды без маски
-                ;   верх полосы равен (ROL8(номер,3)+B) AND #FF, значение не меньше 184 отвергается до OUT
+                ;   верх полосы равен (ROL8(номер, 3)+B) AND #FF, значение не меньше 184 отвергается до OUT
                 ;   допустимость номера относительно Height здесь не проверяется, номер 64 даёт слагаемое 2
                 ;   при X>=0 и X+Width<=32 полных байтов Width-2, оба края применяются, E=0
                 ;   при отрицательном X полных байтов Width+X-1, левый край пропущен, E=#55
@@ -37,7 +37,7 @@
                 ; сохранение явно заданного номера, высота элемента его не ограничивает
 Entry:          LD D, A
                 ; получение байтового начала области из Item.Y и отступа E
-                CALL @Station.GetRowHitData.Entry
+                CALL Station.GetRowHitData.Entry
                 LD A, D
                 ; расчёт смещения номера тремя вращениями, старшие биты возвращаются в младшую тройку
 FromHitData:    RLCA
@@ -54,7 +54,7 @@ FromHitData:    RLCA
                 LD A, (IX + FInterfaceItem.X)
                 ; проверка отрицательного X перед выбором первой видимой колонки
                 AND A
-                JP P, @Station.XorItemRow.BuildAddress                          ; переход, если X неотрицателен, использовать его для экранного адреса
+                JP P, Station.XorItemRow.BuildAddress                           ; переход, если X неотрицателен, использовать его для экранного адреса
 
                 ; отсечение левой колонки до нуля при отрицательном X
                 XOR A
@@ -80,8 +80,8 @@ BuildAddress:   RLCA
                 ; расчёт правой исключённой колонки с байтовым переполнением
                 ADD A, B
                 ; проверка выхода правой границы за 32 колонки
-                SUB @ScreenConst.ColumnEndLimit
-                JR C, @Station.XorItemRow.FitRight                              ; переход, если байтовая правая граница меньше 33, правый край виден
+                SUB ScreenConst.ColumnEndLimit
+                JR C, Station.XorItemRow.FitRight                               ; переход, если байтовая правая граница меньше 33, правый край виден
 
                 ; расчёт 31-X полных байтов при отсечённом правом крае
                 SUB B
@@ -89,7 +89,7 @@ BuildAddress:   RLCA
                 DEC A
                 ; выбор попарной маски пропуска правого края во всех восьми строках
                 LD E, #AA
-                JR @Station.XorItemRow.DrawBank1
+                JR Station.XorItemRow.DrawBank1
 
                 ; расчёт Width-2 полных байтов между двумя частичными краями
 FitRight:       LD A, B
@@ -98,7 +98,7 @@ FitRight:       LD A, B
                 LD E, #00
                 ; проверка левого отсечения по знаковому биту исходного X
                 BIT 7, (IX + FInterfaceItem.X)
-                JR Z, @Station.XorItemRow.DrawBank1                             ; переход, если X неотрицателен, сохранить оба частичных края
+                JR Z, Station.XorItemRow.DrawBank1                              ; переход, если X неотрицателен, сохранить оба частичных края
 
                 ; расчёт Width+X-1 полных байтов после отсечения левого края
                 INC A
@@ -109,12 +109,12 @@ FitRight:       LD A, B
 DrawBank1:      LD B, A
                 ; выбор MAP в банке 1 с установленным битом ROM 1
                 LD A, #11
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; инверсия восьми строк реальным кодом MAP в выбранном банке 1
-                CALL @Map.XorSelectionBand.Entry
+                CALL Map.XorSelectionBand.Entry
                 ; возврат станционного банка 0 с сохранением принудительного ROM 1
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 endmodule

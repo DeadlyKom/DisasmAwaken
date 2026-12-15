@@ -1,8 +1,8 @@
                 module Action
                 module AllocateLargeEffect
-                ; Документация [алгоритм и проверка](../../Docs/ActionLargeEffectContinuation.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLargeEffectContinuation.md)
                 ; -----------------------------------------
-                ; Выделение большого эффекта и создание дочерних записей перед освобождением объекта
+                ; выделение большого эффекта и создание дочерних записей перед освобождением объекта
                 ; исходная запись 17, адреса EA3D..EAE8
                 ; In:
                 ;   HL содержит заголовок модели, DE и BC числовых аргументов не задают, альтернативный AF учитывается при отказе выделения эффекта
@@ -30,56 +30,56 @@
                 ;   ROM синтетическая, значения 0000 и 0100 различаются, соседний адрес после образца FF равен 0100, а не 0000
                 ;   полное произведение входов, аппаратные IRQ, точные T, сборка и нативная игра не доказаны
                 ; -----------------------------------------
-                ; Передача режима из заголовка и трёх слов исходной записи в VOXAL.
+                ; передача режима из заголовка и трёх слов исходной записи в VOXAL.
 Entry:          LD A, H
                 EX AF, AF'
-                LD L, (IX + @FActionRecord.Components.Component0.Low)
-                LD H, (IX + @FActionRecord.Components.Component0.High)
-                LD E, (IX + @FActionRecord.Components.Component1.Low)
-                LD D, (IX + @FActionRecord.Components.Component1.High)
-                LD C, (IX + @FActionRecord.Components.Component2.Low)
-                LD B, (IX + @FActionRecord.Components.Component2.High)
+                LD L, (IX + FActionRecord.Components.Component0.Low)
+                LD H, (IX + FActionRecord.Components.Component0.High)
+                LD E, (IX + FActionRecord.Components.Component1.Low)
+                LD D, (IX + FActionRecord.Components.Component1.High)
+                LD C, (IX + FActionRecord.Components.Component2.Low)
+                LD B, (IX + FActionRecord.Components.Component2.High)
                 LD A, #08
                 EXX
-                LD HL, @Voxel.CreateLargeEffect.Entry
+                LD HL, Voxel.CreateLargeEffect.Entry
                 PUSH IX
-                CALL @Action.DispatchBank3Callback.Entry
+                CALL Action.DispatchBank3Callback.Entry
                 POP IX
-                ; Включение кадрового обхода эффектов независимо от результата выделения.
+                ; включение кадрового обхода эффектов независимо от результата выделения.
                 LD A, #01
                 LD (#6D39), A
-                ; Проверка оставшейся длительности обхода.
+                ; проверка оставшейся длительности обхода.
                 LD A, (#6D3D)
                 CP #10
-                JR NC, @Action.AllocateLargeEffect.CheckClass                   ; переход, если общий счётчик уже не меньше #10
+                JR NC, .CheckClass                                              ; переход, если общий счётчик уже не меньше #10
 
                 LD A, #10
                 LD (#6D3D), A
-                ; Проверка класса перед созданием дочерних записей.
-CheckClass:     LD A, (IX + @FActionRecord.ClassCode)
+                ; проверка класса перед созданием дочерних записей.
+.CheckClass     LD A, (IX + FActionRecord.ClassCode)
                 CP #10
-                JP NC, @Action.AllocateLargeEffect.ReleaseObject                ; переход, если класс не меньше #10, дочерние записи не создаются
+                JP NC, .ReleaseObject                                           ; переход, если класс не меньше #10, дочерние записи не создаются
 
-                ; Подготовка сканирования списка и счётчика от двух до пяти по R.
-                LD HL, @ActionObjectRecords.Record00.Components.Component0.High - @FActionRecord
+                ; подготовка сканирования списка и счётчика от двух до пяти по R.
+                LD HL, ActionObjectRecords.Record00.Components.Component0.High - FActionRecord
                 LD A, R
                 AND #03
                 ADD A, #02
-SaveCount:      EX AF, AF'
+.SaveCount      EX AF, AF'
                 LD DE, #0040
-                ; Поиск записи со старшим байтом первой компоненты #80.
-FindSlot:       ADD HL, DE
+                ; поиск записи со старшим байтом первой компоненты #80.
+.FindSlot       ADD HL, DE
                 LD A, (HL)
                 CP #80
-                JP NZ, @Action.AllocateLargeEffect.FindSlot                     ; переход, если проверенная запись занята
+                JP NZ, .FindSlot                                                ; переход, если проверенная запись занята
 
-                ; Проверка младшего байта найденного маркера.
+                ; проверка младшего байта найденного маркера.
                 DEC HL
                 LD A, (HL)
                 CP #80
-                JP Z, @Action.AllocateLargeEffect.ReleaseObject                 ; переход, если достигнут конечный маркер #8080
+                JP Z, .ReleaseObject                                            ; переход, если достигнут конечный маркер #8080
 
-                ; Копирование трёх слов исходного объекта в найденную запись.
+                ; копирование трёх слов исходного объекта в найденную запись.
                 LD D, IXH
                 LD E, IXL
                 EX DE, HL
@@ -89,7 +89,7 @@ FindSlot:       ADD HL, DE
                 LDI
                 LDI
                 LDI
-                ; Инициализация постоянных полей дочерней записи.
+                ; инициализация постоянных полей дочерней записи.
                 LD A, #B8
                 LD (DE), A
                 INC E
@@ -103,7 +103,7 @@ FindSlot:       ADD HL, DE
                 XOR A
                 LD (DE), A
                 INC E
-                ; Выбор двух соседних байтов ROM по текущему R.
+                ; выбор двух соседних байтов ROM по текущему R.
                 LD A, R
                 LD C, A
                 LD B, #00
@@ -115,7 +115,7 @@ FindSlot:       ADD HL, DE
                 LD (DE), A
                 INC E
                 INC E
-                ; Формирование кода из пяти младших битов R и ChildMask.
+                ; формирование кода из пяти младших битов R и ChildMask.
                 LD A, R
                 AND #1F
                 OR #A0
@@ -123,7 +123,7 @@ FindSlot:       ADD HL, DE
                 INC E
                 INC E
                 LD A, #10
-                ; Запись класса #10, DE указывает ClassCode по смещению #12 созданной записи.
+                ; запись класса #10, DE указывает ClassCode по смещению #12 созданной записи.
                 LD (DE), A
                 INC E
                 LD (DE), A
@@ -135,18 +135,18 @@ FindSlot:       ADD HL, DE
                 XOR A
                 INC E
                 LD (DE), A
-                ; Возврат указателя к старшему байту первой компоненты созданной записи.
+                ; возврат указателя к старшему байту первой компоненты созданной записи.
                 LD BC, #FFEB
                 EX DE, HL
                 ADD HL, BC
                 EX AF, AF'
                 DEC A
-                JP NZ, @Action.AllocateLargeEffect.SaveCount                    ; переход, если запрошены ещё дочерние записи
+                JP NZ, .SaveCount                                               ; переход, если запрошены ещё дочерние записи
 
-                ; Выбор звукового потока канала B и передача в освобождение объекта.
-ReleaseObject:  LD HL, @ActionAyStreams.WaitLoopRow00
-                LD (@ActionAyEffectsState.CursorB), HL
-                JP @Action.MarkRecordForReuse.Entry
+                ; выбор звукового потока канала B и передача в освобождение объекта.
+.ReleaseObject  LD HL, ActionAyStreams.WaitLoopRow00
+                LD (ActionAyEffectsState.CursorB), HL
+                JP Action.MarkRecordForReuse.Entry
 
                 endmodule
                 endmodule

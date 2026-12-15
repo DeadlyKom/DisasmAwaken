@@ -1,9 +1,9 @@
                 module Text
                 module DispatchWriteField
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [таблицы, первое совпадение y и стек ошибки](../../Docs/FieldDispatchers.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [таблицы, первое совпадение y и стек ошибки](../../Docs/FieldDispatchers.md)
                 ; -----------------------------------------
-                ; Выбор одного из семи создателей исполняемого писателя
+                ; выбор одного из семи создателей исполняемого писателя
                 ; исходная запись 5, файловые смещения #07C3..#07CF
                 ; In:
                 ;   BC - C сохраняемый контекст, IX - читаемый байт символа поля, CPU-стек допускает CALL FindToken
@@ -24,13 +24,13 @@
                 ;   вход передаёт управление DispatchToken настоящим JP, последовательного продолжения в следующем файле нет
                 ; -----------------------------------------
                 ; чтение символа поля перед поиском записи выбранной таблицы
-Entry:          LD A, (IX + @ScriptConst.Cursor)
+Entry:          LD A, (IX + ScriptConst.Cursor)
                 INC IX
                 ; выбор якоря за одной записью до соответствующей таблицы полей
-                LD HL, @ScriptTables.WriteAnchor
+                LD HL, ScriptTables.WriteAnchor
                 ; выбор числа физических записей, поиск остановится на первом совпадении
-                LD B, @ScriptConst.WriterCount
-                JP @Text.DispatchToken.Entry
+                LD B, ScriptConst.WriterCount
+                JP Text.DispatchToken.Entry
 
                 endmodule
                 endmodule

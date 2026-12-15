@@ -1,10 +1,10 @@
                 module Intro
                 module DrawFinalTextureFrame
-                ; Физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
-                ; Документация [прокручиваемая текстура](../../Docs/IntroScrolledFrame.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
+                ; документация [прокручиваемая текстура](../../Docs/IntroScrolledFrame.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
                 ; -----------------------------------------
-                ; Настройка смещения и параметров последнего текстурного эффекта вступления
+                ; настройка смещения и параметров последнего текстурного эффекта вступления
                 ; исходная запись 3, файловые смещения #031E..#032B
                 ; In:
                 ;   числовые регистровые аргументы не нужны, должны выполняться условия DrawScrolledTexture
@@ -27,10 +27,10 @@ Entry:          LD A, #16
                 ; задание двух независимых приращений FF, каждое уменьшает своё смещение на единицу modulo 64
                 LD DE, #FFFF
                 ; выбор двух встроенных записей фаз финального эффекта, их содержимое обновляется общим входом
-                LD HL, @IntroFinalTexturePhases.First
-                LD BC, @IntroFinalTexturePhases.Second
+                LD HL, IntroFinalTexturePhases.First
+                LD BC, IntroFinalTexturePhases.Second
                 ; передача аргументов общему рисователю с сохранением внешнего адреса возврата
-                JP @Intro.DrawScrolledTexture.Entry
+                JP Intro.DrawScrolledTexture.Entry
 
 
                 endmodule

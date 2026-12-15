@@ -1,14 +1,14 @@
                 module ArchiveStartKeys
-                ; Документация [клавиши и селекторы](../../../Docs/BankArchiveTileLayers.md)
+                ; документация [клавиши и селекторы](../../../Docs/BankArchiveTileLayers.md)
                 ; клавиша D, увеличение младшего индекса левой стороны
 KeyD:           FArchiveStartKey {
                     #04,                                                        ; LatchCode
                     #03,                                                        ; Limit
-                    @ArchiveStartData.Frame.LeftKeyLatch,                       ; Latch
-                    @ArchiveStartData.Frame.LeftMinor,                          ; Selector
+                    ArchiveStartData.Frame.LeftKeyLatch,                        ; Latch
+                    ArchiveStartData.Frame.LeftMinor,                           ; Selector
                     #01,                                                        ; Step
-                    @ArchiveStart.CommitLeftRoute.Entry,                        ; Commit
-                    @ArchiveStart.PrepareLeftLayerUpdate.Entry,                 ; Redraw
+                    ArchiveStart.CommitLeftRoute.Entry,                         ; Commit
+                    ArchiveStart.PrepareLeftLayerUpdate.Entry,                  ; Redraw
                     #00                                                         ; Side
                 }
 
@@ -16,11 +16,11 @@ KeyD:           FArchiveStartKey {
 KeyA:           FArchiveStartKey {
                     #03,                                                        ; LatchCode
                     #00,                                                        ; Limit
-                    @ArchiveStartData.Frame.LeftKeyLatch,                       ; Latch
-                    @ArchiveStartData.Frame.LeftMinor,                          ; Selector
+                    ArchiveStartData.Frame.LeftKeyLatch,                        ; Latch
+                    ArchiveStartData.Frame.LeftMinor,                           ; Selector
                     #FF,                                                        ; Step
-                    @ArchiveStart.CommitLeftRoute.Entry,                        ; Commit
-                    @ArchiveStart.PrepareLeftLayerUpdate.Entry,                 ; Redraw
+                    ArchiveStart.CommitLeftRoute.Entry,                         ; Commit
+                    ArchiveStart.PrepareLeftLayerUpdate.Entry,                  ; Redraw
                     #00                                                         ; Side
                 }
 
@@ -28,11 +28,11 @@ KeyA:           FArchiveStartKey {
 KeyS:           FArchiveStartKey {
                     #02,                                                        ; LatchCode
                     #02,                                                        ; Limit
-                    @ArchiveStartData.Frame.LeftKeyLatch,                       ; Latch
-                    @ArchiveStartData.Frame.LeftMajor,                          ; Selector
+                    ArchiveStartData.Frame.LeftKeyLatch,                        ; Latch
+                    ArchiveStartData.Frame.LeftMajor,                           ; Selector
                     #01,                                                        ; Step
-                    @ArchiveStart.CommitLeftRoute.Entry,                        ; Commit
-                    @ArchiveStart.PrepareLeftLayerUpdate.Entry,                 ; Redraw
+                    ArchiveStart.CommitLeftRoute.Entry,                         ; Commit
+                    ArchiveStart.PrepareLeftLayerUpdate.Entry,                  ; Redraw
                     #00                                                         ; Side
                 }
 
@@ -40,11 +40,11 @@ KeyS:           FArchiveStartKey {
 KeyW:           FArchiveStartKey {
                     #01,                                                        ; LatchCode
                     #00,                                                        ; Limit
-                    @ArchiveStartData.Frame.LeftKeyLatch,                       ; Latch
-                    @ArchiveStartData.Frame.LeftMajor,                          ; Selector
+                    ArchiveStartData.Frame.LeftKeyLatch,                        ; Latch
+                    ArchiveStartData.Frame.LeftMajor,                           ; Selector
                     #FF,                                                        ; Step
-                    @ArchiveStart.CommitLeftRoute.Entry,                        ; Commit
-                    @ArchiveStart.PrepareLeftLayerUpdate.Entry,                 ; Redraw
+                    ArchiveStart.CommitLeftRoute.Entry,                         ; Commit
+                    ArchiveStart.PrepareLeftLayerUpdate.Entry,                  ; Redraw
                     #00                                                         ; Side
                 }
 
@@ -52,11 +52,11 @@ KeyW:           FArchiveStartKey {
 KeyI:           FArchiveStartKey {
                     #04,                                                        ; LatchCode
                     #03,                                                        ; Limit
-                    @ArchiveStartData.Frame.RightKeyLatch,                      ; Latch
-                    @ArchiveStartData.Frame.RightMinor,                         ; Selector
+                    ArchiveStartData.Frame.RightKeyLatch,                       ; Latch
+                    ArchiveStartData.Frame.RightMinor,                          ; Selector
                     #01,                                                        ; Step
-                    @ArchiveStart.CommitRightRoute.Entry,                       ; Commit
-                    @ArchiveStart.PrepareRightLayerUpdate.Entry,                ; Redraw
+                    ArchiveStart.CommitRightRoute.Entry,                        ; Commit
+                    ArchiveStart.PrepareRightLayerUpdate.Entry,                 ; Redraw
                     #01                                                         ; Side
                 }
 
@@ -64,11 +64,11 @@ KeyI:           FArchiveStartKey {
 KeyY:           FArchiveStartKey {
                     #03,                                                        ; LatchCode
                     #00,                                                        ; Limit
-                    @ArchiveStartData.Frame.RightKeyLatch,                      ; Latch
-                    @ArchiveStartData.Frame.RightMinor,                         ; Selector
+                    ArchiveStartData.Frame.RightKeyLatch,                       ; Latch
+                    ArchiveStartData.Frame.RightMinor,                          ; Selector
                     #FF,                                                        ; Step
-                    @ArchiveStart.CommitRightRoute.Entry,                       ; Commit
-                    @ArchiveStart.PrepareRightLayerUpdate.Entry,                ; Redraw
+                    ArchiveStart.CommitRightRoute.Entry,                        ; Commit
+                    ArchiveStart.PrepareRightLayerUpdate.Entry,                 ; Redraw
                     #01                                                         ; Side
                 }
 
@@ -76,11 +76,11 @@ KeyY:           FArchiveStartKey {
 KeyU:           FArchiveStartKey {
                     #02,                                                        ; LatchCode
                     #02,                                                        ; Limit
-                    @ArchiveStartData.Frame.RightKeyLatch,                      ; Latch
-                    @ArchiveStartData.Frame.RightMajor,                         ; Selector
+                    ArchiveStartData.Frame.RightKeyLatch,                       ; Latch
+                    ArchiveStartData.Frame.RightMajor,                          ; Selector
                     #01,                                                        ; Step
-                    @ArchiveStart.CommitRightRoute.Entry,                       ; Commit
-                    @ArchiveStart.PrepareRightLayerUpdate.Entry,                ; Redraw
+                    ArchiveStart.CommitRightRoute.Entry,                        ; Commit
+                    ArchiveStart.PrepareRightLayerUpdate.Entry,                 ; Redraw
                     #01                                                         ; Side
                 }
 
@@ -88,11 +88,11 @@ KeyU:           FArchiveStartKey {
 Key7:           FArchiveStartKey {
                     #01,                                                        ; LatchCode
                     #00,                                                        ; Limit
-                    @ArchiveStartData.Frame.RightKeyLatch,                      ; Latch
-                    @ArchiveStartData.Frame.RightMajor,                         ; Selector
+                    ArchiveStartData.Frame.RightKeyLatch,                       ; Latch
+                    ArchiveStartData.Frame.RightMajor,                          ; Selector
                     #FF,                                                        ; Step
-                    @ArchiveStart.CommitRightRoute.Entry,                       ; Commit
-                    @ArchiveStart.PrepareRightLayerUpdate.Entry,                ; Redraw
+                    ArchiveStart.CommitRightRoute.Entry,                        ; Commit
+                    ArchiveStart.PrepareRightLayerUpdate.Entry,                 ; Redraw
                     #01                                                         ; Side
                 }
 

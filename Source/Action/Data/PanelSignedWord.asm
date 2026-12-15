@@ -1,5 +1,5 @@
                 module ActionPanelSignedWord
-                ; Документация [физическое состояние панели](../../../Docs/ActionPanelPhysicalData.md)
+                ; документация [физическое состояние панели](../../../Docs/ActionPanelPhysicalData.md)
                 assert $ == #A78F
                 ; -----------------------------------------
                 ; исходная физическая запись Value

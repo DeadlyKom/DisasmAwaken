@@ -1,7 +1,7 @@
                 module Map
                 module DrawVariantCluster
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [счётчик в AF', движение курсоров, мигание, шесть потоков и трёхстрочные фазы](../../Docs/AnimatedVariants.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [счётчик в AF', движение курсоров, мигание, шесть потоков и трёхстрочные фазы](../../Docs/AnimatedVariants.md)
                 ; -----------------------------------------
                 ; XOR центральной пятистрочной метки и последовательная анимация не более шести вариантов
                 ; исходная запись 7, файловые смещения #0677..#06BF
@@ -15,7 +15,7 @@
                 ;   при подсчёте R отсутствуют принятые IRQ и NMI
                 ; Out:
                 ;   Count получает входной A, AF' первоначально получает входной AF, затем выполняются счётчик и курсоры обёрток
-                ;   XOR центра использует пять масок 1C,3E,3E,3E,1C, начиная с четвёртого добавления к старшему байту адреса начала
+                ;   XOR центра использует пять масок 1C, 3E, 3E, 3E, 1C, начиная с четвёртого добавления к старшему байту адреса начала
                 ;   BC - Base=(8*(((D+4)&FF)*256+((E+4)&FF))+0603)&FFFF, C есть BaseX, B есть BaseY
                 ;   после центра исполнение без CALL переходит в AnimateVariant0, возвращаемые HL, DE, AF и AF' определяются последним обработанным вариантом
                 ;   обновлены реально прочитанные курсоры, SpriteSource и маска мигания при выбранных ресурсах
@@ -33,15 +33,15 @@
                 ;   bit7 R сохранён, младшие 7 бит увеличены на полный счёт M1 по модулю 128
                 ; -----------------------------------------
                 ; сохранение исходного количества в общем операнде селектора ресурсов
-Entry:          LD (@MapVariantState.Count), A
+Entry:          LD (MapVariantState.Count), A
                 ; перенос входного количества и Carry в AF' для счётчика последовательных обёрток
                 EX AF, AF'
                 ; расчёт младшего байта начала как (E+4)&FF без переноса в Y
-                LD A, @MapVariantConst.TileBias
+                LD A, MapVariantConst.TileBias
                 ADD A, E
                 LD L, A
                 ; расчёт старшего байта начала как (D+4)&FF перед общим словным масштабом
-                LD A, @MapVariantConst.TileBias
+                LD A, MapVariantConst.TileBias
                 ADD A, D
                 LD H, A
                 ; масштабирование упакованного слова в восемь раз, переносы между байтами сохраняются
@@ -53,7 +53,7 @@ Entry:          LD (@MapVariantState.Count), A
                 EX DE, HL
                 ; поиск экранного адреса по старшему Y и младшему X масштабированного начала
                 LD L, D
-                LD H, @StationScreenPage.RowHigh
+                LD H, StationScreenPage.RowHigh
                 LD D, (HL)
                 INC H
                 LD A, (HL)
@@ -89,7 +89,7 @@ Entry:          LD (@MapVariantState.Count), A
                 LD A, L
                 ADD A, #20
                 LD L, A
-                JR C, @Map.DrawVariantCluster.DrawCentreFoot                    ; переход, если прибавление 20 к младшему адресу дало перенос, коррекция старшего байта не нужна
+                JR C, Map.DrawVariantCluster.DrawCentreFoot                     ; переход, если прибавление 20 к младшему адресу дало перенос, коррекция старшего байта не нужна
 
                 LD A, H
                 SUB #08
@@ -100,11 +100,11 @@ DrawCentreFoot: LD A, #1C
                 LD (HL), A
                 ; восстановление упакованного масштабированного начала и расчёт Base с добавлением 0603 целым словом
                 POP HL
-                LD BC, @MapVariantConst.TargetBias
+                LD BC, MapVariantConst.TargetBias
                 ADD HL, BC
                 LD B, H
                 LD C, L
-                ; JP @Map.AnimateVariant0.Entry, продолжение в AnimateVariant0.asm
+                ; JP Map.AnimateVariant0.Entry, продолжение в AnimateVariant0.asm
 
                 endmodule
                 endmodule

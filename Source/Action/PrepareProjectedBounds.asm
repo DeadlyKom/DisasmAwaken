@@ -1,8 +1,8 @@
                 module Action
                 module PrepareProjectedBounds
-                ; Документация [допуск и координаты](../../Docs/ActionProjectedBounds.md)
+                ; документация [допуск и координаты](../../Docs/ActionProjectedBounds.md)
                 ; -----------------------------------------
-                ; Фильтрация старших байтов координат и подготовка допуска, знакового X и модулей двух проекций
+                ; фильтрация старших байтов координат и подготовка допуска, знакового X и модулей двух проекций
                 ; исходная запись 17, код ACTION банка 0, адреса E299..E30E
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, исходные HL, DE и B сохраняются только до первого отношения
@@ -32,62 +32,62 @@
                 ;   игровой смысл CompanionMask и полный предшествующий обход ещё не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Отбор по старшим байтам координат
-                ; Проверка знака старшего байта Output0 перед его байтовым модулем.
-Entry:          LD A, (@ActionPatchedVectorState.Output0 + 1)
+                ; отбор по старшим байтам координат
+                ; проверка знака старшего байта Output0 перед его байтовым модулем.
+Entry:          LD A, (ActionPatchedVectorState.Output0 + 1)
                 AND A
-                JP P, @Action.PrepareProjectedBounds.CheckHighX                 ; переход, если старший байт Output0 неотрицателен, байтовый модуль уже получен
+                JP P, .CheckHighX                                               ; переход, если старший байт Output0 неотрицателен, байтовый модуль уже получен
 
                 NEG
-                ; Проверка байтового модуля старшей части X относительно HighByteLimit.
-CheckHighX:     CP @ActionProjectedBoundsConst.HighByteLimit
-                JP NC, @Action.InsertRenderQueue.Entry                          ; переход, если модуль старшего байта Output0 не меньше 10, пропустить этот расчёт
+                ; проверка байтового модуля старшей части X относительно HighByteLimit.
+.CheckHighX     CP ActionProjectedBoundsConst.HighByteLimit
+                JP NC, Action.InsertRenderQueue.Entry                           ; переход, если модуль старшего байта Output0 не меньше 10, пропустить этот расчёт
 
-                ; Проверка знака старшего байта Output1 перед его байтовым модулем.
-                LD A, (@ActionPatchedVectorState.Output1 + 1)
+                ; проверка знака старшего байта Output1 перед его байтовым модулем.
+                LD A, (ActionPatchedVectorState.Output1 + 1)
                 AND A
-                JP P, @Action.PrepareProjectedBounds.CheckHighY                 ; переход, если старший байт Output1 неотрицателен, байтовый модуль уже получен
+                JP P, .CheckHighY                                               ; переход, если старший байт Output1 неотрицателен, байтовый модуль уже получен
 
                 NEG
-                ; Проверка байтового модуля старшей части Y относительно того же HighByteLimit.
-CheckHighY:     CP @ActionProjectedBoundsConst.HighByteLimit
-                JP NC, @Action.InsertRenderQueue.Entry                          ; переход, если модуль старшего байта Output1 не меньше 10, пропустить этот расчёт
+                ; проверка байтового модуля старшей части Y относительно того же HighByteLimit.
+.CheckHighY     CP ActionProjectedBoundsConst.HighByteLimit
+                JP NC, Action.InsertRenderQueue.Entry                           ; переход, если модуль старшего байта Output1 не меньше 10, пропустить этот расчёт
 
                 ; -----------------------------------------
-                ; Проверка пересечения масок отбора
-                ; Расчёт Gate AND CompanionMask по полным байтам, не по признакам их ненулевого значения.
-                LD A, (@ActionProjectedCaptureState.Gate)
+                ; проверка пересечения масок отбора
+                ; расчёт Gate AND CompanionMask по полным байтам, не по признакам их ненулевого значения.
+                LD A, (ActionProjectedCaptureState.Gate)
                 LD C, A
-                LD A, (@ActionProjectedBoundsState.CompanionMask)
+                LD A, (ActionProjectedBoundsState.CompanionMask)
                 AND C
-                JP NZ, @Action.InsertRenderQueue.Entry                          ; переход, если Gate и CompanionMask имеют общий установленный бит, расчёт не выполнять
+                JP NZ, Action.InsertRenderQueue.Entry                           ; переход, если Gate и CompanionMask имеют общий установленный бит, расчёт не выполнять
 
                 ; -----------------------------------------
-                ; Расчёт допуска
-                ; Подготовка Output2 как знаменателя и изменяемого ScaledBound как числителя первого отношения.
-                LD DE, (@ActionPatchedVectorState.Output2)
+                ; расчёт допуска
+                ; подготовка Output2 как знаменателя и изменяемого ScaledBound как числителя первого отношения.
+                LD DE, (ActionPatchedVectorState.Output2)
                 LD HL, #0000
-                CALL @Action.DivideScaledLogarithmic.Entry
-                JP C, @Action.InsertRenderQueue.Entry                           ; переход, если первое отношение вернуло Carry, выходные слова не обновлять
+                CALL Action.DivideScaledLogarithmic.Entry
+                JP C, Action.InsertRenderQueue.Entry                            ; переход, если первое отношение вернуло Carry, выходные слова не обновлять
 
-                ; Расчёт арифметической половины слова отношения и сохранение в Limit, знаковый бит не отбрасывается.
+                ; расчёт арифметической половины слова отношения и сохранение в Limit, знаковый бит не отбрасывается.
                 SRA H
                 RR L
-                LD (@ActionProjectedCaptureState.Limit), HL
+                LD (ActionProjectedCaptureState.Limit), HL
                 ; -----------------------------------------
-                ; Расчёт знакового X и его модуля
-                ; Подготовка исходного Output0 и того же Output2 для второго отношения.
-                LD DE, (@ActionPatchedVectorState.Output2)
-                LD HL, (@ActionPatchedVectorState.Output0)
-                CALL @Action.DivideScaledLogarithmic.Entry
-                JP C, @Action.InsertRenderQueue.Entry                           ; переход, если отношение X вернуло Carry, сохранить уже обновлённый Limit
+                ; расчёт знакового X и его модуля
+                ; подготовка исходного Output0 и того же Output2 для второго отношения.
+                LD DE, (ActionPatchedVectorState.Output2)
+                LD HL, (ActionPatchedVectorState.Output0)
+                CALL Action.DivideScaledLogarithmic.Entry
+                JP C, Action.InsertRenderQueue.Entry                            ; переход, если отношение X вернуло Carry, сохранить уже обновлённый Limit
 
-                ; Сохранение знакового ProjectedX до вычисления модуля.
-                LD (@ActionProjectedCaptureState.ProjectedX), HL
+                ; сохранение знакового ProjectedX до вычисления модуля.
+                LD (ActionProjectedCaptureState.ProjectedX), HL
                 BIT 7, H
-                JR Z, @Action.PrepareProjectedBounds.StoreAbsX                  ; переход, если отношение X неотрицательно, модуль уже получен
+                JR Z, .StoreAbsX                                                ; переход, если отношение X неотрицательно, модуль уже получен
 
-                ; Расчёт модуля отрицательного X по модулю 65536.
+                ; расчёт модуля отрицательного X по модулю 65536.
                 LD A, L
                 CPL
                 LD L, A
@@ -95,23 +95,23 @@ CheckHighY:     CP @ActionProjectedBoundsConst.HighByteLimit
                 CPL
                 LD H, A
                 INC HL
-                ; Сохранение AbsoluteX для последующего отбора, знак отдельно остаётся в ProjectedX.
-StoreAbsX:      LD (@ActionProjectedBoundsState.AbsoluteX), HL
+                ; сохранение AbsoluteX для последующего отбора, знак отдельно остаётся в ProjectedX.
+.StoreAbsX      LD (ActionProjectedBoundsState.AbsoluteX), HL
                 ; -----------------------------------------
-                ; Расчёт знакового Y и его модуля
-                ; Подготовка Output1 и Output2 для третьего отношения.
-                LD DE, (@ActionPatchedVectorState.Output2)
-                LD HL, (@ActionPatchedVectorState.Output1)
-                CALL @Action.DivideScaledLogarithmic.Entry
-                JP C, @Action.InsertRenderQueue.Entry                           ; переход, если отношение Y вернуло Carry, сохранить Limit, ProjectedX и AbsoluteX
+                ; расчёт знакового Y и его модуля
+                ; подготовка Output1 и Output2 для третьего отношения.
+                LD DE, (ActionPatchedVectorState.Output2)
+                LD HL, (ActionPatchedVectorState.Output1)
+                CALL Action.DivideScaledLogarithmic.Entry
+                JP C, Action.InsertRenderQueue.Entry                            ; переход, если отношение Y вернуло Carry, сохранить Limit, ProjectedX и AbsoluteX
 
-                ; Сохранение знакового Y в DE перед вычислением модуля в HL.
+                ; сохранение знакового Y в DE перед вычислением модуля в HL.
                 LD D, H
                 LD E, L
                 BIT 7, H
-                JR Z, @Action.PrepareProjectedBounds.StoreAbsY                  ; переход, если отношение Y неотрицательно, модуль уже получен
+                JR Z, .StoreAbsY                                                ; переход, если отношение Y неотрицательно, модуль уже получен
 
-                ; Расчёт модуля отрицательного Y по модулю 65536, DE сохраняет знаковый результат.
+                ; расчёт модуля отрицательного Y по модулю 65536, DE сохраняет знаковый результат.
                 LD A, L
                 CPL
                 LD L, A
@@ -119,9 +119,9 @@ StoreAbsX:      LD (@ActionProjectedBoundsState.AbsoluteX), HL
                 CPL
                 LD H, A
                 INC HL
-                ; Сохранение AbsoluteY перед последовательным продолжением в CaptureProjectedRecord.
-StoreAbsY:      LD (@ActionProjectedBoundsState.AbsoluteY), HL
-                ; JP @Action.CaptureProjectedRecord.Entry, продолжение в CaptureProjectedRecord.asm
+                ; сохранение AbsoluteY перед последовательным продолжением в CaptureProjectedRecord.
+.StoreAbsY      LD (ActionProjectedBoundsState.AbsoluteY), HL
+                ; JP Action.CaptureProjectedRecord.Entry, продолжение в CaptureProjectedRecord.asm
 
                 ; -----------------------------------------
                 endmodule

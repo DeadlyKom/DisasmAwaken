@@ -1,9 +1,9 @@
                 module Intro
                 module DrawScrolledTexture
-                ; Документация [прокручиваемая текстура](../../Docs/IntroScrolledFrame.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [прокручиваемая текстура](../../Docs/IntroScrolledFrame.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
                 ; -----------------------------------------
-                ; Обновление двух смещений modulo 64, выбор строки текстуры и вывод двух половин кадра
+                ; обновление двух смещений modulo 64, выбор строки текстуры и вывод двух половин кадра
                 ; исходная запись 3, файловые смещения #03A3..#03E1
                 ; In:
                 ;   HL, BC указывают две записи FTexturePhase, DE содержит независимые приращения, D первого смещения и E второго
@@ -31,44 +31,44 @@
                 ;   произвольные указатели, все пары приращений, времена IRQ, точный R и нативный запуск не входят в проверенный профиль
                 ; -----------------------------------------
                 ; ожидание кадрового IRQ с сохранением аргументов, по возврате IFF=0
-Entry:          CALL @Intro.WaitInterrupt.Entry
+Entry:          CALL Intro.WaitInterrupt.Entry
                 ; сохранение указателя второй фазы до замены BC адресом порта 7FFD
                 PUSH BC
-                CALL @Intro.SelectMemoryPage.Entry
+                CALL Intro.SelectMemoryPage.Entry
                 ; расчёт первого независимого смещения modulo 64, перенос не меняет SourceHigh
-                LD A, (@IntroScrolledState.SourceLow)
+                LD A, (IntroScrolledState.SourceLow)
                 ADD A, D
                 AND #3F
-                LD (@IntroScrolledState.SourceLow), A
+                LD (IntroScrolledState.SourceLow), A
                 ; расчёт второго смещения по модулю 64 с сохранением старшего бита страницы #80
-                LD A, (@IntroScrolledState.SourceHigh)
+                LD A, (IntroScrolledState.SourceHigh)
                 ADD A, E
                 AND #3F
                 OR #80
-                LD (@IntroScrolledState.SourceHigh), A
+                LD (IntroScrolledState.SourceHigh), A
                 ; обновление первого состояния, старший байт задаёт младшую часть адреса выборок
-                CALL @Intro.AdvanceParameters.Entry
+                CALL Intro.AdvanceParameters.Entry
                 SUB #60
                 ADD A, A
-                LD (@IntroScrolledState.PointerLow), A
+                LD (IntroScrolledState.PointerLow), A
                 ; получение второго указателя состояния из сохранённого BC
                 POP HL
-                CALL @Intro.AdvanceParameters.Entry
+                CALL Intro.AdvanceParameters.Entry
                 ADD A, #50
-                LD (@IntroScrolledState.PointerHigh), A
+                LD (IntroScrolledState.PointerHigh), A
                 ; подготовка первой страницы назначения выборщика в его рабочем наборе
                 LD D, #80
                 EXX
-                ; чтение обновлённого курсора из операнда LD HL,nn, исходное значение CD40
+                ; чтение обновлённого курсора из операнда LD HL, nn, исходное значение CD40
                 LD HL, #CD40
                 ; первые 16 строк продолжают работать с IFF=1 после AdvanceParameters, следующий IRQ исключён предусловием
-                CALL @Intro.SampleTextureRows.Entry
+                CALL Intro.SampleTextureRows.Entry
                 ; ожидание между двумя половинами сохраняет продвинутый курсор и возвращает IFF=0
-                CALL @Intro.WaitInterrupt.Entry
+                CALL Intro.WaitInterrupt.Entry
                 ; следующие 16 строк используют курсор и страницу назначения после первой выборки без повторной инициализации
-                CALL @Intro.SampleTextureRows.Entry
+                CALL Intro.SampleTextureRows.Entry
                 ; передача общему чередующемуся выводу с внешним адресом возврата всей процедуры
-                JP @Intro.PresentInterlacedFrame.Entry
+                JP Intro.PresentInterlacedFrame.Entry
 
 
                 endmodule

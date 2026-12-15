@@ -1,8 +1,8 @@
                 module Action
                 module RequestStationReturn
-                ; Документация [команда возврата к станции](../../Docs/ActionStationReturnCommand.md)
+                ; документация [команда возврата к станции](../../Docs/ActionStationReturnCommand.md)
                 ; -----------------------------------------
-                ; Однократная команда возврата к станции с переходом в банковый подготовитель загрузки
+                ; однократная команда возврата к станции с переходом в банковый подготовитель загрузки
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 7606..7629
                 ; In:
                 ;   HL, DE и BC задают сохраняемый на отказе контекст, AF входного аргумента не задаёт
@@ -28,31 +28,31 @@
                 ;   1792 сценария исполняют настоящий банковый переход и три LDIR, сверены точные регистры включая R, все банки RAM и кратность записей
                 ;   проверка останавливается перед первой инструкцией перенесённого кода 4200, TR-DOS и загрузка STATIONF этой моделью не исполняются
                 ; -----------------------------------------
-                ; Проверка задержки перед однократным запросом возврата к станции.
-Entry:          LD A, (@ActionMissileLaunchState.CommandDelay)
+                ; проверка задержки перед однократным запросом возврата к станции.
+Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 AND A
                 RET NZ                                                          ; выход, если CommandDelay ненулевой, состояние сохранить
 
-                ; Выбор исходного звукового потока до проверки наличия оборудования.
-                LD HL, @ActionStationReturnConst.Sound
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Обновление задержки независимо от последующего отказа по оборудованию.
-                LD A, @ActionStationReturnConst.Delay
-                LD (@ActionMissileLaunchState.CommandDelay), A
-                ; Проверка полного кода ReturnSystem.Value, только FF запрещает переход.
-                LD A, (@ActionShipEquipment.ReturnSystem.Value)
+                ; выбор исходного звукового потока до проверки наличия оборудования.
+                LD HL, ActionStationReturnConst.Sound
+                LD (ActionAyEffectState.CursorA), HL
+                ; обновление задержки независимо от последующего отказа по оборудованию.
+                LD A, ActionStationReturnConst.Delay
+                LD (ActionMissileLaunchState.CommandDelay), A
+                ; проверка полного кода ReturnSystem.Value, только FF запрещает переход.
+                LD A, (ActionShipEquipment.ReturnSystem.Value)
                 INC A
                 RET Z                                                           ; выход, если ReturnSystem.Value равен FF, уже выбранные поток и задержку сохранить
 
-                ; Списание системы возврата до сохранения состояния следующим банковым обработчиком.
-                LD A, @ActionStationReturnConst.SpentEquipment
-                LD (@ActionShipEquipment.ReturnSystem.Value), A
-                ; Выбор банка 1 с теневым экраном для настоящего подготовителя загрузки станции.
-                LD A, @ActionStationReturnConst.Page
-                LD BC, @Hardware.PagingPort
+                ; списание системы возврата до сохранения состояния следующим банковым обработчиком.
+                LD A, ActionStationReturnConst.SpentEquipment
+                LD (ActionShipEquipment.ReturnSystem.Value), A
+                ; выбор банка 1 с теневым экраном для настоящего подготовителя загрузки станции.
+                LD A, ActionStationReturnConst.Page
+                LD BC, Hardware.PagingPort
                 OUT (C), A
-                ; Передача в Controls без рамки CALL, подготовитель заменит CPU-стек и перейдёт в свою копию 4200.
-                JP @Controls.PrepareStationReload.Entry
+                ; передача в Controls без рамки CALL, подготовитель заменит CPU-стек и перейдёт в свою копию 4200.
+                JP Controls.PrepareStationReload.Entry
 
                 endmodule
                 endmodule

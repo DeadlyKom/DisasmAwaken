@@ -1,8 +1,8 @@
                 module D3D
                 module RenderPreviewInsideFaces
-                ; Документация [формат 0FFFNNNN и 1GMMNNNN, условные полилинии и точная композиция выходных регистров](../../Docs/PreviewFaceStream.md)
+                ; документация [формат 0FFFNNNN и 1GMMNNNN, условные полилинии и точная композиция выходных регистров](../../Docs/PreviewFaceStream.md)
                 ; -----------------------------------------
-                ; Обход граней и полилиний без отсечения с сохранённым кодом ориентации и тремя режимами рёбер
+                ; обход граней и полилиний без отсечения с сохранённым кодом ориентации и тремя режимами рёбер
                 ; исходная запись 6, банк 4, файловые смещения #1D4F..#1DFC
                 ; In:
                 ;   HL - поток заголовков и индексных байтов с завершающим нулём, значения индексов адресуют страницу C6
@@ -39,7 +39,7 @@
                 ;   вход DBE9 с отсекателями является другим алгоритмом и ещё требует отдельного разбора
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Заголовок и положительная грань
+                ; заголовок и положительная грань
                 ; -----------------------------------------
                 ; чтение заголовка без продвижения, нуль остаётся адресом возврата HL
 Entry:          LD A, (HL)
@@ -47,20 +47,20 @@ Entry:          LD A, (HL)
                 AND A
                 RET Z                                                           ; выход, если полный заголовок равен нулю, поток завершён
 
-                JP M, @D3D.RenderPreviewInsideFaces.Polyline                    ; переход, если bit7 установлен, обработать полилинию
+                JP M, D3D.RenderPreviewInsideFaces.Polyline                     ; переход, если bit7 установлен, обработать полилинию
 
                 ; извлечение числа индексных байтов положительной грани
-                AND @PreviewFaceStreamConst.CountMask
+                AND PreviewFaceStreamConst.CountMask
                 LD B, A
                 ; расчёт ориентации исходным определителем с выбором тройки по числу точек
-                CALL @D3D.ComputePreviewFaceOrientation.Entry
-                JP P, @D3D.RenderPreviewInsideFaces.RejectFace                  ; переход, если S ориентации сброшен, сохранить код отказа и пропустить грань
+                CALL D3D.ComputePreviewFaceOrientation.Entry
+                JP P, D3D.RenderPreviewInsideFaces.RejectFace                   ; переход, если S ориентации сброшен, сохранить код отказа и пропустить грань
 
                 ; обновление кода принятой ориентации нулём до рисования
                 XOR A
-                LD (@PreviewFaceGateState.Value.RejectCode), A
+                LD (PreviewFaceGateState.Value.RejectCode), A
                 ; -----------------------------------------
-                ; Копирование контура принятой грани
+                ; копирование контура принятой грани
                 ; -----------------------------------------
                 ; повторное чтение заголовка и переход к первому индексному байту
 CopyPolygon:    LD A, (HL)
@@ -70,17 +70,17 @@ CopyPolygon:    LD A, (HL)
                 RRCA
                 RRCA
                 RRCA
-                AND @PreviewFaceStreamConst.FillMask
+                AND PreviewFaceStreamConst.FillMask
                 ; обновление физического индекса заполнения
-                LD (@PreviewFillMode.Value.Index), A
+                LD (PreviewFillMode.Value.Index), A
                 ; выбор начала страницы пар колонка и строка
-                LD DE, @PreviewPolygonPrepConst.FirstPointRow - 1
+                LD DE, PreviewPolygonPrepConst.FirstPointRow - 1
                 ; расчёт и сохранение байтовой длины контура 2*N
                 LD A, B
                 ADD A, A
-                LD (@PreviewContourSize.Value.ByteCount), A
+                LD (PreviewContourSize.Value.ByteCount), A
                 ; выбор страницы записей FPreviewProjectedVertex
-                LD B, @PreviewFaceMathConst.VertexPage
+                LD B, PreviewFaceMathConst.VertexPage
                 ; возврат от байтовой длины к числу точек, чётное 2*N даёт Carry=0
                 RRCA
                 ; сохранение оставшегося числа точек в AF' перед чтением координат
@@ -106,17 +106,17 @@ CopyVertex:     EX AF, AF'
                 EX AF, AF'
                 ; расчёт оставшегося числа копируемых вершин
                 DEC A
-                JP NZ, @D3D.RenderPreviewInsideFaces.CopyVertex                 ; переход, если остались вершины, продолжить копирование координат
+                JP NZ, D3D.RenderPreviewInsideFaces.CopyVertex                  ; переход, если остались вершины, продолжить копирование координат
 
                 ; рисование настоящей заливки, HL указателя потока она сохраняет
-                CALL @D3D.FillPreviewPolygon.Entry
-                JP @D3D.RenderPreviewInsideFaces.Entry
+                CALL D3D.FillPreviewPolygon.Entry
+                JP D3D.RenderPreviewInsideFaces.Entry
 
                 ; обновление кода отказа по неотрицательному S, это не общий результат отсечения
 RejectFace:     LD A, #01
-                LD (@PreviewFaceGateState.Value.RejectCode), A
+                LD (PreviewFaceGateState.Value.RejectCode), A
                 ; -----------------------------------------
-                ; Пропуск записи
+                ; пропуск записи
                 ; -----------------------------------------
                 ; расчёт размера заголовка и N индексных байтов
 SkipRecord:     INC B
@@ -125,22 +125,22 @@ SkipRecord:     INC B
                 LD B, #00
                 ; продвижение к следующему заголовку записи
                 ADD HL, BC
-                JP @D3D.RenderPreviewInsideFaces.Entry
+                JP D3D.RenderPreviewInsideFaces.Entry
 
                 ; -----------------------------------------
-                ; Условная полилиния
+                ; условная полилиния
                 ; -----------------------------------------
                 ; извлечение числа точек отрицательной записи
-Polyline:       AND @PreviewFaceStreamConst.CountMask
+Polyline:       AND PreviewFaceStreamConst.CountMask
                 LD B, A
                 ; проверка bit6 заголовка для условного пропуска по предыдущей ориентации
-                BIT @PreviewFaceStreamConst.GateBit, (HL)
-                JR Z, @D3D.RenderPreviewInsideFaces.LineMode                    ; переход, если bit6 сброшен, рисовать полилинию независимо от предыдущей грани
+                BIT PreviewFaceStreamConst.GateBit, (HL)
+                JR Z, D3D.RenderPreviewInsideFaces.LineMode                     ; переход, если bit6 сброшен, рисовать полилинию независимо от предыдущей грани
 
                 ; чтение и проверка всего байта RejectCode, отдельные разряды не маскируются
-                LD A, (@PreviewFaceGateState.Value.RejectCode)
+                LD A, (PreviewFaceGateState.Value.RejectCode)
                 AND A
-                JR NZ, @D3D.RenderPreviewInsideFaces.SkipRecord                 ; переход, если предыдущая ориентация отвергнута ненулевым кодом, пропустить полилинию
+                JR NZ, D3D.RenderPreviewInsideFaces.SkipRecord                  ; переход, если предыдущая ориентация отвергнута ненулевым кодом, пропустить полилинию
 
                 ; расчёт числа сегментов N-1, автоматического замыкания нет
 LineMode:       DEC B
@@ -148,49 +148,49 @@ LineMode:       DEC B
                 LD A, (HL)
                 INC HL
                 ; извлечение двухбитового поля операции MM
-                AND @PreviewFaceStreamConst.LineModeMask
-                JR Z, @D3D.RenderPreviewInsideFaces.SelectAnd                   ; переход, если поле MM нулевое, выбрать AND и инверсные маски
+                AND PreviewFaceStreamConst.LineModeMask
+                JR Z, D3D.RenderPreviewInsideFaces.SelectAnd                    ; переход, если поле MM нулевое, выбрать AND и инверсные маски
 
                 ; проверка отдельного кода OR, оставшиеся 20 и 30 обозначают XOR
-                CP @PreviewFaceStreamConst.OrMode
-                JR Z, @D3D.RenderPreviewInsideFaces.SelectOr                    ; переход, если маскированный код режима равен #10, выбрать OR и прямые маски
+                CP PreviewFaceStreamConst.OrMode
+                JR Z, D3D.RenderPreviewInsideFaces.SelectOr                     ; переход, если маскированный код режима равен #10, выбрать OR и прямые маски
 
                 ; подготовка согласованной пары XOR C и JR C с прямыми масками
-                LD DE, @PreviewFaceStreamConst.XorPair
-                LD A, @PreviewFaceStreamConst.SetMaskLow
-                JP @D3D.RenderPreviewInsideFaces.StoreLineMode
+                LD DE, PreviewFaceStreamConst.XorPair
+                LD A, PreviewFaceStreamConst.SetMaskLow
+                JP D3D.RenderPreviewInsideFaces.StoreLineMode
 
                 ; подготовка пары AND C и JR NC с инверсными масками
-SelectAnd:      LD DE, @PreviewFaceStreamConst.AndPair
-                LD A, @PreviewFaceStreamConst.ClearMaskLow
-                JP @D3D.RenderPreviewInsideFaces.StoreLineMode
+SelectAnd:      LD DE, PreviewFaceStreamConst.AndPair
+                LD A, PreviewFaceStreamConst.ClearMaskLow
+                JP D3D.RenderPreviewInsideFaces.StoreLineMode
 
                 ; подготовка пары OR C и JR C с прямыми масками
-SelectOr:       LD DE, @PreviewFaceStreamConst.OrPair
-                LD A, @PreviewFaceStreamConst.SetMaskLow
+SelectOr:       LD DE, PreviewFaceStreamConst.OrPair
+                LD A, PreviewFaceStreamConst.SetMaskLow
                 ; обновление физического экземпляра режима ребра
-StoreLineMode:  LD (@PreviewEdgeMode.Value.PixelOpcode), DE
+StoreLineMode:  LD (PreviewEdgeMode.Value.PixelOpcode), DE
                 ; обновление операнда выбора таблицы масок рисователя ребра
-                LD (@PreviewEdgeRasterState.MaskOffset), A
+                LD (PreviewEdgeRasterState.MaskOffset), A
                 ; выбор страницы вершины, Outcode быстрым путём не читается
-                LD D, @PreviewFaceMathConst.VertexPage
+                LD D, PreviewFaceMathConst.VertexPage
                 ; чтение первого индекса полилинии
                 LD E, (HL)
                 INC HL
                 ; чтение и сохранение колонки первого конца
                 LD A, (DE)
-                LD (@PreviewEdgeEndpoints.Value.EndPoint), A
+                LD (PreviewEdgeEndpoints.Value.EndPoint), A
                 ; выбор младшего байта FirstAxis внутри той же страницы C6
                 INC E
                 INC E
                 ; чтение и сохранение строки первого конца
                 LD A, (DE)
-                LD (@PreviewEdgeEndpoints.Value.EndPoint + 1), A
+                LD (PreviewEdgeEndpoints.Value.EndPoint + 1), A
                 ; -----------------------------------------
-                ; Следующий сегмент полилинии
+                ; следующий сегмент полилинии
                 ; -----------------------------------------
                 ; выбор страницы и чтение следующего индексного байта
-NextLinePoint:  LD D, @PreviewFaceMathConst.VertexPage
+NextLinePoint:  LD D, PreviewFaceMathConst.VertexPage
                 LD E, (HL)
                 INC HL
                 ; сохранение счётчика оставшихся сегментов и C контекста
@@ -198,26 +198,26 @@ NextLinePoint:  LD D, @PreviewFaceMathConst.VertexPage
                 ; сохранение указателя следующего элемента потока
                 PUSH HL
                 ; чтение предыдущего конечного слова и перенос его в начальный конец
-                LD HL, (@PreviewEdgeEndpoints.Value.EndPoint)
-                LD (@PreviewEdgeEndpoints.Value.StartPoint), HL
+                LD HL, (PreviewEdgeEndpoints.Value.EndPoint)
+                LD (PreviewEdgeEndpoints.Value.StartPoint), HL
                 ; чтение и сохранение колонки нового конечного слова
                 LD A, (DE)
-                LD (@PreviewEdgeEndpoints.Value.EndPoint), A
+                LD (PreviewEdgeEndpoints.Value.EndPoint), A
                 ; выбор младшего FirstAxis для новой конечной строки
                 INC E
                 INC E
                 ; чтение и сохранение новой конечной строки
                 LD A, (DE)
-                LD (@PreviewEdgeEndpoints.Value.EndPoint + 1), A
+                LD (PreviewEdgeEndpoints.Value.EndPoint + 1), A
                 ; вызов настоящего рисователя с исключённым конечным пикселем
-                CALL @D3D.RasterizePreviewEdge.Entry
+                CALL D3D.RasterizePreviewEdge.Entry
                 ; восстановление потока и счётчика сегментов после рисования
                 POP HL
                 POP BC
                 ; продолжение N-1 сегментов, отдельного замыкающего ребра нет
-                DJNZ @D3D.RenderPreviewInsideFaces.NextLinePoint
+                DJNZ D3D.RenderPreviewInsideFaces.NextLinePoint
 
-                JP @D3D.RenderPreviewInsideFaces.Entry
+                JP D3D.RenderPreviewInsideFaces.Entry
 
                 ; -----------------------------------------
                 endmodule

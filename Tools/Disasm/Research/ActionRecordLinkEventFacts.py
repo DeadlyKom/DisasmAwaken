@@ -5,7 +5,7 @@ LOCAL={};LABELS={};CONTINUATIONS={0x635B:0x6380}
 RENAMES={'Action.Unknown635B.Entry':'Action.ApplyPendingRecordLink.Entry'}
 CONTRACTS={('Action',0x635B):(
  ['HL, DE, BC и AF числовых аргументов не задают, DE сохраняется',
-  'PendingRecord в операнде LD HL,nn задаёт ноль либо базу доступной FActionRecord с исходным выравниванием на 64',
+  'PendingRecord в операнде LD HL, nn задаёт ноль либо базу доступной FActionRecord с исходным выравниванием на 64',
   'доступность означает наличие памяти полей, активность записи по Component0 здесь не проверяется',
   'действует договор ApplyIndexedDelta, доступен поток RecordRow00 банка 0 и его CursorA, банк 0 выбран',
   "на CPU-стеке внешний возврат, IRQ не вмешиваются, CaptureProjectedRecord передаёт HL' в PendingRecord",

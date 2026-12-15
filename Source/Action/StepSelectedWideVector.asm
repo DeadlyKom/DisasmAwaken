@@ -1,8 +1,8 @@
                 module Action
                 module StepSelectedWideVector
-                ; Документация [алгоритм и проверка](../../Docs/ActionWideVectorState.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionWideVectorState.md)
                 ; -----------------------------------------
-                ; Шаг кодов движения к выбранному широкому вектору и проверка следующих состояний
+                ; шаг кодов движения к выбранному широкому вектору и проверка следующих состояний
                 ; исходная запись 17, адреса F0BE..F0F7
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, альтернативные регистры учитываются договорами дочерних процедур
@@ -54,50 +54,50 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Выбор строки широкого вектора по WideTargetIndex, индекс FF сохраняет исходные 256 итераций DJNZ.
-Entry:          LD B, (IX + @FActionRecord.WideTargetIndex)
+                ; выбор строки широкого вектора по WideTargetIndex, индекс FF сохраняет исходные 256 итераций DJNZ.
+Entry:          LD B, (IX + FActionRecord.WideTargetIndex)
                 INC B
-                ; Подготовка адреса перед первой строкой и физического размера трёх dword.
-                LD IY, @ActionWideStateConst.BeforeFirst
-                LD DE, @ActionWideStateConst.VectorStride
-                ; Расчёт адреса очередной строки прибавлением её исходного размера.
-SelectVector:   ADD IY, DE
-                DJNZ @Action.StepSelectedWideVector.SelectVector
+                ; подготовка адреса перед первой строкой и физического размера трёх dword.
+                LD IY, ActionWideStateConst.BeforeFirst
+                LD DE, ActionWideStateConst.VectorStride
+                ; расчёт адреса очередной строки прибавлением её исходного размера.
+.SelectVector   ADD IY, DE
+                DJNZ .SelectVector
 
-                ; Обновление кодов движения через исходное насыщение, банковый корень и оба кодировщика отношения.
-                CALL @Action.StepRecordTowardWideVector.Entry
-                ; Проверка случайного выбора связи либо фазовых переходов после изменения кодов движения.
-                CALL @Action.CheckLinkedTargetTransition.Entry
-                JP C, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если дочерняя проверка вернула Carry, продолжить общий расчёт смещений
+                ; обновление кодов движения через исходное насыщение, банковый корень и оба кодировщика отношения.
+                CALL Action.StepRecordTowardWideVector.Entry
+                ; проверка случайного выбора связи либо фазовых переходов после изменения кодов движения.
+                CALL Action.CheckLinkedTargetTransition.Entry
+                JP C, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если дочерняя проверка вернула Carry, продолжить общий расчёт смещений
 
-                ; Проверка глобального допуска дополнительного перехода State0C.
-                LD A, (@ActionWideStateConst.ModeByte)
+                ; проверка глобального допуска дополнительного перехода State0C.
+                LD A, (ActionWideStateConst.ModeByte)
                 AND A
-                JR Z, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если байт допуска равен нулю, продолжить общий расчёт смещений
+                JR Z, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если байт допуска равен нулю, продолжить общий расчёт смещений
 
-                ; Проверка полного ClassCode, дополнительный переход разрешён только классам от 1 до 4.
-                LD A, (IX + @FActionRecord.ClassCode)
+                ; проверка полного ClassCode, дополнительный переход разрешён только классам от 1 до 4.
+                LD A, (IX + FActionRecord.ClassCode)
                 CP #00
-                JR Z, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если ClassCode равен нулю, продолжить общий расчёт смещений
+                JR Z, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если ClassCode равен нулю, продолжить общий расчёт смещений
 
-                CP @ActionWideStateConst.FirstExcluded
-                JR NC, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если ClassCode не меньше пяти, продолжить общий расчёт смещений
+                CP ActionWideStateConst.FirstExcluded
+                JR NC, Action.PrepareObjectOffsetTransform.Entry                ; переход, если ClassCode не меньше пяти, продолжить общий расчёт смещений
 
-                ; Обновление отдельного случайного потока 2 после всех предварительных допусков.
-                CALL @Action.NextRandomWord2.Entry
-                ; Проверка точного старшего байта нового слова перед проверкой нижнего порога.
+                ; обновление отдельного случайного потока 2 после всех предварительных допусков.
+                CALL Action.NextRandomWord2.Entry
+                ; проверка точного старшего байта нового слова перед проверкой нижнего порога.
                 LD A, H
-                CP @ActionWideStateConst.RandomHigh
-                JR NZ, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если старший байт нового слова не равен 41, продолжить общий расчёт смещений
+                CP ActionWideStateConst.RandomHigh
+                JR NZ, Action.PrepareObjectOffsetTransform.Entry                ; переход, если старший байт нового слова не равен 41, продолжить общий расчёт смещений
 
-                ; Проверка нижней границы младшего байта при уже принятом старшем байте 41.
+                ; проверка нижней границы младшего байта при уже принятом старшем байте 41.
                 LD A, L
-                CP @ActionWideStateConst.RandomLowMin
-                JR C, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если младший байт меньше 5A, сохранить состояние и продолжить общий расчёт смещений
+                CP ActionWideStateConst.RandomLowMin
+                JR C, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если младший байт меньше 5A, сохранить состояние и продолжить общий расчёт смещений
 
-                ; Обновление StateCode до 0C после совпадения обоих случайных условий.
-                LD (IX + @FActionRecord.StateCode), @ActionWideStateConst.Class18Near
-                ; JP @Action.PrepareObjectOffsetTransform.Entry, продолжение в PrepareObjectOffsetTransform.asm
+                ; обновление StateCode до 0C после совпадения обоих случайных условий.
+                LD (IX + FActionRecord.StateCode), ActionWideStateConst.Class18Near
+                ; JP Action.PrepareObjectOffsetTransform.Entry, продолжение в PrepareObjectOffsetTransform.asm
 
                 endmodule
                 endmodule

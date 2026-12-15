@@ -1,9 +1,9 @@
                 module Station
                 module ClearWorkspace
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [CellMap.md](../../Docs/CellMap.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [CellMap.md](../../Docs/CellMap.md)
                 ; -----------------------------------------
-                ; Обнуление #0300 байт рабочей области начиная с #8600
+                ; обнуление #0300 байт рабочей области начиная с #8600
                 ; исходная запись 4, файловые смещения #3EC4..#3ED6
                 ; In:
                 ;   область StationState.DirtyCells длиной #0300 байт доступна для записи, CPU-стек не перекрывает её
@@ -21,9 +21,9 @@ Entry:          PUSH HL
                 PUSH DE
                 PUSH BC
                 ; подготовка перекрывающегося заполнения всех 768 ячеек карты нулевым владельцем
-                LD HL, @StationState.DirtyCells
-                LD DE, @StationState.DirtyCells + 1
-                LD BC, @StationTables.WorkspaceTail
+                LD HL, StationState.DirtyCells
+                LD DE, StationState.DirtyCells + 1
+                LD BC, StationTables.WorkspaceTail
                 ; обнуление первой ячейки значением младшего байта адреса #8600
                 LD (HL), L
                 ; распространение первого нуля на оставшиеся 767 байтов карты

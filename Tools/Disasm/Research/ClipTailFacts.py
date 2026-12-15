@@ -36,7 +36,7 @@ for address,left,right in ((0xDADC,'TopProduct','LeftProduct'),(0xDAF0,'TopProdu
  CONTRACTS['Map',address]=(
   ['MapClipWork.'+left+' и '+right+' содержат два 32-битных произведения с младшим словом вперёд'],
   ['HL=high('+left+')-high('+right+')-заём из low('+left+')-low('+right+'), modulo 65536',
-   'DE сохранён, BC=high('+right+'), AF сохраняет A и получает флаги последнего SBC HL,BC с этим заёмом',
+   'DE сохранён, BC=high('+right+'), AF сохраняет A и получает флаги последнего SBC HL, BC с этим заёмом',
    'S отражает бит 31 оборачиваемой разности, Carry полный 32-битный беззнаковый заём',
    'Z проверяет только старшее слово разности после заёма, младшее слово в результат Z не входит',
    "HL', DE', BC', AF', IX, IY, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2, записей RAM нет"],
@@ -49,12 +49,12 @@ for address,axis in ((0xDB2C,'X'),(0xDB37,'Y')):
  CONTRACTS['Map',address]=(
   ['MapClipWork.FirstPoint.'+axis+' и SecondPoint.'+axis+' содержат исходные 16-битные координаты'],
   ['HL=SecondPoint.'+axis+'-FirstPoint.'+axis+' modulo 65536, DE=FirstPoint.'+axis,
-   'BC сохранён, AF сохраняет A и получает точные флаги SBC HL,DE при исходном Carry=0',
+   'BC сохранён, AF сохраняет A и получает точные флаги SBC HL, DE при исходном Carry=0',
    "HL', DE', BC', AF', IX, IY, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2, записей RAM нет"],
   ['HL, DE, F'],['поля точек не меняются, S сам по себе не учитывает переполнение знаковой разности'])
  COMMENTS[address]=(['расчёт оборачиваемой разности второй и первой координат '+axis+' для условий обработчика'],None)
 CONTRACTS['Map',0xDB42]=(
- ['Entry читает младшие X,Y из MapClipWork.SecondPoint, старшие координат и ClipCodes игнорируются',
+ ['Entry читает младшие X, Y из MapClipWork.SecondPoint, старшие координат и ClipCodes игнорируются',
   'FromDE принимает E=X, D=Y, MapClipWork.OutputSize задаёт байтовое смещение в странице MapClipState.Output'],
  ['Output[старый Size]=E, Output[(старый Size+1)&255]=D, OutputSize=(старый Size+2)&255',
   'HL=F900|новый OutputSize, DE содержит записанную пару, BC сохранён',

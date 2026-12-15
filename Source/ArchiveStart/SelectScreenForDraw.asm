@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module SelectScreenForDraw
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; выбор страницы для рисования без изменения видимого экрана
                 ; In:
@@ -12,8 +12,8 @@
                 ; -----------------------------------------
                 ; вычисление номера страницы при прежнем бите показа
 Entry:          SLA A
-                OR @ArchiveStartConst.FirstScreenPage
-                JP @ArchiveStart.SelectPage.Dispatch
+                OR ArchiveStartConst.FirstScreenPage
+                JP ArchiveStart.SelectPage.Dispatch
 
                 endmodule
                 endmodule

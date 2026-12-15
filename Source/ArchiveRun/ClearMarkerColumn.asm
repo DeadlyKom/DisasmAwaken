@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module ClearMarkerColumn
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; очистка восьми вертикальных байтов стрелки в выбранном экране
                 ; In:

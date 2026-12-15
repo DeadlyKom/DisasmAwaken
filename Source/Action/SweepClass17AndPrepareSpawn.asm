@@ -1,8 +1,8 @@
                 module Action
                 module SweepClass17AndPrepareSpawn
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass17Sweep.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass17Sweep.md)
                 ; -----------------------------------------
-                ; Обработка до трёх записей класса 17 и подготовка периодического создания при недостатке связей класса 3
+                ; обработка до трёх записей класса 17 и подготовка периодического создания при недостатке связей класса 3
                 ; исходная запись 17, адреса F49C..F51D
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступную текущую FActionRecord
@@ -32,35 +32,35 @@
                 ;   сверены точные регистры, флаги, R, восемь банков, кратность записей и настоящие порты, полный игровой кадр не заявляется
                 ;   полное произведение входов, аппаратные IRQ, точные T, сборка и нативный запуск не выполнялись
                 ; -----------------------------------------
-                ; Обновление общей циклической фазы RRCA, допуск определяется прежним битом 0.
+                ; обновление общей циклической фазы RRCA, допуск определяется прежним битом 0.
 Entry:          LD A, #92
                 RRCA
-                LD (@ActionClass17SweepState.SweepPhase), A
-                JP NC, @Action.ResetRecordUpdateBases.Entry                     ; переход, если прежний бит 0 SweepPhase сброшен, пропустить обход и обнулить базы
+                LD (ActionClass17SweepState.SweepPhase), A
+                JP NC, Action.ResetRecordUpdateBases.Entry                      ; переход, если прежний бит 0 SweepPhase сброшен, пропустить обход и обнулить базы
 
-                ; Подготовка альтернативного E=3, это предел числа эффектов данного прохода, старший D сохраняется.
+                ; подготовка альтернативного E=3, это предел числа эффектов данного прохода, старший D сохраняется.
                 EXX
-                LD E, @ActionClass17SweepConst.EffectLimit
+                LD E, ActionClass17SweepConst.EffectLimit
                 EXX
-                ; Подготовка указателя перед первой записью и исходного шага 64 к её старшему байту компоненты.
-                LD HL, @ActionObjectRecords.Record00.Components.Component0.High - @FActionRecord
-                LD DE, @FActionRecord
-                JP @Action.SweepClass17AndPrepareSpawn.NextRecord
+                ; подготовка указателя перед первой записью и исходного шага 64 к её старшему байту компоненты.
+                LD HL, ActionObjectRecords.Record00.Components.Component0.High - FActionRecord
+                LD DE, FActionRecord
+                JP .NextRecord
 
-                ; Проверка младшего байта маркера только у строки со старшим байтом 80.
-CheckMarker:    DEC L
+                ; проверка младшего байта маркера только у строки со старшим байтом 80.
+.CheckMarker    DEC L
                 LD A, (HL)
-                CP @ActionReuseConst.ReusableHigh
-                JR Z, @Action.SweepClass17AndPrepareSpawn.CheckClass3           ; переход, если оба байта первой компоненты равны 80, завершить просмотр и проверить связи класса 3
+                CP ActionReuseConst.ReusableHigh
+                JR Z, .CheckClass3                                              ; переход, если оба байта первой компоненты равны 80, завершить просмотр и проверить связи класса 3
 
                 INC L
-                ; Поиск следующей активной строки, значение 80 старшего байта требует отдельной проверки маркера.
-NextRecord:     ADD HL, DE
+                ; поиск следующей активной строки, значение 80 старшего байта требует отдельной проверки маркера.
+.NextRecord     ADD HL, DE
                 LD A, (HL)
-                CP @ActionReuseConst.ReusableHigh
-                JR Z, @Action.SweepClass17AndPrepareSpawn.CheckMarker           ; переход, если старший байт первой компоненты равен 80, проверить младший байт маркера
+                CP ActionReuseConst.ReusableHigh
+                JR Z, .CheckMarker                                              ; переход, если старший байт первой компоненты равен 80, проверить младший байт маркера
 
-                ; Чтение класса и двух контекстных байтов активной записи через её выровненный младший адрес.
+                ; чтение класса и двух контекстных байтов активной записи через её выровненный младший адрес.
                 LD A, L
                 ADD A, #11
                 LD L, A
@@ -71,31 +71,31 @@ NextRecord:     ADD HL, DE
                 DEC L
                 DEC L
                 LD B, (HL)
-                ; Обновление Phase0OrLink владельца до фильтра класса, это присваивание происходит для каждой активной строки.
-                LD (IX + @FActionRecord.Phase0OrLink), B
+                ; обновление Phase0OrLink владельца до фильтра класса, это присваивание происходит для каждой активной строки.
+                LD (IX + FActionRecord.Phase0OrLink), B
                 INC L
                 INC L
                 LD B, (HL)
                 SUB #11
                 LD L, A
-                ; Проверка полного класса кандидата 11, это десятичный 17, маскирования бита 7 нет.
+                ; проверка полного класса кандидата 11, это десятичный 17, маскирования бита 7 нет.
                 LD A, C
-                CP @ActionClass17SweepConst.CandidateClass
-                JR NZ, @Action.SweepClass17AndPrepareSpawn.NextRecord           ; переход, если полный ClassCode кандидата отличается от 11, проверить следующую строку
+                CP ActionClass17SweepConst.CandidateClass
+                JR NZ, .NextRecord                                              ; переход, если полный ClassCode кандидата отличается от 11, проверить следующую строку
 
-                ; Проверка полного класса цели по Phase2OrTarget кандидата, курсор сканирования сохраняется в альтернативных парах.
+                ; проверка полного класса цели по Phase2OrTarget кандидата, курсор сканирования сохраняется в альтернативных парах.
                 LD A, B
                 EXX
-                CALL @Action.RecordIndexToAddress.Entry
+                CALL Action.RecordIndexToAddress.Entry
                 LD A, L
                 ADD A, #12
                 LD L, A
                 LD A, (HL)
-                CP @ActionClass17SweepConst.TargetClass
+                CP ActionClass17SweepConst.TargetClass
                 EXX
-                JR NZ, @Action.SweepClass17AndPrepareSpawn.NextRecord           ; переход, если полный ClassCode связанной цели отличается от 12, проверить следующую строку
+                JR NZ, .NextRecord                                              ; переход, если полный ClassCode связанной цели отличается от 12, проверить следующую строку
 
-                ; Сохранение счётчика, указателя, шага и исходного IX перед временным выбором кандидата как текущей записи эффекта.
+                ; сохранение счётчика, указателя, шага и исходного IX перед временным выбором кандидата как текущей записи эффекта.
                 EXX
                 PUSH DE
                 EXX
@@ -105,36 +105,36 @@ NextRecord:     ADD HL, DE
                 DEC L
                 PUSH HL
                 POP IX
-                ; Создание настоящего большого эффекта кандидата класса 17, эта ветвь не создаёт игровые дочерние записи.
-                CALL @Action.PrepareLargeEffect.Entry
-                ; Восстановление владельца, шага, курсора и альтернативного счётчика после полного банкового возврата.
+                ; создание настоящего большого эффекта кандидата класса 17, эта ветвь не создаёт игровые дочерние записи.
+                CALL Action.PrepareLargeEffect.Entry
+                ; восстановление владельца, шага, курсора и альтернативного счётчика после полного банкового возврата.
                 POP IX
                 POP DE
                 POP HL
                 EXX
                 POP DE
-                ; Обновление оставшегося числа эффектов только после завершённого вызова.
+                ; обновление оставшегося числа эффектов только после завершённого вызова.
                 DEC E
                 EXX
-                JR NZ, @Action.SweepClass17AndPrepareSpawn.NextRecord           ; переход, если осталось разрешённое число эффектов, продолжить просмотр записей
+                JR NZ, .NextRecord                                              ; переход, если осталось разрешённое число эффектов, продолжить просмотр записей
 
-                ; Подсчёт до двух активных связей класса 3, состояние 2 и ссылка сравниваются целиком.
-CheckClass3:    CALL @Action.CountClass3LinksUpToTwo.Entry
-                JR NC, @Action.ResetRecordUpdateBases.Entry                     ; переход, если найдено два совпадения и Carry сброшен, сохранить состояние владельца и обнулить базы
+                ; подсчёт до двух активных связей класса 3, состояние 2 и ссылка сравниваются целиком.
+.CheckClass3    CALL Action.CountClass3LinksUpToTwo.Entry
+                JR NC, Action.ResetRecordUpdateBases.Entry                      ; переход, если найдено два совпадения и Carry сброшен, сохранить состояние владельца и обнулить базы
 
-                ; Обновление владельца до State0B и подготовка числа последующих созданий 2 либо 3 по реальному R.
-                LD (IX + @FActionRecord.StateCode), @ActionClass17SweepConst.SpawnState
+                ; обновление владельца до State0B и подготовка числа последующих созданий 2 либо 3 по реальному R.
+                LD (IX + FActionRecord.StateCode), ActionClass17SweepConst.SpawnState
                 LD A, R
                 AND #01
-                ADD A, @ActionClass17SweepConst.SpawnBaseCount
-                LD (IX + @FActionRecord.SavedStateCode), A
-                ; Проверка специальной текущей связи перед непосредственной поправкой C=32 без табличного индекса.
-                LD A, (IX + @FActionRecord.Phase0OrLink)
-                CP @ActionClass17SweepConst.SpecialLink
-                LD C, @ActionClass17SweepConst.DirectDelta
-                CALL Z, @Action.ApplyIndexedDelta.AdjustMode                    ; вызов, если текущий Phase0OrLink равен 1A, применить готовую поправку C=32 через AdjustMode
-                ; Обязательное обнуление общих Base0..2 и полный внешний возврат.
-                JP @Action.ResetRecordUpdateBases.Entry
+                ADD A, ActionClass17SweepConst.SpawnBaseCount
+                LD (IX + FActionRecord.SavedStateCode), A
+                ; проверка специальной текущей связи перед непосредственной поправкой C=32 без табличного индекса.
+                LD A, (IX + FActionRecord.Phase0OrLink)
+                CP ActionClass17SweepConst.SpecialLink
+                LD C, ActionClass17SweepConst.DirectDelta
+                CALL Z, Action.ApplyIndexedDelta.AdjustMode                     ; вызов, если текущий Phase0OrLink равен 1A, применить готовую поправку C=32 через AdjustMode
+                ; обязательное обнуление общих Base0..2 и полный внешний возврат.
+                JP Action.ResetRecordUpdateBases.Entry
 
                 endmodule
                 endmodule

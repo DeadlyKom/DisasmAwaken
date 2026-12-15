@@ -1,8 +1,8 @@
                 module Station
                 module SelectSecondaryRow
-                ; Документация [второй список, общая печать, выбор и события LANG](../../Docs/SecondaryEquipmentRows.md)
+                ; документация [второй список, общая печать, выбор и события LANG](../../Docs/SecondaryEquipmentRows.md)
                 ; -----------------------------------------
-                ; Выбор описания либо отправка события 7 или 8 для второго списка
+                ; выбор описания либо отправка события 7 или 8 для второго списка
                 ; исходная запись 4, перенос STATIONF с 05CE в 6322, адреса 7386..73D6
                 ; In:
                 ;   Row и TopRow читаются из существующих операндов, EquipmentInfoState.TextIndex доступен
@@ -26,55 +26,55 @@
                 ;   256 режимов проверены до входа LANG, три профиля исполнили LANG и настоящий полный хвост
                 ; -----------------------------------------
                 ; проверка FF отсутствующей выбранной строки
-Entry:          LD A, (@SecondaryEquipmentState.Row)
+Entry:          LD A, (SecondaryEquipmentState.Row)
                 INC A
                 RET Z                                                           ; выход, если строка отсутствует, сохранить контекст списка
 
                 ; расчёт общего индекса описания из строки, базы и смещения 30
                 DEC A
                 LD L, A
-                LD A, (@SecondaryEquipmentState.TopRow)
+                LD A, (SecondaryEquipmentState.TopRow)
                 ADD A, L
                 ADD A, #1E
                 LD L, A
                 ; проверка повторения прежнего индекса описания
-                LD A, (@EquipmentInfoState.TextIndex)
+                LD A, (EquipmentInfoState.TextIndex)
                 CP L
-                JR Z, @Station.SelectSecondaryRow.RepeatChoice                  ; переход, если индекс уже выбран, вызвать событие LANG
+                JR Z, Station.SelectSecondaryRow.RepeatChoice                   ; переход, если индекс уже выбран, вызвать событие LANG
 
                 ; обновление индекса описания и обнуление его прокрутки
                 LD A, L
-                LD (@EquipmentInfoState.TextIndex), A
+                LD (EquipmentInfoState.TextIndex), A
                 LD HL, #0000
-                LD (@EquipmentInfoState.TopRow), HL
+                LD (EquipmentInfoState.TopRow), HL
                 ; скрытое обновление описания и второго списка по наличию рисователей
-                CALL @Station.BeginScreenUpdate.Entry
-                CALL @Station.TryDrawEquipmentInfo.Entry
-                CALL @Station.TryDrawSecondaryList.Entry
+                CALL Station.BeginScreenUpdate.Entry
+                CALL Station.TryDrawEquipmentInfo.Entry
+                CALL Station.TryDrawSecondaryList.Entry
                 ; показ подготовленного экрана и возврат указателя
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.EndScreenUpdate.Entry
                 RET
 
                 ; проверка общего режима перед выбором события 7 или 8
-RepeatChoice:   LD A, (@EquipmentTradeState.OwnedMode)
+RepeatChoice:   LD A, (EquipmentTradeState.OwnedMode)
                 OR A
                 LD A, #07
-                JR Z, @Station.SelectSecondaryRow.RunEvent                      ; переход, если режим нулевой, оставить событие 7
+                JR Z, Station.SelectSecondaryRow.RunEvent                       ; переход, если режим нулевой, оставить событие 7
 
                 INC A
                 ; обновление номера события и выбор банка LANG
-RunEvent:       LD (@ScriptCallState.EventCode), A
+RunEvent:       LD (ScriptCallState.EventCode), A
                 LD A, #16
-                CALL @Station.SelectRamBank.Entry
-                CALL @Text.RunMarketScript.Entry
+                CALL Station.SelectRamBank.Entry
+                CALL Text.RunMarketScript.Entry
                 ; возврат банка станции после сценария
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; скрытое обновление статуса и второго списка после сценария
-                CALL @Station.BeginScreenUpdate.Entry
-                CALL @Station.DrawPlayerStatus.Entry
-                CALL @Station.DrawSecondaryList.Entry
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.BeginScreenUpdate.Entry
+                CALL Station.DrawPlayerStatus.Entry
+                CALL Station.DrawSecondaryList.Entry
+                CALL Station.EndScreenUpdate.Entry
                 RET
 
                 endmodule

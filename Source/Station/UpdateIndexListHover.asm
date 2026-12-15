@@ -1,9 +1,9 @@
                 module Station
                 module UpdateIndexListHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
                 ; -----------------------------------------
-                ; Обновление XOR-полосы списка Индекс с сохранением номера только по Z=0
+                ; обновление XOR-полосы списка Индекс с сохранением номера только по Z=0
                 ; исходная запись 4, файловые смещения #0CF7..#0D06
                 ; In:
                 ;   IX - допустимая FInterfaceItem списка Индекс, подготовлены указатель, шрифт, таблицы адресации и банковое XOR-ядро
@@ -33,17 +33,17 @@
                 ;   DrawHelpContents записывает байтовое число начатых заголовков в 6A4D, поэтому D не обязан равняться 30
                 ; -----------------------------------------
                 ; выбор отступа 11 пикселей и текущего HelpPanelState.VisibleTitles, исходно 30
-Entry:          LD DE, @PanelHoverConst.Rows
+Entry:          LD DE, PanelHoverConst.Rows
                 ; выбор точного рисователя, который должен быть последним в списке
-                LD HL, @Station.DrawHelpContents.Entry
+                LD HL, Station.DrawHelpContents.Entry
                 ; чтение изменяемого номера прежней XOR-полосы, FF означает её отсутствие
                 LD A, #FF
                 ; проверка положения указателя и обновление полосы через UpdateRowHover
-                CALL @Station.UpdateRowHover.Entry
+                CALL Station.UpdateRowHover.Entry
                 RET Z                                                           ; выход, если UpdateRowHover вернул Z=1, сохранить прежний номер
 
                 ; сохранение полного результата A только по Z=0, нулевая строка тоже допустима
-                LD (@PanelHoverState.IndexRow), A
+                LD (PanelHoverState.IndexRow), A
                 RET
 
                 endmodule

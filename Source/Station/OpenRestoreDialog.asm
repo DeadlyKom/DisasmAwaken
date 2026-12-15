@@ -1,9 +1,9 @@
                 module Station
                 module OpenRestoreDialog
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
                 ; -----------------------------------------
-                ; Перенос окна восстановления в конец списка и восстановление его геометрии
+                ; перенос окна восстановления в конец списка и восстановление его геометрии
                 ; исходная запись 4, файловые смещения #47EF..#47F4
                 ; In:
                 ;   операнд индекса DrawLoadSlotPanel установлен загрузчиком в 44, действует договор RestoreItemBounds
@@ -22,8 +22,8 @@
                 ;   модель сверяет собственные исходные команды и каждый их шаг R, весь 512-байтовый список, поля записи и неизменность экрана
                 ; -----------------------------------------
                 ; выбор окна восстановления по обёртке Item44
-Entry:          LD HL, @Station.DrawLoadSlotPanel.Entry
-                JP @Station.RestoreItemBounds.Entry
+Entry:          LD HL, Station.DrawLoadSlotPanel.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

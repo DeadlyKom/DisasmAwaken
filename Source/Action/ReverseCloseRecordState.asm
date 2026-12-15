@@ -1,8 +1,8 @@
                 module Action
                 module ReverseCloseRecordState
-                ; Документация [три входа обработки записи](../../Docs/ActionCloseRecord.md)
+                ; документация [три входа обработки записи](../../Docs/ActionCloseRecord.md)
                 ; -----------------------------------------
-                ; Уменьшение кода запрета, инвертирование масштабированных компонент и особое обнуление состояния класса 12
+                ; уменьшение кода запрета, инвертирование масштабированных компонент и особое обнуление состояния класса 12
                 ; исходная запись 17, код ACTION банка 0, адреса E54A..E55B
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, DE и BC сохраняются, IX адрес читаемой FActionRecord
@@ -21,19 +21,19 @@
                 ;   InhibitCode уменьшается косвенным DEC (HL), писатель существующего операнда по E507 зарегистрирован отдельно
                 ;   FirstValue читается при выводе первой шкалы, условие обнуления по классу 12 установлено точно
                 ; -----------------------------------------
-                ; Уменьшение полного InhibitCode по модулю байта, исходное 00 получает FF.
-Entry:          LD HL, @ActionCloseRecordState.InhibitCode
+                ; уменьшение полного InhibitCode по модулю байта, исходное 00 получает FF.
+Entry:          LD HL, ActionCloseRecordState.InhibitCode
                 DEC (HL)
-                ; Инвертирование масштабированных компонент и отдельное обновление SpeedWord настоящим дочерним вызовом.
-                CALL @Action.ReverseScaledVector.Entry
-                ; Проверка ClassCode после инверсии, только класс 12 дополнительно обнуляет FirstValue.
+                ; инвертирование масштабированных компонент и отдельное обновление SpeedWord настоящим дочерним вызовом.
+                CALL Action.ReverseScaledVector.Entry
+                ; проверка ClassCode после инверсии, только класс 12 дополнительно обнуляет FirstValue.
                 LD A, (IX + FActionRecord.ClassCode)
-                CP @ActionCloseRecordConst.TransferClass
+                CP ActionCloseRecordConst.TransferClass
                 RET NZ                                                          ; выход, если ClassCode не равен 12, FirstValue сохранить
 
-                ; Обнуление значения первой шкалы FirstValue для класса 12 и формирование AF=0044.
+                ; обнуление значения первой шкалы FirstValue для класса 12 и формирование AF=0044.
                 XOR A
-                LD (@ActionPanelGaugesState.FirstValue), A
+                LD (ActionPanelGaugesState.FirstValue), A
                 RET
 
                 endmodule

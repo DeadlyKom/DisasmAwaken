@@ -1,9 +1,9 @@
                 module Controls
                 module DrawFullWidthCircle
-                ; Документация [алгоритм и проверка](../../Docs/ControlsFullWidthCircle.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsFullWidthCircle.md)
                 ; [Использование возвращённых Mode-флагов](../../Docs/ControlsCircleWork.md#прямые-потребители-возвращаемых-флагов)
                 ; -----------------------------------------
-                ; Заливка внутренних полос и двух остаточных половин широкого круга
+                ; заливка внутренних полос и двух остаточных половин широкого круга
                 ; исходная запись 22, банк 1, смещения #1340..#138B
                 ; In:
                 ;   BC задаёт WorkX в B и WorkY в C, состояние соответствует выбранному входу из D236
@@ -24,47 +24,47 @@
                 ;   половина получает B=0, C=FF и байтовые края 1 и 31, за пределами растра её начальная проверка возвращает без пикселей
                 ;   7016 сценариев на четыре входа сверяют регистры кроме R, все банки и непиксельные записи
                 ; -----------------------------------------
-                ; Восстановление исходного WorkX и установка нулевого порога снятия отсечения.
+                ; восстановление исходного WorkX и установка нулевого порога снятия отсечения.
 Entry:          LD A, B
-                ADD A, @ControlsHorizontalCircleConst.OffsetLimit
+                ADD A, ControlsHorizontalCircleConst.OffsetLimit
                 LD B, A
-                LD (@ControlsCircleWork.Value.WorkX), A
+                LD (ControlsCircleWork.Value.WorkX), A
                 XOR A
-                JR @Controls.DrawFullWidthCircle.BuildSection
+                JR Controls.DrawFullWidthCircle.BuildSection
 
-                ; Расчёт порога снятия отсечения по исходному горизонтальному смещению.
+                ; расчёт порога снятия отсечения по исходному горизонтальному смещению.
 InsideXEntry:   LD A, #88
                 ADD A, B
                 INC A
-                ; Сохранение порога и расчёт длины полноширинной полосы по дальнему горизонтальному плечу.
+                ; сохранение порога и расчёт длины полноширинной полосы по дальнему горизонтальному плечу.
 BuildSection:   EX AF, AF'
-                LD A, @ControlsHorizontalCircleConst.OffsetLimit
+                LD A, ControlsHorizontalCircleConst.OffsetLimit
                 ADD A, B
-                CALL @Controls.SqrtSquareDiff.Entry
-                LD (@ControlsCircleWork.Value.SectionRadius), A
-                ; Подготовка длины полосы для прохода вверх от строки центра.
+                CALL Controls.SqrtSquareDiff.Entry
+                LD (ControlsCircleWork.Value.SectionRadius), A
+                ; подготовка длины полосы для прохода вверх от строки центра.
                 LD B, A
-                LD A, (@ControlsCircleWork.Value.CenterY)
-                CALL @Controls.FillInteriorRowsUp.Entry
-                ; Подготовка двух неподвижных байтовых краёв на строке после полосы.
-                CALL @Controls.LoadCircleClipState.Entry
-                CALL @Controls.PrepareInteriorSpan.Entry
-                LD A, (@ControlsBodyProjection.Value.Flags)
-                BIT @ControlsProjectConst.XPlusBit, A
-                CALL Z, @Controls.DrawLeftClippedHalfUp.Entry                   ; вызов, если XPlus сброшен, продолжить левое отсечение вверх
-                CALL NZ, @Controls.DrawRightClippedHalfUp.Entry                 ; вызов, если XPlus установлен, продолжить правое отсечение вверх
-                ; Восстановление длины полосы и строки центра для второго прохода вниз.
-                LD A, (@ControlsCircleWork.Value.SectionRadius)
+                LD A, (ControlsCircleWork.Value.CenterY)
+                CALL Controls.FillInteriorRowsUp.Entry
+                ; подготовка двух неподвижных байтовых краёв на строке после полосы.
+                CALL Controls.LoadCircleClipState.Entry
+                CALL Controls.PrepareInteriorSpan.Entry
+                LD A, (ControlsBodyProjection.Value.Flags)
+                BIT ControlsProjectConst.XPlusBit, A
+                CALL Z, Controls.DrawLeftClippedHalfUp.Entry                    ; вызов, если XPlus сброшен, продолжить левое отсечение вверх
+                CALL NZ, Controls.DrawRightClippedHalfUp.Entry                  ; вызов, если XPlus установлен, продолжить правое отсечение вверх
+                ; восстановление длины полосы и строки центра для второго прохода вниз.
+                LD A, (ControlsCircleWork.Value.SectionRadius)
                 LD B, A
-                LD A, (@ControlsCircleWork.Value.CenterY)
-                CALL @Controls.FillInteriorRowsDown.Entry
-                ; Подготовка остаточной нижней половины с текущей фазой рисунка.
-                CALL @Controls.LoadCircleClipState.Entry
-                CALL @Controls.PrepareInteriorSpan.Entry
-                LD A, (@ControlsBodyProjection.Value.Flags)
-                BIT @ControlsProjectConst.XPlusBit, A
-                CALL Z, @Controls.DrawLeftClippedHalfDown.Entry                 ; вызов, если XPlus сброшен, продолжить левое отсечение вниз
-                CALL NZ, @Controls.DrawRightClippedHalfDown.Entry               ; вызов, если XPlus установлен, продолжить правое отсечение вниз
+                LD A, (ControlsCircleWork.Value.CenterY)
+                CALL Controls.FillInteriorRowsDown.Entry
+                ; подготовка остаточной нижней половины с текущей фазой рисунка.
+                CALL Controls.LoadCircleClipState.Entry
+                CALL Controls.PrepareInteriorSpan.Entry
+                LD A, (ControlsBodyProjection.Value.Flags)
+                BIT ControlsProjectConst.XPlusBit, A
+                CALL Z, Controls.DrawLeftClippedHalfDown.Entry                  ; вызов, если XPlus сброшен, продолжить левое отсечение вниз
+                CALL NZ, Controls.DrawRightClippedHalfDown.Entry                ; вызов, если XPlus установлен, продолжить правое отсечение вниз
                 RET
 
                 endmodule

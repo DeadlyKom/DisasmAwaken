@@ -1,8 +1,8 @@
                 module Action
                 module SelectWideTargetAndStep
-                ; Документация [алгоритм и проверка](../../Docs/ActionSelectWideTarget.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionSelectWideTarget.md)
                 ; -----------------------------------------
-                ; Выбор первой близкой широкой цели либо первой записи и обновление кодов текущего объекта
+                ; выбор первой близкой широкой цели либо первой записи и обновление кодов текущего объекта
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #20DA..#20F3
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают
@@ -25,27 +25,27 @@
                 ;   сопоставлены регистры кроме R непустого пути, записи и остаток стека, восемь банков RAM и настоящие порты
                 ;   R непустого пути, полный набор списков, игровой предел числа целей, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Создание указателя начала списка, он устанавливается даже при нулевом числе целей.
-Entry:          LD IY, @ActionWideVectors.Vector00
-                ; Проверка числа широких целей в стабильном операнде SeedIndex.
-                LD A, (@ControlsParameterTablesState.SeedIndex)
+                ; создание указателя начала списка, он устанавливается даже при нулевом числе целей.
+Entry:          LD IY, ActionWideVectors.Vector00
+                ; проверка числа широких целей в стабильном операнде SeedIndex.
+                LD A, (ControlsParameterTablesState.SeedIndex)
                 OR A
                 RET Z                                                           ; выход, если список пуст, оставить IY на первой физической записи
 
-                ; Создание прохода по списку с шагом FActionWideVector.
+                ; создание прохода по списку с шагом FActionWideVector.
                 LD B, A
-                LD DE, @FActionWideVector
-                ; Поиск первой цели с тремя близкими верхними словами.
-ScanNext:       CALL @Action.CheckThreeUpperWordsNear.Entry
-                JR C, @Action.StepRecordTowardWideVector.Entry                  ; переход, если все три слова близки, обновить текущую запись относительно найденного IY
+                LD DE, FActionWideVector
+                ; поиск первой цели с тремя близкими верхними словами.
+ScanNext:       CALL Action.CheckThreeUpperWordsNear.Entry
+                JR C, Action.StepRecordTowardWideVector.Entry                   ; переход, если все три слова близки, обновить текущую запись относительно найденного IY
 
-                ; Переход к следующей широкой цели после отказа предиката.
+                ; переход к следующей широкой цели после отказа предиката.
                 ADD IY, DE
-                DJNZ @Action.SelectWideTargetAndStep.ScanNext
+                DJNZ Action.SelectWideTargetAndStep.ScanNext
 
-                ; Восстановление первой цели при полном отсутствии близких, движение всё равно выполняется.
-                LD IY, @ActionWideVectors.Vector00
-                ; JP @Action.StepRecordTowardWideVector.Entry, продолжение в StepRecordTowardWideVector.asm
+                ; восстановление первой цели при полном отсутствии близких, движение всё равно выполняется.
+                LD IY, ActionWideVectors.Vector00
+                ; JP Action.StepRecordTowardWideVector.Entry, продолжение в StepRecordTowardWideVector.asm
 
                 endmodule
                 endmodule

@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module CalculateTimerAddress
-                ; Документация [байтовая строка и полный договор адреса](../../Docs/ArchiveEngineTimerRaster.md#байтовая-строка-и-полный-договор-адреса)
+                ; документация [байтовая строка и полный договор адреса](../../Docs/ArchiveEngineTimerRaster.md#байтовая-строка-и-полный-договор-адреса)
                 ; -----------------------------------------
                 ; расчёт положения левой цифры таймера в рабочем растре
                 ; исходная внекаталожная запись ENGINE, адреса #4AF2..#4B0A
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   HL и Background равны (ViewColumn+RowBytes*((VerticalOffset+189) AND FF)+15) AND FFFF
                 ;   DE=15, B=0, C сохранён, A=0, N сброшен
-                ;   S/Z/PV определяются младшим байтом RowBytes, биты F 5/3 старшим байтом адреса, H и Carry последним ADD HL,DE с DE=15
+                ;   S/Z/PV определяются младшим байтом RowBytes, биты F 5/3 старшим байтом адреса, H и Carry последним ADD HL, DE с DE=15
                 ;   HL', DE', BC', AF', IX, IY, I, IM и IFF сохранены, SP после RET равен входному+2
                 ;   два байта Background обновлены, под входным SP остаётся слово #4AFE внутреннего CALL
                 ; Corrupt:
@@ -27,20 +27,20 @@
                 ;   процедура сохраняет вычисленный адрес без проверки пригодности для последующего рисования
                 ; -----------------------------------------
                 ; расчёт смещения строки и добавление столбца между индикаторами
-Entry:          LD DE, (@ArchiveEngineScene.View.RowBytes)
-                LD A, (@ArchiveEngineScene.View.VerticalOffset)
+Entry:          LD DE, (ArchiveEngineScene.View.RowBytes)
+                LD A, (ArchiveEngineScene.View.VerticalOffset)
                 ; расчёт номера строки с байтовым оборачиванием при переходе через 255
-                ADD A, @ArchiveEngineConst.TimerFirstRow
+                ADD A, ArchiveEngineConst.TimerFirstRow
                 ; расчёт младшего слова произведения шага на полученный байтовый номер строки
-                CALL @ArchiveEngine.MultiplyByteWord.Entry
-                LD DE, (@ArchiveEngineScene.View.ViewColumn)
+                CALL ArchiveEngine.MultiplyByteWord.Entry
+                LD DE, (ArchiveEngineScene.View.ViewColumn)
                 ; прибавление полной словной базы окна к смещению строки
                 ADD HL, DE
-                LD DE, @ArchiveEngineConst.MeterGapColumn
+                LD DE, ArchiveEngineConst.MeterGapColumn
                 ; прибавление столбца левой цифры в промежутке между индикаторами
                 ADD HL, DE
                 ; сохранение адреса для наложения цифр и последующего возврата фона
-                LD (@ArchiveTimerRaster.Address.Background), HL
+                LD (ArchiveTimerRaster.Address.Background), HL
                 RET
 
                 ; -----------------------------------------

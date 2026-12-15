@@ -1,9 +1,9 @@
                 module Text
                 module GetMarketPrice
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [стековый договор чтения полей и проверка маркера](../../Docs/MarketAccess.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [стековый договор чтения полей и проверка маркера](../../Docs/MarketAccess.md)
                 ; -----------------------------------------
-                ; Чтение текущей цены строки рынка по стековому индексу
+                ; чтение текущей цены строки рынка по стековому индексу
                 ; исходная запись 5, файловые смещения #05C7..#05CC
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним адрес возврата, старший байт индекса игнорируется
@@ -25,8 +25,8 @@
                 ;   общий хвост ReadStridedByte.ReadAtBase использует базу #9556
                 ; -----------------------------------------
                 ; выбор поля Price первой физической строки рынка
-Entry:          LD DE, @MarketRows.Row00.Price
-                JP @Text.ReadStridedByte.ReadAtBase
+Entry:          LD DE, MarketRows.Row00.Price
+                JP Text.ReadStridedByte.ReadAtBase
 
                 endmodule
                 endmodule

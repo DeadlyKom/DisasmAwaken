@@ -1,5 +1,5 @@
                 module Save3PlayerSaveHeader
-                ; Документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
+                ; документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
                 assert $ == #000E
 Entry:          FPlayerSaveHeader {
                     #06,                                                        ; FPlayerSaveHeader.ShipIndex, исходное значение

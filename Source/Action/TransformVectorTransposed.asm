@@ -1,8 +1,8 @@
                 module Action
                 module TransformVectorTransposed
-                ; Документация [транспонированная матрица и CPU-стек](../../Docs/ActionVectorWrapper.md)
+                ; документация [транспонированная матрица и CPU-стек](../../Docs/ActionVectorWrapper.md)
                 ; -----------------------------------------
-                ; Вычисление трёх выходных слов с временно транспонированной матрицей, сохранением IX/IY и восстановлением CPU-стека
+                ; вычисление трёх выходных слов с временно транспонированной матрицей, сохранением IX/IY и восстановлением CPU-стека
                 ; исходная запись 17, общая RAM банка 2, адреса ACEA..AD1C
                 ; In:
                 ;   HL, DE и BC три исходных знаковых слова, AF числового аргумента не задаёт
@@ -25,33 +25,33 @@
                 ;   матрица транспонируется обменом трёх пар полных слов, префиксы после операндов также временно переставляются
                 ;   временное изменение матрицы и самомодификация SavedSP и SavedIX исключают повторный вход до завершения
                 ; -----------------------------------------
-                ; Сохранение IX и IY на настоящем CPU-стеке до перехода на арифметический SP.
+                ; сохранение IX и IY на настоящем CPU-стеке до перехода на арифметический SP.
 Entry:          PUSH IX
                 PUSH IY
-                ; Сохранение трёх исходных компонентов в разнесённых операндах первой строки вычислителя.
-                LD (@ActionPatchedVectorState.Input0), HL
-                LD (@ActionPatchedVectorState.Input1), DE
-                LD (@ActionPatchedVectorState.Input2), BC
-                ; Транспонирование матрицы перестановкой внедиагональных элементов, обмениваются полные слова с префиксами.
-                CALL @Action.SwapCodePatchWords.Entry
-                ; Сохранение настоящего SP после двух PUSH, значение указывает на сохранённый IY.
-                LD (@ActionVectorWrapperState.SavedSP), SP
-                ; Подготовка переходного продолжения, вычислитель вернёт управление через JP (IY).
-                LD IY, @Action.TransformVectorTransposed.Resume
-                ; Расчёт выходов с арифметическим SP, обычного CALL здесь нет.
-                JP @Action.ComputePatchedVector.Entry
+                ; сохранение трёх исходных компонентов в разнесённых операндах первой строки вычислителя.
+                LD (ActionPatchedVectorState.Input0), HL
+                LD (ActionPatchedVectorState.Input1), DE
+                LD (ActionPatchedVectorState.Input2), BC
+                ; транспонирование матрицы перестановкой внедиагональных элементов, обмениваются полные слова с префиксами.
+                CALL Action.SwapCodePatchWords.Entry
+                ; сохранение настоящего SP после двух PUSH, значение указывает на сохранённый IY.
+                LD (ActionVectorWrapperState.SavedSP), SP
+                ; подготовка переходного продолжения, вычислитель вернёт управление через JP (IY).
+                LD IY, Action.TransformVectorTransposed.Resume
+                ; расчёт выходов с арифметическим SP, обычного CALL здесь нет.
+                JP Action.ComputePatchedVector.Entry
 
                 ; -----------------------------------------
-                ; Восстановление CPU-стека и исходной матрицы
-                ; Этот LD SP,nn исполнится и после переполнения, его операнд записан перед переходом.
+                ; восстановление CPU-стека и исходной матрицы
+                ; этот LD SP, nn исполнится и после переполнения, его операнд записан перед переходом.
 Resume:         LD SP, #0000
-                ; Восстановление всех шести исходных слов вторым обменом, флаги вычислителя сохраняются.
-                CALL @Action.SwapCodePatchWords.Entry
-                ; Чтение трёх выходных слов, при переполнении часть из них может сохранять старые значения.
-                LD HL, (@ActionPatchedVectorState.Output0)
-                LD DE, (@ActionPatchedVectorState.Output1)
-                LD BC, (@ActionPatchedVectorState.Output2)
-                ; Восстановление IY и IX из исходной рамки перед обычным RET.
+                ; восстановление всех шести исходных слов вторым обменом, флаги вычислителя сохраняются.
+                CALL Action.SwapCodePatchWords.Entry
+                ; чтение трёх выходных слов, при переполнении часть из них может сохранять старые значения.
+                LD HL, (ActionPatchedVectorState.Output0)
+                LD DE, (ActionPatchedVectorState.Output1)
+                LD BC, (ActionPatchedVectorState.Output2)
+                ; восстановление IY и IX из исходной рамки перед обычным RET.
                 POP IY
                 POP IX
                 RET

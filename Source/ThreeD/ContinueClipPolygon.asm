@@ -1,8 +1,8 @@
                 module ThreeD
                 module ContinueClipPolygon
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Восстановление счётчика после ребра и продолжение либо возврат полного полигона
+                ; восстановление счётчика после ребра и продолжение либо возврат полного полигона
                 ; исходная запись 19, банк 0, смещения #0071..#0079
                 ; In:
                 ;   приватное продолжение ClipPolygon после RET обработчика, SP указывает на сохранённый BC, затем сохранённый указатель и внешний возврат
@@ -28,16 +28,16 @@
                 ;   65536 дополнительных сценариев всех OutputSize и сохранённых C проверяют непосредственный конец при B=1, точные регистры, F, R, SP и запрет любой записи памяти
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Продолжение после обработки ребра
-                ; Восстановление счётчика текущего ребра, DJNZ сохраняет флаги обработчика.
+                ; продолжение после обработки ребра
+                ; восстановление счётчика текущего ребра, DJNZ сохраняет флаги обработчика.
 Entry:          POP BC
-                DJNZ @ThreeD.ClipPolygon.CopyLastPoint
+                DJNZ ThreeD.ClipPolygon.CopyLastPoint
 
-                ; Восстановление конечного указателя и проверка минимального полигона из трёх выходных пар.
+                ; восстановление конечного указателя и проверка минимального полигона из трёх выходных пар.
                 POP HL
-                LD A, (@ActionClipIntersectionsState.OutputSize)
-                CP @ActionPolygonConst.MinimumBytes
-                ; JP @ThreeD.ReturnClipCase.Entry, продолжение в ReturnClipCase.asm
+                LD A, (ActionClipIntersectionsState.OutputSize)
+                CP ActionPolygonConst.MinimumBytes
+                ; JP ThreeD.ReturnClipCase.Entry, продолжение в ReturnClipCase.asm
 
                 endmodule
                 endmodule

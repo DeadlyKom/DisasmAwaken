@@ -1,8 +1,8 @@
                 module Controls
                 module FillEvenSpanHead
-                ; Документация [алгоритм и проверка](../../Docs/ControlsEvenSpan.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsEvenSpan.md)
                 ; -----------------------------------------
-                ; Первые 12 записей общего 30-байтового хвоста заполнителя
+                ; первые 12 записей общего 30-байтового хвоста заполнителя
                 ; исходная запись 22, банк 1, смещения #0EB7..#0ECE
                 ; In:
                 ;   HL указывает правую исключённую границу внутри страницы, AF задаёт A как байт заполнения
@@ -51,7 +51,7 @@ Fill20:         DEC L
                 LD (HL), A
                 DEC L
                 LD (HL), A
-                ; JP @Controls.FillEvenSpanTail.Entry, продолжение в FillEvenSpanTail.asm
+                ; JP Controls.FillEvenSpanTail.Entry, продолжение в FillEvenSpanTail.asm
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Controls
                 module SqrtSquareDiff
-                ; Документация [алгоритм и проверка](../../Docs/ControlsSquares.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsSquares.md)
                 ; -----------------------------------------
-                ; Целый корень разности квадратов с исходным входным Carry и оборачиванием слова
+                ; целый корень разности квадратов с исходным входным Carry и оборачиванием слова
                 ; исходная запись 22, банк 1, смещения #1609..#1632
                 ; In:
                 ;   HL сохраняется, DE задаёт D как первый множитель, E и BC сохраняются
@@ -29,38 +29,38 @@ Entry:          PUSH BC
                 PUSH AF
                 ; получение квадрата первого множителя из входного D
                 LD A, D
-                CALL @Controls.ReadByteSquare.Entry
+                CALL Controls.ReadByteSquare.Entry
                 ; сохранение первого квадрата в HL и восстановление второго множителя вместе с исходным Carry
                 LD H, D
                 LD L, E
                 POP AF
                 ; получение квадрата исходного A, читатель таблицы сохраняет Carry
-                CALL @Controls.ReadByteSquare.Entry
+                CALL Controls.ReadByteSquare.Entry
                 ; вычисление SquareDiff как D*D-A*A-Carry по модулю 65536
                 SBC HL, DE
                 ; подготовка старшего проверяемого разряда и нулевого приближения корня
                 LD B, #80
                 XOR A
                 ; сохранение неизменного порога для всех восьми сравнений квадратов
-                LD (@ControlsSquaresState.SquareDiff), HL
+                LD (ControlsSquaresState.SquareDiff), HL
                 ; -----------------------------------------
-                ; Восьмишаговый поиск максимального целого корня
+                ; восьмишаговый поиск максимального целого корня
                 ; -----------------------------------------
                 ; чтение полного порога перед проверкой следующего разряда
-TryRootBit:     LD HL, (@ControlsSquaresState.SquareDiff)
+TryRootBit:     LD HL, (ControlsSquaresState.SquareDiff)
                 ; вычисление кандидата добавлением текущей степени двойки к принятой части корня
                 ADD A, B
                 ; получение квадрата кандидата через настоящую таблицу
-                CALL @Controls.ReadByteSquare.Entry
+                CALL Controls.ReadByteSquare.Entry
                 ; проверка, не превышает ли квадрат кандидата исходную SquareDiff
                 SBC HL, DE
-                JR NC, @Controls.SqrtSquareDiff.NextRootBit                     ; переход, если квадрат кандидата не больше SquareDiff, принять разряд в NextRootBit
+                JR NC, Controls.SqrtSquareDiff.NextRootBit                      ; переход, если квадрат кандидата не больше SquareDiff, принять разряд в NextRootBit
 
                 ; восстановление прежнего приближения после слишком большого квадрата
                 SUB B
                 ; выбор следующего младшего разряда, Carry после последнего бита завершает поиск
 NextRootBit:    SRL B
-                JR NC, @Controls.SqrtSquareDiff.TryRootBit                      ; переход, если последний разряд ещё не обработан, продолжить с TryRootBit
+                JR NC, Controls.SqrtSquareDiff.TryRootBit                       ; переход, если последний разряд ещё не обработан, продолжить с TryRootBit
 
                 ; восстановление исходных HL, DE и BC без изменения результата A и F от последнего SRL
                 POP HL

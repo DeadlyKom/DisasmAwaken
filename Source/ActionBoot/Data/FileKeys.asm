@@ -1,5 +1,5 @@
                 module ActionBootFileKeys
-                ; Документация [ключи загрузчика полёта](../../../Docs/ActionBootFileKeys.md)
+                ; документация [ключи загрузчика полёта](../../../Docs/ActionBootFileKeys.md)
                 assert $ == #42D0
 Voxal:          FTrDosFileKey { { "VOXAL   " }, #43 }                           ; восемь символов имени с исходными пробелами и тип C, терминатора нет
 Voxal0:         FTrDosFileKey { { "VOXAL0  " }, #43 }                           ; восемь символов имени с исходными пробелами и тип C, терминатора нет

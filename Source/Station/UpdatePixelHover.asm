@@ -1,9 +1,9 @@
                 module Station
                 module UpdatePixelHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [две проверки PointerY, снятие указателя и сохранение выбранной строки](../../Docs/RowHover.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [две проверки PointerY, снятие указателя и сохранение выбранной строки](../../Docs/RowHover.md)
                 ; -----------------------------------------
-                ; Обновление XOR-выделения строки верхнего элемента по пиксельной высоте
+                ; обновление XOR-выделения строки верхнего элемента по пиксельной высоте
                 ; исходная запись 4, файловые смещения #4341..#436D
                 ; In:
                 ;   HL - ожидаемый адрес обработчика рисования, сравниваемый с последним словом списка
@@ -43,18 +43,18 @@ Entry:          PUSH AF
                 ; передача ожидаемого адреса в DE для сравнения с последним обработчиком
                 EX DE, HL
                 ; поиск последнего обработчика в текущем списке рисования
-                CALL @Station.GetLastDraw.Entry
+                CALL Station.GetLastDraw.Entry
                 ; сброс Carry перед шестнадцатибитным сравнением адресов
                 OR A
                 ; проверка равенства последнего и ожидаемого адресов через их разность
                 SBC HL, DE
                 ; восстановление ограничения высоты и верхнего отступа
                 POP DE
-                JR NZ, @Station.UpdatePixelHover.NoUpdate                       ; переход, если ожидаемый обработчик не последний, выделение не обновлять
+                JR NZ, Station.UpdatePixelHover.NoUpdate                        ; переход, если ожидаемый обработчик не последний, выделение не обновлять
 
                 ; проверка первого вертикального попадания PointerY в область строк
-                CALL @Station.GetPointerRow.Entry
-                JR NC, @Station.UpdatePixelHover.CompareRow                     ; переход, если PointerY попала в область, сравнить номер с прежним
+                CALL Station.GetPointerRow.Entry
+                JR NC, Station.UpdatePixelHover.CompareRow                      ; переход, если PointerY попала в область, сравнить номер с прежним
 
                 ; снятие сохранённого AF перед отказом без графических изменений
 NoUpdate:       POP AF
@@ -69,23 +69,23 @@ CompareRow:     POP AF
                 RET Z                                                           ; выход, если новый номер равен прежнему, XOR-полосы не менять
 
                 ; снятие указателя и запрет его периодического рисования, опрос ввода продолжается
-                CALL @Station.SuspendPointer.Entry
+                CALL Station.SuspendPointer.Entry
                 ; проверка маркера #FF через увеличение прежнего номера
                 INC A
-                JR Z, @Station.UpdatePixelHover.DrawCurrent                     ; переход, если прежний номер равен #FF, старую полосу не снимать
+                JR Z, Station.UpdatePixelHover.DrawCurrent                      ; переход, если прежний номер равен #FF, старую полосу не снимать
 
                 ; восстановление прежнего номера после проверки маркера
                 DEC A
                 ; сохранение пиксельной высоты перед её заменой номером старой строки
                 PUSH DE
                 ; снятие прежней подсветки повторным XOR по старому номеру
-                CALL @Station.XorItemRow.Entry
+                CALL Station.XorItemRow.Entry
                 ; восстановление высоты и отступа для второй проверки PointerY
                 POP DE
                 ; повторная проверка PointerY и инверсия текущей строки, поздний отказ не проверяется
-DrawCurrent:    CALL @Station.XorPointerRow.Entry
+DrawCurrent:    CALL Station.XorPointerRow.Entry
                 ; рисование указателя поверх полученной сцены и снятие UpdateBlocked
-                CALL @Station.ResumePointer.Entry
+                CALL Station.ResumePointer.Entry
                 ; подготовка флагов успешного обновления независимо от результата повторного попадания
                 XOR A
                 ; установка NZ, номер нулевой строки также должен сообщать обновление

@@ -1,8 +1,8 @@
                 module Station
                 module InstallGalaxyNewsCallback
-                ; Документация [исходная цель открытия, геометрический путь и отложенный вызов](../../Docs/DeferredActionAdapters.md)
+                ; документация [исходная цель открытия, геометрический путь и отложенный вызов](../../Docs/DeferredActionAdapters.md)
                 ; -----------------------------------------
-                ; Установка отложенного открытия через OpenGalaxyNewsPanel
+                ; установка отложенного открытия через OpenGalaxyNewsPanel
                 ; исходная запись 4, файловые смещения #1D50..#1D59
                 ; In:
                 ;   HL входа не является параметром, DE индекс выбранного элемента, BC сохраняемый контекст, AF селектор общего действия
@@ -32,12 +32,12 @@
                 ;   новый callback не подменяет немедленную ветвь A=0, она по-прежнему меняет геометрию и возвращает Carry
                 ; -----------------------------------------
                 ; переход к установщику открытия через OpenGalaxyNewsPanel без нового CPU-кадра
-Entry:          JP @Station.InstallGalaxyNewsCallback.BindCallback
+Entry:          JP .BindCallback
 
                 ; выбор отложенной цели OpenGalaxyNewsPanel вместо входного HL
-BindCallback:   LD HL, @Station.OpenGalaxyNewsPanel.Entry
+.BindCallback   LD HL, Station.OpenGalaxyNewsPanel.Entry
                 ; сохранение цели и общая развилка геометрии либо активации, открытие здесь не исполняется
-                CALL @Station.ActivateInterfaceCallback.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

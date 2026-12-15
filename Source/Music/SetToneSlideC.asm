@@ -1,10 +1,10 @@
                 module Music
                 module SetToneSlideC
-                ; Документация [эффект скольжения C и R](../../Docs/MusicEffects.md#скольжение-01)
-                ; Документация [скольжение тона C](../../Docs/Music.md)
-                ; Подробный разбор [Music.md](../../Docs/Music.md)
+                ; документация [эффект скольжения C и R](../../Docs/MusicEffects.md#скольжение-01)
+                ; документация [скольжение тона C](../../Docs/Music.md)
+                ; подробный разбор [Music.md](../../Docs/Music.md)
                 ; -----------------------------------------
-                ; Чтение задержки и шага скольжения тона C, настройка изменяемых операндов и отключение счётчика чередования
+                ; чтение задержки и шага скольжения тона C, настройка изменяемых операндов и отключение счётчика чередования
                 ; исходная запись 10, файловые смещения #0BAE..#0BC8
                 ; In:
                 ;   DE указывает на три байта команды, задержку и младший, старший байты шага
@@ -26,8 +26,8 @@
                 ; чтение задержки скольжения и установка текущего счётчика вместе с перезагрузкой
 Entry:          LD A, (DE)
                 INC DE
-                LD (@MusicState.SlideCounterC), A
-                LD (@MusicState.SlideReloadC), A
+                LD (MusicState.SlideCounterC), A
+                LD (MusicState.SlideReloadC), A
                 ; чтение двухбайтового шага через HL с возвратом следующей позиции потока в DE
                 EX DE, HL
                 LD E, (HL)
@@ -36,12 +36,12 @@ Entry:          LD A, (DE)
                 INC HL
                 EX DE, HL
                 ; сохранение шага и выбор прямой перезагрузки счётчика после его применения
-                LD (@MusicState.SlideStepC), HL
+                LD (MusicState.SlideStepC), HL
                 LD A, #1D
-                LD (@MusicState.SlideBranchC), A
+                LD (MusicState.SlideBranchC), A
                 ; отключение чередования канала, его текущий байт разрешения сохраняется
                 XOR A
-                LD (@MusicState.GateCounterC), A
+                LD (MusicState.GateCounterC), A
                 RET
 
                 endmodule

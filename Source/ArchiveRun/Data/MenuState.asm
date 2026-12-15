@@ -1,5 +1,5 @@
                 module ArchiveRunState
-                ; Документация [рабочие поля меню](../../../Docs/StartArchiveMenu.md)
+                ; документация [рабочие поля меню](../../../Docs/StartArchiveMenu.md)
 Menu:           FArchiveRunMenuState {
                     #0000,                                                      ; Cursor, задаётся перед выводом списка
                     #00,                                                        ; Selected, инициализация меняет на 1

@@ -15,11 +15,11 @@
                 include "../Controls/Data/BufferPoints.asm"
                 ent
                 assert $ == #0546
-                ; Конец исходной страницы DOTB после 35 пар Y и X
-                ; Документация [резерв DOTB](../../Docs/ControlsBufferPoints.md)
+                ; конец исходной страницы DOTB после 35 пар Y и X
+                ; документация [резерв DOTB](../../Docs/ControlsBufferPoints.md)
                 incbin "../Controls/Resources/DotBufferPageTail.bin"
                 assert $ == #0600
-                ; Документация [шрифт и чтения за его границей](../../Docs/ControlsTextFont.md)
+                ; документация [шрифт и чтения за его границей](../../Docs/ControlsTextFont.md)
                 incbin "../Controls/Resources/TextFont4x6.bin"
                 assert $ == #0870
                 disp #C870
@@ -70,9 +70,7 @@
                 include "../Controls/FillEvenSpanTail.asm"                      ; (2) жёсткий порядок, продолжение хвоста
                 ent
                 assert $ == #0EF9
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
-                assert $ == #0EF9
+                ; документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
                 disp #CEF9
                 include "../Controls/Data/BodyDrawMode.asm"
                 ent
@@ -101,7 +99,6 @@
                 include "../Controls/DivideWordByByte.asm"                      ; (3) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #117D
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #D17D
                 include "../Controls/Data/BodyProjection.asm"
                 ent
@@ -145,8 +142,6 @@
                 disp #D21A
                 include "../Controls/DrawProjectedBody.asm"
                 ent
-                assert $ == #1227
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 assert $ == #1227
                 disp #D227
                 include "../Controls/DrawBodyPrimaryMask.asm"                   ; (0) жёсткий порядок, последовательное исполнение
@@ -252,14 +247,13 @@
                 include "../Controls/AdvanceRasterDown.asm"
                 ent
                 assert $ == #195B
-                ; Две авторские пары нулевых байтов, метка TXTR у второй пары
+                ; две авторские пары нулевых байтов, метка TXTR у второй пары
                 incbin "../Controls/Resources/ArchivedTxtrPair.bin"
                 assert $ == #195F
                 disp #D95F
                 include "../Controls/ProjectAndCheckComponents.asm"
                 ent
                 assert $ == #197E
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #D97E
                 include "../Controls/Data/SmallMaskSeeds.asm"
                 ent
@@ -268,7 +262,7 @@
                 include "../Controls/Data/SmallMaskRows.asm"
                 ent
                 assert $ == #199C
-                ; Конец исходного 32-байтового буфера LA8FA после 12 используемых строк
+                ; конец исходного 32-байтового буфера LA8FA после 12 используемых строк
                 incbin "../Controls/Resources/SmallMaskBufferTail.bin"
                 assert $ == #19B0
                 disp #D9B0
@@ -283,11 +277,11 @@
                 include "../Controls/CompareComponents.asm"
                 ent
                 assert $ == #1ADE
-                ; Физический суффикс выделенных секторов, исходное содержимое сохранено
+                ; физический суффикс выделенных секторов, исходное содержимое сохранено
                 ; В цепочке InitializeFlight копия банка 1 перезаписана началом CONTROL до чтения старых байтов
                 ; [Исходный выбор банка и перезапись](../../Docs/AllocatedSectorSuffixes.md#исходный-выбор-страницы-перед-control0)
                 ; В условной старой цепочке все 34 байта читает LDDR банка 6, штатная достижимость этого входа не установлена
                 ; [Условный читатель](../../Docs/ControlsLegacyLoadChain.md#условное-чтение-секторного-хвоста-control0)
-                ; Глобальная неиспользуемость физического суффикса не доказана
+                ; глобальная неиспользуемость физического суффикса не доказана
                 incbin "../Resources/22_CONTROL0/SectorTail.bin"
                 assert $ == #1B00

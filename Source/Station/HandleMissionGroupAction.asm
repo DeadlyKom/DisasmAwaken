@@ -1,9 +1,9 @@
                 module Station
                 module HandleMissionGroupAction
-                ; Документация [порядок генерации и рисунка, селектор 1, строка закрытия и периодическая цель](../../Docs/MissionPanelActions.md)
-                ; Документация [сравнение хвоста с авторским WMISS2](../../Docs/PassivePanelHovers.md)
+                ; документация [порядок генерации и рисунка, селектор 1, строка закрытия и периодическая цель](../../Docs/MissionPanelActions.md)
+                ; документация [сравнение хвоста с авторским WMISS2](../../Docs/PassivePanelHovers.md)
                 ; -----------------------------------------
-                ; Общее действие панели миссии и условное закрытие трёх связанных панелей
+                ; общее действие панели миссии и условное закрытие трёх связанных панелей
                 ; исходная запись 4, файловые смещения #4A58..#4A81
                 ; In:
                 ;   HL запасной рисователь текущей панели, DE её индекс, BC контекст, AF полный селектор, IX FInterfaceItem
@@ -33,33 +33,33 @@
                 ;   отдельный RET C после префикса проверен на всех AF с Carry, сохраняются все регистры кроме R и обычного состояния возврата, RAM не записывается
                 ; -----------------------------------------
                 ; выполнение общего действия с сохранением полного селектора
-Entry:          CALL @Station.RepaintAndTrack.KeepSelector
+Entry:          CALL Station.RepaintAndTrack.KeepSelector
                 RET C                                                           ; выход, если общий обработчик вернул Carry, не закрывать группу
 
                 ; проверка селектора 1, не выполняющего собственного действия этой панели
                 DEC A
-                JP Z, @Station.HandleMissionGroupAction.ReturnUnchanged         ; переход, если селектор равен 1, вернуть результат DEC без закрытия
+                JP Z, Station.HandleMissionGroupAction.ReturnUnchanged          ; переход, если селектор равен 1, вернуть результат DEC без закрытия
 
                 ; проверка закрытия по совпадению символьных строк указателя и окна
-                CALL @Station.CloseMenuOnRow.Entry
-                JP NZ, @Station.HandleMissionGroupAction.ReturnUnchanged        ; переход, если строки различаются, сохранить результат CloseMenuOnRow
+                CALL Station.CloseMenuOnRow.Entry
+                JP NZ, Station.HandleMissionGroupAction.ReturnUnchanged         ; переход, если строки различаются, сохранить результат CloseMenuOnRow
 
                 ; выбор пустой периодической цели только после разрешённого закрытия
-                LD HL, @Station.EmptyCallback.Entry
+                LD HL, Station.EmptyCallback.Entry
                 ; обновление PeriodicCall адресом EmptyCallback
-                LD (@MenuCommandState.PeriodicCall), HL
+                LD (MenuCommandState.PeriodicCall), HL
                 ; чтение индекса панели названия цели
-                LD DE, (@DrawItemState.Index31)
+                LD DE, (DrawItemState.Index31)
                 ; удаление первого совпадения панели названия
-                CALL @Station.DropItemDraw.Entry
+                CALL Station.DropItemDraw.Entry
                 ; чтение индекса панели условий
-                LD DE, (@DrawItemState.Index32)
+                LD DE, (DrawItemState.Index32)
                 ; удаление первого совпадения панели условий
-                CALL @Station.DropItemDraw.Entry
+                CALL Station.DropItemDraw.Entry
                 ; чтение индекса панели действия миссии
-                LD DE, (@DrawItemState.Index33)
+                LD DE, (DrawItemState.Index33)
                 ; удаление последней панели с исходным возвратом вызывающего
-                JP @Station.DropItemDraw.Entry
+                JP Station.DropItemDraw.Entry
 
 ReturnUnchanged:RET
 

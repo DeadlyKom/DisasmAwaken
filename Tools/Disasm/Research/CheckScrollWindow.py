@@ -75,8 +75,8 @@ def inspect_render_call_targets():
         source = instructions((ROOT / owner['path']).read_text(encoding='utf-8-sig'))
         assert len(source) == len(rows)
         index = next(i for i, item in enumerate(rows) if item['address'] == pc)
-        assert source[index] in ('LD (@ScrollState.RenderCall), HL', 'LD (#A265), HL')
-        name = re.fullmatch(r'LD HL,\s*@([A-Za-z0-9_.]+)', source[index - 1])
+        assert source[index] in ('LD (ScrollState.RenderCall), HL', 'LD (#A265), HL')
+        name = re.fullmatch(r'LD HL,\s*@?([A-Za-z0-9_.]+)', source[index - 1])
         assert name and name[1].startswith('Station.')
         assert symbols[name[1]] == target
         targets.append(dict(writer=pc, path=owner['path'], loaded_at=pc - 3,

@@ -1,5 +1,5 @@
                 module ActionPlayerIndices
-                ; Документация [перенос полей игрока](../../../Docs/ActionTransferredPlayerFields.md)
+                ; документация [перенос полей игрока](../../../Docs/ActionTransferredPlayerFields.md)
                 assert $ == #9BCB
                 ; -----------------------------------------
                 ; исходная физическая запись Initial

@@ -1,9 +1,9 @@
                 module Station
                 module TogglePreviewFaceFill
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [доказанная связь заголовков граней с парой шаблонов и широковещательная запись](../../Docs/PreviewFaceFill.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [доказанная связь заголовков граней с парой шаблонов и широковещательная запись](../../Docs/PreviewFaceFill.md)
                 ; -----------------------------------------
-                ; Переключение шаблона заполнения семи четырёхугольных и шести треугольных граней по двум опорным заголовкам
+                ; переключение шаблона заполнения семи четырёхугольных и шести треугольных граней по двум опорным заголовкам
                 ; исходная запись 4, файловые смещения #0610..#0641
                 ; In:
                 ;   подключён D3D в банке 4, заголовки граней PreviewFaceHeaders доступны для чтения и записи
@@ -28,34 +28,34 @@
                 ;   в этом входе нет экранного рисования, переключения банка или EI, включение IFF в вызывающем E07F является отдельным действием
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Общий шаблон четырёхугольных граней
+                ; общий шаблон четырёхугольных граней
                 ; -----------------------------------------
                 ; чтение опорного заголовка, его младшая тетрада в исходнике равна четырём
-Entry:          LD A, (@PreviewFaceHeaders.Quad0)
+Entry:          LD A, (PreviewFaceHeaders.Quad0)
                 ; переключение двух разрядов индекса заполнения между исходными вариантами 2 и 4
-                XOR @PreviewFaceConst.FillToggleMask
+                XOR PreviewFaceConst.FillToggleMask
                 ; распространение вычисленного заголовка на все семь выбранных четырёхугольников
-                LD (@PreviewFaceHeaders.Quad1), A
-                LD (@PreviewFaceHeaders.Quad2), A
-                LD (@PreviewFaceHeaders.Quad3), A
-                LD (@PreviewFaceHeaders.Quad0), A
-                LD (@PreviewFaceHeaders.Quad4), A
-                LD (@PreviewFaceHeaders.Quad5), A
-                LD (@PreviewFaceHeaders.Quad6), A
+                LD (PreviewFaceHeaders.Quad1), A
+                LD (PreviewFaceHeaders.Quad2), A
+                LD (PreviewFaceHeaders.Quad3), A
+                LD (PreviewFaceHeaders.Quad0), A
+                LD (PreviewFaceHeaders.Quad4), A
+                LD (PreviewFaceHeaders.Quad5), A
+                LD (PreviewFaceHeaders.Quad6), A
                 ; -----------------------------------------
-                ; Общий шаблон треугольных граней
+                ; общий шаблон треугольных граней
                 ; -----------------------------------------
                 ; чтение второго опорного заголовка, его младшая тетрада равна трём
-                LD A, (@PreviewFaceHeaders.Triangle0)
+                LD A, (PreviewFaceHeaders.Triangle0)
                 ; переключение индекса заполнения треугольников той же маской
-                XOR @PreviewFaceConst.FillToggleMask
+                XOR PreviewFaceConst.FillToggleMask
                 ; распространение одного вычисленного заголовка на шесть треугольников
-                LD (@PreviewFaceHeaders.Triangle1), A
-                LD (@PreviewFaceHeaders.Triangle2), A
-                LD (@PreviewFaceHeaders.Triangle0), A
-                LD (@PreviewFaceHeaders.Triangle3), A
-                LD (@PreviewFaceHeaders.Triangle4), A
-                LD (@PreviewFaceHeaders.Triangle5), A
+                LD (PreviewFaceHeaders.Triangle1), A
+                LD (PreviewFaceHeaders.Triangle2), A
+                LD (PreviewFaceHeaders.Triangle0), A
+                LD (PreviewFaceHeaders.Triangle3), A
+                LD (PreviewFaceHeaders.Triangle4), A
+                LD (PreviewFaceHeaders.Triangle5), A
                 RET
 
                 ; -----------------------------------------

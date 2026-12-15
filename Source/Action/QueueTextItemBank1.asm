@@ -1,8 +1,8 @@
                 module Action
                 module QueueTextItemBank1
-                ; Документация [межбанковые вызовы очереди](../../Docs/ActionTextQueueCalls.md)
+                ; документация [межбанковые вызовы очереди](../../Docs/ActionTextQueueCalls.md)
                 ; -----------------------------------------
-                ; Передача записи DE в очередь Controls банка 1 с сохранением регистров и возвратом страницы 10
+                ; передача записи DE в очередь Controls банка 1 с сохранением регистров и возвратом страницы 10
                 ; исходная запись 17, файловые смещения #027D..#0290
                 ; In:
                 ;   HL сохраняется, DE задаёт HighKind и LowValue записи, BC и AF сохраняются
@@ -27,13 +27,13 @@ Entry:          PUSH AF
                 PUSH BC
                 PUSH HL
                 ; выбор Controls в банке 1 без изменения передаваемого DE
-                LD A, @ActionBankPage.Controls
-                CALL @Action.SelectMemoryPage.Entry
+                LD A, ActionBankPage.Controls
+                CALL Action.SelectMemoryPage.Entry
                 ; передача DE в настоящий производитель очереди выбранного банка 1
-                CALL @Controls.QueueTextItem.Entry
+                CALL Controls.QueueTextItem.Entry
                 ; фиксированный возврат полной страницы 10 до восстановления сохранённых регистров
-                LD A, @ActionBankPage.Runtime
-                CALL @Action.SelectMemoryPage.Entry
+                LD A, ActionBankPage.Runtime
+                CALL Action.SelectMemoryPage.Entry
                 ; восстановление HL, BC и AF из собственной рамки обёртки
                 POP HL
                 POP BC

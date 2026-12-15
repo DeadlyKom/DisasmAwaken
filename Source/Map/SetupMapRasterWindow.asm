@@ -1,9 +1,9 @@
                 module Map
                 module SetupMapRasterWindow
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [69 изменяемых байтов и проверенные профили потребителей](../../Docs/MapRuntimeProfiles.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [69 изменяемых байтов и проверенные профили потребителей](../../Docs/MapRuntimeProfiles.md)
                 ; -----------------------------------------
-                ; Настройка границ отсечения, половин размеров и крайних адресов растрового окна
+                ; настройка границ отсечения, половин размеров и крайних адресов растрового окна
                 ; исходная запись 7, файловые смещения #10C3..#11AB
                 ; In:
                 ;   HL - H=MaxY, L=MaxX, DE - D=MinY, E=MinX, параметры беззнаковые байты
@@ -95,8 +95,8 @@ Entry:          LD (#DAD7), HL
                 OR A
                 ; расчёт HalfX без входного переноса, значение размножается по рабочим операндам
                 RRA
-                LD (@MapArcPatch.HalfXEdgeBias), A
-                LD (@MapArcState.ReferenceX), A
+                LD (MapArcPatch.HalfXEdgeBias), A
+                LD (MapArcState.ReferenceX), A
                 LD (#E00A), A
                 LD (#E017), A
                 LD (#E021), A
@@ -118,19 +118,19 @@ Entry:          LD (#DAD7), HL
                 LD A, H
                 RRA
                 LD (#DFC0), A
-                LD (@MapArcPatch.HalfYCompare), A
+                LD (MapArcPatch.HalfYCompare), A
                 LD (#E094), A
                 LD (#E1BE), A
                 ; сохранение MaxX в C для заключительного обращения к таблице колонок
                 LD C, E
                 ; поиск адреса исключённой нижней строки по двум разнесённым таблицам
                 LD L, H
-                LD H, @MapMarkerConst.RowHighPage
+                LD H, MapMarkerConst.RowHighPage
                 LD D, (HL)
                 INC H
                 LD E, (HL)
                 ; обновление MapState.LowerRow без добавления горизонтальной колонки
-                LD (@MapState.LowerRow), DE
+                LD (MapState.LowerRow), DE
                 ; поиск адреса верхней строки с индексом ноль независимо от MinY
                 LD HL, #EE00
                 LD D, (HL)
@@ -140,7 +140,7 @@ Entry:          LD (#DAD7), HL
                 INC H
                 LD L, #00
                 ; обновление MapState.UpperRow без горизонтальной колонки
-                LD (@MapState.UpperRow), DE
+                LD (MapState.UpperRow), DE
                 ; чтение ColumnByte[0] и обновление трёх левых операндов OR
                 LD A, (HL)
                 LD (#E11A), A

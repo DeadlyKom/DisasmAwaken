@@ -1,5 +1,5 @@
                 module BasicArchiveRunLine
-                ; Документация [архивный вход BASIC](../../../Docs/ArchiveMenuHandoff.md#строка-архивного-basic)
+                ; документация [архивный вход BASIC](../../../Docs/ArchiveMenuHandoff.md#строка-архивного-basic)
 Line1:          FBasicLineHeader {
                     #00,                                                        ; LineHigh
                     #01,                                                        ; LineLow, номер строки 1

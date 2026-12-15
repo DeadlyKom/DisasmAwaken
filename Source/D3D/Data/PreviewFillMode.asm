@@ -1,5 +1,5 @@
                 module PreviewFillMode
-                ; Документация [контур и шаблоны заливки](../../../Docs/PreviewPolygonFill.md)
+                ; документация [контур и шаблоны заливки](../../../Docs/PreviewPolygonFill.md)
                 assert $ == #C23B
                 ; -----------------------------------------
                 ; исходная физическая запись Value

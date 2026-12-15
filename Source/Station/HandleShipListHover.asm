@@ -1,8 +1,8 @@
                 module Station
                 module HandleShipListHover
-                ; Документация [тот же CPU-возврат, полный договор получателя и изменяемые счётчики строк](../../Docs/ListHoverAdapters.md)
+                ; документация [тот же CPU-возврат, полный договор получателя и изменяемые счётчики строк](../../Docs/ListHoverAdapters.md)
                 ; -----------------------------------------
-                ; Хвостовая передача наведения списка моделей кораблей в UpdateShipListHover
+                ; хвостовая передача наведения списка моделей кораблей в UpdateShipListHover
                 ; исходная запись 4, файловые смещения #0A1D..#0A1F
                 ; In:
                 ;   IX - допустимая FInterfaceItem списка Корабли, подготовлены указатель, шрифт, таблицы адресации и банковое XOR-ядро
@@ -33,7 +33,7 @@
                 ;   JP передаёт исходный внешний CPU-возврат в UpdateShipListHover, нового CALL и сохранённых слов нет
                 ; -----------------------------------------
                 ; передача наведения списка моделей кораблей в UpdateShipListHover с исходным адресом возврата
-Entry:          JP @Station.UpdateShipListHover.Entry
+Entry:          JP Station.UpdateShipListHover.Entry
 
                 endmodule
                 endmodule

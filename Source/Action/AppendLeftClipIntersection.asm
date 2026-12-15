@@ -1,8 +1,8 @@
                 module Action
                 module AppendLeftClipIntersection
-                ; Документация [алгоритм и проверка](../../Docs/ActionClipIntersections.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClipIntersections.md)
                 ; -----------------------------------------
-                ; Добавление пересечения границы с исходным делением и побайтовой проверкой координаты
+                ; добавление пересечения границы с исходным делением и побайтовой проверкой координаты
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #658B..#65E3
                 ; In:
                 ;   BC задаёт сохраняемый контекст при N>=0 и d>=0, AF - исходный Carry через EX AF, AF' передаётся в альтернативный входной Carry делителя
@@ -41,69 +41,69 @@
                 ;   прежние ограничения R относятся к исходной серии, все совместные входы, точные T, IRQ и нативная игра остаются непроверенными
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Подготовка числителя
-                ; Чтение младшего слова LeftProduct в A и альтернативный A, прежний основной Carry становится альтернативным входным Carry делителя.
-Entry:          LD A, (@ActionClipProductsData.LeftProduct.LowWord)
+                ; подготовка числителя
+                ; чтение младшего слова LeftProduct в A и альтернативный A, прежний основной Carry становится альтернативным входным Carry делителя.
+Entry:          LD A, (ActionClipProductsData.LeftProduct.LowWord)
                 EX AF, AF'
-                LD A, (@ActionClipProductsData.LeftProduct.LowWord+1)
-                ; Чтение координат знаменателя, разность оборачивается до 16 бит с предварительно очищенным Carry.
-                LD HL, (@ActionClipPoints.SecondPoint.Second)
-                LD DE, (@ActionClipPoints.FirstPoint.Second)
+                LD A, (ActionClipProductsData.LeftProduct.LowWord+1)
+                ; чтение координат знаменателя, разность оборачивается до 16 бит с предварительно очищенным Carry.
+                LD HL, (ActionClipPoints.SecondPoint.Second)
+                LD DE, (ActionClipPoints.FirstPoint.Second)
                 OR A
                 SBC HL, DE
                 EX DE, HL
-                ; Чтение старшего слова числителя, Sign от разности задаёт знак делителя.
-                LD HL, (@ActionClipProductsData.LeftProduct.HighWord)
-                ; Расчёт исходного частного с однокомплементной обработкой отрицательных величин.
-                CALL @Action.DivideSigned32To16.Entry
-                ; Расчёт координаты пересечения прибавлением базы первой точки с оборачиванием до слова.
-                LD DE, (@ActionClipPoints.FirstPoint.First)
+                ; чтение старшего слова числителя, Sign от разности задаёт знак делителя.
+                LD HL, (ActionClipProductsData.LeftProduct.HighWord)
+                ; расчёт исходного частного с однокомплементной обработкой отрицательных величин.
+                CALL Action.DivideSigned32To16.Entry
+                ; расчёт координаты пересечения прибавлением базы первой точки с оборачиванием до слова.
+                LD DE, (ActionClipPoints.FirstPoint.First)
                 ADD HL, DE
-                ; Проверка старшего байта переведённой координаты до выбора выходной пары.
+                ; проверка старшего байта переведённой координаты до выбора выходной пары.
                 LD A, H
                 AND A
-                JP M, @Action.AppendLeftClipIntersection.NegativeY              ; переход, если полное слово First отрицательно, записать First=0
+                JP M, Action.AppendLeftClipIntersection.NegativeY               ; переход, если полное слово First отрицательно, записать First=0
 
-                ; Проверка знака только младшего байта First, положительный старший байт здесь больше не учитывается.
+                ; проверка знака только младшего байта First, положительный старший байт здесь больше не учитывается.
                 LD A, L
                 AND A
-                JP P, @Action.AppendLeftClipIntersection.StorePoint             ; переход, если младший байт First не имеет бита 7, записать его без проверки границы 96
+                JP P, Action.AppendLeftClipIntersection.StorePoint              ; переход, если младший байт First не имеет бита 7, записать его без проверки границы 96
 
-                LD A, (@ActionClipIntersectionsState.OutputSize)
+                LD A, (ActionClipIntersectionsState.OutputSize)
                 LD L, A
-                LD H, @ActionClipIntersectionConst.OutputPage
-                LD (HL), @ActionClipProductConst.ZeroBound
+                LD H, ActionClipIntersectionConst.OutputPage
+                LD (HL), ActionClipProductConst.ZeroBound
                 INC L
-                LD (HL), @ActionClipProductConst.FirstMaximum
+                LD (HL), ActionClipProductConst.FirstMaximum
                 INC L
                 LD A, L
-                LD (@ActionClipIntersectionsState.OutputSize), A
+                LD (ActionClipIntersectionsState.OutputSize), A
                 RET
 
-                ; Запись пары в исходную страницу 90 через байтовый индекс, INC L не переносится в H.
-NegativeY:      LD A, (@ActionClipIntersectionsState.OutputSize)
+                ; запись пары в исходную страницу 90 через байтовый индекс, INC L не переносится в H.
+NegativeY:      LD A, (ActionClipIntersectionsState.OutputSize)
                 LD L, A
-                LD H, @ActionClipIntersectionConst.OutputPage
+                LD H, ActionClipIntersectionConst.OutputPage
                 XOR A
                 LD (HL), A
                 INC L
                 LD (HL), A
                 INC L
                 LD A, L
-                LD (@ActionClipIntersectionsState.OutputSize), A
+                LD (ActionClipIntersectionsState.OutputSize), A
                 RET
 
-                ; Запись пары в исходную страницу 90 через байтовый индекс, INC L не переносится в H.
+                ; запись пары в исходную страницу 90 через байтовый индекс, INC L не переносится в H.
 StorePoint:     LD D, L
-                LD A, (@ActionClipIntersectionsState.OutputSize)
+                LD A, (ActionClipIntersectionsState.OutputSize)
                 LD L, A
-                LD H, @ActionClipIntersectionConst.OutputPage
-                LD (HL), @ActionClipProductConst.ZeroBound
+                LD H, ActionClipIntersectionConst.OutputPage
+                LD (HL), ActionClipProductConst.ZeroBound
                 INC L
                 LD (HL), D
                 INC L
                 LD A, L
-                LD (@ActionClipIntersectionsState.OutputSize), A
+                LD (ActionClipIntersectionsState.OutputSize), A
                 RET
 
                 endmodule

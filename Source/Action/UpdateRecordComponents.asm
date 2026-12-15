@@ -1,8 +1,8 @@
                 module Action
                 module UpdateRecordComponents
-                ; Документация [алгоритм и проверка](../../Docs/ActionRecordUpdate.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionRecordUpdate.md)
                 ; -----------------------------------------
-                ; Обновление трёх компонент с проверкой переполнения и границы, обработкой отказа и запросом предупреждения о стыковке
+                ; обновление трёх компонент с проверкой переполнения и границы, обработкой отказа и запросом предупреждения о стыковке
                 ; исходная запись 17, окно ACTION банка 0, смещения #85A0..#8654
                 ; In:
                 ;   HL - начальное слово масштаба, DE и AF числовых аргументов не задают, C сохраняется до возможного поиска класса 12
@@ -39,182 +39,182 @@
                 ;   265026 сценариев проверили все слова каждой компоненты, все HL входа E5A0, пять входов и классы в синтетическом списке с маркером A780
                 ;   исполнены настоящие обработчики отказа, поиск, восстановитель и межбанковая очередь, проверены регистры кроме R, все банки RAM, записи и OUT
                 ;   полное произведение компонент и пар Base/Active, точный R, T, IRQ, сборка и нативный запуск не доказаны, единицы компонент пока не установлены
-                ;   отдельный вход ActionRecordUpdateConst.LowByteEntry по E5A5 исполняет байт операнда LimitBias как LD A,L, затем SUB H задаёт B=(L-H) AND FF
+                ;   отдельный вход ActionRecordUpdateConst.LowByteEntry по E5A5 исполняет байт операнда LimitBias как LD A, L, затем SUB H задаёт B=(L-H) AND FF
                 ;   в условном кадре с подготовленными нулями FFE2..FFE3 банка 4 входной HL=00C8 дал границу B=C8, затем кадр вернулся в MainLoop
-                ;   Разбор [перекрывающийся вход при нулевом масштабе](../../Docs/ActionObjectStateDispatch.md#перекрывающийся-вход-при-нулевом-показателе-масштаба)
+                ;   разбор [перекрывающийся вход при нулевом масштабе](../../Docs/ActionObjectStateDispatch.md#перекрывающийся-вход-при-нулевом-показателе-масштаба)
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Масштаб и граница допустимых компонент
-                ; Расчёт четырёх удвоений для входа Entry, PrepareRecordScale может перейти внутрь этой цепи и оставить меньше удвоений.
+                ; масштаб и граница допустимых компонент
+                ; расчёт четырёх удвоений для входа Entry, PrepareRecordScale может перейти внутрь этой цепи и оставить меньше удвоений.
 Entry:          ADD HL, HL
 Double3:        ADD HL, HL
 Double2:        ADD HL, HL
 Double1:        ADD HL, HL
-                ; Расчёт байтовой границы LimitBias минус старший байт масштабированного HL с оборачиванием по модулю 256.
-                ; При входе LowByteEntry исходный операнд 7D исполняется как LD A,L, обычный вход ComputeLimit по-прежнему читает LimitBias.
-ComputeLimit:   LD A, @ActionRecordUpdateConst.LimitBias
+                ; расчёт байтовой границы LimitBias минус старший байт масштабированного HL с оборачиванием по модулю 256.
+                ; при входе LowByteEntry исходный операнд 7D исполняется как LD A, L, обычный вход ComputeLimit по-прежнему читает LimitBias.
+ComputeLimit:   LD A, ActionRecordUpdateConst.LimitBias
                 SUB H
                 LD B, A
                 ; -----------------------------------------
-                ; Временный стек компонент
-                ; Преобразование IX в SP без записи CPU-стека, POP и PUSH далее обращаются к реальным полям записи.
+                ; временный стек компонент
+                ; преобразование IX в SP без записи CPU-стека, POP и PUSH далее обращаются к реальным полям записи.
                 LD A, IXL
                 LD L, A
                 LD A, IXH
                 LD H, A
                 LD SP, HL
-                ; Чтение изменяемого непосредственного Base0, затем Active0 вычитается по модулю 65536.
+                ; чтение изменяемого непосредственного Base0, затем Active0 вычитается по модулю 65536.
 LoadBase0:      LD HL, #0000
                 LD DE, #0000
-                ; Расчёт разности Base0-Active0 без входного Carry, переполнение этого вычитания отдельно не проверяется.
+                ; расчёт разности Base0-Active0 без входного Carry, переполнение этого вычитания отдельно не проверяется.
                 OR A
                 SBC HL, DE
-                ; Чтение исходной Component0 через временный SP и проверка полного старшего байта 80.
+                ; чтение исходной Component0 через временный SP и проверка полного старшего байта 80.
                 POP DE
                 LD A, D
-                CP @ActionReuseConst.ReusableHigh
-                JR Z, @Action.UpdateRecordComponents.RestoreCpuSP               ; переход, если исходный старший байт Component0 равен 80, пропустить все изменения компонент
+                CP ActionReuseConst.ReusableHigh
+                JR Z, Action.UpdateRecordComponents.RestoreCpuSP                ; переход, если исходный старший байт Component0 равен 80, пропустить все изменения компонент
 
-                ; Расчёт Component0 плюс уже обёрнутая разность, Carry сброшен перед ADC.
+                ; расчёт Component0 плюс уже обёрнутая разность, Carry сброшен перед ADC.
                 AND A
                 ADC HL, DE
-                JP PE, @Action.RejectRecordUpdate.Entry                         ; переход, если сумма Component0 и разности вызвала знаковое переполнение, отклонить запись
+                JP PE, Action.RejectRecordUpdate.Entry                          ; переход, если сумма Component0 и разности вызвала знаковое переполнение, отклонить запись
 
                 LD A, H
-                JP P, @Action.UpdateRecordComponents.CheckBound0                ; переход, если сумма Component0 неотрицательна, сравнить её старший байт без инверсии
+                JP P, Action.UpdateRecordComponents.CheckBound0                 ; переход, если сумма Component0 неотрицательна, сравнить её старший байт без инверсии
 
-                ; Преобразование отрицательного старшего байта как FF-H, младший байт в проверке границы не участвует.
+                ; преобразование отрицательного старшего байта как FF-H, младший байт в проверке границы не участвует.
                 CPL
-                ; Проверка нормализованного старшего байта Component0 относительно исключённой границы B.
+                ; проверка нормализованного старшего байта Component0 относительно исключённой границы B.
 CheckBound0:    CP B
-                JP NC, @Action.RejectRecordUpdate.Entry                         ; переход, если нормализованный старший байт Component0 не меньше B, отклонить запись
+                JP NC, Action.RejectRecordUpdate.Entry                          ; переход, если нормализованный старший байт Component0 не меньше B, отклонить запись
 
-                ; Обновление принятой Component0 через PUSH, последующий отказ другой компоненты эту запись не откатывает.
+                ; обновление принятой Component0 через PUSH, последующий отказ другой компоненты эту запись не откатывает.
                 PUSH HL
                 ; -----------------------------------------
-                ; Вторая компонента
-                ; Чтение Base1 и Active1, расчёт второй разности по модулю 65536.
+                ; вторая компонента
+                ; чтение Base1 и Active1, расчёт второй разности по модулю 65536.
 LoadBase1:      LD HL, #0000
                 LD DE, #0000
                 OR A
                 SBC HL, DE
-                ; Переход временного SP от уже записанной Component0 к исходной Component1.
+                ; переход временного SP от уже записанной Component0 к исходной Component1.
                 INC SP
                 INC SP
                 POP DE
-                ; Расчёт суммы Component1 и разности с нулевым входным Carry.
+                ; расчёт суммы Component1 и разности с нулевым входным Carry.
                 AND A
                 ADC HL, DE
-                JP PE, @Action.RejectRecordUpdate.Entry                         ; переход, если сумма Component1 и разности вызвала знаковое переполнение, отклонить запись
+                JP PE, Action.RejectRecordUpdate.Entry                          ; переход, если сумма Component1 и разности вызвала знаковое переполнение, отклонить запись
 
                 LD A, H
-                JP P, @Action.UpdateRecordComponents.CheckBound1                ; переход, если сумма Component1 неотрицательна, сравнить старший байт без инверсии
+                JP P, Action.UpdateRecordComponents.CheckBound1                 ; переход, если сумма Component1 неотрицательна, сравнить старший байт без инверсии
 
                 CPL
-                ; Проверка той же границы B для нормализованного старшего байта Component1.
+                ; проверка той же границы B для нормализованного старшего байта Component1.
 CheckBound1:    CP B
-                JR NC, @Action.RejectRecordUpdate.Entry                         ; переход, если нормализованный старший байт Component1 не меньше B, отклонить запись
+                JR NC, Action.RejectRecordUpdate.Entry                          ; переход, если нормализованный старший байт Component1 не меньше B, отклонить запись
 
-                ; Обновление принятой Component1 через временный SP, первая компонента уже записана.
+                ; обновление принятой Component1 через временный SP, первая компонента уже записана.
                 PUSH HL
                 ; -----------------------------------------
-                ; Третья компонента
-                ; Чтение Base2 и Active2, расчёт третьей разности по модулю 65536.
+                ; третья компонента
+                ; чтение Base2 и Active2, расчёт третьей разности по модулю 65536.
 LoadBase2:      LD HL, #0000
                 LD DE, #0000
                 OR A
                 SBC HL, DE
-                ; Переход временного SP к исходной Component2 после записи Component1.
+                ; переход временного SP к исходной Component2 после записи Component1.
                 INC SP
                 INC SP
                 POP DE
-                ; Расчёт суммы Component2 и разности с нулевым входным Carry.
+                ; расчёт суммы Component2 и разности с нулевым входным Carry.
                 AND A
                 ADC HL, DE
-                JP PE, @Action.RejectRecordUpdate.Entry                         ; переход, если сумма Component2 и разности вызвала знаковое переполнение, отклонить запись
+                JP PE, Action.RejectRecordUpdate.Entry                          ; переход, если сумма Component2 и разности вызвала знаковое переполнение, отклонить запись
 
                 LD A, H
-                JP P, @Action.UpdateRecordComponents.CheckBound2                ; переход, если сумма Component2 неотрицательна, сравнить старший байт без инверсии
+                JP P, Action.UpdateRecordComponents.CheckBound2                 ; переход, если сумма Component2 неотрицательна, сравнить старший байт без инверсии
 
                 CPL
-                ; Проверка последней компоненты по той же исключённой границе B.
+                ; проверка последней компоненты по той же исключённой границе B.
 CheckBound2:    CP B
-                JR NC, @Action.RejectRecordUpdate.Entry                         ; переход, если нормализованный старший байт Component2 не меньше B, отклонить запись
+                JR NC, Action.RejectRecordUpdate.Entry                          ; переход, если нормализованный старший байт Component2 не меньше B, отклонить запись
 
-                ; Обновление принятой Component2, все три результата теперь находятся в записи.
+                ; обновление принятой Component2, все три результата теперь находятся в записи.
                 PUSH HL
                 ; -----------------------------------------
                 ; CPU-стек и разрешение предупреждения
-                ; Восстановление действительного CPU SP из непосредственного операнда SavedCpuSP до первого настоящего CALL.
+                ; восстановление действительного CPU SP из непосредственного операнда SavedCpuSP до первого настоящего CALL.
 RestoreCpuSP:   LD SP, #0000
-                ; Проверка ThirdGate, ноль отключает поиск записи класса 12 для предупреждения.
-                LD A, (@ActionGlyphIndicatorState.Control.ThirdGate)
+                ; проверка ThirdGate, ноль отключает поиск записи класса 12 для предупреждения.
+                LD A, (ActionGlyphIndicatorState.Control.ThirdGate)
                 AND A
-                JP Z, @Action.RestoreHalvedOffsets.Entry                        ; переход, если ThirdGate равен нулю, завершить через восстановитель смещений
+                JP Z, Action.RestoreHalvedOffsets.Entry                         ; переход, если ThirdGate равен нулю, завершить через восстановитель смещений
 
-                ; Поиск первой активной записи TransferClass, это полный код 12, не маска битов.
-                LD D, @ActionCloseRecordConst.TransferClass
-                CALL @Action.FindRecordByCode.Entry
-                JP Z, @Action.RestoreHalvedOffsets.Entry                        ; переход, если поиск класса 12 достиг маркера конца, завершить без предупреждения
+                ; поиск первой активной записи TransferClass, это полный код 12, не маска битов.
+                LD D, ActionCloseRecordConst.TransferClass
+                CALL Action.FindRecordByCode.Entry
+                JP Z, Action.RestoreHalvedOffsets.Entry                         ; переход, если поиск класса 12 достиг маркера конца, завершить без предупреждения
 
                 ; -----------------------------------------
-                ; Близкая область относительно записи класса 12
-                ; Расчёт нормализованного старшего байта Component2, отрицательные значения преобразуются как FF-H.
+                ; близкая область относительно записи класса 12
+                ; расчёт нормализованного старшего байта Component2, отрицательные значения преобразуются как FF-H.
                 LD A, (IY+FActionRecord.Components.Component2.High)
                 OR A
-                JP P, @Action.UpdateRecordComponents.HoldAbs2                   ; переход, если старший байт Component2 неотрицателен, сохранить его без инверсии
+                JP P, Action.UpdateRecordComponents.HoldAbs2                    ; переход, если старший байт Component2 неотрицателен, сохранить его без инверсии
 
                 CPL
 HoldAbs2:       LD B, A
-                ; Расчёт такого же старшего байта Component1 найденной записи.
+                ; расчёт такого же старшего байта Component1 найденной записи.
                 LD A, (IY+FActionRecord.Components.Component1.High)
                 OR A
-                JP P, @Action.UpdateRecordComponents.HoldAbs1                   ; переход, если старший байт Component1 неотрицателен, сохранить его без инверсии
+                JP P, Action.UpdateRecordComponents.HoldAbs1                    ; переход, если старший байт Component1 неотрицателен, сохранить его без инверсии
 
                 CPL
 HoldAbs1:       LD C, A
-                ; Расчёт нормализованного старшего байта Component0 найденной записи.
+                ; расчёт нормализованного старшего байта Component0 найденной записи.
                 LD A, (IY+FActionRecord.Components.Component0.High)
                 OR A
-                JP P, @Action.UpdateRecordComponents.MaxWithComp1               ; переход, если старший байт Component0 неотрицателен, сравнить его без инверсии
+                JP P, Action.UpdateRecordComponents.MaxWithComp1                ; переход, если старший байт Component0 неотрицателен, сравнить его без инверсии
 
                 CPL
-                ; Расчёт максимума нормализованных Component0 и Component1.
+                ; расчёт максимума нормализованных Component0 и Component1.
 MaxWithComp1:   CP C
-                JR NC, @Action.UpdateRecordComponents.MaxWithComp2              ; переход, если нормализованный Component0 не меньше Component1, сохранить текущий максимум
+                JR NC, Action.UpdateRecordComponents.MaxWithComp2               ; переход, если нормализованный Component0 не меньше Component1, сохранить текущий максимум
 
                 LD A, C
-                ; Расчёт максимума всех трёх нормализованных старших байтов с учётом Component2.
+                ; расчёт максимума всех трёх нормализованных старших байтов с учётом Component2.
 MaxWithComp2:   CP B
-                JR NC, @Action.UpdateRecordComponents.CheckNearLimit            ; переход, если текущий максимум не меньше Component2, сохранить текущий максимум
+                JR NC, Action.UpdateRecordComponents.CheckNearLimit             ; переход, если текущий максимум не меньше Component2, сохранить текущий максимум
 
                 LD A, B
-                ; Проверка близкой области, все три нормализованных старших байта должны быть меньше NearLimit.
-CheckNearLimit: CP @ActionRecordUpdateConst.NearLimit
-                JR C, @Action.UpdateRecordComponents.CheckWarning               ; переход, если максимум меньше NearLimit, проверить разрешение однократного предупреждения
+                ; проверка близкой области, все три нормализованных старших байта должны быть меньше NearLimit.
+CheckNearLimit: CP ActionRecordUpdateConst.NearLimit
+                JR C, Action.UpdateRecordComponents.CheckWarning                ; переход, если максимум меньше NearLimit, проверить разрешение однократного предупреждения
 
-                ; Обновление WarningLatch значением WarningArmed за пределами близкой области, следующий вход внутрь сможет запросить сообщение.
-                LD A, @ActionRecordUpdateConst.WarningArmed
-                LD (@ActionRecordUpdateState.WarningLatch), A
-                JR @Action.RestoreHalvedOffsets.Entry
+                ; обновление WarningLatch значением WarningArmed за пределами близкой области, следующий вход внутрь сможет запросить сообщение.
+                LD A, ActionRecordUpdateConst.WarningArmed
+                LD (ActionRecordUpdateState.WarningLatch), A
+                JR Action.RestoreHalvedOffsets.Entry
 
                 ; -----------------------------------------
-                ; Защёлка предупреждения о стыковке
-                ; Проверка бита 7 существующего непосредственного операнда, остальные семь битов не являются подтверждёнными независимыми флагами.
+                ; защёлка предупреждения о стыковке
+                ; проверка бита 7 существующего непосредственного операнда, остальные семь битов не являются подтверждёнными независимыми флагами.
 CheckWarning:   LD A, #00
                 AND A
-                JP P, @Action.RestoreHalvedOffsets.Entry                        ; переход, если бит 7 WarningLatch сброшен, завершить без повторного запроса сообщения
+                JP P, Action.RestoreHalvedOffsets.Entry                         ; переход, если бит 7 WarningLatch сброшен, завершить без повторного запроса сообщения
 
-                ; Обновление WarningLatch значением WarningSent до вызова очереди, отказ очереди не возвращает вооружённое состояние.
-                LD A, @ActionRecordUpdateConst.WarningSent
-                LD (@ActionRecordUpdateState.WarningLatch), A
-                ; Сохранение DE перед его заменой на адрес текста, парный POP расположен в FinishRecordWarning.asm.
+                ; обновление WarningLatch значением WarningSent до вызова очереди, отказ очереди не возвращает вооружённое состояние.
+                LD A, ActionRecordUpdateConst.WarningSent
+                LD (ActionRecordUpdateState.WarningLatch), A
+                ; сохранение DE перед его заменой на адрес текста, парный POP расположен в FinishRecordWarning.asm.
                 PUSH DE
-                ; Поиск текста по адресу DockingText в Controls банка 1, строка сообщает о зоне стыковки и уменьшении скорости.
-                LD DE, @ActionRecordUpdateConst.DockingText
-                ; Запрос вывода через настоящий межбанковый производитель, очередь может молча отказать при заполнении.
-                CALL @Action.QueueTextItemBank1.Entry
-                ; JP @Action.FinishRecordWarning.Entry, продолжение в FinishRecordWarning.asm
+                ; поиск текста по адресу DockingText в Controls банка 1, строка сообщает о зоне стыковки и уменьшении скорости.
+                LD DE, ActionRecordUpdateConst.DockingText
+                ; запрос вывода через настоящий межбанковый производитель, очередь может молча отказать при заполнении.
+                CALL Action.QueueTextItemBank1.Entry
+                ; JP Action.FinishRecordWarning.Entry, продолжение в FinishRecordWarning.asm
 
                 ; -----------------------------------------
                 endmodule

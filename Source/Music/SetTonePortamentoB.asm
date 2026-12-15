@@ -1,8 +1,8 @@
                 module Music
                 module SetTonePortamentoB
-                ; Документация [музыкальные эффекты](../../Docs/MusicEffects.md)
+                ; документация [музыкальные эффекты](../../Docs/MusicEffects.md)
                 ; -----------------------------------------
-                ; Настройка ограниченного скольжения от прежней ноты к новой цели B
+                ; настройка ограниченного скольжения от прежней ноты к новой цели B
                 ; исходная запись 10, файловые смещения #0B74..#0B97
                 ; In:
                 ;   DE указывает на пять байтов, задержка, два пропускаемых байта, младший и старший байты шага
@@ -20,10 +20,10 @@
                 ;   A и B сохраняют прежнюю ноту из текущего состояния до применения отложенного блока
                 ;   индексные регистры, I, IM и IFF сохранены, SP увеличен на два обычным RET
                 ; -----------------------------------------
-                ; Настройка ограниченного скольжения от прежней ноты к новой цели B
+                ; настройка ограниченного скольжения от прежней ноты к новой цели B
 Entry:          LD A, (DE)
                 INC DE
-                LD (@MusicChannelBRow.PendingDelay), A
+                LD (MusicChannelBRow.PendingDelay), A
                 ; пропуск двух промежуточных байтов перед чтением знакового слова шага B
                 EX DE, HL
                 INC HL
@@ -33,16 +33,16 @@ Entry:          LD A, (DE)
                 LD D, (HL)
                 INC HL
                 EX DE, HL
-                LD (@MusicChannelBRow.PendingStep), HL
+                LD (MusicChannelBRow.PendingStep), HL
                 ; выбор ограничения целевой нотой B и сохранения прежней основы
                 XOR A
                 LD B, A
-                LD (@MusicChannelBRow.PendingBranch), A
+                LD (MusicChannelBRow.PendingBranch), A
                 ; сохранение новой целевой ноты и возврат прежней ноты в ожидающий операнд B
-                LD HL, @MusicChannelBRow.PendingNote
+                LD HL, MusicChannelBRow.PendingNote
                 LD A, (HL)
-                LD (@MusicChannelBRow.PendingTarget), A
-                LD A, (@MusicChannelBRow.CurrentNote)
+                LD (MusicChannelBRow.PendingTarget), A
+                LD A, (MusicChannelBRow.CurrentNote)
                 LD (HL), A
                 EXX
                 LD E, D

@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module MultiplyByteWord
-                ; Документация [адресация окна](../../Docs/Scene1PixelPairs.md#полный-фон-кадра)
-                ; Договор и проверка [байтово-словное умножение](../../Docs/Scene1PixelPairs.md#контракт-байтово-словного-умножения)
+                ; документация [адресация окна](../../Docs/Scene1PixelPairs.md#полный-фон-кадра)
+                ; договор и проверка [байтово-словное умножение](../../Docs/Scene1PixelPairs.md#контракт-байтово-словного-умножения)
                 ; -----------------------------------------
                 ; умножение беззнакового байта на слово с результатом по модулю 65536
                 ; In:
@@ -19,23 +19,23 @@
                 ;   HL, DE, BC, AF, R, SP
                 ; Note:
                 ;   флаги не являются проверкой нулевого произведения или переполнения умножения
-                ;   SLA E перед RL D задаёт перенос удвоения слова независимо от предшествующего ADD HL,DE
+                ;   SLA E перед RL D задаёт перенос удвоения слова независимо от предшествующего ADD HL, DE
                 ;   стоимость без внешнего CALL равна 67+popcount(A) M1 и 414+6*popcount(A) базовых тактов, задержки памяти не учтены
                 ;   68341 профиль проверил все A и все DE по отдельности, полное произведение их входных доменов не исчерпано
                 ; -----------------------------------------
-Entry:          LD B, @ArchiveEngineConst.MultiplyBits
+Entry:          LD B, ArchiveEngineConst.MultiplyBits
                 LD HL, #0000
 
                 ; проверка очередного бита множителя перед прибавлением текущего слагаемого
 BitStep:        SRL A
-                JR NC, @ArchiveEngine.MultiplyByteWord.ShiftWord                ; переход, если очередной бит нулевой, пропустить прибавление
+                JR NC, ArchiveEngine.MultiplyByteWord.ShiftWord                 ; переход, если очередной бит нулевой, пропустить прибавление
 
                 ADD HL, DE
 
                 ; удвоение слагаемого перед обработкой следующего разряда
 ShiftWord:      SLA E
                 RL D
-                DJNZ @ArchiveEngine.MultiplyByteWord.BitStep
+                DJNZ ArchiveEngine.MultiplyByteWord.BitStep
 
                 RET
 

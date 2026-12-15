@@ -1,10 +1,10 @@
                 module Intro
                 module PresentAttributes
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Документация [алгоритм и проверка](../../Docs/IntroPresentAttributes.md)
-                ; Особый контекст [IY столбцового эффекта](../../Docs/IntroGeneratedEffects.md#iy-столбцового-вывода-и-перенос-frames)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [алгоритм и проверка](../../Docs/IntroPresentAttributes.md)
+                ; особый контекст [IY столбцового эффекта](../../Docs/IntroGeneratedEffects.md#iy-столбцового-вывода-и-перенос-frames)
                 ; -----------------------------------------
-                ; Ожидание кадра, выбор таблицы #60C0 либо #61C0 и вызов генерируемого писателя
+                ; ожидание кадра, выбор таблицы #60C0 либо #61C0 и вызов генерируемого писателя
                 ; исходная запись 3, файловые смещения #0683..#0692
                 ; In:
                 ;   HL, DE, BC и AF содержат сохраняемый до IRQ контекст, затем HL и AF становятся выходными значениями
@@ -35,18 +35,18 @@
                 ;   все 256 начальных R, путь ROM и созданного писателя, каждая команда и подтверждение IRQ проверены, совместное пространство аргументов не перебрано
                 ;   другие ROM, клавиши, KSTATE, периоды IRQ, NMI, точное время и нативный показ не доказаны
                 ; -----------------------------------------
-                ; Ожидание ближайшего IRQ с уже разрешённым IFF, ROM сохранит регистры и вернёт IFF=1.
+                ; ожидание ближайшего IRQ с уже разрешённым IFF, ROM сохранит регистры и вернёт IFF=1.
 Entry:          HALT
-                ; Проверка байта фазы после IRQ, ноль выбирает первую матрицу, остальные значения вторую.
-                LD A, (@IntroAttrState.FramePhase)
+                ; проверка байта фазы после IRQ, ноль выбирает первую матрицу, остальные значения вторую.
+                LD A, (IntroAttrState.FramePhase)
                 OR A
-                LD HL, @IntroAttrConst.FirstMatrix
-                JR Z, @Intro.PresentAttributes.WriteSelected                    ; переход, если FramePhase равен нулю и выбрана FirstMatrix
+                LD HL, IntroAttrConst.FirstMatrix
+                JR Z, .WriteSelected                                            ; переход, если FramePhase равен нулю и выбрана FirstMatrix
 
 
-                LD HL, @IntroAttrConst.SecondMatrix
-                ; Передача управления писателю без дополнительного адреса возврата на CPU-стеке.
-WriteSelected:  JP @Intro.RunAttributeWriter.Entry
+                LD HL, IntroAttrConst.SecondMatrix
+                ; передача управления писателю без дополнительного адреса возврата на CPU-стеке.
+.WriteSelected  JP Intro.RunAttributeWriter.Entry
 
 
                 endmodule

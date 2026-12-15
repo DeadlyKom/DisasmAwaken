@@ -1,8 +1,8 @@
                 module Action
                 module ComputeSecondAxisDelta
-                ; Документация [алгоритм и проверка](../../Docs/ActionClipComparisons.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClipComparisons.md)
                 ; -----------------------------------------
-                ; Разность координат Second второй и первой точки с оборачиванием до слова
+                ; разность координат Second второй и первой точки с оборачиванием до слова
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #66BD..#66C7
                 ; In:
                 ;   FirstPoint и SecondPoint содержат две исходные точки, используется поле Second
@@ -10,7 +10,7 @@
                 ; Out:
                 ;   HL=wrap16(SecondPoint.Second-FirstPoint.Second)
                 ;   DE содержит FirstPoint.Second, BC сохраняется
-                ;   A сохраняется, F равен точным флагам SBC HL,DE с очищенным входным Carry
+                ;   A сохраняется, F равен точным флагам SBC HL, DE с очищенным входным Carry
                 ;   HL', DE', BC', AF', IX и IY сохраняются, I, IM, IFF и paging сохраняются
                 ;   SP после RET равен входному SP+2, RAM и порты не записываются, R увеличивается на 7 по модулю младших семи бит
                 ; Corrupt:
@@ -22,11 +22,11 @@
                 ;   IRQ, сборка и нативный запуск не проверены
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Чтение исходных значений
-                ; Чтение одноимённых полей второй и первой точки без изменения исходных записей.
-Entry:          LD HL, (@ActionClipPoints.SecondPoint.Second)
-                LD DE, (@ActionClipPoints.FirstPoint.Second)
-                ; Расчёт разности с предварительно очищенным Carry.
+                ; чтение исходных значений
+                ; чтение одноимённых полей второй и первой точки без изменения исходных записей.
+Entry:          LD HL, (ActionClipPoints.SecondPoint.Second)
+                LD DE, (ActionClipPoints.FirstPoint.Second)
+                ; расчёт разности с предварительно очищенным Carry.
                 OR A
                 SBC HL, DE
                 RET

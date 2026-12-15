@@ -1,9 +1,9 @@
                 module Station
                 module InvalidateItemIndex
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [CellMap.md](../../Docs/CellMap.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [CellMap.md](../../Docs/CellMap.md)
                 ; -----------------------------------------
-                ; Поиск первой совпавшей индексной пары и запись #FF в её старший байт
+                ; поиск первой совпавшей индексной пары и запись #FF в её старший байт
                 ; исходная запись 4, файловые смещения #5E91..#5EAD
                 ; In:
                 ;   DE - искомая шестнадцатибитная индексная пара, младший байт E, старший D
@@ -21,16 +21,16 @@
                 ; -----------------------------------------
 Entry:          PUSH HL
                 ; поиск индексной пары в пределах одной страницы таблицы
-                LD HL, @StationState.ItemIndex
+                LD HL, StationState.ItemIndex
                 ; чтение и проверка младшего байта очередной пары
 NextPair:       LD A, (HL)
                 INC L
                 CP E
-                JR Z, @Station.InvalidateItemIndex.CheckHigh                    ; переход, если младший байт пары совпал, требуется проверка старшего
+                JR Z, Station.InvalidateItemIndex.CheckHigh                     ; переход, если младший байт пары совпал, требуется проверка старшего
 
                 ; переход к младшему байту следующей пары с проверкой переполнения страницы
                 INC L
-                JP NZ, @Station.InvalidateItemIndex.NextPair                    ; переход, если младший адрес не переполнился, поиск продолжается в той же странице
+                JP NZ, Station.InvalidateItemIndex.NextPair                     ; переход, если младший адрес не переполнился, поиск продолжается в той же странице
 
                 POP HL
                 RET
@@ -38,17 +38,17 @@ NextPair:       LD A, (HL)
                 ; чтение и проверка старшего байта после совпадения младшего
 CheckHigh:      LD A, (HL)
                 CP D
-                JR Z, @Station.InvalidateItemIndex.Invalidate                   ; переход, если оба байта пары совпали, старший байт помечается свободным
+                JR Z, Station.InvalidateItemIndex.Invalidate                    ; переход, если оба байта пары совпали, старший байт помечается свободным
 
                 ; переход к следующей паре после несовпадения старшего байта
                 INC L
-                JP NZ, @Station.InvalidateItemIndex.NextPair                    ; переход, если младший адрес не переполнился, поиск продолжается
+                JP NZ, Station.InvalidateItemIndex.NextPair                     ; переход, если младший адрес не переполнился, поиск продолжается
 
                 POP HL
                 RET
 
                 ; освобождение первой совпавшей пары заменой её старшего байта на #FF
-Invalidate:     LD (HL), @ItemIndexConst.FreeHigh
+Invalidate:     LD (HL), ItemIndexConst.FreeHigh
                 POP HL
                 RET
 

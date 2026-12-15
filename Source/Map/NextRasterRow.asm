@@ -1,9 +1,9 @@
                 module Map
                 module NextRasterRow
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [MapRaster.md](../../Docs/MapRaster.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [MapRaster.md](../../Docs/MapRaster.md)
                 ; -----------------------------------------
-                ; Переход на следующую строку Spectrum с проверкой нижней границы и нелокальным завершением растрового вызова
+                ; переход на следующую строку Spectrum с проверкой нижней границы и нелокальным завершением растрового вызова
                 ; исходная запись 7, файловые смещения #25AC..#25D7
                 ; In:
                 ;   HL - байтовый адрес пиксельной строки Spectrum, DE - E адрес второго края с той же группой Y
@@ -25,7 +25,7 @@
 Entry:          INC H
                 LD A, H
                 AND #07
-                JP NZ, @Map.NextRasterRow.CheckLower                            ; переход, если следующая строка остаётся внутри восьмистрочной группы
+                JP NZ, Map.NextRasterRow.CheckLower                             ; переход, если следующая строка остаётся внутри восьмистрочной группы
 
                 ; переход к следующей группе строк, обе колонки переносятся вместе
                 LD A, E
@@ -34,7 +34,7 @@ Entry:          INC H
                 LD A, L
                 ADD A, #20
                 LD L, A
-                JR C, @Map.NextRasterRow.CheckLower                             ; переход, если сложение шага группы перенеслось в старшую часть адреса
+                JR C, Map.NextRasterRow.CheckLower                              ; переход, если сложение шага группы перенеслось в старшую часть адреса
 
                 ; коррекция старшего байта при переходе между восьмистрочными группами
                 LD A, H
@@ -46,7 +46,7 @@ CheckLower:     PUSH HL
                 AND #E0
                 LD L, A
                 LD A, E
-                LD DE, (@MapState.LowerRow)
+                LD DE, (MapState.LowerRow)
                 OR A
                 ; проверка равенства нового адреса строки нижней границе
                 SBC HL, DE
@@ -56,7 +56,7 @@ CheckLower:     PUSH HL
 
                 ; отмена внутреннего возврата и восстановление стека внешнего растрового вызова
 AbortRaster:    POP AF
-                LD SP, (@MapState.RasterStack)
+                LD SP, (MapState.RasterStack)
                 POP AF
                 RET
 

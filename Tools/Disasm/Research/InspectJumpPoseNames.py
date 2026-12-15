@@ -205,14 +205,14 @@ def inspect():
     assert action_symbols() == expected_actions
     assert set(expected_actions.values()) == set(range(36))
     input_rule_source = ROOT / 'Source/ArchiveEngine/Data/InputRules.asm'
-    assert input_rule_source.read_text('utf-8').count('@ArchiveFighterAction.') == 46
+    assert input_rule_source.read_text('utf-8').count('ArchiveFighterAction.') == 46
     action_code_sources = ['Source/ArchiveEngine/ApplyFighterAction.asm',
                            'Source/ArchiveEngine/RequestFighterTurn.asm',
                            'Source/ArchiveEngine/ResumeWalkFwd.asm',
                            'Source/ArchiveEngine/ResumeWalkBack.asm']
-    assert sum((ROOT / path).read_text('utf-8').count('@ArchiveFighterAction.')
+    assert sum((ROOT / path).read_text('utf-8').count('ArchiveFighterAction.')
                for path in action_code_sources) == 20
-    named_target_count = source_text.count('@ArchiveFighterAction.')
+    named_target_count = source_text.count('ArchiveFighterAction.')
     assert named_target_count == 37
     symbol_bytes = (ROOT / 'Tools/Disasm/Reports/Symbols.json').read_bytes()
     symbols = json.loads(symbol_bytes)

@@ -1,8 +1,8 @@
                 module Action
                 module UnpackResource
-                ; Документация [алгоритм и проверка](../../Docs/ActionUnpack.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionUnpack.md)
                 ; -----------------------------------------
-                ; Распаковка HR-потока в полётном коде с переносом входа, LZ-ссылками, тройками и восстановлением шестибайтового конца
+                ; распаковка HR-потока в полётном коде с переносом входа, LZ-ссылками, тройками и восстановлением шестибайтового конца
                 ; исходная запись 17, общий фиксированный банк 2, смещения #4B23..#4C37
                 ; In:
                 ;   HL=S начало исходного HR-ресурса, DE=T начало результата, BC и AF не являются параметрами формата
@@ -14,7 +14,7 @@
                 ;   точный регистровый результат описан без вмешательства IRQ
                 ; Out:
                 ;   в T..T+U-1 записан результат, его последние шесть байтов восстановлены из исходных S+6..S+11
-                ;   перед декодированием база потока Snew=max(S,T+U-P), LDDR переносит ровно P-1 байтов S+1..S+P-1 в Snew+1..Snew+P-1
+                ;   перед декодированием база потока Snew=max(S, T+U-P), LDDR переносит ровно P-1 байтов S+1..S+P-1 в Snew+1..Snew+P-1
                 ;   HL остаток битового слова, DE содержит D адаптивную маску и E=4 терминального специального кода, BC содержит B число оставшихся битов и C=16
                 ;   AF=0F4A после распознанного терминатора, эти флаги сохраняются при восстановлении трёх финальных слов
                 ;   HL'=2758, DE'=исходное слово S+10..S+11, BC'=00xx с последним младшим рабочим счётчиком вывода, AF' сохранён
@@ -69,27 +69,27 @@ Entry:          PUSH DE
                 SBC HL, DE
                 ; восстановление конца файла и получение Carry для выбора более правого конца
                 ADD HL, DE
-                JR C, @Action.UnpackResource.MovePacked                         ; переход, если конец результата правее конца файла, переносить к концу результата
+                JR C, .MovePacked                                               ; переход, если конец результата правее конца файла, переносить к концу результата
 
                 ; выбор прежнего конца файла, если дополнительный сдвиг вправо не нужен
                 LD D, H
                 LD E, L
                 ; перенос P-1 байтов назад, при совпавших концах он сохраняет те же байты
-MovePacked:     LDDR
+.MovePacked     LDDR
                 ; получение Snew и восстановление исходного начала результата T
                 EX DE, HL
                 POP DE
                 ; выбор начала общего байтового потока после двенадцати байтов префикса
-                LD C, @PackedResourceConst.PrefixBytes
+                LD C, PackedResourceConst.PrefixBytes
                 ; расчёт Snew+12 для потокового курсора IX
                 ADD HL, BC
                 ; перенос рассчитанного курсора в IX через временное слово CPU-стека
                 PUSH HL
                 POP IX
                 ; выбор трёх слов, сохраняемых до завершения распаковки
-                LD A, @PackedResourceConst.TailWords
+                LD A, PackedResourceConst.TailWords
                 ; переход к старшему байту очередной пары сохранённого конца
-SaveTailWords:  DEC HL
+.SaveTailWords  DEC HL
                 LD B, (HL)
                 ; переход к младшему байту этой пары
                 DEC HL
@@ -98,155 +98,155 @@ SaveTailWords:  DEC HL
                 PUSH BC
                 ; расчёт оставшегося числа сохраняемых пар
                 DEC A
-                JR NZ, @Action.UnpackResource.SaveTailWords                     ; переход, если сохранены ещё не все три слова, прочитать предыдущую пару
+                JR NZ, .SaveTailWords                                           ; переход, если сохранены ещё не все три слова, прочитать предыдущую пару
 
                 ; обнуление старшего счётчика будущих LZ-копирований после сохранения трёх слов
                 LD B, A
                 ; выбор отдельного набора регистров битового резервуара
                 EXX
                 ; создание исходной адаптивной маски BF с одним нулевым разрядом
-                LD D, @PackedResourceConst.InitialWindow
+                LD D, PackedResourceConst.InitialWindow
                 ; выбор шестнадцати битов на очередное слово
-                LD C, @PackedResourceConst.BitsPerWord
+                LD C, PackedResourceConst.BitsPerWord
                 ; чтение первого битового слова, дальнейшие литералы используют тот же IX
-                CALL @Action.ReadWordFromIX.Entry
+                CALL Action.ReadWordFromIX.Entry
                 ; чтение первого либо разрешённого управляющим битом литерала
-ReadLiteral:    LD A, (IX + @PackedResourceConst.CursorByte)
+.ReadLiteral    LD A, (IX + PackedResourceConst.CursorByte)
                 ; продвижение общего курсора после буквального байта
                 INC IX
                 ; возврат набора регистров результата для записи литерала
                 EXX
                 ; запись одного результирующего байта, общий хвост также принимает третий байт тройки
-StoreByte:      LD (DE), A
+.StoreByte      LD (DE), A
                 ; продвижение конца готового результата после одиночной записи
                 INC DE
                 ; возврат битового набора для следующего пакета
-ReadTokenBit:   EXX
+.ReadTokenBit   EXX
                 ; извлечение очередного старшего бита резервуара в Carry
-ShiftTokenBit:  ADD HL, HL
-                DJNZ @Action.UnpackResource.TestLiteral
+.ShiftTokenBit  ADD HL, HL
+                DJNZ .TestLiteral
 
                 ; пополнение слова после исчерпания счётчика, полученный Carry сохраняется
-                CALL @Action.ReadWordFromIX.Entry
-TestLiteral:    JR C, @Action.UnpackResource.ReadLiteral                        ; переход, если управляющий бит равен 1, прочитать следующий литерал
+                CALL Action.ReadWordFromIX.Entry
+.TestLiteral    JR C, .ReadLiteral                                              ; переход, если управляющий бит равен 1, прочитать следующий литерал
 
                 ; создание начального накопителя длины 1
                 LD E, #01
                 ; начало двухбитовой группы длины с маркером 80
-LengthGroup:    LD A, @PackedResourceConst.GroupSeed
+.LengthGroup    LD A, PackedResourceConst.GroupSeed
                 ; извлечение очередного бита группы длины
-ShiftLength:    ADD HL, HL
-                DJNZ @Action.UnpackResource.AddLengthBit
+.ShiftLength    ADD HL, HL
+                DJNZ .AddLengthBit
 
                 ; пополнение резервуара без потери бита текущей группы
-                CALL @Action.ReadWordFromIX.Entry
+                CALL Action.ReadWordFromIX.Entry
                 ; включение прочитанного бита в двухбитовую группу
-AddLengthBit:   RLA
-                JR C, @Action.UnpackResource.ShiftLength                        ; переход, если считан только первый бит двухбитовой группы, дочитать второй
+.AddLengthBit   RLA
+                JR C, .ShiftLength                                              ; переход, если считан только первый бит двухбитовой группы, дочитать второй
 
                 ; проверка кода 3, продолжающего накопление длины
-                CP @PackedResourceConst.RepeatGroup
-                JR C, @Action.UnpackResource.FinishLength                       ; переход, если группа равна 0..2, завершить накопление длины
+                CP PackedResourceConst.RepeatGroup
+                JR C, .FinishLength                                             ; переход, если группа равна 0..2, завершить накопление длины
 
                 ; увеличение накопителя длины на группу продолжения 3
                 ADD A, E
                 LD E, A
                 ; проверка достижения предельного накопителя 16 через XOR с C=16
                 XOR C
-                JR NZ, @Action.UnpackResource.LengthGroup                       ; переход, если накопитель ещё не равен 16, прочитать следующую группу длины
+                JR NZ, .LengthGroup                                             ; переход, если накопитель ещё не равен 16, прочитать следующую группу длины
 
                 ; расчёт полного значения длины из последней группы и накопителя
-FinishLength:   ADD A, E
+.FinishLength   ADD A, E
                 ; проверка специального значения длины 4
-                CP @PackedResourceConst.SpecialLength
-                JR Z, @Action.UnpackResource.SpecialLength                      ; переход, если значение равно 4, разобрать специальный префикс
+                CP PackedResourceConst.SpecialLength
+                JR Z, .SpecialLength                                            ; переход, если значение равно 4, разобрать специальный префикс
 
                 ; преобразование длины, значения 1..3 сохраняются, значения 5..16 уменьшаются на один
-                ADC A, @PackedResourceConst.LengthAdjust
+                ADC A, PackedResourceConst.LengthAdjust
                 ; проверка отдельного формата ссылки длиной один байт, Z запоминает длину два
-                CP @PackedResourceConst.ShortLength
+                CP PackedResourceConst.ShortLength
                 EXX
                 ; обновление младшего счётчика копирования в наборе результата
-StoreLengthLow: LD C, A
+.StoreLengthLow LD C, A
                 ; возврат битового набора для декодирования смещения
-DecodeOffset:   EXX
+.DecodeOffset   EXX
                 ; выбор двухбитового префикса общего смещения
-                LD A, @PackedResourceConst.OffsetSeed
-                JR C, @Action.UnpackResource.SeedShortRange                     ; переход, если длина равна 1, использовать трёхбитовое короткое смещение
+                LD A, PackedResourceConst.OffsetSeed
+                JR C, .SeedShortRange                                           ; переход, если длина равна 1, использовать трёхбитовое короткое смещение
 
                 ; извлечение бита двухбитового префикса смещения
-OffsetPrefix:   ADD HL, HL
-                DJNZ @Action.UnpackResource.AddPrefixBit
+.OffsetPrefix   ADD HL, HL
+                DJNZ .AddPrefixBit
 
                 ; пополнение слова при чтении префикса смещения
-                CALL @Action.ReadWordFromIX.Entry
+                CALL Action.ReadWordFromIX.Entry
                 ; включение бита в префикс смещения с сохранением Z формата длины
-AddPrefixBit:   RLA
-                JR C, @Action.UnpackResource.OffsetPrefix                       ; переход, если считан только первый бит префикса смещения, дочитать второй
+.AddPrefixBit   RLA
+                JR C, .OffsetPrefix                                             ; переход, если считан только первый бит префикса смещения, дочитать второй
 
-                JR Z, @Action.UnpackResource.TestShortRange                     ; переход, если длина равна 2, миновать адаптивную поправку диапазона
+                JR Z, .TestShortRange                                           ; переход, если длина равна 2, миновать адаптивную поправку диапазона
 
                 ; расчёт признака максимального двухбитового префикса через байтовое увеличение
                 INC A
                 ; расчёт адаптивного префикса по текущей маске D
                 ADD A, D
-                JR NC, @Action.UnpackResource.ShortRangeBits                    ; переход, если исходный двухбитовый префикс равен 3, дочитать диапазон по адаптивной маске
+                JR NC, .ShortRangeBits                                          ; переход, если исходный двухбитовый префикс равен 3, дочитать диапазон по адаптивной маске
 
                 ; удаление поправки D для остальных префиксов
                 SUB D
                 ; расчёт старшего байта смещения либо нулевого признака короткого диапазона
-TestShortRange: INC A
-                JR NZ, @Action.UnpackResource.SelectOffset                      ; переход, если подготовленный старший байт ненулевой, прочитать отдельный младший байт
+.TestShortRange INC A
+                JR NZ, .SelectOffset                                            ; переход, если подготовленный старший байт ненулевой, прочитать отдельный младший байт
 
                 ; выбор короткого диапазона на пять битов после поворота EF
-                LD A, @PackedResourceConst.SpecialSeed
+                LD A, PackedResourceConst.SpecialSeed
                 ; расчёт трёхбитового либо пятибитового маркера короткого диапазона
-SeedShortRange: RRCA
+.SeedShortRange RRCA
                 ; установка Z как признака смещения без отдельного младшего байта
                 CP A
                 ; извлечение очередного бита переменной длины короткого диапазона
-ShortRangeBits: ADD HL, HL
-                DJNZ @Action.UnpackResource.AddRangeBit
+.ShortRangeBits ADD HL, HL
+                DJNZ .AddRangeBit
 
                 ; пополнение резервуара внутри диапазона смещений
-                CALL @Action.ReadWordFromIX.Entry
+                CALL Action.ReadWordFromIX.Entry
                 ; включение бита до выхода нулевого разряда маски в Carry
-AddRangeBit:    RLA
-                JR C, @Action.UnpackResource.ShortRangeBits                     ; переход, если очередной выдвинутый разряд маски равен 1, дочитать диапазон смещения
+.AddRangeBit    RLA
+                JR C, .ShortRangeBits                                           ; переход, если очередной выдвинутый разряд маски равен 1, дочитать диапазон смещения
 
                 ; выбор набора результата и исходного старшего FF для короткого отрицательного смещения
-SelectOffset:   EXX
-                LD H, @PackedResourceConst.NegativeHigh
-                JR Z, @Action.UnpackResource.CopyMatch                          ; переход, если выбран короткий формат без отдельного младшего байта, копировать ссылку
+.SelectOffset   EXX
+                LD H, PackedResourceConst.NegativeHigh
+                JR Z, .CopyMatch                                                ; переход, если выбран короткий формат без отдельного младшего байта, копировать ссылку
 
                 ; установка декодированного старшего байта полного смещения
                 LD H, A
                 ; проверка старшего FF через переполнение увеличенного байта
                 INC A
                 ; чтение отдельного младшего байта смещения из общего потока
-                LD A, (IX + @PackedResourceConst.CursorByte)
+                LD A, (IX + PackedResourceConst.CursorByte)
                 ; продвижение курсора после младшего байта смещения
                 INC IX
-                JR Z, @Action.UnpackResource.TestEscape                         ; переход, если старший байт смещения равен FF, проверить расширение младшего байта
+                JR Z, .TestEscape                                               ; переход, если старший байт смещения равен FF, проверить расширение младшего байта
 
                 ; создание полного отрицательного смещения для обычной LZ-ссылки
-CopyMatch:      LD L, A
+.CopyMatch      LD L, A
                 ; расчёт адреса истории относительно текущего конца результата
                 ADD HL, DE
                 ; копирование BC байтов с поддержкой перекрывающейся истории, счётчик становится нулём
                 LDIR
                 ; продолжение с очередного управляющего бита без нового безусловного литерала
-NextToken:      JR @Action.UnpackResource.ReadTokenBit
+.NextToken      JR .ReadTokenBit
 
                 ; выбор битового набора для смены диапазона без вывода байта
-RotateWindow:   EXX
+.RotateWindow   EXX
                 ; циклическое перемещение единственного нуля адаптивной маски вправо
                 RRC D
-                JR @Action.UnpackResource.ShiftTokenBit
+                JR .ShiftTokenBit
 
                 ; проверка расширения E0..FF после старшего байта FF
-TestEscape:     CP @PackedResourceConst.EscapeMin
-                JR C, @Action.UnpackResource.CopyMatch                          ; переход, если младший байт меньше E0, выполнить обычную LZ-ссылку
+.TestEscape     CP PackedResourceConst.EscapeMin
+                JR C, .CopyMatch                                                ; переход, если младший байт меньше E0, выполнить обычную LZ-ссылку
 
                 ; поворот кода расширения перед смешиванием с младшим байтом длины
                 RLCA
@@ -254,20 +254,20 @@ TestEscape:     CP @PackedResourceConst.EscapeMin
                 XOR C
                 ; выделение нулевого тега смены диапазона увеличением результата
                 INC A
-                JR Z, @Action.UnpackResource.RotateWindow                       ; переход, если код совпал с тегом смены диапазона, повернуть адаптивную маску
+                JR Z, .RotateWindow                                             ; переход, если код совпал с тегом смены диапазона, повернуть адаптивную маску
 
                 ; расчёт компактного смещения тройки с поправкой 16
-                SUB @PackedResourceConst.TripleBias
+                SUB PackedResourceConst.TripleBias
                 ; подготовка ссылки для тройки история, литерал, история
-CopyTriple:     LD L, A
+.CopyTriple     LD L, A
                 LD C, A
-                LD H, @PackedResourceConst.NegativeHigh
+                LD H, PackedResourceConst.NegativeHigh
                 ; расчёт начала истории тройки относительно текущего результата
                 ADD HL, DE
                 ; копирование первого байта истории с уменьшением рабочего BC
                 LDI
                 ; чтение среднего буквального байта тройки
-                LD A, (IX + @PackedResourceConst.CursorByte)
+                LD A, (IX + PackedResourceConst.CursorByte)
                 ; продвижение общего курсора после вставленного литерала
                 INC IX
                 ; вставка среднего литерала в результат
@@ -278,48 +278,48 @@ CopyTriple:     LD L, A
                 INC DE
                 ; чтение третьего байта истории после уже выполненных двух записей, перекрытие учитывается буквально
                 LD A, (HL)
-                JP @Action.UnpackResource.StoreByte
+                JP .StoreByte
 
                 ; создание специального префикса, 1 выбирает тройку, 01 литералы, 00 длину либо конец
-SpecialLength:  LD A, @PackedResourceConst.GroupSeed
+.SpecialLength  LD A, PackedResourceConst.GroupSeed
                 ; извлечение очередного бита специального префикса
-SpecialPrefix:  ADD HL, HL
-                DJNZ @Action.UnpackResource.AddSpecialBit
+.SpecialPrefix  ADD HL, HL
+                DJNZ .AddSpecialBit
 
                 ; пополнение слова с сохранением Carry специального префикса
-                CALL @Action.ReadWordFromIX.Entry
+                CALL Action.ReadWordFromIX.Entry
                 ; расчёт специального префикса через ADC с обновлением Z и Carry
-AddSpecialBit:  ADC A, A
-                JR NZ, @Action.UnpackResource.SelectSpecial                     ; переход, если встречен единичный бит префикса, выбрать тройку либо пачку литералов
+.AddSpecialBit  ADC A, A
+                JR NZ, .SelectSpecial                                           ; переход, если встречен единичный бит префикса, выбрать тройку либо пачку литералов
 
-                JR C, @Action.UnpackResource.SpecialPrefix                      ; переход, если считан первый нулевой бит префикса, прочитать второй
+                JR C, .SpecialPrefix                                            ; переход, если считан первый нулевой бит префикса, прочитать второй
 
                 ; выбор семибитового специального значения после префикса 00
-                LD A, @PackedResourceConst.LongLengthSeed
-                JR @Action.UnpackResource.SpecialBits
+                LD A, PackedResourceConst.LongLengthSeed
+                JR .SpecialBits
 
                 ; создание старшего байта полной длины 0..14
-WordLength:     LD B, A
+.WordLength     LD B, A
                 ; чтение младшего байта полной длины из общего потока
-                LD C, (IX + @PackedResourceConst.CursorByte)
+                LD C, (IX + PackedResourceConst.CursorByte)
                 ; продвижение курсора после младшего байта длины
                 INC IX
                 ; очистка Carry после подтверждённого сравнения меньше 15 для общего длинного формата смещения
                 CCF
-                JR @Action.UnpackResource.DecodeOffset
+                JR .DecodeOffset
 
                 ; проверка семибитового терминатора 0F
-TestEndCode:    CP @PackedResourceConst.EndCode
-                JR C, @Action.UnpackResource.WordLength                         ; переход, если специальное значение меньше 0F, прочитать младший байт полной длины
+.TestEndCode    CP PackedResourceConst.EndCode
+                JR C, .WordLength                                               ; переход, если специальное значение меньше 0F, прочитать младший байт полной длины
 
-                JR NZ, @Action.UnpackResource.StoreLengthLow                    ; переход, если специальное значение больше 0F, использовать его как младший байт длины
+                JR NZ, .StoreLengthLow                                          ; переход, если специальное значение больше 0F, использовать его как младший байт длины
 
                 ; выбор трёх сохранённых слов для завершения результата
-                LD B, @PackedResourceConst.TailWords
+                LD B, PackedResourceConst.TailWords
                 ; перенос текущего конца результата в HL перед снятием сохранённых слов
                 EX DE, HL
                 ; снятие следующего слова FUnpackTailFrame в порядке исходных байтов 6..11
-RestoreTail:    POP DE
+.RestoreTail    POP DE
                 ; запись младшего байта сохранённого слова в конец результата
                 LD (HL), E
                 ; переход к месту старшего байта восстановленной пары
@@ -328,53 +328,53 @@ RestoreTail:    POP DE
                 LD (HL), D
                 ; продвижение конца результата после восстановленной пары
                 INC HL
-                DJNZ @Action.UnpackResource.RestoreTail
+                DJNZ .RestoreTail
 
                 ; установка адреса end-calc ROM 48K в будущий HL альтернативного набора для совместимости с BASIC
-                LD HL, @PackedResourceConst.BasicEndCalc
+                LD HL, PackedResourceConst.BasicEndCalc
                 ; возврат битового набора как окончательных основных регистров
                 EXX
                 RET
 
                 ; создание сохраняемого Z-признака по префиксу, 1 даёт тройку, 01 пачку литералов
-SelectSpecial:  SBC A, A
+.SelectSpecial  SBC A, A
                 ; выбор четырёхбитового поля короткой тройки либо пачки литералов
-                LD A, @PackedResourceConst.SpecialSeed
+                LD A, PackedResourceConst.SpecialSeed
                 ; извлечение бита специального поля после его маркерной маски
-SpecialBits:    ADD HL, HL
-                DJNZ @Action.UnpackResource.AddSpecialNib
+.SpecialBits    ADD HL, HL
+                DJNZ .AddSpecialNib
 
                 ; пополнение резервуара без изменения сохранённого Z специального формата
-                CALL @Action.ReadWordFromIX.Entry
+                CALL Action.ReadWordFromIX.Entry
                 ; включение очередного бита в специальное поле с сохранением его Z-признака
-AddSpecialNib:  RLA
-                JR C, @Action.UnpackResource.SpecialBits                        ; переход, если очередной выдвинутый разряд маркера равен 1, дочитать специальное поле
+.AddSpecialNib  RLA
+                JR C, .SpecialBits                                              ; переход, если очередной выдвинутый разряд маркера равен 1, дочитать специальное поле
 
                 ; выбор набора результата для специального пакета
                 EXX
-                JR NZ, @Action.UnpackResource.CopyTriple                        ; переход, если специальный префикс начинался с 1, выполнить тройку с буквальной вставкой
+                JR NZ, .CopyTriple                                              ; переход, если специальный префикс начинался с 1, выполнить тройку с буквальной вставкой
 
                 ; проверка семибитового значения против четырёхбитового поля F0..FF
                 BIT 7, A
-                JR Z, @Action.UnpackResource.TestEndCode                        ; переход, если специальное значение меньше 80, проверить длину либо конец
+                JR Z, .TestEndCode                                              ; переход, если специальное значение меньше 80, проверить длину либо конец
 
                 ; расчёт половины размера пачки литералов из значения F0..FF с поправкой EA
-                SUB @PackedResourceConst.LiteralBias
+                SUB PackedResourceConst.LiteralBias
                 ; расчёт чётного числа литералов, от 12 до 42
                 ADD A, A
                 ; обновление счётчика пачки литералов
                 LD B, A
                 ; чтение очередного буквального байта пачки
-CopyLiterals:   LD A, (IX + @PackedResourceConst.CursorByte)
+.CopyLiterals   LD A, (IX + PackedResourceConst.CursorByte)
                 ; продвижение общего курсора после байта пачки
                 INC IX
                 ; запись буквального байта пачки в результат
                 LD (DE), A
                 ; продвижение конца готового результата после байта пачки
                 INC DE
-                DJNZ @Action.UnpackResource.CopyLiterals
+                DJNZ .CopyLiterals
 
-                JR @Action.UnpackResource.NextToken
+                JR .NextToken
 
                 endmodule
                 endmodule

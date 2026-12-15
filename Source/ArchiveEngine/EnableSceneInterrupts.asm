@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module EnableSceneInterrupts
-                ; Документация [настройка IM2](../../Docs/ArchiveEngineStartup.md#прерывание)
-                ; Договор [флаги, записи и стоимость IM2](../../Docs/ArchiveEngineStartup.md#договор-настройки-im2)
+                ; документация [настройка IM2](../../Docs/ArchiveEngineStartup.md#прерывание)
+                ; договор [флаги, записи и стоимость IM2](../../Docs/ArchiveEngineStartup.md#договор-настройки-im2)
                 ; -----------------------------------------
                 ; установка таблицы IM2 и включение кадровых прерываний сцены
                 ; In:
@@ -24,20 +24,20 @@
                 ; -----------------------------------------
                 ; заполнение всех 257 байтов, включая второй байт вектора для значения шины #FF
 Entry:          DI
-                LD HL, @ArchiveEngineConst.VectorAddress
+                LD HL, ArchiveEngineConst.VectorAddress
                 LD D, H
                 LD E, L
                 INC DE
-                LD (HL), @ArchiveEngineConst.VectorValue
-                LD BC, @ArchiveEngineConst.VectorTail
+                LD (HL), ArchiveEngineConst.VectorValue
+                LD BC, ArchiveEngineConst.VectorTail
                 LDIR
 
                 ; формирование переходника, выбор таблицы и разрешение IRQ после возврата
-                LD A, @ArchiveEngineConst.JumpOpcode
-                LD (@ArchiveEngineState.VectorJump), A
-                LD HL, @ArchiveEngine.Interrupt.Entry
-                LD (@ArchiveEngineState.VectorTarget), HL
-                LD A, @ArchiveEngineConst.VectorPage
+                LD A, ArchiveEngineConst.JumpOpcode
+                LD (ArchiveEngineState.VectorJump), A
+                LD HL, ArchiveEngine.Interrupt.Entry
+                LD (ArchiveEngineState.VectorTarget), HL
+                LD A, ArchiveEngineConst.VectorPage
                 LD I, A
                 IM 2
                 EI

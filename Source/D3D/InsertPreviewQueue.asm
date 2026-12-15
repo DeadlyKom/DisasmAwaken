@@ -1,8 +1,8 @@
                 module D3D
                 module InsertPreviewQueue
-                ; Документация [двухключевая очередь объектов](../../Docs/PreviewQueue.md)
+                ; документация [двухключевая очередь объектов](../../Docs/PreviewQueue.md)
                 ; -----------------------------------------
-                ; Вставка четырнадцатибайтового узла по двум ключам с выбором по биту 7 и прекращением обхода при заполнении
+                ; вставка четырнадцатибайтового узла по двум ключам с выбором по биту 7 и прекращением обхода при заполнении
                 ; исходная запись 6, банк 4, файловые смещения #2E24..#2EED
                 ; In:
                 ;   Head содержит 1 либо индекс первого существующего узла в странице C7, цепочка бесцикловая и заканчивается индексом 1
@@ -28,7 +28,7 @@
                 ;   если бит 7 хотя бы одного сравниваемого Flags установлен, берётся SecondInput, иначе ThirdResult
                 ;   биты 6..0 не выбирают ключ сравнения, при упаковке все восемь битов Flags сохраняются без маскирования
                 ;   OR перед сравнением обнуляет перенос при любом Flags, временные Z и P/V от этого OR не проверяются
-                ;   позиция выбирается только по S после SBC старыйКлюч,новыйКлюч, переполнение P/V не учитывается
+                ;   позиция выбирается только по S после SBC старыйКлюч, новыйКлюч, переполнение P/V не учитывается
                 ;   равный ключ пропускает старый узел, новая запись идёт после уже встретившихся равных сравнений
                 ;   проверка FC выполняется после поиска позиции, это точное равенство, не общая защита произвольного NextFree
                 ;   PUSH AF временно пишет F в байт AngleSecond, следующий PUSH HL заменяет его настоящим параметром
@@ -37,127 +37,127 @@
                 ;   принудительный IM2 по EEEB после упаковки может изменить Next аппаратным PC и замкнуть обход, периодическая достижимость этой границы не доказана
                 ; -----------------------------------------
                 ; чтение первого ключа нового узла из третьего результата преобразования
-Entry:          LD BC, (@PreviewTransformState.ResultThird)
+Entry:          LD BC, (PreviewTransformState.ResultThird)
                 ; чтение второго ключа из второй исходной координаты
-                LD DE, (@PreviewTransformState.InputSecond)
+                LD DE, (PreviewTransformState.InputSecond)
                 ; чтение младшего индекса головы очереди
-                LD A, (@PreviewQueueState.Head)
+                LD A, (PreviewQueueState.Head)
                 ; проверка маркера пустой активной цепочки
-                CP @PreviewQueueConst.EndMarker
-                JR Z, @D3D.InsertPreviewQueue.InsertHead                        ; переход, если Head равен 1, новая запись станет головой
+                CP PreviewQueueConst.EndMarker
+                JR Z, .InsertHead                                               ; переход, если Head равен 1, новая запись станет головой
 
                 ; выбор страницы узлов и прежней головы для первого сравнения
-                LD IXH, @PreviewQueueConst.Page
+                LD IXH, PreviewQueueConst.Page
                 LD IXL, A
                 ; проверка общего бита 7 нового и существующего узла для выбора ключа
-                LD A, (@PreviewQueueState.Flags)
-                OR (IX+@FPreviewQueueNode.Flags)
-                JP M, @D3D.InsertPreviewQueue.HeadSecond                        ; переход, если бит 7 установлен хотя бы у одного узла, сравнить второй ключ
+                LD A, (PreviewQueueState.Flags)
+                OR (IX+FPreviewQueueNode.Flags)
+                JP M, .HeadSecond                                               ; переход, если бит 7 установлен хотя бы у одного узла, сравнить второй ключ
 
                 ; чтение первого ключа существующей головы
-                LD L, (IX+@FPreviewQueueNode.ThirdResult)
-                LD H, (IX+@FPreviewQueueNode.ThirdResult+#01)
+                LD L, (IX+FPreviewQueueNode.ThirdResult)
+                LD H, (IX+FPreviewQueueNode.ThirdResult+#01)
                 ; расчёт обёрнутой разности первого ключа головы и нового узла
                 SBC HL, BC
-                JP M, @D3D.InsertPreviewQueue.InsertHead                        ; переход, если разность первого ключа имеет знак минус, вставить перед головой
+                JP M, .InsertHead                                               ; переход, если разность первого ключа имеет знак минус, вставить перед головой
 
-                JP @D3D.InsertPreviewQueue.FindNext
+                JP .FindNext
 
                 ; чтение второго ключа существующей головы
-HeadSecond:     LD L, (IX+@FPreviewQueueNode.SecondInput)
-                LD H, (IX+@FPreviewQueueNode.SecondInput+#01)
+.HeadSecond     LD L, (IX+FPreviewQueueNode.SecondInput)
+                LD H, (IX+FPreviewQueueNode.SecondInput+#01)
                 ; расчёт обёрнутой разности второго ключа головы и нового узла
                 SBC HL, DE
-                JP M, @D3D.InsertPreviewQueue.InsertHead                        ; переход, если разность второго ключа имеет знак минус, вставить перед головой
+                JP M, .InsertHead                                               ; переход, если разность второго ключа имеет знак минус, вставить перед головой
 
                 ; выбор страницы следующего узла без изменения младшего IYL
-FindNext:       LD IYH, @PreviewQueueConst.Page
+.FindNext       LD IYH, PreviewQueueConst.Page
                 ; поиск следующей записи после текущего предшественника IX
-ReadNext:       LD A, (IX+@FPreviewQueueNode.Next)
+.ReadNext       LD A, (IX+FPreviewQueueNode.Next)
                 ; проверка конца цепочки перед чтением следующего узла
-                CP @PreviewQueueConst.EndMarker
-                JR Z, @D3D.InsertPreviewQueue.AppendTail                        ; переход, если Next равен 1, добавить новый узел в хвост
+                CP PreviewQueueConst.EndMarker
+                JR Z, .AppendTail                                               ; переход, если Next равен 1, добавить новый узел в хвост
 
                 ; выбор следующего существующего узла в IY
                 LD IYL, A
                 ; проверка общего бита 7 для сравнения с последующим узлом
-                LD A, (@PreviewQueueState.Flags)
-                OR (IY+@FPreviewQueueNode.Flags)
-                JP M, @D3D.InsertPreviewQueue.NextSecond                        ; переход, если бит 7 установлен хотя бы у одного узла, сравнить второй ключ
+                LD A, (PreviewQueueState.Flags)
+                OR (IY+FPreviewQueueNode.Flags)
+                JP M, .NextSecond                                               ; переход, если бит 7 установлен хотя бы у одного узла, сравнить второй ключ
 
                 ; чтение первого ключа следующего существующего узла
-                LD L, (IY+@FPreviewQueueNode.ThirdResult)
-                LD H, (IY+@FPreviewQueueNode.ThirdResult+#01)
+                LD L, (IY+FPreviewQueueNode.ThirdResult)
+                LD H, (IY+FPreviewQueueNode.ThirdResult+#01)
                 ; расчёт обёрнутой разности первого ключа следующего и нового узлов
                 SBC HL, BC
-                JP M, @D3D.InsertPreviewQueue.InsertMiddle                      ; переход, если разность первого ключа имеет знак минус, вставить после IX перед IY
+                JP M, .InsertMiddle                                             ; переход, если разность первого ключа имеет знак минус, вставить после IX перед IY
 
                 ; обновление предшественника до уже просмотренного узла
                 LD A, IYL
                 LD IXL, A
-                JP @D3D.InsertPreviewQueue.ReadNext
+                JP .ReadNext
 
                 ; чтение второго ключа следующего существующего узла
-NextSecond:     LD L, (IY+@FPreviewQueueNode.SecondInput)
-                LD H, (IY+@FPreviewQueueNode.SecondInput+#01)
+.NextSecond     LD L, (IY+FPreviewQueueNode.SecondInput)
+                LD H, (IY+FPreviewQueueNode.SecondInput+#01)
                 ; расчёт обёрнутой разности второго ключа следующего и нового узлов
                 SBC HL, DE
-                JP M, @D3D.InsertPreviewQueue.InsertMiddle                      ; переход, если разность второго ключа имеет знак минус, вставить после IX перед IY
+                JP M, .InsertMiddle                                             ; переход, если разность второго ключа имеет знак минус, вставить после IX перед IY
 
                 ; обновление предшественника после сравнения второго ключа
                 LD A, IYL
                 LD IXL, A
-                JP @D3D.InsertPreviewQueue.ReadNext
+                JP .ReadNext
 
                 ; чтение свободного индекса перед вставкой новой головы
-InsertHead:     LD A, (@PreviewQueueState.NextFree)
+.InsertHead     LD A, (PreviewQueueState.NextFree)
                 ; проверка полного буфера из 18 узлов
-                CP @PreviewQueueConst.FullIndex
-                JP Z, @D3D.RestorePreviewStack.Entry                            ; переход, если NextFree равен FC, прекратить обход объектов без записи
+                CP PreviewQueueConst.FullIndex
+                JP Z, D3D.RestorePreviewStack.Entry                             ; переход, если NextFree равен FC, прекратить обход объектов без записи
 
                 LD L, A
-                LD H, @PreviewQueueConst.Page
+                LD H, PreviewQueueConst.Page
                 ; сохранение прежней головы как Next нового узла
-                LD A, (@PreviewQueueState.Head)
+                LD A, (PreviewQueueState.Head)
                 LD (HL), A
                 ; обновление Head индексом нового узла
                 LD A, L
-                LD (@PreviewQueueState.Head), A
-                JP @D3D.InsertPreviewQueue.PackNode
+                LD (PreviewQueueState.Head), A
+                JP .PackNode
 
                 ; чтение свободного индекса перед добавлением в хвост
-AppendTail:     LD A, (@PreviewQueueState.NextFree)
+.AppendTail     LD A, (PreviewQueueState.NextFree)
                 ; проверка полного буфера перед изменением ссылки хвоста
-                CP @PreviewQueueConst.FullIndex
-                JR Z, @D3D.RestorePreviewStack.Entry                            ; переход, если NextFree равен FC, прекратить обход объектов без записи
+                CP PreviewQueueConst.FullIndex
+                JR Z, D3D.RestorePreviewStack.Entry                             ; переход, если NextFree равен FC, прекратить обход объектов без записи
 
                 ; обновление Next прежнего хвоста новым индексом
-                LD (IX+@FPreviewQueueNode.Next), A
+                LD (IX+FPreviewQueueNode.Next), A
                 LD L, A
-                LD H, @PreviewQueueConst.Page
+                LD H, PreviewQueueConst.Page
                 ; запись маркера конца в Next нового хвоста
-                LD (HL), @PreviewQueueConst.EndMarker
-                JP @D3D.InsertPreviewQueue.PackNode
+                LD (HL), PreviewQueueConst.EndMarker
+                JP .PackNode
 
                 ; чтение свободного индекса перед вставкой между существующими узлами
-InsertMiddle:   LD A, (@PreviewQueueState.NextFree)
+.InsertMiddle   LD A, (PreviewQueueState.NextFree)
                 ; проверка полного буфера перед разрывом прежней ссылки
-                CP @PreviewQueueConst.FullIndex
-                JR Z, @D3D.RestorePreviewStack.Entry                            ; переход, если NextFree равен FC, прекратить обход объектов без записи
+                CP PreviewQueueConst.FullIndex
+                JR Z, D3D.RestorePreviewStack.Entry                             ; переход, если NextFree равен FC, прекратить обход объектов без записи
 
                 LD L, A
-                LD H, @PreviewQueueConst.Page
+                LD H, PreviewQueueConst.Page
                 ; сохранение прежнего Next предшественника для нового узла
-                LD A, (IX+@FPreviewQueueNode.Next)
+                LD A, (IX+FPreviewQueueNode.Next)
                 ; обновление Next предшественника индексом новой записи
-                LD (IX+@FPreviewQueueNode.Next), L
+                LD (IX+FPreviewQueueNode.Next), L
                 ; запись прежней ссылки в Next нового узла
                 LD (HL), A
                 LD A, L
                 ; расчёт следующего свободного индекса с шагом физической структуры
-PackNode:       ADD A, @FPreviewQueueNode
+.PackNode       ADD A, FPreviewQueueNode
                 ; обновление NextFree до упаковки оставшихся полей
-                LD (@PreviewQueueState.NextFree), A
+                LD (PreviewQueueState.NextFree), A
                 ; выбор конца нового узла для обратной записи через PUSH
                 LD L, A
                 ; перевод SP в рабочий узел, настоящий CPU-стек не используется
@@ -167,26 +167,26 @@ PackNode:       ADD A, @FPreviewQueueNode
                 ; сохранение первого ключа в ThirdResult
                 PUSH BC
                 ; чтение второго результата преобразования для сохранения в узле
-                LD HL, (@PreviewTransformState.ResultSecond)
+                LD HL, (PreviewTransformState.ResultSecond)
                 PUSH HL
                 ; чтение первого результата преобразования
-                LD HL, (@PreviewTransformState.ResultFirst)
+                LD HL, (PreviewTransformState.ResultFirst)
                 PUSH HL
                 ; чтение третьего параметра ориентации для старшего байта PUSH AF
-                LD A, (@PreviewQueueState.AngleThird)
+                LD A, (PreviewQueueState.AngleThird)
                 ; запись третьего параметра и временного байта F
                 PUSH AF
                 ; пропуск временного F перед записью первых двух параметров
                 INC SP
                 ; чтение первых двух параметров ориентации
-                LD HL, (@PreviewQueueState.AngleFirst)
+                LD HL, (PreviewQueueState.AngleFirst)
                 PUSH HL
                 ; чтение Flags и ModelOffset для двух первых байтов после Next
-                LD HL, (@PreviewQueueState.Flags)
+                LD HL, (PreviewQueueState.Flags)
                 ; сохранение Flags и ModelOffset, итоговый SP равен адресу поля Flags
                 PUSH HL
                 ; продолжение исходного обхода по ECAE после успешной вставки
-                JP @D3D.BuildPreviewQueue.NextRecord
+                JP D3D.BuildPreviewQueue.NextRecord
 
                 endmodule
                 endmodule

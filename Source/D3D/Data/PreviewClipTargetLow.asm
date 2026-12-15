@@ -1,20 +1,20 @@
                 module PreviewClipTargetLow
-                ; Документация [разнесённые адресные страницы](../../../Docs/PreviewClipTablePages.md)
+                ; документация [разнесённые адресные страницы](../../../Docs/PreviewClipTablePages.md)
                 assert $ == #CC00
                 ; -----------------------------------------
                 ; исходная физическая запись Start0
 Start0:         FPreviewClipTargetRow {
-                    LOW(@D3D.AppendPreviewClipSecond.Entry),                    ; End0, младший байт цели
-                    LOW(@D3D.AppendPreviewClipRightIntersection.Entry),         ; End1, младший байт цели
-                    LOW(@D3D.AppendPreviewClipLeftIntersection.Entry),          ; End2, младший байт цели
+                    LOW(D3D.AppendPreviewClipSecond.Entry),                     ; End0, младший байт цели
+                    LOW(D3D.AppendPreviewClipRightIntersection.Entry),          ; End1, младший байт цели
+                    LOW(D3D.AppendPreviewClipLeftIntersection.Entry),           ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.AppendPreviewClipBottomIntersection.Entry),        ; End4, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseI_BR),                        ; End5, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseI_BL),                        ; End6, младший байт цели
+                    LOW(D3D.AppendPreviewClipBottomIntersection.Entry),         ; End4, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseI_BR),                         ; End5, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseI_BL),                         ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.AppendPreviewClipTopIntersection.Entry),           ; End8, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseI_TR),                        ; End9, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseI_TL),                        ; EndA, младший байт цели
+                    LOW(D3D.AppendPreviewClipTopIntersection.Entry),            ; End8, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseI_TR),                         ; End9, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseI_TL),                         ; EndA, младший байт цели
                     #00,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #02,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов
@@ -24,17 +24,17 @@ Start0:         FPreviewClipTargetRow {
                 ; -----------------------------------------
                 ; исходная физическая запись Start1
 Start1:         FPreviewClipTargetRow {
-                    LOW(@D3D.PreviewClipCases.CaseR_I),                         ; End0, младший байт цели
-                    LOW(@D3D.PreviewClipCases.Entry),                           ; End1, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseR_L),                         ; End2, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseR_I),                          ; End0, младший байт цели
+                    LOW(D3D.PreviewClipCases.Entry),                            ; End1, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseR_L),                          ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseR_B),                         ; End4, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseR_BR),                        ; End5, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseR_BL),                        ; End6, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseR_B),                          ; End4, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseR_BR),                         ; End5, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseR_BL),                         ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseR_T),                         ; End8, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseR_TR),                        ; End9, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseR_TL),                        ; EndA, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseR_T),                          ; End8, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseR_TR),                         ; End9, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseR_TL),                         ; EndA, младший байт цели
                     #00,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов
@@ -44,17 +44,17 @@ Start1:         FPreviewClipTargetRow {
                 ; -----------------------------------------
                 ; исходная физическая запись Start2
 Start2:         FPreviewClipTargetRow {
-                    LOW(@D3D.PreviewClipCases.CaseL_I),                         ; End0, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseL_R),                         ; End1, младший байт цели
-                    LOW(@D3D.PreviewClipCases.Entry),                           ; End2, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseL_I),                          ; End0, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseL_R),                          ; End1, младший байт цели
+                    LOW(D3D.PreviewClipCases.Entry),                            ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseL_B),                         ; End4, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseL_BR),                        ; End5, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseL_BL),                        ; End6, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseL_B),                          ; End4, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseL_BR),                         ; End5, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseL_BL),                         ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseL_T),                         ; End8, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseL_TR),                        ; End9, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseL_TL),                        ; EndA, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseL_T),                          ; End8, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseL_TR),                         ; End9, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseL_TL),                         ; EndA, младший байт цели
                     #00,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов
@@ -84,17 +84,17 @@ Start3:         FPreviewClipTargetRow {
                 ; -----------------------------------------
                 ; исходная физическая запись Start4
 Start4:         FPreviewClipTargetRow {
-                    LOW(@D3D.PreviewClipCases.CaseB_I),                         ; End0, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseB_R),                         ; End1, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseB_L),                         ; End2, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseB_I),                          ; End0, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseB_R),                          ; End1, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseB_L),                          ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.Entry),                           ; End4, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseB_BR),                        ; End5, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseB_BL),                        ; End6, младший байт цели
+                    LOW(D3D.PreviewClipCases.Entry),                            ; End4, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseB_BR),                         ; End5, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseB_BL),                         ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseB_T),                         ; End8, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseB_TR),                        ; End9, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseB_TL),                        ; EndA, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseB_T),                          ; End8, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseB_TR),                         ; End9, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseB_TL),                         ; EndA, младший байт цели
                     #00,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов
@@ -104,17 +104,17 @@ Start4:         FPreviewClipTargetRow {
                 ; -----------------------------------------
                 ; исходная физическая запись Start5
 Start5:         FPreviewClipTargetRow {
-                    LOW(@D3D.PreviewClipCases.CaseBR_I),                        ; End0, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseBR_R),                        ; End1, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseBR_L),                        ; End2, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBR_I),                         ; End0, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBR_R),                         ; End1, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBR_L),                         ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseBR_B),                        ; End4, младший байт цели
-                    LOW(@D3D.PreviewClipCases.Entry),                           ; End5, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseBR_BL),                       ; End6, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBR_B),                         ; End4, младший байт цели
+                    LOW(D3D.PreviewClipCases.Entry),                            ; End5, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBR_BL),                        ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseBR_T),                        ; End8, младший байт цели
-                    LOW(@D3D.UnwindPreviewClipFrame.Entry),                     ; End9, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseBR_TL),                       ; EndA, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBR_T),                         ; End8, младший байт цели
+                    LOW(D3D.UnwindPreviewClipFrame.Entry),                      ; End9, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBR_TL),                        ; EndA, младший байт цели
                     #00,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов
@@ -124,17 +124,17 @@ Start5:         FPreviewClipTargetRow {
                 ; -----------------------------------------
                 ; исходная физическая запись Start6
 Start6:         FPreviewClipTargetRow {
-                    LOW(@D3D.PreviewClipCases.CaseBL_I),                        ; End0, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseBL_R),                        ; End1, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseBL_L),                        ; End2, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBL_I),                         ; End0, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBL_R),                         ; End1, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBL_L),                         ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseBL_B),                        ; End4, младший байт цели
-                    LOW(@D3D.UnwindPreviewClipFrame.Entry),                     ; End5, младший байт цели
-                    LOW(@D3D.PreviewClipCases.Entry),                           ; End6, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBL_B),                         ; End4, младший байт цели
+                    LOW(D3D.UnwindPreviewClipFrame.Entry),                      ; End5, младший байт цели
+                    LOW(D3D.PreviewClipCases.Entry),                            ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseBL_T),                        ; End8, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseBL_TR),                       ; End9, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseBL_TL),                       ; EndA, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBL_T),                         ; End8, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBL_TR),                        ; End9, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseBL_TL),                        ; EndA, младший байт цели
                     #00,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов
@@ -164,17 +164,17 @@ Start7:         FPreviewClipTargetRow {
                 ; -----------------------------------------
                 ; исходная физическая запись Start8
 Start8:         FPreviewClipTargetRow {
-                    LOW(@D3D.PreviewClipCases.CaseT_I),                         ; End0, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseT_R),                         ; End1, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseT_L),                         ; End2, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseT_I),                          ; End0, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseT_R),                          ; End1, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseT_L),                          ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseT_B),                         ; End4, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseT_BR),                        ; End5, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseT_BL),                        ; End6, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseT_B),                          ; End4, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseT_BR),                         ; End5, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseT_BL),                         ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.Entry),                           ; End8, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseT_TR),                        ; End9, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseT_TL),                        ; EndA, младший байт цели
+                    LOW(D3D.PreviewClipCases.Entry),                            ; End8, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseT_TR),                         ; End9, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseT_TL),                         ; EndA, младший байт цели
                     #00,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #82,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #72,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов
@@ -184,17 +184,17 @@ Start8:         FPreviewClipTargetRow {
                 ; -----------------------------------------
                 ; исходная физическая запись Start9
 Start9:         FPreviewClipTargetRow {
-                    LOW(@D3D.PreviewClipCases.CaseTR_I),                        ; End0, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseTR_R),                        ; End1, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseTR_L),                        ; End2, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTR_I),                         ; End0, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTR_R),                         ; End1, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTR_L),                         ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseTR_B),                        ; End4, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseTR_BR),                       ; End5, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseTR_BL),                       ; End6, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTR_B),                         ; End4, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTR_BR),                        ; End5, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTR_BL),                        ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseTR_T),                        ; End8, младший байт цели
-                    LOW(@D3D.PreviewClipCases.Entry),                           ; End9, младший байт цели
-                    LOW(@D3D.UnwindPreviewClipFrame.Entry),                     ; EndA, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTR_T),                         ; End8, младший байт цели
+                    LOW(D3D.PreviewClipCases.Entry),                            ; End9, младший байт цели
+                    LOW(D3D.UnwindPreviewClipFrame.Entry),                      ; EndA, младший байт цели
                     #15,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #0A,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #1C,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов
@@ -204,17 +204,17 @@ Start9:         FPreviewClipTargetRow {
                 ; -----------------------------------------
                 ; исходная физическая запись StartA
 StartA:         FPreviewClipTargetRow {
-                    LOW(@D3D.PreviewClipCases.CaseTL_I),                        ; End0, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseTL_R),                        ; End1, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseTL_L),                        ; End2, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTL_I),                         ; End0, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTL_R),                         ; End1, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTL_L),                         ; End2, младший байт цели
                     #00,                                                        ; End3, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseTL_B),                        ; End4, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseTL_BR),                       ; End5, младший байт цели
-                    LOW(@D3D.UnwindPreviewClipFrame.Entry),                     ; End6, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTL_B),                         ; End4, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTL_BR),                        ; End5, младший байт цели
+                    LOW(D3D.UnwindPreviewClipFrame.Entry),                      ; End6, младший байт цели
                     #00,                                                        ; End7, исходный байт за пределами девяти допустимых кодов
-                    LOW(@D3D.PreviewClipCases.CaseTL_T),                        ; End8, младший байт цели
-                    LOW(@D3D.PreviewClipCases.CaseTL_TR),                       ; End9, младший байт цели
-                    LOW(@D3D.PreviewClipCases.Entry),                           ; EndA, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTL_T),                         ; End8, младший байт цели
+                    LOW(D3D.PreviewClipCases.CaseTL_TR),                        ; End9, младший байт цели
+                    LOW(D3D.PreviewClipCases.Entry),                            ; EndA, младший байт цели
                     #00,                                                        ; EndB, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndC, исходный байт за пределами девяти допустимых кодов
                     #00,                                                        ; EndD, исходный байт за пределами девяти допустимых кодов

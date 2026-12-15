@@ -1,8 +1,8 @@
                 module Action
                 module ConfigureClass7Link
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass7Link.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass7Link.md)
                 ; -----------------------------------------
-                ; Подстановка и выбор связи с исключением классов 6 и 7 после аппаратного порога
+                ; подстановка и выбор связи с исключением классов 6 и 7 после аппаратного порога
                 ; исходная запись 17, адреса 6566..657E
                 ; In:
                 ;   HL, DE, BC числовых аргументов не задают, AF задаёт входной Carry ранней подстановки, IX указывает доступную FActionRecord
@@ -36,24 +36,24 @@
                 ;   после подстановки FF чтение R перед непосредственным CP происходит через 8 M1, после нуля через 14 M1
                 ;   1024 дополнительных сценария этого входа проверяют все ClassCode первой активной записи, подстановки 0 и FF, выход по порогу и достижение фильтра
                 ; -----------------------------------------
-                ; Применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
-Entry:          CALL @Action.CopyRecordLinkOverride.Entry
+                ; применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
+Entry:          CALL Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
-                ; Проверка аппаратного R перед поиском классов, отличных от 6 и 7.
+                ; проверка аппаратного R перед поиском классов, отличных от 6 и 7.
                 LD A, R
-                CP @ActionClass9Const.FlagThreshold
-                ; Обновление исходного состояния и пустого индекса связи без изменения флагов порога.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
+                CP ActionClass9Const.FlagThreshold
+                ; обновление исходного состояния и пустого индекса связи без изменения флагов порога.
+                LD (IX + FActionRecord.StateCode), ActionClass0Const.LinkedState
+                LD (IX + FActionRecord.LinkedIndex), ActionClass9Const.NoLinkIndex
                 RET C                                                           ; выход, если прочитанный R меньше 70, оставить StateCode=02 и LinkedIndex=FF
 
-                ; Поиск первой допустимой записи, чей полный класс не равен 6 и 7.
-                CALL @Action.FindRecordExcept6And7.Entry
+                ; поиск первой допустимой записи, чей полный класс не равен 6 и 7.
+                CALL Action.FindRecordExcept6And7.Entry
                 RET Z                                                           ; выход, если фильтр исключённых классов 6 и 7 вернул Z, оставить LinkedIndex=FF
 
-                ; Сохранение результата фильтра после его NZ.
-                LD (IX + @FActionRecord.LinkedIndex), A
+                ; сохранение результата фильтра после его NZ.
+                LD (IX + FActionRecord.LinkedIndex), A
                 RET
 
                 endmodule

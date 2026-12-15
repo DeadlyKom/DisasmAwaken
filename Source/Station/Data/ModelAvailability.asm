@@ -1,5 +1,5 @@
                 module ModelAvailability
-                ; Документация [доступность моделей по уровню](../../../Docs/ModelAvailability.md)
+                ; документация [доступность моделей по уровню](../../../Docs/ModelAvailability.md)
                 assert $ == #94BC
 Level01:        FModelAvailability { #05, #03 }                                 ; уровень 1, ShipBase=5, SkimmerBase=3
 Level02:        FModelAvailability { #05, #03 }                                 ; уровень 2, ShipBase=5, SkimmerBase=3

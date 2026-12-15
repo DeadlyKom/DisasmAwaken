@@ -1,9 +1,9 @@
                 module Station
                 module DrawDecodedMessagePanel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [ключ системы, X артефакт и перенос финального загрузчика](../../Docs/DecodedPanel.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [ключ системы, X артефакт и перенос финального загрузчика](../../Docs/DecodedPanel.md)
                 ; -----------------------------------------
-                ; Рисование сообщения расшифровки либо перенос финального загрузчика при точном ключе и коде FE
+                ; рисование сообщения расшифровки либо перенос финального загрузчика при точном ключе и коде FE
                 ; исходная запись 4, файловые смещения #1080..#10BC
                 ; In:
                 ;   DecodedPanelState.ItemIndex задаёт допустимую FInterfaceItem, действуют договоры DrawCaptionItem и его HALT, текстовые таблицы и шрифт готовы
@@ -15,7 +15,7 @@
                 ;   если текущее FirstWord не равно 4B37 либо SecondWord не равно 4E25, выполнен хвостовой PrintDecodedMessage
                 ;   при совпадении обоих слов ArtifactCode=FE выбирает финальный переход, остальные коды печатают сообщение
                 ;   на обычном выходе HL и AF относятся к PrintDecodedMessage, DE=4B37 при несовпавшем первом слове, иначе DE=4E25, BC сохранён
-                ;   HL', DE', BC', IX,IY сохраняются на обычном пути, AF' рабочий от DrawCaptionItem, I и IFF сохраняются при договоре HALT
+                ;   HL', DE', BC', IX, IY сохраняются на обычном пути, AF' рабочий от DrawCaptionItem, I и IFF сохраняются при договоре HALT
                 ;   на финальном пути DI запрещает прерывания, 512 исходных байтов 6E11..7010 копируются в 4000..41FF, затем JP входит в StationFinalExit.LoadFinal
                 ;   последующие регистры, страница, AY, системные данные и замена SP соответствуют финальному загрузчику, возврата в панель он не предусматривает
                 ;   MessageIndex, оба слова текущего ключа и ArtifactCode сама панель не меняет
@@ -37,53 +37,53 @@
                 ;   полный R рамки, текста и загрузчика, реальное ожидание HALT и ISR этой локальной моделью не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Рамка и режим печати сообщения
+                ; рамка и режим печати сообщения
                 ; -----------------------------------------
                 ; чтение изменяемого индекса панели расшифровки
 Entry:          LD HL, #0000
                 ; рисунок рамки и заголовка с исходным HALT полосы
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; включение переноса текста после установки окна заголовком
                 LD A, #01
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; -----------------------------------------
-                ; Проверка ключа расшифрованной системы и финального кода
+                ; проверка ключа расшифрованной системы и финального кода
                 ; -----------------------------------------
                 ; проверка первого слова текущего ключа по исходной системе Дзета-43/78-Д
-                LD HL, (@SignatureInput.Entry.FirstWord)
-                LD DE, @DecodedPanelConst.SystemFirst
+                LD HL, (SignatureInput.Entry.FirstWord)
+                LD DE, DecodedPanelConst.SystemFirst
                 XOR A
                 SBC HL, DE
-                JP NZ, @Station.PrintDecodedMessage.Entry                       ; переход, если первое слово не совпало с расшифрованной системой, вывести обычное сообщение
+                JP NZ, Station.PrintDecodedMessage.Entry                        ; переход, если первое слово не совпало с расшифрованной системой, вывести обычное сообщение
 
                 ; проверка второго слова только после совпадения первого
-                LD HL, (@SignatureInput.Entry.SecondWord)
-                LD DE, @DecodedPanelConst.SystemSecond
+                LD HL, (SignatureInput.Entry.SecondWord)
+                LD DE, DecodedPanelConst.SystemSecond
                 XOR A
                 SBC HL, DE
-                JP NZ, @Station.PrintDecodedMessage.Entry                       ; переход, если второе слово не совпало с расшифрованной системой, вывести обычное сообщение
+                JP NZ, Station.PrintDecodedMessage.Entry                        ; переход, если второе слово не совпало с расшифрованной системой, вывести обычное сообщение
 
                 ; проверка исходного кода количества X артефакта на инверсную единицу
-                LD A, (@DecodedPanelState.ArtifactCode)
-                CP @DecodedPanelConst.ArtifactOwned
-                JP Z, @Station.DrawDecodedMessagePanel.StartFinal               ; переход, если код X артефакта равен FE при обоих совпавших словах, начать финальный перенос
+                LD A, (DecodedPanelState.ArtifactCode)
+                CP DecodedPanelConst.ArtifactOwned
+                JP Z, Station.DrawDecodedMessagePanel.StartFinal                ; переход, если код X артефакта равен FE при обоих совпавших словах, начать финальный перенос
 
-                JP @Station.PrintDecodedMessage.Entry
+                JP Station.PrintDecodedMessage.Entry
 
                 ; -----------------------------------------
-                ; Перенос и вход финального загрузчика
+                ; перенос и вход финального загрузчика
                 ; -----------------------------------------
                 ; запрет прерываний перед перезаписью фиксированного экрана исполняемой копией
 StartFinal:     DI
                 ; выбор физического источника 6E11 и доказанного адреса исполнения 4000
-                LD HL, @FinalExitCopy.Source
-                LD DE, @FinalExitCopy.Destination
+                LD HL, FinalExitCopy.Source
+                LD DE, FinalExitCopy.Destination
                 ; выбор исходной длины 512 байтов, она больше 92 байтов кода и девяти байтов имени
-                LD BC, @FinalExitCopy.Bytes
+                LD BC, FinalExitCopy.Bytes
                 ; копирование всего исходного блока без изменения его хвоста соседних процедур
                 LDIR
                 ; передача управления фиксированной копии, новый адрес возврата не создаётся
-                JP @StationFinalExit.LoadFinal.Entry
+                JP StationFinalExit.LoadFinal.Entry
 
                 ; -----------------------------------------
                 endmodule

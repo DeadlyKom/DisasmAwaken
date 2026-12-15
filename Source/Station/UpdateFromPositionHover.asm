@@ -1,9 +1,9 @@
                 module Station
                 module UpdateFromPositionHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
                 ; -----------------------------------------
-                ; Обновление XOR-полосы списка С позиции 1..5 с сохранением номера только по Z=0
+                ; обновление XOR-полосы списка С позиции 1..5 с сохранением номера только по Z=0
                 ; исходная запись 4, файловые смещения #17B7..#17C6
                 ; In:
                 ;   IX - допустимая FInterfaceItem списка С позиции 1..5, подготовлены указатель, шрифт, таблицы адресации и банковое XOR-ядро
@@ -32,17 +32,17 @@
                 ;   названия списков взяты из исходных заголовков и текстов, назначение действий их строк этим контрактом не устанавливается
                 ; -----------------------------------------
                 ; выбор 40 пикселей и отступа 3 для списка С позиции 1..5
-Entry:          LD DE, @PanelHoverConst.PositionsPixels
+Entry:          LD DE, PanelHoverConst.PositionsPixels
                 ; выбор точного рисователя, который должен быть последним в списке
-                LD HL, @Station.DrawLoadSlotPanel.Entry
+                LD HL, Station.DrawLoadSlotPanel.Entry
                 ; чтение изменяемого номера прежней XOR-полосы, FF означает её отсутствие
                 LD A, #FF
                 ; проверка положения указателя и обновление полосы через UpdatePixelHover
-                CALL @Station.UpdatePixelHover.Entry
+                CALL Station.UpdatePixelHover.Entry
                 RET Z                                                           ; выход, если UpdatePixelHover вернул Z=1, сохранить прежний номер
 
                 ; сохранение полного результата A только по Z=0, нулевая строка тоже допустима
-                LD (@PanelHoverState.FromPositionRow), A
+                LD (PanelHoverState.FromPositionRow), A
                 RET
 
                 endmodule

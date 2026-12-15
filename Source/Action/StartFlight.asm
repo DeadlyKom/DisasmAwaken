@@ -1,9 +1,9 @@
                 module Action
                 module StartFlight
-                ; Документация [вход и кадры](../../Docs/ActionFlightCycle.md)
-                ; Документация [Action](../../Docs/FunctionDetails/Action.md)
+                ; документация [вход и кадры](../../Docs/ActionFlightCycle.md)
+                ; документация [Action](../../Docs/FunctionDetails/Action.md)
                 ; -----------------------------------------
-                ; Вывод панели из страницы 6 и инициализация полётного режима
+                ; вывод панели из страницы 6 и инициализация полётного режима
                 ; исходная запись 17, файловые смещения #482D..#4858
                 ; In:
                 ;   загружены ACTION, CONTROL и распакованная панель в банке 6
@@ -23,23 +23,23 @@
                 ; -----------------------------------------
 Entry:          DI
                 LD A, #1E
-                CALL @Action.SelectMemoryPage.Entry
+                CALL Action.SelectMemoryPage.Entry
                 LD HL, #C000
                 LD DE, #4000
                 LD BC, #1B00
                 LDIR
                 LD A, #10
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Action.RefreshFlightPanel.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL Action.RefreshFlightPanel.Entry
                 LD A, #11
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Controls.BuildAndActivateParameters.Entry
-                CALL @Action.InitializeBankedBufferPoints.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL Controls.BuildAndActivateParameters.Entry
+                CALL Action.InitializeBankedBufferPoints.Entry
                 PUSH DE
-                LD DE, @ControlsFlightText.SystemsReady
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.SystemsReady
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                ; JP @Action.MainLoop.Entry, продолжение в MainLoop.asm
+                ; JP Action.MainLoop.Entry, продолжение в MainLoop.asm
 
                 endmodule
                 endmodule

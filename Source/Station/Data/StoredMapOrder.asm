@@ -1,7 +1,7 @@
                 module StoredMapOrder
-                ; Документация [количество и порядок второго списка](../../../Docs/SecondaryPointOrder.md)
-                ; Потребитель [открытая цепочка и код режима](../../../Docs/MapPointChain.md)
-                ; Архивное имя [WAYMASK, описание линии и порядок узлов](../../../Docs/SecondaryPointOrder.md#архивное-объявление-waymask)
+                ; документация [количество и порядок второго списка](../../../Docs/SecondaryPointOrder.md)
+                ; потребитель [открытая цепочка и код режима](../../../Docs/MapPointChain.md)
+                ; архивное имя [WAYMASK, описание линии и порядок узлов](../../../Docs/SecondaryPointOrder.md#архивное-объявление-waymask)
                 assert $ == #9970
 Entry:          FStoredMapOrder {
                     #22,                                                        ; FStoredMapOrder.Layout, N=2, режим Xor, биты 7..6 нулевые, при N>=11 весь байт также задаёт старший Y одиннадцатой точки

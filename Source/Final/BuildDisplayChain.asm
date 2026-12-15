@@ -1,11 +1,11 @@
                 module Final
                 module BuildDisplayChain
-                ; Внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
-                ; Документация [физические указатели синхронизации](../../Docs/FinalSyncAndPreviewRecord.md)
-                ; Документация [Final](../../Docs/FunctionDetails/Final.md)
-                ; Подробный разбор [контракт построителя](../../Docs/FinalChainBuilder.md)
+                ; внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
+                ; документация [физические указатели синхронизации](../../Docs/FinalSyncAndPreviewRecord.md)
+                ; документация [Final](../../Docs/FunctionDetails/Final.md)
+                ; подробный разбор [контракт построителя](../../Docs/FinalChainBuilder.md)
                 ; -----------------------------------------
-                ; Создание 24 групп по восемь bitmap-строк и полосе атрибутов с двумя местами вставки синхронизации
+                ; создание 24 групп по восемь bitmap-строк и полосе атрибутов с двумя местами вставки синхронизации
                 ; исходная запись 29, файловые смещения #01DF..#020D
                 ; In:
                 ;   HL задаёт начало приёмника start, BC задаёт сохраняемый C, остальные регистры входных аргументов не задают
@@ -23,7 +23,7 @@
                 ; Corrupt:
                 ;   HL, DE, BC только B, AF, R, SP снятием возврата, приёмник вне двух промежутков, операнды шаблонов, два указателя и восемь байтов под входным SP
                 ; Note:
-                ;   заголовок сохранения SP и завершающие LD SP,nn и RET добавляет PrepareFrame, этот вход создаёт только тело цепочки
+                ;   заголовок сохранения SP и завершающие LD SP, nn и RET добавляет PrepareFrame, этот вход создаёт только тело цепочки
                 ;   под входным SP=s остаются слова s-8=622C, s-6=61E9, s-4=61EF и s-2=0100 с исходным C в младшем байте
                 ;   восемь байтов двух вставок только пропускаются, ни одна собственная запись построителя их не заполняет
                 ;   272 сценария охватывают все C и три положения приёмника, сверены все регистры кроме R/T и все 65536 байтов RAM
@@ -35,34 +35,34 @@ Entry:          LD B, #18
 CharacterRow:   PUSH BC
                 LD B, #08
 BitmapLine:     PUSH BC
-                CALL @Final.EmitBitmapLine.Entry
+                CALL Final.EmitBitmapLine.Entry
                 POP BC
-                DJNZ @Final.BuildDisplayChain.BitmapLine
+                DJNZ Final.BuildDisplayChain.BitmapLine
 
-                CALL @Final.EmitAttributeRow.Entry
+                CALL Final.EmitAttributeRow.Entry
                 POP BC
                 LD A, B
                 CP #07
-                JP NZ, @Final.BuildDisplayChain.CheckFirstSync                  ; переход, если осталось не семь рядов, пропустить место синхронизации после восемнадцатого
+                JP NZ, Final.BuildDisplayChain.CheckFirstSync                   ; переход, если осталось не семь рядов, пропустить место синхронизации после восемнадцатого
 
 
-                ; Сохранение адреса вставки после восемнадцатого знакоместного ряда.
-                LD (@FinalSyncPointers.Value.AfterRow18), DE
+                ; сохранение адреса вставки после восемнадцатого знакоместного ряда.
+                LD (FinalSyncPointers.Value.AfterRow18), DE
                 INC DE
                 INC DE
                 INC DE
                 INC DE
 CheckFirstSync: CP #0F
-                JP NZ, @Final.BuildDisplayChain.CountRows                       ; переход, если осталось не пятнадцать рядов, пропустить место синхронизации после десятого
+                JP NZ, Final.BuildDisplayChain.CountRows                        ; переход, если осталось не пятнадцать рядов, пропустить место синхронизации после десятого
 
 
-                ; Сохранение адреса вставки после десятого знакоместного ряда.
-                LD (@FinalSyncPointers.Value.AfterRow10), DE
+                ; сохранение адреса вставки после десятого знакоместного ряда.
+                LD (FinalSyncPointers.Value.AfterRow10), DE
                 INC DE
                 INC DE
                 INC DE
                 INC DE
-CountRows:      DJNZ @Final.BuildDisplayChain.CharacterRow
+CountRows:      DJNZ Final.BuildDisplayChain.CharacterRow
 
                 RET
 

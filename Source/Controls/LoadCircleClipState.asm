@@ -1,8 +1,8 @@
                 module Controls
                 module LoadCircleClipState
-                ; Документация [алгоритм и проверка](../../Docs/ControlsCircleSetup.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsCircleSetup.md)
                 ; -----------------------------------------
-                ; Загрузка рабочего X и состояния сечения для отсечённого контура
+                ; загрузка рабочего X и состояния сечения для отсечённого контура
                 ; исходная запись 22, банк 1, смещения #156C..#157A
                 ; In:
                 ;   HL, DE сохраняются, BC и AF входных аргументов не задают
@@ -20,14 +20,14 @@
                 ;   RAM не записывается, полная геометрическая область вызывающего отсечённого контура здесь не доказана
                 ; -----------------------------------------
                 ; загрузка рабочей пары Y и X для отсечённой ветви
-Entry:          LD BC, (@ControlsCircleSetupState.WorkY)
+Entry:          LD BC, (ControlsCircleSetupState.WorkY)
                 ; вычисление байтового состояния сечения как 256-120-WorkX
                 LD A, #88
                 SUB B
                 ; загрузка C' и E' без изменения основных HL и DE
                 EXX
                 LD C, A
-                LD A, (@ControlsCircleSetupState.SectionRadius)
+                LD A, (ControlsCircleSetupState.SectionRadius)
                 LD E, A
                 EXX
                 RET

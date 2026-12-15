@@ -1,5 +1,5 @@
                 module StationNewsTransfer
-                ; Документация [перенос тела NEWS](../../../Docs/StationNewsTransfer.md)
+                ; документация [перенос тела NEWS](../../../Docs/StationNewsTransfer.md)
                 assert $ == #98C0
                 ; -----------------------------------------
                 ; исходная физическая запись Initial

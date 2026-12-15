@@ -1,8 +1,8 @@
                 module Action
                 module ReleaseStationPartsOrRestoreOffsets
-                ; Документация [алгоритм и проверка](../../Docs/ActionClassReuse.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClassReuse.md)
                 ; -----------------------------------------
-                ; Освобождение частей станции либо восстановление рабочих смещений
+                ; освобождение частей станции либо восстановление рабочих смещений
                 ; исходная запись 17, адреса E65F..E684
                 ; In:
                 ;   HL, DE и BC числовых аргументов не задают, IX - читаемая FActionRecord, её ClassCode определяет ветвь
@@ -33,35 +33,35 @@
                 ;   полное пространство 3^26 состояний списка, порядок шинных циклов стека, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Выбор обработки по полному коду класса
-                ; Проверка ClassCode входной записи IX, только TransferClass запускает очистку всего списка.
+                ; выбор обработки по полному коду класса
+                ; проверка ClassCode входной записи IX, только TransferClass запускает очистку всего списка.
 Entry:          LD A, (IX+FActionRecord.ClassCode)
-                CP @ActionCloseRecordConst.TransferClass
-                JR NZ, @Action.RestoreHalvedOffsets.Entry                       ; переход, если ClassCode отличается от TransferClass, выполнить общий восстановитель смещений
+                CP ActionCloseRecordConst.TransferClass
+                JR NZ, Action.RestoreHalvedOffsets.Entry                        ; переход, если ClassCode отличается от TransferClass, выполнить общий восстановитель смещений
 
                 ; -----------------------------------------
-                ; Состояние класса 12 и начало списка
-                ; Сброс шаблонного режима и связанного допуска до обхода записей.
+                ; состояние класса 12 и начало списка
+                ; сброс шаблонного режима и связанного допуска до обхода записей.
                 XOR A
-                LD (@ActionGlyphIndicatorState.Control.TemplateMode), A
-                LD (@ActionGlyphIndicatorState.Control.ThirdGate), A
-                ; Подготовка прохода перед первой физической записью, NextActiveRecord сначала прибавляет размер записи.
-                LD IY, @ActionObjectRecords.Record00-FActionRecord
+                LD (ActionGlyphIndicatorState.Control.TemplateMode), A
+                LD (ActionGlyphIndicatorState.Control.ThirdGate), A
+                ; подготовка прохода перед первой физической записью, NextActiveRecord сначала прибавляет размер записи.
+                LD IY, ActionObjectRecords.Record00-FActionRecord
                 LD BC, FActionRecord
                 ; -----------------------------------------
-                ; Поиск и пометка записей
-                ; Поиск следующей активной записи с пропуском High=80, маркер 8080 завершает весь хвост.
-ScanNext:       CALL @Action.NextActiveRecord.Entry
+                ; поиск и пометка записей
+                ; поиск следующей активной записи с пропуском High=80, маркер 8080 завершает весь хвост.
+.ScanNext       CALL Action.NextActiveRecord.Entry
                 RET Z                                                           ; выход, если NextActiveRecord достиг маркера конца, восстановитель смещений обходится
 
-                ; Проверка полного ClassCode найденной активной записи, записи других классов сохраняются.
+                ; проверка полного ClassCode найденной активной записи, записи других классов сохраняются.
                 LD A, (IY+FActionRecord.ClassCode)
-                CP @ActionCloseRecordConst.TransferClass
-                JR NZ, @Action.ReleaseStationPartsOrRestoreOffsets.ScanNext     ; переход, если ClassCode найденной записи отличается от TransferClass, искать следующую запись
+                CP ActionCloseRecordConst.TransferClass
+                JR NZ, .ScanNext                                                ; переход, если ClassCode найденной записи отличается от TransferClass, искать следующую запись
 
-                ; Пометка выбранной записи кодом 8000 и ReuseByte=FF, сами IX и IY дочерний вызов сохраняет.
-                CALL @Action.MarkIYRecordForReuse.Entry
-                JP @Action.ReleaseStationPartsOrRestoreOffsets.ScanNext
+                ; пометка выбранной записи кодом 8000 и ReuseByte=FF, сами IX и IY дочерний вызов сохраняет.
+                CALL Action.MarkIYRecordForReuse.Entry
+                JP .ScanNext
 
                 ; -----------------------------------------
                 endmodule

@@ -1,8 +1,8 @@
                 module Controls
                 module NextBufferRandom
-                ; Документация [алгоритм и проверка](../../Docs/ControlsBufferPoints.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsBufferPoints.md)
                 ; -----------------------------------------
-                ; Получение байта из изменяемого 16-битового состояния генератора
+                ; получение байта из изменяемого 16-битового состояния генератора
                 ; исходная запись 22, банк 1, смещения #0A8D..#0AB2
                 ; In:
                 ;   HL, DE, BC сохраняются, AF входных аргументов не задаёт, Seed читается из операнда CA8F
@@ -54,7 +54,7 @@ Entry:          EXX
                 SBC HL, DE
                 ; вычисление нового Seed уменьшением промежуточного v на один без изменения флагов SBC
                 DEC HL
-                LD (@ControlsBufferPointsState.Seed), HL
+                LD (ControlsBufferPointsState.Seed), HL
                 LD A, L
                 EXX
                 RET

@@ -1,5 +1,5 @@
                 module PreviewFillPatterns
-                ; Документация [контур и шаблоны заливки](../../../Docs/PreviewPolygonFill.md)
+                ; документация [контур и шаблоны заливки](../../../Docs/PreviewPolygonFill.md)
                 assert $ == #D100
                 ; -----------------------------------------
                 ; исходная физическая запись Mode0

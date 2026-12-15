@@ -1,5 +1,5 @@
                 module EquipmentNeighborBounds
-                ; Документация [физические таблицы оснащения](../../../Docs/EquipmentPhysicalTables.md)
+                ; документация [физические таблицы оснащения](../../../Docs/EquipmentPhysicalTables.md)
                 assert $ == #964E
                 ; -----------------------------------------
                 ; исходная физическая запись Row00

@@ -1,5 +1,5 @@
                 module ActionClipPoints
-                ; Документация [точки и пересечения](../../../Docs/ActionClipProducts.md)
+                ; документация [точки и пересечения](../../../Docs/ActionClipProducts.md)
                 assert $ == #CF1B
 SecondPoint:    FRenderProjectedPoint {
                     #0000,                                                      ; Second, исходная горизонтальная координата

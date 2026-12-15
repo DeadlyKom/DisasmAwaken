@@ -1,9 +1,9 @@
                 module Station
                 module SetMarketTextColumns
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [позиции торговой таблицы и фактическая область условной инверсии](../../Docs/MarketPanelHelpers.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [позиции торговой таблицы и фактическая область условной инверсии](../../Docs/MarketPanelHelpers.md)
                 ; -----------------------------------------
-                ; Отключение переноса текста и установка пяти пиксельных позиций торговых колонок
+                ; отключение переноса текста и установка пяти пиксельных позиций торговых колонок
                 ; исходная запись 4, файловые смещения #1400..#141D
                 ; In:
                 ;   станционный код и операнды Style, Column2X..Column6X доступны для записи
@@ -25,27 +25,27 @@
                 ; выбор текста без автоматического переноса перед торговой таблицей
 Entry:          XOR A
                 ; обновление Style, остальные параметры окна сохраняются
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; выбор пиксельного начала колонки количества продаваемого товара
-                LD A, @MarketColumnConst.SaleQuantity
+                LD A, MarketColumnConst.SaleQuantity
                 ; обновление позиции управляющего кода колонки 2
-                LD (@TextStreamState.Column2X), A
+                LD (TextStreamState.Column2X), A
                 ; выбор пиксельного начала колонки продажной цены
-                LD A, @MarketColumnConst.SalePrice
+                LD A, MarketColumnConst.SalePrice
                 ; обновление позиции управляющего кода колонки 3
-                LD (@TextStreamState.Column3X), A
+                LD (TextStreamState.Column3X), A
                 ; выбор пиксельного начала колонки имеющегося количества
-                LD A, @MarketColumnConst.OwnedQuantity
+                LD A, MarketColumnConst.OwnedQuantity
                 ; обновление позиции управляющего кода колонки 4
-                LD (@TextStreamState.Column4X), A
+                LD (TextStreamState.Column4X), A
                 ; выбор пиксельного начала колонки цены имеющегося товара
-                LD A, @MarketColumnConst.OwnedPrice
+                LD A, MarketColumnConst.OwnedPrice
                 ; обновление позиции управляющего кода колонки 5
-                LD (@TextStreamState.Column5X), A
+                LD (TextStreamState.Column5X), A
                 ; выбор пиксельного начала колонки единицы измерения
-                LD A, @MarketColumnConst.Unit
+                LD A, MarketColumnConst.Unit
                 ; обновление позиции управляющего кода колонки 6
-                LD (@TextStreamState.Column6X), A
+                LD (TextStreamState.Column6X), A
                 RET
 
                 endmodule

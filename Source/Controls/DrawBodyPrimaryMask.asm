@@ -1,8 +1,8 @@
                 module Controls
                 module DrawBodyPrimaryMask
-                ; Документация [основная затравка малого тела и режим 1 большого растра](../../Docs/ControlsBodyPrimaryMask.md)
+                ; документация [основная затравка малого тела и режим 1 большого растра](../../Docs/ControlsBodyPrimaryMask.md)
                 ; -----------------------------------------
-                ; Выбор основной затравки малого тела и режима 1 большого растра
+                ; выбор основной затравки малого тела и режима 1 большого растра
                 ; исходная запись 22, банк 1, адреса D227..D231
                 ; In:
                 ;   готовая FBodyProjection.Value, рисунок в D240 и режим малого рисователя по CEF9
@@ -23,15 +23,15 @@
                 ;   неиспользуемый вход текущей версии, классификация принята после поиска вызывающих путей
                 ;   алгоритм сохранён, границы поиска и классификации описаны в ControlsBodyPrimaryMask.md
                 ; -----------------------------------------
-                ; Вызов малого рисователя через наложенный вход с нулевым селектором затравки.
-Entry:          CALL @SmallBodyConst.PrimaryEntry
-                ; Проверка возвращённого A относительно первого большого радиуса.
-                CP @SmallBodyConst.RadiusLimit
+                ; вызов малого рисователя через наложенный вход с нулевым селектором затравки.
+Entry:          CALL SmallBodyConst.PrimaryEntry
+                ; проверка возвращённого A относительно первого большого радиуса.
+                CP SmallBodyConst.RadiusLimit
                 RET C                                                           ; выход, если A меньше 9, результат малого пути окончателен
 
-                ; Установка режима 1 для общего большого рисователя.
-                LD A, @SmallBodyConst.LargeModePri
-                LD (@ControlsCircleWork.Value.Mode), A
-                ; JP @Controls.CallLargeCircle.Entry, продолжение в CallLargeCircle.asm
+                ; установка режима 1 для общего большого рисователя.
+                LD A, SmallBodyConst.LargeModePri
+                LD (ControlsCircleWork.Value.Mode), A
+                ; JP Controls.CallLargeCircle.Entry, продолжение в CallLargeCircle.asm
                 endmodule
                 endmodule

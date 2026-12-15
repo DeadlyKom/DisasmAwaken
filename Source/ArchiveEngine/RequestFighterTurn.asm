@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module RequestFighterTurn
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [запрос разворота](../../Docs/ArchiveEngineAnimation.md#договор-запроса-разворота)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [запрос разворота](../../Docs/ArchiveEngineAnimation.md#договор-запроса-разворота)
                 ; -----------------------------------------
                 ; запрос немедленного либо отложенного разворота бойца
                 ; In:
@@ -27,40 +27,40 @@
                 ;   R сохраняет старший бит и увеличивает младшие семь на число M1 по модулю 128
                 ; -----------------------------------------
                 ; проверка, что разворот ещё не запрошен и не завершается
-Entry:          LD A, (IX + @FArchiveEngineFighter.Request)
-                CP @ArchiveFighterAction.TurnBegin
+Entry:          LD A, (IX + FArchiveEngineFighter.Request)
+                CP ArchiveFighterAction.TurnBegin
                 RET Z                                                           ; выход, если уже запрошено начало разворота
 
-                CP @ArchiveFighterAction.TurnFinish
+                CP ArchiveFighterAction.TurnFinish
                 RET Z                                                           ; выход, если запрошено завершение разворота
 
                 ; проверка списка действий, допускающих немедленный переход
-                CP @ArchiveFighterAction.Idle
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие Idle, запросить разворот сейчас
+                CP ArchiveFighterAction.Idle
+                JR Z, ArchiveEngine.RequestFighterTurn.TurnNow                  ; переход, если действие Idle, запросить разворот сейчас
 
-                CP @ArchiveFighterAction.WalkFwd
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие WalkFwd, запросить разворот сейчас
+                CP ArchiveFighterAction.WalkFwd
+                JR Z, ArchiveEngine.RequestFighterTurn.TurnNow                  ; переход, если действие WalkFwd, запросить разворот сейчас
 
-                CP @ArchiveFighterAction.WalkBack
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие WalkBack, запросить разворот сейчас
+                CP ArchiveFighterAction.WalkBack
+                JR Z, ArchiveEngine.RequestFighterTurn.TurnNow                  ; переход, если действие WalkBack, запросить разворот сейчас
 
-                CP @ArchiveFighterAction.DuckEnter
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие DuckEnter, запросить разворот сейчас
+                CP ArchiveFighterAction.DuckEnter
+                JR Z, ArchiveEngine.RequestFighterTurn.TurnNow                  ; переход, если действие DuckEnter, запросить разворот сейчас
 
-                CP @ArchiveFighterAction.BlockStand
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие BlockStand, запросить разворот сейчас
+                CP ArchiveFighterAction.BlockStand
+                JR Z, ArchiveEngine.RequestFighterTurn.TurnNow                  ; переход, если действие BlockStand, запросить разворот сейчас
 
-                CP @ArchiveFighterAction.BlockDuck
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие BlockDuck, запросить разворот сейчас
+                CP ArchiveFighterAction.BlockDuck
+                JR Z, ArchiveEngine.RequestFighterTurn.TurnNow                  ; переход, если действие BlockDuck, запросить разворот сейчас
 
                 ; запоминание отложенного разворота
                 LD A, #01
-                LD (IX + @FArchiveEngineFighter.TurnPending), A
+                LD (IX + FArchiveEngineFighter.TurnPending), A
                 RET
 
                 ; установка запроса начала разворота
-TurnNow:        LD A, @ArchiveFighterAction.TurnBegin
-                LD (IX + @FArchiveEngineFighter.Request), A
+TurnNow:        LD A, ArchiveFighterAction.TurnBegin
+                LD (IX + FArchiveEngineFighter.Request), A
                 RET
 
                 endmodule

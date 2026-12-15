@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module Interrupt
-                ; Документация [кадровое прерывание и стек](../../Docs/ArchiveEngineStartup.md#прерывание)
-                ; Договор [точный возврат и остановка](../../Docs/ArchiveEngineStartup.md#точный-возврат-и-остановка-isr)
+                ; документация [кадровое прерывание и стек](../../Docs/ArchiveEngineStartup.md#прерывание)
+                ; договор [точный возврат и остановка](../../Docs/ArchiveEngineStartup.md#точный-возврат-и-остановка-isr)
                 ; -----------------------------------------
                 ; обновление экранных индикаторов, таймера и клавиш по кадровому IRQ
                 ; In:
@@ -23,8 +23,8 @@
                 ; -----------------------------------------
                 ; сохранение стека прерванного кода и переход на локальный стек обработчика
 Entry:          EI
-                LD (@ArchiveEngine.Interrupt.RestoreStack + 1), SP
-                LD SP, @ArchiveEngine.Interrupt.Entry
+                LD (ArchiveEngine.Interrupt.RestoreStack + 1), SP
+                LD SP, ArchiveEngine.Interrupt.Entry
                 PUSH IX
                 PUSH HL
                 PUSH DE
@@ -38,9 +38,9 @@ Entry:          EI
                 PUSH AF
 
                 ; обновление индикаторов и таймера, затем накопление новых нажатий
-                CALL @ArchiveEngine.UpdateMeters.Entry
-                CALL @ArchiveEngine.UpdateTimer.Entry
-                CALL @ArchiveEngine.CollectCombatInput.Entry
+                CALL ArchiveEngine.UpdateMeters.Entry
+                CALL ArchiveEngine.UpdateTimer.Entry
+                CALL ArchiveEngine.CollectCombatInput.Entry
 
                 ; восстановление наборов регистров и стека прерванной сцены
                 POP AF

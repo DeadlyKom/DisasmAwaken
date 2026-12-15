@@ -1,11 +1,11 @@
                 module StationBoot
                 module StartStation
-                ; Внутренние входы [алгоритм](../../Docs/GraphicsStateInternalLabels.md)
-                ; Документация [физические ключи и размеры фонов](../../Docs/StationBootResourceTables.md)
-                ; Полный контекст запуска [разбор](../../Docs/StationBootstrap.md#передача-в-основной-цикл-станции)
-                ; Документация [StationBoot](../../Docs/FunctionDetails/StationBoot.md)
+                ; внутренние входы [алгоритм](../../Docs/GraphicsStateInternalLabels.md)
+                ; документация [физические ключи и размеры фонов](../../Docs/StationBootResourceTables.md)
+                ; полный контекст запуска [разбор](../../Docs/StationBootstrap.md#передача-в-основной-цикл-станции)
+                ; документация [StationBoot](../../Docs/FunctionDetails/StationBoot.md)
                 ; -----------------------------------------
-                ; Загрузка банков карты, музыки, справки, 3D и языка, выбор фона, настройка устройств и запуск цикла станции
+                ; загрузка банков карты, музыки, справки, 3D и языка, выбор фона, настройка устройств и запуск цикла станции
                 ; исходная запись 4, файловые смещения #0389..#05CD
                 ; In:
                 ;   ядро STATIONF перенесено в #6322, исполняется исходная фиксированная копия загрузчика #4000..#42B4
@@ -37,7 +37,7 @@
                 ; Note:
                 ;   функция 0E с A=03 читает полные выделенные сектора, каталожная длина не отбрасывает их хвосты
                 ;   фон выбирается из 16 по младшей тетраде прочитанного R, фон и музыка занимают непересекающиеся части банка 3
-                ;   IN A,(1F) фактически обращается к #021F, следующие пробы обращаются к #FBDF и #FFDF
+                ;   IN A, (1F) фактически обращается к #021F, следующие пробы обращаются к #FBDF и #FFDF
                 ;   JoyDisabled равен признаку ненулевого J AND 1F, объединённому с инверсией младших семи битов JoyOption через AND
                 ;   MousePollState.Disabled равен совместному признаку MX=FF и MY=FF, объединённому с инверсией MouseOption через AND
                 ;   настройка геометрии уменьшает отдельно SavedWidth на два и SavedHeight на три, затем умножает упакованное слово на восемь modulo 65536
@@ -46,54 +46,54 @@
                 ;   16 новых профилей проверили все фоны, восемь бинарных сочетаний проб портов, регистры кроме R/T, таблицы, четыре загруженных модуля и их хвосты
                 ;   полная независимая RAM-модель, все сохранённые настройки, дисковые ошибки, аппаратные IRQ и нативная игра этой проверкой не доказаны
                 ; -----------------------------------------
-                ; Поиск сравнивает восемь символов имени и отдельный байт типа файла.
-Entry:          LD A, @FTrDosFileKey
-                LD (@TrDosState.SearchKeyLength), A
+                ; поиск сравнивает восемь символов имени и отдельный байт типа файла.
+Entry:          LD A, FTrDosFileKey
+                LD (TrDosState.SearchKeyLength), A
                 LD A, #11
-                CALL @Station.SelectMemoryPage.Entry
-                ; Выбор файла карты для банка 1.
-                LD HL, @StationBootFileKeys.Karta.Name
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Station.SelectMemoryPage.Entry
+                ; выбор файла карты для банка 1.
+                LD HL, StationBootFileKeys.Karta.Name
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
                 LD HL, #C000
                 LD C, #0E
                 LD A, #03
-                CALL @TrDos.Dispatch
+                CALL TrDos.Dispatch
                 LD A, #13
-                CALL @Station.SelectMemoryPage.Entry
-                ; Выбор музыкального файла и последующая инициализация проигрывателя.
-                LD HL, @StationBootFileKeys.Muz1.Name
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Station.SelectMemoryPage.Entry
+                ; выбор музыкального файла и последующая инициализация проигрывателя.
+                LD HL, StationBootFileKeys.Muz1.Name
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
                 LD HL, #DB00
                 LD C, #0E
                 LD A, #03
-                CALL @TrDos.Dispatch
-                CALL @Music.Initialize.Entry
+                CALL TrDos.Dispatch
+                CALL Music.Initialize.Entry
                 LD A, #17
-                CALL @Station.SelectMemoryPage.Entry
-                ; Выбор файла справки для банка 7.
-                LD HL, @StationBootFileKeys.Help.Name
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Station.SelectMemoryPage.Entry
+                ; выбор файла справки для банка 7.
+                LD HL, StationBootFileKeys.Help.Name
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
                 LD HL, #DB00
                 LD C, #0E
                 LD A, #03
-                CALL @TrDos.Dispatch
+                CALL TrDos.Dispatch
                 LD A, #14
-                CALL @Station.SelectMemoryPage.Entry
-                ; Выбор модуля просмотра моделей для банка 4.
-                LD HL, @StationBootFileKeys.D3D.Name
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Station.SelectMemoryPage.Entry
+                ; выбор модуля просмотра моделей для банка 4.
+                LD HL, StationBootFileKeys.D3D.Name
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
                 LD HL, #C000
                 LD C, #0E
                 LD A, #03
-                CALL @TrDos.Dispatch
+                CALL TrDos.Dispatch
                 XOR A
                 LD L, A
                 LD H, A
@@ -110,51 +110,51 @@ Entry:          LD A, @FTrDosFileKey
                 LD (#C214), HL
                 LD (#C21C), HL
                 LD A, #16
-                CALL @Station.SelectMemoryPage.Entry
-                ; Выбор модуля LANG для банка 6.
-                ; Документация [секторный хвост LANG](../../Docs/AllocatedSectorSuffixes.md#повторы-внутри-файлов)
-                LD HL, @StationBootFileKeys.Lang.Name
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Station.SelectMemoryPage.Entry
+                ; выбор модуля LANG для банка 6.
+                ; документация [секторный хвост LANG](../../Docs/AllocatedSectorSuffixes.md#повторы-внутри-файлов)
+                LD HL, StationBootFileKeys.Lang.Name
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
                 LD HL, #C000
                 LD C, #0E
                 LD A, #03
-                CALL @TrDos.Dispatch
+                CALL TrDos.Dispatch
                 LD A, #13
-                CALL @Station.SelectMemoryPage.Entry
-                ; Поиск каталожной записи исходного файла фонов.
-                LD HL, @StationBootFileKeys.StationScreens.Name
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Station.SelectMemoryPage.Entry
+                ; поиск каталожной записи исходного файла фонов.
+                LD HL, StationBootFileKeys.StationScreens.Name
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
                 LD C, #0A
-                CALL @TrDos.Dispatch
+                CALL TrDos.Dispatch
                 LD A, C
                 LD C, #08
-                CALL @TrDos.Dispatch
-                ; Выбор одного из шестнадцати фонов по младшей тетраде R.
+                CALL TrDos.Dispatch
+                ; выбор одного из шестнадцати фонов по младшей тетраде R.
                 LD A, R
                 AND #0F
                 LD C, A
                 LD L, A
                 LD H, #00
-                LD DE, @StationBackdropSizes.Backdrop00.Sectors
+                LD DE, StationBackdropSizes.Backdrop00.Sectors
                 ADD HL, DE
                 PUSH HL
                 INC C
                 EX DE, HL
                 XOR A
 SumLengths:     DEC C
-                JR Z, @StationBoot.StartStation.LocateScreen                    ; переход, если все предыдущие длины просуммированы, вычислить позицию экрана
+                JR Z, StationBoot.StartStation.LocateScreen                     ; переход, если все предыдущие длины просуммированы, вычислить позицию экрана
 
 
                 ADD A, (HL)
                 INC HL
-                JR @StationBoot.StartStation.SumLengths
+                JR StationBoot.StartStation.SumLengths
 
 
-                ; Расчёт физического трека и сектора с добавлением начала файла.
+                ; расчёт физического трека и сектора с добавлением начала файла.
 LocateScreen:   LD DE, (#5CEB)
                 LD C, A
                 AND #0F
@@ -178,25 +178,25 @@ LocateScreen:   LD DE, (#5CEB)
                 LD A, E
                 AND #0F
                 LD E, A
-                ; Чтение указанного числа секторов и распаковка фона на месте.
+                ; чтение указанного числа секторов и распаковка фона на месте.
                 POP HL
                 LD B, (HL)
                 LD HL, #C000
                 LD C, #05
-                CALL @TrDos.Dispatch
+                CALL TrDos.Dispatch
                 LD HL, #C000
                 LD DE, #C000
-                CALL @Station.UnpackResource.Entry
+                CALL Station.UnpackResource.Entry
                 ; -----------------------------------------
-                ; Замена последних пяти атрибутов распакованного фона
+                ; замена последних пяти атрибутов распакованного фона
                 LD HL, #3838
                 LD (#DAFE), HL
                 LD (#DAFC), HL
                 LD (#DAFB), HL
-                ; Байты DAFB..DAFF получают 38, перекрывающиеся слова повторно записывают DAFC.
+                ; байты DAFB..DAFF получают 38, перекрывающиеся слова повторно записывают DAFC.
                 ; -----------------------------------------
                 LD A, #10
-                CALL @Station.SelectMemoryPage.Entry
+                CALL Station.SelectMemoryPage.Entry
                 DI
                 LD HL, #8000
                 LD A, H
@@ -212,7 +212,7 @@ LocateScreen:   LD DE, (#5CEB)
                 INC L
                 LD (HL), #9A
                 LD HL, #F3DE
-                LD (@DrawListState.HeadOperand), HL
+                LD (DrawListState.HeadOperand), HL
                 LD HL, #8200
                 LD DE, #4000
 StoreLineAddr:  LD (HL), D
@@ -222,20 +222,20 @@ StoreLineAddr:  LD (HL), D
                 INC D
                 LD A, D
                 AND #07
-                JP NZ, @StationBoot.StartStation.CountLineAddr                  ; переход, если следующая строка не первая в знакоместе, адрес готов
+                JP NZ, StationBoot.StartStation.CountLineAddr                   ; переход, если следующая строка не первая в знакоместе, адрес готов
 
 
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, @StationBoot.StartStation.CountLineAddr                   ; переход, если сложение E с #20 дало перенос, следующая треть уже выбрана
+                JR C, StationBoot.StartStation.CountLineAddr                    ; переход, если сложение E с #20 дало перенос, следующая треть уже выбрана
 
 
                 LD A, D
                 SUB #08
                 LD D, A
 CountLineAddr:  INC L
-                JR NZ, @StationBoot.StartStation.StoreLineAddr                  ; переход, если не записаны все 256 индексов строк, продолжить таблицу
+                JR NZ, StationBoot.StartStation.StoreLineAddr                   ; переход, если не записаны все 256 индексов строк, продолжить таблицу
 
 
                 INC H
@@ -244,11 +244,11 @@ CountLineAddr:  INC L
 ColumnGroup:    LD B, #08
 RepeatColumn:   LD (HL), A
                 INC L
-                DJNZ @StationBoot.StartStation.RepeatColumn
+                DJNZ StationBoot.StartStation.RepeatColumn
 
                 INC A
                 CP #20
-                JR C, @StationBoot.StartStation.ColumnGroup                     ; переход, если записаны не все 32 группы столбцов, начать следующую
+                JR C, StationBoot.StartStation.ColumnGroup                      ; переход, если записаны не все 32 группы столбцов, начать следующую
 
 
                 LD HL, #0000
@@ -268,21 +268,21 @@ RepeatColumn:   LD (HL), A
                 IN A, (#1F)
                 AND #1F
                 LD A, #01
-                JR NZ, @StationBoot.StartStation.ApplyJoystick                  ; переход, если младшие пять битов порта #1F ненулевые, оставить признак опроса равным одному
+                JR NZ, StationBoot.StartStation.ApplyJoystick                   ; переход, если младшие пять битов порта #1F ненулевые, оставить признак опроса равным одному
 
 
                 DEC A
 ApplyJoystick:  LD E, A
-                LD A, (@InterfaceChoices.JoyOption + FSettingWord.ValueOrRow)
+                LD A, (InterfaceChoices.JoyOption + FSettingWord.ValueOrRow)
                 RES 7, A
                 CPL
                 AND E
-                LD (@PointerInputState.JoyDisabled), A
+                LD (PointerInputState.JoyDisabled), A
                 LD BC, #FBDF
                 IN A, (C)
                 INC A
                 LD E, #01
-                JR Z, @StationBoot.StartStation.ProbeMouseIdle                  ; переход, если порт #FBDF вернул #FF, сохранить первый признак равным одному
+                JR Z, StationBoot.StartStation.ProbeMouseIdle                   ; переход, если порт #FBDF вернул #FF, сохранить первый признак равным одному
 
 
                 DEC E
@@ -290,50 +290,50 @@ ProbeMouseIdle: LD B, #FF
                 IN A, (C)
                 INC A
                 LD A, #01
-                JR Z, @StationBoot.StartStation.CombineMouse                    ; переход, если порт #FFDF вернул #FF, сохранить второй признак равным одному
+                JR Z, StationBoot.StartStation.CombineMouse                     ; переход, если порт #FFDF вернул #FF, сохранить второй признак равным одному
 
 
                 DEC A
 CombineMouse:   AND E
                 LD E, A
-                LD A, (@InterfaceChoices.MouseOption + FSettingWord.ValueOrRow)
+                LD A, (InterfaceChoices.MouseOption + FSettingWord.ValueOrRow)
                 RES 7, A
                 CPL
                 AND E
-                LD (@MousePollState.Disabled), A
+                LD (MousePollState.Disabled), A
                 XOR A
-                LD (@MenuCommandState.Hidden), A
-                LD BC, @SettingsText.Interface
-                LD DE, @InterfaceChoices.MouseOption
-                CALL @Station.FormatSettingsLabel.Entry
-                LD BC, @SettingsText.Controls
-                LD DE, @ControlOptions.MouseOption
-                CALL @Station.FormatSettingsLabel.Entry
-                CALL @Station.RestoreAllBounds.Entry
-                ; Привязка исходных 46 записей индексами 0..45 к операндам LD HL их рисователей.
-                ; Проверка [восстановление геометрии и первичные индексы](../../Docs/Interface.md#первичные-индексы-после-восстановления-геометрии).
+                LD (MenuCommandState.Hidden), A
+                LD BC, SettingsText.Interface
+                LD DE, InterfaceChoices.MouseOption
+                CALL Station.FormatSettingsLabel.Entry
+                LD BC, SettingsText.Controls
+                LD DE, ControlOptions.MouseOption
+                CALL Station.FormatSettingsLabel.Entry
+                CALL Station.RestoreAllBounds.Entry
+                ; привязка исходных 46 записей индексами 0..45 к операндам LD HL их рисователей.
+                ; проверка [восстановление геометрии и первичные индексы](../../Docs/Interface.md#первичные-индексы-после-восстановления-геометрии).
                 LD IX, #F0FD
                 LD C, #00
                 LD DE, #0010
-BindItemIndex:  LD A, (IX + @FInterfaceItem.X)
+BindItemIndex:  LD A, (IX + FInterfaceItem.X)
                 CP #80
-                JR Z, @StationBoot.StartStation.PrepareWorld                    ; переход, если встретился маркер #80 списка элементов, закончить привязку индексов
+                JR Z, StationBoot.StartStation.PrepareWorld                     ; переход, если встретился маркер #80 списка элементов, закончить привязку индексов
 
 
-                LD L, (IX + @FInterfaceItem.DrawHandler)
-                LD H, (IX + @FInterfaceItem.DrawHandler + 1)
+                LD L, (IX + FInterfaceItem.DrawHandler)
+                LD H, (IX + FInterfaceItem.DrawHandler + 1)
                 INC HL
                 LD (HL), C
                 INC HL
                 LD (HL), #00
                 INC C
                 ADD IX, DE
-                JP @StationBoot.StartStation.BindItemIndex
+                JP StationBoot.StartStation.BindItemIndex
 
 
-PrepareWorld:   LD HL, (@MapPanelState.ItemIndex)
-                LD A, @FInterfaceItem.SavedWidth
-                CALL @Station.GetItemField.Entry
+PrepareWorld:   LD HL, (MapPanelState.ItemIndex)
+                LD A, FInterfaceItem.SavedWidth
+                CALL Station.GetItemField.Entry
                 LD A, (HL)
                 INC HL
                 LD H, (HL)
@@ -346,21 +346,21 @@ PrepareWorld:   LD HL, (@MapPanelState.ItemIndex)
                 ADD HL, HL
                 ADD HL, HL
                 ADD HL, HL
-                LD (@MapViewState.Width), HL
+                LD (MapViewState.Width), HL
                 LD A, #11
-                CALL @Station.SelectMemoryPage.Entry
+                CALL Station.SelectMemoryPage.Entry
                 LD DE, (#983F)
                 LD HL, (#9841)
-                CALL @Map.CenterMapView.Entry
+                CALL Map.CenterMapView.Entry
                 LD A, #10
-                CALL @Station.SelectMemoryPage.Entry
-                LD A, (@InterfaceChoices.MusicMode + FSettingWord.KeyMask)
-                LD (@StationIrqState.ModeOperand), A
+                CALL Station.SelectMemoryPage.Entry
+                LD A, (InterfaceChoices.MusicMode + FSettingWord.KeyMask)
+                LD (StationIrqState.ModeOperand), A
                 LD HL, #993D
-                LD (@SecondaryPointState.Cursor), HL
+                LD (SecondaryPointState.Cursor), HL
                 IM 2
                 EI
-                JP @Station.MainLoop.Entry
+                JP Station.MainLoop.Entry
 
 
                 endmodule

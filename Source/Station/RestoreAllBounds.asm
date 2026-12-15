@@ -1,9 +1,9 @@
                 module Station
                 module RestoreAllBounds
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [список указателей и сохранённая геометрия](../../Docs/InterfaceBounds.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [список указателей и сохранённая геометрия](../../Docs/InterfaceBounds.md)
                 ; -----------------------------------------
-                ; Восстановление первых четырёх полей каждой записи из SavedX..SavedHeight до X=#80
+                ; восстановление первых четырёх полей каждой записи из SavedX..SavedHeight до X=#80
                 ; исходная запись 4, файловые смещения #6B7F..#6BA8
                 ; In:
                 ;   StationState.Items указывает таблицу FInterfaceItem с достижимым X=#80 до выхода физической таблицы из допустимой памяти
@@ -22,11 +22,11 @@
                 ;   геометрия не проверяется и не отсекается, остальные двенадцать байтов каждой записи сохраняются
                 ; -----------------------------------------
                 ; выбор начала таблицы физических FInterfaceItem
-Entry:          LD IX, @StationState.Items
+Entry:          LD IX, StationState.Items
                 LD DE, FInterfaceItem
                 ; проверка текущего X на маркер конца таблицы
 NextItem:       LD A, (IX + FInterfaceItem.X)
-                CP @InterfaceTable.EndX
+                CP InterfaceTable.EndX
                 RET Z                                                           ; выход, если текущий X равен #80, эта запись остаётся нетронутой
 
                 ; восстановление X, Y, Width, Height из четырёх сохранённых физических полей
@@ -40,7 +40,7 @@ NextItem:       LD A, (IX + FInterfaceItem.X)
                 LD (IX + FInterfaceItem.Height), A
                 ; переход к следующей записи с исходным шагом FInterfaceItem
                 ADD IX, DE
-                JP @Station.RestoreAllBounds.NextItem
+                JP Station.RestoreAllBounds.NextItem
 
                 endmodule
                 endmodule

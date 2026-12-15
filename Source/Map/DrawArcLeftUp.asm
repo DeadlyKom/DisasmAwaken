@@ -1,10 +1,10 @@
                 module Map
                 module DrawArcLeftUp
-                ; Проверка [R и сохранение AF](../../Docs/ArcKernel.md#r-шести-обёрток-направления)
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [входы, байтовые счётчики, общий кадр и границы моделей](../../Docs/ArcKernel.md)
+                ; проверка [R и сохранение AF](../../Docs/ArcKernel.md#r-шести-обёрток-направления)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [входы, байтовые счётчики, общий кадр и границы моделей](../../Docs/ArcKernel.md)
                 ; -----------------------------------------
-                ; Сохранение AF, сброс рекурсии и проход от левого края вверх
+                ; сохранение AF, сброс рекурсии и проход от левого края вверх
                 ; исходная запись 7, файловые смещения #2688..#268E
                 ; In:
                 ;   HL, DE, BC задают адреса и маски по договору RasterizeArcEdges.Entry
@@ -29,9 +29,9 @@
                 ; сохранение полного AF перед растровым проходом левого края вверх
 Entry:          PUSH AF
                 ; сброс error и старших байтов счётчиков, начальные C' и E' сохраняются
-                CALL @Map.ResetRasterUp.Entry
+                CALL Map.ResetRasterUp.Entry
                 ; продолжение нужного входа ядра с одним внешним кадром сохранённого AF
-                JP @Map.RasterizeArcEdges.Entry
+                JP Map.RasterizeArcEdges.Entry
 
                 endmodule
                 endmodule

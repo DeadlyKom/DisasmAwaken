@@ -1,7 +1,7 @@
                 module Station
                 module QueueTextRow
-                ; Подробный разбор [подготовка строки текста](../../Docs/QueuedText.md)
-                ; Выбор строки текста DrawQueuedMessagePanel и восстановление элемента в списке
+                ; подробный разбор [подготовка строки текста](../../Docs/QueuedText.md)
+                ; выбор строки текста DrawQueuedMessagePanel и восстановление элемента в списке
                 ; In:
                 ;   AF - A байтовый индекс строки, F сохраняемый контекст, станционный банк 0 выбран
                 ;   DrawQueuedMessagePanel.Entry содержит исходную обёртку с корректным индексом в двух операндах, выполнен договор RestoreItemBounds
@@ -23,11 +23,11 @@
                 ; сохранение строки и всего F перед изменением списка и геометрии
 Entry:          PUSH AF
                 ; обновление операнда Row в DrawQueuedMessagePanel без исполнения рисователя
-                LD (@TextRowState.Row), A
+                LD (TextRowState.Row), A
                 ; выбор обёртки текстового элемента для восстановления её геометрии
-                LD HL, @Station.DrawQueuedMessagePanel.Entry
+                LD HL, Station.DrawQueuedMessagePanel.Entry
                 ; перенос выбранного обработчика в конец списка и восстановление сохранённых границ
-                CALL @Station.RestoreItemBounds.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление исходного AF, результат внутренних вычислений флагов не возвращается
                 POP AF
                 RET

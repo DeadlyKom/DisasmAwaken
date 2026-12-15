@@ -1,8 +1,8 @@
                 module Music
                 module ReadEnvelopeSlide
-                ; Документация [команда скольжения огибающей](../../Docs/MusicEnvelopeStaging.md)
+                ; документация [команда скольжения огибающей](../../Docs/MusicEnvelopeStaging.md)
                 ; -----------------------------------------
-                ; Чтение задержки и знакового слова шага, включение отложенного скольжения огибающей
+                ; чтение задержки и знакового слова шага, включение отложенного скольжения огибающей
                 ; исходная запись 10, файловые смещения #008C..#009F
                 ; In:
                 ;   DE указывает на три доступных байта потока, задержка и младший, старший байты шага
@@ -23,7 +23,7 @@
 Entry:          LD A, (DE)
                 INC DE
                 ; сохранение задержки в изменяемом операнде Delay
-                LD (@MusicEnvelopeState.Delay), A
+                LD (MusicEnvelopeState.Delay), A
                 ; чтение младшего и старшего байтов шага с продвижением полного указателя потока
                 EX DE, HL
                 LD E, (HL)
@@ -32,10 +32,10 @@ Entry:          LD A, (DE)
                 INC HL
                 EX DE, HL
                 ; сохранение слова шага в операнде PendingStep
-                LD (@MusicEnvelopeState.Step), HL
-                ; включение однократной команды, JR по SlideGate становится LD B,n той же длины
+                LD (MusicEnvelopeState.Step), HL
+                ; включение однократной команды, JR по SlideGate становится LD B, n той же длины
                 LD A, #06
-                LD (@MusicEnvelopeState.SlideGate), A
+                LD (MusicEnvelopeState.SlideGate), A
                 RET
 
                 endmodule

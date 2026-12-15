@@ -1,5 +1,5 @@
                 module ActionMissileTargets
-                ; Документация [проверка перед пуском ракет](../../../Docs/ActionMissileLaunch.md)
+                ; документация [проверка перед пуском ракет](../../../Docs/ActionMissileLaunch.md)
                 assert $ == #9B1B
                 ; -----------------------------------------
                 ; исходная физическая запись Value

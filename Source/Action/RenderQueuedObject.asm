@@ -1,8 +1,8 @@
                 module Action
                 module RenderQueuedObject
-                ; Документация [алгоритм и проверка](../../Docs/ActionQueuedObject.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionQueuedObject.md)
                 ; -----------------------------------------
-                ; Подготовка и вывод текущего объекта очереди с выбором рисователя и чтением следующего узла
+                ; подготовка и вывод текущего объекта очереди с выбором рисователя и чтением следующего узла
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #84DB..#84FE
                 ; In:
                 ;   HL, DE, BC и AF содержат контекст после ReadRenderQueue.LoadNode, числовые аргументы подготовки находятся в существующих полях
@@ -35,37 +35,37 @@
                 ;   все матрицы сцены и игровые состояния, R/T, IRQ, сборка и нативный игровой процесс не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Подготовка текущего объекта
-                ; Построение ориентации, композиция со сценой, копирование и преобразование групп, затем коды всех точек.
-Entry:          CALL @Action.BuildRenderCoefficients.Entry
-                CALL @Action.ComposeRenderMatrix.Entry
-                CALL @Action.TransformObjectVertices.Entry
-                CALL @Action.ClassifyProjectedVertices.Entry
-                JR Z, @Action.RenderQueuedObject.ReadNodeNext                   ; переход, если классификатор обнаружил маркер отказа перспективы 80xx, пропустить рисование объекта
+                ; подготовка текущего объекта
+                ; построение ориентации, композиция со сценой, копирование и преобразование групп, затем коды всех точек.
+Entry:          CALL Action.BuildRenderCoefficients.Entry
+                CALL Action.ComposeRenderMatrix.Entry
+                CALL Action.TransformObjectVertices.Entry
+                CALL Action.ClassifyProjectedVertices.Entry
+                JR Z, Action.RenderQueuedObject.ReadNodeNext                    ; переход, если классификатор обнаружил маркер отказа перспективы 80xx, пропустить рисование объекта
 
-                ; Сохранение общего кода и проверка общей внешней стороны по инверсной старшей тетраде.
+                ; сохранение общего кода и проверка общей внешней стороны по инверсной старшей тетраде.
                 LD B, A
                 CPL
-                AND @ActionVertexCodeConst.InverseMask
-                JR NZ, @Action.RenderQueuedObject.ReadNodeNext                  ; переход, если все точки находятся снаружи одной стороны, пропустить рисование объекта
+                AND ActionVertexCodeConst.InverseMask
+                JR NZ, Action.RenderQueuedObject.ReadNodeNext                   ; переход, если все точки находятся снаружи одной стороны, пропустить рисование объекта
 
-                ; Проверка наличия внешних точек по младшей тетраде общего кода.
+                ; проверка наличия внешних точек по младшей тетраде общего кода.
                 LD A, B
-                AND @ActionPolygonConst.OutsideMask
-                JR NZ, @Action.RenderQueuedObject.DrawClipped                   ; переход, если хотя бы одна точка снаружи, выбрать RenderClippedRecords
+                AND ActionPolygonConst.OutsideMask
+                JR NZ, Action.RenderQueuedObject.DrawClipped                    ; переход, если хотя бы одна точка снаружи, выбрать RenderClippedRecords
 
-                ; Вывод полностью внутреннего объекта без повторного отсечения его записей.
-                CALL @Action.RenderInsideRecords.Entry
-                JP @Action.RenderQueuedObject.ReadNodeNext
+                ; вывод полностью внутреннего объекта без повторного отсечения его записей.
+                CALL Action.RenderInsideRecords.Entry
+                JP Action.RenderQueuedObject.ReadNodeNext
 
-                ; Вывод объекта с проверками отдельных граней и отсечением открытых сегментов.
-DrawClipped:    CALL @Action.RenderClippedRecords.Entry
+                ; вывод объекта с проверками отдельных граней и отсечением открытых сегментов.
+DrawClipped:    CALL Action.RenderClippedRecords.Entry
                 ; -----------------------------------------
-                ; Восстановление узла и продолжение обхода
-                ; Снятие сохранённого указателя FActionRenderNode и чтение его Next перед последовательным E4FF.
+                ; восстановление узла и продолжение обхода
+                ; снятие сохранённого указателя FActionRenderNode и чтение его Next перед последовательным E4FF.
 ReadNodeNext:   POP HL
                 LD A, (HL)
-                ; JP @Action.SelectRenderQueueNode.Entry, продолжение в SelectRenderQueueNode.asm
+                ; JP Action.SelectRenderQueueNode.Entry, продолжение в SelectRenderQueueNode.asm
 
                 ; -----------------------------------------
                 endmodule

@@ -1,9 +1,9 @@
                 module Text
                 module ReadSkimmerLoadAddend
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [общие входы чтения, пятибайтовый шаг и полный договор флагов](../../Docs/StrideFive.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [общие входы чтения, пятибайтовый шаг и полный договор флагов](../../Docs/StrideFive.md)
                 ; -----------------------------------------
-                ; Чтение байта по индексу из CPU-стека с шагом пять и базой #9829
+                ; чтение байта по индексу из CPU-стека с шагом пять и базой #9829
                 ; исходная запись 5, файловые смещения #0615..#061A
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним адрес возврата, старший байт индекса игнорируется
@@ -24,8 +24,8 @@
                 ;   свойство v читает то же слагаемое, которое ComputeWeightedLoad добавляет для выбранного скимера
                 ; -----------------------------------------
                 ; выбор базы байтового слагаемого нагрузки скимера перед общим чтением
-Entry:          LD DE, @StationSkimmerTradeRows.Skimmer0.LoadAddend
-                JP @Text.ReadStrideFiveByte.ReadAtBase
+Entry:          LD DE, StationSkimmerTradeRows.Skimmer0.LoadAddend
+                JP Text.ReadStrideFiveByte.ReadAtBase
 
                 endmodule
                 endmodule

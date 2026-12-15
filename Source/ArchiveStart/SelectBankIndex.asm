@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module SelectBankIndex
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; преобразование индекса файла BANK в логический код страницы
                 ; In:
@@ -20,7 +20,7 @@
                 ;   у ATM итоговый контекст зависит от OutputThroughDos и ROM, HL и DE сохранены внешними PUSH и POP селектора
                 ; -----------------------------------------
                 ; индексация таблицы шести кодов
-Entry:          LD HL, @ArchiveStartData.Page.Bank0
+Entry:          LD HL, ArchiveStartData.Page.Bank0
                 LD C, A
                 LD B, #00
                 ADD HL, BC

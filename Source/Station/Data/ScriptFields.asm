@@ -1,5 +1,5 @@
                 module StationScriptFields
-                ; Документация [режимы и ресурс LANG](../../../Docs/StationScriptFields.md)
+                ; документация [режимы и ресурс LANG](../../../Docs/StationScriptFields.md)
                 assert $ == #9A3B
 ModeM08:        FScriptModeByte {
                     #00                                                         ; исходный байт режима m

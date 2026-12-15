@@ -1,5 +1,5 @@
                 module ActionGlyphIndicatorState
-                ; Документация [входы трёх знаков](../../../Docs/ControlsGlyphIndicators.md)
+                ; документация [входы трёх знаков](../../../Docs/ControlsGlyphIndicators.md)
                 assert $ == #9B81
                 ; -----------------------------------------
                 ; исходная физическая запись Control

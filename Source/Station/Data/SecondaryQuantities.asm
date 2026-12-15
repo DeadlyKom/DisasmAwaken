@@ -1,5 +1,5 @@
                 module StationSecondaryQuantities
-                ; Документация [физические записи транспорта и количества](../../../Docs/StationTransportTradeTables.md)
+                ; документация [физические записи транспорта и количества](../../../Docs/StationTransportTradeTables.md)
                 assert $ == #98F6
                 ; -----------------------------------------
                 ; исходная физическая запись Item00

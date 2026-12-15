@@ -1,8 +1,8 @@
                 module Station
                 module CenterContractMap
-                ; Документация [исходная подсказка, абсолютный ROM 0001, сохранение курсора и полный путь к карте](../../Docs/ContractMap.md)
+                ; документация [исходная подсказка, абсолютный ROM 0001, сохранение курсора и полный путь к карте](../../Docs/ContractMap.md)
                 ; -----------------------------------------
-                ; Выбор четырёхбайтового ключа и центрирование карты контракта с исходными абсолютными чтениями ROM
+                ; выбор четырёхбайтового ключа и центрирование карты контракта с исходными абсолютными чтениями ROM
                 ; исходная запись 4, файловые смещения #1F72..#1FA3
                 ; In:
                 ;   HL, DE и AF входа не являются выбранным ключом, BC сохраняется до общего центрирующего хвоста
@@ -29,7 +29,7 @@
                 ; Note:
                 ;   при стабильном ROM=01 и начальном Cursor=99A3 два локальных вызова читают UnknownWord04/06, затем UnknownWord08/0A как пары слов ключа, штатные писатели не установлены, условная запись LANG описана в MissionOffer.md
                 ;   подсказка исходного элемента 18 говорит о следующем выбранном контракте, фактический профиль AF всегда выбирает первое предложение
-                ;   обе инструкции LD A,(0001) сохранены, они не читают содержимое адреса HL, предполагаемая ошибка оригинала не исправляется
+                ;   обе инструкции LD A, (0001) сохранены, они не читают содержимое адреса HL, предполагаемая ошибка оригинала не исправляется
                 ;   положительные и изменяющиеся ROM-байты описаны формулой, вся последующая область MissionOffer не объявляется массивом контрактных ключей
                 ;   при доступном paging CenterKeyAndRefreshMap выбирает SystemNameConst.MapPage (#11) с ROM 1, успешный рисунок возвращает StationIrqConst.StationPage (#10)
                 ;   положительный пробник отдельного локального входа не означает его сохранения после полного действия, повторный выбор ROM 0 требует отдельного источника
@@ -44,33 +44,33 @@
                 ;   полный R общего центрирования, рисунка и ISR этим локальным наблюдением не доказан
                 ; -----------------------------------------
                 ; выбор предупреждения об иносигнале для последующей расшифровки
-Entry:          LD A, @DecodedMessageConst.AlienSignal
+Entry:          LD A, DecodedMessageConst.AlienSignal
                 ; обновление числового селектора сообщения перед любыми ROM-проверками
-                LD (@MissionOffer.Entry.MessageIndex), A
+                LD (MissionOffer.Entry.MessageIndex), A
                 ; чтение изменяемого курсора, исходно база кодов MapAuxiliaryCodes.State
-                LD HL, @MapAuxiliaryCodes.State
+                LD HL, MapAuxiliaryCodes.State
                 ; расчёт следующего адреса курсора, его содержимое не используется в следующем чтении
 AdvanceCursor:  INC HL
                 ; чтение абсолютного ROM-адреса RomProbe, исходные байты 3A 01 00 сохранены
-                LD A, (@ContractMapConst.RomProbe)
+                LD A, (ContractMapConst.RomProbe)
                 ; проверка знака и нуля первого абсолютного байта ROM
                 AND A
-                JP P, @Station.CenterContractMap.CheckNonzero                   ; переход, если первое чтение неотрицательно, проверить его ноль с увеличенным курсором
+                JP P, Station.CenterContractMap.CheckNonzero                    ; переход, если первое чтение неотрицательно, проверить его ноль с увеличенным курсором
 
                 ; замена курсора базой кодов при установленном bit7 ROM, профиль AF выбирает именно этот путь
-                LD HL, @MapAuxiliaryCodes.State
-CheckNonzero:   JR Z, @Station.CenterContractMap.AdvanceCursor                  ; переход, если первое чтение равно нулю, повторить увеличение без сохранения курсора
+                LD HL, MapAuxiliaryCodes.State
+CheckNonzero:   JR Z, Station.CenterContractMap.AdvanceCursor                   ; переход, если первое чтение равно нулю, повторить увеличение без сохранения курсора
 
                 ; обновление сохраняемого курсора только после ненулевого первого чтения
-                LD (@ContractMapState.Cursor), HL
+                LD (ContractMapState.Cursor), HL
                 ; повторное абсолютное чтение того же ROM-адреса, не чтение через HL
-                LD A, (@ContractMapConst.RomProbe)
+                LD A, (ContractMapConst.RomProbe)
                 ; проверка нуля второго ROM-чтения после записи курсора
                 AND A
                 RET Z                                                           ; выход, если второе чтение равно нулю, сохранить уже записанный курсор
 
                 ; выбор базы кодов для вычисления относительного индекса
-                LD DE, @MapAuxiliaryCodes.State
+                LD DE, MapAuxiliaryCodes.State
                 ; расчёт относительного индекса по модулю 65536, AND перед ним очистил Carry
                 SBC HL, DE
                 ; расчёт удвоенного относительного индекса
@@ -78,7 +78,7 @@ CheckNonzero:   JR Z, @Station.CenterContractMap.AdvanceCursor                  
                 ; расчёт четырёхбайтового смещения ключа
                 ADD HL, HL
                 ; выбор базы первого ключа предложения, положительный ROM может дать другие физические поля
-                LD DE, @MissionOffer.Entry
+                LD DE, MissionOffer.Entry
                 ; расчёт физического адреса выбранных четырёх байтов с оборачиванием слова
                 ADD HL, DE
                 ; чтение первого слова ключа в DE и второго в HL для общего центрирования
@@ -91,7 +91,7 @@ CheckNonzero:   JR Z, @Station.CenterContractMap.AdvanceCursor                  
                 LD H, (HL)
                 LD L, A
                 ; передача ключа общему центрированию и полному рисунку карты с исходным возвратом
-                JR @Station.CenterKeyAndRefreshMap.Entry
+                JR Station.CenterKeyAndRefreshMap.Entry
 
                 endmodule
                 endmodule

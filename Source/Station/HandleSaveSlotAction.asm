@@ -1,8 +1,8 @@
                 module Station
                 module HandleSaveSlotAction
-                ; Документация [точный протокол DOS, два разных кадра, I, IM, IFF, отсутствие проверки ошибки и физический ключ](../../Docs/SaveSlots.md)
+                ; документация [точный протокол DOS, два разных кадра, I, IM, IFF, отсутствие проверки ошибки и физический ключ](../../Docs/SaveSlots.md)
                 ; -----------------------------------------
-                ; Выбор позиции и запись двух секторов блока состояния в существующий SAVE-файл
+                ; выбор позиции и запись двух секторов блока состояния в существующий SAVE-файл
                 ; исходная запись 4, файловые смещения #16CD..#172D
                 ; In:
                 ;   HL запасной рисователь позиции, DE индекс элемента 43 записи либо 44 чтения, BC контекст, AF полный селектор
@@ -29,7 +29,7 @@
                 ; Note:
                 ;   TransferState является внутренним входом без RepaintAndFlag и проверки селектора, DE и IY задают сохраняемый контекст
                 ;   до DOS исполняются DI, I=3F и IM 1, исходный режим IM не сохраняется, EI после возврата отсутствует
-                ;   сохранённый AF содержит A=3F и флаги LD A,I, это не сохранение исходного AF и не восстановление IFF
+                ;   сохранённый AF содержит A=3F и флаги LD A, I, это не сохранение исходного AF и не восстановление IFF
                 ;   код не проверяет FF поиска, передаёт его в A команды 08, ошибки дескриптора и переноса тоже не проверяются
                 ;   выбранный FF не отвергается, арифметика даёт символ 2F вместо цифры, допустимость позиции задаёт вызывающее окружение
                 ;   пять видимых строк при стабильном наведении дают номера 0..4 и файлы SAVE0..SAVE4
@@ -37,25 +37,25 @@
                 ;   если поиск вернул FF и дескриптор 255 нулевой, то ПЗУ 5.04T пишет состояние в первые два сектора каталога
                 ; -----------------------------------------
                 ; обновление общей геометрии и порядка списка до обработки выбора позиции
-Entry:          CALL @Station.RepaintAndFlag.Entry
+Entry:          CALL Station.RepaintAndFlag.Entry
                 RET C                                                           ; выход, если общий обработчик вернул Carry, запись позиции не разрешена
 
                 ; проверка селектора 1 для записи состояния
                 DEC A
-                JP Z, @Station.HandleSaveSlotAction.TransferState               ; переход, если селектор равен 1, выполнить протокол записи
+                JP Z, .TransferState                                            ; переход, если селектор равен 1, выполнить протокол записи
 
                 ; удаление панели только при совпадении символьных строк указателя и окна
-                CALL @Station.CloseMenuOnRow.Entry
+                CALL Station.CloseMenuOnRow.Entry
                 RET Z                                                           ; выход, если символьные строки совпали, помощник закрытия уже завершён
 
                 RET
 
                 ; сохранение текущего I в существующий операнд восстановления записи
-TransferState:  LD A, I
-                LD (@SaveSlotState.SaveI), A
+.TransferState  LD A, I
+                LD (SaveSlotState.SaveI), A
                 ; выбор ROM-совместимого режима, IFF запрещается, I=3F, IM 1
                 DI
-                LD A, @SaveSlotConst.RomI
+                LD A, SaveSlotConst.RomI
                 LD I, A
                 IM 1
                 ; создание FSaveSlotFrame, порядок IY, HL, AF, DE оставляет SavedDE на вершине
@@ -64,34 +64,34 @@ TransferState:  LD A, I
                 PUSH AF
                 PUSH DE
                 ; выбор системных переменных Spectrum для вызовов TR-DOS
-                LD IY, @LoaderConst.SystemIY
+                LD IY, LoaderConst.SystemIY
                 ; расчёт символа номера файла по полному байту наведения без проверки FF
-                LD A, (@PanelHoverState.ToPositionRow)
-                ADD A, @NumberConst.DigitZero
+                LD A, (PanelHoverState.ToPositionRow)
+                ADD A, NumberConst.DigitZero
                 ; обновление пятого символа физического имени SAVE
-                LD HL, @SaveSlotState.FileDigit
+                LD HL, SaveSlotState.FileDigit
                 LD (HL), A
                 ; копирование реального FTrDosFileKey в буфер запроса DOS без терминатора
-                LD HL, @SaveSlotFileName.Entry
-                LD DE, @TrDosState.Descriptor
+                LD HL, SaveSlotFileName.Entry
+                LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
                 ; поиск существующей записи по имени и типу, результат C далее не проверяется
-                LD C, @TrDos.FindFile
-                CALL @TrDos.Dispatch
+                LD C, TrDos.FindFile
+                CALL TrDos.Dispatch
                 ; чтение дескриптора по возвращённому C, исходник передаёт также ошибочный FF
                 LD A, C
-                LD C, @TrDos.ReadCatalog
-                CALL @TrDos.Dispatch
+                LD C, TrDos.ReadCatalog
+                CALL TrDos.Dispatch
                 ; подготовка 512-байтового блока, адрес первых секторов берётся из дескриптора
-                LD HL, @SaveSlotState.Buffer
-                LD DE, (@TrDosState.Descriptor + FTrDosEntry.FirstSector)
+                LD HL, SaveSlotState.Buffer
+                LD DE, (TrDosState.Descriptor + FTrDosEntry.FirstSector)
                 ; выбор ровно двух секторов для записи, длина записи не читается из каталога
-                LD B, @SaveSlotConst.SectorCount
-                LD C, @TrDos.WriteSectors
-                CALL @TrDos.Dispatch
+                LD B, SaveSlotConst.SectorCount
+                LD C, TrDos.WriteSectors
+                CALL TrDos.Dispatch
                 ; восстановление исходного I и принудительный IM 2 до снятия кадра
-RestoreContext: LD A, #00
+.RestoreContext LD A, #00
                 LD I, A
                 IM 2
                 ; снятие FSaveSlotFrame в порядке DE, AF, HL, IY
@@ -100,9 +100,9 @@ RestoreContext: LD A, #00
                 POP HL
                 POP IY
                 ; удаление текущей панели после возврата DOS, статус записи не проверяется
-                CALL @Station.DropItemDraw.Entry
+                CALL Station.DropItemDraw.Entry
                 ; возврат исходного выбранного байта с флагами удаления панели
-                LD A, (@PanelHoverState.ToPositionRow)
+                LD A, (PanelHoverState.ToPositionRow)
                 RET
 
                 endmodule

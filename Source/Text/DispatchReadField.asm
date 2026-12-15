@@ -1,9 +1,9 @@
                 module Text
                 module DispatchReadField
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [таблицы, первое совпадение y и стек ошибки](../../Docs/FieldDispatchers.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [таблицы, первое совпадение y и стек ошибки](../../Docs/FieldDispatchers.md)
                 ; -----------------------------------------
-                ; Выбор читателя по 36 физическим записям с 35 различными символами
+                ; выбор читателя по 36 физическим записям с 35 различными символами
                 ; исходная запись 5, файловые смещения #07D0..#07D9
                 ; In:
                 ;   BC - C сохраняемый контекст, IX - читаемый байт символа поля, CPU-стек допускает CALL FindToken
@@ -24,13 +24,13 @@
                 ;   DispatchReadField последовательно входит в DispatchToken, жёсткий порядок include обязателен
                 ; -----------------------------------------
                 ; чтение символа поля перед поиском записи выбранной таблицы
-Entry:          LD A, (IX + @ScriptConst.Cursor)
+Entry:          LD A, (IX + ScriptConst.Cursor)
                 INC IX
                 ; выбор якоря за одной записью до соответствующей таблицы полей
-                LD HL, @ScriptTables.ReadAnchor
+                LD HL, ScriptTables.ReadAnchor
                 ; выбор числа физических записей, поиск остановится на первом совпадении
-                LD B, @ScriptConst.ReaderCount
-                ; JP @Text.DispatchToken.Entry, продолжение в DispatchToken.asm
+                LD B, ScriptConst.ReaderCount
+                ; JP Text.DispatchToken.Entry, продолжение в DispatchToken.asm
 
                 endmodule
                 endmodule

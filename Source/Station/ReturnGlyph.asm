@@ -1,9 +1,9 @@
                 module Station
                 module ReturnGlyph
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
-                ; Общий успешный выход и восстановление сохранённого кадра регистров глифа
+                ; общий успешный выход и восстановление сохранённого кадра регистров глифа
                 ; исходная запись 4, файловые смещения #5514..#5520
                 ; In:
                 ;   SP - FGlyphFrame с сохранёнными регистрами и исходным адресом возврата

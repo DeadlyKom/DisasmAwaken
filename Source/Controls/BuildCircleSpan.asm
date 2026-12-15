@@ -1,8 +1,8 @@
                 module Controls
                 module BuildCircleSpan
-                ; Документация [алгоритм и проверка](../../Docs/ControlsCircleSpan.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsCircleSpan.md)
                 ; -----------------------------------------
-                ; Построение адресов и включающих масок двух краёв сечения большого контура
+                ; построение адресов и включающих масок двух краёв сечения большого контура
                 ; исходная запись 22, банк 1, смещения #1320..#133F
                 ; In:
                 ;   HL, DE, BC и AF входных аргументов не задают
@@ -22,13 +22,13 @@
                 ;   радиус, центр и переносы X не ограничиваются, вычисленные адреса не разыменовываются
                 ;   обе маски включают свой край, последующий рисователь сохраняет их биты и заполняет открытый интервал
                 ;   последний JP в BuildRightSpanMask использует внешний возврат этой процедуры, отдельного CALL справа нет
-                ;   два временных байта сначала получают возврат D335, затем Xr и флаги ADD CenterX,Radius
+                ;   два временных байта сначала получают возврат D335, затем Xr и флаги ADD CenterX, Radius
                 ;   влияние общего Mode на флаги уничтожено внутри помощников, F=42 не проверяет возвращаемую маску
                 ; -----------------------------------------
                 ; загрузка центральной строки и горизонтального центра сечения
-Entry:          LD BC, (@ControlsCircleSetupState.CenterY)
+Entry:          LD BC, (ControlsCircleSetupState.CenterY)
                 ; загрузка Flags и Radius из физической записи проекции
-                LD DE, (@ControlsBodyProjection.Value.Flags)
+                LD DE, (ControlsBodyProjection.Value.Flags)
                 ; вычисление отрицательного радиуса для альтернативного состояния контура
                 LD A, D
                 NEG
@@ -41,15 +41,15 @@ Entry:          LD BC, (@ControlsCircleSetupState.CenterY)
                 LD A, B
                 SUB D
                 ; построение адреса левого края в HL и E, включающей маски в B
-                CALL @Controls.BuildLeftSpanMask.Entry
+                CALL Controls.BuildLeftSpanMask.Entry
                 ; восстановление центральной строки после замены C левой масочной процедурой
-                LD A, (@ControlsCircleSetupState.CenterY)
+                LD A, (ControlsCircleSetupState.CenterY)
                 LD C, A
                 ; вычисление X правой границы как CenterX+Radius по модулю байта
-                LD A, (@ControlsCircleSpanState.CenterX)
+                LD A, (ControlsCircleSpanState.CenterX)
                 ADD A, D
                 ; хвостовое построение правого адреса HL и маски C, возврат сразу внешнему вызывающему
-                JP @Controls.BuildRightSpanMask.Entry
+                JP Controls.BuildRightSpanMask.Entry
 
                 endmodule
                 endmodule

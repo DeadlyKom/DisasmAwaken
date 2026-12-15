@@ -1,8 +1,8 @@
                 module Action
                 module ShowNoiseBeforeReload
-                ; Документация [алгоритм и проверка](../../Docs/ActionNoiseExit.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionNoiseExit.md)
                 ; -----------------------------------------
-                ; Вывод шумовых кадров и ожидание клавиши перед загрузкой станции
+                ; вывод шумовых кадров и ожидание клавиши перед загрузкой станции
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #0291..#02EA
                 ; In:
                 ;   банк 0 выбран, банк 1 содержит CONTROL и запись очереди #F2A5, ROM 1 доступен
@@ -24,19 +24,19 @@
                 ;   при переполнении ROM может увеличить байт переходника #5CC2, байт #5F3D или младший байт самого FRAMES
                 ;   если при переполнении IY=#ED3F, ROM меняет выбор регистра AY 10, следующий тик записывает уровень C в регистр 6
                 ; -----------------------------------------
-                ; Постановка элемента текста в очередь CONTROL.
+                ; постановка элемента текста в очередь CONTROL.
 Entry:          PUSH DE
-                LD DE, @ControlsFlightText.ShipDestroyed
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.ShipDestroyed
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                ; Выбор звукового потока и подготовка режима ожидания.
-                LD HL, @ActionAyStreams.WaitLoopRow00
-                LD (@ActionAyEffectsState.CursorB), HL
+                ; выбор звукового потока и подготовка режима ожидания.
+                LD HL, ActionAyStreams.WaitLoopRow00
+                LD (ActionAyEffectsState.CursorB), HL
                 LD A, #3F
                 LD I, A
                 LD IY, #5C3A
                 LD B, #64
-                ; Копирование очередного фрагмента ROM в линейный буфер.
+                ; копирование очередного фрагмента ROM в линейный буфер.
 DrawFrame:      PUSH BC
                 LD DE, #8000
                 LD A, R
@@ -44,40 +44,40 @@ DrawFrame:      PUSH BC
                 LD H, #05
                 LD BC, #0C00
                 LDIR
-                ; Ожидание пробуждения перед выводом готового кадра.
+                ; ожидание пробуждения перед выводом готового кадра.
                 EI
                 HALT
                 DI
-                ; Вывод буфера и шага текста в CONTROL, затем обновление AY в ACTION.
+                ; вывод буфера и шага текста в CONTROL, затем обновление AY в ACTION.
                 LD A, #11
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Controls.CopyViewportToScreen.Entry
-                CALL @Controls.ConsumeTextQueue.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL Controls.CopyViewportToScreen.Entry
+                CALL Controls.ConsumeTextQueue.Entry
                 LD A, #10
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Action.UpdateAyEffects.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL Action.UpdateAyEffects.Entry
                 POP BC
-                ; Проверка окончания обязательной задержки.
+                ; проверка окончания обязательной задержки.
                 DEC B
-                JP NZ, @Action.ShowNoiseBeforeReload.PollDuringDelay            ; переход, если обязательные кадры ещё не закончились
+                JP NZ, Action.ShowNoiseBeforeReload.PollDuringDelay             ; переход, если обязательные кадры ещё не закончились
 
-                ; Проверка клавиши после обязательной задержки.
+                ; проверка клавиши после обязательной задержки.
                 LD B, #01
                 XOR A
                 IN A, (#FE)
                 AND #1F
                 CP #1F
-                JR Z, @Action.ShowNoiseBeforeReload.DrawFrame                   ; переход, если младшие пять битов равны единице, ждать ещё кадр
+                JR Z, Action.ShowNoiseBeforeReload.DrawFrame                    ; переход, если младшие пять битов равны единице, ждать ещё кадр
 
-                JP @Action.UpdateFrame.ReloadStation
+                JP Action.UpdateFrame.ReloadStation
 
-                ; Опрос клавиатуры во время задержки, результат не выбирает следующий путь.
+                ; опрос клавиатуры во время задержки, результат не выбирает следующий путь.
 PollDuringDelay:LD A, #01
                 XOR A
                 IN A, (#FE)
                 AND #1F
                 CP #1F
-                JR @Action.ShowNoiseBeforeReload.DrawFrame
+                JR Action.ShowNoiseBeforeReload.DrawFrame
 
                 endmodule
                 endmodule

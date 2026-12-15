@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module CopyRightStrip
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; зеркальный перенос шести байтов каждой строки правой полосы
                 ; In:
@@ -24,11 +24,11 @@
                 ; -----------------------------------------
                 ; вычисление правого края и подготовка таблицы обращения битов
 Entry:          LD A, E
-                ADD A, @ArchiveStartConst.RightEdge
+                ADD A, ArchiveStartConst.RightEdge
                 LD E, A
                 LD A, (HL)
                 INC HL
-                LD B, HIGH(@ArchiveStartMirrorTable.Value)
+                LD B, HIGH(ArchiveStartMirrorTable.Value)
 
                 ; сохранение адреса строки и вывод шести обращённых байтов
 CopyRow:        EX AF, AF'
@@ -66,10 +66,10 @@ CopyRow:        EX AF, AF'
 
                 ; переход к следующей строке и проверка оставшейся высоты
                 POP DE
-                CALL @ArchiveStart.NextStripRow.Entry
+                CALL ArchiveStart.NextStripRow.Entry
                 EX AF, AF'
                 DEC A
-                JR NZ, @ArchiveStart.CopyRightStrip.CopyRow                     ; переход, если остались строки правой полосы
+                JR NZ, ArchiveStart.CopyRightStrip.CopyRow                      ; переход, если остались строки правой полосы
 
                 RET
 

@@ -1,8 +1,8 @@
                 module Station
                 module SelectPurchaseMode
-                ; Документация [исходные кнопки продажи и покупки, FF собственного типа, банк 4 и общий вход](../../Docs/ModelTradeMode.md)
+                ; документация [исходные кнопки продажи и покупки, FF собственного типа, банк 4 и общий вход](../../Docs/ModelTradeMode.md)
                 ; -----------------------------------------
-                ; Выбор каталога покупки, сброс строки просмотра и переключение контура кнопок
+                ; выбор каталога покупки, сброс строки просмотра и переключение контура кнопок
                 ; исходная запись 4, файловые смещения #1D10..#1D2D
                 ; In:
                 ;   DE содержит индекс выбранной новой кнопки, штатно 29, HL входа отдельного параметра не задаёт
@@ -34,23 +34,23 @@
 Entry:          RET C                                                           ; выход, если входной Carry установлен, действие запрещено
 
                 ; выбор банка 4 для сброса будущей строки просмотра
-                LD A, @ShipPreviewConst.PreviewPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, ShipPreviewConst.PreviewPage
+                CALL Station.SelectRamBank.Entry
                 ; обновление только RowOperand, остальные байты D3D не меняются
                 XOR A
-                LD (@D3DPreviewState.RowOperand), A
+                LD (D3DPreviewState.RowOperand), A
                 ; возврат банка станции с сохранённым экранным битом
-                LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, StationIrqConst.StationPage
+                CALL Station.SelectRamBank.Entry
                 ; установка запроса периодического обновления
                 LD A, #01
-                LD (@ShipPanelState.PendingRedraw), A
+                LD (ShipPanelState.PendingRedraw), A
                 ; ApplyMode обходит защиту Carry и сброс строки, ноль выбирает каталог покупки
 ApplyMode:      XOR A
-                LD (@ShipPanelState.OwnedMode), A
+                LD (ShipPanelState.OwnedMode), A
                 ; чтение старого индекса кнопки продажи, DE новой кнопки передаётся без изменения
-                LD HL, (@DrawItemState.Index28)
-                JP @Station.SwitchItemContour.Entry
+                LD HL, (DrawItemState.Index28)
+                JP Station.SwitchItemContour.Entry
 
                 endmodule
                 endmodule

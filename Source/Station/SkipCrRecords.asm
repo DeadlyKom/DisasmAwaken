@@ -1,9 +1,9 @@
                 module Station
                 module SkipCrRecords
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [поиск и выбор текстовой записи](../../Docs/TextSelection.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [поиск и выбор текстовой записи](../../Docs/TextSelection.md)
                 ; -----------------------------------------
-                ; Пропуск A+1 ограничителей CR с восстановлением LF в операнде поиска
+                ; пропуск A+1 ограничителей CR с восстановлением LF в операнде поиска
                 ; исходная запись 4, файловые смещения #4380..#438F
                 ; In:
                 ;   HL - начало поиска, память читаема в пределах всех повторов CPIR
@@ -29,13 +29,13 @@
                 ; сохранение индекса и Carry перед временной заменой ограничителя поиска
 Entry:          PUSH AF
                 ; выбор CR для временного режима поиска записей
-                LD A, @TextConst.CarriageReturn
-                LD (@TextSelectState.Separator), A
+                LD A, TextConst.CarriageReturn
+                LD (TextSelectState.Separator), A
                 POP AF
-                CALL @Station.SkipLfRecords.Entry
+                CALL Station.SkipLfRecords.Entry
                 ; восстановление именно LF, произвольный прежний операнд не сохраняется
-                LD A, @TextConst.LineFeed
-                LD (@TextSelectState.Separator), A
+                LD A, TextConst.LineFeed
+                LD (TextSelectState.Separator), A
                 RET
 
                 endmodule

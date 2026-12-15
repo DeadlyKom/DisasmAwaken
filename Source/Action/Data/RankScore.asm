@@ -1,5 +1,5 @@
                 module ActionRankScore
-                ; Документация [локальные поля контекста](../../../Docs/ActionLocalContextPhysicalData.md)
+                ; документация [локальные поля контекста](../../../Docs/ActionLocalContextPhysicalData.md)
                 assert $ == #9BCE
                 ; -----------------------------------------
                 ; исходная физическая запись Value

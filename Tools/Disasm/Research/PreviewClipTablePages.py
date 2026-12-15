@@ -71,7 +71,7 @@ def parse(text, origin, definition):
         address = symbols[symbol]
         return f'#{((address >> 8 if operation == "HIGH" else address) & 255):02X}'
 
-    text = re.sub(r'(LOW|HIGH)\(@([A-Za-z0-9_.]+)\)', literal, text)
+    text = re.sub(r'(LOW|HIGH)\(@?([A-Za-z0-9_.]+)\)', literal, text)
     return parse_records(text, definition, origin)
 
 

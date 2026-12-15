@@ -1,10 +1,10 @@
                 module Text
                 module PushSecondQuantityWriter
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [захват адреса и значения, рамка оператора и точный способ сохранения](../../Docs/IndexedWriters.md)
-                ; Записи за таблицей при явных индексах [проверка](../../Docs/SecondaryContextAliases.md#явное-присваивание-и-сохранение)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [захват адреса и значения, рамка оператора и точный способ сохранения](../../Docs/IndexedWriters.md)
+                ; записи за таблицей при явных индексах [проверка](../../Docs/SecondaryContextAliases.md#явное-присваивание-и-сохранение)
                 ; -----------------------------------------
-                ; Создание захватывающего писателя кодированного количества через ReadSecondQuantity
+                ; создание захватывающего писателя кодированного количества через ReadSecondQuantity
                 ; исходная запись 5, файловые смещения #06E4..#06E9
                 ; In:
                 ;   HL' указывает на два доступных байта следующего слова выражения, действует входной договор ReadSecondQuantity
@@ -35,8 +35,8 @@
                 ;   прямой читатель использует код количества, арифметический результат хранится по правилу текущего bit7
                 ; -----------------------------------------
                 ; получение адреса и декодированного количества второго набора
-Entry:          CALL @Text.ReadSecondQuantity.Entry
-                JP @Text.PushEquipmentQuantityWriter.Capture
+Entry:          CALL Text.ReadSecondQuantity.Entry
+                JP Text.PushEquipmentQuantityWriter.Capture
 
                 endmodule
                 endmodule

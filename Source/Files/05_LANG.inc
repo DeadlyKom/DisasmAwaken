@@ -520,15 +520,15 @@
                 include "../Text/Data/AssignmentScratch.asm"
                 ent
                 assert $ == #0A85
-                ; Последние десять байтов дополнительного буфера ARGD перед сценарием
-                ; Документация [границы ARGD](../../Docs/ExpressionStack.md)
+                ; последние десять байтов дополнительного буфера ARGD перед сценарием
+                ; документация [границы ARGD](../../Docs/ExpressionStack.md)
                 incbin "../Text/Resources/AssignmentBufferTail.bin"
                 assert $ == #0A8F
                 disp #CA8F
                 include "../Text/Data/MarketScript.asm"
                 ent
                 assert $ == #0F18
-                ; Физическая копия диапазона #0D18..#0DFF исходного торгового сценария
-                ; Документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
+                ; физическая копия диапазона #0D18..#0DFF исходного торгового сценария
+                ; документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
                 incbin "../Resources/05_LANG/AfterMarketScript.bin"
                 assert $ == #1000

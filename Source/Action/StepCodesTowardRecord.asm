@@ -1,8 +1,8 @@
                 module Action
                 module StepCodesTowardRecord
-                ; Документация [алгоритм и проверка](../../Docs/ActionSelectedRecordStep.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionSelectedRecordStep.md)
                 ; -----------------------------------------
-                ; Подвод фазовых кодов текущей записи по трём компонентам выбранной записи
+                ; подвод фазовых кодов текущей записи по трём компонентам выбранной записи
                 ; исходная запись 17, адреса F36B..F393
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX текущая FActionRecord, IY выбранная FActionRecord
@@ -13,8 +13,8 @@
                 ;   HL содержит H=abs8(исходный OffsetPhase2-C), L=abs8(исходный OffsetPhase1-B)
                 ;   DE содержит D=исходный OffsetPhase2 и E=wrap8(исходный OffsetPhase2-C)
                 ;   BC содержит целевые коды EncodeHalfCoordinateDeltas по трём разностям арифметических половин компонентов IY и IX
-                ;   AF при H<TargetCodeStep содержит A=H и F от CP H,TargetCodeStep, OffsetPhase2 не записывается, первая фаза уже могла измениться
-                ;   иначе A=новый OffsetPhase2 и F от ADD signedStep,исходный OffsetPhase2, signedStep положителен при установленном бите 7 E и отрицателен иначе
+                ;   AF при H<TargetCodeStep содержит A=H и F от CP H, TargetCodeStep, OffsetPhase2 не записывается, первая фаза уже могла измениться
+                ;   иначе A=новый OffsetPhase2 и F от ADD signedStep, исходный OffsetPhase2, signedStep положителен при установленном бите 7 E и отрицателен иначе
                 ;   HL', DE', BC', AF' равны результату геометрии
                 ;   IX и IY сохраняются, I, IM и IFF сохраняются, SP после внешнего RET равен входному SP+2
                 ;   OffsetPhase1 и OffsetPhase2 обновлены по различным правилам TargetCodeStep, остальные поля записей сохраняются
@@ -32,30 +32,30 @@
                 ;   512 композиций используют разные записи, ещё 512 IX=IY, во всех сравнен полный M1 каждой инструкции без потери кратных 128
                 ;   полное произведение шести слов, аппаратные IRQ, точные T, сборка и нативная игра не проверялись
                 ; -----------------------------------------
-                ; Подготовка альтернативных аргументов трёхмерной геометрии, исходные альтернативные пары будут заменены.
+                ; подготовка альтернативных аргументов трёхмерной геометрии, исходные альтернативные пары будут заменены.
 Entry:          EXX
-                ; Чтение второй координаты выбранной записи как будущего левого слова второй разности.
-                LD L, (IY + @FActionRecord.Components.Component1.Low)
-                LD H, (IY + @FActionRecord.Components.Component1.High)
-                ; Чтение третьей координаты выбранной записи как будущего левого слова третьей разности.
-                LD E, (IY + @FActionRecord.Components.Component2.Low)
-                LD D, (IY + @FActionRecord.Components.Component2.High)
-                ; Чтение третьей координаты текущей записи как правого слова третьей разности.
-                LD C, (IX + @FActionRecord.Components.Component2.Low)
-                LD B, (IX + @FActionRecord.Components.Component2.High)
-                ; Возврат к основному набору для первой пары координат и правого слова второй разности.
+                ; чтение второй координаты выбранной записи как будущего левого слова второй разности.
+                LD L, (IY + FActionRecord.Components.Component1.Low)
+                LD H, (IY + FActionRecord.Components.Component1.High)
+                ; чтение третьей координаты выбранной записи как будущего левого слова третьей разности.
+                LD E, (IY + FActionRecord.Components.Component2.Low)
+                LD D, (IY + FActionRecord.Components.Component2.High)
+                ; чтение третьей координаты текущей записи как правого слова третьей разности.
+                LD C, (IX + FActionRecord.Components.Component2.Low)
+                LD B, (IX + FActionRecord.Components.Component2.High)
+                ; возврат к основному набору для первой пары координат и правого слова второй разности.
                 EXX
-                ; Чтение первой координаты текущей записи как правого слова первой разности.
-                LD E, (IX + @FActionRecord.Components.Component0.Low)
-                LD D, (IX + @FActionRecord.Components.Component0.High)
-                ; Чтение первой координаты выбранной записи как левого слова первой разности.
-                LD L, (IY + @FActionRecord.Components.Component0.Low)
-                LD H, (IY + @FActionRecord.Components.Component0.High)
-                ; Чтение второй координаты текущей записи и передача всех шести слов настоящему кодировщику.
-                LD C, (IX + @FActionRecord.Components.Component1.Low)
-                LD B, (IX + @FActionRecord.Components.Component1.High)
-                ; Хвостовая передача не создаёт нового возврата, дочерняя цепочка вернётся внешнему вызывающему.
-                JP @Action.StepRecordTargetCodes.Entry
+                ; чтение первой координаты текущей записи как правого слова первой разности.
+                LD E, (IX + FActionRecord.Components.Component0.Low)
+                LD D, (IX + FActionRecord.Components.Component0.High)
+                ; чтение первой координаты выбранной записи как левого слова первой разности.
+                LD L, (IY + FActionRecord.Components.Component0.Low)
+                LD H, (IY + FActionRecord.Components.Component0.High)
+                ; чтение второй координаты текущей записи и передача всех шести слов настоящему кодировщику.
+                LD C, (IX + FActionRecord.Components.Component1.Low)
+                LD B, (IX + FActionRecord.Components.Component1.High)
+                ; хвостовая передача не создаёт нового возврата, дочерняя цепочка вернётся внешнему вызывающему.
+                JP Action.StepRecordTargetCodes.Entry
 
                 endmodule
                 endmodule

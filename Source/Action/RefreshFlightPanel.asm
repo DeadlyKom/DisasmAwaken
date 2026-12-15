@@ -1,9 +1,9 @@
                 module Action
                 module RefreshFlightPanel
-                ; Физическое состояние [панель и счётчик](../../Docs/ActionPanelPhysicalData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionRefreshPanel.md)
+                ; физическое состояние [панель и счётчик](../../Docs/ActionPanelPhysicalData.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionRefreshPanel.md)
                 ; -----------------------------------------
-                ; Принудительное обновление шести шкал и четырёх пар счётчика панели полёта
+                ; принудительное обновление шести шкал и четырёх пар счётчика панели полёта
                 ; исходная запись 17, банк 5, перенесённое ядро ACTION 6000..7F8E, смещения #0382..#03AE
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, прежние шесть запросов будут заменены единицами
@@ -27,29 +27,29 @@
                 ;   6624 сценария композиционной проверки сверяют регистры включая R, восемь физических банков, каждую запись и OUT
                 ;   исходно заблокированный порт, полное произведение всех полей, IRQ, точные такты, сборка и нативный запуск вне проверки
                 ; -----------------------------------------
-                ; Выбор верхнего банка ACTION перед чтением источников шкал, экран остаётся в общем банке 5.
-Entry:          LD A, @ActionBankPage.Runtime
-                CALL @Action.SelectMemoryPage.Entry
-                ; Создание шести запросов в существующих операндах UpdatePanelGauges, старые коды заменяются.
-                LD A, @ActionPanelRefreshConst.RequestAll
-                LD (@ActionPanelGaugesState.SixthRequest), A
-                LD (@ActionPanelGaugesState.ThirdRequest), A
-                LD (@ActionPanelGaugesState.FirstRequest), A
-                LD (@ActionPanelGaugesState.FifthRequest), A
-                LD (@ActionPanelGaugesState.FourthRequest), A
-                LD (@ActionPanelGaugesState.SecondRequest), A
-                ; Обновление всех шести шкал, второй запрос сохраняется, остальные потребляются.
-                CALL @Action.UpdatePanelGauges.Entry
-                ; Выбор CONTROL и его шрифта для последующего вывода четырёх пар счётчика.
-                LD A, @ActionBankPage.Controls
-                CALL @Action.SelectMemoryPage.Entry
-                ; Чтение младших и старших BCD-пар в исходном физическом порядке, счётчик не изменяется.
-                LD HL, (@ControlsBcdCounterState.LowPairs)
-                LD DE, (@ControlsBcdCounterState.HighPairs)
-                ; Разрешение всей цепочки старших пар, значимы только биты 0..2 исходной маски FF.
-                LD B, @ActionPanelRefreshConst.AllCounterPairs
-                ; Хвостовая передача к рисователю цифр, его RET использует уже существующий внешний возврат.
-                JP @Controls.DrawBcdCounter.Entry
+                ; выбор верхнего банка ACTION перед чтением источников шкал, экран остаётся в общем банке 5.
+Entry:          LD A, ActionBankPage.Runtime
+                CALL Action.SelectMemoryPage.Entry
+                ; создание шести запросов в существующих операндах UpdatePanelGauges, старые коды заменяются.
+                LD A, ActionPanelRefreshConst.RequestAll
+                LD (ActionPanelGaugesState.SixthRequest), A
+                LD (ActionPanelGaugesState.ThirdRequest), A
+                LD (ActionPanelGaugesState.FirstRequest), A
+                LD (ActionPanelGaugesState.FifthRequest), A
+                LD (ActionPanelGaugesState.FourthRequest), A
+                LD (ActionPanelGaugesState.SecondRequest), A
+                ; обновление всех шести шкал, второй запрос сохраняется, остальные потребляются.
+                CALL Action.UpdatePanelGauges.Entry
+                ; выбор CONTROL и его шрифта для последующего вывода четырёх пар счётчика.
+                LD A, ActionBankPage.Controls
+                CALL Action.SelectMemoryPage.Entry
+                ; чтение младших и старших BCD-пар в исходном физическом порядке, счётчик не изменяется.
+                LD HL, (ControlsBcdCounterState.LowPairs)
+                LD DE, (ControlsBcdCounterState.HighPairs)
+                ; разрешение всей цепочки старших пар, значимы только биты 0..2 исходной маски FF.
+                LD B, ActionPanelRefreshConst.AllCounterPairs
+                ; хвостовая передача к рисователю цифр, его RET использует уже существующий внешний возврат.
+                JP Controls.DrawBcdCounter.Entry
 
                 endmodule
                 endmodule

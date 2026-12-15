@@ -1,5 +1,5 @@
                 module ActionPolygonMaskEvenLeft5
-                ; Документация [физические таблицы заливки и диспетчера](../../../../Docs/PolygonFillPhysicalData.md)
+                ; документация [физические таблицы заливки и диспетчера](../../../../Docs/PolygonFillPhysicalData.md)
                 assert $ == #8CA0
                 ; -----------------------------------------
                 ; исходная физическая запись Mode0

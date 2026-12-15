@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module InvokeSelection
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; передача управления обработчику выбранной записи меню
                 ; In:
@@ -26,21 +26,21 @@
                 ;   альтернативные HL, DE, BC, IY, I, IM и IFF сохраняются исходными возвращающимися обработчиками, путь Start задаётся загрузчиком
                 ; -----------------------------------------
                 ; проверка удержания клавиши подтверждения
-Entry:          LD E, @ArchiveRunConst.ConfirmKeyCode
+Entry:          LD E, ArchiveRunConst.ConfirmKeyCode
                 EX AF, AF'
-                LD A, (@ArchiveRunState.LastKey)
-                CP @ArchiveRunConst.ConfirmKeyCode
-                JP Z, @ArchiveRun.MoveSelectionUp.FinishKey                     ; переход, если подтверждение уже было в прошлом кадре, не вызывать обработчик
+                LD A, (ArchiveRunState.LastKey)
+                CP ArchiveRunConst.ConfirmKeyCode
+                JP Z, ArchiveRun.MoveSelectionUp.FinishKey                      ; переход, если подтверждение уже было в прошлом кадре, не вызывать обработчик
 
                 ; подготовка возврата из косвенно выбранного обработчика
                 PUSH DE
                 PUSH AF
-                LD HL, @ArchiveRun.InvokeSelection.AfterCallback
+                LD HL, ArchiveRun.InvokeSelection.AfterCallback
                 PUSH HL
 
                 ; расчёт адреса обработчика в четырёхбайтовой записи
-                LD DE, (@ArchiveRunState.Menu.Records)
-                LD A, (@ArchiveRunState.Menu.Selected)
+                LD DE, (ArchiveRunState.Menu.Records)
+                LD A, (ArchiveRunState.Menu.Selected)
                 SLA A
                 SLA A
                 LD L, A

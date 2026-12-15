@@ -3,7 +3,6 @@
                 ; логическая длина 10580, полный секторный размер 10752
                 ; -----------------------------------------
                 assert $ == #0000
-                assert $ == #0000
                 disp #C000
                 include "../Action/Data/ModelKN01pol1.asm"
                 ent
@@ -296,8 +295,8 @@
                 include "../Action/Data/ModelTARGET.asm"
                 ent
                 assert $ == #18B6
-                ; Четыре исходных байта TARGET после обоих ограничителей потока
-                ; Документация [авторская граница TARGET](../../Docs/ActionModelPackets.md)
+                ; четыре исходных байта TARGET после обоих ограничителей потока
+                ; документация [авторская граница TARGET](../../Docs/ActionModelPackets.md)
                 incbin "../Action/Resources/TargetModelTail.bin"
                 assert $ == #18BA
                 disp #D8BA
@@ -416,8 +415,7 @@
                 include "../Action/Data/ModelGipPl.asm"
                 ent
                 assert $ == #2954
-                ; Физический суффикс выделенных секторов, неиспользуемость не установлена
-                ; Документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
+                ; физический суффикс выделенных секторов, неиспользуемость не установлена
+                ; документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
                 incbin "../Resources/24_OBJECT3D/SectorTail.bin"
-                assert $ == #2A00
                 assert $ == #2A00

@@ -1,8 +1,8 @@
                 module Station
                 module InstallFlightButtonCallback
-                ; Документация [доказанная надпись, явная установка адреса, пустой RET и косвенный вызов при закрытии](../../Docs/FlightButton.md)
+                ; документация [доказанная надпись, явная установка адреса, пустой RET и косвенный вызов при закрытии](../../Docs/FlightButton.md)
                 ; -----------------------------------------
-                ; Установка пустого callback кнопки с исходной подписью Перелет
+                ; установка пустого callback кнопки с исходной подписью Перелет
                 ; исходная запись 4, файловые смещения #1DF2..#1DFB
                 ; In:
                 ;   HL входа не является параметром, DE индекс выбранного элемента, BC сохраняемый контекст, AF селектор общего действия
@@ -33,12 +33,12 @@
                 ;   текстовая роль элемента установлена по исходному TextIndex 40 и LF-записи Перелет, а не по номеру кнопки
                 ; -----------------------------------------
                 ; переход к установке пустого callback кнопки Перелет
-Entry:          JP @Station.InstallFlightButtonCallback.BindCallback
+Entry:          JP Station.InstallFlightButtonCallback.BindCallback
 
                 ; выбор исходного RET по 7B50 как новой цели callback
-BindCallback:   LD HL, @Station.EmptyFlightCallback.Entry
+BindCallback:   LD HL, Station.EmptyFlightCallback.Entry
                 ; сохранение цели и обычная развилка геометрии либо активации, сам callback не исполняется
-                CALL @Station.ActivateInterfaceCallback.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

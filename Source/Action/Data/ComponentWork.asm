@@ -1,6 +1,6 @@
                 module ActionComponentWork
-                ; Документация [кодирование знака и модуля](../../../Docs/ActionComponentEncoding.md)
-                ; Документация [23-битные модули проекции](../../../Docs/ControlsBodyProjection.md)
+                ; документация [кодирование знака и модуля](../../../Docs/ActionComponentEncoding.md)
+                ; документация [23-битные модули проекции](../../../Docs/ControlsBodyProjection.md)
                 assert $ == #9B1E
                 ; -----------------------------------------
                 ; исходная физическая запись Component0

@@ -1,5 +1,5 @@
                 module Save3TransitionCounter
-                ; Документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
+                ; документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
                 assert $ == #00CB
                 ; -----------------------------------------
                 ; исходная физическая запись Value

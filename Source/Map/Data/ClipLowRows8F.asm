@@ -1,20 +1,20 @@
                 module MapClipLowRows8F
-                ; Документация [страницы диспетчера отсечения KARTA](../../../Docs/MapClipTablePages.md)
+                ; документация [страницы диспетчера отсечения KARTA](../../../Docs/MapClipTablePages.md)
                 assert $ == #DE80
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSides8
 FirstSides8:    FClipTargetLowRow {
-                    LOW(@Map.MapClipCases.CaseT_I),                             ; SecondSides0, младший байт адреса цели для индекса 80
-                    LOW(@Map.MapClipCases.CaseT_R),                             ; SecondSides1, младший байт адреса цели для индекса 81
-                    LOW(@Map.MapClipCases.CaseT_L),                             ; SecondSides2, младший байт адреса цели для индекса 82
+                    LOW(Map.MapClipCases.CaseT_I),                              ; SecondSides0, младший байт адреса цели для индекса 80
+                    LOW(Map.MapClipCases.CaseT_R),                              ; SecondSides1, младший байт адреса цели для индекса 81
+                    LOW(Map.MapClipCases.CaseT_L),                              ; SecondSides2, младший байт адреса цели для индекса 82
                     #00,                                                        ; SecondSides3, исходный байт индекса 83 вне девяти допустимых кодов стороны
-                    LOW(@Map.MapClipCases.CaseT_B),                             ; SecondSides4, младший байт адреса цели для индекса 84
-                    LOW(@Map.MapClipCases.CaseT_BR),                            ; SecondSides5, младший байт адреса цели для индекса 85
-                    LOW(@Map.MapClipCases.CaseT_BL),                            ; SecondSides6, младший байт адреса цели для индекса 86
+                    LOW(Map.MapClipCases.CaseT_B),                              ; SecondSides4, младший байт адреса цели для индекса 84
+                    LOW(Map.MapClipCases.CaseT_BR),                             ; SecondSides5, младший байт адреса цели для индекса 85
+                    LOW(Map.MapClipCases.CaseT_BL),                             ; SecondSides6, младший байт адреса цели для индекса 86
                     #00,                                                        ; SecondSides7, исходный байт индекса 87 вне девяти допустимых кодов стороны
-                    LOW(@Map.MapClipCases.SameZone),                            ; SecondSides8, младший байт адреса цели для индекса 88
-                    LOW(@Map.MapClipCases.CaseT_TR),                            ; SecondSides9, младший байт адреса цели для индекса 89
-                    LOW(@Map.MapClipCases.CaseT_TL),                            ; SecondSidesA, младший байт адреса цели для индекса 8A
+                    LOW(Map.MapClipCases.SameZone),                             ; SecondSides8, младший байт адреса цели для индекса 88
+                    LOW(Map.MapClipCases.CaseT_TR),                             ; SecondSides9, младший байт адреса цели для индекса 89
+                    LOW(Map.MapClipCases.CaseT_TL),                             ; SecondSidesA, младший байт адреса цели для индекса 8A
                     #00,                                                        ; SecondSidesB, исходный байт индекса 8B вне девяти допустимых кодов стороны
                     #00,                                                        ; SecondSidesC, исходный байт индекса 8C вне девяти допустимых кодов стороны
                     #00,                                                        ; SecondSidesD, исходный байт индекса 8D вне девяти допустимых кодов стороны
@@ -24,17 +24,17 @@ FirstSides8:    FClipTargetLowRow {
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSides9
 FirstSides9:    FClipTargetLowRow {
-                    LOW(@Map.MapClipCases.CaseTR_I),                            ; SecondSides0, младший байт адреса цели для индекса 90
-                    LOW(@Map.MapClipCases.CaseTR_R),                            ; SecondSides1, младший байт адреса цели для индекса 91
-                    LOW(@Map.MapClipCases.CaseTR_L),                            ; SecondSides2, младший байт адреса цели для индекса 92
+                    LOW(Map.MapClipCases.CaseTR_I),                             ; SecondSides0, младший байт адреса цели для индекса 90
+                    LOW(Map.MapClipCases.CaseTR_R),                             ; SecondSides1, младший байт адреса цели для индекса 91
+                    LOW(Map.MapClipCases.CaseTR_L),                             ; SecondSides2, младший байт адреса цели для индекса 92
                     #00,                                                        ; SecondSides3, исходный байт индекса 93 вне девяти допустимых кодов стороны
-                    LOW(@Map.MapClipCases.CaseTR_B),                            ; SecondSides4, младший байт адреса цели для индекса 94
-                    LOW(@Map.MapClipCases.CaseTR_BR),                           ; SecondSides5, младший байт адреса цели для индекса 95
-                    LOW(@Map.MapClipCases.CaseTR_BL),                           ; SecondSides6, младший байт адреса цели для индекса 96
+                    LOW(Map.MapClipCases.CaseTR_B),                             ; SecondSides4, младший байт адреса цели для индекса 94
+                    LOW(Map.MapClipCases.CaseTR_BR),                            ; SecondSides5, младший байт адреса цели для индекса 95
+                    LOW(Map.MapClipCases.CaseTR_BL),                            ; SecondSides6, младший байт адреса цели для индекса 96
                     #00,                                                        ; SecondSides7, исходный байт индекса 97 вне девяти допустимых кодов стороны
-                    LOW(@Map.MapClipCases.CaseTR_T),                            ; SecondSides8, младший байт адреса цели для индекса 98
-                    LOW(@Map.MapClipCases.SameZone),                            ; SecondSides9, младший байт адреса цели для индекса 99
-                    LOW(@Map.UnwindClipFrame.Entry),                            ; SecondSidesA, младший байт адреса цели для индекса 9A
+                    LOW(Map.MapClipCases.CaseTR_T),                             ; SecondSides8, младший байт адреса цели для индекса 98
+                    LOW(Map.MapClipCases.SameZone),                             ; SecondSides9, младший байт адреса цели для индекса 99
+                    LOW(Map.UnwindClipFrame.Entry),                             ; SecondSidesA, младший байт адреса цели для индекса 9A
                     #00,                                                        ; SecondSidesB, исходный байт индекса 9B вне девяти допустимых кодов стороны
                     #00,                                                        ; SecondSidesC, исходный байт индекса 9C вне девяти допустимых кодов стороны
                     #00,                                                        ; SecondSidesD, исходный байт индекса 9D вне девяти допустимых кодов стороны
@@ -44,17 +44,17 @@ FirstSides9:    FClipTargetLowRow {
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSidesA
 FirstSidesA:    FClipTargetLowRow {
-                    LOW(@Map.MapClipCases.CaseTL_I),                            ; SecondSides0, младший байт адреса цели для индекса A0
-                    LOW(@Map.MapClipCases.CaseTL_R),                            ; SecondSides1, младший байт адреса цели для индекса A1
-                    LOW(@Map.MapClipCases.CaseTL_L),                            ; SecondSides2, младший байт адреса цели для индекса A2
+                    LOW(Map.MapClipCases.CaseTL_I),                             ; SecondSides0, младший байт адреса цели для индекса A0
+                    LOW(Map.MapClipCases.CaseTL_R),                             ; SecondSides1, младший байт адреса цели для индекса A1
+                    LOW(Map.MapClipCases.CaseTL_L),                             ; SecondSides2, младший байт адреса цели для индекса A2
                     #00,                                                        ; SecondSides3, исходный байт индекса A3 вне девяти допустимых кодов стороны
-                    LOW(@Map.MapClipCases.CaseTL_B),                            ; SecondSides4, младший байт адреса цели для индекса A4
-                    LOW(@Map.MapClipCases.CaseTL_BR),                           ; SecondSides5, младший байт адреса цели для индекса A5
-                    LOW(@Map.UnwindClipFrame.Entry),                            ; SecondSides6, младший байт адреса цели для индекса A6
+                    LOW(Map.MapClipCases.CaseTL_B),                             ; SecondSides4, младший байт адреса цели для индекса A4
+                    LOW(Map.MapClipCases.CaseTL_BR),                            ; SecondSides5, младший байт адреса цели для индекса A5
+                    LOW(Map.UnwindClipFrame.Entry),                             ; SecondSides6, младший байт адреса цели для индекса A6
                     #00,                                                        ; SecondSides7, исходный байт индекса A7 вне девяти допустимых кодов стороны
-                    LOW(@Map.MapClipCases.CaseTL_T),                            ; SecondSides8, младший байт адреса цели для индекса A8
-                    LOW(@Map.MapClipCases.CaseTL_TR),                           ; SecondSides9, младший байт адреса цели для индекса A9
-                    LOW(@Map.MapClipCases.SameZone),                            ; SecondSidesA, младший байт адреса цели для индекса AA
+                    LOW(Map.MapClipCases.CaseTL_T),                             ; SecondSides8, младший байт адреса цели для индекса A8
+                    LOW(Map.MapClipCases.CaseTL_TR),                            ; SecondSides9, младший байт адреса цели для индекса A9
+                    LOW(Map.MapClipCases.SameZone),                             ; SecondSidesA, младший байт адреса цели для индекса AA
                     #00,                                                        ; SecondSidesB, исходный байт индекса AB вне девяти допустимых кодов стороны
                     #00,                                                        ; SecondSidesC, исходный байт индекса AC вне девяти допустимых кодов стороны
                     #00,                                                        ; SecondSidesD, исходный байт индекса AD вне девяти допустимых кодов стороны

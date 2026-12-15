@@ -1,9 +1,9 @@
                 module Action
                 module MainLoop
-                ; Документация [вход и кадры](../../Docs/ActionFlightCycle.md)
-                ; Документация [Action](../../Docs/FunctionDetails/Action.md)
+                ; документация [вход и кадры](../../Docs/ActionFlightCycle.md)
+                ; документация [Action](../../Docs/FunctionDetails/Action.md)
                 ; -----------------------------------------
-                ; Повторение процедуры полётного кадра
+                ; повторение процедуры полётного кадра
                 ; исходная запись 17, файловые смещения #4859..#485D
                 ; In:
                 ;   состояния регистров и банков задаются StartFlight и последующими кадрами
@@ -17,8 +17,8 @@
                 ;   на 64 обычных кадрах проверены страница #10 и одинаковый SP при каждом входе
                 ;   переход кадра к загрузке станции не возвращается по #A85C
                 ; -----------------------------------------
-Entry:          CALL @Action.UpdateFrame.Entry
-                JR @Action.MainLoop.Entry
+Entry:          CALL Action.UpdateFrame.Entry
+                JR Action.MainLoop.Entry
 
 
                 endmodule

@@ -1,9 +1,9 @@
                 module Text
                 module ApplyInverseCondition
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
                 ; -----------------------------------------
-                ; Продолжение при нулевом выражении либо общий пропуск ветви
+                ; продолжение при нулевом выражении либо общий пропуск ветви
                 ; исходная запись 5, файловые смещения #0080..#008C
                 ; In:
                 ;   HL' у байта сразу после последнего слова выражения, оба байта доступны
@@ -35,9 +35,9 @@ Entry:          EXX
                 INC HL
                 INC HL
                 EXX
-                JP Z, @Text.NextCommand.Entry                                   ; переход, если выражение нулевое, исполнять обратную ветвь
+                JP Z, Text.NextCommand.Entry                                    ; переход, если выражение нулевое, исполнять обратную ветвь
 
-                JR @Text.ApplyCondition.SkipBranch
+                JR Text.ApplyCondition.SkipBranch
 
                 endmodule
                 endmodule

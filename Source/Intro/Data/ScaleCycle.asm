@@ -1,5 +1,5 @@
                 module IntroScaleCycle
-                ; Документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
+                ; документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
                 assert $ == #6C62
 P00:            FIntroScaleSample { #0F }                                       ; добавка к индексу масштаба 56, байт не является набором флагов
 P01:            FIntroScaleSample { #0F }                                       ; добавка к индексу масштаба 56, байт не является набором флагов

@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module ApplyMaskTile
-                ; Документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
+                ; документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
                 ; -----------------------------------------
                 ; выбор маски по указателю и объединение её с операндами слоя
                 ; In:

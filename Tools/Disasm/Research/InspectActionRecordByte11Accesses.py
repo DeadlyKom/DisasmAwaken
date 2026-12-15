@@ -155,7 +155,7 @@ def inspect_absolute_and_constant_accesses(flow, functions, entries, disk, symbo
     assert disk[start:start+2]==bytes.fromhex('b2a0')
     # Проверка разных физических владельцев не подменяется общим CPU-адресом A111.
     interrupt_path = ROOT/'Source/Station/Interrupt.asm'
-    assert 'LD (@WindowFillChain.State + FWindowReturnChain.Row7), HL' in interrupt_path.read_text('utf-8')
+    assert 'LD (WindowFillChain.State + FWindowReturnChain.Row7), HL' in interrupt_path.read_text('utf-8')
     hit.update(value_setup=station[0x9BEC],station_target_source=target,
         station_target_field='FWindowReturnChain.Row7',station_word_value=0xA0B2,
         phase='Station_Interrupt_and_WindowFillChain_not_loaded_Action_object_record',
@@ -207,7 +207,7 @@ def inspect():
         source_hashes[owner[0]['path']] = sha256(source.read_bytes()).hexdigest()
         # Проверка физически именованного поля в текущем исходнике владельца.
         field = 'FVisualEffect.FrameHeight' if kind == 'other_structure_read' else 'FActionRecord.Unknown11'
-        assert '@' + field in source.read_text('utf-8')
+        assert field in source.read_text('utf-8')
         sites.append(dict(pc=row['address'], operation=row['operation'], original_hex=row['hex'],
             slot=row['slot'], offset=row['offset'], function=name, source=owner[0]['path'],
             field=field, kind=kind, local_role=role,

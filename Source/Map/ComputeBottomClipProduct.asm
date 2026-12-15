@@ -1,14 +1,14 @@
                 module Map
                 module ComputeBottomClipProduct
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [точный порядок множителей, 32-битная запись и унаследованный случай 8000](../../Docs/ClipProducts.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [точный порядок множителей, 32-битная запись и унаследованный случай 8000](../../Docs/ClipProducts.md)
                 ; -----------------------------------------
-                ; Произведение (Y1-MaxY)*(X1-X2) для нижней границы окна
+                ; произведение (Y1-MaxY)*(X1-X2) для нижней границы окна
                 ; исходная запись 7, файловые смещения #1901..#191F
                 ; In:
                 ;   MinX, MinY, MaxX, MaxY обозначают изменяемые слова границ, исходно 0, 0, 255, 255
                 ;   D0C3 записывает четыре байтовых параметра как слова с нулевым старшим байтом
-                ;   MapClipWork.FirstPoint и SecondPoint содержат два знаковых 16-битных X,Y, ClipCodes не читается
+                ;   MapClipWork.FirstPoint и SecondPoint содержат два знаковых 16-битных X, Y, ClipCodes не читается
                 ;   MapClipWork.BottomProduct доступен для записи, KARTA выбран, действуют требования MultiplySigned16
                 ;   входные основные регистры не передают дополнительных аргументов
                 ; Out:
@@ -30,23 +30,23 @@
                 ;   это подготовка числителя пересечения, точный последующий договор деления и игровое отсечение описываются отдельно
                 ; -----------------------------------------
                 ; подготовка первого вычитания для исходного порядка двух множителей
-Entry:          LD BC, (@MapClipWork.SecondPoint.X)
-                LD HL, (@MapClipWork.FirstPoint.X)
+Entry:          LD BC, (MapClipWork.SecondPoint.X)
+                LD HL, (MapClipWork.FirstPoint.X)
                 ; очистка Carry перед первым полным 16-битным вычитанием
                 OR A
                 SBC HL, BC
                 ; перенос первой разности во второй операнд DE умножения
                 EX DE, HL
                 ; подготовка второго вычитания для первого операнда HL
-                LD BC, @MapClipConst.ExcludedEnd
-                LD HL, (@MapClipWork.FirstPoint.Y)
+                LD BC, MapClipConst.ExcludedEnd
+                LD HL, (MapClipWork.FirstPoint.Y)
                 OR A
                 SBC HL, BC
                 ; вычисление знакового 32-битного результата настоящим MultiplySigned16
-                CALL @Map.MultiplySigned16.Entry
+                CALL Map.MultiplySigned16.Entry
                 ; сохранение младшего слова перед старшим в физическом FClipProduct
-                LD (@MapClipWork.BottomProduct.LowWord), DE
-                LD (@MapClipWork.BottomProduct.HighWord), HL
+                LD (MapClipWork.BottomProduct.LowWord), DE
+                LD (MapClipWork.BottomProduct.HighWord), HL
                 RET
 
                 endmodule

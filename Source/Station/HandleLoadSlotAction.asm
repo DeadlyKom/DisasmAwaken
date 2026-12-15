@@ -1,8 +1,8 @@
                 module Station
                 module HandleLoadSlotAction
-                ; Документация [точный протокол DOS, два разных кадра, I, IM, IFF, отсутствие проверки ошибки и физический ключ](../../Docs/SaveSlots.md)
+                ; документация [точный протокол DOS, два разных кадра, I, IM, IFF, отсутствие проверки ошибки и физический ключ](../../Docs/SaveSlots.md)
                 ; -----------------------------------------
-                ; Выбор позиции и чтение двух секторов существующего SAVE-файла в блок состояния
+                ; выбор позиции и чтение двух секторов существующего SAVE-файла в блок состояния
                 ; исходная запись 4, файловые смещения #1756..#17B6
                 ; In:
                 ;   HL запасной рисователь позиции, DE индекс элемента 43 записи либо 44 чтения, BC контекст, AF полный селектор
@@ -29,7 +29,7 @@
                 ; Note:
                 ;   TransferState является внутренним входом без RepaintAndFlag и проверки селектора, DE и IY задают сохраняемый контекст
                 ;   до DOS исполняются DI, I=3F и IM 1, исходный режим IM не сохраняется, EI после возврата отсутствует
-                ;   сохранённый AF содержит A=3F и флаги LD A,I, это не сохранение исходного AF и не восстановление IFF
+                ;   сохранённый AF содержит A=3F и флаги LD A, I, это не сохранение исходного AF и не восстановление IFF
                 ;   код не проверяет FF поиска, передаёт его в A команды 08, ошибки дескриптора и переноса тоже не проверяются
                 ;   выбранный FF не отвергается, арифметика даёт символ 2F вместо цифры, допустимость позиции задаёт вызывающее окружение
                 ;   пять видимых строк при стабильном наведении дают номера 0..4 и файлы SAVE0..SAVE4
@@ -37,30 +37,30 @@
                 ;   если поиск вернул FF и дескриптор 255 нулевой, то ПЗУ 5.04T читает первые два сектора каталога в блок состояния
                 ; -----------------------------------------
                 ; обновление общей геометрии и порядка списка до обработки выбора позиции
-Entry:          CALL @Station.RepaintAndFlag.Entry
+Entry:          CALL Station.RepaintAndFlag.Entry
                 RET C                                                           ; выход, если общий обработчик вернул Carry, загрузка позиции не разрешена
 
                 ; проверка селектора 1 для загрузки состояния
                 DEC A
-                JP Z, @Station.HandleLoadSlotAction.TransferState               ; переход, если селектор равен 1, выполнить протокол чтения
+                JP Z, .TransferState                                            ; переход, если селектор равен 1, выполнить протокол чтения
 
                 ; удаление панели только при совпадении символьных строк указателя и окна
-                CALL @Station.CloseMenuOnRow.Entry
+                CALL Station.CloseMenuOnRow.Entry
                 RET Z                                                           ; выход, если символьные строки совпали, помощник закрытия уже завершён
 
                 RET
 
                 ; расчёт символа позиции и обновление физического имени до сохранения I
-TransferState:  LD A, (@PanelHoverState.FromPositionRow)
-                ADD A, @NumberConst.DigitZero
-                LD HL, @SaveSlotState.FileDigit
+.TransferState  LD A, (PanelHoverState.FromPositionRow)
+                ADD A, NumberConst.DigitZero
+                LD HL, SaveSlotState.FileDigit
                 LD (HL), A
-                ; сохранение I, флаги LD A,I включают Carry предшествующей суммы номера
+                ; сохранение I, флаги LD A, I включают Carry предшествующей суммы номера
                 LD A, I
-                LD (@SaveSlotState.LoadI), A
+                LD (SaveSlotState.LoadI), A
                 ; выбор I=3F и IM 1 после запрещения прерываний
                 DI
-                LD A, @SaveSlotConst.RomI
+                LD A, SaveSlotConst.RomI
                 LD I, A
                 IM 1
                 ; создание FLoadSlotFrame, сохраняемый HL уже равен адресу цифры 7534
@@ -69,27 +69,27 @@ TransferState:  LD A, (@PanelHoverState.FromPositionRow)
                 PUSH AF
                 PUSH IY
                 ; выбор системного IY для последовательных вызовов DOS
-                LD IY, @LoaderConst.SystemIY
+                LD IY, LoaderConst.SystemIY
                 ; копирование девяти байтов имени и типа в Descriptor
-                LD HL, @SaveSlotFileName.Entry
-                LD DE, @TrDosState.Descriptor
+                LD HL, SaveSlotFileName.Entry
+                LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
                 ; поиск существующего файла по скопированному ключу
-                LD C, @TrDos.FindFile
-                CALL @TrDos.Dispatch
+                LD C, TrDos.FindFile
+                CALL TrDos.Dispatch
                 ; чтение дескриптора без проверки FF или флагов поиска
                 LD A, C
-                LD C, @TrDos.ReadCatalog
-                CALL @TrDos.Dispatch
+                LD C, TrDos.ReadCatalog
+                CALL TrDos.Dispatch
                 ; подготовка чтения двух физических секторов в исходный блок состояния
-                LD HL, @SaveSlotState.Buffer
-                LD DE, (@TrDosState.Descriptor + FTrDosEntry.FirstSector)
-                LD B, @SaveSlotConst.SectorCount
-                LD C, @TrDos.ReadSectors
-                CALL @TrDos.Dispatch
+                LD HL, SaveSlotState.Buffer
+                LD DE, (TrDosState.Descriptor + FTrDosEntry.FirstSector)
+                LD B, SaveSlotConst.SectorCount
+                LD C, TrDos.ReadSectors
+                CALL TrDos.Dispatch
                 ; снятие FLoadSlotFrame в порядке IY, AF, DE, HL
-RestoreContext: POP IY
+.RestoreContext POP IY
                 POP AF
                 POP DE
                 POP HL
@@ -98,9 +98,9 @@ RestoreContext: POP IY
                 LD I, A
                 IM 2
                 ; удаление панели независимо от статуса чтения DOS
-                CALL @Station.DropItemDraw.Entry
+                CALL Station.DropItemDraw.Entry
                 ; возврат выбранного байта с флагами удаления, HL остаётся адресом цифры
-                LD A, (@PanelHoverState.FromPositionRow)
+                LD A, (PanelHoverState.FromPositionRow)
                 RET
 
                 endmodule

@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module MoveSecondApartLeft
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
                 ; -----------------------------------------
                 ; разведение бойцов, смещение второго на один столбец
                 ; In:
@@ -16,7 +16,7 @@
                 ; -----------------------------------------
 Entry:          LD A, B
                 DEC A
-                LD (@ArchiveFighters.Second.PositionX), A
+                LD (ArchiveFighters.Second.PositionX), A
                 RET
 
                 endmodule

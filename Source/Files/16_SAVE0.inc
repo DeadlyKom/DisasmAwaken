@@ -2,13 +2,12 @@
                 ; запись 16, SAVE0.s
                 ; логическая длина 512, полный секторный размер 512
                 ; -----------------------------------------
-                ; Документация [состояние слота](../../Docs/SavedStateLayout.md)
+                ; документация [состояние слота](../../Docs/SavedStateLayout.md)
                 assert $ == #0000
                 include "../Resources/16_SAVE0/StationTimer.asm"
                 assert $ == #0004
                 include "../Resources/16_SAVE0/CurrentSignature.asm"
-                ; Неизвестные поля сохранены, нули не считаются свободным местом.
-                assert $ == #0009
+                ; неизвестные поля сохранены, нули не считаются свободным местом.
                 assert $ == #0009
                 include "../Resources/16_SAVE0/SelectedMapKey.asm"
                 assert $ == #000E
@@ -18,26 +17,21 @@
                 assert $ == #0053
                 include "../Resources/16_SAVE0/EquipmentQuantityCodes.asm"
                 assert $ == #0071
-                ; Четыре соседних байта сохраняют неизвестный смысл.
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
-                assert $ == #0071
+                ; четыре соседних байта сохраняют неизвестный смысл.
+                ; документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
                 disp #0071
                 include "../Resources/16_SAVE0/PrimaryQuantityTail.asm"
                 ent
                 assert $ == #0075
                 include "../Resources/16_SAVE0/MissionOffer.asm"
-                ; Неизвестные поля сохранены, нули не считаются свободным местом.
+                ; неизвестные поля сохранены, нули не считаются свободным местом.
                 assert $ == #0085
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
-                assert $ == #0085
+                ; документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
                 ; Unknown, соседние байты не объявляются свободными
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/StationTransportTradeTables.md)
-                assert $ == #0085
+                ; документация [таблицы и сохранённые промежутки](../../Docs/StationTransportTradeTables.md)
                 ; Unknown, соседние байты не объявляются свободными
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/StationOrderCompatibleSlots.md)
-                assert $ == #0085
-                ; Документация [перенос тела NEWS](../../Docs/StationNewsTransfer.md)
-                assert $ == #0085
+                ; документация [таблицы и сохранённые промежутки](../../Docs/StationOrderCompatibleSlots.md)
+                ; документация [перенос тела NEWS](../../Docs/StationNewsTransfer.md)
                 disp #0085
                 include "../Resources/16_SAVE0/NewsTransfer.asm"
                 ent
@@ -50,7 +44,7 @@
                 include "../Resources/16_SAVE0/SecondaryQuantities.asm"
                 ent
                 assert $ == #00C9
-                ; Копия пары #9904..#9905, условные чтения и записи происходят после загрузки блока в RAM
+                ; копия пары #9904..#9905, условные чтения и записи происходят после загрузки блока в RAM
                 incbin "../Resources/16_SAVE0/SavedQuantityAliasPair.bin"
                 assert $ == #00CB
                 disp #00CB
@@ -83,6 +77,6 @@
                 assert $ == #018D
                 include "../Resources/16_SAVE0/ControlOptions.asm"
                 assert $ == #01E3
-                ; Хвост исходного состояния перед переносом в ACTION
+                ; хвост исходного состояния перед переносом в ACTION
                 incbin "../Resources/16_SAVE0/InitialTransferTrailer.bin"
                 assert $ == #0200

@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module IncreaseViewY
-                ; Документация [границы окна](../../Docs/Scene1PixelPairs.md#полный-фон-кадра)
-                ; Договор и проверка [вертикальный сдвиг и соседнее поле](../../Docs/ArchiveEngineAnimation.md#договоры-вертикального-сдвига-окна)
+                ; документация [границы окна](../../Docs/Scene1PixelPairs.md#полный-фон-кадра)
+                ; договор и проверка [вертикальный сдвиг и соседнее поле](../../Docs/ArchiveEngineAnimation.md#договоры-вертикального-сдвига-окна)
                 ; -----------------------------------------
                 ; увеличение номера исходной строки начала окна до предельного смещения
                 ; In:
@@ -24,13 +24,13 @@
                 ;   R сохраняет старший бит и увеличивает младшие семь на число M1 по модулю 128
                 ; -----------------------------------------
                 ; сравнение текущего смещения с младшим байтом предела
-Entry:          LD A, (@ArchiveEngineScene.View.VerticalOffset)
-                LD HL, @ArchiveEngineScene.View.MaxVertical
+Entry:          LD A, (ArchiveEngineScene.View.VerticalOffset)
+                LD HL, ArchiveEngineScene.View.MaxVertical
                 CP (HL)
                 RET NC                                                          ; выход, если достигнут предельный номер строки или значение уже больше него
 
                 INC A
-                LD (@ArchiveEngineScene.View.VerticalOffset), A
+                LD (ArchiveEngineScene.View.VerticalOffset), A
                 RET
 
                 endmodule

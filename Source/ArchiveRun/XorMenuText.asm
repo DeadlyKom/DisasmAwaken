@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module XorMenuText
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; наложение строки с нулевым терминатором исходным шрифтом
                 ; In:
@@ -23,24 +23,24 @@
                 ;   младшие семь битов R увеличены на это число по модулю 128
                 ; -----------------------------------------
                 ; сохранение начального адреса строки
-Entry:          LD HL, (@ArchiveRunState.Menu.Cursor)
+Entry:          LD HL, (ArchiveRunState.Menu.Cursor)
                 PUSH HL
 
                 ; проверка терминатора и выбор восьми строк глифа
 NextGlyph:      LD A, (IX + #00)
                 OR A
-                JR Z, @ArchiveRun.FinishMenuText.Entry                          ; переход, если найден нулевой терминатор, восстановить начало строки
+                JR Z, ArchiveRun.FinishMenuText.Entry                           ; переход, если найден нулевой терминатор, восстановить начало строки
 
                 INC IX
-                SUB @ArchiveRunConst.GlyphBaseCode
+                SUB ArchiveRunConst.GlyphBaseCode
                 LD L, A
                 LD H, #00
                 ADD HL, HL
                 ADD HL, HL
                 ADD HL, HL
-                LD DE, @ArchiveRunImages.Font
+                LD DE, ArchiveRunImages.Font
                 ADD HL, DE
-                LD DE, (@ArchiveRunState.Menu.Cursor)
+                LD DE, (ArchiveRunState.Menu.Cursor)
 
                 ; развёрнутое XOR наложение восьми строк глифа
                 LD A, (DE)
@@ -85,9 +85,9 @@ NextGlyph:      LD A, (IX + #00)
                 INC D
 
                 ; продвижение к следующему экранному столбцу
-                LD HL, @ArchiveRunState.Menu.Cursor
+                LD HL, ArchiveRunState.Menu.Cursor
                 INC (HL)
-                JR @ArchiveRun.XorMenuText.NextGlyph
+                JR ArchiveRun.XorMenuText.NextGlyph
 
                 endmodule
                 endmodule

@@ -1,9 +1,9 @@
                 module Station
                 module ResetBandMode
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [самомодификация режима полосовой рамки](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [самомодификация режима полосовой рамки](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Восстановление шести исходных операндов обычной полосовой рамки
+                ; восстановление шести исходных операндов обычной полосовой рамки
                 ; исходная запись 4, файловые смещения #6CD4..#6CF2
                 ; In:
                 ;   шесть слов StationRaster для обычной полосовой рамки доступны для записи
@@ -21,15 +21,15 @@
                 ;   режим нужен последующим рисователям, текущие пиксели не меняются
                 ; -----------------------------------------
                 ; восстановление обычных боковых узоров в шести исходных операндах
-Entry:          LD DE, @Station.SetOutlinePattern.Entry
-                LD (@StationRaster.BandSides), DE
-                LD (@StationRaster.BandBottom1), DE
-                LD (@StationRaster.BandDefault), DE
-                LD (@StationRaster.BandLine11), DE
+Entry:          LD DE, Station.SetOutlinePattern.Entry
+                LD (StationRaster.BandSides), DE
+                LD (StationRaster.BandBottom1), DE
+                LD (StationRaster.BandDefault), DE
+                LD (StationRaster.BandLine11), DE
                 ; восстановление нулевых разделителей строки 12 и начала нижнего знакоместа
-                LD DE, @Station.ClearSpanPattern.Entry
-                LD (@StationRaster.BandBottom0), DE
-                LD (@StationRaster.BandLine12), DE
+                LD DE, Station.ClearSpanPattern.Entry
+                LD (StationRaster.BandBottom0), DE
+                LD (StationRaster.BandLine12), DE
                 RET
 
                 endmodule

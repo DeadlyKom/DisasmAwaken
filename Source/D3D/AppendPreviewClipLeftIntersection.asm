@@ -1,8 +1,8 @@
                 module D3D
                 module AppendPreviewClipLeftIntersection
-                ; Документация [полный и кэшированный входы, однокомплементное деление, насыщение, сохранение младшего байта и точные регистры](../../Docs/PreviewClipIntersections.md)
+                ; документация [полный и кэшированный входы, однокомплементное деление, насыщение, сохранение младшего байта и точные регистры](../../Docs/PreviewClipIntersections.md)
                 ; -----------------------------------------
-                ; Пересечение с границей Left и запись исходной байтовой проекции в контур C8
+                ; пересечение с границей Left и запись исходной байтовой проекции в контур C8
                 ; исходная запись 6, банк 4, файловые смещения #26FA..#2756
                 ; In:
                 ;   HL и DE не являются входами, BC сохраняемый контекст соответствующих ветвей вложенной арифметики
@@ -35,16 +35,16 @@
                 ;   возвращаемый Carry характеризует ветвь проекции, окончательный приём контура проверяет внешний диспетчер
                 ; -----------------------------------------
                 ; полная подготовка кэша Left настоящим производителем перед пересечением
-Entry:          CALL @D3D.BuildPreviewClipLeftProduct.Entry
+Entry:          CALL D3D.BuildPreviewClipLeftProduct.Entry
                 ; внутренний вход с готовым кэшем, чтение младшего байта 32-битного числителя
-FromProduct:    LD A, (@PreviewClipLeftLow.Value.Word)
+FromProduct:    LD A, (PreviewClipLeftLow.Value.Word)
                 ; сохранение младшего байта числителя в A' вместе с текущим Carry
                 EX AF, AF'
                 ; чтение следующего байта числителя в основной A
-                LD A, (@PreviewClipLeftLow.Value.Word + 1)
+                LD A, (PreviewClipLeftLow.Value.Word + 1)
                 ; чтение координат второго и первого конца для знаменателя по оси колонок
-                LD HL, (@PreviewClipSecond.Value.SecondAxis)
-                LD DE, (@PreviewClipFirst.Value.SecondAxis)
+                LD HL, (PreviewClipSecond.Value.SecondAxis)
+                LD DE, (PreviewClipFirst.Value.SecondAxis)
                 ; сброс Carry перед обёрнутой разностью знаменателя
                 OR A
                 ; расчёт знаменателя, его S передаётся делителю как знак
@@ -52,28 +52,28 @@ FromProduct:    LD A, (@PreviewClipLeftLow.Value.Word)
                 ; перенос знаменателя в DE без изменения флагов
                 EX DE, HL
                 ; чтение старшей половины числителя с сохранением S знаменателя
-                LD HL, (@PreviewClipLeftHigh.Value.Word)
+                LD HL, (PreviewClipLeftHigh.Value.Word)
                 ; деление настоящим EA01, однокомплементный результат не заменяется обычным частным
-                CALL @D3D.DividePreviewClip32To16.Entry
+                CALL D3D.DividePreviewClip32To16.Entry
                 ; чтение исходного начала вычисляемой координаты
-                LD DE, (@PreviewClipFirst.Value.FirstAxis)
+                LD DE, (PreviewClipFirst.Value.FirstAxis)
                 ; расчёт итогового слова координаты прибавлением начала по модулю 65536
                 ADD HL, DE
                 ; проверка старшего байта результата для исходного преобразования в байтовый контур
                 LD A, H
                 AND A
-                JP M, @D3D.AppendPreviewClipLeftIntersection.MinRow             ; переход, если старший байт координаты отрицателен, записать минимальную строку
+                JP M, D3D.AppendPreviewClipLeftIntersection.MinRow              ; переход, если старший байт координаты отрицателен, записать минимальную строку
 
                 ; чтение младшего байта строки, положительный старший байт отдельно не отвергается
                 LD A, L
                 ; проверка младшего байта относительно постоянного порога 192
-                CP @PreviewClipIntersectionConst.LowRowLimit
-                JR C, @D3D.AppendPreviewClipLeftIntersection.StoreLowRow        ; переход, если младший байт строки меньше 192, сохранить его без насыщения
+                CP PreviewClipIntersectionConst.LowRowLimit
+                JR C, D3D.AppendPreviewClipLeftIntersection.StoreLowRow         ; переход, если младший байт строки меньше 192, сохранить его без насыщения
 
                 ; чтение курсора для строки, насыщенной максимумом
-                LD A, (@PreviewContourSize.Value.ByteCount)
+                LD A, (PreviewContourSize.Value.ByteCount)
                 LD L, A
-                LD H, @PreviewPolygonConst.PointPage
+                LD H, PreviewPolygonConst.PointPage
                 ; запись выбранной граничной колонки
                 LD (HL), #00
                 ; продвижение к строковому байту пары
@@ -84,13 +84,13 @@ FromProduct:    LD A, (@PreviewClipLeftLow.Value.Word)
                 INC L
                 ; обновление размера с сохранением флагов второго INC
                 LD A, L
-                LD (@PreviewContourSize.Value.ByteCount), A
+                LD (PreviewContourSize.Value.ByteCount), A
                 RET
 
                 ; чтение курсора для отрицательной строки
-MinRow:         LD A, (@PreviewContourSize.Value.ByteCount)
+MinRow:         LD A, (PreviewContourSize.Value.ByteCount)
                 LD L, A
-                LD H, @PreviewPolygonConst.PointPage
+                LD H, PreviewPolygonConst.PointPage
                 ; запись выбранной граничной колонки для отрицательного результата
                 LD (HL), #00
                 ; продвижение к строковому байту без переноса страницы
@@ -101,15 +101,15 @@ MinRow:         LD A, (@PreviewContourSize.Value.ByteCount)
                 INC L
                 ; обновление ByteCount без изменения F второго INC
                 LD A, L
-                LD (@PreviewContourSize.Value.ByteCount), A
+                LD (PreviewContourSize.Value.ByteCount), A
                 RET
 
                 ; сохранение младшей строки в D, E остаётся младшим байтом исходного начала
 StoreLowRow:    LD D, L
                 ; чтение курсора для сохранённого младшего байта строки
-                LD A, (@PreviewContourSize.Value.ByteCount)
+                LD A, (PreviewContourSize.Value.ByteCount)
                 LD L, A
-                LD H, @PreviewPolygonConst.PointPage
+                LD H, PreviewPolygonConst.PointPage
                 ; запись выбранной граничной колонки
                 LD (HL), #00
                 ; продвижение к сохранённой строке, Carry=1 от успешного CP 192
@@ -120,7 +120,7 @@ StoreLowRow:    LD D, L
                 INC L
                 ; обновление ByteCount и возврат точных F сохранённого младшего байта
                 LD A, L
-                LD (@PreviewContourSize.Value.ByteCount), A
+                LD (PreviewContourSize.Value.ByteCount), A
                 RET
 
                 endmodule

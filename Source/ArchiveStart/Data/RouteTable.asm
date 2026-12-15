@@ -1,5 +1,5 @@
                 module ArchiveStartRouteTable
-                ; Документация [исходные маршруты](../../../Docs/BankStripArchiveConsumer.md#таблицы-и-вывод)
+                ; документация [исходные маршруты](../../../Docs/BankStripArchiveConsumer.md#таблицы-и-вывод)
 
 Route00:        FArchiveBankStripRoute {
                     #00,                                                        ; BankIndex, индекс BANK

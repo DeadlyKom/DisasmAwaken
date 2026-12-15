@@ -1,8 +1,8 @@
                 module Action
                 module FollowProjectedTarget
-                ; Документация [сопровождение и цель](../../Docs/ActionAimFollow.md)
+                ; документация [сопровождение и цель](../../Docs/ActionAimFollow.md)
                 ; -----------------------------------------
-                ; Сглаживание экранной точки и назначение первой свободной цели по запросу
+                ; сглаживание экранной точки и назначение первой свободной цели по запросу
                 ; исходная запись 17, код ACTION банка 0, адреса E36A..E40E
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, сохраняются только по ранним путям
@@ -38,130 +38,130 @@
                 ;   полный обход, отрисовка E40F, IRQ, воспроизведение AY и нативная игра не входят в локальный договор
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Допуск сопровождения
-                ; Проверка полного CompanionMask, ненулевой байт сохраняет прежнюю точку и запрос.
-Entry:          LD A, (@ActionProjectedBoundsState.CompanionMask)
+                ; допуск сопровождения
+                ; проверка полного CompanionMask, ненулевой байт сохраняет прежнюю точку и запрос.
+Entry:          LD A, (ActionProjectedBoundsState.CompanionMask)
                 AND A
-                JP NZ, @Action.InsertRenderQueue.Entry                          ; переход, если CompanionMask ненулевой, перейти к очереди отрисовки
+                JP NZ, Action.InsertRenderQueue.Entry                           ; переход, если CompanionMask ненулевой, перейти к очереди отрисовки
 
-                ; Чтение AbsoluteX и AbsoluteY, модули должны помещаться в младшие байты.
+                ; чтение AbsoluteX и AbsoluteY, модули должны помещаться в младшие байты.
                 LD BC, #0000
                 LD DE, #0000
                 LD A, B
                 OR D
-                JP NZ, @Action.InsertRenderQueue.Entry                          ; переход, если старший байт хотя бы одного модуля ненулевой, сопровождение пропустить
+                JP NZ, Action.InsertRenderQueue.Entry                           ; переход, если старший байт хотя бы одного модуля ненулевой, сопровождение пропустить
 
-                ; Проверка малого горизонтального расстояния от центра.
+                ; проверка малого горизонтального расстояния от центра.
                 LD A, C
-                CP @ActionAimFollowConst.DistanceLimit
-                JP NC, @Action.InsertRenderQueue.Entry                          ; переход, если AbsoluteX не меньше 16, сопровождение пропустить
+                CP ActionAimFollowConst.DistanceLimit
+                JP NC, Action.InsertRenderQueue.Entry                           ; переход, если AbsoluteX не меньше 16, сопровождение пропустить
 
-                ; Проверка малого вертикального расстояния от центра.
+                ; проверка малого вертикального расстояния от центра.
                 LD A, E
-                CP @ActionAimFollowConst.DistanceLimit
-                JP NC, @Action.InsertRenderQueue.Entry                          ; переход, если AbsoluteY не меньше 16, сопровождение пропустить
+                CP ActionAimFollowConst.DistanceLimit
+                JP NC, Action.InsertRenderQueue.Entry                           ; переход, если AbsoluteY не меньше 16, сопровождение пропустить
 
                 ; -----------------------------------------
-                ; Расчёт целевой экранной точки
-                ; Проверка знака исходного Output0, знак отношения отдельно не используется.
-                LD A, (@ActionPatchedVectorState.Output0 + 1)
+                ; расчёт целевой экранной точки
+                ; проверка знака исходного Output0, знак отношения отдельно не используется.
+                LD A, (ActionPatchedVectorState.Output0 + 1)
                 AND A
                 LD A, C
-                JP P, @Action.FollowProjectedTarget.TranslateX                  ; переход, если Output0 неотрицателен, смещение X оставить положительным
+                JP P, .TranslateX                                               ; переход, если Output0 неотрицателен, смещение X оставить положительным
 
-                ; Расчёт отрицательного смещения X по модулю 256.
+                ; расчёт отрицательного смещения X по модулю 256.
                 NEG
-                ; Перевод смещения X к экранному центру 119.
-TranslateX:     ADD A, @ActionAimFollowConst.CenterX
+                ; перевод смещения X к экранному центру 119.
+.TranslateX     ADD A, ActionAimFollowConst.CenterX
                 LD C, A
-                ; Проверка знака исходного Output1 для вертикального смещения.
-                LD A, (@ActionPatchedVectorState.Output1 + 1)
+                ; проверка знака исходного Output1 для вертикального смещения.
+                LD A, (ActionPatchedVectorState.Output1 + 1)
                 AND A
                 LD A, E
-                JP P, @Action.FollowProjectedTarget.TranslateY                  ; переход, если Output1 неотрицателен, смещение Y оставить положительным
+                JP P, .TranslateY                                               ; переход, если Output1 неотрицателен, смещение Y оставить положительным
 
-                ; Расчёт отрицательного смещения Y по модулю 256.
+                ; расчёт отрицательного смещения Y по модулю 256.
                 NEG
-                ; Перевод смещения Y к экранному центру 43.
-TranslateY:     ADD A, @ActionAimFollowConst.CenterY
+                ; перевод смещения Y к экранному центру 43.
+.TranslateY     ADD A, ActionAimFollowConst.CenterY
                 LD E, A
                 ; -----------------------------------------
-                ; Обновление сопровождающей точки
-                ; Расчёт разности целевого X и прежнего X, INC выделяет единственное значение FF.
-                LD HL, (@ActionAimFollowState.Position)
+                ; обновление сопровождающей точки
+                ; расчёт разности целевого X и прежнего X, INC выделяет единственное значение FF.
+                LD HL, (ActionAimFollowState.Position)
                 LD A, L
                 SUB C
                 NEG
                 INC A
-                JR Z, @Action.FollowProjectedTarget.StepX                       ; переход, если разность X равна -1, оставить нулевой шаг
+                JR Z, .StepX                                                    ; переход, если разность X равна -1, оставить нулевой шаг
 
                 DEC A
-                ; Расчёт арифметической половины signed8-разности X и нового байта X.
-StepX:          SRA A
+                ; расчёт арифметической половины signed8-разности X и нового байта X.
+.StepX          SRA A
                 ADD A, L
                 LD L, A
-                ; Расчёт разности целевого Y и прежнего Y с той же обработкой FF.
+                ; расчёт разности целевого Y и прежнего Y с той же обработкой FF.
                 LD A, H
                 SUB E
                 NEG
                 INC A
-                JR Z, @Action.FollowProjectedTarget.StepY                       ; переход, если разность Y равна -1, оставить нулевой шаг
+                JR Z, .StepY                                                    ; переход, если разность Y равна -1, оставить нулевой шаг
 
                 DEC A
-                ; Расчёт арифметической половины signed8-разности Y и нового байта Y.
-StepY:          SRA A
+                ; расчёт арифметической половины signed8-разности Y и нового байта Y.
+.StepY          SRA A
                 ADD A, H
                 LD H, A
-                ; Сохранение обоих байтов Position и установка CompanionMask до проверки запроса.
-                LD (@ActionAimFollowState.Position), HL
+                ; сохранение обоих байтов Position и установка CompanionMask до проверки запроса.
+                LD (ActionAimFollowState.Position), HL
                 LD A, #01
-                LD (@ActionProjectedBoundsState.CompanionMask), A
+                LD (ActionProjectedBoundsState.CompanionMask), A
                 ; -----------------------------------------
-                ; Проверка запроса цели
-                ; Чтение полного Request, нулевой запрос завершает только сопровождение.
-                LD A, (@ActionAimFollowState.Request)
+                ; проверка запроса цели
+                ; чтение полного Request, нулевой запрос завершает только сопровождение.
+                LD A, (ActionAimFollowState.Request)
                 AND A
-                JR Z, @Action.InsertRenderQueue.Entry                           ; переход, если Request равен нулю, новый код цели не записывать
+                JR Z, Action.InsertRenderQueue.Entry                            ; переход, если Request равен нулю, новый код цели не записывать
 
-                ; Снятие Request и выбор потока CaptureSound до поиска свободной цели.
+                ; снятие Request и выбор потока CaptureSound до поиска свободной цели.
                 XOR A
-                LD (@ActionAimFollowState.Request), A
-                LD HL, @ActionAimFollowConst.CaptureSound
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Поиск первого свободного Target, исходный FF после INC становится нулём.
-                LD DE, @ActionMissileTargets.Value.Target0
+                LD (ActionAimFollowState.Request), A
+                LD HL, ActionAimFollowConst.CaptureSound
+                LD (ActionAyEffectState.CursorA), HL
+                ; поиск первого свободного Target, исходный FF после INC становится нулём.
+                LD DE, ActionMissileTargets.Value.Target0
                 LD A, (DE)
                 INC A
-                JR Z, @Action.FollowProjectedTarget.EncodeRecord                ; переход, если Target0 равен FF, записать код в первый слот
+                JR Z, .EncodeRecord                                             ; переход, если Target0 равен FF, записать код в первый слот
 
-                ; Проверка Target1 после занятого Target0.
-                LD DE, @ActionMissileTargets.Value.Target1
+                ; проверка Target1 после занятого Target0.
+                LD DE, ActionMissileTargets.Value.Target1
                 LD A, (DE)
                 INC A
-                JR Z, @Action.FollowProjectedTarget.EncodeRecord                ; переход, если Target1 равен FF, записать код во второй слот
+                JR Z, .EncodeRecord                                             ; переход, если Target1 равен FF, записать код во второй слот
 
-                ; Проверка Target2 после двух занятых слотов.
-                LD DE, @ActionMissileTargets.Value.Target2
+                ; проверка Target2 после двух занятых слотов.
+                LD DE, ActionMissileTargets.Value.Target2
                 LD A, (DE)
                 INC A
-                JR Z, @Action.FollowProjectedTarget.EncodeRecord                ; переход, если Target2 равен FF, записать код в третий слот
+                JR Z, .EncodeRecord                                             ; переход, если Target2 равен FF, записать код в третий слот
 
                 ; -----------------------------------------
-                ; Сообщение при трёх занятых целях
-                ; Замена звука на FullSound, предшествующие обновления состояния сохраняются.
-                LD HL, @ActionAimFollowConst.FullSound
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Сохранение адреса Target2 на время передачи строки в настоящую очередь Controls банка 1.
+                ; сообщение при трёх занятых целях
+                ; замена звука на FullSound, предшествующие обновления состояния сохраняются.
+                LD HL, ActionAimFollowConst.FullSound
+                LD (ActionAyEffectState.CursorA), HL
+                ; сохранение адреса Target2 на время передачи строки в настоящую очередь Controls банка 1.
                 PUSH DE
-                LD DE, @ActionAimFollowConst.FullText
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ActionAimFollowConst.FullText
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                JP @Action.InsertRenderQueue.Entry
+                JP Action.InsertRenderQueue.Entry
 
                 ; -----------------------------------------
-                ; Кодирование адреса записи
-                ; Перенос HL' в основной HL через AF', входной F' сохраняется, A' получает старший байт адреса.
-EncodeRecord:   EXX
+                ; кодирование адреса записи
+                ; перенос HL' в основной HL через AF', входной F' сохраняется, A' получает старший байт адреса.
+.EncodeRecord   EXX
                 LD A, L
                 EX AF, AF'
                 LD A, H
@@ -169,18 +169,18 @@ EncodeRecord:   EXX
                 LD H, A
                 EX AF, AF'
                 LD L, A
-                ; Расчёт смещения относительно A100 по модулю 65536.
-                LD BC, @ActionAimFollowConst.RecordBias
+                ; расчёт смещения относительно A100 по модулю 65536.
+                LD BC, ActionAimFollowConst.RecordBias
                 ADD HL, BC
-                ; Расчёт восьмибитного кода шага 64 через две пары SLA и RLA, полный младший байт не проверяется.
+                ; расчёт восьмибитного кода шага 64 через две пары SLA и RLA, полный младший байт не проверяется.
                 LD A, H
                 SLA L
                 RLA
                 SLA L
                 RLA
-                ; Сохранение кода только в выбранный свободный Target.
+                ; сохранение кода только в выбранный свободный Target.
                 LD (DE), A
-                ; JP @Action.InsertRenderQueue.Entry, продолжение в InsertRenderQueue.asm
+                ; JP Action.InsertRenderQueue.Entry, продолжение в InsertRenderQueue.asm
 
                 ; -----------------------------------------
                 endmodule

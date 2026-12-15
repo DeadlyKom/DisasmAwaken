@@ -63,7 +63,7 @@ def render(source,origin,table):
 
 def parse(text,origin,table):
     symbols={k.upper():v for k,v in json.loads((ROOT/'Tools/Disasm/Reports/Symbols.json').read_bytes()).items()}
-    text=re.sub(r'LOW\(@([A-Za-z_][A-Za-z0-9_.]*)\)',lambda m:'#'+format(symbols[m[1].upper()]&255,'02X'),text)
+    text=re.sub(r'LOW\(@?([A-Za-z_][A-Za-z0-9_.]*)\)',lambda m:'#'+format(symbols[m[1].upper()]&255,'02X'),text)
     return parse_records(text,table,origin)
 
 

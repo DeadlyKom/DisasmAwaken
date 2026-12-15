@@ -1,7 +1,7 @@
                 module Station
                 module SplitGlyphShift7
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
                 ; XOR префикса глифа до следующего знакоместа, сдвиг вправо на 7 пикселей, до двух соседних байтов
                 ; исходная запись 4, файловые смещения #5AA9..#5B1F
@@ -128,16 +128,16 @@ Rows1:          LD A, (DE)
                 INC H
                 ; расчёт адреса следующей строки знакомест после завершения текущей восьмистрочной группы
 WrapRow:        LD A, L
-                ADD A, @ScreenConst.ByteColumns
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
-                JR C, @Station.SplitGlyphShift7.NextPart                        ; переход, если младший байт переполнился, старшая часть уже соответствует следующей трети экрана
+                JR C, Station.SplitGlyphShift7.NextPart                         ; переход, если младший байт переполнился, старшая часть уже соответствует следующей трети экрана
 
                 LD A, H
-                SUB @ScreenConst.PixelsPerChar
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; возврат к табличному указателю второго слова и выбор оставшихся строк глифа
 NextPart:       EXX
-                JP @Station.DrawGlyph.NextRoute
+                JP Station.DrawGlyph.NextRoute
 
                 endmodule
                 endmodule

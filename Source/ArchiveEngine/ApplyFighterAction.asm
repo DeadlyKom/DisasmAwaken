@@ -1,8 +1,8 @@
                 module ArchiveEngine
                 module ApplyFighterAction
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Документация [индекс после смены группы](../../Docs/ArchiveEngineAnimation.md#индекс-после-смены-группы)
-                ; Проверка [полный вызов и ветвь ожидания](../../Docs/ArchiveEngineAnimation.md#полный-вызов-подключения-действия)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; документация [индекс после смены группы](../../Docs/ArchiveEngineAnimation.md#индекс-после-смены-группы)
+                ; проверка [полный вызов и ветвь ожидания](../../Docs/ArchiveEngineAnimation.md#полный-вызов-подключения-действия)
                 ; -----------------------------------------
                 ; подключение группы кадров BAR или повторное применение ожидающего шага
                 ; In:
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   при прежнем Request и FramePending=0 HL, DE, BC сохранены, AF=#0044, RAM не записывается
                 ;   при применении HL=DE=FrameDest, BC содержит B=0 и C младший байт поправки OffsetY шага, A=0
-                ;   F применения остаётся от последнего ADD HL,ScenePixels, это не признак допустимости кадра
+                ;   F применения остаётся от последнего ADD HL, ScenePixels, это не признак допустимости кадра
                 ;   HL', DE', BC' сохранены, AF' рабочий при смене группы либо проверке противника, IX и IY сохранены
                 ;   при новой группе LoadedAction=Request, четыре поля заголовка и Steps прочитаны из BAR
                 ;   начальный StepIndex равен 0 либо результату переноса или отражения, FramePending сброшен
@@ -37,50 +37,50 @@
                 ;   команды не рисуют bitmap и не переключают страницы, последующая композиция использует сохранённые параметры
                 ; -----------------------------------------
                 ; проверка смены группы по сравнению запроса с загруженным действием
-Entry:          LD A, (IX + @FArchiveEngineFighter.Request)
-                CP (IX + @FArchiveEngineFighter.LoadedAction)
-                JR Z, @ArchiveEngine.ApplyFighterAction.CheckPending            ; переход, если группа уже загружена, проверить ожидание шага
+Entry:          LD A, (IX + FArchiveEngineFighter.Request)
+                CP (IX + FArchiveEngineFighter.LoadedAction)
+                JR Z, ArchiveEngine.ApplyFighterAction.CheckPending             ; переход, если группа уже загружена, проверить ожидание шага
 
                 ; выбор начального индекса для смены направления и для шести переходных действий
                 LD B, #00
-                CP @ArchiveFighterAction.WalkFwd
-                CALL Z, @ArchiveEngine.ResumeWalkFwd.Entry                      ; вызов, если запрошено действие WalkFwd, выбрать начальный индекс
-                CP @ArchiveFighterAction.WalkBack
-                CALL Z, @ArchiveEngine.ResumeWalkBack.Entry                     ; вызов, если запрошено действие WalkBack, выбрать начальный индекс
-                CP @ArchiveFighterAction.AirPunchUp
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirPunchUp, сохранить прежний индекс
-                CP @ArchiveFighterAction.AirPunchFwd
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirPunchFwd, сохранить прежний индекс
-                CP @ArchiveFighterAction.AirPunchBack
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirPunchBack, сохранить прежний индекс
-                CP @ArchiveFighterAction.AirKickUp
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirKickUp, сохранить прежний индекс
-                CP @ArchiveFighterAction.AirKickFwd
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirKickFwd, сохранить прежний индекс
-                CP @ArchiveFighterAction.AirKickBack
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirKickBack, сохранить прежний индекс
+                CP ArchiveFighterAction.WalkFwd
+                CALL Z, ArchiveEngine.ResumeWalkFwd.Entry                       ; вызов, если запрошено действие WalkFwd, выбрать начальный индекс
+                CP ArchiveFighterAction.WalkBack
+                CALL Z, ArchiveEngine.ResumeWalkBack.Entry                      ; вызов, если запрошено действие WalkBack, выбрать начальный индекс
+                CP ArchiveFighterAction.AirPunchUp
+                CALL Z, ArchiveEngine.ReuseFrameIndex.Entry                     ; вызов, если запрошено действие AirPunchUp, сохранить прежний индекс
+                CP ArchiveFighterAction.AirPunchFwd
+                CALL Z, ArchiveEngine.ReuseFrameIndex.Entry                     ; вызов, если запрошено действие AirPunchFwd, сохранить прежний индекс
+                CP ArchiveFighterAction.AirPunchBack
+                CALL Z, ArchiveEngine.ReuseFrameIndex.Entry                     ; вызов, если запрошено действие AirPunchBack, сохранить прежний индекс
+                CP ArchiveFighterAction.AirKickUp
+                CALL Z, ArchiveEngine.ReuseFrameIndex.Entry                     ; вызов, если запрошено действие AirKickUp, сохранить прежний индекс
+                CP ArchiveFighterAction.AirKickFwd
+                CALL Z, ArchiveEngine.ReuseFrameIndex.Entry                     ; вызов, если запрошено действие AirKickFwd, сохранить прежний индекс
+                CP ArchiveFighterAction.AirKickBack
+                CALL Z, ArchiveEngine.ReuseFrameIndex.Entry                     ; вызов, если запрошено действие AirKickBack, сохранить прежний индекс
 
                 ; проверка завершения разворота и сохранение нового действия
-                CP @ArchiveFighterAction.TurnFinish
-                CALL Z, @ArchiveEngine.FlipFighterSide.Entry                    ; вызов, если запрошено действие TurnFinish, переключить сторону
-                LD (IX + @FArchiveEngineFighter.LoadedAction), A
+                CP ArchiveFighterAction.TurnFinish
+                CALL Z, ArchiveEngine.FlipFighterSide.Entry                     ; вызов, если запрошено действие TurnFinish, переключить сторону
+                LD (IX + FArchiveEngineFighter.LoadedAction), A
 
                 ; проверка отложенного разворота, выполняемого только при смене группы
                 EX AF, AF'
-                LD A, (IX + @FArchiveEngineFighter.TurnPending)
+                LD A, (IX + FArchiveEngineFighter.TurnPending)
                 OR A
-                JR Z, @ArchiveEngine.ApplyFighterAction.ReadGroup               ; переход, если разворот не отложен, читать заголовок
+                JR Z, ArchiveEngine.ApplyFighterAction.ReadGroup                ; переход, если разворот не отложен, читать заголовок
 
                 XOR A
-                LD (IX + @FArchiveEngineFighter.TurnPending), A
-                LD A, (IX + @FArchiveEngineFighter.Side)
-                XOR @ArchiveEngineConst.FacingMask
-                LD (IX + @FArchiveEngineFighter.Side), A
+                LD (IX + FArchiveEngineFighter.TurnPending), A
+                LD A, (IX + FArchiveEngineFighter.Side)
+                XOR ArchiveEngineConst.FacingMask
+                LD (IX + FArchiveEngineFighter.Side), A
 
                 ; поиск заголовка по относительному слову из таблицы BAR
 ReadGroup:      EX AF, AF'
-                LD E, (IX + @FArchiveEngineFighter.BarBase.Low)
-                LD D, (IX + @FArchiveEngineFighter.BarBase.High)
+                LD E, (IX + FArchiveEngineFighter.BarBase.Low)
+                LD D, (IX + FArchiveEngineFighter.BarBase.High)
                 EX DE, HL
                 PUSH HL
                 LD E, A
@@ -96,34 +96,34 @@ ReadGroup:      EX AF, AF'
                 ; копирование четырёх полей заголовка и сохранение адреса первого шага
                 LD A, (HL)
                 INC HL
-                LD (IX + @FArchiveEngineFighter.StepCount), A
-                ; Загрузка полного RepeatFlags из BAR в рабочий ActionFlags перед чтением индекса повтора.
+                LD (IX + FArchiveEngineFighter.StepCount), A
+                ; загрузка полного RepeatFlags из BAR в рабочий ActionFlags перед чтением индекса повтора.
                 ; [Первые чтения после загрузки BAR](../../Docs/ArchiveEngineAnimation.md#загрузка-флагов-двух-копий-bar)
                 LD A, (HL)
                 INC HL
-                LD (IX + @FArchiveEngineFighter.ActionFlags), A
+                LD (IX + FArchiveEngineFighter.ActionFlags), A
                 LD A, (HL)
                 INC HL
-                LD (IX + @FArchiveEngineFighter.RepeatStep), A
+                LD (IX + FArchiveEngineFighter.RepeatStep), A
                 LD A, (HL)
                 INC HL
-                LD (IX + @FArchiveEngineFighter.NextAction), A
+                LD (IX + FArchiveEngineFighter.NextAction), A
                 LD D, H
                 LD E, L
-                LD (IX + @FArchiveEngineFighter.Steps.Low), E
-                LD (IX + @FArchiveEngineFighter.Steps.High), D
-                LD (IX + @FArchiveEngineFighter.StepIndex), B
+                LD (IX + FArchiveEngineFighter.Steps.Low), E
+                LD (IX + FArchiveEngineFighter.Steps.High), D
+                LD (IX + FArchiveEngineFighter.StepIndex), B
                 XOR A
-                LD (IX + @FArchiveEngineFighter.FramePending), A
-                JR @ArchiveEngine.ApplyFighterStep.Entry
+                LD (IX + FArchiveEngineFighter.FramePending), A
+                JR ArchiveEngine.ApplyFighterStep.Entry
 
                 ; проверка необходимости применить шаг без смены группы
-CheckPending:   LD A, (IX + @FArchiveEngineFighter.FramePending)
+CheckPending:   LD A, (IX + FArchiveEngineFighter.FramePending)
                 OR A
                 RET Z                                                           ; выход, если текущий шаг не требует обновления
 
                 XOR A
-                LD (IX + @FArchiveEngineFighter.FramePending), A
+                LD (IX + FArchiveEngineFighter.FramePending), A
 
                 ; JP ApplyFighterStep.Entry, продолжение в ApplyFighterStep.asm
                 endmodule

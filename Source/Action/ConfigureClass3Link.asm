@@ -1,9 +1,9 @@
                 module Action
                 module ConfigureClass3Link
-                ; Изменяемый порог [параметры и проверка](../../Docs/ActionParameterThresholds.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass3Link.md)
+                ; изменяемый порог [параметры и проверка](../../Docs/ActionParameterThresholds.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass3Link.md)
                 ; -----------------------------------------
-                ; Подстановка, фильтр классов 5 и 14 либо специальный код 26 по потоку 8
+                ; подстановка, фильтр классов 5 и 14 либо специальный код 26 по потоку 8
                 ; исходная запись 17, адреса 65DE..660D
                 ; In:
                 ;   HL, DE, BC числовых аргументов не задают, AF задаёт входной Carry ранней подстановки, IX указывает доступную FActionRecord
@@ -42,46 +42,46 @@
                 ;   после подстановки FF чтение R перед непосредственным CP происходит через 8 M1, после нуля через 14 M1
                 ;   единственный возможный генератор этого класса равен Stream8, при фильтре классов 5/14 генераторы не вызываются
                 ; -----------------------------------------
-                ; Применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
-Entry:          CALL @Action.CopyRecordLinkOverride.Entry
+                ; применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
+Entry:          CALL Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
-                ; Выбор между обычным фильтром и специальной ветвью по аппаратному R.
+                ; выбор между обычным фильтром и специальной ветвью по аппаратному R.
                 LD A, R
-                CP @ActionClassSetupConst.EarlyRLimit
-                ; Обновление StateCode=02 и LinkedIndex=FF до обеих ветвей.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
-                JR C, @Action.ConfigureClass3Link.TryCode26                     ; переход, если прочитанный R меньше текущего Class3RLimit, проверить специальный код 26
+                CP ActionClassSetupConst.EarlyRLimit
+                ; обновление StateCode=02 и LinkedIndex=FF до обеих ветвей.
+                LD (IX + FActionRecord.StateCode), ActionClass0Const.LinkedState
+                LD (IX + FActionRecord.LinkedIndex), ActionClass9Const.NoLinkIndex
+                JR C, .TryCode26                                                ; переход, если прочитанный R меньше текущего Class3RLimit, проверить специальный код 26
 
-                ; Поиск первого класса 5 либо 14 на обычной ветви R не меньше текущего Class3RLimit.
-                CALL @Action.FindRecordClass5Or14.Entry
+                ; поиск первого класса 5 либо 14 на обычной ветви R не меньше текущего Class3RLimit.
+                CALL Action.FindRecordClass5Or14.Entry
                 RET Z                                                           ; выход, если фильтр классов 5 и 14 вернул Z, оставить LinkedIndex=FF
 
-                ; Сохранение результата обычного фильтра после NZ.
-                LD (IX + @FActionRecord.LinkedIndex), A
+                ; сохранение результата обычного фильтра после NZ.
+                LD (IX + FActionRecord.LinkedIndex), A
                 RET
 
-                ; Проверка существующего Gate по 9BCD перед вызовом потока 8.
-TryCode26:      LD A, (@ActionPreferredChanceState.StatusCode)
-                CP @ActionClassSetupConst.GateMinimum
+                ; проверка существующего Gate по 9BCD перед вызовом потока 8.
+.TryCode26      LD A, (ActionPreferredChanceState.StatusCode)
+                CP ActionClassSetupConst.GateMinimum
                 RET C                                                           ; выход, если исходный Gate меньше 40, оставить LinkedIndex=FF
 
-                ; Сохранение Gate и его флагов вокруг настоящего обновления Stream8.
+                ; сохранение Gate и его флагов вокруг настоящего обновления Stream8.
                 PUSH AF
-                CALL @Action.NextRandomWord8.Entry
-                ; Восстановление Gate после генератора и сравнение с младшим байтом нового слова.
+                CALL Action.NextRandomWord8.Entry
+                ; восстановление Gate после генератора и сравнение с младшим байтом нового слова.
                 POP AF
                 CP L
                 RET C                                                           ; выход, если Gate меньше младшего байта нового слова Stream8, оставить LinkedIndex=FF
 
-                ; Проверка старшего байта нового слова, допустимы только 00, 01 и 02.
+                ; проверка старшего байта нового слова, допустимы только 00, 01 и 02.
                 LD A, H
-                CP @ActionClassSetupConst.HighLimit
+                CP ActionClassSetupConst.HighLimit
                 RET NC                                                          ; выход, если старший байт нового слова Stream8 не меньше 03, оставить LinkedIndex=FF
 
-                ; Запись индекса PLAYER напрямую, обычная запись списка здесь не ищется.
-                LD (IX + @FActionRecord.LinkedIndex), @ActionRecordIndexConst.PlayerIndex
+                ; запись индекса PLAYER напрямую, обычная запись списка здесь не ищется.
+                LD (IX + FActionRecord.LinkedIndex), ActionRecordIndexConst.PlayerIndex
                 RET
 
                 endmodule

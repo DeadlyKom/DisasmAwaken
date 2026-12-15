@@ -1,10 +1,10 @@
                 module Station
                 module PrepareFlightTransition
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [проверка выбора, две страницы экрана и копирование перехода](../../Docs/StationTransition.md)
-                ; Документация [физические поля переносимого состояния](../../Docs/MapDistanceAndRenderState.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [проверка выбора, две страницы экрана и копирование перехода](../../Docs/StationTransition.md)
+                ; документация [физические поля переносимого состояния](../../Docs/MapDistanceAndRenderState.md)
                 ; -----------------------------------------
-                ; Подготовка перехода со станции к полёту через активацию элемента или прямой вход
+                ; подготовка перехода со станции к полёту через активацию элемента или прямой вход
                 ; исходная запись 4, файловые смещения #20FF..#216B
                 ; In:
                 ;   на Entry HL задаёт callback и запасную цель, DE выбранный индекс, AF селектор, выполнены предусловия ActivateInterfaceCallback
@@ -21,7 +21,7 @@
                 ;   если 98AA не FF, байт 9906 увеличен на 30 по модулю 256, иначе сохранён
                 ;   байты 983D и 983E переставлены, 512 байтов 983B..9A3A скопированы в 4000..41FF
                 ;   256 байтов 7EC0..7FBF скопированы в 4200..42FF, HL=7FC0, DE=4300, BC=0
-                ;   A равен исходному 983D, F сохраняет S,Z,C от проверки 98AA либо ADD счётчика, P/V=H=N=0
+                ;   A равен исходному 983D, F сохраняет S, Z, C от проверки 98AA либо ADD счётчика, P/V=H=N=0
                 ;   X/Y финального F от суммы A с последним перенесённым байтом по правилу LDIR
                 ;   альтернативные и индексные регистры на Prepare сохранены, на Entry сначала действуют эффекты ActivateInterfaceCallback
                 ; Corrupt:
@@ -39,21 +39,21 @@
                 ;   ROM-профиль кнопки 8 выполняет активацию и загрузку ACTION при имеющемся корабле, callback закрытия не вызывается
                 ;   при подготовленном ShipIndex=FF отпускание вызывает callback с AF=0044 и HL рисователя, геометрический путь возвращает Carry=1
                 ;   тот же возврат callback получен после продажи исходного корабля 06, проверка ограничена ROM-моделью и конкретным вводом
-                ;   Проверка [три профиля кнопки вылета и условия подготовки](../../Docs/StationExit.md#callback-вылета-при-подготовленном-отсутствии-корабля)
-                ;   Цепочка [исходная продажа, удаление сообщения и callback вылета](../../Docs/StationExit.md#непрерывная-продажа-и-callback-кнопки-вылета)
+                ;   проверка [три профиля кнопки вылета и условия подготовки](../../Docs/StationExit.md#callback-вылета-при-подготовленном-отсутствии-корабля)
+                ;   цепочка [исходная продажа, удаление сообщения и callback вылета](../../Docs/StationExit.md#непрерывная-продажа-и-callback-кнопки-вылета)
                 ;   собственный переход от BeginTransition стек не записывает, ранний RET лишь читает исходный адрес возврата
                 ;   модель сверяет исходные инструкции и каждый шаг R всех LDIR, сравнивает все восемь банков до 4200, без интерфейсной активации и IRQ
                 ; -----------------------------------------
-Entry:          JP @Station.PrepareFlightTransition.Activate
+Entry:          JP Station.PrepareFlightTransition.Activate
 
                 ; активация элемента по общему договору интерфейса до проверки возможности перехода
-Activate:       CALL @Station.ActivateInterfaceCallback.Entry
+Activate:       CALL Station.ActivateInterfaceCallback.Entry
                 RET C                                                           ; выход, если активация вернула Carry, переход из станции не выполняется
 
                 ; проверка отсутствия корабля по коду FF в CurrentModels.ShipIndex
-BeginTransition:LD A, (@CurrentModels.ShipIndex)
+BeginTransition:LD A, (CurrentModels.ShipIndex)
                 CP #FF
-                JP NZ, @Station.PrepareFlightTransition.Prepare                 ; переход, если CurrentModels.ShipIndex не равен FF, подготовить копируемый переход
+                JP NZ, Station.PrepareFlightTransition.Prepare                  ; переход, если CurrentModels.ShipIndex не равен FF, подготовить копируемый переход
 
                 RET
 
@@ -69,15 +69,15 @@ Prepare:        DI
                 LD BC, #02FF
                 LD (HL), L
                 LDIR
-                ; Проверка системы Ус-01, код FF пропускает прибавление к StationTransitionCounter.
-                LD A, (@EquipmentQuantityCodes.Item28)
+                ; проверка системы Ус-01, код FF пропускает прибавление к StationTransitionCounter.
+                LD A, (EquipmentQuantityCodes.Item28)
                 INC A
-                JP Z, @Station.PrepareFlightTransition.ClearAttributes          ; переход, если исходный байт 98AA равен FF, не увеличивать счётчик
+                JP Z, Station.PrepareFlightTransition.ClearAttributes           ; переход, если исходный байт 98AA равен FF, не увеличивать счётчик
 
                 ; расчёт увеличенного на 30 счётчика с байтовым оборачиванием
-                LD A, (@StationTransitionCounter.Value.Count)
+                LD A, (StationTransitionCounter.Value.Count)
                 ADD A, #1E
-                LD (@StationTransitionCounter.Value.Count), A
+                LD (StationTransitionCounter.Value.Count), A
                 ; очистка атрибутов фиксированного экрана перед заменой его начала
 ClearAttributes:LD HL, #5800
                 LD DE, #5801
@@ -90,14 +90,14 @@ ClearAttributes:LD HL, #5800
                 LD A, #3F
                 LD I, A
                 ; перестановка младших пар BCD в физический порядок FFlightBcdCounter перед вылетом
-                LD A, (@StationTimer.Counter.MidLow)
+                LD A, (StationTimer.Counter.MidLow)
                 LD B, A
-                LD A, (@StationTimer.Counter.Low)
-                LD (@StationTimer.Counter.MidLow), A
+                LD A, (StationTimer.Counter.Low)
+                LD (StationTimer.Counter.MidLow), A
                 LD A, B
-                LD (@StationTimer.Counter.Low), A
+                LD (StationTimer.Counter.Low), A
                 ; копирование 512 байтов контекста в начало фиксированного экрана
-                LD HL, @StationTimer.Counter
+                LD HL, StationTimer.Counter
                 LD DE, #4000
                 LD BC, #0200
                 LDIR
@@ -107,7 +107,7 @@ ClearAttributes:LD HL, #5800
                 LD BC, #0100
                 LDIR
                 ; передача управления скопированной версии кода, продолжение в банк LANG не предусматривается
-                JP @StationExit.LoadAction.Entry
+                JP StationExit.LoadAction.Entry
 
                 endmodule
                 endmodule

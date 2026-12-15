@@ -1,5 +1,5 @@
                 module ActionModels
-                ; Документация [формат потоков OBJECT3D](../../../Docs/ActionModelPackets.md)
+                ; документация [формат потоков OBJECT3D](../../../Docs/ActionModelPackets.md)
                 assert $ == #C6EA
 Kd15:           FActionModelHeader {
                     #67,                                                        ; BoundMantissa, мантисса границы близости и проекции

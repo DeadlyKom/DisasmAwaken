@@ -1,9 +1,9 @@
                 module Station
                 module ResumePointer
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [указатель и сохранение фона](../../Docs/Pointer.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [указатель и сохранение фона](../../Docs/Pointer.md)
                 ; -----------------------------------------
-                ; Рисование указателя с сохранением регистров и разрешением периодического обновления
+                ; рисование указателя с сохранением регистров и разрешением периодического обновления
                 ; исходная запись 4, файловые смещения #0684..#069C
                 ; In:
                 ;   X=#6307 в пределах 0..255, Y=#6308 в пределах 0..191, адресные таблицы #8200..#84FF построены
@@ -29,11 +29,11 @@ Entry:          PUSH IX
                 PUSH BC
                 ; временный запрет периодического обновления на время DrawPointer
                 LD A, #01
-                LD (@PointerState.UpdateBlocked), A
-                CALL @Station.DrawPointer.Entry
+                LD (PointerState.UpdateBlocked), A
+                CALL Station.DrawPointer.Entry
                 ; разрешение периодического обновления после завершения рисователя
                 XOR A
-                LD (@PointerState.UpdateBlocked), A
+                LD (PointerState.UpdateBlocked), A
                 ; восстановление основного контекста и IX, альтернативный AF не сохранялся
                 POP BC
                 POP DE

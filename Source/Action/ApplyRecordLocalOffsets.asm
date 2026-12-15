@@ -1,8 +1,8 @@
                 module Action
                 module ApplyRecordLocalOffsets
-                ; Документация [алгоритм и проверка](../../Docs/ActionLocalOffsets.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLocalOffsets.md)
                 ; -----------------------------------------
-                ; Увеличение фазового индекса и расчёт баз по отдельным фазам из байтов 0D..0F записи
+                ; увеличение фазового индекса и расчёт баз по отдельным фазам из байтов 0D..0F записи
                 ; исходная запись 17, адреса F6CD..F6EB
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступную FActionRecord
@@ -39,23 +39,23 @@
                 ;   точные регистры, R, восемь банков и записи ранее проверены, новый числовой прогон ради уточнения договора не объявляется
                 ;   полное произведение входов, точные T, IRQ и нативная игра не доказаны
                 ; -----------------------------------------
-                ; Обновление OffsetPhase0 по модулю 256, фазы текущего расчёта читаются отдельно из 0D..0F.
-Entry:          INC (IX + @FActionRecord.OffsetPhase0)
-                ; Подготовка первой фазы из Phase0OrLink, увеличенный OffsetPhase0 здесь не читается.
-                LD A, (IX + @FActionRecord.Phase0OrLink)
-                LD (@ActionObjectOffsetTransferState.Offset0), A
-                ; Расчёт второй фазы из LocalPhase1 с полупериодом 128 по модулю байта.
-                LD A, (IX + @FActionRecord.LocalPhase1)
+                ; обновление OffsetPhase0 по модулю 256, фазы текущего расчёта читаются отдельно из 0D..0F.
+Entry:          INC (IX + FActionRecord.OffsetPhase0)
+                ; подготовка первой фазы из Phase0OrLink, увеличенный OffsetPhase0 здесь не читается.
+                LD A, (IX + FActionRecord.Phase0OrLink)
+                LD (ActionObjectOffsetTransferState.Offset0), A
+                ; расчёт второй фазы из LocalPhase1 с полупериодом 128 по модулю байта.
+                LD A, (IX + FActionRecord.LocalPhase1)
                 ADD A, #80
-                LD (@ActionObjectOffsetTransferState.Offset1), A
-                ; Подготовка третьей фазы из физического байта Phase2OrTarget, в этом состоянии он не разыменовывается как индекс записи.
-                LD A, (IX + @FActionRecord.Phase2OrTarget)
-                LD (@ActionObjectOffsetTransferState.Offset2), A
-                ; Подготовка неотрицательного масштаба с D=00 и E=OffsetScaleLow без изменения исходного байта.
-                LD E, (IX + @FActionRecord.OffsetScaleLow)
+                LD (ActionObjectOffsetTransferState.Offset1), A
+                ; подготовка третьей фазы из физического байта Phase2OrTarget, в этом состоянии он не разыменовывается как индекс записи.
+                LD A, (IX + FActionRecord.Phase2OrTarget)
+                LD (ActionObjectOffsetTransferState.Offset2), A
+                ; подготовка неотрицательного масштаба с D=00 и E=OffsetScaleLow без изменения исходного байта.
+                LD E, (IX + FActionRecord.OffsetScaleLow)
                 LD D, #00
-                ; Расчёт коэффициентов и трёх базовых слов с исходным внешним возвратом.
-                JP @Action.ApplyObjectOffsetVector.Entry
+                ; расчёт коэффициентов и трёх базовых слов с исходным внешним возвратом.
+                JP Action.ApplyObjectOffsetVector.Entry
 
                 endmodule
                 endmodule

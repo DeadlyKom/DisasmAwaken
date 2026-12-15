@@ -1,9 +1,9 @@
                 module Text
                 module ReadFieldCode28
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [порядок операций, скобки и границы выражения](../../Docs/ExpressionControl.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [порядок операций, скобки и границы выражения](../../Docs/ExpressionControl.md)
                 ; -----------------------------------------
-                ; Вычисление скобочного поля с заменой выражения одним словом
+                ; вычисление скобочного поля с заменой выражения одним словом
                 ; исходная запись 5, файловые смещения #032C..#0341
                 ; In:
                 ;   HL' у свободного слова внешнего выражения, открывающая скобка уже потреблена диспетчером
@@ -33,17 +33,17 @@
                 ;   точные эффекты конкретных полей и арифметики берутся из их договоров, общий предел регистра не подменяет их анализ
                 ; -----------------------------------------
                 ; чтение первого поля внутри уже открытой скобки в текущий стек выражений
-Entry:          CALL @Text.DispatchReadField.Entry
+Entry:          CALL Text.DispatchReadField.Entry
                 ; добавление оператора после текущего левого результата
-NextOperation:  CALL @Text.EmitOperator.Entry
+NextOperation:  CALL Text.EmitOperator.Entry
                 ; чтение правого поля с возможным рекурсивным входом в скобки
-                CALL @Text.DispatchReadField.Entry
+                CALL Text.DispatchReadField.Entry
                 ; свёртка текущей тройки слов в одно значение без отдельного приоритета операций
-                CALL @Text.CallExpression.Entry
+                CALL Text.CallExpression.Entry
                 ; проверка окончания скобочного поля после очередной операции
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 CP #29
-                JR NZ, @Text.ReadFieldCode28.NextOperation                      ; переход, если текущий символ не закрывающая скобка, продолжить выражение
+                JR NZ, Text.ReadFieldCode28.NextOperation                       ; переход, если текущий символ не закрывающая скобка, продолжить выражение
 
                 ; потребление закрывающей скобки перед возвратом внешнему читателю
                 INC IX

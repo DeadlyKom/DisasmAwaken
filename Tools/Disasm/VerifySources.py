@@ -123,18 +123,20 @@ def main():
 
     def number(expression):
         expression = expression.strip()
-        if expression.startswith("@"):
-            return symbols[expression[1:].upper()]
+        if expression.lstrip('@').upper() in symbols:
+            return symbols[expression.lstrip('@').upper()]
         if expression.startswith("#"):
             return int(expression[1:],16)
         return int(expression)
 
     def normalize(operation):
         operation = operation.upper()
-        operation = re.sub(r"@[A-Z_][A-Z0-9_.]*",lambda m:f"#{number(m[0]):04X}",operation)
-        # Преобразование именованных полей в смещения для сверки с исходными командами.
-        operation = re.sub(r"\bF[A-Z][A-Z0-9_]*(?:\.[A-Z0-9_]+)*\b",
-                           lambda m: "#" + format(symbols[m[0]], "X") if m[0] in symbols else m[0], operation)
+        # преобразование адресов и полей в числа с сохранением мнемоники
+        mnemonic, separator, operands = operation.partition(' ')
+        if separator:
+            operands = re.sub(r'(?<![\w#.])@?([A-Z_]\w*(?:\.\w+)*)',
+                              lambda match: f'#{symbols[match[1]]:X}' if match[1] in symbols else match[0], operands)
+            operation = mnemonic + separator + operands
         # Вычисление числа соседних записей перед сложением с именованным полем.
         operation = re.sub(r"(?<![#A-Z0-9_])([0-9]+)\s*\*\s*#([0-9A-F]+)",
                            lambda m: "#" + format(int(m[1]) * int(m[2], 16), "X"), operation)
@@ -912,6 +914,7 @@ def main():
     for owner,name,address,target in POLYGON_PHYSICAL_BINDINGS:assert symbols[(owner+'.'+name).upper()]==symbols[target.upper()]==address
 
     code_count = 0
+    local_label_count = 0
     coverage = {e["slot"]:bytearray(e["allocated_length"]) for e in manifest["entries"] if not e["deleted"]}
     for item in source_map:
         slot, offset, length = item["slot"], item["offset"], item["length"]
@@ -926,23 +929,51 @@ def main():
             if (ROOT/item["path"]).read_bytes() != data:
                 raise ValueError("Изменились сохраняемые исходные байты " + item["path"])
         elif item["kind"] == "code":
-            actual = []
-            for line in (ROOT/item["path"]).read_text(encoding="utf-8").splitlines():
-                if not line.strip() or line.lstrip().startswith(";"):
-                    continue
-                operation = line[16:].split(";",1)[0].strip()
-                if not operation or operation.lower().startswith(("module ","endmodule")):
-                    continue
-                actual.append(normalize(operation))
             expected = []
+            addresses = []
             position = offset
             while position < offset+length:
                 instruction = instructions[(slot,position)]
                 raw = bytes.fromhex(instruction["hex"])
                 if sources[slot][position:position+len(raw)] != raw:
                     raise ValueError("Декодированные байты не совпали с оригиналом")
+                addresses.append(instruction['address'])
                 expected.append(normalize(instruction["operation"]))
                 position += len(raw)
+            actual = []
+            scope = None
+            modules = []
+            local = {}
+            for line in (ROOT/item["path"]).read_text(encoding="utf-8").splitlines():
+                if not line.strip() or line.lstrip().startswith(";"):
+                    continue
+                operation = line[16:].split(";",1)[0].strip()
+                if module := re.fullmatch(r'module\s+(\w+)', operation, re.I):
+                    modules.append(module[1])
+                    scope = None
+                    continue
+                if operation.lower() == 'endmodule':
+                    modules.pop()
+                    scope = None
+                    continue
+                if entry := re.match(r'^([A-Za-z_]\w*):', line):
+                    scope = entry[1]
+                elif label := re.match(r'^\.([A-Za-z_]\w*)(?=[\s:])', line):
+                    key = (scope, label[1])
+                    if scope is None or key in local or len(actual) >= len(addresses):
+                        raise ValueError(f'Некорректная локальная метка {label[0]} в {item["path"]}')
+                    address = addresses[len(actual)]
+                    symbol = '.'.join([*modules, *key])
+                    if symbols.get(symbol.upper()) != address:
+                        raise ValueError(f'Адрес локальной метки {symbol} отличается от реестра')
+                    local[key] = address
+                    local_label_count += 1
+                if not operation:
+                    continue
+                actual.append((scope, operation))
+            actual = [normalize(re.sub(r'(?<![\w@.])\.([A-Za-z_]\w*)',
+                                       lambda match: f'#{local[scope, match[1]]:04X}', operation))
+                      for scope, operation in actual]
             if actual != expected:
                 raise ValueError("Текст инструкций отличается от исходной разметки " + item["path"])
             code_count += len(actual)
@@ -2765,7 +2796,7 @@ def main():
         raise ValueError("Типизация финальных байтов должна охватывать все HR-ресурсы")
     report = dict(method="text_and_resource_comparison_without_assembly", passed=True,
                   original_allocation_provenance=provenance,
-                  instruction_count=code_count, active_allocations=len(coverage),
+                  instruction_count=code_count, local_labels_checked=local_label_count, active_allocations=len(coverage),
                   covered_bytes=sum(len(c) for c in coverage.values()),
                   interface_records=len(records), script_token_records=len(tokens), texture_phase_records=len(phases), glyph_route_records=len(glyph_routes), packed_screens=len(screens),
                   pointer_records=pointer_counts, mouse_records=mouse_records, pointer_input_records=pointer_input_records, station_irq_records=station_irq_records, matrix_key_records=matrix_key_records, setting_records=setting_records, setting_text_bytes=setting_text_bytes, context_menu_bytes=context_menu_bytes, random_state_records=random_state_records, signature_input_records=signature_input_records, market_records=market_records, assignment_records=assignment_records, action_file_keys=action_file_keys, save_slot_file_keys=save_slot_file_keys, final_file_keys=final_file_keys, expression_stack_records=expression_stack_records, rank_threshold_records=rank_threshold_records, rank_text_bytes=rank_text_bytes, mission_offer_records=mission_offer_records, system_prefix_bytes=system_prefix_bytes, mission_message_bytes=mission_message_bytes, mission_text_bytes=mission_text_bytes, stored_map_point_records=stored_map_point_records, stored_map_order_records=stored_map_order_records, clip_work_records=clip_work_records, clip_output_size_bytes=clip_output_size_bytes, semantic_completeness_proved=False)

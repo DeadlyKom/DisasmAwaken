@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module LoadChooseScreen
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; загрузка экранного файла и одноцветная настройка атрибутов
                 ; In:
@@ -21,19 +21,19 @@
                 ;   побочные изменения альтернативных и индексных регистров, I, IFF и страниц определяются ROM
                 ; -----------------------------------------
                 ; перенос ключа и чтение экранного файла по #C000
-Entry:          LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+Entry:          LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
-                LD HL, @ArchiveStartConst.Window
-                LD A, @ArchiveStartConst.LoadByName
-                LD C, @TrDos.LoadFile
-                CALL @TrDos.Dispatch
+                LD HL, ArchiveStartConst.Window
+                LD A, ArchiveStartConst.LoadByName
+                LD C, TrDos.LoadFile
+                CALL TrDos.Dispatch
 
                 ; заполнение атрибутов без записи пиксельной области
-                LD HL, @ArchiveStartConst.FirstAttributes
-                LD DE, @ArchiveStartConst.NextAttribute
-                LD (HL), @ArchiveStartConst.BlankAttribute
-                LD BC, @ArchiveStartConst.AttributeTail
+                LD HL, ArchiveStartConst.FirstAttributes
+                LD DE, ArchiveStartConst.NextAttribute
+                LD (HL), ArchiveStartConst.BlankAttribute
+                LD BC, ArchiveStartConst.AttributeTail
                 LDIR
                 RET
 

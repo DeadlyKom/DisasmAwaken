@@ -1,8 +1,8 @@
                 module Action
                 module ApplyObjectOffsetVector
-                ; Документация [алгоритм и проверка](../../Docs/ActionObjectOffsetVector.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionObjectOffsetVector.md)
                 ; -----------------------------------------
-                ; Расчёт трёх базовых слов записи по коэффициентам смещения
+                ; расчёт трёх базовых слов записи по коэффициентам смещения
                 ; исходная запись 17, адреса 6D06..6D37
                 ; In:
                 ;   HL числового аргумента не задаёт, DE содержит знаковое слово масштаба V=s16(DE), BC и AF числовых аргументов не задают
@@ -31,34 +31,34 @@
                 ;   73728 сценариев обёртки, включая все входные DE и дополнительные фазовые профили, сверяют регистры, R и записи, реальные дети исполняются
                 ;   полное произведение таблиц и аргументов, IRQ, точные T и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Сохранение IX записи и слова масштаба перед расчётом трёх коэффициентов.
+                ; сохранение IX записи и слова масштаба перед расчётом трёх коэффициентов.
 Entry:          PUSH IX
                 PUSH DE
-                CALL @Action.BuildObjectOffsetCoefficients.Entry
+                CALL Action.BuildObjectOffsetCoefficients.Entry
                 POP DE
-                ; Расчёт первого базового слова настоящим MultiplySignedScaled с продолжением через IX.
+                ; расчёт первого базового слова настоящим MultiplySignedScaled с продолжением через IX.
                 LD A, #00
                 PUSH DE
-                LD IX, @Action.ApplyObjectOffsetVector.Store0
-                JP @Action.MultiplySignedScaled.Entry
+                LD IX, .Store0
+                JP Action.MultiplySignedScaled.Entry
 
-                ; Запись первого базового слова и повторное использование исходного масштаба.
-Store0:         POP DE
-                LD (@ActionRecordUpdateState.Base0), HL
+                ; запись первого базового слова и повторное использование исходного масштаба.
+.Store0         POP DE
+                LD (ActionRecordUpdateState.Base0), HL
                 LD A, #00
                 PUSH DE
-                LD IX, @Action.ApplyObjectOffsetVector.Store1
-                JP @Action.MultiplySignedScaled.Entry
+                LD IX, .Store1
+                JP Action.MultiplySignedScaled.Entry
 
-                ; Запись второго базового слова и расчёт третьего без дополнительного сохранения DE.
-Store1:         POP DE
-                LD (@ActionRecordUpdateState.Base1), HL
+                ; запись второго базового слова и расчёт третьего без дополнительного сохранения DE.
+.Store1         POP DE
+                LD (ActionRecordUpdateState.Base1), HL
                 LD A, #00
-                LD IX, @Action.ApplyObjectOffsetVector.Store2
-                JP @Action.MultiplySignedScaled.Entry
+                LD IX, .Store2
+                JP Action.MultiplySignedScaled.Entry
 
-                ; Запись третьего базового слова и восстановление указателя записи.
-Store2:         LD (@ActionRecordUpdateState.Base2), HL
+                ; запись третьего базового слова и восстановление указателя записи.
+.Store2         LD (ActionRecordUpdateState.Base2), HL
                 POP IX
                 RET
 

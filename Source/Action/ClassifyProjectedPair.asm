@@ -1,8 +1,8 @@
                 module Action
                 module ClassifyProjectedPair
-                ; Документация [алгоритм и проверка](../../Docs/ActionProjectedPairCodes.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionProjectedPairCodes.md)
                 ; -----------------------------------------
-                ; Заполнение кодов двух проецированных точек и накопление их парных признаков границ
+                ; заполнение кодов двух проецированных точек и накопление их парных признаков границ
                 ; исходная запись 17, адреса EC54..ECA7
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, по 8E00 и 8E05 доступны две FRenderProjectedPoint
@@ -26,84 +26,84 @@
                 ;   сверены точные регистры, флаги, R, вся 64K RAM и точная последовательность двух записей
                 ;   полное произведение четырёх слов, аппаратные IRQ, время, сборка и нативный вывод не проверялись
                 ; -----------------------------------------
-                ; Подготовка двух пятибайтовых FRenderProjectedPoint и очистка альтернативного OR-накопителя.
-Entry:          LD HL, @ActionVertexGroupConst.WorkPage + 1
+                ; подготовка двух пятибайтовых FRenderProjectedPoint и очистка альтернативного OR-накопителя.
+Entry:          LD HL, ActionVertexGroupConst.WorkPage + 1
                 XOR A
                 EX AF, AF'
                 LD B, FRenderProjectedPoint + FRenderProjectedPoint
-                ; Обновление тетрады сторон текущей точки перед чтением старшего байта Second.
-NextPoint:      LD C, #00
+                ; обновление тетрады сторон текущей точки перед чтением старшего байта Second.
+.NextPoint      LD C, #00
                 LD A, (HL)
                 INC L
                 INC L
-                ; Проверка маркера отказа перспективы до интерпретации знака Second.
-                CP @ActionPerspectiveConst.RejectedHigh
-                JR Z, @Action.ClassifyProjectedPair.StoreRejected               ; переход, если старший байт Second равен 80, записать нулевой код только текущей точки
+                ; проверка маркера отказа перспективы до интерпретации знака Second.
+                CP ActionPerspectiveConst.RejectedHigh
+                JR Z, .StoreRejected                                            ; переход, если старший байт Second равен 80, записать нулевой код только текущей точки
 
-                JR NC, @Action.ClassifyProjectedPair.SecondNegative             ; переход, если старший байт Second больше 80, установить сторону Second<0
+                JR NC, .SecondNegative                                          ; переход, если старший байт Second больше 80, установить сторону Second<0
 
-                ; Проверка положительного Second, ненулевой старший байт означает выход за 255.
+                ; проверка положительного Second, ненулевой старший байт означает выход за 255.
                 AND A
-                JP NZ, @Action.ClassifyProjectedPair.SecondHigh                 ; переход, если положительный Second не меньше 256, установить старшую сторону
+                JP NZ, .SecondHigh                                              ; переход, если положительный Second не меньше 256, установить старшую сторону
 
-                JP @Action.ClassifyProjectedPair.CheckFirst
+                JP .CheckFirst
 
-                ; Установка отрицательной стороны Second, маркер 80xx уже исключён.
-SecondNegative: SET @ActionVertexCodeConst.SecondNegBit, C
-                JP @Action.ClassifyProjectedPair.CheckFirst
+                ; установка отрицательной стороны Second, маркер 80xx уже исключён.
+.SecondNegative SET ActionVertexCodeConst.SecondNegBit, C
+                JP .CheckFirst
 
-                ; Установка положительной внешней стороны Second>=256.
-SecondHigh:     SET @ActionVertexCodeConst.SecondHighBit, C
-                ; Проверка знака и старшего байта первой экранной координаты.
-CheckFirst:     LD A, (HL)
+                ; установка положительной внешней стороны Second>=256.
+.SecondHigh     SET ActionVertexCodeConst.SecondHighBit, C
+                ; проверка знака и старшего байта первой экранной координаты.
+.CheckFirst     LD A, (HL)
                 AND A
-                JP M, @Action.ClassifyProjectedPair.FirstNegative               ; переход, если First отрицателен, установить отрицательную сторону
+                JP M, .FirstNegative                                            ; переход, если First отрицателен, установить отрицательную сторону
 
-                JP NZ, @Action.ClassifyProjectedPair.FirstHigh                  ; переход, если старший байт положительного First ненулевой, установить сторону First>=96
+                JP NZ, .FirstHigh                                               ; переход, если старший байт положительного First ненулевой, установить сторону First>=96
 
-                ; Проверка нижней границы выхода First>=96 при нулевом старшем байте.
+                ; проверка нижней границы выхода First>=96 при нулевом старшем байте.
                 DEC L
                 LD A, (HL)
                 INC L
-                CP @ActionVertexCodeConst.FirstLimit
-                JR NC, @Action.ClassifyProjectedPair.FirstHigh                  ; переход, если First не меньше 96, установить старшую сторону
+                CP ActionVertexCodeConst.FirstLimit
+                JR NC, .FirstHigh                                               ; переход, если First не меньше 96, установить старшую сторону
 
-                JP @Action.ClassifyProjectedPair.StoreCode
+                JP .StoreCode
 
-                ; Установка отрицательной стороны First без одновременной установки положительной.
-FirstNegative:  SET @ActionVertexCodeConst.FirstNegBit, C
-                JP @Action.ClassifyProjectedPair.StoreCode
+                ; установка отрицательной стороны First без одновременной установки положительной.
+.FirstNegative  SET ActionVertexCodeConst.FirstNegBit, C
+                JP .StoreCode
 
-                ; Установка положительной внешней стороны First>=96.
-FirstHigh:      SET @ActionVertexCodeConst.FirstHighBit, C
-                ; Расчёт парных тетрад ClipCode и обновление накопителя обычных точек в альтернативном AF.
-StoreCode:      INC L
+                ; установка положительной внешней стороны First>=96.
+.FirstHigh      SET ActionVertexCodeConst.FirstHighBit, C
+                ; расчёт парных тетрад ClipCode и обновление накопителя обычных точек в альтернативном AF.
+.StoreCode      INC L
                 LD A, C
                 RLCA
                 RLCA
                 RLCA
                 RLCA
-                XOR @ActionVertexCodeConst.InverseMask
+                XOR ActionVertexCodeConst.InverseMask
                 OR C
                 LD (HL), A
                 EX AF, AF'
                 OR (HL)
                 EX AF, AF'
-                ; Проверка смещения конца текущей записи, после второй точки оно равно 0A.
-CheckEnd:       INC L
+                ; проверка смещения конца текущей записи, после второй точки оно равно 0A.
+.CheckEnd       INC L
                 LD A, L
                 INC L
                 CP B
-                JP NZ, @Action.ClassifyProjectedPair.NextPoint                  ; переход, если смещение конца записи не равно 0A, обработать вторую точку
+                JP NZ, .NextPoint                                               ; переход, если смещение конца записи не равно 0A, обработать вторую точку
 
-                ; Восстановление накопленного OR двух обычных кодов, нулевые маркеры его не изменяли.
+                ; восстановление накопленного OR двух обычных кодов, нулевые маркеры его не изменяли.
                 EX AF, AF'
                 RET
 
-                ; Обновление только ClipCode текущего отказа, вторая точка всё равно будет обработана.
-StoreRejected:  INC L
+                ; обновление только ClipCode текущего отказа, вторая точка всё равно будет обработана.
+.StoreRejected  INC L
                 LD (HL), C
-                JP @Action.ClassifyProjectedPair.CheckEnd
+                JP .CheckEnd
 
                 endmodule
                 endmodule

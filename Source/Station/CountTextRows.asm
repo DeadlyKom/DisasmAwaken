@@ -1,9 +1,9 @@
                 module Station
                 module CountTextRows
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [подсчёт и пропуск строк](../../Docs/TextPagination.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [подсчёт и пропуск строк](../../Docs/TextPagination.md)
                 ; -----------------------------------------
-                ; Подсчёт сухих проходов выровненной строки до установленного Carry
+                ; подсчёт сухих проходов выровненной строки до установленного Carry
                 ; исходная запись 4, файловые смещения #482D..#4842
                 ; In:
                 ;   HL - текст с читаемым запасом просмотра слов, TextWindow задаёт ширину и высоту
@@ -33,17 +33,17 @@
 Entry:          LD DE, #0000
                 ; сброс X только перед первым проходом подсчёта
                 XOR A
-                LD (@TextWindow.CursorX), A
+                LD (TextWindow.CursorX), A
                 ; выбор одного и того же Y=8 для каждого сухого прохода
-NextRow:        LD A, @ScreenConst.PixelsPerChar
-                LD (@TextWindow.CursorY), A
+NextRow:        LD A, ScreenConst.PixelsPerChar
+                LD (TextWindow.CursorY), A
                 ; сохранение счётчика строк вокруг рабочего DE выравнивателя
                 PUSH DE
-                CALL @Station.SkipJustifyRow.Entry
+                CALL Station.SkipJustifyRow.Entry
                 POP DE
                 ; подсчёт очередного прохода, INC DE сохраняет Carry результата выравнивателя
                 INC DE
-                JP NC, @Station.CountTextRows.NextRow                           ; переход, если сухой проход не установил Carry, обработать следующую строку
+                JP NC, Station.CountTextRows.NextRow                            ; переход, если сухой проход не установил Carry, обработать следующую строку
 
                 RET
 

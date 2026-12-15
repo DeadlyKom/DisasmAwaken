@@ -1,9 +1,9 @@
                 module Station
                 module ArrangeAllItems
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
                 ; -----------------------------------------
-                ; Восстановление геометрии всех элементов из сохранённых полей
+                ; восстановление геометрии всех элементов из сохранённых полей
                 ; исходная запись 4, файловые смещения #47E0..#47E2
                 ; In:
                 ;   действует договор RestoreAllBounds для текущей таблицы FInterfaceItem
@@ -18,7 +18,7 @@
                 ;   хвостовой JP RestoreAllBounds не выполняет рисование и не меняет EventEnabled
                 ; -----------------------------------------
                 ; восстановление всей геометрии исходным RestoreAllBounds
-Entry:          JP @Station.RestoreAllBounds.Entry
+Entry:          JP Station.RestoreAllBounds.Entry
 
                 endmodule
                 endmodule

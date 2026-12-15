@@ -1,9 +1,9 @@
                 module Map
                 module PrepareArcLeftEdge
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [загрузка полей, точные крайние адреса и побочная запись LeftMask](../../Docs/ArcPreparation.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [загрузка полей, точные крайние адреса и побочная запись LeftMask](../../Docs/ArcPreparation.md)
                 ; -----------------------------------------
-                ; Подготовка левого края дуги и изменяемой правой колонки
+                ; подготовка левого края дуги и изменяемой правой колонки
                 ; исходная запись 7, файловые смещения #2248..#225F
                 ; In:
                 ;   LeftColumn и RightColumn обозначают изменяемые операнды OR, исходно 1 и 30
@@ -29,16 +29,16 @@
                 ;   растровый проход и шесть направляющих входов описаны отдельно, диспетчер DFC3 ещё разбирается
                 ; -----------------------------------------
                 ; загрузка общих смещений и альтернативной начальной пары через LoadArcRasterInputs
-Entry:          CALL @Map.LoadArcRasterInputs.Entry
+Entry:          CALL Map.LoadArcRasterInputs.Entry
                 ; выбор исходной строки RowY для левого табличного края
-                LD A, (@MapArcState.RowY)
+                LD A, (MapArcState.RowY)
                 LD C, A
                 ; расчёт байтового X левого края как ReferenceX+OffsetX-Radius
-                LD A, (@MapArcState.ReferenceX)
+                LD A, (MapArcState.ReferenceX)
                 ADD A, B
                 SUB D
                 ; поиск адреса и одноразрядной маски левого края без изменения пикселей
-                CALL @Map.PrepareLeftRasterPoint.Entry
+                CALL Map.PrepareLeftRasterPoint.Entry
                 ; расчёт изменяемой правой колонки для другого края того же символьного ряда
                 LD A, E
                 AND #E0

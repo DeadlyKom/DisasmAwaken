@@ -1,5 +1,5 @@
-                ; Единственная строка архивного BASIC и исходный хвост сектора.
-                ; Документация [архивный вход BASIC](../../Docs/ArchiveMenuHandoff.md#строка-архивного-basic)
+                ; единственная строка архивного BASIC и исходный хвост сектора.
+                ; документация [архивный вход BASIC](../../Docs/ArchiveMenuHandoff.md#строка-архивного-basic)
                 assert $ == #0000
                 disp #0000
                 include "../Basic/Data/ArchiveRunLine.asm"

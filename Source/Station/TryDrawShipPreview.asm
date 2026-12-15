@@ -1,8 +1,8 @@
                 module Station
                 module TryDrawShipPreview
-                ; Документация [станционная цепочка, геометрия и настоящее IM2-пробуждение](../../Docs/ShipPreviewCallbacks.md)
+                ; документация [станционная цепочка, геометрия и настоящее IM2-пробуждение](../../Docs/ShipPreviewCallbacks.md)
                 ; -----------------------------------------
-                ; Рисование корабельного просмотра только при наличии точного указателя обработчика
+                ; рисование корабельного просмотра только при наличии точного указателя обработчика
                 ; исходная запись 4, файловые смещения #0B1C..#0B22
                 ; In:
                 ;   HL сохраняемый контекст, DE заменяется точным адресом DrawShipPreview.Entry, BC сохраняемый контекст поиска
@@ -28,11 +28,11 @@
                 ;   три собственных команды выполняются на обоих путях, активный рисователь получает тот же внешний возврат без нового CALL
                 ; -----------------------------------------
                 ; поиск точного адреса рисователя, совпадение одного индекса чужого обработчика недостаточно
-Entry:          LD DE, @Station.DrawShipPreview.Entry
-                CALL @Station.TestDrawPointer.Entry
+Entry:          LD DE, Station.DrawShipPreview.Entry
+                CALL Station.TestDrawPointer.Entry
                 RET NZ                                                          ; выход, если точного DrawShipPreview.Entry нет в текущем списке
 
-                ; JP @Station.DrawShipPreview.Entry, продолжение в DrawShipPreview.asm
+                ; JP Station.DrawShipPreview.Entry, продолжение в DrawShipPreview.asm
 
                 endmodule
                 endmodule

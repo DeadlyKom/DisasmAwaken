@@ -1,8 +1,8 @@
                 module Station
                 module DrawKeyLabel
-                ; Документация [три физические записи, обёрнутое смещение и статус последнего из четырёх вызовов](../../Docs/KeyLabels.md)
+                ; документация [три физические записи, обёрнутое смещение и статус последнего из четырёх вызовов](../../Docs/KeyLabels.md)
                 ; -----------------------------------------
-                ; Вывод одного глифа либо четырёх байтов обозначения Enter, Symbol Shift или Space
+                ; вывод одного глифа либо четырёх байтов обозначения Enter, Symbol Shift или Space
                 ; исходная запись 4, файловые смещения #5DF0..#5E1A
                 ; In:
                 ;   AF содержит A полный код символа, F не является параметром
@@ -24,15 +24,15 @@
                 ;   внутренних переносов и завершения по CR/LF нет, все выбранные байты передаются непосредственно DrawGlyph
                 ; -----------------------------------------
                 ; проверка прямого глифа, порог 21 отделяет печатаемые коды от четырёхсимвольных обозначений
-Entry:          CP @KeyLabelConst.FirstDirect
-                JR C, @Station.DrawKeyLabel.ExpandLabel                         ; переход, если входной код меньше 21, прочитать четыре байта обозначения
+Entry:          CP KeyLabelConst.FirstDirect
+                JR C, Station.DrawKeyLabel.ExpandLabel                          ; переход, если входной код меньше 21, прочитать четыре байта обозначения
 
                 ; вывод единственного исходного глифа с возвратом его статуса
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 RET
 
                 ; расчёт байтового смещения четырёхсимвольной записи, вычитание и умножение заворачиваются
-ExpandLabel:    SUB @KeyLabelConst.FirstExpanded
+ExpandLabel:    SUB KeyLabelConst.FirstExpanded
                 ADD A, A
                 ADD A, A
                 ; сохранение указателей вызывающего кода на время обхода четырёх символов
@@ -41,23 +41,23 @@ ExpandLabel:    SUB @KeyLabelConst.FirstExpanded
                 LD L, A
                 LD H, #00
                 ; выбор исходной физической таблицы, отдельной проверки её границ нет
-                LD DE, @KeyAbbreviations.Enter
+                LD DE, KeyAbbreviations.Enter
                 ADD HL, DE
                 ; вывод первого символа обозначения, промежуточные отказы не прерывают обход
                 LD A, (HL)
                 INC HL
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 ; вывод второго символа обозначения независимо от первого статуса
                 LD A, (HL)
                 INC HL
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 ; вывод третьего символа обозначения независимо от прежних статусов
                 LD A, (HL)
                 INC HL
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 ; вывод четвёртого символа, только его AF возвращается вызывающему коду
                 LD A, (HL)
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 POP DE
                 POP HL
                 RET

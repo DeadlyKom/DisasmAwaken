@@ -1,9 +1,9 @@
                 module Action
                 module StepTimedRecordDecay
-                ; Документация [алгоритм и проверка](../../Docs/ActionTimedDecayState.md)
-                ; Документация [сравнение машинных редакций](../../Docs/ActionTimedDecayState.md#счётчик-state07-в-трёх-машинных-редакциях)
+                ; документация [алгоритм и проверка](../../Docs/ActionTimedDecayState.md)
+                ; документация [сравнение машинных редакций](../../Docs/ActionTimedDecayState.md#счётчик-state07-в-трёх-машинных-редакциях)
                 ; -----------------------------------------
-                ; Декремент времени состояния, освобождение при истечении и деление управляющего байта на два
+                ; декремент времени состояния, освобождение при истечении и деление управляющего байта на два
                 ; исходная запись 17, адреса F66A..F67E
                 ; In:
                 ;   HL, DE, BC числовых аргументов не задают, AF содержит сохраняемый A и Carry для прямого освобождения
@@ -58,20 +58,20 @@
                 ;   полная новая композиция двух таймерных входов имеет 49152 случая, проверены регистры включая R, восемь банков, кратность записей и отсутствие OUT
                 ;   физические единицы масштаба, полное произведение входов, точные T, IRQ и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Обновление счётчика состояния по модулю 256, истечение наступает только при исходной единице.
-Entry:          DEC (IX + @FActionRecord.Unknown11)
-                JP Z, @Action.MarkRecordForReuse.Entry                          ; переход, если после декремента Unknown11 равен нулю, освободить текущую запись с внешним RET
+                ; обновление счётчика состояния по модулю 256, истечение наступает только при исходной единице.
+Entry:          DEC (IX + FActionRecord.Unknown11)
+                JP Z, Action.MarkRecordForReuse.Entry                           ; переход, если после декремента Unknown11 равен нулю, освободить текущую запись с внешним RET
 
-                ; Проверка управляющего байта перед беззнаковым затуханием.
-                LD A, (IX + @FActionRecord.OffsetScaleLow)
+                ; проверка управляющего байта перед беззнаковым затуханием.
+                LD A, (IX + FActionRecord.OffsetScaleLow)
                 AND A
-                JP Z, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если OffsetScaleLow равен нулю, сохранить его и продолжить общий хвост
+                JP Z, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если OffsetScaleLow равен нулю, сохранить его и продолжить общий хвост
 
-                ; Расчёт целой половины OffsetScaleLow, его прежний младший бит становится Carry.
+                ; расчёт целой половины OffsetScaleLow, его прежний младший бит становится Carry.
                 SRL A
-                ; Обновление управляющего байта рассчитанной половиной.
-                LD (IX + @FActionRecord.OffsetScaleLow), A
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; обновление управляющего байта рассчитанной половиной.
+                LD (IX + FActionRecord.OffsetScaleLow), A
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

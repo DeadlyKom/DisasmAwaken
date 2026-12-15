@@ -1,8 +1,8 @@
                 module Music
                 module StageGateAndSampleA
-                ; Документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
+                ; документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
                 ; -----------------------------------------
-                ; Применение отложенных длительностей чередования и позиции сэмпла канала A
+                ; применение отложенных длительностей чередования и позиции сэмпла канала A
                 ; исходная запись 10, файловые смещения #0390..#03AD
                 ; In:
                 ;   HL, DE и C сохраняются, E=18 требуется для восстановления JR после отложенной команды
@@ -23,28 +23,28 @@
                 ;   нулевые длительности и произвольная позиция сэмпла копируются без проверки его заголовка
                 ; -----------------------------------------
                 ; изменяемый JR пропускает команду длительностей, код 06 открывает её тело
-Entry:          JR @Music.StageGateAndSampleA.ApplySample
+Entry:          JR Music.StageGateAndSampleA.ApplySample
 
                 ; выключение однократной команды кодом JR из E
                 LD A, E
-                LD (@MusicChannelAState.GateCommand), A
+                LD (MusicChannelAState.GateCommand), A
                 ; чтение длительности включённого состояния и запуск текущего счётчика тем же байтом
                 LD A, #00
-                LD (@MusicChannelAState.GateEnabled), A
-                LD (@MusicChannelAState.GateCounter), A
+                LD (MusicChannelAState.GateEnabled), A
+                LD (MusicChannelAState.GateCounter), A
                 ; чтение длительности выключенного состояния для последующего чередования
                 LD A, #00
-                LD (@MusicChannelAState.GateDisabled), A
+                LD (MusicChannelAState.GateDisabled), A
                 ; изменяемый JR пропускает команду позиции сэмпла, код 06 открывает её тело
-ApplySample:    JR @Music.StageOrnamentA.Entry
+ApplySample:    JR Music.StageOrnamentA.Entry
 
                 ; перенос ожидающей позиции сэмпла в курсор синтеза канала A
                 LD A, #00
-                LD (@MusicChannelAState.SampleCursor), A
+                LD (MusicChannelAState.SampleCursor), A
                 ; выключение однократной команды позиции сэмпла кодом JR из E
                 LD A, E
-                LD (@MusicChannelAState.SampleCommand), A
-                ; JP @Music.StageOrnamentA.Entry, продолжение в StageOrnamentA.asm
+                LD (MusicChannelAState.SampleCommand), A
+                ; JP Music.StageOrnamentA.Entry, продолжение в StageOrnamentA.asm
 
                 endmodule
                 endmodule

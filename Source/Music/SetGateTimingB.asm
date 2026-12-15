@@ -1,8 +1,8 @@
                 module Music
                 module SetGateTimingB
-                ; Документация [музыкальные эффекты](../../Docs/MusicEffects.md)
+                ; документация [музыкальные эффекты](../../Docs/MusicEffects.md)
                 ; -----------------------------------------
-                ; Установка двух подготовленных длительностей чередования канала B
+                ; установка двух подготовленных длительностей чередования канала B
                 ; исходная запись 10, файловые смещения #02F2..#02FF
                 ; In:
                 ;   DE указывает на вторую длительность, A содержит первую, F сохраняется
@@ -17,13 +17,13 @@
                 ;   нулевые длительности сохраняются без нормализации
                 ;   индексные регистры, I, IM и IFF сохранены, SP увеличен на два обычным RET
                 ; -----------------------------------------
-                ; Установка двух подготовленных длительностей чередования канала B
-Entry:          LD (@MusicChannelBState.EnabledTicks), A
+                ; установка двух подготовленных длительностей чередования канала B
+Entry:          LD (MusicChannelBState.EnabledTicks), A
                 LD A, (DE)
                 INC DE
-                LD (@MusicChannelBState.DisabledTicks), A
-                LD A, @MusicCommandConst.EnableDeferred
-                LD (@MusicChannelBState.GateCommand), A
+                LD (MusicChannelBState.DisabledTicks), A
+                LD A, MusicCommandConst.EnableDeferred
+                LD (MusicChannelBState.GateCommand), A
                 RET
 
                 endmodule

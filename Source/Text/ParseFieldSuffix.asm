@@ -1,9 +1,9 @@
                 module Text
                 module ParseFieldSuffix
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [стековый индекс, два выхода и изменяемый JP](../../Docs/FieldSuffix.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [стековый индекс, два выхода и изменяемый JP](../../Docs/FieldSuffix.md)
                 ; -----------------------------------------
-                ; Разбор необязательного индекса и точечного суффикса с хвостовой передачей управления
+                ; разбор необязательного индекса и точечного суффикса с хвостовой передачей управления
                 ; исходная запись 5, файловые смещения #07EE..#0824
                 ; In:
                 ;   HL - адрес продолжения при отсутствии точки, DE база за одной записью до таблицы FScriptToken
@@ -33,40 +33,40 @@
                 ;   проверки корректности суффикса здесь нет, поиск выполняется в DispatchToken
                 ; -----------------------------------------
                 ; сохранение адреса продолжения в операнде JP до проверки синтаксиса
-Entry:          LD (@FieldSuffixState.DefaultTarget), HL
+Entry:          LD (FieldSuffixState.DefaultTarget), HL
                 ; создание исходного индекса из C без уменьшения, он используется при отсутствии цифр
                 LD L, C
                 LD H, #00
                 ; чтение первого символа необязательного индекса либо точки
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 ; проверка точки без явного числового индекса
                 CP #2E
-                JR Z, @Text.ParseFieldSuffix.DispatchField                      ; переход, если первый символ является точкой, использовать индекс из C
+                JR Z, Text.ParseFieldSuffix.DispatchField                       ; переход, если первый символ является точкой, использовать индекс из C
 
                 ; проверка нижней границы первой десятичной цифры
                 CP #30
-                JR C, @Text.ParseFieldSuffix.UseDefault                         ; переход, если символ меньше ASCII-цифры 0, выполнить продолжение без суффикса
+                JR C, Text.ParseFieldSuffix.UseDefault                          ; переход, если символ меньше ASCII-цифры 0, выполнить продолжение без суффикса
 
                 ; проверка верхней исключённой границы десятичной цифры
                 CP #3A
-                JR C, @Text.ParseFieldSuffix.ReadIndex                          ; переход, если символ является ASCII-цифрой 0..9, прочитать явный индекс
+                JR C, Text.ParseFieldSuffix.ReadIndex                           ; переход, если символ является ASCII-цифрой 0..9, прочитать явный индекс
 
                 ; передача управления по входному HL, сохранённому в DefaultTarget, новый возврат не создаётся
-UseDefault:     JP @ModifiedCodeTemplateConst.ZeroTarget
+UseDefault:     JP ModifiedCodeTemplateConst.ZeroTarget
 
                 ; сохранение контекста и базы таблицы перед настоящим чтением десятичного числа
 ReadIndex:      PUSH BC
                 PUSH DE
-                CALL @Text.ReadDecimal5.Entry
+                CALL Text.ReadDecimal5.Entry
                 POP DE
                 POP BC
                 ; расчёт индекса с нуля вычетом единицы по модулю 65536
                 DEC HL
                 ; чтение первого символа после не более пяти цифр
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 ; проверка точки непосредственно после явного индекса
                 CP #2E
-                JR NZ, @Text.ParseFieldSuffix.UseDefault                        ; переход, если после числа нет точки, выполнить сохранённое продолжение
+                JR NZ, Text.ParseFieldSuffix.UseDefault                         ; переход, если после числа нет точки, выполнить сохранённое продолжение
 
                 ; пропуск точки и одного байта суффикса перед передачей управления
 DispatchField:  INC IX
@@ -81,8 +81,8 @@ DispatchField:  INC IX
                 EXX
                 LD B, A
                 ; чтение байта суффикса, соответствующий символ ищет DispatchToken
-                LD A, (IX - @ScriptConst.SuffixBack)
-                JP @Text.DispatchToken.Entry
+                LD A, (IX - ScriptConst.SuffixBack)
+                JP Text.DispatchToken.Entry
 
                 endmodule
                 endmodule

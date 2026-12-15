@@ -1,8 +1,8 @@
                 module Action
                 module ComputeTopClipProduct
-                ; Документация [алгоритм и проверка](../../Docs/ActionClipProducts.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClipProducts.md)
                 ; -----------------------------------------
-                ; Подготовка числителя пересечения (FirstPoint.First-0)*(FirstPoint.Second-SecondPoint.Second) исходным знаковым умножителем
+                ; подготовка числителя пересечения (FirstPoint.First-0)*(FirstPoint.Second-SecondPoint.Second) исходным знаковым умножителем
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #6477..#6495
                 ; In:
                 ;   две исходные точки по CF0B и CF1B содержат signed16 Second и First, ClipCode не читается
@@ -33,25 +33,25 @@
                 ;   прежние ограничения R относятся к старой серии, новое доказательство не распространяется на все совместные входы и точные T
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Подготовка числителя пересечения
-                ; Чтение первого вычитания для второго операнда DE, исходный порядок множителей сохраняется.
-Entry:          LD BC, (@ActionClipPoints.SecondPoint.Second)
-                LD HL, (@ActionClipPoints.FirstPoint.Second)
-                ; Расчёт первой разности с очищенным Carry и оборачиванием до слова.
+                ; подготовка числителя пересечения
+                ; чтение первого вычитания для второго операнда DE, исходный порядок множителей сохраняется.
+Entry:          LD BC, (ActionClipPoints.SecondPoint.Second)
+                LD HL, (ActionClipPoints.FirstPoint.Second)
+                ; расчёт первой разности с очищенным Carry и оборачиванием до слова.
                 OR A
                 SBC HL, BC
                 EX DE, HL
-                ; Чтение аргументов второго вычитания для первого операнда HL.
-                LD BC, @ActionClipProductConst.ZeroBound
-                LD HL, (@ActionClipPoints.FirstPoint.First)
+                ; чтение аргументов второго вычитания для первого операнда HL.
+                LD BC, ActionClipProductConst.ZeroBound
+                LD HL, (ActionClipPoints.FirstPoint.First)
                 OR A
                 SBC HL, BC
-                ; Расчёт полного произведения настоящим MultiplySigned16 с исходным исключением 8000.
-                CALL @Action.MultiplySigned16.Entry
-                ; Сохранение младшего слова результата в существующем выходном слоте.
-                LD (@ActionClipProductsData.TopProduct.LowWord), DE
-                ; Сохранение старшего слова, четыре исходных байта результата не переставляются.
-                LD (@ActionClipProductsData.TopProduct.HighWord), HL
+                ; расчёт полного произведения настоящим MultiplySigned16 с исходным исключением 8000.
+                CALL Action.MultiplySigned16.Entry
+                ; сохранение младшего слова результата в существующем выходном слоте.
+                LD (ActionClipProductsData.TopProduct.LowWord), DE
+                ; сохранение старшего слова, четыре исходных байта результата не переставляются.
+                LD (ActionClipProductsData.TopProduct.HighWord), HL
                 RET
 
                 endmodule

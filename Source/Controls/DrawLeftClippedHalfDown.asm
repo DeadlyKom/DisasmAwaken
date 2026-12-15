@@ -1,8 +1,8 @@
                 module Controls
                 module DrawLeftClippedHalfDown
-                ; Документация [алгоритм и проверка](../../Docs/ControlsClippedCircleHalf.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsClippedCircleHalf.md)
                 ; -----------------------------------------
-                ; Рисование нижней половины с неподвижной левой границей и переходом к двум криволинейным краям
+                ; рисование нижней половины с неподвижной левой границей и переходом к двум криволинейным краям
                 ; исходная запись 22, банк 1, смещения #11B6..#11CA
                 ; In:
                 ;   HL указывает правый край строки 0..95 линейного растра 8000..8BFF, DE задаёт E как младший адрес левого края, входной D произвольный
@@ -32,22 +32,22 @@
                 ;   порог проверен для всех байтов на выбранных краях, все AF перебраны на вертикальном выходе каждого входа, полный набор геометрии не исчерпан
                 ;   точные состояния и изменяемые адреса перечислены в ControlsClippedCircleHalf.md, R, кратность пиксельных записей, IRQ, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Сохранение исходного AF для обычного и нелокального выхода, включая пути с активным EXX.
+                ; сохранение исходного AF для обычного и нелокального выхода, включая пути с активным EXX.
 Entry:          PUSH AF
-                ; Создание нулевой ошибки, Bprime=FF и Dprime=0 с сохранением входных кода X и начального Y.
+                ; создание нулевой ошибки, Bprime=FF и Dprime=0 с сохранением входных кода X и начального Y.
                 EXX
                 LD HL, #0000
                 LD D, H
-                LD B, @ControlsCircleHalfConst.NegativeXHigh
+                LD B, ControlsCircleHalfConst.NegativeXHigh
                 EXX
-                ; Выбор нижнего направления строк без изменения порога Aprime.
-                LD A, @ControlsCircleHalfConst.DirectionDown
-                LD (@ControlsCircleWork.Value.Direction), A
-                ; Чтение общего Mode перед ядром, исходный AF уже сохранён и будет восстановлен на возврате.
-                LD A, (@ControlsCircleWork.Value.Mode)
+                ; выбор нижнего направления строк без изменения порога Aprime.
+                LD A, ControlsCircleHalfConst.DirectionDown
+                LD (ControlsCircleWork.Value.Direction), A
+                ; чтение общего Mode перед ядром, исходный AF уже сохранён и будет восстановлен на возврате.
+                LD A, (ControlsCircleWork.Value.Mode)
                 AND A
-                ; Передача в ядро с неподвижным левым краем, снятие отсечения определяется последующим сравнением Aprime и Cprime.
-                JP @Controls.LeftClippedCircleCore.Entry
+                ; передача в ядро с неподвижным левым краем, снятие отсечения определяется последующим сравнением Aprime и Cprime.
+                JP Controls.LeftClippedCircleCore.Entry
 
                 endmodule
                 endmodule

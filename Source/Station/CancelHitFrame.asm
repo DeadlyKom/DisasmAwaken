@@ -1,10 +1,10 @@
                 module Station
                 module CancelHitFrame
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [интерактивная геометрия и стековые выходы](../../Docs/TrackGeometry.md)
-                ; Проверка входов [GeometryReturnEntriesVerification.json](../../Tools/Disasm/Reports/GeometryReturnEntriesVerification.json)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [интерактивная геометрия и стековые выходы](../../Docs/TrackGeometry.md)
+                ; проверка входов [GeometryReturnEntriesVerification.json](../../Tools/Disasm/Reports/GeometryReturnEntriesVerification.json)
                 ; -----------------------------------------
-                ; Удаление двух слов кадра попадания перед возвратом без изменения геометрии
+                ; удаление двух слов кадра попадания перед возвратом без изменения геометрии
                 ; исходная запись 4, файловые смещения #6A15..#6A16
                 ; In:
                 ;   на SP находятся FGeometryHitFrame и за ним FPointerGuardFrame
@@ -24,7 +24,7 @@
                 ; отбрасывание FGeometryHitFrame перед возвратом без действия
 Entry:          POP BC
                 POP BC
-                ; JP @Station.ReturnGeometry.Entry, продолжение в ReturnGeometry.asm
+                ; JP Station.ReturnGeometry.Entry, продолжение в ReturnGeometry.asm
 
                 endmodule
                 endmodule

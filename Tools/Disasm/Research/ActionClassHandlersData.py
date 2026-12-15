@@ -41,7 +41,8 @@ def render(source):
 
 
 def parse(text):
-    for address,name in KNOWN_HANDLERS.items():text=text.replace('@'+name,'#'+format(address,'04X'))
+    for address,name in KNOWN_HANDLERS.items():
+        text=re.sub(r'@?'+re.escape(name)+r'(?![\w.])', '#'+format(address,'04X'), text)
     clean=[line.partition(';')[0].strip() for line in text.splitlines()];clean=[line for line in clean if line]
     assert clean.pop(0)=='module ActionClassHandlers' and clean.pop(0)=='assert $ == #64F0'
     for label in TABLE[6]:

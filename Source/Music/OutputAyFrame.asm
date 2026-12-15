@@ -1,8 +1,8 @@
                 module Music
                 module OutputAyFrame
-                ; Документация [огибающая и вывод AY](../../Docs/MusicAyOutput.md)
+                ; документация [огибающая и вывод AY](../../Docs/MusicAyOutput.md)
                 ; -----------------------------------------
-                ; Расчёт общей огибающей, восстановление стека и вывод регистров AY
+                ; расчёт общей огибающей, восстановление стека и вывод регистров AY
                 ; исходная запись 10, файловые смещения #07EB..#087B
                 ; In:
                 ;   HL, DE и BC будут перенесены в альтернативные пары начальным EXX
@@ -40,31 +40,31 @@ Entry:          EXX
                 ; добавление текущего шестнадцатибитового смещения огибающей
                 ADD HL, DE
                 ; запись периода текущего кадра до обновления шага скольжения
-                LD (@MusicAyState.EnvelopePeriod), HL
+                LD (MusicAyState.EnvelopePeriod), HL
                 ; чтение счётчика до очередного шага скольжения огибающей
                 LD A, #00
                 ; расчёт уменьшенного байтового счётчика огибающей
                 DEC A
-                JP M, @Music.OutputAyFrame.FlushAy                              ; переход, если результат DEC отрицателен, сохранить счётчик и смещение огибающей
+                JP M, .FlushAy                                                  ; переход, если результат DEC отрицателен, сохранить счётчик и смещение огибающей
 
-                JR NZ, @Music.OutputAyFrame.StoreEnvDelay                       ; переход, если уменьшенный счётчик ненулевой, сохранить его без применения шага
+                JR NZ, .StoreEnvDelay                                           ; переход, если уменьшенный счётчик ненулевой, сохранить его без применения шага
 
                 ; чтение шага и прибавление к прежнему смещению для следующего кадра
                 LD HL, #0000
                 ADD HL, DE
                 ; сохранение нового смещения, текущий период уже записан в буфер AY
-                LD (@MusicEnvelopeState.SlideOffset), HL
+                LD (MusicEnvelopeState.SlideOffset), HL
                 ; чтение задержки перезагрузки после применения шага
                 LD A, #00
                 ; сохранение уменьшенного либо перезагруженного счётчика огибающей
-StoreEnvDelay:  LD (@MusicEnvelopeState.SlideCounter), A
+.StoreEnvDelay  LD (MusicEnvelopeState.SlideCounter), A
                 ; восстановление настоящего стека после использования SP для данных синтеза
-FlushAy:        LD SP, #0000
+.FlushAy        LD SP, #0000
                 ; подготовка старших байтов портов выбора и данных AY
                 LD DE, #FFBF
                 ; выбор порта FFFD и начала четырнадцатибайтового буфера AY
                 LD BC, #FFFD
-                LD HL, @MusicAyState.Registers
+                LD HL, MusicAyState.Registers
                 ; последовательный вывод тональных регистров AY0..5, OUTI использует зеркало BEFD
                 OUT (C), L
                 LD B, E
@@ -94,7 +94,7 @@ FlushAy:        LD SP, #0000
                 ; чтение вклада шума из IXH перед прибавлением базового шума
                 LD A, IXH
                 ; сохранение вклада шума для исходного операнда следующего кадра
-                LD (@MusicAyState.NoiseSeed), A
+                LD (MusicAyState.NoiseSeed), A
                 ; расчёт шума как байтовой суммы вклада сэмплов и базового значения
                 ADD A, (HL)
                 LD B, E
@@ -131,7 +131,7 @@ FlushAy:        LD SP, #0000
                 LD A, (HL)
                 ; проверка наличия новой формы огибающей
                 OR A
-                JR Z, @Music.AdvancePatternBC.Entry                             ; переход, если форма равна нулю, пропустить аппаратную запись AY13
+                JR Z, Music.AdvancePatternBC.Entry                              ; переход, если форма равна нулю, пропустить аппаратную запись AY13
 
                 ; вывод ненулевой формы и очистка её однократного буфера
                 LD B, D
@@ -139,7 +139,7 @@ FlushAy:        LD SP, #0000
                 LD B, E
                 OUT (C), A
                 LD (HL), #00
-                ; JP @Music.AdvancePatternBC.Entry, продолжение в AdvancePatternBC.asm
+                ; JP Music.AdvancePatternBC.Entry, продолжение в AdvancePatternBC.asm
 
                 endmodule
                 endmodule

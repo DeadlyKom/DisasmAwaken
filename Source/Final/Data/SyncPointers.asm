@@ -1,5 +1,5 @@
                 module FinalSyncPointers
-                ; Документация [физические поля и потребители](../../../Docs/FinalSyncAndPreviewRecord.md)
+                ; документация [физические поля и потребители](../../../Docs/FinalSyncAndPreviewRecord.md)
                 assert $ == #62A5
                 ; -----------------------------------------
                 ; исходная физическая запись Value

@@ -1,8 +1,8 @@
                 module Action
                 module ConfigureClass4Link
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass4Link.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass4Link.md)
                 ; -----------------------------------------
-                ; Подстановка и выбор связи среди классов 5 и 14 после аппаратного порога
+                ; подстановка и выбор связи среди классов 5 и 14 после аппаратного порога
                 ; исходная запись 17, адреса 65AD..65C5
                 ; In:
                 ;   HL, DE, BC числовых аргументов не задают, AF задаёт входной Carry ранней подстановки, IX указывает доступную FActionRecord
@@ -35,24 +35,24 @@
                 ;   после подстановки FF чтение R перед непосредственным CP происходит через 8 M1, после нуля через 14 M1
                 ;   1024 дополнительных сценария этого входа проверяют все ClassCode первой активной записи, подстановки 0 и FF, выход по порогу и достижение фильтра
                 ; -----------------------------------------
-                ; Применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
-Entry:          CALL @Action.CopyRecordLinkOverride.Entry
+                ; применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
+Entry:          CALL Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
-                ; Проверка аппаратного R перед фильтром классов 5 и 14.
+                ; проверка аппаратного R перед фильтром классов 5 и 14.
                 LD A, R
-                CP @ActionClass9Const.FlagThreshold
-                ; Обновление StateCode и LinkedIndex до проверки Carry исходного сравнения.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
+                CP ActionClass9Const.FlagThreshold
+                ; обновление StateCode и LinkedIndex до проверки Carry исходного сравнения.
+                LD (IX + FActionRecord.StateCode), ActionClass0Const.LinkedState
+                LD (IX + FActionRecord.LinkedIndex), ActionClass9Const.NoLinkIndex
                 RET C                                                           ; выход, если прочитанный R меньше 70, оставить StateCode=02 и LinkedIndex=FF
 
-                ; Поиск первого класса 5 либо 14 настоящим фильтром.
-                CALL @Action.FindRecordClass5Or14.Entry
+                ; поиск первого класса 5 либо 14 настоящим фильтром.
+                CALL Action.FindRecordClass5Or14.Entry
                 RET Z                                                           ; выход, если фильтр классов 5 и 14 вернул Z, оставить LinkedIndex=FF
 
-                ; Сохранение индекса после NZ фильтра.
-                LD (IX + @FActionRecord.LinkedIndex), A
+                ; сохранение индекса после NZ фильтра.
+                LD (IX + FActionRecord.LinkedIndex), A
                 RET
 
                 endmodule

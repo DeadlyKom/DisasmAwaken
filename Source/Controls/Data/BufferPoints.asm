@@ -1,5 +1,5 @@
                 module ControlsBufferPoints
-                ; Документация [генератор и XOR-точки](../../../Docs/ControlsBufferPoints.md)
+                ; документация [генератор и XOR-точки](../../../Docs/ControlsBufferPoints.md)
                 assert $ == #C500
                 ; -----------------------------------------
                 ; исходная физическая запись Point00

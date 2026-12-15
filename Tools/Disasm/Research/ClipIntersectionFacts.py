@@ -28,7 +28,7 @@ for address,(name,cached,product,axis,den_axis,boundary) in DETAILS.items():
    'BC соответствует DivideSigned32To16, его исходный BC берётся от Compute'+product.replace('Product','ClipProduct')+' либо от вызывающего UseProduct',
    'A и OutputSize равны (прежний OutputSize+2) modulo 256, F от второго INC L с сохранённым Carry ветви преобразования',
    'Carry равен '+('1 только на ветви сохранения младшего Y, иначе 0' if vertical else '0 во всех ветвях X'),
-   "HL', DE', BC' сохранены, AF' соответствует DivideSigned32To16 с Carry от F перед начальным EX AF,AF'",
+   "HL', DE', BC' сохранены, AF' соответствует DivideSigned32To16 с Carry от F перед начальным EX AF, AF'",
    'IXH сохраняет вход делителя, IXL равно числу отрицательных аргументов деления минус один по модулю 256',
    'IY, I и IFF сохранены, SP обычного возврата равен входному SP+2'],
   ["HL, DE, BC, AF, AF', IX, SP, R, два байта MapClipState.Output и MapClipWork.OutputSize",

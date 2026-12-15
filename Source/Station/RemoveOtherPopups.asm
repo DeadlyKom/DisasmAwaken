@@ -1,9 +1,9 @@
                 module Station
                 module RemoveOtherPopups
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [исключение выбранного элемента и позиция контекстного меню](../../Docs/PopupItems.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [исключение выбранного элемента и позиция контекстного меню](../../Docs/PopupItems.md)
                 ; -----------------------------------------
-                ; Удаление обработчиков группы #20 с сохранением исключённого индекса и перезапуском поиска
+                ; удаление обработчиков группы #20 с сохранением исключённого индекса и перезапуском поиска
                 ; исходная запись 4, файловые смещения #3E1F..#3E4D
                 ; In:
                 ;   DrawListState.HeadOperand содержит список указателей с ограничителем старшего байта 1
@@ -33,9 +33,9 @@
                 ;   удаление не рисует фон и не закрывает ActiveItemState.Callback, оно только меняет список и запрос перестроения
                 ; -----------------------------------------
                 ; выбор головы списка для первого прохода и для каждого повторного поиска после удаления
-Entry:          LD HL, (@DrawListState.HeadOperand)
+Entry:          LD HL, (DrawListState.HeadOperand)
                 ; проверка старшего байта очередного указателя на ограничитель 1
-NextEntry:      INC HL
+.NextEntry      INC HL
                 LD B, (HL)
                 DEC B
                 RET Z                                                           ; выход, если старший байт равен 1, больше нет проверяемых обработчиков
@@ -54,32 +54,32 @@ NextEntry:      INC HL
                 ; сохранение адреса записи списка на время сравнения индекса и чтения Flags
                 PUSH HL
                 ; чтение изменяемого SkippedIndex, Dispatcher записывает выбранный индекс вместо исходного #FFF0
-                LD HL, @PopupConst.NoSelection
+                LD HL, PopupConst.NoSelection
                 ; очистка Carry перед точным сравнением двух шестнадцатибитных индексов
                 XOR A
                 ; расчёт разности SkippedIndex и индекса текущего обработчика
                 SBC HL, DE
-                JR Z, @Station.RemoveOtherPopups.CheckGroup                     ; переход, если текущий индекс исключён, проверить принудительную нулевую группу без чтения Flags
+                JR Z, .CheckGroup                                               ; переход, если текущий индекс исключён, проверить принудительную нулевую группу без чтения Flags
 
                 ; выбор поля Flags по текущему индексу через общий адресный помощник
                 LD L, E
                 LD H, D
-                CALL @Station.GetItemFlags.Entry
+                CALL Station.GetItemFlags.Entry
                 LD A, (HL)
                 ; выделение трёхбитового поля группы из Flags
-                AND @InterfaceFlags.GroupMask
+                AND InterfaceFlags.GroupMask
                 ; проверка точного кода группы #20, другие группы сохраняются
-CheckGroup:     CP @PopupConst.GroupCode
+.CheckGroup     CP PopupConst.GroupCode
                 ; возврат адреса записи и переход к следующему указателю
                 POP HL
                 INC HL
                 INC HL
-                JP NZ, @Station.RemoveOtherPopups.NextEntry                     ; переход, если группа не равна #20, продолжить просмотр без удаления
+                JP NZ, .NextEntry                                               ; переход, если группа не равна #20, продолжить просмотр без удаления
 
                 ; удаление найденного индекса фиксированным сдвигом с обнулением EventEnabled
-                CALL @Station.DropItemDraw.Entry
+                CALL Station.DropItemDraw.Entry
                 ; перезапуск поиска от головы, прежние адреса указателей после сдвига уже не используются
-                JP @Station.RemoveOtherPopups.Entry
+                JP Station.RemoveOtherPopups.Entry
 
                 endmodule
                 endmodule

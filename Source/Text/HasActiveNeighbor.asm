@@ -1,9 +1,9 @@
                 module Text
                 module HasActiveNeighbor
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [точные границы поиска, пропуск выбранного элемента и флаги](../../Docs/ActiveNeighbors.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [точные границы поиска, пропуск выбранного элемента и флаги](../../Docs/ActiveNeighbors.md)
                 ; -----------------------------------------
-                ; Поиск активного соседа по двум кодированным границам первого набора
+                ; поиск активного соседа по двум кодированным границам первого набора
                 ; исходная запись 5, файловые смещения #051A..#0557
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним возврат, старший байт игнорируется
@@ -31,9 +31,9 @@
                 ;   игровая семантика зависимостей и конкретных пар границ ещё не установлена
                 ; -----------------------------------------
                 ; выбор первой таблицы пар границ в BC
-Entry:          LD BC, @EquipmentNeighborBounds.Row00.Left
+Entry:          LD BC, EquipmentNeighborBounds.Row00.Left
                 ; выбор первой базы проверяемых значений в DE
-                LD DE, @EquipmentListData.Quantities
+                LD DE, EquipmentListData.Quantities
                 ; чтение слова индекса поверх возврата, общий вход принимает две базы
 ScanAtBases:    POP HL
                 ; отбрасывание старшего байта индекса
@@ -59,24 +59,24 @@ ScanAtBases:    POP HL
                 DEC C
                 ; проверка исчерпания отрицательного левого счётчика увеличением к нулю
 CheckLeftCount: INC C
-                JR Z, @Text.HasActiveNeighbor.BeginRight                        ; переход, если левый счётчик достиг нуля, начать поиск справа
+                JR Z, Text.HasActiveNeighbor.BeginRight                         ; переход, если левый счётчик достиг нуля, начать поиск справа
 
                 ; переход к предыдущему значению, выбранный элемент не проверяется
                 DEC HL
                 LD A, (HL)
                 ; проверка старшего разряда кодированного левого значения
                 OR A
-                JP P, @Text.HasActiveNeighbor.TestLeftValue                     ; переход, если bit7 снят, проверить исходное левое значение
+                JP P, Text.HasActiveNeighbor.TestLeftValue                      ; переход, если bit7 снят, проверить исходное левое значение
 
                 ; декодирование левого значения инверсией, FF превращается в ноль
                 CPL
                 ; проверка активности после декодирования
 TestLeftValue:  OR A
-                JR Z, @Text.HasActiveNeighbor.CheckLeftCount                    ; переход, если левый сосед неактивен, продолжить поиск назад
+                JR Z, Text.HasActiveNeighbor.CheckLeftCount                     ; переход, если левый сосед неактивен, продолжить поиск назад
 
                 ; восстановление адреса выбранного элемента при найденном левом соседе
                 POP HL
-                JR @Text.HasActiveNeighbor.ReturnResult
+                JR Text.HasActiveNeighbor.ReturnResult
 
                 ; восстановление выбранного адреса перед правым поиском
 BeginRight:     POP HL
@@ -88,20 +88,20 @@ BeginRight:     POP HL
                 INC C
                 ; проверка исчерпания правого счётчика уменьшением к нулю
 CheckRightCount:DEC C
-                JR Z, @Text.HasActiveNeighbor.ReturnResult                      ; переход, если правый счётчик достиг нуля, вернуть отсутствие активного соседа
+                JR Z, Text.HasActiveNeighbor.ReturnResult                       ; переход, если правый счётчик достиг нуля, вернуть отсутствие активного соседа
 
                 ; переход к следующему значению без проверки выбранного элемента
                 INC HL
                 LD A, (HL)
                 ; проверка старшего разряда кодированного правого значения
                 OR A
-                JP P, @Text.HasActiveNeighbor.TestRightValue                    ; переход, если bit7 снят, проверить исходное правое значение
+                JP P, Text.HasActiveNeighbor.TestRightValue                     ; переход, если bit7 снят, проверить исходное правое значение
 
                 ; декодирование правого значения инверсией
                 CPL
                 ; проверка активности правого значения после декодирования
 TestRightValue: OR A
-                JR Z, @Text.HasActiveNeighbor.CheckRightCount                   ; переход, если правый сосед неактивен, продолжить поиск вперёд
+                JR Z, Text.HasActiveNeighbor.CheckRightCount                    ; переход, если правый сосед неактивен, продолжить поиск вперёд
 
                 ; выбор результата 0 без изменения флагов последней проверки
 ReturnResult:   LD DE, #0000

@@ -1,9 +1,9 @@
                 module Station
                 module DescribeKeyBanked
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [точная формула ключа и банковый договор](../../Docs/WorldSignature.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [точная формула ключа и банковый договор](../../Docs/WorldSignature.md)
                 ; -----------------------------------------
-                ; Характеристика числового ключа через банк 1 с сохранением AF результата
+                ; характеристика числового ключа через банк 1 с сохранением AF результата
                 ; исходная запись 4, файловые смещения #446E..#447F
                 ; In:
                 ;   HL - FirstWord, DE - SecondWord, BC сохраняемый контекст, AF - A Variant=0..255
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   HL - H код строя 0..3 внутри трёх политических областей либо 4 вне них, L уровень 1..16
                 ;   DE - D код политической области 0..3, E код типа экономики 0..3, BC сохранён
-                ;   AF - A число планет системы 0..6, max((((FirstWord.high XOR FirstWord.low XOR SecondWord.high XOR SecondWord.low) AND 7)-1),0)
+                ;   AF - A число планет системы 0..6, max((((FirstWord.high XOR FirstWord.low XOR SecondWord.high XOR SecondWord.low) AND 7)-1), 0)
                 ;   если XOR AND 7 равен 0, F=#44, если 1, F=#42, иначе F=#02, Z означает A=0
                 ;   рабочий FSignatureKey по #631C содержит состояние после Variant+1 шагов
                 ;   HL', DE', BC' сохранены
@@ -33,16 +33,16 @@
 Entry:          EX AF, AF'
                 ; выбор банка 1 с MAP и принудительного ROM 1
                 LD A, #11
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; восстановление входного Variant после записи порта
                 EX AF, AF'
                 ; получение числовой характеристики настоящим кодом MAP в банке 1
-                CALL @Map.DescribeKey.Entry
+                CALL Map.DescribeKey.Entry
                 ; сохранение итоговых A и F вокруг возврата станционного банка
                 EX AF, AF'
                 ; возврат банка 0 без восстановления произвольного исходного номера
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; возврат AF характеристики, результат выбора страницы остаётся в AF'
                 EX AF, AF'
                 RET

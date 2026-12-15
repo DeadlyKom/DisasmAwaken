@@ -1,8 +1,8 @@
                 module Action
                 module ToggleTargetRequest
-                ; Документация [команды захватов и наведения](../../Docs/ActionTargetCommands.md)
+                ; документация [команды захватов и наведения](../../Docs/ActionTargetCommands.md)
                 ; -----------------------------------------
-                ; Переключение младшего бита запроса наведения с двумя сообщениями
+                ; переключение младшего бита запроса наведения с двумя сообщениями
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 72E2..7316
                 ; In:
                 ;   HL, DE и BC задают сохраняемый контекст, AF входного аргумента не задаёт
@@ -25,19 +25,19 @@
                 ;   внутренний вход QueueEnabled не проверяет задержку и не меняет Request, QueueModeName только ставит вторую строку
                 ;   переход из клавиатурного обработчика 7439 на 72F2 является отдельным внутренним входом переключения, родительский договор целиком ему не приписывается
                 ; -----------------------------------------
-                ; Проверка задержки перед изменением запроса наведения.
-Entry:          LD A, (@ActionMissileLaunchState.CommandDelay)
+                ; проверка задержки перед изменением запроса наведения.
+Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 AND A
                 RET NZ                                                          ; выход, если CommandDelay ненулевой, Request сохранить
 
-                ; Выбор исходного звукового потока принятой команды.
-                LD HL, @ActionMissileCreateConst.ActionSound
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Обновление задержки принятой команды.
+                ; выбор исходного звукового потока принятой команды.
+                LD HL, ActionMissileCreateConst.ActionSound
+                LD (ActionAyEffectState.CursorA), HL
+                ; обновление задержки принятой команды.
                 LD A, #07
-                LD (@ActionMissileLaunchState.CommandDelay), A
+                LD (ActionMissileLaunchState.CommandDelay), A
                 ; -----------------------------------------
-                ; Переключение запроса без проверки задержки и настройки звука
+                ; переключение запроса без проверки задержки и настройки звука
                 ; In:
                 ;   HL, DE, BC, AF, альтернативные регистры, IX и IY задают контекст вызывающего
                 ;   банк 0 выбран, paging разблокирован, очередь Controls банка 1 соответствует QueueTextItemBank1
@@ -56,21 +56,21 @@ Entry:          LD A, (@ActionMissileLaunchState.CommandDelay)
                 ;   модель проверяет постановку сообщений, дальнейший вывод и нативное исполнение не подтверждены
                 ;   полная очередь может молча отклонить каждый запрос, прежняя конфигурация paging не восстанавливается
                 ; -----------------------------------------
-                ; Обновление только бита 0 Request, остальные разряды не нормализуются.
-ToggleRequest:  LD A, (@ActionAimFollowState.Request)
+                ; обновление только бита 0 Request, остальные разряды не нормализуются.
+ToggleRequest:  LD A, (ActionAimFollowState.Request)
                 XOR #01
-                LD (@ActionAimFollowState.Request), A
-                JR NZ, @Action.ToggleTargetRequest.QueueEnabled                 ; переход, если новый Request ненулевой, поставить сообщение о включении
+                LD (ActionAimFollowState.Request), A
+                JR NZ, Action.ToggleTargetRequest.QueueEnabled                  ; переход, если новый Request ненулевой, поставить сообщение о включении
 
-                ; Передача сообщения о выключении с сохранением DE вызывающего.
+                ; передача сообщения о выключении с сохранением DE вызывающего.
                 PUSH DE
-                LD DE, @ControlsFlightText.ModeDisabled
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.ModeDisabled
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                JR @Action.ToggleTargetRequest.QueueModeName
+                JR Action.ToggleTargetRequest.QueueModeName
 
                 ; -----------------------------------------
-                ; Безусловная постановка сообщения о включении и названия режима
+                ; безусловная постановка сообщения о включении и названия режима
                 ; In:
                 ;   HL, DE, BC, AF, альтернативные регистры, IX и IY задают контекст вызывающего
                 ;   банк 0 выбран, paging разблокирован, очередь Controls банка 1 соответствует QueueTextItemBank1
@@ -87,13 +87,13 @@ ToggleRequest:  LD A, (@ActionAimFollowState.Request)
                 ;   модель проверяет постановку сообщений, дальнейший вывод и нативное исполнение не подтверждены
                 ;   полная очередь может молча отклонить каждый запрос, прежняя конфигурация paging не восстанавливается
                 ; -----------------------------------------
-                ; Передача сообщения о включении с сохранением DE вызывающего.
+                ; передача сообщения о включении с сохранением DE вызывающего.
 QueueEnabled:   PUSH DE
-                LD DE, @ControlsFlightText.ModeEnabled
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.ModeEnabled
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 ; -----------------------------------------
-                ; Постановка только названия режима наведения
+                ; постановка только названия режима наведения
                 ; In:
                 ;   HL, DE, BC, AF, альтернативные регистры, IX и IY задают контекст вызывающего
                 ;   банк 0 выбран, paging разблокирован, очередь Controls банка 1 соответствует QueueTextItemBank1
@@ -110,10 +110,10 @@ QueueEnabled:   PUSH DE
                 ;   модель проверяет постановку сообщений, дальнейший вывод и нативное исполнение не подтверждены
                 ;   полная очередь может молча отклонить каждый запрос, прежняя конфигурация paging не восстанавливается
                 ; -----------------------------------------
-                ; Передача названия режима отдельным запросом, отказ первой строки не проверяется.
+                ; передача названия режима отдельным запросом, отказ первой строки не проверяется.
 QueueModeName:  PUSH DE
-                LD DE, @ControlsFlightText.Targeting
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.Targeting
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 RET
 

@@ -1,10 +1,10 @@
                 module Controls
                 module BuildParameterTables
-                ; Физические поля [очередь и параметры](../../Docs/ActionQueueParameterPhysicalData.md)
-                ; Физические входы [управления и зерно](../../Docs/ActionInputContextData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ControlsParameterTables.md)
+                ; физические поля [очередь и параметры](../../Docs/ActionQueueParameterPhysicalData.md)
+                ; физические входы [управления и зерно](../../Docs/ActionInputContextData.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsParameterTables.md)
                 ; -----------------------------------------
-                ; Формирование пятнадцати параметров и девяти строковых значений по зерну и исходным таблицам
+                ; формирование пятнадцати параметров и девяти строковых значений по зерну и исходным таблицам
                 ; исходная запись 23, банк 1, смещения #0332..#03BB
                 ; In:
                 ;   HL, DE, BC и AF основных аргументов не задают, первое зерно читается из SeedFirst, второе из SeedSecond, управляющий байт из StepControl
@@ -32,23 +32,23 @@
                 ;   пятнадцать полей имеют имена по доказанным потребителям ApplyParameterSet, полный игровой смысл Unknown11 не установлен
                 ;   маршруты полей описаны в ActionApplyParameters.md, физический набор находится в Action/Data/ParameterSet.asm
                 ;   девять ClassLimits меняют операнды CP выбора классов 0..8 ScheduleSpawn, первая граница сравнивает скорректированное значение
-                ; Потребитель порогов [выбор класса](../../Docs/ActionSpawnSchedule.md)
-                ; Адреса записей [проверка длины временного модуля](../../Docs/ControlsTemporaryModule.md#наблюдение-косвенных-записей-построителя-параметров)
+                ; потребитель порогов [выбор класса](../../Docs/ActionSpawnSchedule.md)
+                ; адреса записей [проверка длины временного модуля](../../Docs/ControlsTemporaryModule.md#наблюдение-косвенных-записей-построителя-параметров)
                 ; -----------------------------------------
                 ; загрузка двух слов зерна и числа шагов из существующего контекста
-Entry:          LD HL, (@ControlsParameterTablesState.SeedFirst)
-                LD DE, (@ControlsParameterTablesState.SeedSecond)
-                LD A, (@ControlsParameterTablesState.StepControl)
+Entry:          LD HL, (ControlsParameterTablesState.SeedFirst)
+                LD DE, (ControlsParameterTablesState.SeedSecond)
+                LD A, (ControlsParameterTablesState.StepControl)
                 ; формирование числовых индексов настоящей цепочкой классификатора и генератора
-                CALL @Controls.BuildSeededIndices.Entry
+                CALL Controls.BuildSeededIndices.Entry
                 ; обновление операнда LD A, n по 688A общего ядра ACTION индексом свёртки зерна
-                LD (@ControlsParameterTablesState.SeedIndex), A
+                LD (ControlsParameterTablesState.SeedIndex), A
                 ; проверка нулевого индекса свёртки перед выбором группы шаблонов
                 OR A
-                JR NZ, @Controls.BuildParameterTables.SelectTemplates           ; переход, если индекс свёртки ненулевой, использовать вычисленную группу H
+                JR NZ, Controls.BuildParameterTables.SelectTemplates            ; переход, если индекс свёртки ненулевой, использовать вычисленную группу H
 
                 ; выбор DefaultGroup для нулевого индекса свёртки
-                LD H, @ControlsParameterTablesConst.DefaultGroup
+                LD H, ControlsParameterTablesConst.DefaultGroup
                 ; вычисление смещения группы как 16*H, диапазон H=0..4 исключает циклическое переполнение
 SelectTemplates:LD A, H
                 RLCA
@@ -63,55 +63,55 @@ SelectTemplates:LD A, H
                 ; сохранение группового смещения для последующего строкового шаблона
                 PUSH DE
                 ; вычисление указателя выбранного шаблона параметров без дублирования перекрытых байтов
-                LD HL, @ControlsParameterTablesConst.ValueTemplates
+                LD HL, ControlsParameterTablesConst.ValueTemplates
                 ADD HL, DE
                 EX DE, HL
                 ; сохранение среднего индекса C для последующего перехода в альтернативный BC
                 PUSH BC
                 ; выбор первого кода наклона физической трёхбайтовой записи
-                LD HL, @ControlsParameterCoefficients.Field00.SlopeCode
+                LD HL, ControlsParameterCoefficients.Field00.SlopeCode
                 ; подготовка выхода на 15 последовательных байтов Parameters
-                LD IX, @ControlsParameterTablesState.Parameters
-                LD A, @ControlsParameterTablesConst.RecordCount
+                LD IX, ControlsParameterTablesState.Parameters
+                LD A, ControlsParameterTablesConst.RecordCount
                 ; сохранение счётчика полей в альтернативном AF на время вычисления значения
 BuildField:     EX AF, AF'
                 ; проверка знака кода наклона, исходные значения 01, 02 и FE задают ноль, плюс C и минус C
                 LD A, (HL)
                 AND A
-                JP P, @Controls.BuildParameterTables.ScalePositive              ; переход, если код наклона неотрицательный, обработать 01 либо 02
+                JP P, Controls.BuildParameterTables.ScalePositive               ; переход, если код наклона неотрицательный, обработать 01 либо 02
 
                 ; вычисление числа вычитаний как модуль отрицательного кода минус один
                 NEG
                 DEC A
-                JR Z, @Controls.BuildParameterTables.ShiftField                 ; переход, если число вычитаний нулевое, продолжить с нулевой величиной
+                JR Z, Controls.BuildParameterTables.ShiftField                  ; переход, если число вычитаний нулевое, продолжить с нулевой величиной
 
                 ; подготовка исходной отрицательной суммы, для FE выполняется одно вычитание C
                 LD B, A
                 XOR A
 SubtractSteps:  SUB C
-                DJNZ @Controls.BuildParameterTables.SubtractSteps
+                DJNZ Controls.BuildParameterTables.SubtractSteps
 
-                JR @Controls.BuildParameterTables.ShiftField
+                JR Controls.BuildParameterTables.ShiftField
 
                 ; вычисление числа сложений как положительный код минус один
 ScalePositive:  DEC A
-                JR Z, @Controls.BuildParameterTables.ShiftField                 ; переход, если код наклона равен 01, продолжить с нулевой величиной
+                JR Z, Controls.BuildParameterTables.ShiftField                  ; переход, если код наклона равен 01, продолжить с нулевой величиной
 
                 ; подготовка исходной положительной суммы, для 02 выполняется одно сложение C
                 LD B, A
                 XOR A
 AddSteps:       ADD A, C
-                DJNZ @Controls.BuildParameterTables.AddSteps
+                DJNZ Controls.BuildParameterTables.AddSteps
 
                 ; чтение ShiftMask, позиция единственной единицы задаёт число арифметических сдвигов
 ShiftField:     INC HL
                 LD B, (HL)
                 ; поиск младшей единицы ShiftMask с одновременным масштабированием знаковой суммы
 ShiftUntilOne:  RR B
-                JR C, @Controls.BuildParameterTables.AddBases                   ; переход, если младший проверяемый разряд ShiftMask установлен, масштабирование закончено
+                JR C, Controls.BuildParameterTables.AddBases                    ; переход, если младший проверяемый разряд ShiftMask установлен, масштабирование закончено
 
                 SRA A
-                JR @Controls.BuildParameterTables.ShiftUntilOne
+                JR Controls.BuildParameterTables.ShiftUntilOne
 
                 ; выбор поля Base текущего FParameterCoefficient и прибавление его к масштабированной величине
 AddBases:       DEC HL
@@ -122,7 +122,7 @@ AddBases:       DEC HL
                 ADD A, (HL)
                 EX DE, HL
                 ; обновление очередного физического байта Parameters
-                LD (IX + @ControlsParameterTablesConst.OutputByte), A
+                LD (IX + ControlsParameterTablesConst.OutputByte), A
                 ; переход к следующему шаблонному байту, выходному байту и коду наклона, физический шаг правила равен трём
                 INC DE
                 INC IX
@@ -134,7 +134,7 @@ AddBases:       DEC HL
                 EX AF, AF'
                 ; проверка числа оставшихся полей после записи очередного результата
                 DEC A
-                JP NZ, @Controls.BuildParameterTables.BuildField                ; переход, если обработаны ещё не все RecordCount полей
+                JP NZ, Controls.BuildParameterTables.BuildField                 ; переход, если обработаны ещё не все RecordCount полей
 
                 ; восстановление среднего индекса в альтернативный C, затем выбор ранее сохранённой группы строк
                 EXX
@@ -142,12 +142,12 @@ AddBases:       DEC HL
                 EXX
                 POP DE
                 ; вычисление указателя строкового шаблона RowTemplates+16*G
-                LD HL, @ControlsParameterTablesConst.RowTemplates
+                LD HL, ControlsParameterTablesConst.RowTemplates
                 ADD HL, DE
                 EX DE, HL
                 ; подготовка девяти записей ClassLimits с физическим шагом RowStride
-                LD HL, @ControlsParameterTablesState.ClassLimits
-                LD BC, @ControlsParameterTablesConst.RowStride
+                LD HL, ControlsParameterTablesState.ClassLimits
+                LD BC, ControlsParameterTablesConst.RowStride
                 ; обновление первой строки без прибавления среднего индекса
                 LD A, (DE)
                 LD (HL), A
@@ -155,7 +155,7 @@ AddBases:       DEC HL
                 INC DE
                 ; переход в альтернативный набор для счётчика восьми строк, этот EXX перед RET не компенсируется
                 EXX
-                LD B, @ControlsParameterTablesConst.ExtraRows
+                LD B, ControlsParameterTablesConst.ExtraRows
                 ; чтение следующего шаблонного байта через основной указатель и прибавление сохранённого среднего индекса
 WriteRows:      EXX
                 LD A, (DE)
@@ -167,7 +167,7 @@ WriteRows:      EXX
                 ADD HL, BC
                 INC DE
                 EXX
-                DJNZ @Controls.BuildParameterTables.WriteRows
+                DJNZ Controls.BuildParameterTables.WriteRows
 
                 RET
 

@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module FindModeCaption
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; поиск адреса подписи режима по двухбайтовой таблице
                 ; In:
@@ -20,14 +20,14 @@
 Entry:          ADD A, A
                 LD E, A
                 LD D, #00
-                LD HL, @ArchiveRunMenus.PentagonText
+                LD HL, ArchiveRunMenus.PentagonText
                 ADD HL, DE
                 LD E, (HL)
                 INC HL
                 LD D, (HL)
                 LD IXH, D
                 LD IXL, E
-                LD (@ArchiveRunMenus.ModeItem.Caption), DE
+                LD (ArchiveRunMenus.ModeItem.Caption), DE
                 RET
 
                 endmodule

@@ -1,8 +1,8 @@
                 module Action
                 module RequestYPositive
-                ; Документация [алгоритм и проверка](../../Docs/ActionKeyYPositive.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionKeyYPositive.md)
                 ; -----------------------------------------
-                ; Запрос увеличения управления Y с накопителем повтора и исходной знаковой границей
+                ; запрос увеличения управления Y с накопителем повтора и исходной знаковой границей
                 ; исходная запись 17, адреса 7776..7798
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают
@@ -25,31 +25,31 @@
                 ;   повтор клавиши зависит от числа вызовов и накопленного остатка, период в игровых кадрах здесь не устанавливается
                 ;   совместное пространство остальных входных регистров, IRQ, точные T, сборка и нативный запуск не проверялись
                 ; -----------------------------------------
-                ; Создание запрета затухания Y на текущий проход, даже без готовности накопителя.
-Entry:          LD A, @ActionControlKeyConst.One
-                LD (@ActionControlDecayState.YPrev), A
-                ; Расчёт накопленного повтора клавиши с сохранением остатка по модулю 256.
+                ; создание запрета затухания Y на текущий проход, даже без готовности накопителя.
+Entry:          LD A, ActionControlKeyConst.One
+                LD (ActionControlDecayState.YPrev), A
+                ; расчёт накопленного повтора клавиши с сохранением остатка по модулю 256.
                 LD A, #00
-                ADD A, @ActionControlKeyConst.YAdd
-                LD (@ActionControlDecayState.YStep1), A
-                ; Обновление накопителя противоположного направления, флаги текущего ADD сохраняются.
-                LD A, @ActionControlKeyConst.OppositeReset
-                LD (@ActionControlDecayState.YStep0), A
+                ADD A, ActionControlKeyConst.YAdd
+                LD (ActionControlDecayState.YStep1), A
+                ; обновление накопителя противоположного направления, флаги текущего ADD сохраняются.
+                LD A, ActionControlKeyConst.OppositeReset
+                LD (ActionControlDecayState.YStep0), A
                 RET NC                                                          ; выход, если накопитель не переполнился, управление пока не изменяется
 
-                ; Расчёт кандидата увеличения signed8 на единицу.
-                LD A, (@ControlsPointMotionState.YControl)
-                ADD A, @ActionControlKeyConst.One
-                JP P, @Action.RequestYPositive.CheckLimit                       ; переход, если кандидат неотрицательный, проверить его границу без подстановки
+                ; расчёт кандидата увеличения signed8 на единицу.
+                LD A, (ControlsPointMotionState.YControl)
+                ADD A, ActionControlKeyConst.One
+                JP P, .CheckLimit                                               ; переход, если кандидат неотрицательный, проверить его границу без подстановки
 
-                ; Создание исходного первого значения направления после смены знака либо его переполнения.
-                LD A, @ActionControlKeyConst.One
-                ; Проверка кандидата на исходную границу направления, прежнее значение при отказе сохраняется.
-CheckLimit:     CP @ActionControlKeyConst.XYPositive
+                ; создание исходного первого значения направления после смены знака либо его переполнения.
+                LD A, ActionControlKeyConst.One
+                ; проверка кандидата на исходную границу направления, прежнее значение при отказе сохраняется.
+.CheckLimit     CP ActionControlKeyConst.XYPositive
                 RET NC                                                          ; выход, если кандидат не меньше исключённой положительной границы, сохранить управление
 
-                ; Обновление управления разрешённым кандидатом без изменения флагов CP.
-                LD (@ControlsPointMotionState.YControl), A
+                ; обновление управления разрешённым кандидатом без изменения флагов CP.
+                LD (ControlsPointMotionState.YControl), A
                 RET
 
                 endmodule

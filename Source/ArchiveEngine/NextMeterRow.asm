@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module NextMeterRow
-                ; Документация [экранные индикаторы](../../Docs/ArchiveEngineMeters.md)
-                ; Договор и проверка [все входные адреса](../../Docs/ArchiveEngineMeters.md#полный-договор-перехода-строки)
+                ; документация [экранные индикаторы](../../Docs/ArchiveEngineMeters.md)
+                ; договор и проверка [все входные адреса](../../Docs/ArchiveEngineMeters.md#полный-договор-перехода-строки)
                 ; -----------------------------------------
                 ; переход на следующую строку растра с сохранением столбца
                 ; In:
@@ -10,7 +10,7 @@
                 ; Out:
                 ;   HL - сохранён
                 ;   DE - адрес следующей строки по исходной формуле, граница экрана не ограничивается
-                ;   BC - сохранён, AF - A и F от AND 7, ADD A,32 либо SUB 8 в зависимости от конечной ветви
+                ;   BC - сохранён, AF - A и F от AND 7, ADD A, 32 либо SUB 8 в зависимости от конечной ветви
                 ; флаг, Carry сброшен после AND, установлен при возврате после ADD, после SUB равен заёму из увеличенного D
                 ;   HL', DE', BC', AF', IX и IY сохранены, I, IM и IFF сохранены, выбранная страница не меняется
                 ;   SP после RET равен входному SP плюс 2, записей памяти нет
@@ -26,18 +26,18 @@
                 ; проверка перехода через последнюю строку текущего знакоместного ряда
 Entry:          INC D
                 LD A, D
-                AND @ArchiveEngineConst.CharLineMask
+                AND ArchiveEngineConst.CharLineMask
                 RET NZ                                                          ; выход, если следующая строка в том же знакоместном ряду
 
                 ; прибавление одного знакоместного ряда к младшему адресу
                 LD A, E
-                ADD A, @ArchiveEngineConst.CharRowBytes
+                ADD A, ArchiveEngineConst.CharRowBytes
                 LD E, A
                 RET C                                                           ; выход, если перенос уже перевёл адрес в следующую треть экрана
 
                 ; компенсация переноса в старшем байте внутри одной трети экрана
                 LD A, D
-                SUB @ArchiveEngineConst.CharHeight
+                SUB ArchiveEngineConst.CharHeight
                 LD D, A
                 RET
 

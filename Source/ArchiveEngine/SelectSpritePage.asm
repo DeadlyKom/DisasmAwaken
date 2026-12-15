@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module SelectSpritePage
-                ; Документация [договор BD](../../Docs/ArchiveEnginePaging.md#договор-выбора-страницы-bd)
+                ; документация [договор BD](../../Docs/ArchiveEnginePaging.md#договор-выбора-страницы-bd)
                 ; -----------------------------------------
                 ; выбор страницы по индексу одного из четырёх файлов BD
                 ; In:
@@ -31,10 +31,10 @@
                 ; преобразование индекса BD в логический код страницы
 Entry:          LD L, A
                 LD H, #00
-                LD DE, @ArchiveEnginePages.SpriteCodes
+                LD DE, ArchiveEnginePages.SpriteCodes
                 ADD HL, DE
                 LD A, (HL)
-                CALL @ArchiveEngine.SelectPage.Entry
+                CALL ArchiveEngine.SelectPage.Entry
                 RET
 
                 endmodule

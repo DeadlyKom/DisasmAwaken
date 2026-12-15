@@ -1,5 +1,5 @@
                 module ControlsSmallMaskSeeds
-                ; Документация [затравки и строки масок малых тел](../../../Docs/ControlsSmallMasks.md)
+                ; документация [затравки и строки масок малых тел](../../../Docs/ControlsSmallMasks.md)
                 assert $ == #D97E
                 ; -----------------------------------------
                 ; исходная физическая запись PrimaryR0

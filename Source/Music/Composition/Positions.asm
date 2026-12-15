@@ -1,5 +1,5 @@
                 module AntichristPositions
-                ; Документация [исходная композиция](../../../Docs/MusicComposition.md)
+                ; документация [исходная композиция](../../../Docs/MusicComposition.md)
                 assert $ == #E7C9
                 ; -----------------------------------------
                 ; исходная физическая запись Position00

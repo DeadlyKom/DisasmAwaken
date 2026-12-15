@@ -1,9 +1,9 @@
                 module Station
                 module FormatSettingsLabel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [дискриминатор настройки и две подписи загрузчика](../../Docs/SettingsLabels.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [дискриминатор настройки и две подписи загрузчика](../../Docs/SettingsLabels.md)
                 ; -----------------------------------------
-                ; Замена символов шаблона кодами числовых, N/Y и клавиатурных двухбайтовых настроек
+                ; замена символов шаблона кодами числовых, N/Y и клавиатурных двухбайтовых настроек
                 ; исходная запись 4, файловые смещения #4163..#4190
                 ; In:
                 ;   HL - сохраняемый контекст, DE - массив двухбайтовых FSettingWord, BC - существующая нультерминированная подпись
@@ -33,30 +33,30 @@ Entry:          PUSH HL
                 ; проверка следующего символа существующего шаблона для определения длины преобразования
 NextValue:      LD A, (BC)
                 AND A
-                JR Z, @Station.FormatSettingsLabel.Finish                       ; переход, если символ шаблона нулевой, закончить без чтения следующей настройки
+                JR Z, Station.FormatSettingsLabel.Finish                        ; переход, если символ шаблона нулевой, закончить без чтения следующей настройки
 
                 ; сохранение указателя назначения на время выбора представления и поиска клавиши
                 PUSH BC
                 ; чтение ValueOrRow очередного двухбайтового параметра
                 LD A, (DE)
                 ; проверка числового диапазона 0..126 перед маркерами и строками матрицы
-                CP @SettingsLabelConst.FirstRow
-                JR NC, @Station.FormatSettingsLabel.CheckMarker                 ; переход, если ValueOrRow не меньше #7F, проверить маркеры N/Y либо сигнатуру клавиши
+                CP SettingsLabelConst.FirstRow
+                JR NC, Station.FormatSettingsLabel.CheckMarker                  ; переход, если ValueOrRow не меньше #7F, проверить маркеры N/Y либо сигнатуру клавиши
 
                 ; расчёт одного символа числового параметра прибавлением кода нуля, десятичное разложение не выполняется
-                ADD A, @SettingsLabelConst.DigitZero
-                JR @Station.FormatSettingsLabel.StoreChar
+                ADD A, SettingsLabelConst.DigitZero
+                JR Station.FormatSettingsLabel.StoreChar
 
                 ; проверка маркера N перед интерпретацией параметра как аппаратной строки
-CheckMarker:    CP @SettingsLabelConst.NoTag
-                LD A, @SettingsLabelConst.NoChar
-                JR Z, @Station.FormatSettingsLabel.StoreChar                    ; переход, если ValueOrRow равен #80, записать символ N
+CheckMarker:    CP SettingsLabelConst.NoTag
+                LD A, SettingsLabelConst.NoChar
+                JR Z, Station.FormatSettingsLabel.StoreChar                     ; переход, если ValueOrRow равен #80, записать символ N
 
                 ; повторное чтение ValueOrRow для проверки маркера Y
                 LD A, (DE)
-                CP @SettingsLabelConst.YesTag
-                LD A, @SettingsLabelConst.YesChar
-                JR Z, @Station.FormatSettingsLabel.StoreChar                    ; переход, если ValueOrRow равен #81, записать символ Y
+                CP SettingsLabelConst.YesTag
+                LD A, SettingsLabelConst.YesChar
+                JR Z, Station.FormatSettingsLabel.StoreChar                     ; переход, если ValueOrRow равен #81, записать символ Y
 
                 ; создание сигнатуры B=ValueOrRow, C=KeyMask из физической двухбайтовой записи
                 LD A, (DE)
@@ -66,7 +66,7 @@ CheckMarker:    CP @SettingsLabelConst.NoTag
                 LD C, A
                 DEC DE
                 ; поиск кода аппаратной клавиши по общей исходной таблице
-                CALL @Station.LookupMatrixKey.Entry
+                CALL Station.LookupMatrixKey.Entry
                 ; переход к следующей двухбайтовой записи без изменения её содержимого
 StoreChar:      INC DE
                 INC DE
@@ -74,7 +74,7 @@ StoreChar:      INC DE
                 POP BC
                 LD (BC), A
                 INC BC
-                JR @Station.FormatSettingsLabel.NextValue
+                JR Station.FormatSettingsLabel.NextValue
 
                 ; возврат исходного HL после принятого нулевого символа шаблона
 Finish:         POP HL

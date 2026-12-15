@@ -6,6 +6,11 @@ import sys
 
 from CheckIntro import ROOT
 from Contracts import CONTRACTS
+from SourcePresentation import lower_comment_value
+
+
+def presented_contract(contract):
+    return [[lower_comment_value(line) for line in section] for section in contract]
 
 
 def header(path):
@@ -72,11 +77,12 @@ def inspect():
         if contract is None:
             missing.append(identity)
             continue
+        published_registry = presented_contract(contract)
         changed=[]
         for index,key in enumerate(('In','Out','Corrupt','Note')):
             current=sections.get(key,[])
-            if current!=contract[index]:
-                changed.append(dict(section=key,source=current,registry=contract[index]))
+            if current!=published_registry[index]:
+                changed.append(dict(section=key,source=current,registry=published_registry[index]))
         if changed:
             # Повторы учитываются, совпадение множеств не должно скрывать потерянное примечание.
             same_statements=all(Counter(row['source'])==Counter(row['registry']) for row in changed)
@@ -88,7 +94,7 @@ def inspect():
             published=[sections.get(key,[]) for key in ('In','Out','Corrupt','Note')]
             differences.append(dict(**identity,differences=changed,difference_kind=kind,
                 matching_source_contract_modules=sorted(name for name,value in providers[function['region'],function['address']]
-                                                        if list(value)==published),
+                                                        if presented_contract(value)==published),
                 matching_current_contract_modules=sorted(name for name,value in providers[function['region'],function['address']]
                                                          if value==contract)))
         else:

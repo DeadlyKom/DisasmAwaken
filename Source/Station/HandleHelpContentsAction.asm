@@ -1,8 +1,8 @@
                 module Station
                 module HandleHelpContentsAction
-                ; Документация [полный селектор, закрытие двух ключей, прокрутка и отсутствие проверки FF подсветки](../../Docs/HelpPanelActions.md)
+                ; документация [полный селектор, закрытие двух ключей, прокрутка и отсутствие проверки FF подсветки](../../Docs/HelpPanelActions.md)
                 ; -----------------------------------------
-                ; Закрытие пары, прокрутка CR-заголовков либо выбор раздела с перерисовкой обеих панелей
+                ; закрытие пары, прокрутка CR-заголовков либо выбор раздела с перерисовкой обеих панелей
                 ; исходная запись 4, файловые смещения #0C8C..#0CF6
                 ; In:
                 ;   HL, DE, BC, AF и IX удовлетворяют RepaintAndFlag, CloseMenuOnRow, XorRowIfSelected и ScrollWindowRows
@@ -27,47 +27,47 @@
                 ;   открытие скрытого экрана и две перерисовки выполняются только после принятого выбора, временный код рисователей также учитывается их договорами
                 ; -----------------------------------------
                 ; перерисовка и обработка геометрии перед действием списка разделов
-Entry:          CALL @Station.RepaintAndFlag.Entry
+Entry:          CALL Station.RepaintAndFlag.Entry
                 RET C                                                           ; выход, если RepaintAndFlag вернул Carry, выбор и прокрутка подавлены
 
                 ; проверка селектора 1 для перехода к выбору раздела
                 DEC A
-                JP Z, @Station.HandleHelpContentsAction.SelectSection           ; переход, если возвращённый селектор равен 1, выбрать раздел
+                JP Z, Station.HandleHelpContentsAction.SelectSection            ; переход, если возвращённый селектор равен 1, выбрать раздел
 
                 ; условное удаление текущего списка по совпадению символьных строк Y
-                CALL @Station.CloseMenuOnRow.Entry
-                JR NZ, @Station.HandleHelpContentsAction.ScrollTitles           ; переход, если строки различаются, снять подсветку и прокрутить список
+                CALL Station.CloseMenuOnRow.Entry
+                JR NZ, Station.HandleHelpContentsAction.ScrollTitles            ; переход, если строки различаются, снять подсветку и прокрутить список
 
                 ; чтение ключа связанной текстовой панели перед вторым удалением
-                LD DE, (@HelpPanelState.TextIndex)
-                JP @Station.DropItemDraw.Entry
+                LD DE, (HelpPanelState.TextIndex)
+                JP Station.DropItemDraw.Entry
 
                 ; отключение переноса перед повторной печатью CR-заголовков
-ScrollTitles:   CALL @Station.DisableTextWrap.Entry
+ScrollTitles:   CALL Station.DisableTextWrap.Entry
                 ; чтение текущих высоты наведения и пиксельного отступа из операнда UpdateIndexListHover
-                LD DE, (@HelpPanelState.HoverRows)
-                LD A, (@PanelHoverState.IndexRow)
+                LD DE, (HelpPanelState.HoverRows)
+                LD A, (PanelHoverState.IndexRow)
                 ; снятие прежней XOR-полосы, FF не рисует полосу
-                CALL @Station.XorRowIfSelected.Entry
+                CALL Station.XorRowIfSelected.Entry
                 ; сброс номера подсветки после снятия старого изображения
                 LD A, #FF
-                LD (@PanelHoverState.IndexRow), A
+                LD (PanelHoverState.IndexRow), A
                 ; обновление callback на внутренний вход печати заголовков без новой рамки
-                LD HL, @Station.DrawHelpContents.RenderTitles
-                LD (@ScrollState.RenderCall), HL
+                LD HL, Station.DrawHelpContents.RenderTitles
+                LD (ScrollState.RenderCall), HL
                 ; подготовка предела 7 для восьми исходных CR-заголовков
                 LD HL, #0007
                 LD (#A235), HL
                 ; подготовка верхнего отступа 8 и полного индекса ContentsTop
                 LD A, #08
                 LD HL, #0000
-                CALL @Station.ScrollWindowRows.Entry
+                CALL Station.ScrollWindowRows.Entry
                 ; сохранение полного итогового индекса списка разделов
-                LD (@HelpPanelState.ContentsTop), HL
+                LD (HelpPanelState.ContentsTop), HL
                 RET
 
                 ; проверка маркера FF только в младшем байте ContentsTop
-SelectSection:  LD A, (@HelpPanelState.ContentsTop)
+SelectSection:  LD A, (HelpPanelState.ContentsTop)
                 INC A
                 RET Z                                                           ; выход, если младший ContentsTop равен FF, не выбирать запись
 
@@ -75,28 +75,28 @@ SelectSection:  LD A, (@HelpPanelState.ContentsTop)
                 LD C, A
                 ; сброс полной прокрутки текстовой панели перед сменой записи
                 LD HL, #0000
-                LD (@HelpPanelState.TopLine), HL
+                LD (HelpPanelState.TopLine), HL
                 ; расчёт байтового номера LF-записи, IndexRow=FF отдельно не проверяется
-                LD A, (@PanelHoverState.IndexRow)
+                LD A, (PanelHoverState.IndexRow)
                 ADD A, C
                 ; сохранение номера в альтернативном AF на время выбора банка HELP
                 EX AF, AF'
                 LD A, #17
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 EX AF, AF'
                 ; обновление операнда выбранной LF-записи в банке 7
-                CALL @Help.SelectText.Entry
+                CALL Help.SelectText.Entry
                 ; возврат банка станции перед скрытым обновлением обеих панелей
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; создание экранного снимка и отключение обновления указателя
-                CALL @Station.BeginScreenUpdate.Entry
+                CALL Station.BeginScreenUpdate.Entry
                 ; перерисовка LF-текста от сброшенной верхней строки
-                CALL @Station.DrawHelpText.Entry
+                CALL Station.DrawHelpText.Entry
                 ; перерисовка списка, сброс XOR-состояния и обновление видимого числа строк
-                CALL @Station.DrawHelpContents.Entry
+                CALL Station.DrawHelpContents.Entry
                 ; возобновление указателя и показ обновлённого базового экрана
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.EndScreenUpdate.Entry
                 RET
 
                 endmodule

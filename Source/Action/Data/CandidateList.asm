@@ -1,5 +1,5 @@
                 module ActionCandidateListData
-                ; Документация [исходный список кандидатов](../../../Docs/ActionCandidateList.md)
+                ; документация [исходный список кандидатов](../../../Docs/ActionCandidateList.md)
                 assert $ == #A01C
                 ; -----------------------------------------
                 ; исходная физическая запись Slot00

@@ -1,9 +1,9 @@
                 module Text
                 module WriteIndexedMMode
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
                 ; -----------------------------------------
-                ; Запись байтового режима по базе #9A32 и десятичному смещению
+                ; запись байтового режима по базе #9A32 и десятичному смещению
                 ; исходная запись 5, файловые смещения #0189..#0190
                 ; In:
                 ;   AF' - A' записываемый целый байт, F' станет основным F после обмена
@@ -26,10 +26,10 @@
                 ;   общий StoreAtBase принимает HL полное смещение, DE базу и ещё не использованный альтернативный AF
                 ; -----------------------------------------
                 ; чтение десятичного смещения для поля m
-Entry:          CALL @Text.ReadDecimal5.Entry
+Entry:          CALL Text.ReadDecimal5.Entry
                 ; выбор базы m перед общей записью режима
-                LD DE, @StationScriptFields.ModeM08 - 9
-                JR @Text.WriteIndexedPMode.StoreAtBase
+                LD DE, StationScriptFields.ModeM08 - 9
+                JR Text.WriteIndexedPMode.StoreAtBase
 
                 endmodule
                 endmodule

@@ -1,6 +1,6 @@
                 module Save4MapAuxiliaryPoints
-                ; Документация [состояние дискового слота](../../../Docs/SavedStateLayout.md)
-                ; Смещения относятся к файлу, перенос в 983B выполняют исходные обработчики.
+                ; документация [состояние дискового слота](../../../Docs/SavedStateLayout.md)
+                ; смещения относятся к файлу, перенос в 983B выполняют исходные обработчики.
                 assert $ == #0140
 Key00:          FMapCoordinateKey {
                     #4B39,                                                      ; FMapCoordinateKey.FirstWord, значение дискового слота

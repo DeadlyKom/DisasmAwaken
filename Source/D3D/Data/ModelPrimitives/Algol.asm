@@ -1,5 +1,5 @@
                 module PreviewPrimitivesAlgol
-                ; Документация [грани и линии моделей](../../../../Docs/PreviewModelPrimitiveStreams.md)
+                ; документация [грани и линии моделей](../../../../Docs/PreviewModelPrimitiveStreams.md)
                 assert $ == #F3CA
 Primitive00:    FActionModelPrimitive4 {
                     #24,                                                        ; Header, режим заполнения и число точек

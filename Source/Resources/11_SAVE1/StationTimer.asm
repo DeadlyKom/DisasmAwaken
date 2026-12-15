@@ -1,6 +1,6 @@
                 module Save1StationTimer
-                ; Документация [состояние дискового слота](../../../Docs/SavedStateLayout.md)
-                ; Смещения относятся к файлу, перенос в 983B выполняют исходные обработчики.
+                ; документация [состояние дискового слота](../../../Docs/SavedStateLayout.md)
+                ; смещения относятся к файлу, перенос в 983B выполняют исходные обработчики.
                 assert $ == #0000
 Counter:        FStationBcdCounter {
                     #22,                                                        ; FStationBcdCounter.MidHigh, значение дискового слота

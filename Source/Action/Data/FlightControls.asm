@@ -1,5 +1,5 @@
                 module ActionFlightControls
-                ; Документация [физические входные состояния](../../../Docs/ActionInputContextData.md)
+                ; документация [физические входные состояния](../../../Docs/ActionInputContextData.md)
                 assert $ == #9B95
                 ; -----------------------------------------
                 ; исходная физическая запись Value

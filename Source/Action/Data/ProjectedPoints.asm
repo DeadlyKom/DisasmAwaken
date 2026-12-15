@@ -1,5 +1,5 @@
                 module ActionProjectedPoints
-                ; Документация [физические ячейки проекции ACTION](../../../Docs/ActionProjectedPointsData.md)
+                ; документация [физические ячейки проекции ACTION](../../../Docs/ActionProjectedPointsData.md)
                 assert $ == #8E00
                 ; -----------------------------------------
                 ; исходная физическая запись Point00

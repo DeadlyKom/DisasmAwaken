@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module InitializeTimer
-                ; Документация [отсчёт времени](../../Docs/ArchiveEngineStartup.md#таймер)
+                ; документация [отсчёт времени](../../Docs/ArchiveEngineStartup.md#таймер)
                 ; -----------------------------------------
                 ; установка стартовых 99 секунд и первой задержки из 50 IRQ
                 ; In:
@@ -18,10 +18,10 @@
                 ;   нет собственных CALL, PUSH и портовых операций, выполняются ровно две байтовые записи RAM
                 ;   без внешних задержек выполняются 5 M1 и 50 базовых тактов, R сохраняет бит 7 и увеличивает младшие семь на 5
                 ; -----------------------------------------
-Entry:          LD A, @ArchiveEngineConst.StartSeconds
-                LD (@ArchiveEngineTimer.Value.Seconds), A
-                LD A, @ArchiveEngineConst.TicksPerSecond
-                LD (@ArchiveEngineTimer.Value.Ticks), A
+Entry:          LD A, ArchiveEngineConst.StartSeconds
+                LD (ArchiveEngineTimer.Value.Seconds), A
+                LD A, ArchiveEngineConst.TicksPerSecond
+                LD (ArchiveEngineTimer.Value.Ticks), A
                 RET
 
                 endmodule

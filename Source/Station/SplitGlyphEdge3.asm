@@ -1,7 +1,7 @@
                 module Station
                 module SplitGlyphEdge3
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
                 ; XOR префикса глифа до следующего знакоместа, сдвиг вправо на 3 пикселей, только крайний байт экрана
                 ; исходная запись 4, файловые смещения #5402..#5455
@@ -32,7 +32,7 @@ Entry:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -41,7 +41,7 @@ Rows6:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -50,7 +50,7 @@ Rows5:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -59,7 +59,7 @@ Rows4:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -68,7 +68,7 @@ Rows3:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -77,7 +77,7 @@ Rows2:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -86,23 +86,23 @@ Rows1:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
                 INC H
                 ; расчёт адреса следующей строки знакомест после завершения текущей восьмистрочной группы
 WrapRow:        LD A, L
-                ADD A, @ScreenConst.ByteColumns
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
-                JR C, @Station.SplitGlyphEdge3.NextPart                         ; переход, если младший байт переполнился, старшая часть уже соответствует следующей трети экрана
+                JR C, Station.SplitGlyphEdge3.NextPart                          ; переход, если младший байт переполнился, старшая часть уже соответствует следующей трети экрана
 
                 LD A, H
-                SUB @ScreenConst.PixelsPerChar
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; возврат к табличному указателю второго слова и выбор оставшихся строк глифа
 NextPart:       EXX
-                JP @Station.DrawGlyph.NextRoute
+                JP Station.DrawGlyph.NextRoute
 
                 endmodule
                 endmodule

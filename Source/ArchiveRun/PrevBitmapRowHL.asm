@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module PrevBitmapRowHL
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; переход HL к предыдущей строке экрана в том же столбце
                 ; In:
@@ -23,7 +23,7 @@
                 ; проверка первой строки знакоместного ряда
 Entry:          LD A, H
                 AND #07
-                JR Z, @ArchiveRun.PrevBitmapRowHL.PrevGroup                     ; переход, если достигнута первая строка ряда
+                JR Z, ArchiveRun.PrevBitmapRowHL.PrevGroup                      ; переход, если достигнута первая строка ряда
 
                 DEC H
                 RET

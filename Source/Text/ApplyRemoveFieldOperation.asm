@@ -1,9 +1,9 @@
                 module Text
                 module ApplyRemoveFieldOperation
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
                 ; -----------------------------------------
-                ; Установка режима 0 и вызов унарного поля перед NextCommand
+                ; установка режима 0 и вызов унарного поля перед NextCommand
                 ; исходная запись 5, файловые смещения #009C..#009E
                 ; In:
                 ;   IX у допустимого унарного символа, далее корректные данные выбранного обработчика
@@ -27,7 +27,7 @@
                 ; -----------------------------------------
                 ; выбор режима 0 с основным F=44 перед общим SetMode
 Entry:          XOR A
-                JR @Text.ApplyAddFieldOperation.SetMode
+                JR Text.ApplyAddFieldOperation.SetMode
 
                 endmodule
                 endmodule

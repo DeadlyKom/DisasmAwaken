@@ -1,8 +1,8 @@
                 module Station
                 module RefreshMissionOfferPanels
-                ; Документация [порядок генерации и рисунка, селектор 1, строка закрытия и периодическая цель](../../Docs/MissionPanelActions.md)
+                ; документация [порядок генерации и рисунка, селектор 1, строка закрытия и периодическая цель](../../Docs/MissionPanelActions.md)
                 ; -----------------------------------------
-                ; Генерация нового предложения и последовательное обновление цели, условий миссии и статуса
+                ; генерация нового предложения и последовательное обновление цели, условий миссии и статуса
                 ; исходная запись 4, файловые смещения #4A3D..#4A4E
                 ; In:
                 ;   HL, DE, BC и AF исходный контекст генератора, числового селектора собственной обёртки нет
@@ -33,17 +33,17 @@
                 ;   модель сверяет полные исходные собственные инструкции и каждый их шаг R в 128 случаях, полный R детей и ISR этой сверкой не подтверждён
                 ; -----------------------------------------
                 ; создание нового предложения исходным генератором, собственный ActiveCode здесь не сбрасывается
-Entry:          CALL @Station.GenerateMissionOffer.Entry
+Entry:          CALL Station.GenerateMissionOffer.Entry
                 ; создание снимка перед последовательным обновлением панелей
-                CALL @Station.BeginScreenUpdate.Entry
+                CALL Station.BeginScreenUpdate.Entry
                 ; обновление названия предлагаемого пункта
-                CALL @Station.DrawMissionOfferName.Entry
+                CALL Station.DrawMissionOfferName.Entry
                 ; обновление условий миссии с её собственным возможным завершением
-                CALL @Station.DrawMissionConditions.Entry
+                CALL Station.DrawMissionConditions.Entry
                 ; обновление статуса после возможных изменений награды и груза
-                CALL @Station.DrawPlayerStatus.Entry
+                CALL Station.DrawPlayerStatus.Entry
                 ; показ результата и возврат напрямую вызывающему
-                JP @Station.EndScreenUpdate.Entry
+                JP Station.EndScreenUpdate.Entry
 
                 endmodule
                 endmodule

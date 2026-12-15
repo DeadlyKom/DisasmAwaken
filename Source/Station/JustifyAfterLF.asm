@@ -1,9 +1,9 @@
                 module Station
                 module JustifyAfterLF
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [поиск и выбор текстовой записи](../../Docs/TextSelection.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [поиск и выбор текстовой записи](../../Docs/TextSelection.md)
                 ; -----------------------------------------
-                ; Пропуск A+1 ограничителей LF и вывод оставшегося текста с выравниванием
+                ; пропуск A+1 ограничителей LF и вывод оставшегося текста с выравниванием
                 ; исходная запись 4, файловые смещения #4374..#4379
                 ; In:
                 ;   HL - начало блока текстовых записей с читаемым запасом поиска
@@ -19,8 +19,8 @@
                 ;   все ограничения поиска, состояния курсора, отказов и завершения вызываемых алгоритмов сохраняются
                 ; -----------------------------------------
                 ; поиск начала текста за нужным количеством LF перед выравниванием
-Entry:          CALL @Station.SkipLfRecords.Entry
-                JP @Station.PrintJustified.Entry
+Entry:          CALL Station.SkipLfRecords.Entry
+                JP Station.PrintJustified.Entry
 
                 endmodule
                 endmodule

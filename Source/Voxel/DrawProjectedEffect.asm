@@ -1,8 +1,8 @@
                 module Voxel
                 module DrawProjectedEffect
-                ; Документация [две проекции эффекта](../../Docs/ActionVisualEffectWalk.md)
+                ; документация [две проекции эффекта](../../Docs/ActionVisualEffectWalk.md)
                 ; -----------------------------------------
-                ; Проекция двух углов эффекта и передача прямоугольника на отсечение
+                ; проекция двух углов эффекта и передача прямоугольника на отсечение
                 ;   банк 3, исходная запись 21
                 ; In:
                 ;   HL, DE, BC задают горизонталь, вертикаль и глубину центра, A задаёт режим 0..6, HL' задаёт полуразмеры, DE' указывает ресурс
@@ -18,22 +18,22 @@
                 ;   при передаче в ClipSprite собственный код требует 113 M1 плюс M1 двух ProjectEffectPoint, при отказах действуют отдельные формулы, бит 7 R сохраняется
                 ;   точные ветви, масштабирование и границы проверки приведены в документации
                 ; -----------------------------------------
-                ; Настройка числа удвоений в обеих половинах проектора.
+                ; настройка числа удвоений в обеих половинах проектора.
 Entry:          SUB #06
                 NEG
-                LD (@VoxelProjectionState.VerticalSkip), A
-                LD (@VoxelProjectionState.HorizontalSkip), A
+                LD (VoxelProjectionState.VerticalSkip), A
+                LD (VoxelProjectionState.HorizontalSkip), A
                 LD A, C
                 LD C, E
                 LD E, A
                 LD A, B
                 LD B, D
                 LD D, A
-                ; Сохранение исходных компонент в операндах второго вызова.
-                LD (@VoxelProjectionState.Horizontal), HL
-                LD (@VoxelProjectionState.Vertical), BC
-                LD (@VoxelProjectionState.Depth), DE
-                ; Подготовка знаковых поправок для первого угла.
+                ; сохранение исходных компонент в операндах второго вызова.
+                LD (VoxelProjectionState.Horizontal), HL
+                LD (VoxelProjectionState.Vertical), BC
+                LD (VoxelProjectionState.Depth), DE
+                ; подготовка знаковых поправок для первого угла.
                 EXX
                 ADD HL, HL
                 LD A, L
@@ -43,7 +43,7 @@ Entry:          SUB #06
                 NEG
                 LD H, A
                 EXX
-                CALL @Voxel.ProjectEffectPoint.Entry
+                CALL Voxel.ProjectEffectPoint.Entry
                 RET PE                                                          ; выход, если первая проекция выставила P/V
 
                 PUSH DE
@@ -51,7 +51,7 @@ Entry:          SUB #06
                 LD HL, #0000
                 LD DE, #0000
                 LD BC, #0000
-                ; Подготовка противоположных поправок для второго угла.
+                ; подготовка противоположных поправок для второго угла.
                 EXX
                 LD A, L
                 NEG
@@ -60,22 +60,22 @@ Entry:          SUB #06
                 NEG
                 LD H, A
                 EXX
-                CALL @Voxel.ProjectEffectPoint.Entry
+                CALL Voxel.ProjectEffectPoint.Entry
                 POP BC
-                JP PO, @Voxel.DrawProjectedEffect.CheckWidth                    ; переход, если вторая проекция сбросила P/V, проверить размеры
+                JP PO, Voxel.DrawProjectedEffect.CheckWidth                     ; переход, если вторая проекция сбросила P/V, проверить размеры
 
 DiscardCorner:  POP BC
                 RET
 
-                ; Расчёт горизонтальной разности и проверка диапазона.
+                ; расчёт горизонтальной разности и проверка диапазона.
 CheckWidth:     OR A
                 SBC HL, BC
-                JR Z, @Voxel.DrawProjectedEffect.DiscardCorner                  ; переход, если горизонтальная разность равна нулю
+                JR Z, Voxel.DrawProjectedEffect.DiscardCorner                   ; переход, если горизонтальная разность равна нулю
 
                 SRL H
                 RR L
                 SRL H
-                JR NZ, @Voxel.DrawProjectedEffect.DiscardCorner                 ; переход, если горизонтальная разность не меньше 1024
+                JR NZ, Voxel.DrawProjectedEffect.DiscardCorner                  ; переход, если горизонтальная разность не меньше 1024
 
                 RR L
                 LD H, B
@@ -86,7 +86,7 @@ CheckWidth:     OR A
                 EX AF, AF'
                 EX DE, HL
                 POP BC
-                ; Расчёт вертикальной разности и проверка диапазона.
+                ; расчёт вертикальной разности и проверка диапазона.
                 OR A
                 SBC HL, BC
                 RET Z                                                           ; выход, если вертикальная разность равна нулю
@@ -101,7 +101,7 @@ CheckWidth:     OR A
                 OR A
                 RET NZ                                                          ; выход, если старший байт уменьшенной вертикальной разности ненулевой
 
-                ; Подготовка координат, размеров и шагов ресурса для отсечения.
+                ; подготовка координат, размеров и шагов ресурса для отсечения.
                 EX AF, AF'
                 LD H, B
                 LD B, L
@@ -120,7 +120,7 @@ CheckWidth:     OR A
                 SRL H
                 SRL L
                 EXX
-                JP @Voxel.ClipSprite.Entry
+                JP Voxel.ClipSprite.Entry
 
                 endmodule
                 endmodule

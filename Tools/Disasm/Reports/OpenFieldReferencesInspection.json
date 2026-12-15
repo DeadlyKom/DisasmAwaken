@@ -2,13 +2,13 @@
   "method": "lexical_named_field_reference_inventory",
   "open_fields": 107,
   "scanned_files": 2442,
-  "structure_source_sha256": "0ac98bbe963ffbc5e2e60a64352992fcd948c4de996d935d9fb2d43e4b396b1a",
-  "source_script_sha256": "c9138945be913bc5fdcc7427b21e970479c69de6090a35421d299b8fb1cec7e7",
-  "source_set_sha256": "70cfcf227755725a1a1af545bd3aa2a1dff01c5f47030490805bc053d2adea23",
+  "structure_source_sha256": "f942ae2b9d482e490b28e50a6f5857d7b7ae48ea492acb52d218da3669eee008",
+  "source_script_sha256": "4bfa20496e6059f5e12e508fcdf413140f64c06c8cc1ac26bd269bbdeaca2030",
+  "source_set_sha256": "4080522d2b7206bb9d2da6cd42cb3ec5166856b61b0578996dcf79c56006381e",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "fields_with_named_instruction_references": 10,
   "fields_without_named_instruction_references": 97,
-  "named_instruction_references": 132,
+  "named_instruction_references": 131,
   "fields": [
     {
       "path": "Includes/Structs/Include.inc",
@@ -433,7 +433,7 @@
         {
           "path": "Source/Station/RebuildInterface.asm",
           "line": 99,
-          "code": "LD BC, @StationState.Items + FInterfaceItem.Flags",
+          "code": "LD BC, StationState.Items + FInterfaceItem.Flags",
           "registered_functions": [
             {
               "region": "Station",
@@ -445,7 +445,7 @@
         {
           "path": "Source/Station/ResetShipPanelSelection.asm",
           "line": 45,
-          "code": "LD A, @FInterfaceItem.Flags",
+          "code": "LD A, FInterfaceItem.Flags",
           "registered_functions": [
             {
               "region": "Station",
@@ -457,7 +457,7 @@
         {
           "path": "Source/Station/ResetShipPanelSelection.asm",
           "line": 50,
-          "code": "LD A, @FInterfaceItem.Flags",
+          "code": "LD A, FInterfaceItem.Flags",
           "registered_functions": [
             {
               "region": "Station",
@@ -857,7 +857,7 @@
         {
           "path": "Source/Map/RefreshSecondaryPointOrder.asm",
           "line": 82,
-          "code": "LD A, (@StoredMapOrder.Entry.Layout)",
+          "code": "LD A, (StoredMapOrder.Entry.Layout)",
           "registered_functions": [
             {
               "region": "Map",
@@ -869,7 +869,7 @@
         {
           "path": "Source/Map/RefreshSecondaryPointOrder.asm",
           "line": 85,
-          "code": "LD (@StoredMapOrder.Entry.Layout), A",
+          "code": "LD (StoredMapOrder.Entry.Layout), A",
           "registered_functions": [
             {
               "region": "Map",
@@ -917,7 +917,7 @@
         {
           "path": "Source/D3D/ClipPreviewPolygon.asm",
           "line": 43,
-          "code": "LD (@PreviewClipCorners.Value.SeenFlags), A",
+          "code": "LD (PreviewClipCorners.Value.SeenFlags), A",
           "registered_functions": [
             {
               "region": "D3D",
@@ -929,7 +929,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 52,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -941,7 +941,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 72,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -953,7 +953,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 92,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -965,7 +965,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 112,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -977,7 +977,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 332,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -989,7 +989,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 357,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1001,7 +1001,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 369,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1013,7 +1013,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 404,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1025,7 +1025,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 421,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1037,7 +1037,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 444,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1049,7 +1049,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 469,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1061,7 +1061,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 489,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1073,7 +1073,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 580,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1085,7 +1085,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 590,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1097,7 +1097,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 621,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1109,7 +1109,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 645,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1121,7 +1121,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 669,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1133,7 +1133,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 687,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1145,7 +1145,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 727,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1157,7 +1157,7 @@
         {
           "path": "Source/D3D/PreviewClipCases.asm",
           "line": 736,
-          "code": "LD HL, @PreviewClipCorners.Value.SeenFlags",
+          "code": "LD HL, PreviewClipCorners.Value.SeenFlags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -1169,7 +1169,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 67,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1181,7 +1181,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 87,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1193,7 +1193,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 107,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1205,7 +1205,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 127,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1217,7 +1217,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 347,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1229,7 +1229,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 372,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1241,7 +1241,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 384,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1253,7 +1253,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 419,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1265,7 +1265,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 436,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1277,7 +1277,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 459,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1289,7 +1289,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 484,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1301,7 +1301,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 504,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1313,7 +1313,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 595,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1325,7 +1325,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 605,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1337,7 +1337,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 636,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1349,7 +1349,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 660,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1361,7 +1361,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 684,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1373,7 +1373,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 702,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1385,7 +1385,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 742,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -1397,7 +1397,7 @@
         {
           "path": "Source/Map/MapClipCases.asm",
           "line": 751,
-          "code": "LD HL, @MapClipWork.Corners.SeenFlags",
+          "code": "LD HL, MapClipWork.Corners.SeenFlags",
           "registered_functions": [
             {
               "region": "Map",
@@ -3164,7 +3164,7 @@
         {
           "path": "Source/D3D/InsertPreviewQueue.asm",
           "line": 54,
-          "code": "OR (IX+@FPreviewQueueNode.Flags)",
+          "code": "OR (IX+FPreviewQueueNode.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3176,7 +3176,7 @@
         {
           "path": "Source/D3D/InsertPreviewQueue.asm",
           "line": 85,
-          "code": "OR (IY+@FPreviewQueueNode.Flags)",
+          "code": "OR (IY+FPreviewQueueNode.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3216,7 +3216,7 @@
         {
           "path": "Source/D3D/ComposePreviewMatrix.asm",
           "line": 39,
-          "code": "BIT @PreviewModelMatrixConst.OneAxisBit, (IY+@FPreviewDrawState.Flags)",
+          "code": "BIT PreviewModelMatrixConst.OneAxisBit, (IY+FPreviewDrawState.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3228,7 +3228,7 @@
         {
           "path": "Source/D3D/ComposePreviewMatrix.asm",
           "line": 60,
-          "code": "BIT @PreviewModelMatrixConst.OneAxisBit, (IY+@FPreviewDrawState.Flags)",
+          "code": "BIT PreviewModelMatrixConst.OneAxisBit, (IY+FPreviewDrawState.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3240,7 +3240,7 @@
         {
           "path": "Source/D3D/ComposePreviewMatrix.asm",
           "line": 96,
-          "code": "BIT @PreviewModelMatrixConst.OneAxisBit, (IY+@FPreviewDrawState.Flags)",
+          "code": "BIT PreviewModelMatrixConst.OneAxisBit, (IY+FPreviewDrawState.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3252,7 +3252,7 @@
         {
           "path": "Source/D3D/ComposePreviewMatrix.asm",
           "line": 132,
-          "code": "BIT @PreviewModelMatrixConst.OneAxisBit, (IY+@FPreviewDrawState.Flags)",
+          "code": "BIT PreviewModelMatrixConst.OneAxisBit, (IY+FPreviewDrawState.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3264,7 +3264,7 @@
         {
           "path": "Source/D3D/ComposePreviewMatrix.asm",
           "line": 175,
-          "code": "BIT @PreviewModelMatrixConst.OneAxisBit, (IY+@FPreviewDrawState.Flags)",
+          "code": "BIT PreviewModelMatrixConst.OneAxisBit, (IY+FPreviewDrawState.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3276,7 +3276,7 @@
         {
           "path": "Source/D3D/ComposePreviewMatrix.asm",
           "line": 211,
-          "code": "BIT @PreviewModelMatrixConst.OneAxisBit, (IY+@FPreviewDrawState.Flags)",
+          "code": "BIT PreviewModelMatrixConst.OneAxisBit, (IY+FPreviewDrawState.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3288,7 +3288,7 @@
         {
           "path": "Source/D3D/ComposePreviewMatrix.asm",
           "line": 247,
-          "code": "BIT @PreviewModelMatrixConst.OneAxisBit, (IY+@FPreviewDrawState.Flags)",
+          "code": "BIT PreviewModelMatrixConst.OneAxisBit, (IY+FPreviewDrawState.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3300,7 +3300,7 @@
         {
           "path": "Source/D3D/ComposePreviewMatrix.asm",
           "line": 282,
-          "code": "BIT @PreviewModelMatrixConst.OneAxisBit, (IY+@FPreviewDrawState.Flags)",
+          "code": "BIT PreviewModelMatrixConst.OneAxisBit, (IY+FPreviewDrawState.Flags)",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3312,7 +3312,7 @@
         {
           "path": "Source/D3D/RenderPreviewQueue.asm",
           "line": 53,
-          "code": "LD (@PreviewDrawState.Value.Flags), DE",
+          "code": "LD (PreviewDrawState.Value.Flags), DE",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3324,7 +3324,7 @@
         {
           "path": "Source/D3D/RenderPreviewQueue.asm",
           "line": 90,
-          "code": "LD HL, @PreviewDrawState.Value.Flags",
+          "code": "LD HL, PreviewDrawState.Value.Flags",
           "registered_functions": [
             {
               "region": "D3D",
@@ -3896,7 +3896,7 @@
         {
           "path": "Source/Action/ActivateAntimissileSystem.asm",
           "line": 96,
-          "code": "SET @ActionLinkFlagsConst.BackLinkBit, (IX + @FActionRecord.LinkFlags)",
+          "code": "SET ActionLinkFlagsConst.BackLinkBit, (IX + FActionRecord.LinkFlags)",
           "registered_functions": [
             {
               "region": "Action",
@@ -3908,7 +3908,7 @@
         {
           "path": "Source/Action/ActivateAntimissileSystem.asm",
           "line": 97,
-          "code": "SET @ActionLinkFlagsConst.AntimissileBit, (IX + @FActionRecord.LinkFlags)",
+          "code": "SET ActionLinkFlagsConst.AntimissileBit, (IX + FActionRecord.LinkFlags)",
           "registered_functions": [
             {
               "region": "Action",
@@ -3932,19 +3932,7 @@
         {
           "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
           "line": 42,
-          "code": "SET @ActionArrivalConst.RocketAttackBit, (IY + @FActionRecord.LinkFlags)",
-          "registered_functions": [
-            {
-              "region": "Action",
-              "name": "ApproachTargetRecordAndResolve",
-              "address": 62847
-            }
-          ]
-        },
-        {
-          "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
-          "line": 132,
-          "code": "SET @ActionArrivalConst.RocketHitBit, (IY + @FActionRecord.LinkFlags)",
+          "code": "SET ActionArrivalConst.RocketAttackBit, (IY + FActionRecord.LinkFlags)",
           "registered_functions": [
             {
               "region": "Action",
@@ -3956,7 +3944,7 @@
         {
           "path": "Source/Action/CheckAndToggleLinkedOverlay.asm",
           "line": 62,
-          "code": "SET @ActionLinkFlagsConst.BackLinkBit, (IY + @FActionRecord.LinkFlags)",
+          "code": "SET ActionLinkFlagsConst.BackLinkBit, (IY + FActionRecord.LinkFlags)",
           "registered_functions": [
             {
               "region": "Action",
@@ -3968,7 +3956,7 @@
         {
           "path": "Source/Action/CheckRecordEffectThreshold.asm",
           "line": 41,
-          "code": "BIT @ActionLinkFlagsConst.AntimissileBit, (IX + @FActionRecord.LinkFlags)",
+          "code": "BIT ActionLinkFlagsConst.AntimissileBit, (IX + FActionRecord.LinkFlags)",
           "registered_functions": [
             {
               "region": "Action",
@@ -3980,7 +3968,7 @@
         {
           "path": "Source/Action/CreateBoostDebrisRecord.asm",
           "line": 101,
-          "code": "LD (IY + @FActionRecord.LinkFlags), A",
+          "code": "LD (IY + FActionRecord.LinkFlags), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -3992,7 +3980,7 @@
         {
           "path": "Source/Action/CreateCargoAndUpdateList.asm",
           "line": 122,
-          "code": "LD (IY + @FActionRecord.LinkFlags), #00",
+          "code": "LD (IY + FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
               "region": "Action",
@@ -4004,7 +3992,7 @@
         {
           "path": "Source/Action/CreateLinkedMissileRecord.asm",
           "line": 65,
-          "code": "LD (IY + @FActionRecord.LinkFlags), A",
+          "code": "LD (IY + FActionRecord.LinkFlags), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4015,8 +4003,8 @@
         },
         {
           "path": "Source/Action/DispatchObjectState.asm",
-          "line": 104,
-          "code": "LD (IX + @FActionRecord.LinkFlags), #00",
+          "line": 118,
+          "code": "LD (IX + FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
               "region": "Action",
@@ -4028,7 +4016,7 @@
         {
           "path": "Source/Action/FinishSpawnRecord.asm",
           "line": 39,
-          "code": "LD (IX + @FActionRecord.LinkFlags), #00",
+          "code": "LD (IX + FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
               "region": "Action",
@@ -4040,7 +4028,7 @@
         {
           "path": "Source/Action/ResumeAfterRecordEffect.asm",
           "line": 17,
-          "code": "LD (IX + @FActionRecord.LinkFlags), #00",
+          "code": "LD (IX + FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
               "region": "Action",
@@ -4052,7 +4040,7 @@
         {
           "path": "Source/Action/SpawnAlternate.asm",
           "line": 148,
-          "code": "LD (IY + @FActionRecord.LinkFlags), A",
+          "code": "LD (IY + FActionRecord.LinkFlags), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4064,7 +4052,7 @@
         {
           "path": "Source/Action/SpawnAlternate.asm",
           "line": 398,
-          "code": "LD (IX + @FActionRecord.LinkFlags), #00",
+          "code": "LD (IX + FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
               "region": "Action",
@@ -4076,7 +4064,7 @@
         {
           "path": "Source/Action/SpawnLinkedClass9Records.asm",
           "line": 116,
-          "code": "LD (IY + @FActionRecord.LinkFlags), #00",
+          "code": "LD (IY + FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
               "region": "Action",
@@ -4088,7 +4076,7 @@
         {
           "path": "Source/Action/SpawnPeriodicClass3Record.asm",
           "line": 100,
-          "code": "LD (IY + @FActionRecord.LinkFlags), #00",
+          "code": "LD (IY + FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
               "region": "Action",
@@ -4100,7 +4088,7 @@
         {
           "path": "Source/Action/UpdateObjects.asm",
           "line": 68,
-          "code": "LD A, (IX + @FActionRecord.LinkFlags)",
+          "code": "LD A, (IX + FActionRecord.LinkFlags)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4110,7 +4098,20 @@
           ]
         }
       ],
-      "other_code_references": [],
+      "other_code_references": [
+        {
+          "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
+          "line": 132,
+          "code": ".MarkArrival    SET ActionArrivalConst.RocketHitBit, (IY + FActionRecord.LinkFlags)",
+          "registered_functions": [
+            {
+              "region": "Action",
+              "name": "ApproachTargetRecordAndResolve",
+              "address": 62847
+            }
+          ]
+        }
+      ],
       "comment_reference_count": 1
     },
     {
@@ -4340,7 +4341,7 @@
         {
           "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
           "line": 54,
-          "code": "LD A, (IX + @FActionRecord.Unknown11)",
+          "code": "LD A, (IX + FActionRecord.Unknown11)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4352,7 +4353,7 @@
         {
           "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
           "line": 134,
-          "code": "LD A, (IX + @FActionRecord.Unknown11)",
+          "code": "LD A, (IX + FActionRecord.Unknown11)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4364,7 +4365,7 @@
         {
           "path": "Source/Action/CreateCargoAndUpdateList.asm",
           "line": 147,
-          "code": "LD (IY + @FActionRecord.Unknown11), A",
+          "code": "LD (IY + FActionRecord.Unknown11), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4376,7 +4377,7 @@
         {
           "path": "Source/Action/CreateLinkedMissileRecord.asm",
           "line": 71,
-          "code": "LD (IY + @FActionRecord.Unknown11), A",
+          "code": "LD (IY + FActionRecord.Unknown11), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4388,7 +4389,7 @@
         {
           "path": "Source/Action/FinishSpawnRecord.asm",
           "line": 37,
-          "code": "LD (IX + @FActionRecord.Unknown11), A",
+          "code": "LD (IX + FActionRecord.Unknown11), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4400,7 +4401,7 @@
         {
           "path": "Source/Action/FinishSpawnRecord.asm",
           "line": 99,
-          "code": "LD (IX + @FActionRecord.Unknown11), #6E",
+          "code": "LD (IX + FActionRecord.Unknown11), #6E",
           "registered_functions": [
             {
               "region": "Action",
@@ -4412,7 +4413,7 @@
         {
           "path": "Source/Action/HandleLinkedTargetState.asm",
           "line": 236,
-          "code": "CP (IX + @FActionRecord.Unknown11)",
+          "code": "CP (IX + FActionRecord.Unknown11)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4424,7 +4425,7 @@
         {
           "path": "Source/Action/SpawnAlternate.asm",
           "line": 160,
-          "code": "LD (IY + @FActionRecord.Unknown11), A",
+          "code": "LD (IY + FActionRecord.Unknown11), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4436,7 +4437,7 @@
         {
           "path": "Source/Action/SpawnAlternate.asm",
           "line": 394,
-          "code": "LD (IX + @FActionRecord.Unknown11), A",
+          "code": "LD (IX + FActionRecord.Unknown11), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4448,7 +4449,7 @@
         {
           "path": "Source/Action/SpawnLinkedClass9Records.asm",
           "line": 113,
-          "code": "LD (IY + @FActionRecord.Unknown11), @ActionChildSpawnConst.InitialParam11",
+          "code": "LD (IY + FActionRecord.Unknown11), ActionChildSpawnConst.InitialParam11",
           "registered_functions": [
             {
               "region": "Action",
@@ -4460,7 +4461,7 @@
         {
           "path": "Source/Action/SpawnPeriodicClass3Record.asm",
           "line": 97,
-          "code": "LD (IY + @FActionRecord.Unknown11), @ActionPeriodicClass3Const.LinkedThreshold",
+          "code": "LD (IY + FActionRecord.Unknown11), ActionPeriodicClass3Const.LinkedThreshold",
           "registered_functions": [
             {
               "region": "Action",
@@ -4472,7 +4473,7 @@
         {
           "path": "Source/Action/StartSmallRecordEffect.asm",
           "line": 66,
-          "code": "LD (IX + @FActionRecord.Unknown11), @ActionSmallEffectConst.DecayCount",
+          "code": "LD (IX + FActionRecord.Unknown11), ActionSmallEffectConst.DecayCount",
           "registered_functions": [
             {
               "region": "Action",
@@ -4484,7 +4485,7 @@
         {
           "path": "Source/Action/StepTimedLinkedOverlay.asm",
           "line": 84,
-          "code": "CP (IX + @FActionRecord.Unknown11)",
+          "code": "CP (IX + FActionRecord.Unknown11)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4496,7 +4497,7 @@
         {
           "path": "Source/Action/StepTimedRecordDecay.asm",
           "line": 62,
-          "code": "DEC (IX + @FActionRecord.Unknown11)",
+          "code": "DEC (IX + FActionRecord.Unknown11)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4743,7 +4744,7 @@
         {
           "path": "Source/Action/CheckCloseRecordComponents.asm",
           "line": 28,
-          "code": "BIT @ActionCloseRecordConst.ComponentBit, (IX + FActionRecord.ReuseByte)",
+          "code": "BIT ActionCloseRecordConst.ComponentBit, (IX + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4755,7 +4756,7 @@
         {
           "path": "Source/Action/CreateBoostDebrisRecord.asm",
           "line": 100,
-          "code": "LD (IY + @FActionRecord.ReuseByte), A",
+          "code": "LD (IY + FActionRecord.ReuseByte), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4767,7 +4768,7 @@
         {
           "path": "Source/Action/CreateCargoAndUpdateList.asm",
           "line": 40,
-          "code": "LD A, (IX + @FActionRecord.ReuseByte)",
+          "code": "LD A, (IX + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4779,7 +4780,7 @@
         {
           "path": "Source/Action/CreateCargoAndUpdateList.asm",
           "line": 51,
-          "code": "LD (IX + @FActionRecord.ReuseByte), A",
+          "code": "LD (IX + FActionRecord.ReuseByte), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4791,7 +4792,7 @@
         {
           "path": "Source/Action/CreateCargoAndUpdateList.asm",
           "line": 160,
-          "code": "LD (IY + @FActionRecord.ReuseByte), A",
+          "code": "LD (IY + FActionRecord.ReuseByte), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -4803,7 +4804,7 @@
         {
           "path": "Source/Action/CreateMissileFromCurrentLink.asm",
           "line": 56,
-          "code": "BIT @ActionMissileCreateConst.ParamSelectBit, (IX + @FActionRecord.ReuseByte)",
+          "code": "BIT ActionMissileCreateConst.ParamSelectBit, (IX + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4839,7 +4840,7 @@
         {
           "path": "Source/Action/FinishSpawnRecord.asm",
           "line": 122,
-          "code": "LD (IX + @FActionRecord.ReuseByte), C",
+          "code": "LD (IX + FActionRecord.ReuseByte), C",
           "registered_functions": [
             {
               "region": "Action",
@@ -4851,7 +4852,7 @@
         {
           "path": "Source/Action/HandleLinkedPhaseState.asm",
           "line": 153,
-          "code": "BIT 2, (IX + @FActionRecord.ReuseByte)",
+          "code": "BIT 2, (IX + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4863,7 +4864,7 @@
         {
           "path": "Source/Action/HandleLinkedRecordProximity.asm",
           "line": 100,
-          "code": "BIT @ActionLinkedProximityConst.EffectBit, (IY + @FActionRecord.ReuseByte)",
+          "code": "BIT ActionLinkedProximityConst.EffectBit, (IY + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4875,7 +4876,7 @@
         {
           "path": "Source/Action/HandleLinkedTargetState.asm",
           "line": 163,
-          "code": "BIT 2, (IX + @FActionRecord.ReuseByte)",
+          "code": "BIT 2, (IX + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4887,7 +4888,7 @@
         {
           "path": "Source/Action/HandleSelectedRecordProximity.asm",
           "line": 93,
-          "code": "RES @ActionSelectedRecordProximityConst.ClearedReuseBit, (IY + @FActionRecord.ReuseByte)",
+          "code": "RES ActionSelectedRecordProximityConst.ClearedReuseBit, (IY + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4899,7 +4900,7 @@
         {
           "path": "Source/Action/MarkIYRecordForReuse.asm",
           "line": 36,
-          "code": "LD (IY+FActionRecord.ReuseByte), @ActionReuseConst.SkipOnce",
+          "code": "LD (IY+FActionRecord.ReuseByte), ActionReuseConst.SkipOnce",
           "registered_functions": [
             {
               "region": "Action",
@@ -4911,7 +4912,7 @@
         {
           "path": "Source/Action/MarkRecordForReuse.asm",
           "line": 36,
-          "code": "LD (IX+FActionRecord.ReuseByte), @ActionReuseConst.SkipOnce",
+          "code": "LD (IX+FActionRecord.ReuseByte), ActionReuseConst.SkipOnce",
           "registered_functions": [
             {
               "region": "Action",
@@ -4923,7 +4924,7 @@
         {
           "path": "Source/Action/SpawnAlternate.asm",
           "line": 169,
-          "code": "LD (IY + @FActionRecord.ReuseByte), #10",
+          "code": "LD (IY + FActionRecord.ReuseByte), #10",
           "registered_functions": [
             {
               "region": "Action",
@@ -4935,7 +4936,7 @@
         {
           "path": "Source/Action/SpawnAlternate.asm",
           "line": 441,
-          "code": "LD (IX + @FActionRecord.ReuseByte), B",
+          "code": "LD (IX + FActionRecord.ReuseByte), B",
           "registered_functions": [
             {
               "region": "Action",
@@ -4947,7 +4948,7 @@
         {
           "path": "Source/Action/SpawnLinkedClass9Records.asm",
           "line": 34,
-          "code": "BIT @ActionSelectedRecordProximityConst.ClearedReuseBit, (IX + @FActionRecord.ReuseByte)",
+          "code": "BIT ActionSelectedRecordProximityConst.ClearedReuseBit, (IX + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4959,7 +4960,7 @@
         {
           "path": "Source/Action/SpawnLinkedClass9Records.asm",
           "line": 46,
-          "code": "SET @ActionSelectedRecordProximityConst.ClearedReuseBit, (IX + @FActionRecord.ReuseByte)",
+          "code": "SET ActionSelectedRecordProximityConst.ClearedReuseBit, (IX + FActionRecord.ReuseByte)",
           "registered_functions": [
             {
               "region": "Action",
@@ -4971,7 +4972,7 @@
         {
           "path": "Source/Controls/ResetFlightContext.asm",
           "line": 74,
-          "code": "LD (IY + @FActionRecord.ReuseByte), @ActionReuseConst.SkipOnce",
+          "code": "LD (IY + FActionRecord.ReuseByte), ActionReuseConst.SkipOnce",
           "registered_functions": [
             {
               "region": "Controls",
@@ -11226,7 +11227,7 @@
         {
           "path": "Includes/Variables/Include.inc",
           "line": 1702,
-          "code": "assert SeenFlags == @ActionClipDispatchPrefix.Value.SeenFlags",
+          "code": "assert SeenFlags == ActionClipDispatchPrefix.Value.SeenFlags",
           "registered_functions": []
         }
       ],
@@ -11421,7 +11422,7 @@
         {
           "path": "Source/Action/ComposeRenderMatrix.asm",
           "line": 41,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "Action",
@@ -11433,7 +11434,7 @@
         {
           "path": "Source/Action/ComposeRenderMatrix.asm",
           "line": 69,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "Action",
@@ -11445,7 +11446,7 @@
         {
           "path": "Source/Action/ComposeRenderMatrix.asm",
           "line": 132,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "Action",
@@ -11457,7 +11458,7 @@
         {
           "path": "Source/Action/ComposeRenderMatrix.asm",
           "line": 195,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "Action",
@@ -11469,7 +11470,7 @@
         {
           "path": "Source/Action/ComposeRenderMatrix.asm",
           "line": 264,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "Action",
@@ -11481,7 +11482,7 @@
         {
           "path": "Source/Action/ComposeRenderMatrix.asm",
           "line": 327,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "Action",
@@ -11493,7 +11494,7 @@
         {
           "path": "Source/Action/ComposeRenderMatrix.asm",
           "line": 390,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "Action",
@@ -11505,7 +11506,7 @@
         {
           "path": "Source/Action/ComposeRenderMatrix.asm",
           "line": 442,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "Action",
@@ -11517,7 +11518,7 @@
         {
           "path": "Source/Action/RenderSceneFrame.asm",
           "line": 212,
-          "code": "LD (@ActionRenderHeader.Value.ModeBits), A",
+          "code": "LD (ActionRenderHeader.Value.ModeBits), A",
           "registered_functions": [
             {
               "region": "Action",
@@ -11529,7 +11530,7 @@
         {
           "path": "Source/ThreeD/ComposeRenderMatrix.asm",
           "line": 44,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "ThreeD",
@@ -11541,7 +11542,7 @@
         {
           "path": "Source/ThreeD/ComposeRenderMatrix.asm",
           "line": 72,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "ThreeD",
@@ -11553,7 +11554,7 @@
         {
           "path": "Source/ThreeD/ComposeRenderMatrix.asm",
           "line": 135,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "ThreeD",
@@ -11565,7 +11566,7 @@
         {
           "path": "Source/ThreeD/ComposeRenderMatrix.asm",
           "line": 198,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "ThreeD",
@@ -11577,7 +11578,7 @@
         {
           "path": "Source/ThreeD/ComposeRenderMatrix.asm",
           "line": 267,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "ThreeD",
@@ -11589,7 +11590,7 @@
         {
           "path": "Source/ThreeD/ComposeRenderMatrix.asm",
           "line": 330,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "ThreeD",
@@ -11601,7 +11602,7 @@
         {
           "path": "Source/ThreeD/ComposeRenderMatrix.asm",
           "line": 393,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "ThreeD",
@@ -11613,7 +11614,7 @@
         {
           "path": "Source/ThreeD/ComposeRenderMatrix.asm",
           "line": 445,
-          "code": "BIT @ActionRenderCoefficientsConst.OneAxisBit, (IY + @FRenderHeaderState.ModeBits)",
+          "code": "BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)",
           "registered_functions": [
             {
               "region": "ThreeD",
@@ -11627,7 +11628,7 @@
         {
           "path": "Includes/Variables/Include.inc",
           "line": 1588,
-          "code": "assert HeaderWord0 == @ActionRenderHeader.Value.ModeBits",
+          "code": "assert HeaderWord0 == ActionRenderHeader.Value.ModeBits",
           "registered_functions": []
         }
       ],
@@ -17210,13 +17211,13 @@
         {
           "path": "Source/ArchiveEngine/AdvanceFighterStep.asm",
           "line": 52,
-          "code": "BIT @ArchiveEngineConst.ActionRepeatBit, (IX + @FArchiveEngineFighter.ActionFlags)",
+          "code": "BIT ArchiveEngineConst.ActionRepeatBit, (IX + FArchiveEngineFighter.ActionFlags)",
           "registered_functions": []
         },
         {
           "path": "Source/ArchiveEngine/ApplyFighterAction.asm",
           "line": 104,
-          "code": "LD (IX + @FArchiveEngineFighter.ActionFlags), A",
+          "code": "LD (IX + FArchiveEngineFighter.ActionFlags), A",
           "registered_functions": []
         }
       ],
@@ -17274,7 +17275,7 @@
       "scope": "original_ACTION_memory_layout",
       "field_in_current_open_remainder": false,
       "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
-      "physical_source_sha256": "20a35f12317f23f19a2df871cfeb3207e92cba5b8ddba28858168c44b9d1ed43"
+      "physical_source_sha256": "0ab55bde2942952406a88369432c80cdd0da9f87b02aba7ed37b4b7b18b9be8f"
     }
   ],
   "EQU_and_macro_aliases_exhaustively_expanded": false,

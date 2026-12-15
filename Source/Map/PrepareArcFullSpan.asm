@@ -1,9 +1,9 @@
                 module Map
                 module PrepareArcFullSpan
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [загрузка полей, точные крайние адреса и побочная запись LeftMask](../../Docs/ArcPreparation.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [загрузка полей, точные крайние адреса и побочная запись LeftMask](../../Docs/ArcPreparation.md)
                 ; -----------------------------------------
-                ; Подготовка двух симметричных краёв дуги относительно CenterX
+                ; подготовка двух симметричных краёв дуги относительно CenterX
                 ; исходная запись 7, файловые смещения #2208..#2227
                 ; In:
                 ;   MapArcState.RowY, CenterX, QuadrantCode и Radius содержат рабочие байты дуги
@@ -26,8 +26,8 @@
                 ;   последний JP передаёт обычный адрес возврата правому помощнику, новая инструкция CALL не добавляется
                 ; -----------------------------------------
                 ; загрузка общей строки и центра X двух симметричных краёв
-Entry:          LD BC, (@MapArcState.RowY)
-                LD DE, (@MapArcState.QuadrantCode)
+Entry:          LD BC, (MapArcState.RowY)
+                LD DE, (MapArcState.QuadrantCode)
                 ; расчёт отрицательного радиуса для альтернативной рекуррентной пары
                 LD A, D
                 NEG
@@ -40,15 +40,15 @@ Entry:          LD BC, (@MapArcState.RowY)
                 LD A, B
                 SUB D
                 ; поиск левого адреса и маски, Radius сохраняется в D
-                CALL @Map.PrepareLeftRasterPoint.Entry
+                CALL Map.PrepareLeftRasterPoint.Entry
                 ; повторный выбор общей строки для правого края
-                LD A, (@MapArcState.RowY)
+                LD A, (MapArcState.RowY)
                 LD C, A
                 ; расчёт правого X как CenterX+Radius после подготовки левого края
-                LD A, (@MapArcState.CenterX)
+                LD A, (MapArcState.CenterX)
                 ADD A, D
                 ; продолжение в правом помощнике, его RET завершает исходный вызов
-                JP @Map.PrepareRightRasterPoint.Entry
+                JP Map.PrepareRightRasterPoint.Entry
 
                 endmodule
                 endmodule

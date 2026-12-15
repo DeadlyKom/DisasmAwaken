@@ -1,8 +1,8 @@
                 module Action
                 module ClipProjectionBounds
-                ; Документация [граничный отбор и таблица](../../Docs/ActionProjectionClip.md)
+                ; документация [граничный отбор и таблица](../../Docs/ActionProjectionClip.md)
                 ; -----------------------------------------
-                ; Проверка глубины и двух осей с табличной поправкой масштаба и выбором следующего пути проекции
+                ; проверка глубины и двух осей с табличной поправкой масштаба и выбором следующего пути проекции
                 ; исходная запись 17, код ACTION банка 0, адреса E213..E298
                 ; In:
                 ;   HL числовых аргументов не задаёт, DE исходное слово границы, C байтовый параметр табличной поправки, B аргумента не задаёт
@@ -29,34 +29,34 @@
                 ;   параметр C обычного предшествующего пути ограничен 0..15, локально проверены все 256 исходных байтов, их игровой диапазон не расширяется
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Проверка глубины с исходной границей
-                ; Расчёт слова Output2 + DE без входного переноса, результат оборачивается в 16 бит.
-Entry:          LD HL, (@ActionPatchedVectorState.Output2)
+                ; проверка глубины с исходной границей
+                ; расчёт слова Output2 + DE без входного переноса, результат оборачивается в 16 бит.
+Entry:          LD HL, (ActionPatchedVectorState.Output2)
                 AND A
                 ADC HL, DE
-                JP M, @Action.RenderSceneFrame.AdvanceRecord                    ; переход, если знаковый бит полученного слова глубины установлен, продолжить обход по E0E2
+                JP M, Action.RenderSceneFrame.AdvanceRecord                     ; переход, если знаковый бит полученного слова глубины установлен, продолжить обход по E0E2
 
                 ; -----------------------------------------
-                ; Табличная поправка первой оси
-                ; Сохранение входного C в IXL и расчёт двух индексов вокруг центра WidthBase DIV 2.
+                ; табличная поправка первой оси
+                ; сохранение входного C в IXL и расчёт двух индексов вокруг центра WidthBase DIV 2.
                 LD IXL, C
-                LD A, @ActionProjectionClipConst.WidthBase
-                LD H, @ActionProjectionClipConst.SquarePage
+                LD A, ActionProjectionClipConst.WidthBase
+                LD H, ActionProjectionClipConst.SquarePage
                 SRA A
                 LD L, C
                 SRA L
                 SUB L
                 LD L, A
                 ADD A, C
-                ; Чтение двух нормированных квадратов и расчёт их байтовой разности, отрицательная разность оборачивается.
+                ; чтение двух нормированных квадратов и расчёт их байтовой разности, отрицательная разность оборачивается.
                 LD E, (HL)
                 LD L, A
                 LD A, (HL)
                 SUB E
                 LD L, A
                 LD H, #00
-                ; Масштабирование байтовой разности, подготовленный JR оставляет h-1 из пяти удвоений.
-ScaleX:         JR @Action.ClipProjectionBounds.ScaleX
+                ; масштабирование байтовой разности, подготовленный JR оставляет h-1 из пяти удвоений.
+.ScaleX         JR .ScaleX
 
                 ADD HL, HL
                 ADD HL, HL
@@ -64,46 +64,46 @@ ScaleX:         JR @Action.ClipProjectionBounds.ScaleX
                 ADD HL, HL
                 ADD HL, HL
                 ; -----------------------------------------
-                ; Проверка обеих границ первой оси
-                ; Расчёт арифметической половины суммы Output2 DIV 2 и Output0, затем прибавление табличного допуска X.
+                ; проверка обеих границ первой оси
+                ; расчёт арифметической половины суммы Output2 DIV 2 и Output0, затем прибавление табличного допуска X.
                 EX DE, HL
-                LD HL, (@ActionPatchedVectorState.Output2)
+                LD HL, (ActionPatchedVectorState.Output2)
                 SRA H
                 RR L
-                LD BC, (@ActionPatchedVectorState.Output0)
+                LD BC, (ActionPatchedVectorState.Output0)
                 ADD HL, BC
                 SRA H
                 RR L
                 AND A
                 ADC HL, DE
-                JP M, @Action.RenderSceneFrame.AdvanceRecord                    ; переход, если знаковый бит первой суммы X установлен, продолжить обход по E0E2
+                JP M, Action.RenderSceneFrame.AdvanceRecord                     ; переход, если знаковый бит первой суммы X установлен, продолжить обход по E0E2
 
-                ; Проверка противоположной границы X, из полученного слова вычитается весь Output0 без входного займа.
+                ; проверка противоположной границы X, из полученного слова вычитается весь Output0 без входного займа.
                 OR A
                 SBC HL, BC
-                JP M, @Action.RenderSceneFrame.AdvanceRecord                    ; переход, если знаковый бит второй разности X установлен, продолжить обход по E0E2
+                JP M, Action.RenderSceneFrame.AdvanceRecord                     ; переход, если знаковый бит второй разности X установлен, продолжить обход по E0E2
 
                 ; -----------------------------------------
-                ; Табличная поправка второй оси
-                ; Восстановление исходного C из IXL и расчёт индексов вокруг центра HeightBase DIV 2.
+                ; табличная поправка второй оси
+                ; восстановление исходного C из IXL и расчёт индексов вокруг центра HeightBase DIV 2.
                 LD C, IXL
-                LD A, @ActionProjectionClipConst.HeightBase
-                LD H, @ActionProjectionClipConst.SquarePage
+                LD A, ActionProjectionClipConst.HeightBase
+                LD H, ActionProjectionClipConst.SquarePage
                 SRA A
                 LD L, C
                 SRA L
                 SUB L
                 LD L, A
                 ADD A, C
-                ; Чтение двух отсчётов той же таблицы и расчёт байтовой разности для Y.
+                ; чтение двух отсчётов той же таблицы и расчёт байтовой разности для Y.
                 LD E, (HL)
                 LD L, A
                 LD A, (HL)
                 SUB E
                 LD L, A
                 LD H, #00
-                ; Масштабирование разности Y тем же числом удвоений h-1.
-ScaleY:         JR @Action.ClipProjectionBounds.ScaleY
+                ; масштабирование разности Y тем же числом удвоений h-1.
+.ScaleY         JR .ScaleY
 
                 ADD HL, HL
                 ADD HL, HL
@@ -111,35 +111,35 @@ ScaleY:         JR @Action.ClipProjectionBounds.ScaleY
                 ADD HL, HL
                 ADD HL, HL
                 ; -----------------------------------------
-                ; Проверка обеих границ второй оси
-                ; Расчёт арифметической половины суммы Output2 DIV 4 и Output1, затем прибавление допуска Y.
+                ; проверка обеих границ второй оси
+                ; расчёт арифметической половины суммы Output2 DIV 4 и Output1, затем прибавление допуска Y.
                 EX DE, HL
-                LD HL, (@ActionPatchedVectorState.Output2)
+                LD HL, (ActionPatchedVectorState.Output2)
                 SRA H
                 RR L
                 SRA H
                 RR L
-                LD BC, (@ActionPatchedVectorState.Output1)
+                LD BC, (ActionPatchedVectorState.Output1)
                 ADD HL, BC
                 SRA H
                 RR L
                 AND A
                 ADC HL, DE
-                JP M, @Action.RenderSceneFrame.AdvanceRecord                    ; переход, если знаковый бит первой суммы Y установлен, продолжить обход по E0E2
+                JP M, Action.RenderSceneFrame.AdvanceRecord                     ; переход, если знаковый бит первой суммы Y установлен, продолжить обход по E0E2
 
-                ; Проверка противоположной границы Y, из полученного слова вычитается весь Output1 без входного займа.
+                ; проверка противоположной границы Y, из полученного слова вычитается весь Output1 без входного займа.
                 OR A
                 SBC HL, BC
-                JP M, @Action.RenderSceneFrame.AdvanceRecord                    ; переход, если знаковый бит второй разности Y установлен, продолжить обход по E0E2
+                JP M, Action.RenderSceneFrame.AdvanceRecord                     ; переход, если знаковый бит второй разности Y установлен, продолжить обход по E0E2
 
                 ; -----------------------------------------
-                ; Выбор следующего пути
-                ; Проверка полного SkipDetail после всех геометрических сравнений, ненулевой байт пропускает PrepareProjectedBounds.
-                LD A, (@ActionProjectionClipState.SkipDetail)
+                ; выбор следующего пути
+                ; проверка полного SkipDetail после всех геометрических сравнений, ненулевой байт пропускает PrepareProjectedBounds.
+                LD A, (ActionProjectionClipState.SkipDetail)
                 AND A
-                JP NZ, @Action.InsertRenderQueue.Entry                          ; переход, если SkipDetail ненулевой, продолжить обработку по E40F
+                JP NZ, Action.InsertRenderQueue.Entry                           ; переход, если SkipDetail ненулевой, продолжить обработку по E40F
 
-                ; JP @Action.PrepareProjectedBounds.Entry, продолжение в PrepareProjectedBounds.asm
+                ; JP Action.PrepareProjectedBounds.Entry, продолжение в PrepareProjectedBounds.asm
 
                 ; -----------------------------------------
                 endmodule

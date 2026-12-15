@@ -1,8 +1,8 @@
                 module Music
                 module FinishChannelB
-                ; Документация [синтез трёх каналов](../../Docs/MusicSynthesis.md)
+                ; документация [синтез трёх каналов](../../Docs/MusicSynthesis.md)
                 ; -----------------------------------------
-                ; Завершение счётчика скольжения B, восстановление амплитуды и обновление чередования
+                ; завершение счётчика скольжения B, восстановление амплитуды и обновление чередования
                 ; исходная запись 10, файловые смещения #06CD..#06EC
                 ; In:
                 ;   HL, DE, BC задают сохраняемый контекст, HL может измениться при исходном счётчике чередования 1
@@ -29,34 +29,34 @@
                 ; чтение перезагрузки счётчика тонального скольжения
 Entry:          LD A, #00
                 ; сохранение перезагрузки либо уже уменьшенного счётчика скольжения
-StoreSlideDelay:LD (@MusicChannelBRow.SlideCounter), A
+StoreSlideDelay:LD (MusicChannelBRow.SlideCounter), A
                 ; восстановление амплитуды и её флагов обменом с альтернативным AF
 RestoreLevel:   EX AF, AF'
                 ; запись рассчитанной амплитуды в буфер AY канала B
-UpdateGate:     LD (@MusicGateState.AmplitudeB), A
+UpdateGate:     LD (MusicGateState.AmplitudeB), A
                 ; чтение текущего счётчика чередования канала B
                 LD A, #00
                 ; расчёт уменьшенного счётчика с байтовым оборачиванием
                 DEC A
-                JP M, @Music.RenderChannelC.Entry                               ; переход, если результат DEC отрицателен, сохранить счётчик и продолжить синтез
+                JP M, Music.RenderChannelC.Entry                                ; переход, если результат DEC отрицателен, сохранить счётчик и продолжить синтез
 
-                JR NZ, @Music.FinishChannelB.StoreGateDelay                     ; переход, если счётчик после DEC ненулевой, записать уменьшенное значение
+                JR NZ, Music.FinishChannelB.StoreGateDelay                      ; переход, если счётчик после DEC ненулевой, записать уменьшенное значение
 
                 ; формирование FF для переключения всего байта состояния
                 DEC A
-                LD HL, @MusicChannelBRow.Disabled
+                LD HL, MusicChannelBRow.Disabled
                 ; инверсия полного байта состояния после истечения счётчика
                 XOR (HL)
                 LD (HL), A
                 ; выбор перезагрузки для нового ненулевого состояния
                 LD A, #00
-                JR NZ, @Music.FinishChannelB.StoreGateDelay                     ; переход, если новое состояние ненулевое, использовать длительность выключенного состояния
+                JR NZ, Music.FinishChannelB.StoreGateDelay                      ; переход, если новое состояние ненулевое, использовать длительность выключенного состояния
 
                 ; выбор перезагрузки для нового нулевого состояния
                 LD A, #00
                 ; сохранение уменьшенного либо перезагруженного счётчика
-StoreGateDelay: LD (@MusicChannelBState.GateCounter), A
-                ; JP @Music.RenderChannelC.Entry, продолжение в RenderChannelC.asm
+StoreGateDelay: LD (MusicChannelBState.GateCounter), A
+                ; JP Music.RenderChannelC.Entry, продолжение в RenderChannelC.asm
 
                 endmodule
                 endmodule

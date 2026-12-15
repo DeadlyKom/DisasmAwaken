@@ -1,9 +1,9 @@
                 module Station
                 module SelectMemoryPage
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationCore.md](../../Docs/StationCore.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationCore.md](../../Docs/StationCore.md)
                 ; -----------------------------------------
-                ; Сохранение теневого #7FFD и переключение страницы с сохранением BC
+                ; сохранение теневого #7FFD и переключение страницы с сохранением BC
                 ; исходная запись 4, файловые смещения #064B..#0655
                 ; In:
                 ;   AF - A содержит полный байт управления #7FFD
@@ -19,9 +19,9 @@
                 ; -----------------------------------------
 Entry:          PUSH BC
                 ; обновление тени до выполнения аппаратной записи
-                LD (@StationState.CurrentPage), A
+                LD (StationState.CurrentPage), A
                 ; подготовка полного адреса порта управления страницами
-                LD BC, @Hardware.PagingPort
+                LD BC, Hardware.PagingPort
                 ; передача полного байта A в порт, прерывания этим входом не запрещаются
                 OUT (C), A
                 POP BC

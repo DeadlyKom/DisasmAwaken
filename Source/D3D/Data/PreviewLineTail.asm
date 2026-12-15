@@ -1,5 +1,5 @@
                 module PreviewLineTail
-                ; Документация [разнесённое состояние полилинии](../../../Docs/PreviewClippedFaceStream.md)
+                ; документация [разнесённое состояние полилинии](../../../Docs/PreviewClippedFaceStream.md)
                 assert $ == #C26B
                 ; -----------------------------------------
                 ; исходная физическая запись Value

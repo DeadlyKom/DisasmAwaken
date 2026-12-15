@@ -1,9 +1,9 @@
                 module Station
                 module SetInsetPattern
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Выбор заполненной середины и краёв с двумя внешними пропусками по AF'
+                ; выбор заполненной середины и краёв с двумя внешними пропусками по AF'
                 ; исходная запись 4, файловые смещения #61F2..#6200
                 ; In:
                 ;   AF' - Z=1 заменяет левый край серединой, Carry=1 заменяет правый край серединой
@@ -19,13 +19,13 @@
                 ; -----------------------------------------
                 ; выбор крайних образцов по альтернативному AF с сохранением обоих AF
 Entry:          EX AF, AF'
-                LD E, @SpanPattern.Solid
-                LD D, @SpanPattern.InsetLeft
-                JR NZ, @Station.SetInsetPattern.KeepLeft                        ; переход, если входной Z' сброшен и левый край сохраняет собственный образец
+                LD E, SpanPattern.Solid
+                LD D, SpanPattern.InsetLeft
+                JR NZ, Station.SetInsetPattern.KeepLeft                         ; переход, если входной Z' сброшен и левый край сохраняет собственный образец
 
                 LD D, E
-KeepLeft:       LD C, @SpanPattern.InsetRight
-                JR NC, @Station.SetInsetPattern.KeepRight                       ; переход, если входной Carry' сброшен и правый край сохраняет собственный образец
+KeepLeft:       LD C, SpanPattern.InsetRight
+                JR NC, Station.SetInsetPattern.KeepRight                        ; переход, если входной Carry' сброшен и правый край сохраняет собственный образец
 
                 LD C, E
 KeepRight:      EX AF, AF'

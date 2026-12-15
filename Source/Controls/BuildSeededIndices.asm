@@ -1,8 +1,8 @@
                 module Controls
                 module BuildSeededIndices
-                ; Документация [алгоритм и проверка](../../Docs/ControlsSeededParameters.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsSeededParameters.md)
                 ; -----------------------------------------
-                ; Формирование четырёх индексов из двухсловного зерна, координатной области и числа шагов генератора
+                ; формирование четырёх индексов из двухсловного зерна, координатной области и числа шагов генератора
                 ; исходная запись 23, банк 1, смещения #03BC..#03FD
                 ; In:
                 ;   HL задаёт первое слово зерна X, DE задаёт второе слово Y, BC сохраняется
@@ -37,41 +37,41 @@ Entry:          PUSH BC
                 XOR L
                 XOR E
                 XOR D
-                AND @ControlsSeededParametersConst.HashMask
+                AND ControlsSeededParametersConst.HashMask
                 ; вычисление индекса MAX(T-1, 0), исходный ноль требует отдельного обнуления
                 DEC A
-                JP P, @Controls.BuildSeededIndices.SaveSeed                     ; переход, если исходная свёртка T ненулевая, сохранить результат T-1
+                JP P, .SaveSeed                                                 ; переход, если исходная свёртка T ненулевая, сохранить результат T-1
 
                 ; выбор нулевого индекса при T=0 с исходными флагами XOR
                 XOR A
                 ; сохранение вычисленного индекса и его F в альтернативном AF, восстановление управляющего A
-SaveSeed:       EX AF, AF'
+.SaveSeed       EX AF, AF'
                 ; обновление физического состояния генератора двумя входными словами зерна
-                LD (@ActionWordRandomState.Value.First), HL
-                LD (@ActionWordRandomState.Value.Second), DE
+                LD (ActionWordRandomState.Value.First), HL
+                LD (ActionWordRandomState.Value.Second), DE
                 ; вычисление байтового счётчика шагов, нулевой B после FF означает 256 итераций
                 INC A
                 LD B, A
                 ; определение числового типа области по исходному первому слову зерна
-                CALL @Action.ClassifyCoordinateRegion.Entry
+                CALL Action.ClassifyCoordinateRegion.Entry
                 ; проверка OutsideCode перед выбором особого старшего индекса
                 LD C, A
                 LD A, C
-                CP @ActionRegionTypeConst.OutsideCode
+                CP ActionRegionTypeConst.OutsideCode
                 LD C, #00
-                JR NZ, @Controls.BuildSeededIndices.StepLoop                    ; переход, если тип области не равен OutsideCode, оставить C=0
+                JR NZ, .StepLoop                                                ; переход, если тип области не равен OutsideCode, оставить C=0
 
                 ; выбор C=1 вне трёх координатных областей
                 INC C
                 ; обновление исходного генератора, он сохраняет счётчик B и признак C
-StepLoop:       CALL @Controls.StepWordRandom.Entry
-                DJNZ @Controls.BuildSeededIndices.StepLoop
+.StepLoop       CALL Controls.StepWordRandom.Entry
+                DJNZ .StepLoop
 
                 ; инверсия выходного байта последнего шага перед выделением числовых индексов
                 CPL
                 LD E, A
                 ; вычисление L в диапазоне 1..16 из средних четырёх разрядов инвертированного байта
-                AND @ControlsSeededParametersConst.MiddleMask
+                AND ControlsSeededParametersConst.MiddleMask
                 RRCA
                 RRCA
                 INC A
@@ -80,18 +80,18 @@ StepLoop:       CALL @Controls.StepWordRandom.Entry
                 LD A, E
                 RLCA
                 RLCA
-                AND @ControlsSeededParametersConst.PairMask
+                AND ControlsSeededParametersConst.PairMask
                 ; проверка сохранённого признака внешней области, C=1 выделяет особый индекс
                 DEC C
-                JR NZ, @Controls.BuildSeededIndices.StoreHighIndex              ; переход, если исходный C=0, использовать вычисленный двухбитный индекс
+                JR NZ, .StoreHighIndex                                          ; переход, если исходный C=0, использовать вычисленный двухбитный индекс
 
                 ; выбор OutsideHigh вместо случайного старшего индекса для внешней области
-                LD A, @ControlsSeededParametersConst.OutsideHigh
+                LD A, ControlsSeededParametersConst.OutsideHigh
                 ; сохранение старшего индекса в H
-StoreHighIndex: LD H, A
+.StoreHighIndex LD H, A
                 ; вычисление младшего индекса E из разрядов 1..0 инвертированного байта
                 LD A, E
-                AND @ControlsSeededParametersConst.PairMask
+                AND ControlsSeededParametersConst.PairMask
                 LD E, A
                 ; восстановление индекса зерна и его F, младший индекс и F от AND переходят в альтернативный AF
                 EX AF, AF'

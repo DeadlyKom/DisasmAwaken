@@ -1,9 +1,9 @@
                 module Text
                 module PushTonnageCapacity
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [байтовая и словная запись, альтернативные пары и композиция](../../Docs/ExpressionPushes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [байтовая и словная запись, альтернативные пары и композиция](../../Docs/ExpressionPushes.md)
                 ; -----------------------------------------
-                ; Добавление байта #9851 в стек выражений
+                ; добавление байта #9851 в стек выражений
                 ; исходная запись 5, файловые смещения #024C..#0251
                 ; In:
                 ;   HL' - адрес следующих двух доступных для записи байтов стека выражений, без перекрытия текущего кода и CPU-стека
@@ -20,8 +20,8 @@
                 ;   запись имеет ширину слова, хотя источник байтовый, старший байт всегда нулевой
                 ; -----------------------------------------
                 ; чтение вместимости корабля для свойства J
-Entry:          LD A, (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Capacity)
-                JP @Text.PushUsedTonnage.AppendByte
+Entry:          LD A, (PlayerSaveHeader.Entry + FPlayerSaveHeader.Capacity)
+                JP Text.PushUsedTonnage.AppendByte
 
                 endmodule
                 endmodule

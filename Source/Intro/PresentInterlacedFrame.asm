@@ -1,10 +1,10 @@
                 module Intro
                 module PresentInterlacedFrame
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Документация [алгоритм и проверка](../../Docs/IntroInterlacedFrame.md)
-                ; Документация [экранный перенос](../../Docs/IntroScatter.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [алгоритм и проверка](../../Docs/IntroInterlacedFrame.md)
+                ; документация [экранный перенос](../../Docs/IntroScatter.md)
                 ; -----------------------------------------
-                ; Чередование двух раскладок, синхронизация с кадром и перенос данных текстуры в экран
+                ; чередование двух раскладок, синхронизация с кадром и перенос данных текстуры в экран
                 ; исходная запись 3, файловые смещения #04F1..#0526
                 ; In:
                 ;   FramePhase - исходный байт фазы 0 либо 80, FirstRecords и SecondRecords содержат по 38 записей указателей и назначений
@@ -42,47 +42,47 @@
                 ; -----------------------------------------
                 ; расчёт фазы чередования, операнд #67F2 переключается между нулём и #80
                 ; -----------------------------------------
-                ; Две фазы вывода
-                ; Чтение собственного операнда FramePhase, штатные значения 0 и 80 чередуются добавлением 80.
+                ; две фазы вывода
+                ; чтение собственного операнда FramePhase, штатные значения 0 и 80 чередуются добавлением 80.
 Entry:          LD A, #00
-                ; Расчёт новой фазы, Carry равен единице только при исходной фазе 80 и сохраняется дочерними переносами.
+                ; расчёт новой фазы, Carry равен единице только при исходной фазе 80 и сохраняется дочерними переносами.
                 ADD A, #80
-                ; Обновление исходного операнда фазы для следующего вызова.
-                LD (@IntroAttrState.FramePhase), A
+                ; обновление исходного операнда фазы для следующего вызова.
+                LD (IntroAttrState.FramePhase), A
                 LD HL, #0000
-                JR NZ, @Intro.PresentInterlacedFrame.StorePatch                 ; переход, если новая FramePhase равна 80 и коррекция страницы назначения не нужна
+                JR NZ, Intro.PresentInterlacedFrame.StorePatch                  ; переход, если новая FramePhase равна 80 и коррекция страницы назначения не нужна
 
 
-                ; Создание слова 1400, little-endian запись даст вставку NOP и INC D.
-                LD H, @IntroFrameConst.IncrementD
+                ; создание слова 1400, little-endian запись даст вставку NOP и INC D.
+                LD H, IntroFrameConst.IncrementD
                 ; обновление двух байтов кода коррекции адреса, NOP NOP либо NOP INC D
-                ; Обновление двух исходных байтов AddressPatch до ожидания кадрового IRQ.
-StorePatch:     LD (@IntroScatterState.AddressPatch), HL
-                ; Ожидание следующего IRQ и запрет дальнейших IRQ перед временными стеками, ROM сохраняет AF проверки фазы.
-                CALL @Intro.WaitInterrupt.Entry
-                JR NZ, @Intro.PresentInterlacedFrame.FirstThenSecond            ; переход, если новая FramePhase равна 80 и первой выводится FirstRecords
+                ; обновление двух исходных байтов AddressPatch до ожидания кадрового IRQ.
+StorePatch:     LD (IntroScatterState.AddressPatch), HL
+                ; ожидание следующего IRQ и запрет дальнейших IRQ перед временными стеками, ROM сохраняет AF проверки фазы.
+                CALL Intro.WaitInterrupt.Entry
+                JR NZ, Intro.PresentInterlacedFrame.FirstThenSecond             ; переход, если новая FramePhase равна 80 и первой выводится FirstRecords
 
 
                 ; -----------------------------------------
-                ; Нулевая фаза
-                ; Вывод SecondRecords, затем FirstMatrix и хвостовой FirstRecords с коррекцией страницы назначения.
-                LD HL, @IntroFrameConst.SecondRecords
-                CALL @Intro.ScatterTextureToScreen.Entry
-                LD HL, @IntroAttrConst.FirstMatrix
-                CALL @Intro.RunAttributeWriter.Entry
-                LD HL, @IntroFrameConst.FirstRecords
-                JR @Intro.ScatterTextureToScreen.Entry
+                ; нулевая фаза
+                ; вывод SecondRecords, затем FirstMatrix и хвостовой FirstRecords с коррекцией страницы назначения.
+                LD HL, IntroFrameConst.SecondRecords
+                CALL Intro.ScatterTextureToScreen.Entry
+                LD HL, IntroAttrConst.FirstMatrix
+                CALL Intro.RunAttributeWriter.Entry
+                LD HL, IntroFrameConst.FirstRecords
+                JR Intro.ScatterTextureToScreen.Entry
 
 
                 ; -----------------------------------------
-                ; Фаза 80
-                ; Вывод FirstRecords, затем SecondMatrix и хвостовой SecondRecords без коррекции назначения.
-FirstThenSecond:LD HL, @IntroFrameConst.FirstRecords
-                CALL @Intro.ScatterTextureToScreen.Entry
-                LD HL, @IntroAttrConst.SecondMatrix
-                CALL @Intro.RunAttributeWriter.Entry
-                LD HL, @IntroFrameConst.SecondRecords
-                ; JP @Intro.ScatterTextureToScreen.Entry, продолжение в ScatterTextureToScreen.asm
+                ; фаза 80
+                ; вывод FirstRecords, затем SecondMatrix и хвостовой SecondRecords без коррекции назначения.
+FirstThenSecond:LD HL, IntroFrameConst.FirstRecords
+                CALL Intro.ScatterTextureToScreen.Entry
+                LD HL, IntroAttrConst.SecondMatrix
+                CALL Intro.RunAttributeWriter.Entry
+                LD HL, IntroFrameConst.SecondRecords
+                ; JP Intro.ScatterTextureToScreen.Entry, продолжение в ScatterTextureToScreen.asm
 
                 endmodule
                 endmodule

@@ -1,11 +1,11 @@
                 module Intro
                 module BuildAlternatingTexture
-                ; Физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
-                ; Преобразование после построителя [разбор](../../Docs/IntroGeneratedEffects.md#чередующееся-преобразование-текстуры)
+                ; физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
+                ; преобразование после построителя [разбор](../../Docs/IntroGeneratedEffects.md#чередующееся-преобразование-текстуры)
                 ; -----------------------------------------
-                ; Построение текстуры с чередованием исходного байта и байта, уменьшенного в четыре раза, копия в банк 6
+                ; построение текстуры с чередованием исходного байта и байта, уменьшенного в четыре раза, копия в банк 6
                 ; исходная запись 3, файловые смещения #0338..#0362
                 ; In:
                 ;   страница #6400 содержит 256 координат, параметры #6663..#66A1 сохранены в исходном виде
@@ -35,8 +35,8 @@
                 ; -----------------------------------------
 Entry:          LD A, #6F
                 ; выбор исходных 63 параметров построителя, A задаёт его начальный IYL
-                LD HL, @IntroAlternatingLookup.P00
-                CALL @Intro.BuildTextureLookup.Entry
+                LD HL, IntroAlternatingLookup.P00
+                CALL Intro.BuildTextureLookup.Entry
                 ; подготовка приёмника в фиксированном банке 2 и источника из построенной таблицы
                 LD DE, #8000
                 LD H, #A0
@@ -53,20 +53,20 @@ ConvertPair:    LD A, (HL)
                 LD (DE), A
                 INC L
                 INC E
-                JR NZ, @Intro.BuildAlternatingTexture.ConvertPair               ; переход, если строка приёмника ещё не содержит 256 байтов
+                JR NZ, Intro.BuildAlternatingTexture.ConvertPair                ; переход, если строка приёмника ещё не содержит 256 байтов
 
                 ; расчёт адресов следующей строки, пройденная страница содержит 128 преобразованных пар
                 INC H
                 INC D
                 ; проверка завершения 64 строк, D изменяется от 80 до C0, H от A0 до E0
                 BIT 6, D
-                JR Z, @Intro.BuildAlternatingTexture.BeginRow                   ; переход, если приёмник ещё не достиг #C000
+                JR Z, Intro.BuildAlternatingTexture.BeginRow                    ; переход, если приёмник ещё не достиг #C000
 
                 ; выбор банка 6 после завершения преобразования, источник копии остаётся в фиксированной RAM
                 LD A, #16
-                CALL @Intro.SelectMemoryPage.Entry
+                CALL Intro.SelectMemoryPage.Entry
                 ; передача общему копировщику без нового адреса возврата, копируются все 16384 байта результата
-                JP @Intro.CopyTextureToBank.Entry
+                JP Intro.CopyTextureToBank.Entry
 
 
                 endmodule

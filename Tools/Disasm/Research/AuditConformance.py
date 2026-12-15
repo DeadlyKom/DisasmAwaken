@@ -13,13 +13,42 @@ import re
 import unicodedata
 from urllib.parse import unquote
 
-from SourcePresentation import BOILERPLATE, continuity, operation
+from SourcePresentation import (ASSEMBLY_STRING, BOILERPLATE, GLOBAL_SYMBOL_PREFIX, LAYOUT_ADDRESS_ASSERT, continuity, operation,
+                                repeated_layout_assertions, source_comment_lines)
 from MapRuntimeProfiles import GUARDS as MAP_ORIGINAL_PROFILE_GUARDS
 from Knowledge import FUNCTION_USAGE
 from InspectPreviewStackCoverageSummary import inspect as preview_stack_coverage_summary
 
 
 ROOT = Path(__file__).resolve().parents[3]
+ASM_COMMENT_START = re.compile(r'^(?:[^";]|"(?:[^"\\]|\\.)*")*;')
+COMMENT_LITERAL = re.compile(
+    r'«[^»]*»|“[^”]*”|„[^“]*“|"(?:[^"\\]|\\.)*"|`[^`]*`|https?://[^\s]+|\]\([^)]*\)'
+)
+COMMENT_COMMA_WITHOUT_SPACE = re.compile(r',(?=[^\s,])')
+CONDITION = r'(?:NZ|Z|NC|C|PO|PE|P|M)'
+CONDITIONAL_CONTROL = re.compile(rf'^(?:(JR|JP|CALL) {CONDITION},|(RET) {CONDITION}$)')
+CONTROL_WITH_BLANK = re.compile(r'^(?:JP|JR|DJNZ|RET|RETI|RETN)(?:\s|$)')
+LABEL_BODY = re.compile(r'^(?:\w+:|\.\w+:?)[ \t]*(\S.*)?$')
+CONDITION_COMMENT = {'JP': 'переход, если ', 'JR': 'переход, если ',
+                     'CALL': 'вызов, если ', 'RET': 'выход, если '}
+UNKNOWN_LAYOUT_COMMENT = '; Unknown, исходные байты вне подтверждённого прямого потока управления'
+LAYOUT_INCLUDE = re.compile(r'^\s*(?:include|incbin)\s+"([^"]+)"', re.I)
+
+
+def layout_findings(path, lines, documented):
+    for index in repeated_layout_assertions(lines):
+        yield dict(line=index + 1, issue='repeated_layout_address_assertion')
+    for index, line in enumerate(lines):
+        if line.strip() != UNKNOWN_LAYOUT_COMMENT:
+            continue
+        for following in lines[index+1:]:
+            if (not following.strip() or following.lstrip().startswith(';') or
+                LAYOUT_ADDRESS_ASSERT.fullmatch(following) or re.match(r'^\s*disp\b', following, re.I)):
+                continue
+            if (material := LAYOUT_INCLUDE.match(following)) and project_build_path(path.parent, material[1]) in documented:
+                yield dict(line=index + 1, issue='unknown_marker_before_documented_layout')
+            break
 
 
 def project_build_path(base, operand):
@@ -340,6 +369,11 @@ def audit():
     # Проверка фактического графа включений от единственной точки сборки.
     walk(ROOT / "Builder/Main.asm")
     build_path_inventory = build_paths(findings)
+    registered_layout = json.loads((ROOT / 'Tools/Disasm/Reports/SourceMap.json').read_bytes())
+    uncertain = {ROOT / row['path'] for row in registered_layout if row['kind'] == 'unclassified'}
+    uncertain.update(ROOT / row['path'] for row in functions if row['semantic_status'] != 'described')
+    documented = {ROOT / row['path'] for row in registered_layout} - uncertain
+    layout_count = 0
     numeric_indices = []
     totals = Counter()
     unlinked = []
@@ -347,9 +381,34 @@ def audit():
     refresh_contract_review = []
     usage_classifications = []
     right_comments_checked = 0
+    comment_separator_spacing_checked = 0
+    conditional_branch_comments_checked = 0
+    comment_case_checked = 0
     # Проверка отдельных и правых комментариев во всём подключённом тексте, включая данные и Includes.
     for path in sorted(files):
-        for line_number, line in enumerate(path.read_text('utf-8').splitlines(), 1):
+        relative = path.relative_to(ROOT).as_posix()
+        lines = path.read_text('utf-8').splitlines()
+        for line_number, (line, styled) in enumerate(zip(lines, source_comment_lines(lines, relative)), 1):
+            if ASM_COMMENT_START.match(line):
+                comment_case_checked += 1
+            if line != styled:
+                totals['uppercase_comment_opening'] += 1
+                findings.append(dict(path=relative, line=line_number, issue='uppercase_comment_opening'))
+        if path.parent == ROOT / 'Source/Files':
+            layout_count += 1
+            for issue in layout_findings(path, lines, documented):
+                totals[issue['issue']] += 1
+                findings.append(dict(path=relative, **issue))
+        for line_number, line in enumerate(lines, 1):
+            issues = []
+            if GLOBAL_SYMBOL_PREFIX.search(ASSEMBLY_STRING.sub('', line)):
+                issues.append('global_symbol_prefix')
+            if comment_start := ASM_COMMENT_START.match(line):
+                comment = line[comment_start.end():]
+                comment_separator_spacing_checked += 1
+                # Цитаты, фрагменты в обратных кавычках и адреса ссылок сохраняют исходное написание.
+                if COMMENT_COMMA_WITHOUT_SPACE.search(COMMENT_LITERAL.sub('…', comment)):
+                    issues.append('comment_comma_without_space')
             if line.lstrip().startswith(';') and line.index(';') != 16:
                 totals['standalone_comment_column'] += 1
                 findings.append(dict(path=path.relative_to(ROOT).as_posix(), line=line_number,
@@ -361,7 +420,24 @@ def audit():
                     totals['right_comment_column'] += 1
                     findings.append(dict(path=path.relative_to(ROOT).as_posix(), line=line_number,
                         issue='right_comment_column', actual=line.index(';'), expected=80))
-    conditional_branch_comments_checked = 0
+            if line.rstrip() != line:
+                issues.append('trailing_whitespace')
+            if (label := LABEL_BODY.match(line)) and label.start(1) != 16:
+                issues.append('label_body_alignment')
+            op = operation(line)
+            if condition := CONDITIONAL_CONTROL.match(op):
+                conditional_branch_comments_checked += 1
+                expected = CONDITION_COMMENT[condition[1] or condition[2]]
+                comment = line.partition(';')[2].strip()
+                if not comment:
+                    issues.append('conditional_without_right_comment')
+                elif not comment.lower().startswith(expected):
+                    issues.append('conditional_comment_prefix')
+            if CONTROL_WITH_BLANK.match(op) and line_number < len(lines) and lines[line_number].strip():
+                issues.append('missing_blank_after_control')
+            for issue in issues:
+                totals[issue] += 1
+                findings.append(dict(path=relative, line=line_number, issue=issue))
     physical_fields_checked = 0
     # Проверка физического оформления полей независимо от смысловой полноты структур.
     for path in sorted(files):
@@ -397,11 +473,6 @@ def audit():
             issues = []
             if BOILERPLATE.fullmatch(line):
                 issues.append("boilerplate_comment")
-            if line.rstrip() != line:
-                issues.append("trailing_whitespace")
-            label = re.match(r"^\w+:\s*(.*)$", line)
-            if label and (not label[1] or line.index(label[1]) != 16):
-                issues.append("label_body_alignment")
             if re.match(r"^Point[0-9A-F]+:", line):
                 issues.append("address_label")
             if indexed := re.search(r"\((I[XY])\s*([+-])\s*#([0-9A-F]+)\)", op):
@@ -414,27 +485,12 @@ def audit():
                 issues.append("numeric_control_target")
             if re.search(r"; (?:переход|выход|вызов), если флаг (?:Z|Carry|Sign|P/V)", line):
                 issues.append("condition_without_data_semantics")
-            if re.match(r"^(?:JR|JP|CALL) (?:NZ|Z|NC|C|PO|PE|P|M),", op) or re.fullmatch(r"RET (?:NZ|Z|NC|C|PO|PE|P|M)", op):
-                if ";" not in line or not line.split(";",1)[1].strip():
-                    issues.append("conditional_without_right_comment")
-            if re.match(r"^(?:JR|JP) (?:NZ|Z|NC|C|PO|PE|P|M),", op) or re.fullmatch(r"RET (?:NZ|Z|NC|C|PO|PE|P|M)", op):
-                conditional_branch_comments_checked += 1
-                # Проверка формы пояснения отдельно от доказательства смысла условия.
-                expected = 'выход, если ' if op.startswith('RET ') else 'переход, если '
-                comment = line.split(';', 1)[1].strip() if ';' in line else ''
-                if comment and not comment.lower().startswith(expected):
-                    issues.append('conditional_comment_prefix')
-            if op and ";" in line and line.index(";") != 80:
-                issues.append("right_comment_column")
-            if re.match(r"^(?:JP|JR|DJNZ|RET|RETI|RETN)(?:\s|$)", op):
-                if index + 1 < len(lines) and lines[index + 1].strip():
-                    issues.append("missing_blank_after_control")
             for issue in issues:
                 totals[issue] += 1
                 findings.append({"path": function["path"], "line": index + 1, "issue": issue})
         if function["path"] in following:
             target = following[function["path"]]
-            marker = f"; JP @{target['region']}.{target['name']}.Entry, продолжение в "
+            marker = f"; JP {target['region']}.{target['name']}.Entry, продолжение в "
             if marker not in text:
                 totals["missing_continuation"] += 1
         if not has_code_documentation_link(text):
@@ -451,19 +507,24 @@ def audit():
     # Проверка объявлений глобальных ссылок в реальном графе, отдельно от чисел в Symbols.json.
     definitions = {}
     references = []
+    local_references = []
     duplicates = []
     exact_definitions = set()
     structures = structure_fields(files)
     for path in sorted(files):
         modules = []
+        entry = None
+        relative = path.relative_to(ROOT).as_posix()
         for index, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
             code = line.split(";", 1)[0].strip()
             module = re.fullmatch(r"module\s+(\w+)", code, re.I)
             if module:
                 modules.append(module[1])
+                entry = None
                 continue
             if code.lower() == "endmodule":
                 modules.pop()
+                entry = None
                 continue
             # Регистрация размера структуры и смещений её фактически объявленных полей.
             declaration = re.fullmatch(r"struct\s+(\w+)", code, re.I)
@@ -475,10 +536,17 @@ def audit():
             if label:
                 name = label[1] or label[2]
                 names.append(name)
+                if label[1]:
+                    entry = label[1]
                 # Регистрация полей физического экземпляра только известного STRUCT.
                 instance = re.match(r"^\w+:\s*(\w+)\b", code)
                 if instance and instance[1] in structures:
                     names.extend(name + "." + field for field in structures[instance[1]])
+            if local := re.match(r'^\.([A-Za-z_]\w*)(?=[\s:])', line):
+                if entry is None:
+                    findings.append(dict(path=relative, line=index+1, issue='local_label_without_entry'))
+                else:
+                    names.append(entry + '.' + local[1])
             for name in names:
                 exact_key = ".".join([*modules, name])
                 exact_definitions.add(exact_key)
@@ -486,11 +554,27 @@ def audit():
                 if key in definitions:
                     duplicates.append({"symbol": key, "path": path.relative_to(ROOT).as_posix(), "line": index + 1})
                 definitions[key] = path.relative_to(ROOT).as_posix()
-            for symbol in re.findall(r"@([A-Za-z_][A-Za-z0-9_.]*)", code):
-                references.append({"symbol": symbol, "path": path.relative_to(ROOT).as_posix(), "line": index + 1})
-    unresolved = [item for item in references if item["symbol"].upper() not in definitions]
-    case_mismatches = [item for item in references if item["symbol"] not in exact_definitions
-                       and item["symbol"].upper() in definitions]
+            code_without_strings = ASSEMBLY_STRING.sub('', code)
+            for symbol in re.findall(r'(?<![\w@.#])([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+)(?![\w.])', code_without_strings):
+                references.append(dict(symbol=symbol, path=relative, line=index+1, modules=tuple(modules)))
+            for name in re.findall(r'(?<![\w@.])\.([A-Za-z_]\w*)', operation(line)):
+                local_references.append(dict(symbol='.'.join([*modules, entry or '', name]),
+                                             path=relative, line=index+1))
+    for reference in local_references:
+        if reference['symbol'] not in exact_definitions:
+            findings.append(dict(**reference, issue='unresolved_local_label'))
+    unresolved = []
+    case_mismatches = []
+    for item in references:
+        symbol = item['symbol']
+        modules = item['modules']
+        candidates = ['.'.join([*modules[:index], symbol]) for index in range(len(modules), -1, -1)]
+        resolved = next((name for name in candidates if name in exact_definitions), None)
+        if resolved is None:
+            target = case_mismatches if any(name.upper() in definitions for name in candidates) else unresolved
+            target.append(item)
+        elif resolved != symbol and symbol in exact_definitions:
+            findings.append(dict(**item, issue='shadowed_module_symbol', resolved=resolved))
     unused_sources = [path.relative_to(ROOT).as_posix() for path in (ROOT / "Source").rglob("*")
                       if path.is_file() and path.resolve() not in files | incbins]
     # Проверка синтаксиса собственных Python-сценариев без исполнения и создания pyc.
@@ -549,6 +633,7 @@ def audit():
         "registered_functions": len(functions), "unlinked_functions": unlinked,
         "missing_includes_or_resources": missing, "missing_include_order": missing_order,
         "global_definitions": len(definitions), "global_references": len(references),
+        "local_label_references_checked": len(local_references),
         "unresolved_global_references": unresolved, "duplicate_global_definitions": duplicates,
         "global_reference_case_mismatches": case_mismatches, "source_files_outside_graph": unused_sources,
         "unknown_fragments": sum(f["semantic_status"] == "unknown" for f in functions),
@@ -581,6 +666,9 @@ def audit():
         "numeric_index_cursor_contexts": indexed_contexts,
         "conditional_branch_comment_prefixes_checked": conditional_branch_comments_checked,
         "right_comment_columns_checked": right_comments_checked,
+        "comment_separator_spacing_checked": comment_separator_spacing_checked,
+        "comment_case_checked": comment_case_checked,
+        "allocation_layout_files_checked": layout_count,
         "physical_primitive_structure_fields_alignment_checked": physical_fields_checked,
         "structure_fields_with_unresolved_annotations": unresolved_fields,
         "structure_unresolved_annotation_counts": dict(Counter(row['structure'] for row in unresolved_fields)),

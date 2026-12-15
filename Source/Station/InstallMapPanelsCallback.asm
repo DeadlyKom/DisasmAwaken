@@ -1,8 +1,8 @@
                 module Station
                 module InstallMapPanelsCallback
-                ; Документация [исходная цель открытия, геометрический путь и отложенный вызов](../../Docs/DeferredActionAdapters.md)
+                ; документация [исходная цель открытия, геометрический путь и отложенный вызов](../../Docs/DeferredActionAdapters.md)
                 ; -----------------------------------------
-                ; Установка отложенного открытия через OpenMapPanelGroup
+                ; установка отложенного открытия через OpenMapPanelGroup
                 ; исходная запись 4, файловые смещения #1D66..#1D6F
                 ; In:
                 ;   HL входа не является параметром, DE индекс выбранного элемента, BC сохраняемый контекст, AF селектор общего действия
@@ -32,12 +32,12 @@
                 ;   новый callback не подменяет немедленную ветвь A=0, она по-прежнему меняет геометрию и возвращает Carry
                 ; -----------------------------------------
                 ; переход к установщику открытия через OpenMapPanelGroup без нового CPU-кадра
-Entry:          JP @Station.InstallMapPanelsCallback.BindCallback
+Entry:          JP .BindCallback
 
                 ; выбор отложенной цели OpenMapPanelGroup вместо входного HL
-BindCallback:   LD HL, @Station.OpenMapPanelGroup.Entry
+.BindCallback   LD HL, Station.OpenMapPanelGroup.Entry
                 ; сохранение цели и общая развилка геометрии либо активации, открытие здесь не исполняется
-                CALL @Station.ActivateInterfaceCallback.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

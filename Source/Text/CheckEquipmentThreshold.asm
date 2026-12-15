@@ -1,16 +1,16 @@
                 module Text
                 module CheckEquipmentThreshold
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [сохранённый AF, прямой порог и четыре суффикса](../../Docs/EntryThreshold.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [сохранённый AF, прямой порог и четыре суффикса](../../Docs/EntryThreshold.md)
                 ; -----------------------------------------
-                ; Сравнение порога записи оснащения с признаком L текущего ключа
+                ; сравнение порога записи оснащения с признаком L текущего ключа
                 ; исходная запись 5, файловые смещения #028F..#02B4
                 ; In:
                 ;   IX - начало необязательного индекса или точки, доступны компоненты индекса соответствующего списка
                 ;   первый набор использует GetEquipIndex, второй SumSecondaryIndex, текущий ключ доступен
                 ;   при обычном возврате точка отсутствует либо свойство c, v, s, k допустимо, действует договор банковых запросов LANG
                 ; Out:
-                ;   без точки HL - H прочитанный порог, L флаги сохранённого ADD HL,DE до банкового вызова
+                ;   без точки HL - H прочитанный порог, L флаги сохранённого ADD HL, DE до банкового вызова
                 ;   без точки DE=A=1 при L характеристики не меньше порога, иначе DE=A=0
                 ;   без точки BC - B=0, C исходный байтовый индекс списка, сохраняемый банковым запросом
                 ;   без точки AF - при успехе F=0 после INC A, при отказе F от CP признака с порогом, Carry=1 и Z=0
@@ -41,13 +41,13 @@ Entry:          EXX
                 ; выбор адреса за одной записью до таблицы свойств первого набора
                 LD DE, #C9F8
                 ; получение байтового индекса оснащения
-                CALL @Text.GetEquipIndex.Entry
+                CALL Text.GetEquipIndex.Entry
                 ; выбор прямой проверки порога для отсутствующего суффикса
-                LD HL, @Text.CheckEquipmentThreshold.ReadDirect
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.CheckEquipmentThreshold.ReadDirect
+                JP Text.ParseFieldSuffix.Entry
 
                 ; выбор базы порогов первого набора
-ReadDirect:     LD DE, @EquipmentListData.Weights
+ReadDirect:     LD DE, EquipmentListData.Weights
                 ; расчёт двухбайтового смещения по полному слову индекса
 CheckAtBase:    ADD HL, HL
                 ; расчёт адреса порога относительно базы DE
@@ -57,7 +57,7 @@ CheckAtBase:    ADD HL, HL
                 ; сохранение порога вместе с флагами адресного сложения на CPU-стеке
                 PUSH AF
                 ; получение характеристики текущего ключа через настоящую банковую обёртку
-                CALL @Station.DescribeCurrentKeyForLang.Entry
+                CALL Station.DescribeCurrentKeyForLang.Entry
                 ; выбор признака L как значения для сравнения с сохранённым порогом
                 LD A, L
                 ; восстановление сохранённого AF в HL, H порог, L прежние флаги
@@ -66,7 +66,7 @@ CheckAtBase:    ADD HL, HL
                 CP H
                 ; выбор результата 0 до условного перехода по отказу
                 LD A, #00
-                JR C, @Text.CheckEquipmentThreshold.ReturnResult                ; переход, если признак L меньше порога, вернуть 0 с флагами CP
+                JR C, Text.CheckEquipmentThreshold.ReturnResult                 ; переход, если признак L меньше порога, вернуть 0 с флагами CP
 
                 ; выбор результата 1 при достаточном признаке, INC A задаёт F=0
                 INC A

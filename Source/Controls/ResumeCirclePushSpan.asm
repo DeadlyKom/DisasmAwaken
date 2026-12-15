@@ -1,8 +1,8 @@
                 module Controls
                 module ResumeCirclePushSpan
-                ; Документация [алгоритм и проверка](../../Docs/ControlsCircleKernels.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsCircleKernels.md)
                 ; -----------------------------------------
-                ; Восстановление CPU-стека после обычной PUSH-заливки и продолжение горизонтальной фазы
+                ; восстановление CPU-стека после обычной PUSH-заливки и продолжение горизонтальной фазы
                 ; исходная запись 22, банк 1, смещения #1727..#173A
                 ; In:
                 ;   HL задаёт правую границу после PUSH-заливки, DE задаёт правый младший адрес D и левый E, BC содержит маски
@@ -22,18 +22,18 @@
                 ;   отдельная модель PUSH-цепочек проверяет реальные помощники, R и все записи до FastX либо внешнего возврата
                 ;   полный последующий проход относится к моделям сечения, IRQ и нативный запуск не выполнены
                 ; -----------------------------------------
-                ; Чтение Direction, нулевое значение выбирает движение вверх, единица движение вниз.
-Entry:          LD A, (@ControlsCircleWork.Value.Direction)
+                ; чтение Direction, нулевое значение выбирает движение вверх, единица движение вниз.
+Entry:          LD A, (ControlsCircleWork.Value.Direction)
                 AND A
-                ; Восстановление CPU-стека перед настоящим CALL шага строки, помощник может завершить весь рисователь.
-                LD SP, (@ControlsRasterStepState.SavedSP)
-                JR NZ, @Controls.ResumeCirclePushSpan.NextDown                  ; переход, если Direction ненулевой, вызвать шаг вниз вместо шага вверх
+                ; восстановление CPU-стека перед настоящим CALL шага строки, помощник может завершить весь рисователь.
+                LD SP, (ControlsRasterStepState.SavedSP)
+                JR NZ, .NextDown                                                ; переход, если Direction ненулевой, вызвать шаг вниз вместо шага вверх
 
-                CALL @Controls.AdvanceRasterUp.Entry
-                JR @Controls.CircleRasterCore.FastX
+                CALL Controls.AdvanceRasterUp.Entry
+                JR Controls.CircleRasterCore.FastX
 
-NextDown:       CALL @Controls.AdvanceRasterDown.Entry
-                JR @Controls.CircleRasterCore.FastX
+.NextDown       CALL Controls.AdvanceRasterDown.Entry
+                JR Controls.CircleRasterCore.FastX
 
                 endmodule
                 endmodule

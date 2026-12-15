@@ -1,8 +1,8 @@
                 module D3D
                 module CheckPreviewBounds
-                ; Документация [четыре знаковые границы](../../Docs/PreviewBounds.md)
+                ; документация [четыре знаковые границы](../../Docs/PreviewBounds.md)
                 ; -----------------------------------------
-                ; Проверка четырёх обёрнутых знаковых границ с табличными размерами и продолжением во вставку очереди
+                ; проверка четырёх обёрнутых знаковых границ с табличными размерами и продолжением во вставку очереди
                 ; исходная запись 6, банк 4, файловые смещения #2DB0..#2E23
                 ; In:
                 ;   BC - C исходный байтовый размер модели, IX - IXL копия этого размера
@@ -29,9 +29,9 @@
                 ;   жёсткий порядок включений 1, 2 обязателен, перед ними стоит построение очереди 0, последнее JP M допускает последовательное продолжение
                 ; -----------------------------------------
                 ; выбор исходной затравки первой пары граничных тестов
-Entry:          LD A, @PreviewBoundsConst.FirstSeed
+Entry:          LD A, PreviewBoundsConst.FirstSeed
                 ; выбор исходной страницы свёрнутых квадратов
-                LD H, @PreviewBoundsConst.TablePage
+                LD H, PreviewBoundsConst.TablePage
                 ; расчёт половины первой затравки
                 SRA A
                 ; чтение байтового размера перед вычислением его знаковой половины
@@ -54,7 +54,7 @@ Entry:          LD A, @PreviewBoundsConst.FirstSeed
                 LD L, A
                 LD H, #00
                 ; масштабирование первым изменяемым JR, подготовленное смещение пропускает часть пяти удвоений
-ScaleFirst:     JR @D3D.CheckPreviewBounds.ScaleFirst
+ScaleFirst:     JR D3D.CheckPreviewBounds.ScaleFirst
 
                 ADD HL, HL
                 ADD HL, HL
@@ -64,12 +64,12 @@ ScaleFirst:     JR @D3D.CheckPreviewBounds.ScaleFirst
                 ; сохранение масштабированного первого размера в DE
                 EX DE, HL
                 ; чтение третьего результата преобразования для первой пары тестов
-                LD HL, (@PreviewTransformState.ResultThird)
+                LD HL, (PreviewTransformState.ResultThird)
                 ; расчёт арифметической половины третьего результата
                 SRA H
                 RR L
                 ; чтение первой компоненты преобразования
-                LD BC, (@PreviewTransformState.ResultFirst)
+                LD BC, (PreviewTransformState.ResultFirst)
                 ; расчёт обёрнутой суммы половины третьего результата и первой компоненты
                 ADD HL, BC
                 ; расчёт арифметической половины полученной суммы
@@ -79,20 +79,20 @@ ScaleFirst:     JR @D3D.CheckPreviewBounds.ScaleFirst
                 AND A
                 ; расчёт первой граничной суммы с исходным шестнадцатибитным оборачиванием
                 ADC HL, DE
-                JP M, @D3D.BuildPreviewQueue.NextRecord                         ; переход, если первая граничная сумма имеет знак минус, пропустить объект
+                JP M, D3D.BuildPreviewQueue.NextRecord                          ; переход, если первая граничная сумма имеет знак минус, пропустить объект
 
                 ; очистка Carry перед вычитанием исходной первой компоненты
                 OR A
                 ; расчёт второй границы из первой граничной суммы и первой компоненты
                 SBC HL, BC
-                JP M, @D3D.BuildPreviewQueue.NextRecord                         ; переход, если вторая граничная разность имеет знак минус, пропустить объект
+                JP M, D3D.BuildPreviewQueue.NextRecord                          ; переход, если вторая граничная разность имеет знак минус, пропустить объект
 
                 ; восстановление исходного размера из IXL после использования BC как координаты
                 LD C, IXL
                 ; выбор затравки второй пары граничных тестов
-                LD A, @PreviewBoundsConst.SecondSeed
+                LD A, PreviewBoundsConst.SecondSeed
                 ; выбор той же исходной страницы квадратов
-                LD H, @PreviewBoundsConst.TablePage
+                LD H, PreviewBoundsConst.TablePage
                 ; расчёт половины второй затравки
                 SRA A
                 ; чтение восстановленного размера для второй табличной разности
@@ -115,7 +115,7 @@ ScaleFirst:     JR @D3D.CheckPreviewBounds.ScaleFirst
                 LD L, A
                 LD H, #00
                 ; масштабирование вторым подготовленным JR, исходное FE не является рабочим смещением
-ScaleSecond:    JR @D3D.CheckPreviewBounds.ScaleSecond
+ScaleSecond:    JR D3D.CheckPreviewBounds.ScaleSecond
 
                 ADD HL, HL
                 ADD HL, HL
@@ -125,7 +125,7 @@ ScaleSecond:    JR @D3D.CheckPreviewBounds.ScaleSecond
                 ; сохранение масштабированного второго размера в DE
                 EX DE, HL
                 ; повторное чтение третьего результата преобразования
-                LD HL, (@PreviewTransformState.ResultThird)
+                LD HL, (PreviewTransformState.ResultThird)
                 ; расчёт первой арифметической половины третьего результата
                 SRA H
                 RR L
@@ -133,7 +133,7 @@ ScaleSecond:    JR @D3D.CheckPreviewBounds.ScaleSecond
                 SRA H
                 RR L
                 ; чтение второй компоненты преобразования
-                LD BC, (@PreviewTransformState.ResultSecond)
+                LD BC, (PreviewTransformState.ResultSecond)
                 ; расчёт обёрнутой суммы четверти третьего результата и второй компоненты
                 ADD HL, BC
                 ; расчёт арифметической половины полученной суммы
@@ -143,15 +143,15 @@ ScaleSecond:    JR @D3D.CheckPreviewBounds.ScaleSecond
                 AND A
                 ; расчёт третьей граничной суммы
                 ADC HL, DE
-                JP M, @D3D.BuildPreviewQueue.NextRecord                         ; переход, если третья граничная сумма имеет знак минус, пропустить объект
+                JP M, D3D.BuildPreviewQueue.NextRecord                          ; переход, если третья граничная сумма имеет знак минус, пропустить объект
 
                 ; очистка Carry перед последним вычитанием координаты
                 OR A
                 ; расчёт четвёртой граничной разности
                 SBC HL, BC
-                JP M, @D3D.BuildPreviewQueue.NextRecord                         ; переход, если четвёртая граничная разность имеет знак минус, иначе продолжить вставку
+                JP M, D3D.BuildPreviewQueue.NextRecord                          ; переход, если четвёртая граничная разность имеет знак минус, иначе продолжить вставку
 
-                ; JP @D3D.InsertPreviewQueue.Entry, продолжение в InsertPreviewQueue.asm
+                ; JP D3D.InsertPreviewQueue.Entry, продолжение в InsertPreviewQueue.asm
 
                 endmodule
                 endmodule

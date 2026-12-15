@@ -1,9 +1,9 @@
                 module Station
                 module HandleCurrentMapCenter
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [событие с входом Entry+3, отложенный callback и общая развилка активации](../../Docs/StoredPointEdits.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [событие с входом Entry+3, отложенный callback и общая развилка активации](../../Docs/StoredPointEdits.md)
                 ; -----------------------------------------
-                ; Подготовка callback центрирования текущего ключа через геометрию либо активацию
+                ; подготовка callback центрирования текущего ключа через геометрию либо активацию
                 ; исходная запись 4, файловые смещения #1FAA..#1FB3
                 ; In:
                 ;   DE - индекс элемента, BC - сохраняемый контекст, AF - селектор по договору ActivateInterfaceCallback
@@ -27,12 +27,12 @@
                 ;   модель проверяет исходные префиксы и отдельные RET, выполнение общего помощника и аппаратный ввод этим не доказываются
                 ; -----------------------------------------
                 ; передача с внешней трёхбайтовой обёртки в доступный диспетчеру вход Action
-Entry:          JP @Station.HandleCurrentMapCenter.Action
+Entry:          JP Station.HandleCurrentMapCenter.Action
 
                 ; выбор адреса CenterCurrentMapPoint для сохранения в NextCallback, прямого вызова операции здесь нет
-Action:         LD HL, @Station.CenterCurrentMapPoint.Entry
+Action:         LD HL, Station.CenterCurrentMapPoint.Entry
                 ; общий выбор геометрии, контура либо активации с новым callback
-                CALL @Station.ActivateInterfaceCallback.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

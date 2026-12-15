@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ApplySideDelta
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [арифметика стороны и полный AF](../../Docs/ArchiveEngineAnimation.md#договор-горизонтальной-поправки)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [арифметика стороны и полный AF](../../Docs/ArchiveEngineAnimation.md#договор-горизонтальной-поправки)
                 ; -----------------------------------------
                 ; применение горизонтального смещения с учётом ориентации
                 ; In:
@@ -27,9 +27,9 @@
                 ;   чтение слова возврата не очищает CPU-стек, IFF и режим прерываний собственным кодом не меняются
                 ; -----------------------------------------
                 ; проверка стороны перед выбором знака поправки
-Entry:          LD A, (IX + @FArchiveEngineFighter.Side)
+Entry:          LD A, (IX + FArchiveEngineFighter.Side)
                 OR A
-                JR Z, @ArchiveEngine.ApplySideDelta.AddDelta                    ; переход, если сторона прямая, прибавить поправку
+                JR Z, ArchiveEngine.ApplySideDelta.AddDelta                     ; переход, если сторона прямая, прибавить поправку
 
                 SBC HL, BC
                 RET

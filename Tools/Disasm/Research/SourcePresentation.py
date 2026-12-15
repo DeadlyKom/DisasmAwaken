@@ -7,6 +7,91 @@ BOILERPLATE = re.compile(
     r"^\s*; (?:расчёт арифметического результата с исходным учётом переноса|"
     r"проверка соотношения аккумулятора и .+|проверка бита \d+ в .+|"
     r"копирование блока по исходным HL, DE и BC с направлением команды)\s*$")
+LAYOUT_ADDRESS_ASSERT = re.compile(r'^\s*assert \$ == #[0-9A-F]+\s*$', re.I)
+COMMENT_INTRO = re.compile(r'^(?:[^"\r\n;]|"(?:[^"\\]|\\.)*")*;[ \t]*')
+GLOBAL_SYMBOL_PREFIX = re.compile(r'@(?=[A-Za-z_])')
+ASSEMBLY_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
+INITIAL_RUSSIAN_WORD = re.compile(r'^[А-ЯЁ][а-яё]+(?![А-Яа-яЁё])')
+GAME_NAMES = frozenset({
+    'Алгол', 'Барос', 'Доминион', 'Карэн', 'Кридан', 'Кридон', 'Мемфис',
+    'Орсан', 'Протос', 'Софист', 'Фервест', 'Фирс',
+})
+TRANSCRIBED_DESCRIPTIONS = frozenset({
+    'Source/D3D/Data/ShipDescriptions.asm', 'Source/D3D/Data/SkimmerDescriptions.asm',
+})
+
+
+def lower_comment_value(value):
+    opening = INITIAL_RUSSIAN_WORD.match(value)
+    if opening and opening[0] not in GAME_NAMES:
+        return value[0].lower() + value[1:]
+    return value
+
+
+def source_comment_lines(lines, path):
+    in_flight_messages = False
+    transcribing = False
+    for line in lines:
+        if path == 'Includes/Const/Include.inc':
+            code = line.strip().lower()
+            if code == 'module controlsflighttext':
+                in_flight_messages = True
+            elif code == 'endmodule':
+                in_flight_messages = False
+        intro = COMMENT_INTRO.match(line)
+        if path in TRANSCRIBED_DESCRIPTIONS:
+            if intro and line[intro.end():].startswith('исходная запись '):
+                transcribing = True
+            elif not intro and line.strip():
+                transcribing = False
+        if intro and not in_flight_messages and not transcribing:
+            yield line[:intro.end()] + lower_comment_value(line[intro.end():])
+        else:
+            yield line
+
+
+def localize_entry_labels(lines, namespace, names):
+    references = re.compile(r'(?<![\w.])@?' + re.escape(namespace) + r'\.([A-Za-z_]\w*)(?![\w.])')
+    for line in lines:
+        code, separator, comment = line.partition(';')
+        definition = re.match(r'^([A-Za-z_]\w*):', code)
+        if definition and definition[1] in names:
+            code = '.' + definition[1] + code[definition.end():]
+        code = references.sub(lambda match: '.' + match[1] if match[1] in names else match[0], code)
+        if separator and code.strip():
+            code = code.rstrip().ljust(80)
+        yield code + separator + comment
+
+
+def module_symbol_spelling(line):
+    # ссылки между модулями используют полные имена, строковые литералы сохраняются буквально
+    parts = []
+    start = 0
+    for quoted in ASSEMBLY_STRING.finditer(line):
+        parts.extend((GLOBAL_SYMBOL_PREFIX.sub('', line[start:quoted.start()]), quoted[0]))
+        start = quoted.end()
+    parts.append(GLOBAL_SYMBOL_PREFIX.sub('', line[start:]))
+    styled = ''.join(parts)
+    if styled == line:
+        return line
+    if match := COMMENT_INTRO.match(styled):
+        semicolon = match[0].rindex(';')
+        code = styled[:semicolon].rstrip()
+        if code:
+            styled = code.ljust(80) + styled[semicolon:]
+    return styled
+
+
+def repeated_layout_assertions(lines):
+    previous = None
+    for index, line in enumerate(lines):
+        if LAYOUT_ADDRESS_ASSERT.fullmatch(line):
+            assertion = line.strip().upper()
+            if assertion == previous:
+                yield index
+            previous = assertion
+        elif line.strip() and not line.lstrip().startswith(';'):
+            previous = None
 
 
 def operation(line):
@@ -71,7 +156,7 @@ def format_function(text, target=None):
             lines.append("")
         lines.append(line)
     if target:
-        continuation = (" " * 16 + f"; JP @{target['region']}.{target['name']}.Entry, "
+        continuation = (" " * 16 + f"; JP {target['region']}.{target['name']}.Entry, "
                         + "продолжение в " + target["path"].rsplit("/", 1)[-1])
         if continuation not in lines:
             # Добавление пояснения до закрытия модулей, без машинной команды.

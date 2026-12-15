@@ -1,8 +1,8 @@
                 module Controls
                 module DrawCounterNibble
-                ; Документация [алгоритм и проверка](../../Docs/ControlsBcdCounter.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsBcdCounter.md)
                 ; -----------------------------------------
-                ; Рисование младшей тетрады через общую пару знаков с сохранением основных регистров
+                ; рисование младшей тетрады через общую пару знаков с сохранением основных регистров
                 ; исходная запись 23, банк 1, смещения #16AA..#16CC
                 ; In:
                 ;   HL и DE сохраняются, BC задаёт C колонку 0..255 и сохраняется целиком
@@ -31,7 +31,7 @@ Entry:          EXX
                 LD E, L
                 ADD HL, HL
                 ADD HL, DE
-                LD DE, @ControlsTextFont.Pixels
+                LD DE, ControlsTextFont.Pixels
                 ADD HL, DE
                 EX DE, HL
                 ; сохранение чётности индекса знака в альтернативном A для DrawGlyphRows
@@ -47,7 +47,7 @@ Entry:          EXX
                 LD L, A
                 INC C
                 ; вызов общего рисователя на альтернативных HL, DE и BC
-                CALL @Controls.DrawGlyphRows.Entry
+                CALL Controls.DrawGlyphRows.Entry
                 EXX
                 RET
 

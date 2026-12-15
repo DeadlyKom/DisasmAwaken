@@ -1,9 +1,9 @@
                 module Station
                 module SelectRamBank
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationCore.md](../../Docs/StationCore.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationCore.md](../../Docs/StationCore.md)
                 ; -----------------------------------------
-                ; Объединение старших пяти битов теневого #7FFD со всем входным A и запись результата в порт
+                ; объединение старших пяти битов теневого #7FFD со всем входным A и запись результата в порт
                 ; исходная запись 4, файловые смещения #0642..#064A
                 ; In:
                 ;   AF - A байт, объединяемый со старшими пятью битами StationState.CurrentPage
@@ -23,13 +23,13 @@ Entry:          PUSH BC
                 ; сохранение полного входного байта, его старшие биты также участвуют в последующем OR
                 LD C, A
                 ; чтение старших управляющих битов из текущей тени порта
-                LD A, (@StationState.CurrentPage)
-                AND @Hardware.PageUpperMask
+                LD A, (StationState.CurrentPage)
+                AND Hardware.PageUpperMask
                 ; расчёт нового байта страницы объединением сохранённых старших битов со всем входным A
                 OR C
                 POP BC
 
-                ; JP @Station.SelectMemoryPage.Entry, продолжение в SelectMemoryPage.asm
+                ; JP Station.SelectMemoryPage.Entry, продолжение в SelectMemoryPage.asm
 
                 endmodule
                 endmodule

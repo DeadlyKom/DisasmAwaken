@@ -1,8 +1,8 @@
                 module Action
                 module ConfigureClass9Link
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass9Link.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass9Link.md)
                 ; -----------------------------------------
-                ; Запись кода 0D с сохранением LinkedIndex либо кода 01 со сбросом LinkedIndex в FF
+                ; запись кода 0D с сохранением LinkedIndex либо кода 01 со сбросом LinkedIndex в FF
                 ; исходная запись 17, адреса 65C6..65DD
                 ; In:
                 ;   HL, DE, BC, AF аргументов не задают, IX указывает доступную FActionRecord
@@ -18,28 +18,28 @@
                 ;   AF, R, StateCode, при SavedStateCode не равном 0D также LinkedIndex
                 ; Note:
                 ;   цель Class09 исходной таблицы, код 0D выбирает HandleSelectedRecordProximity, код 01 выбирает StepSelectedWideVector
-                ;   CP 70 после LD A,R не управляет ветвью, он меняет только выходные флаги, обе записи выполняются при любом R
+                ;   CP 70 после LD A, R не управляет ветвью, он меняет только выходные флаги, обе записи выполняются при любом R
                 ;   72192 сценария покрыли все пары SavedStateCode и R и все 26 исследовательских позиций существующих записей
                 ;   проверены регистры включая R, восемь банков RAM и точный порядок байтовых записей
                 ;   IRQ, точные T, сборка и нативное исполнение не доказаны
                 ; -----------------------------------------
-                ; Чтение управляющего байта, специальным является только полное значение 0D.
-Entry:          LD A, (IX + @FActionRecord.SavedStateCode)
-                ; Проверка ветви, сохраняющей LinkedIndex без чтения R.
-                CP @ActionClass9Const.ProximityState
-                JR NZ, @Action.ConfigureClass9Link.ResetLink                    ; переход, если SavedStateCode отличается от 0D, записать код 01 и LinkedIndex=FF
+                ; чтение управляющего байта, специальным является только полное значение 0D.
+Entry:          LD A, (IX + FActionRecord.SavedStateCode)
+                ; проверка ветви, сохраняющей LinkedIndex без чтения R.
+                CP ActionClass9Const.ProximityState
+                JR NZ, .ResetLink                                               ; переход, если SavedStateCode отличается от 0D, записать код 01 и LinkedIndex=FF
 
-                ; Обновление StateCode специальным исходным кодом, LinkedIndex остаётся неизменным.
-                LD (IX + @FActionRecord.StateCode), A
+                ; обновление StateCode специальным исходным кодом, LinkedIndex остаётся неизменным.
+                LD (IX + FActionRecord.StateCode), A
                 RET
 
-                ; Чтение R после шести M1 от входа, его старший бит сохраняет входное значение.
-ResetLink:      LD A, R
-                ; Формирование выходных флагов, проверка порога не управляет дальнейшими записями.
-                CP @ActionClass9Const.FlagThreshold
-                ; Обновление StateCode и LinkedIndex для всех неспециальных значений SavedStateCode.
-                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.WideVectorState
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
+                ; чтение R после шести M1 от входа, его старший бит сохраняет входное значение.
+.ResetLink      LD A, R
+                ; формирование выходных флагов, проверка порога не управляет дальнейшими записями.
+                CP ActionClass9Const.FlagThreshold
+                ; обновление StateCode и LinkedIndex для всех неспециальных значений SavedStateCode.
+                LD (IX + FActionRecord.StateCode), ActionClass9Const.WideVectorState
+                LD (IX + FActionRecord.LinkedIndex), ActionClass9Const.NoLinkIndex
                 RET
 
                 endmodule

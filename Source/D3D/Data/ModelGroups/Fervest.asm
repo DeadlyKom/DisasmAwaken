@@ -1,5 +1,5 @@
                 module PreviewModelFervest
-                ; Документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
+                ; документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
                 assert $ == #F4D1
                 ; размер и показатель сохранены из фактического заголовка
 Header:         FPreviewModelHeader {

@@ -1,5 +1,5 @@
                 module ActionClipLineHead
-                ; Документация [рабочие слова текущего отсечения](../../../Docs/ActionClippedLineWorkData.md)
+                ; документация [рабочие слова текущего отсечения](../../../Docs/ActionClippedLineWorkData.md)
                 assert $ == #8D3A
                 ; -----------------------------------------
                 ; исходная физическая запись Value

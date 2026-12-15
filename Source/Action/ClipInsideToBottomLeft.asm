@@ -1,8 +1,8 @@
                 module Action
                 module ClipInsideToBottomLeft
-                ; Документация [алгоритм и проверка](../../Docs/ActionClipCases.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClipCases.md)
                 ; -----------------------------------------
-                ; Отсечение ребра, первая точка внутри окна, вторая снизу слева
+                ; отсечение ребра, первая точка внутри окна, вторая снизу слева
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #6095..#60A3
                 ; In:
                 ;   FirstPoint и SecondPoint содержат согласованные signed16 координаты и парные ClipCode зон имени функции
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   порядок пересечений, углов, второй точки и отметок задаётся всеми явными условиями этого входа в ActionClipCases.md
                 ;   OutputSize увеличен на два за каждую добавленную точку, SeenFlags меняется только установкой младших четырёх битов
-                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера,4, DE=C993
+                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера, 4, DE=C993
                 ;   при специальном возврате через ExitClipContour HL=CA5B, BC=00C8, AF=C989
                 ;   при обычном возврате HL, BC, AF' и IX определяются точной последовательностью договоров помощников, числовая композиция приведена в ReferenceActionClipping.py
                 ;   HL', DE', BC', IY, I, IM, IFF и paging сохраняются, SP после полного возврата равен входному SP+8, R меняется
@@ -27,15 +27,15 @@
                 ; -----------------------------------------
                 ; вход таблицы, первая точка внутри, вторая снизу слева
                 ; вычисление кэшированного числителя BottomProduct для нижней границы
-Entry:          CALL @Action.ComputeBottomClipProduct.Entry
+Entry:          CALL Action.ComputeBottomClipProduct.Entry
                 ; вычисление кэшированного числителя LeftProduct для левой границы
-NeedLeftForBL:  CALL @Action.ComputeLeftClipProduct.Entry
+NeedLeftForBL:  CALL Action.ComputeLeftClipProduct.Entry
                 ; проверка порядка пересечений по разности BottomProduct минус LeftProduct
-PickBLExit:     CALL @Action.CompareBottomLeftProducts.Entry
-                JP M, @Action.AppendLeftClipIntersection.Entry                  ; переход, если бит 31 разности BottomProduct минус LeftProduct установлен
+PickBLExit:     CALL Action.CompareBottomLeftProducts.Entry
+                JP M, Action.AppendLeftClipIntersection.Entry                   ; переход, если бит 31 разности BottomProduct минус LeftProduct установлен
 
-                CALL @Action.AppendBottomClipIntersection.Entry
-                ; JP @Action.ClipBottomToBottomLeft.Entry, продолжение в ClipBottomToBottomLeft.asm
+                CALL Action.AppendBottomClipIntersection.Entry
+                ; JP Action.ClipBottomToBottomLeft.Entry, продолжение в ClipBottomToBottomLeft.asm
 
                 endmodule
                 endmodule

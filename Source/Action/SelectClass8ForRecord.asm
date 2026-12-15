@@ -1,8 +1,8 @@
                 module Action
                 module SelectClass8ForRecord
-                ; Документация [алгоритм и проверка](../../Docs/ActionSelectClass8.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionSelectClass8.md)
                 ; -----------------------------------------
-                ; Поиск первой записи класса 8 и сохранение её индекса в текущей записи
+                ; поиск первой записи класса 8 и сохранение её индекса в текущей записи
                 ; исходная запись 17, адреса E97C..E98C
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают
@@ -58,17 +58,17 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Поиск первой активной записи с полным кодом класса 08.
-Entry:          LD D, @ActionSelectClass8Const.ClassCode
-                CALL @Action.FindRecordByCode.Entry
-                JP Z, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если поиск достиг маркера без класса 8, сохранить прежний индекс и продолжить общий хвост
+                ; поиск первой активной записи с полным кодом класса 08.
+Entry:          LD D, ActionSelectClass8Const.ClassCode
+                CALL Action.FindRecordByCode.Entry
+                JP Z, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если поиск достиг маркера без класса 8, сохранить прежний индекс и продолжить общий хвост
 
-                ; Преобразование адреса найденной записи IY в её байтовый индекс без чтения координат.
-                CALL @Action.RecordIYToIndex.Entry
-                ; Сохранение найденного индекса в поле ProximityIndex текущей записи IX.
-                LD (IX + @FActionRecord.ProximityIndex), A
-                ; Передача общего внешнего CPU-стека подготовителю смещений текущей записи.
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; преобразование адреса найденной записи IY в её байтовый индекс без чтения координат.
+                CALL Action.RecordIYToIndex.Entry
+                ; сохранение найденного индекса в поле ProximityIndex текущей записи IX.
+                LD (IX + FActionRecord.ProximityIndex), A
+                ; передача общего внешнего CPU-стека подготовителю смещений текущей записи.
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

@@ -1,5 +1,5 @@
                 module Save3PrimaryQuantityTail
-                ; Документация [физический хвост количеств](../../../Docs/EquipmentPhysicalTables.md)
+                ; документация [физический хвост количеств](../../../Docs/EquipmentPhysicalTables.md)
                 assert $ == #0071
                 ; -----------------------------------------
                 ; исходная физическая запись Item1E

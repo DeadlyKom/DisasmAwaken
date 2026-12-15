@@ -1,8 +1,8 @@
                 module Music
                 module StageOrnamentA
-                ; Документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
+                ; документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
                 ; -----------------------------------------
-                ; Применение отложенной позиции орнамента канала A
+                ; применение отложенной позиции орнамента канала A
                 ; исходная запись 10, файловые смещения #03AE..#03B8
                 ; In:
                 ;   HL, DE и C сохраняются, E=18 требуется для восстановления JR
@@ -16,19 +16,19 @@
                 ; Corrupt:
                 ;   BC только B, AF только A, OrnamentCommand, OrnamentCursor, R
                 ; Note:
-                ;   исходный JR пропускает тело, код 06 включает LD B,09 с сохранением длины команды
+                ;   исходный JR пропускает тело, код 06 включает LD B, 09 с сохранением длины команды
                 ;   значение позиции копируется без проверки длины орнамента, его последующий синтез проверяется отдельно
                 ; -----------------------------------------
                 ; изменяемый JR пропускает команду позиции орнамента, код 06 открывает её тело
-Entry:          JR @Music.StageChannelBRow.Entry
+Entry:          JR Music.StageChannelBRow.Entry
 
                 ; перенос ожидающей позиции орнамента в курсор синтеза канала A
                 LD A, #00
-                LD (@MusicChannelAState.OrnamentCursor), A
+                LD (MusicChannelAState.OrnamentCursor), A
                 ; выключение однократной команды позиции орнамента кодом JR из E
                 LD A, E
-                LD (@MusicChannelAState.OrnamentCommand), A
-                ; JP @Music.StageChannelBRow.Entry, продолжение в StageChannelBRow.asm
+                LD (MusicChannelAState.OrnamentCommand), A
+                ; JP Music.StageChannelBRow.Entry, продолжение в StageChannelBRow.asm
 
                 endmodule
                 endmodule

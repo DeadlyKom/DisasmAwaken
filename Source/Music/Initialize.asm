@@ -1,8 +1,8 @@
                 module Music
                 module Initialize
-                ; Документация [инициализация и глушение AY](../../Docs/MusicInitialization.md)
+                ; документация [инициализация и глушение AY](../../Docs/MusicInitialization.md)
                 ; -----------------------------------------
-                ; Выбор исходной композиции E700 и инициализация модуля с глушением аппаратного AY
+                ; выбор исходной композиции E700 и инициализация модуля с глушением аппаратного AY
                 ; исходная запись 10, файловые смещения #0000..#0004
                 ; In:
                 ;   HL не задаёт аргумента, вход выбирает исходную композицию AntichristHeader.Entry по E700
@@ -29,8 +29,8 @@
                 ;   временный SP восстанавливается до очистки аппаратных регистров, подробности MusicInitialization.md
                 ; -----------------------------------------
                 ; выбор физического заголовка исходной композиции без переноса её адреса
-Entry:          LD HL, @AntichristHeader.Entry
-                JR @Music.InitializeModule.Entry
+Entry:          LD HL, AntichristHeader.Entry
+                JR Music.InitializeModule.Entry
 
                 endmodule
                 endmodule

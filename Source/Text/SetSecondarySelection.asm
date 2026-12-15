@@ -1,9 +1,9 @@
                 module Text
                 module SetSecondarySelection
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
                 ; -----------------------------------------
-                ; Выбор вторичной записи по индексу банка 4 либо коду FF
+                ; выбор вторичной записи по индексу банка 4 либо коду FF
                 ; исходная запись 5, файловые смещения #01A7..#01B4
                 ; In:
                 ;   A' - режим, 0 выбирает FF, любое ненулевое значение индекс SumBank4Index
@@ -26,19 +26,19 @@
                 ;   команда числовой аргумент не читает, IX сохраняется
                 ; -----------------------------------------
                 ; получение индекса банка 4 для вторичного выбора
-Entry:          CALL @Station.SumBank4Index.Entry
+Entry:          CALL Station.SumBank4Index.Entry
                 ; получение режима из альтернативного A
                 EX AF, AF'
                 ; проверка ненулевого режима вторичного выбора
                 OR A
                 ; выбор C как вторичного индекса без пересчёта флагов
                 LD A, C
-                JR NZ, @Text.SetSecondarySelection.StoreSelection               ; переход, если режим ненулевой, записать вторичный индекс банка 4
+                JR NZ, Text.SetSecondarySelection.StoreSelection                ; переход, если режим ненулевой, записать вторичный индекс банка 4
 
                 ; выбор FF для нулевого режима вторичного выбора
                 LD A, #FF
                 ; обновление CurrentModels.SkimmerIndex без изменения F
-StoreSelection: LD (@CurrentModels.SkimmerIndex), A
+StoreSelection: LD (CurrentModels.SkimmerIndex), A
                 RET
 
                 endmodule

@@ -1,5 +1,5 @@
                 module PreviewClipLeftHigh
-                ; Документация [кэши произведений и разности](../../../Docs/PreviewClipProducts.md)
+                ; документация [кэши произведений и разности](../../../Docs/PreviewClipProducts.md)
                 assert $ == #C2FA
                 ; -----------------------------------------
                 ; исходная физическая запись Value

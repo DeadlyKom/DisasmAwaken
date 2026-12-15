@@ -1,9 +1,9 @@
                 module Text
                 module ReadFieldLowery
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [композиция ReadOtherKeyCodes и PushExpressionWord](../../Docs/ExpressionPushes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [композиция ReadOtherKeyCodes и PushExpressionWord](../../Docs/ExpressionPushes.md)
                 ; -----------------------------------------
-                ; Получение результата через ReadOtherKeyCodes и запись слова в стек выражений
+                ; получение результата через ReadOtherKeyCodes и запись слова в стек выражений
                 ; исходная запись 5, файловые смещения #03BF..#03C4
                 ; In:
                 ;   HL' - адрес следующих двух доступных для записи байтов стека выражений, без перекрытия текущего кода и CPU-стека
@@ -26,9 +26,9 @@
                 ;   запись y по #C9EC затенена ранней y по #C998, обычный DispatchReadField выбирает PushTrue
                 ; -----------------------------------------
                 ; получение результата DE через ReadOtherKeyCodes с его исходными побочными эффектами
-Entry:          CALL @Text.ReadOtherKeyCodes.Entry
+Entry:          CALL Text.ReadOtherKeyCodes.Entry
                 ; добавление слова DE через общий PushExpressionWord, новый CALL не создаётся
-                JP @Text.PushExpressionWord.Entry
+                JP Text.PushExpressionWord.Entry
 
                 endmodule
                 endmodule

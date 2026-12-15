@@ -1,8 +1,8 @@
                 module Action
                 module MaxFoldedVectorHigh
-                ; Документация [алгоритм и проверка](../../Docs/ActionVectorHighMaximum.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionVectorHighMaximum.md)
                 ; -----------------------------------------
-                ; Максимум трёх старших байтов с дополнением отрицательных кодов через CPL
+                ; максимум трёх старших байтов с дополнением отрицательных кодов через CPL
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #0BD9..#0BFA
                 ; In:
                 ;   HL задаёт сохраняемый H, входной L не используется, DE и BC сохраняются, AF аргументов не задаёт
@@ -22,38 +22,38 @@
                 ;   сопоставлены все регистры включая R, записи памяти отсутствовали в каждом сценарии, итоговые восемь банков совпали с входной фикстурой
                 ;   глобальные игровые единицы и роль результата, IRQ, точные T, сборка и нативное исполнение не доказаны
                 ; -----------------------------------------
-                ; Чтение первого старшего байта, его свёрнутый код задаёт начальный максимум.
-Entry:          LD A, (@ActionVectorHighMaximumState.High0)
-                ; Проверка знака первого полного байта перед дополнением.
+                ; чтение первого старшего байта, его свёрнутый код задаёт начальный максимум.
+Entry:          LD A, (ActionVectorHighMaximumState.High0)
+                ; проверка знака первого полного байта перед дополнением.
                 OR A
-                JP P, @Action.MaxFoldedVectorHigh.StoreFirst                    ; переход, если High0 неотрицателен, сохранить его без CPL
+                JP P, .StoreFirst                                               ; переход, если High0 неотрицателен, сохранить его без CPL
 
-                ; Преобразование отрицательного кода через CPL без прибавления единицы.
+                ; преобразование отрицательного кода через CPL без прибавления единицы.
                 CPL
-StoreFirst:     LD L, A
-                LD A, (@ActionVectorHighMaximumState.High1)
-                ; Проверка знака второго старшего байта.
+.StoreFirst     LD L, A
+                LD A, (ActionVectorHighMaximumState.High1)
+                ; проверка знака второго старшего байта.
                 OR A
-                JP P, @Action.MaxFoldedVectorHigh.CompareSecond                 ; переход, если High1 неотрицателен, сравнить его без CPL
+                JP P, .CompareSecond                                            ; переход, если High1 неотрицателен, сравнить его без CPL
 
                 CPL
-                ; Проверка обновления максимума по второму свёрнутому коду.
-CompareSecond:  CP L
-                JR C, @Action.MaxFoldedVectorHigh.ReadThird                     ; переход, если свёрнутый High1 меньше текущего максимума, сохранить L и читать High2
+                ; проверка обновления максимума по второму свёрнутому коду.
+.CompareSecond  CP L
+                JR C, .ReadThird                                                ; переход, если свёрнутый High1 меньше текущего максимума, сохранить L и читать High2
 
                 LD L, A
-ReadThird:      LD A, (@ActionVectorHighMaximumState.High2)
-                ; Проверка знака третьего старшего байта.
+.ReadThird      LD A, (ActionVectorHighMaximumState.High2)
+                ; проверка знака третьего старшего байта.
                 OR A
-                JP P, @Action.MaxFoldedVectorHigh.CompareThird                  ; переход, если High2 неотрицателен, сравнить его без CPL
+                JP P, .CompareThird                                             ; переход, если High2 неотрицателен, сравнить его без CPL
 
                 CPL
-                ; Проверка последнего обновления максимума, флаги этого сравнения остаются выходными.
-CompareThird:   CP L
-                JR C, @Action.MaxFoldedVectorHigh.ReturnMaximum                 ; переход, если свёрнутый High2 меньше текущего максимума, вернуть прежний L
+                ; проверка последнего обновления максимума, флаги этого сравнения остаются выходными.
+.CompareThird   CP L
+                JR C, .ReturnMaximum                                            ; переход, если свёрнутый High2 меньше текущего максимума, вернуть прежний L
 
                 LD L, A
-ReturnMaximum:  RET
+.ReturnMaximum  RET
 
                 endmodule
                 endmodule

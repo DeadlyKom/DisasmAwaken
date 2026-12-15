@@ -1,9 +1,9 @@
                 module Text
                 module ReadFieldLowero
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [композиция ReadEquipmentQuantity и PushExpressionWord](../../Docs/ExpressionPushes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [композиция ReadEquipmentQuantity и PushExpressionWord](../../Docs/ExpressionPushes.md)
                 ; -----------------------------------------
-                ; Получение результата через ReadEquipmentQuantity и запись слова в стек выражений
+                ; получение результата через ReadEquipmentQuantity и запись слова в стек выражений
                 ; исходная запись 5, файловые смещения #01C2..#01C7
                 ; In:
                 ;   HL' - адрес следующих двух доступных для записи байтов стека выражений, без перекрытия текущего кода и CPU-стека
@@ -26,9 +26,9 @@
                 ;   если читатель передаёт управление SkipLine вместо возврата, запись результата не достигается
                 ; -----------------------------------------
                 ; получение результата DE через ReadEquipmentQuantity с его исходными побочными эффектами
-Entry:          CALL @Text.ReadEquipmentQuantity.Entry
+Entry:          CALL Text.ReadEquipmentQuantity.Entry
                 ; добавление слова DE через общий PushExpressionWord, новый CALL не создаётся
-                JP @Text.PushExpressionWord.Entry
+                JP Text.PushExpressionWord.Entry
 
                 endmodule
                 endmodule

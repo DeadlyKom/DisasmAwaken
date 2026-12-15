@@ -1,9 +1,9 @@
                 module Station
                 module HandleModelPreviewClick
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [очищенный селектор, прекращение периодического callback и оба банковых шага координаты](../../Docs/PreviewAction.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [очищенный селектор, прекращение периодического callback и оба банковых шага координаты](../../Docs/PreviewAction.md)
                 ; -----------------------------------------
-                ; Выбор 3D-панели, закрытие с отключением периодического вызова либо изменение третьей координаты на 32
+                ; выбор 3D-панели, закрытие с отключением периодического вызова либо изменение третьей координаты на 32
                 ; исходная запись 4, файловые смещения #0AE6..#0B1A
                 ; In:
                 ;   HL - запасная обёртка, DE - индекс панели, BC - контекст, AF - полный селектор для RepaintAndTrack.Entry
@@ -25,7 +25,7 @@
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IY согласно выполненным помощникам, R, список, PeriodicCall либо ThirdCoordinate
                 ; Note:
                 ;   это действие по EventHandler+3, пустое наведение начинается отдельно по 6837
-                ;   старший бит входного селектора не является запретом действия здесь, используется Entry с RES 7,A, а не KeepSelector
+                ;   старший бит входного селектора не является запретом действия здесь, используется Entry с RES 7, A, а не KeepSelector
                 ;   селектор 1 после общего входа уменьшает координату независимо от строки заголовка, ветвь закрытия им не вызывается
                 ;   непринятая сумма всё равно возвращается в HL, итоговый AF выбора страницы не сообщает результат проверки диапазона
                 ;   единицы и полный игровой смысл третьей координаты ещё не доказаны, название масштаба или расстояния здесь не присваивается
@@ -35,45 +35,45 @@
                 ;   в проверенных путях bit7 R сохранён, младшие 7 бит увеличены на полный счёт M1 по модулю 128, произвольные callback имеют собственный договор R
                 ; -----------------------------------------
                 ; общий выбор с обязательным снятием старшего бита входного селектора
-Entry:          CALL @Station.RepaintAndTrack.Entry
+Entry:          CALL Station.RepaintAndTrack.Entry
                 RET C                                                           ; выход, если общий вход завершил действие геометрии и вернул Carry
 
                 ; проверка возвращённого селектора 1 для отрицательного шага координаты
                 DEC A
-                JR Z, @Station.HandleModelPreviewClick.DecreaseThird            ; переход, если возвращённый селектор равен 1, выбрать шаг минус 32
+                JR Z, Station.HandleModelPreviewClick.DecreaseThird             ; переход, если возвращённый селектор равен 1, выбрать шаг минус 32
 
                 ; проверка строки заголовка и удаление панели при совпадении
-                CALL @Station.CloseMenuOnRow.Entry
-                JR NZ, @Station.HandleModelPreviewClick.IncreaseThird           ; переход, если строки не совпали и панель осталась, выбрать шаг плюс 32
+                CALL Station.CloseMenuOnRow.Entry
+                JR NZ, Station.HandleModelPreviewClick.IncreaseThird            ; переход, если строки не совпали и панель осталась, выбрать шаг плюс 32
 
                 ; выбор исходного пустого callback после удаления панели
-                LD HL, @Station.EmptyCallback.Entry
+                LD HL, Station.EmptyCallback.Entry
                 ; отключение периодического вызова без резервирования нового адреса
-                LD (@MenuCommandState.PeriodicCall), HL
+                LD (MenuCommandState.PeriodicCall), HL
                 RET
 
                 ; выбор банка D3D для положительного шага
 IncreaseThird:  LD A, #14
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; выбор слова плюс 32 для третьей координаты
-                LD HL, @D3DPreviewConst.ThirdStep
+                LD HL, D3DPreviewConst.ThirdStep
                 ; применение обёрнутой суммы с проверкой интервала исходным помощником
-                CALL @D3D.AdjustPreviewThird.Entry
+                CALL D3D.AdjustPreviewThird.Entry
                 ; возврат станционного банка, результат AF координатной проверки заменяется
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 ; выбор банка D3D для отрицательного шага
 DecreaseThird:  LD A, #14
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; выбор слова минус 32 по модулю 65536
-                LD HL, @D3DPreviewConst.ThirdBackStep
+                LD HL, D3DPreviewConst.ThirdBackStep
                 ; применение отрицательного шага через тот же исходный помощник
-                CALL @D3D.AdjustPreviewThird.Entry
+                CALL D3D.AdjustPreviewThird.Entry
                 ; возврат станционного банка с сохранением старших управляющих битов
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 endmodule

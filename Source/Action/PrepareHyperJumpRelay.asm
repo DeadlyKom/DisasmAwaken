@@ -1,8 +1,8 @@
                 module Action
                 module PrepareHyperJumpRelay
-                ; Документация [подготовка копируемого загрузчика гиперперехода](../../Docs/ActionHyperJumpPreparation.md)
+                ; документация [подготовка копируемого загрузчика гиперперехода](../../Docs/ActionHyperJumpPreparation.md)
                 ; -----------------------------------------
-                ; Сообщение гиперперехода, вывод очереди, исходная задержка и перенос загрузчика ACTION в 4200
+                ; сообщение гиперперехода, вывод очереди, исходная задержка и перенос загрузчика ACTION в 4200
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 7176..71CA
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, пятибайтовый контекст уже скопирован RequestHyperJump
@@ -29,63 +29,63 @@
                 ;   точные регистры текстовых детей, R, такты и общая кратность записей этой серией не доказываются
                 ;   граница проверки находится перед первой инструкцией копии 4200, TR-DOS, сборка и нативная игра не исполнялись
                 ; -----------------------------------------
-                ; Постановка исходного сообщения о разогреве реактора с сохранением DE контекста.
+                ; постановка исходного сообщения о разогреве реактора с сохранением DE контекста.
 Entry:          PUSH DE
-                LD DE, @ControlsFlightText.HyperWarmup
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.HyperWarmup
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                ; Выбор банка 1 для настоящего потребителя текстового окна.
+                ; выбор банка 1 для настоящего потребителя текстового окна.
                 LD A, #11
-                CALL @Action.SelectMemoryPage.Entry
-                ; Подготовка 256 вызовов потребителя, начальный B=0 оборачивается через FF.
+                CALL Action.SelectMemoryPage.Entry
+                ; подготовка 256 вызовов потребителя, начальный B=0 оборачивается через FF.
                 LD B, #00
-                ; Сохранение внешнего BC вокруг текстового ребёнка, внутренний повтор по CR не является новым вызовом цикла.
-ConsumeLoop:    PUSH BC
-                CALL @Controls.ConsumeTextQueue.Entry
+                ; сохранение внешнего BC вокруг текстового ребёнка, внутренний повтор по CR не является новым вызовом цикла.
+.ConsumeLoop    PUSH BC
+                CALL Controls.ConsumeTextQueue.Entry
                 POP BC
-                DJNZ @Action.PrepareHyperJumpRelay.ConsumeLoop
+                DJNZ .ConsumeLoop
 
-                ; Проверка FuelAdditive.Value, только полный код FF удваивает число внешних ожиданий.
-                LD A, (@ActionShipEquipment.FuelAdditive.Value)
+                ; проверка FuelAdditive.Value, только полный код FF удваивает число внешних ожиданий.
+                LD A, (ActionShipEquipment.FuelAdditive.Value)
                 INC A
-                JP Z, @Action.PrepareHyperJumpRelay.LongDelay                   ; переход, если FuelAdditive.Value равен FF, выбрать 128 внешних ожиданий
+                JP Z, .LongDelay                                                ; переход, если FuelAdditive.Value равен FF, выбрать 128 внешних ожиданий
 
-                ; Выбор 64 внешних ожиданий для остальных значений FuelAdditive.Value.
+                ; выбор 64 внешних ожиданий для остальных значений FuelAdditive.Value.
                 LD A, #40
-                JP @Action.PrepareHyperJumpRelay.DelayOuter
+                JP .DelayOuter
 
-                ; Выбор 128 внешних ожиданий при FuelAdditive.Value=FF.
-LongDelay:      LD A, #80
-                ; Сохранение внешнего счётчика на время двух вложенных исходных байтовых ожиданий.
-DelayOuter:     PUSH AF
+                ; выбор 128 внешних ожиданий при FuelAdditive.Value=FF.
+.LongDelay      LD A, #80
+                ; сохранение внешнего счётчика на время двух вложенных исходных байтовых ожиданий.
+.DelayOuter     PUSH AF
                 LD A, #FF
-DelayMiddle:    LD B, #FF
-DelayInner:     DJNZ @Action.PrepareHyperJumpRelay.DelayInner
+.DelayMiddle    LD B, #FF
+.DelayInner     DJNZ .DelayInner
 
                 DEC A
-                JP NZ, @Action.PrepareHyperJumpRelay.DelayMiddle                ; переход, если средний счётчик A ненулевой, повторить 255 внутренних DJNZ
+                JP NZ, .DelayMiddle                                             ; переход, если средний счётчик A ненулевой, повторить 255 внутренних DJNZ
 
                 POP AF
                 DEC A
-                JP NZ, @Action.PrepareHyperJumpRelay.DelayOuter                 ; переход, если внешний счётчик A ненулевой, повторить полное ожидание
+                JP NZ, .DelayOuter                                              ; переход, если внешний счётчик A ненулевой, повторить полное ожидание
 
-                ; Выбор банка 7 и теневого экрана перед очисткой базовых атрибутов и переносом загрузчика.
-                LD BC, @Hardware.PagingPort
+                ; выбор банка 7 и теневого экрана перед очисткой базовых атрибутов и переносом загрузчика.
+                LD BC, Hardware.PagingPort
                 LD A, #1F
                 OUT (C), A
-                ; Очистка 768 базовых атрибутов исходным перекрывающимся LDIR.
+                ; очистка 768 базовых атрибутов исходным перекрывающимся LDIR.
                 LD HL, #5800
                 LD DE, #5801
                 LD BC, #02FF
                 LD (HL), L
                 LDIR
-                ; Копирование 90 байтов кода и девятибайтового ключа ACTION в существующее окно 4200.
-                LD HL, @ActionHyperReloadConst.CodeSource
+                ; копирование 90 байтов кода и девятибайтового ключа ACTION в существующее окно 4200.
+                LD HL, ActionHyperReloadConst.CodeSource
                 LD DE, #4200
-                LD BC, @ActionHyperReloadConst.CopyLength
+                LD BC, ActionHyperReloadConst.CopyLength
                 LDIR
-                ; Передача в копию загрузчика по 4200, исходный блок по 71CB не является местом исполнения этой стадии.
-                JP @Action.ReloadActionAfterHyperJump.Entry
+                ; передача в копию загрузчика по 4200, исходный блок по 71CB не является местом исполнения этой стадии.
+                JP Action.ReloadActionAfterHyperJump.Entry
 
                 endmodule
                 endmodule

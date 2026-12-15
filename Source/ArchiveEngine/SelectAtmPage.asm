@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module SelectAtmPage
-                ; Документация [договор ветви ATM-2](../../Docs/ArchiveEnginePaging.md#договор-входа-ветви-atm-2)
+                ; документация [договор ветви ATM-2](../../Docs/ArchiveEnginePaging.md#договор-входа-ветви-atm-2)
                 ; -----------------------------------------
                 ; переключение верхнего окна ATM-2 через два порта
                 ; In:
@@ -36,18 +36,18 @@
                 ; запись младшего номера и режима экрана в стандартный порт
 Entry:          PUSH HL
                 PUSH AF
-                AND @ArchiveEngineConst.LowPageMask
-                OR @ArchiveEngineConst.ScreenRomBits
-                LD BC, @Hardware.PagingPort
+                AND ArchiveEngineConst.LowPageMask
+                OR ArchiveEngineConst.ScreenRomBits
+                LD BC, Hardware.PagingPort
                 OUT (C), A
                 POP AF
 
                 ; инверсия кода страницы и установка двух старших разрядов для ATM-2
-                LD BC, @ArchiveEngineConst.AtmWindowPort
+                LD BC, ArchiveEngineConst.AtmWindowPort
                 CPL
-                SET @ArchiveEngineConst.AtmPortBit6, A
-                SET @ArchiveEngineConst.AtmPortBit7, A
-                CALL @ArchiveEngine.OutputThroughDos.Entry
+                SET ArchiveEngineConst.AtmPortBit6, A
+                SET ArchiveEngineConst.AtmPortBit7, A
+                CALL ArchiveEngine.OutputThroughDos.Entry
                 POP HL
                 POP BC
                 RET

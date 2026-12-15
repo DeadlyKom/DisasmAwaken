@@ -1,7 +1,7 @@
                 module Station
                 module PrintGameSettingsRows
-                ; Физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
-                ; Документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
+                ; физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
+                ; документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
                 ; -----------------------------------------
                 ; CR-подписи игровых клавиш и передача значений в общий цикл среды
                 ; исходная запись 4, файловые смещения #18FC..#1917
@@ -17,7 +17,7 @@
                 ;   HL', DE', BC' сохранены, AF' - A' содержит число обработанных ненулевых значений по модулю 256
                 ;   IX, IY, I, IM и IFF сохранены
                 ;   F' принадлежит последнему INC счётчика, при нуле обработанных значений A'F'=0044, SP после RET входному+2
-                ;   первый курсор подписи X=0,Y=8, перед значениями Y=8, перед каждым значением X=Column2X, bitmap содержит принятую часть вывода
+                ;   первый курсор подписи X=0, Y=8, перед значениями Y=8, перед каждым значением X=Column2X, bitmap содержит принятую часть вывода
                 ; Corrupt:
                 ;   HL, DE, BC, AF, AF', курсор, bitmap и изменяемые операнды PrintAfterCR и DrawKeyLabel, R и временные слова CPU-стека
                 ; Note:
@@ -29,21 +29,21 @@
                 ; сохранение полного исходного индекса и подготовка начального курсора подписей
 Entry:          EX DE, HL
                 LD HL, #0800
-                LD (@TextWindow.CursorX), HL
+                LD (TextWindow.CursorX), HL
                 ; выбор CR-подписи игровых клавиш по младшему байту исходного индекса
-                LD HL, @SettingsRowConst.GameLabels
+                LD HL, SettingsRowConst.GameLabels
                 PUSH DE
                 LD A, E
-                CALL @Station.PrintAfterCR.Entry
+                CALL Station.PrintAfterCR.Entry
                 ; сброс Y перед значениями независимо от результата подписей
                 LD A, #08
-                LD (@TextWindow.CursorY), A
+                LD (TextWindow.CursorY), A
                 ; расчёт полного адреса значения в физической подписи SettingsText.Controls
                 POP HL
-                LD BC, @SettingsText.Controls
+                LD BC, SettingsText.Controls
                 ADD HL, BC
                 ; передача значений в общий хвост с новым альтернативным счётчиком
-                JP @Station.PrintEnvironmentRows.ResetCount
+                JP Station.PrintEnvironmentRows.ResetCount
 
                 endmodule
                 endmodule

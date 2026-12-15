@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module ApplyLayerMasks
-                ; Документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
+                ; документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
                 ; -----------------------------------------
                 ; применение двадцати общих и двух завершающих масок к одному слою
                 ; In:
@@ -13,16 +13,16 @@
                 ;   HL, DE, BC, AF, AF', IX, SP, R, операнды 22 плиток и четырнадцать временных байтов CPU-стека
                 ; -----------------------------------------
                 ; подключение таблицы масок, координат и счётчика общих плиток
-Entry:          LD HL, @ArchiveStartMaskPointers.Cell00
-                LD IX, @ArchiveStartTileOffsets.Cell00
-                LD A, @ArchiveStartConst.CommonTileCount
+Entry:          LD HL, ArchiveStartMaskPointers.Cell00
+                LD IX, ArchiveStartTileOffsets.Cell00
+                LD A, ArchiveStartConst.CommonTileCount
 
                 ; объединение очередной маски и проверка числа оставшихся плиток
 NextMask:       PUSH AF
-                CALL @ArchiveStart.ApplyMaskTile.Entry
+                CALL ArchiveStart.ApplyMaskTile.Entry
                 POP AF
                 DEC A
-                JR NZ, @ArchiveStart.ApplyLayerMasks.NextMask                   ; переход, если остались общие маски, продолжить цикл
+                JR NZ, ArchiveStart.ApplyLayerMasks.NextMask                    ; переход, если остались общие маски, продолжить цикл
 
                 ; выбор завершающей пары масок и координат
 EndPairPatch:   LD DE, #0000
@@ -30,8 +30,8 @@ EndPairPatch:   LD DE, #0000
                 ADD IX, DE
 
                 ; объединение двух завершающих масок с операндами слоя
-                CALL @ArchiveStart.ApplyMaskTile.Entry
-                CALL @ArchiveStart.ApplyMaskTile.Entry
+                CALL ArchiveStart.ApplyMaskTile.Entry
+                CALL ArchiveStart.ApplyMaskTile.Entry
                 RET
 
                 endmodule

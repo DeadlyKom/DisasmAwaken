@@ -1,8 +1,8 @@
                 module ArchiveFighters
-                ; Документация [физическая запись бойца](../../../Docs/FighterAssets.md#физические-записи-бойцов)
-                ; При Width=Height=0, FrameSource=#00FF и FrameDest=#7700 ошибочный поток достигает обоих экземпляров.
-                ; Указанные ниже роли маски и рисунка проверены до первой порчи инструкции, штатное назначение неизвестных байтов не установлено.
-                ; Разбор [соседние поля в ошибочном пиксельном потоке](../../../Docs/FighterAssets.md#соседние-поля-в-ошибочном-пиксельном-потоке)
+                ; документация [физическая запись бойца](../../../Docs/FighterAssets.md#физические-записи-бойцов)
+                ; при Width=Height=0, FrameSource=#00FF и FrameDest=#7700 ошибочный поток достигает обоих экземпляров.
+                ; указанные ниже роли маски и рисунка проверены до первой порчи инструкции, штатное назначение неизвестных байтов не установлено.
+                ; разбор [соседние поля в ошибочном пиксельном потоке](../../../Docs/FighterAssets.md#соседние-поля-в-ошибочном-пиксельном-потоке)
 First:          FArchiveEngineFighter {
                     #00,                                                        ; Side, сторона бойца
                     {                                                           ; FrameSource, адрес кадра
@@ -104,8 +104,8 @@ First:          FArchiveEngineFighter {
                     #00,                                                        ; PrimaryBits, пока нет основных нажатий
                     #00,                                                        ; ExtraBits, пока нет дополнительных нажатий
                     {                                                           ; Rules, таблица правил перехода
-                        LOW(@ArchiveFighterRules.Action00),                     ; Low
-                        HIGH(@ArchiveFighterRules.Action00)                     ; High
+                        LOW(ArchiveFighterRules.Action00),                      ; Low
+                        HIGH(ArchiveFighterRules.Action00)                      ; High
                     },
                     #00,                                                        ; FramePending, ожидание шага
                     #00,                                                        ; PreviousExtra, предыдущие дополнительные нажатия
@@ -218,8 +218,8 @@ Second:         FArchiveEngineFighter {
                     #00,                                                        ; PrimaryBits, пока нет основных нажатий
                     #00,                                                        ; ExtraBits, пока нет дополнительных нажатий
                     {                                                           ; Rules, таблица правил перехода
-                        LOW(@ArchiveFighterRules.Action00),                     ; Low
-                        HIGH(@ArchiveFighterRules.Action00)                     ; High
+                        LOW(ArchiveFighterRules.Action00),                      ; Low
+                        HIGH(ArchiveFighterRules.Action00)                      ; High
                     },
                     #00,                                                        ; FramePending, ожидание шага
                     #00,                                                        ; PreviousExtra, предыдущие дополнительные нажатия

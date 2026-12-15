@@ -1,9 +1,9 @@
                 module ThreeD
                 module WrapPolygonLeftEdge
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
-                ; Документация [короткий переходник и R](../../Docs/ActionPolygonWrapLeft.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [короткий переходник и R](../../Docs/ActionPolygonWrapLeft.md)
                 ; -----------------------------------------
-                ; Оборачивание обратного поиска к последней First кольца
+                ; оборачивание обратного поиска к последней First кольца
                 ; исходная запись 19, банк 0, смещения #126B..#1271
                 ; In:
                 ;   HL содержит страницу 90 и нулевой младший индекс после достижения начала кольца
@@ -27,10 +27,10 @@
                 ;   проверены точные регистры включая R и отсутствие записей RAM, полное игровое исполнение этим не доказывается
                 ;   точные T, IRQ, сборка и нативный запуск не проверены
                 ; -----------------------------------------
-                ; Чтение последнего нечётного индекса и продолжение обратного поиска в той же странице.
-Entry:          LD A, (@ActionPolygonPreparationState.LastIndex)
+                ; чтение последнего нечётного индекса и продолжение обратного поиска в той же странице.
+Entry:          LD A, (ActionPolygonPreparationState.LastIndex)
                 LD L, A
-                JP @ThreeD.UpdatePolygonLeftEdge.ReadNextRow
+                JP ThreeD.UpdatePolygonLeftEdge.ReadNextRow
 
                 endmodule
                 endmodule

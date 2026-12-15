@@ -1,11 +1,11 @@
                 module ArchiveStart
                 module SelectAtmPage
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; переключение страницы ATM-2 стандартным и расширенным портами
                 ; In:
                 ;   AF - A, логический код 0..255, Visible равен 0 либо 1, CurrentCode доступен для записи
-                ;   ROM TR-DOS допускает путь NOP и RET по #3D2F и OUT (C),A и RET по #2A53
+                ;   ROM TR-DOS допускает путь NOP и RET по #3D2F и OUT (C), A и RET по #2A53
                 ; Out:
                 ;   HL, DE восстановлены, BC=#FFF7
                 ;   AF - A=(NOT входной A) OR #C0, Sign, Zero, P/V и Carry сохранены от входного F
@@ -26,26 +26,26 @@
                 ; сохранение пар и формирование младшего номера страницы
 Entry:          PUSH HL
                 PUSH DE
-                LD (@ArchiveStartData.Page.CurrentCode), A
+                LD (ArchiveStartData.Page.CurrentCode), A
                 PUSH AF
                 AND #07
                 LD B, A
-                LD A, (@ArchiveStartData.Page.Visible)
+                LD A, (ArchiveStartData.Page.Visible)
                 SLA A
                 SLA A
                 SLA A
-                OR @ArchiveStartConst.BaseRomBit
+                OR ArchiveStartConst.BaseRomBit
                 OR B
-                LD BC, @Hardware.PagingPort
+                LD BC, Hardware.PagingPort
                 OUT (C), A
                 POP AF
 
                 ; инверсия полного кода и вывод через ROM
-                LD BC, @ArchiveEngineConst.AtmWindowPort
+                LD BC, ArchiveEngineConst.AtmWindowPort
                 CPL
                 SET 6, A
                 SET 7, A
-                CALL @ArchiveStart.OutputThroughDos.Entry
+                CALL ArchiveStart.OutputThroughDos.Entry
                 POP DE
                 POP HL
                 RET

@@ -1,8 +1,8 @@
                 module D3D
                 module DispatchPreviewClipSegment
-                ; Документация [перестановка двух полных записей, точный вход обработчика и общий эпилог CP 4](../../Docs/PreviewClipSegment.md)
+                ; документация [перестановка двух полных записей, точный вход обработчика и общий эпилог CP 4](../../Docs/PreviewClipSegment.md)
                 ; -----------------------------------------
-                ; Перестановка внутреннего первого конца и табличное отсечение отдельного сегмента
+                ; перестановка внутреннего первого конца и табличное отсечение отдельного сегмента
                 ; исходная запись 6, банк 4, файловые смещения #2AB6..#2B0F
                 ; In:
                 ;   HL, DE, BC и AF произвольный исходный контекст, параметры читаются из PreviewClipFirst и PreviewClipSecond
@@ -33,57 +33,57 @@
                 ;   до JP HL R получает 24 M1 без обмена либо 41 с обменом, сам переход добавляет один M1, полный R исполненного обработчика не проверен
                 ; -----------------------------------------
                 ; установка ненулевого режима, отдельные угловые точки сегменту не добавляются
-Entry:          LD A, @PreviewClipDispatchConst.BlockCorners
-                LD (@PreviewClipCorners.Value.BlockCode), A
+Entry:          LD A, PreviewClipDispatchConst.BlockCorners
+                LD (PreviewClipCorners.Value.BlockCode), A
                 ; проверка полного кода первого конца на точное внутреннее значение F0
-                LD A, (@PreviewClipFirst.Value.Outcode)
-                CP @PreviewClipDispatchConst.InsideCode
-                JR NZ, @D3D.DispatchPreviewClipSegment.PickCase                 ; переход, если полный код первого конца не равен F0, сохранить порядок концов
+                LD A, (PreviewClipFirst.Value.Outcode)
+                CP PreviewClipDispatchConst.InsideCode
+                JR NZ, D3D.DispatchPreviewClipSegment.PickCase                  ; переход, если полный код первого конца не равен F0, сохранить порядок концов
 
                 ; -----------------------------------------
-                ; Обмен двух полных пятибайтовых записей
+                ; обмен двух полных пятибайтовых записей
                 ; -----------------------------------------
                 ; сохранение внутреннего кода и перестановка кодов сторон
                 LD B, A
-                LD A, (@PreviewClipSecond.Value.Outcode)
-                LD (@PreviewClipFirst.Value.Outcode), A
+                LD A, (PreviewClipSecond.Value.Outcode)
+                LD (PreviewClipFirst.Value.Outcode), A
                 LD A, B
-                LD (@PreviewClipSecond.Value.Outcode), A
+                LD (PreviewClipSecond.Value.Outcode), A
                 ; обмен координатными словами колонок, флаги сравнения сохраняются
-                LD HL, (@PreviewClipFirst.Value.SecondAxis)
-                LD DE, (@PreviewClipSecond.Value.SecondAxis)
-                LD (@PreviewClipSecond.Value.SecondAxis), HL
-                LD (@PreviewClipFirst.Value.SecondAxis), DE
+                LD HL, (PreviewClipFirst.Value.SecondAxis)
+                LD DE, (PreviewClipSecond.Value.SecondAxis)
+                LD (PreviewClipSecond.Value.SecondAxis), HL
+                LD (PreviewClipFirst.Value.SecondAxis), DE
                 ; обмен координатными словами строк без изменения флагов
-                LD HL, (@PreviewClipFirst.Value.FirstAxis)
-                LD DE, (@PreviewClipSecond.Value.FirstAxis)
-                LD (@PreviewClipSecond.Value.FirstAxis), HL
-                LD (@PreviewClipFirst.Value.FirstAxis), DE
+                LD HL, (PreviewClipFirst.Value.FirstAxis)
+                LD DE, (PreviewClipSecond.Value.FirstAxis)
+                LD (PreviewClipSecond.Value.FirstAxis), HL
+                LD (PreviewClipFirst.Value.FirstAxis), DE
                 ; -----------------------------------------
-                ; Индекс таблицы и CPU-кадр
+                ; индекс таблицы и CPU-кадр
                 ; -----------------------------------------
                 ; обнуление байтового размера нового результата
 PickCase:       XOR A
-                LD (@PreviewContourSize.Value.ByteCount), A
+                LD (PreviewContourSize.Value.ByteCount), A
                 ; расчёт старшей тетрады индекса из дополнения к коду первого конца
-                LD A, (@PreviewClipFirst.Value.Outcode)
+                LD A, (PreviewClipFirst.Value.Outcode)
                 CPL
-                AND @PreviewClipDispatchConst.ComplementMask
+                AND PreviewClipDispatchConst.ComplementMask
                 LD L, A
                 ; расчёт младшей тетрады по коду сторон второго конца
-                LD A, (@PreviewClipSecond.Value.Outcode)
-                AND @PreviewClipDispatchConst.SideMask
+                LD A, (PreviewClipSecond.Value.Outcode)
+                AND PreviewClipDispatchConst.SideMask
                 OR L
                 LD L, A
                 ; поиск двух байтов цели на страницах CC и CD
-                LD H, @PreviewClipDispatchConst.LowTablePage
+                LD H, PreviewClipDispatchConst.LowTablePage
                 LD E, (HL)
                 ; переход к странице старших байтов, итоговый F=88 от INC H при Carry=0
                 INC H
                 LD D, (HL)
                 EX DE, HL
                 ; создание трёх одинаковых подставных CPU-возвратов для общего и специального выходов
-                LD DE, @D3D.DispatchPreviewClipSegment.Return
+                LD DE, D3D.DispatchPreviewClipSegment.Return
                 PUSH DE
                 PUSH DE
                 PUSH DE
@@ -91,14 +91,14 @@ PickCase:       XOR A
                 JP (HL)
 
                 ; -----------------------------------------
-                ; Обычный эпилог сегмента
+                ; обычный эпилог сегмента
                 ; -----------------------------------------
                 ; чтение результата и снятие двух оставшихся подставных возвратов
-Return:         LD A, (@PreviewContourSize.Value.ByteCount)
+Return:         LD A, (PreviewContourSize.Value.ByteCount)
                 POP DE
                 POP DE
                 ; проверка размера ровно из двух точек, флаги возвращаются внешнему конвейеру
-                CP @PreviewClipDispatchConst.TwoPointBytes
+                CP PreviewClipDispatchConst.TwoPointBytes
                 RET
 
                 ; -----------------------------------------

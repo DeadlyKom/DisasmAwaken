@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module ClearSelectionMarker
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; очистка восьми строк стрелки в обеих экранных страницах
                 ; In:
@@ -14,15 +14,15 @@
                 ;   порт #7FFD, отображение памяти и временные слова CPU-стека
                 ; -----------------------------------------
                 ; получение общего адреса и очистка в первом экране
-Entry:          CALL @ArchiveRun.FindSelectionMarker.Entry
+Entry:          CALL ArchiveRun.FindSelectionMarker.Entry
                 PUSH HL
                 LD A, #00
-                CALL @ArchiveRun.SelectDrawingScreen.Entry
-                CALL @ArchiveRun.ClearMarkerColumn.Entry
+                CALL ArchiveRun.SelectDrawingScreen.Entry
+                CALL ArchiveRun.ClearMarkerColumn.Entry
 
                 ; выбор второй страницы и восстановление адреса перед продолжением
                 LD A, #01
-                CALL @ArchiveRun.SelectDrawingScreen.Entry
+                CALL ArchiveRun.SelectDrawingScreen.Entry
                 POP HL
 
                 ; JP ClearMarkerColumn.Entry, продолжение в ClearMarkerColumn.asm

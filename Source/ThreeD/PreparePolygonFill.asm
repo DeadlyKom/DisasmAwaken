@@ -1,11 +1,11 @@
                 module ThreeD
                 module PreparePolygonFill
-                ; Документация [чтения дополнительных пар и наложение рабочих полей](../../Docs/ActionPolygonExtraMaskPairs.md)
-                ; Физические таблицы [адресные строки, шаблоны и крайние маски](../../Docs/PolygonFillPhysicalData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
-                ; Документация [подготовка заливки и два выхода](../../Docs/ActionPolygonPreparation.md)
+                ; документация [чтения дополнительных пар и наложение рабочих полей](../../Docs/ActionPolygonExtraMaskPairs.md)
+                ; физические таблицы [адресные строки, шаблоны и крайние маски](../../Docs/PolygonFillPhysicalData.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [подготовка заливки и два выхода](../../Docs/ActionPolygonPreparation.md)
                 ; -----------------------------------------
-                ; Подготовка диапазона строк, верхних вершин двух цепочек, масок и временного стека заливки
+                ; подготовка диапазона строк, верхних вершин двух цепочек, масок и временного стека заливки
                 ; исходная запись 19, банк 0, смещения #1511..#15C8
                 ; In:
                 ;   HL содержит контекст вызывающего, сохраняется в двух свободных байтах под входным CPU SP
@@ -47,109 +47,109 @@
                 ; -----------------------------------------
                 ; -----------------------------------------
                 ; CPU-стек и размер кольца
-                ; Сохранение HL вызывающего до подмены SP в непустом случае.
+                ; сохранение HL вызывающего до подмены SP в непустом случае.
 Entry:          PUSH HL
-                ; Чтение байтовой длины контура, исходный код не проверяет её парность.
-                LD A, (@ActionClipIntersectionsState.OutputSize)
+                ; чтение байтовой длины контура, исходный код не проверяет её парность.
+                LD A, (ActionClipIntersectionsState.OutputSize)
                 LD B, A
-                ; Расчёт последнего нечётного индекса для оборачивания правой цепочки.
+                ; расчёт последнего нечётного индекса для оборачивания правой цепочки.
                 DEC A
-                ; Обновление границы списка в операнде сравнения.
-                LD (@ActionPolygonPreparationState.LastIndex), A
+                ; обновление границы списка в операнде сравнения.
+                LD (ActionPolygonPreparationState.LastIndex), A
                 EX AF, AF'
-                ; Расчёт числа вершин из байтовой длины и начальных пределов FF/00.
+                ; расчёт числа вершин из байтовой длины и начальных пределов FF/00.
                 SRL B
-                LD HL, @ActionPolygonPreparationState.Vertices+1
+                LD HL, ActionPolygonPreparationState.Vertices+1
                 LD DE, #FF00
                 ; -----------------------------------------
-                ; Минимальная и максимальная строка
-                ; Проверка очередной First относительно ранее найденного минимума.
+                ; минимальная и максимальная строка
+                ; проверка очередной First относительно ранее найденного минимума.
 ScanRows:       LD A, (HL)
                 CP D
-                JP NC, @ThreeD.PreparePolygonFill.CheckMaximum                  ; переход, если First не меньше минимума, сохранить первый минимальный индекс
+                JP NC, ThreeD.PreparePolygonFill.CheckMaximum                   ; переход, если First не меньше минимума, сохранить первый минимальный индекс
 
-                ; Обновление строгого минимума и его нечётного индекса.
+                ; обновление строгого минимума и его нечётного индекса.
                 LD D, A
                 LD C, L
-                ; Проверка очередной First относительно максимальной строки.
+                ; проверка очередной First относительно максимальной строки.
 CheckMaximum:   CP E
-                JP C, @ThreeD.PreparePolygonFill.NextVertex                     ; переход, если First меньше максимума, сохранить прежний максимум
+                JP C, ThreeD.PreparePolygonFill.NextVertex                      ; переход, если First меньше максимума, сохранить прежний максимум
 
                 LD E, A
-                ; Продвижение к First следующей пары без переноса в старший байт адреса.
+                ; продвижение к First следующей пары без переноса в старший байт адреса.
 NextVertex:     INC L
                 INC L
-                DJNZ @ThreeD.PreparePolygonFill.ScanRows
+                DJNZ ThreeD.PreparePolygonFill.ScanRows
 
-                ; Проверка нулевой высоты всего контура.
+                ; проверка нулевой высоты всего контура.
                 LD A, E
                 CP D
-                JR Z, @ThreeD.ReturnPolygonFill.Entry                           ; переход, если минимум равен максимуму, восстановить HL и вернуть управление без пикселей
+                JR Z, ThreeD.ReturnPolygonFill.Entry                            ; переход, если минимум равен максимуму, восстановить HL и вернуть управление без пикселей
 
-                ; Обновление общего нижнего предела и начальных пределов двух рёбер.
-                LD (@ActionPolygonPreparationState.MaximumRow), A
+                ; обновление общего нижнего предела и начальных пределов двух рёбер.
+                LD (ActionPolygonPreparationState.MaximumRow), A
                 LD A, D
-                LD (@ActionPolygonPreparationState.LeftEndRow), A
-                LD (@ActionPolygonPreparationState.RightEndRow), A
-                ; Выбор первого минимума как исходной вершины обоих верхних обходов.
+                LD (ActionPolygonPreparationState.LeftEndRow), A
+                LD (ActionPolygonPreparationState.RightEndRow), A
+                ; выбор первого минимума как исходной вершины обоих верхних обходов.
                 LD B, D
                 LD L, C
                 ; -----------------------------------------
-                ; Левый конец верхней горизонтали
-                ; Поиск предыдущей верхней вершины с сохранением последнего подходящего индекса.
+                ; левый конец верхней горизонтали
+                ; поиск предыдущей верхней вершины с сохранением последнего подходящего индекса.
 ScanLeftTop:    LD E, L
                 DEC L
-                JR Z, @ThreeD.WrapPolygonLeftTop.Entry                          ; переход, если достигнут нулевой байт страницы, продолжить обратный обход с конца списка
+                JR Z, ThreeD.WrapPolygonLeftTop.Entry                           ; переход, если достигнут нулевой байт страницы, продолжить обратный обход с конца списка
 
 ReadLeftTop:    DEC L
-                ; Проверка First предыдущей вершины относительно верхней горизонтали.
+                ; проверка First предыдущей вершины относительно верхней горизонтали.
                 CP (HL)
-                JR Z, @ThreeD.PreparePolygonFill.ScanLeftTop                    ; переход, если предыдущая вершина имеет минимальную First, продолжить обратный обход
+                JR Z, ThreeD.PreparePolygonFill.ScanLeftTop                     ; переход, если предыдущая вершина имеет минимальную First, продолжить обратный обход
 
-                ; Обновление левого курсора выбранным верхним строковым байтом.
+                ; обновление левого курсора выбранным верхним строковым байтом.
 KeepLeftTop:    LD L, E
-                LD (@ActionPolygonPreparationState.LeftCursor), HL
+                LD (ActionPolygonPreparationState.LeftCursor), HL
                 ; -----------------------------------------
-                ; Правый конец верхней горизонтали
-                ; Поиск следующей верхней вершины, последний индекс берётся из альтернативного A.
+                ; правый конец верхней горизонтали
+                ; поиск следующей верхней вершины, последний индекс берётся из альтернативного A.
                 LD L, C
 ScanRightTop:   LD E, L
                 EX AF, AF'
-                ; Проверка достижения последнего нечётного индекса перед продвижением.
+                ; проверка достижения последнего нечётного индекса перед продвижением.
                 CP L
-                JR Z, @ThreeD.WrapPolygonRightTop.Entry                         ; переход, если достигнут конец списка, продолжить прямой обход с первого строкового байта
+                JR Z, ThreeD.WrapPolygonRightTop.Entry                          ; переход, если достигнут конец списка, продолжить прямой обход с первого строкового байта
 
 NextRightTop:   INC L
                 INC L
 ReadRightTop:   EX AF, AF'
-                ; Проверка First следующей вершины относительно верхней горизонтали.
+                ; проверка First следующей вершины относительно верхней горизонтали.
                 CP (HL)
-                JR Z, @ThreeD.PreparePolygonFill.ScanRightTop                   ; переход, если следующая вершина имеет минимальную First, продолжить прямой обход
+                JR Z, ThreeD.PreparePolygonFill.ScanRightTop                    ; переход, если следующая вершина имеет минимальную First, продолжить прямой обход
 
-                ; Обновление правого курсора выбранным верхним строковым байтом.
+                ; обновление правого курсора выбранным верхним строковым байтом.
 KeepRightTop:   LD L, E
-                LD (@ActionPolygonPreparationState.RightCursor), HL
+                LD (ActionPolygonPreparationState.RightCursor), HL
                 ; -----------------------------------------
-                ; Шаблон и XOR соседних строк
-                ; Чтение номера режима из изменяемого операнда.
+                ; шаблон и XOR соседних строк
+                ; чтение номера режима из изменяемого операнда.
                 LD A, #00
-                ; Расчёт смещения пары шаблонов как удвоенного номера режима.
+                ; расчёт смещения пары шаблонов как удвоенного номера режима.
                 ADD A, A
                 LD C, A
                 LD H, #D1
                 LD L, A
-                ; Чтение первого шаблона и сохранение его в альтернативном A до строкового цикла.
+                ; чтение первого шаблона и сохранение его в альтернативном A до строкового цикла.
                 LD A, (HL)
                 EX AF, AF'
-                ; Чтение XOR разности соседних строк и обновление обоих строковых путей.
+                ; чтение XOR разности соседних строк и обновление обоих строковых путей.
                 INC L
                 LD A, (HL)
-                LD (@ActionPolygonPreparationState.WideDelta), A
-                LD (@ActionPolygonPreparationState.NarrowDelta), A
+                LD (ActionPolygonPreparationState.WideDelta), A
+                LD (ActionPolygonPreparationState.NarrowDelta), A
                 ; -----------------------------------------
-                ; Начальные IX и IY
-                ; Расчёт левой адресной фазы из First и Second верхней вершины.
-                LD HL, (@ActionPolygonPreparationState.LeftCursor)
+                ; начальные IX и IY
+                ; расчёт левой адресной фазы из First и Second верхней вершины.
+                LD HL, (ActionPolygonPreparationState.LeftCursor)
                 DEC L
                 LD E, (HL)
                 XOR A
@@ -163,12 +163,12 @@ KeepRightTop:   LD L, E
                 RR B
                 RR E
                 RRA
-                ; Добавление номера пары масок к фазе левой границы.
+                ; добавление номера пары масок к фазе левой границы.
                 ADD A, C
                 LD IXL, A
                 LD IXH, E
-                ; Расчёт правой адресной фазы из First и Second правой верхней вершины.
-                LD HL, (@ActionPolygonPreparationState.RightCursor)
+                ; расчёт правой адресной фазы из First и Second правой верхней вершины.
+                LD HL, (ActionPolygonPreparationState.RightCursor)
                 DEC L
                 LD E, (HL)
                 XOR A
@@ -182,35 +182,35 @@ KeepRightTop:   LD L, E
                 RR D
                 RR E
                 RRA
-                ; Добавление номера режима и смещения правых масок 16.
+                ; добавление номера режима и смещения правых масок 16.
                 ADD A, C
                 ADD A, #10
                 LD IYL, A
                 LD IYH, E
                 ; -----------------------------------------
-                ; Передача управления строковому циклу
-                ; Выбор первой страницы масок и сохранение CPU SP после PUSH HL.
+                ; передача управления строковому циклу
+                ; выбор первой страницы масок и сохранение CPU SP после PUSH HL.
                 LD H, #8C
-                LD (@ActionPolygonPreparationState.SavedSP), SP
-                ; Чтение общего максимума и текущей минимальной строки перед входом в ядро.
-                LD A, (@ActionPolygonPreparationState.MaximumRow)
+                LD (ActionPolygonPreparationState.SavedSP), SP
+                ; чтение общего максимума и текущей минимальной строки перед входом в ядро.
+                LD A, (ActionPolygonPreparationState.MaximumRow)
                 LD E, A
-                LD A, (@ActionPolygonPreparationState.LeftEndRow)
+                LD A, (ActionPolygonPreparationState.LeftEndRow)
                 LD D, A
-                ; Повторная проверка непустой высоты перед подменой SP.
+                ; повторная проверка непустой высоты перед подменой SP.
                 CP E
-                JP NC, @ThreeD.PolygonFillRows.RestoreStack                     ; переход, если текущая строка достигла максимума, восстановить CPU-стек и выйти
+                JP NC, ThreeD.PolygonFillRows.RestoreStack                      ; переход, если текущая строка достигла максимума, восстановить CPU-стек и выйти
 
-                ; Обновление ближайшего предела минимальной строкой, первый переход подготовит левое ребро.
-                LD (@ActionPolygonPreparationState.RowLimit), A
-                ; Обновление смещения JR NC, значение 45 ведёт из строкового ядра на D272.
+                ; обновление ближайшего предела минимальной строкой, первый переход подготовит левое ребро.
+                LD (ActionPolygonPreparationState.RowLimit), A
+                ; обновление смещения JR NC, значение 45 ведёт из строкового ядра на D272.
                 LD A, #45
-                LD (@ActionPolygonPreparationState.RowBranch), A
+                LD (ActionPolygonPreparationState.RowBranch), A
                 LD A, D
-                ; Установка существующего временного SP=FFE0 для поправки границы на минус 32.
+                ; установка существующего временного SP=FFE0 для поправки границы на минус 32.
                 LD SP, #FFE0
-                ; Продолжение по D229, сохранённый HL и внешний адрес возврата остаются на CPU-стеке.
-                JP @ThreeD.PolygonFillRows.CheckRow
+                ; продолжение по D229, сохранённый HL и внешний адрес возврата остаются на CPU-стеке.
+                JP ThreeD.PolygonFillRows.CheckRow
 
                 ; -----------------------------------------
                 endmodule

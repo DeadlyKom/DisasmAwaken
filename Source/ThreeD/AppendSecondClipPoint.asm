@@ -1,8 +1,8 @@
                 module ThreeD
                 module AppendSecondClipPoint
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Добавление младших байтов второй точки с общим входом записи пары DE
+                ; добавление младших байтов второй точки с общим входом записи пары DE
                 ; исходная запись 19, банк 0, смещения #06D3..#06E9
                 ; In:
                 ;   Entry читает младшие байты SecondPoint.Second и SecondPoint.First, старшие байты и ClipCode не читаются
@@ -26,25 +26,25 @@
                 ;   StorePair также исполняется настоящими переходами всех четырёх углов, IRQ, сборка и нативный вывод не проверены
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Чтение второй точки
-                ; Выбор только младших байтов двух координат, без насыщения и проверки ClipCode.
-Entry:          LD A, (@ThreeDClipPoints.SecondPoint.Second)
+                ; чтение второй точки
+                ; выбор только младших байтов двух координат, без насыщения и проверки ClipCode.
+Entry:          LD A, (ThreeDClipPoints.SecondPoint.Second)
                 LD E, A
-                LD A, (@ThreeDClipPoints.SecondPoint.First)
+                LD A, (ThreeDClipPoints.SecondPoint.First)
                 LD D, A
                 ; -----------------------------------------
-                ; Общая запись пары
-                ; Чтение OutputSize и запись E как Second, D как First с байтовым оборачиванием адреса.
-StorePair:      LD A, (@ActionClipIntersectionsState.OutputSize)
+                ; общая запись пары
+                ; чтение OutputSize и запись E как Second, D как First с байтовым оборачиванием адреса.
+StorePair:      LD A, (ActionClipIntersectionsState.OutputSize)
                 LD L, A
-                LD H, @ActionClipIntersectionConst.OutputPage
+                LD H, ActionClipIntersectionConst.OutputPage
                 LD (HL), E
                 INC L
                 LD (HL), D
                 INC L
                 LD A, L
-                ; Обновление байтового размера без изменения Carry от последнего INC L.
-                LD (@ActionClipIntersectionsState.OutputSize), A
+                ; обновление байтового размера без изменения Carry от последнего INC L.
+                LD (ActionClipIntersectionsState.OutputSize), A
                 RET
 
                 ; -----------------------------------------

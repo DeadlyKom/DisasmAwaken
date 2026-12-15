@@ -1,5 +1,5 @@
                 module ControlsObjectGlyphPointers
-                ; Документация [координаты и значки объектов](../../../Docs/ControlsObjectProjection.md)
+                ; документация [координаты и значки объектов](../../../Docs/ControlsObjectProjection.md)
                 assert $ == #E65D
                 ; -----------------------------------------
                 ; исходная физическая запись Kind00, авторский MPIRAT

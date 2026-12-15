@@ -1,10 +1,10 @@
                 module Action
                 module TransformObjectVertices
-                ; Физические поля [заголовок модели](../../Docs/ActionRenderHeaderPhysicalData.md)
-                ; Физические результаты [поля, порядок заполнения и предел исходных моделей](../../Docs/ActionProjectedPointsData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionObjectVertices.md)
+                ; физические поля [заголовок модели](../../Docs/ActionRenderHeaderPhysicalData.md)
+                ; физические результаты [поля, порядок заполнения и предел исходных моделей](../../Docs/ActionProjectedPointsData.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionObjectVertices.md)
                 ; -----------------------------------------
-                ; Копирование потока объекта и преобразование всех его фиксированных групп вершин
+                ; копирование потока объекта и преобразование всех его фиксированных групп вершин
                 ; исходная запись 17, адреса D5C9..D5F8
                 ; In:
                 ;   ModelByteOffset содержит байтовое смещение указателя OBJECT3D, штатные указатели чётные, BC допускает любое слово счётчика копировщика
@@ -35,34 +35,34 @@
                 ;   все совместные входы, IRQ, точное время, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Копирование потока объекта
-                ; Чтение байтового смещения указателя и копирование обеих частей OBJECT3D через настоящий банк 4.
-Entry:          LD A, (@ActionObjectVerticesState.ModelByteOffset)
+                ; копирование потока объекта
+                ; чтение байтового смещения указателя и копирование обеих частей OBJECT3D через настоящий банк 4.
+Entry:          LD A, (ActionObjectVerticesState.ModelByteOffset)
                 LD L, A
-                CALL @Action.CopyObjectData.Entry
+                CALL Action.CopyObjectData.Entry
                 ; -----------------------------------------
-                ; Подготовка масштаба и рабочего стека
-                ; Выбор второго байта заголовка, NextOffset=4 означает первую запись с начала страницы 8E.
-                LD HL, @ActionObjectCopyState.Buffer+1
-                LD A, @ActionObjectVerticesConst.InitialOffset
-                LD (@ActionVertexGroupState.NextOffset), A
-                ; Расчёт общего смещения трёх JR как 6-exponent, исходный алгоритм диапазон не проверяет.
-                LD A, @ActionObjectVerticesConst.ScaleLimit
+                ; подготовка масштаба и рабочего стека
+                ; выбор второго байта заголовка, NextOffset=4 означает первую запись с начала страницы 8E.
+                LD HL, ActionObjectCopyState.Buffer+1
+                LD A, ActionObjectVerticesConst.InitialOffset
+                LD (ActionVertexGroupState.NextOffset), A
+                ; расчёт общего смещения трёх JR как 6-exponent, исходный алгоритм диапазон не проверяет.
+                LD A, ActionObjectVerticesConst.ScaleLimit
                 SUB (HL)
-                ; Обновление одинакового масштаба глубины и двух локальных осей перспективы.
-                LD (@ActionPerspectiveState.DepthShiftSkip), A
-                LD (@ActionPerspectiveState.FirstShiftSkip), A
-                LD (@ActionPerspectiveState.SecondShiftSkip), A
+                ; обновление одинакового масштаба глубины и двух локальных осей перспективы.
+                LD (ActionPerspectiveState.DepthShiftSkip), A
+                LD (ActionPerspectiveState.FirstShiftSkip), A
+                LD (ActionPerspectiveState.SecondShiftSkip), A
                 INC HL
                 ; -----------------------------------------
-                ; Обход фиксированных групп
-                ; Проверка полного первого байта записи, нуль завершает фиксированную часть до вызова генератора.
+                ; обход фиксированных групп
+                ; проверка полного первого байта записи, нуль завершает фиксированную часть до вызова генератора.
 NextGroup:      LD A, (HL)
                 INC HL
                 AND A
                 RET Z                                                           ; выход, если код группы равен нулю, HL уже указывает за маркером
 
-                ; Чтение кода группы в IXL и трёх локальных компонентов в B, C и D.
+                ; чтение кода группы в IXL и трёх локальных компонентов в B, C и D.
                 LD IXL, A
                 LD B, (HL)
                 INC HL
@@ -70,13 +70,13 @@ NextGroup:      LD A, (HL)
                 INC HL
                 LD D, (HL)
                 INC HL
-                ; Сохранение указателя следующей записи на CPU-стеке, генератор временно переключает SP на рабочую страницу.
+                ; сохранение указателя следующей записи на CPU-стеке, генератор временно переключает SP на рабочую страницу.
                 PUSH HL
-                ; Преобразование группы, подготовитель последовательно продолжает исполнение в ProjectRenderVertexGroup.
-                CALL @Action.PrepareRenderVertexProducts.Entry
-                ; Восстановление указателя следующей фиксированной записи после общего RET дочерней цепочки.
+                ; преобразование группы, подготовитель последовательно продолжает исполнение в ProjectRenderVertexGroup.
+                CALL Action.PrepareRenderVertexProducts.Entry
+                ; восстановление указателя следующей фиксированной записи после общего RET дочерней цепочки.
                 POP HL
-                JP @Action.TransformObjectVertices.NextGroup
+                JP Action.TransformObjectVertices.NextGroup
 
                 ; -----------------------------------------
                 endmodule

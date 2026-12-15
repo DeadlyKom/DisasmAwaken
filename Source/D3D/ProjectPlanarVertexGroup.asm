@@ -1,8 +1,8 @@
                 module D3D
                 module ProjectPlanarVertexGroup
-                ; Документация [девять физических операндов, порядок столбцов, точные регистры и переход в генератор](../../Docs/PreviewVertexProducts.md)
+                ; документация [девять физических операндов, порядок столбцов, точные регистры и переход в генератор](../../Docs/PreviewVertexProducts.md)
                 ; -----------------------------------------
-                ; Произведения плоской группы с прямой второй компонентой и переходом к генератору вершин
+                ; произведения плоской группы с прямой второй компонентой и переходом к генератору вершин
                 ; исходная запись 6, банк 4, файловые смещения #185E..#1895
                 ; In:
                 ;   DE - D третий байтовый параметр группы, входной E не используется
@@ -33,44 +33,44 @@
                 ;   для каждого входа покрыты все начальные R, конечные изменяемые операнды и границы записей сверены прежними независимыми оракулами
                 ; -----------------------------------------
                 ; выбор исходной таблицы квадратов для плоского набора произведений
-Entry:          LD H, @PreviewModelMatrixConst.ProductPage
-                ; расчёт P(CosFirst,B), старшая компонента первой упакованной пары
+Entry:          LD H, PreviewModelMatrixConst.ProductPage
+                ; расчёт P(CosFirst, B), старшая компонента первой упакованной пары
                 LD A, #00
-                CALL @D3D.LookupPreviewProductB.Entry
+                CALL D3D.LookupPreviewProductB.Entry
                 ; обновление произведения PackedFirst старший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedFirst+#01), A
-                ; расчёт P(SinFirst,D), старшая компонента третьей упакованной пары
+                LD (PreviewVertexGroupState.PackedFirst+#01), A
+                ; расчёт P(SinFirst, D), старшая компонента третьей упакованной пары
                 LD A, #00
-                CALL @D3D.LookupPreviewProductD.Entry
+                CALL D3D.LookupPreviewProductD.Entry
                 ; обновление произведения PackedThird старший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedThird+#01), A
+                LD (PreviewVertexGroupState.PackedThird+#01), A
                 ; расчёт отрицательного SinSecond до табличного произведения с B
                 LD A, #00
                 NEG
-                CALL @D3D.LookupPreviewProductB.Entry
+                CALL D3D.LookupPreviewProductB.Entry
                 ; обновление произведения DepthFirst в операнде генератора
-                LD (@PreviewVertexGroupState.DepthFirst), A
-                ; расчёт P(CosSecond,D), третья компонента третьего параметра
+                LD (PreviewVertexGroupState.DepthFirst), A
+                ; расчёт P(CosSecond, D), третья компонента третьего параметра
                 LD A, #00
-                CALL @D3D.LookupPreviewProductD.Entry
+                CALL D3D.LookupPreviewProductD.Entry
                 ; обновление произведения DepthThird в операнде генератора
-                LD (@PreviewVertexGroupState.DepthThird), A
+                LD (PreviewVertexGroupState.DepthThird), A
                 ; чтение C для прямой второй компоненты без приближённого умножения на 127
                 LD A, C
                 ; обновление произведения PackedSecond младший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedSecond), A
+                LD (PreviewVertexGroupState.PackedSecond), A
                 ; обнуление четырёх отсутствующих компонент плоской группы
                 XOR A
                 ; обновление произведения PackedSecond старший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedSecond+#01), A
+                LD (PreviewVertexGroupState.PackedSecond+#01), A
                 ; обновление произведения PackedFirst младший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedFirst), A
+                LD (PreviewVertexGroupState.PackedFirst), A
                 ; обновление произведения PackedThird младший байт в операнде генератора
-                LD (@PreviewVertexGroupState.PackedThird), A
+                LD (PreviewVertexGroupState.PackedThird), A
                 ; обновление произведения DepthSecond в операнде генератора
-                LD (@PreviewVertexGroupState.DepthSecond), A
+                LD (PreviewVertexGroupState.DepthSecond), A
                 ; передача подготовленных произведений генератору с исходным адресом CPU-возврата
-                JP @D3D.ProjectPreviewVertexGroup.Entry
+                JP D3D.ProjectPreviewVertexGroup.Entry
 
                 endmodule
                 endmodule

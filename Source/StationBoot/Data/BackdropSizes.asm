@@ -1,5 +1,5 @@
                 module StationBackdropSizes
-                ; Документация [секторные размеры фонов](../../../Docs/StationBootResourceTables.md)
+                ; документация [секторные размеры фонов](../../../Docs/StationBootResourceTables.md)
                 assert $ == #4060
                 ; -----------------------------------------
                 ; исходная физическая запись Backdrop00

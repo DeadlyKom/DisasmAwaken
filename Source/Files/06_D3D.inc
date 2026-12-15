@@ -3,9 +3,7 @@
                 ; логическая длина 15978, полный секторный размер 16128
                 ; -----------------------------------------
                 assert $ == #0000
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/PreviewEdgeMaskPages.md)
-                assert $ == #0000
+                ; документация [таблицы и сохранённые промежутки](../../Docs/PreviewEdgeMaskPages.md)
                 disp #C000
                 include "../D3D/Data/PreviewEdgeMasks.asm"
                 ent
@@ -14,8 +12,8 @@
                 include "../D3D/Data/PreviewSharedSeed.asm"
                 ent
                 assert $ == #0203
-                ; Исходные байты резерва L90..L91 страницы C2
-                ; Документация [исходные резервы](../../Docs/PreviewRenderWorkspace.md)
+                ; исходные байты резерва L90..L91 страницы C2
+                ; документация [исходные резервы](../../Docs/PreviewRenderWorkspace.md)
                 incbin "../D3D/Resources/ScenePageAfterSeed.bin"
                 assert $ == #020C
                 disp #C20C
@@ -26,9 +24,8 @@
                 include "../D3D/Data/PreviewObjectAngles.asm"
                 ent
                 assert $ == #0221
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageAfterAngles.bin"
-                assert $ == #022B
                 assert $ == #022B
                 disp #C22B
                 include "../D3D/Data/PreviewContourSize.asm"
@@ -38,9 +35,8 @@
                 include "../D3D/Data/PreviewClipFirst.asm"
                 ent
                 assert $ == #0231
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageAfterClipFirst.bin"
-                assert $ == #023B
                 assert $ == #023B
                 disp #C23B
                 include "../D3D/Data/PreviewFillMode.asm"
@@ -50,10 +46,8 @@
                 include "../D3D/Data/PreviewClipSecond.asm"
                 ent
                 assert $ == #0241
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageAfterClipSecond.bin"
-                assert $ == #024B
-                assert $ == #024B
                 assert $ == #024B
                 disp #C24B
                 include "../D3D/Data/PreviewEdgeEndpoints.asm"
@@ -63,41 +57,39 @@
                 include "../D3D/Data/PreviewClipCorners.asm"
                 ent
                 assert $ == #0251
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageAfterCorners.bin"
                 assert $ == #025B
                 disp #C25B
                 include "../D3D/Data/PreviewLineCoordinates.asm"
                 ent
                 assert $ == #0261
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageAfterLineCoords.bin"
                 assert $ == #026B
                 disp #C26B
                 include "../D3D/Data/PreviewLineTail.asm"
                 ent
                 assert $ == #026F
-                assert $ == #026F
-                assert $ == #026F
                 disp #C26F
                 include "../D3D/Data/PreviewEdgeMode.asm"
                 ent
                 assert $ == #0271
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageAfterEdgeMode.bin"
                 assert $ == #027B
                 disp #C27B
                 include "../D3D/Data/PreviewFaceGateState.asm"
                 ent
                 assert $ == #027C
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageBeforeClipProducts.bin"
                 assert $ == #02DC
                 disp #C2DC
                 include "../D3D/Data/PreviewClipTopProduct.asm"
                 ent
                 assert $ == #02E0
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageBetweenTopBottom.bin"
                 assert $ == #02EA
                 disp #C2EA
@@ -108,7 +100,7 @@
                 include "../D3D/Data/PreviewClipLeftLow.asm"
                 ent
                 assert $ == #02F0
-                ; Исходные байты резерва L90..L91 страницы C2
+                ; исходные байты резерва L90..L91 страницы C2
                 incbin "../D3D/Resources/ScenePageBetweenLeftRight.bin"
                 assert $ == #02FA
                 disp #C2FA
@@ -119,10 +111,6 @@
                 include "../D3D/Data/PreviewClipRightProduct.asm"
                 ent
                 assert $ == #0300
-                assert $ == #0300
-                assert $ == #0300
-                assert $ == #0300
-                assert $ == #0300
                 disp #C300
                 include "../D3D/Data/FoldedSquare127.asm"
                 ent
@@ -131,9 +119,8 @@
                 include "../D3D/Data/SineTable.asm"
                 ent
                 assert $ == #0500
-                ; Следующая страница сохраняет неизвестное назначение.
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/PreviewRootSamples.md)
-                assert $ == #0500
+                ; следующая страница сохраняет неизвестное назначение.
+                ; документация [таблицы и сохранённые промежутки](../../Docs/PreviewRootSamples.md)
                 disp #C500
                 include "../D3D/Data/PreviewRootSamples.asm"
                 ent
@@ -142,12 +129,11 @@
                 include "../D3D/Data/PreviewProjectedVertices.asm"
                 ent
                 assert $ == #0700
-                assert $ == #0700
                 disp #C700
                 include "../D3D/Data/PreviewQueue.asm"
                 ent
                 assert $ == #07FC
-                ; Последние четыре байта резерва L9D за узлами очереди
+                ; последние четыре байта резерва L9D за узлами очереди
                 incbin "../D3D/Resources/QueuePageTail.bin"
                 assert $ == #0800
                 ; исходные пары колонка и строка рабочего контура C8
@@ -165,8 +151,7 @@
                 incbin "../D3D/Resources/InitialPreviewColumn.bin"
                 assert $ == #0C00
                 ; Unknown, диапазон до исходных масок пикселей сохранён буквально
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/PreviewClipTablePages.md)
-                assert $ == #0C00
+                ; документация [таблицы и сохранённые промежутки](../../Docs/PreviewClipTablePages.md)
                 disp #CC00
                 include "../D3D/Data/PreviewClipTargetLow.asm"
                 ent
@@ -179,8 +164,7 @@
                 include "../D3D/Data/PreviewPixelMasks.asm"
                 ent
                 assert $ == #0DC0
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/FinalSyncAndPreviewRecord.md)
-                assert $ == #0DC0
+                ; документация [таблицы и сохранённые промежутки](../../Docs/FinalSyncAndPreviewRecord.md)
                 disp #CDC0
                 include "../D3D/Data/PreviewObjectHeader.asm"
                 ent
@@ -188,20 +172,17 @@
                 disp #CDC7
                 include "../D3D/Data/PreviewPrimaryAngles.asm"
                 ent
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/PreviewQueueBuild.md)
+                ; документация [таблицы и сохранённые промежутки](../../Docs/PreviewQueueBuild.md)
                 assert $ == #0DCA
-                ; Хвост первой записи Carsb после десяти начальных байтов
+                ; хвост первой записи Carsb после десяти начальных байтов
                 incbin "../D3D/Resources/PreviewObjectRecordTail.bin"
                 assert $ == #0E00
                 disp #CE00
                 include "../D3D/Data/PreviewObjectEnd.asm"
                 ent
                 assert $ == #0E02
-                ; Хвост второй записи Carsb после маркера 8080
+                ; хвост второй записи Carsb после маркера 8080
                 incbin "../D3D/Resources/PreviewObjectEndTail.bin"
-                assert $ == #0E40
-                assert $ == #0E40
-                assert $ == #0E40
                 assert $ == #0E40
                 disp #CE40
                 include "../D3D/Data/PreviewPrices.asm"
@@ -211,24 +192,23 @@
                 include "../D3D/Data/PreviewDrawState.asm"
                 ent
                 assert $ == #0F04
-                ; Выравнивание ADRXX00 перед указателями моделей L97
-                ; Документация [исходное выравнивание](../../Docs/PreviewRenderWorkspace.md)
+                ; выравнивание ADRXX00 перед указателями моделей L97
+                ; документация [исходное выравнивание](../../Docs/PreviewRenderWorkspace.md)
                 incbin "../D3D/Resources/DrawStatePageAlignment.bin"
                 assert $ == #1000
                 disp #D000
                 include "../D3D/Data/PreviewModelPointers.asm"
                 ent
                 assert $ == #102C
-                ; Выравнивание ADRXX00 между DATA3D и XR2
+                ; выравнивание ADRXX00 между DATA3D и XR2
                 incbin "../D3D/Resources/ModelPointerPageAlignment.bin"
                 assert $ == #1100
                 disp #D100
                 include "../D3D/Data/PreviewFillPatterns.asm"
                 ent
                 assert $ == #1110
-                ; Конец выравнивания XR2 перед рисователем по D1C0
+                ; конец выравнивания XR2 перед рисователем по D1C0
                 incbin "../D3D/Resources/FillPageCodeAlignment.bin"
-                assert $ == #11C0
                 assert $ == #11C0
                 disp #D1C0
                 include "../D3D/WritePreviewPolygonSpan.asm"                    ; (0) жёсткий порядок, последовательное исполнение
@@ -270,14 +250,9 @@
                 include "../D3D/FillPreviewPolygon.asm"
                 ent
                 assert $ == #14DF
-                assert $ == #14DF
-                assert $ == #14DF
-                assert $ == #14DF
                 disp #D4DF
                 include "../D3D/DividePreviewSlopeByte.asm"
                 ent
-                assert $ == #1518
-                assert $ == #1518
                 assert $ == #1518
                 disp #D518
                 include "../D3D/LookupPreviewProductE.asm"
@@ -303,7 +278,6 @@
                 include "../D3D/ProjectPlanarModelGroups.asm"
                 ent
                 assert $ == #185E
-                assert $ == #185E
                 disp #D85E
                 include "../D3D/ProjectPlanarVertexGroup.asm"
                 ent
@@ -312,21 +286,17 @@
                 include "../D3D/ProjectPreviewModelGroups.asm"
                 ent
                 assert $ == #18BE
-                assert $ == #18BE
                 disp #D8BE
                 include "../D3D/PreparePreviewVertexProducts.asm"               ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #1908
                 assert $ == #1908
                 disp #D908
                 include "../D3D/ProjectPreviewVertexGroup.asm"                  ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #1A14
-                assert $ == #1A14
                 disp #DA14
                 include "../D3D/ProjectPreviewVertex.asm"
                 ent
-                assert $ == #1BD9
                 assert $ == #1BD9
                 disp #DBD9
                 include "../D3D/ConfigurePreviewProjectionScale.asm"
@@ -336,11 +306,9 @@
                 include "../D3D/RenderPreviewClippedFaces.asm"
                 ent
                 assert $ == #1D4F
-                assert $ == #1D4F
                 disp #DD4F
                 include "../D3D/RenderPreviewInsideFaces.asm"
                 ent
-                assert $ == #1DFD
                 assert $ == #1DFD
                 disp #DDFD
                 include "../D3D/CollectPreviewFaceCodes.asm"
@@ -350,8 +318,6 @@
                 include "../D3D/RasterizePreviewEdge.asm"
                 ent
                 assert $ == #1F46
-                assert $ == #1F46
-                assert $ == #1F46
                 disp #DF46
                 include "../D3D/ClassifyPreviewVertices.asm"
                 ent
@@ -359,12 +325,6 @@
                 disp #DFA6
                 include "../D3D/ComputePreviewFaceOrientation.asm"
                 ent
-                assert $ == #2011
-                assert $ == #2011
-                assert $ == #2011
-                assert $ == #2011
-                assert $ == #2011
-                assert $ == #2011
                 assert $ == #2011
                 disp #E011
                 include "../D3D/ConfigurePreviewClip.asm"
@@ -374,7 +334,6 @@
                 include "../D3D/RenderPreviewFrame.asm"
                 ent
                 assert $ == #20B5
-                assert $ == #20B5
                 disp #E0B5
                 include "../D3D/AdjustPreviewThird.asm"
                 ent
@@ -383,11 +342,9 @@
                 include "../D3D/DrawPreviewPrices.asm"
                 ent
                 assert $ == #2124
-                assert $ == #2124
                 disp #E124
                 include "../D3D/CountPreviewTextRows.asm"
                 ent
-                assert $ == #213C
                 assert $ == #213C
                 disp #E13C
                 include "../D3D/SetupPreviewModel.asm"
@@ -401,11 +358,9 @@
                 include "../D3D/ClipPreviewPolygon.asm"                         ; (0) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #21EB
-                assert $ == #21EB
                 disp #E1EB
                 include "../D3D/PreviewClipCases.asm"                           ; (1) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #25E8
                 assert $ == #25E8
                 disp #E5E8
                 include "../D3D/BuildPreviewClipTopProduct.asm"
@@ -439,8 +394,6 @@
                 include "../D3D/AppendPreviewClipRightIntersection.asm"
                 ent
                 assert $ == #27B4
-                assert $ == #27B4
-                assert $ == #27B4
                 disp #E7B4
                 include "../D3D/AppendPreviewClipTopLeft.asm"
                 ent
@@ -473,7 +426,6 @@
                 include "../D3D/SubtractPreviewClipBottomRight.asm"
                 ent
                 assert $ == #2830
-                assert $ == #2830
                 disp #E830
                 include "../D3D/SubtractPreviewClipColumns.asm"
                 ent
@@ -490,7 +442,6 @@
                 include "../D3D/AppendPreviewClipPoint.asm"                     ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #285D
-                assert $ == #285D
                 disp #E85D
                 include "../D3D/UnwindPreviewClipFrame.asm"
                 ent
@@ -498,8 +449,6 @@
                 disp #E867
                 include "../D3D/SquarePreviewSignedWord.asm"                    ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #2869
-                assert $ == #2869
                 assert $ == #2869
                 disp #E869
                 include "../D3D/MultiplyPreviewSignedWords.asm"                 ; (1) жёсткий порядок, последовательное исполнение
@@ -513,9 +462,6 @@
                 include "../D3D/DispatchPreviewClipSegment.asm"
                 ent
                 assert $ == #2B10
-                assert $ == #2B10
-                assert $ == #2B10
-                assert $ == #2B10
                 disp #EB10
                 include "../D3D/MultiplyPreviewCoordinate.asm"
                 ent
@@ -528,11 +474,9 @@
                 include "../D3D/BuildPreviewQueue.asm"                          ; (0) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #2DB0
-                assert $ == #2DB0
                 disp #EDB0
                 include "../D3D/CheckPreviewBounds.asm"                         ; (1) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #2E24
                 assert $ == #2E24
                 disp #EE24
                 include "../D3D/InsertPreviewQueue.asm"                         ; (2) жёсткий порядок, последовательное исполнение
@@ -545,7 +489,6 @@
                 disp #EEF1
                 include "../D3D/RenderPreviewQueue.asm"                         ; (1) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #2F5E
                 assert $ == #2F5E
                 disp #EF5E
                 include "../D3D/BuildPreviewModelMatrix.asm"
@@ -631,11 +574,6 @@
                 include "../D3D/Data/ModelPrimitives/Fervest.asm"
                 ent
                 assert $ == #3581
-                assert $ == #3581
-                assert $ == #3581
-                assert $ == #3581
-                assert $ == #3581
-                assert $ == #3581
                 disp #F581
                 include "../D3D/Data/ShipDescriptions.asm"
                 ent
@@ -644,8 +582,7 @@
                 include "../D3D/Data/SkimmerDescriptions.asm"
                 ent
                 assert $ == #3E6A
-                ; Физический суффикс выделенных секторов, неиспользуемость не установлена
-                ; Документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
+                ; физический суффикс выделенных секторов, неиспользуемость не установлена
+                ; документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
                 incbin "../Resources/06_D3D/AfterDescriptionText.bin"
-                assert $ == #3F00
                 assert $ == #3F00

@@ -1,8 +1,8 @@
                 module ThreeD
                 module ComputeTopClipProduct
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Подготовка числителя пересечения (FirstPoint.First-0)*(FirstPoint.Second-SecondPoint.Second) исходным знаковым умножителем
+                ; подготовка числителя пересечения (FirstPoint.First-0)*(FirstPoint.Second-SecondPoint.Second) исходным знаковым умножителем
                 ; исходная запись 19, банк 0, смещения #0477..#0495
                 ; In:
                 ;   две исходные точки по CF0B и CF1B содержат signed16 Second и First, ClipCode не читается
@@ -32,25 +32,25 @@
                 ;   общая проверка четырёх входов содержит 16560 сценариев, все совместные входы, R/T, IRQ, сборка и нативный вывод не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Подготовка числителя пересечения
-                ; Чтение первого вычитания для второго операнда DE, исходный порядок множителей сохраняется.
-Entry:          LD BC, (@ThreeDClipPoints.SecondPoint.Second)
-                LD HL, (@ThreeDClipPoints.FirstPoint.Second)
-                ; Расчёт первой разности с очищенным Carry и оборачиванием до слова.
+                ; подготовка числителя пересечения
+                ; чтение первого вычитания для второго операнда DE, исходный порядок множителей сохраняется.
+Entry:          LD BC, (ThreeDClipPoints.SecondPoint.Second)
+                LD HL, (ThreeDClipPoints.FirstPoint.Second)
+                ; расчёт первой разности с очищенным Carry и оборачиванием до слова.
                 OR A
                 SBC HL, BC
                 EX DE, HL
-                ; Чтение аргументов второго вычитания для первого операнда HL.
-                LD BC, @ActionClipProductConst.ZeroBound
-                LD HL, (@ThreeDClipPoints.FirstPoint.First)
+                ; чтение аргументов второго вычитания для первого операнда HL.
+                LD BC, ActionClipProductConst.ZeroBound
+                LD HL, (ThreeDClipPoints.FirstPoint.First)
                 OR A
                 SBC HL, BC
-                ; Расчёт полного произведения настоящим MultiplySigned16 с исходным исключением 8000.
-                CALL @ThreeD.MultiplySigned16.Entry
-                ; Сохранение младшего слова результата в существующем выходном слоте.
-                LD (@ThreeDClipProductsData.TopProduct.LowWord), DE
-                ; Сохранение старшего слова, четыре исходных байта результата не переставляются.
-                LD (@ThreeDClipProductsData.TopProduct.HighWord), HL
+                ; расчёт полного произведения настоящим MultiplySigned16 с исходным исключением 8000.
+                CALL ThreeD.MultiplySigned16.Entry
+                ; сохранение младшего слова результата в существующем выходном слоте.
+                LD (ThreeDClipProductsData.TopProduct.LowWord), DE
+                ; сохранение старшего слова, четыре исходных байта результата не переставляются.
+                LD (ThreeDClipProductsData.TopProduct.HighWord), HL
                 RET
 
                 endmodule

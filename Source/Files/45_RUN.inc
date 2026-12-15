@@ -1,5 +1,5 @@
-                ; Архивный RUN.C, исходный вход #6000 и два экранных снимка.
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; архивный RUN.C, исходный вход #6000 и два экранных снимка.
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 assert $ == #0000
                 disp #6000
                 include "../ArchiveRun/RunMenu.asm"
@@ -141,6 +141,6 @@
                 include "../ArchiveRun/Data/Images.asm"
                 ent
                 assert $ == #3CDD
-                ; Секторный хвост, включая следы прежнего каталога.
+                ; секторный хвост, включая следы прежнего каталога.
                 incbin "../../Tools/Disasm/Extracted/Archived/45_RUN.C.tail.bin"
                 assert $ == #3D00

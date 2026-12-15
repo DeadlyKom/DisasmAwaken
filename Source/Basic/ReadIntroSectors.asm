@@ -1,10 +1,10 @@
                 module Basic
                 module ReadIntroSectors
-                ; Документация [Basic](../../Docs/FunctionDetails/Basic.md)
-                ; Подробный разбор [Loader.md](../../Docs/Loader.md)
-                ; Адрес входа [сохранённый USR исходного BASIC](../../Docs/BasicProgram.md)
+                ; документация [Basic](../../Docs/FunctionDetails/Basic.md)
+                ; подробный разбор [Loader.md](../../Docs/Loader.md)
+                ; адрес входа [сохранённый USR исходного BASIC](../../Docs/BasicProgram.md)
                 ; -----------------------------------------
-                ; Чтение 44 физических секторов через TR-DOS с возвратом на #6500
+                ; чтение 44 физических секторов через TR-DOS с возвратом на #6500
                 ; исходная запись 3, файловые смещения #0006..#001D
                 ; In:
                 ;   LoaderState.NextIntroBlock - слово начальной дорожки и сектора, TR-DOS доступен через #3D13
@@ -28,18 +28,18 @@
                 ; отключение прерываний перед заменой стека и чтением вступления
 Entry:          DI
                 ; установка исходного рабочего стека, прежний стек BASIC больше не используется
-                LD SP, @LoaderConst.StackTop
-                LD IY, @LoaderConst.SystemIY
+                LD SP, LoaderConst.StackTop
+                LD IY, LoaderConst.SystemIY
                 ; создание адреса возврата в начало вступления после дискового чтения
-                LD HL, @Intro.InitializeIntro.Entry
+                LD HL, Intro.InitializeIntro.Entry
                 PUSH HL
                 ; расчёт адреса загрузки на страницу ниже точки входа вступления
                 DEC H
                 ; чтение исходного слова дорожки и сектора из состояния загрузки
-                LD DE, (@LoaderState.NextIntroBlock)
-                LD B, @LoaderConst.IntroSectors
-                LD C, @TrDos.ReadSectors
-                JP @TrDos.Dispatch
+                LD DE, (LoaderState.NextIntroBlock)
+                LD B, LoaderConst.IntroSectors
+                LD C, TrDos.ReadSectors
+                JP TrDos.Dispatch
 
                 endmodule
                 endmodule

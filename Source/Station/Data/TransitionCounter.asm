@@ -1,5 +1,5 @@
                 module StationTransitionCounter
-                ; Документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
+                ; документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
                 assert $ == #9906
                 ; -----------------------------------------
                 ; исходная физическая запись Value

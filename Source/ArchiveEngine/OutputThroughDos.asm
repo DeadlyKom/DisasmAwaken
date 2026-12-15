@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module OutputThroughDos
-                ; Документация [переход ROM](../../Docs/ArchiveEnginePaging.md#договор-вывода-через-rom)
+                ; документация [переход ROM](../../Docs/ArchiveEnginePaging.md#договор-вывода-через-rom)
                 ; -----------------------------------------
                 ; отправка значения в порт из ROM TR-DOS
                 ; In:
@@ -27,9 +27,9 @@
                 ;   переключение ROM и банков зависит от аппаратной реализации
                 ; -----------------------------------------
                 ; подготовка возврата из точки подстановки ROM к инструкции вывода
-Entry:          LD HL, @ArchiveEngineConst.RomOutput
+Entry:          LD HL, ArchiveEngineConst.RomOutput
                 PUSH HL
-                JP @TrDosLegacy.RomReturn
+                JP TrDosLegacy.RomReturn
 
                 endmodule
                 endmodule

@@ -1,9 +1,9 @@
                 module Text
                 module ReadDecimal5
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
                 ; -----------------------------------------
-                ; Чтение от одной до пяти ASCII-цифр, десятичное число в HL по модулю 65536
+                ; чтение от одной до пяти ASCII-цифр, десятичное число в HL по модулю 65536
                 ; исходная запись 5, файловые смещения #06EA..#079B
                 ; In:
                 ;   IX - первая десятичная ASCII-цифра, наличие первой цифры проверяет вызывающий код
@@ -26,64 +26,64 @@
                 ; -----------------------------------------
                 ; переход за уже проверенную первую цифру перед поиском конца числа
 Entry:          INC IX
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 LD B, #01
                 ; проверка нижней границы десятичной цифры в следующем символе
-                CP @ScriptConst.DecimalZero
-                JR C, @Text.ReadDecimal5.ConvertDigits                          ; переход, если следующий символ меньше кода цифры ноль, чтение числа завершено
+                CP ScriptConst.DecimalZero
+                JR C, Text.ReadDecimal5.ConvertDigits                           ; переход, если следующий символ меньше кода цифры ноль, чтение числа завершено
 
                 ; проверка верхней границы десятичной цифры в следующем символе
-                CP @ScriptConst.DecimalLimit
-                JR NC, @Text.ReadDecimal5.ConvertDigits                         ; переход, если следующий символ больше кода цифры девять, чтение числа завершено
+                CP ScriptConst.DecimalLimit
+                JR NC, Text.ReadDecimal5.ConvertDigits                          ; переход, если следующий символ больше кода цифры девять, чтение числа завершено
 
                 INC IX
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 INC B
                 ; проверка нижней границы десятичной цифры в следующем символе
-                CP @ScriptConst.DecimalZero
-                JR C, @Text.ReadDecimal5.ConvertDigits                          ; переход, если следующий символ меньше кода цифры ноль, чтение числа завершено
+                CP ScriptConst.DecimalZero
+                JR C, Text.ReadDecimal5.ConvertDigits                           ; переход, если следующий символ меньше кода цифры ноль, чтение числа завершено
 
                 ; проверка верхней границы десятичной цифры в следующем символе
-                CP @ScriptConst.DecimalLimit
-                JR NC, @Text.ReadDecimal5.ConvertDigits                         ; переход, если следующий символ больше кода цифры девять, чтение числа завершено
+                CP ScriptConst.DecimalLimit
+                JR NC, Text.ReadDecimal5.ConvertDigits                          ; переход, если следующий символ больше кода цифры девять, чтение числа завершено
 
                 INC IX
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 INC B
                 ; проверка нижней границы десятичной цифры в следующем символе
-                CP @ScriptConst.DecimalZero
-                JR C, @Text.ReadDecimal5.ConvertDigits                          ; переход, если следующий символ меньше кода цифры ноль, чтение числа завершено
+                CP ScriptConst.DecimalZero
+                JR C, Text.ReadDecimal5.ConvertDigits                           ; переход, если следующий символ меньше кода цифры ноль, чтение числа завершено
 
                 ; проверка верхней границы десятичной цифры в следующем символе
-                CP @ScriptConst.DecimalLimit
-                JR NC, @Text.ReadDecimal5.ConvertDigits                         ; переход, если следующий символ больше кода цифры девять, чтение числа завершено
+                CP ScriptConst.DecimalLimit
+                JR NC, Text.ReadDecimal5.ConvertDigits                          ; переход, если следующий символ больше кода цифры девять, чтение числа завершено
 
                 INC IX
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 INC B
                 ; проверка нижней границы десятичной цифры в следующем символе
-                CP @ScriptConst.DecimalZero
-                JR C, @Text.ReadDecimal5.ConvertDigits                          ; переход, если следующий символ меньше кода цифры ноль, чтение числа завершено
+                CP ScriptConst.DecimalZero
+                JR C, Text.ReadDecimal5.ConvertDigits                           ; переход, если следующий символ меньше кода цифры ноль, чтение числа завершено
 
                 ; проверка верхней границы десятичной цифры в следующем символе
-                CP @ScriptConst.DecimalLimit
-                JR NC, @Text.ReadDecimal5.ConvertDigits                         ; переход, если следующий символ больше кода цифры девять, чтение числа завершено
+                CP ScriptConst.DecimalLimit
+                JR NC, Text.ReadDecimal5.ConvertDigits                          ; переход, если следующий символ больше кода цифры девять, чтение числа завершено
 
                 INC B
                 INC IX
                 ; преобразование последней прочитанной цифры в единицы результата
-ConvertDigits:  LD A, (IX - @ScriptConst.UnitsBack)
-                SUB @ScriptConst.DecimalZero
+ConvertDigits:  LD A, (IX - ScriptConst.UnitsBack)
+                SUB ScriptConst.DecimalZero
                 LD L, A
                 LD H, #00
-                DJNZ @Text.ReadDecimal5.AddTens
+                DJNZ Text.ReadDecimal5.AddTens
 
                 RET
 
                 ; расчёт вклада десятков, цифра умножается на 10 и добавляется к единицам
 AddTens:        EX DE, HL
-                LD A, (IX - @ScriptConst.TensBack)
-                SUB @ScriptConst.DecimalZero
+                LD A, (IX - ScriptConst.TensBack)
+                SUB ScriptConst.DecimalZero
                 LD L, A
                 LD A, B
                 LD H, #00
@@ -95,14 +95,14 @@ AddTens:        EX DE, HL
                 ADD HL, BC
                 ADD HL, DE
                 LD B, A
-                DJNZ @Text.ReadDecimal5.AddHundreds
+                DJNZ Text.ReadDecimal5.AddHundreds
 
                 RET
 
                 ; расчёт вклада сотен, цифра умножается на 100 и добавляется к младшим разрядам
 AddHundreds:    EX DE, HL
-                LD A, (IX - @ScriptConst.HundredsBack)
-                SUB @ScriptConst.DecimalZero
+                LD A, (IX - ScriptConst.HundredsBack)
+                SUB ScriptConst.DecimalZero
                 LD L, A
                 LD A, B
                 LD H, #00
@@ -118,14 +118,14 @@ AddHundreds:    EX DE, HL
                 ADD HL, HL
                 ADD HL, DE
                 LD B, A
-                DJNZ @Text.ReadDecimal5.AddThousands
+                DJNZ Text.ReadDecimal5.AddThousands
 
                 RET
 
                 ; расчёт вклада тысяч, промежуточные суммы дают множитель 1000
 AddThousands:   EX DE, HL
-                LD A, (IX - @ScriptConst.ThousandsBack)
-                SUB @ScriptConst.DecimalZero
+                LD A, (IX - ScriptConst.ThousandsBack)
+                SUB ScriptConst.DecimalZero
                 LD L, A
                 LD A, B
                 LD H, #00
@@ -147,14 +147,14 @@ AddThousands:   EX DE, HL
                 ADD HL, HL
                 ADD HL, DE
                 LD B, A
-                DJNZ @Text.ReadDecimal5.AddTenThousands
+                DJNZ Text.ReadDecimal5.AddTenThousands
 
                 RET
 
                 ; расчёт вклада десятков тысяч, переполнение 16-битной суммы сохраняется как в оригинале
 AddTenThousands:EX DE, HL
-                LD A, (IX - @ScriptConst.TenThousands)
-                SUB @ScriptConst.DecimalZero
+                LD A, (IX - ScriptConst.TenThousands)
+                SUB ScriptConst.DecimalZero
                 LD L, A
                 LD H, #00
                 PUSH HL

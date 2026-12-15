@@ -1,8 +1,8 @@
                 module Action
                 module CaptureProjectedRecord
-                ; Документация [локальный выбор и окружающий обход](../../Docs/ActionProjectedCapture.md)
+                ; документация [локальный выбор и окружающий обход](../../Docs/ActionProjectedCapture.md)
                 ; -----------------------------------------
-                ; Условная запись альтернативного HL в PendingRecord после двух проверок координатного допуска
+                ; условная запись альтернативного HL в PendingRecord после двух проверок координатного допуска
                 ; исходная запись 17, код ACTION банка 0, адреса E30F..E369
                 ; In:
                 ;   HL и BC сохраняются только при ненулевом Gate, DE входная координата Y в слове, AF числовых аргументов не задаёт
@@ -32,29 +32,29 @@
                 ;   другие геометрии, матрицы, события разрешения, IRQ и нативная игра этим профилем не исчерпаны
                 ;   связанная проверка [непрерывное сохранение указателя](../../Docs/ActionProjectedCapture.md#непрерывное-сохранение-указателя-до-потребителя)
                 ; -----------------------------------------
-                ; Проверка изменяемого Gate, ненулевое значение запрещает новый выбор в этом фрагменте.
+                ; проверка изменяемого Gate, ненулевое значение запрещает новый выбор в этом фрагменте.
 Entry:          LD A, #01
                 AND A
-                JP NZ, @Action.FollowProjectedTarget.Entry                      ; переход, если Gate ненулевой, координаты не проверять и PendingRecord сохранить
+                JP NZ, Action.FollowProjectedTarget.Entry                       ; переход, если Gate ненулевой, координаты не проверять и PendingRecord сохранить
 
                 ; -----------------------------------------
-                ; Проверка допуска по Y
-                ; Расчёт signed8-поправки от байта 9B1A к исходному центру 2B, затем расширение знака до слова.
+                ; проверка допуска по Y
+                ; расчёт signed8-поправки от байта 9B1A к исходному центру 2B, затем расширение знака до слова.
                 LD A, (#9B1A)
                 SUB #2B
                 NEG
                 LD L, A
                 LD H, #00
-                JP P, @Action.CaptureProjectedRecord.TranslateY                 ; переход, если signed8-поправка Y неотрицательна, оставить H равным нулю
+                JP P, .TranslateY                                               ; переход, если signed8-поправка Y неотрицательна, оставить H равным нулю
 
                 DEC H
-                ; Перевод слова Y с оборачиванием по модулю 65536 и проверка знака результата.
-TranslateY:     ADD HL, DE
+                ; перевод слова Y с оборачиванием по модулю 65536 и проверка знака результата.
+.TranslateY     ADD HL, DE
                 EX DE, HL
                 BIT 7, D
-                JR Z, @Action.CaptureProjectedRecord.CheckY                     ; переход, если переведённое слово Y неотрицательно, модуль уже получен
+                JR Z, .CheckY                                                   ; переход, если переведённое слово Y неотрицательно, модуль уже получен
 
-                ; Расчёт модуля отрицательного слова Y, исходное 8000 остаётся 8000.
+                ; расчёт модуля отрицательного слова Y, исходное 8000 остаётся 8000.
                 LD A, E
                 CPL
                 LD E, A
@@ -62,31 +62,31 @@ TranslateY:     ADD HL, DE
                 CPL
                 LD D, A
                 INC DE
-                ; Проверка беззнакового расстояния Y относительно Limit, равенство допускается.
-CheckY:         LD HL, #0000
+                ; проверка беззнакового расстояния Y относительно Limit, равенство допускается.
+.CheckY         LD HL, #0000
                 OR A
                 SBC HL, DE
-                JP C, @Action.FollowProjectedTarget.Entry                       ; переход, если расстояние Y больше Limit, PendingRecord сохранить
+                JP C, Action.FollowProjectedTarget.Entry                        ; переход, если расстояние Y больше Limit, PendingRecord сохранить
 
                 ; -----------------------------------------
-                ; Проверка допуска по X
-                ; Чтение изменяемого ProjectedX и расчёт signed8-поправки от байта 9B19 к центру 77.
+                ; проверка допуска по X
+                ; чтение изменяемого ProjectedX и расчёт signed8-поправки от байта 9B19 к центру 77.
                 LD DE, #0000
                 LD A, (#9B19)
                 SUB #77
                 NEG
                 LD L, A
                 LD H, #00
-                JP P, @Action.CaptureProjectedRecord.TranslateX                 ; переход, если signed8-поправка X неотрицательна, оставить H равным нулю
+                JP P, .TranslateX                                               ; переход, если signed8-поправка X неотрицательна, оставить H равным нулю
 
                 DEC H
-                ; Перевод слова X и проверка знака результата перед вычислением расстояния.
-TranslateX:     ADD HL, DE
+                ; перевод слова X и проверка знака результата перед вычислением расстояния.
+.TranslateX     ADD HL, DE
                 EX DE, HL
                 BIT 7, D
-                JR Z, @Action.CaptureProjectedRecord.CheckX                     ; переход, если переведённое слово X неотрицательно, модуль уже получен
+                JR Z, .CheckX                                                   ; переход, если переведённое слово X неотрицательно, модуль уже получен
 
-                ; Расчёт модуля отрицательного слова X, без исправления случая 8000.
+                ; расчёт модуля отрицательного слова X, без исправления случая 8000.
                 LD A, E
                 CPL
                 LD E, A
@@ -94,21 +94,21 @@ TranslateX:     ADD HL, DE
                 CPL
                 LD D, A
                 INC DE
-                ; Проверка беззнакового расстояния X относительно того же Limit.
-CheckX:         LD HL, (@ActionProjectedCaptureState.Limit)
+                ; проверка беззнакового расстояния X относительно того же Limit.
+.CheckX         LD HL, (ActionProjectedCaptureState.Limit)
                 OR A
                 SBC HL, DE
-                JP C, @Action.FollowProjectedTarget.Entry                       ; переход, если расстояние X больше Limit, PendingRecord сохранить
+                JP C, Action.FollowProjectedTarget.Entry                        ; переход, если расстояние X больше Limit, PendingRecord сохранить
 
                 ; -----------------------------------------
-                ; Сохранение результата выбора
-                ; Установка Gate перед записью альтернативного HL в PendingRecord, альтернативный набор затем восстанавливается.
+                ; сохранение результата выбора
+                ; установка Gate перед записью альтернативного HL в PendingRecord, альтернативный набор затем восстанавливается.
                 LD A, #01
-                LD (@ActionProjectedCaptureState.Gate), A
+                LD (ActionProjectedCaptureState.Gate), A
                 EXX
-                LD (@ActionRecordLinkEventState.PendingRecord), HL
+                LD (ActionRecordLinkEventState.PendingRecord), HL
                 EXX
-                ; JP @Action.FollowProjectedTarget.Entry, продолжение в FollowProjectedTarget.asm
+                ; JP Action.FollowProjectedTarget.Entry, продолжение в FollowProjectedTarget.asm
 
                 ; -----------------------------------------
                 endmodule

@@ -1,5 +1,5 @@
                 module PreviewObjectHeader
-                ; Документация [физические поля и потребители](../../../Docs/FinalSyncAndPreviewRecord.md)
+                ; документация [физические поля и потребители](../../../Docs/FinalSyncAndPreviewRecord.md)
                 assert $ == #CDC0
                 ; -----------------------------------------
                 ; исходная физическая запись Value

@@ -1,5 +1,5 @@
                 module EquipmentQuantityCodes
-                ; Документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
+                ; документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
                 assert $ == #988E
 Item00:         FEquipmentQuantityCode {
                     #00                                                         ; FEquipmentQuantityCode.Code, в PrintEquipmentRows даёт нулевое количество и вывод дефиса
@@ -55,7 +55,7 @@ Item16:         FEquipmentQuantityCode {
 Item17:         FEquipmentQuantityCode {
                     #FF                                                         ; FEquipmentQuantityCode.Code, в PrintEquipmentRows даёт нулевое количество и вывод дефиса
                 }
-                ; Строка X артефакт, инверсный код FE проверяет панель расшифровки.
+                ; строка X артефакт, инверсный код FE проверяет панель расшифровки.
 Item18:         FEquipmentQuantityCode {
                     #FF                                                         ; FEquipmentQuantityCode.Code, в PrintEquipmentRows даёт нулевое количество и вывод дефиса
                 }

@@ -15,8 +15,7 @@
                 include "../StationBoot/InitializeStation.asm"
                 ent
                 assert $ == #0343
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/StationBootResourceTables.md)
-                assert $ == #0343
+                ; документация [таблицы и сохранённые промежутки](../../Docs/StationBootResourceTables.md)
                 disp #402A
                 include "../StationBoot/Data/FileKeys.asm"
                 ent
@@ -173,7 +172,6 @@
                 include "../Station/HandleShipModelAction.asm"                  ; (0) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #0A2C
-                assert $ == #0A2C
                 disp #6780
                 include "../Station/DropShipDetailPanels.asm"                   ; (1) жёсткий порядок, последовательное исполнение
                 ent
@@ -181,7 +179,6 @@
                 disp #67A9
                 include "../Station/ShipModelChoice.asm"
                 ent
-                assert $ == #0A7C
                 assert $ == #0A7C
                 disp #67D0
                 include "../Station/UpdateShipListHover.asm"
@@ -195,11 +192,9 @@
                 include "../Station/IgnoreModelPreviewHover.asm"
                 ent
                 assert $ == #0AE6
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #683A
                 include "../Station/HandleModelPreviewClick.asm"
                 ent
-                assert $ == #0B1B
                 assert $ == #0B1B
                 disp #686F
                 include "../Station/ReturnModelPreviewHover.asm"
@@ -208,7 +203,6 @@
                 disp #6870
                 include "../Station/TryDrawShipPreview.asm"                     ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #0B23
                 assert $ == #0B23
                 disp #6877
                 include "../Station/DrawShipPreview.asm"                        ; (1) жёсткий порядок, последовательное исполнение
@@ -222,16 +216,14 @@
                 include "../Station/AnimateShipPreview.asm"
                 ent
                 assert $ == #0BBF
-                assert $ == #0BBF
                 disp #6913
                 include "../Station/HandleModelDescriptionHover.asm"
                 ent
                 assert $ == #0BC2
-                ; Действие панели описания модели, вход EventHandler+3
+                ; действие панели описания модели, вход EventHandler+3
                 disp #6916
                 include "../Station/HandleModelDescriptionClick.asm"
                 ent
-                assert $ == #0BE9
                 assert $ == #0BE9
                 disp #693D
                 include "../Station/ReturnModelDescriptionHover.asm"
@@ -241,7 +233,6 @@
                 include "../Station/TryDrawModelDescription.asm"                ; (0) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #0BF1
-                assert $ == #0BF1
                 disp #6945
                 include "../Station/DrawModelDescriptionPanel.asm"              ; (1) жёсткий порядок, последовательное исполнение
                 ent
@@ -250,11 +241,10 @@
                 include "../Station/PrintModelDescription.asm"
                 ent
                 assert $ == #0C0F
-                ; Банковая обёртка подсчёта строк описания модели
+                ; банковая обёртка подсчёта строк описания модели
                 disp #6963
                 include "../Station/CountModelDescriptionRows.asm"
                 ent
-                assert $ == #0C24
                 assert $ == #0C24
                 disp #6978
                 include "../Station/HandleHelpTextHover.asm"
@@ -263,7 +253,6 @@
                 disp #697B
                 include "../Station/HandleHelpTextAction.asm"
                 ent
-                assert $ == #0C53
                 assert $ == #0C53
                 disp #69A7
                 include "../Station/IgnoreHelpTextHover.asm"
@@ -289,7 +278,6 @@
                 include "../Station/HandleHelpContentsAction.asm"
                 ent
                 assert $ == #0CF7
-                assert $ == #0CF7
                 disp #6A4B
                 include "../Station/UpdateIndexListHover.asm"
                 ent
@@ -310,7 +298,6 @@
                 include "../Station/HandleEquipmentInfoAction.asm"
                 ent
                 assert $ == #0D5A
-                assert $ == #0D5A
                 disp #6AAE
                 include "../Station/IgnoreEquipmentInfoHover.asm"
                 ent
@@ -318,7 +305,6 @@
                 disp #6AAF
                 include "../Station/TryDrawEquipmentInfo.asm"                   ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #0D62
                 assert $ == #0D62
                 disp #6AB6
                 include "../Station/DrawEquipmentInfo.asm"                      ; (1) жёсткий порядок, последовательное исполнение
@@ -340,7 +326,6 @@
                 include "../Station/HandleEnvironmentAction.asm"
                 ent
                 assert $ == #0E3A
-                assert $ == #0E3A
                 disp #6B8E
                 include "../Station/UpdateEnvironmentHover.asm"
                 ent
@@ -348,7 +333,6 @@
                 disp #6B9E
                 include "../Station/TryDrawEnvironmentPanel.asm"                ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #0E51
                 assert $ == #0E51
                 disp #6BA5
                 include "../Station/DrawEnvironmentPanel.asm"                   ; (1) жёсткий порядок, последовательное исполнение
@@ -366,7 +350,6 @@
                 include "../Station/HandleGalaxyMapHover.asm"
                 ent
                 assert $ == #0EB9
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #6C0D
                 include "../Station/HandleMapPanelEvent.asm"
                 ent
@@ -379,13 +362,10 @@
                 include "../Station/SelectMapPointAndRefresh.asm"
                 ent
                 assert $ == #0FEF
-                assert $ == #0FEF
-                assert $ == #0FEF
                 disp #6D43
                 include "../Station/IgnoreGalaxyMapHover.asm"
                 ent
                 assert $ == #0FF0
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #6D44
                 include "../Station/RefreshMapPanel.asm"
                 ent
@@ -393,7 +373,6 @@
                 disp #6D4E
                 include "../Station/ClearAndDrawMapPanel.asm"                   ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #1004
                 assert $ == #1004
                 disp #6D58
                 include "../Station/DrawMapPanelContents.asm"                   ; (1) жёсткий порядок, последовательное исполнение
@@ -407,11 +386,9 @@
                 include "../Station/HandleDecodedMessageHover.asm"
                 ent
                 assert $ == #1071
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #6DC5
                 include "../Station/HandleDecodedMessageClick.asm"
                 ent
-                assert $ == #107F
                 assert $ == #107F
                 disp #6DD3
                 include "../Station/ReturnDecodedMessageHover.asm"
@@ -438,11 +415,9 @@
                 include "../Station/HandleQueuedMessageHover.asm"
                 ent
                 assert $ == #112E
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #6E82
                 include "../Station/HandleQueuedMessageClick.asm"
                 ent
-                assert $ == #1135
                 assert $ == #1135
                 disp #6E89
                 include "../Station/ReturnQueuedMessageHover.asm"
@@ -486,11 +461,9 @@
                 include "../Station/HandleTradePanelHover.asm"
                 ent
                 assert $ == #129D
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #6FF1
                 include "../Station/HandleTradePanelClick.asm"                  ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #12F0
                 assert $ == #12F0
                 disp #7044
                 include "../Station/RunTradeEventAndRedraw.asm"                 ; (1) жёсткий порядок, последовательное исполнение
@@ -499,7 +472,6 @@
                 disp #7061
                 include "../Station/UpdateTradeRowHover.asm"
                 ent
-                assert $ == #131D
                 assert $ == #131D
                 disp #7071
                 include "../Station/DrawTradePanel.asm"
@@ -517,21 +489,17 @@
                 include "../Station/HandleEquipmentListHover.asm"
                 ent
                 assert $ == #1421
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #7175
                 include "../Station/HandleEquipmentListAction.asm"
                 ent
-                assert $ == #14BC
                 assert $ == #14BC
                 disp #7210
                 include "../Station/UpdateEquipmentHover.asm"
                 ent
                 assert $ == #14CC
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #7220
                 include "../Station/TryDrawEquipmentList.asm"                   ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #14D3
                 assert $ == #14D3
                 disp #7227
                 include "../Station/DrawEquipmentList.asm"                      ; (1) жёсткий порядок, последовательное исполнение
@@ -544,8 +512,6 @@
                 disp #733F
                 include "../Station/SetupEquipmentColumns.asm"
                 ent
-                assert $ == #160B
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 assert $ == #160B
                 disp #735F
                 include "../Station/ScrollSecondaryRows.asm"
@@ -571,11 +537,10 @@
                 include "../Station/HandleSaveSlotHover.asm"
                 ent
                 assert $ == #16CD
-                ; Выбор позиции и запись двух секторов блока состояния в существующий SAVE-файл
+                ; выбор позиции и запись двух секторов блока состояния в существующий SAVE-файл
                 disp #7421
                 include "../Station/HandleSaveSlotAction.asm"
                 ent
-                assert $ == #172E
                 assert $ == #172E
                 disp #7482
                 include "../Station/UpdateToPositionHover.asm"
@@ -589,11 +554,10 @@
                 include "../Station/HandleLoadSlotHover.asm"
                 ent
                 assert $ == #1756
-                ; Выбор позиции и чтение двух секторов существующего SAVE-файла в блок состояния
+                ; выбор позиции и чтение двух секторов существующего SAVE-файла в блок состояния
                 disp #74AA
                 include "../Station/HandleLoadSlotAction.asm"
                 ent
-                assert $ == #17B7
                 assert $ == #17B7
                 disp #750B
                 include "../Station/UpdateFromPositionHover.asm"
@@ -631,7 +595,6 @@
                 include "../Station/HandleGameSettingsAction.asm"
                 ent
                 assert $ == #18CC
-                assert $ == #18CC
                 disp #7620
                 include "../Station/UpdateGameSettingsHover.asm"
                 ent
@@ -639,7 +602,6 @@
                 disp #7630
                 include "../Station/TryDrawGameSettings.asm"                    ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #18E3
                 assert $ == #18E3
                 disp #7637
                 include "../Station/DrawGameSettings.asm"                       ; (1) жёсткий порядок, последовательное исполнение
@@ -657,11 +619,9 @@
                 include "../Station/HandleSystemInfoHover.asm"
                 ent
                 assert $ == #1925
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #7679
                 include "../Station/HandleSystemInfoAction.asm"
                 ent
-                assert $ == #1933
                 assert $ == #1933
                 disp #7687
                 include "../Station/IgnoreSystemInfoHover.asm"
@@ -679,27 +639,22 @@
                 include "../Station/HandleSystemMapHover.asm"
                 ent
                 assert $ == #1AE7
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #783B
                 include "../Station/HandleSystemMapAction.asm"
                 ent
-                assert $ == #1B30
                 assert $ == #1B30
                 disp #7884
                 include "../Station/IgnoreSystemMapHover.asm"
                 ent
                 assert $ == #1B31
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #7885
                 include "../Station/TryDrawVariantPanel.asm"                    ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #1B38
                 assert $ == #1B38
                 disp #788C
                 include "../Station/DrawVariantPanel.asm"                       ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #1B69
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #78BD
                 include "../Station/RefreshVariantPanel.asm"
                 ent
@@ -708,16 +663,13 @@
                 include "../Station/UpdateVariantPanel.asm"
                 ent
                 assert $ == #1BF4
-                assert $ == #1BF4
                 disp #7948
                 include "../Station/HandleWelcomeHover.asm"
                 ent
                 assert $ == #1BF7
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #794B
                 include "../Station/HandleWelcomeAction.asm"
                 ent
-                assert $ == #1C00
                 assert $ == #1C00
                 disp #7954
                 include "../Station/IgnoreWelcomeHover.asm"
@@ -847,7 +799,6 @@
                 include "../Station/RefreshStoredMapPanels.asm"                 ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #1E54
-                assert $ == #1E54
                 disp #7BA8
                 include "../Station/DrawStoredPointToggle.asm"
                 ent
@@ -855,7 +806,6 @@
                 disp #7BAE
                 include "../Station/RemoveFoundStoredPoint.asm"
                 ent
-                assert $ == #1E62
                 assert $ == #1E62
                 disp #7BB6
                 include "../Station/HandleSecondaryPointToggle.asm"
@@ -876,7 +826,6 @@
                 disp #7C4A
                 include "../Station/RefreshSecondaryListPanels.asm"             ; (1) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #1F06
                 assert $ == #1F06
                 disp #7C5A
                 include "../Station/HandleSecondaryClear.asm"
@@ -925,7 +874,6 @@
                 disp #7D14
                 include "../Station/CenterKeyAndRefreshMap.asm"                 ; (1) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #1FD0
                 assert $ == #1FD0
                 disp #7D24
                 include "../Station/DrawCurrentMapCenterButton.asm"
@@ -1040,10 +988,7 @@
                 include "../Station/DrawPlayerStatus.asm"
                 ent
                 assert $ == #2238
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/StationInitialWorkspace.md)
-                assert $ == #2238
-                assert $ == #2238
+                ; документация [таблицы и сохранённые промежутки](../../Docs/StationInitialWorkspace.md)
                 ; исходный хвост страницы 82 до построения старших байтов экранных строк
                 incbin "../Station/Resources/InitialRowHighTail.bin"
                 assert $ == #2300
@@ -1056,7 +1001,6 @@
                 disp #8500
                 include "../Station/Data/InitialItemIndex.asm"
                 ent
-                assert $ == #2600
                 assert $ == #2600
                 ; исходные 768 байтов карты владельцев до очистки в RebuildInterface
                 incbin "../Station/Resources/InitialCellOwners.bin"
@@ -1073,8 +1017,7 @@
                 ent
                 assert $ == #3400
                 ; Unknown, исходные байты вне подтверждённых записей рынка
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
-                assert $ == #3400
+                ; документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
                 disp #9400
                 include "../Station/Data/EquipmentShipTypeSets.asm"
                 ent
@@ -1086,7 +1029,6 @@
                 disp #94BC
                 include "../Station/Data/ModelAvailability.asm"
                 ent
-                assert $ == #34DC
                 assert $ == #34DC
                 disp #94DC
                 include "../Station/Data/MarketCategories.asm"
@@ -1104,7 +1046,7 @@
                 include "../Station/Data/MarketRows.asm"
                 ent
                 assert $ == #3592
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
+                ; документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
                 disp #9592
                 include "../Station/Data/EquipmentPrices.asm"
                 ent
@@ -1137,9 +1079,7 @@
                 include "../Station/Data/SettingsText.asm"
                 ent
                 assert $ == #3762
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/InterfaceEventAndSpecialRecord.md)
-                assert $ == #3762
+                ; документация [таблицы и сохранённые промежутки](../../Docs/InterfaceEventAndSpecialRecord.md)
                 disp #9762
                 include "../Station/Data/ArchivedJobList.asm"
                 ent
@@ -1164,8 +1104,6 @@
                 include "../Station/Data/CurrentSignature.asm"
                 ent
                 assert $ == #3844
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                assert $ == #3844
                 disp #9844
                 include "../Station/Data/SelectedMapKey.asm"
                 ent
@@ -1182,9 +1120,8 @@
                 include "../Station/Data/EquipmentQuantityCodes.asm"
                 ent
                 assert $ == #38AC
-                ; Четыре соседних байта сохраняют неизвестный смысл.
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
-                assert $ == #38AC
+                ; четыре соседних байта сохраняют неизвестный смысл.
+                ; документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
                 disp #98AC
                 include "../Station/Data/PrimaryQuantityTail.asm"
                 ent
@@ -1194,16 +1131,12 @@
                 ent
                 assert $ == #38C0
                 ; Unknown, исходные данные после состояния предложения
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
-                assert $ == #38C0
+                ; документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
                 ; Unknown, соседние байты не объявляются свободными
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/StationTransportTradeTables.md)
-                assert $ == #38C0
+                ; документация [таблицы и сохранённые промежутки](../../Docs/StationTransportTradeTables.md)
                 ; Unknown, соседние байты не объявляются свободными
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/StationOrderCompatibleSlots.md)
-                assert $ == #38C0
-                ; Документация [перенос тела NEWS](../../Docs/StationNewsTransfer.md)
-                assert $ == #38C0
+                ; документация [таблицы и сохранённые промежутки](../../Docs/StationOrderCompatibleSlots.md)
+                ; документация [перенос тела NEWS](../../Docs/StationNewsTransfer.md)
                 disp #98C0
                 include "../Station/Data/NewsTransfer.asm"
                 ent
@@ -1216,27 +1149,27 @@
                 include "../Station/Data/SecondaryQuantities.asm"
                 ent
                 assert $ == #3904
-                ; Второй печататель читает #9904 и #9905 после 14 кодов количества
-                ; При индексе груза 89 продажа меняет первый байт, обе условные роли [описаны](../../Docs/SavedStateLayout.md#как-исходный-код-получает-индекс-89)
-                ; Самостоятельное исходное назначение пары остаётся открытым
+                ; второй печататель читает #9904 и #9905 после 14 кодов количества
+                ; при индексе груза 89 продажа меняет первый байт, обе условные роли [описаны](../../Docs/SavedStateLayout.md#как-исходный-код-получает-индекс-89)
+                ; самостоятельное исходное назначение пары остаётся открытым
                 incbin "../Station/Resources/SavedQuantityAliasPair.bin"
                 assert $ == #3906
                 disp #9906
                 include "../Station/Data/TransitionCounter.asm"
                 ent
                 assert $ == #3907
-                ; Второй печататель читает #9907 при продолжении списка за 14 строками
-                ; При переносе в ACTION это #9C89, архивно второй байт пары SPEED, современное назначение открыто
-                ; Соседство с TransitionCounter не доказывает современное двухбайтовое поле [сравнение](../../Docs/ActionArchivedBodyContext.md#пара-speed-и-слово-dalno)
+                ; второй печататель читает #9907 при продолжении списка за 14 строками
+                ; при переносе в ACTION это #9C89, архивно второй байт пары SPEED, современное назначение открыто
+                ; соседство с TransitionCounter не доказывает современное двухбайтовое поле [сравнение](../../Docs/ActionArchivedBodyContext.md#пара-speed-и-слово-dalno)
                 incbin "../Resources/04_STATIONF/Unclassified3907_3908.bin"
                 assert $ == #3908
                 disp #9908
                 include "../Station/Data/MeasuredDistance.asm"
                 ent
                 assert $ == #3909
-                ; Второй печататель читает #9909 при продолжении списка за 14 строками
-                ; При переносе в ACTION это #9C8B, архивно старший байт DALNO, текущий измеритель пишет только #9908
-                ; Штатная игровая роль этого байта не установлена [сравнение](../../Docs/ActionArchivedBodyContext.md#пара-speed-и-слово-dalno)
+                ; второй печататель читает #9909 при продолжении списка за 14 строками
+                ; при переносе в ACTION это #9C8B, архивно старший байт DALNO, текущий измеритель пишет только #9908
+                ; штатная игровая роль этого байта не установлена [сравнение](../../Docs/ActionArchivedBodyContext.md#пара-speed-и-слово-dalno)
                 incbin "../Resources/04_STATIONF/Unclassified3909_390A.bin"
                 assert $ == #390A
                 disp #990A
@@ -1257,7 +1190,6 @@
                 include "../Station/Data/MapAuxiliaryCodes.asm"
                 ent
                 assert $ == #39AE
-                assert $ == #39AE
                 disp #99AE
                 include "../Station/Data/InterfaceChoices.asm"
                 ent
@@ -1274,7 +1206,7 @@
                 include "../Station/Data/ControlOptions.asm"
                 ent
                 assert $ == #3A1E
-                ; Хвост исходного состояния перед переносом в ACTION
+                ; хвост исходного состояния перед переносом в ACTION
                 incbin "../Station/Resources/InitialTransferTrailer.bin"
                 assert $ == #3A3B
                 disp #9A3B
@@ -1401,7 +1333,6 @@
                 include "../Station/FormatSettingsLabel.asm"
                 ent
                 assert $ == #4191
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #A191
                 include "../Station/ParseSettingsLabel.asm"
                 ent
@@ -1410,7 +1341,6 @@
                 include "../Station/RestoreScrollPointer.asm"
                 ent
                 assert $ == #41D6
-                assert $ == #41D6
                 disp #A1D6
                 include "../Station/ScrollWindowRows.asm"
                 ent
@@ -1418,7 +1348,6 @@
                 disp #A26F
                 include "../Station/XorRowIfSelected.asm"
                 ent
-                assert $ == #4280
                 assert $ == #4280
                 disp #A280
                 include "../Station/GetRowHitData.asm"
@@ -1636,12 +1565,11 @@
                 include "../Station/HandleContractHover.asm"
                 ent
                 assert $ == #4A58
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #AA58
                 include "../Station/HandleMissionGroupAction.asm"
                 ent
                 assert $ == #4A82
-                ; Два сохранённых RET, штатные вызывающие входы не установлены
+                ; два сохранённых RET, штатные вызывающие входы не установлены
                 disp #AA82
                 include "../Station/ReturnLegacyMissionAction.asm"
                 ent
@@ -1649,7 +1577,6 @@
                 disp #AA83
                 include "../Station/ReturnLegacyMissionSelection.asm"
                 ent
-                assert $ == #4A84
                 assert $ == #4A84
                 disp #AA84
                 include "../Station/IgnoreContractHover.asm"
@@ -1894,7 +1821,6 @@
                 include "../Station/MoveItemToTailIfListed.asm"                 ; (0) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #5E38
-                assert $ == #5E38
                 disp #BE38
                 include "../Station/MoveItemToTail.asm"                         ; (1) жёсткий порядок, последовательное исполнение
                 ent
@@ -1995,8 +1921,6 @@
                 include "../Station/DrawCaptionItem.asm"
                 ent
                 assert $ == #62CB
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                assert $ == #62CB
                 disp #C2CB
                 include "../Station/DrawCenteredWithoutOwner.asm"
                 ent
@@ -2041,11 +1965,9 @@
                 include "../Station/FillRectangle.asm"
                 ent
                 assert $ == #66B0
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #C6B0
                 include "../Station/ClearScrollWindowBody.asm"
                 ent
-                assert $ == #685E
                 assert $ == #685E
                 disp #C85E
                 include "../Station/CloseMenuOnRow.asm"                         ; (0) жёсткий порядок, последовательное исполнение
@@ -2127,8 +2049,6 @@
                 include "../Station/ActivateItem.asm"
                 ent
                 assert $ == #6CAA
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                assert $ == #6CAA
                 disp #CCAA
                 include "../Station/SetAllFilledBandMode.asm"
                 ent
@@ -2141,15 +2061,14 @@
                 include "../Station/ResetBandMode.asm"
                 ent
                 assert $ == #6CF3
-                ; Документация [тексты приветствия](../../Docs/WelcomePanel.md)
+                ; документация [тексты приветствия](../../Docs/WelcomePanel.md)
                 ; LF перед шестнадцатью исходными подписями моделей станции, адрес CCF3
                 incbin "../Resources/04_STATIONF/WelcomeModelLabels.bin"
                 assert $ == #6D82
                 ; четыре части шаблона, первые три заканчиваются кодом вставки 01, адрес CD82
                 incbin "../Resources/04_STATIONF/WelcomeTemplate.bin"
                 assert $ == #6E19
-                ; Документация [исходные потоки панелей](../../Docs/StationPanelTextResources.md)
-                assert $ == #6E19
+                ; документация [исходные потоки панелей](../../Docs/StationPanelTextResources.md)
                 ; исходный поток CP866, переводы и управляющие коды не исправляются
                 incbin "../Station/Resources/QueuedMessages.bin"
                 assert $ == #71BA
@@ -2170,7 +2089,7 @@
                 assert $ == #80E4
                 ; заголовок и 16 строк абонентов с разделителем второй колонки 02
                 ; последняя строка заканчивается CR, PrintText потребляет следующий LF по #E262 из DecodedMessages
-                ; Документация [формат и граница списка абонентов](../../Docs/AuxiliaryMapPoints.md#печать-сохранившегося-списка)
+                ; документация [формат и граница списка абонентов](../../Docs/AuxiliaryMapPoints.md#печать-сохранившегося-списка)
                 incbin "../Station/Resources/SubscriberSystemRows.bin"
                 assert $ == #8262
                 ; исходный поток CP866, переводы и управляющие коды не исправляются
@@ -2180,8 +2099,7 @@
                 include "../Station/Data/ContextMenuText.asm"
                 ent
                 assert $ == #839A
-                ; Документация [подписи и общие LF](../../Docs/StationInterfaceTextResources.md)
-                assert $ == #839A
+                ; документация [подписи и общие LF](../../Docs/StationInterfaceTextResources.md)
                 ; исходные подписи CP866, общий LF соседних потоков не дублируется
                 incbin "../Station/Resources/CaptionLabels.bin"
                 assert $ == #84AA
@@ -2238,25 +2156,25 @@
                 ; 22 исходных байта, читаемых удалением последней панели после открытия исходных окон
                 incbin "../Station/Resources/InitialDrawListExtendedTail.bin"
                 assert $ == #9488
-                ; Исходный хвост LDIR в композиции восьми открывателей, 39 обработчиков
+                ; исходный хвост LDIR в композиции восьми открывателей, 39 обработчиков
                 incbin "../Station/Resources/InitialCombinedPanelShiftTail.bin"
                 assert $ == #94AC
-                ; Исходный хвост LDIR при включении всех 46 физических обработчиков в модели
+                ; исходный хвост LDIR при включении всех 46 физических обработчиков в модели
                 incbin "../Station/Resources/InitialFullDrawListShiftTail.bin"
                 assert $ == #94BA
-                ; Исходный хвост LDIR при 47..63 указателях, штатное достижение не установлено
+                ; исходный хвост LDIR при 47..63 указателях, штатное достижение не установлено
                 incbin "../Station/Resources/InitialConditionalRebuildShiftTail.bin"
                 assert $ == #94DC
-                ; Хвост чтения удаления 64-го указателя, штатная длина не установлена
+                ; хвост чтения удаления 64-го указателя, штатная длина не установлена
                 incbin "../Station/Resources/InitialConditionalPopupShiftTail.bin"
                 assert $ == #94DE
-                ; Исходные байты условного продолжения списка по #F4DE..#F4F3.
-                ; Первые четыре читаются при сдвиге списка из 66 указателей, в сохранённой трассе добавления записан весь диапазон.
+                ; исходные байты условного продолжения списка по #F4DE..#F4F3.
+                ; первые четыре читаются при сдвиге списка из 66 указателей, в сохранённой трассе добавления записан весь диапазон.
                 ; [Границы записей](../../Docs/UnclassifiedRanges.md#граница-размеченного-продолжения-списка).
                 incbin "../Station/Resources/InitialConditionalLongDrawListTail.bin"
                 assert $ == #94F4
                 ; Unknown, 2828 нулевых байтов внутри логической длины STATIONF.
-                ; После загрузки по #6000 диапазон расположен по #F4F4..#FFFF в банке 0, неиспользуемость не доказана.
+                ; после загрузки по #6000 диапазон расположен по #F4F4..#FFFF в банке 0, неиспользуемость не доказана.
                 ; [Граница файла и условные обращения](../../Docs/UnclassifiedRanges.md#логическая-граница-нулевого-хвоста-stationf).
                 incbin "../Resources/04_STATIONF/Unclassified94F4_A000.bin"
                 assert $ == #A000

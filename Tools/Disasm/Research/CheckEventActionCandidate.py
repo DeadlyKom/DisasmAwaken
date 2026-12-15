@@ -20,7 +20,8 @@ def main(candidate=None,documentation="Docs/StationEventActions.md",report_name=
  functions=read('Functions');flow=read('ControlFlow');symbols=read('Symbols');source_map=read('SourceMap')
  previous=json.loads((ROOT/'Tools/Disasm/Reports/Functions.json').read_text('utf-8'));known_paths={f['path'] for f in previous};new=[f for f in functions if f['path'] not in known_paths]
  def canonical(op):
-  op=re.sub(r'@([A-Za-z_][A-Za-z_0-9.]*)',lambda m:'#'+format(symbols[m[1]],'X'),op)
+  op=re.sub(r'(?<![\w#.])@?([A-Za-z_]\w*(?:\.\w+)*)',
+            lambda m:'#'+format(symbols[m[1]],'X') if m[1] in symbols else m[0],op)
   op=re.sub(r'#[0-9A-F]+',lambda m:'#'+format(int(m[0][1:],16),'X'),op)
   return re.sub(r'\s+','',op).upper()
  code_count=labels=unchanged=0

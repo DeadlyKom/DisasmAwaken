@@ -1,9 +1,9 @@
                 module Station
                 module SellCurrentCargo
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Продажа текущей строки груза событием 11 с принудительным выбором строки 0 после перерисовки
+                ; продажа текущей строки груза событием 11 с принудительным выбором строки 0 после перерисовки
                 ; исходная запись 4, файловые смещения #200F..#2022
                 ; In:
                 ;   ScriptSelection.CargoRow содержит индекс текущего товара либо FF, после него расположен исходный байт CD
@@ -27,18 +27,18 @@
                 ;   модель сверяет каждый собственный шаг R, HALT пропущен вместе с opcode, ожиданием и ISR, полного R сценария она не доказывает
                 ; -----------------------------------------
                 ; чтение исходного слова с номером строки в L и соседним кодом инструкции в H
-Entry:          LD HL, (@ScriptSelection.CargoRow)
+Entry:          LD HL, (ScriptSelection.CargoRow)
                 LD A, #FF
                 ; проверка отсутствия выбранной строки
                 CP L
-                JP Z, @Station.SellCurrentCargo.Finish                          ; переход, если CargoRow равен FF, продажу и перерисовку пропустить
+                JP Z, Station.SellCurrentCargo.Finish                           ; переход, если CargoRow равен FF, продажу и перерисовку пропустить
 
                 ; выбор события продажи всего количества текущего вида груза
-                LD A, @TradeEvent.SellCurrent
-                CALL @Station.RunTradeEventAndRedraw.Entry
+                LD A, TradeEvent.SellCurrent
+                CALL Station.RunTradeEventAndRedraw.Entry
                 ; установка строки 0 независимо от результата сценария после общего обновления
                 LD A, #00
-                LD (@ScriptSelection.CargoRow), A
+                LD (ScriptSelection.CargoRow), A
 Finish:         RET
 
                 endmodule

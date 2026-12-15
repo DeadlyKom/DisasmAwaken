@@ -1,10 +1,10 @@
                 module Text
                 module RequestFlightTransition
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [команда W и переход в фиксированный код](../../Docs/StationTransition.md)
-                ; Возврат HL [событие стоянки и исходная таблица команд](../../Docs/StationScripts.md#возвращаемый-hl-события-16)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [команда W и переход в фиксированный код](../../Docs/StationTransition.md)
+                ; возврат HL [событие стоянки и исходная таблица команд](../../Docs/StationScripts.md#возвращаемый-hl-события-16)
                 ; -----------------------------------------
-                ; Команда W, установка байта события и вход в станционный переход
+                ; команда W, установка байта события и вход в станционный переход
                 ; исходная запись 5, файловые смещения #0103..#010A
                 ; In:
                 ;   LANG выбран, выполнены предусловия Station.PrepareFlightTransition.BeginTransition
@@ -26,8 +26,8 @@
                 ; выбор исходного кода события FF перед станционным переходом
 Entry:          LD A, #FF
                 ; обновление байта события 9AB7 без вызова интерфейсной активации
-                LD (@MainLoopState.TransitionCode), A
-                JP @Station.PrepareFlightTransition.BeginTransition
+                LD (MainLoopState.TransitionCode), A
+                JP Station.PrepareFlightTransition.BeginTransition
 
                 endmodule
                 endmodule

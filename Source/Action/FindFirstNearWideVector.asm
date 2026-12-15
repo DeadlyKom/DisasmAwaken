@@ -1,8 +1,8 @@
                 module Action
                 module FindFirstNearWideVector
-                ; Документация [алгоритм и проверка](../../Docs/ActionNearVectorSearch.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionNearVectorSearch.md)
                 ; -----------------------------------------
-                ; Поиск первого близкого широкого вектора и выбор его наибольшего старшего байта
+                ; поиск первого близкого широкого вектора и выбор его наибольшего старшего байта
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #0BFB..#0C65
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают, сохраняемые части зависят от пути выхода
@@ -29,91 +29,91 @@
                 ;   сопоставлены регистры включая R, кратность записей, остаток стека и все восемь банков RAM
                 ;   полное произведение списков, игровой предел числа целей, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Проверка числа широких векторов, здесь SeedIndex используется как длина списка.
-Entry:          LD A, (@ControlsParameterTablesState.SeedIndex)
+                ; проверка числа широких векторов, здесь SeedIndex используется как длина списка.
+Entry:          LD A, (ControlsParameterTablesState.SeedIndex)
                 OR A
-                LD L, @ActionNearSearchConst.NotFoundLow
+                LD L, ActionNearSearchConst.NotFoundLow
                 RET Z                                                           ; выход, если число векторов нулевое, вернуть L=7F без чтения списка
 
-                ; Сохранение IY и создание прохода по списку с исходным шагом 12.
+                ; сохранение IY и создание прохода по списку с исходным шагом 12.
                 PUSH IY
                 LD B, A
-                LD IY, @ActionWideVectors.Vector00
-                LD DE, @FActionWideVector
-                ; Поиск первого вектора, все верхние слова которого лежат от -60 до 59.
-ScanNext:       CALL @Action.CheckThreeUpperWordsNear.Entry
-                JR C, @Action.FindFirstNearWideVector.ReadFirst                 ; переход, если все три верхних слова близки, обработать первый найденный вектор
+                LD IY, ActionWideVectors.Vector00
+                LD DE, FActionWideVector
+                ; поиск первого вектора, все верхние слова которого лежат от -60 до 59.
+.ScanNext       CALL Action.CheckThreeUpperWordsNear.Entry
+                JR C, .ReadFirst                                                ; переход, если все три верхних слова близки, обработать первый найденный вектор
 
-                ; Переход к следующей широкой записи, оставшееся число хранится в B.
+                ; переход к следующей широкой записи, оставшееся число хранится в B.
                 ADD IY, DE
-                DJNZ @Action.FindFirstNearWideVector.ScanNext
+                DJNZ .ScanNext
 
-                ; Формирование признака отсутствия после исчерпания всех записей.
-                LD L, @ActionNearSearchConst.NotFoundLow
+                ; формирование признака отсутствия после исчерпания всех записей.
+                LD L, ActionNearSearchConst.NotFoundLow
                 POP IY
                 RET
 
-                ; Чтение битов 8..23 первой компоненты, знак берётся из бита 31.
-ReadFirst:      LD E, (IY + @FActionWideVector.Component0.Byte1)
-                LD D, (IY + @FActionWideVector.Component0.Byte2)
-                ; Проверка знака первой полной компоненты перед инверсией среднего слова.
-                BIT @ActionAbs32Const.SignBit, (IY + @FActionWideVector.Component0.Byte3)
-                JR Z, @Action.FindFirstNearWideVector.SaveFirst                 ; переход, если первая компонента неотрицательная, сохранить среднее слово без инверсии
+                ; чтение битов 8..23 первой компоненты, знак берётся из бита 31.
+.ReadFirst      LD E, (IY + FActionWideVector.Component0.Byte1)
+                LD D, (IY + FActionWideVector.Component0.Byte2)
+                ; проверка знака первой полной компоненты перед инверсией среднего слова.
+                BIT ActionAbs32Const.SignBit, (IY + FActionWideVector.Component0.Byte3)
+                JR Z, .SaveFirst                                                ; переход, если первая компонента неотрицательная, сохранить среднее слово без инверсии
 
-                ; Расчёт свёрнутого среднего слова через инверсию без прибавления единицы.
+                ; расчёт свёрнутого среднего слова через инверсию без прибавления единицы.
                 LD A, D
                 CPL
                 LD D, A
                 LD A, E
                 CPL
                 LD E, A
-                ; Сохранение первой компоненты со сменой порядка байтов, L служит сравниваемым старшим байтом.
-SaveFirst:      LD L, D
+                ; сохранение первой компоненты со сменой порядка байтов, L служит сравниваемым старшим байтом.
+.SaveFirst      LD L, D
                 LD H, E
-                ; Чтение среднего слова второй компоненты.
-                LD E, (IY + @FActionWideVector.Component1.Byte1)
-                LD D, (IY + @FActionWideVector.Component1.Byte2)
-                ; Проверка знака второй полной компоненты.
-                BIT @ActionAbs32Const.SignBit, (IY + @FActionWideVector.Component1.Byte3)
-                JR Z, @Action.FindFirstNearWideVector.CompareSecond             ; переход, если вторая компонента неотрицательная, сравнить без инверсии
+                ; чтение среднего слова второй компоненты.
+                LD E, (IY + FActionWideVector.Component1.Byte1)
+                LD D, (IY + FActionWideVector.Component1.Byte2)
+                ; проверка знака второй полной компоненты.
+                BIT ActionAbs32Const.SignBit, (IY + FActionWideVector.Component1.Byte3)
+                JR Z, .CompareSecond                                            ; переход, если вторая компонента неотрицательная, сравнить без инверсии
 
-                ; Расчёт свёрнутого среднего слова второй компоненты.
+                ; расчёт свёрнутого среднего слова второй компоненты.
                 LD A, D
                 CPL
                 LD D, A
                 LD A, E
                 CPL
                 LD E, A
-                ; Проверка только старшего байта, при равенстве выбирается вторая компонента независимо от младшего.
-CompareSecond:  LD A, D
+                ; проверка только старшего байта, при равенстве выбирается вторая компонента независимо от младшего.
+.CompareSecond  LD A, D
                 CP L
-                JR C, @Action.FindFirstNearWideVector.ReadThird                 ; переход, если старший байт второй компоненты меньше текущего, оставить первую
+                JR C, .ReadThird                                                ; переход, если старший байт второй компоненты меньше текущего, оставить первую
 
                 LD L, A
                 LD H, E
-                ; Чтение среднего слова третьей компоненты.
-ReadThird:      LD E, (IY + @FActionWideVector.Component2.Byte1)
-                LD D, (IY + @FActionWideVector.Component2.Byte2)
-                ; Проверка знака третьей полной компоненты.
-                BIT @ActionAbs32Const.SignBit, (IY + @FActionWideVector.Component2.Byte3)
-                JR Z, @Action.FindFirstNearWideVector.CompareThird              ; переход, если третья компонента неотрицательная, сравнить без инверсии
+                ; чтение среднего слова третьей компоненты.
+.ReadThird      LD E, (IY + FActionWideVector.Component2.Byte1)
+                LD D, (IY + FActionWideVector.Component2.Byte2)
+                ; проверка знака третьей полной компоненты.
+                BIT ActionAbs32Const.SignBit, (IY + FActionWideVector.Component2.Byte3)
+                JR Z, .CompareThird                                             ; переход, если третья компонента неотрицательная, сравнить без инверсии
 
-                ; Расчёт свёрнутого среднего слова третьей компоненты.
+                ; расчёт свёрнутого среднего слова третьей компоненты.
                 LD A, D
                 CPL
                 LD D, A
                 LD A, E
                 CPL
                 LD E, A
-                ; Проверка только старшего байта третьей компоненты, равенство вновь выбирает более позднюю.
-CompareThird:   LD A, D
+                ; проверка только старшего байта третьей компоненты, равенство вновь выбирает более позднюю.
+.CompareThird   LD A, D
                 CP L
-                JR C, @Action.FindFirstNearWideVector.ReturnIndex               ; переход, если старший байт третьей компоненты меньше текущего, сохранить прежний выбор
+                JR C, .ReturnIndex                                              ; переход, если старший байт третьей компоненты меньше текущего, сохранить прежний выбор
 
                 LD L, A
                 LD H, E
-                ; Расчёт индекса выбранного вектора по разности исходного и оставшегося числа записей.
-ReturnIndex:    LD A, (@ControlsParameterTablesState.SeedIndex)
+                ; расчёт индекса выбранного вектора по разности исходного и оставшегося числа записей.
+.ReturnIndex    LD A, (ControlsParameterTablesState.SeedIndex)
                 SUB B
                 LD E, A
                 POP IY

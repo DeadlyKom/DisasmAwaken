@@ -1,5 +1,5 @@
                 module PreviewLineCoordinates
-                ; Документация [разнесённое состояние полилинии](../../../Docs/PreviewClippedFaceStream.md)
+                ; документация [разнесённое состояние полилинии](../../../Docs/PreviewClippedFaceStream.md)
                 assert $ == #C25B
                 ; -----------------------------------------
                 ; исходная физическая запись Value

@@ -1,9 +1,9 @@
                 module Text
                 module NextCommand
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
                 ; -----------------------------------------
-                ; Восстановление стека сценария, чтение команды и выбор обработчика
+                ; восстановление стека сценария, чтение команды и выбор обработчика
                 ; исходная запись 5, файловые смещения #000C..#001A
                 ; In:
                 ;   BC - C сохраняемый контекст, IX у следующего символа сценария
@@ -30,9 +30,9 @@
                 ;   пробел означает пропуск остатка строки, а не обычный игнорируемый разделитель
                 ; -----------------------------------------
                 ; восстановление стека сценария с отбрасыванием временных возвратов команды
-Entry:          LD SP, (@ScriptRuntimeState.SavedSP)
+Entry:          LD SP, (ScriptRuntimeState.SavedSP)
                 ; чтение очередного символа без продвижения до проверки завершения
-ReadCommand:    LD A, (IX + @ScriptConst.Cursor)
+ReadCommand:    LD A, (IX + ScriptConst.Cursor)
                 ; проверка нулевого терминатора сценария
                 OR A
                 RET Z                                                           ; выход, если прочитан нулевой терминатор, IX остаётся на нём
@@ -40,9 +40,9 @@ ReadCommand:    LD A, (IX + @ScriptConst.Cursor)
                 INC IX
                 ; проверка признака пропуска остатка строки
                 CP #20
-                JR NZ, @Text.SkipLine.DispatchCommand                           ; переход, если символ не пробел, проверить CR либо искать команду
+                JR NZ, Text.SkipLine.DispatchCommand                            ; переход, если символ не пробел, проверить CR либо искать команду
 
-                ; JP @Text.SkipLine.Entry, продолжение в SkipLine.asm
+                ; JP Text.SkipLine.Entry, продолжение в SkipLine.asm
 
                 endmodule
                 endmodule

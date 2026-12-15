@@ -1,6 +1,6 @@
                 module ActionPlayerPanelWord
-                ; Документация [исходное объявление PLAYER](../../../Docs/ActionPanelPhysicalData.md#архивное-объявление-player)
-                ; Условный читатель [две фазы при прямом IX=PLAYER](../../../Docs/ActionPanelPhysicalData.md#слово-player-как-две-фазы-при-прямом-входе)
+                ; документация [исходное объявление PLAYER](../../../Docs/ActionPanelPhysicalData.md#архивное-объявление-player)
+                ; условный читатель [две фазы при прямом IX=PLAYER](../../../Docs/ActionPanelPhysicalData.md#слово-player-как-две-фазы-при-прямом-входе)
                 assert $ == #A78D
                 ; -----------------------------------------
                 ; исходная физическая запись Initial

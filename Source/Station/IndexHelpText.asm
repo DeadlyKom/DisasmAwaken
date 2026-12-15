@@ -1,8 +1,8 @@
                 module Station
                 module IndexHelpText
-                ; Документация [банк 7, сохранение экранной страницы, счётчик строк и отключение переноса](../../Docs/StationHelpCalls.md)
+                ; документация [банк 7, сохранение экранной страницы, счётчик строк и отключение переноса](../../Docs/StationHelpCalls.md)
                 ; -----------------------------------------
-                ; Выбор банка HELP, индексирование LF-записи и сохранение полного числа строк
+                ; выбор банка HELP, индексирование LF-записи и сохранение полного числа строк
                 ; исходная запись 4, файловые смещения #0C64..#0C7A
                 ; In:
                 ;   HL, DE, BC, AF не задают отдельного параметра, выполняется договор Help.IndexTextLines
@@ -23,17 +23,17 @@
                 ; -----------------------------------------
                 ; обновление политики печати справки, ненулевой Style разрешает перенос
 Entry:          LD A, #01
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; выбор банка 7 с сохранением экранного бита перед обращением к HELP
                 LD A, #17
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; создание таблицы визуальных строк выбранной LF-записи
-                CALL @Help.IndexTextLines.Entry
+                CALL Help.IndexTextLines.Entry
                 ; возврат банка станции 0, старшие управляющие биты сохранены
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; обновление полного 16-битного предела строк в операнде действия панели
-                LD (@HelpPanelState.LineCount), DE
+                LD (HelpPanelState.LineCount), DE
                 RET
 
                 endmodule

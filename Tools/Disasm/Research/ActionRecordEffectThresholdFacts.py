@@ -12,12 +12,12 @@ CONTRACTS = {('Action',0xF792): (
     [
         'HL, DE, BC и AF входных числовых аргументов не задают, IX указывает текущую FActionRecord',
         'читаются LinkedIndex, LinkFlags, EffectReserve и байты AntiMissilePs1 и AntiMissilePs2',
-        'OtherLinkLimit и Link1ABaseLimit задают текущие байты двух изменяемых операндов LD C,n, исходно оба 0A',
+        'OtherLinkLimit и Link1ABaseLimit задают текущие байты двух изменяемых операндов LD C, n, исходно оба 0A',
         'для фактически выбранного пути эффекта действуют условия PrepareLargeEffect и ResumeAfterRecordEffect',
         'точный регистровый результат описан без вмешательства IRQ',
     ],
     [
-        'на прямом переходе StoreRemainder HL и DE сохранены, B сохранён, C содержит выбранный порог, AF задаётся SUB EffectReserve,C',
+        'на прямом переходе StoreRemainder HL и DE сохранены, B сохранён, C содержит выбранный порог, AF задаётся SUB EffectReserve, C',
         'на прямом переходе альтернативные и индексные регистры, I, IM, IFF и paging сохраняются, SP не меняется',
         'при EffectReserve меньше порога вызывается PrepareLargeEffect, далее ResumeAfterRecordEffect продолжает обход записей',
         'на пути эффекта итоговые регистры и память определяются договорами этих двух процедур',

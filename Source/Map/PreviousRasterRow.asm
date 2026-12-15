@@ -1,9 +1,9 @@
                 module Map
                 module PreviousRasterRow
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [MapRaster.md](../../Docs/MapRaster.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [MapRaster.md](../../Docs/MapRaster.md)
                 ; -----------------------------------------
-                ; Переход на предыдущую строку Spectrum с проверкой верхней границы и нелокальным завершением растрового вызова
+                ; переход на предыдущую строку Spectrum с проверкой верхней границы и нелокальным завершением растрового вызова
                 ; исходная запись 7, файловые смещения #257E..#25AB
                 ; In:
                 ;   HL - байтовый адрес пиксельной строки Spectrum, DE - E адрес второго края с той же группой Y
@@ -27,19 +27,19 @@ Entry:          PUSH HL
                 AND #E0
                 LD L, A
                 LD A, E
-                LD DE, (@MapState.UpperRow)
+                LD DE, (MapState.UpperRow)
                 OR A
                 ; проверка равенства байтового адреса строки верхней границе
                 SBC HL, DE
                 LD E, A
                 POP HL
-                JR Z, @Map.PreviousRasterRow.AbortRaster                        ; переход, если текущая строка уже является верхней границей, растровый вызов завершается
+                JR Z, Map.PreviousRasterRow.AbortRaster                         ; переход, если текущая строка уже является верхней границей, растровый вызов завершается
 
                 ; расчёт предыдущей пиксельной строки с учётом чересстрочной раскладки Spectrum
                 LD A, H
                 DEC H
                 AND #07
-                JP NZ, @Map.PreviousRasterRow.ReturnUp                          ; переход, если предыдущая строка остаётся внутри восьмистрочной группы
+                JP NZ, Map.PreviousRasterRow.ReturnUp                           ; переход, если предыдущая строка остаётся внутри восьмистрочной группы
 
                 ; переход к предыдущей группе строк, обе колонки переносятся вместе
                 LD A, L
@@ -48,7 +48,7 @@ Entry:          PUSH HL
                 LD A, E
                 SUB #20
                 LD E, A
-                JR C, @Map.PreviousRasterRow.ReturnUp                           ; переход, если вычитание шага группы вышло за младший байт адреса
+                JR C, Map.PreviousRasterRow.ReturnUp                            ; переход, если вычитание шага группы вышло за младший байт адреса
 
                 ; коррекция старшего байта при переходе между восьмистрочными группами
                 LD A, H
@@ -58,7 +58,7 @@ ReturnUp:       RET
 
                 ; отмена внутреннего возврата и восстановление стека внешнего растрового вызова
 AbortRaster:    POP AF
-                LD SP, (@MapState.RasterStack)
+                LD SP, (MapState.RasterStack)
                 POP AF
                 RET
 

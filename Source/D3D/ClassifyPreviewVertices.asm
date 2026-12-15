@@ -1,8 +1,8 @@
                 module D3D
                 module ClassifyPreviewVertices
-                ; Документация [схема двух тетрад, точные пороги, ранний маркер, модульный счётчик и регистры](../../Docs/PreviewVertexClass.md)
+                ; документация [схема двух тетрад, точные пороги, ранний маркер, модульный счётчик и регистры](../../Docs/PreviewVertexClass.md)
                 ; -----------------------------------------
-                ; Коды сторон окна для спроецированных вершин, инверсная старшая тетрада и ранний отказ по маркеру 80
+                ; коды сторон окна для спроецированных вершин, инверсная старшая тетрада и ранний отказ по маркеру 80
                 ; исходная запись 6, банк 4, файловые смещения #1F46..#1FA5
                 ; In:
                 ;   HL, DE, BC, AF - входной контекст, HL и DE сохраняются
@@ -36,28 +36,28 @@ Entry:          PUSH HL
                 XOR A
                 EX AF, AF'
                 ; поиск старшего байта второй координаты первой записи
-                LD HL, @PreviewProjectedVertices.Vertex00.SecondAxis+#01
+                LD HL, PreviewProjectedVertices.Vertex00.SecondAxis+#01
                 ; чтение следующего свободного смещения после проекции
-                LD A, (@PreviewVertexGroupState.NextOffset)
+                LD A, (PreviewVertexGroupState.NextOffset)
                 ; расчёт байтового смещения конца, из NextOffset исключается исходный сдвиг 4
-                SUB @FPreviewProjectedVertex.Outcode
+                SUB FPreviewProjectedVertex.Outcode
                 LD B, A
                 ; -----------------------------------------
-                ; Вторая координата и маркер отказа
+                ; вторая координата и маркер отказа
                 ; -----------------------------------------
                 ; обнуление младшего кода сторон текущей вершины
 NextVertex:     LD C, #00
                 ; чтение старшего байта второй координаты
                 LD A, (HL)
                 ; проверка маркера 80 до обычной проверки знака
-                CP @PreviewVertexClassConst.InvalidHigh
-                JR Z, @D3D.ClassifyPreviewVertices.Invalid                      ; переход, если старший байт второй координаты равен 80, прекратить обработку без нового кода
+                CP PreviewVertexClassConst.InvalidHigh
+                JR Z, D3D.ClassifyPreviewVertices.Invalid                       ; переход, если старший байт второй координаты равен 80, прекратить обработку без нового кода
 
                 ; проверка знака и нулевого старшего байта второй координаты
                 AND A
-                JP M, @D3D.ClassifyPreviewVertices.YBelow                       ; переход, если вторая координата отрицательна, установить YBelow
+                JP M, D3D.ClassifyPreviewVertices.YBelow                        ; переход, если вторая координата отрицательна, установить YBelow
 
-                JP NZ, @D3D.ClassifyPreviewVertices.YAbove                      ; переход, если положительный старший байт ненулевой, установить YAbove
+                JP NZ, D3D.ClassifyPreviewVertices.YAbove                       ; переход, если положительный старший байт ненулевой, установить YAbove
 
                 ; чтение младшего байта второй координаты при нулевом старшем
                 DEC L
@@ -65,18 +65,18 @@ NextVertex:     LD C, #00
                 INC L
                 ; проверка исключённого байтового предела AfterMaxY
                 CP #FF
-                JR NC, @D3D.ClassifyPreviewVertices.YAbove                      ; переход, если вторая координата не меньше AfterMaxY, установить YAbove
+                JR NC, D3D.ClassifyPreviewVertices.YAbove                       ; переход, если вторая координата не меньше AfterMaxY, установить YAbove
 
-                JP @D3D.ClassifyPreviewVertices.CheckX
+                JP D3D.ClassifyPreviewVertices.CheckX
 
                 ; установка признака второй координаты меньше нуля
-YBelow:         SET @PreviewVertexClassConst.YBelowBit, C
-                JP @D3D.ClassifyPreviewVertices.CheckX
+YBelow:         SET PreviewVertexClassConst.YBelowBit, C
+                JP D3D.ClassifyPreviewVertices.CheckX
 
                 ; установка признака второй координаты не меньше верхнего предела
-YAbove:         SET @PreviewVertexClassConst.YAboveBit, C
+YAbove:         SET PreviewVertexClassConst.YAboveBit, C
                 ; -----------------------------------------
-                ; Первая координата
+                ; первая координата
                 ; -----------------------------------------
                 ; переход по записи к старшему байту первой координаты
 CheckX:         INC L
@@ -84,9 +84,9 @@ CheckX:         INC L
                 LD A, (HL)
                 ; проверка знака и нулевого старшего байта первой координаты
                 AND A
-                JP M, @D3D.ClassifyPreviewVertices.XBelow                       ; переход, если первая координата отрицательна, установить XBelow
+                JP M, D3D.ClassifyPreviewVertices.XBelow                        ; переход, если первая координата отрицательна, установить XBelow
 
-                JP NZ, @D3D.ClassifyPreviewVertices.XAbove                      ; переход, если положительный старший байт ненулевой, установить XAbove
+                JP NZ, D3D.ClassifyPreviewVertices.XAbove                       ; переход, если положительный старший байт ненулевой, установить XAbove
 
                 ; чтение младшего байта первой координаты при нулевом старшем
                 DEC L
@@ -94,18 +94,18 @@ CheckX:         INC L
                 INC L
                 ; проверка исключённого байтового предела AfterMaxX
                 CP #FF
-                JR NC, @D3D.ClassifyPreviewVertices.XAbove                      ; переход, если первая координата не меньше AfterMaxX, установить XAbove
+                JR NC, D3D.ClassifyPreviewVertices.XAbove                       ; переход, если первая координата не меньше AfterMaxX, установить XAbove
 
-                JP @D3D.ClassifyPreviewVertices.StoreCode
+                JP D3D.ClassifyPreviewVertices.StoreCode
 
                 ; установка признака первой координаты меньше нуля
-XBelow:         SET @PreviewVertexClassConst.XBelowBit, C
-                JP @D3D.ClassifyPreviewVertices.StoreCode
+XBelow:         SET PreviewVertexClassConst.XBelowBit, C
+                JP D3D.ClassifyPreviewVertices.StoreCode
 
                 ; установка признака первой координаты не меньше верхнего предела
-XAbove:         SET @PreviewVertexClassConst.XAboveBit, C
+XAbove:         SET PreviewVertexClassConst.XAboveBit, C
                 ; -----------------------------------------
-                ; Две тетрады и накопление
+                ; две тетрады и накопление
                 ; -----------------------------------------
                 ; переход к пятому байту записи для кода сторон
 StoreCode:      INC L
@@ -116,7 +116,7 @@ StoreCode:      INC L
                 RLCA
                 RLCA
                 ; инверсия старшей тетрады для последующей общей проверки сторон
-                XOR @PreviewVertexClassConst.CodeInvert
+                XOR PreviewVertexClassConst.CodeInvert
                 ; объединение инверсной старшей и прямой младшей тетрад
                 OR C
                 ; запись кода сторон в пятый байт текущей записи
@@ -131,7 +131,7 @@ StoreCode:      INC L
                 INC L
                 ; проверка совпадения пройденного смещения с байтовым концом
                 CP B
-                JP NZ, @D3D.ClassifyPreviewVertices.NextVertex                  ; переход, если смещение не равно концу, обработать следующую вершину
+                JP NZ, D3D.ClassifyPreviewVertices.NextVertex                   ; переход, если смещение не равно концу, обработать следующую вершину
 
                 ; восстановление указателя вызывающего кода и возврат накопленного OR в основной AF
                 POP HL

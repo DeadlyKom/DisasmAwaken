@@ -1,8 +1,8 @@
                 module Action
                 module QueueNumberBank1
-                ; Документация [межбанковые вызовы очереди](../../Docs/ActionTextQueueCalls.md)
+                ; документация [межбанковые вызовы очереди](../../Docs/ActionTextQueueCalls.md)
                 ; -----------------------------------------
-                ; Передача байтового числа A в очередь Controls банка 1 с фиксированным возвратом страницы 10
+                ; передача байтового числа A в очередь Controls банка 1 с фиксированным возвратом страницы 10
                 ; исходная запись 17, файловые смещения #023D..#024C
                 ; In:
                 ;   HL сохраняется, DE аргументов не задаёт, BC сохраняется, AF задаёт число A и сохраняемые флаги F
@@ -28,15 +28,15 @@
                 ; сохранение числа A в альтернативном AF перед загрузкой управляющего байта страницы
 Entry:          EX AF, AF'
                 ; выбор управляющего байта 11, Controls находится в банке 1
-                LD A, @ActionBankPage.Controls
-                CALL @Action.SelectMemoryPage.Entry
+                LD A, ActionBankPage.Controls
+                CALL Action.SelectMemoryPage.Entry
                 ; восстановление числа A, в A′ остаётся 11, F′ сохраняется
                 EX AF, AF'
                 ; передача числа в настоящий QueueNumber выбранного банка 1
-                CALL @Controls.QueueNumber.Entry
+                CALL Controls.QueueNumber.Entry
                 ; фиксированный возврат полной страницы 10, прежний paging не восстанавливается
-                LD A, @ActionBankPage.Runtime
-                CALL @Action.SelectMemoryPage.Entry
+                LD A, ActionBankPage.Runtime
+                CALL Action.SelectMemoryPage.Entry
                 RET
 
                 endmodule

@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module PrepareCombatScene
-                ; Документация [запуск и цикл ENGINE](../../Docs/ArchiveEngineStartup.md)
-                ; Договор [подготовка первого кадра](../../Docs/ArchiveEngineStartup.md#договор-подготовки-первого-кадра)
+                ; документация [запуск и цикл ENGINE](../../Docs/ArchiveEngineStartup.md)
+                ; договор [подготовка первого кадра](../../Docs/ArchiveEngineStartup.md#договор-подготовки-первого-кадра)
                 ; -----------------------------------------
                 ; подготовка фона, индикаторов, времени и первого кадра бойцов
                 ; In:
@@ -32,12 +32,12 @@
                 ;   эти три значения относятся к исходному первому кадру, не ко всем входным записям
                 ;   собственные шесть CALL и RET добавляют 7 M1 и 112 базовых тактов к дочерним процедурам
                 ; -----------------------------------------
-Entry:          CALL @ArchiveEngine.PrepareScenePages.Entry
-                CALL @ArchiveEngine.BuildMirrorTable.Entry
-                CALL @ArchiveEngine.InitializeMeters.Entry
-                CALL @ArchiveEngine.InitializeTimer.Entry
-                CALL @ArchiveEngine.ApplyFighterFrames.Entry
-                CALL @ArchiveEngine.ComposeCombatFrame.Entry
+Entry:          CALL ArchiveEngine.PrepareScenePages.Entry
+                CALL ArchiveEngine.BuildMirrorTable.Entry
+                CALL ArchiveEngine.InitializeMeters.Entry
+                CALL ArchiveEngine.InitializeTimer.Entry
+                CALL ArchiveEngine.ApplyFighterFrames.Entry
+                CALL ArchiveEngine.ComposeCombatFrame.Entry
                 RET
 
                 endmodule

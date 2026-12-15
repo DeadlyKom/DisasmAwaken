@@ -1,5 +1,5 @@
                 module EquipmentShipTypeSets
-                ; Документация [физические таблицы оснащения](../../../Docs/EquipmentPhysicalTables.md)
+                ; документация [физические таблицы оснащения](../../../Docs/EquipmentPhysicalTables.md)
                 assert $ == #9400
                 ; -----------------------------------------
                 ; исходная физическая запись Row00

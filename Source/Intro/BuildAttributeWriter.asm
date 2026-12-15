@@ -1,11 +1,11 @@
                 module Intro
                 module BuildAttributeWriter
-                ; Физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
-                ; Документация [писатель атрибутов](../../Docs/IntroAttributeWriter.md)
+                ; физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
+                ; документация [писатель атрибутов](../../Docs/IntroAttributeWriter.md)
                 ; -----------------------------------------
-                ; Создание развёрнутого писателя, таблицы выборок и двух таблиц экранных атрибутов
+                ; создание развёрнутого писателя, таблицы выборок и двух таблиц экранных атрибутов
                 ; исходная запись 3, файловые смещения #062D..#0663
                 ; In:
                 ;   DE - первое значение указателя, BC - шестнадцатибитный шаг для 38 записей
@@ -17,7 +17,7 @@
                 ;   HL=69A3, DE=6100, BC=699B, A равен исходному байту 69A2, F=42
                 ;   HL'=6929, D'=E'=(входной IXL+8) modulo 256, BC'=0, AF' сохранён
                 ;   IX=0, IYH сохранён, IYL равен младшему полубайту исходного байта 69A2
-                ;   68A9..6928 содержат 32 пары POP HL и LD (nn),HL, код при построении не исполняется
+                ;   68A9..6928 содержат 32 пары POP HL и LD (nn), HL, код при построении не исполняется
                 ;   в 6000+4*i и 6100+4*i записано входное DE+i*BC modulo 65536 для i=0..37
                 ;   60C0..60FF и 61C0..61FF содержат две независимые матрицы 8 на 8 атрибутов
                 ;   SP после конечного RET равен входному SP+2, I/IM/IFF и paging сохраняются
@@ -43,10 +43,10 @@ Entry:          EXX
                 LD HL, #68A9
                 LD D, IXL
                 LD C, #08
-WriterRow:      LD E, IXL
+.WriterRow      LD E, IXL
                 LD B, #04
-                ; создание четырёх байтов команды, #E1 означает POP HL, #22 означает LD (nn),HL
-WriterWord:     LD (HL), #E1
+                ; создание четырёх байтов команды, #E1 означает POP HL, #22 означает LD (nn), HL
+.WriterWord     LD (HL), #E1
                 INC HL
                 LD (HL), #22
                 INC HL
@@ -57,30 +57,30 @@ WriterWord:     LD (HL), #E1
                 ; расчёт адреса следующего слова назначения, перенос E в D не выполняется
                 INC E
                 INC E
-                DJNZ @Intro.BuildAttributeWriter.WriterWord
+                DJNZ .WriterWord
 
                 ; переход к следующей строке адресов, E будет повторно загружен исходным IXL
                 INC D
                 DEC C
-                JR NZ, @Intro.BuildAttributeWriter.WriterRow                    ; переход, если ещё не созданы писатели всех восьми страниц
+                JR NZ, .WriterRow                                               ; переход, если ещё не созданы писатели всех восьми страниц
 
 
                 ; восстановление исходных DE и BC для двух таблиц, параметры сгенерированного писателя остаются в другом наборе
                 EXX
                 LD HL, #6000
                 LD A, #26
-                CALL @Intro.BuildPairedPointers.Entry
+                CALL Intro.BuildPairedPointers.Entry
                 ; первая матрица использует один и тот же набор 6993..699A для строк и столбцов
                 LD DE, #60C0
-                LD HL, @IntroAttributeNibbleSeeds.A0
+                LD HL, IntroAttributeNibbleSeeds.A0
                 LD B, H
                 LD C, L
-                CALL @Intro.CombineAttributeNibbles.Entry
+                CALL Intro.CombineAttributeNibbles.Entry
                 ; вторая матрица использует уже продвинутый HL=699B, возврат первой матрицы не восстанавливал HL
                 LD DE, #61C0
                 LD B, H
                 LD C, L
-                ; JP @Intro.CombineAttributeNibbles.Entry, продолжение в CombineAttributeNibbles.asm
+                ; JP Intro.CombineAttributeNibbles.Entry, продолжение в CombineAttributeNibbles.asm
 
                 endmodule
                 endmodule

@@ -11,7 +11,7 @@ CONTRACTS={}
 for entry in FUNCTIONS:
  CONTRACTS['D3D',entry]=(
   ["DE, BC, AF - входной контекст, при пустом списке DE и младший C сохраняются",
-   "ModelOffset в PreviewQueueState задаёт одно из 22 смещений 0,2,...,42 исходной страницы указателей D0",
+   "ModelOffset в PreviewQueueState задаёт одно из 22 смещений 0, 2, ..., 42 исходной страницы указателей D0",
    ("Coeff11..Coeff33 в PreviewMatrixComposeState содержат композицию матриц для общего входа" if entry==0xD896 else "AngleSecond и PreviewSharedSeed.Value.PlanarAngleBase задают второй угол модели и вычитаемый угловой отсчёт"),
    "базы и центры перспективы уже подготовлены, показатель 1..6 читается из выбранного заголовка",
    "модель имеет заголовок из двух байтов, группы Mask/B/C/D и однобайтовый нулевой ограничитель",

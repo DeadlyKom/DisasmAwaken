@@ -1,8 +1,8 @@
                 module D3D
                 module DrawPreviewPrices
-                ; Документация [описания моделей](../../Docs/PreviewPrices.md)
+                ; документация [описания моделей](../../Docs/PreviewPrices.md)
                 ; -----------------------------------------
-                ; Вывод цен доступных моделей либо одной собственной модели с временным ограничителем текста
+                ; вывод цен доступных моделей либо одной собственной модели с временным ограничителем текста
                 ; исходная запись 6, банк 4, файловые смещения #20C5..#2123
                 ; In:
                 ;   HL - H=0 для рыночного суффикса списка, любой ненулевой H для одной собственной модели, L не используется как индекс
@@ -23,42 +23,42 @@
                 ;   GlyphState.DispatchTarget, TextSelectState.Separator и временные слова CPU-стека
                 ; Note:
                 ;   собственный код даёт 29 M1 для рынка либо 47 для собственной модели, ещё одну M1 при селекторе 1 и две при собственной записи с индексом 6
-                ;   заголовок всегда запускается с курсора 0,8, тело с 0,24, отказ заголовка не отменяет тело
+                ;   заголовок всегда запускается с курсора 0, 8, тело с 0, 24, отказ заголовка не отменяет тело
                 ;   начальный разделитель Karen всегда устанавливается в LF, затем только на собственном индексе 6 становится CR и остаётся CR до следующего вызова
                 ;   собственный путь временно заменяет один найденный CR на LF, после печати возвращает именно прочитанный исходный байт
                 ;   при исходных индексах две косвенные записи направлены в десять разделителей CE4F..CED9, в том числе CR уже выведенного Heading
                 ;   временный конец ищется по index+2 разделителям CR, тело выбирается по index+1, LF при поиске CR не завершает поиск
                 ;   код не проверяет допустимый индекс, для произвольного A' действуют ограничения и оборачивание SkipCrRecords
                 ;   возвращаемое A' вычисляется из конечного CursorY, не доказывает число полностью напечатанных строк
-                ;   рыночный путь возвращает прежний 0044 через EX AF,AF', поэтому AF не является общим статусом последней печати
+                ;   рыночный путь возвращает прежний 0044 через EX AF, AF', поэтому AF не является общим статусом последней печати
                 ; -----------------------------------------
                 ; сохранение режима из H и селектора A на время вывода заголовка
 Entry:          PUSH HL
                 PUSH AF
                 ; восстановление исходной границы рыночного списка перед Карэном в LF
-                LD A, @TextConst.LineFeed
-                LD (@PreviewPrices.Karen), A
+                LD A, TextConst.LineFeed
+                LD (PreviewPrices.Karen), A
                 ; задание начального курсора заголовка X=0, Y=8
-                LD HL, @PreviewPriceConst.HeadingCursor
-                LD (@TextWindow.CursorX), HL
+                LD HL, PreviewPriceConst.HeadingCursor
+                LD (TextWindow.CursorX), HL
                 ; вывод настоящего заголовка Модель и Цена, его отказ не отменяет тело
-                LD HL, @PreviewPrices.Heading
-                CALL @Station.PrintText.Entry
+                LD HL, PreviewPrices.Heading
+                CALL Station.PrintText.Entry
                 ; задание начального курсора тела X=0, Y=24
-                LD HL, @PreviewPriceConst.BodyCursor
-                LD (@TextWindow.CursorX), HL
+                LD HL, PreviewPriceConst.BodyCursor
+                LD (TextWindow.CursorX), HL
                 ; восстановление селектора и проверка особого значения 1
                 POP AF
                 DEC A
-                LD HL, @PreviewPrices.Dominion
-                JR NZ, @D3D.DrawPreviewPrices.SelectMode                        ; переход, если исходный селектор не равен 1, сохранить ценовой поток кораблей
+                LD HL, PreviewPrices.Dominion
+                JR NZ, .SelectMode                                              ; переход, если исходный селектор не равен 1, сохранить ценовой поток кораблей
 
-                LD HL, @PreviewPrices.Fervest
+                LD HL, PreviewPrices.Fervest
                 ; извлечение прежнего H в A для выбора рыночного либо собственного режима
-SelectMode:     POP AF
+.SelectMode     POP AF
                 ; проверка нулевого режима рыночного списка
                 OR A
-                JR Z, @D3D.DrawPreviewPrices.MarketList                         ; переход, если исходный H равен нулю, вывести суффикс рыночного списка
+                JR Z, .MarketList                                               ; переход, если исходный H равен нулю, вывести суффикс рыночного списка
 
                 ; сохранение начала потока и извлечение выбранного индекса из альтернативного A
                 PUSH HL
@@ -67,50 +67,50 @@ SelectMode:     POP AF
                 EX AF, AF'
                 LD A, C
                 ; проверка особого индекса 6, описывающего Карэн
-                CP @PreviewPriceConst.KarenIndex
-                JR NZ, @D3D.DrawPreviewPrices.BoundRecord                       ; переход, если индекс не равен 6, границу перед Карэном не открывать
+                CP PreviewPriceConst.KarenIndex
+                JR NZ, .BoundRecord                                             ; переход, если индекс не равен 6, границу перед Карэном не открывать
 
                 ; замена LF перед Карэном на CR для поиска собственного корабля с индексом 6
-                LD A, @TextConst.CarriageReturn
-                LD (@PreviewPrices.Karen), A
+                LD A, TextConst.CarriageReturn
+                LD (PreviewPrices.Karen), A
                 ; расчёт числа CR для нахождения конца выбранной записи
-BoundRecord:    LD A, C
+.BoundRecord    LD A, C
                 INC A
                 ; поиск index+2 ограничителей CR через общий помощник
-                CALL @Station.SkipCrRecords.Entry
+                CALL Station.SkipCrRecords.Entry
                 ; возврат к найденному разделителю для временного ограничения одной записи
                 DEC HL
                 ; сохранение исходного разделителя и его временная замена на LF
                 LD A, (HL)
-                LD (HL), @TextConst.LineFeed
+                LD (HL), TextConst.LineFeed
                 ; сохранение адреса разделителя в DE и восстановление начала таблицы
                 EX DE, HL
                 POP HL
                 ; выбор индекса для печати и сохранение исходного разделителя в альтернативном A
                 EX AF, AF'
                 ; сохранение начального индекса для выбора модели и описаний
-                LD (@D3DPreviewState.BaseOperand), A
+                LD (D3DPreviewState.BaseOperand), A
                 ; вывод одной записи с реальной обработкой управляющих кодов
-                CALL @Station.PrintAfterCR.Entry
+                CALL Station.PrintAfterCR.Entry
                 ; восстановление разделителя, результат печати остаётся в альтернативном AF
                 EX AF, AF'
                 LD (DE), A
-                JR @D3D.DrawPreviewPrices.CountRows
+                JR .CountRows
 
                 ; выбор начального индекса рынка, прежний 0044 сохраняется в альтернативном AF
-MarketList:     EX AF, AF'
+.MarketList     EX AF, AF'
                 ; сохранение базы для последующей суммы с номером строки
-                LD (@D3DPreviewState.BaseOperand), A
+                LD (D3DPreviewState.BaseOperand), A
                 ; вывод доступного суффикса до исходного LF без временного ограничения
-                CALL @Station.PrintAfterCR.Entry
+                CALL Station.PrintAfterCR.Entry
                 ; расчёт количества строк из байтовой разности конечного Y и начального 24
-CountRows:      LD A, (@TextWindow.CursorY)
-                SUB @PreviewPriceConst.BodyY
+.CountRows      LD A, (TextWindow.CursorY)
+                SUB PreviewPriceConst.BodyY
                 ; деление байтовой разности на восемь с удалением обёрнутых старших разрядов
                 RRCA
                 RRCA
                 RRCA
-                AND @RowSelectConst.RowMask
+                AND RowSelectConst.RowMask
                 ; переход от номера последней строки к количеству и возврат через альтернативный AF
                 INC A
                 EX AF, AF'

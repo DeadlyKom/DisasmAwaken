@@ -1,12 +1,12 @@
                 module D3D
                 module ProjectPlanarModelGroups
-                ; Документация [исходные заголовки, 22 указателя, 62 группы, полная композиция проекции и точные регистры](../../Docs/PreviewModelGroups.md)
+                ; документация [исходные заголовки, 22 указателя, 62 группы, полная композиция проекции и точные регистры](../../Docs/PreviewModelGroups.md)
                 ; -----------------------------------------
-                ; Подготовка относительного угла плоского входа и проекция всех физических групп выбранной модели
+                ; подготовка относительного угла плоского входа и проекция всех физических групп выбранной модели
                 ; исходная запись 6, банк 4, файловые смещения #1819..#185D
                 ; In:
                 ;   DE, BC, AF - входной контекст, при пустом списке DE и младший C сохраняются
-                ;   ModelOffset в PreviewQueueState задаёт одно из 22 смещений 0,2,...,42 исходной страницы указателей D0
+                ;   ModelOffset в PreviewQueueState задаёт одно из 22 смещений 0, 2, ..., 42 исходной страницы указателей D0
                 ;   AngleSecond и PreviewSharedSeed.Value.PlanarAngleBase задают второй угол модели и вычитаемый угловой отсчёт
                 ;   базы и центры перспективы уже подготовлены, показатель 1..6 читается из выбранного заголовка
                 ;   модель имеет заголовок из двух байтов, группы Mask/B/C/D и однобайтовый нулевой ограничитель
@@ -39,52 +39,52 @@
                 ;   в совокупности сценариев покрыты все начальные R, отдельный полный счёт M1 не является измерением времени или доказательством всех входных состояний
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Относительный угол плоской модели
+                ; относительный угол плоской модели
                 ; -----------------------------------------
                 ; чтение исходного углового отсчёта, более общий смысл PlanarAngleBase пока не установлен
-Entry:          LD A, (@PreviewSharedSeed.Value.PlanarAngleBase)
+Entry:          LD A, (PreviewSharedSeed.Value.PlanarAngleBase)
                 LD B, A
                 ; чтение второго угла текущего распакованного объекта
-                LD A, (@PreviewQueueState.AngleSecond)
+                LD A, (PreviewQueueState.AngleSecond)
                 ; расчёт относительного угла с байтовым оборачиванием
                 SUB B
                 LD B, A
                 ; расчёт индекса косинуса добавлением четверти оборота
-                ADD A, @PreviewModelMatrixConst.QuarterTurn
+                ADD A, PreviewModelMatrixConst.QuarterTurn
                 ; поиск косинуса относительного угла в исходной странице синусоиды
-                LD H, @PreviewModelMatrixConst.SinePage
+                LD H, PreviewModelMatrixConst.SinePage
                 LD L, A
                 LD A, (HL)
                 ; обновление двух операндов косинуса плоского поставщика
-                LD (@PreviewPlanarProductsState.CosFirst), A
-                LD (@PreviewPlanarProductsState.CosSecond), A
+                LD (PreviewPlanarProductsState.CosFirst), A
+                LD (PreviewPlanarProductsState.CosSecond), A
                 ; поиск синуса по сохранённому относительному углу
                 LD L, B
                 LD A, (HL)
                 ; обновление двух операндов синуса плоского поставщика
-                LD (@PreviewPlanarProductsState.SinFirst), A
-                LD (@PreviewPlanarProductsState.SinSecond), A
+                LD (PreviewPlanarProductsState.SinFirst), A
+                LD (PreviewPlanarProductsState.SinSecond), A
                 ; -----------------------------------------
-                ; Указатель модели и масштаб
+                ; указатель модели и масштаб
                 ; -----------------------------------------
                 ; поиск выбранного указателя по ModelOffset в исходной странице D0
-                LD A, (@PreviewQueueState.ModelOffset)
+                LD A, (PreviewQueueState.ModelOffset)
                 LD L, A
-                LD H, @PreviewQueueBuildConst.ModelPage
+                LD H, PreviewQueueBuildConst.ModelPage
                 ; чтение слова указателя модели, INC L не переносит переполнение в страницу
                 LD A, (HL)
                 INC L
                 LD H, (HL)
                 LD L, A
                 ; установка исходного свободного смещения 4 для первой записи проекции
-                LD A, @FPreviewProjectedVertex.Outcode
-                LD (@PreviewVertexGroupState.NextOffset), A
+                LD A, FPreviewProjectedVertex.Outcode
+                LD (PreviewVertexGroupState.NextOffset), A
                 ; пропуск байта размера заголовка и подготовка трёх JR по показателю следующего байта
                 INC HL
-                CALL @D3D.ConfigurePreviewProjectionScale.Entry
+                CALL D3D.ConfigurePreviewProjectionScale.Entry
                 INC HL
                 ; -----------------------------------------
-                ; Физические четырёхбайтовые группы
+                ; физические четырёхбайтовые группы
                 ; -----------------------------------------
                 ; чтение маски текущей группы с переходом указателя к первому параметру
 ReadGroup:      LD A, (HL)
@@ -104,11 +104,11 @@ ReadGroup:      LD A, (HL)
                 ; сохранение указателя следующей группы в обычном CPU-стеке
                 PUSH HL
                 ; проекция группы через настоящий поставщик произведений, генератор и перспективу
-                CALL @D3D.ProjectPlanarVertexGroup.Entry
+                CALL D3D.ProjectPlanarVertexGroup.Entry
                 ; восстановление указателя следующей физической группы после возврата генератора к CPU-стеку
                 POP HL
                 ; продолжение обхода со следующей физической маски
-                JP @D3D.ProjectPlanarModelGroups.ReadGroup
+                JP D3D.ProjectPlanarModelGroups.ReadGroup
 
                 ; -----------------------------------------
                 endmodule

@@ -1,8 +1,8 @@
                 module Action
                 module HandleLinkedRecordProximity
-                ; Документация [алгоритм и проверка](../../Docs/ActionLinkedProximity.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLinkedProximity.md)
                 ; -----------------------------------------
-                ; Проверка связи с записью полного класса 13, обработка близости и запуск эффекта по исходному биту 4
+                ; проверка связи с записью полного класса 13, обработка близости и запуск эффекта по исходному биту 4
                 ; исходная запись 17, адреса F009..F03C
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступную текущую FActionRecord
@@ -67,16 +67,16 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Выбор адреса по обычному полному LinkedIndex, специальный случай FF подготовителя E761 здесь не применяется.
-Entry:          LD A, (IX + @FActionRecord.LinkedIndex)
-                CALL @Action.RecordIndexToAddress.Entry
-                ; Проверка старшего байта первой компоненты выбранной записи, младший байт маркера не читается.
+                ; выбор адреса по обычному полному LinkedIndex, специальный случай FF подготовителя E761 здесь не применяется.
+Entry:          LD A, (IX + FActionRecord.LinkedIndex)
+                CALL Action.RecordIndexToAddress.Entry
+                ; проверка старшего байта первой компоненты выбранной записи, младший байт маркера не читается.
                 INC L
                 LD A, (HL)
-                CP @ActionReuseConst.ReusableHigh
-                JR Z, @Action.RefreshRecordClassAndOffsets.Entry                ; переход, если Component0.High выбранной записи равен 80, повторно выбрать поведение текущего класса
+                CP ActionReuseConst.ReusableHigh
+                JR Z, Action.RefreshRecordClassAndOffsets.Entry                 ; переход, если Component0.High выбранной записи равен 80, повторно выбрать поведение текущего класса
 
-                ; Поиск физического ClassCode выбранной записи через младший байт адреса и возврат указателя к началу записи.
+                ; поиск физического ClassCode выбранной записи через младший байт адреса и возврат указателя к началу записи.
                 LD A, L
                 ADD A, #11
                 LD L, A
@@ -84,28 +84,28 @@ Entry:          LD A, (IX + @FActionRecord.LinkedIndex)
                 SUB #12
                 LD L, A
                 LD A, C
-                ; Проверка точного полного класса 13 выбранной записи, старший бит класса не маскируется.
-                CP @ActionLinkedProximityConst.RequiredClass
-                JR NZ, @Action.RefreshRecordClassAndOffsets.Entry               ; переход, если полный ClassCode выбранной записи отличается от 13, повторно выбрать поведение текущего класса
+                ; проверка точного полного класса 13 выбранной записи, старший бит класса не маскируется.
+                CP ActionLinkedProximityConst.RequiredClass
+                JR NZ, Action.RefreshRecordClassAndOffsets.Entry                ; переход, если полный ClassCode выбранной записи отличается от 13, повторно выбрать поведение текущего класса
 
-                ; Подготовка IY выбранной записи и расчёт максимума старших байтов модулей трёх разностей.
+                ; подготовка IY выбранной записи и расчёт максимума старших байтов модулей трёх разностей.
                 PUSH HL
                 POP IY
-                CALL @Action.MaxRecordDeltaHigh.Entry
-                ; Проверка более строгой близости, для ближнего пути каждый модуль должен быть меньше 256.
-                CP @ActionLinkedProximityConst.NearLimit
-                JP NC, @Action.HandleClass18Proximity.StepFar                   ; переход, если максимум старших байтов не меньше 1, подвести фазовые коды через общий дальний вход
+                CALL Action.MaxRecordDeltaHigh.Entry
+                ; проверка более строгой близости, для ближнего пути каждый модуль должен быть меньше 256.
+                CP ActionLinkedProximityConst.NearLimit
+                JP NC, Action.HandleClass18Proximity.StepFar                    ; переход, если максимум старших байтов не меньше 1, подвести фазовые коды через общий дальний вход
 
-                ; Проверка исходного бита 4 перед пометкой выбранной записи, флаги BIT переживают последующий вызов.
-                BIT @ActionLinkedProximityConst.EffectBit, (IY + @FActionRecord.ReuseByte)
-                ; Пометка выбранной записи Component0=8000 и ReuseByte=FF без изменения флагов проверки исходного бита 4.
-                CALL @Action.MarkIYRecordForReuse.Entry
-                JP Z, @Action.RefreshRecordClassAndOffsets.Entry                ; переход, если исходный бит 4 выбранного ReuseByte был сброшен, повторно выбрать поведение текущего класса
+                ; проверка исходного бита 4 перед пометкой выбранной записи, флаги BIT переживают последующий вызов.
+                BIT ActionLinkedProximityConst.EffectBit, (IY + FActionRecord.ReuseByte)
+                ; пометка выбранной записи Component0=8000 и ReuseByte=FF без изменения флагов проверки исходного бита 4.
+                CALL Action.MarkIYRecordForReuse.Entry
+                JP Z, Action.RefreshRecordClassAndOffsets.Entry                 ; переход, если исходный бит 4 выбранного ReuseByte был сброшен, повторно выбрать поведение текущего класса
 
-                ; Запуск большого эффекта текущей записи по исходно установленному биту 4 выбранной записи.
-                CALL @Action.PrepareLargeEffect.Entry
-                ; Продолжение после возврата большого эффекта в общем подготовителе текущей записи.
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; запуск большого эффекта текущей записи по исходно установленному биту 4 выбранной записи.
+                CALL Action.PrepareLargeEffect.Entry
+                ; продолжение после возврата большого эффекта в общем подготовителе текущей записи.
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

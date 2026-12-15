@@ -1,8 +1,8 @@
                 module Station
                 module ScrollSecondaryRows
-                ; Документация [второй список, общая печать, выбор и события LANG](../../Docs/SecondaryEquipmentRows.md)
+                ; документация [второй список, общая печать, выбор и события LANG](../../Docs/SecondaryEquipmentRows.md)
                 ; -----------------------------------------
-                ; Подготовка прокрутки второго списка и сохранение начального индекса
+                ; подготовка прокрутки второго списка и сохранение начального индекса
                 ; исходная запись 4, перенос STATIONF с 05CE в 6322, адреса 735F..7385
                 ; In:
                 ;   HL и BC контекст, IX выбранный элемент, окно и ввод по договорам XorRowIfSelected и ScrollWindowRows
@@ -21,25 +21,25 @@
                 ;   входы с недостаточной высотой проверены до полного возврата, штатный вызов не установлен
                 ; -----------------------------------------
                 ; чтение слова полосы из изменяемого операнда проверки рисователя
-Entry:          LD DE, (@SecondaryEquipmentState.Row)
-                LD A, (@SecondaryEquipmentState.Row)
+Entry:          LD DE, (SecondaryEquipmentState.Row)
+                LD A, (SecondaryEquipmentState.Row)
                 ; снятие прежней XOR-полосы при существующей строке
-                CALL @Station.XorRowIfSelected.Entry
+                CALL Station.XorRowIfSelected.Entry
                 ; обновление выбора на FF перед прокруткой
                 LD A, #FF
-                LD (@SecondaryEquipmentState.Row), A
+                LD (SecondaryEquipmentState.Row), A
                 ; настройка внутреннего рисователя принятого индекса
-                LD HL, @Station.DrawSecondaryList.RenderRows
-                LD (@ScrollState.RenderCall), HL
+                LD HL, Station.DrawSecondaryList.RenderRows
+                LD (ScrollState.RenderCall), HL
                 ; выбор верхнего индекса 13 для дополнительного набора
                 LD HL, #000D
-                LD (@ScrollState.EndLimit), HL
+                LD (ScrollState.EndLimit), HL
                 ; выбор отступа 24 и исходного полного индекса
                 LD A, #18
 ReadTop:        LD HL, #0000
-                CALL @Station.ScrollWindowRows.Entry
+                CALL Station.ScrollWindowRows.Entry
                 ; обновление начальной строки полным результатом прокрутки
-                LD (@SecondaryEquipmentState.TopRow), HL
+                LD (SecondaryEquipmentState.TopRow), HL
                 RET
 
                 endmodule

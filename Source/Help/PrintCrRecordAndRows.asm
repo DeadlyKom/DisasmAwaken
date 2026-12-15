@@ -1,8 +1,8 @@
                 module Help
                 module PrintCrRecordAndRows
-                ; Документация [таблица строк и CR-заголовки](../../Docs/HelpTextOutput.md)
+                ; документация [таблица строк и CR-заголовки](../../Docs/HelpTextOutput.md)
                 ; -----------------------------------------
-                ; Печать выбранного CR-заголовка и возврат байтового числа занятых строк в A'
+                ; печать выбранного CR-заголовка и возврат байтового числа занятых строк в A'
                 ; запись 8, банк 7, файловые смещения #005B..#007B
                 ; In:
                 ;   HL содержит L байтовый номер CR-заголовка, H не участвует в выборе
@@ -25,13 +25,13 @@
                 ; сохранение полного входного HL в DE, для выбора используется только L
 Entry:          EX DE, HL
                 LD HL, #0800
-                LD (@TextWindow.CursorX), HL
-                LD HL, @HelpTextConst.SectionTitles
+                LD (TextWindow.CursorX), HL
+                LD HL, HelpTextConst.SectionTitles
                 LD A, E
                 ; поиск L+1 разделителей CR от начала заголовков и печать оставшегося потока
-                CALL @Station.PrintAfterCR.Entry
+                CALL Station.PrintAfterCR.Entry
                 ; расчёт числа строк по изменению байтового Y, статус печати не проверяется
-                LD A, (@TextWindow.CursorY)
+                LD A, (TextWindow.CursorY)
                 SUB #08
                 SRL A
                 SRL A
@@ -41,7 +41,7 @@ Entry:          EX DE, HL
                 EX AF, AF'
                 ; обновление Y для последующего вывода, X остаётся после печати
                 LD A, #08
-                LD (@TextWindow.CursorY), A
+                LD (TextWindow.CursorY), A
                 RET
 
                 endmodule

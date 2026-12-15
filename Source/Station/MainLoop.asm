@@ -1,9 +1,9 @@
                 module Station
                 module MainLoop
-                ; Документация [изменяемые операнды и доказанные управляющие границы](../../Docs/MainLoopControl.md)
-                ; Составной путь [кадр отпускания кнопки "Контракт" и возврат callback](../../Docs/ContractMap.md#кадр-отпускания-и-выбор-закрытия-в-mainloop)
+                ; документация [изменяемые операнды и доказанные управляющие границы](../../Docs/MainLoopControl.md)
+                ; составной путь [кадр отпускания кнопки "Контракт" и возврат callback](../../Docs/ContractMap.md#кадр-отпускания-и-выбор-закрытия-в-mainloop)
                 ; -----------------------------------------
-                ; Цикл станции, начальный и периодический сценарии, сравнение кодов ввода и событий
+                ; цикл станции, начальный и периодический сценарии, сравнение кодов ввода и событий
                 ; исходная запись 4, файловые смещения #3A59..#3AE9
                 ; In:
                 ;   HL, DE, BC, AF, альтернативные пары, IX и IY не задают отдельных аргументов входа, состояние берётся из памяти
@@ -42,102 +42,102 @@
                 ; -----------------------------------------
                 ; сброс кода запроса перехода и накопленного импульса перед первоначальным сценарием
 Entry:          XOR A
-                LD (@MainLoopState.TransitionCode), A
-                LD (@StationIrqState.Pulse), A
+                LD (MainLoopState.TransitionCode), A
+                LD (StationIrqState.Pulse), A
                 ; выбор маркирующего режима генерации начального рынка
                 LD A, #80
-                LD (@MarketState.MarkMode), A
-                CALL @Station.GenerateMarket.Entry
+                LD (MarketState.MarkMode), A
+                CALL Station.GenerateMarket.Entry
                 ; отключение начальной маркировки после GenerateMarket
                 XOR A
-                LD (@MarketState.MarkMode), A
+                LD (MarketState.MarkMode), A
                 ; первоначальное перестроение списка и изображения интерфейса
-                CALL @Station.RebuildInterface.Entry
+                CALL Station.RebuildInterface.Entry
                 ; выбор банка LANG для сценария входа на станцию
                 LD A, #16
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; запись исходного кода события входа на станцию перед интерпретатором
                 LD A, #0F
-                LD (@ScriptCallState.EventCode), A
-                CALL @Text.RunMarketScript.Entry
+                LD (ScriptCallState.EventCode), A
+                CALL Text.RunMarketScript.Entry
                 ; возврат банка станционного кода после сценария, если тот вернулся
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; чтение изменяемого операнда EventEnabled, ноль требует перестроения интерфейса
 Frame:          LD A, #00
                 ; проверка запроса перестроения до ожидания следующего прерывания
                 AND A
-                CALL Z, @Station.RebuildInterface.Entry                         ; вызов, если EventEnabled равен нулю, перестроить интерфейс
+                CALL Z, Station.RebuildInterface.Entry                          ; вызов, если EventEnabled равен нулю, перестроить интерфейс
                 ; ожидание прерывания, дальнейшая работоспособность зависит от настоящего ISR
                 HALT
                 ; вызов текущего PeriodicCall, исходная цель EmptyCallback может быть изменена
-                CALL @Station.EmptyCallback.Entry
+                CALL Station.EmptyCallback.Entry
                 ; чтение адреса наведённого элемента из изменяемого операнда HoverItem
                 LD IX, #0000
                 ; вызов текущего HoverCallback с подготовленным IX, исходная цель не постоянна
-                CALL @Station.EmptyCallback.Entry
+                CALL Station.EmptyCallback.Entry
                 ; сброс HoverCallback на пустой обработчик после его возможного однократного исполнения
                 LD HL, #9A58
-                LD (@InterfaceState.HoverCallback), HL
+                LD (InterfaceState.HoverCallback), HL
                 ; проверка накопленного импульса обновления BCD-счётчика от ISR
 CheckPulse:     LD A, #00
                 OR A
-                JR Z, @Station.MainLoop.CheckTransition                         ; переход, если Pulse равен нулю, не выполнять периодический сценарий
+                JR Z, Station.MainLoop.CheckTransition                          ; переход, если Pulse равен нулю, не выполнять периодический сценарий
 
                 ; сброс импульса и запроса готовности интерфейса до периодического сценария
                 XOR A
-                LD (@StationIrqState.Pulse), A
-                LD (@InterfaceState.EventEnabled), A
+                LD (StationIrqState.Pulse), A
+                LD (InterfaceState.EventEnabled), A
                 ; выбор банка LANG для периодического события
                 LD A, #16
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; запись кода периодического события в общее поле сценария
                 LD A, #10
-                LD (@ScriptCallState.EventCode), A
-                CALL @Text.RunMarketScript.Entry
+                LD (ScriptCallState.EventCode), A
+                CALL Text.RunMarketScript.Entry
                 ; возврат станционного банка после периодического сценария
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; чтение изменяемого кода запроса перехода, это не доказанный обратный таймер
 CheckTransition:LD A, #00
                 ; расчёт кода на единицу меньше с байтовым оборачиванием
                 DEC A
-                JP M, @Station.MainLoop.PollActions                             ; переход, если результат DEC отрицателен, сохранить исходный код и опрашивать действия
+                JP M, Station.MainLoop.PollActions                              ; переход, если результат DEC отрицателен, сохранить исходный код и опрашивать действия
 
                 ; сохранение уменьшенного кода только при неотрицательном результате
-                LD (@MainLoopState.TransitionCode), A
-                JP NZ, @Station.PrepareFlightTransition.BeginTransition         ; переход, если уменьшенный код ненулевой, исходный код 2..128 запрашивает выход станции
+                LD (MainLoopState.TransitionCode), A
+                JP NZ, Station.PrepareFlightTransition.BeginTransition          ; переход, если уменьшенный код ненулевой, исходный код 2..128 запрашивает выход станции
 
                 ; сохранение текущего текстового окна перед обновлением статусного элемента 1
-PollActions:    CALL @Station.SaveTextWindow.Entry
-                CALL @Station.DrawStationCounter.Entry
+PollActions:    CALL Station.SaveTextWindow.Entry
+                CALL Station.DrawStationCounter.Entry
                 ; восстановление окна после рисователя перед опросом объединённого ввода
-                CALL @Station.RestoreTextWindow.Entry
+                CALL Station.RestoreTextWindow.Entry
                 ; объединение четырёх текущих источников ввода по договору MergeActionInputs
-                CALL @Station.MergeActionInputs.Entry
+                CALL Station.MergeActionInputs.Entry
                 ; сохранение текущего кода в C перед чтением прошлого кода из операнда LD D
                 LD C, A
                 ; чтение PreviousAction, исходный ноль заменяется при каждом проходе опроса
                 LD D, #00
                 LD A, C
                 ; обновление PreviousAction текущим кодом после чтения прежнего значения в D
-                LD (@MainLoopState.PreviousAction), A
+                LD (MainLoopState.PreviousAction), A
                 ; проверка отсутствия как текущего, так и предыдущего кода
                 OR D
-                JP Z, @Station.MainLoop.Frame                                   ; переход, если оба кода равны нулю, продолжить ожидание кадра
+                JP Z, Station.MainLoop.Frame                                    ; переход, если оба кода равны нулю, продолжить ожидание кадра
 
                 LD A, C
                 ; сравнение текущего и предыдущего байтов как беззнаковых чисел
                 CP D
-                JP NC, @Station.MainLoop.DispatchAction                         ; переход, если текущий код не меньше предыдущего, вызвать диспетчер события
+                JP NC, Station.MainLoop.DispatchAction                          ; переход, если текущий код не меньше предыдущего, вызвать диспетчер события
 
                 ; закрытие активного элемента при уменьшении объединённого кода
-                CALL @Station.CloseActiveItem.Entry
-                JP @Station.MainLoop.Frame
+                CALL Station.CloseActiveItem.Entry
+                JP Station.MainLoop.Frame
 
                 ; диспетчеризация при ненулевой паре кодов без уменьшения текущего значения
-DispatchAction: CALL @Station.DispatchInterfaceEvent.Entry
-                JP @Station.MainLoop.Frame
+DispatchAction: CALL Station.DispatchInterfaceEvent.Entry
+                JP Station.MainLoop.Frame
 
                 endmodule
                 endmodule

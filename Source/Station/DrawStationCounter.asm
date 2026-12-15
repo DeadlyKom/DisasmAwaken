@@ -1,9 +1,9 @@
                 module Station
                 module DrawStationCounter
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [четыре пары, десять глифов и физическая сверка bitmap](../../Docs/CounterDraw.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [четыре пары, десять глифов и физическая сверка bitmap](../../Docs/CounterDraw.md)
                 ; -----------------------------------------
-                ; Заполнение окна и вывод восьми разрядов станционного BCD-счётчика
+                ; заполнение окна и вывод восьми разрядов станционного BCD-счётчика
                 ; исходная запись 4, файловые смещения #46EE..#476F
                 ; In:
                 ;   DrawItemState.Opcode01 равен 21 для исполнения либо C9 для отключения, Index01 содержит индекс записи
@@ -38,92 +38,92 @@
 Entry:          LD HL, #0000
                 ; выбор исходного стиля последующего текстового вывода
                 LD A, #01
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; сохранение полного байта режима заполнения на CPU-стеке
-                LD A, (@StationRaster.FillMode)
+                LD A, (StationRaster.FillMode)
                 PUSH AF
                 ; выбор режима с нулевым bit0 для заполнения bitmap единицами
                 LD A, #80
-                LD (@StationRaster.FillMode), A
-                CALL @Station.FillItemBitmap.Entry
+                LD (StationRaster.FillMode), A
+                CALL Station.FillItemBitmap.Entry
                 ; восстановление прежнего режима сразу после заполнения, до вывода глифов
                 POP AF
-                LD (@StationRaster.FillMode), A
+                LD (StationRaster.FillMode), A
                 ; установка трёхпиксельного отступа счётчика в настроенном окне
                 LD A, #03
-                LD (@TextWindow.CursorX), A
+                LD (TextWindow.CursorX), A
                 ; чтение High и MidHigh одним словом с физически младшим MidHigh
-                LD BC, (@StationTimer.Counter.MidHigh)
+                LD BC, (StationTimer.Counter.MidHigh)
                 ; расчёт старшего разряда High через выделение и поворот полубайта
                 LD A, B
-                AND @CounterDrawConst.HighNibble
+                AND CounterDrawConst.HighNibble
                 RRCA
                 RRCA
                 RRCA
                 RRCA
                 ; расчёт кода символа прибавлением ASCII-нуля, допустимость BCD не проверяется
-                ADD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
+                ADD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
                 ; расчёт младшего разряда High из сохранённого B
                 LD A, B
-                AND @CounterDrawConst.LowNibble
-                ADD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
+                AND CounterDrawConst.LowNibble
+                ADD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
                 ; расчёт старшего разряда MidHigh из сохранённого C
                 LD A, C
-                AND @CounterDrawConst.HighNibble
+                AND CounterDrawConst.HighNibble
                 RRCA
                 RRCA
                 RRCA
                 RRCA
                 ; расчёт кода старшего разряда MidHigh
-                ADD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
+                ADD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
                 ; расчёт младшего разряда MidHigh
                 LD A, C
-                AND @CounterDrawConst.LowNibble
-                ADD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
+                AND CounterDrawConst.LowNibble
+                ADD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
                 ; вывод первого разделителя после четырёх старших разрядов
-                LD A, @CounterDrawConst.Separator
-                CALL @Station.DrawGlyph.Entry
+                LD A, CounterDrawConst.Separator
+                CALL Station.DrawGlyph.Entry
                 ; чтение MidLow отдельно от уже выведенных старших пар
-                LD A, (@StationTimer.Counter.MidLow)
+                LD A, (StationTimer.Counter.MidLow)
                 LD C, A
                 ; расчёт старшего разряда MidLow с переводом полубайта вниз
-                AND @CounterDrawConst.HighNibble
+                AND CounterDrawConst.HighNibble
                 RRCA
                 RRCA
                 RRCA
                 RRCA
                 ; расчёт кода старшего разряда MidLow
-                ADD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
+                ADD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
                 ; расчёт младшего разряда MidLow из сохранённой пары
                 LD A, C
-                AND @CounterDrawConst.LowNibble
-                ADD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
+                AND CounterDrawConst.LowNibble
+                ADD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
                 ; вывод второго разделителя перед Low
-                LD A, @CounterDrawConst.Separator
-                CALL @Station.DrawGlyph.Entry
+                LD A, CounterDrawConst.Separator
+                CALL Station.DrawGlyph.Entry
                 ; чтение Low после вывода остальных частей счётчика
-                LD A, (@StationTimer.Counter.Low)
+                LD A, (StationTimer.Counter.Low)
                 LD C, A
                 ; расчёт старшего разряда Low с переводом полубайта вниз
-                AND @CounterDrawConst.HighNibble
+                AND CounterDrawConst.HighNibble
                 RRCA
                 RRCA
                 RRCA
                 RRCA
                 ; расчёт кода старшего разряда Low
-                ADD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
+                ADD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
                 ; расчёт младшего разряда Low перед последним глифом
                 LD A, C
-                AND @CounterDrawConst.LowNibble
-                ADD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
+                AND CounterDrawConst.LowNibble
+                ADD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
                 RET
 
                 endmodule

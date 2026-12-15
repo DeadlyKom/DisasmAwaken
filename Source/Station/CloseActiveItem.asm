@@ -1,10 +1,10 @@
                 module Station
                 module CloseActiveItem
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [закрытие и callback активного элемента](../../Docs/ActiveItem.md)
-                ; Проверенная композиция [возврат CenterContractMap, рисунок карты и очистка цели](../../Docs/ContractMap.md#полный-возврат-callback-через-карту-и-очистку)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [закрытие и callback активного элемента](../../Docs/ActiveItem.md)
+                ; проверенная композиция [возврат CenterContractMap, рисунок карты и очистка цели](../../Docs/ContractMap.md#полный-возврат-callback-через-карту-и-очистку)
                 ; -----------------------------------------
-                ; Закрытие активного элемента, перенос в конец списка и вызов завершающего callback
+                ; закрытие активного элемента, перенос в конец списка и вызов завершающего callback
                 ; исходная запись 4, файловые смещения #3E77..#3E96
                 ; In:
                 ;   ActiveItemState.Active=0 означает отсутствие активного элемента, ненулевой байт разрешает закрытие
@@ -39,21 +39,21 @@ Entry:          LD A, #00
                 ; чтение активного индекса из изменяемого операнда LD DE
                 LD DE, #0000
                 ; поиск активного индекса и перенос его обработчика в конец списка
-                CALL @Station.MoveItemToTail.Entry
+                CALL Station.MoveItemToTail.Entry
                 ; переключение контура активного элемента, если бит 4 не запрещает действие
-                CALL @Station.ToggleItemFrame.Entry
+                CALL Station.ToggleItemFrame.Entry
                 ; сброс активности до вызова callback, его входной AF становится #0044
                 XOR A
-                LD (@ActiveItemState.Active), A
+                LD (ActiveItemState.Active), A
                 ; вызов изменяемого ActiveItemState.Callback, исходная цель EmptyCallback
-                CALL @Station.EmptyCallback.Entry
+                CALL Station.EmptyCallback.Entry
                 ; сброс цели callback после его нормального возврата, повторное завершение не вызывает прежнюю цель
-                LD HL, @Station.EmptyCallback.Entry
-                LD (@ActiveItemState.Callback), HL
+                LD HL, Station.EmptyCallback.Entry
+                LD (ActiveItemState.Callback), HL
                 ; восстановление входных HL и DE поверх произвольного результата callback
                 POP HL
                 POP DE
-                ; установка Carry как признака выполненного закрытия, A и S,Z,P/V остаются от callback
+                ; установка Carry как признака выполненного закрытия, A и S, Z, P/V остаются от callback
                 SCF
                 RET
 

@@ -1,8 +1,8 @@
                 module Action
                 module SpawnClass9ForClass8
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass8SpawnGate.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass8SpawnGate.md)
                 ; -----------------------------------------
-                ; Допуск полного класса 8 к созданию дочерних записей класса 9 с начальным состоянием 2
+                ; допуск полного класса 8 к созданию дочерних записей класса 9 с начальным состоянием 2
                 ; исходная запись 17, адреса E863..E86A
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступный полный ClassCode записи
@@ -21,14 +21,14 @@
                 ;   16384 сценария проверили все полные классы, два состояния бита запроса, восемь R и четыре младших результата потока по обе стороны порога
                 ;   реальный создатель исполняется, точные регистры, R, восемь банков и все записи сверены, IRQ, сборка и нативный запуск не выполнялись
                 ; -----------------------------------------
-                ; Проверка полного ClassCode перед специализированным запросом детей, старший бит не маскируется.
-Entry:          LD A, (IX + @FActionRecord.ClassCode)
-                CP @ActionChildSpawnConst.RequiredClass
+                ; проверка полного ClassCode перед специализированным запросом детей, старший бит не маскируется.
+Entry:          LD A, (IX + FActionRecord.ClassCode)
+                CP ActionChildSpawnConst.RequiredClass
                 RET NZ                                                          ; выход, если полный ClassCode отличается от 08, не менять поток и записи
 
-                ; Подготовка начального StateCode=2 для детей и физическое продолжение по E86B без нового возврата.
-                LD A, @ActionClass8SpawnConst.ChildState
-                ; JP @Action.SpawnLinkedClass9Records.Entry, продолжение в SpawnLinkedClass9Records.asm
+                ; подготовка начального StateCode=2 для детей и физическое продолжение по E86B без нового возврата.
+                LD A, ActionClass8SpawnConst.ChildState
+                ; JP Action.SpawnLinkedClass9Records.Entry, продолжение в SpawnLinkedClass9Records.asm
 
                 endmodule
                 endmodule

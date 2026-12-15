@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module MoveSelectionUp
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; сдвиг выбора к предыдущему пункту с блокировкой удержания
                 ; In:
@@ -17,24 +17,24 @@
                 ;   повторное нажатие и первый пункт завершают вызов без записей состояния, bitmap и порта
                 ; -----------------------------------------
                 ; проверка повторного нажатия предыдущего пункта
-Entry:          LD E, @ArchiveRunConst.PrevKeyCode
+Entry:          LD E, ArchiveRunConst.PrevKeyCode
                 EX AF, AF'
-                LD A, (@ArchiveRunState.LastKey)
-                CP @ArchiveRunConst.PrevKeyCode
-                JP Z, @ArchiveRun.MoveSelectionUp.FinishKey                     ; переход, если предыдущая клавиша ещё удерживается, сохранить выбор
+                LD A, (ArchiveRunState.LastKey)
+                CP ArchiveRunConst.PrevKeyCode
+                JP Z, ArchiveRun.MoveSelectionUp.FinishKey                      ; переход, если предыдущая клавиша ещё удерживается, сохранить выбор
 
                 ; проверка нижней границы индекса, заголовок недоступен
-                LD A, (@ArchiveRunState.Menu.Selected)
-                CP @ArchiveRunConst.FirstItem
-                JP Z, @ArchiveRun.MoveSelectionUp.FinishKey                     ; переход, если выбран первый пункт, оставить его
+                LD A, (ArchiveRunState.Menu.Selected)
+                CP ArchiveRunConst.FirstItem
+                JP Z, ArchiveRun.MoveSelectionUp.FinishKey                      ; переход, если выбран первый пункт, оставить его
 
                 ; стирание прежней стрелки и уменьшение индекса
                 PUSH DE
-                CALL @ArchiveRun.ClearSelectionMarker.Entry
+                CALL ArchiveRun.ClearSelectionMarker.Entry
                 POP DE
-                LD A, (@ArchiveRunState.Menu.Selected)
+                LD A, (ArchiveRunState.Menu.Selected)
                 DEC A
-                LD (@ArchiveRunState.Menu.Selected), A
+                LD (ArchiveRunState.Menu.Selected), A
 FinishKey:      EX AF, AF'
                 RET
 

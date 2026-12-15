@@ -119,7 +119,7 @@ def inspect():
     physical_text = texts[ROOT / physical_path]
     assert re.search(r'assert\s+\$\s*==\s*#A78F\b', physical_text, re.I)
     assert re.search(r'assert\s+\$\s*==\s*#A791\b', physical_text, re.I)
-    assert re.search(r'assert\s+SpeedWord\s*==\s*@ActionPanelSignedWord\.Value\.Value\b',
+    assert re.search(r'assert\s+SpeedWord\s*==\s*@?ActionPanelSignedWord\.Value\.Value\b',
                      texts[variable_path], re.I)
     targets = [index for index, row in enumerate(rows)
                if (row['structure'], row['field']) == ('FPanelSignedWord', 'Value')]

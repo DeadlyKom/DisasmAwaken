@@ -1,8 +1,8 @@
                 module Controls
                 module FillInteriorRowsDown
-                ; Документация [алгоритм и проверка](../../Docs/ControlsInteriorRows.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsInteriorRows.md)
                 ; -----------------------------------------
-                ; Заливка внутренних 30 байтов строк вниз с ограничением нижним краем
+                ; заливка внутренних 30 байтов строк вниз с ограничением нижним краем
                 ; исходная запись 22, банк 1, смещения #1211..#1219
                 ; In:
                 ;   HL и DE входного положения не задают, DE сохраняется
@@ -29,11 +29,11 @@
                 ; -----------------------------------------
                 ; сохранение номера первой строки в C перед чтением Mode
 Entry:          LD C, A
-                LD A, (@ControlsInteriorRowsState.Mode)
-                ; проверка нулевого Mode, последующий LD A,C сохраняет эти F
+                LD A, (ControlsInteriorRowsState.Mode)
+                ; проверка нулевого Mode, последующий LD A, C сохраняет эти F
                 AND A
                 LD A, C
-                JP @Controls.PrepareInteriorSpan.FillRowsDown
+                JP Controls.PrepareInteriorSpan.FillRowsDown
 
                 endmodule
                 endmodule

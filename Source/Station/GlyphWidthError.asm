@@ -1,9 +1,9 @@
                 module Station
                 module GlyphWidthError
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
-                ; Возврат кода 3 при переполнении или достижении относительной ширины окна
+                ; возврат кода 3 при переполнении или достижении относительной ширины окна
                 ; исходная запись 4, файловые смещения #4E71..#4E76
                 ; In:
                 ;   AF - A проверенная байтовая сумма ширин
@@ -21,8 +21,8 @@
                 ; -----------------------------------------
                 ; подготовка флагов отказа по байтовой сумме ширин
 Entry:          AND A
-                LD A, @GlyphStatus.Width
-                JP @Station.ReturnGlyph.Status
+                LD A, GlyphStatus.Width
+                JP Station.ReturnGlyph.Status
 
                 endmodule
                 endmodule

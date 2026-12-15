@@ -19,7 +19,6 @@
                 include "../Map/CenterMapView.asm"                              ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #0368
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #C368
                 include "../Map/SumSquares8.asm"
                 ent
@@ -27,7 +26,6 @@
                 disp #C38C
                 include "../Map/SelectNearestVisiblePoint.asm"                  ; (0) жёсткий порядок, последовательное исполнение
                 ent
-                assert $ == #040F
                 assert $ == #040F
                 disp #C40F
                 include "../Map/ReadStoredMapVariant.asm"                       ; (1) жёсткий порядок, последовательное исполнение
@@ -41,12 +39,10 @@
                 include "../Map/BuildMapSectorTable.asm"
                 ent
                 assert $ == #049B
-                assert $ == #049B
                 disp #C49B
                 include "../Map/BuildMapScreenTables.asm"
                 ent
                 assert $ == #04E5
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #C4E5
                 include "../Map/BuildVisibleMapPoints.asm"
                 ent
@@ -92,8 +88,6 @@
                 include "../Map/SelectBlinkingVariant.asm"
                 ent
                 assert $ == #0781
-                assert $ == #0781
-                assert $ == #0781
                 disp #C781
                 include "../Map/PrepareVariantResources.asm"
                 ent
@@ -102,11 +96,9 @@
                 include "../Map/SelectVariantResource.asm"
                 ent
                 assert $ == #0827
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 disp #C827
                 include "../Map/XorVariantPhase.asm"
                 ent
-                assert $ == #088F
                 assert $ == #088F
                 disp #C88F
                 include "../Map/FindSecondaryMapPoint.asm"
@@ -136,7 +128,6 @@
                 include "../Map/RefreshSecondaryPointOrder.asm"
                 ent
                 assert $ == #0A45
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 ; Unknown, сохранённые байты вне новых доказанных входов
                 disp #CA45
                 include "../Map/Data/VariantPath7.asm"
@@ -178,7 +169,6 @@
                 include "../Map/Resources/VariantSelected.asm"
                 ent
                 assert $ == #0DC3
-                assert $ == #0DC3
                 disp #CDC3
                 include "../Map/Resources/MarkerSelected.asm"
                 ent
@@ -203,11 +193,9 @@
                 include "../Map/Resources/MarkerStored.asm"
                 ent
                 assert $ == #10C3
-                assert $ == #10C3
                 disp #D0C3
                 include "../Map/SetupMapRasterWindow.asm"
                 ent
-                assert $ == #11AC
                 assert $ == #11AC
                 disp #D1AC
                 include "../Map/DrawMapPointChain.asm"
@@ -217,14 +205,13 @@
                 include "../Map/RasterizeMapLine.asm"
                 ent
                 assert $ == #1418
-                ; Заполнение до 16-байтовой границы таблицы масок ld1l
-                ; Документация [выравнивание масок](../../Docs/MapLine.md)
+                ; заполнение до 16-байтовой границы таблицы масок ld1l
+                ; документация [выравнивание масок](../../Docs/MapLine.md)
                 incbin "../Map/Resources/LineMaskAlignment.bin"
                 assert $ == #1420
                 disp #D420
                 include "../Map/Data/MapLineMasks.asm"
                 ent
-                assert $ == #1430
                 assert $ == #1430
                 disp #D430
                 include "../Map/BuildMapPointOutcodes.asm"
@@ -319,9 +306,6 @@
                 include "../Map/UnwindClipFrame.asm"
                 ent
                 assert $ == #1B63
-                assert $ == #1B63
-                assert $ == #1B63
-                assert $ == #1B63
                 disp #DB63
                 include "../Map/MultiplySigned16.asm"
                 ent
@@ -330,9 +314,8 @@
                 include "../Map/DivideSigned32To16.asm"
                 ent
                 assert $ == #1DB0
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
-                assert $ == #1DB0
-                ; Заполнение ADRXX00 перед младшей страницей таблицы отсечения l95
+                ; документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
+                ; заполнение ADRXX00 перед младшей страницей таблицы отсечения l95
                 incbin "../Map/Resources/ClipPageAlignment.bin"
                 assert $ == #1E00
                 disp #DE00
@@ -343,8 +326,7 @@
                 include "../Map/Data/CurrentMapChainPoint.asm"
                 ent
                 assert $ == #1E10
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
-                assert $ == #1E10
+                ; документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
                 disp #DE10
                 include "../Map/Data/ClipLowRow1.asm"
                 ent
@@ -353,17 +335,14 @@
                 include "../Map/Data/PreviousMapChainPoint.asm"
                 ent
                 assert $ == #1E20
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
-                assert $ == #1E20
+                ; документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
                 disp #DE20
                 include "../Map/Data/ClipLowRow2.asm"
                 ent
                 assert $ == #1E2B
-                assert $ == #1E2B
                 disp #DE2B
                 include "../Map/Data/MapLinePoints.asm"
                 ent
-                assert $ == #1E2F
                 assert $ == #1E2F
                 disp #DE2F
                 include "../Map/Data/ClipEndpoints.asm"
@@ -381,8 +360,7 @@
                 include "../Map/Data/MapLineMode.asm"
                 ent
                 assert $ == #1E3E
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
-                assert $ == #1E3E
+                ; документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
                 disp #DE3E
                 include "../Map/Data/ClipLowTail3.asm"
                 ent
@@ -395,13 +373,11 @@
                 include "../Map/Data/ClipLowRow6.asm"
                 ent
                 assert $ == #1E6B
-                assert $ == #1E6B
                 disp #DE6B
                 include "../Map/Data/ClipProducts.asm"
                 ent
                 assert $ == #1E7B
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
-                assert $ == #1E7B
+                ; документация [таблицы и сохранённые промежутки](../../Docs/MapClipTablePages.md)
                 disp #DE7B
                 include "../Map/Data/ClipLowTail7.asm"
                 ent
@@ -422,8 +398,6 @@
                 include "../Map/Data/ArcWorkspace.asm"
                 ent
                 assert $ == #1FC3
-                assert $ == #1FC3
-                assert $ == #1FC3
                 disp #DFC3
                 include "../Map/DrawClippedMapArc.asm"
                 ent
@@ -435,7 +409,6 @@
                 disp #E228
                 include "../Map/DrawClippedArcPair.asm"
                 ent
-                assert $ == #2248
                 assert $ == #2248
                 disp #E248
                 include "../Map/PrepareArcLeftEdge.asm"
@@ -449,8 +422,6 @@
                 include "../Map/LoadArcRasterInputs.asm"
                 ent
                 assert $ == #2289
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                assert $ == #2289
                 disp #E289
                 include "../Map/LoadHalfLimitArcInputs.asm"
                 ent
@@ -462,7 +433,6 @@
                 disp #E2AB
                 include "../Map/RasterizeArcEdges.asm"
                 ent
-                assert $ == #2514
                 assert $ == #2514
                 disp #E514
                 include "../Map/PrepareLeftRasterPoint.asm"
@@ -557,8 +527,8 @@
                 include "../Map/SeededSqrt16.asm"
                 ent
                 assert $ == #28BE
-                ; Заполнение ADRXX00 перед таблицей квадратов CIRCL_TB.dat
-                ; Документация [размещение таблиц](../../Docs/MapMath.md)
+                ; заполнение ADRXX00 перед таблицей квадратов CIRCL_TB.dat
+                ; документация [размещение таблиц](../../Docs/MapMath.md)
                 incbin "../Map/Resources/DistanceTableAlignment.bin"
                 assert $ == #2900
                 ; таблица квадратов, 256 младших и 256 старших байтов

@@ -1,9 +1,9 @@
                 module Text
                 module ApplyCondition
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
                 ; -----------------------------------------
-                ; Продолжение при ненулевом выражении либо пропуск строки или блока
+                ; продолжение при ненулевом выражении либо пропуск строки или блока
                 ; исходная запись 5, файловые смещения #0057..#007F
                 ; In:
                 ;   HL' у байта сразу после последнего слова выражения, оба байта доступны
@@ -35,30 +35,30 @@ Entry:          EXX
                 INC HL
                 INC HL
                 EXX
-                JR NZ, @Text.NextCommand.Entry                                  ; переход, если выражение ненулевое, исполнять ветвь
+                JR NZ, Text.NextCommand.Entry                                   ; переход, если выражение ненулевое, исполнять ветвь
 
                 ; проверка открывающей скобки непосредственно у текущего IX
-SkipBranch:     LD A, (IX + @ScriptConst.Cursor)
+SkipBranch:     LD A, (IX + ScriptConst.Cursor)
                 CP #7B
-                JR Z, @Text.ApplyCondition.FindClose                            ; переход, если текущий символ открывает блок, искать первую закрывающую скобку
+                JR Z, Text.ApplyCondition.FindClose                             ; переход, если текущий символ открывает блок, искать первую закрывающую скобку
 
                 ; проверка единственного допустимого CR перед открывающей скобкой
                 CP #0D
-                JR NZ, @Text.SkipLine.Entry                                     ; переход, если текущий символ не CR и не открывающая скобка, пропустить строку
+                JR NZ, Text.SkipLine.Entry                                      ; переход, если текущий символ не CR и не открывающая скобка, пропустить строку
 
                 ; проверка символа сразу после CR на открывающую скобку
-                LD A, (IX + @ScriptConst.NextChar)
+                LD A, (IX + ScriptConst.NextChar)
                 CP #7B
-                JR NZ, @Text.SkipLine.Entry                                     ; переход, если после CR нет открывающей скобки, пропустить строку
+                JR NZ, Text.SkipLine.Entry                                      ; переход, если после CR нет открывающей скобки, пропустить строку
 
                 INC IX
                 ; поиск первой закрывающей скобки без счётчика вложенности
 FindClose:      INC IX
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 CP #7D
-                JR NZ, @Text.ApplyCondition.FindClose                           ; переход, если текущий символ не закрывающая скобка, продолжить поиск
+                JR NZ, Text.ApplyCondition.FindClose                            ; переход, если текущий символ не закрывающая скобка, продолжить поиск
 
-                JR @Text.SkipLine.Entry
+                JR Text.SkipLine.Entry
 
                 endmodule
                 endmodule

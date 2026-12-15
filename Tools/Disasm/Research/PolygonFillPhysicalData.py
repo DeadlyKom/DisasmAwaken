@@ -77,7 +77,7 @@ def render(source,origin,table):
 def parse(text,origin,table):
     symbols={k.upper():v for k,v in json.loads((ROOT/'Tools/Disasm/Reports/Symbols.json').read_bytes()).items()}
     # Вычисление только документированного HIGH известного глобального адреса.
-    text=re.sub(r'HIGH\(@([A-Za-z_][A-Za-z0-9_.]*)\)',
+    text=re.sub(r'HIGH\(@?([A-Za-z_][A-Za-z0-9_.]*)\)',
                 lambda m:'#'+format((symbols[m[1].upper()]>>8)&255,'02X'),text)
     return parse_records(text,table,origin)
 

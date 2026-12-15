@@ -1,5 +1,5 @@
                 module ActionOtherContext
-                ; Документация [локальные поля контекста](../../../Docs/ActionLocalContextPhysicalData.md)
+                ; документация [локальные поля контекста](../../../Docs/ActionLocalContextPhysicalData.md)
                 assert $ == #9BC6
                 ; -----------------------------------------
                 ; исходная физическая запись Value

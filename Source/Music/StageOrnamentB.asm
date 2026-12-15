@@ -1,8 +1,8 @@
                 module Music
                 module StageOrnamentB
-                ; Документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
+                ; документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
                 ; -----------------------------------------
-                ; Применение отложенной позиции орнамента канала B
+                ; применение отложенной позиции орнамента канала B
                 ; исходная запись 10, файловые смещения #043C..#0446
                 ; In:
                 ;   HL, DE и C сохраняются, E=18 требуется для восстановления JR после отложенной команды
@@ -19,15 +19,15 @@
                 ;   позиция орнамента копируется без проверки его заголовка, последующий синтез не входит в локальный договор
                 ; -----------------------------------------
                 ; изменяемый JR пропускает команду позиции орнамента B, код 06 открывает её тело
-Entry:          JR @Music.StageEnvelopeAndNoise.Entry
+Entry:          JR Music.StageEnvelopeAndNoise.Entry
 
                 ; перенос ожидающей позиции орнамента в курсор синтеза канала B
                 LD A, #00
-                LD (@MusicChannelBState.OrnamentCursor), A
+                LD (MusicChannelBState.OrnamentCursor), A
                 ; выключение однократной команды позиции орнамента кодом JR из E
                 LD A, E
-                LD (@MusicChannelBState.OrnamentCommand), A
-                ; JP @Music.StageEnvelopeAndNoise.Entry, продолжение в StageEnvelopeAndNoise.asm
+                LD (MusicChannelBState.OrnamentCommand), A
+                ; JP Music.StageEnvelopeAndNoise.Entry, продолжение в StageEnvelopeAndNoise.asm
 
                 endmodule
                 endmodule

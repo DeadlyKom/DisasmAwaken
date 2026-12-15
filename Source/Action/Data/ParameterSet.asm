@@ -1,5 +1,5 @@
                 module ActionParameterSet
-                ; Документация [поля очереди и параметров](../../../Docs/ActionQueueParameterPhysicalData.md)
+                ; документация [поля очереди и параметров](../../../Docs/ActionQueueParameterPhysicalData.md)
                 ; LegacyHitPower [архивный потребитель и нынешнее чтение](../../../Docs/ActionLegacyHitPower.md)
                 assert $ == #9BA4
                 ; -----------------------------------------

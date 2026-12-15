@@ -1,9 +1,9 @@
                 module Station
                 module OpenEnvOptions
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
                 ; -----------------------------------------
-                ; Перенос окна установок среды в конец списка и восстановление его геометрии
+                ; перенос окна установок среды в конец списка и восстановление его геометрии
                 ; исходная запись 4, файловые смещения #47E3..#47E8
                 ; In:
                 ;   операнд индекса DrawEnvironmentPanel установлен загрузчиком в 41, действует договор RestoreItemBounds
@@ -22,8 +22,8 @@
                 ;   модель сверяет собственные исходные команды и каждый их шаг R, весь 512-байтовый список, поля записи и неизменность экрана
                 ; -----------------------------------------
                 ; выбор окна установок среды по обёртке Item41
-Entry:          LD HL, @Station.DrawEnvironmentPanel.Entry
-                JP @Station.RestoreItemBounds.Entry
+Entry:          LD HL, Station.DrawEnvironmentPanel.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

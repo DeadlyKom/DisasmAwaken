@@ -1,9 +1,9 @@
                 module Map
                 module SeekRasterRowUp
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [табличные координаты краёв и ограниченный поиск без замены SP](../../Docs/RasterPreparation.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [табличные координаты краёв и ограниченный поиск без замены SP](../../Docs/RasterPreparation.md)
                 ; -----------------------------------------
-                ; Обычный поиск до B строк вверх с включённой верхней границей
+                ; обычный поиск до B строк вверх с включённой верхней границей
                 ; исходная запись 7, файловые смещения #25E3..#2620
                 ; In:
                 ;   BC - B максимальное число шагов 0..255, входной C игнорируется, AF - A исходный относительный Y и сохраняемый F
@@ -35,7 +35,7 @@ Entry:          LD C, A
                 PUSH BC
                 ; поиск исходного адреса строки, изменяемый OR добавляет Column без переноса в старший адрес
                 LD L, A
-                LD H, @MapMarkerConst.RowHighPage
+                LD H, MapMarkerConst.RowHighPage
                 LD B, (HL)
                 INC H
                 LD A, (HL)
@@ -47,15 +47,15 @@ Entry:          LD C, A
                 PUSH BC
                 DEC B
                 INC B
-                JR Z, @Map.SeekRasterRowUp.RestoreInput                         ; переход, если исходное число шагов B равно нулю, восстановить AF и BC
+                JR Z, Map.SeekRasterRowUp.RestoreInput                          ; переход, если исходное число шагов B равно нулю, восстановить AF и BC
 
                 ; расчёт предыдущей пиксельной строки, состояние старого H определяет переход блока
 StepUp:         LD A, H
                 DEC H
                 AND #07
-                JR Z, @Map.SeekRasterRowUp.TestUpper                            ; переход, если у прежнего H младшие три разряда равнялись нулю, проверить верхнюю границу
+                JR Z, Map.SeekRasterRowUp.TestUpper                             ; переход, если у прежнего H младшие три разряда равнялись нулю, проверить верхнюю границу
 
-                DJNZ @Map.SeekRasterRowUp.StepUp
+                DJNZ Map.SeekRasterRowUp.StepUp
 
                 ; восстановление исходного B, заменённого C и полного входного AF перед обычным RET
 RestoreInput:   POP BC
@@ -68,26 +68,26 @@ TestUpper:      INC H
                 LD A, L
                 AND #E0
                 LD L, A
-                LD DE, (@MapState.UpperRow)
+                LD DE, (MapState.UpperRow)
                 OR A
                 SBC HL, DE
                 POP HL
-                JR Z, @Map.SeekRasterRowUp.RestoreInput                         ; переход, если текущая строка равна UpperRow, вернуть её без перехода выше
+                JR Z, Map.SeekRasterRowUp.RestoreInput                          ; переход, если текущая строка равна UpperRow, вернуть её без перехода выше
 
                 ; расчёт перехода к предыдущему восьмистрочному блоку после проверки верхней границы
                 DEC H
                 LD A, L
                 SUB #20
                 LD L, A
-                JR C, @Map.SeekRasterRowUp.CountStep                            ; переход, если вычитание 20 дало заём, адрес уже перешёл в предыдущую треть экрана
+                JR C, Map.SeekRasterRowUp.CountStep                             ; переход, если вычитание 20 дало заём, адрес уже перешёл в предыдущую треть экрана
 
                 ; коррекция H при переходе строки без займа младшего байта
                 LD A, H
                 ADD A, #08
                 LD H, A
-CountStep:      DJNZ @Map.SeekRasterRowUp.StepUp
+CountStep:      DJNZ Map.SeekRasterRowUp.StepUp
 
-                JR @Map.SeekRasterRowUp.RestoreInput
+                JR Map.SeekRasterRowUp.RestoreInput
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Station
                 module DrawHelpContents
-                ; Документация [рамки, действующие HELP-вызовы, прокрутка и байтовый предел наведения](../../Docs/HelpPanels.md)
+                ; документация [рамки, действующие HELP-вызовы, прокрутка и байтовый предел наведения](../../Docs/HelpPanels.md)
                 ; -----------------------------------------
-                ; Рамка списка разделов справки, сброс подсветки и пересчёт числа видимых CR-заголовков
+                ; рамка списка разделов справки, сброс подсветки и пересчёт числа видимых CR-заголовков
                 ; исходная запись 4, файловые смещения #0D07..#0D29
                 ; In:
                 ;   Entry с кодом LD HL требует HelpPanelState.ContentsIndex как индекс FInterfaceItem, штатно 22
@@ -28,30 +28,30 @@
                 ; чтение изменяемого индекса панели списка разделов
 Entry:          LD HL, #0000
                 ; рисование рамки и заголовка до изменения состояния подсветки
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; сброс прежней XOR-полосы, фон уже заменён рамкой и содержимым
                 LD A, #FF
-                LD (@PanelHoverState.IndexRow), A
+                LD (PanelHoverState.IndexRow), A
                 ; отключение переноса остатка заголовка при отказе ширины
-                CALL @Station.DisableTextWrap.Entry
+                CALL Station.DisableTextWrap.Entry
                 ; чтение верхнего CR-заголовка списка, младший байт выбирает запись
-                LD HL, (@HelpPanelState.ContentsTop)
+                LD HL, (HelpPanelState.ContentsTop)
                 ; выбор банка HELP с сохранением экранного бита
                 ; -----------------------------------------
                 ; RenderTitles принимает HL номера CR-заголовка, окно и Style подготовлены
                 ; рамка и сброс IndexRow пропущены, договор хвоста [действия справки](../../Docs/HelpPanelActions.md)
                 ; -----------------------------------------
 RenderTitles:   LD A, #17
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; печать CR-потока и расчёт числа строк в альтернативном AF
-                CALL @Help.PrintCrRecordAndRows.Entry
+                CALL Help.PrintCrRecordAndRows.Entry
                 ; возврат банка станции перед чтением альтернативного результата
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; получение числа строк, AF переключателя сохраняется в альтернативном наборе
                 EX AF, AF'
                 ; обновление байтового предела строк в исходном LD DE обработчика наведения
-                LD (@HelpPanelState.VisibleTitles), A
+                LD (HelpPanelState.VisibleTitles), A
                 RET
 
                 endmodule

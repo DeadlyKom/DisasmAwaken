@@ -1,7 +1,7 @@
                 module Station
                 module DrawGlyphEdge2
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
                 ; XOR строк глифа, сдвиг вправо на 2 пикселей, только крайний байт экрана
                 ; исходная запись 4, файловые смещения #51DE..#521F
@@ -82,7 +82,7 @@ Rows1:          LD A, (DE)
                 XOR (HL)
                 LD (HL), A
                 EXX
-                JP @Station.ReturnGlyph.Entry
+                JP Station.ReturnGlyph.Entry
 
                 endmodule
                 endmodule

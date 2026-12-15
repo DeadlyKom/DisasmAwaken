@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module CompareFighterPositions
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [прямой вход, сохранённые C и IX](../../Docs/ArchiveEngineAnimation.md#прямой-договор-сравнения-положений)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [прямой вход, сохранённые C и IX](../../Docs/ArchiveEngineAnimation.md#прямой-договор-сравнения-положений)
                 ; -----------------------------------------
                 ; разведение близких бойцов по X при равных базовых Y
                 ; In:
@@ -35,48 +35,48 @@
                 ;   итоговые Z и Carry не являются общими признаками изменения положения или запроса разворота
                 ; -----------------------------------------
                 ; сравнение базовых вертикальных координат
-Entry:          LD A, (@ArchiveFighters.First.PositionY)
+Entry:          LD A, (ArchiveFighters.First.PositionY)
                 LD B, A
-                LD A, (@ArchiveFighters.Second.PositionY)
+                LD A, (ArchiveFighters.Second.PositionY)
                 CP B
-                JP NZ, @ArchiveEngine.ReconcileFacing.Entry                     ; переход, если базовые Y различаются, проверить стороны бойцов
+                JP NZ, ArchiveEngine.ReconcileFacing.Entry                      ; переход, если базовые Y различаются, проверить стороны бойцов
 
                 ; выбор порядка бойцов по X
-                LD A, (@ArchiveFighters.Second.PositionX)
+                LD A, (ArchiveFighters.Second.PositionX)
                 LD B, A
-                LD A, (@ArchiveFighters.First.PositionX)
+                LD A, (ArchiveFighters.First.PositionX)
                 LD C, A
                 CP B
-                JR C, @ArchiveEngine.CompareFighterPositions.FirstAtLeft        ; переход, если первый боец левее второго
+                JR C, ArchiveEngine.CompareFighterPositions.FirstAtLeft         ; переход, если первый боец левее второго
 
                 ; расчёт расстояния, первый боец справа или на том же X
                 LD A, C
                 SUB B
-                CP @ArchiveEngineConst.ApartThreshold
+                CP ArchiveEngineConst.ApartThreshold
                 RET NC                                                          ; выход, если расстояние не меньше ApartThreshold
 
                 ; проверка движения первого и второго бойцов перед раздвижением
-                LD A, (@ArchiveFighters.First.MoveX.Low)
+                LD A, (ArchiveFighters.First.MoveX.Low)
                 OR A
-                CALL NZ, @ArchiveEngine.MoveFirstApartRight.Entry               ; вызов, если первый боец движется, сдвинуть его вправо
-                LD A, (@ArchiveFighters.Second.MoveX.Low)
+                CALL NZ, ArchiveEngine.MoveFirstApartRight.Entry                ; вызов, если первый боец движется, сдвинуть его вправо
+                LD A, (ArchiveFighters.Second.MoveX.Low)
                 OR A
-                CALL NZ, @ArchiveEngine.MoveSecondApartLeft.Entry               ; вызов, если второй боец движется, сдвинуть его влево
+                CALL NZ, ArchiveEngine.MoveSecondApartLeft.Entry                ; вызов, если второй боец движется, сдвинуть его влево
                 RET
 
                 ; расчёт расстояния, первый боец слева
 FirstAtLeft:    LD A, B
                 SUB C
-                CP @ArchiveEngineConst.ApartThreshold
+                CP ArchiveEngineConst.ApartThreshold
                 RET NC                                                          ; выход, если расстояние не меньше ApartThreshold
 
                 ; проверка движения обоих бойцов для обратного порядка
-                LD A, (@ArchiveFighters.First.MoveX.Low)
+                LD A, (ArchiveFighters.First.MoveX.Low)
                 OR A
-                CALL NZ, @ArchiveEngine.MoveFirstApartLeft.Entry                ; вызов, если первый боец движется, сдвинуть его влево
-                LD A, (@ArchiveFighters.Second.MoveX.Low)
+                CALL NZ, ArchiveEngine.MoveFirstApartLeft.Entry                 ; вызов, если первый боец движется, сдвинуть его влево
+                LD A, (ArchiveFighters.Second.MoveX.Low)
                 OR A
-                CALL NZ, @ArchiveEngine.MoveSecondApartRight.Entry              ; вызов, если второй боец движется, сдвинуть его вправо
+                CALL NZ, ArchiveEngine.MoveSecondApartRight.Entry               ; вызов, если второй боец движется, сдвинуть его вправо
                 RET
 
                 endmodule

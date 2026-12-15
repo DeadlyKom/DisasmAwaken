@@ -1,6 +1,6 @@
                 module ChooseFighter1
-                ; Документация [экран выбора](../../../Docs/ChooseFighterScreens.md)
-                ; Метки задают смещения файла, адрес загрузки игре здесь не назначается.
+                ; документация [экран выбора](../../../Docs/ChooseFighterScreens.md)
+                ; метки задают смещения файла, адрес загрузки игре здесь не назначается.
                 assert $ == #1800
 Row00:          FChooseScreenAttributes {
                     #07,                                                        ; Column00, ink=7, paper=0, bright=0, flash=0

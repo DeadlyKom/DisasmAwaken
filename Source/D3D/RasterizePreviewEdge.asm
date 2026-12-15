@@ -1,9 +1,9 @@
                 module D3D
                 module RasterizePreviewEdge
                 ; [Домены изменяемых opcode линии](../../Docs/ModifiedOpcodeDomains.md#четыре-рисователя-линий)
-                ; Документация [формула точек, физические параметры, четыре ветви, режимы, точные регистры и проверка bitmap](../../Docs/PreviewEdgeRaster.md)
+                ; документация [формула точек, физические параметры, четыре ветви, режимы, точные регистры и проверка bitmap](../../Docs/PreviewEdgeRaster.md)
                 ; -----------------------------------------
-                ; Растровое ребро с исключённым концом, четырьмя ветвями, режимами XOR/OR/AND и точными флагами
+                ; растровое ребро с исключённым концом, четырьмя ветвями, режимами XOR/OR/AND и точными флагами
                 ; исходная запись 6, банк 4, файловые смещения #1E1C..#1F45
                 ; In:
                 ;   PreviewEdgeEndpoints.Value.StartPoint и EndPoint содержат слова, младший байт колонка, старший строка
@@ -14,11 +14,11 @@
                 ;   CPU-стек не пересекает экран и изменяемый код, повторный вход в общий код opcode исключён
                 ;   HL, DE, BC, AF не задают координаты, их входной контекст сохраняется только в указанных случаях раннего выхода
                 ; Out:
-                ;   для разных концов HL содержит адрес исключённого конца, DE содержит D=max(dx,dy), E=min(dx,dy), BC содержит B=0 и C маску конца
+                ;   для разных концов HL содержит адрес исключённого конца, DE содержит D=max(dx, dy), E=min(dx, dy), BC содержит B=0 и C маску конца
                 ;   C является одноразрядной маской для XOR и OR либо её инверсией для AND
                 ;   AF пологой ветви содержит A равный конечному экранному байту, F от последнего поворота маски, смены колонки либо строки
                 ;   AF крутой ветви принадлежит расчёту последнего перехода строки, A не является возвращаемым пикселем
-                ;   HL', DE', BC' сохраняются, AF' содержит A'=floor(max(dx,dy)/2), F' точного последнего действия накопителя ошибки, маски либо колонки
+                ;   HL', DE', BC' сохраняются, AF' содержит A'=floor(max(dx, dy)/2), F' точного последнего действия накопителя ошибки, маски либо колонки
                 ;   полные формулы AF и AF' приведены в registers, row_context, column_context независимой модели
                 ;   IX, IY, I, IFF и IM сохраняются, SP после RET равен входному+2, CPU-стек не записывается
                 ;   при совпавших словах концов HL=0, DE равен слову конца, BC, A и весь альтернативный набор сохранены, F=42
@@ -36,11 +36,11 @@
                 ;   проверка включает настоящую подготовку таблиц, весь bitmap и точные основные и альтернативные AF, не аппаратные IRQ
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Концы и нормализация строк
+                ; концы и нормализация строк
                 ; -----------------------------------------
                 ; чтение двух физических слов концов отрезка
-Entry:          LD HL, (@PreviewEdgeEndpoints.Value.StartPoint)
-                LD DE, (@PreviewEdgeEndpoints.Value.EndPoint)
+Entry:          LD HL, (PreviewEdgeEndpoints.Value.StartPoint)
+                LD DE, (PreviewEdgeEndpoints.Value.EndPoint)
                 ; очистка Carry перед сравнением полных координатных слов
                 OR A
                 ; проверка полного совпадения концов без рисования одной точки
@@ -52,7 +52,7 @@ Entry:          LD HL, (@PreviewEdgeEndpoints.Value.StartPoint)
                 ; расчёт разности строк для выбора начала с меньшей строкой
                 LD A, D
                 SUB H
-                JR NC, @D3D.RasterizePreviewEdge.RowsReady                      ; переход, если строка второго конца не меньше первой, перестановка не нужна
+                JR NC, D3D.RasterizePreviewEdge.RowsReady                       ; переход, если строка второго конца не меньше первой, перестановка не нужна
 
                 ; перестановка концов и расчёт модуля разности строк
                 EX DE, HL
@@ -61,24 +61,24 @@ Entry:          LD HL, (@PreviewEdgeEndpoints.Value.StartPoint)
 RowsReady:      LD D, A
                 ; расчёт индекса пиксельного бита начала внутри экранного байта
                 LD A, L
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 ; добавление подготовленного B0 либо B8 к индексу маски
 MaskIndex:      ADD A, #00
                 LD C, A
                 ; расчёт полного адреса исходной маски с переносом младшей суммы
-                LD A, @PreviewEdgeRasterConst.MaskPage
+                LD A, PreviewEdgeRasterConst.MaskPage
                 ADC A, #00
                 LD B, A
                 ; чтение выбранной маски и временное сохранение её в AF'
                 LD A, (BC)
                 EX AF, AF'
                 ; -----------------------------------------
-                ; Экранный адрес начала
+                ; экранный адрес начала
                 ; -----------------------------------------
                 ; сохранение относительной колонки и выбор строки таблиц
                 LD C, L
                 LD L, H
-                LD H, @PreviewEdgeRasterConst.RowHighPage
+                LD H, PreviewEdgeRasterConst.RowHighPage
                 ; чтение старшего и младшего байтов адреса строки
                 LD B, (HL)
                 INC H
@@ -96,14 +96,14 @@ MaskIndex:      ADD A, #00
                 EX AF, AF'
                 ; расчёт разности начальной и конечной колонок
                 SUB E
-                JR C, @D3D.RasterizePreviewEdge.Right                           ; переход, если начальная колонка меньше конечной, рисовать вправо
+                JR C, D3D.RasterizePreviewEdge.Right                            ; переход, если начальная колонка меньше конечной, рисовать вправо
 
                 ; проверка выбора главной оси для движения влево
                 CP D
-                JR C, @D3D.RasterizePreviewEdge.LeftSteep                       ; переход, если длина по колонкам меньше длины по строкам, выбрать крутую ветвь
+                JR C, D3D.RasterizePreviewEdge.LeftSteep                        ; переход, если длина по колонкам меньше длины по строкам, выбрать крутую ветвь
 
                 ; -----------------------------------------
-                ; Пологая ветвь влево
+                ; пологая ветвь влево
                 ; -----------------------------------------
                 ; сохранение главной длины в D и B, малой длины в E
                 LD E, D
@@ -114,30 +114,30 @@ MaskIndex:      ADD A, #00
                 ; сохранение накопителя ошибки в альтернативном AF
                 EX AF, AF'
                 ; чтение байта пиксельной операции из физического экземпляра режима
-                LD A, (@PreviewEdgeMode.Value.PixelOpcode)
+                LD A, (PreviewEdgeMode.Value.PixelOpcode)
                 ; обновление opcode NOP выбранной ветви на подготовленный AND, XOR либо OR
-                LD (@PreviewEdgeRasterState.LeftFlatOp), A
+                LD (PreviewEdgeRasterState.LeftFlatOp), A
                 ; чтение opcode перехода по границе байта, C для прямой маски, NC для инверсной
-                LD A, (@PreviewEdgeMode.Value.BoundaryOpcode)
+                LD A, (PreviewEdgeMode.Value.BoundaryOpcode)
                 ; обновление opcode условного перехода без изменения его смещения
-                LD (@PreviewEdgeRasterState.LeftFlatJump), A
+                LD (PreviewEdgeRasterState.LeftFlatJump), A
 LeftFlatLoop:   LD A, (HL)
                 ; пиксельная операция над накопленным байтом, исходный NOP заменяется выбранной ветвью
 LeftFlatOp:     NOP
                 ; циклическое продвижение маски на одну колонку в выбранном направлении
                 RLC C
                 ; исходный JR C в режиме AND меняется на JR NC, направление границы связано с инверсией маски
-LeftFlatJump:   JR C, @D3D.RasterizePreviewEdge.LeftFlatByte                    ; переход, если Carry установлен, перейти к соседнему экранному байту
+LeftFlatJump:   JR C, D3D.RasterizePreviewEdge.LeftFlatByte                     ; переход, если Carry установлен, перейти к соседнему экранному байту
 
                 ; выбор накопителя ошибки вместо текущего экранного байта
 LeftFlatError:  EX AF, AF'
                 ; вычитание малой длины из ошибки пологой ветви
                 SUB E
-                JR C, @D3D.RasterizePreviewEdge.LeftFlatRow                     ; переход, если ошибка дала заём, продвинуть строку
+                JR C, D3D.RasterizePreviewEdge.LeftFlatRow                      ; переход, если ошибка дала заём, продвинуть строку
 
                 ; восстановление экранного байта после шага без смены строки
                 EX AF, AF'
-                DJNZ @D3D.RasterizePreviewEdge.LeftFlatOp
+                DJNZ D3D.RasterizePreviewEdge.LeftFlatOp
 
                 LD (HL), A
                 RET
@@ -148,7 +148,7 @@ LeftFlatByte:   LD (HL), A
                 DEC L
                 ; чтение нового байта для последующего накопления пикселей
                 LD A, (HL)
-                JP @D3D.RasterizePreviewEdge.LeftFlatError
+                JP D3D.RasterizePreviewEdge.LeftFlatError
 
                 ; восстановление ошибки добавлением главной длины после заёма
 LeftFlatRow:    ADD A, D
@@ -158,28 +158,28 @@ LeftFlatRow:    ADD A, D
                 INC H
                 LD A, H
                 ; проверка остатка строки внутри восьмистрочного знакоместа
-                AND @ScreenConst.PixelOffsetMask
-                JP NZ, @D3D.RasterizePreviewEdge.LeftFlatRead                   ; переход, если граница восьми строк не достигнута, адрес строки готов
+                AND ScreenConst.PixelOffsetMask
+                JP NZ, D3D.RasterizePreviewEdge.LeftFlatRead                    ; переход, если граница восьми строк не достигнута, адрес строки готов
 
                 ; расчёт следующей строки знакомест через младший адрес
                 LD A, L
                 ; добавление 32 байтов к младшему экранному адресу
-                ADD A, @ScreenConst.ByteColumns
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
-                JR C, @D3D.RasterizePreviewEdge.LeftFlatRead                    ; переход, если младший адрес переполнился, переход в следующую часть экрана уже готов
+                JR C, D3D.RasterizePreviewEdge.LeftFlatRead                     ; переход, если младший адрес переполнился, переход в следующую часть экрана уже готов
 
                 ; коррекция старшего адреса внутри текущей части экрана
                 LD A, H
                 ; вычитание восьми старших адресных шагов после границы знакоместа
-                SUB @ScreenConst.PixelsPerChar
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
 LeftFlatRead:   LD A, (HL)
-                DJNZ @D3D.RasterizePreviewEdge.LeftFlatOp
+                DJNZ D3D.RasterizePreviewEdge.LeftFlatOp
 
                 RET
 
                 ; -----------------------------------------
-                ; Крутая ветвь влево
+                ; крутая ветвь влево
                 ; -----------------------------------------
                 ; сохранение малой длины по колонкам и главной длины по строкам
 LeftSteep:      LD E, A
@@ -189,13 +189,13 @@ LeftSteep:      LD E, A
                 SRL A
                 EX AF, AF'
                 ; чтение байта пиксельной операции из физического экземпляра режима
-                LD A, (@PreviewEdgeMode.Value.PixelOpcode)
+                LD A, (PreviewEdgeMode.Value.PixelOpcode)
                 ; обновление opcode NOP выбранной ветви на подготовленный AND, XOR либо OR
-                LD (@PreviewEdgeRasterState.LeftSteepOp), A
+                LD (PreviewEdgeRasterState.LeftSteepOp), A
                 ; чтение opcode перехода по границе байта, C для прямой маски, NC для инверсной
-                LD A, (@PreviewEdgeMode.Value.BoundaryOpcode)
+                LD A, (PreviewEdgeMode.Value.BoundaryOpcode)
                 ; обновление opcode условного перехода без изменения его смещения
-                LD (@PreviewEdgeRasterState.LeftSteepJump), A
+                LD (PreviewEdgeRasterState.LeftSteepJump), A
 LeftSteepLoop:  LD A, (HL)
                 ; пиксельная операция текущей строки, исходный NOP заранее заменён рабочим opcode
 LeftSteepOp:    NOP
@@ -205,55 +205,55 @@ LeftSteepOp:    NOP
                 INC H
                 LD A, H
                 ; проверка остатка строки внутри восьмистрочного знакоместа
-                AND @ScreenConst.PixelOffsetMask
-                JP NZ, @D3D.RasterizePreviewEdge.LeftSteepError                 ; переход, если граница восьми строк не достигнута, адрес строки готов
+                AND ScreenConst.PixelOffsetMask
+                JP NZ, D3D.RasterizePreviewEdge.LeftSteepError                  ; переход, если граница восьми строк не достигнута, адрес строки готов
 
                 ; расчёт следующей строки знакомест через младший адрес
                 LD A, L
                 ; добавление 32 байтов к младшему экранному адресу
-                ADD A, @ScreenConst.ByteColumns
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
-                JR C, @D3D.RasterizePreviewEdge.LeftSteepError                  ; переход, если младший адрес переполнился, переход в следующую часть экрана уже готов
+                JR C, D3D.RasterizePreviewEdge.LeftSteepError                   ; переход, если младший адрес переполнился, переход в следующую часть экрана уже готов
 
                 ; коррекция старшего адреса внутри текущей части экрана
                 LD A, H
                 ; вычитание восьми старших адресных шагов после границы знакоместа
-                SUB @ScreenConst.PixelsPerChar
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; выбор накопителя ошибки после продвижения экранной строки
 LeftSteepError: EX AF, AF'
                 ; вычитание малой длины для решения о сдвиге колонки
                 SUB E
-                JR NC, @D3D.RasterizePreviewEdge.LeftSteepNext                  ; переход, если ошибка не дала заёма, колонку не менять
+                JR NC, D3D.RasterizePreviewEdge.LeftSteepNext                   ; переход, если ошибка не дала заёма, колонку не менять
 
                 ; восстановление ошибки добавлением главной длины
                 ADD A, D
                 ; сдвиг маски на следующую колонку после заёма ошибки
                 RLC C
                 ; режим AND заменяет исходный JR C на JR NC
-LeftSteepJump:  JR C, @D3D.RasterizePreviewEdge.LeftSteepByte                   ; переход, если Carry установлен, изменить байтовую колонку
+LeftSteepJump:  JR C, D3D.RasterizePreviewEdge.LeftSteepByte                    ; переход, если Carry установлен, изменить байтовую колонку
 
                 ; восстановление рабочего AF после решения по колонке
 LeftSteepNext:  EX AF, AF'
-                DJNZ @D3D.RasterizePreviewEdge.LeftSteepLoop
+                DJNZ D3D.RasterizePreviewEdge.LeftSteepLoop
 
                 RET
 
                 ; изменение байтовой колонки на единицу при переходе пиксельного бита через край
 LeftSteepByte:  DEC L
                 EX AF, AF'
-                DJNZ @D3D.RasterizePreviewEdge.LeftSteepLoop
+                DJNZ D3D.RasterizePreviewEdge.LeftSteepLoop
 
                 RET
 
                 ; -----------------------------------------
-                ; Выбор ветви вправо
+                ; выбор ветви вправо
                 ; -----------------------------------------
                 ; расчёт модуля отрицательной разности колонок
 Right:          NEG
                 ; проверка главной оси для движения вправо
                 CP D
-                JR C, @D3D.RasterizePreviewEdge.RightSteep                      ; переход, если длина по колонкам меньше длины по строкам, выбрать крутую ветвь
+                JR C, D3D.RasterizePreviewEdge.RightSteep                       ; переход, если длина по колонкам меньше длины по строкам, выбрать крутую ветвь
 
                 ; сохранение главной и малой длин пологого ребра вправо
                 LD E, D
@@ -263,30 +263,30 @@ Right:          NEG
                 SRL A
                 EX AF, AF'
                 ; чтение байта пиксельной операции из физического экземпляра режима
-                LD A, (@PreviewEdgeMode.Value.PixelOpcode)
+                LD A, (PreviewEdgeMode.Value.PixelOpcode)
                 ; обновление opcode NOP выбранной ветви на подготовленный AND, XOR либо OR
-                LD (@PreviewEdgeRasterState.RightFlatOp), A
+                LD (PreviewEdgeRasterState.RightFlatOp), A
                 ; чтение opcode перехода по границе байта, C для прямой маски, NC для инверсной
-                LD A, (@PreviewEdgeMode.Value.BoundaryOpcode)
+                LD A, (PreviewEdgeMode.Value.BoundaryOpcode)
                 ; обновление opcode условного перехода без изменения его смещения
-                LD (@PreviewEdgeRasterState.RightFlatJump), A
+                LD (PreviewEdgeRasterState.RightFlatJump), A
 RightFlatLoop:  LD A, (HL)
                 ; пиксельная операция над накопленным байтом, исходный NOP заменяется выбранной ветвью
 RightFlatOp:    NOP
                 ; циклическое продвижение маски на одну колонку в выбранном направлении
                 RRC C
                 ; исходный JR C в режиме AND меняется на JR NC, направление границы связано с инверсией маски
-RightFlatJump:  JR C, @D3D.RasterizePreviewEdge.RightFlatByte                   ; переход, если Carry установлен, перейти к соседнему экранному байту
+RightFlatJump:  JR C, D3D.RasterizePreviewEdge.RightFlatByte                    ; переход, если Carry установлен, перейти к соседнему экранному байту
 
                 ; выбор накопителя ошибки вместо текущего экранного байта
 RightFlatError: EX AF, AF'
                 ; вычитание малой длины из ошибки пологой ветви
                 SUB E
-                JR C, @D3D.RasterizePreviewEdge.RightFlatRow                    ; переход, если ошибка дала заём, продвинуть строку
+                JR C, D3D.RasterizePreviewEdge.RightFlatRow                     ; переход, если ошибка дала заём, продвинуть строку
 
                 ; восстановление экранного байта после шага без смены строки
                 EX AF, AF'
-                DJNZ @D3D.RasterizePreviewEdge.RightFlatOp
+                DJNZ D3D.RasterizePreviewEdge.RightFlatOp
 
                 LD (HL), A
                 RET
@@ -297,7 +297,7 @@ RightFlatByte:  LD (HL), A
                 INC L
                 ; чтение нового байта для последующего накопления пикселей
                 LD A, (HL)
-                JP @D3D.RasterizePreviewEdge.RightFlatError
+                JP D3D.RasterizePreviewEdge.RightFlatError
 
                 ; восстановление ошибки добавлением главной длины после заёма
 RightFlatRow:   ADD A, D
@@ -307,28 +307,28 @@ RightFlatRow:   ADD A, D
                 INC H
                 LD A, H
                 ; проверка остатка строки внутри восьмистрочного знакоместа
-                AND @ScreenConst.PixelOffsetMask
-                JP NZ, @D3D.RasterizePreviewEdge.RightFlatRead                  ; переход, если граница восьми строк не достигнута, адрес строки готов
+                AND ScreenConst.PixelOffsetMask
+                JP NZ, D3D.RasterizePreviewEdge.RightFlatRead                   ; переход, если граница восьми строк не достигнута, адрес строки готов
 
                 ; расчёт следующей строки знакомест через младший адрес
                 LD A, L
                 ; добавление 32 байтов к младшему экранному адресу
-                ADD A, @ScreenConst.ByteColumns
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
-                JR C, @D3D.RasterizePreviewEdge.RightFlatRead                   ; переход, если младший адрес переполнился, переход в следующую часть экрана уже готов
+                JR C, D3D.RasterizePreviewEdge.RightFlatRead                    ; переход, если младший адрес переполнился, переход в следующую часть экрана уже готов
 
                 ; коррекция старшего адреса внутри текущей части экрана
                 LD A, H
                 ; вычитание восьми старших адресных шагов после границы знакоместа
-                SUB @ScreenConst.PixelsPerChar
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
 RightFlatRead:  LD A, (HL)
-                DJNZ @D3D.RasterizePreviewEdge.RightFlatOp
+                DJNZ D3D.RasterizePreviewEdge.RightFlatOp
 
                 RET
 
                 ; -----------------------------------------
-                ; Крутая ветвь вправо
+                ; крутая ветвь вправо
                 ; -----------------------------------------
                 ; сохранение главной и малой длин крутого ребра вправо
 RightSteep:     LD E, A
@@ -338,13 +338,13 @@ RightSteep:     LD E, A
                 SRL A
                 EX AF, AF'
                 ; чтение байта пиксельной операции из физического экземпляра режима
-                LD A, (@PreviewEdgeMode.Value.PixelOpcode)
+                LD A, (PreviewEdgeMode.Value.PixelOpcode)
                 ; обновление opcode NOP выбранной ветви на подготовленный AND, XOR либо OR
-                LD (@PreviewEdgeRasterState.RightSteepOp), A
+                LD (PreviewEdgeRasterState.RightSteepOp), A
                 ; чтение opcode перехода по границе байта, C для прямой маски, NC для инверсной
-                LD A, (@PreviewEdgeMode.Value.BoundaryOpcode)
+                LD A, (PreviewEdgeMode.Value.BoundaryOpcode)
                 ; обновление opcode условного перехода без изменения его смещения
-                LD (@PreviewEdgeRasterState.RightSteepJump), A
+                LD (PreviewEdgeRasterState.RightSteepJump), A
 RightSteepLoop: LD A, (HL)
                 ; пиксельная операция текущей строки, исходный NOP заранее заменён рабочим opcode
 RightSteepOp:   NOP
@@ -354,44 +354,44 @@ RightSteepOp:   NOP
                 INC H
                 LD A, H
                 ; проверка остатка строки внутри восьмистрочного знакоместа
-                AND @ScreenConst.PixelOffsetMask
-                JP NZ, @D3D.RasterizePreviewEdge.RightSteepError                ; переход, если граница восьми строк не достигнута, адрес строки готов
+                AND ScreenConst.PixelOffsetMask
+                JP NZ, D3D.RasterizePreviewEdge.RightSteepError                 ; переход, если граница восьми строк не достигнута, адрес строки готов
 
                 ; расчёт следующей строки знакомест через младший адрес
                 LD A, L
                 ; добавление 32 байтов к младшему экранному адресу
-                ADD A, @ScreenConst.ByteColumns
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
-                JR C, @D3D.RasterizePreviewEdge.RightSteepError                 ; переход, если младший адрес переполнился, переход в следующую часть экрана уже готов
+                JR C, D3D.RasterizePreviewEdge.RightSteepError                  ; переход, если младший адрес переполнился, переход в следующую часть экрана уже готов
 
                 ; коррекция старшего адреса внутри текущей части экрана
                 LD A, H
                 ; вычитание восьми старших адресных шагов после границы знакоместа
-                SUB @ScreenConst.PixelsPerChar
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; выбор накопителя ошибки после продвижения экранной строки
 RightSteepError:EX AF, AF'
                 ; вычитание малой длины для решения о сдвиге колонки
                 SUB E
-                JR NC, @D3D.RasterizePreviewEdge.RightSteepNext                 ; переход, если ошибка не дала заёма, колонку не менять
+                JR NC, D3D.RasterizePreviewEdge.RightSteepNext                  ; переход, если ошибка не дала заёма, колонку не менять
 
                 ; восстановление ошибки добавлением главной длины
                 ADD A, D
                 ; сдвиг маски на следующую колонку после заёма ошибки
                 RRC C
                 ; режим AND заменяет исходный JR C на JR NC
-RightSteepJump: JR C, @D3D.RasterizePreviewEdge.RightSteepByte                  ; переход, если Carry установлен, изменить байтовую колонку
+RightSteepJump: JR C, D3D.RasterizePreviewEdge.RightSteepByte                   ; переход, если Carry установлен, изменить байтовую колонку
 
                 ; восстановление рабочего AF после решения по колонке
 RightSteepNext: EX AF, AF'
-                DJNZ @D3D.RasterizePreviewEdge.RightSteepLoop
+                DJNZ D3D.RasterizePreviewEdge.RightSteepLoop
 
                 RET
 
                 ; изменение байтовой колонки на единицу при переходе пиксельного бита через край
 RightSteepByte: INC L
                 EX AF, AF'
-                DJNZ @D3D.RasterizePreviewEdge.RightSteepLoop
+                DJNZ D3D.RasterizePreviewEdge.RightSteepLoop
 
                 RET
 

@@ -1,8 +1,8 @@
                 module Station
                 module InstallMissionOfferCallback
-                ; Документация [отложенная цель, развилка геометрии и активации, внешний возврат и сохранённый SP IRQ](../../Docs/DeferredActionAdapters.md)
+                ; документация [отложенная цель, развилка геометрии и активации, внешний возврат и сохранённый SP IRQ](../../Docs/DeferredActionAdapters.md)
                 ; -----------------------------------------
-                ; Установка отложенной цели RefreshMissionOfferPanels через общий обработчик активации элемента
+                ; установка отложенной цели RefreshMissionOfferPanels через общий обработчик активации элемента
                 ; исходная запись 4, файловые смещения #4A33..#4A3C
                 ; In:
                 ;   HL входа не является параметром, DE индекс выбранного элемента, BC сохраняемый контекст, AF селектор общего действия
@@ -32,12 +32,12 @@
                 ;   новый callback не подменяет немедленную ветвь A=0, она по-прежнему меняет геометрию и возвращает Carry
                 ; -----------------------------------------
                 ; переход к собственному установщику callback без создания нового CPU-кадра
-Entry:          JP @Station.InstallMissionOfferCallback.BindCallback
+Entry:          JP Station.InstallMissionOfferCallback.BindCallback
 
                 ; выбор отложенной цели RefreshMissionOfferPanels вместо входного HL
-BindCallback:   LD HL, @Station.RefreshMissionOfferPanels.Entry
+BindCallback:   LD HL, Station.RefreshMissionOfferPanels.Entry
                 ; передача цели общему действию, выполнение цели откладывается до внешнего вызова callback
-                CALL @Station.ActivateInterfaceCallback.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

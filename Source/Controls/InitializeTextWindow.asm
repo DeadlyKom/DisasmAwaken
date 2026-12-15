@@ -1,8 +1,8 @@
                 module Controls
                 module InitializeTextWindow
-                ; Документация [вывод текстового окна](../../Docs/ControlsTextDisplay.md)
+                ; документация [вывод текстового окна](../../Docs/ControlsTextDisplay.md)
                 ; -----------------------------------------
-                ; Сброс курсоров очереди и настройка тридцати строк стековой прокрутки
+                ; сброс курсоров очереди и настройка тридцати строк стековой прокрутки
                 ; исходная запись 23, банк 1, смещения #1130..#1177
                 ; In:
                 ;   HL, DE, BC, AF, IX входных аргументов не задают
@@ -19,25 +19,25 @@
                 ; -----------------------------------------
                 ; сброс активной строки без очистки физических записей очереди
 Entry:          LD HL, #0000
-                LD (@ControlsTextDisplayState.ActiveString), HL
+                LD (ControlsTextDisplayState.ActiveString), HL
                 ; установка курсора перед первым элементом, потребитель сначала прибавляет два
                 LD HL, #EC7E
-                LD (@ControlsTextDisplayState.ReadCursor), HL
+                LD (ControlsTextDisplayState.ReadCursor), HL
                 INC HL
                 INC HL
-                LD (@ControlsTextQueueState.WriteCursor), HL
+                LD (ControlsTextQueueState.WriteCursor), HL
                 ; подготовка обхода операндов 30 развёрнутых копирований по 20 байтов кода
-                LD IX, @ControlsScrollPatchConst.CursorSeed
-                LD BC, @ControlsScrollPatchConst.Stride
+                LD IX, ControlsScrollPatchConst.CursorSeed
+                LD BC, ControlsScrollPatchConst.Stride
                 LD HL, #5074
                 LD DE, #5060
                 LD A, #1E
                 ; обновление пары адресов источника и вершины стека назначения текущей растровой строки
-PatchRow:       ADD IX, BC
-                LD (IX + @ControlsScrollPatchConst.SourceLow), L
-                LD (IX + @ControlsScrollPatchConst.SourceHigh), H
-                LD (IX + @ControlsScrollPatchConst.TargetLow), E
-                LD (IX + @ControlsScrollPatchConst.TargetHigh), D
+.PatchRow       ADD IX, BC
+                LD (IX + ControlsScrollPatchConst.SourceLow), L
+                LD (IX + ControlsScrollPatchConst.SourceHigh), H
+                LD (IX + ControlsScrollPatchConst.TargetLow), E
+                LD (IX + ControlsScrollPatchConst.TargetHigh), D
                 EX AF, AF'
                 ; вычисление следующей растровой строки в пределах шестипиксельного ряда
                 INC H
@@ -45,7 +45,7 @@ PatchRow:       ADD IX, BC
                 LD A, H
                 AND #07
                 CP #06
-                JR NZ, @Controls.InitializeTextWindow.NextScan                  ; переход, если шестая строка ещё не пройдена, сохранить текущую символьную строку
+                JR NZ, .NextScan                                                ; переход, если шестая строка ещё не пройдена, сохранить текущую символьную строку
 
                 ; вычисление следующего текстового ряда с шагом 32 байта и двумя пустыми растровыми строками
                 LD A, L
@@ -56,9 +56,9 @@ PatchRow:       ADD IX, BC
                 LD E, A
                 LD H, #50
                 LD D, H
-NextScan:       EX AF, AF'
+.NextScan       EX AF, AF'
                 DEC A
-                JR NZ, @Controls.InitializeTextWindow.PatchRow                  ; переход, если остались ненастроенные растровые строки
+                JR NZ, .PatchRow                                                ; переход, если остались ненастроенные растровые строки
 
                 RET
 

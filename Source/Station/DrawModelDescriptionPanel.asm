@@ -1,9 +1,9 @@
                 module Station
                 module DrawModelDescriptionPanel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [пустое наведение, условный RET с продолжением и полный рисователь описания](../../Docs/DescriptionPanel.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [пустое наведение, условный RET с продолжением и полный рисователь описания](../../Docs/DescriptionPanel.md)
                 ; -----------------------------------------
-                ; Рамка и банковая печать выбранного описания с сохранённой начальной строкой
+                ; рамка и банковая печать выбранного описания с сохранённой начальной строкой
                 ; исходная запись 4, файловые смещения #0BF1..#0BFD
                 ; In:
                 ;   Opcode равен 21 либо отключающему C9, при активном входе ModelDescriptionState.ItemIndex содержит актуальный индекс FInterfaceItem, загрузчик назначает 27
@@ -35,11 +35,11 @@
                 ; чтение изменяемого индекса панели, C9 отключает весь вход
 Entry:          LD HL, #0000
                 ; реальные регистрация, рамка и заголовок по общему договору элемента
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; чтение сохранённого слова прокрутки, печататель использует его младший байт
-                LD HL, (@ModelDescriptionState.TopRow)
+                LD HL, (ModelDescriptionState.TopRow)
                 ; реальный банковый вывод описания с заданным началом
-                CALL @Station.PrintModelDescription.Entry
+                CALL Station.PrintModelDescription.Entry
                 RET
 
                 endmodule

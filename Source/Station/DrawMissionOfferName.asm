@@ -1,9 +1,9 @@
                 module Station
                 module DrawMissionOfferName
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [полный проход рамки, банкового имени и печати](../../Docs/MissionNameDraw.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [полный проход рамки, банкового имени и печати](../../Docs/MissionNameDraw.md)
                 ; -----------------------------------------
-                ; Рамка элемента цели миссии, сброс строки наведения и печать сформированного имени
+                ; рамка элемента цели миссии, сброс строки наведения и печать сформированного имени
                 ; исходная запись 4, файловые смещения #1271..#1299
                 ; In:
                 ;   DrawItemState.Opcode31 равен 21 для работы либо C9 для отключения, Index31 актуальный индекс записи, загрузчик записывает 31
@@ -30,7 +30,7 @@
                 ;   при активном коде временные слова CPU-стека рамки, банковых вызовов, построителя имени и текста, восстановление SP не очищает эти записи RAM
                 ; Note:
                 ;   имя строится настоящим BuildSystemName с его обменом общих наборов и пропуском нулевых десятков
-                ;   явный LD HL,Buffer после возврата банка нужен, рабочий HL построителя указывает на исходный префикс
+                ;   явный LD HL, Buffer после возврата банка нужен, рабочий HL построителя указывает на исходный префикс
                 ;   Style=0 задаётся после рамки и остаётся на выходе, отбрасывание неуместившегося хвоста соответствует PrintText
                 ;   Row сбрасывается после перерисовки фона, чтобы новая подсветка не снимала старую полосу
                 ;   данный проход не принимает миссию и не начисляет награду, нажатие использует самостоятельный вход Handler+3
@@ -41,29 +41,29 @@
                 ; чтение изменяемого Index31, первый байт RET может отключить всю обёртку
 Entry:          LD HL, #0000
                 ; регистрация элемента, рамка и заголовок через полный DrawCaptionItem
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; выбор отсутствующей прежней строки после замены фона элемента
-                LD A, @MissionHoverConst.NoRow
+                LD A, MissionHoverConst.NoRow
                 ; сброс сохранённого Row наведения, предыдущая XOR-полоса больше не соответствует новому изображению
-                LD (@MissionHoverState.Row), A
+                LD (MissionHoverState.Row), A
                 ; выбор режима без автоматического продолжения слишком длинного текста
                 XOR A
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; чтение обоих слов предлагаемого пункта из физического состояния миссии
-                LD HL, (@MissionOffer.Entry.FirstWord)
-                LD DE, (@MissionOffer.Entry.SecondWord)
+                LD HL, (MissionOffer.Entry.FirstWord)
+                LD DE, (MissionOffer.Entry.SecondWord)
                 ; выбор KARTA в банке 1 для формирования имени из упакованных полей
-                LD A, @SystemNameConst.MapPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, SystemNameConst.MapPage
+                CALL Station.SelectRamBank.Entry
                 ; построение LF-имени в общем буфере, основной набор регистров после вызова поменяется
-                CALL @Map.BuildSystemName.Entry
+                CALL Map.BuildSystemName.Entry
                 ; возврат станционного банка 0 перед печатью
-                LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, StationIrqConst.StationPage
+                CALL Station.SelectRamBank.Entry
                 ; выбор именно общего буфера, возвращённый HL построителя указывает на другое место
-                LD HL, @SystemNameState.Buffer
+                LD HL, SystemNameState.Buffer
                 ; хвостовая печать имени с исходным адресом возврата вызывающего рисователя
-                JP @Station.PrintText.Entry
+                JP Station.PrintText.Entry
 
                 endmodule
                 endmodule

@@ -1,9 +1,9 @@
                 module Station
                 module HandleSellControl
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Подготовка отложенного callback продажи текущей строки
+                ; подготовка отложенного callback продажи текущей строки
                 ; исходная запись 4, файловые смещения #2005..#200E
                 ; In:
                 ;   DE - индекс элемента, BC - сохраняемый контекст, AF - селектор по договору ActivateInterfaceCallback
@@ -27,11 +27,11 @@
                 ;   модель проверяет исходные префиксы и отдельные RET, выполнение общего помощника и аппаратный ввод этим не доказываются
                 ; -----------------------------------------
                 ; передача с внешней трёхбайтовой обёртки во вход Action
-Entry:          JP @Station.HandleSellControl.Action
+Entry:          JP Station.HandleSellControl.Action
 
                 ; сохранение адреса SellCurrentCargo через общий обработчик, прямого вызова действия здесь нет
-Action:         LD HL, @Station.SellCurrentCargo.Entry
-                CALL @Station.ActivateInterfaceCallback.Entry
+Action:         LD HL, Station.SellCurrentCargo.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

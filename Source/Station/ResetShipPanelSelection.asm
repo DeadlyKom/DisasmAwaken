@@ -1,9 +1,9 @@
                 module Station
                 module ResetShipPanelSelection
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Сброс режима списка, рамок выбора и первого компонента индекса банка 4
+                ; сброс режима списка, рамок выбора и первого компонента индекса банка 4
                 ; исходная запись 4, файловые смещения #20CB..#20FE
                 ; In:
                 ;   AF - A сохраняемый селектор корабельных панелей, рабочие индексы DrawItemState.Index28 и Index29 допустимы
@@ -30,34 +30,34 @@
                 ;   модель сверяет каждый шаг полного R и все восемь банков, включая точные четыре остаточных байта стека, минимальный SP равен входному минус четыре
                 ; -----------------------------------------
                 ; сохранение полного селектора списка без нормализации
-Entry:          LD (@ShipPanelState.Selector), A
+Entry:          LD (ShipPanelState.Selector), A
                 ; запрос отложенного обновления периодическим входом 68EA
                 LD A, #01
-                LD (@ShipPanelState.PendingRedraw), A
+                LD (ShipPanelState.PendingRedraw), A
                 ; отмена прежней полосы наведения списка кораблей
                 LD A, #FF
-                LD (@PanelHoverState.ShipsRow), A
+                LD (PanelHoverState.ShipsRow), A
                 ; выбор доступного в системе списка вместо текущего владения
                 XOR A
-                LD (@ShipPanelState.OwnedMode), A
+                LD (ShipPanelState.OwnedMode), A
                 ; расчёт адреса флагов управляющего элемента 29 для установки формы рамки
-                LD HL, (@DrawItemState.Index29)
-                LD A, @FInterfaceItem.Flags
-                CALL @Station.GetItemField.Entry
-                SET @InterfaceFlags.FrameBit, (HL)
+                LD HL, (DrawItemState.Index29)
+                LD A, FInterfaceItem.Flags
+                CALL Station.GetItemField.Entry
+                SET InterfaceFlags.FrameBit, (HL)
                 ; расчёт адреса флагов управляющего элемента 28 для сброса формы рамки
-                LD HL, (@DrawItemState.Index28)
-                LD A, @FInterfaceItem.Flags
-                CALL @Station.GetItemField.Entry
-                RES @InterfaceFlags.FrameBit, (HL)
+                LD HL, (DrawItemState.Index28)
+                LD A, FInterfaceItem.Flags
+                CALL Station.GetItemField.Entry
+                RES InterfaceFlags.FrameBit, (HL)
                 ; выбор банка D3D и сброс номера строки модели
                 LD A, #14
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 XOR A
-                LD (@D3DPreviewState.RowOperand), A
+                LD (D3DPreviewState.RowOperand), A
                 ; возврат в банк станционного кода с сохранением старших разрядов страницы
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 endmodule

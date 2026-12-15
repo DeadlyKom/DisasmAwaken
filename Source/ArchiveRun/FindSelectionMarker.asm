@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module FindSelectionMarker
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; расчёт адреса первого байта стрелки текущего пункта
                 ; In:
@@ -17,14 +17,14 @@
                 ;   15 собственных M1 и 22 M1 PixelAddress дают 37, младшие семь битов R увеличены на 37, бит 7 сохранён
                 ; -----------------------------------------
                 ; расчёт координат строки и перевод адреса в банковое окно
-Entry:          LD A, (@ArchiveRunState.Menu.Selected)
+Entry:          LD A, (ArchiveRunState.Menu.Selected)
                 SLA A
                 SLA A
                 SLA A
-                ADD A, @ArchiveRunConst.MarkerBaseY
+                ADD A, ArchiveRunConst.MarkerBaseY
                 LD D, A
-                LD E, @ArchiveRunConst.MarkerPixelX
-                CALL @ArchiveRun.PixelAddress.Entry
+                LD E, ArchiveRunConst.MarkerPixelX
+                CALL ArchiveRun.PixelAddress.Entry
                 LD A, H
                 OR #80
                 LD H, A

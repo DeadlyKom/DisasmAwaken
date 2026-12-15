@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module MultiplyByteWord
-                ; Документация [адресация слоя и умножение](../../Docs/BankArchiveTileLayers.md#умножение-координаты-строки)
+                ; документация [адресация слоя и умножение](../../Docs/BankArchiveTileLayers.md#умножение-координаты-строки)
                 ; -----------------------------------------
                 ; умножение восьмибитового значения на слово по модулю 65536
                 ; In:
@@ -26,14 +26,14 @@ Entry:          LD B, #08
 
                 ; проверка очередного бита перед прибавлением слагаемого
 NextBit:        SRL A
-                JR NC, @ArchiveStart.MultiplyByteWord.ShiftWord                 ; переход, если текущий бит нулевой, пропустить прибавление
+                JR NC, ArchiveStart.MultiplyByteWord.ShiftWord                  ; переход, если текущий бит нулевой, пропустить прибавление
 
                 ADD HL, DE
 
                 ; удвоение слагаемого для следующего разряда
 ShiftWord:      SLA E
                 RL D
-                DJNZ @ArchiveStart.MultiplyByteWord.NextBit
+                DJNZ ArchiveStart.MultiplyByteWord.NextBit
 
                 RET
 

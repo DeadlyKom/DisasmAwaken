@@ -1,9 +1,9 @@
                 module Text
                 module ReadSkimmerPriceField
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [общие входы чтения, пятибайтовый шаг и полный договор флагов](../../Docs/StrideFive.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [общие входы чтения, пятибайтовый шаг и полный договор флагов](../../Docs/StrideFive.md)
                 ; -----------------------------------------
-                ; Чтение слова по индексу из CPU-стека с шагом пять и базой #9826
+                ; чтение слова по индексу из CPU-стека с шагом пять и базой #9826
                 ; исходная запись 5, файловые смещения #060F..#0614
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним адрес возврата, старший байт индекса игнорируется
@@ -24,8 +24,8 @@
                 ;   свойство c читает слово ценовой таблицы скимера, сценарий его сделки в исходном LANG отсутствует
                 ; -----------------------------------------
                 ; выбор базы слов цены скимера перед общим пятибайтовым чтением
-Entry:          LD DE, @StationSkimmerTradeRows.Skimmer0.PriceField
-                JP @Text.ReadStrideFiveWord.ReadAtBase
+Entry:          LD DE, StationSkimmerTradeRows.Skimmer0.PriceField
+                JP Text.ReadStrideFiveWord.ReadAtBase
 
                 endmodule
                 endmodule

@@ -58,8 +58,8 @@ def inspect_default_continuations():
         source = instructions((ROOT / owner['path']).read_text(encoding='utf-8-sig'))
         assert len(source) == len(rows)
         index = next(i for i, item in enumerate(rows) if item['address'] == pc)
-        assert source[index] == 'JP @Text.ParseFieldSuffix.Entry'
-        name = re.fullmatch(r'LD HL,\s*@([A-Za-z0-9_.]+)', source[index - 1])
+        assert source[index] == 'JP Text.ParseFieldSuffix.Entry'
+        name = re.fullmatch(r'LD HL,\s*@?([A-Za-z0-9_.]+)', source[index - 1])
         assert name and name[1].startswith('Text.') and symbols[name[1]] == target
         continuations.append(dict(tail_jump=pc, load_HL=pc - 3, target=target,
                                   target_name=name[1], path=owner['path']))

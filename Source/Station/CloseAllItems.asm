@@ -1,13 +1,13 @@
                 module Station
                 module CloseAllItems
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
                 ; -----------------------------------------
-                ; Удаление разрешённых флагами элементов из текущего списка рисования
+                ; удаление разрешённых флагами элементов из текущего списка рисования
                 ; исходная запись 4, файловые смещения #4781..#47B6
                 ; In:
                 ;   физический список по #F3DE совпадает с текущим DrawListState.HeadOperand и заканчивается старшим байтом 1
-                ;   обёртки содержат индексы в +1,+2, доступны Flags соответствующих FInterfaceItem
+                ;   обёртки содержат индексы в +1, +2, доступны Flags соответствующих FInterfaceItem
                 ;   действует договор DropItemDraw, сдвиг 128 байтов вмещает остаток списка
                 ; Out:
                 ;   HL - H=0, L младший байт последнего адреса Flags, при исходно пустом списке L=#58
@@ -26,20 +26,20 @@
                 ;   без совпадения физического и текущего списка алгоритм не имеет обещанного результата
                 ; -----------------------------------------
                 ; выбор пустого периодического callback перед фильтром закрытия
-Entry:          LD HL, @Station.EmptyCallback.Entry
+Entry:          LD HL, Station.EmptyCallback.Entry
                 ; сброс операнда периодического вызова MainLoop
-                LD (@MenuCommandState.PeriodicCall), HL
+                LD (MenuCommandState.PeriodicCall), HL
                 ; поиск закрываемых элементов в физическом списке рисования
-                LD IX, @StationState.DrawList
+                LD IX, StationState.DrawList
                 ; проверка старшего байта очередной обёртки на ограничитель списка
-NextDraw:       LD H, (IX + @FDrawListEntry.Handler + 1)
+.NextDraw       LD H, (IX + FDrawListEntry.Handler + 1)
                 DEC H
                 RET Z                                                           ; выход, если старший байт указателя равен 1, список завершён
 
                 ; восстановление старшего байта обёртки после проверки ограничителя
                 INC H
                 ; чтение указателя обёртки и индекса из её непосредственного операнда
-                LD L, (IX + @FDrawListEntry.Handler)
+                LD L, (IX + FDrawListEntry.Handler)
                 INC HL
                 LD A, (HL)
                 INC HL
@@ -48,28 +48,28 @@ NextDraw:       LD H, (IX + @FDrawListEntry.Handler + 1)
                 ; сохранение индекса для удаления после поиска адреса Flags
                 PUSH HL
                 ; поиск физического Flags элемента по индексу обёртки
-                CALL @Station.GetItemFlags.Entry
+                CALL Station.GetItemFlags.Entry
                 ; проверка группы, нулевая старшая пара разрешает удаление
                 LD A, (HL)
-                AND @InterfaceFlags.CloseTopMask
+                AND InterfaceFlags.CloseTopMask
                 POP DE
                 ; переход указателя обхода к следующей паре списка
                 INC IX
                 INC IX
-                JR Z, @Station.CloseAllItems.RemoveDraw                         ; переход, если Flags AND #C0 равен нулю, удалить элемент
+                JR Z, .RemoveDraw                                               ; переход, если Flags AND #C0 равен нулю, удалить элемент
 
                 ; проверка совместно установленных битов 6 и 5 через инверсию Flags
                 LD A, (HL)
                 CPL
-                AND @InterfaceFlags.ClosePairMask
-                JR NZ, @Station.CloseAllItems.NextDraw                          ; переход, если хотя бы один из битов 6 и 5 сброшен, сохранить этот элемент
+                AND InterfaceFlags.ClosePairMask
+                JR NZ, .NextDraw                                                ; переход, если хотя бы один из битов 6 и 5 сброшен, сохранить этот элемент
 
                 ; удаление элемента со сдвигом оставшейся части списка
-RemoveDraw:     CALL @Station.DropItemDraw.Entry
+.RemoveDraw     CALL Station.DropItemDraw.Entry
                 ; возврат к сдвинувшейся на прежнее место паре для повторной проверки
                 DEC IX
                 DEC IX
-                JP @Station.CloseAllItems.NextDraw
+                JP .NextDraw
 
                 endmodule
                 endmodule

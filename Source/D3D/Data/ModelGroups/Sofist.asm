@@ -1,5 +1,5 @@
                 module PreviewModelSofist
-                ; Документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
+                ; документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
                 assert $ == #F2C0
                 ; размер и показатель сохранены из фактического заголовка
 Header:         FPreviewModelHeader {

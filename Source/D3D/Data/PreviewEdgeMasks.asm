@@ -1,10 +1,10 @@
                 module PreviewEdgeMasks
-                ; Документация [исходные маски краёв](../../../Docs/PreviewEdgeMaskPages.md)
-                ; Для дополнительных индексов 5..7 сохранены буквальные операнды AND/OR.
-                ; Регулярная формула края не описывает все фазы ни одного из шести дополнительных полей AND.
+                ; документация [исходные маски краёв](../../../Docs/PreviewEdgeMaskPages.md)
+                ; для дополнительных индексов 5..7 сохранены буквальные операнды AND/OR.
+                ; регулярная формула края не описывает все фазы ни одного из шести дополнительных полей AND.
                 ; [Конкретные несовпадения и граница вывода](../../../Docs/PreviewEdgeMaskPages.md#проверка-каждого-дополнительного-поля-and)
                 assert $ == #C000
-                assert HIGH($) == @PreviewPolygonPrepConst.FirstMaskPage
+                assert HIGH($) == PreviewPolygonPrepConst.FirstMaskPage
                 ; -----------------------------------------
                 ; исходная физическая запись Even0
 Even0:          FPreviewEdgeMaskPhase {

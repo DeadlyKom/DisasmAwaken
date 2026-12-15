@@ -1,9 +1,9 @@
                 module Text
                 module EmitOperator
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
                 ; -----------------------------------------
-                ; Поиск символа бинарной операции и запись адреса её обработчика по альтернативному HL
+                ; поиск символа бинарной операции и запись адреса её обработчика по альтернативному HL
                 ; исходная запись 5, файловые смещения #079C..#07B5
                 ; In:
                 ;   HL' - место записи следующего слова выражения, IX - символ бинарного оператора
@@ -20,12 +20,12 @@
                 ;   если символ не найден, FindToken передаёт управление SkipLine, обычного возврата с ошибкой нет
                 ; -----------------------------------------
                 ; чтение символа операции с продвижением входного курсора
-Entry:          LD A, (IX + @ScriptConst.Cursor)
+Entry:          LD A, (IX + ScriptConst.Cursor)
                 INC IX
                 ; поиск обработчика в таблице одиннадцати бинарных операторов
-                LD HL, @ScriptTables.OperatorAnchor
-                LD B, @ScriptConst.OperatorCount
-                CALL @Text.FindToken.Entry
+                LD HL, ScriptTables.OperatorAnchor
+                LD B, ScriptConst.OperatorCount
+                CALL Text.FindToken.Entry
                 INC HL
                 LD E, (HL)
                 INC HL

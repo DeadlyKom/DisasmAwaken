@@ -1,11 +1,11 @@
                 module Station
                 module DrawTradePanel
-                ; Исходные тексты [границы ресурсов и общие LF](../../Docs/StationInterfaceTextResources.md)
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [зависимость подсветки от рисунка, событие колонки, банковый запуск и дополнительные входы рисователя](../../Docs/TradePanel.md)
-                ; Проверка [обновление HoverRows через RebuildInterface](../../Docs/TradePanel.md#настоящий-рисователь-после-геометрии)
+                ; исходные тексты [границы ресурсов и общие LF](../../Docs/StationInterfaceTextResources.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [зависимость подсветки от рисунка, событие колонки, банковый запуск и дополнительные входы рисователя](../../Docs/TradePanel.md)
+                ; проверка [обновление HoverRows через RebuildInterface](../../Docs/TradePanel.md#настоящий-рисователь-после-геометрии)
                 ; -----------------------------------------
-                ; Рамка и торговые колонки с сохранением числа начатых строк в операнде подсветки
+                ; рамка и торговые колонки с сохранением числа начатых строк в операнде подсветки
                 ; исходная запись 4, файловые смещения #131D..#1341
                 ; In:
                 ;   Entry - Opcode равен 21 для обычного рисования либо C9 для отключённого входа, ItemIndex настроен загрузчиком
@@ -41,39 +41,39 @@
                 ;   в проверенном текстовом хвосте R меняется по полному счёту M1, полный R рамки и реальное ожидание HALT моделью не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Рамка и торговый заголовок
+                ; рамка и торговый заголовок
                 ; -----------------------------------------
                 ; чтение изменяемого ItemIndex, первый C9 отключает лишь этот основной вход
 Entry:          LD HL, #0000
                 ; регистрация торгового элемента и рисование рамки с заголовком
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; настройка пяти торговых колонок и Style=0
-                CALL @Station.SetMarketTextColumns.Entry
+                CALL Station.SetMarketTextColumns.Entry
                 ; сброс прежней строки, новый фон не содержит её XOR-полосы
-                LD A, @TradePanelConst.NoRow
-                LD (@ScriptSelection.CargoRow), A
+                LD A, TradePanelConst.NoRow
+                LD (ScriptSelection.CargoRow), A
                 ; выбор исходного заголовка с колонками Продажа и Наличие
-                LD HL, @TradeTableText.Header
-                CALL @Station.PrintText.Entry
+                LD HL, TradeTableText.Header
+                CALL Station.PrintText.Entry
                 ; обнуление счётчика AF' с сохранением статуса заголовка для проверки Carry
                 EX AF, AF'
                 XOR A
                 EX AF, AF'
-                JP C, @Station.DrawTradePanel.FinishCounts                      ; переход, если заголовок вернул Carry, сохранить нулевую высоту подсветки без чисел
+                JP C, Station.DrawTradePanel.FinishCounts                       ; переход, если заголовок вернул Carry, сохранить нулевую высоту подсветки без чисел
 
                 ; чтение полного начального индекса, интерпретатор отдельно использует его младший байт
-                LD HL, (@ScriptSelection.CargoBase)
+                LD HL, (ScriptSelection.CargoBase)
                 ; -----------------------------------------
-                ; Дополнительный callback числовых колонок
+                ; дополнительный callback числовых колонок
                 ; -----------------------------------------
                 ; дополнительный вход callback с HL индекса, рисование только названий и чисел без рамки
-DrawColumns:    CALL @Station.DrawTradeNumericColumns.Entry
+DrawColumns:    CALL Station.DrawTradeNumericColumns.Entry
                 ; -----------------------------------------
-                ; Общий хвост счётчика подсветки
+                ; общий хвост счётчика подсветки
                 ; -----------------------------------------
                 ; общий хвост возвращает счётчик из AF' и сохраняет его в старшем байте LD DE наведения
 FinishCounts:   EX AF, AF'
-                LD (@TradePanelState.HoverRows), A
+                LD (TradePanelState.HoverRows), A
                 RET
 
                 ; -----------------------------------------

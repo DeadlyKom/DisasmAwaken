@@ -1,8 +1,8 @@
                 module Station
                 module InstallContractMapCallback
-                ; Документация [исходная подсказка, абсолютный ROM 0001, сохранение курсора и полный путь к карте](../../Docs/ContractMap.md)
+                ; документация [исходная подсказка, абсолютный ROM 0001, сохранение курсора и полный путь к карте](../../Docs/ContractMap.md)
                 ; -----------------------------------------
-                ; Установка отложенного центрирования карты кнопкой Контракт
+                ; установка отложенного центрирования карты кнопкой Контракт
                 ; исходная запись 4, файловые смещения #1F68..#1F71
                 ; In:
                 ;   HL входа не является параметром, DE индекс выбранного элемента, BC сохраняемый контекст, AF селектор общего действия
@@ -32,12 +32,12 @@
                 ;   новый callback не подменяет немедленную ветвь A=0, она по-прежнему меняет геометрию и возвращает Carry
                 ; -----------------------------------------
                 ; переход к установке отложенного центрирования контракта
-Entry:          JP @Station.InstallContractMapCallback.BindCallback
+Entry:          JP Station.InstallContractMapCallback.BindCallback
 
                 ; выбор CenterContractMap как новой цели callback
-BindCallback:   LD HL, @Station.CenterContractMap.Entry
+BindCallback:   LD HL, Station.CenterContractMap.Entry
                 ; сохранение цели и общая развилка геометрии либо активации, немедленного центрирования нет
-                CALL @Station.ActivateInterfaceCallback.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

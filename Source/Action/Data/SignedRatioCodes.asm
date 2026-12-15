@@ -1,5 +1,5 @@
                 module ActionSignedRatioCodes
-                ; Документация [табличный код знакового отношения](../../../Docs/ActionSignedRatioCode.md)
+                ; документация [табличный код знакового отношения](../../../Docs/ActionSignedRatioCode.md)
                 assert $ == #9A00
                 ; -----------------------------------------
                 ; исходная физическая запись Index00

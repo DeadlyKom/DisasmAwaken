@@ -10,6 +10,7 @@
     "deleted_allocations_and_sector_tails_included": true
   },
   "instruction_count": 50959,
+  "local_labels_checked": 824,
   "active_allocations": 41,
   "covered_bytes": 479744,
   "interface_records": 46,

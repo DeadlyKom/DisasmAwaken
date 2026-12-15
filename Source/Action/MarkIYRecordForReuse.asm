@@ -1,8 +1,8 @@
                 module Action
                 module MarkIYRecordForReuse
-                ; Документация [алгоритм и проверка](../../Docs/ActionIYRecordReuse.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionIYRecordReuse.md)
                 ; -----------------------------------------
-                ; Пометка записи по IY кодом Component0=8000 и однократным пропуском ReuseByte=FF
+                ; пометка записи по IY кодом Component0=8000 и однократным пропуском ReuseByte=FF
                 ; исходная запись 17, адреса F03D..F049
                 ; In:
                 ;   HL, DE, BC, AF и альтернативные регистры содержат сохраняемый контекст
@@ -27,13 +27,13 @@
                 ;   индексные обращения не меняют AF, функция сама DI не выполняет, аппаратные IRQ, время и нативное освобождение объектов не проверялись
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Код доступности и отложенное повторное использование
-                ; Установка старшего байта Component0, это полный байтовый код 80, не самостоятельный флаг занятости.
-Entry:          LD (IY+FActionRecord.Components.Component0.High), @ActionReuseConst.ReusableHigh
-                ; Завершение слова Component0=8000, младший байт ноль отличает запись от маркера конца Low=80.
-                LD (IY+FActionRecord.Components.Component0.Low), @ActionReuseConst.ReusableLow
-                ; Установка точного кода FF, первый достигший записи поиск обнулит его и пропустит эту запись.
-                LD (IY+FActionRecord.ReuseByte), @ActionReuseConst.SkipOnce
+                ; код доступности и отложенное повторное использование
+                ; установка старшего байта Component0, это полный байтовый код 80, не самостоятельный флаг занятости.
+Entry:          LD (IY+FActionRecord.Components.Component0.High), ActionReuseConst.ReusableHigh
+                ; завершение слова Component0=8000, младший байт ноль отличает запись от маркера конца Low=80.
+                LD (IY+FActionRecord.Components.Component0.Low), ActionReuseConst.ReusableLow
+                ; установка точного кода FF, первый достигший записи поиск обнулит его и пропустит эту запись.
+                LD (IY+FActionRecord.ReuseByte), ActionReuseConst.SkipOnce
                 RET
 
                 endmodule

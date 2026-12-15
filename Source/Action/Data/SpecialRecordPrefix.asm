@@ -1,5 +1,5 @@
                 module ActionSpecialRecord
-                ; Документация [физические поля и потребители](../../../Docs/InterfaceEventAndSpecialRecord.md)
+                ; документация [физические поля и потребители](../../../Docs/InterfaceEventAndSpecialRecord.md)
                 assert $ == #A780
                 ; -----------------------------------------
                 ; исходная физическая запись Value

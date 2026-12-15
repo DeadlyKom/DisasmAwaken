@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ExtendLeftMeter
-                ; Документация [экранные индикаторы](../../Docs/ArchiveEngineMeters.md)
-                ; Договор [байтовое сравнение и выход левой полосы](../../Docs/ArchiveEngineMeters.md#договор-левой-полосы)
+                ; документация [экранные индикаторы](../../Docs/ArchiveEngineMeters.md)
+                ; договор [байтовое сравнение и выход левой полосы](../../Docs/ArchiveEngineMeters.md#договор-левой-полосы)
                 ; -----------------------------------------
                 ; заполнение следующего столбца левой полосы при росте заданного размера
                 ; In:
@@ -25,37 +25,37 @@
                 ;   сравнение беззнаковое, когда LeftShown=#FF, увеличение невозможно при любой байтовой цели
                 ; -----------------------------------------
                 ; сравнение уже показанного размера и целевого значения
-Entry:          LD A, (@ArchiveEngineMeters.Value.LeftShown)
-                LD HL, @ArchiveEngineMeters.Value.LeftTarget
+Entry:          LD A, (ArchiveEngineMeters.Value.LeftShown)
+                LD HL, ArchiveEngineMeters.Value.LeftTarget
                 CP (HL)
                 RET Z                                                           ; выход, если показанный размер равен целевому
 
-                JR C, @ArchiveEngine.ExtendLeftMeter.AddColumn                  ; переход, если показанный размер меньше целевого, добавить столбец
+                JR C, ArchiveEngine.ExtendLeftMeter.AddColumn                   ; переход, если показанный размер меньше целевого, добавить столбец
 
                 RET
 
                 ; добавление одного столбца высотой восемь пикселей
 AddColumn:      INC A
-                LD (@ArchiveEngineMeters.Value.LeftShown), A
-                LD HL, (@ArchiveEngineMeters.Value.LeftCursor)
-                LD A, (@ArchiveEngineMeters.Value.LeftMask)
+                LD (ArchiveEngineMeters.Value.LeftShown), A
+                LD HL, (ArchiveEngineMeters.Value.LeftCursor)
+                LD A, (ArchiveEngineMeters.Value.LeftMask)
                 LD C, A
-                LD B, @ArchiveEngineConst.MeterHeight
+                LD B, ArchiveEngineConst.MeterHeight
 DrawPixel:      LD A, C
                 XOR (HL)
                 LD (HL), A
                 INC H
-                DJNZ @ArchiveEngine.ExtendLeftMeter.DrawPixel
+                DJNZ ArchiveEngine.ExtendLeftMeter.DrawPixel
 
                 ; переход к соседнему биту и проверка окончания текущего байта
-                LD A, (@ArchiveEngineMeters.Value.LeftMask)
+                LD A, (ArchiveEngineMeters.Value.LeftMask)
                 RRC A
-                LD (@ArchiveEngineMeters.Value.LeftMask), A
+                LD (ArchiveEngineMeters.Value.LeftMask), A
                 RET NC                                                          ; выход, если следующий бит остаётся в текущем байте
 
-                LD HL, (@ArchiveEngineMeters.Value.LeftCursor)
+                LD HL, (ArchiveEngineMeters.Value.LeftCursor)
                 INC HL
-                LD (@ArchiveEngineMeters.Value.LeftCursor), HL
+                LD (ArchiveEngineMeters.Value.LeftCursor), HL
                 RET
 
                 endmodule

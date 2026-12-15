@@ -1,8 +1,8 @@
                 module Music
                 module PatternCommandsC
-                ; Документация [декодирование паттернов](../../Docs/MusicPattern.md)
+                ; документация [декодирование паттернов](../../Docs/MusicPattern.md)
                 ; -----------------------------------------
-                ; Внутренние входы громкости, выключения, огибающей и указателей канала C
+                ; внутренние входы громкости, выключения, огибающей и указателей канала C
                 ; исходная запись 10, файловые смещения #0A3D..#0A82
                 ; In:
                 ;   HL задаёт текущую страницу таблицы указателей, DE указывает следующие данные команды, BC=1020 на входах из декодера
@@ -27,34 +27,34 @@
                 ;   файл объединяет несколько внутренних входов одной процедуры декодирования, самостоятельного универсального CALL-контракта нет
                 ;   все входы и общие хвосты проверены в составе исходного декодера, отдельные произвольные состояния вне его условий не заявлены
                 ; -----------------------------------------
-Entry:          JR Z, @Music.PatternCommandsC.ReleaseNote                       ; переход, если код громкости равен нулю, выключить ноту по команде C0
+Entry:          JR Z, Music.PatternCommandsC.ReleaseNote                        ; переход, если код громкости равен нулю, выключить ноту по команде C0
 
                 ; расчёт байтового смещения строки громкости, код 1..15 умножается на 16
                 ADD A, A
                 ADD A, A
                 ADD A, A
                 ADD A, A
-                LD (@MusicSynthesisC.VolumeOffset), A
-                JR @Music.DecodePatternC.ReadCommand
+                LD (MusicSynthesisC.VolumeOffset), A
+                JR Music.DecodePatternC.ReadCommand
 
                 ; выключение C, счётчик чередования получает ноль, Disabled получает FF
-ReleaseNote:    LD (@MusicState.GateCounterC), A
+ReleaseNote:    LD (MusicState.GateCounterC), A
                 DEC A
-                LD (@MusicGateState.StateC), A
+                LD (MusicGateState.StateC), A
                 RET
 
                 ; запись формы общей огибающей и чтение периода старшим байтом вперёд
-ReadEnvelope:   LD (@MusicEnvelopeState.Shape), A
+ReadEnvelope:   LD (MusicEnvelopeState.Shape), A
                 LD A, (DE)
                 INC DE
                 LD (#DF51), A
                 LD A, (DE)
                 INC DE
-                LD (@MusicEnvelopeState.Base), A
+                LD (MusicEnvelopeState.Base), A
                 LD A, #10
                 ; перенос маски огибающей C без сброса позиции орнамента
-StoreEnvelope:  LD (@MusicSynthesisC.EnvelopeMask), A
-                JR @Music.DecodePatternC.ReadCommand
+StoreEnvelope:  LD (MusicSynthesisC.EnvelopeMask), A
+                JR Music.DecodePatternC.ReadCommand
 
                 ; расчёт адреса указателя орнамента, текущая страница H сохраняется
 OrnamentSample: ADD A, A
@@ -63,12 +63,12 @@ OrnamentSample: ADD A, A
                 LD C, (HL)
                 INC L
                 LD B, (HL)
-                LD (@MusicSynthesisC.OrnamentPointer), BC
+                LD (MusicSynthesisC.OrnamentPointer), BC
                 XOR A
                 ; перенос маски огибающей C и сброс позиции орнамента перед выбором сэмпла
-EnvelopeSample: LD (@MusicSynthesisC.EnvelopeMask), A
+EnvelopeSample: LD (MusicSynthesisC.EnvelopeMask), A
                 XOR A
-                LD (@MusicEffectState.OrnamentCursorC), A
+                LD (MusicEffectState.OrnamentCursorC), A
                 LD A, (DE)
                 INC DE
                 ; расчёт адреса указателя сэмпла, входной индекс уже удвоен, перенос из L в H исключён
@@ -77,8 +77,8 @@ StoreSample:    ADD A, #A0
                 LD C, (HL)
                 INC L
                 LD B, (HL)
-                LD (@MusicSynthesisC.SamplePointer), BC
-                ; JP @Music.DecodePatternC.Entry, продолжение в DecodePatternC.asm
+                LD (MusicSynthesisC.SamplePointer), BC
+                ; JP Music.DecodePatternC.Entry, продолжение в DecodePatternC.asm
 
                 endmodule
                 endmodule

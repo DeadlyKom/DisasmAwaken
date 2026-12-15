@@ -1,8 +1,8 @@
                 module Action
                 module StepTimedPhasePattern
-                ; Документация [алгоритм и проверка](../../Docs/ActionTimedPhaseState.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionTimedPhaseState.md)
                 ; -----------------------------------------
-                ; Обновление таймера и двух фаз с переходом к состоянию 10 при истечении
+                ; обновление таймера и двух фаз с переходом к состоянию 10 при истечении
                 ; исходная запись 17, адреса F3A1..F3C7
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, входной Carry сохраняется только во временном результате DEC собственного префикса
@@ -56,28 +56,28 @@
                 ;   полная новая композиция двух таймерных входов имеет 49152 случая, проверены регистры включая R, восемь банков, кратность записей и отсутствие OUT
                 ;   полное произведение фаз, таблиц и аргументов, точные T, IRQ и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Обновление таймера состояния, ноль оборачивается в FF, истечение наступает только при исходной единице.
-Entry:          LD A, (IX + @FActionRecord.PhaseMoveTimer)
+                ; обновление таймера состояния, ноль оборачивается в FF, истечение наступает только при исходной единице.
+Entry:          LD A, (IX + FActionRecord.PhaseMoveTimer)
                 DEC A
-                LD (IX + @FActionRecord.PhaseMoveTimer), A
-                ; Сохранение результата и флагов декремента в AF' на время расчёта фаз.
+                LD (IX + FActionRecord.PhaseMoveTimer), A
+                ; сохранение результата и флагов декремента в AF' на время расчёта фаз.
                 EX AF, AF'
-                ; Расчёт следующего индекса второй фазы с шагом четыре по модулю 256.
-                LD A, (IX + @FActionRecord.OffsetPhase1)
-                ADD A, @ActionTimedPhaseConst.Phase1Step
-                LD (IX + @FActionRecord.OffsetPhase1), A
-                ; Расчёт следующего индекса третьей фазы с шагом два, её ADD останется в итоговом AF'.
-                LD A, (IX + @FActionRecord.OffsetPhase2)
-                ADD A, @ActionTimedPhaseConst.Phase2Step
-                LD (IX + @FActionRecord.OffsetPhase2), A
-                ; Восстановление A и флагов таймера перед условием истечения.
+                ; расчёт следующего индекса второй фазы с шагом четыре по модулю 256.
+                LD A, (IX + FActionRecord.OffsetPhase1)
+                ADD A, ActionTimedPhaseConst.Phase1Step
+                LD (IX + FActionRecord.OffsetPhase1), A
+                ; расчёт следующего индекса третьей фазы с шагом два, её ADD останется в итоговом AF'.
+                LD A, (IX + FActionRecord.OffsetPhase2)
+                ADD A, ActionTimedPhaseConst.Phase2Step
+                LD (IX + FActionRecord.OffsetPhase2), A
+                ; восстановление A и флагов таймера перед условием истечения.
                 EX AF, AF'
-                JP NZ, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если результат декремента таймера ненулевой, сохранить текущее состояние
+                JP NZ, Action.PrepareObjectOffsetTransform.Entry                ; переход, если результат декремента таймера ненулевой, сохранить текущее состояние
 
-                ; Обновление таймера исходной длительностью 70 и установка следующего состояния 10.
-                LD (IX + @FActionRecord.PhaseMoveTimer), @ActionTimedPhaseConst.ReloadTimer
-                LD (IX + @FActionRecord.StateCode), @ActionTimedPhaseConst.TimedLinkState
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; обновление таймера исходной длительностью 70 и установка следующего состояния 10.
+                LD (IX + FActionRecord.PhaseMoveTimer), ActionTimedPhaseConst.ReloadTimer
+                LD (IX + FActionRecord.StateCode), ActionTimedPhaseConst.TimedLinkState
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

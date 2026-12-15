@@ -1,8 +1,8 @@
                 module Action
                 module EncodeSignedComponents
-                ; Документация [алгоритм и проверка](../../Docs/ActionComponentEncoding.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionComponentEncoding.md)
                 ; -----------------------------------------
-                ; Кодирование трёх выходных слов в знак и модуль с обратным знаком компоненты 1
+                ; кодирование трёх выходных слов в знак и модуль с обратным знаком компоненты 1
                 ; исходная запись 17, перенесённый ACTION фиксированного банка 5, смещения #0E80..#0EBA
                 ; In:
                 ;   HL, DE, BC и A числовых аргументов не задают, DE и BC сохраняются
@@ -25,24 +25,24 @@
                 ;   High содержит знак в бите 7 и старшие семь битов модуля, Middle содержит младшие восемь битов модуля, значение Low этим фрагментом не интерпретируется
                 ;   нулевая Component1 получает слово 8000, отрицательный ноль сохраняется без нормализации
                 ;   исходное слово 8000 не помещается в 15-разрядный модуль и тоже даёт код 8000, исправления предела не вводились
-                ;   ретранслятор знаков использует SET 7,H у второй компоненты до ветвления, порядок не эквивалентен общему NEG с последующей нормализацией
+                ;   ретранслятор знаков использует SET 7, H у второй компоненты до ветвления, порядок не эквивалентен общему NEG с последующей нормализацией
                 ;   65792 сценария проверили все слова каждой компоненты, все входные F, регистры включая R, все банки RAM и кратность записей
                 ;   физические девять байтов оформлены существующим FComponent24, промежуточные единицы и общий смысл младшего Low ещё не установлены
                 ;   полное произведение слов, порядок шинных циклов записи слов, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Допуск знакового кодирования
-                ; Проверка результата предыдущего вычислителя, старые физические компоненты сохраняются при переполнении.
+                ; допуск знакового кодирования
+                ; проверка результата предыдущего вычислителя, старые физические компоненты сохраняются при переполнении.
 Entry:          RET PE                                                          ; выход, если вычислитель сообщил переполнение, сохранить все три компоненты
 
                 ; -----------------------------------------
-                ; Компонента 0
-                ; Чтение Output0 и проверка знакового разряда исходного слова.
-                LD HL, (@ActionPatchedVectorState.Output0)
-                BIT @ActionComponentEncodeConst.SignBit, H
-                JR Z, @Action.EncodeSignedComponents.StoreComp0                 ; переход, если Output0 неотрицателен, записать его без перекодирования
+                ; компонента 0
+                ; чтение Output0 и проверка знакового разряда исходного слова.
+                LD HL, (ActionPatchedVectorState.Output0)
+                BIT ActionComponentEncodeConst.SignBit, H
+                JR Z, .StoreComp0                                               ; переход, если Output0 неотрицателен, записать его без перекодирования
 
-                ; Расчёт модуля отрицательного Output0 через дополнение и увеличение слова, затем установка знакового кода.
+                ; расчёт модуля отрицательного Output0 через дополнение и увеличение слова, затем установка знакового кода.
                 LD A, L
                 CPL
                 LD L, A
@@ -50,18 +50,18 @@ Entry:          RET PE                                                          
                 CPL
                 LD H, A
                 INC HL
-                SET @ActionComponentEncodeConst.SignBit, H
-                ; Обновление Middle/High Component0, её отдельный младший байт Low не меняется.
-StoreComp0:     LD (@ActionComponentWork.Component0.Middle), HL
+                SET ActionComponentEncodeConst.SignBit, H
+                ; обновление Middle/High Component0, её отдельный младший байт Low не меняется.
+.StoreComp0     LD (ActionComponentWork.Component0.Middle), HL
                 ; -----------------------------------------
-                ; Компонента 1 с обратным знаком
-                ; Чтение Output1, знак проверяется до безусловной установки бита 7 в кодируемом слове.
-                LD HL, (@ActionPatchedVectorState.Output1)
-                BIT @ActionComponentEncodeConst.SignBit, H
-                SET @ActionComponentEncodeConst.SignBit, H
-                JR Z, @Action.EncodeSignedComponents.StoreComp1                 ; переход, если исходный Output1 неотрицателен, сохранить его с установленным знаковым кодом
+                ; компонента 1 с обратным знаком
+                ; чтение Output1, знак проверяется до безусловной установки бита 7 в кодируемом слове.
+                LD HL, (ActionPatchedVectorState.Output1)
+                BIT ActionComponentEncodeConst.SignBit, H
+                SET ActionComponentEncodeConst.SignBit, H
+                JR Z, .StoreComp1                                               ; переход, если исходный Output1 неотрицателен, сохранить его с установленным знаковым кодом
 
-                ; Расчёт положительного модуля исходного отрицательного Output1, нулевой и предельный коды оригинала не нормализуются.
+                ; расчёт положительного модуля исходного отрицательного Output1, нулевой и предельный коды оригинала не нормализуются.
                 LD A, L
                 CPL
                 LD L, A
@@ -69,16 +69,16 @@ StoreComp0:     LD (@ActionComponentWork.Component0.Middle), HL
                 CPL
                 LD H, A
                 INC HL
-                ; Обновление Middle/High Component1, исходный нуль представлен кодом 8000.
-StoreComp1:     LD (@ActionComponentWork.Component1.Middle), HL
+                ; обновление Middle/High Component1, исходный нуль представлен кодом 8000.
+.StoreComp1     LD (ActionComponentWork.Component1.Middle), HL
                 ; -----------------------------------------
-                ; Компонента 2
-                ; Чтение Output2 и проверка того же знакового разряда для прямого кодирования.
-                LD HL, (@ActionPatchedVectorState.Output2)
-                BIT @ActionComponentEncodeConst.SignBit, H
-                JR Z, @Action.EncodeSignedComponents.StoreComp2                 ; переход, если Output2 неотрицателен, записать его без перекодирования
+                ; компонента 2
+                ; чтение Output2 и проверка того же знакового разряда для прямого кодирования.
+                LD HL, (ActionPatchedVectorState.Output2)
+                BIT ActionComponentEncodeConst.SignBit, H
+                JR Z, .StoreComp2                                               ; переход, если Output2 неотрицателен, записать его без перекодирования
 
-                ; Расчёт модуля отрицательного Output2 и установка знакового кода, слово 8000 остаётся исходным предельным случаем.
+                ; расчёт модуля отрицательного Output2 и установка знакового кода, слово 8000 остаётся исходным предельным случаем.
                 LD A, L
                 CPL
                 LD L, A
@@ -86,9 +86,9 @@ StoreComp1:     LD (@ActionComponentWork.Component1.Middle), HL
                 CPL
                 LD H, A
                 INC HL
-                SET @ActionComponentEncodeConst.SignBit, H
-                ; Обновление Middle/High Component2, последнее слово также остаётся в HL.
-StoreComp2:     LD (@ActionComponentWork.Component2.Middle), HL
+                SET ActionComponentEncodeConst.SignBit, H
+                ; обновление Middle/High Component2, последнее слово также остаётся в HL.
+.StoreComp2     LD (ActionComponentWork.Component2.Middle), HL
                 RET
 
                 ; -----------------------------------------

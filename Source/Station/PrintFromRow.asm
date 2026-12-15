@@ -1,9 +1,9 @@
                 module Station
                 module PrintFromRow
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [подсчёт и пропуск строк](../../Docs/TextPagination.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [подсчёт и пропуск строк](../../Docs/TextPagination.md)
                 ; -----------------------------------------
-                ; Пропуск E выровненных строк и печать остатка из заданной позиции курсора
+                ; пропуск E выровненных строк и печать остатка из заданной позиции курсора
                 ; исходная запись 4, файловые смещения #4843..#485E
                 ; In:
                 ;   HL - начало текста с читаемым запасом для выравнивателя
@@ -29,27 +29,27 @@
                 ;   модель сверяет собственные исходные инструкции и каждый их шаг R, полный R выравнивателя и окончательного рисунка отдельно не подтверждён
                 ; -----------------------------------------
                 ; задание исходного курсора, младший байт BC содержит X, старший Y
-Entry:          LD (@TextWindow.CursorX), BC
+Entry:          LD (TextWindow.CursorX), BC
                 LD A, E
                 ; проверка числа пропускаемых строк перед сухим проходом
                 AND A
-                JP Z, @Station.PrintJustified.Entry                             ; переход, если E равен нулю, сразу вывести оставшийся текст с выравниванием
+                JP Z, Station.PrintJustified.Entry                              ; переход, если E равен нулю, сразу вывести оставшийся текст с выравниванием
 
                 ; сохранение остатка строк и исходного курсора вокруг сухого прохода
 SkipRow:        PUSH DE
                 PUSH BC
-                CALL @Station.SkipJustifyRow.Entry
+                CALL Station.SkipJustifyRow.Entry
                 POP BC
                 POP DE
                 ; восстановление исходного курсора после каждого пропуска, положение текста HL сохраняется новым
-                LD (@TextWindow.CursorX), BC
+                LD (TextWindow.CursorX), BC
                 RET C                                                           ; выход, если сухой проход установил Carry, остаток текста уже не выводится
 
                 ; уменьшение остатка пропуска только после принятого сухого прохода
                 DEC E
-                JP NZ, @Station.PrintFromRow.SkipRow                            ; переход, если остались строки для пропуска, повторить сухой проход
+                JP NZ, Station.PrintFromRow.SkipRow                             ; переход, если остались строки для пропуска, повторить сухой проход
 
-                JP @Station.PrintJustified.Entry
+                JP Station.PrintJustified.Entry
 
                 endmodule
                 endmodule

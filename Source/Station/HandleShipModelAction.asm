@@ -1,8 +1,8 @@
                 module Station
                 module HandleShipModelAction
-                ; Документация [единица после RepaintAndFlag, строка FF, сброс описания, пять ключей и физический хвост удаления](../../Docs/ShipModelActions.md)
+                ; документация [единица после RepaintAndFlag, строка FF, сброс описания, пять ключей и физический хвост удаления](../../Docs/ShipModelActions.md)
                 ; -----------------------------------------
-                ; Развилка действия списка моделей после перерисовки, выбор строки либо закрытие группы
+                ; развилка действия списка моделей после перерисовки, выбор строки либо закрытие группы
                 ; исходная запись 4, файловые смещения #0A20..#0A2B
                 ; In:
                 ;   HL запасной рисователь текущего элемента, DE его индекс, BC контекст RepaintAndFlag
@@ -27,18 +27,18 @@
                 ;   интерактивное перетаскивание и произвольные внешние callback имеют собственные договоры, единый полный игровой поток не доказан
                 ; -----------------------------------------
                 ; выполнение общего действия перерисовки до решения о выборе строки и закрытии
-Entry:          CALL @Station.RepaintAndFlag.Entry
+Entry:          CALL Station.RepaintAndFlag.Entry
                 RET C                                                           ; выход, если RepaintAndFlag вернул Carry=1, дальнейшее действие подавлено
 
                 ; проверка единицы именно в A, возвращённом RepaintAndFlag
                 DEC A
-                JR Z, @Station.ShipModelChoice.ApplyChoice                      ; переход, если возвращённый A был равен 1, применить выбранную строку
+                JR Z, Station.ShipModelChoice.ApplyChoice                       ; переход, если возвращённый A был равен 1, применить выбранную строку
 
                 ; условное удаление текущей панели при совпадении символьных строк указателя и текстового начала
-                CALL @Station.CloseMenuOnRow.Entry
-                JR NZ, @Station.ShipModelChoice.Entry                           ; переход, если строки не совпали, вернуть управление без удаления связанных панелей
+                CALL Station.CloseMenuOnRow.Entry
+                JR NZ, Station.ShipModelChoice.Entry                            ; переход, если строки не совпали, вернуть управление без удаления связанных панелей
 
-                ; JP @Station.DropShipDetailPanels.Entry, продолжение в DropShipDetailPanels.asm
+                ; JP Station.DropShipDetailPanels.Entry, продолжение в DropShipDetailPanels.asm
 
                 endmodule
                 endmodule

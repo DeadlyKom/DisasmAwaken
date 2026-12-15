@@ -1,5 +1,5 @@
                 module ControlsParameterCoefficients
-                ; Документация [формирование набора параметров](../../../Docs/ControlsParameterTables.md)
+                ; документация [формирование набора параметров](../../../Docs/ControlsParameterTables.md)
                 assert $ == #DF64
                 ; -----------------------------------------
                 ; исходная физическая запись Field00

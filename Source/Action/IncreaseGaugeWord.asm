@@ -1,8 +1,8 @@
                 module Action
                 module IncreaseGaugeWord
-                ; Документация [алгоритм и проверка](../../Docs/ActionKeyGaugeIncrease.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionKeyGaugeIncrease.md)
                 ; -----------------------------------------
-                ; Увеличение слова шестой шкалы с исходными клавиатурными ограничениями
+                ; увеличение слова шестой шкалы с исходными клавиатурными ограничениями
                 ; исходная запись 17, адреса 7680..76A2
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают
@@ -24,13 +24,13 @@
                 ;   исходное знаковое условие не заменяется общим насыщением, переполнения слова сохраняются
                 ;   полное произведение слова и ограничения, игровые единицы, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Проверка общего запроса SkipDetail, ненулевой байт запрещает увеличение слова.
-Entry:          LD A, (@ActionProjectionClipState.SkipDetail)
+                ; проверка общего запроса SkipDetail, ненулевой байт запрещает увеличение слова.
+Entry:          LD A, (ActionProjectionClipState.SkipDetail)
                 OR A
                 RET NZ                                                          ; выход, если SkipDetail ненулевой, сохранить слово и запрос шкалы
 
-                ; Проверка исходного опкода 3A координатной цепочки, остальные байты не допускают изменение.
-                ; Внутренний вход MotionGate из AdvanceBoost, проверка SkipDetail уже пропущена.
+                ; проверка исходного опкода 3A координатной цепочки, остальные байты не допускают изменение.
+                ; внутренний вход MotionGate из AdvanceBoost, проверка SkipDetail уже пропущена.
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, доступны MotionOpcode, SpeedWord и LimitWord
                 ; Out:
@@ -38,29 +38,29 @@ Entry:          LD A, (@ActionProjectionClipState.SkipDetail)
                 ;   иначе действуют расчёт и выходы основного входа после проверки SkipDetail, внешний RET задаёт SP=входной SP+2
                 ; Corrupt:
                 ;   HL, DE, AF, R, SpeedWord и SixthRequest только на допущенном пути
-                ; Документация [шестнадцать вызовов ускорения](../../Docs/ActionBoostAdvance.md).
-MotionGate:     LD A, (@ActionGaugeWordKeysState.MotionOpcode)
-                CP @ActionGaugeKeyConst.MotionOpcode
+                ; документация [шестнадцать вызовов ускорения](../../Docs/ActionBoostAdvance.md).
+MotionGate:     LD A, (ActionGaugeWordKeysState.MotionOpcode)
+                CP ActionGaugeKeyConst.MotionOpcode
                 RET NZ                                                          ; выход, если MotionOpcode отличается от 3A, сохранить слово
 
-                ; Расчёт кандидата SpeedWord+8 по модулю 65536.
-                LD HL, (@ActionPanelGaugesState.SpeedWord)
-                LD DE, @ActionGaugeKeyConst.StepWord
+                ; расчёт кандидата SpeedWord+8 по модулю 65536.
+                LD HL, (ActionPanelGaugesState.SpeedWord)
+                LD DE, ActionGaugeKeyConst.StepWord
                 ADD HL, DE
-                ; Чтение изменяемого LimitWord, исходное значение 0088 может восстанавливаться падающим фронтом запроса.
-                LD DE, @ActionControlDecayConst.ResetWord
-                ; Проверка знака обёрнутой разности кандидата и ограничения, Carry предварительно очищается.
+                ; чтение изменяемого LimitWord, исходное значение 0088 может восстанавливаться падающим фронтом запроса.
+                LD DE, ActionControlDecayConst.ResetWord
+                ; проверка знака обёрнутой разности кандидата и ограничения, Carry предварительно очищается.
                 OR A
                 SBC HL, DE
-                ; Восстановление кандидата обратным сложением, флаг Sign остаётся от SBC.
+                ; восстановление кандидата обратным сложением, флаг Sign остаётся от SBC.
                 ADD HL, DE
                 RET P                                                           ; выход, если разность кандидата и ограничения неотрицательна по биту 15, сохранить SpeedWord
 
-                ; Обновление SpeedWord только после исходной знаковой проверки.
-                LD (@ActionPanelGaugesState.SpeedWord), HL
-                ; Создание запроса перерисовки шестой шкалы после изменения слова.
-                LD A, @ActionControlDecayConst.RequestOn
-                LD (@ActionPanelGaugesState.SixthRequest), A
+                ; обновление SpeedWord только после исходной знаковой проверки.
+                LD (ActionPanelGaugesState.SpeedWord), HL
+                ; создание запроса перерисовки шестой шкалы после изменения слова.
+                LD A, ActionControlDecayConst.RequestOn
+                LD (ActionPanelGaugesState.SixthRequest), A
                 RET
 
                 endmodule

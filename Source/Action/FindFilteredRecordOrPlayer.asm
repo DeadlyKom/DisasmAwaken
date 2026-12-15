@@ -1,14 +1,14 @@
                 module Action
                 module FindFilteredRecordOrPlayer
-                ; Изменяемый порог [параметры и проверка](../../Docs/ActionParameterThresholds.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionRandomFilteredRecord.md)
+                ; изменяемый порог [параметры и проверка](../../Docs/ActionParameterThresholds.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionRandomFilteredRecord.md)
                 ; -----------------------------------------
-                ; Выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18
+                ; выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18
                 ; исходная запись 17, адреса E6E2..E70C
                 ; In:
                 ;   HL, DE, BC, AF аргументов не задают, D сохраняется, действуют условия NextRandomWord10
                 ;   в окне C000 выбран банк 0, Stream10 доступен для чтения и записи
-                ;   список от Record00 содержит достижимую подходящую активную запись либо маркер 80,80
+                ;   список от Record00 содержит достижимую подходящую активную запись либо маркер 80, 80
                 ;   на CPU-стеке внешний возврат, шесть байтов ниже доступны вложенным вызовам, IRQ не вмешивается
                 ; Out:
                 ;   HL содержит новый LowWord потока 10, D сохраняется
@@ -29,42 +29,42 @@
                 ;   исполнены настоящий генератор, итератор и преобразование индекса, проверены все регистры включая R, восемь банков RAM и кратность записей
                 ;   26 исследовательских позиций не задают игровую ёмкость, полный домен состояния и списков, распределение, период, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Обновление только физического Stream10 и получение нового слова для выбора ветви.
-Entry:          CALL @Action.NextRandomWord10.Entry
+                ; обновление только физического Stream10 и получение нового слова для выбора ветви.
+Entry:          CALL Action.NextRandomWord10.Entry
                 LD A, L
-                ; Проверка младшего байта нового слова, вероятность из порога без доказанного распределения не выводится.
-                CP @ActionRandomRecordConst.Threshold
-                ; Подготовка индекса PLAYER, INC и DEC сохраняют его, но задают исходные флаги.
-                LD A, @ActionRecordIndexConst.PlayerIndex
+                ; проверка младшего байта нового слова, вероятность из порога без доказанного распределения не выводится.
+                CP ActionRandomRecordConst.Threshold
+                ; подготовка индекса PLAYER, INC и DEC сохраняют его, но задают исходные флаги.
+                LD A, ActionRecordIndexConst.PlayerIndex
                 INC A
                 DEC A
                 RET NC                                                          ; выход, если младший байт нового слова не меньше текущего RandomLowLimit, вернуть индекс PLAYER
 
-                ; Выбор позиции перед первой записью и исходного шага FActionRecord.
-                LD IY, @ActionObjectRecords.Record00-@FActionRecord
-                LD BC, @FActionRecord
-                ; Поиск следующей активной строки либо маркера, неактивные строки пропускает сам итератор.
-ScanNext:       CALL @Action.NextActiveRecord.Entry
-                RET Z                                                           ; выход, если достигнут маркер конца 80,80
+                ; выбор позиции перед первой записью и исходного шага FActionRecord.
+                LD IY, ActionObjectRecords.Record00-FActionRecord
+                LD BC, FActionRecord
+                ; поиск следующей активной строки либо маркера, неактивные строки пропускает сам итератор.
+.ScanNext       CALL Action.NextActiveRecord.Entry
+                RET Z                                                           ; выход, если достигнут маркер конца 80, 80
 
-                ; Чтение полного числового ClassCode активной строки.
-                LD E, (IY + @FActionRecord.ClassCode)
+                ; чтение полного числового ClassCode активной строки.
+                LD E, (IY + FActionRecord.ClassCode)
                 LD A, E
-                ; Проверка исключённого нулевого класса.
-                CP @ActionRandomRecordConst.ClassZero
-                JR Z, @Action.FindFilteredRecordOrPlayer.ScanNext               ; переход, если ClassCode равен нулю, продолжить поиск
+                ; проверка исключённого нулевого класса.
+                CP ActionRandomRecordConst.ClassZero
+                JR Z, .ScanNext                                                 ; переход, если ClassCode равен нулю, продолжить поиск
 
-                ; Проверка отдельного разрешённого класса 18.
-                CP @ActionRandomRecordConst.Class18
-                JR Z, @Action.FindFilteredRecordOrPlayer.IndexRecord            ; переход, если ClassCode равен 18, получить индекс
+                ; проверка отдельного разрешённого класса 18.
+                CP ActionRandomRecordConst.Class18
+                JR Z, .IndexRecord                                              ; переход, если ClassCode равен 18, получить индекс
 
-                ; Проверка верхней границы остальных разрешённых классов 1..15.
-                CP @ActionRandomRecordConst.ClassLimit
-                JR NC, @Action.FindFilteredRecordOrPlayer.ScanNext              ; переход, если ClassCode не меньше 16 и не равен 18, продолжить поиск
+                ; проверка верхней границы остальных разрешённых классов 1..15.
+                CP ActionRandomRecordConst.ClassLimit
+                JR NC, .ScanNext                                                ; переход, если ClassCode не меньше 16 и не равен 18, продолжить поиск
 
-                ; Расчёт индекса выбранного IY, новый LowWord в HL сохраняется.
-IndexRecord:    CALL @Action.RecordIYToIndex.Entry
-                ; Формирование ненулевого результата по принятому ClassCode+1.
+                ; расчёт индекса выбранного IY, новый LowWord в HL сохраняется.
+.IndexRecord    CALL Action.RecordIYToIndex.Entry
+                ; формирование ненулевого результата по принятому ClassCode+1.
                 INC E
                 RET
 

@@ -1,8 +1,8 @@
                 module ThreeD
                 module ClipTopRightToBottomRight
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Отсечение ребра, первая точка сверху справа, вторая снизу справа
+                ; отсечение ребра, первая точка сверху справа, вторая снизу справа
                 ; исходная запись 19, банк 0, смещения #03D0..#03D5
                 ; In:
                 ;   FirstPoint и SecondPoint содержат согласованные signed16 координаты и парные ClipCode зон имени функции
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   порядок пересечений, углов, второй точки и отметок задаётся всеми явными условиями этого входа в ActionClipCases.md
                 ;   OutputSize увеличен на два за каждую добавленную точку, SeenFlags меняется только установкой младших четырёх битов
-                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера,4, DE=C993
+                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера, 4, DE=C993
                 ;   при специальном возврате через ExitClipContour HL=CA5B, BC=00C8, AF=C989
                 ;   при обычном возврате HL, BC, AF' и IX определяются точной последовательностью договоров помощников, числовая композиция приведена в ReferenceActionClipping.py
                 ;   HL', DE', BC', IY, I, IM, IFF и paging сохраняются, SP после полного возврата равен входному SP+8, R меняется
@@ -29,8 +29,8 @@
                 ;   точное приращение R и время, все совместные входы, IRQ, сборка и нативный вывод не доказаны
                 ; -----------------------------------------
                 ; вход таблицы, первая точка сверху справа, вторая снизу справа
-Entry:          CALL @ThreeD.ClipTopRightToRight.Entry
-                JP @ThreeD.ClipRightToBottomRight.Entry
+Entry:          CALL ThreeD.ClipTopRightToRight.Entry
+                JP ThreeD.ClipRightToBottomRight.Entry
 
                 endmodule
                 endmodule

@@ -1,5 +1,5 @@
                 module PreviewClipTopProduct
-                ; Документация [кэши произведений и разности](../../../Docs/PreviewClipProducts.md)
+                ; документация [кэши произведений и разности](../../../Docs/PreviewClipProducts.md)
                 assert $ == #C2DC
                 ; -----------------------------------------
                 ; исходная физическая запись Value

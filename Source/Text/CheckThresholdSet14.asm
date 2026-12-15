@@ -1,10 +1,10 @@
                 module Text
                 module CheckThresholdSet14
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [неактивные байты, пороги, второй порядок баз и флаги результата](../../Docs/ThresholdSets.md)
-                ; Достижение #9904 при прохождении первых семи порогов [проверка](../../Docs/SecondaryContextAliases.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [неактивные байты, пороги, второй порядок баз и флаги результата](../../Docs/ThresholdSets.md)
+                ; достижение #9904 при прохождении первых семи порогов [проверка](../../Docs/SecondaryContextAliases.md)
                 ; -----------------------------------------
-                ; Проверка 14 строк с исходным порядком баз #98F6 и #9632
+                ; проверка 14 строк с исходным порядком баз #98F6 и #9632
                 ; исходная запись 5, файловые смещения #0596..#05A8
                 ; In:
                 ;   на вершине CPU-стека слово индекса поверх возврата, оно снимается и дальше не используется
@@ -35,17 +35,17 @@
                 ; снятие неиспользуемого слова индекса перед запросом текущего ключа
 Entry:          POP HL
                 ; получение того же предела L текущего ключа через настоящую банковую обёртку
-                CALL @Station.DescribeCurrentKeyForLang.Entry
+                CALL Station.DescribeCurrentKeyForLang.Entry
                 LD A, L
                 ; обновление общего операнда Limit для второго входа
-                LD (@ThresholdSetState.Limit), A
+                LD (ThresholdSetState.Limit), A
                 ; выбор активности по #9632, исходный порядок DE и HL сохраняется
-                LD DE, @SecondWeightFactors.Row00.Threshold
+                LD DE, SecondWeightFactors.Row00.Threshold
                 ; выбор порогов по #98F6 с двухбайтовым шагом
-                LD HL, @SecondaryEquipmentData.Quantities
+                LD HL, SecondaryEquipmentData.Quantities
                 ; выбор 14 строк второго входа
                 LD B, #0E
-                JP @Text.CheckThresholdSet30.NextRow
+                JP Text.CheckThresholdSet30.NextRow
 
                 endmodule
                 endmodule

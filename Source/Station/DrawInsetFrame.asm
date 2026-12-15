@@ -1,9 +1,9 @@
                 module Station
                 module DrawInsetFrame
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Рисование рамки с заполненными верхней и нижней строками, внутренними скосами и пустой серединой
+                ; рисование рамки с заполненными верхней и нижней строками, внутренними скосами и пустой серединой
                 ; исходная запись 4, файловые смещения #6436..#64BD
                 ; In:
                 ;   DE - D высота рамки в знакоместах 2..24, E полная ширина в байтах 2..32
@@ -28,81 +28,81 @@ Entry:          DEC E
                 DEC E
                 ; расчёт числа знакомест до нижней полосы рамки
                 DEC D
-                CALL @Station.PrepareFrameRaster.Entry
+                CALL Station.PrepareFrameRaster.Entry
                 ; расчёт смещения JR, пропускающего неиспользуемые пары записи средних байтов
                 LD A, #1E
                 SUB E
                 ADD A, A
                 ; настройка пропуска лишних средних байтов развёрнутого писателя строки
-                LD (@StationRaster.SpanSkip), A
+                LD (StationRaster.SpanSkip), A
                 ; сохранение счётчика высоты перед заменой DE байтовыми узорами
                 LD B, D
                 ; проверка видимости верхнего знакоместа рамки
-                CALL @Station.AdvanceClipRow.Entry
+                CALL Station.AdvanceClipRow.Entry
                 RET NC                                                          ; выход, если строка рамки достигла нижней границы экрана
 
-                JP M, @Station.DrawInsetFrame.Outline                           ; переход, если верхнее знакоместо находится выше экрана, его пиксели пропускаются
+                JP M, Station.DrawInsetFrame.Outline                            ; переход, если верхнее знакоместо находится выше экрана, его пиксели пропускаются
 
                 ; рисование сплошной верхней пиксельной строки рамки
-                CALL @Station.FillSpanPattern.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.FillSpanPattern.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; рисование следующей строки со скошенными внешними краями
-                CALL @Station.SetInsetPattern.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.SetInsetPattern.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; сброс признака пропуска верхнего знакоместа перед рисованием его боков
                 XOR A
                 ; выбор боковых пикселей и пустой середины с учётом горизонтального отсечения
-Outline:        CALL @Station.SetOutlineCopy.Entry
-                JP M, @Station.DrawInsetFrame.MiddleCount                       ; переход, если верхнее знакоместо выше экрана, оставшиеся шесть строк не записываются
+Outline:        CALL Station.SetOutlineCopy.Entry
+                JP M, Station.DrawInsetFrame.MiddleCount                        ; переход, если верхнее знакоместо выше экрана, оставшиеся шесть строк не записываются
 
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; коррекция экранного адреса после восьми пиксельных строк верхнего знакоместа
-                CALL @Station.NextCharRow.Entry
+                CALL Station.NextCharRow.Entry
                 ; расчёт числа средних знакомест без верхнего и нижнего
 MiddleCount:    DEC B
-                JR Z, @Station.DrawInsetFrame.BottomRow                         ; переход, если средних знакомест нет, остаётся нижняя полоса
+                JR Z, Station.DrawInsetFrame.BottomRow                          ; переход, если средних знакомест нет, остаётся нижняя полоса
 
                 ; проверка видимости очередного среднего знакоместа рамки
-MiddleRow:      CALL @Station.AdvanceClipRow.Entry
+MiddleRow:      CALL Station.AdvanceClipRow.Entry
                 RET NC                                                          ; выход, если среднее знакоместо достигло нижней границы экрана
 
-                JP M, @Station.DrawInsetFrame.NextMiddle                        ; переход, если среднее знакоместо выше экрана, его восемь строк пропускаются
+                JP M, Station.DrawInsetFrame.NextMiddle                         ; переход, если среднее знакоместо выше экрана, его восемь строк пропускаются
 
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; коррекция адреса после восьми строк среднего знакоместа
-                CALL @Station.NextCharRow.Entry
-NextMiddle:     DJNZ @Station.DrawInsetFrame.MiddleRow
+                CALL Station.NextCharRow.Entry
+NextMiddle:     DJNZ Station.DrawInsetFrame.MiddleRow
 
                 ; проверка видимости нижнего знакоместа рамки
-BottomRow:      CALL @Station.AdvanceClipRow.Entry
+BottomRow:      CALL Station.AdvanceClipRow.Entry
                 RET NC                                                          ; выход, если нижнее знакоместо достигло нижней границы экрана
 
                 RET M                                                           ; выход, если нижнее знакоместо ещё выше экрана, вся рамка пропущена
 
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; завершение рамки скошенной предпоследней пиксельной строкой
-                CALL @Station.SetInsetPattern.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.SetInsetPattern.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; замыкание рамки сплошной нижней пиксельной строкой
-                CALL @Station.FillSpanPattern.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.FillSpanPattern.Entry
+                CALL Station.DrawSpanRow.Entry
                 RET
 
                 endmodule

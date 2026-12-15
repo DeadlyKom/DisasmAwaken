@@ -1,9 +1,9 @@
                 module Map
                 module DescribeKey
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [прямоугольники, числовые признаки и шаг рабочего ключа](../../Docs/WorldSignature.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [прямоугольники, числовые признаки и шаг рабочего ключа](../../Docs/WorldSignature.md)
                 ; -----------------------------------------
-                ; Числовые признаки ключа через область и 1..256 шагов рабочего состояния
+                ; числовые признаки ключа через область и 1..256 шагов рабочего состояния
                 ; исходная запись 7, файловые смещения #09B9..#09FA
                 ; In:
                 ;   HL - FirstWord, DE - SecondWord, BC сохраняемый контекст, AF - A Variant=0..255
@@ -12,7 +12,7 @@
                 ; Out:
                 ;   HL - H код строя 0..3 внутри трёх политических областей либо 4 вне них, L уровень 1..16
                 ;   DE - D код политической области 0..3, E код типа экономики 0..3, BC сохранён
-                ;   AF - A число планет системы 0..6, max((((FirstWord.high XOR FirstWord.low XOR SecondWord.high XOR SecondWord.low) AND 7)-1),0)
+                ;   AF - A число планет системы 0..6, max((((FirstWord.high XOR FirstWord.low XOR SecondWord.high XOR SecondWord.low) AND 7)-1), 0)
                 ;   если XOR AND 7 равен 0, F=#44, если 1, F=#42, иначе F=#02, Z означает A=0
                 ;   рабочий FSignatureKey по #631C содержит состояние после Variant+1 шагов
                 ;   HL', DE', BC' сохранены
@@ -44,33 +44,33 @@ Entry:          PUSH BC
                 AND #07
                 ; вычет единицы из трёхбитового кода перед насыщением снизу
                 DEC A
-                JP P, @Map.DescribeKey.SeedKey                                  ; переход, если исходный трёхбитовый код ненулевой, сохранить результат DEC
+                JP P, Map.DescribeKey.SeedKey                                   ; переход, если исходный трёхбитовый код ненулевой, сохранить результат DEC
 
                 ; замена отрицательного результата нулём с F=#44
                 XOR A
                 ; возврат Variant и сохранение исходной свёртки в AF'
 SeedKey:        EX AF, AF'
                 ; инициализация рабочего двухсловного ключа исходными HL и DE
-                LD (@SignatureState.WorkKey + FSignatureKey.FirstWord), HL
-                LD (@SignatureState.WorkKey + FSignatureKey.SecondWord), DE
+                LD (SignatureState.WorkKey + FSignatureKey.FirstWord), HL
+                LD (SignatureState.WorkKey + FSignatureKey.SecondWord), DE
                 ; расчёт байтового счётчика Variant+1, ноль означает 256 проходов DJNZ
                 INC A
                 LD B, A
-                ; классификация исходных H,L до обновления рабочего ключа
-                CALL @Map.ClassifyKeyRegion.Entry
+                ; классификация исходных H, L до обновления рабочего ключа
+                CALL Map.ClassifyKeyRegion.Entry
                 ; сохранение кода области в старшем байте временной пары стека
                 PUSH AF
                 ; проверка внешней области с кодом 3
                 CP #03
                 ; подготовка нулевого признака принудительного H=4
                 LD C, #00
-                JR NZ, @Map.DescribeKey.NextStep                                ; переход, если область не внешняя, оставить признак равным нулю
+                JR NZ, Map.DescribeKey.NextStep                                 ; переход, если область не внешняя, оставить признак равным нулю
 
                 ; установка признака внешней области для последующего H=4
                 INC C
                 ; очередной шаг рабочего ключа, BC сохраняется исходным StepSignatureKey
-NextStep:       CALL @Station.StepSignatureKey.Entry
-                DJNZ @Map.DescribeKey.NextStep
+NextStep:       CALL Station.StepSignatureKey.Entry
+                DJNZ Map.DescribeKey.NextStep
 
                 ; восстановление исходного кода области в D
                 POP DE
@@ -92,7 +92,7 @@ NextStep:       CALL @Station.StepSignatureKey.Entry
                 AND #03
                 ; проверка сохранённого признака внешней области через DEC C
                 DEC C
-                JR NZ, @Map.DescribeKey.SaveGovernment                          ; переход, если область не внешняя, сохранить рассчитанный код строя
+                JR NZ, Map.DescribeKey.SaveGovernment                           ; переход, если область не внешняя, сохранить рассчитанный код строя
 
                 ; замена H внешней области специальным кодом 4
                 LD A, #04

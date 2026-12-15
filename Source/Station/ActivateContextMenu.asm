@@ -1,9 +1,9 @@
                 module Station
                 module ActivateContextMenu
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
                 ; -----------------------------------------
-                ; Развилка действия меню после перерисовки и выполнение команды выбранной строки
+                ; развилка действия меню после перерисовки и выполнение команды выбранной строки
                 ; исходная запись 4, файловые смещения #17E8..#181E
                 ; In:
                 ;   HL - запасная обёртка, DE=40, IX=Item40, AF селектор действия для RepaintAndFlag
@@ -30,59 +30,59 @@
                 ;   вклад детей в R добавляется отдельно, собственных записей данных нет, CALL пишут временные слова CPU-стека
                 ; -----------------------------------------
                 ; подготовка элемента через перерисовку с принудительным Carry после фактического рисования
-Entry:          CALL @Station.RepaintAndFlag.Entry
+Entry:          CALL Station.RepaintAndFlag.Entry
                 RET C                                                           ; выход, если перерисовка вернула Carry, команду меню не выполнять
 
                 ; проверка возвращённого селектора на значение 1
                 DEC A
-                JP Z, @Station.ActivateContextMenu.DispatchRow                  ; переход, если селектор равен 1, удалить меню и выполнить выбранную строку
+                JP Z, .DispatchRow                                              ; переход, если селектор равен 1, удалить меню и выполнить выбранную строку
 
                 ; проверка строки указателя для закрытия меню при другом селекторе
-                CALL @Station.CloseMenuOnRow.Entry
+                CALL Station.CloseMenuOnRow.Entry
                 RET Z                                                           ; выход, если совпала строка закрытия, удаление уже выполнено
 
                 RET
 
                 ; удаление самого меню из списка перед действием выбранной строки
-DispatchRow:    CALL @Station.DropItemDraw.Entry
+.DispatchRow    CALL Station.DropItemDraw.Entry
                 ; чтение сохранённого номера, он может содержать высоту после позднего отказа наведения
-                LD A, (@PopupState.PreviousRow)
+                LD A, (PopupState.PreviousRow)
                 ; проверка маркера отсутствующего выделения через увеличение #FF
                 INC A
                 RET Z                                                           ; выход, если сохранённый номер равен #FF, команды нет
 
                 ; восстановление номера после проверки маркера
                 DEC A
-                JP Z, @Station.HideAllItems.Entry                               ; переход, если номер равен 0, скрыть элементы
+                JP Z, Station.HideAllItems.Entry                                ; переход, если номер равен 0, скрыть элементы
 
                 ; проверка следующего номера последовательным вычитанием единицы
                 DEC A
-                JP Z, @Station.CloseAllItems.Entry                              ; переход, если номер равен 1, закрыть разрешённые элементы
+                JP Z, Station.CloseAllItems.Entry                               ; переход, если номер равен 1, закрыть разрешённые элементы
 
                 ; проверка команды сохранения текущей геометрии
                 DEC A
-                JP Z, @Station.RememberItemBounds.Entry                         ; переход, если номер равен 2, запомнить геометрию
+                JP Z, Station.RememberItemBounds.Entry                          ; переход, если номер равен 2, запомнить геометрию
 
                 ; проверка команды восстановления сохранённой геометрии
                 DEC A
-                JP Z, @Station.ArrangeAllItems.Entry                            ; переход, если номер равен 3, расставить элементы
+                JP Z, Station.ArrangeAllItems.Entry                             ; переход, если номер равен 3, расставить элементы
 
                 ; проверка команды открытия установок среды
                 DEC A
-                JP Z, @Station.OpenEnvOptions.Entry                             ; переход, если номер равен 4, открыть установки среды
+                JP Z, Station.OpenEnvOptions.Entry                              ; переход, если номер равен 4, открыть установки среды
 
                 ; проверка команды открытия установок игры
                 DEC A
-                JP Z, @Station.OpenGameOptions.Entry                            ; переход, если номер равен 5, открыть установки игры
+                JP Z, Station.OpenGameOptions.Entry                             ; переход, если номер равен 5, открыть установки игры
 
                 ; проверка команды открытия восстановления
                 DEC A
-                JP Z, @Station.OpenRestoreDialog.Entry                          ; переход, если номер равен 6, открыть восстановление
+                JP Z, Station.OpenRestoreDialog.Entry                           ; переход, если номер равен 6, открыть восстановление
 
                 ; выбор окна сохранения для номера 7 и всех остальных немаркерных байтов
-                LD HL, @Station.DrawSaveSlotPanel.Entry
+                LD HL, Station.DrawSaveSlotPanel.Entry
                 ; перенос окна сохранения в конец списка и восстановление его границ
-                JP @Station.RestoreItemBounds.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

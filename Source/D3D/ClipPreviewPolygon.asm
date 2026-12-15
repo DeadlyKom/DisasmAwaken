@@ -1,8 +1,8 @@
                 module D3D
                 module ClipPreviewPolygon
-                ; Документация [замыкание, индексная страница C6, B=0, два возврата, оборачивание C8 и общий RET](../../Docs/PreviewClipPolygon.md)
+                ; документация [замыкание, индексная страница C6, B=0, два возврата, оборачивание C8 и общий RET](../../Docs/PreviewClipPolygon.md)
                 ; -----------------------------------------
-                ; Замкнутый обход индексов проекции, отсечение каждого ребра и приём контура по размеру
+                ; замкнутый обход индексов проекции, отсечение каждого ребра и приём контура по размеру
                 ; исходная запись 6, банк 4, файловые смещения #2171..#21EA
                 ; In:
                 ;   HL адрес списка байтовых смещений записей проекции, DE не является параметром
@@ -38,11 +38,11 @@
                 ; -----------------------------------------
                 ; обнуление режима запрета углов, размера и прежних отметок для нового контура
 Entry:          XOR A
-                LD (@PreviewClipCorners.Value.BlockCode), A
-                LD (@PreviewContourSize.Value.ByteCount), A
-                LD (@PreviewClipCorners.Value.SeenFlags), A
+                LD (PreviewClipCorners.Value.BlockCode), A
+                LD (PreviewContourSize.Value.ByteCount), A
+                LD (PreviewClipCorners.Value.SeenFlags), A
                 ; -----------------------------------------
-                ; Последняя вершина как начало замыкающего ребра
+                ; последняя вершина как начало замыкающего ребра
                 ; -----------------------------------------
                 ; сохранение начала списка перед поиском последнего индекса
                 PUSH HL
@@ -57,35 +57,35 @@ Entry:          XOR A
                 LD H, A
                 ; поиск пятибайтовой записи на странице проекции по байтовому индексу
                 LD L, (HL)
-                LD H, @PreviewFaceMathConst.VertexPage
+                LD H, PreviewFaceMathConst.VertexPage
                 ; чтение слова колонки последней вершины с продвижением только младшего адреса
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
                 ; сохранение колонки второго конца будущего ребра
-                LD (@PreviewClipSecond.Value.SecondAxis), DE
+                LD (PreviewClipSecond.Value.SecondAxis), DE
                 ; чтение и сохранение слова строки последней вершины
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@PreviewClipSecond.Value.FirstAxis), DE
+                LD (PreviewClipSecond.Value.FirstAxis), DE
                 ; сохранение полного кода сторон последней вершины
                 LD A, (HL)
-                LD (@PreviewClipSecond.Value.Outcode), A
+                LD (PreviewClipSecond.Value.Outcode), A
                 ; -----------------------------------------
-                ; Очередное замкнутое ребро
+                ; очередное замкнутое ребро
                 ; -----------------------------------------
                 ; перенос предыдущего второго конца в первый, начиная со слова колонки
-NextEdge:       LD HL, (@PreviewClipSecond.Value.SecondAxis)
-                LD (@PreviewClipFirst.Value.SecondAxis), HL
+NextEdge:       LD HL, (PreviewClipSecond.Value.SecondAxis)
+                LD (PreviewClipFirst.Value.SecondAxis), HL
                 ; перенос слова строки предыдущего конца
-                LD HL, (@PreviewClipSecond.Value.FirstAxis)
-                LD (@PreviewClipFirst.Value.FirstAxis), HL
+                LD HL, (PreviewClipSecond.Value.FirstAxis)
+                LD (PreviewClipFirst.Value.FirstAxis), HL
                 ; перенос кода сторон, запись первого конца теперь полна
-                LD A, (@PreviewClipSecond.Value.Outcode)
-                LD (@PreviewClipFirst.Value.Outcode), A
+                LD A, (PreviewClipSecond.Value.Outcode)
+                LD (PreviewClipFirst.Value.Outcode), A
                 ; восстановление адреса очередного индекса и сохранение адреса следующего
                 POP HL
                 LD A, (HL)
@@ -95,40 +95,40 @@ NextEdge:       LD HL, (@PreviewClipSecond.Value.SecondAxis)
                 PUSH BC
                 ; поиск очередной проекции по байтовому смещению на странице C6
                 LD L, A
-                LD H, @PreviewFaceMathConst.VertexPage
+                LD H, PreviewFaceMathConst.VertexPage
                 ; чтение и сохранение колонки нового второго конца
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@PreviewClipSecond.Value.SecondAxis), DE
+                LD (PreviewClipSecond.Value.SecondAxis), DE
                 ; чтение и сохранение строки нового второго конца
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@PreviewClipSecond.Value.FirstAxis), DE
+                LD (PreviewClipSecond.Value.FirstAxis), DE
                 ; чтение и сохранение полного кода сторон второго конца
                 LD A, (HL)
-                LD (@PreviewClipSecond.Value.Outcode), A
+                LD (PreviewClipSecond.Value.Outcode), A
                 ; расчёт старшей тетрады индекса из дополнения к коду первого конца, перестановки здесь нет
-                LD A, (@PreviewClipFirst.Value.Outcode)
+                LD A, (PreviewClipFirst.Value.Outcode)
                 CPL
-                AND @PreviewClipDispatchConst.ComplementMask
+                AND PreviewClipDispatchConst.ComplementMask
                 LD L, A
                 ; расчёт младшей тетрады по прямому коду второго конца
-                LD A, (@PreviewClipSecond.Value.Outcode)
-                AND @PreviewClipDispatchConst.SideMask
+                LD A, (PreviewClipSecond.Value.Outcode)
+                AND PreviewClipDispatchConst.SideMask
                 OR L
                 LD L, A
                 ; поиск младшего и старшего байтов цели на разнесённых страницах CC и CD
-                LD H, @PreviewClipDispatchConst.LowTablePage
+                LD H, PreviewClipDispatchConst.LowTablePage
                 LD E, (HL)
                 INC H
                 LD D, (HL)
                 EX DE, HL
                 ; создание одного подставного возврата E1E2 над сохранёнными BC и адресом следующего индекса
-                LD DE, @D3D.ClipPreviewPolygon.ResumeEdge
+                LD DE, D3D.ClipPreviewPolygon.ResumeEdge
                 PUSH DE
                 ; передача управления обработчику без дополнительного CALL
                 JP (HL)
@@ -136,15 +136,15 @@ NextEdge:       LD HL, (@PreviewClipSecond.Value.SecondAxis)
                 ; обычный возврат обработчика, восстановление счётчика и контекста C
 ResumeEdge:     POP BC
                 ; уменьшение числа оставшихся индексов, при B!=0 следующий обход начинается с переноса концов
-                DJNZ @D3D.ClipPreviewPolygon.NextEdge
+                DJNZ D3D.ClipPreviewPolygon.NextEdge
 
                 ; восстановление адреса за входным списком после последнего ребра
                 POP HL
                 ; чтение текущего байтового размера после всех добавлений
-                LD A, (@PreviewContourSize.Value.ByteCount)
+                LD A, (PreviewContourSize.Value.ByteCount)
                 ; проверка минимального размера трёх точек перед общим физическим RET следующего файла
-                CP @PreviewClipPolygonConst.MinimumBytes
-                ; JP @D3D.PreviewClipCases.Entry, продолжение в PreviewClipCases.asm
+                CP PreviewClipPolygonConst.MinimumBytes
+                ; JP D3D.PreviewClipCases.Entry, продолжение в PreviewClipCases.asm
 
                 ; -----------------------------------------
                 endmodule

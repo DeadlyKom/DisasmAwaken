@@ -1,9 +1,9 @@
                 module Station
                 module GenerateMarket
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [формулы запасов и цен, два режима маркера и проверка исходного кода](../../Docs/MarketGeneration.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [формулы запасов и цен, два режима маркера и проверка исходного кода](../../Docs/MarketGeneration.md)
                 ; -----------------------------------------
-                ; Генерация запасов, маркеров и цен тридцати двухбайтовых строк рынка
+                ; генерация запасов, маркеров и цен тридцати двухбайтовых строк рынка
                 ; исходная запись 4, файловые смещения #491B..#49F2
                 ; In:
                 ;   SignatureInput.Entry содержит текущие FirstWord, SecondWord и Variant
@@ -29,35 +29,35 @@
                 ;   режимы кроме 0 и #80 не подтверждены вызывающим кодом, исходные байты не изменены
                 ; -----------------------------------------
                 ; получение числовых признаков текущего ключа через настоящий банк MAP
-Entry:          CALL @Station.DescribeCurrentKey.Entry
-                JR Z, @Station.ClearMarketRows.Entry                            ; переход, если исходная свёртка ключа не допускает генерацию, очистить все строки
+Entry:          CALL Station.DescribeCurrentKey.Entry
+                JR Z, Station.ClearMarketRows.Entry                             ; переход, если исходная свёртка ключа не допускает генерацию, очистить все строки
 
                 LD A, H
                 ; проверка внешней геометрической области, для неё H принудительно равен 4
                 CP #04
-                JR Z, @Station.ClearMarketRows.Entry                            ; переход, если ключ находится вне трёх областей, очистить все строки
+                JR Z, Station.ClearMarketRows.Entry                             ; переход, если ключ находится вне трёх областей, очистить все строки
 
                 ; обновление операнда MajorCode числовым признаком H
-                LD (@MarketState.MajorCode), A
+                LD (MarketState.MajorCode), A
                 LD A, E
                 ; обновление операнда MinorCode младшим двухбитовым признаком E
-                LD (@MarketState.MinorCode), A
+                LD (MarketState.MinorCode), A
                 ; создание начального младшего слова Seed1 из текущего SecondWord
-                LD HL, (@SignatureInput.Entry.SecondWord)
-                LD (@RandomStates.Seed1.LowWord), HL
+                LD HL, (SignatureInput.Entry.SecondWord)
+                LD (RandomStates.Seed1.LowWord), HL
                 ; расчёт HighByte потока из средней младшей BCD-пары, её два младших бита отбрасываются перед XOR варианта
-                LD A, (@StationTimer.Counter.MidLow)
+                LD A, (StationTimer.Counter.MidLow)
                 AND #FC
                 LD C, A
-                LD A, (@SignatureInput.Entry.Variant)
+                LD A, (SignatureInput.Entry.Variant)
                 XOR C
-                LD (@RandomStates.Seed1.HighByte), A
+                LD (RandomStates.Seed1.HighByte), A
                 ; выбор 27 категорий, указатель сохраняется в альтернативном HL между случайными шагами
-                LD HL, @MarketCategories.Category00
+                LD HL, MarketCategories.Category00
                 EXX
                 ; выбор двухбайтовых правил и первого поля Price выходного массива
-                LD IX, @MarketRules.Rule00
-                LD HL, @MarketRows.Row00.Price
+                LD IX, MarketRules.Rule00
+                LD HL, MarketRows.Row00.Price
                 ; выбор числа рассчитываемых строк, ещё три строки заполняются отдельно
                 LD B, #1B
                 ; сохранение адреса цены и указателя категории перед NextRandom1, изменяющим альтернативные пары
@@ -66,7 +66,7 @@ NextRow:        PUSH HL
                 PUSH HL
                 EXX
                 ; получение нового слова Seed1, младший байт задаёт колебание цены, старший запас и маркер
-                CALL @Station.NextRandom1.Entry
+                CALL Station.NextRandom1.Entry
                 EXX
                 POP HL
                 EXX
@@ -75,12 +75,12 @@ NextRow:        PUSH HL
                 AND #07
                 ; проверка знака колебания по bit7 того же случайного байта
                 BIT 7, L
-                JR Z, @Station.GenerateMarket.AddBasePrice                      ; переход, если bit7 случайного байта снят, прибавить положительное колебание
+                JR Z, Station.GenerateMarket.AddBasePrice                       ; переход, если bit7 случайного байта снят, прибавить положительное колебание
 
                 ; расчёт отрицательного колебания, ноль остаётся нулём
                 NEG
                 ; расчёт промежуточной цены по модулю 256 из BasePrice и знакового колебания
-AddBasePrice:   ADD A, (IX + @FMarketRule.BasePrice)
+AddBasePrice:   ADD A, (IX + FMarketRule.BasePrice)
                 LD E, H
                 POP HL
                 LD D, A
@@ -91,7 +91,7 @@ AddBasePrice:   ADD A, (IX + @FMarketRule.BasePrice)
                 INC HL
                 ; выбор нулевой поправки для несовпадающей категории
                 LD E, #00
-                JR NZ, @Station.GenerateMarket.ApplyBonus                       ; переход, если категория отличается от MinorCode, оставить поправку нулевой
+                JR NZ, Station.GenerateMarket.ApplyBonus                        ; переход, если категория отличается от MinorCode, оставить поправку нулевой
 
                 ; выбор поправки 8 одновременно для цены и количества совпавшей категории
                 LD E, #08
@@ -101,9 +101,9 @@ ApplyBonus:     EXX
                 EXX
                 SUB E
                 EXX
-                JR Z, @Station.GenerateMarket.UsePriceFive                      ; переход, если цена после поправки равна нулю, подставить 5
+                JR Z, Station.GenerateMarket.UsePriceFive                       ; переход, если цена после поправки равна нулю, подставить 5
 
-                JR NC, @Station.GenerateMarket.StoreBasePrice                   ; переход, если цена строго больше поправки, сохранить положительный результат
+                JR NC, Station.GenerateMarket.StoreBasePrice                    ; переход, если цена строго больше поправки, сохранить положительный результат
 
                 ; выбор запасной цены 5 при нуле либо заёме, меньшие положительные цены не отбрасываются
 UsePriceFive:   LD A, #05
@@ -111,35 +111,35 @@ UsePriceFive:   LD A, #05
 StoreBasePrice: LD (HL), A
                 DEC HL
                 ; чтение числового правила StockRule, это код выбора маски, а не независимые флаги
-                LD A, (IX + @FMarketRule.StockRule)
+                LD A, (IX + FMarketRule.StockRule)
                 ; проверка правила 0, выбирающего маску #3F
                 AND A
                 LD D, #3F
-                JR Z, @Station.GenerateMarket.MaskRandom                        ; переход, если StockRule равен 0, применить маску #3F
+                JR Z, Station.GenerateMarket.MaskRandom                         ; переход, если StockRule равен 0, применить маску #3F
 
                 ; проверка правила 1, условно допускающего старший маркер
                 DEC A
-                JR NZ, @Station.GenerateMarket.RuleAtLeastTwo                   ; переход, если StockRule отличается от 1, проверить правила 2 и выше
+                JR NZ, Station.GenerateMarket.RuleAtLeastTwo                    ; переход, если StockRule отличается от 1, проверить правила 2 и выше
 
                 LD A, E
                 ; проверка двух старших разрядов случайного байта для правила 1
                 AND #C0
                 LD D, #BF
-                JR Z, @Station.GenerateMarket.MaskRandom                        ; переход, если оба старших разряда сняты, использовать маску #BF
+                JR Z, Station.GenerateMarket.MaskRandom                         ; переход, если оба старших разряда сняты, использовать маску #BF
 
                 ; выбор маски #3F при ненулевых старших разрядах и правиле 1
                 LD D, #3F
-                JR @Station.GenerateMarket.MaskRandom
+                JR Station.GenerateMarket.MaskRandom
 
                 ; проверка правила 2, для него всегда выбирается маска #BF
 RuleAtLeastTwo: DEC A
                 LD D, #BF
-                JR Z, @Station.GenerateMarket.MaskRandom                        ; переход, если StockRule равен 2, применить маску #BF
+                JR Z, Station.GenerateMarket.MaskRandom                         ; переход, если StockRule равен 2, применить маску #BF
 
                 ; проверка самомодифицированного MajorCode для правил 3 и выше
                 LD A, #00
                 AND A
-                JR NZ, @Station.GenerateMarket.MaskRandom                       ; переход, если MajorCode ненулевой, оставить случайный байт без принудительного маркера
+                JR NZ, Station.GenerateMarket.MaskRandom                        ; переход, если MajorCode ненулевой, оставить случайный байт без принудительного маркера
 
                 ; обновление случайного байта для MajorCode=0, установить bit7 и снять bits5..4
                 SET 7, E
@@ -158,7 +158,7 @@ MaskRandom:     LD A, E
                 EXX
                 ADD A, E
                 SUB #0A
-                JR NC, @Station.GenerateMarket.MergeMark                        ; переход, если сумма запаса и поправки не меньше 10, использовать разность
+                JR NC, Station.GenerateMarket.MergeMark                         ; переход, если сумма запаса и поправки не меньше 10, использовать разность
 
                 ; обнуление количества при нехватке до порога 10
                 XOR A
@@ -166,9 +166,9 @@ MaskRandom:     LD A, E
 MergeMark:      EXX
                 OR D
                 LD D, A
-                ; расчёт маски сохранения старого bit7 как MarkMode XOR @MarketRowConst.SaleBanMask
-                LD A, (@MarketState.MarkMode)
-                XOR @MarketRowConst.SaleBanMask
+                ; расчёт маски сохранения старого bit7 как MarkMode XOR MarketRowConst.SaleBanMask
+                LD A, (MarketState.MarkMode)
+                XOR MarketRowConst.SaleBanMask
                 AND (HL)
                 OR D
                 ; обновление StockAndSaleBan, прочие прежние разряды в двух поддержанных режимах не сохраняются
@@ -179,12 +179,12 @@ MergeMark:      EXX
                 AND #3F
                 ; проверка верхней границы скидки 8
                 CP #08
-                JR C, @Station.GenerateMarket.SubtractPrice                     ; переход, если половина количества меньше 8, оставить вычисленную скидку
+                JR C, Station.GenerateMarket.SubtractPrice                      ; переход, если половина количества меньше 8, оставить вычисленную скидку
 
                 LD A, #08
                 ; расчёт обратной разности скидка - цена, затем NEG восстанавливает положительную цену
 SubtractPrice:  SUB (HL)
-                JR C, @Station.GenerateMarket.StorePrice                        ; переход, если цена больше скидки, сохранить положительную разность
+                JR C, Station.GenerateMarket.StorePrice                         ; переход, если цена больше скидки, сохранить положительную разность
 
                 ; выбор #FB, после NEG дающий запасную цену 5
                 LD A, #FB
@@ -199,25 +199,25 @@ StorePrice:     NEG
                 INC IX
                 ; проверка числа оставшихся обычных строк
                 DEC B
-                JP NZ, @Station.GenerateMarket.NextRow                          ; переход, если обработаны не все 27 рассчитываемых строк
+                JP NZ, Station.GenerateMarket.NextRow                           ; переход, если обработаны не все 27 рассчитываемых строк
 
                 ; создание трёх последних строк, запас нулевой, цены только из BasePrice правил 27..29
                 DEC HL
                 LD (HL), #00
                 INC HL
-                LD A, (IX + @FMarketRule.BasePrice)
+                LD A, (IX + FMarketRule.BasePrice)
                 LD (HL), A
                 INC HL
                 LD (HL), #00
                 INC HL
-                ; Чтение BasePrice правила 28, IX остаётся на правиле 27.
-                LD A, (IX + @FMarketRule + @FMarketRule.BasePrice)
+                ; чтение BasePrice правила 28, IX остаётся на правиле 27.
+                LD A, (IX + FMarketRule + FMarketRule.BasePrice)
                 LD (HL), A
                 INC HL
                 LD (HL), #00
                 INC HL
-                ; Чтение BasePrice правила 29 без изменения исходного IX.
-                LD A, (IX + 2 * @FMarketRule + @FMarketRule.BasePrice)
+                ; чтение BasePrice правила 29 без изменения исходного IX.
+                LD A, (IX + 2 * FMarketRule + FMarketRule.BasePrice)
                 LD (HL), A
                 RET
 

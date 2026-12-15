@@ -1,8 +1,8 @@
                 module D3D
                 module BuildPreviewClipLeftProduct
-                ; Документация [производители четырёх кэшей, внутренние входы, разности слов, точные регистры и второй множитель 8000](../../Docs/PreviewClipProducts.md)
+                ; документация [производители четырёх кэшей, внутренние входы, разности слов, точные регистры и второй множитель 8000](../../Docs/PreviewClipProducts.md)
                 ; -----------------------------------------
-                ; Формирование кэша Left относительно границы с исходным порядком аргументов умножения
+                ; формирование кэша Left относительно границы с исходным порядком аргументов умножения
                 ; исходная запись 6, банк 4, файловые смещения #2626..#2644
                 ; In:
                 ;   HL, DE, BC и AF не являются параметрами полного Entry, два физических конца содержат координатные слова
@@ -30,7 +30,7 @@
                 ; чтение изменяемого слова граничной колонки
 Entry:          LD BC, #0000
                 ; чтение колонки первого конца
-                LD HL, (@PreviewClipFirst.Value.SecondAxis)
+                LD HL, (PreviewClipFirst.Value.SecondAxis)
                 ; сброс Carry перед смещением колонки относительно границы
                 OR A
                 ; расчёт смещения колонки, этот аргумент должен остаться вторым
@@ -38,18 +38,18 @@ Entry:          LD BC, #0000
                 ; сохранение смещения колонки в DE
                 EX DE, HL
                 ; чтение строк второго и первого конца для первого аргумента HL
-                LD BC, (@PreviewClipSecond.Value.FirstAxis)
-                LD HL, (@PreviewClipFirst.Value.FirstAxis)
+                LD BC, (PreviewClipSecond.Value.FirstAxis)
+                LD HL, (PreviewClipFirst.Value.FirstAxis)
                 ; сброс Carry перед первой строковой разностью, заём колонки сюда не переносится
                 OR A
                 ; расчёт строкового аргумента HL по модулю 65536
                 SBC HL, BC
                 ; вызов настоящего знакового умножителя с сохранением его особенности второго 8000
-                CALL @D3D.MultiplyPreviewSignedWords.Entry
+                CALL D3D.MultiplyPreviewSignedWords.Entry
                 ; запись младшего слова результата в физический кэш Left
-                LD (@PreviewClipLeftLow.Value.Word), DE
+                LD (PreviewClipLeftLow.Value.Word), DE
                 ; запись старшего слова без изменения флагов умножителя
-                LD (@PreviewClipLeftHigh.Value.Word), HL
+                LD (PreviewClipLeftHigh.Value.Word), HL
                 RET
 
                 endmodule

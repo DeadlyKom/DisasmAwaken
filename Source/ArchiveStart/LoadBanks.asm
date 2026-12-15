@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module LoadBanks
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; последовательная загрузка BANK0..BANK5 в выбранные страницы
                 ; In:
@@ -22,23 +22,23 @@
                 ;   побочные изменения альтернативных и индексных регистров, I и IFF определяются вызванной ROM
                 ; -----------------------------------------
                 ; установка начального индекса, счётчика и указателя таблицы
-Entry:          LD B, @ArchiveStartConst.BankCount
+Entry:          LD B, ArchiveStartConst.BankCount
                 XOR A
-                LD HL, @ArchiveStartBankKeys.Bank0
-                LD (@ArchiveStartLoadState.Value.NextKey), HL
+                LD HL, ArchiveStartBankKeys.Bank0
+                LD (ArchiveStartLoadState.Value.NextKey), HL
 
                 ; сохранение индекса и выбор страницы очередного файла
 NextBank:       PUSH BC
                 PUSH AF
-                CALL @ArchiveStart.SelectBankIndex.Entry
-                LD HL, (@ArchiveStartLoadState.Value.NextKey)
-                CALL @ArchiveStart.LoadBankFile.Entry
+                CALL ArchiveStart.SelectBankIndex.Entry
+                LD HL, (ArchiveStartLoadState.Value.NextKey)
+                CALL ArchiveStart.LoadBankFile.Entry
 
                 ; восстановление счётчиков и переход к следующему индексу
                 POP AF
                 POP BC
                 INC A
-                DJNZ @ArchiveStart.LoadBanks.NextBank
+                DJNZ ArchiveStart.LoadBanks.NextBank
 
                 RET
 

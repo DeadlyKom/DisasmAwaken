@@ -1,13 +1,13 @@
                 module Music
                 module StageEnvelopeAndNoise
-                ; Документация [подготовка огибающей](../../Docs/MusicEnvelopeStaging.md)
+                ; документация [подготовка огибающей](../../Docs/MusicEnvelopeStaging.md)
                 ; -----------------------------------------
-                ; Подготовка формы огибающей и шума, перезапуск её периода и отложенного скольжения
+                ; подготовка формы огибающей и шума, перезапуск её периода и отложенного скольжения
                 ; исходная запись 10, файловые смещения #0447..#046F
                 ; In:
                 ;   HL сохранится только при нулевой форме и выключенном отложенном шаге, DE задаёт E=18 для выключения отложенного шага
                 ;   BC задаёт сохраняемый C и исходный B для пути без отложенного шага, AF входных аргументов не задаёт
-                ;   банк MUZ1 доступен для записи, SlideGate содержит JR 18 либо LD B,n 06, Step и Delay подготовлены писателями команд
+                ;   банк MUZ1 доступен для записи, SlideGate содержит JR 18 либо LD B, n 06, Step и Delay подготовлены писателями команд
                 ;   прерывания запрещены согласно кадровому входу, SP остаётся доступным до дальнейшего AdvancePatternA
                 ; Out:
                 ;   граница выхода блока находится в AdvancePatternA по DF7F, собственного RET нет
@@ -30,34 +30,34 @@
                 ; чтение ожидающей формы огибающей, ноль не запрашивает новую запись AY13
 Entry:          LD A, #00
                 ; перенос ожидающей формы в однократный буфер аппаратного регистра
-                LD (@MusicEnvelopeState.AyShape), A
+                LD (MusicEnvelopeState.AyShape), A
                 ; проверка наличия новой формы для перезапуска периода и его скольжения
                 OR A
-                JR Z, @Music.StageEnvelopeAndNoise.PrepareNoise                 ; переход, если Shape равен нулю, сохранить текущий период и накопленное скольжение
+                JR Z, Music.StageEnvelopeAndNoise.PrepareNoise                  ; переход, если Shape равен нулю, сохранить текущий период и накопленное скольжение
 
                 ; чтение нового базового периода огибающей из изменяемого операнда Base
                 LD HL, #0000
                 ; обновление базового периода для последующего суммирования огибающей
-                LD (@MusicEnvelopeState.EnvelopeBase), HL
+                LD (MusicEnvelopeState.EnvelopeBase), HL
                 ; сброс однократной формы, накопленного смещения и счётчика скольжения
                 XOR A
                 LD L, A
                 LD H, A
-                LD (@MusicEnvelopeState.Shape), A
-                LD (@MusicEnvelopeState.SlideOffset), HL
-                LD (@MusicEnvelopeState.SlideCounter), A
+                LD (MusicEnvelopeState.Shape), A
+                LD (MusicEnvelopeState.SlideOffset), HL
+                LD (MusicEnvelopeState.SlideCounter), A
                 ; чтение изменяемого темпа строки для счётчика распределённого разбора каналов B и C
 PrepareNoise:   LD A, #03
-                LD (@MusicEnvelopeState.Phase), A
+                LD (MusicEnvelopeState.Phase), A
                 ; чтение базового шума и перенос в буфер AY6 до добавления текущего вклада сэмплов
                 LD A, #00
-                LD (@MusicEnvelopeState.AyNoise), A
-                ; изменяемый JR пропускает отложенную команду, байт 06 превращает его в LD B,12
-                JR @Music.AdvancePatternA.Entry
+                LD (MusicEnvelopeState.AyNoise), A
+                ; изменяемый JR пропускает отложенную команду, байт 06 превращает его в LD B, 12
+                JR Music.AdvancePatternA.Entry
 
                 ; чтение отложенного шага скольжения после включения команды писателем
 PendingStep:    LD HL, #0000
-                ; JP @Music.CommitEnvelopeSlide.Entry, продолжение в CommitEnvelopeSlide.asm
+                ; JP Music.CommitEnvelopeSlide.Entry, продолжение в CommitEnvelopeSlide.asm
 
                 endmodule
                 endmodule

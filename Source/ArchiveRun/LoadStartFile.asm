@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module LoadStartFile
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; сохранение режима памяти и передача управления загрузчику START.C
                 ; In:
@@ -23,26 +23,26 @@
                 ;   бит 5 F получает бит 1 этой суммы, бит 3 F получает бит 3 суммы, поэтому добавляется #20
                 ; -----------------------------------------
                 ; замена стека меню и сохранение режима для следующего блока
-Entry:          LD SP, @ArchiveRunConst.StackTop
+Entry:          LD SP, ArchiveRunConst.StackTop
                 IM 1
-                LD A, (@ArchiveRunMenus.Memory.Current)
-                LD (@ArchiveRunConst.MemoryMode), A
+                LD A, (ArchiveRunMenus.Memory.Current)
+                LD (ArchiveRunConst.MemoryMode), A
 
                 ; возврат к базовой конфигурации страниц и подготовка ключа
-                LD A, @ArchiveRunConst.LoadPage
-                LD BC, @Hardware.PagingPort
+                LD A, ArchiveRunConst.LoadPage
+                LD BC, Hardware.PagingPort
                 OUT (C), A
-                LD HL, @ArchiveRunFileKey.Start
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                LD HL, ArchiveRunFileKey.Start
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
 
                 ; подготовка адреса загрузки и продолжения, вход в TR-DOS
-                LD HL, @ArchiveRun.RunMenu.Entry
+                LD HL, ArchiveRun.RunMenu.Entry
                 PUSH HL
-                LD C, @TrDos.LoadFile
-                LD A, @ArchiveRunConst.LoadByName
-                JP @TrDos.Dispatch
+                LD C, TrDos.LoadFile
+                LD A, ArchiveRunConst.LoadByName
+                JP TrDos.Dispatch
 
                 endmodule
                 endmodule

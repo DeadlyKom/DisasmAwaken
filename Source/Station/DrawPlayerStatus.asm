@@ -1,10 +1,10 @@
                 module Station
                 module DrawPlayerStatus
-                ; Исходные тексты [границы ресурсов и общие LF](../../Docs/StationInterfaceTextResources.md)
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [порядок текстовых записей, статусное поле 7..5 и числовые вызовы](../../Docs/StatusDraw.md)
+                ; исходные тексты [границы ресурсов и общие LF](../../Docs/StationInterfaceTextResources.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [порядок текстовых записей, статусное поле 7..5 и числовые вызовы](../../Docs/StatusDraw.md)
                 ; -----------------------------------------
-                ; Заливка статусного элемента и вывод полицейского статуса, денег, тоннажа и ранга
+                ; заливка статусного элемента и вывод полицейского статуса, денег, тоннажа и ранга
                 ; исходная запись 4, файловые смещения #21E1..#2237
                 ; In:
                 ;   DrawItemState.Opcode00 равен 21 для работы либо C9 для отключения, Index00 содержит индекс FInterfaceItem
@@ -15,7 +15,7 @@
                 ; Out:
                 ;   регистрирует и заливает bitmap прямоугольника, TextWindow.Style=1, атрибуты не меняет
                 ;   HL у поля Flags после RegisterAndFillItem, следующий байт TextIndex задаёт первую печатаемую запись
-                ;   выбирает один из четырёх статусов по min(PlayerSaveHeader.Entry.StatusCode SHR 5,3), младшие пять бит для выбора не используются
+                ;   выбирает один из четырёх статусов по min(PlayerSaveHeader.Entry.StatusCode SHR 5, 3), младшие пять бит для выбора не используются
                 ;   после статуса продолжает исходный поток, печатает слово денег с бюджетом нулей A=0
                 ;   ещё раз продолжает поток, печатает байт используемого тоннажа, двоеточие и байт вместимости
                 ;   оба байта тоннажа передаются PrintMin2 как слова с нулевым старшим байтом
@@ -43,55 +43,55 @@
 Entry:          LD HL, #0000
                 ; выбор переноса строк для всей последовательности статусного вывода
                 LD A, #01
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; регистрация видимых знакомест и заливка bitmap, HL вернётся у Flags
-                CALL @Station.RegisterAndFillItem.Entry
+                CALL Station.RegisterAndFillItem.Entry
                 ; переход от Flags к TextIndex и выбор начального потока статусных подписей
                 INC HL
                 LD A, (HL)
                 LD HL, #EA89
-                CALL @Station.SkipLfRecords.Entry
-                CALL @Station.PrintText.Entry
+                CALL Station.SkipLfRecords.Entry
+                CALL Station.PrintText.Entry
                 ; сохранение продолжения общего потока вокруг отдельного выбора полицейского статуса
                 PUSH HL
                 ; расчёт числового поля разрядов 7..5 байта PlayerSaveHeader.Entry.StatusCode
-                LD A, (@PlayerSaveHeader.Entry + FPlayerSaveHeader.StatusCode)
+                LD A, (PlayerSaveHeader.Entry + FPlayerSaveHeader.StatusCode)
                 RLCA
                 RLCA
                 RLCA
                 AND #07
                 ; проверка кода статуса относительно четырёх имеющихся строк
                 CP #04
-                JR C, @Station.DrawPlayerStatus.SelectStatus                    ; переход, если код статуса меньше 4, выбрать соответствующую строку без ограничения
+                JR C, Station.DrawPlayerStatus.SelectStatus                     ; переход, если код статуса меньше 4, выбрать соответствующую строку без ограничения
 
                 ; ограничение кодов 4..7 последней строкой статуса Приговоренный
                 LD A, #03
                 ; поиск LF-записи полицейского статуса по ограниченному индексу
 SelectStatus:   LD HL, #EA3B
-                CALL @Station.SkipLfRecords.Entry
-                CALL @Station.PrintText.Entry
+                CALL Station.SkipLfRecords.Entry
+                CALL Station.PrintText.Entry
                 ; восстановление продолжения общего потока и печать подписи денег
                 POP HL
-                CALL @Station.PrintText.Entry
+                CALL Station.PrintText.Entry
                 ; печать денежного слова с нулевым бюджетом ведущих нулей
-                LD BC, (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Money)
+                LD BC, (PlayerSaveHeader.Entry + FPlayerSaveHeader.Money)
                 XOR A
-                CALL @Station.PrintWord.Entry
+                CALL Station.PrintWord.Entry
                 ; продолжение общего потока до подписи используемого тоннажа
-                CALL @Station.PrintText.Entry
+                CALL Station.PrintText.Entry
                 ; печать только младшего байта используемого тоннажа с минимум двумя цифрами
-                LD BC, (@PlayerSaveHeader.Entry + FPlayerSaveHeader.UsedTonnage)
+                LD BC, (PlayerSaveHeader.Entry + FPlayerSaveHeader.UsedTonnage)
                 LD B, #00
-                CALL @Station.PrintMin2.Entry
+                CALL Station.PrintMin2.Entry
                 ; разделение используемого тоннажа и вместимости исходным двоеточием
                 LD A, #3A
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 ; печать байта вместимости, соседний старший байт слова отбрасывается
-                LD BC, (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Capacity)
+                LD BC, (PlayerSaveHeader.Entry + FPlayerSaveHeader.Capacity)
                 LD B, #00
-                CALL @Station.PrintMin2.Entry
+                CALL Station.PrintMin2.Entry
                 ; хвостовой вывод подписи ранга и выбранного порогового имени
-                JP @Station.PrintPlayerRank.Entry
+                JP Station.PrintPlayerRank.Entry
 
                 endmodule
                 endmodule

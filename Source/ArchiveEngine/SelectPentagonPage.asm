@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module SelectPentagonPage
-                ; Документация [договор ветви Pentagon](../../Docs/ArchiveEnginePaging.md#договор-входа-ветви-pentagon)
+                ; документация [договор ветви Pentagon](../../Docs/ArchiveEnginePaging.md#договор-входа-ветви-pentagon)
                 ; -----------------------------------------
                 ; преобразование логического кода страницы в значение порта Pentagon
                 ; In:
@@ -30,7 +30,7 @@
                 ; -----------------------------------------
                 ; перенос четвёртого разряда кода в разряд 6 порта #7FFD
 Entry:          LD C, A
-                AND @ArchiveEngineConst.ExtendedPage
+                AND ArchiveEngineConst.ExtendedPage
                 SLA A
                 SLA A
                 SLA A
@@ -38,10 +38,10 @@ Entry:          LD C, A
 
                 ; объединение номера страницы и режима показа
                 LD A, C
-                AND @ArchiveEngineConst.LowPageMask
+                AND ArchiveEngineConst.LowPageMask
                 OR B
-                LD BC, @Hardware.PagingPort
-                OR @ArchiveEngineConst.ScreenRomBits
+                LD BC, Hardware.PagingPort
+                OR ArchiveEngineConst.ScreenRomBits
                 OUT (C), A
                 POP BC
                 RET

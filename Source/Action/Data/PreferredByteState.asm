@@ -1,5 +1,5 @@
                 module ActionPreferredByteState
-                ; Документация [выбор запаса топлива](../../../Docs/ActionPreferredByte.md)
+                ; документация [выбор запаса топлива](../../../Docs/ActionPreferredByte.md)
                 assert $ == #9C10
                 ; -----------------------------------------
                 ; исходная физическая запись Value

@@ -1,8 +1,8 @@
                 module Controls
                 module PrepareInteriorSpan
-                ; Документация [алгоритм и проверка](../../Docs/ControlsInteriorRows.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsInteriorRows.md)
                 ; -----------------------------------------
-                ; Подготовка полной внутренней маски и общие входы заливки строк
+                ; подготовка полной внутренней маски и общие входы заливки строк
                 ; исходная запись 22, банк 1, смещения #157B..#1608
                 ; In:
                 ;   HL задаёт L как младший байт текущего адреса, DE задаёт сохраняемый D
@@ -24,7 +24,7 @@
                 ;   рамка внутренних FillRowsUp/FillRowsDown описана FInteriorRowsFrame, от текущего SP после трёх PUSH идут SavedBC, SavedAF, SavedDE и CallerReturn
                 ; -----------------------------------------
                 ; чтение Mode не определяет выход этого входа, F заменяется расчётом полной внутренней маски
-Entry:          LD A, (@ControlsInteriorRowsState.Mode)
+Entry:          LD A, (ControlsInteriorRowsState.Mode)
                 AND A
                 ; вычисление младшего адреса первого внутреннего столбца из адреса строки
                 LD A, L
@@ -37,24 +37,24 @@ Entry:          LD A, (@ControlsInteriorRowsState.Mode)
                 RET
 
                 ; -----------------------------------------
-                ; Заливка строк вверх или вниз с изменением предела и кода перехода
+                ; заливка строк вверх или вниз с изменением предела и кода перехода
                 ; -----------------------------------------
                 ; выбор RowStep=-32 для движения к предыдущей строке
 FillRowsUp:     LD HL, #FFE0
                 ; обновление существующего операнда RowStep
-                LD (@ControlsInteriorRowsState.RowStep), HL
+                LD (ControlsInteriorRowsState.RowStep), HL
                 ; подготовка двух байтов границы, LOW=80 для CP, HIGH=38 как код JR C
                 LD HL, #3880
-                JR @Controls.PrepareInteriorSpan.PrepareRows
+                JR Controls.PrepareInteriorSpan.PrepareRows
 
                 ; выбор RowStep=32 для движения к следующей строке
 FillRowsDown:   LD HL, #0020
                 ; обновление существующего операнда RowStep
-                LD (@ControlsInteriorRowsState.RowStep), HL
+                LD (ControlsInteriorRowsState.RowStep), HL
                 ; подготовка двух байтов границы, LOW=8C для CP, HIGH=30 как код JR NC
                 LD HL, #308C
                 ; обновление BoundaryLimit и самого кода BoundaryBranch одним словом
-PrepareRows:    LD (@ControlsInteriorRowsState.BoundaryLimit), HL
+PrepareRows:    LD (ControlsInteriorRowsState.BoundaryLimit), HL
                 ; сохранение DE и номера строки с F от AND Mode в шестибайтовой рамке
                 PUSH DE
                 PUSH AF
@@ -73,7 +73,7 @@ PrepareRows:    LD (@ControlsInteriorRowsState.BoundaryLimit), HL
                 ; проверка нулевого количества без изменения B, пара DEC и INC сохраняет исходный счётчик
                 DEC B
                 INC B
-                JR Z, @Controls.PrepareInteriorSpan.RestoreFrame                ; переход, если количество строк B равно нулю, восстановить рамку в RestoreFrame
+                JR Z, Controls.PrepareInteriorSpan.RestoreFrame                 ; переход, если количество строк B равно нулю, восстановить рамку в RestoreFrame
 
                 LD DE, #0020
                 ; сохранение правого столбца в C и выбор рисунка строки из IXL
@@ -150,10 +150,10 @@ FillRow:        LD C, L
                 ; проверка выхода за край растра, BoundaryLimit и BoundaryBranch изменены направлением
                 LD A, H
                 CP #00
-                JR NC, @Controls.PrepareInteriorSpan.RestoreFrame               ; переход, если достигнут край, после настройки вверх условие H<80, вниз условие H>=8C
+                JR NC, Controls.PrepareInteriorSpan.RestoreFrame                ; переход, если достигнут край, после настройки вверх условие H<80, вниз условие H>=8C
 
                 ; проверка оставшегося количества строк после прохода, не пересёкшего край
-                DJNZ @Controls.PrepareInteriorSpan.FillRow
+                DJNZ Controls.PrepareInteriorSpan.FillRow
 
                 ; восстановление SavedBC, SavedAF и SavedDE, вычисленные HL и IXL сохраняются
 RestoreFrame:   POP BC

@@ -1,5 +1,5 @@
                 module SelectedMapKey
-                ; Документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
+                ; документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
                 assert $ == #9844
 Entry:          FSignatureInput {
                     #4B38,                                                      ; FSignatureInput.FirstWord, исходное значение

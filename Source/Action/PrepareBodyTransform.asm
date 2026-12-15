@@ -1,8 +1,8 @@
                 module Action
                 module PrepareBodyTransform
-                ; Документация [алгоритм и проверка](../../Docs/ActionPrepareBodyTransform.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPrepareBodyTransform.md)
                 ; -----------------------------------------
-                ; Подготовка компонент тела и передача арифметическому преобразованию AF43
+                ; подготовка компонент тела и передача арифметическому преобразованию AF43
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #0CAB..#0CE9
                 ; In:
                 ;   ActionTransformWorkVector.Value задаёт три знаковые 24-битные компоненты, B берётся из BC после девяти LDI
@@ -23,9 +23,9 @@
                 ;   35 собственных M1 и один M1 RestoreBodyStack дополняют число выборок фактического пути ComputePatchedVector
                 ;   8846 проходов проверены до входа PublishTransformedBody, отдельная модель проверяет его последующее поведение
                 ; -----------------------------------------
-                ; Копирование трёх физических 24-битных компонент в рабочие записи проекции.
-Entry:          LD HL, @ActionTransformWorkVector.Value
-                LD DE, @ActionComponentWork.Component0
+                ; копирование трёх физических 24-битных компонент в рабочие записи проекции.
+Entry:          LD HL, ActionTransformWorkVector.Value
+                LD DE, ActionComponentWork.Component0
                 LDI
                 LDI
                 LDI
@@ -35,23 +35,23 @@ Entry:          LD HL, @ActionTransformWorkVector.Value
                 LDI
                 LDI
                 LDI
-                ; Запись старших слов компонент в три изменяемых входных операнда AF43.
-                LD HL, (@ActionComponentWork.Component0.Middle)
-                LD (@ActionPatchedVectorState.Input0), HL
-                LD HL, (@ActionComponentWork.Component1.Middle)
-                LD (@ActionPatchedVectorState.Input1), HL
-                LD HL, (@ActionComponentWork.Component2.Middle)
-                LD (@ActionPatchedVectorState.Input2), HL
-                ; Сохранение настоящего SP до использования регистра как накопителя.
-                LD (@ActionRestoreBodyStackState.SavedSP), SP
-                ; Очистка младших байтов компонент проекции перед публикацией результатов.
+                ; запись старших слов компонент в три изменяемых входных операнда AF43.
+                LD HL, (ActionComponentWork.Component0.Middle)
+                LD (ActionPatchedVectorState.Input0), HL
+                LD HL, (ActionComponentWork.Component1.Middle)
+                LD (ActionPatchedVectorState.Input1), HL
+                LD HL, (ActionComponentWork.Component2.Middle)
+                LD (ActionPatchedVectorState.Input2), HL
+                ; сохранение настоящего SP до использования регистра как накопителя.
+                LD (ActionRestoreBodyStackState.SavedSP), SP
+                ; очистка младших байтов компонент проекции перед публикацией результатов.
                 XOR A
-                LD (@ActionComponentWork.Component0.Low), A
-                LD (@ActionComponentWork.Component1.Low), A
-                LD (@ActionComponentWork.Component2.Low), A
-                ; Установка продолжения, которое восстановит CPU-стек после любого выхода AF43.
-                LD IY, @Action.RestoreBodyStack.Entry
-                JP @Action.ComputePatchedVector.Entry
+                LD (ActionComponentWork.Component0.Low), A
+                LD (ActionComponentWork.Component1.Low), A
+                LD (ActionComponentWork.Component2.Low), A
+                ; установка продолжения, которое восстановит CPU-стек после любого выхода AF43.
+                LD IY, Action.RestoreBodyStack.Entry
+                JP Action.ComputePatchedVector.Entry
 
                 endmodule
                 endmodule

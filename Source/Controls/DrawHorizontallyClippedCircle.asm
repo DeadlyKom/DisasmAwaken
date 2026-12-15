@@ -1,9 +1,9 @@
                 module Controls
                 module DrawHorizontallyClippedCircle
-                ; Документация [алгоритм и проверка](../../Docs/ControlsHorizontalCircle.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsHorizontalCircle.md)
                 ; [Использование возвращённых Mode-флагов](../../Docs/ControlsCircleWork.md#прямые-потребители-возвращаемых-флагов)
                 ; -----------------------------------------
-                ; Рисование двух половин круга с одним исходно неподвижным горизонтальным краем
+                ; рисование двух половин круга с одним исходно неподвижным горизонтальным краем
                 ; исходная запись 22, банк 1, смещения #13DA..#1403
                 ; In:
                 ;   BC задаёт рабочее горизонтальное смещение в B, DE задаёт XPlus в бите 0 E
@@ -25,38 +25,38 @@
                 ;   верхняя половина принимает исходный внешний возврат через хвостовой JP
                 ;   50808 сценариев подтверждают регистры кроме R, восемь банков, пиксельные интервалы и кратность непиксельных записей
                 ; -----------------------------------------
-                ; Восстановление горизонтального смещения из внешней ветви прибавлением порога 120.
+                ; восстановление горизонтального смещения из внешней ветви прибавлением порога 120.
 Entry:          LD A, B
-                ADD A, @ControlsHorizontalCircleConst.OffsetLimit
-                LD (@ControlsCircleWork.Value.WorkX), A
+                ADD A, ControlsHorizontalCircleConst.OffsetLimit
+                LD (ControlsCircleWork.Value.WorkX), A
                 LD B, A
-                ; Установка порога снятия отсечения для внешней ветви.
+                ; установка порога снятия отсечения для внешней ветви.
                 XOR A
-                JR @Controls.DrawHorizontallyClippedCircle.SelectSide
+                JR Controls.DrawHorizontallyClippedCircle.SelectSide
 
-                ; Расчёт порога снятия отсечения по исходному горизонтальному смещению внутренней ветви.
+                ; расчёт порога снятия отсечения по исходному горизонтальному смещению внутренней ветви.
 InsideEntry:    LD A, B
-                SUB @ControlsHorizontalCircleConst.ReleaseBias
-                ; Сохранение порога в A prime и выбор неподвижной стороны по XPlus.
+                SUB ControlsHorizontalCircleConst.ReleaseBias
+                ; сохранение порога в A prime и выбор неподвижной стороны по XPlus.
 SelectSide:     EX AF, AF'
-                BIT @ControlsProjectConst.XPlusBit, E
-                JR Z, @Controls.DrawHorizontallyClippedCircle.PrepareLeft       ; переход, если XPlus сброшен, подготовить неподвижный левый край
+                BIT ControlsProjectConst.XPlusBit, E
+                JR Z, Controls.DrawHorizontallyClippedCircle.PrepareLeft        ; переход, если XPlus сброшен, подготовить неподвижный левый край
 
-                ; Подготовка правого отсечения и рисование от центра вниз.
-                CALL @Controls.PrepareCircleRightClip.Entry
-                CALL @Controls.DrawRightClippedHalfDown.Entry
-                ; Повторная подготовка правого отсечения для верхней половины, текущая фаза рисунка сохраняется.
-                CALL @Controls.PrepareCircleRightClip.Entry
-                ; Хвостовая передача верхней половине с исходным внешним возвратом.
-                JP @Controls.DrawRightClippedHalfUp.Entry
+                ; подготовка правого отсечения и рисование от центра вниз.
+                CALL Controls.PrepareCircleRightClip.Entry
+                CALL Controls.DrawRightClippedHalfDown.Entry
+                ; повторная подготовка правого отсечения для верхней половины, текущая фаза рисунка сохраняется.
+                CALL Controls.PrepareCircleRightClip.Entry
+                ; хвостовая передача верхней половине с исходным внешним возвратом.
+                JP Controls.DrawRightClippedHalfUp.Entry
 
-                ; Подготовка левого отсечения и рисование от центра вниз.
-PrepareLeft:    CALL @Controls.PrepareCircleLeftClip.Entry
-                CALL @Controls.DrawLeftClippedHalfDown.Entry
-                ; Повторная подготовка левого отсечения для верхней половины, текущая фаза рисунка сохраняется.
-                CALL @Controls.PrepareCircleLeftClip.Entry
-                ; Хвостовая передача верхней половине с исходным внешним возвратом.
-                JP @Controls.DrawLeftClippedHalfUp.Entry
+                ; подготовка левого отсечения и рисование от центра вниз.
+PrepareLeft:    CALL Controls.PrepareCircleLeftClip.Entry
+                CALL Controls.DrawLeftClippedHalfDown.Entry
+                ; повторная подготовка левого отсечения для верхней половины, текущая фаза рисунка сохраняется.
+                CALL Controls.PrepareCircleLeftClip.Entry
+                ; хвостовая передача верхней половине с исходным внешним возвратом.
+                JP Controls.DrawLeftClippedHalfUp.Entry
 
                 endmodule
                 endmodule

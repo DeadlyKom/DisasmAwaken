@@ -1,8 +1,8 @@
                 module Action
                 module PublishTransformedBody
-                ; Документация [алгоритм и проверка](../../Docs/ActionPrepareBodyTransform.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPrepareBodyTransform.md)
                 ; -----------------------------------------
-                ; Публикация знаковых компонент, подготовка проекции и рисование преобразованного тела
+                ; публикация знаковых компонент, подготовка проекции и рисование преобразованного тела
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #0CED..#0D52
                 ; In:
                 ;   настоящий CPU-стек уже восстановлен, P/V задаёт результат AF43, три выхода AF43 находятся в банке 0
@@ -20,12 +20,12 @@
                 ; -----------------------------------------
 Entry:          RET PE                                                          ; выход, если AF43 обнаружил знаковое переполнение, пропустить публикацию и рисование
 
-                ; Сохранение знакового старшего байта X и преобразование слова в знак и модуль.
-                LD HL, (@ActionPatchedVectorState.Output0)
+                ; сохранение знакового старшего байта X и преобразование слова в знак и модуль.
+                LD HL, (ActionPatchedVectorState.Output0)
                 LD A, H
-                LD (@ActionGlyphIndicatorState.First.X), A
+                LD (ActionGlyphIndicatorState.First.X), A
                 BIT 7, H
-                JR Z, @Action.PublishTransformedBody.StoreX                     ; переход, если X неотрицателен, записать исходное слово
+                JR Z, .StoreX                                                   ; переход, если X неотрицателен, записать исходное слово
 
                 LD A, L
                 CPL
@@ -35,11 +35,11 @@ Entry:          RET PE                                                          
                 LD H, A
                 INC HL
                 SET 7, H
-StoreX:         LD (@ActionComponentWork.Component0.Middle), HL
-                ; Сохранение знакового старшего байта Y до инверсии направления и упаковки.
-                LD HL, (@ActionPatchedVectorState.Output1)
+.StoreX         LD (ActionComponentWork.Component0.Middle), HL
+                ; сохранение знакового старшего байта Y до инверсии направления и упаковки.
+                LD HL, (ActionPatchedVectorState.Output1)
                 LD A, H
-                LD (@ActionGlyphIndicatorState.First.Y), A
+                LD (ActionGlyphIndicatorState.First.Y), A
                 CPL
                 LD H, A
                 LD A, L
@@ -47,7 +47,7 @@ StoreX:         LD (@ActionComponentWork.Component0.Middle), HL
                 LD L, A
                 INC HL
                 BIT 7, H
-                JR Z, @Action.PublishTransformedBody.StoreY                     ; переход, если инвертированный Y неотрицателен, записать его без дополнительного отрицания
+                JR Z, .StoreY                                                   ; переход, если инвертированный Y неотрицателен, записать его без дополнительного отрицания
 
                 LD A, L
                 CPL
@@ -57,13 +57,13 @@ StoreX:         LD (@ActionComponentWork.Component0.Middle), HL
                 LD H, A
                 INC HL
                 SET 7, H
-StoreY:         LD (@ActionComponentWork.Component1.Middle), HL
-                ; Сохранение знакового старшего байта глубины и преобразование её слова.
-                LD HL, (@ActionPatchedVectorState.Output2)
+.StoreY         LD (ActionComponentWork.Component1.Middle), HL
+                ; сохранение знакового старшего байта глубины и преобразование её слова.
+                LD HL, (ActionPatchedVectorState.Output2)
                 LD A, H
-                LD (@ActionGlyphIndicatorState.First.SignSource), A
+                LD (ActionGlyphIndicatorState.First.SignSource), A
                 BIT 7, H
-                JR Z, @Action.PublishTransformedBody.StoreDepth                 ; переход, если глубина неотрицательна, записать исходное слово
+                JR Z, .StoreDepth                                               ; переход, если глубина неотрицательна, записать исходное слово
 
                 LD A, L
                 CPL
@@ -73,21 +73,21 @@ StoreY:         LD (@ActionComponentWork.Component1.Middle), HL
                 LD H, A
                 INC HL
                 SET 7, H
-StoreDepth:     LD (@ActionComponentWork.Component2.Middle), HL
-                ; Проверка FirstMode для выбора сплошной заливки.
-                LD A, (@ActionGlyphIndicatorState.Control.FirstMode)
+.StoreDepth     LD (ActionComponentWork.Component2.Middle), HL
+                ; проверка FirstMode для выбора сплошной заливки.
+                LD A, (ActionGlyphIndicatorState.Control.FirstMode)
                 CP #02
                 LD DE, #0000
-                JR NZ, @Action.PublishTransformedBody.SelectControls            ; переход, если FirstMode не равен 2, сохранить нулевой рисунок
+                JR NZ, .SelectControls                                          ; переход, если FirstMode не равен 2, сохранить нулевой рисунок
 
                 LD E, #FF
-                ; Подключение CONTROL и вызов проекции с выбранным рисунком.
-SelectControls: LD A, @ActionBankPage.Controls
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Controls.ProjectAndDrawBody.Entry
-                ; Возврат ACTION после проекции и возможного рисования.
-                LD A, @ActionBankPage.Runtime
-                CALL @Action.SelectMemoryPage.Entry
+                ; подключение CONTROL и вызов проекции с выбранным рисунком.
+.SelectControls LD A, ActionBankPage.Controls
+                CALL Action.SelectMemoryPage.Entry
+                CALL Controls.ProjectAndDrawBody.Entry
+                ; возврат ACTION после проекции и возможного рисования.
+                LD A, ActionBankPage.Runtime
+                CALL Action.SelectMemoryPage.Entry
                 RET
 
                 endmodule

@@ -1,9 +1,9 @@
                 module Text
                 module ReadCurrentKeyParams
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [точные таблицы s/c/u и p/g, явный индекс и путь без точки](../../Docs/KeyFieldSelectors.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [точные таблицы s/c/u и p/g, явный индекс и путь без точки](../../Docs/KeyFieldSelectors.md)
                 ; -----------------------------------------
-                ; Выбор текущего ключа по умолчанию и группы s, c, u
+                ; выбор текущего ключа по умолчанию и группы s, c, u
                 ; исходная запись 5, файловые смещения #0383..#0392
                 ; In:
                 ;   IX - начало необязательного числового выбора либо точки, B сохраняемый контекст до диспетчера
@@ -39,8 +39,8 @@ Entry:          EXX
                 ; выбор адреса за одной записью до группы s/c/u
                 LD DE, #CA25
                 ; выбор локального RET для пути без точки, DE остаётся адресом таблицы
-                LD HL, @Text.ReadCurrentKeyParams.NoSuffix
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.ReadCurrentKeyParams.NoSuffix
+                JP Text.ParseFieldSuffix.Entry
 
                 ; возврат без суффикса, поле характеристики не вычислялось
 NoSuffix:       RET

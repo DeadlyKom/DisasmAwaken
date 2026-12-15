@@ -1,10 +1,10 @@
                 module Voxel
                 module SignedSeededProduct
-                ; Внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
-                ; Документация [Voxel](../../Docs/FunctionDetails/Voxel.md)
-                ; Подробный разбор [накопитель, точные выходы и исходные M1](../../Docs/Effects.md)
+                ; внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
+                ; документация [Voxel](../../Docs/FunctionDetails/Voxel.md)
+                ; подробный разбор [накопитель, точные выходы и исходные M1](../../Docs/Effects.md)
                 ; -----------------------------------------
-                ; Знаковое табличное произведение с использованием входного IY как младшей части накопителя
+                ; знаковое табличное произведение с использованием входного IY как младшей части накопителя
                 ; исходная запись 20, файловые смещения #28A1..#2964
                 ; In:
                 ;   HL - первое знаковое слово, BC - второе знаковое слово, X и Y их беззнаковые модули
@@ -14,8 +14,8 @@
                 ;   HL - M либо -M по модулю 65536, M=(W SHR 15) AND FFFF, знак берётся из XOR исходных старших байтов
                 ;   DE - X, BC=0, модули 8000 трактуются как беззнаковые 32768
                 ;   AF - при неотрицательном знаке A равен XOR исходных старших байтов, F от этого XOR
-                ;   при отрицательном знаке A равен NOT старший_байт_M, F после CPL сохраняет S,Z,P/V,C от XOR знаков
-                ;   HL', DE', BC' сохранены, AF' содержит удвоенный старший байт итогового IY и F последнего ADC HL,HL
+                ;   при отрицательном знаке A равен NOT старший_байт_M, F после CPL сохраняет S, Z, P/V, C от XOR знаков
+                ;   HL', DE', BC' сохранены, AF' содержит удвоенный старший байт итогового IY и F последнего ADC HL, HL
                 ;   IX сохранён, IY=W AND FFFF остаётся беззнаковым даже при отрицательном знаке результата
                 ;   I, IM и IFF сохранены, SP после RET равен входному+2
                 ; Corrupt:
@@ -35,7 +35,7 @@ Entry:          LD A, B
                 XOR H
                 EX AF, AF'
                 BIT 7, H
-                JR Z, @Voxel.SignedSeededProduct.CheckBCSign                    ; переход, если первый множитель неотрицателен, его модуль уже готов
+                JR Z, Voxel.SignedSeededProduct.CheckBCSign                     ; переход, если первый множитель неотрицателен, его модуль уже готов
 
 
                 LD A, L
@@ -46,7 +46,7 @@ Entry:          LD A, B
                 LD H, A
                 INC HL
 CheckBCSign:    BIT 7, B
-                JR Z, @Voxel.SignedSeededProduct.SplitMagnitude                 ; переход, если второй множитель неотрицателен, его модуль уже готов
+                JR Z, Voxel.SignedSeededProduct.SplitMagnitude                  ; переход, если второй множитель неотрицателен, его модуль уже готов
 
 
                 LD A, C
@@ -68,7 +68,7 @@ SplitMagnitude: LD A, C
                 LD H, C
                 LD L, C
                 RL B
-                JR NC, @Voxel.SignedSeededProduct.UpperShift1                   ; переход, если разряд 13 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.UpperShift1                    ; переход, если разряд 13 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD HL, DE
@@ -76,7 +76,7 @@ SplitMagnitude: LD A, C
 UpperShift1:    ADD HL, HL
                 ADC A, A
                 RL B
-                JR NC, @Voxel.SignedSeededProduct.UpperShift2                   ; переход, если разряд 12 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.UpperShift2                    ; переход, если разряд 12 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD HL, DE
@@ -84,7 +84,7 @@ UpperShift1:    ADD HL, HL
 UpperShift2:    ADD HL, HL
                 ADC A, A
                 RL B
-                JR NC, @Voxel.SignedSeededProduct.UpperShift3                   ; переход, если разряд 11 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.UpperShift3                    ; переход, если разряд 11 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD HL, DE
@@ -92,7 +92,7 @@ UpperShift2:    ADD HL, HL
 UpperShift3:    ADD HL, HL
                 ADC A, A
                 RL B
-                JR NC, @Voxel.SignedSeededProduct.UpperShift4                   ; переход, если разряд 10 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.UpperShift4                    ; переход, если разряд 10 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD HL, DE
@@ -100,7 +100,7 @@ UpperShift3:    ADD HL, HL
 UpperShift4:    ADD HL, HL
                 ADC A, A
                 RL B
-                JR NC, @Voxel.SignedSeededProduct.UpperShift5                   ; переход, если разряд 9 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.UpperShift5                    ; переход, если разряд 9 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD HL, DE
@@ -108,7 +108,7 @@ UpperShift4:    ADD HL, HL
 UpperShift5:    ADD HL, HL
                 ADC A, A
                 RL B
-                JR NC, @Voxel.SignedSeededProduct.UpperShift6                   ; переход, если разряд 8 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.UpperShift6                    ; переход, если разряд 8 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD HL, DE
@@ -116,7 +116,7 @@ UpperShift5:    ADD HL, HL
 UpperShift6:    ADD HL, HL
                 ADC A, A
                 RL B
-                JR NC, @Voxel.SignedSeededProduct.UpperShift7                   ; переход, если разряд 7 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.UpperShift7                    ; переход, если разряд 7 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD HL, DE
@@ -124,7 +124,7 @@ UpperShift6:    ADD HL, HL
 UpperShift7:    ADD HL, HL
                 ADC A, A
                 RL B
-                JR NC, @Voxel.SignedSeededProduct.UpperShift8                   ; переход, если разряд 6 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.UpperShift8                    ; переход, если разряд 6 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD HL, DE
@@ -140,7 +140,7 @@ UpperShift8:    ADD HL, HL
                 ADC HL, HL
                 LD A, #00
                 RLA
-                JR NC, @Voxel.SignedSeededProduct.LowerShift1                   ; переход, если разряд 5 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.LowerShift1                    ; переход, если разряд 5 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD IY, DE
@@ -148,7 +148,7 @@ UpperShift8:    ADD HL, HL
 LowerShift1:    ADD IY, IY
                 ADC HL, HL
                 RLA
-                JR NC, @Voxel.SignedSeededProduct.LowerShift2                   ; переход, если разряд 4 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.LowerShift2                    ; переход, если разряд 4 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD IY, DE
@@ -156,7 +156,7 @@ LowerShift1:    ADD IY, IY
 LowerShift2:    ADD IY, IY
                 ADC HL, HL
                 RLA
-                JR NC, @Voxel.SignedSeededProduct.LowerShift3                   ; переход, если разряд 3 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.LowerShift3                    ; переход, если разряд 3 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD IY, DE
@@ -164,7 +164,7 @@ LowerShift2:    ADD IY, IY
 LowerShift3:    ADD IY, IY
                 ADC HL, HL
                 RLA
-                JR NC, @Voxel.SignedSeededProduct.LowerShift4                   ; переход, если разряд 2 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.LowerShift4                    ; переход, если разряд 2 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD IY, DE
@@ -172,7 +172,7 @@ LowerShift3:    ADD IY, IY
 LowerShift4:    ADD IY, IY
                 ADC HL, HL
                 RLA
-                JR NC, @Voxel.SignedSeededProduct.LowerShift5                   ; переход, если разряд 1 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.LowerShift5                    ; переход, если разряд 1 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD IY, DE
@@ -180,7 +180,7 @@ LowerShift4:    ADD IY, IY
 LowerShift5:    ADD IY, IY
                 ADC HL, HL
                 RLA
-                JR NC, @Voxel.SignedSeededProduct.LowerShift6                   ; переход, если разряд 0 модуля BC нулевой, слагаемое DE пропускается
+                JR NC, Voxel.SignedSeededProduct.LowerShift6                    ; переход, если разряд 0 модуля BC нулевой, слагаемое DE пропускается
 
 
                 ADD IY, DE

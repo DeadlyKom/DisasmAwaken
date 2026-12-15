@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module SelectScorpionPage
-                ; Документация [договор ветви Scorpion](../../Docs/ArchiveEnginePaging.md#договор-входа-ветви-scorpion)
+                ; документация [договор ветви Scorpion](../../Docs/ArchiveEnginePaging.md#договор-входа-ветви-scorpion)
                 ; -----------------------------------------
                 ; запись дополнительного разряда страницы Scorpion перед основным портом
                 ; In:
@@ -32,16 +32,16 @@
                 ; -----------------------------------------
                 ; запись дополнительного разряда с сохранением исходного кода
 Entry:          PUSH AF
-                AND @ArchiveEngineConst.ExtendedPage
+                AND ArchiveEngineConst.ExtendedPage
                 SLA A
-                LD BC, @ArchiveEngineConst.ScorpionPort
+                LD BC, ArchiveEngineConst.ScorpionPort
                 OUT (C), A
                 POP AF
 
                 ; выбор младших трёх разрядов и режима показа через #7FFD
-                AND @ArchiveEngineConst.LowPageMask
-                LD BC, @Hardware.PagingPort
-                OR @ArchiveEngineConst.ScreenRomBits
+                AND ArchiveEngineConst.LowPageMask
+                LD BC, Hardware.PagingPort
+                OR ArchiveEngineConst.ScreenRomBits
                 OUT (C), A
                 POP BC
                 RET

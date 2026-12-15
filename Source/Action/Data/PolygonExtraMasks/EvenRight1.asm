@@ -1,5 +1,5 @@
                 module ActionExtraMaskEvenRight1
-                ; Документация [дополнительные пары AND/OR](../../../../Docs/ActionPolygonExtraMaskPairs.md)
+                ; документация [дополнительные пары AND/OR](../../../../Docs/ActionPolygonExtraMaskPairs.md)
                 assert $ == #8C3A
                 ; -----------------------------------------
                 ; исходная физическая запись Mode5

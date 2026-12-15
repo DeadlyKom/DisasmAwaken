@@ -1,8 +1,8 @@
                 module Station
                 module ResumeActionPointer
-                ; Документация [битовый резервуар, неизменность F, созданный на стеке возврат и SP+4](../../Docs/PackedWordAndActionReturn.md)
+                ; документация [битовый резервуар, неизменность F, созданный на стеке возврат и SP+4](../../Docs/PackedWordAndActionReturn.md)
                 ; -----------------------------------------
-                ; Возобновление указателя после RET непрямого рисователя с продолжением восстановления AF
+                ; возобновление указателя после RET непрямого рисователя с продолжением восстановления AF
                 ; исходная запись 4, файловые смещения #21DC..#21DE
                 ; In:
                 ;   HL, DE, BC и индексные регистры удовлетворяют ResumePointer, фоны, таблицы и параметры указателя подготовлены
@@ -21,8 +21,8 @@
                 ;   полный HandleStatusPanelAction проверен отдельно в StatusPanelAction, произвольные рисователи ограничены своими договорами
                 ; -----------------------------------------
                 ; возобновление указателя после снятия созданного DrawReturn рисователем
-Entry:          CALL @Station.ResumePointer.Entry
-                ; JP @Station.RestoreActionAF.Entry, продолжение в RestoreActionAF.asm
+Entry:          CALL Station.ResumePointer.Entry
+                ; JP Station.RestoreActionAF.Entry, продолжение в RestoreActionAF.asm
 
                 endmodule
                 endmodule

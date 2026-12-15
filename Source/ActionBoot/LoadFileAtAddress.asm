@@ -1,9 +1,9 @@
                 module ActionBoot
                 module LoadFileAtAddress
-                ; Проверка [чтение всех физических секторов](../../Docs/ActionBootFileKeys.md#обычная-загрузка-и-возврат-tr-dos)
-                ; Документация [ActionBoot](../../Docs/FunctionDetails/ActionBoot.md)
+                ; проверка [чтение всех физических секторов](../../Docs/ActionBootFileKeys.md#обычная-загрузка-и-возврат-tr-dos)
+                ; документация [ActionBoot](../../Docs/FunctionDetails/ActionBoot.md)
                 ; -----------------------------------------
-                ; Загрузка выбранного файла по адресу HL через TR-DOS, A=3 и C=#0E
+                ; загрузка выбранного файла по адресу HL через TR-DOS, A=3 и C=#0E
                 ; исходная запись 17, файловые смещения #010C..#0112
                 ; In:
                 ;   HL - адрес загрузки, девятибайтовое имя файла задано системным буфером TR-DOS, системные переменные и стек подготовлены
@@ -16,7 +16,7 @@
                 ; -----------------------------------------
 Entry:          LD A, #03
                 LD C, #0E
-                JP @TrDos.Dispatch
+                JP TrDos.Dispatch
 
 
                 endmodule

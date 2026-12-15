@@ -1,9 +1,9 @@
                 module Map
                 module PrintSelectedVariantLabel
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [XOR-класс ключа, число шагов и байтовое оборачивание номера](../../Docs/VariantLabel.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [XOR-класс ключа, число шагов и байтовое оборачивание номера](../../Docs/VariantLabel.md)
                 ; -----------------------------------------
-                ; Чтение выбранного ключа и последовательный вывод подписи его варианта
+                ; чтение выбранного ключа и последовательный вывод подписи его варианта
                 ; исходная запись 7, файловые смещения #08C2..#08C8
                 ; In:
                 ;   MapSelection.FirstWord и SecondWord задают ключ, AF - A порядковый байт варианта
@@ -38,9 +38,9 @@
                 ;   bit7 R сохранён, младшие 7 бит увеличены на полный счёт M1 по модулю 128
                 ; -----------------------------------------
                 ; чтение первого и второго слов выбранного пункта перед последовательным выводом варианта
-Entry:          LD HL, (@MapSelection.FirstWord)
-                LD DE, (@MapSelection.SecondWord)
-                ; JP @Map.PrintVariantLabel.Entry, продолжение в PrintVariantLabel.asm
+Entry:          LD HL, (MapSelection.FirstWord)
+                LD DE, (MapSelection.SecondWord)
+                ; JP Map.PrintVariantLabel.Entry, продолжение в PrintVariantLabel.asm
 
                 endmodule
                 endmodule

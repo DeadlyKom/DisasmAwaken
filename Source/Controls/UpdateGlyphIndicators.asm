@@ -1,8 +1,8 @@
                 module Controls
                 module UpdateGlyphIndicators
-                ; Документация [алгоритм и проверка](../../Docs/ControlsGlyphIndicators.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsGlyphIndicators.md)
                 ; -----------------------------------------
-                ; Очистка двух экранных зон и обновление до трёх трёхстрочных знаков с точными байтовыми ограничениями
+                ; очистка двух экранных зон и обновление до трёх трёхстрочных знаков с точными байтовыми ограничениями
                 ; исходная запись 23, банк 1, смещения #0543..#066F
                 ; In:
                 ;   HL входных аргументов не задаёт, DE и B сохраняются только на пути без единого знака, C и AF числовых аргументов не задают
@@ -31,224 +31,224 @@
                 ;   TemplateMode этот рисователь не читает, смысл исходных векторов в игре требует отдельной проверки
                 ; -----------------------------------------
                 ; сохранение настоящего входного SP в операнде RestoreSP перед использованием SP как указателя очистки
-Entry:          LD (@ControlsGlyphIndicatorsState.RestoreSP), SP
+Entry:          LD (ControlsGlyphIndicatorsState.RestoreSP), SP
                 ; подготовка нулевого слова, два PUSH с DEC SP очищают четыре столбца и сохраняют промежуточный
                 LD HL, #0000
-                LD SP, @ControlsGlyphIndicatorsConst.TopRow0SP
+                LD SP, ControlsGlyphIndicatorsConst.TopRow0SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.TopRow1SP
+                LD SP, ControlsGlyphIndicatorsConst.TopRow1SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.TopRow2SP
+                LD SP, ControlsGlyphIndicatorsConst.TopRow2SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.TopRow3SP
+                LD SP, ControlsGlyphIndicatorsConst.TopRow3SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.TopRow4SP
+                LD SP, ControlsGlyphIndicatorsConst.TopRow4SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.TopRow5SP
+                LD SP, ControlsGlyphIndicatorsConst.TopRow5SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.TopRow6SP
+                LD SP, ControlsGlyphIndicatorsConst.TopRow6SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.TopRow7SP
+                LD SP, ControlsGlyphIndicatorsConst.TopRow7SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.BottomRow0SP
+                LD SP, ControlsGlyphIndicatorsConst.BottomRow0SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.BottomRow1SP
+                LD SP, ControlsGlyphIndicatorsConst.BottomRow1SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.BottomRow2SP
+                LD SP, ControlsGlyphIndicatorsConst.BottomRow2SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.BottomRow3SP
+                LD SP, ControlsGlyphIndicatorsConst.BottomRow3SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.BottomRow4SP
+                LD SP, ControlsGlyphIndicatorsConst.BottomRow4SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.BottomRow5SP
+                LD SP, ControlsGlyphIndicatorsConst.BottomRow5SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.BottomRow6SP
+                LD SP, ControlsGlyphIndicatorsConst.BottomRow6SP
                 PUSH HL
                 DEC SP
                 PUSH HL
-                LD SP, @ControlsGlyphIndicatorsConst.BottomRow7SP
+                LD SP, ControlsGlyphIndicatorsConst.BottomRow7SP
                 PUSH HL
                 DEC SP
                 PUSH HL
                 ; восстановление обычного SP, исходный нулевой операнд уже заменён сохранённым входным значением
                 LD SP, #0000
                 ; -----------------------------------------
-                ; Допуск первого знака
+                ; допуск первого знака
                 ; проверка числового FirstMode перед обработкой First
-                LD A, (@ActionGlyphIndicatorState.Control.FirstMode)
+                LD A, (ActionGlyphIndicatorState.Control.FirstMode)
                 DEC A
-                JR Z, @Controls.UpdateGlyphIndicators.CheckSecond               ; переход, если FirstMode равен SkipFirstMode, сразу проверить второй вход
+                JR Z, Controls.UpdateGlyphIndicators.CheckSecond                ; переход, если FirstMode равен SkipFirstMode, сразу проверить второй вход
 
                 ; вычисление байтового X первого знака, знаковое переполнение исходного ADD обрабатывается отдельно
-                LD A, (@ActionGlyphIndicatorState.First.X)
-                ADD A, @ControlsGlyphIndicatorsConst.LeftCenterX
-                JP PO, @Controls.UpdateGlyphIndicators.ClampFirstXLow           ; переход, если сложение First.X с LeftCenterX не дало знакового переполнения, продолжить ограничение
+                LD A, (ActionGlyphIndicatorState.First.X)
+                ADD A, ControlsGlyphIndicatorsConst.LeftCenterX
+                JP PO, Controls.UpdateGlyphIndicators.ClampFirstXLow            ; переход, если сложение First.X с LeftCenterX не дало знакового переполнения, продолжить ограничение
 
                 ; выбор LeftMinX при знаковом переполнении, исходное поведение сохраняется
-                LD A, @ControlsGlyphIndicatorsConst.LeftMinX
+                LD A, ControlsGlyphIndicatorsConst.LeftMinX
                 ; проверка нижней границы уже байтового X первого знака
-ClampFirstXLow: CP @ControlsGlyphIndicatorsConst.LeftMinX
-                JR NC, @Controls.UpdateGlyphIndicators.ClampFirstXHigh          ; переход, если байтовый X не меньше LeftMinX, проверить верхнюю границу
+ClampFirstXLow: CP ControlsGlyphIndicatorsConst.LeftMinX
+                JR NC, Controls.UpdateGlyphIndicators.ClampFirstXHigh           ; переход, если байтовый X не меньше LeftMinX, проверить верхнюю границу
 
-                LD A, @ControlsGlyphIndicatorsConst.LeftMinX
+                LD A, ControlsGlyphIndicatorsConst.LeftMinX
                 ; проверка исключённой верхней границы X первого знака
-ClampFirstXHigh:CP @ControlsGlyphIndicatorsConst.LeftEndX
-                JR C, @Controls.UpdateGlyphIndicators.FirstXReady               ; переход, если байтовый X меньше LeftEndX, горизонтальная координата готова
+ClampFirstXHigh:CP ControlsGlyphIndicatorsConst.LeftEndX
+                JR C, Controls.UpdateGlyphIndicators.FirstXReady                ; переход, если байтовый X меньше LeftEndX, горизонтальная координата готова
 
-                LD A, @ControlsGlyphIndicatorsConst.LeftMaxX
+                LD A, ControlsGlyphIndicatorsConst.LeftMaxX
                 ; вычисление байтового Y первого знака без отдельной ветви знакового переполнения
 FirstXReady:    LD C, A
-                LD A, (@ActionGlyphIndicatorState.First.Y)
-                ADD A, @ControlsGlyphIndicatorsConst.CenterY
+                LD A, (ActionGlyphIndicatorState.First.Y)
+                ADD A, ControlsGlyphIndicatorsConst.CenterY
                 ; проверка нижней границы Y первого знака
-                CP @ControlsGlyphIndicatorsConst.MinY
-                JR NC, @Controls.UpdateGlyphIndicators.ClampFirstYHigh          ; переход, если байтовый Y не меньше MinY, проверить верхнюю границу
+                CP ControlsGlyphIndicatorsConst.MinY
+                JR NC, Controls.UpdateGlyphIndicators.ClampFirstYHigh           ; переход, если байтовый Y не меньше MinY, проверить верхнюю границу
 
-                LD A, @ControlsGlyphIndicatorsConst.MinY
+                LD A, ControlsGlyphIndicatorsConst.MinY
                 ; проверка исключённой верхней границы Y первого знака
-ClampFirstYHigh:CP @ControlsGlyphIndicatorsConst.EndY
-                JR C, @Controls.UpdateGlyphIndicators.FirstYReady               ; переход, если байтовый Y меньше EndY, вертикальная координата готова
+ClampFirstYHigh:CP ControlsGlyphIndicatorsConst.EndY
+                JR C, Controls.UpdateGlyphIndicators.FirstYReady                ; переход, если байтовый Y меньше EndY, вертикальная координата готова
 
-                LD A, @ControlsGlyphIndicatorsConst.MaxY
+                LD A, ControlsGlyphIndicatorsConst.MaxY
                 ; проверка знака First.SignSource перед выбором плюса или креста
 FirstYReady:    LD B, A
-                LD A, (@ActionGlyphIndicatorState.First.SignSource)
+                LD A, (ActionGlyphIndicatorState.First.SignSource)
                 AND A
-                LD DE, @ControlsThreeRowGlyphs.Plus00
-                JP P, @Controls.UpdateGlyphIndicators.DrawFirst                 ; переход, если First.SignSource неотрицателен, использовать Plus00
+                LD DE, ControlsThreeRowGlyphs.Plus00
+                JP P, Controls.UpdateGlyphIndicators.DrawFirst                  ; переход, если First.SignSource неотрицателен, использовать Plus00
 
-                LD DE, @ControlsThreeRowGlyphs.Cross00
+                LD DE, ControlsThreeRowGlyphs.Cross00
                 ; рисование первого знака настоящим CALL, после него обычный SP восстанавливается RET рисователя
-DrawFirst:      CALL @Controls.OrThreeRowGlyph.Entry
+DrawFirst:      CALL Controls.OrThreeRowGlyph.Entry
                 ; -----------------------------------------
-                ; Маркер второго входа
+                ; маркер второго входа
                 ; вычисление OR всех трёх байтов Second, в C остаётся OR только X и Y
-CheckSecond:    LD A, (@ActionGlyphIndicatorState.Second.X)
+CheckSecond:    LD A, (ActionGlyphIndicatorState.Second.X)
                 LD C, A
-                LD A, (@ActionGlyphIndicatorState.Second.Y)
+                LD A, (ActionGlyphIndicatorState.Second.Y)
                 OR C
                 LD C, A
-                LD A, (@ActionGlyphIndicatorState.Second.SignSource)
+                LD A, (ActionGlyphIndicatorState.Second.SignSource)
                 OR C
                 ; проверка точного значения VectorSentinel, остальные результаты OR допускают второй знак
-                CP @ControlsGlyphIndicatorsConst.VectorSentinel
+                CP ControlsGlyphIndicatorsConst.VectorSentinel
                 RET Z                                                           ; выход, если OR трёх байтов Second равен VectorSentinel, второй и третий знаки пропущены
 
                 ; вычисление байтового X второго знака с исходной ветвью знакового переполнения
-                LD A, (@ActionGlyphIndicatorState.Second.X)
-                ADD A, @ControlsGlyphIndicatorsConst.LeftCenterX
-                JP PO, @Controls.UpdateGlyphIndicators.ClampSecondXLo           ; переход, если сложение Second.X с LeftCenterX не дало знакового переполнения
+                LD A, (ActionGlyphIndicatorState.Second.X)
+                ADD A, ControlsGlyphIndicatorsConst.LeftCenterX
+                JP PO, Controls.UpdateGlyphIndicators.ClampSecondXLo            ; переход, если сложение Second.X с LeftCenterX не дало знакового переполнения
 
-                LD A, @ControlsGlyphIndicatorsConst.LeftMinX
+                LD A, ControlsGlyphIndicatorsConst.LeftMinX
                 ; проверка нижней границы X второго знака
-ClampSecondXLo: CP @ControlsGlyphIndicatorsConst.LeftMinX
-                JR NC, @Controls.UpdateGlyphIndicators.ClampSecondXHi           ; переход, если байтовый X не меньше LeftMinX, проверить верхнюю границу
+ClampSecondXLo: CP ControlsGlyphIndicatorsConst.LeftMinX
+                JR NC, Controls.UpdateGlyphIndicators.ClampSecondXHi            ; переход, если байтовый X не меньше LeftMinX, проверить верхнюю границу
 
-                LD A, @ControlsGlyphIndicatorsConst.LeftMinX
+                LD A, ControlsGlyphIndicatorsConst.LeftMinX
                 ; проверка исключённой верхней границы X второго знака
-ClampSecondXHi: CP @ControlsGlyphIndicatorsConst.LeftEndX
-                JR C, @Controls.UpdateGlyphIndicators.SecondXReady              ; переход, если байтовый X меньше LeftEndX, горизонтальная координата готова
+ClampSecondXHi: CP ControlsGlyphIndicatorsConst.LeftEndX
+                JR C, Controls.UpdateGlyphIndicators.SecondXReady               ; переход, если байтовый X меньше LeftEndX, горизонтальная координата готова
 
-                LD A, @ControlsGlyphIndicatorsConst.LeftMaxX
+                LD A, ControlsGlyphIndicatorsConst.LeftMaxX
                 ; вычисление байтового Y второго знака
 SecondXReady:   LD C, A
-                LD A, (@ActionGlyphIndicatorState.Second.Y)
-                ADD A, @ControlsGlyphIndicatorsConst.CenterY
+                LD A, (ActionGlyphIndicatorState.Second.Y)
+                ADD A, ControlsGlyphIndicatorsConst.CenterY
                 ; проверка нижней границы Y второго знака
-                CP @ControlsGlyphIndicatorsConst.MinY
-                JR NC, @Controls.UpdateGlyphIndicators.ClampSecondYHi           ; переход, если байтовый Y не меньше MinY, проверить верхнюю границу
+                CP ControlsGlyphIndicatorsConst.MinY
+                JR NC, Controls.UpdateGlyphIndicators.ClampSecondYHi            ; переход, если байтовый Y не меньше MinY, проверить верхнюю границу
 
-                LD A, @ControlsGlyphIndicatorsConst.MinY
+                LD A, ControlsGlyphIndicatorsConst.MinY
                 ; проверка исключённой верхней границы Y второго знака
-ClampSecondYHi: CP @ControlsGlyphIndicatorsConst.EndY
-                JR C, @Controls.UpdateGlyphIndicators.SecondYReady              ; переход, если байтовый Y меньше EndY, вертикальная координата готова
+ClampSecondYHi: CP ControlsGlyphIndicatorsConst.EndY
+                JR C, Controls.UpdateGlyphIndicators.SecondYReady               ; переход, если байтовый Y меньше EndY, вертикальная координата готова
 
-                LD A, @ControlsGlyphIndicatorsConst.MaxY
+                LD A, ControlsGlyphIndicatorsConst.MaxY
                 ; проверка знака Second.SignSource перед выбором заполненного или полого квадрата
 SecondYReady:   LD B, A
-                LD A, (@ActionGlyphIndicatorState.Second.SignSource)
+                LD A, (ActionGlyphIndicatorState.Second.SignSource)
                 AND A
-                LD DE, @ControlsThreeRowGlyphs.Solid00
-                JP P, @Controls.UpdateGlyphIndicators.DrawSecond                ; переход, если Second.SignSource неотрицателен, использовать Solid00
+                LD DE, ControlsThreeRowGlyphs.Solid00
+                JP P, Controls.UpdateGlyphIndicators.DrawSecond                 ; переход, если Second.SignSource неотрицателен, использовать Solid00
 
-                LD DE, @ControlsThreeRowGlyphs.Hollow00
+                LD DE, ControlsThreeRowGlyphs.Hollow00
                 ; рисование второго знака настоящим CALL после возможного первого
-DrawSecond:     CALL @Controls.OrThreeRowGlyph.Entry
+DrawSecond:     CALL Controls.OrThreeRowGlyph.Entry
                 ; -----------------------------------------
-                ; Допуск третьего знака
+                ; допуск третьего знака
                 ; проверка полного байта ThirdGate, ненулевое значение завершает обновление
-                LD A, (@ActionGlyphIndicatorState.Control.ThirdGate)
+                LD A, (ActionGlyphIndicatorState.Control.ThirdGate)
                 AND A
                 RET NZ                                                          ; выход, если ThirdGate ненулевой, сохранить адреса второго знака и вернуть значение запрета в A
 
                 ; вычисление X третьего знака с центром RightCenterX, физическая запись Third хранит Y перед X
-                LD A, (@ActionGlyphIndicatorState.Third.X)
-                ADD A, @ControlsGlyphIndicatorsConst.RightCenterX
-                JP PO, @Controls.UpdateGlyphIndicators.ClampThirdXLow           ; переход, если сложение Third.X с RightCenterX не дало знакового переполнения
+                LD A, (ActionGlyphIndicatorState.Third.X)
+                ADD A, ControlsGlyphIndicatorsConst.RightCenterX
+                JP PO, Controls.UpdateGlyphIndicators.ClampThirdXLow            ; переход, если сложение Third.X с RightCenterX не дало знакового переполнения
 
-                LD A, @ControlsGlyphIndicatorsConst.RightMinX
+                LD A, ControlsGlyphIndicatorsConst.RightMinX
                 ; проверка нижней границы X третьего знака
-ClampThirdXLow: CP @ControlsGlyphIndicatorsConst.RightMinX
-                JR NC, @Controls.UpdateGlyphIndicators.ClampThirdXHigh          ; переход, если байтовый X не меньше RightMinX, проверить верхнюю границу
+ClampThirdXLow: CP ControlsGlyphIndicatorsConst.RightMinX
+                JR NC, Controls.UpdateGlyphIndicators.ClampThirdXHigh           ; переход, если байтовый X не меньше RightMinX, проверить верхнюю границу
 
-                LD A, @ControlsGlyphIndicatorsConst.RightMinX
+                LD A, ControlsGlyphIndicatorsConst.RightMinX
                 ; проверка исключённой верхней границы X третьего знака
-ClampThirdXHigh:CP @ControlsGlyphIndicatorsConst.RightEndX
-                JR C, @Controls.UpdateGlyphIndicators.ThirdXReady               ; переход, если байтовый X меньше RightEndX, горизонтальная координата готова
+ClampThirdXHigh:CP ControlsGlyphIndicatorsConst.RightEndX
+                JR C, Controls.UpdateGlyphIndicators.ThirdXReady                ; переход, если байтовый X меньше RightEndX, горизонтальная координата готова
 
-                LD A, @ControlsGlyphIndicatorsConst.RightMaxX
+                LD A, ControlsGlyphIndicatorsConst.RightMaxX
                 ; вычисление байтового Y третьего знака
 ThirdXReady:    LD C, A
-                LD A, (@ActionGlyphIndicatorState.Third.Y)
-                ADD A, @ControlsGlyphIndicatorsConst.CenterY
+                LD A, (ActionGlyphIndicatorState.Third.Y)
+                ADD A, ControlsGlyphIndicatorsConst.CenterY
                 ; проверка нижней границы Y третьего знака
-                CP @ControlsGlyphIndicatorsConst.MinY
-                JR NC, @Controls.UpdateGlyphIndicators.ClampThirdYHigh          ; переход, если байтовый Y не меньше MinY, проверить верхнюю границу
+                CP ControlsGlyphIndicatorsConst.MinY
+                JR NC, Controls.UpdateGlyphIndicators.ClampThirdYHigh           ; переход, если байтовый Y не меньше MinY, проверить верхнюю границу
 
-                LD A, @ControlsGlyphIndicatorsConst.MinY
+                LD A, ControlsGlyphIndicatorsConst.MinY
                 ; проверка исключённой верхней границы Y третьего знака
-ClampThirdYHigh:CP @ControlsGlyphIndicatorsConst.EndY
-                JR C, @Controls.UpdateGlyphIndicators.ThirdYReady               ; переход, если байтовый Y меньше EndY, вертикальная координата готова
+ClampThirdYHigh:CP ControlsGlyphIndicatorsConst.EndY
+                JR C, Controls.UpdateGlyphIndicators.ThirdYReady                ; переход, если байтовый Y меньше EndY, вертикальная координата готова
 
-                LD A, @ControlsGlyphIndicatorsConst.MaxY
+                LD A, ControlsGlyphIndicatorsConst.MaxY
                 ; проверка знака Third.SignSource, оба пути используют внешний возврат обновления
 ThirdYReady:    LD B, A
-                LD A, (@ActionGlyphIndicatorState.Third.SignSource)
+                LD A, (ActionGlyphIndicatorState.Third.SignSource)
                 AND A
-                LD DE, @ControlsThreeRowGlyphs.Solid00
-                JP P, @Controls.OrThreeRowGlyph.Entry                           ; переход, если Third.SignSource неотрицателен, хвостом рисовать Solid00
+                LD DE, ControlsThreeRowGlyphs.Solid00
+                JP P, Controls.OrThreeRowGlyph.Entry                            ; переход, если Third.SignSource неотрицателен, хвостом рисовать Solid00
 
                 ; выбор Hollow00 перед последовательным продолжением в OrThreeRowGlyph.asm
-                LD DE, @ControlsThreeRowGlyphs.Hollow00
-                ; JP @Controls.OrThreeRowGlyph.Entry, продолжение в OrThreeRowGlyph.asm
+                LD DE, ControlsThreeRowGlyphs.Hollow00
+                ; JP Controls.OrThreeRowGlyph.Entry, продолжение в OrThreeRowGlyph.asm
 
                 ; -----------------------------------------
                 endmodule

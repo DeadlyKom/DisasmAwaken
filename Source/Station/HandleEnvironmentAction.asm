@@ -1,8 +1,8 @@
                 module Station
                 module HandleEnvironmentAction
-                ; Документация [применение FSettingWord при закрытии, байтовый выбор, клавиатура и реальные кадры стека](../../Docs/SettingsPanelActions.md)
+                ; документация [применение FSettingWord при закрытии, байтовый выбор, клавиатура и реальные кадры стека](../../Docs/SettingsPanelActions.md)
                 ; -----------------------------------------
-                ; Закрытие с применением настроек среды, прокрутка, Y/N и ограниченный ввод клавиш или цветов
+                ; закрытие с применением настроек среды, прокрутка, Y/N и ограниченный ввод клавиш или цветов
                 ; исходная запись 4, файловые смещения #0D98..#0E39
                 ; In:
                 ;   HL запасной рисователь, DE ключ панели, BC, AF и IX выполняют договоры RepaintAndFlag и CloseMenuOnRow
@@ -35,132 +35,132 @@
                 ;   оба предварительных и заключительных обращения к панели условные, отсутствие точного адреса либо C9 может пропустить рисование и сброс подсветки
                 ; -----------------------------------------
                 ; перерисовка и обработка геометрии до действия установок среды
-Entry:          CALL @Station.RepaintAndFlag.Entry
+Entry:          CALL Station.RepaintAndFlag.Entry
                 RET C                                                           ; выход, если RepaintAndFlag вернул Carry, дальнейшее действие подавлено
 
                 ; проверка единицы в возвращённом селекторе действия
                 DEC A
-                JP Z, @Station.HandleEnvironmentAction.SelectValue              ; переход, если возвращённый селектор равен 1, выбрать значение
+                JP Z, Station.HandleEnvironmentAction.SelectValue               ; переход, если возвращённый селектор равен 1, выбрать значение
 
                 ; условное удаление текущей панели при совпадении символьных строк Y
-                CALL @Station.CloseMenuOnRow.Entry
-                JR NZ, @Station.HandleEnvironmentAction.ScrollRows              ; переход, если строки различаются, выполнить прокрутку
+                CALL Station.CloseMenuOnRow.Entry
+                JR NZ, Station.HandleEnvironmentAction.ScrollRows               ; переход, если строки различаются, выполнить прокрутку
 
                 ; обновление физических FSettingWord из всей отредактированной подписи после удаления панели
-                LD BC, @SettingsText.Interface
-                LD DE, @InterfaceChoices.MouseOption
-                JP @Station.ParseSettingsLabel.Entry
+                LD BC, SettingsText.Interface
+                LD DE, InterfaceChoices.MouseOption
+                JP Station.ParseSettingsLabel.Entry
 
                 ; подготовка колонки среды и снятие прежней XOR-полосы
-ScrollRows:     CALL @Station.SetupEnvironmentText.Entry
-                LD DE, (@EnvironmentPanelState.HoverRows)
-                LD A, (@PanelHoverState.EnvironmentRow)
-                CALL @Station.XorRowIfSelected.Entry
+ScrollRows:     CALL Station.SetupEnvironmentText.Entry
+                LD DE, (EnvironmentPanelState.HoverRows)
+                LD A, (PanelHoverState.EnvironmentRow)
+                CALL Station.XorRowIfSelected.Entry
                 ; сброс сохранённой строки после снятия старой полосы
                 LD A, #FF
-                LD (@PanelHoverState.EnvironmentRow), A
+                LD (PanelHoverState.EnvironmentRow), A
                 ; обновление callback прокрутки, рамка и настройка повторно не вызываются
-                LD HL, @Station.DrawEnvironmentPanel.RenderRows
-                LD (@ScrollState.RenderCall), HL
+                LD HL, Station.DrawEnvironmentPanel.RenderRows
+                LD (ScrollState.RenderCall), HL
                 ; подготовка последнего индекса двенадцать и верхнего отступа 8
-                LD HL, @SettingsEditConst.EnvLastRow
+                LD HL, SettingsEditConst.EnvLastRow
                 LD (#A235), HL
                 LD A, #08
                 ; чтение полного сохранённого индекса TopRow для прокрутки
                 LD HL, #0000
-                CALL @Station.ScrollWindowRows.Entry
+                CALL Station.ScrollWindowRows.Entry
                 ; сохранение полного результата прокрутки
-                LD (@EnvironmentPanelState.TopRow), HL
+                LD (EnvironmentPanelState.TopRow), HL
                 RET
 
                 ; проверка FF только младшего байта TopRow
-SelectValue:    LD A, (@EnvironmentPanelState.TopRow)
+SelectValue:    LD A, (EnvironmentPanelState.TopRow)
                 INC A
                 RET Z                                                           ; выход, если младший TopRow равен FF, ничего не редактировать
 
                 ; расчёт байтового индекса значения, FF сохранённой строки отдельно не отбрасывается
                 DEC A
                 LD C, A
-                LD A, (@PanelHoverState.EnvironmentRow)
+                LD A, (PanelHoverState.EnvironmentRow)
                 ADD A, C
                 LD C, A
                 LD B, #00
-                LD HL, @SettingsText.Interface
+                LD HL, SettingsText.Interface
                 ADD HL, BC
                 ; проверка первых четырёх переключателей Y/N
                 LD A, C
-                CP @SettingsEditConst.ToggleCount
-                JR NC, @Station.HandleEnvironmentAction.BeginKeyEdit            ; переход, если индекс не меньше 4, начать клавиатурное редактирование
+                CP SettingsEditConst.ToggleCount
+                JR NC, Station.HandleEnvironmentAction.BeginKeyEdit             ; переход, если индекс не меньше 4, начать клавиатурное редактирование
 
                 ; проверка прежнего Y, только он меняется на N, остальные символы заменяются Y
                 LD A, (HL)
-                CP @SettingsLabelConst.YesChar
-                LD A, @SettingsLabelConst.NoChar
-                JR Z, @Station.HandleEnvironmentAction.StoreToggle              ; переход, если прежнее значение равно Y, записать подготовленный N
+                CP SettingsLabelConst.YesChar
+                LD A, SettingsLabelConst.NoChar
+                JR Z, Station.HandleEnvironmentAction.StoreToggle               ; переход, если прежнее значение равно Y, записать подготовленный N
 
-                LD A, @SettingsLabelConst.YesChar
+                LD A, SettingsLabelConst.YesChar
                 ; обновление одного символа переключателя без немедленного изменения FSettingWord
 StoreToggle:    LD (HL), A
-                JR @Station.HandleEnvironmentAction.Redraw
+                JR Station.HandleEnvironmentAction.Redraw
 
                 ; обновление редактируемого символа подчёркиванием до начала ожидания клавиши
 BeginKeyEdit:   LD A, (HL)
-                LD (HL), @SettingsEditConst.PendingGlyph
+                LD (HL), SettingsEditConst.PendingGlyph
                 ; создание экранного снимка перед показом промежуточного подчёркивания
-                CALL @Station.BeginScreenUpdate.Entry
+                CALL Station.BeginScreenUpdate.Entry
                 ; создание FSettingsWaitFrame с ValuePointer поверх внешнего ReturnAddress
                 PUSH HL
                 ; создание FSettingsEditFrame с SavedIndex поверх ValuePointer и ReturnAddress
                 PUSH BC
                 ; условное рисование промежуточного состояния только при точном адресе панели
-                CALL @Station.TryDrawEnvironmentPanel.Entry
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.TryDrawEnvironmentPanel.Entry
+                CALL Station.EndScreenUpdate.Entry
                 ; восстановление SavedIndex, на стеке остаётся FSettingsWaitFrame
                 POP BC
                 ; ожидание кода настоящей матрицы после десяти пробуждений HALT
-ReadKey:        CALL @Station.ReadMatrixKey.Entry
+ReadKey:        CALL Station.ReadMatrixKey.Entry
                 ; проверка Caps Shift, эта клавиша не завершает редактирование
-                CP @SettingsEditConst.CapsShift
-                JR Z, @Station.HandleEnvironmentAction.ReadKey                  ; переход, если прочитан Caps Shift, снова ждать клавишу
+                CP SettingsEditConst.CapsShift
+                JR Z, Station.HandleEnvironmentAction.ReadKey                   ; переход, если прочитан Caps Shift, снова ждать клавишу
 
                 ; сохранение кода клавиши и проверка класса выбранного поля
                 LD E, A
                 LD A, C
-                CP @SettingsEditConst.ColorStart
-                JR C, @Station.HandleEnvironmentAction.StoreKey                 ; переход, если индекс меньше 10, принять любую клавишу кроме Caps Shift
+                CP SettingsEditConst.ColorStart
+                JR C, Station.HandleEnvironmentAction.StoreKey                  ; переход, если индекс меньше 10, принять любую клавишу кроме Caps Shift
 
                 ; проверка однобитового Bright по индексу не меньше 12
-                CP @SettingsEditConst.BrightIndex
+                CP SettingsEditConst.BrightIndex
                 LD A, E
-                JR NC, @Station.HandleEnvironmentAction.CheckBright             ; переход, если индекс не меньше 12, проверить цифру 0 либо 1
+                JR NC, Station.HandleEnvironmentAction.CheckBright              ; переход, если индекс не меньше 12, проверить цифру 0 либо 1
 
                 ; проверка нижней границы цифр Ink и Paper
-                CP @SettingsLabelConst.DigitZero
-                JR C, @Station.HandleEnvironmentAction.ReadKey                  ; переход, если код меньше цифры 0, повторить ввод
+                CP SettingsLabelConst.DigitZero
+                JR C, Station.HandleEnvironmentAction.ReadKey                   ; переход, если код меньше цифры 0, повторить ввод
 
                 ; проверка верхней исключающей границы цифры 8 для Ink и Paper
-                CP @SettingsEditConst.InkLimit
-                JR NC, @Station.HandleEnvironmentAction.ReadKey                 ; переход, если код не меньше цифры 8, повторить ввод
+                CP SettingsEditConst.InkLimit
+                JR NC, Station.HandleEnvironmentAction.ReadKey                  ; переход, если код не меньше цифры 8, повторить ввод
 
-                JR @Station.HandleEnvironmentAction.StoreKey
+                JR Station.HandleEnvironmentAction.StoreKey
 
                 ; проверка нижней границы цифр Bright
-CheckBright:    CP @SettingsLabelConst.DigitZero
-                JR C, @Station.HandleEnvironmentAction.ReadKey                  ; переход, если код меньше цифры 0, повторить ввод
+CheckBright:    CP SettingsLabelConst.DigitZero
+                JR C, Station.HandleEnvironmentAction.ReadKey                   ; переход, если код меньше цифры 0, повторить ввод
 
                 ; проверка верхней исключающей границы цифры 2 для Bright
-                CP @SettingsEditConst.BitLimit
-                JR NC, @Station.HandleEnvironmentAction.ReadKey                 ; переход, если код не меньше цифры 2, повторить ввод
+                CP SettingsEditConst.BitLimit
+                JR NC, Station.HandleEnvironmentAction.ReadKey                  ; переход, если код не меньше цифры 2, повторить ввод
 
                 ; восстановление ValuePointer из FSettingsWaitFrame, далее на стеке обычный возврат
 StoreKey:       POP HL
                 ; обновление ровно одного символа принятой клавишей либо цифрой
                 LD (HL), E
                 ; создание снимка и условная перерисовка принятого значения
-Redraw:         CALL @Station.BeginScreenUpdate.Entry
-                CALL @Station.TryDrawEnvironmentPanel.Entry
+Redraw:         CALL Station.BeginScreenUpdate.Entry
+                CALL Station.TryDrawEnvironmentPanel.Entry
                 ; возобновление указателя и показ базового экрана
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.EndScreenUpdate.Entry
                 RET
 
                 endmodule

@@ -1,9 +1,9 @@
                 module Station
                 module StepSignatureKey
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [точная формула ключа и банковый договор](../../Docs/WorldSignature.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [точная формула ключа и банковый договор](../../Docs/WorldSignature.md)
                 ; -----------------------------------------
-                ; Обновление двух слов рабочего ключа с байтовым смешиванием и XOR-свёрткой
+                ; обновление двух слов рабочего ключа с байтовым смешиванием и XOR-свёрткой
                 ; исходная запись 4, файловые смещения #49F3..#4A1C
                 ; In:
                 ;   SignatureState.WorkKey содержит доступный для записи FSignatureKey из двух слов
@@ -20,15 +20,15 @@
                 ;   полный шаг выполняет 32 M1, старший бит R сохраняется, RET увеличивает входной SP на два и не меняет слово возврата
                 ;   обмен слов не использует EXX, альтернативные пары не являются рабочим состоянием
                 ;   сложение FirstWord+#0101 оборачивается до прибавления SecondWord, лишний перенос этого первого шага теряется
-                ;   в ADC A,L участвует перенос последнего ADD HL,DE, перенос последующего ADD HL,BC в XOR не используется
+                ;   в ADC A, L участвует перенос последнего ADD HL, DE, перенос последующего ADD HL, BC в XOR не используется
                 ;   состояние #631C является повторным использованием существующей памяти загрузчика, новая память не выделяется
                 ;   период и статистическое качество шага не доказаны
                 ; -----------------------------------------
                 ; сохранение BC, временная пара станет смешанной перестановкой байтов
 Entry:          PUSH BC
                 ; чтение двух исходных слов рабочего FSignatureKey
-                LD HL, (@SignatureState.WorkKey + FSignatureKey.FirstWord)
-                LD DE, (@SignatureState.WorkKey + FSignatureKey.SecondWord)
+                LD HL, (SignatureState.WorkKey + FSignatureKey.FirstWord)
+                LD DE, (SignatureState.WorkKey + FSignatureKey.SecondWord)
                 ; перестановка байтов FirstWord во временный BC
                 LD C, H
                 LD B, L
@@ -59,8 +59,8 @@ Entry:          PUSH BC
                 LD H, D
                 LD D, A
                 ; обновление двух физических слов рабочего ключа
-                LD (@SignatureState.WorkKey + FSignatureKey.FirstWord), HL
-                LD (@SignatureState.WorkKey + FSignatureKey.SecondWord), DE
+                LD (SignatureState.WorkKey + FSignatureKey.FirstWord), HL
+                LD (SignatureState.WorkKey + FSignatureKey.SecondWord), DE
                 ; расчёт возвращаемой XOR-свёртки четырёх обновлённых байтов
                 LD A, D
                 XOR E

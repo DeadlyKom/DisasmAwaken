@@ -1,8 +1,8 @@
                 module Controls
                 module PrepareStationReload
-                ; Документация [алгоритм и проверка](../../Docs/ControlsStationPrepare.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsStationPrepare.md)
                 ; -----------------------------------------
-                ; Очистка атрибутов, сохранение 512 байтов состояния и перенос следующей стадии загрузки станции
+                ; очистка атрибутов, сохранение 512 байтов состояния и перенос следующей стадии загрузки станции
                 ; исходная запись 23, банк 1, смещения #0205..#0244
                 ; In:
                 ;   HL, DE, BC аргументов не задают, AF задаёт только сохраняемые в окончательном F биты S/Z/Carry
@@ -27,44 +27,44 @@
                 ;   сопоставлены регистры включая R, восемь банков RAM и кратность всех записей, копия 4200 не исполнялась
                 ;   полное произведение блоков данных, реальные IRQ до DI, TR-DOS, загрузка STATIONF, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Выбор атрибутов базового экрана для полного обнуления перед сменой режима.
-Entry:          LD HL, @ScreenUpdateConst.BaseAttributes
-                LD DE, @ScreenUpdateConst.BaseAttributes + 1
-                LD BC, @ScreenUpdateConst.AttributeBytes - 1
-                ; Создание первого нулевого атрибута из младшего адресного байта L=0.
+                ; выбор атрибутов базового экрана для полного обнуления перед сменой режима.
+Entry:          LD HL, ScreenUpdateConst.BaseAttributes
+                LD DE, ScreenUpdateConst.BaseAttributes + 1
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
+                ; создание первого нулевого атрибута из младшего адресного байта L=0.
                 LD (HL), L
-                ; Обнуление остальных атрибутов перекрывающимся LDIR, каждый следующий байт читает уже записанный ноль.
+                ; обнуление остальных атрибутов перекрывающимся LDIR, каждый следующий байт читает уже записанный ноль.
                 LDIR
-                ; Замена входного CPU-стека исходной системной вершиной, прежняя рамка больше не используется.
-                LD SP, @LoaderConst.StackTop
-                ; Преобразование двух младших BCD-пар к порядку, ожидаемому сохраняемым состоянием станции.
-                LD A, (@ControlsBcdCounterState.LowPairs)
+                ; замена входного CPU-стека исходной системной вершиной, прежняя рамка больше не используется.
+                LD SP, LoaderConst.StackTop
+                ; преобразование двух младших BCD-пар к порядку, ожидаемому сохраняемым состоянием станции.
+                LD A, (ControlsBcdCounterState.LowPairs)
                 LD B, A
-                LD A, (@ControlsBcdCounterState.LowPairs + 1)
-                LD (@ControlsBcdCounterState.LowPairs), A
+                LD A, (ControlsBcdCounterState.LowPairs + 1)
+                LD (ControlsBcdCounterState.LowPairs), A
                 LD A, B
-                LD (@ControlsBcdCounterState.LowPairs + 1), A
-                ; Создание общей копии 512 байтов состояния, перестановка счётчика уже отражена в источнике.
-                LD HL, @ControlsBcdCounterState.HighPairs
-                LD DE, @ScreenUpdateConst.BaseScreen
-                LD BC, @ControlsStationPrepareConst.SaveBytes
+                LD (ControlsBcdCounterState.LowPairs + 1), A
+                ; создание общей копии 512 байтов состояния, перестановка счётчика уже отражена в источнике.
+                LD HL, ControlsBcdCounterState.HighPairs
+                LD DE, ScreenUpdateConst.BaseScreen
+                LD BC, ControlsStationPrepareConst.SaveBytes
                 LDIR
-                ; Подготовка следующей стадии загрузчика к переносу в общую RAM по исходному адресу 4200.
-                LD HL, @ControlsStationPrepareConst.CodeSource
-                LD DE, @ControlsStationPrepareConst.NextEntry
-                ; Создание нового адреса управления 4200 на сброшенном CPU-стеке, это не возврат старому вызывающему.
+                ; подготовка следующей стадии загрузчика к переносу в общую RAM по исходному адресу 4200.
+                LD HL, ControlsStationPrepareConst.CodeSource
+                LD DE, ControlsStationPrepareConst.NextEntry
+                ; создание нового адреса управления 4200 на сброшенном CPU-стеке, это не возврат старому вызывающему.
                 PUSH DE
-                LD BC, @ControlsStationRelayConst.BlockSize
-                ; Копирование фиксированных 256 байтов следующей стадии, код и соседние данные сохраняются буквально.
+                LD BC, ControlsStationRelayConst.BlockSize
+                ; копирование фиксированных 256 байтов следующей стадии, код и соседние данные сохраняются буквально.
                 LDIR
-                ; Запрет IRQ перед окончательной установкой системного контекста Spectrum ROM.
+                ; запрет IRQ перед окончательной установкой системного контекста Spectrum ROM.
                 DI
-                ; Установка I, IM 1 и системного IY без изменения флагов последнего LDIR.
-                LD A, @SaveSlotConst.RomI
+                ; установка I, IM 1 и системного IY без изменения флагов последнего LDIR.
+                LD A, SaveSlotConst.RomI
                 LD I, A
                 IM 1
-                LD IY, @LoaderConst.SystemIY
-                ; Передача в перенесённый загрузочный блок через заранее помещённый на новый стек адрес.
+                LD IY, LoaderConst.SystemIY
+                ; передача в перенесённый загрузочный блок через заранее помещённый на новый стек адрес.
                 RET
 
                 endmodule

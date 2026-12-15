@@ -29,7 +29,8 @@ from MapNotes import NOTES as MAP_NOTES, COMMENTS as MAP_COMMENTS
 from StationNotes import NOTES as STATION_NOTES, COMMENTS as STATION_COMMENTS
 from BasicNotes import NOTES as BASIC_NOTES, COMMENTS as BASIC_COMMENTS
 from SemanticNames import LABELS, name_operands, name_instruction, documentation_links
-from SourcePresentation import continuity, format_function
+from SourcePresentation import (continuity, format_function, localize_entry_labels, module_symbol_spelling,
+                                repeated_layout_assertions, source_comment_lines)
 from TokenTables import render as render_token_tables, PATH as TOKEN_TABLE_PATH
 from CandidateWorkspace import create_candidate, require_candidate
 from PhaseStates import render as render_phase_states, PATH as PHASE_STATE_PATH
@@ -75,6 +76,9 @@ REGION_COMMENTS = {"Intro": INTRO_COMMENTS, "Music": MUSIC_COMMENTS, "Voxel": EF
 def write(path, text):
     path = ROOT / path
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix.lower() in {'.asm', '.inc'}:
+        text = '\n'.join(module_symbol_spelling(line) for line in
+                         source_comment_lines(text.splitlines(), path.relative_to(ROOT).as_posix()))
     path.write_text(text.rstrip() + "\n", encoding="utf-8")
 
 
@@ -158,6 +162,12 @@ def main():
     require_candidate(PROJECT_ROOT, ROOT)
     disk = json.loads((ROOT / "Tools/Disasm/Disk/Manifest.json").read_text(encoding="utf-8"))
     analysis = json.loads((ROOT / "Tools/Disasm/Reports/ControlFlow.json").read_text(encoding="utf-8"))
+    published_symbols = ROOT / 'Tools/Disasm/Reports/Symbols.json'
+    private_labels = {}
+    if published_symbols.exists():
+        for symbol in json.loads(published_symbols.read_bytes()):
+            if name := re.fullmatch(r'(\w+\.\w+)\.Entry\.(\w+)', symbol):
+                private_labels.setdefault(name[1], set()).add(name[2])
     # Проверка привязки ручных пояснений к началу реальных инструкций до записи исходников.
     from ValidateNotes import validate_notes
     validate_notes(analysis, REGION_COMMENTS)
@@ -327,9 +337,20 @@ def main():
                 full = f"{function['region']}.{function['name']}.{label[1]}"
                 if full not in used_symbols:
                     lines[index] = " " * 16 + line[16:]
+        namespace = f"{function['region']}.{function['name']}"
+        if names := private_labels.get(namespace):
+            current = {label[1] for line in lines if (label := re.match(r'^([A-Za-z_]\w*):', line))}
+            if current != names | {'Entry'}:
+                raise ValueError(f'изменился состав меток процедуры {namespace}')
+            lines = list(localize_entry_labels(lines, namespace, names))
         write(function["path"], "\n".join(lines))
     symbols = {name:value for name,value in symbols.items() if name.endswith(".Entry") or name in used_symbols
                or name.rsplit(".", 1)[-1] in LABELS.values()}
+    for namespace, names in private_labels.items():
+        for name in sorted(names):
+            previous = f'{namespace}.{name}'
+            if previous in symbols:
+                symbols[f'{namespace}.Entry.{name}'] = symbols.pop(previous)
 
     # Создание типизированной исходной таблицы интерфейса без изменения её физических байтов.
     fields = ["X","Y","Width","Height","Flags","TextIndex","EventHandler",
@@ -1612,7 +1633,8 @@ def main():
                                        sha256=hashlib.sha256(data[begin:offset]).hexdigest()))
                 part += 1
         lines.append(asm(f"assert $ == #{len(data):04X}"))
-        write(unit_path, "\n".join(lines))
+        repeated = set(repeated_layout_assertions(lines))
+        write(unit_path, "\n".join(line for index, line in enumerate(lines) if index not in repeated))
         units.append(dict(slot=slot, path=unit_path, offset=item["offset"], length=len(data)))
 
     # Создание сборочной точки по схеме SAVETRD и встроенного упаковщика из DisasmElite.

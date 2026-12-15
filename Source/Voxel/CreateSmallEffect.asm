@@ -1,9 +1,9 @@
                 module Voxel
                 module CreateSmallEffect
-                ; Документация [Voxel](../../Docs/FunctionDetails/Voxel.md)
-                ; Полный договор создания [разбор](../../Docs/Effects.md#полные-договоры-создания-эффектов)
+                ; документация [Voxel](../../Docs/FunctionDetails/Voxel.md)
+                ; полный договор создания [разбор](../../Docs/Effects.md#полные-договоры-создания-эффектов)
                 ; -----------------------------------------
-                ; Инициализация эффекта с ресурсом #D800 и параметрами #0C, #0C, #0D
+                ; инициализация эффекта с ресурсом #D800 и параметрами #0C, #0C, #0D
                 ; исходная запись 21, файловые смещения #0000..#000D
                 ; In:
                 ;   AF - A полный Mode, HL', DE', BC' три слова записи, AF' - A полный State, IY запись перед поиском
@@ -31,14 +31,14 @@
                 ;   6144 сценария проверяют четыре входа, 0, 1 и 7 занятых записей, все наблюдаемые Mode/State и оба исхода
                 ;   проверены все регистры кроме времени, восемь банков RAM и кратности записей, полное совместное пространство и нативная игра не доказаны
                 ; -----------------------------------------
-Entry:          LD HL, @SmallEffectFrames.Frame00
+Entry:          LD HL, SmallEffectFrames.Frame00
                 LD DE, #00C0
-                ; Настройка полного Mode будущей записи до поиска свободного места.
-                LD (@Voxel.AllocateEffect.SetMode + 3), A
+                ; настройка полного Mode будущей записи до поиска свободного места.
+                LD (Voxel.AllocateEffect.SetMode + 3), A
                 LD A, #0C
-                ; Настройка высоты малого кадра, продолжение задаёт ширину и FrameReload.
-                LD (@Voxel.AllocateEffect.SetHeight + 3), A
-                ; JP @Voxel.ConfigureSmallEffect.Entry, продолжение в ConfigureSmallEffect.asm
+                ; настройка высоты малого кадра, продолжение задаёт ширину и FrameReload.
+                LD (Voxel.AllocateEffect.SetHeight + 3), A
+                ; JP Voxel.ConfigureSmallEffect.Entry, продолжение в ConfigureSmallEffect.asm
 
                 endmodule
                 endmodule

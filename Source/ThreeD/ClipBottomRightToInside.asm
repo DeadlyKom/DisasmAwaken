@@ -1,8 +1,8 @@
                 module ThreeD
                 module ClipBottomRightToInside
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Отсечение ребра, первая точка снизу справа, вторая внутри окна
+                ; отсечение ребра, первая точка снизу справа, вторая внутри окна
                 ; исходная запись 19, банк 0, смещения #020C..#0227
                 ; In:
                 ;   FirstPoint и SecondPoint содержат согласованные signed16 координаты и парные ClipCode зон имени функции
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   порядок пересечений, углов, второй точки и отметок задаётся всеми явными условиями этого входа в ActionClipCases.md
                 ;   OutputSize увеличен на два за каждую добавленную точку, SeenFlags меняется только установкой младших четырёх битов
-                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера,4, DE=C993
+                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера, 4, DE=C993
                 ;   при специальном возврате через ExitClipContour HL=CA5B, BC=00C8, AF=C989
                 ;   при обычном возврате HL, BC, AF' и IX определяются точной последовательностью договоров помощников, числовая композиция приведена в ReferenceActionClipping.py
                 ;   HL', DE', BC', IY, I, IM, IFF и paging сохраняются, SP после полного возврата равен входному SP+8, R меняется
@@ -30,21 +30,21 @@
                 ; -----------------------------------------
                 ; вход таблицы, первая точка снизу справа, вторая внутри
                 ; вычисление кэшированного числителя BottomProduct для нижней границы
-Entry:          CALL @ThreeD.ComputeBottomClipProduct.Entry
+Entry:          CALL ThreeD.ComputeBottomClipProduct.Entry
                 ; вычисление кэшированного числителя RightProduct для правой границы
-                CALL @ThreeD.ComputeRightClipProduct.Entry
+                CALL ThreeD.ComputeRightClipProduct.Entry
                 ; проверка порядка пересечений по разности BottomProduct минус RightProduct
-                CALL @ThreeD.CompareBottomRightProducts.Entry
-                JP M, @ThreeD.ClipTopRightToInside.RightToInside                ; переход, если бит 31 разности BottomProduct минус RightProduct установлен
+                CALL ThreeD.CompareBottomRightProducts.Entry
+                JP M, ThreeD.ClipTopRightToInside.RightToInside                 ; переход, если бит 31 разности BottomProduct минус RightProduct установлен
 
-                LD HL, @ActionClipCasesState.SeenFlags
+                LD HL, ActionClipCasesState.SeenFlags
                 ; проверка прежней отметки, нижний правый угол
-                BIT @ActionClipSeenBits.BottomRight, (HL)
+                BIT ActionClipSeenBits.BottomRight, (HL)
                 ; сохранение отметки этого угла, условие от предыдущего BIT остаётся действительным
-                SET @ActionClipSeenBits.BottomRight, (HL)
-                CALL NZ, @ThreeD.AppendBottomRightClipCorner.Entry              ; вызов, если нижний правый угол уже отмечен, запросить его добавление
-BottomToInside: CALL @ThreeD.AppendBottomClipIntersection.Entry
-                JP @ThreeD.AppendSecondClipPoint.Entry
+                SET ActionClipSeenBits.BottomRight, (HL)
+                CALL NZ, ThreeD.AppendBottomRightClipCorner.Entry               ; вызов, если нижний правый угол уже отмечен, запросить его добавление
+BottomToInside: CALL ThreeD.AppendBottomClipIntersection.Entry
+                JP ThreeD.AppendSecondClipPoint.Entry
 
                 endmodule
                 endmodule

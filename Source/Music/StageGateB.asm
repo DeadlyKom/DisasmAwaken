@@ -1,8 +1,8 @@
                 module Music
                 module StageGateB
-                ; Документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
+                ; документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
                 ; -----------------------------------------
-                ; Применение отложенных длительностей чередования канала B
+                ; применение отложенных длительностей чередования канала B
                 ; исходная запись 10, файловые смещения #041E..#0430
                 ; In:
                 ;   HL, DE и C сохраняются, E=18 требуется для восстановления JR после отложенной команды
@@ -21,19 +21,19 @@
                 ;   нулевые длительности копируются без нормализации, дальнейшее поведение задаёт DEC счётчика
                 ; -----------------------------------------
                 ; изменяемый JR пропускает команду длительностей B, код 06 открывает её тело
-Entry:          JR @Music.StageSampleB.Entry
+Entry:          JR Music.StageSampleB.Entry
 
                 ; выключение однократной команды длительностей кодом JR из E
                 LD A, E
-                LD (@MusicChannelBState.GateCommand), A
+                LD (MusicChannelBState.GateCommand), A
                 ; перенос длительности включённого B в перезагрузку и текущий счётчик
                 LD A, #00
-                LD (@MusicChannelBState.GateEnabled), A
-                LD (@MusicChannelBState.GateCounter), A
+                LD (MusicChannelBState.GateEnabled), A
+                LD (MusicChannelBState.GateCounter), A
                 ; перенос длительности выключенного B в отдельную перезагрузку
                 LD A, #00
-                LD (@MusicChannelBState.GateDisabled), A
-                ; JP @Music.StageSampleB.Entry, продолжение в StageSampleB.asm
+                LD (MusicChannelBState.GateDisabled), A
+                ; JP Music.StageSampleB.Entry, продолжение в StageSampleB.asm
 
                 endmodule
                 endmodule

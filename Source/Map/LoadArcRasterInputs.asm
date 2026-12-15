@@ -1,9 +1,9 @@
                 module Map
                 module LoadArcRasterInputs
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [загрузка полей, точные крайние адреса и побочная запись LeftMask](../../Docs/ArcPreparation.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [загрузка полей, точные крайние адреса и побочная запись LeftMask](../../Docs/ArcPreparation.md)
                 ; -----------------------------------------
-                ; Загрузка смещений и радиуса с подготовкой C'=-Radius и E'=0
+                ; загрузка смещений и радиуса с подготовкой C'=-Radius и E'=0
                 ; исходная запись 7, файловые смещения #2278..#2288
                 ; In:
                 ;   MapArcState.OffsetY, OffsetX, QuadrantCode и Radius содержат рабочие байты дуги, KARTA выбран
@@ -21,9 +21,9 @@
                 ;   QuadrantCode копируется целиком в E, эта процедура не проверяет его биты
                 ; -----------------------------------------
                 ; загрузка горизонтального и вертикального смещений для последующей подготовки края
-Entry:          LD BC, (@MapArcState.OffsetY)
+Entry:          LD BC, (MapArcState.OffsetY)
                 ; загрузка радиуса в D и кода квадранта в E как двух соседних исходных байтов
-                LD DE, (@MapArcState.QuadrantCode)
+                LD DE, (MapArcState.QuadrantCode)
                 ; расчёт отрицательного радиуса для начального альтернативного C
                 LD A, D
                 NEG

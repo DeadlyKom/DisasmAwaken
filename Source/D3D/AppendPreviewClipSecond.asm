@@ -1,8 +1,8 @@
                 module D3D
                 module AppendPreviewClipSecond
-                ; Документация [точные флаги, оборачивание страницы, физические точки и углы после настоящей настройки](../../Docs/PreviewClipTail.md)
+                ; документация [точные флаги, оборачивание страницы, физические точки и углы после настоящей настройки](../../Docs/PreviewClipTail.md)
                 ; -----------------------------------------
-                ; Упаковка младших байтов второго конца и последовательный вход в запись точки
+                ; упаковка младших байтов второго конца и последовательный вход в запись точки
                 ; исходная запись 6, банк 4, файловые смещения #2846..#284D
                 ; In:
                 ;   HL и DE не являются параметрами, BC сохраняемый контекст, AF - только Carry участвует в результате
@@ -21,12 +21,12 @@
                 ;   фрагмент без RET продолжается в AppendPreviewClipPoint, физический порядок двух файлов обязателен
                 ; -----------------------------------------
                 ; чтение младшего SecondAxis как колонки второго конца
-Entry:          LD A, (@PreviewClipSecond.Value.SecondAxis)
+Entry:          LD A, (PreviewClipSecond.Value.SecondAxis)
                 LD E, A
                 ; чтение младшего FirstAxis как строки, старшие байты координат не используются
-                LD A, (@PreviewClipSecond.Value.FirstAxis)
+                LD A, (PreviewClipSecond.Value.FirstAxis)
                 LD D, A
-                ; JP @D3D.AppendPreviewClipPoint.Entry, продолжение в AppendPreviewClipPoint.asm
+                ; JP D3D.AppendPreviewClipPoint.Entry, продолжение в AppendPreviewClipPoint.asm
 
                 endmodule
                 endmodule

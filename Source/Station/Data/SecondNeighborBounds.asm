@@ -1,5 +1,5 @@
                 module SecondNeighborBounds
-                ; Документация [физические таблицы оснащения](../../../Docs/EquipmentPhysicalTables.md)
+                ; документация [физические таблицы оснащения](../../../Docs/EquipmentPhysicalTables.md)
                 assert $ == #9690
                 ; -----------------------------------------
                 ; исходная физическая запись Row00

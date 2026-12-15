@@ -1,9 +1,9 @@
                 module Station
                 module FinishItemAction
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [смена геометрии и продолжение действия](../../Docs/BoundsToggle.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [смена геометрии и продолжение действия](../../Docs/BoundsToggle.md)
                 ; -----------------------------------------
-                ; Условное завершение действия, выбор активации либо переключения геометрии
+                ; условное завершение действия, выбор активации либо переключения геометрии
                 ; исходная запись 4, файловые смещения #6C2C..#6C2F
                 ; In:
                 ;   HL и DE удовлетворяют ActivateItem либо ToggleItemBounds на выбранной ветви, BC сохраняется этими хвостами
@@ -11,7 +11,7 @@
                 ;   на CPU-стеке лежит адрес возврата исходного действия
                 ; Out:
                 ;   при входном Carry=1 AF и прочие регистры, кроме R, сохранены, R получает один M1 с сохранением бита 7, выполнен обычный RET
-                ;   при Carry=0,A=0 результат соответствует ToggleItemBounds, при A!=0 соответствует ActivateItem
+                ;   при Carry=0, A=0 результат соответствует ToggleItemBounds, при A!=0 соответствует ActivateItem
                 ; Corrupt:
                 ;   HL, AF, L', AF', IX и побочные записи выбранного хвоста при Carry=0, R на обоих путях, при Carry=1 RAM не записывается
                 ; Note:
@@ -25,9 +25,9 @@ Entry:          RET C                                                           
 
                 ; проверка результата действия по A с очисткой Carry перед выбором хвоста
                 AND A
-                JR NZ, @Station.ActivateItem.Entry                              ; переход, если A ненулевой, установить активный элемент и callback
+                JR NZ, Station.ActivateItem.Entry                               ; переход, если A ненулевой, установить активный элемент и callback
 
-                ; JP @Station.ToggleItemBounds.Entry, продолжение в ToggleItemBounds.asm
+                ; JP Station.ToggleItemBounds.Entry, продолжение в ToggleItemBounds.asm
 
                 endmodule
                 endmodule

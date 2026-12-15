@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ReconcileFacing
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [последовательная проверка сторон](../../Docs/ArchiveEngineAnimation.md#составной-договор-проверки-сторон)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [последовательная проверка сторон](../../Docs/ArchiveEngineAnimation.md#составной-договор-проверки-сторон)
                 ; -----------------------------------------
                 ; запрос разворота обоих бойцов по стороне и взаимным базовым X
                 ; In:
@@ -24,8 +24,8 @@
                 ;   границы составляют 21..73 M1 и 204..626 тактов без задержек памяти и вмешательства IRQ
                 ;   R сохраняет старший бит и увеличивает младшие семь на суммарное число M1 по модулю 128
                 ; -----------------------------------------
-Entry:          CALL @ArchiveEngine.CheckSecondFacing.Entry
-                CALL @ArchiveEngine.CheckFirstFacing.Entry
+Entry:          CALL ArchiveEngine.CheckSecondFacing.Entry
+                CALL ArchiveEngine.CheckFirstFacing.Entry
                 RET
 
                 endmodule

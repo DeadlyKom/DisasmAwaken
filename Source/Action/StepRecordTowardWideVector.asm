@@ -1,8 +1,8 @@
                 module Action
                 module StepRecordTowardWideVector
-                ; Документация [алгоритм и проверка](../../Docs/ActionWideTargetStep.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionWideTargetStep.md)
                 ; -----------------------------------------
-                ; Обновление двух кодов записи по трём широким компонентам выбранной цели
+                ; обновление двух кодов записи по трём широким компонентам выбранной цели
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #20F4..#214A
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают
@@ -29,51 +29,51 @@
                 ;   сопоставлены регистры кроме R, кратность записей, остаток CPU-стека, все банки RAM и реальные переключения страниц
                 ;   R, полное произведение входов, игровые единицы, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Чтение первой широкой компоненты выбранной цели, порядок байтов little-endian.
-Entry:          LD L, (IY + @FActionWideVector.Component0.Byte0)
-                LD H, (IY + @FActionWideVector.Component0.Byte1)
-                LD E, (IY + @FActionWideVector.Component0.Byte2)
-                LD D, (IY + @FActionWideVector.Component0.Byte3)
-                ; Обновление пары исходных операндов первой компоненты ClampPatchedVectorWords.
-                LD (@ActionClampVectorWordsState.FirstHigh), DE
-                LD (@ActionClampVectorWordsState.FirstLow), HL
-                ; Чтение второй широкой компоненты выбранной цели.
-                LD L, (IY + @FActionWideVector.Component1.Byte0)
-                LD H, (IY + @FActionWideVector.Component1.Byte1)
-                LD E, (IY + @FActionWideVector.Component1.Byte2)
-                LD D, (IY + @FActionWideVector.Component1.Byte3)
-                ; Обновление пары исходных операндов второй компоненты.
-                LD (@ActionClampVectorWordsState.SecondHigh), DE
-                LD (@ActionClampVectorWordsState.SecondLow), HL
-                ; Чтение третьей широкой компоненты выбранной цели.
-                LD L, (IY + @FActionWideVector.Component2.Byte0)
-                LD H, (IY + @FActionWideVector.Component2.Byte1)
-                LD E, (IY + @FActionWideVector.Component2.Byte2)
-                LD D, (IY + @FActionWideVector.Component2.Byte3)
-                ; Обновление пары исходных операндов третьей компоненты.
-                LD (@ActionClampVectorWordsState.ThirdHigh), DE
-                LD (@ActionClampVectorWordsState.ThirdLow), HL
-                ; Преобразование трёх signed32 к словам с насыщением 7F00 и исходным знаком по биту 23.
-                CALL @Action.ClampPatchedVectorWords.Entry
-                ; Сохранение второй и третьей левых координат для переноса в альтернативные регистры.
+                ; чтение первой широкой компоненты выбранной цели, порядок байтов little-endian.
+Entry:          LD L, (IY + FActionWideVector.Component0.Byte0)
+                LD H, (IY + FActionWideVector.Component0.Byte1)
+                LD E, (IY + FActionWideVector.Component0.Byte2)
+                LD D, (IY + FActionWideVector.Component0.Byte3)
+                ; обновление пары исходных операндов первой компоненты ClampPatchedVectorWords.
+                LD (ActionClampVectorWordsState.FirstHigh), DE
+                LD (ActionClampVectorWordsState.FirstLow), HL
+                ; чтение второй широкой компоненты выбранной цели.
+                LD L, (IY + FActionWideVector.Component1.Byte0)
+                LD H, (IY + FActionWideVector.Component1.Byte1)
+                LD E, (IY + FActionWideVector.Component1.Byte2)
+                LD D, (IY + FActionWideVector.Component1.Byte3)
+                ; обновление пары исходных операндов второй компоненты.
+                LD (ActionClampVectorWordsState.SecondHigh), DE
+                LD (ActionClampVectorWordsState.SecondLow), HL
+                ; чтение третьей широкой компоненты выбранной цели.
+                LD L, (IY + FActionWideVector.Component2.Byte0)
+                LD H, (IY + FActionWideVector.Component2.Byte1)
+                LD E, (IY + FActionWideVector.Component2.Byte2)
+                LD D, (IY + FActionWideVector.Component2.Byte3)
+                ; обновление пары исходных операндов третьей компоненты.
+                LD (ActionClampVectorWordsState.ThirdHigh), DE
+                LD (ActionClampVectorWordsState.ThirdLow), HL
+                ; преобразование трёх signed32 к словам с насыщением 7F00 и исходным знаком по биту 23.
+                CALL Action.ClampPatchedVectorWords.Entry
+                ; сохранение второй и третьей левых координат для переноса в альтернативные регистры.
                 PUSH BC
                 PUSH DE
-                ; Чтение первых двух правых координат из текущей записи IX.
-                LD E, (IX + @FActionRecord.Components.Component0.Low)
-                LD D, (IX + @FActionRecord.Components.Component0.High)
-                LD C, (IX + @FActionRecord.Components.Component1.Low)
-                LD B, (IX + @FActionRecord.Components.Component1.High)
-                ; Преобразование раскладки аргументов, основные HL/DE/BC временно уходят в альтернативный набор.
+                ; чтение первых двух правых координат из текущей записи IX.
+                LD E, (IX + FActionRecord.Components.Component0.Low)
+                LD D, (IX + FActionRecord.Components.Component0.High)
+                LD C, (IX + FActionRecord.Components.Component1.Low)
+                LD B, (IX + FActionRecord.Components.Component1.High)
+                ; преобразование раскладки аргументов, основные HL/DE/BC временно уходят в альтернативный набор.
                 EXX
                 POP HL
                 POP DE
-                ; Чтение третьей правой координаты в будущий альтернативный BC.
-                LD C, (IX + @FActionRecord.Components.Component2.Low)
-                LD B, (IX + @FActionRecord.Components.Component2.High)
-                ; Восстановление основных Left0/Right0/Right1, альтернативные HL/DE/BC содержат Left1/Left2/Right2.
+                ; чтение третьей правой координаты в будущий альтернативный BC.
+                LD C, (IX + FActionRecord.Components.Component2.Low)
+                LD B, (IX + FActionRecord.Components.Component2.High)
+                ; восстановление основных Left0/Right0/Right1, альтернативные HL/DE/BC содержат Left1/Left2/Right2.
                 EXX
-                ; Обновление двух кодов направления, хвостовой JP сохраняет внешний адрес возврата.
-                JP @Action.StepRecordTargetCodes.Entry
+                ; обновление двух кодов направления, хвостовой JP сохраняет внешний адрес возврата.
+                JP Action.StepRecordTargetCodes.Entry
 
                 endmodule
                 endmodule

@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module RestoreTimerBackground
-                ; Документация [полный договор возврата двух колонок](../../Docs/ArchiveEngineTimerRaster.md#полный-договор-восстановления-фона)
+                ; документация [полный договор возврата двух колонок](../../Docs/ArchiveEngineTimerRaster.md#полный-договор-восстановления-фона)
                 ; -----------------------------------------
                 ; восстановление обеих колонок фона, сохранённых перед наложением цифр
                 ; исходная внекаталожная запись ENGINE, адреса #4B0B..#4B27
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   HL=(Background-16*RowBytes) AND FFFF, DE=#4C88 за буфером, BC=RowBytes
                 ;   AF, A=0, F=#42 OR входной Carry, HL', DE', BC' сохранены
-                ;   AF', A' последний байт Buffer по #4C87, F' от последнего SBC HL,BC без входного займа
+                ;   AF', A' последний байт Buffer по #4C87, F' от последнего SBC HL, BC без входного займа
                 ;   IX, IY, I, IM и IFF сохранены, SP после RET равен входному+2
                 ;   каждая строка получает Buffer[2*i] и Buffer[2*i+1] по адресам Background-i*RowBytes и следующему байту
                 ; Corrupt:
@@ -25,9 +25,9 @@
                 ;   R сохраняет бит 7, младшие семь бит увеличиваются на 276 modulo 128, время равно 1878 тактам без задержек шины
                 ;   собственных PUSH и CALL нет, внешний возврат читается только конечным RET
                 ; -----------------------------------------
-Entry:          LD HL, (@ArchiveTimerRaster.Address.Background)
-                LD DE, @ArchiveTimerRaster.Buffer
-                LD A, @ArchiveEngineConst.TimerDigitRows
+Entry:          LD HL, (ArchiveTimerRaster.Address.Background)
+                LD DE, ArchiveTimerRaster.Buffer
+                LD A, ArchiveEngineConst.TimerDigitRows
 
                 ; возврат двух байтов фона и переход к следующей строке цифр
 RestoreRow:     EX AF, AF'
@@ -39,12 +39,12 @@ RestoreRow:     EX AF, AF'
                 LD (HL), A
                 DEC HL
                 INC DE
-                LD BC, (@ArchiveEngineScene.View.RowBytes)
+                LD BC, (ArchiveEngineScene.View.RowBytes)
                 OR A
                 SBC HL, BC
                 EX AF, AF'
                 DEC A
-                JR NZ, @ArchiveEngine.RestoreTimerBackground.RestoreRow         ; переход, если остались строки фона цифр
+                JR NZ, ArchiveEngine.RestoreTimerBackground.RestoreRow          ; переход, если остались строки фона цифр
 
                 RET
 

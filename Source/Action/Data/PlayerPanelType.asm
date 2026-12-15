@@ -1,7 +1,7 @@
                 module ActionPlayerPanelType
-                ; Документация [исходное объявление PLAYER](../../../Docs/ActionPanelPhysicalData.md#архивное-объявление-player)
-                ; Документация [прежняя роль позиции Byte0 в SPACE](../../../Docs/ActionPanelPhysicalData.md#статус-игрока-в-space-и-его-перенос-из-записи-player)
-                ; Условные писатели [создание груза при повреждённом маркере](../../../Docs/ActionPanelPhysicalData.md#записи-при-повреждённом-маркере-массива)
+                ; документация [исходное объявление PLAYER](../../../Docs/ActionPanelPhysicalData.md#архивное-объявление-player)
+                ; документация [прежняя роль позиции Byte0 в SPACE](../../../Docs/ActionPanelPhysicalData.md#статус-игрока-в-space-и-его-перенос-из-записи-player)
+                ; условные писатели [создание груза при повреждённом маркере](../../../Docs/ActionPanelPhysicalData.md#записи-при-повреждённом-маркере-массива)
                 assert $ == #A791
                 ; -----------------------------------------
                 ; исходная физическая запись Initial

@@ -1,5 +1,5 @@
                 module ActionRenderInputSnapshot
-                ; Документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
+                ; документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
                 assert $ == #9B8F
                 ; -----------------------------------------
                 ; исходная физическая запись Value

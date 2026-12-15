@@ -1,8 +1,8 @@
                 module Action
                 module StepTimedLinkedOverlay
-                ; Документация [алгоритм и проверка](../../Docs/ActionTimedLinkedState.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionTimedLinkedState.md)
                 ; -----------------------------------------
-                ; Уменьшение таймера, восстановление состояния и обновление связанного сегмента либо создание класса 17
+                ; уменьшение таймера, восстановление состояния и обновление связанного сегмента либо создание класса 17
                 ; исходная запись 17, адреса F3C8..F3EF
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, входной Carry учитывается DEC таймера
@@ -38,7 +38,7 @@
                 ;   OffsetScaleHigh обнулён при ClassCode<10 и StateCode не равном 13, иначе сохранён
                 ;   на активной ветви R учитывает 30+Hold+4*Small+2*Small*Different M1 подготовки плюс полный вычислитель, старший бит R сохраняется
                 ;   на всех путях SP=входной SP+2, IX, I/IM/IFF и paging сохраняются, OUT отсутствует
-                ;   R включает собственный префикс, достигнутые дочерние процедуры и ровно один общий вычислитель, точный R внутренней и отсечённой линии доказан для фиксированного пакета B2,00,05,00
+                ;   R включает собственный префикс, достигнутые дочерние процедуры и ровно один общий вычислитель, точный R внутренней и отсечённой линии доказан для фиксированного пакета B2, 00, 05, 00
                 ;   в проверенных профилях дополнительная временная глубина достигает 28 байтов в экранном пути, общий вычислитель после возврата детей использует шесть байтов
                 ; Corrupt:
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IY, R, PhaseMoveTimer, условно StateCode и эффекты реально достигнутых детей, три фазовых операнда, Coefficient0..2, Base0..2, условно масштабы и CPU-стек по достигнутому пути
@@ -62,31 +62,31 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Обновление таймера по модулю 256, истечение наступает только при исходной единице.
-Entry:          LD A, (IX + @FActionRecord.PhaseMoveTimer)
+                ; обновление таймера по модулю 256, истечение наступает только при исходной единице.
+Entry:          LD A, (IX + FActionRecord.PhaseMoveTimer)
                 DEC A
-                LD (IX + @FActionRecord.PhaseMoveTimer), A
-                JR NZ, @Action.StepTimedLinkedOverlay.CheckLinked               ; переход, если уменьшенный таймер ненулевой, проверить связанную запись
+                LD (IX + FActionRecord.PhaseMoveTimer), A
+                JR NZ, .CheckLinked                                             ; переход, если уменьшенный таймер ненулевой, проверить связанную запись
 
-                ; Восстановление полного StateCode из TimedResumeCode без добавления проверки диапазона.
-                LD A, (IX + @FActionRecord.TimedResumeCode)
-                LD (IX + @FActionRecord.StateCode), A
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; восстановление полного StateCode из TimedResumeCode без добавления проверки диапазона.
+                LD A, (IX + FActionRecord.TimedResumeCode)
+                LD (IX + FActionRecord.StateCode), A
+                JP Action.PrepareObjectOffsetTransform.Entry
 
-                ; Подготовка указателя выбранной записи и трёх кэшированных компонент текущего IX.
-CheckLinked:    CALL @Action.PrepareLinkedRecordContext.Entry
-                JP Z, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если подготовленный контекст недоступен, продолжить общий расчёт смещений
+                ; подготовка указателя выбранной записи и трёх кэшированных компонент текущего IX.
+.CheckLinked    CALL Action.PrepareLinkedRecordContext.Entry
+                JP Z, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если подготовленный контекст недоступен, продолжить общий расчёт смещений
 
-                ; Обновление потока 0 только при доступной связанной записи.
-                CALL @Action.NextRandomWord0.Entry
-                ; Выбор попытки связанной атаки при L<Unknown11, иначе проверяется окно ракетного пуска.
+                ; обновление потока 0 только при доступной связанной записи.
+                CALL Action.NextRandomWord0.Entry
+                ; выбор попытки связанной атаки при L<Unknown11, иначе проверяется окно ракетного пуска.
                 LD A, L
-                CP (IX + @FActionRecord.Unknown11)
-                JP NC, @Action.CheckMissileSpawnWindow.Entry                    ; переход, если L не меньше Unknown11, проверить общее окно создания класса 17
+                CP (IX + FActionRecord.Unknown11)
+                JP NC, Action.CheckMissileSpawnWindow.Entry                     ; переход, если L не меньше Unknown11, проверить общее окно создания класса 17
 
-                ; Попытка связанной атаки, Carry дочернего обработчика в этом состоянии не изменяет продолжение.
-                CALL @Action.CheckAndToggleLinkedOverlay.Entry
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; попытка связанной атаки, Carry дочернего обработчика в этом состоянии не изменяет продолжение.
+                CALL Action.CheckAndToggleLinkedOverlay.Entry
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

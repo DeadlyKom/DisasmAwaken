@@ -1,9 +1,9 @@
                 module Station
                 module OpenTradePanels
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Восстановление границ управляющего элемента продажи и товарной панели
+                ; восстановление границ управляющего элемента продажи и товарной панели
                 ; исходная запись 4, файловые смещения #2055..#2060
                 ; In:
                 ;   каждый исходный рисователь содержит актуальный индекс по адресу Entry+1, список и FInterfaceItem допустимы по договору RestoreItemBounds
@@ -26,11 +26,11 @@
                 ;   модель сверяет исходные команды и каждый собственный шаг R, весь 512-байтовый список и исходный код B400 сохранены раздельно
                 ; -----------------------------------------
                 ; восстановление следующей панели в исходной последовательности 35, 34
-Entry:          LD HL, @Station.DrawSellControl.Entry
-                CALL @Station.RestoreItemBounds.Entry
+Entry:          LD HL, Station.DrawSellControl.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 35, 34
-                LD HL, @Station.DrawTradePanel.Entry
-                JP @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawTradePanel.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

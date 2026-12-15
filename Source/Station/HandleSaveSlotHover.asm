@@ -1,8 +1,8 @@
                 module Station
                 module HandleSaveSlotHover
-                ; Документация [тот же CPU-возврат, полный договор получателя и изменяемые счётчики строк](../../Docs/ListHoverAdapters.md)
+                ; документация [тот же CPU-возврат, полный договор получателя и изменяемые счётчики строк](../../Docs/ListHoverAdapters.md)
                 ; -----------------------------------------
-                ; Хвостовая передача наведения позиций записи состояния в UpdateToPositionHover
+                ; хвостовая передача наведения позиций записи состояния в UpdateToPositionHover
                 ; исходная запись 4, файловые смещения #16CA..#16CC
                 ; In:
                 ;   IX - допустимая FInterfaceItem списка В позицию 1..5, подготовлены указатель, шрифт, таблицы адресации и банковое XOR-ядро
@@ -32,7 +32,7 @@
                 ;   JP передаёт исходный внешний CPU-возврат в UpdateToPositionHover, нового CALL и сохранённых слов нет
                 ; -----------------------------------------
                 ; передача наведения позиций записи состояния в UpdateToPositionHover с исходным адресом возврата
-Entry:          JP @Station.UpdateToPositionHover.Entry
+Entry:          JP Station.UpdateToPositionHover.Entry
 
                 endmodule
                 endmodule

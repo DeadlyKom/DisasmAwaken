@@ -1,8 +1,8 @@
                 module Action
                 module CheckMissileSpawnWindow
-                ; Документация [алгоритм и проверка](../../Docs/ActionSpawnWindow.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionSpawnWindow.md)
                 ; -----------------------------------------
-                ; Проверка случайного окна создания ракеты и загрузка байта допуска по полному классу
+                ; проверка случайного окна создания ракеты и загрузка байта допуска по полному классу
                 ; исходная запись 17, адреса F222..F24E
                 ; In:
                 ;   H задаёт старший байт случайного слова, DE и BC числовых аргументов не задают, A задаёт проверяемый младший байт
@@ -19,7 +19,7 @@
                 ;   после всех допусков выполняется CreateMissileFromCurrentLink независимо от наличия свободного слота
                 ;   после попытки создания MissileDelay получает байт по F280+текущий полный ClassCode, даже при отказе выделения
                 ;   перед F0F8 на пути попытки HL указывает выбранный байт, DE определён результатом создателя, BC равен полному классу, A прочитанный байт
-                ;   перед F0F8 F после попытки определяется ADD HL,BC с сохранением S/Z/PV от создателя, ранние F соответствуют последней проверке
+                ;   перед F0F8 F после попытки определяется ADD HL, BC с сохранением S/Z/PV от создателя, ранние F соответствуют последней проверке
                 ;   перед F0F8 альтернативные пары и IY определяются достигнутым создателем, IX, I/IM/IFF и paging сохраняются
                 ;   общий хвост исполняется на всех путях, после попытки создания он читает уже обновлённую запись
                 ;   при итоговом Component0.High=80 общий хвост даёт AF=8042, остальные регистры сохраняют результаты префикса, его записи не откатываются, R добавляет четыре M1
@@ -61,36 +61,36 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Проверка точного младшего байта случайного слова перед остальными допусками создания.
+                ; проверка точного младшего байта случайного слова перед остальными допусками создания.
 Entry:          CP #F0
-                JP NZ, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если A не равен F0, сохранить MissileDelay и продолжить общий расчёт
+                JP NZ, Action.PrepareObjectOffsetTransform.Entry                ; переход, если A не равен F0, сохранить MissileDelay и продолжить общий расчёт
 
-                ; Проверка нижней границы старшего байта случайного слова.
+                ; проверка нижней границы старшего байта случайного слова.
                 LD A, H
                 CP #5F
-                JP C, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если H меньше 5F, сохранить MissileDelay и продолжить общий расчёт
+                JP C, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если H меньше 5F, сохранить MissileDelay и продолжить общий расчёт
 
-                ; Проверка исключённого полного класса 9 без маскирования старшего бита.
-                LD A, (IX + @FActionRecord.ClassCode)
+                ; проверка исключённого полного класса 9 без маскирования старшего бита.
+                LD A, (IX + FActionRecord.ClassCode)
                 CP #09
-                JP Z, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если ClassCode равен 9, пропустить создание
+                JP Z, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если ClassCode равен 9, пропустить создание
 
-                ; Проверка нулевого MissileDelay перед попыткой выделения связанного ребёнка.
-                LD A, (IX + @FActionRecord.MissileDelay)
+                ; проверка нулевого MissileDelay перед попыткой выделения связанного ребёнка.
+                LD A, (IX + FActionRecord.MissileDelay)
                 AND A
-                JP NZ, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если MissileDelay ненулевой, пропустить создание
+                JP NZ, Action.PrepareObjectOffsetTransform.Entry                ; переход, если MissileDelay ненулевой, пропустить создание
 
-                ; Создание класса 17 из Components и LinkedIndex текущей записи, отказ по слотам не отменяет следующий шаг.
-                CALL @Action.CreateMissileFromCurrentLink.Entry
-                ; Расчёт адреса исходного байта допуска по полному классу без ограничения девятью табличными элементами.
-                LD C, (IX + @FActionRecord.ClassCode)
+                ; создание класса 17 из Components и LinkedIndex текущей записи, отказ по слотам не отменяет следующий шаг.
+                CALL Action.CreateMissileFromCurrentLink.Entry
+                ; расчёт адреса исходного байта допуска по полному классу без ограничения девятью табличными элементами.
+                LD C, (IX + FActionRecord.ClassCode)
                 LD B, #00
-                LD HL, @ActionClassSpawnValues.Class0.Counter
+                LD HL, ActionClassSpawnValues.Class0.Counter
                 ADD HL, BC
-                ; Обновление MissileDelay прочитанным физическим байтом даже после неудачного выделения.
+                ; обновление MissileDelay прочитанным физическим байтом даже после неудачного выделения.
                 LD A, (HL)
-                LD (IX + @FActionRecord.MissileDelay), A
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                LD (IX + FActionRecord.MissileDelay), A
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

@@ -1,11 +1,11 @@
                 module ArchiveStart
                 module OutputThroughDos
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; передача записи порта команде OUT в ROM TR-DOS
                 ; In:
                 ;   BC - порт, AF - A, отправляемое значение
-                ;   ROM содержит NOP и RET по #3D2F, OUT (C),A и RET по #2A53, стек и продолжение доступны после OUT
+                ;   ROM содержит NOP и RET по #3D2F, OUT (C), A и RET по #2A53, стек и продолжение доступны после OUT
                 ; Out:
                 ;   HL=#2A53, DE, BC и AF сохранены, OUT выполняется с исходными BC и A
                 ;   HL', DE', BC', AF', IX, IY, I, IM и IFF сохранены для указанного пути ROM без IRQ
@@ -20,9 +20,9 @@
                 ;   полный путь занимает 8 M1, три собственных и пять в ROM, другая ROM и физические эффекты порта проверяются отдельно
                 ; -----------------------------------------
                 ; подстановка адреса вывода для возврата из #3D2F
-Entry:          LD HL, @ArchiveEngineConst.RomOutput
+Entry:          LD HL, ArchiveEngineConst.RomOutput
                 PUSH HL
-                JP @TrDosLegacy.RomReturn
+                JP TrDosLegacy.RomReturn
 
                 endmodule
                 endmodule

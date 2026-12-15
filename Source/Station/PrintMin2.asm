@@ -1,9 +1,9 @@
                 module Station
                 module PrintMin2
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [числовой вывод](../../Docs/NumberOutput.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [числовой вывод](../../Docs/NumberOutput.md)
                 ; -----------------------------------------
-                ; Вывод старым числовым ядром с дополнением слева минимум до двух символов
+                ; вывод старым числовым ядром с дополнением слева минимум до двух символов
                 ; исходная запись 4, файловые смещения #5BBE..#5BD6
                 ; In:
                 ;   BC - исходное беззнаковое слово, обычный десятичный результат для 0..9999
@@ -24,16 +24,16 @@
 Entry:          PUSH HL
                 PUSH DE
                 ; проверка числа относительно 9 для выбора ведущего разряда
-                LD HL, @NumberConst.Max1Digit
+                LD HL, NumberConst.Max1Digit
                 OR A
                 SBC HL, BC
-                JP C, @Station.PrintMin2.Number                                 ; переход, если число больше 9, дополнительный ноль двухразрядного поля не нужен
+                JP C, Station.PrintMin2.Number                                  ; переход, если число больше 9, дополнительный ноль двухразрядного поля не нужен
 
-                LD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintMin2.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                LD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintMin2.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
-Number:         CALL @Station.Print4DigitCore.Entry
+Number:         CALL Station.Print4DigitCore.Entry
 Restore:        POP DE
                 POP HL
                 RET

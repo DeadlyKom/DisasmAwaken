@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module SwitchSceneTail
-                ; Документация [восстановление прямоугольника](../../Docs/Scene1PixelPairs.md#восстановление-фона-под-бойцом)
-                ; Договор [пересчёт указателя и сохранение AF](../../Docs/Scene1PixelPairs.md#договор-перехода-на-хвост-фона)
+                ; документация [восстановление прямоугольника](../../Docs/Scene1PixelPairs.md#восстановление-фона-под-бойцом)
+                ; договор [пересчёт указателя и сохранение AF](../../Docs/Scene1PixelPairs.md#договор-перехода-на-хвост-фона)
                 ; -----------------------------------------
                 ; перевод указателя копии фона с первой страницы на начало второй
                 ; In:
@@ -25,11 +25,11 @@
                 ; -----------------------------------------
                 ; пересчёт адреса источника и выбор второй страницы фона
 Entry:          EX AF, AF'
-                LD BC, (@ArchiveEngineScene.View.RowBytes)
+                LD BC, (ArchiveEngineScene.View.RowBytes)
                 ADD HL, BC
-                LD H, HIGH(@ArchiveEngineConst.ScreenBitmap)
-                LD A, @ArchiveEngineConst.SceneTailPage
-                CALL @ArchiveEngine.SelectPage.Entry
+                LD H, HIGH(ArchiveEngineConst.ScreenBitmap)
+                LD A, ArchiveEngineConst.SceneTailPage
+                CALL ArchiveEngine.SelectPage.Entry
                 EX AF, AF'
                 RET
 

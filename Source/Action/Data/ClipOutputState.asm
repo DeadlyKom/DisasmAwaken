@@ -1,5 +1,5 @@
                 module ActionClipOutputState
-                ; Документация [поля очереди и параметров](../../../Docs/ActionQueueParameterPhysicalData.md)
+                ; документация [поля очереди и параметров](../../../Docs/ActionQueueParameterPhysicalData.md)
                 assert $ == #9BA3
                 ; -----------------------------------------
                 ; исходная физическая запись Value

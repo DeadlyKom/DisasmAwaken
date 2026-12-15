@@ -1,5 +1,5 @@
                 module Save5SecondaryQuantities
-                ; Документация [физические записи транспорта и количества](../../../Docs/StationTransportTradeTables.md)
+                ; документация [физические записи транспорта и количества](../../../Docs/StationTransportTradeTables.md)
                 assert $ == #00BB
                 ; -----------------------------------------
                 ; исходная физическая запись Item00

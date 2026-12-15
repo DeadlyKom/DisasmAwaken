@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module DecreaseViewY
-                ; Документация [границы окна](../../Docs/Scene1PixelPairs.md#полный-фон-кадра)
-                ; Договор и проверка [вертикальный сдвиг и соседнее поле](../../Docs/ArchiveEngineAnimation.md#договоры-вертикального-сдвига-окна)
+                ; документация [границы окна](../../Docs/Scene1PixelPairs.md#полный-фон-кадра)
+                ; договор и проверка [вертикальный сдвиг и соседнее поле](../../Docs/ArchiveEngineAnimation.md#договоры-вертикального-сдвига-окна)
                 ; -----------------------------------------
                 ; уменьшение номера исходной строки начала окна до нуля
                 ; In:
@@ -23,12 +23,12 @@
                 ;   R сохраняет старший бит и увеличивает младшие семь на число M1 по модулю 128
                 ; -----------------------------------------
                 ; проверка нулевого смещения перед уменьшением
-Entry:          LD A, (@ArchiveEngineScene.View.VerticalOffset)
+Entry:          LD A, (ArchiveEngineScene.View.VerticalOffset)
                 OR A
                 RET Z                                                           ; выход, если смещение равно нулю
 
                 DEC A
-                LD (@ArchiveEngineScene.View.VerticalOffset), A
+                LD (ArchiveEngineScene.View.VerticalOffset), A
                 RET
 
                 endmodule

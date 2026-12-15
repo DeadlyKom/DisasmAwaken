@@ -1,11 +1,11 @@
                 module Intro
                 module InitializeColumnEffect
-                ; Физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
-                ; Документация [столбцовый и табличный эффекты](../../Docs/IntroGeneratedEffects.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
+                ; физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
+                ; документация [столбцовый и табличный эффекты](../../Docs/IntroGeneratedEffects.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
                 ; -----------------------------------------
-                ; Создание обработчика #D000, таблиц выбора столбцов и суммированной текстуры для эффекта
+                ; создание обработчика #D000, таблиц выбора столбцов и суммированной текстуры для эффекта
                 ; исходная запись 3, файловые смещения #07C1..#0859
                 ; In:
                 ;   банк 4 содержит #1000 байтов исходной текстуры, банки 1 и 2 доступны для записи
@@ -29,35 +29,35 @@
                 ;   восемь сценариев проверили исходный генератор, все таблицы и вывод с настоящим ROM
                 ;   нативный запуск и произвольные состояния IRQ не проверены
                 ; -----------------------------------------
-Entry:          CALL @Intro.SelectIntroPage.Entry
+Entry:          CALL Intro.SelectIntroPage.Entry
                 LD DE, #D000
                 LD HL, #6B5A
                 LD BC, #4019
-                CALL @Intro.RepeatPattern.Entry
+                CALL Intro.RepeatPattern.Entry
                 LD (HL), #C9
                 LD IXH, #D8
                 LD HL, #D800
                 LD DE, #0100
                 LD C, #10
-ColumnTable:    PUSH HL
+.ColumnTable    PUSH HL
                 LD IXL, #40
                 LD B, #60
                 ; проверка допустимости старшего байта адреса столбца в диапазоне #D8..#E7
-CheckUpper:     LD A, H
+.CheckUpper     LD A, H
                 CP #E8
-                JR C, @Intro.InitializeColumnEffect.CheckLower                  ; переход, если старший байт адреса меньше #E8
+                JR C, .CheckLower                                               ; переход, если старший байт адреса меньше #E8
 
 
                 SUB A
-CheckLower:     CP #D8
-                JR NC, @Intro.InitializeColumnEffect.StoreColumn                ; переход, если старший байт адреса не меньше #D8
+.CheckLower     CP #D8
+                JR NC, .StoreColumn                                             ; переход, если старший байт адреса не меньше #D8
 
 
                 SUB A
-StoreColumn:    LD (IX + @IntroConst.ColumnByte), A
+.StoreColumn    LD (IX + IntroConst.ColumnByte), A
                 INC IXL
                 ADD HL, DE
-                DJNZ @Intro.InitializeColumnEffect.CheckUpper
+                DJNZ .CheckUpper
 
                 INC IXH
                 LD HL, #FFFB
@@ -65,31 +65,31 @@ StoreColumn:    LD (IX + @IntroConst.ColumnByte), A
                 EX DE, HL
                 POP HL
                 DEC C
-                JR NZ, @Intro.InitializeColumnEffect.ColumnTable                ; переход, если ещё не созданы все 16 таблиц выбора столбцов
+                JR NZ, .ColumnTable                                             ; переход, если ещё не созданы все 16 таблиц выбора столбцов
 
 
                 LD D, #DA
                 LD A, #20
-CopyTail:       LD E, #E0
-                LD HL, @IntroColumnTailSamples.P00
+.CopyTail       LD E, #E0
+                LD HL, IntroColumnTailSamples.P00
                 LD BC, #0020
                 LDIR
                 DEC A
-                JR NZ, @Intro.InitializeColumnEffect.CopyTail                   ; переход, если ещё не заполнены хвосты всех 32 страниц
+                JR NZ, .CopyTail                                                ; переход, если ещё не заполнены хвосты всех 32 страниц
 
 
                 LD (#67FE), A
                 LD IXL, #00
-                CALL @Intro.ExpandTextureRows.Entry
+                CALL Intro.ExpandTextureRows.Entry
                 LD HL, #8000
                 PUSH HL
                 LD DE, #C000
                 LD BC, #0100
                 LDIR
                 POP HL
-TextureRow:     LD L, #00
+.TextureRow     LD L, #00
                 ; расчёт суммы соседнего квадрата 2 на 2 плюс #40 по модулю 256
-SumSquare:      LD A, (HL)
+.SumSquare      LD A, (HL)
                 INC H
                 ADD A, (HL)
                 INC L
@@ -101,7 +101,7 @@ SumSquare:      LD A, (HL)
                 LD (HL), A
                 INC L
                 BIT 6, L
-                JR Z, @Intro.InitializeColumnEffect.SumSquare                   ; переход, если ещё не рассчитаны 64 байта строки
+                JR Z, .SumSquare                                                ; переход, если ещё не рассчитаны 64 байта строки
 
 
                 LD E, L
@@ -111,16 +111,16 @@ SumSquare:      LD A, (HL)
                 LDIR
                 INC H
                 BIT 6, H
-                JR Z, @Intro.InitializeColumnEffect.TextureRow                  ; переход, если ещё не преобразованы все 64 страницы текстуры
+                JR Z, .TextureRow                                               ; переход, если ещё не преобразованы все 64 страницы текстуры
 
 
                 SUB A
-                LD (@IntroAttributeNibbleSeeds.A0), A
+                LD (IntroAttributeNibbleSeeds.A0), A
                 LD IXL, #C0
                 LD DE, #D800
                 LD BC, #0100
-                CALL @Intro.BuildAttributeWriter.Entry
-                JP @Intro.PresentAttributes.Entry
+                CALL Intro.BuildAttributeWriter.Entry
+                JP Intro.PresentAttributes.Entry
 
 
                 endmodule

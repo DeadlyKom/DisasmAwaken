@@ -1,10 +1,10 @@
                 module Text
                 module HasSecondActiveNeighbor
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [точные границы поиска, пропуск выбранного элемента и флаги](../../Docs/ActiveNeighbors.md)
-                ; Достижимые адреса при индексах за таблицей [проверка](../../Docs/SecondaryContextAliases.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [точные границы поиска, пропуск выбранного элемента и флаги](../../Docs/ActiveNeighbors.md)
+                ; достижимые адреса при индексах за таблицей [проверка](../../Docs/SecondaryContextAliases.md)
                 ; -----------------------------------------
-                ; Поиск активного соседа по границам второго набора
+                ; поиск активного соседа по границам второго набора
                 ; исходная запись 5, файловые смещения #05A9..#05B1
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним возврат, старший байт игнорируется
@@ -32,10 +32,10 @@
                 ;   индекс 13 читает два исходных нуля клавиатурного якоря KeyboardCodes.Anchor
                 ; -----------------------------------------
                 ; выбор второй таблицы пар границ
-Entry:          LD BC, @SecondNeighborBounds.Row00.Left
+Entry:          LD BC, SecondNeighborBounds.Row00.Left
                 ; выбор второй базы значений перед общим сканером
-                LD DE, @SecondaryEquipmentData.Quantities
-                JP @Text.HasActiveNeighbor.ScanAtBases
+                LD DE, SecondaryEquipmentData.Quantities
+                JP Text.HasActiveNeighbor.ScanAtBases
 
                 endmodule
                 endmodule

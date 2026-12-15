@@ -1,9 +1,9 @@
                 module Station
                 module PrintAfterLF
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [поиск и выбор текстовой записи](../../Docs/TextSelection.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [поиск и выбор текстовой записи](../../Docs/TextSelection.md)
                 ; -----------------------------------------
-                ; Пропуск A+1 ограничителей LF и печать следующего текстового потока
+                ; пропуск A+1 ограничителей LF и печать следующего текстового потока
                 ; исходная запись 4, файловые смещения #437A..#437F
                 ; In:
                 ;   HL - начало блока текстовых записей с читаемым запасом поиска
@@ -20,8 +20,8 @@
                 ;   все ограничения поиска, состояния курсора, отказов и завершения вызываемых алгоритмов сохраняются
                 ; -----------------------------------------
                 ; поиск выбранного начала по LF, затем хвостовая передача в PrintText
-Entry:          CALL @Station.SkipLfRecords.Entry
-                JP @Station.PrintText.Entry
+Entry:          CALL Station.SkipLfRecords.Entry
+                JP Station.PrintText.Entry
 
                 endmodule
                 endmodule

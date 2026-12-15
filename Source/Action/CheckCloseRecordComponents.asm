@@ -1,9 +1,9 @@
                 module Action
                 module CheckCloseRecordComponents
-                ; Документация [три входа обработки записи](../../Docs/ActionCloseRecord.md)
-                ; Документация [стыковочная проверка в SP.C](../../Docs/ActionCloseRecord.md#стыковочная-проверка-в-архивной-редакции)
+                ; документация [три входа обработки записи](../../Docs/ActionCloseRecord.md)
+                ; документация [стыковочная проверка в SP.C](../../Docs/ActionCloseRecord.md#стыковочная-проверка-в-архивной-редакции)
                 ; -----------------------------------------
-                ; Дополнительный отбор по биту 4 ReuseByte и старшим байтам трёх компонент
+                ; дополнительный отбор по биту 4 ReuseByte и старшим байтам трёх компонент
                 ; исходная запись 17, код ACTION банка 0, адреса E51F..E549
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX адрес читаемой FActionRecord
@@ -24,41 +24,41 @@
                 ;   проверка старших байтов не равна вычислению полного модуля слова и не заменяется NEG
                 ;   после последнего условного JP возможен проход в соседний ReverseCloseRecordState, include имеют жёсткий порядок
                 ; -----------------------------------------
-                ; Проверка бита 4 ReuseByte дополнительного входа, это не корневая проверка ClassCode.
-Entry:          BIT @ActionCloseRecordConst.ComponentBit, (IX + FActionRecord.ReuseByte)
-                JR Z, @Action.ReverseCloseRecordState.Entry                     ; переход, если бит 4 ReuseByte сброшен, выполнить ReverseCloseRecordState
+                ; проверка бита 4 ReuseByte дополнительного входа, это не корневая проверка ClassCode.
+Entry:          BIT ActionCloseRecordConst.ComponentBit, (IX + FActionRecord.ReuseByte)
+                JR Z, Action.ReverseCloseRecordState.Entry                      ; переход, если бит 4 ReuseByte сброшен, выполнить ReverseCloseRecordState
 
-                ; Проверка старшего байта Component0, для отрицательного значения применяется только инверсия CPL.
+                ; проверка старшего байта Component0, для отрицательного значения применяется только инверсия CPL.
                 LD A, (IX + FActionRecord.Components.Component0.High)
                 OR A
-                JP P, @Action.CheckCloseRecordComponents.CheckComp0             ; переход, если старший байт Component0 неотрицателен, инверсию не выполнять
+                JP P, .CheckComp0                                               ; переход, если старший байт Component0 неотрицателен, инверсию не выполнять
 
                 CPL
-                ; Проверка нормализованного старшего байта Component0 относительно HighLimit.
-CheckComp0:     CP @ActionCloseRecordConst.HighLimit
-                JR NC, @Action.ReverseCloseRecordState.Entry                    ; переход, если проверяемый старший байт Component0 не меньше 4, выполнить общий хвост
+                ; проверка нормализованного старшего байта Component0 относительно HighLimit.
+.CheckComp0     CP ActionCloseRecordConst.HighLimit
+                JR NC, Action.ReverseCloseRecordState.Entry                     ; переход, если проверяемый старший байт Component0 не меньше 4, выполнить общий хвост
 
-                ; Проверка старшего байта Component1 тем же преобразованием.
+                ; проверка старшего байта Component1 тем же преобразованием.
                 LD A, (IX + FActionRecord.Components.Component1.High)
                 OR A
-                JP P, @Action.CheckCloseRecordComponents.CheckComp1             ; переход, если старший байт Component1 неотрицателен, инверсию не выполнять
+                JP P, .CheckComp1                                               ; переход, если старший байт Component1 неотрицателен, инверсию не выполнять
 
                 CPL
-                ; Проверка нормализованного старшего байта Component1 относительно HighLimit.
-CheckComp1:     CP @ActionCloseRecordConst.HighLimit
-                JR NC, @Action.ReverseCloseRecordState.Entry                    ; переход, если проверяемый старший байт Component1 не меньше 4, выполнить общий хвост
+                ; проверка нормализованного старшего байта Component1 относительно HighLimit.
+.CheckComp1     CP ActionCloseRecordConst.HighLimit
+                JR NC, Action.ReverseCloseRecordState.Entry                     ; переход, если проверяемый старший байт Component1 не меньше 4, выполнить общий хвост
 
-                ; Проверка старшего байта Component2 тем же преобразованием.
+                ; проверка старшего байта Component2 тем же преобразованием.
                 LD A, (IX + FActionRecord.Components.Component2.High)
                 OR A
-                JP P, @Action.CheckCloseRecordComponents.CheckComp2             ; переход, если старший байт Component2 неотрицателен, инверсию не выполнять
+                JP P, .CheckComp2                                               ; переход, если старший байт Component2 неотрицателен, инверсию не выполнять
 
                 CPL
-                ; Проверка последней компоненты перед передачей следующему режиму.
-CheckComp2:     CP @ActionCloseRecordConst.HighLimit
-                JP C, @Action.TransferToStationLoader.Entry                     ; переход, если проверяемый старший байт Component2 меньше 4, выполнить TransferToStationLoader
+                ; проверка последней компоненты перед передачей следующему режиму.
+.CheckComp2     CP ActionCloseRecordConst.HighLimit
+                JP C, Action.TransferToStationLoader.Entry                      ; переход, если проверяемый старший байт Component2 меньше 4, выполнить TransferToStationLoader
 
-                ; JP @Action.ReverseCloseRecordState.Entry, продолжение в ReverseCloseRecordState.asm
+                ; JP Action.ReverseCloseRecordState.Entry, продолжение в ReverseCloseRecordState.asm
 
                 endmodule
                 endmodule

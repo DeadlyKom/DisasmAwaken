@@ -1,10 +1,10 @@
                 module Voxel
                 module Multiply7BitWord
-                ; Внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
-                ; Документация [арифметика и R](../../Docs/VoxelSmallArithmetic.md)
-                ; Документация [Voxel](../../Docs/FunctionDetails/Voxel.md)
+                ; внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
+                ; документация [арифметика и R](../../Docs/VoxelSmallArithmetic.md)
+                ; документация [Voxel](../../Docs/FunctionDetails/Voxel.md)
                 ; -----------------------------------------
-                ; Умножение младших семи битов A на BC с результатом HL modulo #10000
+                ; умножение младших семи битов A на BC с результатом HL modulo #10000
                 ; исходная запись 21, файловые смещения #0D31..#0D56
                 ; In:
                 ;   BC - беззнаковое слово, AF - A множитель, учитываются только биты 6..0
@@ -25,41 +25,41 @@
 Entry:          LD HL, #0000
                 RLA
                 RLA
-                JR NC, @Voxel.Multiply7BitWord.NextBit5                         ; переход, если бит 6 исходного A нулевой, слагаемое BC пропускается
+                JR NC, .NextBit5                                                ; переход, если бит 6 исходного A нулевой, слагаемое BC пропускается
 
 
                 ADD HL, BC
-NextBit5:       ADD HL, HL
+.NextBit5       ADD HL, HL
                 RLA
-                JR NC, @Voxel.Multiply7BitWord.NextBit4                         ; переход, если бит 5 исходного A нулевой, слагаемое BC пропускается
+                JR NC, .NextBit4                                                ; переход, если бит 5 исходного A нулевой, слагаемое BC пропускается
 
 
                 ADD HL, BC
-NextBit4:       ADD HL, HL
+.NextBit4       ADD HL, HL
                 RLA
-                JR NC, @Voxel.Multiply7BitWord.NextBit3                         ; переход, если бит 4 исходного A нулевой, слагаемое BC пропускается
+                JR NC, .NextBit3                                                ; переход, если бит 4 исходного A нулевой, слагаемое BC пропускается
 
 
                 ADD HL, BC
-NextBit3:       ADD HL, HL
+.NextBit3       ADD HL, HL
                 RLA
-                JR NC, @Voxel.Multiply7BitWord.NextBit2                         ; переход, если бит 3 исходного A нулевой, слагаемое BC пропускается
+                JR NC, .NextBit2                                                ; переход, если бит 3 исходного A нулевой, слагаемое BC пропускается
 
 
                 ADD HL, BC
-NextBit2:       ADD HL, HL
+.NextBit2       ADD HL, HL
                 RLA
-                JR NC, @Voxel.Multiply7BitWord.NextBit1                         ; переход, если бит 2 исходного A нулевой, слагаемое BC пропускается
+                JR NC, .NextBit1                                                ; переход, если бит 2 исходного A нулевой, слагаемое BC пропускается
 
 
                 ADD HL, BC
-NextBit1:       ADD HL, HL
+.NextBit1       ADD HL, HL
                 RLA
-                JR NC, @Voxel.Multiply7BitWord.NextBit0                         ; переход, если бит 1 исходного A нулевой, слагаемое BC пропускается
+                JR NC, .NextBit0                                                ; переход, если бит 1 исходного A нулевой, слагаемое BC пропускается
 
 
                 ADD HL, BC
-NextBit0:       ADD HL, HL
+.NextBit0       ADD HL, HL
                 RLA
                 RET NC                                                          ; выход, если бит 0 исходного A нулевой, произведение уже готово
 

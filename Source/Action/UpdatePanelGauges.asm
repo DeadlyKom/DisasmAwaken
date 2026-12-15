@@ -1,9 +1,9 @@
                 module Action
                 module UpdatePanelGauges
-                ; Физическое состояние [панель и счётчик](../../Docs/ActionPanelPhysicalData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionPanelGauges.md)
+                ; физическое состояние [панель и счётчик](../../Docs/ActionPanelPhysicalData.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPanelGauges.md)
                 ; -----------------------------------------
-                ; Условное обновление шести шкал, сброс пяти запросов и насыщение шестого значения
+                ; условное обновление шести шкал, сброс пяти запросов и насыщение шестого значения
                 ; исходная запись 17, банк 5, перенесённое ядро ACTION #6000..#7F8E, смещения #0886..#090E
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IY сохраняется
@@ -32,90 +32,90 @@
                 ;   FirstValue является уровнем защиты SHILD, SpeedWord знаковой скоростью, игровой смысл ThirdValue и физическая единица скорости остаются открытыми
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Первая шкала
-                ; Проверка запроса первой шкалы, запрос хранится в операнде этой инструкции.
+                ; первая шкала
+                ; проверка запроса первой шкалы, запрос хранится в операнде этой инструкции.
 Entry:          LD A, #00
                 AND A
-                JR Z, @Action.UpdatePanelGauges.SecondGauge                     ; переход, если FirstRequest равен нулю, первая шкала не обновляется
+                JR Z, .SecondGauge                                              ; переход, если FirstRequest равен нулю, первая шкала не обновляется
 
-                ; Обновление первой шкалы исходным байтом FirstValue.
-                LD A, (@ActionPanelGaugesState.FirstValue)
-                LD HL, @ActionPanelGaugesConst.FirstTarget
-                CALL @Action.DrawBankedGauge.Entry
-                ; Сброс одноразового запроса первой шкалы после завершённого вывода.
+                ; обновление первой шкалы исходным байтом FirstValue.
+                LD A, (ActionPanelGaugesState.FirstValue)
+                LD HL, ActionPanelGaugesConst.FirstTarget
+                CALL Action.DrawBankedGauge.Entry
+                ; сброс одноразового запроса первой шкалы после завершённого вывода.
                 XOR A
-                LD (@ActionPanelGaugesState.FirstRequest), A
+                LD (ActionPanelGaugesState.FirstRequest), A
                 ; -----------------------------------------
-                ; Вторая шкала
-                ; Проверка запроса второй шкалы, этот запрос сохраняется после вывода.
-SecondGauge:    LD A, #00
+                ; вторая шкала
+                ; проверка запроса второй шкалы, этот запрос сохраняется после вывода.
+.SecondGauge    LD A, #00
                 AND A
-                JR Z, @Action.UpdatePanelGauges.ThirdGauge                      ; переход, если SecondRequest равен нулю, вторая шкала не обновляется
+                JR Z, .ThirdGauge                                               ; переход, если SecondRequest равен нулю, вторая шкала не обновляется
 
-                ; Выбор приоритетного байта второй шкалы, Carry читателя всегда сброшен.
-                CALL @Action.SelectFuelStock.Entry
-                ; Расчёт целой половины выбранного байта с нулевым входным Carry.
+                ; выбор приоритетного байта второй шкалы, Carry читателя всегда сброшен.
+                CALL Action.SelectFuelStock.Entry
+                ; расчёт целой половины выбранного байта с нулевым входным Carry.
                 RRA
-                LD HL, @ActionPanelGaugesConst.SecondTarget
-                CALL @Action.DrawBankedGauge.Entry
+                LD HL, ActionPanelGaugesConst.SecondTarget
+                CALL Action.DrawBankedGauge.Entry
                 ; -----------------------------------------
-                ; Третья шкала
-                ; Проверка запроса третьей шкалы.
-ThirdGauge:     LD A, #00
+                ; третья шкала
+                ; проверка запроса третьей шкалы.
+.ThirdGauge     LD A, #00
                 AND A
-                JR Z, @Action.UpdatePanelGauges.FourthGauge                     ; переход, если ThirdRequest равен нулю, третья шкала не обновляется
+                JR Z, .FourthGauge                                              ; переход, если ThirdRequest равен нулю, третья шкала не обновляется
 
-                ; Обновление третьей шкалы текущим операндом ThirdValue из UpdateFrame.
-                LD A, (@ActionPanelGaugesState.ThirdValue)
-                LD HL, @ActionPanelGaugesConst.ThirdTarget
-                CALL @Action.DrawBankedGauge.Entry
-                ; Сброс одноразового запроса третьей шкалы.
+                ; обновление третьей шкалы текущим операндом ThirdValue из UpdateFrame.
+                LD A, (ActionPanelGaugesState.ThirdValue)
+                LD HL, ActionPanelGaugesConst.ThirdTarget
+                CALL Action.DrawBankedGauge.Entry
+                ; сброс одноразового запроса третьей шкалы.
                 XOR A
-                LD (@ActionPanelGaugesState.ThirdRequest), A
+                LD (ActionPanelGaugesState.ThirdRequest), A
                 ; -----------------------------------------
-                ; Четвёртая шкала
-                ; Проверка запроса четвёртой шкалы.
-FourthGauge:    LD A, #00
+                ; четвёртая шкала
+                ; проверка запроса четвёртой шкалы.
+.FourthGauge    LD A, #00
                 AND A
-                JR Z, @Action.UpdatePanelGauges.FifthGauge                      ; переход, если FourthRequest равен нулю, четвёртая шкала не обновляется
+                JR Z, .FifthGauge                                               ; переход, если FourthRequest равен нулю, четвёртая шкала не обновляется
 
-                ; Чтение готового значения четвёртой шкалы из изменяемого операнда.
+                ; чтение готового значения четвёртой шкалы из изменяемого операнда.
                 LD A, #00
-                LD HL, @ActionPanelGaugesConst.FourthTarget
-                CALL @Action.DrawBankedGauge.Entry
-                ; Сброс одноразового запроса четвёртой шкалы.
+                LD HL, ActionPanelGaugesConst.FourthTarget
+                CALL Action.DrawBankedGauge.Entry
+                ; сброс одноразового запроса четвёртой шкалы.
                 XOR A
-                LD (@ActionPanelGaugesState.FourthRequest), A
+                LD (ActionPanelGaugesState.FourthRequest), A
                 ; -----------------------------------------
-                ; Пятая шкала
-                ; Проверка запроса пятой шкалы.
-FifthGauge:     LD A, #00
+                ; пятая шкала
+                ; проверка запроса пятой шкалы.
+.FifthGauge     LD A, #00
                 AND A
-                JR Z, @Action.UpdatePanelGauges.SixthGauge                      ; переход, если FifthRequest равен нулю, пятая шкала не обновляется
+                JR Z, .SixthGauge                                               ; переход, если FifthRequest равен нулю, пятая шкала не обновляется
 
-                ; Чтение готового значения пятой шкалы из изменяемого операнда.
+                ; чтение готового значения пятой шкалы из изменяемого операнда.
                 LD A, #00
-                LD HL, @ActionPanelGaugesConst.FifthTarget
-                CALL @Action.DrawBankedGauge.Entry
-                ; Сброс одноразового запроса пятой шкалы.
+                LD HL, ActionPanelGaugesConst.FifthTarget
+                CALL Action.DrawBankedGauge.Entry
+                ; сброс одноразового запроса пятой шкалы.
                 XOR A
-                LD (@ActionPanelGaugesState.FifthRequest), A
+                LD (ActionPanelGaugesState.FifthRequest), A
                 ; -----------------------------------------
-                ; Шестая шкала
-                ; Проверка запроса шестой шкалы.
-SixthGauge:     LD A, #00
+                ; шестая шкала
+                ; проверка запроса шестой шкалы.
+.SixthGauge     LD A, #00
                 AND A
-                JR Z, @Action.UpdatePanelGauges.Done                            ; переход, если SixthRequest равен нулю, обновление панели завершено
+                JR Z, .Done                                                     ; переход, если SixthRequest равен нулю, обновление панели завершено
 
-                ; Сброс запроса шестой шкалы перед расчётом её значения.
+                ; сброс запроса шестой шкалы перед расчётом её значения.
                 XOR A
-                LD (@ActionPanelGaugesState.SixthRequest), A
-                ; Проверка знака исходного слова шестой шкалы.
-                LD HL, (@ActionPanelGaugesState.SpeedWord)
+                LD (ActionPanelGaugesState.SixthRequest), A
+                ; проверка знака исходного слова шестой шкалы.
+                LD HL, (ActionPanelGaugesState.SpeedWord)
                 BIT 7, H
-                JR Z, @Action.UpdatePanelGauges.ScaleMagnitude                  ; переход, если SpeedWord неотрицательно, преобразование к модулю не требуется
+                JR Z, .ScaleMagnitude                                           ; переход, если SpeedWord неотрицательно, преобразование к модулю не требуется
 
-                ; Расчёт модуля отрицательного слова по модулю 65536, 8000 сохраняет величину 32768.
+                ; расчёт модуля отрицательного слова по модулю 65536, 8000 сохраняет величину 32768.
                 LD A, L
                 CPL
                 LD L, A
@@ -123,28 +123,28 @@ SixthGauge:     LD A, #00
                 CPL
                 LD H, A
                 INC HL
-                ; Деление беззнакового модуля слова на четыре с переносом старших разрядов в младший байт.
-ScaleMagnitude: LD A, H
+                ; деление беззнакового модуля слова на четыре с переносом старших разрядов в младший байт.
+.ScaleMagnitude LD A, H
                 SRL A
                 RR L
                 SRL A
                 RR L
-                ; Проверка старшего байта результата деления, ненулевой результат требует насыщения.
+                ; проверка старшего байта результата деления, ненулевой результат требует насыщения.
                 AND A
-                JR Z, @Action.UpdatePanelGauges.ClampValue                      ; переход, если старший байт частного нулевой, достаточно сравнения младшего байта
+                JR Z, .ClampValue                                               ; переход, если старший байт частного нулевой, достаточно сравнения младшего байта
 
-                LD L, @ActionPanelGaugesConst.MaxSixthValue
-                ; Проверка младшего байта относительно первого недопустимого значения 47.
-ClampValue:     LD A, L
-                CP @ActionPanelGaugesConst.SixthEndValue
-                JR C, @Action.UpdatePanelGauges.DrawSixth                       ; переход, если значение меньше 47, насыщение не требуется
+                LD L, ActionPanelGaugesConst.MaxSixthValue
+                ; проверка младшего байта относительно первого недопустимого значения 47.
+.ClampValue     LD A, L
+                CP ActionPanelGaugesConst.SixthEndValue
+                JR C, .DrawSixth                                                ; переход, если значение меньше 47, насыщение не требуется
 
-                LD L, @ActionPanelGaugesConst.MaxSixthValue
-                ; Обновление шестой шкалы значением из диапазона 0..46.
-DrawSixth:      LD A, L
-                LD HL, @ActionPanelGaugesConst.SixthTarget
-                CALL @Action.DrawBankedGauge.Entry
-Done:           RET
+                LD L, ActionPanelGaugesConst.MaxSixthValue
+                ; обновление шестой шкалы значением из диапазона 0..46.
+.DrawSixth      LD A, L
+                LD HL, ActionPanelGaugesConst.SixthTarget
+                CALL Action.DrawBankedGauge.Entry
+.Done           RET
 
                 ; -----------------------------------------
                 endmodule

@@ -1,9 +1,9 @@
                 module ActionBoot
                 module LoadFileToBank
-                ; Проверка [чтение всех физических секторов](../../Docs/ActionBootFileKeys.md#обычная-загрузка-и-возврат-tr-dos)
-                ; Документация [ActionBoot](../../Docs/FunctionDetails/ActionBoot.md)
+                ; проверка [чтение всех физических секторов](../../Docs/ActionBootFileKeys.md#обычная-загрузка-и-возврат-tr-dos)
+                ; документация [ActionBoot](../../Docs/FunctionDetails/ActionBoot.md)
                 ; -----------------------------------------
-                ; Загрузка выбранного файла по адресу #C000 в уже подключённый банк
+                ; загрузка выбранного файла по адресу #C000 в уже подключённый банк
                 ; исходная запись 17, файловые смещения #0109..#010B
                 ; In:
                 ;   имя файла находится в системном буфере TR-DOS, подключён требуемый банк, системные переменные и стек доступны
@@ -15,7 +15,7 @@
                 ;   этот вход задаёт HL=C000 до передачи в LoadFileAtAddress, вызова между фрагментами нет, исходный HL не является адресом возврата результата
                 ; -----------------------------------------
 Entry:          LD HL, #C000
-                ; JP @ActionBoot.LoadFileAtAddress.Entry, продолжение в LoadFileAtAddress.asm
+                ; JP ActionBoot.LoadFileAtAddress.Entry, продолжение в LoadFileAtAddress.asm
 
                 endmodule
                 endmodule

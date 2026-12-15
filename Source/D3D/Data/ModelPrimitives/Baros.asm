@@ -1,5 +1,5 @@
                 module PreviewPrimitivesBaros
-                ; Документация [грани и линии моделей](../../../../Docs/PreviewModelPrimitiveStreams.md)
+                ; документация [грани и линии моделей](../../../../Docs/PreviewModelPrimitiveStreams.md)
                 assert $ == #F20D
 Primitive00:    FActionModelPrimitive3 {
                     #13,                                                        ; Header, режим заполнения и число точек

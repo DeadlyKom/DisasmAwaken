@@ -1,8 +1,8 @@
                 module Station
                 module DrawHelpText
-                ; Документация [рамки, действующие HELP-вызовы, прокрутка и байтовый предел наведения](../../Docs/HelpPanels.md)
+                ; документация [рамки, действующие HELP-вызовы, прокрутка и байтовый предел наведения](../../Docs/HelpPanels.md)
                 ; -----------------------------------------
-                ; Рамка панели справки, повторное индексирование выбранной записи и печать от TopLine
+                ; рамка панели справки, повторное индексирование выбранной записи и печать от TopLine
                 ; исходная запись 4, файловые смещения #0C54..#0C63
                 ; In:
                 ;   Entry с кодом LD HL требует HelpPanelState.TextIndex как индекс подготовленного FInterfaceItem, штатно 23
@@ -28,13 +28,13 @@
                 ; чтение изменяемого индекса панели справки, назначаемого исходным интерфейсом
 Entry:          LD HL, #0000
                 ; создание рамки и заголовка, подготовка геометрии содержимого
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; обновление всей таблицы визуальных строк текущей LF-записи
-                CALL @Station.IndexHelpText.Entry
+                CALL Station.IndexHelpText.Entry
                 ; чтение полного индекса верхней строки для текущей прокрутки
-                LD HL, (@HelpPanelState.TopLine)
+                LD HL, (HelpPanelState.TopLine)
                 ; печать от выбранного указателя, нулевая запись не выводит содержимого
-                CALL @Station.PrintHelpLine.Entry
+                CALL Station.PrintHelpLine.Entry
                 RET
 
                 endmodule

@@ -1,8 +1,8 @@
                 module Controls
                 module ProjectAndCheckComponents
-                ; Документация [алгоритм и проверка](../../Docs/ControlsProjectionGate.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsProjectionGate.md)
                 ; -----------------------------------------
-                ; Построение проекции и проверка двух компонент относительно постоянной опоры Component2
+                ; построение проекции и проверка двух компонент относительно постоянной опоры Component2
                 ; исходная запись 22, банк 1, смещения #195F..#197D
                 ; In:
                 ;   HL, DE, BC, AF числовых аргументов не задают, действуют входные условия BuildBodyProjection
@@ -24,21 +24,21 @@
                 ;   40960 сценариев проверили настоящие дочерние процедуры и все регистры кроме R, RAM вне рамки и кратность записей вне временной рамки
                 ;   значения временного стека, R, полный набор компонент, IRQ, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Построение двух смещений, флагов и радиуса, частичные записи при отказе сохраняются.
-Entry:          CALL @Controls.BuildBodyProjection.Entry
-                ; Проверка возвращённого A до замены индексных регистров.
+                ; построение двух смещений, флагов и радиуса, частичные записи при отказе сохраняются.
+Entry:          CALL Controls.BuildBodyProjection.Entry
+                ; проверка возвращённого A до замены индексных регистров.
                 AND A
                 RET Z                                                           ; выход, если построение проекции вернуло A=0
 
-                ; Выбор постоянной опоры Component2 и предыдущей позиции для последовательного обхода с шагом FComponent24.
+                ; выбор постоянной опоры Component2 и предыдущей позиции для последовательного обхода с шагом FComponent24.
                 PUSH IX
-                LD IX, @ActionComponentWork.Component2
+                LD IX, ActionComponentWork.Component2
                 PUSH IY
-                LD IY, @ActionComponentWork.Component0-@FComponent24
-                ; Проверка Component0 относительно постоянной опоры.
-                CALL @Controls.CompareComponents.Entry
-                CALL NZ, @Controls.CompareComponents.Entry                      ; вызов, если Component0 допущен, проверить Component1
-                CALL NZ, @Controls.CompareComponents.Entry                      ; вызов, если Component1 допущен, сравнить опору Component2 с собой
+                LD IY, ActionComponentWork.Component0-FComponent24
+                ; проверка Component0 относительно постоянной опоры.
+                CALL Controls.CompareComponents.Entry
+                CALL NZ, Controls.CompareComponents.Entry                       ; вызов, если Component0 допущен, проверить Component1
+                CALL NZ, Controls.CompareComponents.Entry                       ; вызов, если Component1 допущен, сравнить опору Component2 с собой
                 POP IY
                 POP IX
                 RET

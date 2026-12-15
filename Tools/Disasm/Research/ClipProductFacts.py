@@ -12,7 +12,7 @@ for address,(field,left,right) in DETAILS.items():
  CONTRACTS['Map',address]=(
   ['MinX, MinY, MaxX, MaxY обозначают изменяемые слова границ, исходно 0, 0, 255, 255',
    'D0C3 записывает четыре байтовых параметра как слова с нулевым старшим байтом',
-   'MapClipWork.FirstPoint и SecondPoint содержат два знаковых 16-битных X,Y, ClipCodes не читается',
+   'MapClipWork.FirstPoint и SecondPoint содержат два знаковых 16-битных X, Y, ClipCodes не читается',
    'MapClipWork.'+field+' доступен для записи, KARTA выбран, действуют требования MultiplySigned16',
    'входные основные регистры не передают дополнительных аргументов'],
   ['перед умножением HL=('+left+') modulo 65536, DE=('+right+') modulo 65536',

@@ -1,8 +1,8 @@
                 module Station
                 module RefreshShipPanels
-                ; Документация [станционная цепочка, геометрия и настоящее IM2-пробуждение](../../Docs/ShipPreviewCallbacks.md)
+                ; документация [станционная цепочка, геометрия и настоящее IM2-пробуждение](../../Docs/ShipPreviewCallbacks.md)
                 ; -----------------------------------------
-                ; Отложенное обновление списка моделей, описания и перенесённого в конец корабельного просмотра
+                ; отложенное обновление списка моделей, описания и перенесённого в конец корабельного просмотра
                 ; исходная запись 4, файловые смещения #0B78..#0B95
                 ; In:
                 ;   HL, DE, BC сохраняются быстрым отказом, AF не является параметром, ActiveItemState.Active задаёт занятость
@@ -27,26 +27,26 @@
                 ;   полные обновления проверены для OwnedMode=1 и для рынка OwnedMode=0 со всеми предлагаемыми строками, ключ просмотра уже существует
                 ; -----------------------------------------
                 ; проверка занятости активного элемента до сброса запроса обновления
-Entry:          LD A, (@ActiveItemState.Active)
+Entry:          LD A, (ActiveItemState.Active)
                 OR A
                 RET NZ                                                          ; выход, если ActiveItemState.Active ненулевой, сохранить отложенный запрос
 
                 ; сброс обработанного запроса до начала перерисовки панелей
-                LD (@ShipPanelState.PendingRedraw), A
+                LD (ShipPanelState.PendingRedraw), A
                 ; сохранение видимого экрана в банке 7 и начало скрытого обновления
-                CALL @Station.BeginScreenUpdate.Entry
+                CALL Station.BeginScreenUpdate.Entry
                 ; рисование списка моделей и цен выбранной категории
-                CALL @Station.DrawModelListPanel.Entry
+                CALL Station.DrawModelListPanel.Entry
                 ; условное рисование описания, отсутствие точного адреса панели допустимо
-                CALL @Station.TryDrawModelDescription.Entry
+                CALL Station.TryDrawModelDescription.Entry
                 ; чтение индекса просмотра для переноса его ключа в конец списка
-                LD DE, (@ShipPanelState.PreviewIndex)
+                LD DE, (ShipPanelState.PreviewIndex)
                 ; перенос фактического адреса с найденным ключом, адрес-алиас сохраняется
-                CALL @Station.MoveItemToTail.Entry
+                CALL Station.MoveItemToTail.Entry
                 ; условное рисование только точного адреса корабельного просмотра
-                CALL @Station.TryDrawShipPreview.Entry
+                CALL Station.TryDrawShipPreview.Entry
                 ; завершение экранного обновления без дополнительного CPU-возврата
-                JP @Station.EndScreenUpdate.Entry
+                JP Station.EndScreenUpdate.Entry
 
                 endmodule
                 endmodule

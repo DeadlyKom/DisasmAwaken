@@ -1,12 +1,12 @@
                 module Station
                 module BeginScreenUpdate
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [два физических экрана и указатель](../../Docs/ScreenUpdate.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [два физических экрана и указатель](../../Docs/ScreenUpdate.md)
                 ; -----------------------------------------
-                ; Копирование старого экрана в банк 7 перед восстановлением фона указателя и скрытым обновлением
+                ; копирование старого экрана в банк 7 перед восстановлением фона указателя и скрытым обновлением
                 ; исходная запись 4, файловые смещения #449F..#46C3
                 ; In:
-                ;   HL, DE, BC - сохраняемый контекст, AF - A рабочий, исходные S,Z,Carry участвуют в итоговых флагах
+                ;   HL, DE, BC - сохраняемый контекст, AF - A рабочий, исходные S, Z, Carry участвуют в итоговых флагах
                 ;   аппаратная блокировка #7FFD.bit5 снята, действуют стандартные фиксированные банки 5 и 2 Spectrum 128
                 ;   базовый экран по #4000 и банк 7 доступны, состояние указателя удовлетворяет SuspendPointer
                 ;   стек вне экранных 6912 байтов и выполняемых участков, ISR не меняет контекст и выбранную страницу во время переноса
@@ -32,14 +32,14 @@ Entry:          PUSH HL
                 PUSH BC
                 ; запрет периодического обновления указателя до снимка и восстановления фона
                 LD A, #01
-                LD (@PointerState.UpdateBlocked), A
+                LD (PointerState.UpdateBlocked), A
                 ; выбор банка 7 в окне #C000 при ещё отображаемом экране банка 5
-                LD A, @ScreenUpdateConst.CopyPage
-                CALL @Station.SelectMemoryPage.Entry
+                LD A, ScreenUpdateConst.CopyPage
+                CALL Station.SelectMemoryPage.Entry
                 ; подготовка переноса 6912 байтов пикселей и атрибутов из базового экрана
-                LD HL, @ScreenUpdateConst.BaseScreen
-                LD DE, @ScreenUpdateConst.BankWindow
-                LD BC, @ScreenUpdateConst.ScreenBytes
+                LD HL, ScreenUpdateConst.BaseScreen
+                LD DE, ScreenUpdateConst.BankWindow
+                LD BC, ScreenUpdateConst.ScreenBytes
                 ; 256 развёрнутых LDI копируют один блок, BC уменьшается на 256, A остаётся #17
 Copy256:        LDI
                 LDI
@@ -298,17 +298,17 @@ Copy256:        LDI
                 LDI
                 LDI
                 ; проверка оставшегося BC через P/V последнего LDI
-                JP PE, @Station.BeginScreenUpdate.Copy256                       ; переход, если BC ненулевой, скопировать следующий блок 256 байтов
+                JP PE, Station.BeginScreenUpdate.Copy256                        ; переход, если BC ненулевой, скопировать следующий блок 256 байтов
 
                 ; восстановление фона указателя в банке 5 после того, как его рисунок уже попал в снимок банка 7
-                CALL @Station.SuspendPointer.Entry
+                CALL Station.SuspendPointer.Entry
                 ; снятие FScreenUpdateFrame с восстановлением исходных BC, DE и HL
                 POP BC
                 POP DE
                 POP HL
                 ; возврат окна банка 0 и показ старого снимка из банка 7 на время скрытого рисования
-                LD A, @ScreenUpdateConst.HiddenPage
-                CALL @Station.SelectMemoryPage.Entry
+                LD A, ScreenUpdateConst.HiddenPage
+                CALL Station.SelectMemoryPage.Entry
                 RET
 
                 endmodule

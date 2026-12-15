@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module ToggleSelectionMarker
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; обратимое наложение стрелки в обеих экранных страницах
                 ; In:
@@ -19,15 +19,15 @@
                 ;   альтернативные и индексные регистры, I, IM, IFF, Selected и Visible сохранены
                 ; -----------------------------------------
                 ; вычисление общего адреса и наложение стрелки в первом экране
-Entry:          CALL @ArchiveRun.FindSelectionMarker.Entry
+Entry:          CALL ArchiveRun.FindSelectionMarker.Entry
                 PUSH HL
                 LD A, #00
-                CALL @ArchiveRun.SelectDrawingScreen.Entry
-                CALL @ArchiveRun.XorMarkerColumn.Entry
+                CALL ArchiveRun.SelectDrawingScreen.Entry
+                CALL ArchiveRun.XorMarkerColumn.Entry
 
                 ; выбор второго экрана и восстановление исходного адреса
                 LD A, #01
-                CALL @ArchiveRun.SelectDrawingScreen.Entry
+                CALL ArchiveRun.SelectDrawingScreen.Entry
                 POP HL
 
                 ; JP XorMarkerColumn.Entry, продолжение в XorMarkerColumn.asm

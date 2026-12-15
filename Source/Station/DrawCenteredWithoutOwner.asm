@@ -1,8 +1,8 @@
                 module Station
                 module DrawCenteredWithoutOwner
-                ; Документация [центрируемый элемент без записи в карту владельцев](../../Docs/DrawCenteredWithoutOwner.md)
+                ; документация [центрируемый элемент без записи в карту владельцев](../../Docs/DrawCenteredWithoutOwner.md)
                 ; -----------------------------------------
-                ; Рисование центрируемого элемента без регистрации в карте владельцев
+                ; рисование центрируемого элемента без регистрации в карте владельцев
                 ; исходная запись 4, станционный банк 0, адреса C2CB..C2DE
                 ; In:
                 ;   HL индекс элемента, остальные требования к рамке, тексту и стеку по DrawCenteredItem
@@ -19,19 +19,19 @@
                 ;   при рисовании доступен весь текстовый договор DrawCenteredItem, регистрация и освобождение старой записи пропущены
                 ;   штатный вызов C2CB не установлен
                 ; -----------------------------------------
-                ; Сохранение индекса элемента перед отключением регистрации.
+                ; сохранение индекса элемента перед отключением регистрации.
 Entry:          PUSH HL
-                ; Подмена цели регистрации адресом собственного RET.
-                LD HL, @Station.DrawCenteredWithoutOwner.Return
-                LD (@CenteredItemDrawState.RegisterTarget), HL
-                ; Восстановление индекса и рисование рамки с текстом.
+                ; подмена цели регистрации адресом собственного RET.
+                LD HL, Station.DrawCenteredWithoutOwner.Return
+                LD (CenteredItemDrawState.RegisterTarget), HL
+                ; восстановление индекса и рисование рамки с текстом.
                 POP HL
-                CALL @Station.DrawCenteredItem.Entry
-                ; Сохранение возвращённого HL и восстановление постоянной цели регистрации.
+                CALL Station.DrawCenteredItem.Entry
+                ; сохранение возвращённого HL и восстановление постоянной цели регистрации.
                 PUSH HL
-                LD HL, @Station.RegisterItemCells.Entry
-                LD (@CenteredItemDrawState.RegisterTarget), HL
-                ; Восстановление HL и общий выход, этот RET служит также пустой целью регистрации.
+                LD HL, Station.RegisterItemCells.Entry
+                LD (CenteredItemDrawState.RegisterTarget), HL
+                ; восстановление HL и общий выход, этот RET служит также пустой целью регистрации.
                 POP HL
 Return:         RET
 

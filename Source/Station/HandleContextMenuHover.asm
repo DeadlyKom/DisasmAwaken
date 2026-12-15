@@ -1,9 +1,9 @@
                 module Station
                 module HandleContextMenuHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [обёртка наведения и отдельный вход действия меню](../../Docs/RowHover.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [обёртка наведения и отдельный вход действия меню](../../Docs/RowHover.md)
                 ; -----------------------------------------
-                ; Вход наведения контекстного меню с хвостовым переходом в HoverContextMenu
+                ; вход наведения контекстного меню с хвостовым переходом в HoverContextMenu
                 ; исходная запись 4, файловые смещения #17E5..#17E7
                 ; In:
                 ;   IX - запись контекстного меню Item40, действуют договоры UpdatePixelHover и его графических вызовов
@@ -35,7 +35,7 @@
                 ;   вызов ResumePointer допускает изменение AF' даже при сохранении всех прочих альтернативных регистров
                 ; -----------------------------------------
                 ; передача наведения исходной обёрткой, вход действия расположен по Entry+3
-Entry:          JP @Station.HoverContextMenu.Entry
+Entry:          JP Station.HoverContextMenu.Entry
 
                 endmodule
                 endmodule

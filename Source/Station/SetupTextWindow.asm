@@ -1,9 +1,9 @@
                 module Station
                 module SetupTextWindow
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [TextWindow.md](../../Docs/TextWindow.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [TextWindow.md](../../Docs/TextWindow.md)
                 ; -----------------------------------------
-                ; Настройка пиксельных размеров и знакового начала текстового окна по координатам знакомест
+                ; настройка пиксельных размеров и знакового начала текстового окна по координатам знакомест
                 ; исходная запись 4, файловые смещения #6039..#6083
                 ; In:
                 ;   DE - D высота и E ширина в знакоместах, BC - B знаковая строка и C знаковая колонка начала окна
@@ -24,11 +24,11 @@
 Entry:          PUSH HL
                 ; обнуление относительного пиксельного курсора нового текстового окна
                 LD HL, #0000
-                LD (@TextWindow.CursorX), HL
+                LD (TextWindow.CursorX), HL
                 ; проверка знака горизонтального начала окна в знакоместах
                 LD A, C
                 AND A
-                JP P, @Station.SetupTextWindow.ScaleX                           ; переход, если горизонтальное начало неотрицательно, модуль уже находится в A
+                JP P, Station.SetupTextWindow.ScaleX                            ; переход, если горизонтальное начало неотрицательно, модуль уже находится в A
 
                 ; получение модуля отрицательной горизонтальной координаты перед масштабированием
                 NEG
@@ -38,21 +38,21 @@ ScaleX:         RLCA
                 RLA
                 ; проверка исходного знака X для восстановления знака пиксельного начала
                 BIT 7, C
-                JP Z, @Station.SetupTextWindow.StoreX                           ; переход, если X неотрицателен, старший байт начала остаётся нулевым
+                JP Z, Station.SetupTextWindow.StoreX                            ; переход, если X неотрицателен, старший байт начала остаётся нулевым
 
                 ; восстановление отрицательного младшего байта X и его знакового расширения
                 NEG
                 DEC L
                 ; запись горизонтального начала в операнды текстового вывода
-StoreX:         LD (@TextWindow.OriginXLow), A
+StoreX:         LD (TextWindow.OriginXLow), A
                 LD A, L
-                LD (@TextWindow.OriginXHigh), A
+                LD (TextWindow.OriginXHigh), A
                 ; подготовка нулевого знакового расширения для вертикального начала
                 LD L, #00
                 ; проверка знака вертикального начала окна в знакоместах
                 LD A, B
                 AND A
-                JP P, @Station.SetupTextWindow.ScaleY                           ; переход, если вертикальное начало неотрицательно, модуль уже находится в A
+                JP P, Station.SetupTextWindow.ScaleY                            ; переход, если вертикальное начало неотрицательно, модуль уже находится в A
 
                 ; получение модуля отрицательной вертикальной координаты перед масштабированием
                 NEG
@@ -62,27 +62,27 @@ ScaleY:         RLCA
                 RLA
                 ; проверка исходного знака Y для восстановления знака пиксельного начала
                 BIT 7, B
-                JP Z, @Station.SetupTextWindow.StoreY                           ; переход, если Y неотрицателен, старший байт начала остаётся нулевым
+                JP Z, Station.SetupTextWindow.StoreY                            ; переход, если Y неотрицателен, старший байт начала остаётся нулевым
 
                 ; восстановление отрицательного младшего байта Y и его знакового расширения
                 NEG
                 DEC L
                 ; запись вертикального начала в операнды текстового вывода
-StoreY:         LD (@TextWindow.OriginYLow), A
+StoreY:         LD (TextWindow.OriginYLow), A
                 LD A, L
-                LD (@TextWindow.OriginYHigh), A
+                LD (TextWindow.OriginYHigh), A
                 ; расчёт пиксельной ширины по исходному преобразованию T, отсечения здесь нет
                 LD A, E
                 RLCA
                 RLCA
                 RLA
-                LD (@TextWindow.Width), A
+                LD (TextWindow.Width), A
                 ; расчёт пиксельной высоты по тому же преобразованию без нормализации больших значений
                 LD A, D
                 RLCA
                 RLCA
                 RLA
-                LD (@TextWindow.Height), A
+                LD (TextWindow.Height), A
                 POP HL
                 RET
 

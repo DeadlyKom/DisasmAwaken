@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module DrawRightDirect
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; вывод зеркальной правой полосы непосредственно из BANK в основной экран
                 ; In:
@@ -13,14 +13,14 @@
                 ; -----------------------------------------
                 ; освобождение буфера и выбор страницы текущего маршрута
 Entry:          XOR A
-                LD (@ArchiveStart.StageRightStrip.Entry + 1), A
-                LD A, (@ArchiveStartRoutes.Right.BankIndex)
-                CALL @ArchiveStart.SelectBankIndex.Entry
+                LD (ArchiveStart.StageRightStrip.Entry + 1), A
+                LD A, (ArchiveStartRoutes.Right.BankIndex)
+                CALL ArchiveStart.SelectBankIndex.Entry
 
                 ; выбор прямого указателя кадра и подготовка адреса экрана
-                LD A, (@ArchiveStartRoutes.RightIndex)
-                LD HL, @ArchiveStartRoutes.Right.Direct00
-                CALL @ArchiveStart.ResolveStrip.Entry
+                LD A, (ArchiveStartRoutes.RightIndex)
+                LD HL, ArchiveStartRoutes.Right.Direct00
+                CALL ArchiveStart.ResolveStrip.Entry
 
                 ; JP CopyRightStrip.Entry, продолжение в CopyRightStrip.asm
 

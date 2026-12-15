@@ -1,8 +1,8 @@
                 module Controls
                 module ConsumeTextQueue
-                ; Документация [вывод текстового окна](../../Docs/ControlsTextDisplay.md)
+                ; документация [вывод текстового окна](../../Docs/ControlsTextDisplay.md)
                 ; -----------------------------------------
-                ; Вывод очередного числа либо символа активной строки текстовой очереди
+                ; вывод очередного числа либо символа активной строки текстовой очереди
                 ; исходная запись 23, банк 1, смещения #11C4..#1214
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают, состояние хранится в изменяемых операндах
@@ -33,67 +33,67 @@
 Entry:          LD HL, #0000
                 LD A, H
                 OR L
-                JR NZ, @Controls.ConsumeTextQueue.ReadCharacter                 ; переход, если ActiveString не равен нулю, прочитать очередной символ
+                JR NZ, .ReadCharacter                                           ; переход, если ActiveString не равен нулю, прочитать очередной символ
 
                 ; выбор элемента после последней прочитанной записи, курсор хранится в операнде LD HL
                 LD HL, #0000
                 INC HL
                 INC HL
-ReadItem:       LD (@ControlsTextDisplayState.ReadCursor), HL
+.ReadItem       LD (ControlsTextDisplayState.ReadCursor), HL
                 LD A, (HL)
                 ; проверка типа записи, 00 и 01 не содержат полезной нагрузки
                 CP #02
-                JR C, @Controls.ConsumeTextQueue.FreeOrEnd                      ; переход, если тип меньше Number, обработать свободную запись либо конец кольца
+                JR C, .FreeOrEnd                                                ; переход, если тип меньше Number, обработать свободную запись либо конец кольца
 
                 ; освобождение занятой записи до вывода её числа либо строки
                 LD (HL), #01
                 LD D, A
                 INC HL
                 LD E, (HL)
-                JR NZ, @Controls.ConsumeTextQueue.UseString                     ; переход, если тип больше Number, собрать указатель строки из D и E
+                JR NZ, .UseString                                               ; переход, если тип больше Number, собрать указатель строки из D и E
 
                 ; вывод числового байта с минимальной шириной два знака
                 LD A, E
-                CALL @Controls.PrintByteDecimal.Entry
+                CALL Controls.PrintByteDecimal.Entry
                 ; увеличение колонки на один для межчислового интервала без записи пустого знака
-                LD A, (@ControlsTextDisplayState.TextColumn)
+                LD A, (ControlsTextDisplayState.TextColumn)
                 INC A
-                LD (@ControlsTextDisplayState.TextColumn), A
+                LD (ControlsTextDisplayState.TextColumn), A
                 RET
 
                 ; проверка конечного маркера после исключения занятых типов
-FreeOrEnd:      OR A
+.FreeOrEnd      OR A
                 RET NZ                                                          ; выход, если тип равен Free, следующая запись пока не готова
 
                 ; возврат чтения к первому элементу после конечного маркера
-                LD HL, @ControlsTextQueue.Slot00
-                JP @Controls.ConsumeTextQueue.ReadItem
+                LD HL, ControlsTextQueue.Slot00
+                JP .ReadItem
 
-UseString:      EX DE, HL
+.UseString      EX DE, HL
                 ; чтение символа и сохранение адреса следующего байта активной строки
-ReadCharacter:  LD A, (HL)
+.ReadCharacter  LD A, (HL)
                 INC HL
-                LD (@ControlsTextDisplayState.ActiveString), HL
+                LD (ControlsTextDisplayState.ActiveString), HL
                 ; проверка LF как завершителя строки
                 CP #0A
-                JR Z, @Controls.ConsumeTextQueue.FinishString                   ; переход, если символ равен LF, сбросить ActiveString
+                JR Z, .FinishString                                             ; переход, если символ равен LF, сбросить ActiveString
 
                 ; проверка CR как команды новой строки с прокруткой
                 CP #0D
-                JR Z, @Controls.ConsumeTextQueue.NewLine                        ; переход, если символ равен CR, прокрутить окно и продолжить чтение
+                JR Z, .NewLine                                                  ; переход, если символ равен CR, прокрутить окно и продолжить чтение
 
-                JP @Controls.PrintTextGlyph.Entry
+                JP Controls.PrintTextGlyph.Entry
 
                 ; завершение активной строки, следующая запись будет выбрана при новом вызове
-FinishString:   LD HL, #0000
-                LD (@ControlsTextDisplayState.ActiveString), HL
+.FinishString   LD HL, #0000
+                LD (ControlsTextDisplayState.ActiveString), HL
                 RET
 
                 ; сброс колонки перед прокруткой и продолжением этого же вызова
-NewLine:        XOR A
-                LD (@ControlsTextDisplayState.TextColumn), A
-                CALL @Controls.ScrollTextWindow.Entry
-                JP @Controls.ConsumeTextQueue.Entry
+.NewLine        XOR A
+                LD (ControlsTextDisplayState.TextColumn), A
+                CALL Controls.ScrollTextWindow.Entry
+                JP Controls.ConsumeTextQueue.Entry
 
                 endmodule
                 endmodule

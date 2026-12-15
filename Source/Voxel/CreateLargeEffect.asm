@@ -1,9 +1,9 @@
                 module Voxel
                 module CreateLargeEffect
-                ; Документация [Voxel](../../Docs/FunctionDetails/Voxel.md)
-                ; Полный договор создания [разбор](../../Docs/Effects.md#полные-договоры-создания-эффектов)
+                ; документация [Voxel](../../Docs/FunctionDetails/Voxel.md)
+                ; полный договор создания [разбор](../../Docs/Effects.md#полные-договоры-создания-эффектов)
                 ; -----------------------------------------
-                ; Инициализация эффекта с ресурсом #C400 и параметрами #14, #14, #08
+                ; инициализация эффекта с ресурсом #C400 и параметрами #14, #14, #08
                 ; исходная запись 21, файловые смещения #001B..#0032
                 ; In:
                 ;   AF - A полный Mode, HL', DE', BC' три слова записи, AF' - A полный State, IY запись перед поиском
@@ -31,20 +31,20 @@
                 ;   6144 сценария проверяют четыре входа, 0, 1 и 7 занятых записей, все наблюдаемые Mode/State и оба исхода
                 ;   проверены все регистры кроме времени, восемь банков RAM и кратности записей, полное совместное пространство и нативная игра не доказаны
                 ; -----------------------------------------
-Entry:          LD HL, @LargeEffectFrames.Frame00
+Entry:          LD HL, LargeEffectFrames.Frame00
                 LD DE, #0280
-                ; Настройка полного Mode будущей записи до поиска свободного места.
-                LD (@Voxel.AllocateEffect.SetMode + 3), A
+                ; настройка полного Mode будущей записи до поиска свободного места.
+                LD (Voxel.AllocateEffect.SetMode + 3), A
                 LD A, #14
-                ; Настройка высоты большого кадра в непосредственном операнде писателя.
-                LD (@Voxel.AllocateEffect.SetHeight + 3), A
+                ; настройка высоты большого кадра в непосредственном операнде писателя.
+                LD (Voxel.AllocateEffect.SetHeight + 3), A
                 LD A, #14
-                ; Настройка ширины большого кадра независимо от высоты.
-                LD (@Voxel.AllocateEffect.SetWidth + 3), A
+                ; настройка ширины большого кадра независимо от высоты.
+                LD (Voxel.AllocateEffect.SetWidth + 3), A
                 LD A, #08
-                ; Настройка FrameReload большого эффекта перед последовательным входом в поиск.
-                LD (@Voxel.AllocateEffect.LoadReload + 1), A
-                ; JP @Voxel.AllocateEffect.Entry, продолжение в AllocateEffect.asm
+                ; настройка FrameReload большого эффекта перед последовательным входом в поиск.
+                LD (Voxel.AllocateEffect.LoadReload + 1), A
+                ; JP Voxel.AllocateEffect.Entry, продолжение в AllocateEffect.asm
 
                 endmodule
                 endmodule

@@ -1,5 +1,5 @@
                 module PreviewEdgeEndpoints
-                ; Документация [физические параметры ребра](../../../Docs/PreviewEdgeRaster.md)
+                ; документация [физические параметры ребра](../../../Docs/PreviewEdgeRaster.md)
                 assert $ == #C24B
                 ; -----------------------------------------
                 ; исходная физическая запись Value

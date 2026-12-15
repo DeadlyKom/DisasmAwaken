@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module ApplyEndMasks
-                ; Документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
+                ; документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
                 ; -----------------------------------------
                 ; применение двух завершающих масок выбранной стороны
                 ; In:
@@ -13,15 +13,15 @@
                 ;   HL, DE, BC, AF, AF', IX, SP, R, операнды двух плиток и двенадцать временных байтов CPU-стека
                 ; -----------------------------------------
                 ; выбор завершающей пары указателей масок и соответствующих координат
-Entry:          LD HL, @ArchiveStartMaskPointers.LeftEnd0
-                LD IX, @ArchiveStartTileOffsets.LeftEnd0
-                LD DE, (@ArchiveStart.ApplyLayerMasks.EndPairPatch + 1)
+Entry:          LD HL, ArchiveStartMaskPointers.LeftEnd0
+                LD IX, ArchiveStartTileOffsets.LeftEnd0
+                LD DE, (ArchiveStart.ApplyLayerMasks.EndPairPatch + 1)
                 ADD HL, DE
                 ADD IX, DE
 
                 ; объединение двух масок с операндами текущего слоя
-                CALL @ArchiveStart.ApplyMaskTile.Entry
-                CALL @ArchiveStart.ApplyMaskTile.Entry
+                CALL ArchiveStart.ApplyMaskTile.Entry
+                CALL ArchiveStart.ApplyMaskTile.Entry
                 RET
 
                 endmodule

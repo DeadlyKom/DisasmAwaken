@@ -1,9 +1,9 @@
                 module Station
                 module PrintMin4
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [числовой вывод](../../Docs/NumberOutput.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [числовой вывод](../../Docs/NumberOutput.md)
                 ; -----------------------------------------
-                ; Вывод старым числовым ядром с дополнением слева минимум до четырёх символов
+                ; вывод старым числовым ядром с дополнением слева минимум до четырёх символов
                 ; исходная запись 4, файловые смещения #5BA8..#5BBD
                 ; In:
                 ;   BC - исходное беззнаковое слово, обычный десятичный результат для 0..9999
@@ -25,16 +25,16 @@
 Entry:          PUSH HL
                 PUSH DE
                 ; проверка числа относительно 999 для выбора ведущего разряда
-                LD HL, @NumberConst.Max3Digits
+                LD HL, NumberConst.Max3Digits
                 OR A
                 SBC HL, BC
-                JP C, @Station.PrintMin3.Hundreds                               ; переход, если число больше 999, дополнительный ноль четырёхразрядного поля не нужен
+                JP C, Station.PrintMin3.Hundreds                                ; переход, если число больше 999, дополнительный ноль четырёхразрядного поля не нужен
 
-                LD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintMin2.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                LD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintMin2.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
-                JP @Station.PrintMin3.Hundreds
+                JP Station.PrintMin3.Hundreds
 
                 endmodule
                 endmodule

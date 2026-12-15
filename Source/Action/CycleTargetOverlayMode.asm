@@ -1,8 +1,8 @@
                 module Action
                 module CycleTargetOverlayMode
-                ; Документация [смена режима отображения целей](../../Docs/ActionOverlayModeCommand.md)
+                ; документация [смена режима отображения целей](../../Docs/ActionOverlayModeCommand.md)
                 ; -----------------------------------------
-                ; Смена режима отображения целей при наличии системы наведения
+                ; смена режима отображения целей при наличии системы наведения
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 7480..74A2
                 ; In:
                 ;   HL, DE и BC задают сохраняемый контекст, AF входного аргумента не задаёт
@@ -14,7 +14,7 @@
                 ;   при нулевой задержке CommandDelay получает 10 до проверки оборудования
                 ;   при Guidance.Value=FF HL, DE и BC сохраняются, A=0, F=50, Mode и CursorA не меняются
                 ;   при наличии оборудования t=(старый Mode+1) AND FF, новый Mode=t при t<4, иначе 1
-                ;   при принятом изменении HL=EE02, DE и BC сохраняются, A равен новому Mode, F остаётся результатом CP t,4
+                ;   при принятом изменении HL=EE02, DE и BC сохраняются, A равен новому Mode, F остаётся результатом CP t, 4
                 ;   HL', DE', BC', AF', IX, IY, I, IM и IFF сохраняются, SP после RET равен исходному SP+2
                 ;   порты не используются, CursorA получает EE02, временных записей CPU-стека нет
                 ; Corrupt:
@@ -25,32 +25,32 @@
                 ;   новый Mode=0 также разрешает полный проход, поскольку DEC даёт FF, это исходное поведение
                 ;   1280 сценариев сверяют всю RAM и архитектурные регистры кроме R и тактов, нативный вывод рамок этим не проверяется
                 ; -----------------------------------------
-                ; Проверка задержки перед обработкой команды смены отображения.
-Entry:          LD A, (@ActionMissileLaunchState.CommandDelay)
+                ; проверка задержки перед обработкой команды смены отображения.
+Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 AND A
                 RET NZ                                                          ; выход, если CommandDelay ненулевой, режим сохранить
 
-                ; Обновление задержки даже при последующем отказе по отсутствию оборудования.
+                ; обновление задержки даже при последующем отказе по отсутствию оборудования.
                 LD A, #0A
-                LD (@ActionMissileLaunchState.CommandDelay), A
-                ; Проверка полного кода Guidance.Value, только FF запрещает команду.
-                LD A, (@ActionShipEquipment.Guidance.Value)
+                LD (ActionMissileLaunchState.CommandDelay), A
+                ; проверка полного кода Guidance.Value, только FF запрещает команду.
+                LD A, (ActionShipEquipment.Guidance.Value)
                 INC A
                 RET Z                                                           ; выход, если Guidance.Value равен FF, режим и звуковой поток сохранить
 
-                ; Расчёт следующего байтового режима, INC сохраняет оборачивание FF в 00.
-                LD A, (@ActionOverlayModeState.Mode)
+                ; расчёт следующего байтового режима, INC сохраняет оборачивание FF в 00.
+                LD A, (ActionOverlayModeState.Mode)
                 INC A
                 CP #04
-                JR C, @Action.CycleTargetOverlayMode.StoreMode                  ; переход, если увеличенный байт меньше 4, сохранить его вместе с возможным нулём
+                JR C, Action.CycleTargetOverlayMode.StoreMode                   ; переход, если увеличенный байт меньше 4, сохранить его вместе с возможным нулём
 
-                ; Возврат к первому режиму после значений 3..FE.
+                ; возврат к первому режиму после значений 3..FE.
                 LD A, #01
-                ; Обновление исходного операнда режима в UpdateFrame.
-StoreMode:      LD (@ActionOverlayModeState.Mode), A
-                ; Выбор исходного потока подтверждения смены отображения в AY-канале A.
+                ; обновление исходного операнда режима в UpdateFrame.
+StoreMode:      LD (ActionOverlayModeState.Mode), A
+                ; выбор исходного потока подтверждения смены отображения в AY-канале A.
                 LD HL, #EE02
-                LD (@ActionAyEffectState.CursorA), HL
+                LD (ActionAyEffectState.CursorA), HL
                 RET
 
                 endmodule

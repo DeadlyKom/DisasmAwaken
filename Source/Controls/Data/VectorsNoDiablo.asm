@@ -1,8 +1,8 @@
                 module ControlsVectorsNoDiablo
-                ; Документация [широкие цели](../../../Docs/ControlsResetFlightContext.md)
+                ; документация [широкие цели](../../../Docs/ControlsResetFlightContext.md)
                 assert $ == #DF91
                 ; -----------------------------------------
-                ; Исходный физический вектор 0
+                ; исходный физический вектор 0
 Vector00:       FActionWideVector {
                     {                                                           ; Component0, исходная компонента signed32
                         #00,                                                    ; Byte0, разряды 7..0
@@ -24,7 +24,7 @@ Vector00:       FActionWideVector {
                     }
                 }
                 ; -----------------------------------------
-                ; Исходный физический вектор 1
+                ; исходный физический вектор 1
 Vector01:       FActionWideVector {
                     {                                                           ; Component0, исходная компонента signed32
                         #00,                                                    ; Byte0, разряды 7..0
@@ -46,7 +46,7 @@ Vector01:       FActionWideVector {
                     }
                 }
                 ; -----------------------------------------
-                ; Исходный физический вектор 2
+                ; исходный физический вектор 2
 Vector02:       FActionWideVector {
                     {                                                           ; Component0, исходная компонента signed32
                         #00,                                                    ; Byte0, разряды 7..0
@@ -68,7 +68,7 @@ Vector02:       FActionWideVector {
                     }
                 }
                 ; -----------------------------------------
-                ; Исходный физический вектор 3
+                ; исходный физический вектор 3
 Vector03:       FActionWideVector {
                     {                                                           ; Component0, исходная компонента signed32
                         #00,                                                    ; Byte0, разряды 7..0
@@ -90,7 +90,7 @@ Vector03:       FActionWideVector {
                     }
                 }
                 ; -----------------------------------------
-                ; Исходный физический вектор 4
+                ; исходный физический вектор 4
 Vector04:       FActionWideVector {
                     {                                                           ; Component0, исходная компонента signed32
                         #00,                                                    ; Byte0, разряды 7..0
@@ -112,7 +112,7 @@ Vector04:       FActionWideVector {
                     }
                 }
                 ; -----------------------------------------
-                ; Исходный физический вектор 5
+                ; исходный физический вектор 5
 Vector05:       FActionWideVector {
                     {                                                           ; Component0, исходная компонента signed32
                         #00,                                                    ; Byte0, разряды 7..0

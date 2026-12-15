@@ -1,9 +1,9 @@
                 module Station
                 module RestoreItemBounds
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [список указателей и сохранённая геометрия](../../Docs/InterfaceBounds.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [список указателей и сохранённая геометрия](../../Docs/InterfaceBounds.md)
                 ; -----------------------------------------
-                ; Перенос обработчика в конец списка и восстановление геометрии его элемента
+                ; перенос обработчика в конец списка и восстановление геометрии его элемента
                 ; исходная запись 4, файловые смещения #6BA9..#6BDF
                 ; In:
                 ;   HL - обёртка с читаемым шестнадцатибитным индексом в Handler+1, Handler+2
@@ -24,7 +24,7 @@
                 ; -----------------------------------------
                 ; сброс операнда EventEnabled в MainLoop, запрос перестроения и запрет событий до него
 Entry:          XOR A
-                LD (@InterfaceState.EventEnabled), A
+                LD (InterfaceState.EventEnabled), A
                 ; чтение индекса из двух байтов входной обёртки без исполнения её кода
                 INC HL
                 LD E, (HL)
@@ -32,7 +32,7 @@ Entry:          XOR A
                 LD D, (HL)
                 DEC HL
                 DEC HL
-                CALL @Station.MoveItemToTail.Entry
+                CALL Station.MoveItemToTail.Entry
                 ; создание FRestoreBoundsFrame.SelectedHandler из результата MoveItemToTail
                 PUSH HL
                 ; сохранение FRestoreBoundsFrame.SavedBC
@@ -44,7 +44,7 @@ Entry:          XOR A
                 LD L, E
                 ; выбор начала записи по нулевому смещению
                 XOR A
-                CALL @Station.GetItemField.Entry
+                CALL Station.GetItemField.Entry
                 ; установка IX на физическую запись без изменения её индекса в DE
                 PUSH HL
                 POP IX

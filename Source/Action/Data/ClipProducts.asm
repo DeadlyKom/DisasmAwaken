@@ -1,5 +1,5 @@
                 module ActionClipProductsData
-                ; Документация [произведения пересечений](../../../Docs/ActionClipProducts.md)
+                ; документация [произведения пересечений](../../../Docs/ActionClipProducts.md)
                 assert $ == #CF2B
 RightProduct:   FClipProduct {
                     #0000,                                                      ; LowWord, исходное младшее слово числителя

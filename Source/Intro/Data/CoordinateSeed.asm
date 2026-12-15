@@ -1,5 +1,5 @@
                 module IntroCoordinateSeed
-                ; Документация [исходные отсчёты и отражение](../../../Docs/IntroCoordinateSeed.md)
+                ; документация [исходные отсчёты и отражение](../../../Docs/IntroCoordinateSeed.md)
                 assert $ == #6400
 Index00:        FIntroCoordinateSample { #FF }                                  ; сохранённый отсчёт половины периода
 Index01:        FIntroCoordinateSample { #FF }                                  ; сохранённый отсчёт половины периода

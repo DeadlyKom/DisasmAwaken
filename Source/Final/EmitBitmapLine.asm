@@ -1,9 +1,9 @@
                 module Final
                 module EmitBitmapLine
-                ; Документация [Final](../../Docs/FunctionDetails/Final.md)
-                ; Подробный разбор [выдача bitmap-строки](../../Docs/FinalBitmapLineEmission.md)
+                ; документация [Final](../../Docs/FunctionDetails/Final.md)
+                ; подробный разбор [выдача bitmap-строки](../../Docs/FinalBitmapLineEmission.md)
                 ; -----------------------------------------
-                ; Копирование 52-байтового образца переноса строки и обновление четырёх адресов SP
+                ; копирование 52-байтового образца переноса строки и обновление четырёх адресов SP
                 ; исходная запись 29, файловые смещения #020E..#0233
                 ; In:
                 ;   DE указывает 52 свободных байта вне исполняемого кода, шаблона и CPU-стека
@@ -29,20 +29,20 @@
                 ;   исполнение скопированного шаблона, перекрытия, IRQ и произвольные столбцы этой проверкой не подтверждены
                 ; -----------------------------------------
                 ; копирование текущего bitmap-образца перед обновлением его четырёх адресов SP
-Entry:          LD HL, @FinalTemplates.BitmapLine.Entry
+Entry:          LD HL, FinalTemplates.BitmapLine.Entry
                 LD BC, #0034
                 LDIR
-                LD HL, (@FinalTemplates.BitmapLine.Entry + 1)
-                CALL @Final.NextBitmapLine.Entry
-                LD (@FinalTemplates.BitmapLine.Entry + 1), HL
+                LD HL, (FinalTemplates.BitmapLine.Entry + 1)
+                CALL Final.NextBitmapLine.Entry
+                LD (FinalTemplates.BitmapLine.Entry + 1), HL
                 LD BC, #0010
                 ADD HL, BC
-                LD (@FinalTemplates.BitmapLine.ReadSecondHalf + 1), HL
-                LD HL, (@FinalTemplates.BitmapLine.WriteFirstHalf + 1)
-                CALL @Final.NextBitmapLine.Entry
-                LD (@FinalTemplates.BitmapLine.WriteFirstHalf + 1), HL
+                LD (FinalTemplates.BitmapLine.ReadSecondHalf + 1), HL
+                LD HL, (FinalTemplates.BitmapLine.WriteFirstHalf + 1)
+                CALL Final.NextBitmapLine.Entry
+                LD (FinalTemplates.BitmapLine.WriteFirstHalf + 1), HL
                 ADD HL, BC
-                LD (@FinalTemplates.BitmapLine.WriteLastHalf + 1), HL
+                LD (FinalTemplates.BitmapLine.WriteLastHalf + 1), HL
                 RET
 
 

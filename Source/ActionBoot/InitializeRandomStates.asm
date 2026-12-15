@@ -1,10 +1,10 @@
                 module ActionBoot
                 module InitializeRandomStates
-                ; Документация [инициализация потоков и полная модель](../../Docs/ActionRandomInitialization.md)
-                ; Внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
-                ; Документация [ActionBoot](../../Docs/FunctionDetails/ActionBoot.md)
+                ; документация [инициализация потоков и полная модель](../../Docs/ActionRandomInitialization.md)
+                ; внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
+                ; документация [ActionBoot](../../Docs/FunctionDetails/ActionBoot.md)
                 ; -----------------------------------------
-                ; Начальное заполнение слов состояний от регистра R и повторных вызовов обработчика #EB72
+                ; начальное заполнение слов состояний от регистра R и повторных вызовов обработчика #EB72
                 ; исходная запись 17, файловые смещения #0149..#0197
                 ; In:
                 ;   DE и младший C сохраняются, R задаёт начальный LowWord потока Stream0 и число прогревочных вызовов
@@ -19,7 +19,7 @@
                 ; Corrupt:
                 ;   HL, BC только по B, AF, HL', DE', BC', R, Stream0 и восемь младших слов других потоков, переходник, два операнда и шесть временных байтов стека
                 ; Note:
-                ;   LD A,R считывает R после четырёх M1 от входа, старший байт начального слова остаётся C9 от подготовки переходника
+                ;   LD A, R считывает R после четырёх M1 от входа, старший байт начального слова остаётся C9 от подготовки переходника
                 ;   N=(считанный R AND 3)+1, прогрев вызывает NextRandomWord0 N раз, затем выполняются ещё семь вызовов
                 ;   первый из восьми копируемых результатов получен последним прогревочным вызовом, это не девятый независимый поток
                 ;   R изменяется на 491+70*N M1 в младших семи разрядах с сохранением бита 7, максимум временного стека равен шести байтам
@@ -28,44 +28,44 @@
                 ;   при входном R=#53 Stream8 получает 00EE6D, числовой путь содержит 505 шагов до цикла длиной 62
                 ;   частоты игровых выборок, полные Z80-пути до циклов, IRQ и нативное использование не доказаны
                 ; -----------------------------------------
-                ; Установка двух исходных команд POP AF и RET в системный переходник TR-DOS.
+                ; установка двух исходных команд POP AF и RET в системный переходник TR-DOS.
 Entry:          LD HL, #C9F1
                 LD (#5CC2), HL
-                ; Получение младшего байта семени после четырёх M1, H остаётся C9.
+                ; получение младшего байта семени после четырёх M1, H остаётся C9.
                 LD A, R
                 LD L, A
-                LD (@ActionRandomStreams.Stream0.LowWord), HL
-                ; Расчёт числа прогревочных вызовов от одного до четырёх.
+                LD (ActionRandomStreams.Stream0.LowWord), HL
+                ; расчёт числа прогревочных вызовов от одного до четырёх.
                 AND #03
                 INC A
                 LD B, A
-                ; Прогрев единственного Stream0 с исходным сохранением счётчика BC.
-WarmRandom:     PUSH BC
-                CALL @Action.NextRandomWord0.Entry
+                ; прогрев единственного Stream0 с исходным сохранением счётчика BC.
+.WarmRandom     PUSH BC
+                CALL Action.NextRandomWord0.Entry
                 POP BC
-                DJNZ @ActionBoot.InitializeRandomStates.WarmRandom
+                DJNZ .WarmRandom
 
-                ; Заполнение восьми LowWord последовательными результатами Stream0 без изменения их FoldByte.
-                LD (@ActionRandomStreams.Stream3.LowWord), HL
-                CALL @Action.NextRandomWord0.Entry
-                LD (@ActionRandomStreams.Stream4.LowWord), HL
-                CALL @Action.NextRandomWord0.Entry
-                LD (@ActionRandomStreams.Stream1.LowWord), HL
-                CALL @Action.NextRandomWord0.Entry
-                LD (@ActionRandomStreams.Stream5.LowWord), HL
-                CALL @Action.NextRandomWord0.Entry
-                LD (@ActionRandomStreams.Stream8.LowWord), HL
-                CALL @Action.NextRandomWord0.Entry
-                LD (@ActionRandomStreams.Stream9.LowWord), HL
-                CALL @Action.NextRandomWord0.Entry
-                LD (@ActionRandomStreams.Stream10.LowWord), HL
-                CALL @Action.NextRandomWord0.Entry
-                LD (@ActionRandomStreams.Stream2.LowWord), HL
-                ; Установка исходного режима без наложения и начального значения третьей шкалы.
+                ; заполнение восьми LowWord последовательными результатами Stream0 без изменения их FoldByte.
+                LD (ActionRandomStreams.Stream3.LowWord), HL
+                CALL Action.NextRandomWord0.Entry
+                LD (ActionRandomStreams.Stream4.LowWord), HL
+                CALL Action.NextRandomWord0.Entry
+                LD (ActionRandomStreams.Stream1.LowWord), HL
+                CALL Action.NextRandomWord0.Entry
+                LD (ActionRandomStreams.Stream5.LowWord), HL
+                CALL Action.NextRandomWord0.Entry
+                LD (ActionRandomStreams.Stream8.LowWord), HL
+                CALL Action.NextRandomWord0.Entry
+                LD (ActionRandomStreams.Stream9.LowWord), HL
+                CALL Action.NextRandomWord0.Entry
+                LD (ActionRandomStreams.Stream10.LowWord), HL
+                CALL Action.NextRandomWord0.Entry
+                LD (ActionRandomStreams.Stream2.LowWord), HL
+                ; установка исходного режима без наложения и начального значения третьей шкалы.
                 LD A, #01
-                LD (@ActionOverlayModeState.Mode), A
+                LD (ActionOverlayModeState.Mode), A
                 LD A, #2E
-                LD (@ActionPanelGaugesState.ThirdValue), A
+                LD (ActionPanelGaugesState.ThirdValue), A
                 RET
 
 

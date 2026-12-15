@@ -1,13 +1,13 @@
                 module D3D
                 module ProjectPreviewVertexGroup
-                ; Документация [генератор группы вершин](../../Docs/PreviewVertexGroup.md)
+                ; документация [генератор группы вершин](../../Docs/PreviewVertexGroup.md)
                 ; -----------------------------------------
-                ; Генерация комбинаций вершин по маске с настоящей перспективой, рабочим стеком и восстановлением CPU-возврата
+                ; генерация комбинаций вершин по маске с настоящей перспективой, рабочим стеком и восстановлением CPU-возврата
                 ; исходная запись 6, банк 4, файловые смещения #1908..#1A13
                 ; In:
                 ;   девять произведений заданы шестью операндами PackedFirst..PackedThird и DepthFirst..DepthThird, каждое упакованное слово содержит две байтовые компоненты
                 ;   IX - IXL восьмибитная маска вершин, бит i относится к комбинации i
-                ;   NextOffset является младшим байтом существующего LD SP,C600, штатное начальное значение 4
+                ;   NextOffset является младшим байтом существующего LD SP, C600, штатное начальное значение 4
                 ;   базы, центры и три показателя масштаба настроены для ProjectPreviewVertex, b=1..6
                 ;   SP указывает на обычный CPU-возврат, рабочий буфер C600 доступен для записи без пересечения с исходниками и CPU-стеком
                 ;   входной рабочий SP p=C600+NextOffset и все p+5*k остаются в допустимой части страницы C6
@@ -26,7 +26,7 @@
                 ; Corrupt:
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IX, IY, операнды комбинаций и возврата SP, рабочий буфер проекции, R
                 ; Note:
-                ;   обычный порядок маски равен 0,1,3,2,6,7,5,4, нулевая маска не вызывает проекцию
+                ;   обычный порядок маски равен 0, 1, 3, 2, 6, 7, 5, 4, нулевая маска не вызывает проекцию
                 ;   маска 01 проектирует только комбинацию 0, маска 81 проектирует её и побайтово отрицательную комбинацию 0
                 ;   арифметика упакованных слов допускает межбайтовые переносы, отрицание каждой компоненты выполняется отдельно
                 ;   удвоения отдельных компонент являются циклическими RLC, не заменяются обычным умножением на два
@@ -37,7 +37,7 @@
                 ; CPU-стек и первые комбинации
                 ; -----------------------------------------
                 ; сохранение обычного CPU-SP до переключения на выходной буфер
-Entry:          LD (@PreviewVertexGroupState.SavedSP), SP
+Entry:          LD (PreviewVertexGroupState.SavedSP), SP
                 ; выбор рабочего SP из страницы C6 и подготовленного NextOffset
                 LD SP, #C600
                 ; чтение первой пары произведений, две байтовые оси упакованы в BC
@@ -50,7 +50,7 @@ Entry:          LD (@PreviewVertexGroupState.SavedSP), SP
                 ADD HL, BC
                 ADD HL, DE
                 ; обновление упакованной комбинации 0 для диспетчера
-                LD (@PreviewVertexGroupState.PackedVertex0), HL
+                LD (PreviewVertexGroupState.PackedVertex0), HL
                 ; расчёт циклически удвоенных байтов первых двух пар, исходный RLC сохраняет перенос старшего бита в младший
                 RLC B
                 RLC C
@@ -60,15 +60,15 @@ Entry:          LD (@PreviewVertexGroupState.SavedSP), SP
                 OR A
                 ; расчёт комбинации 1 вычитанием циклически удвоенной первой пары
                 SBC HL, BC
-                LD (@PreviewVertexGroupState.PackedVertex1), HL
+                LD (PreviewVertexGroupState.PackedVertex1), HL
                 ; очистка Carry перед вычитанием второй пары
                 OR A
                 ; расчёт комбинации 3 вычитанием циклически удвоенной второй пары
                 SBC HL, DE
-                LD (@PreviewVertexGroupState.PackedVertex3), HL
+                LD (PreviewVertexGroupState.PackedVertex3), HL
                 ; расчёт комбинации 2 добавлением циклически удвоенной первой пары
                 ADD HL, BC
-                LD (@PreviewVertexGroupState.PackedVertex2), HL
+                LD (PreviewVertexGroupState.PackedVertex2), HL
                 ; расчёт комбинации 5 отдельным отрицанием младшего и старшего байтов комбинации 2
                 LD A, L
                 NEG
@@ -76,22 +76,22 @@ Entry:          LD (@PreviewVertexGroupState.SavedSP), SP
                 LD A, H
                 NEG
                 LD H, A
-                LD (@PreviewVertexGroupState.PackedVertex5), HL
+                LD (PreviewVertexGroupState.PackedVertex5), HL
                 ; расчёт комбинации 4 добавлением циклически удвоенной первой пары
                 ADD HL, BC
-                LD (@PreviewVertexGroupState.PackedVertex4), HL
+                LD (PreviewVertexGroupState.PackedVertex4), HL
                 ; очистка Carry перед расчётом комбинации 6
                 OR A
                 ; расчёт комбинации 6 вычитанием циклически удвоенной второй пары
                 SBC HL, DE
-                LD (@PreviewVertexGroupState.PackedVertex6), HL
+                LD (PreviewVertexGroupState.PackedVertex6), HL
                 ; очистка Carry перед расчётом комбинации 7
                 OR A
                 ; расчёт комбинации 7 вычитанием циклически удвоенной первой пары
                 SBC HL, BC
-                LD (@PreviewVertexGroupState.PackedVertex7), HL
+                LD (PreviewVertexGroupState.PackedVertex7), HL
                 ; -----------------------------------------
-                ; Третьи компоненты и сохранение маски
+                ; третьи компоненты и сохранение маски
                 ; -----------------------------------------
                 ; сохранение входной маски из IXL до использования индексного регистра для координат
                 LD B, IXL
@@ -117,37 +117,37 @@ Entry:          LD (@PreviewVertexGroupState.SavedSP), SP
                 LD IXL, A
                 ; расчёт отрицательной третьей компоненты комбинации 5
                 NEG
-                LD (@PreviewVertexGroupState.DepthVertex5), A
+                LD (PreviewVertexGroupState.DepthVertex5), A
                 ; расчёт третьей компоненты комбинации 4
                 ADD A, D
-                LD (@PreviewVertexGroupState.DepthVertex4), A
+                LD (PreviewVertexGroupState.DepthVertex4), A
                 ; расчёт третьей компоненты комбинации 6
                 SUB E
-                LD (@PreviewVertexGroupState.DepthVertex6), A
+                LD (PreviewVertexGroupState.DepthVertex6), A
                 ; расчёт третьей компоненты комбинации 7
                 SUB D
-                LD (@PreviewVertexGroupState.DepthVertex7), A
+                LD (PreviewVertexGroupState.DepthVertex7), A
                 ; -----------------------------------------
-                ; Особые маски одной и двух противоположных вершин
+                ; особые маски одной и двух противоположных вершин
                 ; -----------------------------------------
                 ; чтение упакованной комбинации 0 перед выбором диспетчеризации
                 LD DE, #0000
                 LD A, B
                 ; проверка особой маски единственной вершины
-                CP @PreviewVertexGroupConst.SingleMask
-                JR Z, @D3D.ProjectPreviewVertexGroup.SingleOrLast               ; переход, если маска равна 01, спроектировать только комбинацию 0
+                CP PreviewVertexGroupConst.SingleMask
+                JR Z, .SingleOrLast                                             ; переход, если маска равна 01, спроектировать только комбинацию 0
 
                 ; проверка особой маски пары противоположных вершин
-                CP @PreviewVertexGroupConst.OppositeMask
-                JR NZ, @D3D.ProjectPreviewVertexGroup.Masked                    ; переход, если маска не равна 81, обойти обычные восемь битов
+                CP PreviewVertexGroupConst.OppositeMask
+                JR NZ, .Masked                                                  ; переход, если маска не равна 81, обойти обычные восемь битов
 
                 ; подготовка первой вершины пары и продолжения для построения её противоположности
                 LD A, IXH
-                LD HL, @D3D.ProjectPreviewVertexGroup.Opposite
-                JP @D3D.ProjectPreviewVertex.Entry
+                LD HL, .Opposite
+                JP D3D.ProjectPreviewVertex.Entry
 
                 ; расчёт противоположной вершины отдельным отрицанием третьего байта и обоих байтов упакованного слова
-Opposite:       LD A, IXH
+.Opposite       LD A, IXH
                 NEG
                 LD IXH, A
                 LD A, D
@@ -157,86 +157,86 @@ Opposite:       LD A, IXH
                 NEG
                 LD E, A
                 ; подготовка единственной либо последней вершины и прямого продолжения к восстановлению CPU-SP
-SingleOrLast:   LD A, IXH
-                LD HL, @D3D.ProjectPreviewVertexGroup.Finish
-                JP @D3D.ProjectPreviewVertex.Entry
+.SingleOrLast   LD A, IXH
+                LD HL, .Finish
+                JP D3D.ProjectPreviewVertex.Entry
 
                 ; -----------------------------------------
-                ; Обычный масочный обход
+                ; обычный масочный обход
                 ; -----------------------------------------
                 ; подготовка третьей компоненты комбинации 0
-Masked:         LD A, IXH
+.Masked         LD A, IXH
                 ; проверка бита 0, выбирающего комбинацию 0
-                BIT @PreviewVertexGroupConst.Vertex0Bit, B
-                LD HL, @D3D.ProjectPreviewVertexGroup.Vertex1
-                JP NZ, @D3D.ProjectPreviewVertex.Entry                          ; переход, если бит 0 установлен, спроектировать комбинацию 0
+                BIT PreviewVertexGroupConst.Vertex0Bit, B
+                LD HL, .Vertex1
+                JP NZ, D3D.ProjectPreviewVertex.Entry                           ; переход, если бит 0 установлен, спроектировать комбинацию 0
 
                 ; чтение упакованной комбинации 1 для текущего бита маски
-Vertex1:        LD DE, #0000
+.Vertex1        LD DE, #0000
                 LD A, IYH
                 ; проверка бита 1, выбирающего комбинацию 1
-                BIT @PreviewVertexGroupConst.Vertex1Bit, B
-                LD HL, @D3D.ProjectPreviewVertexGroup.Vertex3
-                JP NZ, @D3D.ProjectPreviewVertex.Entry                          ; переход, если бит 1 установлен, спроектировать комбинацию 1
+                BIT PreviewVertexGroupConst.Vertex1Bit, B
+                LD HL, .Vertex3
+                JP NZ, D3D.ProjectPreviewVertex.Entry                           ; переход, если бит 1 установлен, спроектировать комбинацию 1
 
                 ; чтение упакованной комбинации 3 для текущего бита маски
-Vertex3:        LD DE, #0000
+.Vertex3        LD DE, #0000
                 LD A, IYL
                 ; проверка бита 3, выбирающего комбинацию 3
-                BIT @PreviewVertexGroupConst.Vertex3Bit, B
-                LD HL, @D3D.ProjectPreviewVertexGroup.Vertex2
-                JP NZ, @D3D.ProjectPreviewVertex.Entry                          ; переход, если бит 3 установлен, спроектировать комбинацию 3
+                BIT PreviewVertexGroupConst.Vertex3Bit, B
+                LD HL, .Vertex2
+                JP NZ, D3D.ProjectPreviewVertex.Entry                           ; переход, если бит 3 установлен, спроектировать комбинацию 3
 
                 ; проверка бита 2, выбирающего комбинацию 2
-Vertex2:        BIT @PreviewVertexGroupConst.Vertex2Bit, B
+.Vertex2        BIT PreviewVertexGroupConst.Vertex2Bit, B
                 ; чтение упакованной комбинации 2 для текущего бита маски
                 LD DE, #0000
                 LD A, IXL
-                LD HL, @D3D.ProjectPreviewVertexGroup.Vertex6
-                JP NZ, @D3D.ProjectPreviewVertex.Entry                          ; переход, если бит 2 установлен, спроектировать комбинацию 2
+                LD HL, .Vertex6
+                JP NZ, D3D.ProjectPreviewVertex.Entry                           ; переход, если бит 2 установлен, спроектировать комбинацию 2
 
                 ; чтение упакованной комбинации 6 для текущего бита маски
-Vertex6:        LD DE, #0000
+.Vertex6        LD DE, #0000
                 LD A, #00
                 ; проверка бита 6, выбирающего комбинацию 6
-                BIT @PreviewVertexGroupConst.Vertex6Bit, B
-                LD HL, @D3D.ProjectPreviewVertexGroup.Vertex7
-                JP NZ, @D3D.ProjectPreviewVertex.Entry                          ; переход, если бит 6 установлен, спроектировать комбинацию 6
+                BIT PreviewVertexGroupConst.Vertex6Bit, B
+                LD HL, .Vertex7
+                JP NZ, D3D.ProjectPreviewVertex.Entry                           ; переход, если бит 6 установлен, спроектировать комбинацию 6
 
                 ; чтение упакованной комбинации 7 для текущего бита маски
-Vertex7:        LD DE, #0000
+.Vertex7        LD DE, #0000
                 LD A, #00
                 ; проверка бита 7, выбирающего комбинацию 7
-                BIT @PreviewVertexGroupConst.Vertex7Bit, B
-                LD HL, @D3D.ProjectPreviewVertexGroup.Vertex5
-                JP NZ, @D3D.ProjectPreviewVertex.Entry                          ; переход, если бит 7 установлен, спроектировать комбинацию 7
+                BIT PreviewVertexGroupConst.Vertex7Bit, B
+                LD HL, .Vertex5
+                JP NZ, D3D.ProjectPreviewVertex.Entry                           ; переход, если бит 7 установлен, спроектировать комбинацию 7
 
                 ; чтение упакованной комбинации 5 для текущего бита маски
-Vertex5:        LD DE, #0000
+.Vertex5        LD DE, #0000
                 LD A, #00
                 ; проверка бита 5, выбирающего комбинацию 5
-                BIT @PreviewVertexGroupConst.Vertex5Bit, B
-                LD HL, @D3D.ProjectPreviewVertexGroup.Vertex4
-                JP NZ, @D3D.ProjectPreviewVertex.Entry                          ; переход, если бит 5 установлен, спроектировать комбинацию 5
+                BIT PreviewVertexGroupConst.Vertex5Bit, B
+                LD HL, .Vertex4
+                JP NZ, D3D.ProjectPreviewVertex.Entry                           ; переход, если бит 5 установлен, спроектировать комбинацию 5
 
                 ; чтение упакованной комбинации 4 для текущего бита маски
-Vertex4:        LD DE, #0000
+.Vertex4        LD DE, #0000
                 LD A, #00
                 ; проверка бита 4, выбирающего комбинацию 4
-                BIT @PreviewVertexGroupConst.Vertex4Bit, B
-                LD HL, @D3D.ProjectPreviewVertexGroup.Finish
-                JP NZ, @D3D.ProjectPreviewVertex.Entry                          ; переход, если бит 4 установлен, спроектировать комбинацию 4
+                BIT PreviewVertexGroupConst.Vertex4Bit, B
+                LD HL, .Finish
+                JP NZ, D3D.ProjectPreviewVertex.Entry                           ; переход, если бит 4 установлен, спроектировать комбинацию 4
 
                 ; -----------------------------------------
-                ; Свободный индекс и восстановление CPU-возврата
+                ; свободный индекс и восстановление CPU-возврата
                 ; -----------------------------------------
                 ; расчёт следующего рабочего адреса без изменения текущего SP
-Finish:         LD HL, #0000
+.Finish         LD HL, #0000
                 ADD HL, SP
                 ; чтение младшего байта следующего рабочего адреса для последующей группы
                 LD A, L
                 ; обновление NextOffset перед восстановлением CPU-стека
-                LD (@PreviewVertexGroupState.NextOffset), A
+                LD (PreviewVertexGroupState.NextOffset), A
                 ; восстановление исходного CPU-SP из сохранённого операнда
                 LD SP, #0000
                 RET

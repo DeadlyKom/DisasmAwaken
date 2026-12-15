@@ -1,9 +1,9 @@
                 module Station
                 module PrepareContextMenu
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [исключение выбранного элемента и позиция контекстного меню](../../Docs/PopupItems.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [исключение выбранного элемента и позиция контекстного меню](../../Docs/PopupItems.md)
                 ; -----------------------------------------
-                ; Привязка сохранённой позиции контекстного элемента 40 к указателю и запрос перестроения
+                ; привязка сохранённой позиции контекстного элемента 40 к указателю и запрос перестроения
                 ; исходная запись 4, файловые смещения #3E4E..#3E76
                 ; In:
                 ;   AF - A записываемый код события, штатный вход из Dispatcher передаёт ноль
@@ -26,7 +26,7 @@
                 ;   I и IFF собственным кодом сохраняются, модель не исполняет IRQ и последующее рисование
                 ; -----------------------------------------
                 ; сохранение входного кода события перед вычислением позиции меню
-Entry:          LD (@InterfaceState.EventCode), A
+Entry:          LD (InterfaceState.EventCode), A
                 ; чтение двух пиксельных координат указателя
                 LD HL, (#6307)
                 ; расчёт двух координат знакоместа тремя независимыми сдвигами каждого байта
@@ -38,22 +38,22 @@ Entry:          LD (@InterfaceState.EventCode), A
                 SRL L
                 ; проверка верхней строки меню, максимальный Y=15 оставляет место исходным девяти строкам
                 LD A, H
-                CP @PopupConst.MaxY
-                JR C, @Station.PrepareContextMenu.ClampX                        ; переход, если строка указателя меньше 15, сохранить вычисленный Y
+                CP PopupConst.MaxY
+                JR C, Station.PrepareContextMenu.ClampX                         ; переход, если строка указателя меньше 15, сохранить вычисленный Y
 
-                LD H, @PopupConst.MaxY
+                LD H, PopupConst.MaxY
                 ; проверка правой позиции меню, максимальный X=23 оставляет место исходным девяти колонкам
 ClampX:         LD A, L
-                CP @PopupConst.MaxX
-                JR C, @Station.PrepareContextMenu.StorePosition                 ; переход, если колонка указателя меньше 23, сохранить вычисленный X
+                CP PopupConst.MaxX
+                JR C, Station.PrepareContextMenu.StorePosition                  ; переход, если колонка указателя меньше 23, сохранить вычисленный X
 
-                LD L, @PopupConst.MaxX
+                LD L, PopupConst.MaxX
                 ; обновление физической пары Item40.SavedX, Item40.SavedY до восстановления геометрии
-StorePosition:  LD (@InterfaceItems.Item40 + FInterfaceItem.SavedX), HL
+StorePosition:  LD (InterfaceItems.Item40 + FInterfaceItem.SavedX), HL
                 ; выбор исходной обёртки рисования элемента 40 как ключа переноса и восстановления
-                LD HL, @Station.DrawContextMenu.Entry
+                LD HL, Station.DrawContextMenu.Entry
                 ; передача управления восстановлению геометрии без дополнительного возврата на CPU-стеке
-                JP @Station.RestoreItemBounds.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

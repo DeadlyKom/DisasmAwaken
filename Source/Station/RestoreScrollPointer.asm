@@ -1,9 +1,9 @@
                 module Station
                 module RestoreScrollPointer
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [обратное преобразование значений и самостоятельный стековый выход прокрутки](../../Docs/SettingsParser.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [обратное преобразование значений и самостоятельный стековый выход прокрутки](../../Docs/SettingsParser.md)
                 ; -----------------------------------------
-                ; Общий выход прокрутки со снятием сохранённых координат и восстановлением указателя
+                ; общий выход прокрутки со снятием сохранённых координат и восстановлением указателя
                 ; исходная запись 4, файловые смещения #41CD..#41D5
                 ; In:
                 ;   HL, BC и AF - контекст, стек у FScrollExitFrame.SavedPointerXY, за ним расположен исходный ReturnAddress
@@ -29,9 +29,9 @@
                 ; снятие FScrollExitFrame.SavedPointerXY перед исходным адресом возврата
 Entry:          POP DE
                 ; восстановление исходной пары координат указателя из кадра прокрутки
-                LD (@StationState.PointerXY), DE
+                LD (StationState.PointerXY), DE
                 ; рисование указателя после возврата исходных координат и разрешение его обновления
-                CALL @Station.ResumePointer.Entry
+                CALL Station.ResumePointer.Entry
                 RET
 
                 endmodule

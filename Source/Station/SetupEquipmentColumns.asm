@@ -1,8 +1,8 @@
                 module Station
                 module SetupEquipmentColumns
-                ; Документация [четыре исходных операнда X, формула 1..16 и точные флаги банкового вызова](../../Docs/EquipmentListSetup.md)
+                ; документация [четыре исходных операнда X, формула 1..16 и точные флаги банкового вызова](../../Docs/EquipmentListSetup.md)
                 ; -----------------------------------------
-                ; Подготовка четырёх X-колонок оснащения и сохранение характеристики L текущего ключа
+                ; подготовка четырёх X-колонок оснащения и сохранение характеристики L текущего ключа
                 ; исходная запись 4, файловые смещения #15EB..#160A
                 ; In:
                 ;   SignatureInput.Entry содержит физический пятибайтовый FSignatureInput, действуют условия DescribeCurrentKey
@@ -33,22 +33,22 @@
 Entry:          XOR A
                 LD (#BD26), A
                 ; подготовка X второй колонки в пикселях относительно окна
-                LD A, @EquipmentListConst.Column2X
+                LD A, EquipmentListConst.Column2X
                 LD (#BD73), A
                 ; подготовка X третьей колонки
-                LD A, @EquipmentListConst.Column3X
+                LD A, EquipmentListConst.Column3X
                 LD (#BD7E), A
                 ; подготовка X четвёртой колонки
-                LD A, @EquipmentListConst.Column4X
+                LD A, EquipmentListConst.Column4X
                 LD (#BD89), A
                 ; подготовка X пятой колонки
-                LD A, @EquipmentListConst.Column5X
+                LD A, EquipmentListConst.Column5X
                 LD (#BD94), A
                 ; расчёт характеристики фактического текущего пятибайтового ключа
-                CALL @Station.DescribeCurrentKey.Entry
+                CALL Station.DescribeCurrentKey.Entry
                 ; сохранение результата L в операнд сравнения таблицы, флаги DescribeCurrentKey остаются прежними
                 LD A, L
-                LD (@EquipmentListState.KeySize), A
+                LD (EquipmentListState.KeySize), A
                 RET
 
                 endmodule

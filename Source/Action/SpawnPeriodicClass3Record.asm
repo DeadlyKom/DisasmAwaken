@@ -1,8 +1,8 @@
                 module Action
                 module SpawnPeriodicClass3Record
-                ; Документация [алгоритм и проверка](../../Docs/ActionPeriodicClass3State.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPeriodicClass3State.md)
                 ; -----------------------------------------
-                ; Периодическое создание одной записи класса 3 с уменьшением родительского счётчика и обязательным сбросом баз
+                ; периодическое создание одной записи класса 3 с уменьшением родительского счётчика и обязательным сбросом баз
                 ; исходная запись 17, адреса F3F0..F49B
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает активную FActionRecord родителя
@@ -31,92 +31,92 @@
                 ;   реальные поиск, индекс, классификатор и сброс исполняются, сверены регистры, флаги, R, восемь банков и все записи до полного RET
                 ;   полное произведение входов, аппаратные IRQ, точные T, сборка и нативный запуск не выполнялись
                 ; -----------------------------------------
-                ; Обновление общей фазы допуска, после INC остаются только четыре младших бита.
+                ; обновление общей фазы допуска, после INC остаются только четыре младших бита.
 Entry:          LD A, #0A
                 INC A
-                AND @ActionPeriodicClass3Const.PhaseMask
-                LD (@ActionPeriodicClass3State.SpawnPhase), A
-                JP NZ, @Action.ResetRecordUpdateBases.Entry                     ; переход, если новая SpawnPhase ненулевая, пропустить создание и обнулить общие базы
+                AND ActionPeriodicClass3Const.PhaseMask
+                LD (ActionPeriodicClass3State.SpawnPhase), A
+                JP NZ, Action.ResetRecordUpdateBases.Entry                      ; переход, если новая SpawnPhase ненулевая, пропустить создание и обнулить общие базы
 
-                ; Поиск свободной записи, его очистка ReuseByte сохраняется даже при последующем отказе связанной записи.
-                CALL @Action.FindReusableRecord.Entry
-                JP Z, @Action.ResetRecordUpdateBases.Entry                      ; переход, если поиск достиг маркера, обнулить базы без создания ребёнка
+                ; поиск свободной записи, его очистка ReuseByte сохраняется даже при последующем отказе связанной записи.
+                CALL Action.FindReusableRecord.Entry
+                JP Z, Action.ResetRecordUpdateBases.Entry                       ; переход, если поиск достиг маркера, обнулить базы без создания ребёнка
 
-                ; Преобразование обычного индекса из Phase0OrLink, отдельной обработки FF здесь нет.
-                LD A, (IX + @FActionRecord.Phase0OrLink)
-                CALL @Action.RecordIndexToAddress.Entry
-                ; Проверка старшего байта Component0 связанной записи перед заполнением найденного свободного слота.
+                ; преобразование обычного индекса из Phase0OrLink, отдельной обработки FF здесь нет.
+                LD A, (IX + FActionRecord.Phase0OrLink)
+                CALL Action.RecordIndexToAddress.Entry
+                ; проверка старшего байта Component0 связанной записи перед заполнением найденного свободного слота.
                 INC L
                 LD A, (HL)
-                CP @ActionReuseConst.ReusableHigh
-                JR NZ, @Action.SpawnPeriodicClass3Record.CreateChild            ; переход, если связанная запись имеет Component0.High не равный 80, заполнить ребёнка
+                CP ActionReuseConst.ReusableHigh
+                JR NZ, .CreateChild                                             ; переход, если связанная запись имеет Component0.High не равный 80, заполнить ребёнка
 
-                ; Обновление родителя до состояния 09 при недоступной связи, найденный свободный слот не заполняется.
-                LD (IX + @FActionRecord.StateCode), @ActionPeriodicClass3Const.ParentState
-                JP @Action.ResetRecordUpdateBases.Entry
+                ; обновление родителя до состояния 09 при недоступной связи, найденный свободный слот не заполняется.
+                LD (IX + FActionRecord.StateCode), ActionPeriodicClass3Const.ParentState
+                JP Action.ResetRecordUpdateBases.Entry
 
-                ; Копирование первой компоненты родителя в ребёнка без числового изменения.
-CreateChild:    LD L, (IX + @FActionRecord.Components.Component0.Low)
-                LD H, (IX + @FActionRecord.Components.Component0.High)
-                LD (IY + @FActionRecord.Components.Component0.Low), L
-                LD (IY + @FActionRecord.Components.Component0.High), H
-                ; Расчёт положительного смещения второй компоненты, B равен младшему биту прочитанного R плюс один, C=80.
+                ; копирование первой компоненты родителя в ребёнка без числового изменения.
+.CreateChild    LD L, (IX + FActionRecord.Components.Component0.Low)
+                LD H, (IX + FActionRecord.Components.Component0.High)
+                LD (IY + FActionRecord.Components.Component0.Low), L
+                LD (IY + FActionRecord.Components.Component0.High), H
+                ; расчёт положительного смещения второй компоненты, B равен младшему биту прочитанного R плюс один, C=80.
                 LD A, R
                 AND #01
                 INC A
                 LD B, A
                 LD C, #80
-                ; Создание второй компоненты ребёнка прибавлением общего BC по модулю 65536.
-                LD L, (IX + @FActionRecord.Components.Component1.Low)
-                LD H, (IX + @FActionRecord.Components.Component1.High)
+                ; создание второй компоненты ребёнка прибавлением общего BC по модулю 65536.
+                LD L, (IX + FActionRecord.Components.Component1.Low)
+                LD H, (IX + FActionRecord.Components.Component1.High)
                 ADD HL, BC
-                LD (IY + @FActionRecord.Components.Component1.Low), L
-                LD (IY + @FActionRecord.Components.Component1.High), H
-                ; Копирование третьей компоненты родителя без смещения.
-                LD L, (IX + @FActionRecord.Components.Component2.Low)
-                LD H, (IX + @FActionRecord.Components.Component2.High)
-                LD (IY + @FActionRecord.Components.Component2.Low), L
-                LD (IY + @FActionRecord.Components.Component2.High), H
-                ; Классификация исходного слова координат по 9BC1 для выбора одного из четырёх байтовых смещений модели.
-                LD HL, (@ActionPeriodicRegionState.Coordinate)
-                CALL @Action.ClassifyCoordinateRegion.Entry
-                ; Расчёт ModelOffset=10+4*код области, повороты безопасны для доказанного диапазона кода 0..3.
+                LD (IY + FActionRecord.Components.Component1.Low), L
+                LD (IY + FActionRecord.Components.Component1.High), H
+                ; копирование третьей компоненты родителя без смещения.
+                LD L, (IX + FActionRecord.Components.Component2.Low)
+                LD H, (IX + FActionRecord.Components.Component2.High)
+                LD (IY + FActionRecord.Components.Component2.Low), L
+                LD (IY + FActionRecord.Components.Component2.High), H
+                ; классификация исходного слова координат по 9BC1 для выбора одного из четырёх байтовых смещений модели.
+                LD HL, (ActionPeriodicRegionState.Coordinate)
+                CALL Action.ClassifyCoordinateRegion.Entry
+                ; расчёт ModelOffset=10+4*код области, повороты безопасны для доказанного диапазона кода 0..3.
                 RLCA
                 RLCA
-                ADD A, @ActionPeriodicClass3Const.ModelBase
-                LD (IY + @FActionRecord.ModelOffset), A
-                ; Заполнение исходных управляющих полей ребёнка класса 3, не записываемые поля свободного слота сохраняются.
-                ; Установка исключающего порога роста масштаба для общего хвоста F0F8.
-                LD (IY + @FActionRecord.Phase2OrTarget), @ActionPeriodicClass3Const.ScaleLimit
-                LD (IY + @FActionRecord.OffsetPhase0), @ActionPeriodicClass3Const.InitialPhase0
-                LD (IY + @FActionRecord.OffsetPhase1), #00
-                LD (IY + @FActionRecord.OffsetPhase2), #00
-                ; Инициализация порога State02 для младшего байта потока 0, здесь байт 11 не декрементируется.
+                ADD A, ActionPeriodicClass3Const.ModelBase
+                LD (IY + FActionRecord.ModelOffset), A
+                ; заполнение исходных управляющих полей ребёнка класса 3, не записываемые поля свободного слота сохраняются.
+                ; установка исключающего порога роста масштаба для общего хвоста F0F8.
+                LD (IY + FActionRecord.Phase2OrTarget), ActionPeriodicClass3Const.ScaleLimit
+                LD (IY + FActionRecord.OffsetPhase0), ActionPeriodicClass3Const.InitialPhase0
+                LD (IY + FActionRecord.OffsetPhase1), #00
+                LD (IY + FActionRecord.OffsetPhase2), #00
+                ; инициализация порога State02 для младшего байта потока 0, здесь байт 11 не декрементируется.
                 ; В проверенной цепочке созданный ребёнок впервые читает #46 на 58-м вызове State02, это не длительность в кадрах.
-                ; Проверка [созданный класс 3 до первого чтения порога](../../Docs/ActionPeriodicClass3State.md#созданный-класс-3-до-первого-чтения-порога)
-                LD (IY + @FActionRecord.Unknown11), @ActionPeriodicClass3Const.LinkedThreshold
-                LD (IY + @FActionRecord.StateCode), @ActionPeriodicClass3Const.InitialState
-                LD (IY + @FActionRecord.SavedStateCode), @ActionPeriodicClass3Const.SavedState
-                LD (IY + @FActionRecord.LinkFlags), #00
-                LD (IY + @FActionRecord.ClassCode), @ActionPeriodicClass3Const.ChildClass
-                LD (IY + @FActionRecord.MissileDelay), #00
-                ; Копирование индекса связи Phase0OrLink родителя в LinkedIndex ребёнка и завершение его управляющих полей.
-                LD A, (IX + @FActionRecord.Phase0OrLink)
-                LD (IY + @FActionRecord.LinkOverride), #FF
-                LD (IY + @FActionRecord.LinkedIndex), A
-                LD (IY + @FActionRecord.EffectReserve), @ActionPeriodicClass3Const.ControlByte13
-                LD (IY + @FActionRecord.OffsetScaleLow), @ActionPeriodicClass3Const.InitialByte10
-                LD (IY + @FActionRecord.TargetCodeStep), @ActionChildSpawnConst.TargetStep
-                ; Обновление счётчика числа созданий, физическое поле SavedStateCode имеет в этом состоянии числовую роль.
-                LD A, (IX + @FActionRecord.SavedStateCode)
+                ; проверка [созданный класс 3 до первого чтения порога](../../Docs/ActionPeriodicClass3State.md#созданный-класс-3-до-первого-чтения-порога)
+                LD (IY + FActionRecord.Unknown11), ActionPeriodicClass3Const.LinkedThreshold
+                LD (IY + FActionRecord.StateCode), ActionPeriodicClass3Const.InitialState
+                LD (IY + FActionRecord.SavedStateCode), ActionPeriodicClass3Const.SavedState
+                LD (IY + FActionRecord.LinkFlags), #00
+                LD (IY + FActionRecord.ClassCode), ActionPeriodicClass3Const.ChildClass
+                LD (IY + FActionRecord.MissileDelay), #00
+                ; копирование индекса связи Phase0OrLink родителя в LinkedIndex ребёнка и завершение его управляющих полей.
+                LD A, (IX + FActionRecord.Phase0OrLink)
+                LD (IY + FActionRecord.LinkOverride), #FF
+                LD (IY + FActionRecord.LinkedIndex), A
+                LD (IY + FActionRecord.EffectReserve), ActionPeriodicClass3Const.ControlByte13
+                LD (IY + FActionRecord.OffsetScaleLow), ActionPeriodicClass3Const.InitialByte10
+                LD (IY + FActionRecord.TargetCodeStep), ActionChildSpawnConst.TargetStep
+                ; обновление счётчика числа созданий, физическое поле SavedStateCode имеет в этом состоянии числовую роль.
+                LD A, (IX + FActionRecord.SavedStateCode)
                 DEC A
-                LD (IX + @FActionRecord.SavedStateCode), A
-                JR NZ, @Action.SpawnPeriodicClass3Record.ResetBases             ; переход, если декрементированный счётчик ненулевой, сохранить текущее состояние родителя
+                LD (IX + FActionRecord.SavedStateCode), A
+                JR NZ, .ResetBases                                              ; переход, если декрементированный счётчик ненулевой, сохранить текущее состояние родителя
 
-                ; Обновление родителя до состояния 09 после последнего разрешённого создания.
-                LD (IX + @FActionRecord.StateCode), @ActionPeriodicClass3Const.ParentState
-                ; Обязательное обнуление общих Base0..2 через исходный хвост с внешним RET.
-ResetBases:     JP @Action.ResetRecordUpdateBases.Entry
+                ; обновление родителя до состояния 09 после последнего разрешённого создания.
+                LD (IX + FActionRecord.StateCode), ActionPeriodicClass3Const.ParentState
+                ; обязательное обнуление общих Base0..2 через исходный хвост с внешним RET.
+.ResetBases     JP Action.ResetRecordUpdateBases.Entry
 
                 endmodule
                 endmodule

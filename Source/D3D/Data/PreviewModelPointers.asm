@@ -1,5 +1,5 @@
                 module PreviewModelPointers
-                ; Документация [подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)
+                ; документация [подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)
                 assert $ == #D000
                 ; -----------------------------------------
                 ; исходная физическая запись Dominion

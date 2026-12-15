@@ -1,9 +1,9 @@
                 module Intro
                 module PresentLookupTexture
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Документация [алгоритм и проверка](../../Docs/IntroLookupContinuation.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [алгоритм и проверка](../../Docs/IntroLookupContinuation.md)
                 ; -----------------------------------------
-                ; Восстановление SP после #A800, две серии выборок и общий вывод кадра
+                ; восстановление SP после #A800, две серии выборок и общий вывод кадра
                 ; исходная запись 3, файловые смещения #08BC..#08E2
                 ; In:
                 ;   IntroLookupState.SavedSP по 6BBD содержит исходный CPU SP с внешним возвратом, текущий SP ещё является курсором переноса A800
@@ -42,33 +42,33 @@
                 ; -----------------------------------------
                 ; операнд восстановления SP заполняется перед переходом в #A800
                 ; -----------------------------------------
-                ; Возврат к CPU-стеку
-                ; Восстановление SP из операнда, заполненного RenderLookupTexture до перехода в A800.
+                ; возврат к CPU-стеку
+                ; восстановление SP из операнда, заполненного RenderLookupTexture до перехода в A800.
 Entry:          LD SP, #3131
                 ; -----------------------------------------
-                ; Первые тринадцать строк
-                ; Выбор первого участка слов источников и начала буфера 8000.
-                LD IXL, @IntroLookupRowsConst.FirstRows
-                LD HL, @IntroLookupRowsConst.FirstWords
-                LD BC, @IntroLookupRowsConst.FirstBuffer
-                ; Косвенные выборки заполняют 832 байта до 833F включительно.
-                CALL @Intro.RunTextureSampler.Entry
-                ; Ожидание кадрового IRQ между двумя участками, ROM сохраняет результаты выборщика.
-                CALL @Intro.WaitInterrupt.Entry
-                ; Первое обновление масштаба меняет PointerRow следующего кадра, уже выполненный перенос A800 не повторяется.
-                CALL @Intro.AdvanceTextureScale.Entry
+                ; первые тринадцать строк
+                ; выбор первого участка слов источников и начала буфера 8000.
+                LD IXL, IntroLookupRowsConst.FirstRows
+                LD HL, IntroLookupRowsConst.FirstWords
+                LD BC, IntroLookupRowsConst.FirstBuffer
+                ; косвенные выборки заполняют 832 байта до 833F включительно.
+                CALL Intro.RunTextureSampler.Entry
+                ; ожидание кадрового IRQ между двумя участками, ROM сохраняет результаты выборщика.
+                CALL Intro.WaitInterrupt.Entry
+                ; первое обновление масштаба меняет PointerRow следующего кадра, уже выполненный перенос A800 не повторяется.
+                CALL Intro.AdvanceTextureScale.Entry
                 ; -----------------------------------------
-                ; Следующие двадцать пять строк
-                ; Продолжение потока слов с B380 и буфера с 8340, обе границы совпадают с концом первых 13 строк.
-                LD IXL, @IntroLookupRowsConst.SecondRows
-                LD HL, @IntroLookupRowsConst.SecondWords
-                LD BC, @IntroLookupRowsConst.SecondBuffer
-                ; Заполнение оставшихся 1600 байтов, полный буфер выборок заканчивается по 897F.
-SecondSampler:  CALL @Intro.RunTextureSampler.Entry
-                ; Второе обновление масштаба, переход на циклическую фазу может произойти именно здесь.
-                CALL @Intro.AdvanceTextureScale.Entry
-                ; Передача управления целому чередующемуся кадру без дополнительного CALL, его RET снимет внешний возврат.
-                JP @Intro.PresentInterlacedFrame.Entry
+                ; следующие двадцать пять строк
+                ; продолжение потока слов с B380 и буфера с 8340, обе границы совпадают с концом первых 13 строк.
+                LD IXL, IntroLookupRowsConst.SecondRows
+                LD HL, IntroLookupRowsConst.SecondWords
+                LD BC, IntroLookupRowsConst.SecondBuffer
+                ; заполнение оставшихся 1600 байтов, полный буфер выборок заканчивается по 897F.
+SecondSampler:  CALL Intro.RunTextureSampler.Entry
+                ; второе обновление масштаба, переход на циклическую фазу может произойти именно здесь.
+                CALL Intro.AdvanceTextureScale.Entry
+                ; передача управления целому чередующемуся кадру без дополнительного CALL, его RET снимет внешний возврат.
+                JP Intro.PresentInterlacedFrame.Entry
 
 
                 endmodule

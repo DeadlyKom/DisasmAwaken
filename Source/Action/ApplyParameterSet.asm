@@ -1,10 +1,10 @@
                 module Action
                 module ApplyParameterSet
-                ; Физические поля [очередь и параметры](../../Docs/ActionQueueParameterPhysicalData.md)
-                ; Изменяемые пороги [писатели и влияние](../../Docs/ActionParameterThresholds.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionApplyParameters.md)
+                ; физические поля [очередь и параметры](../../Docs/ActionQueueParameterPhysicalData.md)
+                ; изменяемые пороги [писатели и влияние](../../Docs/ActionParameterThresholds.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionApplyParameters.md)
                 ; -----------------------------------------
-                ; Применение пятнадцати полей набора к исходным адресам ACTION, поле 1 читается без записи, поле 6 используется дважды
+                ; применение пятнадцати полей набора к исходным адресам ACTION, поле 1 читается без записи, поле 6 используется дважды
                 ; исходная запись 17, общий код фиксированного банка 2, верхнее окно банка 0, смещения #4C5D..#4CAA
                 ; In:
                 ;   HL, DE, BC и AF входных аргументов не задают, последовательные поля 00..0E читаются из Parameters по 9BA4
@@ -23,66 +23,66 @@
                 ;   имена полей описывают установленные роли операндов, полный игровой смысл Unknown11 и EffectReserve этим маршрутизатором не устанавливается
                 ; -----------------------------------------
                 ; выбор пятнадцатибайтового набора, подготовленного BuildParameterTables
-Entry:          LD HL, @ControlsParameterTablesState.Parameters
+Entry:          LD HL, ControlsParameterTablesState.Parameters
                 ; обновление базового порога Link1ABaseLimit для связи 1A при сброшенном бите 3
                 LD A, (HL)
-                LD (@ActionApplyParametersState.Link1ABaseLimit), A
+                LD (ActionApplyParametersState.Link1ABaseLimit), A
                 INC HL
                 ; чтение поля 01 сохранено, следующий LD A, (HL) заменяет его без использования
                 LD A, (HL)
                 INC HL
                 ; обновление порога OtherLinkLimit для индекса связи, отличного от 1A
                 LD A, (HL)
-                LD (@ActionApplyParametersState.OtherLinkLimit), A
+                LD (ActionApplyParametersState.OtherLinkLimit), A
                 INC HL
                 ; применение поля 03 к аддитивному операнду общего кода
                 LD A, (HL)
-                LD (@ActionApplyParametersState.RegenPhaseStep), A
+                LD (ActionApplyParametersState.RegenPhaseStep), A
                 INC HL
                 ; обновление PairedLineStep фазового допуска двух линий прицела
                 LD A, (HL)
-                LD (@ActionApplyParametersState.PairedLineStep), A
+                LD (ActionApplyParametersState.PairedLineStep), A
                 INC HL
                 ; применение поля 05 ко второму аддитивному операнду общего кода
                 LD A, (HL)
-                LD (@ActionApplyParametersState.ThirdGaugeStep), A
+                LD (ActionApplyParametersState.ThirdGaugeStep), A
                 INC HL
                 ; применение одного поля 06 к порогу SpawnLowLimit и аддитивному операнду SpawnBiasBase
                 LD A, (HL)
-                LD (@ActionApplyParametersState.SpawnLowLimit), A
-                LD (@ActionApplyParametersState.SpawnBiasBase), A
+                LD (ActionApplyParametersState.SpawnLowLimit), A
+                LD (ActionApplyParametersState.SpawnBiasBase), A
                 INC HL
                 ; обновление операнда Class0RLimit, порога аппаратного R для класса 0
                 LD A, (HL)
-                LD (@ActionApplyParametersState.Class0RLimit), A
+                LD (ActionApplyParametersState.Class0RLimit), A
                 INC HL
                 ; обновление операнда RandomLowLimit, порога младшего байта Stream10 в банке 0
                 LD A, (HL)
-                LD (@ActionApplyParametersState.RandomLowLimit), A
+                LD (ActionApplyParametersState.RandomLowLimit), A
                 INC HL
                 ; обновление порога R обратной связи CheckAndToggleLinkedOverlay в банке 0
                 LD A, (HL)
-                LD (@ActionApplyParametersState.LinkedRLimit), A
+                LD (ActionApplyParametersState.LinkedRLimit), A
                 INC HL
                 ; обновление операнда Class3RLimit, порога аппаратного R для класса 3
                 LD A, (HL)
-                LD (@ActionApplyParametersState.Class3RLimit), A
+                LD (ActionApplyParametersState.Class3RLimit), A
                 INC HL
                 ; применение поля 0B к порогу SavedLowLimit
                 LD A, (HL)
-                LD (@ActionApplyParametersState.SavedLowLimit), A
+                LD (ActionApplyParametersState.SavedLowLimit), A
                 INC HL
                 ; применение поля 0C к маске SpawnValueMask
                 LD A, (HL)
-                LD (@ActionApplyParametersState.SpawnValueMask), A
+                LD (ActionApplyParametersState.SpawnValueMask), A
                 INC HL
                 ; применение поля 0D к операнду SpawnValueCap
                 LD A, (HL)
-                LD (@ActionApplyParametersState.SpawnValueCap), A
+                LD (ActionApplyParametersState.SpawnValueCap), A
                 INC HL
-                ; Установка значения SpawnField11 для новых записей, это же значение остаётся в A.
+                ; установка значения SpawnField11 для новых записей, это же значение остаётся в A.
                 LD A, (HL)
-                LD (@ActionApplyParametersState.SpawnField11), A
+                LD (ActionApplyParametersState.SpawnField11), A
                 RET
 
                 endmodule

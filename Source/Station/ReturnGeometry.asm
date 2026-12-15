@@ -1,10 +1,10 @@
                 module Station
                 module ReturnGeometry
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [интерактивная геометрия и стековые выходы](../../Docs/TrackGeometry.md)
-                ; Проверка входов [GeometryReturnEntriesVerification.json](../../Tools/Disasm/Reports/GeometryReturnEntriesVerification.json)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [интерактивная геометрия и стековые выходы](../../Docs/TrackGeometry.md)
+                ; проверка входов [GeometryReturnEntriesVerification.json](../../Tools/Disasm/Reports/GeometryReturnEntriesVerification.json)
                 ; -----------------------------------------
-                ; Возврат исходных регистров и исходного A с очисткой Carry через AND A
+                ; возврат исходных регистров и исходного A с очисткой Carry через AND A
                 ; исходная запись 4, файловые смещения #6A17..#6A1E
                 ; In:
                 ;   SP указывает на ранее созданный FPointerGuardFrame без вложенных слов
@@ -27,7 +27,7 @@ Entry:          POP BC
                 POP HL
                 POP AF
                 POP IX
-                ; очистка Carry и расчёт S,Z,P/V по восстановленному исходному A
+                ; очистка Carry и расчёт S, Z, P/V по восстановленному исходному A
                 AND A
                 RET
 

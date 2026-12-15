@@ -1,8 +1,8 @@
                 module Action
                 module ActivateParameterSet
-                ; Документация [алгоритм и проверка](../../Docs/ActionParameterActivation.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionParameterActivation.md)
                 ; -----------------------------------------
-                ; Выбор банка 0, применение набора параметров и обнуление двух слов и двух байтов состояния
+                ; выбор банка 0, применение набора параметров и обнуление двух слов и двух байтов состояния
                 ; исходная запись 17, общий код фиксированного банка 2, смещения #4C44..#4C5C
                 ; In:
                 ;   HL и AF входных аргументов не задают, DE и BC сохраняются, Parameters по 9BA4 содержит 15 полей
@@ -24,20 +24,20 @@
                 ;   Control.TemplateMode сбрасывает вход в шаблонную ветвь, Control.ThirdGate снимает запрет знака и класса 8
                 ; -----------------------------------------
                 ; выбор управляющего байта Bank0Value перед применением верхних адресов набора
-Entry:          LD A, @ActionParameterActivationConst.Bank0Value
+Entry:          LD A, ActionParameterActivationConst.Bank0Value
                 ; переключение верхнего окна настоящим OUT, записи 7FFD должны быть разрешены
-                CALL @Action.SelectMemoryPage.Entry
+                CALL Action.SelectMemoryPage.Entry
                 ; применение пятнадцатибайтового набора к адресам ACTION после выбора банка 0
-                CALL @Action.ApplyParameterSet.Entry
+                CALL Action.ApplyParameterSet.Entry
                 ; подготовка нулевого курсора для отключения обоих потоков AY
                 LD HL, #0000
-                LD (@ActionAyEffectState.CursorA), HL
-                LD (@ActionAyEffectsState.CursorB), HL
+                LD (ActionAyEffectState.CursorA), HL
+                LD (ActionAyEffectsState.CursorB), HL
                 ; подготовка нулевого байта и выходных A=00, F=44
                 XOR A
                 ; обновление Control.TemplateMode и Control.ThirdGate в фиксированном банке 2
-                LD (@ActionGlyphIndicatorState.Control.TemplateMode), A
-                LD (@ActionGlyphIndicatorState.Control.ThirdGate), A
+                LD (ActionGlyphIndicatorState.Control.TemplateMode), A
+                LD (ActionGlyphIndicatorState.Control.ThirdGate), A
                 RET
 
                 endmodule

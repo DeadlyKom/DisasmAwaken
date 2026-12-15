@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module ShowScreen
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; выбор видимой и отображённой в окне экранной страницы
                 ; In:
@@ -11,10 +11,10 @@
                 ;   BC, AF, отображение страниц
                 ; -----------------------------------------
                 ; сохранение видимого экрана и вычисление кода его страницы
-Entry:          LD (@ArchiveStartData.Page.Visible), A
+Entry:          LD (ArchiveStartData.Page.Visible), A
                 SLA A
-                OR @ArchiveStartConst.FirstScreenPage
-                JP @ArchiveStart.SelectPage.Dispatch
+                OR ArchiveStartConst.FirstScreenPage
+                JP ArchiveStart.SelectPage.Dispatch
 
                 endmodule
                 endmodule

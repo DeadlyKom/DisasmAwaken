@@ -1,5 +1,5 @@
                 module SaveSlotFileName
-                ; Документация [сохранения слотов](../../../Docs/SaveSlots.md)
+                ; документация [сохранения слотов](../../../Docs/SaveSlots.md)
                 ; проверка исходного адреса физического ключа SAVE
                 assert $ == #7530
 Entry:          FTrDosFileKey { { "SAVE1   " }, #73 }                           ; Name содержит SAVE, цифру и три пробела, Extension=s

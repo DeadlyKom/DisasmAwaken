@@ -1,6 +1,6 @@
                 module Save4MapAuxiliaryCodes
-                ; Документация [состояние дискового слота](../../../Docs/SavedStateLayout.md)
-                ; Смещения относятся к файлу, перенос в 983B выполняют исходные обработчики.
+                ; документация [состояние дискового слота](../../../Docs/SavedStateLayout.md)
+                ; смещения относятся к файлу, перенос в 983B выполняют исходные обработчики.
                 assert $ == #0168
 State:          FMapMarkerCodes {
                     #00,                                                        ; FMapMarkerCodes.ActiveCode, значение дискового слота

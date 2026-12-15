@@ -1,9 +1,9 @@
                 module Station
                 module HandleMissionHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [номер строки, Z и отдельный вход нажатия](../../Docs/MissionHover.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [номер строки, Z и отдельный вход нажатия](../../Docs/MissionHover.md)
                 ; -----------------------------------------
-                ; Вход наведения области миссии, хвостовое обновление подсветки двух строк
+                ; вход наведения области миссии, хвостовое обновление подсветки двух строк
                 ; исходная запись 4, файловые смещения #1145..#1147
                 ; In:
                 ;   тот же входной контекст и предусловия, что у UpdateMissionRowHover
@@ -20,7 +20,7 @@
                 ;   диспетчер нажатия использует EventHandler+3, это отдельный ProcessMissionAction.Entry по 6E9C
                 ;   описание наведения не считается разбором принятия или отмены миссии
                 ; -----------------------------------------
-Entry:          JP @Station.UpdateMissionRowHover.Entry
+Entry:          JP Station.UpdateMissionRowHover.Entry
 
                 endmodule
                 endmodule

@@ -48,7 +48,7 @@ def render(source,table):
         for index,line in enumerate(lines):
             for target,(_,address) in NAMED_TARGETS.items():
                 if line.partition(';')[0].strip()=='#'+format(address,'04X'):
-                    lines[index]=(' '*20+target).ljust(80)+';'+line.partition(';')[2]
+                    lines[index]=(' '*20+target.lstrip('@')).ljust(80)+';'+line.partition(';')[2]
                     count+=1
         assert count==len(NAMED_TARGETS)
         text='\n'.join(lines)+'\n'
@@ -65,13 +65,15 @@ def parse(text,table):
         assert clean.pop(0)==(name+':').ljust(16)+structure+' {'
         for index,(_,width,_) in enumerate(fields):
             value=clean.pop(0)
-            if value in NAMED_TARGETS:
-                assert module=='ActionKeyHandlerPointers' and name==NAMED_TARGETS[value][0]
+            target='@'+value.lstrip('@')
+            if target in NAMED_TARGETS:
+                assert module=='ActionKeyHandlerPointers' and name==NAMED_TARGETS[target][0]
             else:
                 assert re.fullmatch(r'#[0-9A-F]{'+str(2*width)+'}'+(',' if index+1<len(fields) else ''),value)
         assert clean.pop(0)=='}'
     assert clean==['assert $ == #'+format(origin(table)+end,'04X'),'endmodule']
-    for target,(_,address) in NAMED_TARGETS.items():text=text.replace(target,'#'+format(address,'04X'))
+    for target,(_,address) in NAMED_TARGETS.items():
+        text=re.sub(r'@?'+re.escape(target[1:])+r'(?![\w.])','#'+format(address,'04X'),text)
     return parse_records(text,table,origin(table))
 
 

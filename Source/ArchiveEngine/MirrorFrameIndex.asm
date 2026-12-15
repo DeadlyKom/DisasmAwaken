@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module MirrorFrameIndex
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [отражение индекса](../../Docs/ArchiveEngineAnimation.md#договор-отражения-индекса)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [отражение индекса](../../Docs/ArchiveEngineAnimation.md#договор-отражения-индекса)
                 ; -----------------------------------------
                 ; пересчёт индекса при смене направления между действиями 1 и 2
                 ; In:
@@ -23,9 +23,9 @@
                 ; -----------------------------------------
                 ; расчёт отражённого номера и проверка границы после байтового вычитания
 Entry:          LD A, #09
-                SUB (IX + @FArchiveEngineFighter.StepIndex)
+                SUB (IX + FArchiveEngineFighter.StepIndex)
                 CP #09
-                JR C, @ArchiveEngine.MirrorFrameIndex.StoreIndex                ; переход, если результат меньше девяти, использовать вычисленный индекс
+                JR C, ArchiveEngine.MirrorFrameIndex.StoreIndex                 ; переход, если результат меньше девяти, использовать вычисленный индекс
 
                 LD A, #08
 StoreIndex:     LD B, A

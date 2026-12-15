@@ -1,9 +1,9 @@
                 module Station
                 module SwitchItemContour
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [два индекса, порядок изменения Flags, одинаковые записи и защита указателя](../../Docs/ItemContourSwitch.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [два индекса, порядок изменения Flags, одинаковые записи и защита указателя](../../Docs/ItemContourSwitch.md)
                 ; -----------------------------------------
-                ; Сброс формы старого элемента, установка формы нового и две перерисовки центрируемых рамок
+                ; сброс формы старого элемента, установка формы нового и две перерисовки центрируемых рамок
                 ; исходная запись 4, файловые смещения #4806..#482C
                 ; In:
                 ;   HL - индекс старого FInterfaceItem, DE - индекс нового, индексы могут совпадать
@@ -35,35 +35,35 @@ Entry:          PUSH DE
                 ; сохранение старого индекса в DE, GetItemFlags изменит HL на адрес его поля
                 LD E, L
                 LD D, H
-                CALL @Station.GetItemFlags.Entry
+                CALL Station.GetItemFlags.Entry
                 ; сброс только бита выбора формы контура старой записи
-                RES @InterfaceFlags.FrameBit, (HL)
+                RES InterfaceFlags.FrameBit, (HL)
                 ; восстановление старого индекса из DE для полного рисователя
                 LD H, D
                 LD L, E
                 ; восстановление фона указателя и запрет его периодического изменения перед первым рисунком
-                CALL @Station.SuspendPointer.Entry
+                CALL Station.SuspendPointer.Entry
                 ; перерисовка старой рамки после сброса бита контура
-                CALL @Station.DrawCenteredItem.Entry
+                CALL Station.DrawCenteredItem.Entry
                 ; возобновление указателя после первого завершённого рисунка
-                CALL @Station.ResumePointer.Entry
+                CALL Station.ResumePointer.Entry
                 ; восстановление нового индекса из SavedNewIndex, первый этап больше не использует этот стековый слот
                 POP HL
                 ; сохранение нового индекса в DE перед получением адреса его Flags
                 LD E, L
                 LD D, H
-                CALL @Station.GetItemFlags.Entry
+                CALL Station.GetItemFlags.Entry
                 ; установка только бита выбора формы контура новой записи
-                SET @InterfaceFlags.FrameBit, (HL)
+                SET InterfaceFlags.FrameBit, (HL)
                 ; восстановление нового индекса в HL для второй перерисовки
                 LD H, D
                 LD L, E
                 ; повторный запрет указателя и восстановление его фона перед новым рисунком
-                CALL @Station.SuspendPointer.Entry
+                CALL Station.SuspendPointer.Entry
                 ; перерисовка новой рамки после установки бита контура
-                CALL @Station.DrawCenteredItem.Entry
+                CALL Station.DrawCenteredItem.Entry
                 ; возобновление указателя с сохранением AF второго текстового прохода
-                CALL @Station.ResumePointer.Entry
+                CALL Station.ResumePointer.Entry
                 RET
 
                 endmodule

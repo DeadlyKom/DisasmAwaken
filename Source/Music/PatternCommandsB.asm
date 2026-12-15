@@ -1,8 +1,8 @@
                 module Music
                 module PatternCommandsB
-                ; Документация [декодирование паттернов](../../Docs/MusicPattern.md)
+                ; документация [декодирование паттернов](../../Docs/MusicPattern.md)
                 ; -----------------------------------------
-                ; Внутренние входы нот, громкости, огибающей и выбора сэмпла и орнамента B
+                ; внутренние входы нот, громкости, огибающей и выбора сэмпла и орнамента B
                 ; исходная запись 10, файловые смещения #0989..#09E5
                 ; In:
                 ;   HL задаёт текущую страницу таблицы указателей, DE указывает следующие данные команды, BC=1020 на входах из декодера
@@ -28,57 +28,57 @@
                 ;   все входы и общие хвосты проверены в составе исходного декодера, отдельные произвольные состояния вне его условий не заявлены
                 ; -----------------------------------------
                 ; перенос преобразованного индекса ноты в ожидающий параметр, подготовка признака новой ноты
-Entry:          LD (@MusicChannelBRow.PendingNote), A
+Entry:          LD (MusicChannelBRow.PendingNote), A
                 XOR A
                 LD B, #01
-                JR @Music.PatternCommandsB.StoreEnable
+                JR Music.PatternCommandsB.StoreEnable
 
-SetVolume:      JR Z, @Music.PatternCommandsB.ReleaseNote                       ; переход, если код громкости равен нулю, выключить ноту по команде C0
+SetVolume:      JR Z, Music.PatternCommandsB.ReleaseNote                        ; переход, если код громкости равен нулю, выключить ноту по команде C0
 
                 ; расчёт байтового смещения строки громкости, код 1..15 умножается на 16
                 ADD A, A
                 ADD A, A
                 ADD A, A
                 ADD A, A
-                LD (@MusicChannelBRow.VolumeRow), A
-                JR @Music.DecodePatternB.ReadCommand
+                LD (MusicChannelBRow.VolumeRow), A
+                JR Music.DecodePatternB.ReadCommand
 
                 ; подготовка кода CPL для выключения канала при следующем переносе строки
 ReleaseNote:    LD A, #2F
                 ; сохранение NOP либо CPL и установка маркера переноса ноты H′=D′
-StoreEnable:    LD (@MusicChannelBRow.EnableCode), A
+StoreEnable:    LD (MusicChannelBRow.EnableCode), A
                 EXX
                 LD H, D
                 EXX
                 RET
 
-EnvelopeOrDelay:JR Z, @Music.PatternCommandsB.StoreEnvelope                     ; переход, если код огибающей равен нулю, снять её маску по команде B0
+EnvelopeOrDelay:JR Z, Music.PatternCommandsB.StoreEnvelope                      ; переход, если код огибающей равен нулю, снять её маску по команде B0
 
                 ; проверка кода B1 после уменьшения, ноль означает чтение длительности строки
                 DEC A
-                JR NZ, @Music.PatternCommandsB.ReadEnvelope                     ; переход, если код после DEC ненулевой, прочитать форму и период огибающей для B2..BF
+                JR NZ, Music.PatternCommandsB.ReadEnvelope                      ; переход, если код после DEC ненулевой, прочитать форму и период огибающей для B2..BF
 
                 ; чтение новой перезагрузки счётчика строки без нормализации нулевого значения
                 LD A, (DE)
-                LD (@MusicPatternState.RowDelayB), A
+                LD (MusicPatternState.RowDelayB), A
                 INC DE
-                JR @Music.DecodePatternB.ReadCommand
+                JR Music.DecodePatternB.ReadCommand
 
                 ; запись формы общей огибающей и чтение периода старшим байтом вперёд
-ReadEnvelope:   LD (@MusicEnvelopeState.Shape), A
+ReadEnvelope:   LD (MusicEnvelopeState.Shape), A
                 LD A, (DE)
                 INC DE
                 LD (#DF51), A
                 LD A, (DE)
                 INC DE
-                LD (@MusicEnvelopeState.Base), A
+                LD (MusicEnvelopeState.Base), A
                 LD A, #10
                 ; сохранение маски огибающей и установка маркера переноса орнамента B′=D′
-StoreEnvelope:  LD (@MusicChannelBRow.PendingEnvelope), A
+StoreEnvelope:  LD (MusicChannelBRow.PendingEnvelope), A
                 EXX
                 LD B, D
                 EXX
-                JR @Music.DecodePatternB.ReadCommand
+                JR Music.DecodePatternB.ReadCommand
 
                 ; расчёт адреса указателя орнамента, текущая страница H сохраняется
 OrnamentSample: ADD A, A
@@ -87,10 +87,10 @@ OrnamentSample: ADD A, A
                 LD C, (HL)
                 INC L
                 LD B, (HL)
-                LD (@MusicChannelBRow.PendingOrnament), BC
+                LD (MusicChannelBRow.PendingOrnament), BC
                 XOR A
                 ; перенос маски огибающей, подготовка орнамента и чтение сырого индекса сэмпла
-EnvelopeSample: LD (@MusicChannelBRow.PendingEnvelope), A
+EnvelopeSample: LD (MusicChannelBRow.PendingEnvelope), A
                 EXX
                 LD B, D
                 EXX
@@ -102,8 +102,8 @@ StoreSample:    ADD A, #A0
                 LD C, (HL)
                 INC L
                 LD B, (HL)
-                LD (@MusicChannelBRow.PendingSample), BC
-                ; JP @Music.DecodePatternB.Entry, продолжение в DecodePatternB.asm
+                LD (MusicChannelBRow.PendingSample), BC
+                ; JP Music.DecodePatternB.Entry, продолжение в DecodePatternB.asm
 
                 endmodule
                 endmodule

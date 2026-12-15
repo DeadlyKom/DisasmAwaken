@@ -1,13 +1,13 @@
                 module Action
                 module AdvanceObjectPhaseWait
-                ; Документация [алгоритм и проверка](../../Docs/ActionObjectPhaseWait.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionObjectPhaseWait.md)
                 ; -----------------------------------------
-                ; Обновление фазового счётчика и завершение ожидания по классу и компонентам
+                ; обновление фазового счётчика и завершение ожидания по классу и компонентам
                 ; исходная запись 17, адреса EFB5..F002
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступную FActionRecord
                 ;   полный ClassCode, SavedStateCode и старшие байты трёх Components читаемы, StateCode и OffsetScaleHigh доступны для записи
-                ;   PhaseGate является доступным для записи общим операндом LD A,n, исходное значение в бинарнике 11
+                ;   PhaseGate является доступным для записи общим операндом LD A, n, исходное значение в бинарнике 11
                 ;   читается Component0.High, для активной записи доступны остальные фазовые поля, класс, состояние и порог
                 ;   OffsetScaleLow и OffsetScaleHigh активной записи доступны для записи, ACTION банка 0 и общая RAM доступны
                 ;   действует договор ApplyObjectOffsetVector, шесть байтов под SP и внешний возврат не перекрывают его код, таблицы, операнды и результаты
@@ -45,7 +45,7 @@
                 ;   класс не меньше 08 даёт 11 M1 собственного префикса, без вращения и свёртки компонент
                 ;   для класса ниже 08 собственная стоимость 28+4*Gate+3*Gate*CanIncrement+NegCount+ChooseY+ChooseX+7*Release M1
                 ;   Gate исходный бит 0, CanIncrement проверка прежнего OffsetScaleHigh<0F, NegCount число отрицательных старших компонент
-                ;   ChooseY=1 при fold(Z)<fold(Y), ChooseX=1 при max(fold(Z),fold(Y))<fold(X), Release=1 при максимуме ниже 14, иначе признаки нулевые
+                ;   ChooseY=1 при fold(Z)<fold(Y), ChooseX=1 при max(fold(Z), fold(Y))<fold(X), Release=1 при максимуме ниже 14, иначе признаки нулевые
                 ;   эффективное слово V перед 6D06 содержит OffsetScaleLow на входе в PrepareObjectOffsetTransform в E и итоговый OffsetScaleHigh в D, это не входное DE всей процедуры
                 ;   Hold=1 при сохранении прежнего младшего масштаба, иначе 0, Small=1 при ClassCode<10, Different=1 при StateCode не равном 13, иначе соответствующий признак нулевой
                 ;   10, 13 и 80 в условиях полей обозначают шестнадцатеричные коды, числа M1 десятичные
@@ -62,60 +62,60 @@
                 ;   в полной композиции проверены регистры включая R, восемь банков, кратность присваиваний, отсутствие OUT и внешний RET
                 ;   полное произведение входов, точные T, IRQ и нативная игра не доказаны
                 ; -----------------------------------------
-                ; Проверка класса перед фазовым ожиданием.
-Entry:          LD A, (IX + @FActionRecord.ClassCode)
+                ; проверка класса перед фазовым ожиданием.
+Entry:          LD A, (IX + FActionRecord.ClassCode)
                 CP #08
-                JR NC, @Action.AdvanceObjectPhaseWait.ResumeState               ; переход, если класс не меньше 8, восстановить сохранённое состояние
+                JR NC, .ResumeState                                             ; переход, если класс не меньше 8, восстановить сохранённое состояние
 
-                ; Вращение фазового операнда и проверка его исходного младшего бита.
+                ; вращение фазового операнда и проверка его исходного младшего бита.
                 LD A, #11
                 RRCA
-                LD (@ActionObjectPhaseWaitState.PhaseGate), A
-                JR NC, @Action.AdvanceObjectPhaseWait.FoldX                     ; переход, если младший бит фазы был нулём, пропустить инкремент
+                LD (ActionObjectPhaseWaitState.PhaseGate), A
+                JR NC, .FoldX                                                   ; переход, если младший бит фазы был нулём, пропустить инкремент
 
-                ; Проверка насыщения счётчика перед инкрементом.
-                LD A, (IX + @FActionRecord.OffsetScaleHigh)
+                ; проверка насыщения счётчика перед инкрементом.
+                LD A, (IX + FActionRecord.OffsetScaleHigh)
                 CP #0F
-                JR NC, @Action.AdvanceObjectPhaseWait.FoldX                     ; переход, если счётчик не меньше 15, сохранить его
+                JR NC, .FoldX                                                   ; переход, если счётчик не меньше 15, сохранить его
 
                 INC A
-                LD (IX + @FActionRecord.OffsetScaleHigh), A
-                ; Свёртка старших байтов трёх компонент, отрицательные значения инвертируются.
-FoldX:          LD A, (IX + @FActionRecord.Components.Component0.High)
+                LD (IX + FActionRecord.OffsetScaleHigh), A
+                ; свёртка старших байтов трёх компонент, отрицательные значения инвертируются.
+.FoldX          LD A, (IX + FActionRecord.Components.Component0.High)
                 OR A
-                JP P, @Action.AdvanceObjectPhaseWait.SaveX                      ; переход, если старший байт X неотрицателен, сохранить его
+                JP P, .SaveX                                                    ; переход, если старший байт X неотрицателен, сохранить его
 
                 CPL
-SaveX:          LD C, A
-                LD A, (IX + @FActionRecord.Components.Component1.High)
+.SaveX          LD C, A
+                LD A, (IX + FActionRecord.Components.Component1.High)
                 OR A
-                JP P, @Action.AdvanceObjectPhaseWait.SaveY                      ; переход, если старший байт Y неотрицателен, сохранить его
+                JP P, .SaveY                                                    ; переход, если старший байт Y неотрицателен, сохранить его
 
                 CPL
-SaveY:          LD B, A
-                LD A, (IX + @FActionRecord.Components.Component2.High)
+.SaveY          LD B, A
+                LD A, (IX + FActionRecord.Components.Component2.High)
                 OR A
-                JP P, @Action.AdvanceObjectPhaseWait.CompareY                   ; переход, если старший байт глубины неотрицателен, сравнить его с Y
+                JP P, .CompareY                                                 ; переход, если старший байт глубины неотрицателен, сравнить его с Y
 
                 CPL
-                ; Поиск максимума свёрнутых компонент.
-CompareY:       CP B
-                JR NC, @Action.AdvanceObjectPhaseWait.CompareX                  ; переход, если глубина не меньше Y, сохранить текущий максимум
+                ; поиск максимума свёрнутых компонент.
+.CompareY       CP B
+                JR NC, .CompareX                                                ; переход, если глубина не меньше Y, сохранить текущий максимум
 
                 LD A, B
-CompareX:       CP C
-                JR NC, @Action.AdvanceObjectPhaseWait.CheckLimit                ; переход, если текущий максимум не меньше X, проверить порог ожидания
+.CompareX       CP C
+                JR NC, .CheckLimit                                              ; переход, если текущий максимум не меньше X, проверить порог ожидания
 
                 LD A, C
-                ; Проверка порога удержания состояния.
-CheckLimit:     CP #14
-                JP NC, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если максимум не меньше 20, сохранить состояние ожидания
+                ; проверка порога удержания состояния.
+.CheckLimit     CP #14
+                JP NC, Action.PrepareObjectOffsetTransform.Entry                ; переход, если максимум не меньше 20, сохранить состояние ожидания
 
-                ; Восстановление сохранённого состояния и сброс фазового счётчика записи.
-ResumeState:    LD A, (IX + @FActionRecord.SavedStateCode)
-                LD (IX + @FActionRecord.StateCode), A
-                LD (IX + @FActionRecord.OffsetScaleHigh), #00
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; восстановление сохранённого состояния и сброс фазового счётчика записи.
+.ResumeState    LD A, (IX + FActionRecord.SavedStateCode)
+                LD (IX + FActionRecord.StateCode), A
+                LD (IX + FActionRecord.OffsetScaleHigh), #00
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

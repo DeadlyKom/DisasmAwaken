@@ -1,10 +1,10 @@
                 module Intro
                 module AdvanceTexturePhases
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Подробный разбор [Intro.md](../../Docs/Intro.md)
-                ; Полный договор фаз [разбор](../../Docs/IntroGeneratedEffects.md#полные-договоры-обновления-фаз)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; подробный разбор [Intro.md](../../Docs/Intro.md)
+                ; полный договор фаз [разбор](../../Docs/IntroGeneratedEffects.md#полные-договоры-обновления-фаз)
                 ; -----------------------------------------
-                ; Обновление трёх фаз и четвёртого смещения по таблице #6400 в операндах текстурного обработчика
+                ; обновление трёх фаз и четвёртого смещения по таблице #6400 в операндах текстурного обработчика
                 ; исходная запись 3, файловые смещения #08F6..#0920
                 ; In:
                 ;   TexturePhases.PhaseA, PhaseB и PhaseC - три доступные записи FTexturePhase, действуют условия AdvanceParameters
@@ -30,30 +30,30 @@
                 ;   сверены все регистры кроме времени, восемь банков и кратность записей, полный совместный перебор и нативный показ не доказаны
                 ; -----------------------------------------
                 ; обновление трёх шестибайтовых состояний и встроенных фаз выборок
-Entry:          LD HL, @TexturePhases.PhaseA
-                CALL @Intro.AdvanceParameters.Entry
+Entry:          LD HL, TexturePhases.PhaseA
+                CALL Intro.AdvanceParameters.Entry
                 ; запись старшего байта новой PhaseA как младшего индекса выборки основной таблицы 94
-                LD (@IntroState.LookupHL), A
+                LD (IntroState.LookupHL), A
                 ; обновление независимой PhaseB для альтернативного указателя таблицы 95
-                LD HL, @TexturePhases.PhaseB
-                CALL @Intro.AdvanceParameters.Entry
-                LD (@IntroState.LookupBCAlt), A
+                LD HL, TexturePhases.PhaseB
+                CALL Intro.AdvanceParameters.Entry
+                LD (IntroState.LookupBCAlt), A
                 ; обновление независимой PhaseC для альтернативного указателя таблицы 96
-                LD HL, @TexturePhases.PhaseC
-                CALL @Intro.AdvanceParameters.Entry
-                LD (@IntroState.LookupHLAlt), A
-                ; чтение текущего курсора из изменяемого операнда LD HL,nn, исходное значение 6400
-                LD HL, @IntroTables.PhaseSamples
+                LD HL, TexturePhases.PhaseC
+                CALL Intro.AdvanceParameters.Entry
+                LD (IntroState.LookupHLAlt), A
+                ; чтение текущего курсора из изменяемого операнда LD HL, nn, исходное значение 6400
+                LD HL, IntroTables.PhaseSamples
                 ; расчёт следующего индекса таблицы с шагом три без переноса в номер страницы
                 INC L
                 INC L
                 INC L
                 ; сохранение следующего курсора в том же операнде для будущего вызова
-                LD (@IntroState.SampleCursor), HL
+                LD (IntroState.SampleCursor), HL
                 LD A, (HL)
                 ; расчёт четвёртого смещения, табличный байт делится на два без знака
                 SRL A
-                LD (@IntroState.LookupDEAlt), A
+                LD (IntroState.LookupDEAlt), A
                 RET
 
                 endmodule

@@ -1,5 +1,5 @@
                 module ActionRasterMode
-                ; Документация [физическое состояние линии](../../../Docs/ActionRasterWorkData.md)
+                ; документация [физическое состояние линии](../../../Docs/ActionRasterWorkData.md)
                 assert $ == #8D4E
                 ; -----------------------------------------
                 ; исходная физическая запись Value

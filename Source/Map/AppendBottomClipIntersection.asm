@@ -1,9 +1,9 @@
                 module Map
                 module AppendBottomClipIntersection
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [полный и кэшированный входы, старое деление и точный байтовый выход](../../Docs/ClipIntersections.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [полный и кэшированный входы, старое деление и точный байтовый выход](../../Docs/ClipIntersections.md)
                 ; -----------------------------------------
-                ; Добавление пересечения с нижней границей окна в выходной список
+                ; добавление пересечения с нижней границей окна в выходной список
                 ; исходная запись 7, файловые смещения #19A9..#19F3
                 ; In:
                 ;   MinX, MinY, MaxX, MaxY обозначают изменяемые операнды границ, исходно 0, 0, 255, 255
@@ -23,7 +23,7 @@
                 ;   BC соответствует DivideSigned32To16, его исходный BC берётся от ComputeBottomClipProduct либо от вызывающего UseProduct
                 ;   A и OutputSize равны (прежний OutputSize+2) modulo 256, F от второго INC L с сохранённым Carry ветви преобразования
                 ;   Carry равен 0 во всех ветвях X
-                ;   HL', DE', BC' сохранены, AF' соответствует DivideSigned32To16 с Carry от F перед начальным EX AF,AF'
+                ;   HL', DE', BC' сохранены, AF' соответствует DivideSigned32To16 с Carry от F перед начальным EX AF, AF'
                 ;   IXH сохраняет вход делителя, IXL равно числу отрицательных аргументов деления минус один по модулю 256
                 ;   IY, I и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
@@ -39,67 +39,67 @@
                 ;   выходные флаги относятся к размеру списка и преобразованию байта, они не являются статусом геометрического принятия сегмента
                 ; -----------------------------------------
                 ; расчёт собственного произведения перед последовательным входом UseProduct
-Entry:          CALL @Map.ComputeBottomClipProduct.Entry
+Entry:          CALL Map.ComputeBottomClipProduct.Entry
                 ; загрузка младшего слова кэшированного произведения в A и альтернативный A для деления
-UseProduct:     LD A, (@MapClipWork.BottomProduct.LowWord)
+UseProduct:     LD A, (MapClipWork.BottomProduct.LowWord)
                 EX AF, AF'
-                LD A, (@MapClipWork.BottomProduct.LowWord + 1)
-                LD HL, (@MapClipWork.SecondPoint.Y)
-                LD DE, (@MapClipWork.FirstPoint.Y)
+                LD A, (MapClipWork.BottomProduct.LowWord + 1)
+                LD HL, (MapClipWork.SecondPoint.Y)
+                LD DE, (MapClipWork.FirstPoint.Y)
                 ; очистка Carry перед расчётом полной разности координат для делителя
                 OR A
                 ; расчёт знакового делителя с исходным 16-битным оборачиванием
                 SBC HL, DE
                 EX DE, HL
-                LD HL, (@MapClipWork.BottomProduct.HighWord)
+                LD HL, (MapClipWork.BottomProduct.HighWord)
                 ; вычисление частного настоящим DivideSigned32To16 с его исходной обработкой знаков
-                CALL @Map.DivideSigned32To16.Entry
-                LD DE, (@MapClipWork.FirstPoint.X)
+                CALL Map.DivideSigned32To16.Entry
+                LD DE, (MapClipWork.FirstPoint.X)
                 ; прибавление исходной координаты первой точки к частному по модулю 65536
                 ADD HL, DE
                 ; проверка старшей части рассчитанной координаты перед преобразованием в выходной байт
                 LD A, H
                 AND A
-                JR Z, @Map.AppendBottomClipIntersection.StoreX                  ; переход, если старший X равен нулю, сохранить младший X без верхнего насыщения
+                JR Z, Map.AppendBottomClipIntersection.StoreX                   ; переход, если старший X равен нулю, сохранить младший X без верхнего насыщения
 
-                JP P, @Map.AppendBottomClipIntersection.ClampHighX              ; переход, если старший X положителен и ненулевой, ограничить X значением MaxX
+                JP P, Map.AppendBottomClipIntersection.ClampHighX               ; переход, если старший X положителен и ненулевой, ограничить X значением MaxX
 
                 ; чтение текущего байтового смещения для добавления двухбайтовой выходной точки
-                LD A, (@MapClipWork.OutputSize)
+                LD A, (MapClipWork.OutputSize)
                 LD L, A
-                LD H, @MapClipConst.OutputPage
+                LD H, MapClipConst.OutputPage
                 ; выбор изменяемой границы MinX, исходное значение операнда сохранено
-                LD (HL), @MapClipConst.MinCoordinate
+                LD (HL), MapClipConst.MinCoordinate
                 ; продвижение к байту Y той же выходной точки
                 INC L
                 ; выбор изменяемой границы MaxY, исходное значение операнда сохранено
-                LD (HL), @MapClipConst.ExcludedEnd
+                LD (HL), MapClipConst.ExcludedEnd
                 ; расчёт следующего байтового размера с оборачиванием внутри страницы F9
                 INC L
                 LD A, L
                 ; обновление OutputSize после записи двух байтов без проверки ёмкости страницы
-                LD (@MapClipWork.OutputSize), A
+                LD (MapClipWork.OutputSize), A
                 RET
 
                 ; выбор изменяемой границы MaxX, исходное значение операнда сохранено
-ClampHighX:     LD L, @MapClipConst.ExcludedEnd
+ClampHighX:     LD L, MapClipConst.ExcludedEnd
                 ; сохранение выходного X после нормированного ограничения
 StoreX:         LD E, L
                 ; чтение текущего байтового смещения для добавления двухбайтовой выходной точки
-                LD A, (@MapClipWork.OutputSize)
+                LD A, (MapClipWork.OutputSize)
                 LD L, A
-                LD H, @MapClipConst.OutputPage
+                LD H, MapClipConst.OutputPage
                 ; запись X выходной точки, значение рассчитанного байта E
                 LD (HL), E
                 ; продвижение к байту Y той же выходной точки
                 INC L
                 ; выбор изменяемой границы MaxY, исходное значение операнда сохранено
-                LD (HL), @MapClipConst.ExcludedEnd
+                LD (HL), MapClipConst.ExcludedEnd
                 ; расчёт следующего байтового размера с оборачиванием внутри страницы F9
                 INC L
                 LD A, L
                 ; обновление OutputSize после записи двух байтов без проверки ёмкости страницы
-                LD (@MapClipWork.OutputSize), A
+                LD (MapClipWork.OutputSize), A
                 RET
 
                 endmodule

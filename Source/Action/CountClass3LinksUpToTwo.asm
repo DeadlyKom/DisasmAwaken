@@ -1,13 +1,13 @@
                 module Action
                 module CountClass3LinksUpToTwo
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass3LinkCount.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass3LinkCount.md)
                 ; -----------------------------------------
-                ; Подсчёт до двух активных записей класса 3 с кодом 02 и совпадающей ссылкой
+                ; подсчёт до двух активных записей класса 3 с кодом 02 и совпадающей ссылкой
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #050C..#054D
                 ; In:
                 ;   HL, DE и AF входных аргументов не задают, BC задаёт сохраняемый начальный C до первой активной строки
                 ;   IX указывает запись с доступным Phase0OrLink, сравниваемый байт может иметь любое значение 0..FF
-                ;   список от Record00 имеет шаг FActionRecord, достижимы два совпадения либо маркер 80,80
+                ;   список от Record00 имеет шаг FActionRecord, достижимы два совпадения либо маркер 80, 80
                 ;   читаемые записи и перенесённый код доступны, CPU-стек содержит внешний возврат, IRQ не вмешиваются
                 ; Out:
                 ;   HL указывает байт 0 маркера при завершении списка либо байт 1 второй подходящей записи
@@ -30,67 +30,67 @@
                 ;   ошибочный возврат TR-DOS на 6300 попадает внутрь подсчёта без его штатной рамки и не входит в данный договор, модель останавливается перед этой командой
                 ;   проверены регистры включая R, отсутствие всех записей и восемь банков RAM, полный набор списков, игровая ёмкость, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Создание нулевого счётчика и позиции байта High перед первой записью.
+                ; создание нулевого счётчика и позиции байта High перед первой записью.
 Entry:          LD B, #00
-                LD HL, @ActionClass3CountConst.BeforeHigh
-                LD DE, @FActionRecord
-                JP @Action.CountClass3LinksUpToTwo.ScanNext
+                LD HL, ActionClass3CountConst.BeforeHigh
+                LD DE, FActionRecord
+                JP .ScanNext
 
-                ; Проверка полного Low после найденного High=80, это различает пропуск и маркер конца.
-CheckEnd:       DEC L
+                ; проверка полного Low после найденного High=80, это различает пропуск и маркер конца.
+.CheckEnd       DEC L
                 LD A, (HL)
-                CP @ActionClass3CountConst.EndLow
-                JR Z, @Action.CountClass3LinksUpToTwo.FinishCount               ; переход, если Low также равен 80, закончить подсчёт на маркере
+                CP ActionClass3CountConst.EndLow
+                JR Z, .FinishCount                                              ; переход, если Low также равен 80, закончить подсчёт на маркере
 
                 INC L
-                ; Поиск следующей записи с исходным шагом FActionRecord.
-ScanNext:       ADD HL, DE
+                ; поиск следующей записи с исходным шагом FActionRecord.
+.ScanNext       ADD HL, DE
                 LD A, (HL)
-                ; Проверка активности по полному High, значение 80 не трактуется как отдельный бит.
-                CP @ActionReuseConst.ReusableHigh
-                JR Z, @Action.CountClass3LinksUpToTwo.CheckEnd                  ; переход, если High равен 80, проверить Low на маркер конца
+                ; проверка активности по полному High, значение 80 не трактуется как отдельный бит.
+                CP ActionReuseConst.ReusableHigh
+                JR Z, .CheckEnd                                                 ; переход, если High равен 80, проверить Low на маркер конца
 
-                ; Сохранение младшего адреса активного High и переход к полному ClassCode в той же странице.
+                ; сохранение младшего адреса активного High и переход к полному ClassCode в той же странице.
                 LD A, L
                 LD C, A
-                ADD A, @FActionRecord.ClassCode-@FActionWord.High
+                ADD A, FActionRecord.ClassCode-FActionWord.High
                 LD L, A
                 LD A, (HL)
-                ; Проверка класса 3, нулевой и другие классы не учитываются.
-                CP @ActionPreferredRecordConst.Class3
+                ; проверка класса 3, нулевой и другие классы не учитываются.
+                CP ActionPreferredRecordConst.Class3
                 LD L, C
-                JR NZ, @Action.CountClass3LinksUpToTwo.ScanNext                 ; переход, если ClassCode отличается от 3, продолжить просмотр
+                JR NZ, .ScanNext                                                ; переход, если ClassCode отличается от 3, продолжить просмотр
 
-                ; Поиск StateCode от адреса High с последующим восстановлением исходного L.
+                ; поиск StateCode от адреса High с последующим восстановлением исходного L.
                 LD A, L
-                ADD A, @FActionRecord.StateCode-@FActionWord.High
+                ADD A, FActionRecord.StateCode-FActionWord.High
                 LD L, A
                 LD A, (HL)
-                ; Проверка полного числового кода 02 в StateCode.
-                CP @ActionClass0Const.LinkedState
+                ; проверка полного числового кода 02 в StateCode.
+                CP ActionClass0Const.LinkedState
                 LD L, C
-                JR NZ, @Action.CountClass3LinksUpToTwo.ScanNext                 ; переход, если StateCode отличается от 02, продолжить просмотр
+                JR NZ, .ScanNext                                                ; переход, если StateCode отличается от 02, продолжить просмотр
 
-                ; Поиск LinkedIndex для точного сравнения с Phase0OrLink указанной IX записи.
+                ; поиск LinkedIndex для точного сравнения с Phase0OrLink указанной IX записи.
                 LD A, L
-                ADD A, @FActionRecord.LinkedIndex-@FActionWord.High
+                ADD A, FActionRecord.LinkedIndex-FActionWord.High
                 LD L, A
-                ; По #6300 также возвращается TR-DOS при отсутствии STATIONF после шумового выхода.
+                ; по #6300 также возвращается TR-DOS при отсутствии STATIONF после шумового выхода.
                 LD A, (HL)
-                ; Проверка совпадения полных байтов, FF допускается так же, как любой другой код.
-                CP (IX + @FActionRecord.Phase0OrLink)
+                ; проверка совпадения полных байтов, FF допускается так же, как любой другой код.
+                CP (IX + FActionRecord.Phase0OrLink)
                 LD L, C
-                JR NZ, @Action.CountClass3LinksUpToTwo.ScanNext                 ; переход, если LinkedIndex не равен Phase0OrLink владельца, продолжить просмотр
+                JR NZ, .ScanNext                                                ; переход, если LinkedIndex не равен Phase0OrLink владельца, продолжить просмотр
 
-                ; Обновление счётчика и проверка насыщения на втором совпадении.
+                ; обновление счётчика и проверка насыщения на втором совпадении.
                 INC B
                 LD A, B
-                CP @ActionClass3CountConst.MaxCount
-                JR C, @Action.CountClass3LinksUpToTwo.ScanNext                  ; переход, если найдено меньше двух совпадений, продолжить просмотр
+                CP ActionClass3CountConst.MaxCount
+                JR C, .ScanNext                                                 ; переход, если найдено меньше двух совпадений, продолжить просмотр
 
-                ; Формирование окончательного A и флагов независимо от причины завершения просмотра.
-FinishCount:    LD A, B
-                CP @ActionClass3CountConst.MaxCount
+                ; формирование окончательного A и флагов независимо от причины завершения просмотра.
+.FinishCount    LD A, B
+                CP ActionClass3CountConst.MaxCount
                 RET
 
                 endmodule

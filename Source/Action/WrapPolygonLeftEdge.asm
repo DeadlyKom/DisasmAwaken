@@ -1,8 +1,8 @@
                 module Action
                 module WrapPolygonLeftEdge
-                ; Документация [алгоритм и проверка](../../Docs/ActionPolygonWrapLeft.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPolygonWrapLeft.md)
                 ; -----------------------------------------
-                ; Оборачивание обратного поиска к последней First кольца
+                ; оборачивание обратного поиска к последней First кольца
                 ; исходная запись 17, адреса D26B..D271
                 ; In:
                 ;   HL содержит страницу 90 и нулевой младший индекс после достижения начала кольца
@@ -23,10 +23,10 @@
                 ;   проверены точные регистры включая R и отсутствие записей RAM, полное игровое исполнение этим не доказывается
                 ;   точные T, IRQ, сборка и нативный запуск не проверены
                 ; -----------------------------------------
-                ; Чтение последнего нечётного индекса и продолжение обратного поиска в той же странице.
-Entry:          LD A, (@ActionPolygonPreparationState.LastIndex)
+                ; чтение последнего нечётного индекса и продолжение обратного поиска в той же странице.
+Entry:          LD A, (ActionPolygonPreparationState.LastIndex)
                 LD L, A
-                JP @Action.UpdatePolygonLeftEdge.ReadNextRow
+                JP Action.UpdatePolygonLeftEdge.ReadNextRow
 
                 endmodule
                 endmodule

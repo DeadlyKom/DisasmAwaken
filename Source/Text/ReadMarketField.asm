@@ -1,9 +1,9 @@
                 module Text
                 module ReadMarketField
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [путь от выбранной строки через суффикс к исходным обработчикам](../../Docs/MarketField.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [путь от выбранной строки через суффикс к исходным обработчикам](../../Docs/MarketField.md)
                 ; -----------------------------------------
-                ; Чтение количества рынка либо точечного свойства c, s, m
+                ; чтение количества рынка либо точечного свойства c, s, m
                 ; исходная запись 5, файловые смещения #026D..#0288
                 ; In:
                 ;   ScriptSelection.CargoRow и CargoBase доступны, IX у необязательного индекса либо точки
@@ -38,15 +38,15 @@ Entry:          EXX
                 ; выбор адреса за одной записью до таблицы свойств рынка
                 LD DE, #CA13
                 ; получение исходного байтового индекса из выбранной строки и смещения списка
-                CALL @Text.GetCargoIndex.Entry
+                CALL Text.GetCargoIndex.Entry
                 ; выбор внутреннего ReadStock для пути без точки, индекс снимается только суффиксными обработчиками
-                LD HL, @Text.ReadMarketField.ReadStock
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.ReadMarketField.ReadStock
+                JP Text.ParseFieldSuffix.Entry
 
                 ; расчёт двухбайтового смещения по полному HL без обрезания до байта
 ReadStock:      ADD HL, HL
                 ; выбор массива текущего рынка для прямого чтения количества
-                LD DE, @MarketRows.Row00.StockAndSaleBan
+                LD DE, MarketRows.Row00.StockAndSaleBan
                 ; расчёт адреса StockAndSaleBan с шестнадцатибитным оборачиванием
                 ADD HL, DE
                 LD A, (HL)

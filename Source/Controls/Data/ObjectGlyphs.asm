@@ -1,5 +1,5 @@
                 module ControlsObjectGlyphs
-                ; Документация [координаты и значки объектов](../../../Docs/ControlsObjectProjection.md)
+                ; документация [координаты и значки объектов](../../../Docs/ControlsObjectProjection.md)
                 assert $ == #E6BD
                 ; -----------------------------------------
                 ; исходная физическая запись BarI00

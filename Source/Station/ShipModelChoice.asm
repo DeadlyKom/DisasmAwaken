@@ -1,8 +1,8 @@
                 module Station
                 module ShipModelChoice
-                ; Документация [единица после RepaintAndFlag, строка FF, сброс описания, пять ключей и физический хвост удаления](../../Docs/ShipModelActions.md)
+                ; документация [единица после RepaintAndFlag, строка FF, сброс описания, пять ключей и физический хвост удаления](../../Docs/ShipModelActions.md)
                 ; -----------------------------------------
-                ; Пустая ветвь действия и отдельное применение выбранной строки с отложенной перерисовкой
+                ; пустая ветвь действия и отдельное применение выбранной строки с отложенной перерисовкой
                 ; исходная запись 4, файловые смещения #0A55..#0A7B
                 ; In:
                 ;   Entry не принимает параметров и сразу возвращается, ApplyChoice является отдельным входом по 67AA
@@ -35,28 +35,28 @@
 Entry:          RET
 
                 ; сохранение базового экрана в банке 7 и начало скрытого обновления состояния выбора
-ApplyChoice:    CALL @Station.BeginScreenUpdate.Entry
+ApplyChoice:    CALL Station.BeginScreenUpdate.Entry
                 ; выбор банка 4 перед изменением операнда номера модели
-                LD A, @ShipPreviewConst.PreviewPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, ShipPreviewConst.PreviewPage
+                CALL Station.SelectRamBank.Entry
                 ; чтение выбранной строки и проверка числового маркера отсутствия FF
-                LD A, (@PanelHoverState.ShipsRow)
-                CP @TradePanelConst.NoRow
-                JR Z, @Station.ShipModelChoice.ReturnBank0                      ; переход, если строка равна FF, сохранить прежний номер модели
+                LD A, (PanelHoverState.ShipsRow)
+                CP TradePanelConst.NoRow
+                JR Z, Station.ShipModelChoice.ReturnBank0                       ; переход, если строка равна FF, сохранить прежний номер модели
 
                 ; запись строки в существующий операнд LD A по E146 именно банка 4
-                LD (@D3DPreviewState.RowOperand), A
+                LD (D3DPreviewState.RowOperand), A
                 ; возврат окна RAM в банк станции 0 при сохранённом скрытом экране
-ReturnBank0:    LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectRamBank.Entry
+ReturnBank0:    LD A, StationIrqConst.StationPage
+                CALL Station.SelectRamBank.Entry
                 ; обнуление всего 16-битного начала описания независимо от наличия выбранной строки
                 LD HL, #0000
-                LD (@ModelDescriptionState.TopRow), HL
+                LD (ModelDescriptionState.TopRow), HL
                 ; возобновление указателя и возврат видимого базового экрана
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.EndScreenUpdate.Entry
                 ; установка отложенного запроса, новый кадр здесь не рисуется
                 LD A, #01
-                LD (@ShipPanelState.PendingRedraw), A
+                LD (ShipPanelState.PendingRedraw), A
                 RET
 
                 endmodule

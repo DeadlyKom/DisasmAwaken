@@ -1,5 +1,5 @@
                 module MarkerPhaseMasks
-                ; Документация [XOR-маркер буфера](../../../Docs/ControlsMarker.md)
+                ; документация [XOR-маркер буфера](../../../Docs/ControlsMarker.md)
                 assert $ == #F0ED
                 ; -----------------------------------------
                 ; исходная физическая запись Phase00

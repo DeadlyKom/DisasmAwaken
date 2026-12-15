@@ -1,8 +1,8 @@
                 module Controls
                 module RightClippedCircleCore
-                ; Документация [алгоритм и проверка](../../Docs/ControlsCircleKernels.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsCircleKernels.md)
                 ; -----------------------------------------
-                ; Двухфазное сужение с неподвижным правым краем до совпадения порога Aprime
+                ; двухфазное сужение с неподвижным правым краем до совпадения порога Aprime
                 ; исходная запись 22, банк 1, смещения #1833..#1924
                 ; In:
                 ;   HL задаёт правую границу строки растра 8000..8BFF, DE задаёт младший адрес левой границы E, D произвольный
@@ -29,38 +29,38 @@
                 ;   модели подтверждают достижимые состояния из описанных внешних входов и цепочки PUSH, произвольные входные ошибки и отдельные внутренние адреса не объявляются исчерпывающе проверенными
                 ;   полное произведение геометрии и рисунков, R целого ядра, кратность пиксельных записей, IRQ, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Проверка исходной геометрии перед первым заполнением, SavedAF уже лежит на CPU-стеке.
+                ; проверка исходной геометрии перед первым заполнением, SavedAF уже лежит на CPU-стеке.
 Entry:          LD A, E
                 AND #1F
                 CP #20
-                JR NC, @Controls.RightClippedCircleCore.EmptyReturn             ; переход, если остаток адреса по модулю 32 не меньше 32, исходная недостижимая ветвь завершения сохранена
+                JR NC, .EmptyReturn                                             ; переход, если остаток адреса по модулю 32 не меньше 32, исходная недостижимая ветвь завершения сохранена
 
-                ; Чтение Direction, нулевое значение выбирает движение вверх, единица движение вниз.
-                LD A, (@ControlsCircleWork.Value.Direction)
+                ; чтение Direction, нулевое значение выбирает движение вверх, единица движение вниз.
+                LD A, (ControlsCircleWork.Value.Direction)
                 AND A
-                JR NZ, @Controls.RightClippedCircleCore.CheckDown               ; переход, если Direction ненулевой, проверить нижний предел страницы
+                JR NZ, .CheckDown                                               ; переход, если Direction ненулевой, проверить нижний предел страницы
 
                 LD A, #7F
-                ; Проверка допуска верхнего прохода, старшая страница правого адреса должна быть больше 7F.
+                ; проверка допуска верхнего прохода, старшая страница правого адреса должна быть больше 7F.
                 CP H
-                JR C, @Controls.RightClippedCircleCore.SaveStack                ; переход, если правый адрес выше страницы 7F, начать заполнение
+                JR C, .SaveStack                                                ; переход, если правый адрес выше страницы 7F, начать заполнение
 
-                JR @Controls.RightClippedCircleCore.EmptyReturn
+                JR .EmptyReturn
 
-CheckDown:      LD A, #8B
-                ; Проверка допуска нижнего прохода, старшая страница правого адреса должна быть не больше 8B.
+.CheckDown      LD A, #8B
+                ; проверка допуска нижнего прохода, старшая страница правого адреса должна быть не больше 8B.
                 CP H
-                JR NC, @Controls.RightClippedCircleCore.SaveStack               ; переход, если правый адрес не выше страницы 8B, начать заполнение
+                JR NC, .SaveStack                                               ; переход, если правый адрес не выше страницы 8B, начать заполнение
 
-                ; Восстановление SavedAF и внешнего возврата без записи SavedSP и без рисования.
-EmptyReturn:    POP AF
+                ; восстановление SavedAF и внешнего возврата без записи SavedSP и без рисования.
+.EmptyReturn    POP AF
                 RET
 
-                ; Сохранение адреса SavedAF перед заполнением, этот стек нужен для обычного и нелокального выхода.
-SaveStack:      LD (@ControlsRasterStepState.SavedSP), SP
-SlowRow:        LD D, L
+                ; сохранение адреса SavedAF перед заполнением, этот стек нужен для обычного и нелокального выхода.
+.SaveStack      LD (ControlsRasterStepState.SavedSP), SP
+.SlowRow        LD D, L
                 LD L, E
-                ; Обновление левого крайнего байта, включающая маска B сохраняет границу, остальные биты получают рисунок IXL.
+                ; обновление левого крайнего байта, включающая маска B сохраняет границу, остальные биты получают рисунок IXL.
                 LD A, B
                 AND (HL)
                 LD (HL), A
@@ -69,108 +69,108 @@ SlowRow:        LD D, L
                 AND IXL
                 OR (HL)
                 LD (HL), A
-                ; Расчёт числа полных байтов между исключёнными крайними байтами, остаток по модулю два заполняется отдельно.
+                ; расчёт числа полных байтов между исключёнными крайними байтами, остаток по модулю два заполняется отдельно.
                 LD A, D
                 SUB E
                 DEC A
                 SRL A
-                JR NC, @Controls.RightClippedCircleCore.FillPairs               ; переход, если число полных байтов чётное, перейти к заполнению парами без одиночного байта
+                JR NC, .FillPairs                                               ; переход, если число полных байтов чётное, перейти к заполнению парами без одиночного байта
 
                 INC L
-                LD (@ControlsCircleKernelsState.RightOdd), A
+                LD (ControlsCircleKernelsState.RightOdd), A
                 LD A, IXL
                 LD (HL), A
                 LD A, #00
-FillPairs:      CALL @Controls.FillEvenSpan.Entry
-                JR @Controls.RightClippedCircleCore.NextRow
+.FillPairs      CALL Controls.FillEvenSpan.Entry
+                JR .NextRow
 
-NextRow:        JR NZ, @Controls.RightClippedCircleCore.SlowDown                ; переход, если Direction ненулевой, вызвать шаг вниз вместо шага вверх
+.NextRow        JR NZ, .SlowDown                                                ; переход, если Direction ненулевой, вызвать шаг вниз вместо шага вверх
 
-                CALL @Controls.AdvanceRasterUp.Entry
-                JR @Controls.RightClippedCircleCore.SlowY
+                CALL Controls.AdvanceRasterUp.Entry
+                JR .SlowY
 
-SlowDown:       CALL @Controls.AdvanceRasterDown.Entry
-                ; Расчёт новой вертикальной разности, два прибавления DEprime разделены увеличением только Eprime без переноса в Dprime.
-SlowY:          EXX
+.SlowDown       CALL Controls.AdvanceRasterDown.Entry
+                ; расчёт новой вертикальной разности, два прибавления DEprime разделены увеличением только Eprime без переноса в Dprime.
+.SlowY          EXX
                 ADD HL, DE
                 INC E
                 ADD HL, DE
                 BIT 7, H
                 EXX
-                JR NZ, @Controls.RightClippedCircleCore.ChoosePhase             ; переход, если вертикальная ошибка отрицательна, сохранить ширину и нарисовать следующую строку
+                JR NZ, .ChoosePhase                                             ; переход, если вертикальная ошибка отрицательна, сохранить ширину и нарисовать следующую строку
 
-                ; Сужение левого криволинейного края на один пиксель, перенос маски требует следующего байта E.
+                ; сужение левого криволинейного края на один пиксель, перенос маски требует следующего байта E.
                 SCF
                 RR B
-                JR C, @Controls.RightClippedCircleCore.SlowLeftByte             ; переход, если маска левого края перенесена за байт, увеличить адрес E
+                JR C, .SlowLeftByte                                             ; переход, если маска левого края перенесена за байт, увеличить адрес E
 
-                ; Расчёт первого приращения по X в альтернативных парах, код отрицательного X увеличивается по модулю байта.
-SlowX:          EXX
+                ; расчёт первого приращения по X в альтернативных парах, код отрицательного X увеличивается по модулю байта.
+.SlowX          EXX
                 ADD HL, BC
                 INC C
                 EX AF, AF'
-                ; Проверка порога Aprime по новому коду Cprime, совпадение снимает отсечение и передаёт второе приращение обычному ядру.
+                ; проверка порога Aprime по новому коду Cprime, совпадение снимает отсечение и передаёт второе приращение обычному ядру.
                 CP C
-                JR Z, @Controls.RightClippedCircleCore.ReleaseSlow              ; переход, если Aprime совпал с новым Cprime, снять отсечение в соответствующей фазе
+                JR Z, .ReleaseSlow                                              ; переход, если Aprime совпал с новым Cprime, снять отсечение в соответствующей фазе
 
                 EX AF, AF'
                 ADD HL, BC
                 BIT 7, H
                 EXX
-ChoosePhase:    JP NZ, @Controls.RightClippedCircleCore.SlowRow                 ; переход, если ошибка отрицательна, продолжить медленное заполнение текущей ширины
+.ChoosePhase    JP NZ, .SlowRow                                                 ; переход, если ошибка отрицательна, продолжить медленное заполнение текущей ширины
 
-                JR @Controls.RightClippedCircleCore.FastX
+                JR .FastX
 
-SlowLeftByte:   INC E
+.SlowLeftByte   INC E
                 LD A, L
                 SUB E
-                JR Z, @Controls.RightClippedCircleCore.Finish                   ; переход, если байтовые адреса краёв совпали, восстановить стек и завершить сечение
+                JR Z, .Finish                                                   ; переход, если байтовые адреса краёв совпали, восстановить стек и завершить сечение
 
                 LD B, #80
-                JR @Controls.RightClippedCircleCore.SlowX
+                JR .SlowX
 
-ReleaseSlow:    EX AF, AF'
-                JP @Controls.CircleRasterCore.FinishSlowX
+.ReleaseSlow    EX AF, AF'
+                JP Controls.CircleRasterCore.FinishSlowX
 
-ReleaseFast:    EX AF, AF'
-                JP @Controls.CircleRasterCore.FinishFastX
+.ReleaseFast    EX AF, AF'
+                JP Controls.CircleRasterCore.FinishFastX
 
-                ; Восстановление CPU-стека и SavedAF, активное состояние EXX намеренно не меняется.
-Finish:         LD SP, (@ControlsRasterStepState.SavedSP)
+                ; восстановление CPU-стека и SavedAF, активное состояние EXX намеренно не меняется.
+.Finish         LD SP, (ControlsRasterStepState.SavedSP)
                 POP AF
                 RET
 
-FastLeftByte:   INC E
+.FastLeftByte   INC E
                 LD A, L
                 SUB E
-                JR Z, @Controls.RightClippedCircleCore.Finish                   ; переход, если байтовые адреса краёв совпали, восстановить стек и завершить сечение
+                JR Z, .Finish                                                   ; переход, если байтовые адреса краёв совпали, восстановить стек и завершить сечение
 
                 LD B, #80
-                JR @Controls.RightClippedCircleCore.FastDifference
+                JR .FastDifference
 
-                ; Сужение левого криволинейного края на один пиксель, перенос маски требует следующего байта E.
-FastX:          SCF
+                ; сужение левого криволинейного края на один пиксель, перенос маски требует следующего байта E.
+.FastX          SCF
                 RR B
-                JR C, @Controls.RightClippedCircleCore.FastLeftByte             ; переход, если маска левого края перенесена за байт, увеличить адрес E
+                JR C, .FastLeftByte                                             ; переход, если маска левого края перенесена за байт, увеличить адрес E
 
-                ; Расчёт первого приращения по X в альтернативных парах, код отрицательного X увеличивается по модулю байта.
-FastDifference: EXX
+                ; расчёт первого приращения по X в альтернативных парах, код отрицательного X увеличивается по модулю байта.
+.FastDifference EXX
                 ADD HL, BC
                 INC C
-                JR Z, @Controls.RightClippedCircleCore.Finish                   ; переход, если код Cprime обернулся в ноль, выйти до второго прибавления и обратного EXX
+                JR Z, .Finish                                                   ; переход, если код Cprime обернулся в ноль, выйти до второго прибавления и обратного EXX
 
                 EX AF, AF'
-                ; Проверка порога Aprime по новому коду Cprime, совпадение снимает отсечение и передаёт второе приращение обычному ядру.
+                ; проверка порога Aprime по новому коду Cprime, совпадение снимает отсечение и передаёт второе приращение обычному ядру.
                 CP C
-                JR Z, @Controls.RightClippedCircleCore.ReleaseFast              ; переход, если Aprime совпал с новым Cprime, снять отсечение в соответствующей фазе
+                JR Z, .ReleaseFast                                              ; переход, если Aprime совпал с новым Cprime, снять отсечение в соответствующей фазе
 
                 EX AF, AF'
                 ADD HL, BC
                 BIT 7, H
                 EXX
-                JR Z, @Controls.RightClippedCircleCore.FastX                    ; переход, если ошибка неотрицательна, продолжить горизонтальное сужение до следующей строки
+                JR Z, .FastX                                                    ; переход, если ошибка неотрицательна, продолжить горизонтальное сужение до следующей строки
 
-                ; Подготовка вертикальной разности для следующей PUSH-строки, увеличение Eprime остаётся байтовым.
+                ; подготовка вертикальной разности для следующей PUSH-строки, увеличение Eprime остаётся байтовым.
                 EXX
                 ADD HL, DE
                 INC E
@@ -178,7 +178,7 @@ FastDifference: EXX
                 EXX
                 LD D, L
                 LD L, E
-                ; Обновление левого крайнего байта, включающая маска B сохраняет границу, остальные биты получают рисунок IXL.
+                ; обновление левого крайнего байта, включающая маска B сохраняет границу, остальные биты получают рисунок IXL.
                 LD A, B
                 AND (HL)
                 LD (HL), A
@@ -187,62 +187,62 @@ FastDifference: EXX
                 AND IXL
                 OR (HL)
                 LD (HL), A
-                ; Расчёт числа полных байтов между исключёнными крайними байтами, остаток по модулю два заполняется отдельно.
+                ; расчёт числа полных байтов между исключёнными крайними байтами, остаток по модулю два заполняется отдельно.
                 LD A, D
                 SUB E
                 DEC A
                 SRL A
-                JR NC, @Controls.RightClippedCircleCore.PushSpan                ; переход, если число полных байтов чётное, перейти к заполнению парами без одиночного байта
+                JR NC, .PushSpan                                                ; переход, если число полных байтов чётное, перейти к заполнению парами без одиночного байта
 
                 INC L
-                LD (@ControlsCircleKernelsState.RightFastOdd), A
+                LD (ControlsCircleKernelsState.RightFastOdd), A
                 LD A, IXL
                 LD (HL), A
                 LD A, #00
-                ; Расчёт смещения 16-A для выбора числа PUSH, сохранение краёв и создание пары одинаковых байтов рисунка в AF.
-PushSpan:       LD L, D
+                ; расчёт смещения 16-A для выбора числа PUSH, сохранение краёв и создание пары одинаковых байтов рисунка в AF.
+.PushSpan       LD L, D
                 SUB #11
                 CPL
-                LD (@ControlsCircleKernelsState.RightPushJump), A
+                LD (ControlsCircleKernelsState.RightPushJump), A
                 PUSH DE
                 LD E, IXL
                 LD D, E
                 PUSH DE
                 POP AF
                 POP DE
-                ; Замена CPU-стека адресом растра, изменённый JR направит исполнение в нужный хвост из шестнадцати PUSH.
+                ; замена CPU-стека адресом растра, изменённый JR направит исполнение в нужный хвост из шестнадцати PUSH.
                 LD SP, HL
-PushJump:       JR @Controls.RightClippedCircleCore.PushJump
+.PushJump       JR .PushJump
 
-                ; Динамическая цепочка, каждый PUSH записывает пару байтов рисунка справа налево, настоящий стек восстановит продолжение.
-Push16:         PUSH AF
-Push15:         PUSH AF
-Push14:         PUSH AF
-Push13:         PUSH AF
-Push12:         PUSH AF
-Push11:         PUSH AF
-Push10:         PUSH AF
-Push9:          PUSH AF
-Push8:          PUSH AF
-Push7:          PUSH AF
-Push6:          PUSH AF
-Push5:          PUSH AF
-Push4:          PUSH AF
-Push3:          PUSH AF
-Push2:          PUSH AF
-Push1:          PUSH AF
-                ; Чтение Direction, нулевое значение выбирает движение вверх, единица движение вниз.
-ResumeRows:     LD A, (@ControlsCircleWork.Value.Direction)
+                ; динамическая цепочка, каждый PUSH записывает пару байтов рисунка справа налево, настоящий стек восстановит продолжение.
+.Push16         PUSH AF
+.Push15         PUSH AF
+.Push14         PUSH AF
+.Push13         PUSH AF
+.Push12         PUSH AF
+.Push11         PUSH AF
+.Push10         PUSH AF
+.Push9          PUSH AF
+.Push8          PUSH AF
+.Push7          PUSH AF
+.Push6          PUSH AF
+.Push5          PUSH AF
+.Push4          PUSH AF
+.Push3          PUSH AF
+.Push2          PUSH AF
+.Push1          PUSH AF
+                ; чтение Direction, нулевое значение выбирает движение вверх, единица движение вниз.
+.ResumeRows     LD A, (ControlsCircleWork.Value.Direction)
                 AND A
-                ; Восстановление CPU-стека перед настоящим CALL шага строки, помощник может завершить весь рисователь.
-                LD SP, (@ControlsRasterStepState.SavedSP)
-                JR NZ, @Controls.RightClippedCircleCore.ResumeDown              ; переход, если Direction ненулевой, вызвать шаг вниз вместо шага вверх
+                ; восстановление CPU-стека перед настоящим CALL шага строки, помощник может завершить весь рисователь.
+                LD SP, (ControlsRasterStepState.SavedSP)
+                JR NZ, .ResumeDown                                              ; переход, если Direction ненулевой, вызвать шаг вниз вместо шага вверх
 
-                CALL @Controls.AdvanceRasterUp.Entry
-                JR @Controls.RightClippedCircleCore.FastX
+                CALL Controls.AdvanceRasterUp.Entry
+                JR .FastX
 
-ResumeDown:     CALL @Controls.AdvanceRasterDown.Entry
-                JR @Controls.RightClippedCircleCore.FastX
+.ResumeDown     CALL Controls.AdvanceRasterDown.Entry
+                JR .FastX
 
                 endmodule
                 endmodule

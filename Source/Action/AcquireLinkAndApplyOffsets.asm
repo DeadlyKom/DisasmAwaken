@@ -1,8 +1,8 @@
                 module Action
                 module AcquireLinkAndApplyOffsets
-                ; Документация [алгоритм и проверка](../../Docs/ActionAcquireLocalState.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionAcquireLocalState.md)
                 ; -----------------------------------------
-                ; Выбор связи и попытка создания дочерних записей перед обязательным расчётом локальных смещений
+                ; выбор связи и попытка создания дочерних записей перед обязательным расчётом локальных смещений
                 ; исходная запись 17, адреса F6BD..F6CC
                 ; In:
                 ;   IX указывает активную FActionRecord, доступны поля связи, запроса детей и локальных фаз
@@ -30,19 +30,19 @@
                 ;   73984 сценария проверили реальные допуск, выбор, создание детей, коэффициенты и три умножителя до полного внешнего RET
                 ;   точные регистры, флаги, R, восемь банков и все записи сверены, полное произведение входов, IRQ, сборка и нативный запуск не выполнялись
                 ; -----------------------------------------
-                ; Проверка разрешённого класса и наличия непропущенного байта в списке перед выбором связи.
-Entry:          CALL @Action.CheckCandidateListReady.Entry
-                JR Z, @Action.ApplyRecordLocalOffsets.Entry                     ; переход, если допуск вернул Z, пропустить выбор связи и детей, выполнить общий хвост локальных фаз
+                ; проверка разрешённого класса и наличия непропущенного байта в списке перед выбором связи.
+Entry:          CALL Action.CheckCandidateListReady.Entry
+                JR Z, Action.ApplyRecordLocalOffsets.Entry                      ; переход, если допуск вернул Z, пропустить выбор связи и детей, выполнить общий хвост локальных фаз
 
-                ; Выбор ближайшей доступной записи, при отсутствии доступных записей возвращается прежний ChosenIndex.
-                CALL @Action.FindNearestListedRecord.Entry
-                ; Обновление связи родителя фактическим результатом выбора, отдельной проверки нового кандидата нет.
-                LD (IX + @FActionRecord.LinkedIndex), A
-                ; Подготовка начального состояния 0E для детей, состояние родителя этой загрузкой не изменяется.
-                LD A, @ActionTargetTransitionConst.LinkedState
-                ; Попытка создания дочерних записей, после возврата всегда продолжается общий хвост по F6CD.
-                CALL @Action.SpawnLinkedClass9Records.Entry
-                ; JP @Action.ApplyRecordLocalOffsets.Entry, продолжение в ApplyRecordLocalOffsets.asm
+                ; выбор ближайшей доступной записи, при отсутствии доступных записей возвращается прежний ChosenIndex.
+                CALL Action.FindNearestListedRecord.Entry
+                ; обновление связи родителя фактическим результатом выбора, отдельной проверки нового кандидата нет.
+                LD (IX + FActionRecord.LinkedIndex), A
+                ; подготовка начального состояния 0E для детей, состояние родителя этой загрузкой не изменяется.
+                LD A, ActionTargetTransitionConst.LinkedState
+                ; попытка создания дочерних записей, после возврата всегда продолжается общий хвост по F6CD.
+                CALL Action.SpawnLinkedClass9Records.Entry
+                ; JP Action.ApplyRecordLocalOffsets.Entry, продолжение в ApplyRecordLocalOffsets.asm
 
                 endmodule
                 endmodule

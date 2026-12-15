@@ -1,8 +1,8 @@
                 module Controls
                 module DrawBcdCounter
-                ; Документация [алгоритм и проверка](../../Docs/ControlsBcdCounter.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsBcdCounter.md)
                 ; -----------------------------------------
-                ; Вывод младшей BCD-пары и старших пар, выбранных цепочкой переносов
+                ; вывод младшей BCD-пары и старших пар, выбранных цепочкой переносов
                 ; исходная запись 23, банк 1, смещения #1664..#16A9
                 ; In:
                 ;   HL содержит младшие четыре десятичные цифры, DE старшие четыре в упакованном BCD
@@ -25,7 +25,7 @@
                 ; вывод младшей тетрады L в правой колонке младшей пары
 Entry:          LD A, L
                 LD C, #2F
-                CALL @Controls.DrawCounterNibble.Entry
+                CALL Controls.DrawCounterNibble.Entry
                 ; перестановка тетрад L для вывода старшей цифры той же пары
                 LD A, L
                 RRCA
@@ -33,49 +33,49 @@ Entry:          LD A, L
                 RRCA
                 RRCA
                 LD C, #2E
-                CALL @Controls.DrawCounterNibble.Entry
+                CALL Controls.DrawCounterNibble.Entry
                 ; проверка переноса из младшей пары перед обновлением H
                 BIT 0, B
                 RET Z                                                           ; выход, если бит 0 маски сброшен, старшие пары не изменились
 
                 LD A, H
                 LD C, #2C
-                CALL @Controls.DrawCounterNibble.Entry
+                CALL Controls.DrawCounterNibble.Entry
                 LD A, H
                 RRCA
                 RRCA
                 RRCA
                 RRCA
                 LD C, #2B
-                CALL @Controls.DrawCounterNibble.Entry
+                CALL Controls.DrawCounterNibble.Entry
                 ; проверка переноса из второй пары перед обновлением E
                 BIT 1, B
                 RET Z                                                           ; выход, если бит 1 маски сброшен, две старшие пары не изменились
 
                 LD A, E
                 LD C, #29
-                CALL @Controls.DrawCounterNibble.Entry
+                CALL Controls.DrawCounterNibble.Entry
                 LD A, E
                 RRCA
                 RRCA
                 RRCA
                 RRCA
                 LD C, #28
-                CALL @Controls.DrawCounterNibble.Entry
+                CALL Controls.DrawCounterNibble.Entry
                 ; проверка переноса из третьей пары перед обновлением D
                 BIT 2, B
                 RET Z                                                           ; выход, если бит 2 маски сброшен, старшая пара не изменилась
 
                 LD A, D
                 LD C, #27
-                CALL @Controls.DrawCounterNibble.Entry
+                CALL Controls.DrawCounterNibble.Entry
                 LD A, D
                 RRCA
                 RRCA
                 RRCA
                 RRCA
                 LD C, #26
-                ; JP @Controls.DrawCounterNibble.Entry, продолжение в DrawCounterNibble.asm
+                ; JP Controls.DrawCounterNibble.Entry, продолжение в DrawCounterNibble.asm
 
                 endmodule
                 endmodule

@@ -1,11 +1,11 @@
                 module Music
                 module CommitEnvelopeSlide
-                ; Документация [подготовка огибающей](../../Docs/MusicEnvelopeStaging.md)
+                ; документация [подготовка огибающей](../../Docs/MusicEnvelopeStaging.md)
                 ; -----------------------------------------
-                ; Фиксация шага и задержки скольжения огибающей перед продолжением разбора канала A
+                ; фиксация шага и задержки скольжения огибающей перед продолжением разбора канала A
                 ; исходная запись 10, файловые смещения #0470..#047E
                 ; In:
-                ;   HL=шаг скольжения огибающей, DE задаёт E=18 в штатном пути после LD DE,0618
+                ;   HL=шаг скольжения огибающей, DE задаёт E=18 в штатном пути после LD DE, 0618
                 ;   BC и AF не задают иных аргументов, Delay содержит байт задержки команды
                 ;   банк MUZ1 доступен для записи, прерывания запрещены согласно кадровому входу
                 ; Out:
@@ -21,15 +21,15 @@
                 ;   контракт задан на границе блока, общего возвращаемого значения тика он не определяет
                 ; -----------------------------------------
                 ; обновление шага, который последующие кадры прибавляют к смещению огибающей
-Entry:          LD (@MusicEnvelopeState.SlideStep), HL
+Entry:          LD (MusicEnvelopeState.SlideStep), HL
                 ; чтение задержки и одновременный запуск счётчика с подготовкой его перезагрузки
                 LD A, #00
-                LD (@MusicEnvelopeState.SlideCounter), A
-                LD (@MusicEnvelopeState.SlideReload), A
+                LD (MusicEnvelopeState.SlideCounter), A
+                LD (MusicEnvelopeState.SlideReload), A
                 ; выключение однократной команды восстановлением JR из штатного E=18
                 LD A, E
-                LD (@MusicEnvelopeState.SlideGate), A
-                ; JP @Music.AdvancePatternA.Entry, продолжение в AdvancePatternA.asm
+                LD (MusicEnvelopeState.SlideGate), A
+                ; JP Music.AdvancePatternA.Entry, продолжение в AdvancePatternA.asm
 
                 endmodule
                 endmodule

@@ -1,5 +1,5 @@
                 module PreviewPrimitivesSofist
-                ; Документация [грани и линии моделей](../../../../Docs/PreviewModelPrimitiveStreams.md)
+                ; документация [грани и линии моделей](../../../../Docs/PreviewModelPrimitiveStreams.md)
                 assert $ == #F2E3
 Primitive00:    FActionModelPrimitive4 {
                     #24,                                                        ; Header, режим заполнения и число точек

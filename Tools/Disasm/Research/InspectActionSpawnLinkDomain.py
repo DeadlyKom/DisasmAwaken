@@ -18,7 +18,7 @@ def main():
         for number, line in enumerate(lines, 1):
             code = line.split(';', 1)[0].strip()
             # Поиск только явно именованных прямых записей, LDIR и числовые адреса сюда не входят.
-            if re.search(r'\bLD\s+\((?:IX|IY)\s*\+\s*@FActionRecord\.(LinkedIndex|LinkOverride)\),', code):
+            if re.search(r'\bLD\s+\((?:IX|IY)\s*\+\s*@?FActionRecord\.(LinkedIndex|LinkOverride)\),', code):
                 field = 'LinkOverride' if '.LinkOverride)' in code else 'LinkedIndex'
                 writers.append(dict(path=path.relative_to(ROOT).as_posix(), line=number, field=field, instruction=code))
                 selected.append(number)

@@ -1,9 +1,9 @@
                 module Map
                 module DrawClippedArcPair
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [входы, байтовые счётчики, общий кадр и границы моделей](../../Docs/ArcKernel.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [входы, байтовые счётчики, общий кадр и границы моделей](../../Docs/ArcKernel.md)
                 ; -----------------------------------------
-                ; Проходы вниз и вверх от исходной строки с выбором начального одиночного края
+                ; проходы вниз и вверх от исходной строки с выбором начального одиночного края
                 ; исходная запись 7, файловые смещения #2228..#2247
                 ; In:
                 ;   DE - бит 0 E выбирает левый начальный край при единице и правый при нуле, BC - B исходное смещение для предела
@@ -31,30 +31,30 @@
                 ; -----------------------------------------
                 ; расчёт байтового предела C' из B и изменяемого HalfX-2
 Entry:          LD A, B
-                SUB @MapArcConst.InitialBias
+                SUB MapArcConst.InitialBias
                 ; перенос подготовленного предела в A', общий вход UseLimit принимает его в основном A
 UseLimit:       EX AF, AF'
                 ; проверка младшего бита именно входного E для выбора начального края
                 BIT 0, E
-                JR Z, @Map.DrawClippedArcPair.UseRightEdge                      ; переход, если бит 0 входного E сброшен, начать с правого края
+                JR Z, Map.DrawClippedArcPair.UseRightEdge                       ; переход, если бит 0 входного E сброшен, начать с правого края
 
                 ; подготовка левого края исходной строки для прохода вниз
-                CALL @Map.PrepareArcLeftEdge.Entry
+                CALL Map.PrepareArcLeftEdge.Entry
                 ; инверсия прохода от левого края вниз с сохранением AF подготовки
-                CALL @Map.DrawArcLeftDown.Entry
+                CALL Map.DrawArcLeftDown.Entry
                 ; повторная подготовка того же исходного левого края для прохода вверх
-                CALL @Map.PrepareArcLeftEdge.Entry
+                CALL Map.PrepareArcLeftEdge.Entry
                 ; завершение пары проходом вверх с обычным адресом возврата всей процедуры
-                JP @Map.DrawArcLeftUp.Entry
+                JP Map.DrawArcLeftUp.Entry
 
                 ; подготовка правого края исходной строки для прохода вниз
-UseRightEdge:   CALL @Map.PrepareArcRightEdge.Entry
+UseRightEdge:   CALL Map.PrepareArcRightEdge.Entry
                 ; инверсия прохода от правого края вниз
-                CALL @Map.DrawArcRightDown.Entry
+                CALL Map.DrawArcRightDown.Entry
                 ; повторная подготовка исходного правого края перед движением вверх
-                CALL @Map.PrepareArcRightEdge.Entry
+                CALL Map.PrepareArcRightEdge.Entry
                 ; завершение пары правым проходом вверх без нового адреса возврата
-                JP @Map.DrawArcRightUp.Entry
+                JP Map.DrawArcRightUp.Entry
 
                 endmodule
                 endmodule

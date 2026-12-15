@@ -1,9 +1,9 @@
                 module Station
                 module Interrupt
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [прерывание, отдельный стек и восстановление цепочки RET](../../Docs/StationInterrupt.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [прерывание, отдельный стек и восстановление цепочки RET](../../Docs/StationInterrupt.md)
                 ; -----------------------------------------
-                ; Обслуживание ввода, указателя, музыки и BCD-счётчика с восстановлением CPU-контекста и стека рисователя
+                ; обслуживание ввода, указателя, музыки и BCD-счётчика с восстановлением CPU-контекста и стека рисователя
                 ; исходная запись 4, файловые смещения #3AEA..#3C12
                 ; In:
                 ;   на CPU-стеке уже сохранён аппаратный адрес продолжения, оба байта доступны до смены SP
@@ -39,9 +39,9 @@
                 ; запрет повторного IRQ до завершения восстановления контекста и цепочки RET
 Entry:          DI
                 ; сохранение адреса аппаратного слова PC в изменяемом операнде SavedSP
-                LD (@StationIrqState.SavedSP), SP
+                LD (StationIrqState.SavedSP), SP
                 ; выбор исходной вершины отдельного стека ISR над StationIrqData.Storage
-                LD SP, @StationIrqData.StackTop
+                LD SP, StationIrqData.StackTop
                 ; создание физического кадра с основными, индексными и альтернативными регистрами
                 PUSH IX
                 PUSH IY
@@ -56,37 +56,37 @@ Entry:          DI
                 PUSH DE
                 PUSH BC
                 ; сохранение входной тени страницы поверх регистрового кадра
-                LD A, (@StationState.CurrentPage)
+                LD A, (StationState.CurrentPage)
                 PUSH AF
                 ; выбор станционного банка 0 с сохранением старших битов тени и установкой ROM 1
-                LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, StationIrqConst.StationPage
+                CALL Station.SelectRamBank.Entry
                 ; очистка шести общих входных флагов перед последовательными опросами
-                CALL @Station.ClearInputFlags.Entry
-                CALL @Station.PollJoystick.Entry
-                CALL @Station.PollKeys.Entry
-                CALL @Station.PollMouse.Entry
+                CALL Station.ClearInputFlags.Entry
+                CALL Station.PollJoystick.Entry
+                CALL Station.PollKeys.Entry
+                CALL Station.PollMouse.Entry
                 ; чтение запрета рисования указателя из изменяемого операнда
                 LD A, #00
                 ; проверка запрета обновления после обработки всех источников ввода
                 OR A
-                JR NZ, @Station.Interrupt.ServiceSound                          ; переход, если UpdateBlocked ненулевой, пропустить UpdatePointer
+                JR NZ, Station.Interrupt.ServiceSound                           ; переход, если UpdateBlocked ненулевой, пропустить UpdatePointer
 
-                CALL @Station.UpdatePointer.Entry
+                CALL Station.UpdatePointer.Entry
                 ; чтение целого кода музыкального режима, только #81 выбирает тик проигрывателя
-ServiceSound:   LD A, (@StationIrqState.MusicMode)
+ServiceSound:   LD A, (StationIrqState.MusicMode)
                 ; проверка специального кода музыкального режима
-                CP @StationIrqConst.MusicMode
-                JR Z, @Station.Interrupt.MusicMode                              ; переход, если режим равен #81, обслужить музыкальную ветвь
+                CP StationIrqConst.MusicMode
+                JR Z, Station.Interrupt.MusicMode                               ; переход, если режим равен #81, обслужить музыкальную ветвь
 
                 LD C, A
                 ; чтение прежнего операнда сравнения музыкальной ветви
-                LD A, (@StationIrqState.ModeOperand)
+                LD A, (StationIrqState.ModeOperand)
                 ; проверка равенства текущего режима C и прежнего операнда A
                 CP C
                 ; повторная запись прежнего A, текущий немузыкальный режим C здесь не сохраняется
-                LD (@StationIrqState.ModeOperand), A
-                JR Z, @Station.Interrupt.ClockTick                              ; переход, если текущий режим совпал с прежним операндом, пропустить глушение AY
+                LD (StationIrqState.ModeOperand), A
+                JR Z, Station.Interrupt.ClockTick                               ; переход, если текущий режим совпал с прежним операндом, пропустить глушение AY
 
                 ; выбор регистра 7 AY перед сохранением его прежнего значения
                 LD BC, #FFFD
@@ -94,7 +94,7 @@ ServiceSound:   LD A, (@StationIrqState.MusicMode)
                 OUT (C), A
                 IN A, (C)
                 ; сохранение прежнего микшера в изменяемом операнде будущего восстановления
-                LD (@StationIrqState.SavedMixer), A
+                LD (StationIrqState.SavedMixer), A
                 ; выбор значения #FF для закрытия всех тоновых и шумовых каналов микшером
                 LD A, B
                 LD B, #BF
@@ -121,13 +121,13 @@ ServiceSound:   LD A, (@StationIrqState.MusicMode)
                 XOR A
                 LD B, #BF
                 OUT (C), A
-                JR @Station.Interrupt.ClockTick
+                JR Station.Interrupt.ClockTick
 
                 ; сравнение режима #81 с прежним изменяемым операндом
 MusicMode:      CP #00
                 ; сохранение #81 в том же операнде независимо от результата сравнения
-                LD (@StationIrqState.ModeOperand), A
-                JR Z, @Station.Interrupt.PlayMusic                              ; переход, если прежний операнд уже равен #81, пропустить восстановление микшера
+                LD (StationIrqState.ModeOperand), A
+                JR Z, Station.Interrupt.PlayMusic                               ; переход, если прежний операнд уже равен #81, пропустить восстановление микшера
 
                 ; выбор регистра 7 AY перед восстановлением сохранённого микшера
                 LD BC, #FFFD
@@ -138,85 +138,85 @@ MusicMode:      CP #00
                 LD A, #00
                 OUT (C), A
                 ; выбор банка 3 музыкального проигрывателя с установкой ROM 1
-PlayMusic:      LD A, @StationIrqConst.MusicPage
-                CALL @Station.SelectRamBank.Entry
+PlayMusic:      LD A, StationIrqConst.MusicPage
+                CALL Station.SelectRamBank.Entry
                 ; вызов кадрового входа PlayFrame выбранного музыкального банка
-                CALL @Music.PlayFrame.Entry
+                CALL Music.PlayFrame.Entry
                 ; чтение текущего делителя обслуживания BCD-цепочки
-ClockTick:      LD A, @StationIrqConst.ReloadFrames
+ClockTick:      LD A, StationIrqConst.ReloadFrames
                 ; расчёт следующего делителя с байтовым переполнением при исходном нуле
                 DEC A
                 ; обновление изменяемого операнда делителя до проверки его нулевого результата
-                LD (@StationIrqState.Divider), A
-                JR NZ, @Station.Interrupt.RestoreContext                        ; переход, если делитель ещё ненулевой, пропустить BCD-цепочку
+                LD (StationIrqState.Divider), A
+                JR NZ, Station.Interrupt.RestoreContext                         ; переход, если делитель ещё ненулевой, пропустить BCD-цепочку
 
                 ; перезагрузка исходного интервала 50 вызовов после достижения нуля
-                LD A, @StationIrqConst.ReloadFrames
-                LD (@StationIrqState.Divider), A
+                LD A, StationIrqConst.ReloadFrames
+                LD (StationIrqState.Divider), A
                 ; чтение низшей упакованной десятичной пары
-                LD A, (@StationTimer.Counter + FStationBcdCounter.Low)
+                LD A, (StationTimer.Counter + FStationBcdCounter.Low)
                 ; расчёт следующей низшей пары с последующей десятичной коррекцией
                 ADD A, #01
                 DAA
-                LD (@StationTimer.Counter + FStationBcdCounter.Low), A
+                LD (StationTimer.Counter + FStationBcdCounter.Low), A
                 ; подготовка Pulse=1 при переносе низшей пары, иначе значение уменьшается до нуля
                 LD A, #01
-                JR C, @Station.Interrupt.StorePulse                             ; переход, если низшая BCD-пара дала перенос, сохранить Pulse=1
+                JR C, Station.Interrupt.StorePulse                              ; переход, если низшая BCD-пара дала перенос, сохранить Pulse=1
 
                 DEC A
                 ; обновление запроса периодического прохода MainLoop только на срабатывании делителя
-StorePulse:     LD (@StationIrqState.Pulse), A
+StorePulse:     LD (StationIrqState.Pulse), A
                 ; чтение следующей пары BCD перед прибавлением переноса
-                LD A, (@StationTimer.Counter + FStationBcdCounter.MidLow)
+                LD A, (StationTimer.Counter + FStationBcdCounter.MidLow)
                 ; расчёт второй пары с переносом низшей и десятичной коррекцией
                 ADC A, #00
                 DAA
-                LD (@StationTimer.Counter + FStationBcdCounter.MidLow), A
+                LD (StationTimer.Counter + FStationBcdCounter.MidLow), A
                 ; чтение третьей пары BCD в необычном физическом порядке полей
-                LD A, (@StationTimer.Counter + FStationBcdCounter.MidHigh)
+                LD A, (StationTimer.Counter + FStationBcdCounter.MidHigh)
                 ; расчёт третьей пары с переносом второй и десятичной коррекцией
                 ADC A, #00
                 DAA
-                LD (@StationTimer.Counter + FStationBcdCounter.MidHigh), A
+                LD (StationTimer.Counter + FStationBcdCounter.MidHigh), A
                 ; чтение старшей пары BCD
-                LD A, (@StationTimer.Counter + FStationBcdCounter.High)
+                LD A, (StationTimer.Counter + FStationBcdCounter.High)
                 ; расчёт старшей пары с переносом третьей, конечный перенос дальше не сохраняется
                 ADC A, #00
                 DAA
-                LD (@StationTimer.Counter + FStationBcdCounter.High), A
+                LD (StationTimer.Counter + FStationBcdCounter.High), A
                 ; снятие сохранённой страницы из собственного кадра
 RestoreContext: POP AF
                 ; восстановление полного исходного байта страницы до ремонта внешнего стека
-                CALL @Station.SelectMemoryPage.Entry
+                CALL Station.SelectMemoryPage.Entry
                 ; чтение адреса аппаратного слова PC из сохранённого стека
-                LD HL, (@StationIrqState.SavedSP)
+                LD HL, (StationIrqState.SavedSP)
                 LD E, (HL)
                 INC HL
                 LD D, (HL)
                 INC HL
                 ; сохранение SP до аппаратного PUSH PC, два байта возврата уже прочитаны в DE
-                LD (@StationIrqState.SavedSP), HL
+                LD (StationIrqState.SavedSP), HL
                 ; сохранение аппаратного адреса продолжения в операнде финального JP до ремонта таблицы
-                LD (@StationIrqState.ReturnPC), DE
+                LD (StationIrqState.ReturnPC), DE
                 ; восстановление девяти исходных слов цепочки RET, аппаратный PUSH PC мог затереть одно из них
-                LD HL, @Station.FillWindowBody.Scan1
-                LD (@WindowFillChain.State + FWindowReturnChain.Row1), HL
-                LD HL, @Station.FillWindowBody.Scan2
-                LD (@WindowFillChain.State + FWindowReturnChain.Row2), HL
-                LD HL, @Station.FillWindowBody.Scan3
-                LD (@WindowFillChain.State + FWindowReturnChain.Row3), HL
-                LD HL, @Station.FillWindowBody.Scan4
-                LD (@WindowFillChain.State + FWindowReturnChain.Row4), HL
-                LD HL, @Station.FillWindowBody.Scan5
-                LD (@WindowFillChain.State + FWindowReturnChain.Row5), HL
-                LD HL, @Station.FillWindowBody.Scan6
-                LD (@WindowFillChain.State + FWindowReturnChain.Row6), HL
-                LD HL, @Station.FillWindowBody.Scan7
-                LD (@WindowFillChain.State + FWindowReturnChain.Row7), HL
-                LD HL, @Station.FillWindowBody.AfterGroup
-                LD (@WindowFillChain.State + FWindowReturnChain.AfterGroup), HL
-                LD HL, @WindowFillConst.TailWordValue
-                LD (@WindowFillChain.State + FWindowReturnChain.TailWord), HL
+                LD HL, Station.FillWindowBody.Scan1
+                LD (WindowFillChain.State + FWindowReturnChain.Row1), HL
+                LD HL, Station.FillWindowBody.Scan2
+                LD (WindowFillChain.State + FWindowReturnChain.Row2), HL
+                LD HL, Station.FillWindowBody.Scan3
+                LD (WindowFillChain.State + FWindowReturnChain.Row3), HL
+                LD HL, Station.FillWindowBody.Scan4
+                LD (WindowFillChain.State + FWindowReturnChain.Row4), HL
+                LD HL, Station.FillWindowBody.Scan5
+                LD (WindowFillChain.State + FWindowReturnChain.Row5), HL
+                LD HL, Station.FillWindowBody.Scan6
+                LD (WindowFillChain.State + FWindowReturnChain.Row6), HL
+                LD HL, Station.FillWindowBody.Scan7
+                LD (WindowFillChain.State + FWindowReturnChain.Row7), HL
+                LD HL, Station.FillWindowBody.AfterGroup
+                LD (WindowFillChain.State + FWindowReturnChain.AfterGroup), HL
+                LD HL, WindowFillConst.TailWordValue
+                LD (WindowFillChain.State + FWindowReturnChain.TailWord), HL
                 ; восстановление альтернативных и основных регистров из собственного кадра
                 POP BC
                 POP DE
@@ -235,7 +235,7 @@ RestoreContext: POP AF
                 ; разрешение IRQ с задержкой до завершения следующего JP
                 EI
                 ; продолжение сохранённого аппаратного PC через изменяемый JP вместо RET
-                JP @ModifiedCodeTemplateConst.ZeroTarget
+                JP ModifiedCodeTemplateConst.ZeroTarget
 
                 endmodule
                 endmodule

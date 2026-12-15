@@ -1,9 +1,9 @@
                 module Station
                 module HandleContractsControl
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Подготовка отложенного callback открытия панелей контракта
+                ; подготовка отложенного callback открытия панелей контракта
                 ; исходная запись 4, файловые смещения #2029..#2032
                 ; In:
                 ;   DE - индекс элемента, BC - сохраняемый контекст, AF - селектор по договору ActivateInterfaceCallback
@@ -27,11 +27,11 @@
                 ;   модель проверяет исходные префиксы и отдельные RET, выполнение общего помощника и аппаратный ввод этим не доказываются
                 ; -----------------------------------------
                 ; передача с внешней трёхбайтовой обёртки во вход Action
-Entry:          JP @Station.HandleContractsControl.Action
+Entry:          JP Station.HandleContractsControl.Action
 
                 ; сохранение адреса OpenContractPanels через общий обработчик, прямого вызова действия здесь нет
-Action:         LD HL, @Station.OpenContractPanels.Entry
-                CALL @Station.ActivateInterfaceCallback.Entry
+Action:         LD HL, Station.OpenContractPanels.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

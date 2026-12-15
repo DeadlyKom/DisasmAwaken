@@ -1,8 +1,8 @@
                 module Action
                 module CreateMissileForTarget
-                ; Документация [создание записи ракеты](../../Docs/ActionMissileCreation.md)
+                ; документация [создание записи ракеты](../../Docs/ActionMissileCreation.md)
                 ; -----------------------------------------
-                ; Проверка существования записи цели, поиск свободного слота, инициализация ракеты и создание обратной связи у цели
+                ; проверка существования записи цели, поиск свободного слота, инициализация ракеты и создание обратной связи у цели
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 60AE..60E7
                 ; In:
                 ;   HL и DE числовых аргументов не задают, C код существующей записи цели, B аргумента не задаёт, AF не задаёт условия допуска
@@ -31,61 +31,61 @@
                 ;   создание не выполняет проверку ненулевого запаса и не списывает его, предварительный допуск и последующее списание относятся к вызывающему коду
                 ;   фактический AY-вывод и движение ракеты не выполняются этой процедурой
                 ; -----------------------------------------
-                ; Поиск адреса цели по входному C, числовой диапазон кода здесь не проверяется.
+                ; поиск адреса цели по входному C, числовой диапазон кода здесь не проверяется.
 Entry:          LD A, C
-                CALL @Action.RecordIndexToAddress.Entry
-                ; Проверка старшего байта первой компоненты, полный код 80 означает отсутствующую запись.
+                CALL Action.RecordIndexToAddress.Entry
+                ; проверка старшего байта первой компоненты, полный код 80 означает отсутствующую запись.
                 INC L
                 LD A, (HL)
                 CP #80
-                JR NZ, @Action.CreateMissileForTarget.BuildComponents           ; переход, если Component0.High цели не равен 80, подготовить новую запись
+                JR NZ, Action.CreateMissileForTarget.BuildComponents            ; переход, если Component0.High цели не равен 80, подготовить новую запись
 
                 ; -----------------------------------------
-                ; Обработка потерянной цели
-                ; Подготовка потока AY-канала A в банке 0, фактический вывод выполнит потребитель ECA8 позднее.
-LostTarget:     LD HL, @ActionMissileCreateConst.ActionSound
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Сохранение DE перед передачей сообщения о потерянной цели очереди Controls банка 1.
+                ; обработка потерянной цели
+                ; подготовка потока AY-канала A в банке 0, фактический вывод выполнит потребитель ECA8 позднее.
+LostTarget:     LD HL, ActionMissileCreateConst.ActionSound
+                LD (ActionAyEffectState.CursorA), HL
+                ; сохранение DE перед передачей сообщения о потерянной цели очереди Controls банка 1.
                 PUSH DE
-                LD DE, @ActionMissileCreateConst.LostText
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ActionMissileCreateConst.LostText
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                ; Формирование Carry=0 отказа независимо от приёма сообщения, AF становится 8090.
+                ; формирование Carry=0 отказа независимо от приёма сообщения, AF становится 8090.
                 AND A
                 RET
 
                 ; -----------------------------------------
-                ; Расчёт трёх компонентов новой записи
-                ; Сохранение входных BC и замена альтернативных компонентов исходным вектором 0, 0, 400.
+                ; расчёт трёх компонентов новой записи
+                ; сохранение входных BC и замена альтернативных компонентов исходным вектором 0, 0, 400.
 BuildComponents:PUSH BC
                 EXX
                 LD HL, #0000
                 LD D, H
                 LD E, L
-                LD BC, @ActionMissileCreateConst.InitialComp2
-                ; Расчёт по временно транспонированной матрице с настоящим восстановлением SP.
-                CALL @Action.TransformVectorTransposed.Entry
-                ; Перенос рассчитанных компонентов в альтернативный набор и восстановление входного кода цели в C.
+                LD BC, ActionMissileCreateConst.InitialComp2
+                ; расчёт по временно транспонированной матрице с настоящим восстановлением SP.
+                CALL Action.TransformVectorTransposed.Entry
+                ; перенос рассчитанных компонентов в альтернативный набор и восстановление входного кода цели в C.
                 EXX
                 POP BC
-                ; Сохранение признака ракеты игрока 01 для Unknown11 в альтернативном A, авторский LZS.
+                ; сохранение признака ракеты игрока 01 для Unknown11 в альтернативном A, авторский LZS.
                 LD A, #01
                 EX AF, AF'
-                ; Выбор поля запаса только для параметра новой записи, уменьшения запаса здесь нет.
-                CALL @Action.SelectMissileStock.Entry
-                ; Проверка адреса выбранного поля, младший байт 12 соответствует Fallback.
+                ; выбор поля запаса только для параметра новой записи, уменьшения запаса здесь нет.
+                CALL Action.SelectMissileStock.Entry
+                ; проверка адреса выбранного поля, младший байт 12 соответствует Fallback.
                 LD A, L
                 CP #12
-                LD A, @ActionMissileCreateConst.FallbackParam
-                JR Z, @Action.CreateMissileForTarget.FindSlot                   ; переход, если выбран Fallback, оставить параметр EffectReserve равным 0A
+                LD A, ActionMissileCreateConst.FallbackParam
+                JR Z, Action.CreateMissileForTarget.FindSlot                    ; переход, если выбран Fallback, оставить параметр EffectReserve равным 0A
 
-                ; Выбор начального EffectReserve #32 для поля Preferred.
-                LD A, @ActionMissileCreateConst.PreferredParam
+                ; выбор начального EffectReserve #32 для поля Preferred.
+                LD A, ActionMissileCreateConst.PreferredParam
                 ; -----------------------------------------
-                ; Поиск свободного слота
-                ; Индекс игрока 1A задаёт стрелявшего в Phase0OrLink ракеты, A100+64*1A указывает авторский PLAYER.
-FindSlot:       LD B, @ActionMissileCreateConst.PlayerIndex
-                ; JP @Action.CreateLinkedMissileRecord.Entry, продолжение в CreateLinkedMissileRecord.asm
+                ; поиск свободного слота
+                ; индекс игрока 1A задаёт стрелявшего в Phase0OrLink ракеты, A100+64*1A указывает авторский PLAYER.
+FindSlot:       LD B, ActionMissileCreateConst.PlayerIndex
+                ; JP Action.CreateLinkedMissileRecord.Entry, продолжение в CreateLinkedMissileRecord.asm
 
                 endmodule
                 endmodule

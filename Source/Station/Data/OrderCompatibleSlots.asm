@@ -1,5 +1,5 @@
                 module StationOrderSlots
-                ; Документация [совпадающие записи переноса](../../../Docs/StationOrderCompatibleSlots.md)
+                ; документация [совпадающие записи переноса](../../../Docs/StationOrderCompatibleSlots.md)
                 assert $ == #98C6
                 ; -----------------------------------------
                 ; исходная физическая запись Slot0

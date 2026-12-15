@@ -1,9 +1,9 @@
                 module Station
                 module XorRowIfSelected
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [позиции торговой таблицы и фактическая область условной инверсии](../../Docs/MarketPanelHelpers.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [позиции торговой таблицы и фактическая область условной инверсии](../../Docs/MarketPanelHelpers.md)
                 ; -----------------------------------------
-                ; Инверсия выбранной строки с восстановлением указателя, FF означает отсутствие строки
+                ; инверсия выбранной строки с восстановлением указателя, FF означает отсутствие строки
                 ; исходная запись 4, файловые смещения #426F..#427F
                 ; In:
                 ;   HL - контекст, DE - D запрос числа строк, E пиксельный верхний отступ для ClampRowHeight, BC - контекст
@@ -40,15 +40,15 @@ Entry:          INC A
                 ; сохранение номера строки и F перед расчётом высоты и снятием указателя
                 PUSH AF
                 ; расчёт высоты по исходному запросу, его D позже заменит XorItemRow
-                CALL @Station.ClampRowHeight.Entry
+                CALL Station.ClampRowHeight.Entry
                 ; восстановление фона указателя до изменения XOR-полосы
-                CALL @Station.SuspendPointer.Entry
+                CALL Station.SuspendPointer.Entry
                 ; возврат исходного номера, рассчитанная высота не ограничивает этот A
                 POP AF
                 ; инверсия строки по исходному номеру и отступу E, включая исходные переполнения
-                CALL @Station.XorItemRow.Entry
+                CALL Station.XorItemRow.Entry
                 ; рисование указателя поверх обновлённой полосы и разрешение его периодического обновления
-                JP @Station.ResumePointer.Entry
+                JP Station.ResumePointer.Entry
 
                 endmodule
                 endmodule

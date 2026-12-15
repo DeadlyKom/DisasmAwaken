@@ -1,8 +1,8 @@
                 module Action
                 module ConfigureClass6Link
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass6Link.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass6Link.md)
                 ; -----------------------------------------
-                ; Подстановка с противоположными путями общего выбора и фильтра классов 6 и 7
+                ; подстановка с противоположными путями общего выбора и фильтра классов 6 и 7
                 ; исходная запись 17, адреса 657F..6593
                 ; In:
                 ;   HL, DE, BC числовых аргументов не задают, AF задаёт входной Carry ранней подстановки, IX указывает доступную FActionRecord
@@ -40,22 +40,22 @@
                 ;   Stream0 для этих сценариев подготовлен до создания, штатное получение такого состояния не доказано
                 ;   при продолжении после подстановки последний генератор равен Stream0 до общего SelectLink, после его вызова Stream10, поиск и возврат сохраняют результаты этого потока
                 ; -----------------------------------------
-                ; Применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
-Entry:          CALL @Action.CopyRecordLinkOverride.Entry
+                ; применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
+Entry:          CALL Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
-                ; Обновление StateCode перед потоком 0, предыдущий LinkedIndex пока сохраняется.
-                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.WideVectorState
-                ; Получение нового слова Stream0 для двух противоположных путей выбора связи.
-                CALL @Action.NextRandomWord0.Entry
-                ; Расчёт предиката прочитанный R AND H OR L, его ненулевой результат ведёт в общий выбор.
+                ; обновление StateCode перед потоком 0, предыдущий LinkedIndex пока сохраняется.
+                LD (IX + FActionRecord.StateCode), ActionClass9Const.WideVectorState
+                ; получение нового слова Stream0 для двух противоположных путей выбора связи.
+                CALL Action.NextRandomWord0.Entry
+                ; расчёт предиката прочитанный R AND H OR L, его ненулевой результат ведёт в общий выбор.
                 LD A, R
                 AND H
                 OR L
-                JP NZ, @Action.ConfigureClass0Link.SelectLink                   ; переход, если выражение прочитанный R AND H OR L ненулевое, выполнить общий выбор связи
+                JP NZ, Action.ConfigureClass0Link.SelectLink                    ; переход, если выражение прочитанный R AND H OR L ненулевое, выполнить общий выбор связи
 
-                ; Нулевой предикат передаёт управление в повторную подстановку и фильтр классов 6 и 7.
-                JP @Action.ConfigureClass2Link.SelectSixSeven
+                ; нулевой предикат передаёт управление в повторную подстановку и фильтр классов 6 и 7.
+                JP Action.ConfigureClass2Link.SelectSixSeven
 
                 endmodule
                 endmodule

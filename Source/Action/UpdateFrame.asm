@@ -1,13 +1,13 @@
                 module Action
                 module UpdateFrame
-                ; Физическое состояние [панель и счётчик](../../Docs/ActionPanelPhysicalData.md)
-                ; Внутренние входы [алгоритм](../../Docs/GraphicsStateInternalLabels.md)
-                ; Документация [порядок вызовов кадра](../../Docs/ActionFlightCycle.md)
-                ; Документация [пороговые и событийные ветки кадра](../../Docs/ActionFrameGates.md)
-                ; Документация [банковые записи кадра](../../Docs/ActionBank4Writes.md)
-                ; Документация [Action](../../Docs/FunctionDetails/Action.md)
+                ; физическое состояние [панель и счётчик](../../Docs/ActionPanelPhysicalData.md)
+                ; внутренние входы [алгоритм](../../Docs/GraphicsStateInternalLabels.md)
+                ; документация [порядок вызовов кадра](../../Docs/ActionFlightCycle.md)
+                ; документация [пороговые и событийные ветки кадра](../../Docs/ActionFrameGates.md)
+                ; документация [банковые записи кадра](../../Docs/ActionBank4Writes.md)
+                ; документация [Action](../../Docs/FunctionDetails/Action.md)
                 ; -----------------------------------------
-                ; Обработка таймеров, управления, визуальных модулей и игровых объектов
+                ; обработка таймеров, управления, визуальных модулей и игровых объектов
                 ; исходная запись 17, файловые смещения #485E..#4ACB
                 ; In:
                 ;   состояние задаётся StartFlight и предыдущими кадрами, при обычном входе выбрана страница #10
@@ -29,300 +29,300 @@
                 ; -----------------------------------------
 Entry:          LD A, #00
                 DEC A
-                JP M, @Action.UpdateFrame.BeginScene                            ; переход, если уменьшенный байт задержки отрицателен, оставить прежний операнд
+                JP M, Action.UpdateFrame.BeginScene                             ; переход, если уменьшенный байт задержки отрицателен, оставить прежний операнд
 
 
                 LD (#A85F), A
-BeginScene:     CALL @Action.ScheduleSpawn.Entry
-                CALL @Action.ClearWorkBuffer.Entry
+BeginScene:     CALL Action.ScheduleSpawn.Entry
+                CALL Action.ClearWorkBuffer.Entry
                 LD A, #11
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Controls.XorBufferPoints.Entry
-                CALL @Controls.TickBcdCounter.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL Controls.XorBufferPoints.Entry
+                CALL Controls.TickBcdCounter.Entry
                 LD A, #10
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Action.RenderSceneFrame.Entry
-                CALL @Action.UpdateThirdGlyphVector.Entry
-                ; Проверка двух порогов шкал и списание при установленном признаке близкой записи.
+                CALL Action.SelectMemoryPage.Entry
+                CALL Action.RenderSceneFrame.Entry
+                CALL Action.UpdateThirdGlyphVector.Entry
+                ; проверка двух порогов шкал и списание при установленном признаке близкой записи.
                 LD A, #01
                 LD (#E310), A
-                LD A, (@ActionPanelGaugesState.FifthValue)
+                LD A, (ActionPanelGaugesState.FifthValue)
                 CP #2E
-                JP NC, @Action.ShowNoiseBeforeReload.Entry                      ; переход, если пятая шкала достигла #2E
+                JP NC, Action.ShowNoiseBeforeReload.Entry                       ; переход, если пятая шкала достигла #2E
 
 
-                LD A, (@ActionPanelGaugesState.FourthValue)
+                LD A, (ActionPanelGaugesState.FourthValue)
                 CP #2E
-                JP NC, @Action.ShowNoiseBeforeReload.Entry                      ; переход, если четвёртая шкала достигла #2E
+                JP NC, Action.ShowNoiseBeforeReload.Entry                       ; переход, если четвёртая шкала достигла #2E
 
 
-                LD A, (@ActionCloseRecordState.InhibitCode)
+                LD A, (ActionCloseRecordState.InhibitCode)
                 AND A
-                JR Z, @Action.UpdateFrame.StepGaugePhase                        ; переход, если признак близкой записи сброшен
+                JR Z, Action.UpdateFrame.StepGaugePhase                         ; переход, если признак близкой записи сброшен
 
 
                 XOR A
-                LD (@ActionCloseRecordState.InhibitCode), A
-                LD A, (@ActionPanelGaugesState.FirstValue)
+                LD (ActionCloseRecordState.InhibitCode), A
+                LD A, (ActionPanelGaugesState.FirstValue)
                 SUB #28
-                JP C, @Action.ShowNoiseBeforeReload.Entry                       ; переход, если значение первой шкалы меньше 40
+                JP C, Action.ShowNoiseBeforeReload.Entry                        ; переход, если значение первой шкалы меньше 40
 
 
-                LD (@ActionPanelGaugesState.FirstValue), A
+                LD (ActionPanelGaugesState.FirstValue), A
                 LD A, #02
-                LD (@ActionPanelGaugesState.FirstRequest), A
-                ; Обновление фазы третьей шкалы, поле 05 ApplyParameterSet задаёт ThirdGaugeStep, исходно 14.
+                LD (ActionPanelGaugesState.FirstRequest), A
+                ; обновление фазы третьей шкалы, поле 05 ApplyParameterSet задаёт ThirdGaugeStep, исходно 14.
 StepGaugePhase: LD A, #00
                 ADD A, #14
                 LD (#A8B3), A
-                JR NC, @Action.UpdateFrame.UpdateRecords                        ; переход, если прибавление текущего ThirdGaugeStep не переполнило байт
+                JR NC, Action.UpdateFrame.UpdateRecords                         ; переход, если прибавление текущего ThirdGaugeStep не переполнило байт
 
 
                 LD A, #00
                 CP #2E
-                JR NC, @Action.UpdateFrame.UpdateRecords                        ; переход, если третья шкала уже достигла #2E
+                JR NC, Action.UpdateFrame.UpdateRecords                         ; переход, если третья шкала уже достигла #2E
 
 
                 INC A
-                LD (@ActionPanelGaugesState.ThirdValue), A
-                LD (@ActionPanelGaugesState.ThirdRequest), A
-UpdateRecords:  CALL @Action.UpdateObjects.Entry
-                ; Очистка старшего байта первого компонента особой родительской записи.
+                LD (ActionPanelGaugesState.ThirdValue), A
+                LD (ActionPanelGaugesState.ThirdRequest), A
+UpdateRecords:  CALL Action.UpdateObjects.Entry
+                ; очистка старшего байта первого компонента особой родительской записи.
                 XOR A
-                LD (@ActionSpecialRecord.Value.Component0 + 1), A
-                CALL @Action.SubtractScaledWorkVector.Entry
-                CALL @Action.UpdateBodyMotion.Entry
-                CALL @Action.UpdateVisualEffects.Entry
-                CALL @Action.UpdateMotionFromControls.Entry
+                LD (ActionSpecialRecord.Value.Component0 + 1), A
+                CALL Action.SubtractScaledWorkVector.Entry
+                CALL Action.UpdateBodyMotion.Entry
+                CALL Action.UpdateVisualEffects.Entry
+                CALL Action.UpdateMotionFromControls.Entry
                 LD A, #11
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Controls.UpdateBufferPoints.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL Controls.UpdateBufferPoints.Entry
                 LD A, #10
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Action.ApplyPendingRecordLink.Entry
-                ; Сохранение исходной маски событий для трёх последовательных проверок.
-                LD A, (@ActionPanelEvents.Value.Flags)
+                CALL Action.SelectMemoryPage.Entry
+                CALL Action.ApplyPendingRecordLink.Entry
+                ; сохранение исходной маски событий для трёх последовательных проверок.
+                LD A, (ActionPanelEvents.Value.Flags)
                 LD C, A
-                BIT @ActionPanelEventConst.CostBit, C
-                JR Z, @Action.UpdateFrame.CheckBlink                            ; переход, если бит 0 сохранённой маски событий сброшен
+                BIT ActionPanelEventConst.CostBit, C
+                JR Z, Action.UpdateFrame.CheckBlink                             ; переход, если бит 0 сохранённой маски событий сброшен
 
 
-                ; Запрос потока AY и выбор стоимости события по трём байтам.
+                ; запрос потока AY и выбор стоимости события по трём байтам.
                 XOR A
-                LD (@ActionPanelEvents.Value.Flags), A
-                LD HL, @ActionAyStreams.EventBit0Row00
-                LD (@ActionAyEffectState.CursorA), HL
+                LD (ActionPanelEvents.Value.Flags), A
+                LD HL, ActionAyStreams.EventBit0Row00
+                LD (ActionAyEffectState.CursorA), HL
                 LD B, #04
-                LD A, (@ActionShipEquipment.ShieldFortress.Value)
+                LD A, (ActionShipEquipment.ShieldFortress.Value)
                 DEC B
                 INC A
-                JP NZ, @Action.UpdateFrame.ApplyEventCost                       ; переход, если первый байт отличается от #FF, стоимость равна 3
+                JP NZ, Action.UpdateFrame.ApplyEventCost                        ; переход, если первый байт отличается от #FF, стоимость равна 3
 
 
-                LD A, (@ActionShipEquipment.ShieldDefense1.Value)
+                LD A, (ActionShipEquipment.ShieldDefense1.Value)
                 DEC B
                 INC A
-                JP NZ, @Action.UpdateFrame.ApplyEventCost                       ; переход, если второй байт отличается от #FF, стоимость равна 2
+                JP NZ, Action.UpdateFrame.ApplyEventCost                        ; переход, если второй байт отличается от #FF, стоимость равна 2
 
 
-                LD A, (@ActionShipEquipment.ShieldDefense2.Value)
+                LD A, (ActionShipEquipment.ShieldDefense2.Value)
                 DEC B
                 INC A
-                JP NZ, @Action.UpdateFrame.ApplyEventCost                       ; переход, если третий байт отличается от #FF, стоимость равна 1
+                JP NZ, Action.UpdateFrame.ApplyEventCost                        ; переход, если третий байт отличается от #FF, стоимость равна 1
 
 
                 LD B, #04
-ApplyEventCost: LD A, (@ActionPanelGaugesState.FirstValue)
+ApplyEventCost: LD A, (ActionPanelGaugesState.FirstValue)
                 SUB B
-                JP C, @Action.ShowNoiseBeforeReload.Entry                       ; переход, если первая шкала меньше выбранной стоимости
+                JP C, Action.ShowNoiseBeforeReload.Entry                        ; переход, если первая шкала меньше выбранной стоимости
 
 
-                LD (@ActionPanelGaugesState.FirstValue), A
+                LD (ActionPanelGaugesState.FirstValue), A
                 LD A, #01
-                LD (@ActionPanelGaugesState.FirstRequest), A
-CheckBlink:     BIT @ActionPanelEventConst.BlinkBit, C
-                JR Z, @Action.UpdateFrame.ClearBlink                            ; переход, если бит 1 сохранённой маски событий сброшен
+                LD (ActionPanelGaugesState.FirstRequest), A
+CheckBlink:     BIT ActionPanelEventConst.BlinkBit, C
+                JR Z, Action.UpdateFrame.ClearBlink                             ; переход, если бит 1 сохранённой маски событий сброшен
 
 
-                ; Обновление фазы мигания, цвета и запроса второго потока AY.
+                ; обновление фазы мигания, цвета и запроса второго потока AY.
                 LD A, #80
                 RRCA
                 LD (#A92D), A
                 LD A, #05
-                JR NC, @Action.UpdateFrame.StoreBlink                           ; переход, если прежний младший бит фазы мигания сброшен
+                JR NC, Action.UpdateFrame.StoreBlink                            ; переход, если прежний младший бит фазы мигания сброшен
 
 
-                LD HL, @ActionAyStreams.EventBit1Row00
-                LD (@ActionAyEffectsState.CursorB), HL
+                LD HL, ActionAyStreams.EventBit1Row00
+                LD (ActionAyEffectsState.CursorB), HL
                 LD A, #35
 StoreBlink:     LD (#5A1C), A
                 XOR A
-                LD (@ActionPanelEvents.Value.Flags), A
-                JP @Action.UpdateFrame.CheckDrain
+                LD (ActionPanelEvents.Value.Flags), A
+                JP Action.UpdateFrame.CheckDrain
 
 
 ClearBlink:     LD A, #05
                 LD (#5A1C), A
-CheckDrain:     BIT @ActionPanelEventConst.FixedCostBit, C
-                JR Z, @Action.UpdateFrame.StepRegenPhase                        ; переход, если бит 2 сохранённой маски событий сброшен
+CheckDrain:     BIT ActionPanelEventConst.FixedCostBit, C
+                JR Z, Action.UpdateFrame.StepRegenPhase                         ; переход, если бит 2 сохранённой маски событий сброшен
 
 
-                ; Списание 40 из первой шкалы при установленном бите 2.
+                ; списание 40 из первой шкалы при установленном бите 2.
                 XOR A
-                LD (@ActionPanelEvents.Value.Flags), A
-                LD A, (@ActionPanelGaugesState.FirstValue)
+                LD (ActionPanelEvents.Value.Flags), A
+                LD A, (ActionPanelGaugesState.FirstValue)
                 SUB #28
-                JP C, @Action.ShowNoiseBeforeReload.Entry                       ; переход, если значение первой шкалы меньше 40
+                JP C, Action.ShowNoiseBeforeReload.Entry                        ; переход, если значение первой шкалы меньше 40
 
 
-                LD (@ActionPanelGaugesState.FirstValue), A
+                LD (ActionPanelGaugesState.FirstValue), A
                 LD A, #01
-                LD (@ActionPanelGaugesState.FirstRequest), A
-                ; Обновление фазы восстановления, поле 03 ApplyParameterSet задаёт RegenPhaseStep, исходно 50.
+                LD (ActionPanelGaugesState.FirstRequest), A
+                ; обновление фазы восстановления, поле 03 ApplyParameterSet задаёт RegenPhaseStep, исходно 50.
 StepRegenPhase: LD A, #00
                 ADD A, #50
                 LD (#A966), A
-                JR NC, @Action.UpdateFrame.BeginEffects                         ; переход, если прибавление текущего RegenPhaseStep не переполнило байт
+                JR NC, Action.UpdateFrame.BeginEffects                          ; переход, если прибавление текущего RegenPhaseStep не переполнило байт
 
 
-                LD A, (@ActionPanelGaugesState.FirstValue)
+                LD A, (ActionPanelGaugesState.FirstValue)
                 CP #2E
-                JR NC, @Action.UpdateFrame.BeginEffects                         ; переход, если первая шкала уже достигла #2E
+                JR NC, Action.UpdateFrame.BeginEffects                          ; переход, если первая шкала уже достигла #2E
 
 
                 INC A
-                LD (@ActionPanelGaugesState.FirstValue), A
+                LD (ActionPanelGaugesState.FirstValue), A
                 LD A, #01
-                LD (@ActionPanelGaugesState.FirstRequest), A
-BeginEffects:   CALL @Action.UpdateAyEffects.Entry
-                ; Выбор банка 4 для трёх групп заголовков граней OBJECT3D.
+                LD (ActionPanelGaugesState.FirstRequest), A
+BeginEffects:   CALL Action.UpdateAyEffects.Entry
+                ; выбор банка 4 для трёх групп заголовков граней OBJECT3D.
                 ; [Физические поля и проверка банков](../../Docs/ActionBank4Writes.md)
                 LD A, #14
-                CALL @Action.SelectMemoryPage.Entry
-                ; Переключение материала одной восьмиугольной грани.
-                LD A, (@ActionModels.R13D5_04.Header)
-                XOR @ActionPacketRendererConst.MaterialToggle
-                LD (@ActionModels.R13D5_04.Header), A
-                ; Переключение общего материала группы четырёхугольных граней.
-                LD A, (@ActionModels.R1683_0C.Header)
-                XOR @ActionPacketRendererConst.MaterialToggle
-                LD (@ActionModels.R1683_0C.Header), A
-                LD (@ActionModels.R16E0_1B.Header), A
-                LD (@ActionModels.R1780_0A.Header), A
-                LD (@ActionModels.R17DF_0D.Header), A
-                LD (@ActionModels.R1A1E_0D.Header), A
-                LD (@ActionModels.R1A6B_09.Header), A
-                LD (@ActionModels.R0040_10.Header), A
-                LD (@ActionModels.R00CC_11.Header), A
-                LD (@ActionModels.R1103_07.Header), A
-                LD (@ActionModels.R1150_11.Header), A
-                LD (@ActionModels.R0167_14.Header), A
-                LD (@ActionModels.R0271_0C.Header), A
-                LD (@ActionModels.R02BE_0B.Header), A
-                LD (@ActionModels.R0329_0B.Header), A
-                LD (@ActionModels.R03AE_05.Header), A
-                LD (@ActionModels.R03F1_10.Header), A
-                LD (@ActionModels.R04B2_17.Header), A
-                LD (@ActionModels.R0602_0A.Header), A
-                LD (@ActionModels.R064F_0E.Header), A
-                LD (@ActionModels.R11F9_04.Header), A
-                LD (@ActionModels.R06EA_1E.Header), A
-                LD (@ActionModels.R07C6_0D.Header), A
-                LD (@ActionModels.R08A0_1A.Header), A
-                LD (@ActionModels.R1398_08.Header), A
-                LD (@ActionModels.R13D5_01.Header), A
-                LD (@ActionModels.R13D5_02.Header), A
-                LD (@ActionModels.R14BE_15.Header), A
-                LD (@ActionModels.R0A40_09.Header), A
-                LD (@ActionModels.R1622_10.Header), A
-                LD (@ActionModels.R0B7A_02.Header), A
-                LD (@ActionModels.R0B7A_03.Header), A
-                LD (@ActionModels.R0C11_11.Header), A
-                LD (@ActionModels.R0CA5_09.Header), A
-                LD (@ActionModels.R0D10_11.Header), A
-                LD (@ActionModels.R0D8B_09.Header), A
-                LD (@ActionModels.R0DC9_0E.Header), A
-                LD (@ActionModels.R0E36_07.Header), A
-                LD (@ActionModels.R0E82_00.Header), A
-                LD (@ActionModels.R0F11_06.Header), A
-                LD (@ActionModels.R0F61_06.Header), A
-                LD (@ActionModels.R0FA2_0E.Header), A
-                LD (@ActionModels.R1047_09.Header), A
-                LD (@ActionModels.R1089_0A.Header), A
-                LD (@ActionModels.R1089_0B.Header), A
-                LD (@ActionModels.R1089_0C.Header), A
-                LD (@ActionModels.R1089_0D.Header), A
-                ; Переключение общего материала группы треугольных граней.
-                LD A, (@ActionModels.R1864_00.Header)
-                XOR @ActionPacketRendererConst.MaterialToggle
-                LD (@ActionModels.R1864_00.Header), A
-                LD (@ActionModels.R1864_01.Header), A
-                LD (@ActionModels.R1864_02.Header), A
-                LD (@ActionModels.R1864_03.Header), A
-                LD (@ActionModels.R1864_04.Header), A
-                LD (@ActionModels.R1864_05.Header), A
-                LD (@ActionModels.R1864_06.Header), A
-                LD (@ActionModels.R1864_07.Header), A
-                LD (@ActionModels.R0202_08.Header), A
-                LD (@ActionModels.R0202_09.Header), A
-                LD (@ActionModels.R056F_0A.Header), A
-                LD (@ActionModels.R056F_10.Header), A
-                LD (@ActionModels.R064F_00.Header), A
-                LD (@ActionModels.R064F_0D.Header), A
-                LD (@ActionModels.R1308_07.Header), A
-                LD (@ActionModels.R1308_09.Header), A
-                LD (@ActionModels.R1308_0A.Header), A
-                LD (@ActionModels.R128A_0B.Header), A
-                LD (@ActionModels.R128A_12.Header), A
-                LD (@ActionModels.R06EA_0A.Header), A
-                LD (@ActionModels.R06EA_16.Header), A
-                LD (@ActionModels.R0935_11.Header), A
-                LD (@ActionModels.R0935_18.Header), A
-                LD (@ActionModels.R09F7_05.Header), A
-                LD (@ActionModels.R09F7_08.Header), A
-                LD (@ActionModels.R157E_0C.Header), A
-                LD (@ActionModels.R157E_0E.Header), A
-                LD (@ActionModels.R0B13_01.Header), A
-                LD (@ActionModels.R0B13_05.Header), A
-                LD (@ActionModels.R0DC9_08.Header), A
-                LD (@ActionModels.R0DC9_0B.Header), A
-                LD (@ActionModels.R10DB_02.Header), A
-                LD (@ActionModels.R10DB_03.Header), A
+                CALL Action.SelectMemoryPage.Entry
+                ; переключение материала одной восьмиугольной грани.
+                LD A, (ActionModels.R13D5_04.Header)
+                XOR ActionPacketRendererConst.MaterialToggle
+                LD (ActionModels.R13D5_04.Header), A
+                ; переключение общего материала группы четырёхугольных граней.
+                LD A, (ActionModels.R1683_0C.Header)
+                XOR ActionPacketRendererConst.MaterialToggle
+                LD (ActionModels.R1683_0C.Header), A
+                LD (ActionModels.R16E0_1B.Header), A
+                LD (ActionModels.R1780_0A.Header), A
+                LD (ActionModels.R17DF_0D.Header), A
+                LD (ActionModels.R1A1E_0D.Header), A
+                LD (ActionModels.R1A6B_09.Header), A
+                LD (ActionModels.R0040_10.Header), A
+                LD (ActionModels.R00CC_11.Header), A
+                LD (ActionModels.R1103_07.Header), A
+                LD (ActionModels.R1150_11.Header), A
+                LD (ActionModels.R0167_14.Header), A
+                LD (ActionModels.R0271_0C.Header), A
+                LD (ActionModels.R02BE_0B.Header), A
+                LD (ActionModels.R0329_0B.Header), A
+                LD (ActionModels.R03AE_05.Header), A
+                LD (ActionModels.R03F1_10.Header), A
+                LD (ActionModels.R04B2_17.Header), A
+                LD (ActionModels.R0602_0A.Header), A
+                LD (ActionModels.R064F_0E.Header), A
+                LD (ActionModels.R11F9_04.Header), A
+                LD (ActionModels.R06EA_1E.Header), A
+                LD (ActionModels.R07C6_0D.Header), A
+                LD (ActionModels.R08A0_1A.Header), A
+                LD (ActionModels.R1398_08.Header), A
+                LD (ActionModels.R13D5_01.Header), A
+                LD (ActionModels.R13D5_02.Header), A
+                LD (ActionModels.R14BE_15.Header), A
+                LD (ActionModels.R0A40_09.Header), A
+                LD (ActionModels.R1622_10.Header), A
+                LD (ActionModels.R0B7A_02.Header), A
+                LD (ActionModels.R0B7A_03.Header), A
+                LD (ActionModels.R0C11_11.Header), A
+                LD (ActionModels.R0CA5_09.Header), A
+                LD (ActionModels.R0D10_11.Header), A
+                LD (ActionModels.R0D8B_09.Header), A
+                LD (ActionModels.R0DC9_0E.Header), A
+                LD (ActionModels.R0E36_07.Header), A
+                LD (ActionModels.R0E82_00.Header), A
+                LD (ActionModels.R0F11_06.Header), A
+                LD (ActionModels.R0F61_06.Header), A
+                LD (ActionModels.R0FA2_0E.Header), A
+                LD (ActionModels.R1047_09.Header), A
+                LD (ActionModels.R1089_0A.Header), A
+                LD (ActionModels.R1089_0B.Header), A
+                LD (ActionModels.R1089_0C.Header), A
+                LD (ActionModels.R1089_0D.Header), A
+                ; переключение общего материала группы треугольных граней.
+                LD A, (ActionModels.R1864_00.Header)
+                XOR ActionPacketRendererConst.MaterialToggle
+                LD (ActionModels.R1864_00.Header), A
+                LD (ActionModels.R1864_01.Header), A
+                LD (ActionModels.R1864_02.Header), A
+                LD (ActionModels.R1864_03.Header), A
+                LD (ActionModels.R1864_04.Header), A
+                LD (ActionModels.R1864_05.Header), A
+                LD (ActionModels.R1864_06.Header), A
+                LD (ActionModels.R1864_07.Header), A
+                LD (ActionModels.R0202_08.Header), A
+                LD (ActionModels.R0202_09.Header), A
+                LD (ActionModels.R056F_0A.Header), A
+                LD (ActionModels.R056F_10.Header), A
+                LD (ActionModels.R064F_00.Header), A
+                LD (ActionModels.R064F_0D.Header), A
+                LD (ActionModels.R1308_07.Header), A
+                LD (ActionModels.R1308_09.Header), A
+                LD (ActionModels.R1308_0A.Header), A
+                LD (ActionModels.R128A_0B.Header), A
+                LD (ActionModels.R128A_12.Header), A
+                LD (ActionModels.R06EA_0A.Header), A
+                LD (ActionModels.R06EA_16.Header), A
+                LD (ActionModels.R0935_11.Header), A
+                LD (ActionModels.R0935_18.Header), A
+                LD (ActionModels.R09F7_05.Header), A
+                LD (ActionModels.R09F7_08.Header), A
+                LD (ActionModels.R157E_0C.Header), A
+                LD (ActionModels.R157E_0E.Header), A
+                LD (ActionModels.R0B13_01.Header), A
+                LD (ActionModels.R0B13_05.Header), A
+                LD (ActionModels.R0DC9_08.Header), A
+                LD (ActionModels.R0DC9_0B.Header), A
+                LD (ActionModels.R10DB_02.Header), A
+                LD (ActionModels.R10DB_03.Header), A
                 LD A, #10
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Action.UpdatePanelGauges.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL Action.UpdatePanelGauges.Entry
                 LD A, #00
                 AND A
                 LD A, #15
-                JR NZ, @Action.UpdateFrame.StorePanelAttr                       ; переход, если байт режима цвета ненулевой, записать #15
+                JR NZ, Action.UpdateFrame.StorePanelAttr                        ; переход, если байт режима цвета ненулевой, записать #15
 
 
                 LD A, #05
 StorePanelAttr: LD (#5A1A), A
-                ; Чтение режима отображения, 1 пропускает вызов, 2 выбирает короткие рамки, 3 полный проход.
+                ; чтение режима отображения, 1 пропускает вызов, 2 выбирает короткие рамки, 3 полный проход.
 OverlayMode:    LD A, #00
                 DEC A
                 EX AF, AF'
                 LD A, #11
-                CALL @Action.SelectMemoryPage.Entry
+                CALL Action.SelectMemoryPage.Entry
                 EX AF, AF'
-                CALL NZ, @Controls.ToggleTargetOverlay.Entry                    ; вызов, если байт режима до DEC отличался от 1
-                CALL @Controls.ConsumeTextQueue.Entry
-                CALL @Controls.XorBufferMarker.Entry
-                CALL @Controls.CopyViewportToScreen.Entry
-                CALL @Controls.ConsumeTextQueue.Entry
-                CALL @Controls.ConsumeTextQueue.Entry
-                CALL @Controls.ConsumeTextQueue.Entry
-                CALL @Controls.UpdateGlyphIndicators.Entry
-                CALL @Controls.DrawRadar.Entry
+                CALL NZ, Controls.ToggleTargetOverlay.Entry                     ; вызов, если байт режима до DEC отличался от 1
+                CALL Controls.ConsumeTextQueue.Entry
+                CALL Controls.XorBufferMarker.Entry
+                CALL Controls.CopyViewportToScreen.Entry
+                CALL Controls.ConsumeTextQueue.Entry
+                CALL Controls.ConsumeTextQueue.Entry
+                CALL Controls.ConsumeTextQueue.Entry
+                CALL Controls.UpdateGlyphIndicators.Entry
+                CALL Controls.DrawRadar.Entry
                 LD A, #10
-                CALL @Action.SelectMemoryPage.Entry
+                CALL Action.SelectMemoryPage.Entry
                 RET
 
 
 ReloadStation:  LD A, #11
-                CALL @Action.SelectMemoryPage.Entry
-                JP @Controls.RelocateStationReload.Entry
+                CALL Action.SelectMemoryPage.Entry
+                JP Controls.RelocateStationReload.Entry
 
 
                 endmodule

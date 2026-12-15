@@ -1,8 +1,8 @@
                 module Action
                 module AppendBottomRightClipCorner
-                ; Документация [алгоритм и проверка](../../Docs/ActionClipPointWriters.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClipPointWriters.md)
                 ; -----------------------------------------
-                ; Добавление угла окна при нулевом CornerBlock
+                ; добавление угла окна при нулевом CornerBlock
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #6662..#666C
                 ; In:
                 ;   CornerBlock по CF03 задаёт запрет вывода углов, любой ненулевой байт подавляет запись
@@ -21,15 +21,15 @@
                 ;   IRQ, сборка и нативный вывод не проверены
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Проверка запрета углов
-                ; Чтение полного CornerBlock, проверяется весь байт, а не отдельный бит.
-Entry:          LD A, (@ActionClipPointWritersState.CornerBlock)
+                ; проверка запрета углов
+                ; чтение полного CornerBlock, проверяется весь байт, а не отдельный бит.
+Entry:          LD A, (ActionClipPointWritersState.CornerBlock)
                 AND A
                 RET NZ                                                          ; выход, если CornerBlock ненулевой, угловую точку не записывать
 
-                ; Подготовка исходной фиксированной пары угла в DE и переход к общей записи без CALL.
-                LD DE, @ActionClipCornerConst.BottomRight
-                JP @Action.AppendSecondClipPoint.StorePair
+                ; подготовка исходной фиксированной пары угла в DE и переход к общей записи без CALL.
+                LD DE, ActionClipCornerConst.BottomRight
+                JP Action.AppendSecondClipPoint.StorePair
 
                 endmodule
                 endmodule

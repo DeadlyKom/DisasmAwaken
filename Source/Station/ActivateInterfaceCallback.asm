@@ -1,9 +1,9 @@
                 module Station
                 module ActivateInterfaceCallback
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [развилка действия элемента](../../Docs/InterfaceAction.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [развилка действия элемента](../../Docs/InterfaceAction.md)
                 ; -----------------------------------------
-                ; Сохранение callback и выбор интерактивной геометрии, переключения границ либо активации
+                ; сохранение callback и выбор интерактивной геометрии, переключения границ либо активации
                 ; исходная запись 4, файловые смещения #6C21..#6C2B
                 ; In:
                 ;   HL - новый callback и запасная обёртка для MoveItemToTail, DE - выбранный индекс записи, BC сохраняется
@@ -29,15 +29,15 @@
                 ;   контракт составлен статическим разбором 11 исходных байтов и договоров всех трёх проверенных хвостов
                 ; -----------------------------------------
                 ; сохранение входного callback в изменяемом операнде ActivateItem до любого выбора действия
-Entry:          LD (@ActiveItemState.NextCallback), HL
+Entry:          LD (ActiveItemState.NextCallback), HL
                 ; проверка старшего бита селектора для немедленного пути активации
                 BIT 7, A
-                JR NZ, @Station.ActivateItem.Entry                              ; переход, если бит 7 селектора установлен, активировать выбранный элемент
+                JR NZ, Station.ActivateItem.Entry                               ; переход, если бит 7 селектора установлен, активировать выбранный элемент
 
                 ; проверка нулевого селектора с очисткой Carry и подготовкой Z для интерактивного входа
                 OR A
-                CALL Z, @Station.TrackItemGeometry.Entry                        ; вызов, если A нулевой, попытаться переместить либо изменить размер элемента
-                ; JP @Station.FinishItemAction.Entry, продолжение в FinishItemAction.asm
+                CALL Z, Station.TrackItemGeometry.Entry                         ; вызов, если A нулевой, попытаться переместить либо изменить размер элемента
+                ; JP Station.FinishItemAction.Entry, продолжение в FinishItemAction.asm
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Station
                 module TryDrawSecondaryList
-                ; Документация [второй список, общая печать, выбор и события LANG](../../Docs/SecondaryEquipmentRows.md)
+                ; документация [второй список, общая печать, выбор и события LANG](../../Docs/SecondaryEquipmentRows.md)
                 ; -----------------------------------------
-                ; Проверка текущего слова поиска рисователя второго списка
+                ; проверка текущего слова поиска рисователя второго списка
                 ; исходная запись 4, перенос STATIONF с 05CE в 6322, адреса 73D7..73DD
                 ; In:
                 ;   HL, BC контекст, DrawListState.HeadOperand задаёт читаемый список
@@ -20,10 +20,10 @@
                 ;   два слова ниже входного SP содержат возврат 73DD и исходный HL, найденная ветвь проверена до границы рисователя
                 ; -----------------------------------------
                 ; проверка точного текущего слова рисователя, операнд также хранит строку и счётчик
-Entry:          LD DE, @Station.DrawSecondaryList.Entry
-                CALL @Station.TestDrawPointer.Entry
+Entry:          LD DE, Station.DrawSecondaryList.Entry
+                CALL Station.TestDrawPointer.Entry
                 RET NZ                                                          ; выход, если текущий указатель отсутствует в списке
 
-                ; JP @Station.DrawSecondaryList.Entry, продолжение в DrawSecondaryList.asm
+                ; JP Station.DrawSecondaryList.Entry, продолжение в DrawSecondaryList.asm
                 endmodule
                 endmodule

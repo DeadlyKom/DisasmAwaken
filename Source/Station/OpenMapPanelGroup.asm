@@ -1,8 +1,8 @@
                 module Station
                 module OpenMapPanelGroup
-                ; Документация [фиксированный порядок одиннадцати ключей, алиасы и полные физические хвосты](../../Docs/MapPanelOpening.md)
+                ; документация [фиксированный порядок одиннадцати ключей, алиасы и полные физические хвосты](../../Docs/MapPanelOpening.md)
                 ; -----------------------------------------
-                ; Подготовка группы из одиннадцати панелей карты с восстановлением геометрии и запросом обновления
+                ; подготовка группы из одиннадцати панелей карты с восстановлением геометрии и запросом обновления
                 ; исходная запись 4, файловые смещения #1D70..#1DB6
                 ; In:
                 ;   BC сохраняемый контекст, входные HL, DE и AF отдельного параметра не задают
@@ -29,41 +29,41 @@
                 ; -----------------------------------------
                 ; установка запроса позднего обновления панели вариантов до восстановления группы
 Entry:          LD A, #01
-                LD (@VariantPanelState.RefreshPending), A
+                LD (VariantPanelState.RefreshPending), A
                 ; подготовка сохранённой геометрии DrawItem21, позиция 1 из 11
-                LD HL, @Station.DrawFlightButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawFlightButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawItem18, позиция 2 из 11
-                LD HL, @Station.DrawContractButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawContractButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawSystemInfoPanel, позиция 3 из 11
-                LD HL, @Station.DrawSystemInfoPanel.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawSystemInfoPanel.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawStoredPointToggle, позиция 4 из 11
-                LD HL, @Station.DrawStoredPointToggle.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawStoredPointToggle.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawSecondaryPointToggle, позиция 5 из 11
-                LD HL, @Station.DrawSecondaryPointToggle.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawSecondaryPointToggle.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawClearRouteButton, позиция 6 из 11
-                LD HL, @Station.DrawClearRouteButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawClearRouteButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawStoredPointCycleButton, позиция 7 из 11
-                LD HL, @Station.DrawStoredPointCycleButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawStoredPointCycleButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawCurrentMapCenterButton, позиция 8 из 11
-                LD HL, @Station.DrawCurrentMapCenterButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawCurrentMapCenterButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawRoutePositionButton, позиция 9 из 11
-                LD HL, @Station.DrawRoutePositionButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawRoutePositionButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawMapPanel, позиция 10 из 11
-                LD HL, @Station.DrawMapPanel.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawMapPanel.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawVariantPanel, позиция 11 из 11
-                LD HL, @Station.DrawVariantPanel.Entry
+                LD HL, Station.DrawVariantPanel.Entry
                 ; восстановление последней панели с возвратом сразу вызывающей стороне
-                JP @Station.RestoreItemBounds.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

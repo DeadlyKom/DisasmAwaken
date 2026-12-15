@@ -53,7 +53,7 @@ def call_register_gaps(rows, overrides=None):
     for caller, source in functions.items():
         for line_number, line in enumerate(source['text'].splitlines(),1):
             code = line.partition(';')[0]
-            match = re.search(r'\bCALL\s+(?:[A-Z]+,\s*)?@(Archive\w+\.\w+)\.(\w+)',code)
+            match = re.search(r'\bCALL\s+(?:[A-Z]+,\s*)?@?(Archive\w+\.\w+)\.(\w+)',code)
             if not match or match[1] not in functions:
                 continue
             calls += 1

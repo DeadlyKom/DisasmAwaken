@@ -1,8 +1,8 @@
                 module Station
                 module SelectEquipmentSale
-                ; Документация [целый байт режима, подтверждённые подписи, Carry и реальное переключение контуров](../../Docs/EquipmentTradeMode.md)
+                ; документация [целый байт режима, подтверждённые подписи, Carry и реальное переключение контуров](../../Docs/EquipmentTradeMode.md)
                 ; -----------------------------------------
-                ; Выбор продажи оборудования и переключение контура с покупки на продажу
+                ; выбор продажи оборудования и переключение контура с покупки на продажу
                 ; исходная запись 4, файловые смещения #1DE0..#1DEB
                 ; In:
                 ;   DE содержит индекс новой кнопки, штатно 36, HL входа отдельного параметра не задаёт
@@ -31,10 +31,10 @@ Entry:          RET C                                                           
 
                 ; обновление целого режима оборудования, единица выбирает продажу
                 LD A, #01
-                LD (@EquipmentTradeState.OwnedMode), A
+                LD (EquipmentTradeState.OwnedMode), A
                 ; чтение прежней кнопки покупки, DE новой кнопки продажи сохраняется
-                LD HL, (@DrawItemState.Index37)
-                JP @Station.SwitchItemContour.Entry
+                LD HL, (DrawItemState.Index37)
+                JP Station.SwitchItemContour.Entry
 
                 endmodule
                 endmodule

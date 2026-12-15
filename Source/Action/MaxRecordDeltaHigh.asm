@@ -1,8 +1,8 @@
                 module Action
                 module MaxRecordDeltaHigh
-                ; Документация [алгоритм и проверка](../../Docs/ActionRecordDistance.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionRecordDistance.md)
                 ; -----------------------------------------
-                ; Максимальный старший байт модулей трёх обёрнутых разностей записей
+                ; максимальный старший байт модулей трёх обёрнутых разностей записей
                 ; исходная запись 17, адреса EAE9..EB40
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX и IY указывают две читаемые FActionRecord
@@ -27,17 +27,17 @@
                 ;   точно проверены регистры, флаги, R, SP и все четыре записи со значениями, порядок шинных циклов этим не доказывается
                 ;   полное произведение шести исходных слов не исчерпано, реальные игровые вызовы, IRQ, точные T, сборка и нативный запуск не выполнялись
                 ; -----------------------------------------
-                ; Чтение первой компоненты исходной записи IX и соответствующей компоненты выбранной записи IY.
-Entry:          LD E, (IX + @FActionRecord.Components.Component0.Low)
-                LD D, (IX + @FActionRecord.Components.Component0.High)
-                LD L, (IY + @FActionRecord.Components.Component0.Low)
-                LD H, (IY + @FActionRecord.Components.Component0.High)
-                ; Расчёт первой разности IY минус IX с очищенным Carry и оборачиванием слова.
+                ; чтение первой компоненты исходной записи IX и соответствующей компоненты выбранной записи IY.
+Entry:          LD E, (IX + FActionRecord.Components.Component0.Low)
+                LD D, (IX + FActionRecord.Components.Component0.High)
+                LD L, (IY + FActionRecord.Components.Component0.Low)
+                LD H, (IY + FActionRecord.Components.Component0.High)
+                ; расчёт первой разности IY минус IX с очищенным Carry и оборачиванием слова.
                 OR A
                 SBC HL, DE
-                JP P, @Action.MaxRecordDeltaHigh.SaveFirst                      ; переход, если бит 15 первой разности сброшен, сохранить её без отрицания
+                JP P, .SaveFirst                                                ; переход, если бит 15 первой разности сброшен, сохранить её без отрицания
 
-                ; Расчёт модуля первой отрицательной разности по модулю 65536, код 8000 сохраняется.
+                ; расчёт модуля первой отрицательной разности по модулю 65536, код 8000 сохраняется.
                 LD A, L
                 CPL
                 LD L, A
@@ -45,19 +45,19 @@ Entry:          LD E, (IX + @FActionRecord.Components.Component0.Low)
                 CPL
                 LD H, A
                 INC HL
-                ; Сохранение первого модуля в CPU-стеке перед обработкой следующей компоненты.
-SaveFirst:      PUSH HL
-                ; Чтение вторых компонент обеих записей.
-                LD E, (IX + @FActionRecord.Components.Component1.Low)
-                LD D, (IX + @FActionRecord.Components.Component1.High)
-                LD L, (IY + @FActionRecord.Components.Component1.Low)
-                LD H, (IY + @FActionRecord.Components.Component1.High)
-                ; Расчёт второй обёрнутой разности без входного Carry.
+                ; сохранение первого модуля в CPU-стеке перед обработкой следующей компоненты.
+.SaveFirst      PUSH HL
+                ; чтение вторых компонент обеих записей.
+                LD E, (IX + FActionRecord.Components.Component1.Low)
+                LD D, (IX + FActionRecord.Components.Component1.High)
+                LD L, (IY + FActionRecord.Components.Component1.Low)
+                LD H, (IY + FActionRecord.Components.Component1.High)
+                ; расчёт второй обёрнутой разности без входного Carry.
                 OR A
                 SBC HL, DE
-                JP P, @Action.MaxRecordDeltaHigh.SaveSecond                     ; переход, если бит 15 второй разности сброшен, сохранить её без отрицания
+                JP P, .SaveSecond                                               ; переход, если бит 15 второй разности сброшен, сохранить её без отрицания
 
-                ; Расчёт модуля второй отрицательной разности без изменения исходных записей.
+                ; расчёт модуля второй отрицательной разности без изменения исходных записей.
                 LD A, L
                 CPL
                 LD L, A
@@ -65,19 +65,19 @@ SaveFirst:      PUSH HL
                 CPL
                 LD H, A
                 INC HL
-                ; Сохранение второго модуля в следующих двух байтах временного CPU-стека.
-SaveSecond:     PUSH HL
-                ; Чтение третьих компонент обеих записей.
-                LD E, (IX + @FActionRecord.Components.Component2.Low)
-                LD D, (IX + @FActionRecord.Components.Component2.High)
-                LD L, (IY + @FActionRecord.Components.Component2.Low)
-                LD H, (IY + @FActionRecord.Components.Component2.High)
-                ; Расчёт третьей обёрнутой разности с очищенным Carry.
+                ; сохранение второго модуля в следующих двух байтах временного CPU-стека.
+.SaveSecond     PUSH HL
+                ; чтение третьих компонент обеих записей.
+                LD E, (IX + FActionRecord.Components.Component2.Low)
+                LD D, (IX + FActionRecord.Components.Component2.High)
+                LD L, (IY + FActionRecord.Components.Component2.Low)
+                LD H, (IY + FActionRecord.Components.Component2.High)
+                ; расчёт третьей обёрнутой разности с очищенным Carry.
                 OR A
                 SBC HL, DE
-                JP P, @Action.MaxRecordDeltaHigh.CompareThird                   ; переход, если бит 15 третьей разности сброшен, использовать её без отрицания
+                JP P, .CompareThird                                             ; переход, если бит 15 третьей разности сброшен, использовать её без отрицания
 
-                ; Расчёт третьего модуля, он остаётся в выходном HL.
+                ; расчёт третьего модуля, он остаётся в выходном HL.
                 LD A, L
                 CPL
                 LD L, A
@@ -85,19 +85,19 @@ SaveSecond:     PUSH HL
                 CPL
                 LD H, A
                 INC HL
-                ; Поиск максимума старших байтов второго и третьего модулей, младшие байты не участвуют.
-CompareThird:   POP DE
+                ; поиск максимума старших байтов второго и третьего модулей, младшие байты не участвуют.
+.CompareThird   POP DE
                 LD A, H
                 CP D
-                JR NC, @Action.MaxRecordDeltaHigh.ReadFirst                     ; переход, если старший байт третьего модуля не меньше второго, сохранить его в A
+                JR NC, .ReadFirst                                               ; переход, если старший байт третьего модуля не меньше второго, сохранить его в A
 
                 LD A, D
-                ; Восстановление первого модуля в выходной DE и сравнение его старшего байта с уже выбранным максимумом.
-ReadFirst:      POP DE
+                ; восстановление первого модуля в выходной DE и сравнение его старшего байта с уже выбранным максимумом.
+.ReadFirst      POP DE
                 CP D
                 RET NC                                                          ; выход, если максимум второго и третьего старших байтов не меньше первого
 
-                ; Выбор большего первого старшего байта, флаги предыдущего CP сохраняются.
+                ; выбор большего первого старшего байта, флаги предыдущего CP сохраняются.
                 LD A, D
                 RET
 

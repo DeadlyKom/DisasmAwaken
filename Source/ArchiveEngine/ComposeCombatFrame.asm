@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ComposeCombatFrame
-                ; Документация [запуск и цикл ENGINE](../../Docs/ArchiveEngineStartup.md)
-                ; Документация [составной договор](../../Docs/ArchiveEngineTimerRaster.md#составной-договор-кадра)
+                ; документация [запуск и цикл ENGINE](../../Docs/ArchiveEngineStartup.md)
+                ; документация [составной договор](../../Docs/ArchiveEngineTimerRaster.md#составной-договор-кадра)
                 ; -----------------------------------------
                 ; наложение кадров второго и первого бойцов, затем цифр таймера
                 ; In:
@@ -34,12 +34,12 @@
                 ;   собственные команды обёртки добавляют 106 базовых тактов к четырём вложенным вызовам
                 ;   R сохраняет бит 7, младшие семь бит увеличены на число M1 modulo 128
                 ; -----------------------------------------
-Entry:          CALL @ArchiveEngine.CalculateTimerAddress.Entry
-                LD IX, @ArchiveFighters.Second
-                CALL @ArchiveEngine.DrawFighter.Entry
-                LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.DrawFighter.Entry
-                CALL @ArchiveEngine.DrawTimerDigits.Entry
+Entry:          CALL ArchiveEngine.CalculateTimerAddress.Entry
+                LD IX, ArchiveFighters.Second
+                CALL ArchiveEngine.DrawFighter.Entry
+                LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.DrawFighter.Entry
+                CALL ArchiveEngine.DrawTimerDigits.Entry
                 RET
 
                 endmodule

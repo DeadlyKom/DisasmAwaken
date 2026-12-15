@@ -1,8 +1,8 @@
                 module D3D
                 module SubtractPreviewClipBottomLeft
-                ; Документация [физический разрыв левого кэша, перенос низкой половины, точные регистры и ограниченный смысл Z](../../Docs/PreviewClipProducts.md)
+                ; документация [физический разрыв левого кэша, перенос низкой половины, точные регистры и ограниченный смысл Z](../../Docs/PreviewClipProducts.md)
                 ; -----------------------------------------
-                ; Разность кэшей Bottom и Left с заёмом младшего слова и возвратом старшего
+                ; разность кэшей Bottom и Left с заёмом младшего слова и возвратом старшего
                 ; исходная запись 6, банк 4, файловые смещения #2808..#281B
                 ; In:
                 ;   HL не является входом, DE сохраняется, BC не является входом, AF - A сохраняется, входной Carry сбрасывается
@@ -23,15 +23,15 @@
                 ;   условия предварительной подготовки кэшей задают обработчики, полный разбор их путей ещё не завершён
                 ; -----------------------------------------
                 ; чтение младших слов кэшей Bottom и Left из фактических полей
-Entry:          LD HL, (@PreviewClipBottomProduct.Value.LowWord)
-                LD BC, (@PreviewClipLeftLow.Value.Word)
+Entry:          LD HL, (PreviewClipBottomProduct.Value.LowWord)
+                LD BC, (PreviewClipLeftLow.Value.Word)
                 ; сброс входного Carry перед младшей разностью с сохранением A
                 OR A
                 ; расчёт младшей половины и её заёма, сам младший результат дальше теряется
                 SBC HL, BC
                 ; чтение старших слов без изменения Carry младшей разности
-                LD HL, (@PreviewClipBottomProduct.Value.HighWord)
-                LD BC, (@PreviewClipLeftHigh.Value.Word)
+                LD HL, (PreviewClipBottomProduct.Value.HighWord)
+                LD BC, (PreviewClipLeftHigh.Value.Word)
                 ; расчёт старшей половины с унаследованным заёмом, Z относится только к этой половине
                 SBC HL, BC
                 RET

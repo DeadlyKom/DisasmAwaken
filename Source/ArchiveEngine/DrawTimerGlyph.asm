@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module DrawTimerGlyph
-                ; Документация [полный договор столбца и нулевой счётчик](../../Docs/ArchiveEngineTimerRaster.md#полный-договор-одного-столбца)
+                ; документация [полный договор столбца и нулевой счётчик](../../Docs/ArchiveEngineTimerRaster.md#полный-договор-одного-столбца)
                 ; -----------------------------------------
                 ; наложение одной цифры маской AND и рисунком OR с сохранением фона
                 ; исходная внекаталожная запись ENGINE, адреса #4AD5..#4AF1
@@ -14,7 +14,7 @@
                 ; Out:
                 ;   HL=(входной HL-N*RowBytes) AND FFFF, DE=(входной DE+2*N) AND FFFF, BC=RowBytes
                 ;   AF, A=0, F=#42 OR входной Carry, последний DEC уменьшает единицу до нуля
-                ;   HL', DE', BC' сохранены, AF', A' последний результат OR, F' от последнего SBC HL,BC без входного займа
+                ;   HL', DE', BC' сохранены, AF', A' последний результат OR, F' от последнего SBC HL, BC без входного займа
                 ;   IX=(входной IX+2*N) AND FFFF, IY, I, IM и IFF сохранены, SP после RET равен входному+2
                 ;   каждая строка сохраняет прежний пиксель по IX+2*i и записывает в назначение сначала AND, затем OR рисунка
                 ; Corrupt:
@@ -43,12 +43,12 @@ Entry:          EX AF, AF'
                 INC DE
 
                 ; переход к следующей строке против направления рабочего растра
-                LD BC, (@ArchiveEngineScene.View.RowBytes)
+                LD BC, (ArchiveEngineScene.View.RowBytes)
                 OR A
                 SBC HL, BC
                 EX AF, AF'
                 DEC A
-                JR NZ, @ArchiveEngine.DrawTimerGlyph.Entry                      ; переход, если остались строки цифры
+                JR NZ, ArchiveEngine.DrawTimerGlyph.Entry                       ; переход, если остались строки цифры
 
                 RET
 

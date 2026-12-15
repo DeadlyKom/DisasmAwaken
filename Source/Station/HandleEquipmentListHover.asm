@@ -1,6 +1,6 @@
                 module Station
                 module HandleEquipmentListHover
-                ; Документация [непосредственное наведение, изменяемый RowCount и отсутствие дополнительного CPU-кадра](../../Docs/EquipmentListPanels.md)
+                ; документация [непосредственное наведение, изменяемый RowCount и отсутствие дополнительного CPU-кадра](../../Docs/EquipmentListPanels.md)
                 ; -----------------------------------------
                 ; JP-обёртка наведения оснащения с текущим счётчиком попыток рисователя
                 ; исходная запись 4, файловые смещения #141E..#1420
@@ -33,7 +33,7 @@
                 ;   JP передаёт тот же внешний CPU-возврат в UpdateEquipmentHover, нового кадра CALL нет
                 ; -----------------------------------------
                 ; передача наведения оснащения в UpdateEquipmentHover без дополнительного CPU-кадра
-Entry:          JP @Station.UpdateEquipmentHover.Entry
+Entry:          JP Station.UpdateEquipmentHover.Entry
 
                 endmodule
                 endmodule

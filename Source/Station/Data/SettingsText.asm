@@ -1,5 +1,5 @@
                 module SettingsText
-                ; Документация [изменяемые подписи](../../../Docs/SettingsLabels.md)
+                ; документация [изменяемые подписи](../../../Docs/SettingsLabels.md)
                 ; исходные тексты до FormatSettingsLabel, загрузчик заменяет их по длине до нуля
                 assert $ == #9728
 Interface:      db "YNYNQAOP M040", #00

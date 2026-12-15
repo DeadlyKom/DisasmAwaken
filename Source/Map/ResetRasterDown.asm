@@ -1,9 +1,9 @@
                 module Map
                 module ResetRasterDown
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [MapRaster.md](../../Docs/MapRaster.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [MapRaster.md](../../Docs/MapRaster.md)
                 ; -----------------------------------------
-                ; Сброс альтернативного состояния растрового обхода и выбор движения вниз
+                ; сброс альтернативного состояния растрового обхода и выбор движения вниз
                 ; исходная запись 7, файловые смещения #2666..#2673
                 ; In:
                 ;   основные регистры принадлежат вызывающему растровому обработчику
@@ -24,7 +24,7 @@ Entry:          EXX
                 LD B, #FF
                 EXX
                 LD A, #01
-                LD (@MapState.RasterDown), A
+                LD (MapState.RasterDown), A
                 RET
 
                 endmodule

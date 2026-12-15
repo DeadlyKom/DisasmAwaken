@@ -1,9 +1,9 @@
                 module Map
                 module PrepareRightRasterPoint
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [табличные координаты краёв и ограниченный поиск без замены SP](../../Docs/RasterPreparation.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [табличные координаты краёв и ограниченный поиск без замены SP](../../Docs/RasterPreparation.md)
                 ; -----------------------------------------
-                ; Адрес правой растровой точки и маска C с сохранением левой B
+                ; адрес правой растровой точки и маска C с сохранением левой B
                 ; исходная запись 7, файловые смещения #252E..#2553
                 ; In:
                 ;   BC - B левая маска, C относительный Y, AF - A относительный X правой точки
@@ -24,12 +24,12 @@
                 ; сохранение входного X и F вокруг копирования левой маски B в рабочий байт
 Entry:          PUSH AF
                 LD A, B
-                LD (@MapState.LeftMask), A
+                LD (MapState.LeftMask), A
                 POP AF
                 ; выбор Y из C и X из A для адреса правого края
                 LD L, C
                 LD C, A
-                LD H, @MapMarkerConst.RowHighPage
+                LD H, MapMarkerConst.RowHighPage
                 LD B, (HL)
                 INC H
                 LD A, (HL)
@@ -48,10 +48,10 @@ Entry:          PUSH AF
                 ; вращение маски правого края в C
 RotateMask:     RLC C
                 DEC A
-                JR NZ, @Map.PrepareRightRasterPoint.RotateMask                  ; переход, если остаются сдвиги правой маски, продолжить вращение C
+                JR NZ, Map.PrepareRightRasterPoint.RotateMask                   ; переход, если остаются сдвиги правой маски, продолжить вращение C
 
                 ; восстановление левой маски в B без изменения флагов последнего DEC
-                LD A, (@MapState.LeftMask)
+                LD A, (MapState.LeftMask)
                 LD B, A
                 RET
 

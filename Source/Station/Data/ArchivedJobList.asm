@@ -1,5 +1,5 @@
                 module StationArchivedJobs
-                ; Документация [источник и физические поля](../../../Docs/StationArchivedJobs.md)
+                ; документация [источник и физические поля](../../../Docs/StationArchivedJobs.md)
                 assert $ == #9762
 Job00:          FArchivedStationJob {
                     #0000,                                                      ; DestKeyFirst, первое слово ключа доставки

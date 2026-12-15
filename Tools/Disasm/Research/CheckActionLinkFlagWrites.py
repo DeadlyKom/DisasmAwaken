@@ -76,7 +76,7 @@ def collect(disk, entries):
             if match := re.fullmatch(r'SET([0-7]),\((I[XY]\+#0C|HL)\)', operation):
                 bit, operand = int(match[1]), match[2]
                 assert bit in (0, 1, 2, 3)
-                name = re.fullmatch(r'SET\s+@([A-Za-z0-9_.]+),\s*\(.+\)', source)[1]
+                name = re.fullmatch(r'SET\s+@?([A-Za-z0-9_.]+),\s*\(.+\)', source)[1]
                 assert BITS[name] == bit
                 if operand == 'HL':
                     assert row['address'] == INDIRECT[function['name']]

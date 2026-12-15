@@ -1,9 +1,9 @@
                 module Station
                 module RepaintItemCore
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [стековая цепочка перерисовки](../../Docs/RepaintChain.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [стековая цепочка перерисовки](../../Docs/RepaintChain.md)
                 ; -----------------------------------------
-                ; Закрытие активного элемента, перенос выбранного, скрытая перерисовка и условная интерактивная геометрия
+                ; закрытие активного элемента, перенос выбранного, скрытая перерисовка и условная интерактивная геометрия
                 ; исходная запись 4, файловые смещения #6BF2..#6C20
                 ; In:
                 ;   HL - запасная обёртка, DE - индекс выбранного элемента, BC - контекст вызывающего кода
@@ -42,7 +42,7 @@
                 ; -----------------------------------------
                 ; проверка старшего бита селектора до закрытия элемента и создания кадра
 Entry:          BIT 7, A
-                ; установка Carry для раннего выхода без изменения S,Z,P/V после BIT
+                ; установка Carry для раннего выхода без изменения S, Z, P/V после BIT
                 SCF
                 RET NZ                                                          ; выход, если бит 7 селектора установлен, вернуть Carry без действий со списком
 
@@ -53,15 +53,15 @@ Entry:          BIT 7, A
                 PUSH DE
                 PUSH AF
                 ; закрытие прежнего активного элемента, внешний callback может менять несохранённый контекст
-                CALL @Station.CloseActiveItem.Entry
+                CALL Station.CloseActiveItem.Entry
                 ; поиск выбранного обработчика и перенос к концу списка
                 ; callback может удалить выбранный DE, тогда MoveItemToTail использует запасной HL
                 ; подготовленный случай ConfirmShipModelTrade оставляет здесь HL=HandleShipModelAction.Entry при DE=25
                 ; границы [удаление выбранного ключа внутри callback](../../Docs/RepaintChain.md#удаление-выбранного-ключа-внутри-callback)
                 ; этот перенос не того указателя также воспроизведён сочетанием кнопок в CPU-модели после ROM-загрузки
                 ; [исходный ввод](../../Docs/RepaintChain.md#сочетание-кнопок-после-исходной-rom-загрузки)
-                CALL @Station.MoveItemToTail.Entry
-                JP Z, @Station.RepaintItemCore.AlreadyLast                      ; переход, если MoveItemToTail вернул Z, пропустить перерисовку уже последнего обработчика
+                CALL Station.MoveItemToTail.Entry
+                JP Z, Station.RepaintItemCore.AlreadyLast                       ; переход, если MoveItemToTail вернул Z, пропустить перерисовку уже последнего обработчика
 
                 ; подготовка адреса продолжения после нормального RET выбранного рисователя
                 LD DE, #CC0C
@@ -69,15 +69,15 @@ Entry:          BIT 7, A
                 PUSH DE
                 PUSH HL
                 ; переход к снимку экрана, его RET извлечёт DrawHandler вместо обычного адреса вызова
-                JP @Station.BeginScreenUpdate.Entry
+                JP Station.BeginScreenUpdate.Entry
 
                 ; возобновление указателя и показ обновлённого базового экрана после возврата рисователя
-AfterDraw:      CALL @Station.EndScreenUpdate.Entry
+AfterDraw:      CALL Station.EndScreenUpdate.Entry
                 ; снятие FRepaintFrame с восстановлением селектора, исходных DE и IX
                 POP AF
                 POP DE
                 POP IX
-                CALL NZ, @Station.TrackItemGeometry.Entry                       ; вызов, если восстановленный A ненулевой, выполнить интерактивную геометрию
+                CALL NZ, Station.TrackItemGeometry.Entry                        ; вызов, если восстановленный A ненулевой, выполнить интерактивную геометрию
                 RET C                                                           ; выход, если интерактивная геометрия вернула Carry, сохранить её результат
 
                 ; изменяемый код выхода, исходный SCF либо записанный AND A
@@ -88,7 +88,7 @@ ExitCode:       SCF
 AlreadyLast:    POP AF
                 POP DE
                 POP IX
-                JP NZ, @Station.TrackItemGeometry.Entry                         ; переход, если восстановленный A ненулевой, вернуть результат TrackItemGeometry напрямую
+                JP NZ, Station.TrackItemGeometry.Entry                          ; переход, если восстановленный A ненулевой, вернуть результат TrackItemGeometry напрямую
 
                 RET
 

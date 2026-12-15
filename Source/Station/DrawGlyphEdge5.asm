@@ -1,7 +1,7 @@
                 module Station
                 module DrawGlyphEdge5
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
                 ; XOR строк глифа, сдвиг вправо на 5 пикселей, только крайний байт экрана
                 ; исходная запись 4, файловые смещения #57D6..#5827
@@ -31,7 +31,7 @@ Entry:          LD A, (DE)
                 RLCA
                 RLCA
                 RLCA
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -40,7 +40,7 @@ Rows7:          LD A, (DE)
                 RLCA
                 RLCA
                 RLCA
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -49,7 +49,7 @@ Rows6:          LD A, (DE)
                 RLCA
                 RLCA
                 RLCA
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -58,7 +58,7 @@ Rows5:          LD A, (DE)
                 RLCA
                 RLCA
                 RLCA
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -67,7 +67,7 @@ Rows4:          LD A, (DE)
                 RLCA
                 RLCA
                 RLCA
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -76,7 +76,7 @@ Rows3:          LD A, (DE)
                 RLCA
                 RLCA
                 RLCA
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -85,7 +85,7 @@ Rows2:          LD A, (DE)
                 RLCA
                 RLCA
                 RLCA
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -94,11 +94,11 @@ Rows1:          LD A, (DE)
                 RLCA
                 RLCA
                 RLCA
-                AND @ScreenConst.PixelOffsetMask
+                AND ScreenConst.PixelOffsetMask
                 XOR (HL)
                 LD (HL), A
                 EXX
-                JP @Station.ReturnGlyph.Entry
+                JP Station.ReturnGlyph.Entry
 
                 endmodule
                 endmodule

@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module NextStripRow
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; вычисление следующей строки экранной полосы в раскладке ULA
                 ; In:

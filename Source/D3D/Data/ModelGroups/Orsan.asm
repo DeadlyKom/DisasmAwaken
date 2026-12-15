@@ -1,5 +1,5 @@
                 module PreviewModelOrsan
-                ; Документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
+                ; документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
                 assert $ == #F056
                 ; размер и показатель сохранены из фактического заголовка
 Header:         FPreviewModelHeader {

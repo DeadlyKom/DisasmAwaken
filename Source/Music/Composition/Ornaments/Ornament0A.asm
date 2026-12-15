@@ -1,5 +1,5 @@
                 module AntichristOrnament0A
-                ; Документация [исходная композиция](../../../../Docs/MusicComposition.md)
+                ; документация [исходная композиция](../../../../Docs/MusicComposition.md)
                 assert $ == #F70A
                 ; -----------------------------------------
                 ; исходная физическая запись Header

@@ -1,10 +1,10 @@
                 module Text
                 module FinishScript
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
-                ; Возврат HL [событие стоянки и исходная таблица команд](../../Docs/StationScripts.md#возвращаемый-hl-события-16)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
+                ; возврат HL [событие стоянки и исходная таблица команд](../../Docs/StationScripts.md#возвращаемый-hl-события-16)
                 ; -----------------------------------------
-                ; Возврат вызывающему сценарию через первоначально сохранённый SP
+                ; возврат вызывающему сценарию через первоначально сохранённый SP
                 ; исходная запись 5, файловые смещения #00E7..#00EB
                 ; In:
                 ;   ScriptRuntimeState.SavedSP содержит доступное слово возврата, LANG выбран
@@ -19,7 +19,7 @@
                 ;   при исходном выборе "^" через DispatchToken HL=Text.FinishScript.Entry (#C0E7), возвращается адрес команды, а не HL вызова RunMarketScript
                 ; -----------------------------------------
                 ; восстановление первоначального стека, текущие временные возвраты отбрасываются
-Entry:          LD SP, (@ScriptRuntimeState.SavedSP)
+Entry:          LD SP, (ScriptRuntimeState.SavedSP)
                 RET
 
                 endmodule

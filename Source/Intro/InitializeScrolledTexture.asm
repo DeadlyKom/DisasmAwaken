@@ -1,9 +1,9 @@
                 module Intro
                 module InitializeScrolledTexture
-                ; Документация [прокручиваемая текстура](../../Docs/IntroScrolledFrame.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [прокручиваемая текстура](../../Docs/IntroScrolledFrame.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
                 ; -----------------------------------------
-                ; Создание 64 развёрнутых выборок по шаблону #6722, подготовка текстуры и экранной раскладки
+                ; создание 64 развёрнутых выборок по шаблону #6722, подготовка текстуры и экранной раскладки
                 ; исходная запись 3, файловые смещения #03FB..#0421
                 ; In:
                 ;   банк 4 содержит 64 строки текстуры по 64 байта, память кода, таблиц и назначения доступна
@@ -29,20 +29,20 @@
 Entry:          LD DE, #7E00
                 LD HL, #6722
                 LD BC, #4007
-                CALL @Intro.RepeatPattern.Entry
+                CALL Intro.RepeatPattern.Entry
                 ; дописывание трёхбайтового JP по 7FC0, после 64 выборок управление перейдёт к следующей строке
-                LD DE, @Intro.NextSampledRow.Entry
-                CALL @Intro.WriteJump.Entry
+                LD DE, Intro.NextSampledRow.Entry
+                CALL Intro.WriteJump.Entry
                 ; разворачивание текстуры банка 4 в фиксированный банк 2 с добавлением 80 к каждому байту modulo 256
                 LD IXL, #80
-                CALL @Intro.ExpandTextureRows.Entry
+                CALL Intro.ExpandTextureRows.Entry
                 ; подготовка писателя с исходными H и L назначений от 80, выборки указателей начинаются с 80C0 и шага 0100
                 LD IXL, #80
                 LD DE, #80C0
                 LD BC, #0100
-                CALL @Intro.BuildAttributeWriter.Entry
+                CALL Intro.BuildAttributeWriter.Entry
                 ; передача общему выводу атрибутов с внешним адресом возврата, новый кадр вызова не создаётся
-                JP @Intro.PresentAttributes.Entry
+                JP Intro.PresentAttributes.Entry
 
 
                 endmodule

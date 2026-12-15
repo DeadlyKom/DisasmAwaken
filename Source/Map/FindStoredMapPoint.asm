@@ -1,9 +1,9 @@
                 module Map
                 module FindStoredMapPoint
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [пятибайтовые записи, пустоты FF и отрицательный ограничитель](../../Docs/StoredMapPoints.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [пятибайтовые записи, пустоты FF и отрицательный ограничитель](../../Docs/StoredMapPoints.md)
                 ; -----------------------------------------
-                ; Проверка наличия выбранного ключа в первом списке сохранённых точек
+                ; проверка наличия выбранного ключа в первом списке сохранённых точек
                 ; исходная запись 7, файловые смещения #0894..#08C1
                 ; In:
                 ;   MapSelection.FirstWord и SecondWord задают искомый ключ, первый список начинается по 990A
@@ -22,17 +22,17 @@
                 ;   сначала сравнивается FirstWord, затем SecondWord, пять прибавлений DE распределены между общими хвостами
                 ;   здесь результат наличия задают Z и Sign, перенос от вычитания не следует использовать вместо них
                 ;   модель проверяет все первые байты, девять позиций, четыре пятых байта и оба исхода сравнения второго слова
-                ;   после прямого переноса исходного SAVE5 ключ 0,0 совпадает с нулевой записью и даёт DE=#990D
+                ;   после прямого переноса исходного SAVE5 ключ 0, 0 совпадает с нулевой записью и даёт DE=#990D
                 ;   остальные ключи читают за сохраняемым блоком до StationScriptFields.Record01 по #9A4A, его #FE завершает поиск
                 ;   этот результат требует неизменных исходных ScriptFields и отсутствия IRQ, загрузчик SAVE5 не исполняется
                 ;   [Поиск наличия на SAVE5](../../Docs/StoredMapPoints.md#общий-поиск-наличия-в-обоих-списках-save5)
                 ; -----------------------------------------
                 ; выбор начала первого списка сохранённых ключей карты
-Entry:          LD DE, @StoredMapPointsA.Point00
+Entry:          LD DE, StoredMapPointsA.Point00
                 ; проверка пустоты FF через оборачивание INC перед проверкой отрицательного конца
 ReadMarker:     LD A, (DE)
                 INC A
-                JR Z, @Map.FindStoredMapPoint.SkipEmpty                         ; переход, если исходный первый байт равнялся FF, пропустить пять байтов записи
+                JR Z, Map.FindStoredMapPoint.SkipEmpty                          ; переход, если исходный первый байт равнялся FF, пропустить пять байтов записи
 
                 DEC A
                 RET M                                                           ; выход, если первый байт отрицательный и не FF, ключ до конца списка не найден
@@ -43,10 +43,10 @@ ReadMarker:     LD A, (DE)
                 LD A, (DE)
                 LD H, A
                 INC DE
-                LD BC, (@MapSelection.FirstWord)
+                LD BC, (MapSelection.FirstWord)
                 OR A
                 SBC HL, BC
-                JR NZ, @Map.FindStoredMapPoint.SkipFirst                        ; переход, если первые слова различаются, пропустить остаток записи
+                JR NZ, Map.FindStoredMapPoint.SkipFirst                         ; переход, если первые слова различаются, пропустить остаток записи
 
                 ; чтение и сравнение второго слова после совпадения первого
                 LD A, (DE)
@@ -54,10 +54,10 @@ ReadMarker:     LD A, (DE)
                 INC DE
                 LD A, (DE)
                 LD H, A
-                LD BC, (@MapSelection.SecondWord)
+                LD BC, (MapSelection.SecondWord)
                 OR A
                 SBC HL, BC
-                JR NZ, @Map.FindStoredMapPoint.SkipSecond                       ; переход, если вторые слова различаются, перейти к следующему первому байту
+                JR NZ, Map.FindStoredMapPoint.SkipSecond                        ; переход, если вторые слова различаются, перейти к следующему первому байту
 
                 ; формирование AF=0044 при совпадении обоих слов, поле Variant не читается
                 XOR A
@@ -69,7 +69,7 @@ SkipEmpty:      INC DE
 SkipFirst:      INC DE
 SkipSecond:     INC DE
                 INC DE
-                JR @Map.FindStoredMapPoint.ReadMarker
+                JR Map.FindStoredMapPoint.ReadMarker
 
                 endmodule
                 endmodule

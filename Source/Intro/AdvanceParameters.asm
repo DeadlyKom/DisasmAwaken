@@ -1,10 +1,10 @@
                 module Intro
                 module AdvanceParameters
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Подробный разбор [Intro.md](../../Docs/Intro.md)
-                ; Полный договор фаз [разбор](../../Docs/IntroGeneratedEffects.md#полные-договоры-обновления-фаз)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; подробный разбор [Intro.md](../../Docs/Intro.md)
+                ; полный договор фаз [разбор](../../Docs/IntroGeneratedEffects.md#полные-договоры-обновления-фаз)
                 ; -----------------------------------------
-                ; Обновление двух первых слов шестибайтового состояния через временный стек, третье слово сохраняется
+                ; обновление двух первых слов шестибайтового состояния через временный стек, третье слово сохраняется
                 ; исходная запись 3, файловые смещения #072C..#074A
                 ; In:
                 ;   HL - шестибайтовая запись FTexturePhase, Phase, Step и StepDelta доступны для чтения и записи
@@ -15,7 +15,7 @@
                 ;   b равен биту 15 прежнего Phase, d=StepDelta при b=0 либо -StepDelta при b=1 modulo 65536
                 ;   новый Step=(старый Step+d) modulo 65536, новый Phase=(старый Phase+новый Step) modulo 65536
                 ;   HL', DE', BC', AF', IX, IY, I, IM и paging сохраняются, IFF=1, SP равен входному SP+2
-                ;   F сохраняет S=b, Z=P/V=1-b, N=0, H и C от последнего ADD HL,BC, биты 5 и 3 от старшего байта нового Phase
+                ;   F сохраняет S=b, Z=P/V=1-b, N=0, H и C от последнего ADD HL, BC, биты 5 и 3 от старшего байта нового Phase
                 ;   все шесть байтов записи переписаны, значение StepDelta сохранено, RestoreStack+1 получает исходный SP
                 ; Corrupt:
                 ;   HL, DE, BC, AF, R, IFF, шесть байтов записи FTexturePhase, два байта операнда RestoreStack+1 и SP снятием возврата
@@ -29,7 +29,7 @@
                 ;   полное совместное пространство слов, IRQ/NMI, аппаратное время и нативная игра не доказаны
                 ; -----------------------------------------
                 ; сохранение настоящего CPU-стека в общем изменяемом операнде до использования SP как курсора записи
-Entry:          LD (@Intro.AdvanceParameters.RestoreStack + 1), SP
+Entry:          LD (Intro.AdvanceParameters.RestoreStack + 1), SP
                 DI
                 ; чтение Phase, Step и StepDelta тремя POP, внешний адрес возврата остаётся в прежней области стека
                 LD SP, HL
@@ -39,8 +39,8 @@ Entry:          LD (@Intro.AdvanceParameters.RestoreStack + 1), SP
                 ; восстановление исходного StepDelta в записи до выбора его эффективного знака
                 PUSH DE
                 ; проверка знака прежней Phase перед выбором направления изменения Step
-                BIT @IntroConst.PhaseSignBit, B
-                JR Z, @Intro.AdvanceParameters.UpdateStep                       ; переход, если знак прежней Phase сброшен и StepDelta нужно прибавить к Step
+                BIT IntroConst.PhaseSignBit, B
+                JR Z, Intro.AdvanceParameters.UpdateStep                        ; переход, если знак прежней Phase сброшен и StepDelta нужно прибавить к Step
 
                 ; расчёт отрицания StepDelta для ветви с установленным знаком Phase
                 LD A, E

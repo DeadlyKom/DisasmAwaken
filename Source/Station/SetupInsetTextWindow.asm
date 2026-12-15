@@ -1,9 +1,9 @@
                 module Station
                 module SetupInsetTextWindow
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [TextWindow.md](../../Docs/TextWindow.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [TextWindow.md](../../Docs/TextWindow.md)
                 ; -----------------------------------------
-                ; Настройка внутреннего текстового окна с пиксельными отступами и начальным курсором X=1
+                ; настройка внутреннего текстового окна с пиксельными отступами и начальным курсором X=1
                 ; исходная запись 4, файловые смещения #6233..#6286
                 ; In:
                 ;   DE - D высота и E ширина в знакоместах, BC - B знаковая строка и C знаковая колонка начала окна
@@ -23,13 +23,13 @@
 Entry:          PUSH HL
                 ; начальная позиция внутреннего окна, CursorX равен единице и CursorY равен нулю
                 LD HL, #0001
-                LD (@TextWindow.CursorX), HL
+                LD (TextWindow.CursorX), HL
                 ; подготовка нулевого знакового расширения координаты X
                 DEC L
                 ; проверка исходного знака горизонтальной координаты знакомест
                 LD A, C
                 AND A
-                JP P, @Station.SetupInsetTextWindow.ScaleX                      ; переход, если X неотрицателен, модуль уже находится в A
+                JP P, Station.SetupInsetTextWindow.ScaleX                       ; переход, если X неотрицателен, модуль уже находится в A
 
                 ; получение модуля отрицательной горизонтальной координаты
                 NEG
@@ -39,22 +39,22 @@ ScaleX:         RLCA
                 RLA
                 ; проверка исходного знака X для восстановления знакового начала
                 BIT 7, C
-                JP Z, @Station.SetupInsetTextWindow.InsetX                      ; переход, если X неотрицателен, старший байт начала остаётся нулевым
+                JP Z, Station.SetupInsetTextWindow.InsetX                       ; переход, если X неотрицателен, старший байт начала остаётся нулевым
 
                 ; восстановление отрицательного X и его знакового расширения
                 NEG
                 DEC L
                 ; расчёт младшего байта начала X с внутренним отступом, перенос в старший байт не добавляется
-InsetX:         ADD A, @TextWindowConst.OriginInset
-                LD (@TextWindow.OriginXLow), A
+InsetX:         ADD A, TextWindowConst.OriginInset
+                LD (TextWindow.OriginXLow), A
                 LD A, L
-                LD (@TextWindow.OriginXHigh), A
+                LD (TextWindow.OriginXHigh), A
                 ; подготовка нулевого знакового расширения координаты Y
                 LD L, #00
                 ; проверка исходного знака вертикальной координаты знакомест
                 LD A, B
                 AND A
-                JP P, @Station.SetupInsetTextWindow.ScaleY                      ; переход, если Y неотрицателен, модуль уже находится в A
+                JP P, Station.SetupInsetTextWindow.ScaleY                       ; переход, если Y неотрицателен, модуль уже находится в A
 
                 ; получение модуля отрицательной вертикальной координаты
                 NEG
@@ -64,30 +64,30 @@ ScaleY:         RLCA
                 RLA
                 ; проверка исходного знака Y для восстановления знакового начала
                 BIT 7, B
-                JP Z, @Station.SetupInsetTextWindow.InsetY                      ; переход, если Y неотрицателен, старший байт начала остаётся нулевым
+                JP Z, Station.SetupInsetTextWindow.InsetY                       ; переход, если Y неотрицателен, старший байт начала остаётся нулевым
 
                 ; восстановление отрицательного Y и его знакового расширения
                 NEG
                 DEC L
                 ; расчёт младшего байта начала Y с внутренним отступом без исправления переноса
-InsetY:         ADD A, @TextWindowConst.OriginInset
-                LD (@TextWindow.OriginYLow), A
+InsetY:         ADD A, TextWindowConst.OriginInset
+                LD (TextWindow.OriginYLow), A
                 LD A, L
-                LD (@TextWindow.OriginYHigh), A
+                LD (TextWindow.OriginYHigh), A
                 ; расчёт пиксельной ширины по T с последующим уменьшением на четыре
                 LD A, E
                 RLCA
                 RLCA
                 RLA
-                SUB @TextWindowConst.WidthInset
-                LD (@TextWindow.Width), A
+                SUB TextWindowConst.WidthInset
+                LD (TextWindow.Width), A
                 ; расчёт пиксельной высоты по T с последующим уменьшением на одиннадцать
                 LD A, D
                 RLCA
                 RLCA
                 RLA
-                SUB @TextWindowConst.HeightInset
-                LD (@TextWindow.Height), A
+                SUB TextWindowConst.HeightInset
+                LD (TextWindow.Height), A
                 POP HL
                 RET
 

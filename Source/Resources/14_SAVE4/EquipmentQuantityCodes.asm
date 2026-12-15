@@ -1,5 +1,5 @@
                 module Save4EquipmentQuantityCodes
-                ; Документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
+                ; документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
                 assert $ == #0053
 Item00:         FEquipmentQuantityCode {
                     #00                                                         ; FEquipmentQuantityCode.Code, в PrintEquipmentRows даёт нулевое количество и вывод дефиса

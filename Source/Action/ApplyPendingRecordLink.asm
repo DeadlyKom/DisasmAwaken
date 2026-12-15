@@ -1,12 +1,12 @@
                 module Action
                 module ApplyPendingRecordLink
-                ; Документация [алгоритм и проверка](../../Docs/ActionRecordLinkEvent.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionRecordLinkEvent.md)
                 ; -----------------------------------------
-                ; Установка бита 0 LinkFlags, связь с PLAYER по индексу 1A и условная поправка по ClassCode записи
+                ; установка бита 0 LinkFlags, связь с PLAYER по индексу 1A и условная поправка по ClassCode записи
                 ; исходная запись 17, перенесённое ядро ACTION банка 5, адреса 635B..637F, далее возможен общий хвост 6380, смещения #0598..#05BC
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, DE сохраняется
-                ;   PendingRecord в операнде LD HL,nn задаёт ноль либо базу доступной FActionRecord с исходным выравниванием на 64
+                ;   PendingRecord в операнде LD HL, nn задаёт ноль либо базу доступной FActionRecord с исходным выравниванием на 64
                 ;   доступность означает наличие памяти полей, активность записи по Component0 здесь не проверяется
                 ;   действует договор ApplyIndexedDelta, доступен поток RecordRow00 банка 0 и его CursorA, банк 0 выбран
                 ;   на CPU-стеке внешний возврат, IRQ не вмешиваются, CaptureProjectedRecord передаёт HL' в PendingRecord
@@ -39,42 +39,42 @@
                 ;   CONTINUE после условного RET требует соседнего include ApplyIndexedDelta в жёстком порядке, новая команда JP не добавляется
                 ;   проверка композиционная, реальный дочерний хвост исполнялся без подмен, игровой источник события и нативное поведение не доказаны
                 ; -----------------------------------------
-                ; Проверка изменяемого PendingRecord, ноль означает отсутствие записи для этой обработки.
+                ; проверка изменяемого PendingRecord, ноль означает отсутствие записи для этой обработки.
 Entry:          LD HL, #0000
                 LD A, L
                 OR H
                 RET Z                                                           ; выход, если PendingRecord равен нулю, поля и звук не изменять
 
                 ; -----------------------------------------
-                ; Преобразование двух полей записи
-                ; Расчёт адреса LinkFlags по базе физической FActionRecord.
+                ; преобразование двух полей записи
+                ; расчёт адреса LinkFlags по базе физической FActionRecord.
                 LD BC, FActionRecord.LinkFlags
                 ADD HL, BC
-                ; Запрос обработки атаки битом 0 LinkFlags, остальные семь разрядов сохраняются.
-                SET @ActionLinkFlagsConst.BackLinkBit, (HL)
-                ; Сохранение старого LinkedIndex в C и назначение связи с PLAYER по индексу #1A.
+                ; запрос обработки атаки битом 0 LinkFlags, остальные семь разрядов сохраняются.
+                SET ActionLinkFlagsConst.BackLinkBit, (HL)
+                ; сохранение старого LinkedIndex в C и назначение связи с PLAYER по индексу #1A.
                 DEC HL
                 LD C, (HL)
-                LD (HL), @ActionRecordIndexConst.PlayerIndex
-                ; Расчёт адреса ClassCode через младший байт, выровненная база записи исключает перенос.
+                LD (HL), ActionRecordIndexConst.PlayerIndex
+                ; расчёт адреса ClassCode через младший байт, выровненная база записи исключает перенос.
                 LD A, L
                 ADD A, FActionRecord.ClassCode - FActionRecord.LinkedIndex
                 LD L, A
                 LD B, (HL)
                 ; -----------------------------------------
-                ; Сброс указателя и подготовка звука
-                ; Обнуление PendingRecord до проверки прежнего LinkedIndex.
+                ; сброс указателя и подготовка звука
+                ; обнуление PendingRecord до проверки прежнего LinkedIndex.
                 LD HL, #0000
-                LD (@ActionRecordLinkEventState.PendingRecord), HL
-                ; Назначение потока RecordRow00 для AY-канала A, фактического вывода здесь нет.
-                LD HL, @ActionAyStreams.RecordRow00
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Проверка прежнего LinkedIndex после уже выполненного преобразования полей.
+                LD (ActionRecordLinkEventState.PendingRecord), HL
+                ; назначение потока RecordRow00 для AY-канала A, фактического вывода здесь нет.
+                LD HL, ActionAyStreams.RecordRow00
+                LD (ActionAyEffectState.CursorA), HL
+                ; проверка прежнего LinkedIndex после уже выполненного преобразования полей.
                 LD A, C
-                CP @ActionRecordIndexConst.PlayerIndex
+                CP ActionRecordIndexConst.PlayerIndex
                 RET Z                                                           ; выход, если прежний LinkedIndex равен 1A, поправку статуса игрока не выполнять
 
-                ; JP @Action.ApplyIndexedDelta.Entry, продолжение в ApplyIndexedDelta.asm
+                ; JP Action.ApplyIndexedDelta.Entry, продолжение в ApplyIndexedDelta.asm
 
                 ; -----------------------------------------
                 endmodule

@@ -1,9 +1,9 @@
                 module Station
                 module RefreshStoredMapPanels
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
                 ; -----------------------------------------
-                ; Общий рисунок сведений и основной карты после изменения сохранённых точек
+                ; общий рисунок сведений и основной карты после изменения сохранённых точек
                 ; исходная запись 4, файловые смещения #1E47..#1E53
                 ; In:
                 ;   действуют договоры BeginScreenUpdate, TryDrawSystemInfo, DrawMapPanel и EndScreenUpdate, две записи панелей и данные карты готовы
@@ -29,13 +29,13 @@
                 ;   четыре собственных CALL и RET дают 5 M1, вклад вызванных процедур считается отдельно
                 ; -----------------------------------------
                 ; снимок прежнего экрана перед рисунком зависимых сведений и карты
-Entry:          CALL @Station.BeginScreenUpdate.Entry
+Entry:          CALL Station.BeginScreenUpdate.Entry
                 ; условный рисунок информационной панели без отдельного сохранения её текстового окна
-                CALL @Station.TryDrawSystemInfo.Entry
+                CALL Station.TryDrawSystemInfo.Entry
                 ; рисунок основной карты заново устанавливает её окно и все три запроса таблиц
-                CALL @Station.DrawMapPanel.Entry
+                CALL Station.DrawMapPanel.Entry
                 ; возобновление указателя и показ базового экрана
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.EndScreenUpdate.Entry
                 RET
 
                 endmodule

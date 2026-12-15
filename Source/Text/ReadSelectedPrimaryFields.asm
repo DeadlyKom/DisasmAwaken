@@ -1,9 +1,9 @@
                 module Text
                 module ReadSelectedPrimaryFields
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [точные c/t/s и c/v, исходный селектор и возврат 127](../../Docs/RecordFieldSelectors.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [точные c/t/s и c/v, исходный селектор и возврат 127](../../Docs/RecordFieldSelectors.md)
                 ; -----------------------------------------
-                ; Чтение свойств первого набора по байту выбранной записи
+                ; чтение свойств первого набора по байту выбранной записи
                 ; исходная запись 5, файловые смещения #0207..#0220
                 ; In:
                 ;   IX - начало необязательного индекса либо точки, таблицы читаемы, действуют договоры ParseFieldSuffix и стекового чтения
@@ -40,8 +40,8 @@ Entry:          LD BC, (#9849)
                 ; выбор адреса за одной записью до таблицы свойств набора
                 LD DE, #CA1C
                 ; выбор локального чтения исходного селектора без точки
-                LD HL, @Text.ReadSelectedPrimaryFields.NoSuffix
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.ReadSelectedPrimaryFields.NoSuffix
+                JP Text.ParseFieldSuffix.Entry
 
                 ; повторное чтение байта селектора, явный числовой индекс здесь не используется
 NoSuffix:       LD DE, (#9849)

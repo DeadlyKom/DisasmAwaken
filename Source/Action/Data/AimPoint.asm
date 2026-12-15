@@ -1,5 +1,5 @@
                 module ActionAimPoint
-                ; Документация [сопровождение экранной точки](../../../Docs/ActionAimFollow.md)
+                ; документация [сопровождение экранной точки](../../../Docs/ActionAimFollow.md)
                 assert $ == #9B19
 Value:          FActionAimPoint {
                     #77,                                                        ; X, начальный экранный центр X

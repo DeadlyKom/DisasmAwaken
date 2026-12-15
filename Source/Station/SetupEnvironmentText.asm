@@ -1,8 +1,8 @@
                 module Station
                 module SetupEnvironmentText
-                ; Документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
+                ; документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
                 ; -----------------------------------------
-                ; Запрет переноса установок среды и выбор колонки значений X=66
+                ; запрет переноса установок среды и выбор колонки значений X=66
                 ; исходная запись 4, файловые смещения #0EAC..#0EB5
                 ; In:
                 ;   нет регистровых параметров, существующие операнды Style и Column2X доступны для записи
@@ -19,9 +19,9 @@
                 ; -----------------------------------------
                 ; отключение переноса подписей и выбор колонки значений среды X=66
 Entry:          XOR A
-                LD (@TextWindow.Style), A
-                LD A, @SettingsRowConst.EnvColumn
-                LD (@TextStreamState.Column2X), A
+                LD (TextWindow.Style), A
+                LD A, SettingsRowConst.EnvColumn
+                LD (TextStreamState.Column2X), A
                 RET
 
                 endmodule

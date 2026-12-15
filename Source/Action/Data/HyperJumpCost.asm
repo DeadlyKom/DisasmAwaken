@@ -1,5 +1,5 @@
                 module ActionHyperJumpCost
-                ; Документация [исходные записи и стоимость гиперперехода](../../../Docs/ActionNewsOrdersAndJumpCost.md)
+                ; документация [исходные записи и стоимость гиперперехода](../../../Docs/ActionNewsOrdersAndJumpCost.md)
                 assert $ == #9C8A
                 ; -----------------------------------------
                 ; исходная физическая запись Value

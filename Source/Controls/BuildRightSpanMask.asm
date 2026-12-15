@@ -1,8 +1,8 @@
                 module Controls
                 module BuildRightSpanMask
-                ; Документация [алгоритм и проверка](../../Docs/ControlsSpanMasks.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsSpanMasks.md)
                 ; -----------------------------------------
-                ; Вычисление адреса пиксельного байта и маски от X до младшего бита включительно
+                ; вычисление адреса пиксельного байта и маски от X до младшего бита включительно
                 ; исходная запись 22, банк 1, смещения #153C..#156B
                 ; In:
                 ;   HL входных аргументов не задаёт, DE сохраняется целиком
@@ -26,7 +26,7 @@
 Entry:          PUSH AF
                 LD A, B
                 ; сохранение входного B в существующей ячейке SavedB
-                LD (@ControlsSpanMasksState.SavedB), A
+                LD (ControlsSpanMasksState.SavedB), A
                 ; восстановление исходного X перед вычислением адреса пиксельного байта
                 POP AF
                 LD L, C
@@ -55,12 +55,12 @@ Entry:          PUSH AF
                 LD A, C
                 LD C, #00
                 ; расширение правой маски очередной младшей единицей через SLL
-ShiftMask:      SLL C
+.ShiftMask      SLL C
                 DEC A
-                JR NZ, @Controls.BuildRightSpanMask.ShiftMask                   ; переход, если остались сдвиги правой маски до полного включения края
+                JR NZ, .ShiftMask                                               ; переход, если остались сдвиги правой маски до полного включения края
 
                 ; восстановление входного B без изменения готовой маски в C и флагов DEC
-                LD A, (@ControlsSpanMasksState.SavedB)
+                LD A, (ControlsSpanMasksState.SavedB)
                 LD B, A
                 RET
 

@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module MoveViewRight
-                ; Документация [границы окна](../../Docs/FighterAssets.md#горизонтальные-границы-сцены)
-                ; Договор и проверка [горизонтальный сдвиг и полный AF](../../Docs/ArchiveEngineAnimation.md#договоры-горизонтального-сдвига-окна)
+                ; документация [границы окна](../../Docs/FighterAssets.md#горизонтальные-границы-сцены)
+                ; договор и проверка [горизонтальный сдвиг и полный AF](../../Docs/ArchiveEngineAnimation.md#договоры-горизонтального-сдвига-окна)
                 ; -----------------------------------------
                 ; сдвиг начала окна на один байт вправо до правого предела
                 ; In:
@@ -23,13 +23,13 @@
                 ;   R сохраняет старший бит и увеличивает младшие семь на число M1 по модулю 128
                 ; -----------------------------------------
                 ; проверка правой границы по младшим байтам полей
-Entry:          LD A, (@ArchiveEngineScene.View.ViewColumn)
-                LD HL, @ArchiveEngineScene.View.MaxHorizontal
+Entry:          LD A, (ArchiveEngineScene.View.ViewColumn)
+                LD HL, ArchiveEngineScene.View.MaxHorizontal
                 CP (HL)
                 RET NC                                                          ; выход, если окно достигло правой границы или вышло за неё
 
                 INC A
-                LD (@ArchiveEngineScene.View.ViewColumn), A
+                LD (ArchiveEngineScene.View.ViewColumn), A
                 RET
 
                 endmodule

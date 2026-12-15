@@ -1,5 +1,5 @@
                 module StationPrimaryQuantityTail
-                ; Документация [физический хвост количеств](../../../Docs/EquipmentPhysicalTables.md)
+                ; документация [физический хвост количеств](../../../Docs/EquipmentPhysicalTables.md)
                 assert $ == #98AC
                 ; -----------------------------------------
                 ; исходная физическая запись Item1E

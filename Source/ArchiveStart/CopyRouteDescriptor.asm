@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module CopyRouteDescriptor
-                ; Документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
+                ; документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
                 ; -----------------------------------------
                 ; выбор и копирование описания маршрута для двух селекторов
                 ; In:
@@ -25,7 +25,7 @@ Entry:          ADD A, A
                 LD B, #00
 
                 ; чтение указателя из таблицы слов
-                LD HL, @ArchiveStartRoutePointers.Variant00
+                LD HL, ArchiveStartRoutePointers.Variant00
                 ADD HL, BC
                 ADD HL, BC
                 LD A, (HL)
@@ -34,7 +34,7 @@ Entry:          ADD A, A
                 LD L, A
 
                 ; копирование физической записи маршрута
-                LD BC, @FArchiveBankStripRoute
+                LD BC, FArchiveBankStripRoute
                 LDIR
                 RET
 

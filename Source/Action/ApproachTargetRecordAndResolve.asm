@@ -1,9 +1,9 @@
                 module Action
                 module ApproachTargetRecordAndResolve
-                ; Физические поля [локальный контекст](../../Docs/ActionLocalContextPhysicalData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionArrivalState.md)
+                ; физические поля [локальный контекст](../../Docs/ActionLocalContextPhysicalData.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionArrivalState.md)
                 ; -----------------------------------------
-                ; Сближение с выбранной записью, обновление связи и завершение через большой эффект
+                ; сближение с выбранной записью, обновление связи и завершение через большой эффект
                 ; исходная запись 17, адреса F57F..F669
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает текущую FActionRecord
@@ -35,136 +35,139 @@
                 ;   ROM в модели синтетическая, значения 0000 и 0100 различаются, реальные игровые сообщения не отрисовывались потребителем очереди
                 ;   индексы вне физических записей, полное произведение входов, аппаратные IRQ, точные T, сборка и нативная игра не проверялись
                 ; -----------------------------------------
-                ; Поиск обычной целевой записи по Phase2OrTarget, специальной обработки FF здесь нет.
-Entry:          LD A, (IX + @FActionRecord.Phase2OrTarget)
-                CALL @Action.SelectRecordByIndex.Entry
-                ; Обновление флага ракетной атаки, LinkOverride и LinkedIndex цели до проверки её активности.
-                SET @ActionArrivalConst.RocketAttackBit, (IY + @FActionRecord.LinkFlags)
-                LD A, (IX + @FActionRecord.Phase0OrLink)
-                LD (IY + @FActionRecord.LinkOverride), A
-                CALL @Action.RecordIXToIndex.Entry
-                LD (IY + @FActionRecord.LinkedIndex), A
-                ; Проверка полного старшего байта первой компоненты цели, C уже содержит младший байт.
-                LD C, (IY + @FActionRecord.Components.Component0.Low)
-                LD A, (IY + @FActionRecord.Components.Component0.High)
-                CP @ActionReuseConst.ReusableHigh
-                JR NZ, @Action.ApproachTargetRecordAndResolve.Approach          ; переход, если Component0.High цели не равен 80, начать три шага сближения
+                ; поиск обычной целевой записи по Phase2OrTarget, специальной обработки FF здесь нет.
+Entry:          LD A, (IX + FActionRecord.Phase2OrTarget)
+                CALL Action.SelectRecordByIndex.Entry
+                ; обновление флага ракетной атаки, LinkOverride и LinkedIndex цели до проверки её активности.
+                SET ActionArrivalConst.RocketAttackBit, (IY + FActionRecord.LinkFlags)
+                LD A, (IX + FActionRecord.Phase0OrLink)
+                LD (IY + FActionRecord.LinkOverride), A
+                CALL Action.RecordIXToIndex.Entry
+                LD (IY + FActionRecord.LinkedIndex), A
+                ; проверка полного старшего байта первой компоненты цели, C уже содержит младший байт.
+                LD C, (IY + FActionRecord.Components.Component0.Low)
+                LD A, (IY + FActionRecord.Components.Component0.High)
+                CP ActionReuseConst.ReusableHigh
+                JR NZ, .Approach                                                ; переход, если Component0.High цели не равен 80, начать три шага сближения
 
-                ; Проверка ненулевого Unknown11 для уведомления о потерянной цели.
-                LD A, (IX + @FActionRecord.Unknown11)
+                ; проверка ненулевого Unknown11 для уведомления о потерянной цели.
+                LD A, (IX + FActionRecord.Unknown11)
                 AND A
-                JR Z, @Action.ApproachTargetRecordAndResolve.EffectCurrent      ; переход, если Unknown11 равен нулю, пропустить очередь потерянной цели
+                JR Z, .EffectCurrent                                            ; переход, если Unknown11 равен нулю, пропустить очередь потерянной цели
 
-                ; Создание запроса текста F248 в очереди банка 1 с сохранением DE, приём не гарантирован.
+                ; создание запроса текста F248 в очереди банка 1 с сохранением DE, приём не гарантирован.
                 PUSH DE
-                LD DE, @ActionArrivalConst.MissingText
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ActionArrivalConst.MissingText
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                ; Выбор текущего IX для большого эффекта при недоступной цели.
-EffectCurrent:  LD D, IXH
+                ; выбор текущего IX для большого эффекта при недоступной цели.
+.EffectCurrent  LD D, IXH
                 LD E, IXL
-                JP @Action.ApproachTargetRecordAndResolve.EffectTarget
+                JP .EffectTarget
 
-                ; Подготовка первой базовой компоненты и очистка только альтернативного накопителя C'.
-Approach:       LD B, A
+                ; подготовка первой базовой компоненты и очистка только альтернативного накопителя C'.
+.Approach       LD B, A
                 EXX
                 LD C, #00
                 EXX
-                ; Расчёт первой текущей компоненты и немедленная запись результата независимо от итоговой близости.
-                LD L, (IX + @FActionRecord.Components.Component0.Low)
-                LD H, (IX + @FActionRecord.Components.Component0.High)
-                CALL @Action.ApproachWordAndAccumulate.Entry
-                LD (IX + @FActionRecord.Components.Component0.Low), L
-                LD (IX + @FActionRecord.Components.Component0.High), H
-                ; Расчёт второй компоненты относительно цели и немедленная запись результата.
-                LD C, (IY + @FActionRecord.Components.Component1.Low)
-                LD B, (IY + @FActionRecord.Components.Component1.High)
-                LD L, (IX + @FActionRecord.Components.Component1.Low)
-                LD H, (IX + @FActionRecord.Components.Component1.High)
-                CALL @Action.ApproachWordAndAccumulate.Entry
-                LD (IX + @FActionRecord.Components.Component1.Low), L
-                LD (IX + @FActionRecord.Components.Component1.High), H
-                ; Расчёт третьей компоненты с общим накопителем остатка, запись пока отложена.
-                LD C, (IY + @FActionRecord.Components.Component2.Low)
-                LD B, (IY + @FActionRecord.Components.Component2.High)
-                LD L, (IX + @FActionRecord.Components.Component2.Low)
-                LD H, (IX + @FActionRecord.Components.Component2.High)
-                CALL @Action.ApproachWordAndAccumulate.Entry
-                ; Проверка общего C' после трёх шагов, DE сохраняет адрес выбранной записи.
+                ; расчёт первой текущей компоненты и немедленная запись результата независимо от итоговой близости.
+                LD L, (IX + FActionRecord.Components.Component0.Low)
+                LD H, (IX + FActionRecord.Components.Component0.High)
+                CALL Action.ApproachWordAndAccumulate.Entry
+                LD (IX + FActionRecord.Components.Component0.Low), L
+                LD (IX + FActionRecord.Components.Component0.High), H
+                ; расчёт второй компоненты относительно цели и немедленная запись результата.
+                LD C, (IY + FActionRecord.Components.Component1.Low)
+                LD B, (IY + FActionRecord.Components.Component1.High)
+                LD L, (IX + FActionRecord.Components.Component1.Low)
+                LD H, (IX + FActionRecord.Components.Component1.High)
+                CALL Action.ApproachWordAndAccumulate.Entry
+                LD (IX + FActionRecord.Components.Component1.Low), L
+                LD (IX + FActionRecord.Components.Component1.High), H
+                ; расчёт третьей компоненты с общим накопителем остатка, запись пока отложена.
+                LD C, (IY + FActionRecord.Components.Component2.Low)
+                LD B, (IY + FActionRecord.Components.Component2.High)
+                LD L, (IX + FActionRecord.Components.Component2.Low)
+                LD H, (IX + FActionRecord.Components.Component2.High)
+                CALL Action.ApproachWordAndAccumulate.Entry
+                ; проверка общего C' после трёх шагов, DE сохраняет адрес выбранной записи.
                 LD E, IYL
                 LD D, IYH
                 EXX
                 LD A, C
                 EXX
                 AND A
-                JR Z, @Action.ApproachTargetRecordAndResolve.Reached            ; переход, если общий накопитель равен нулю, обработать ближнюю область без записи третьего результата
+                JR Z, .Reached                                                  ; переход, если общий накопитель равен нулю, обработать ближнюю область без записи третьего результата
 
-                ; Обновление третьей компоненты только на дальнем пути.
-                LD (IX + @FActionRecord.Components.Component2.Low), L
-                LD (IX + @FActionRecord.Components.Component2.High), H
-                ; Обновление циклических фаз шагами 1, 2 и 3, байтовое оборачивание сохраняется.
-                INC (IX + @FActionRecord.OffsetPhase0)
-                INC (IX + @FActionRecord.OffsetPhase1)
-                INC (IX + @FActionRecord.OffsetPhase1)
-                INC (IX + @FActionRecord.OffsetPhase2)
-                INC (IX + @FActionRecord.OffsetPhase2)
-                INC (IX + @FActionRecord.OffsetPhase2)
-                ; Обновление трёх существующих базовых операндов нулевым словом перед внешним возвратом.
+                ; обновление третьей компоненты только на дальнем пути.
+                LD (IX + FActionRecord.Components.Component2.Low), L
+                LD (IX + FActionRecord.Components.Component2.High), H
+                ; обновление циклических фаз шагами 1, 2 и 3, байтовое оборачивание сохраняется.
+                INC (IX + FActionRecord.OffsetPhase0)
+                INC (IX + FActionRecord.OffsetPhase1)
+                INC (IX + FActionRecord.OffsetPhase1)
+                INC (IX + FActionRecord.OffsetPhase2)
+                INC (IX + FActionRecord.OffsetPhase2)
+                INC (IX + FActionRecord.OffsetPhase2)
+                ; обновление трёх существующих базовых операндов нулевым словом перед внешним возвратом.
                 LD HL, #0000
-                LD (@ActionRecordUpdateState.Base0), HL
-                LD (@ActionRecordUpdateState.Base1), HL
-                LD (@ActionRecordUpdateState.Base2), HL
+                LD (ActionRecordUpdateState.Base0), HL
+                LD (ActionRecordUpdateState.Base1), HL
+                LD (ActionRecordUpdateState.Base2), HL
                 RET
 
-                ; Повторный поиск адреса StateCode цели по полному Phase2OrTarget текущей записи.
-Reached:        LD A, (IX + @FActionRecord.Phase2OrTarget)
-                CALL @Action.RecordIndexToAddress.Entry
+                ; повторный поиск адреса StateCode цели по полному Phase2OrTarget текущей записи.
+.Reached        LD A, (IX + FActionRecord.Phase2OrTarget)
+                CALL Action.RecordIndexToAddress.Entry
                 LD A, L
-                OR @ActionArrivalConst.StateOffset
+                OR ActionArrivalConst.StateOffset
                 LD L, A
                 LD A, (HL)
                 INC A
-                JR Z, @Action.ApproachTargetRecordAndResolve.MarkArrival        ; переход, если StateCode цели равен FF, не освобождать текущую запись
+                JR Z, .MarkArrival                                              ; переход, если StateCode цели равен FF, не освобождать текущую запись
 
-                ; Обновление текущей записи до кода доступности 8000 с однократным FF-пропуском повторного поиска.
-                CALL @Action.MarkRecordForReuse.Entry
-                ; Обновление флага ракетного поражения цели после достижения ближней области.
-MarkArrival:    SET @ActionArrivalConst.RocketHitBit, (IY + @FActionRecord.LinkFlags)
-                ; Проверка Unknown11 перед уведомлением и отдельным учётом выбранных полных классов.
-                LD A, (IX + @FActionRecord.Unknown11)
+                ; обновление текущей записи до кода доступности 8000 с однократным FF-пропуском повторного поиска.
+                CALL Action.MarkRecordForReuse.Entry
+                ; обновление флага ракетного поражения цели после достижения ближней области.
+.MarkArrival    SET ActionArrivalConst.RocketHitBit, (IY + FActionRecord.LinkFlags)
+                ; проверка Unknown11 перед уведомлением и отдельным учётом выбранных полных классов.
+                LD A, (IX + FActionRecord.Unknown11)
                 AND A
-                JR Z, @Action.ApproachTargetRecordAndResolve.EffectTarget       ; переход, если Unknown11 равен нулю, пропустить уведомление и счётчик
+                JR Z, .EffectTarget                                             ; переход, если Unknown11 равен нулю, пропустить уведомление и счётчик
 
-                ; Постановка сообщения об уничтожении цели в очередь Controls банка 1.
+                ; постановка сообщения об уничтожении цели в очередь Controls банка 1.
                 PUSH DE
-                LD DE, @ControlsFlightText.TargetDestroyed
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.TargetDestroyed
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                ; Проверка полного класса цели для увеличения RankScore независимо от принятия текста.
-                LD A, (IY + @FActionRecord.ClassCode)
+                ; проверка полного класса цели для увеличения RankScore независимо от принятия текста.
+                LD A, (IY + FActionRecord.ClassCode)
                 CP #00
-                JP Z, @Action.ApproachTargetRecordAndResolve.ScoreTarget        ; переход, если полный ClassCode цели равен 0, начислить очко ранга
+                JP Z, .ScoreTarget                                              ; переход, если полный ClassCode цели равен 0, начислить очко ранга
 
+                ; проверка класса 5 перед начислением очка RankScore
                 CP #05
-                JP Z, @Action.ApproachTargetRecordAndResolve.ScoreTarget        ; переход, если полный ClassCode цели равен 5, начислить очко ранга
+                JP Z, .ScoreTarget                                              ; переход, если полный ClassCode цели равен 5, начислить очко ранга
 
+                ; проверка класса 6 перед начислением очка RankScore
                 CP #06
-                JP Z, @Action.ApproachTargetRecordAndResolve.ScoreTarget        ; переход, если полный ClassCode цели равен 6, начислить очко ранга
+                JP Z, .ScoreTarget                                              ; переход, если полный ClassCode цели равен 6, начислить очко ранга
 
+                ; проверка последнего класса, дающего очко RankScore
                 CP #07
-                JP NZ, @Action.ApproachTargetRecordAndResolve.EffectTarget      ; переход, если полный ClassCode цели не равен 7, пропустить увеличение счётчика
+                JP NZ, .EffectTarget                                            ; переход, если полный ClassCode цели не равен 7, пропустить увеличение счётчика
 
-                ; Обновление слова RankScore на один по модулю 65536 с сохранением рабочего HL.
-ScoreTarget:    PUSH HL
-                LD HL, (@ActionArrivalState.RankScore)
+                ; обновление слова RankScore на один по модулю 65536 с сохранением рабочего HL.
+.ScoreTarget    PUSH HL
+                LD HL, (ActionArrivalState.RankScore)
                 INC HL
-                LD (@ActionArrivalState.RankScore), HL
+                LD (ActionArrivalState.RankScore), HL
                 POP HL
-                ; Выбор IX из сохранённого DE для полного большого эффекта и восстановление исходного IX после возврата.
-EffectTarget:   PUSH IX
+                ; выбор IX из сохранённого DE для полного большого эффекта и восстановление исходного IX после возврата.
+.EffectTarget   PUSH IX
                 LD IXH, D
                 LD IXL, E
-                CALL @Action.PrepareLargeEffect.Entry
+                CALL Action.PrepareLargeEffect.Entry
                 POP IX
                 RET
 

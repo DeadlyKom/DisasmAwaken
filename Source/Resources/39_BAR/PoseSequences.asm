@@ -1,6 +1,6 @@
                 module FighterPoseData
-                ; Документация [таблицы и кадры бойцов](../../../Docs/FighterAssets.md)
-                ; Метки являются смещениями BAR, исполнительный адрес этому файлу не назначается.
+                ; документация [таблицы и кадры бойцов](../../../Docs/FighterAssets.md)
+                ; метки являются смещениями BAR, исполнительный адрес этому файлу не назначается.
                 assert $ == #0000
 IdlePtr:        FFighterPosePointer {
                     #0048                                                       ; FileOffset, смещение начала группы в BAR
@@ -116,7 +116,7 @@ Idle:           FFighterPoseHeader {
                     #0A,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 IdleStep00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -234,7 +234,7 @@ WalkFwd:        FFighterPoseHeader {
                     #09,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 WalkFwdStep00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -341,7 +341,7 @@ WalkBack:       FFighterPoseHeader {
                     #09,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 WalkBackStep00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -448,7 +448,7 @@ JumpUp:         FFighterPoseHeader {
                     #11,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 JumpUpStep00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -643,7 +643,7 @@ DuckEnter:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
+                    ArchiveFighterAction.DuckHold                               ; NextAction, код DuckHold при выключенном повторе
                 }
 DuckEnter00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -662,7 +662,7 @@ DuckResume:     FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
+                    ArchiveFighterAction.DuckHold                               ; NextAction, код DuckHold при выключенном повторе
                 }
 DuckResume00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -681,7 +681,7 @@ DuckHold:       FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 DuckHold00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -700,7 +700,7 @@ DuckExit:       FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 DuckExit00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -719,7 +719,7 @@ JumpFwd:        FFighterPoseHeader {
                     #0D,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 JumpFwdStep00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -870,7 +870,7 @@ JumpBack:       FFighterPoseHeader {
                     #0D,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 JumpBackStep00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1021,7 +1021,7 @@ BlockStand:     FFighterPoseHeader {
                     #02,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #01,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 BlockStand00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1051,7 +1051,7 @@ BlockExit:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 BlockExit00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1070,7 +1070,7 @@ BlockDuck:      FFighterPoseHeader {
                     #02,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #01,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 BlockDuck00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1095,15 +1095,15 @@ BlockDuck01:    FFighterPoseStep {
                     #3C                                                         ; Height, число строк
                 }
                 assert $ == #04DC
-                ; Эта группа без указателя использует тот же кадр приседания, что DuckResume00 и BlockDuck00.
-                ; При завершении единственного шага заголовок выбирает Idle.
-                ; При исходных BAR, указателях и записях бойцов счётчик и селектор не выбирают её байты.
+                ; эта группа без указателя использует тот же кадр приседания, что DuckResume00 и BlockDuck00.
+                ; при завершении единственного шага заголовок выбирает Idle.
+                ; при исходных BAR, указателях и записях бойцов счётчик и селектор не выбирают её байты.
                 ; [Область чтения шагов](../../../Docs/FighterAssets.md#область-шагов-при-произвольной-смене-действия)
 Group04DC:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 R04DC_00:       FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1122,7 +1122,7 @@ LowPunch:       FFighterPoseHeader {
                     #02,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.PunchRecover                          ; NextAction, общий возврат после удара рукой
+                    ArchiveFighterAction.PunchRecover                           ; NextAction, общий возврат после удара рукой
                 }
 LowPunch00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1152,7 +1152,7 @@ PunchRecover:   FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 PunchRecover00: FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
@@ -1171,7 +1171,7 @@ HighPunch:      FFighterPoseHeader {
                     #02,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.PunchRecover                          ; NextAction, общий возврат после удара рукой
+                    ArchiveFighterAction.PunchRecover                           ; NextAction, общий возврат после удара рукой
                 }
 HighPunch00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1201,7 +1201,7 @@ LowKick:        FFighterPoseHeader {
                     #05,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 LowKick00:      FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1264,7 +1264,7 @@ HighKick:       FFighterPoseHeader {
                     #05,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 HighKick00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1327,7 +1327,7 @@ DuckLowKick:    FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
+                    ArchiveFighterAction.DuckHold                               ; NextAction, код DuckHold при выключенном повторе
                 }
 DuckLowKick00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1368,7 +1368,7 @@ DuckHighKick:   FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
+                    ArchiveFighterAction.DuckHold                               ; NextAction, код DuckHold при выключенном повторе
                 }
 DuckHighKick00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1409,7 +1409,7 @@ DuckPunch:      FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
+                    ArchiveFighterAction.DuckHold                               ; NextAction, код DuckHold при выключенном повторе
                 }
 DuckPunch00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1450,7 +1450,7 @@ BackHighKick:   FFighterPoseHeader {
                     #04,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 BackHighKick00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1502,7 +1502,7 @@ BackLowKick:    FFighterPoseHeader {
                     #04,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 BackLowKick00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1554,7 +1554,7 @@ ChainLow:       FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.ChainRecover                          ; NextAction, код ChainRecover при выключенном повторе
+                    ArchiveFighterAction.ChainRecover                           ; NextAction, код ChainRecover при выключенном повторе
                 }
 ChainLow00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1595,7 +1595,7 @@ ChainHigh:      FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.ChainRecover                          ; NextAction, код ChainRecover при выключенном повторе
+                    ArchiveFighterAction.ChainRecover                           ; NextAction, код ChainRecover при выключенном повторе
                 }
 ChainHigh00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1636,7 +1636,7 @@ ChainRecover:   FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 ChainRecover00: FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
@@ -1655,7 +1655,7 @@ ChainLowInit:   FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.LowPunch                              ; NextAction, код LowPunch при выключенном повторе
+                    ArchiveFighterAction.LowPunch                               ; NextAction, код LowPunch при выключенном повторе
                 }
 ChainLowInit00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1674,7 +1674,7 @@ ChainHiInit:    FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.HighPunch                             ; NextAction, код HighPunch при выключенном повторе
+                    ArchiveFighterAction.HighPunch                              ; NextAction, код HighPunch при выключенном повторе
                 }
 ChainHiInit00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1693,7 +1693,7 @@ AirPunchUp:     FFighterPoseHeader {
                     #10,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 AirPunchUp00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1877,7 +1877,7 @@ AirPunchFwd:    FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 AirPunchFwd00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -2017,7 +2017,7 @@ AirPunchBack:   FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 AirPunchBack00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -2157,7 +2157,7 @@ AirKickUp:      FFighterPoseHeader {
                     #10,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 AirKickUp00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -2341,7 +2341,7 @@ AirKickFwd:     FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 AirKickFwd00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -2481,7 +2481,7 @@ AirKickBack:    FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 AirKickBack00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -2621,7 +2621,7 @@ TurnBegin:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.TurnFinish                            ; NextAction, код TurnFinish при выключенном повторе
+                    ArchiveFighterAction.TurnFinish                             ; NextAction, код TurnFinish при выключенном повторе
                 }
 TurnBegin00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -2640,7 +2640,7 @@ TurnFinish:     FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
+                    ArchiveFighterAction.Idle                                   ; NextAction, код Idle при выключенном повторе
                 }
 TurnFinish00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра

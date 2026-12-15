@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module LoadCombatResources
-                ; Документация [порядок запросов](../../Docs/ArchiveMenuHandoff.md#исполнение)
+                ; документация [порядок запросов](../../Docs/ArchiveMenuHandoff.md#исполнение)
                 ; -----------------------------------------
                 ; загрузка масок, рабочего фона и двух таблиц шагов бойцов
                 ; In:
@@ -13,9 +13,9 @@
                 ; Note:
                 ;   все вызовы идут последовательно, между ними нет проверки дискового статуса
                 ; -----------------------------------------
-Entry:          CALL @ArchiveEngine.LoadSpriteBanks.Entry
-                CALL @ArchiveEngine.LoadScenePixels.Entry
-                CALL @ArchiveEngine.LoadAnimationSteps.Entry
+Entry:          CALL ArchiveEngine.LoadSpriteBanks.Entry
+                CALL ArchiveEngine.LoadScenePixels.Entry
+                CALL ArchiveEngine.LoadAnimationSteps.Entry
                 RET
 
                 endmodule

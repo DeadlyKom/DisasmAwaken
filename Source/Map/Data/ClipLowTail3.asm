@@ -1,5 +1,5 @@
                 module MapClipLowTail3
-                ; Документация [страницы диспетчера отсечения KARTA](../../../Docs/MapClipTablePages.md)
+                ; документация [страницы диспетчера отсечения KARTA](../../../Docs/MapClipTablePages.md)
                 assert $ == #DE3E
                 ; -----------------------------------------
                 ; исходная физическая запись First3Tail

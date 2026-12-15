@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module CopyLeftStrip
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; перенос шести байтов каждой строки левой полосы слева направо
                 ; In:
@@ -32,8 +32,8 @@ CopyRow:        PUSH DE
 
                 ; восстановление столбца и переход к следующей экранной строке
                 POP DE
-                CALL @ArchiveStart.NextStripRow.Entry
-                DJNZ @ArchiveStart.CopyLeftStrip.CopyRow
+                CALL ArchiveStart.NextStripRow.Entry
+                DJNZ ArchiveStart.CopyLeftStrip.CopyRow
 
                 RET
 

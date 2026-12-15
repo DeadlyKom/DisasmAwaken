@@ -1,8 +1,8 @@
                 module Action
                 module EjectCargo
-                ; Документация [выброс груза и мины](../../Docs/ActionEjectCommands.md)
+                ; документация [выброс груза и мины](../../Docs/ActionEjectCommands.md)
                 ; -----------------------------------------
-                ; Выброс первого ненулевого байта из начала пар груза с сообщением независимо от размещения
+                ; выброс первого ненулевого байта из начала пар груза с сообщением независимо от размещения
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 7594..75CE
                 ; In:
                 ;   HL, DE, BC и AF входных числовых аргументов не задают, C сохраняемый контекст
@@ -26,46 +26,46 @@
                 ;   нечётное смещение выбирает Price, следующие пятнадцать записей вообще не сканируются, исходный алгоритм не исправляется
                 ;   10664 сценария обеих команд проверяют реальные поиск, подготовленный вход и очередь, отказ размещения и заполнение очереди разделены
                 ; -----------------------------------------
-                ; Проверка задержки перед поиском выбрасываемого байта груза.
-Entry:          LD A, (@ActionMissileLaunchState.CommandDelay)
+                ; проверка задержки перед поиском выбрасываемого байта груза.
+Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 AND A
                 RET NZ                                                          ; выход, если CommandDelay ненулевой, груз и состояние сохранить
 
-                ; Выбор исходного звукового потока до проверки наличия груза.
-                LD HL, @ActionEjectConst.Sound
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Обновление задержки принятой команды даже при пустом префиксе груза.
-                LD A, @ActionEjectConst.Delay
-                LD (@ActionMissileLaunchState.CommandDelay), A
-                ; Поиск первого ненулевого байта среди обоих полей первых пятнадцати пар груза.
-                LD HL, @ActionOwnedCargoRows.Row00 - 1
-                LD B, @ActionEjectConst.ScanBytes
-NextByte:       INC HL
+                ; выбор исходного звукового потока до проверки наличия груза.
+                LD HL, ActionEjectConst.Sound
+                LD (ActionAyEffectState.CursorA), HL
+                ; обновление задержки принятой команды даже при пустом префиксе груза.
+                LD A, ActionEjectConst.Delay
+                LD (ActionMissileLaunchState.CommandDelay), A
+                ; поиск первого ненулевого байта среди обоих полей первых пятнадцати пар груза.
+                LD HL, ActionOwnedCargoRows.Row00 - 1
+                LD B, ActionEjectConst.ScanBytes
+.NextByte       INC HL
                 LD A, (HL)
                 AND A
-                JR NZ, @Action.EjectCargo.DropByte                              ; переход, если текущий байт ненулевой, обнулить его и попытаться создать объект
+                JR NZ, .DropByte                                                ; переход, если текущий байт ненулевой, обнулить его и попытаться создать объект
 
-                DJNZ @Action.EjectCargo.NextByte
+                DJNZ .NextByte
 
-                ; Передача сообщения об отсутствии груза после тридцати нулевых байтов.
+                ; передача сообщения об отсутствии груза после тридцати нулевых байтов.
                 PUSH DE
-                LD DE, @ControlsFlightText.NoCargo
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.NoCargo
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 RET
 
-                ; Обнуление выбранного байта до поиска свободного объекта, последующий отказ его не восстановит.
-DropByte:       LD (HL), #00
-                ; Расчёт байтового индекса от начала пар груза через исходное оборачивание 16-битного адреса.
-                LD DE, @ActionEjectConst.CargoIndexBias
+                ; обнуление выбранного байта до поиска свободного объекта, последующий отказ его не восстановит.
+.DropByte       LD (HL), #00
+                ; расчёт байтового индекса от начала пар груза через исходное оборачивание 16-битного адреса.
+                LD DE, ActionEjectConst.CargoIndexBias
                 ADD HL, DE
-                ; Выбор особой родительской записи для подготовленного создателя класса 19.
-                LD IX, @ActionLinkedContextConst.SpecialRecord
-                CALL @Action.CreateCargoAndUpdateList.SpawnPrepared
-                ; Передача сообщения о сбросе груза независимо от результата SpawnPrepared.
+                ; выбор особой родительской записи для подготовленного создателя класса 19.
+                LD IX, ActionLinkedContextConst.SpecialRecord
+                CALL Action.CreateCargoAndUpdateList.SpawnPrepared
+                ; передача сообщения о сбросе груза независимо от результата SpawnPrepared.
                 PUSH DE
-                LD DE, @ControlsFlightText.CargoEjected
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ControlsFlightText.CargoEjected
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 RET
 

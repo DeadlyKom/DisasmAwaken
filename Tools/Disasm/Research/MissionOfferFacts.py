@@ -23,7 +23,7 @@ CONTRACTS={('Station',0xAC14):(
   'Seed1, FirstWord, SecondWord, Reward, RequiredTonnage, MessageIndex, MapState.LastDistance',
   'StationState.CurrentPage, порт 7FFD и временные слова CPU-стека вложенных вызовов'],
  ['перед каждой попыткой current.SecondWord записывается в Seed1.LowWord+1 и Seed1.HighByte, младший байт Seed1 сохраняется',
-  'после NextRandom1 альтернативный B равен нулю, C равен lowT, поэтому EXX и LD A,(BC) читают именно ROM[lowT]',
+  'после NextRandom1 альтернативный B равен нулю, C равен lowT, поэтому EXX и LD A, (BC) читают именно ROM[lowT]',
   'нулевой результат после трёх SRL отвергается, повтор выполняется без ограничения числа попыток',
   'оба ключа расстояния имеют одинаковый FirstWord, отличаются только словом текущего и случайного SecondWord',
   'код FF от MeasureCoordinateDistance не отвергается и участвует в награде как число 255',

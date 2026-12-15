@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ReconcileCombatView
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [максимум окна и последующее положение](../../Docs/ArchiveEngineAnimation.md#составной-договор-согласования-окна)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [максимум окна и последующее положение](../../Docs/ArchiveEngineAnimation.md#составной-договор-согласования-окна)
                 ; -----------------------------------------
                 ; согласование вертикального смещения окна и взаимного положения бойцов
                 ; In:
@@ -38,10 +38,10 @@
                 ; -----------------------------------------
                 ; расчёт максимального вертикального смещения по двум записям
 Entry:          LD B, #00
-                LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.AccumulateVerticalOffset.Entry
-                LD IX, @ArchiveFighters.Second
-                CALL @ArchiveEngine.AccumulateVerticalOffset.Entry
+                LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.AccumulateVerticalOffset.Entry
+                LD IX, ArchiveFighters.Second
+                CALL ArchiveEngine.AccumulateVerticalOffset.Entry
 
                 ; проверка, потребовался ли вертикальный сдвиг окна
                 LD A, B
@@ -49,8 +49,8 @@ Entry:          LD B, #00
                 RET NZ                                                          ; выход, если требуется ненулевое вертикальное смещение
 
                 XOR A
-                LD (@ArchiveEngineScene.View.VerticalOffset), A
-                CALL @ArchiveEngine.CompareFighterPositions.Entry
+                LD (ArchiveEngineScene.View.VerticalOffset), A
+                CALL ArchiveEngine.CompareFighterPositions.Entry
                 RET
 
                 endmodule

@@ -1,8 +1,8 @@
                 module Action
                 module LoadLinkedRecordVectors
-                ; Документация [алгоритм и проверка](../../Docs/ActionLinkedVectors.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLinkedVectors.md)
                 ; -----------------------------------------
-                ; Подготовка двух трёхсловных наборов из связанной записи либо фиксированных значений связи 1A
+                ; подготовка двух трёхсловных наборов из связанной записи либо фиксированных значений связи 1A
                 ; исходная запись 17, адреса E794..E803
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступный LinkedIndex текущей FActionRecord
@@ -26,60 +26,60 @@
                 ;   сверены точные регистры, флаги, R, восемь банков и все записи, последующее преобразование здесь не исполняется
                 ;   общее игровое имя второго набора, полное произведение входов, IRQ, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Чтение ранее подготовленного адреса из изменяемого операнда, исходные нулевые байты инструкции сохранены.
+                ; чтение ранее подготовленного адреса из изменяемого операнда, исходные нулевые байты инструкции сохранены.
 Entry:          LD IY, #0000
-                ; Проверка особой связи 1A, её фиксированные наборы не зависят от подготовленной записи.
-                LD A, (IX + @FActionRecord.LinkedIndex)
-                CP @ActionLinkedVectorsConst.SpecialLink
-                JR NZ, @Action.LoadLinkedRecordVectors.ReadRecord               ; переход, если LinkedIndex отличается от 1A, читать два набора выбранной записи
+                ; проверка особой связи 1A, её фиксированные наборы не зависят от подготовленной записи.
+                LD A, (IX + FActionRecord.LinkedIndex)
+                CP ActionLinkedVectorsConst.SpecialLink
+                JR NZ, .ReadRecord                                              ; переход, если LinkedIndex отличается от 1A, читать два набора выбранной записи
 
-                ; Обнуление трёх входных компонент и первой выходной компоненты для особой связи.
+                ; обнуление трёх входных компонент и первой выходной компоненты для особой связи.
                 LD BC, #0000
-                LD (@ActionPatchedVectorState.Output0), BC
-                LD (@ActionPatchedVectorState.Input0), BC
-                LD (@ActionPatchedVectorState.Input1), BC
-                LD (@ActionPatchedVectorState.Input2), BC
-                ; Подготовка фиксированных Output1=FFB0 и Output2=FFFF, их физические единицы не назначаются.
-                LD HL, @ActionLinkedVectorsConst.FixedMiddle
-                LD (@ActionPatchedVectorState.Output1), HL
-                LD DE, @ActionLinkedVectorsConst.FixedLast
-                LD (@ActionPatchedVectorState.Output2), DE
-                ; Выбор специального IY=A780 и возврат Carry=0 через AND A.
-                LD IY, @ActionLinkedContextConst.SpecialRecord
+                LD (ActionPatchedVectorState.Output0), BC
+                LD (ActionPatchedVectorState.Input0), BC
+                LD (ActionPatchedVectorState.Input1), BC
+                LD (ActionPatchedVectorState.Input2), BC
+                ; подготовка фиксированных Output1=FFB0 и Output2=FFFF, их физические единицы не назначаются.
+                LD HL, ActionLinkedVectorsConst.FixedMiddle
+                LD (ActionPatchedVectorState.Output1), HL
+                LD DE, ActionLinkedVectorsConst.FixedLast
+                LD (ActionPatchedVectorState.Output2), DE
+                ; выбор специального IY=A780 и возврат Carry=0 через AND A.
+                LD IY, ActionLinkedContextConst.SpecialRecord
                 AND A
                 RET
 
-                ; Проверка маркера актуальности преобразованной позиции в ViewPosition.X.High.
-ReadRecord:     LD A, (IY + @FActionRecord.ViewPosition.X.High)
-                CP @ActionReuseConst.ReusableHigh
-                ; Подготовка Carry=1 только для раннего отказа, обычный путь затем очищает его через AND A.
+                ; проверка маркера актуальности преобразованной позиции в ViewPosition.X.High.
+.ReadRecord     LD A, (IY + FActionRecord.ViewPosition.X.High)
+                CP ActionReuseConst.ReusableHigh
+                ; подготовка Carry=1 только для раннего отказа, обычный путь затем очищает его через AND A.
                 SCF
                 RET Z                                                           ; выход, если ViewPosition.X.High выбранной записи равен 80, сохранить шесть прежних подготовленных слов
 
-                ; Установка Carry=0 и смысловых флагов старшего байта на обычном пути подготовки.
+                ; установка Carry=0 и смысловых флагов старшего байта на обычном пути подготовки.
                 AND A
-                ; Подготовка трёх Components выбранной записи в существующие операнды Input0..2.
-                LD L, (IY + @FActionRecord.Components.Component0.Low)
-                LD H, (IY + @FActionRecord.Components.Component0.High)
-                LD (@ActionPatchedVectorState.Input0), HL
-                LD L, (IY + @FActionRecord.Components.Component1.Low)
-                LD H, (IY + @FActionRecord.Components.Component1.High)
-                LD (@ActionPatchedVectorState.Input1), HL
-                LD L, (IY + @FActionRecord.Components.Component2.Low)
-                LD H, (IY + @FActionRecord.Components.Component2.High)
-                LD (@ActionPatchedVectorState.Input2), HL
-                ; Подготовка первого слова второго набора, уже прочитанный ViewPosition.X.High становится B.
-                LD C, (IY + @FActionRecord.ViewPosition.X.Low)
+                ; подготовка трёх Components выбранной записи в существующие операнды Input0..2.
+                LD L, (IY + FActionRecord.Components.Component0.Low)
+                LD H, (IY + FActionRecord.Components.Component0.High)
+                LD (ActionPatchedVectorState.Input0), HL
+                LD L, (IY + FActionRecord.Components.Component1.Low)
+                LD H, (IY + FActionRecord.Components.Component1.High)
+                LD (ActionPatchedVectorState.Input1), HL
+                LD L, (IY + FActionRecord.Components.Component2.Low)
+                LD H, (IY + FActionRecord.Components.Component2.High)
+                LD (ActionPatchedVectorState.Input2), HL
+                ; подготовка первого слова второго набора, уже прочитанный ViewPosition.X.High становится B.
+                LD C, (IY + FActionRecord.ViewPosition.X.Low)
                 LD B, A
-                LD (@ActionPatchedVectorState.Output0), BC
-                ; Подготовка второго слова второго набора в HL и Output1.
-                LD L, (IY + @FActionRecord.ViewPosition.Y.Low)
-                LD H, (IY + @FActionRecord.ViewPosition.Y.High)
-                LD (@ActionPatchedVectorState.Output1), HL
-                ; Подготовка третьего слова второго набора в DE и Output2.
-                LD E, (IY + @FActionRecord.ViewPosition.Depth.Low)
-                LD D, (IY + @FActionRecord.ViewPosition.Depth.High)
-                LD (@ActionPatchedVectorState.Output2), DE
+                LD (ActionPatchedVectorState.Output0), BC
+                ; подготовка второго слова второго набора в HL и Output1.
+                LD L, (IY + FActionRecord.ViewPosition.Y.Low)
+                LD H, (IY + FActionRecord.ViewPosition.Y.High)
+                LD (ActionPatchedVectorState.Output1), HL
+                ; подготовка третьего слова второго набора в DE и Output2.
+                LD E, (IY + FActionRecord.ViewPosition.Depth.Low)
+                LD D, (IY + FActionRecord.ViewPosition.Depth.High)
+                LD (ActionPatchedVectorState.Output2), DE
                 RET
 
                 endmodule

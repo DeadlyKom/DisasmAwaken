@@ -1,6 +1,6 @@
                 module ControlsOverlayGlyphs
-                ; Документация [таблицы проекции](../../../Docs/OverlayPreviewTables.md)
-                ; Документация [чтение восьмой строки ромба](../../../Docs/MapMarkerSprites.md#два-потребителя-ромба-в-awakenv02)
+                ; документация [таблицы проекции](../../../Docs/OverlayPreviewTables.md)
+                ; документация [чтение восьмой строки ромба](../../../Docs/MapMarkerSprites.md#два-потребителя-ромба-в-awakenv02)
                 assert $ == #EB0E
 Normal0:        FOverlayGlyphPhase {
                     #FF,                                                        ; FOverlayGlyphPhase.Row0Left, исходный байт

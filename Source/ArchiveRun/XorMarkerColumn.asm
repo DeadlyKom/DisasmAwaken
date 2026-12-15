@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module XorMarkerColumn
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; наложение восьми строк знака больше из исходного шрифта
                 ; In:
@@ -18,14 +18,14 @@
                 ;   собственных записей CPU-стека нет, SP после RET равен входному SP+2
                 ; -----------------------------------------
                 ; выбор исходного глифа и обработка восьми экранных строк
-Entry:          LD DE, @ArchiveRunImages.MarkerGlyph
-                LD B, @ArchiveRunConst.GlyphHeight
+Entry:          LD DE, ArchiveRunImages.MarkerGlyph
+                LD B, ArchiveRunConst.GlyphHeight
 NextRow:        LD A, (DE)
                 XOR (HL)
                 LD (HL), A
                 INC DE
                 INC H
-                DJNZ @ArchiveRun.XorMarkerColumn.NextRow
+                DJNZ ArchiveRun.XorMarkerColumn.NextRow
 
                 RET
 

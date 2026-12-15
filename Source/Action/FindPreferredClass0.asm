@@ -1,14 +1,14 @@
                 module Action
                 module FindPreferredClass0
-                ; Документация [алгоритм и проверка](../../Docs/ActionPreferredRecord.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPreferredRecord.md)
                 ; -----------------------------------------
-                ; Поиск опорного класса 0 с продолжением к классам 7 и 5 при отсутствии
+                ; поиск опорного класса 0 с продолжением к классам 7 и 5 при отсутствии
                 ; исходная запись 17, окно ACTION C000..FFFF, физический банк 0, смещения #9535..#953E
                 ; In:
                 ;   HL задаёт L нового слова только для CheckPreferredRandomWord, DE задаёт сохраняемый E, BC не задаёт аргумента
                 ;   AF задаёт выбранный байт опоры для ApplyPreferredToClass18 и двух ContinuePreferred, его F также сохраняется через обмен AF
                 ;   ACTION банка 0 доступен, действуют договоры FindRecordByCode, RecordIYToIndex и ResetRecordUpdateBases
-                ;   исходное непосредственное слово LD HL,nn по F573 равно нулю, три Base доступны для записи
+                ;   исходное непосредственное слово LD HL, nn по F573 равно нулю, три Base доступны для записи
                 ;   достижимы подходящие активные записи либо маркер, CPU-стек не пересекает список, код и состояния, шесть дополнительных байтов доступны
                 ;   только основной вход может вызвать NextRandomWord2, Stream2 доступен для записи, IRQ не вмешиваются
                 ; Out:
@@ -33,14 +33,14 @@
                 ;   StatusCode является числовым полицейским статусом по 9BCD, тот же полный байт возвращается на станцию для подписи и штрафов
                 ;   [перенос и использование полицейского статуса](../../Docs/PlayerSavedFields.md) подтверждают назначение этого байта
                 ; -----------------------------------------
-                ; Поиск первого активного класса 0, приоритет не зависит от позиции классов 7 и 5.
-Entry:          LD D, @ActionRandomRecordConst.ClassZero
-                CALL @Action.FindRecordByCode.Entry
-                JR Z, @Action.FindPreferredClass7.Entry                         ; переход, если класс 0 не найден, проверить класс 7
+                ; поиск первого активного класса 0, приоритет не зависит от позиции классов 7 и 5.
+Entry:          LD D, ActionRandomRecordConst.ClassZero
+                CALL Action.FindRecordByCode.Entry
+                JR Z, Action.FindPreferredClass7.Entry                          ; переход, если класс 0 не найден, проверить класс 7
 
-                ; Расчёт индекса найденного IY, полученный Z от сдвигов индекса здесь не означает отказ.
-                CALL @Action.RecordIYToIndex.Entry
-                ; JP @Action.ContinuePreferredClass0.Entry, продолжение в ContinuePreferredClass0.asm
+                ; расчёт индекса найденного IY, полученный Z от сдвигов индекса здесь не означает отказ.
+                CALL Action.RecordIYToIndex.Entry
+                ; JP Action.ContinuePreferredClass0.Entry, продолжение в ContinuePreferredClass0.asm
 
                 endmodule
                 endmodule

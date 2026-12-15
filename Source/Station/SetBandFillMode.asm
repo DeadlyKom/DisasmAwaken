@@ -1,9 +1,9 @@
                 module Station
                 module SetBandFillMode
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [самомодификация режима полосовой рамки](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [самомодификация режима полосовой рамки](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Настройка заполненного либо обычного режима полосовой рамки по биту 0 FillMode
+                ; настройка заполненного либо обычного режима полосовой рамки по биту 0 FillMode
                 ; исходная запись 4, файловые смещения #6CAF..#6CD3
                 ; In:
                 ;   AF - входной Carry участвует в старшем бите результата A, S, Z, PV сохраняются
@@ -26,20 +26,20 @@
                 ;   эффект относится к последующим DrawBandFrame, рамка и пиксели здесь не рисуются
                 ; -----------------------------------------
                 ; выбор обычного установщика для строки 11 перед чтением режима заливки
-Entry:          LD DE, @Station.SetOutlinePattern.Entry
+Entry:          LD DE, Station.SetOutlinePattern.Entry
                 ; проверка бита 0 FillMode с сохранением остальных разрядов в результате RRA
-ReadFillMode:   LD A, (@StationRaster.FillMode)
+ReadFillMode:   LD A, (StationRaster.FillMode)
                 RRA
-                JR C, @Station.ResetBandMode.Entry                              ; переход, если бит 0 FillMode установлен, восстановить обычный режим рамки
+                JR C, Station.ResetBandMode.Entry                               ; переход, если бит 0 FillMode установлен, восстановить обычный режим рамки
 
                 ; сохранение выбранного узора строки 11 и выбор заполненного узора для остальных изменяемых участков
-                LD (@StationRaster.BandLine11), DE
-                LD DE, @Station.SetCutoutPattern.Entry
-                LD (@StationRaster.BandBottom0), DE
-                LD (@StationRaster.BandLine12), DE
-                LD (@StationRaster.BandSides), DE
-                LD (@StationRaster.BandBottom1), DE
-                LD (@StationRaster.BandDefault), DE
+                LD (StationRaster.BandLine11), DE
+                LD DE, Station.SetCutoutPattern.Entry
+                LD (StationRaster.BandBottom0), DE
+                LD (StationRaster.BandLine12), DE
+                LD (StationRaster.BandSides), DE
+                LD (StationRaster.BandBottom1), DE
+                LD (StationRaster.BandDefault), DE
                 RET
 
                 endmodule

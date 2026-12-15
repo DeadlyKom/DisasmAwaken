@@ -1,9 +1,9 @@
                 module Station
                 module TryDrawVariantPanel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [установка callback, тактовая маска, геометрия указателя и два банковых контекста](../../Docs/PeriodicVariants.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [установка callback, тактовая маска, геометрия указателя и два банковых контекста](../../Docs/PeriodicVariants.md)
                 ; -----------------------------------------
-                ; Проверка наличия обработчика панели в списке перед последовательным рисованием
+                ; проверка наличия обработчика панели в списке перед последовательным рисованием
                 ; исходная запись 4, файловые смещения #1B31..#1B37
                 ; In:
                 ;   DrawListState.HeadOperand задаёт читаемый список до старшего байта 1, банк станции 0 выбран
@@ -25,11 +25,11 @@
                 ;   CALL пишет возврат 788B, PUSH помощника оставляет исходный HL ещё на два байта ниже
                 ; -----------------------------------------
                 ; поиск точного адреса обработчика панели в текущем списке рисования
-Entry:          LD DE, @Station.DrawVariantPanel.Entry
-                CALL @Station.TestDrawPointer.Entry
+Entry:          LD DE, Station.DrawVariantPanel.Entry
+                CALL Station.TestDrawPointer.Entry
                 RET NZ                                                          ; выход, если обработчик панели отсутствует, рамку и ресурсы не менять
 
-                ; JP @Station.DrawVariantPanel.Entry, продолжение в DrawVariantPanel.asm
+                ; JP Station.DrawVariantPanel.Entry, продолжение в DrawVariantPanel.asm
 
                 endmodule
                 endmodule

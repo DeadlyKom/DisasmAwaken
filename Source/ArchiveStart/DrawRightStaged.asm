@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module DrawRightStaged
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; подготовка правой полосы из фиксированного буфера для вывода в страницу 7
                 ; In:
@@ -12,8 +12,8 @@
                 ; -----------------------------------------
                 ; выбор теневой страницы и перевод адреса полосы в банковое окно
 Entry:          LD A, #01
-                CALL @ArchiveStart.SelectScreenForDraw.Entry
-                LD HL, @ArchiveStartBuffers.Right
+                CALL ArchiveStart.SelectScreenForDraw.Entry
+                LD HL, ArchiveStartBuffers.Right
                 LD E, (HL)
                 INC HL
                 LD D, (HL)
@@ -21,7 +21,7 @@ Entry:          LD A, #01
                 LD A, D
                 OR #80
                 LD D, A
-                JP @ArchiveStart.CopyRightStrip.Entry
+                JP ArchiveStart.CopyRightStrip.Entry
 
                 endmodule
                 endmodule

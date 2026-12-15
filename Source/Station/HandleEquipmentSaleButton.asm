@@ -1,8 +1,8 @@
                 module Station
                 module HandleEquipmentSaleButton
-                ; Документация [установка цели и немедленное продолжение, Carry события и жёсткий порядок include](../../Docs/TradeButtonActions.md)
+                ; документация [установка цели и немедленное продолжение, Carry события и жёсткий порядок include](../../Docs/TradeButtonActions.md)
                 ; -----------------------------------------
-                ; Установка callback и последовательный вход в SelectEquipmentSale после общего действия кнопки
+                ; установка callback и последовательный вход в SelectEquipmentSale после общего действия кнопки
                 ; исходная запись 4, файловые смещения #1DD7..#1DDF
                 ; In:
                 ;   HL входа не параметр, DE индекс новой кнопки, штатно 36, BC сохраняемый контекст, AF полный селектор
@@ -34,13 +34,13 @@
                 ;   проверка полного bitmap отсутствует, путь немедленного продолжения не является доказательством нативной игры
                 ; -----------------------------------------
                 ; переход к установке цели и последующему выбору режима без нового CPU-кадра
-Entry:          JP @Station.HandleEquipmentSaleButton.BindAndSelect
+Entry:          JP .BindAndSelect
 
                 ; выбор адреса SelectEquipmentSale как следующего callback
-BindAndSelect:  LD HL, @Station.SelectEquipmentSale.Entry
+.BindAndSelect  LD HL, Station.SelectEquipmentSale.Entry
                 ; активация кнопки, её выходной Carry проверит физически следующее продолжение режима
-                CALL @Station.ActivateInterfaceCallback.Entry
-                ; JP @Station.SelectEquipmentSale.Entry, продолжение в SelectEquipmentSale.asm
+                CALL Station.ActivateInterfaceCallback.Entry
+                ; JP Station.SelectEquipmentSale.Entry, продолжение в SelectEquipmentSale.asm
 
                 endmodule
                 endmodule

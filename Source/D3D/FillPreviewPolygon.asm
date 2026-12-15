@@ -1,8 +1,8 @@
                 module D3D
                 module FillPreviewPolygon
-                ; Документация [подготовка контура, верхние цепочки, полный локальный контракт и точные пределы проверки](../../Docs/PreviewPolygonFill.md)
+                ; документация [подготовка контура, верхние цепочки, полный локальный контракт и точные пределы проверки](../../Docs/PreviewPolygonFill.md)
                 ; -----------------------------------------
-                ; Подготовка двух границ и шаблона, временного стека и полный проход заливки многоугольника
+                ; подготовка двух границ и шаблона, временного стека и полный проход заливки многоугольника
                 ; исходная запись 6, банк 4, файловые смещения #141B..#14DE
                 ; In:
                 ;   HL - контекст вызывающего, сохраняется через CPU-стек
@@ -36,88 +36,88 @@
                 ;   точное конечное состояние двух цепочек и Carry экранной строки сверено в 17088 сценариях
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Размер контура и диапазон строк
+                ; размер контура и диапазон строк
                 ; -----------------------------------------
                 ; сохранение HL вызывающего в обычном CPU-стеке до временной подмены SP
 Entry:          PUSH HL
                 ; чтение байтовой длины пар колонка и строка
-                LD A, (@PreviewContourSize.Value.ByteCount)
+                LD A, (PreviewContourSize.Value.ByteCount)
                 LD B, A
                 ; расчёт последнего нечётного индекса строковой координаты
                 DEC A
                 ; обновление операнда границы кольца прямой цепочки
-                LD (@PreviewPolygonEdgeState.LastIndex), A
+                LD (PreviewPolygonEdgeState.LastIndex), A
                 ; сохранение последнего индекса в AF' для двух верхних обходов
                 EX AF, AF'
                 ; расчёт числа точек делением байтовой длины на два без проверки парности
                 SRL B
                 ; выбор первого строкового байта страницы C8
-                LD HL, @PreviewPolygonPrepConst.FirstPointRow
+                LD HL, PreviewPolygonPrepConst.FirstPointRow
                 ; начальные значения минимума FF и максимума 00 для экранных строк
                 LD DE, #FF00
                 ; чтение очередной строки контура
 FindRowRange:   LD A, (HL)
                 ; проверка строгого обновления минимума, первая равная точка остаётся выбранной
                 CP D
-                JP NC, @D3D.FillPreviewPolygon.CheckMaximum                     ; переход, если строка не меньше текущего минимума, сохранить ранее выбранный индекс
+                JP NC, D3D.FillPreviewPolygon.CheckMaximum                      ; переход, если строка не меньше текущего минимума, сохранить ранее выбранный индекс
 
                 ; сохранение новой минимальной строки и её нечётного индекса
                 LD D, A
                 LD C, L
                 ; проверка верхнего числового предела строк для общего завершения
 CheckMaximum:   CP E
-                JP C, @D3D.FillPreviewPolygon.NextRow                           ; переход, если строка меньше текущего максимума, не менять нижний предел рисунка
+                JP C, D3D.FillPreviewPolygon.NextRow                            ; переход, если строка меньше текущего максимума, не менять нижний предел рисунка
 
                 ; сохранение максимальной строки контура
                 LD E, A
                 ; продвижение на следующую пару внутри страницы C8
 NextRow:        INC L
                 INC L
-                DJNZ @D3D.FillPreviewPolygon.FindRowRange
+                DJNZ D3D.FillPreviewPolygon.FindRowRange
 
                 ; проверка совпадения минимальной и максимальной строки
                 LD A, E
                 CP D
-                JP Z, @D3D.StepPreviewPolygonRow.RestoreHL                      ; переход, если все строки равны, восстановить HL и выйти до подмены SP
+                JP Z, D3D.StepPreviewPolygonRow.RestoreHL                       ; переход, если все строки равны, восстановить HL и выйти до подмены SP
 
                 ; обновление исключённой нижней строки всего рисунка
-                LD (@PreviewPolygonState.LastRow), A
+                LD (PreviewPolygonState.LastRow), A
                 ; обновление начальных пределов обеих цепочек минимальной строкой
                 LD A, D
-                LD (@PreviewPolygonState.LeftEndRow), A
-                LD (@PreviewPolygonState.RightEndRow), A
+                LD (PreviewPolygonState.LeftEndRow), A
+                LD (PreviewPolygonState.RightEndRow), A
                 ; сохранение минимальной строки в B и выбор первого минимального индекса
                 LD B, D
                 LD L, C
                 ; -----------------------------------------
-                ; Последняя верхняя точка обратной цепочки
+                ; последняя верхняя точка обратной цепочки
                 ; -----------------------------------------
                 ; сохранение текущего верхнего индекса перед проверкой предыдущего
 PreviousTop:    LD E, L
                 ; переход к колонке перед предыдущим строковым байтом
                 DEC L
-                JR Z, @D3D.WrapPreviewTopLeft.Entry                             ; переход, если достигнута нулевая колонка, обернуть обратный поиск через конец кольца
+                JR Z, D3D.WrapPreviewTopLeft.Entry                              ; переход, если достигнута нулевая колонка, обернуть обратный поиск через конец кольца
 
                 ; выбор и проверка предыдущей строки относительно минимального Y
 ReadLeftTop:    DEC L
                 CP (HL)
-                JR Z, @D3D.FillPreviewPolygon.PreviousTop                       ; переход, если предыдущая строка также минимальная, продолжить верхний обратный обход
+                JR Z, D3D.FillPreviewPolygon.PreviousTop                        ; переход, если предыдущая строка также минимальная, продолжить верхний обратный обход
 
                 ; восстановление последней верхней точки обратного обхода
                 LD L, E
                 ; обновление исходного указателя левого ребра
-                LD (@PreviewPolygonEdgeState.LeftVertex), HL
+                LD (PreviewPolygonEdgeState.LeftVertex), HL
                 ; возврат к первому минимуму перед независимым прямым обходом
                 LD L, C
                 ; -----------------------------------------
-                ; Последняя верхняя точка прямой цепочки
+                ; последняя верхняя точка прямой цепочки
                 ; -----------------------------------------
                 ; сохранение текущего индекса и выбор последнего индекса из AF'
 NextTop:        LD E, L
                 EX AF, AF'
                 ; проверка конца кольца перед продвижением к следующей верхней точке
                 CP L
-                JR Z, @D3D.WrapPreviewTopRight.Entry                            ; переход, если текущий индекс последний, выбрать первую строку кольца
+                JR Z, D3D.WrapPreviewTopRight.Entry                             ; переход, если текущий индекс последний, выбрать первую строку кольца
 
                 ; продвижение к строковому байту следующей пары
                 INC L
@@ -125,22 +125,22 @@ NextTop:        LD E, L
                 ; восстановление минимального Y и проверка строки следующей точки
 ReadRightTop:   EX AF, AF'
                 CP (HL)
-                JR Z, @D3D.FillPreviewPolygon.NextTop                           ; переход, если следующая строка тоже минимальная, продолжить прямой верхний обход
+                JR Z, D3D.FillPreviewPolygon.NextTop                            ; переход, если следующая строка тоже минимальная, продолжить прямой верхний обход
 
                 ; восстановление последнего верхнего индекса прямого обхода
                 LD L, E
                 ; обновление исходного указателя правого ребра
-                LD (@PreviewPolygonEdgeState.RightVertex), HL
+                LD (PreviewPolygonEdgeState.RightVertex), HL
                 ; -----------------------------------------
-                ; Шаблон внутренних байтов
+                ; шаблон внутренних байтов
                 ; -----------------------------------------
                 ; чтение индекса пары заполнения
-                LD A, (@PreviewFillMode.Value.Index)
+                LD A, (PreviewFillMode.Value.Index)
                 ; расчёт байтового смещения пары Pattern и RowXor
                 ADD A, A
                 LD C, A
                 ; выбор исходной пары на странице D1
-                LD H, @PreviewPolygonPrepConst.PatternPage
+                LD H, PreviewPolygonPrepConst.PatternPage
                 LD L, A
                 ; чтение первого шаблона строки в A', F' остаётся от удвоения индекса
                 LD A, (HL)
@@ -149,24 +149,24 @@ ReadRightTop:   EX AF, AF'
                 INC L
                 LD A, (HL)
                 ; обновление операнда смены шаблона общего цикла
-                LD (@PreviewPolygonState.PatternDelta), A
+                LD (PreviewPolygonState.PatternDelta), A
                 ; -----------------------------------------
-                ; Упакованная левая граница и экранная строка
+                ; упакованная левая граница и экранная строка
                 ; -----------------------------------------
                 ; чтение колонки выбранного начала обратной цепочки
-                LD HL, (@PreviewPolygonEdgeState.LeftVertex)
+                LD HL, (PreviewPolygonEdgeState.LeftVertex)
                 DEC L
                 LD E, (HL)
                 ; чтение горизонтального начала из первого байта таблицы колонок
-                LD H, @PreviewPolygonPrepConst.ColumnPage
+                LD H, PreviewPolygonPrepConst.ColumnPage
                 LD L, #00
                 LD A, (HL)
                 ; выбор строки адресных таблиц по минимальному Y
                 LD L, B
                 ; обновление горизонтального начала экранного адреса
-                LD (@PreviewPolygonState.ColumnBase), A
+                LD (PreviewPolygonState.ColumnBase), A
                 ; выбор страницы старших адресов экранных строк
-                LD H, @PreviewEdgeRasterConst.RowHighPage
+                LD H, PreviewEdgeRasterConst.RowHighPage
                 ; расчёт упаковки Y и X, три младших бита строки занимают старшие разряды границы
                 XOR A
                 SRL B
@@ -190,12 +190,12 @@ ReadRightTop:   EX AF, AF'
                 INC H
                 LD A, (HL)
                 ; обновление временного операнда младшего адреса строки
-                LD (@PreviewPolygonPrepState.FirstRowLow), A
+                LD (PreviewPolygonPrepState.FirstRowLow), A
                 ; -----------------------------------------
-                ; Упакованная правая граница
+                ; упакованная правая граница
                 ; -----------------------------------------
                 ; чтение колонки выбранного начала прямой цепочки
-                LD HL, (@PreviewPolygonEdgeState.RightVertex)
+                LD HL, (PreviewPolygonEdgeState.RightVertex)
                 DEC L
                 LD E, (HL)
                 ; расчёт той же упаковки начальной строки и правой колонки
@@ -213,34 +213,34 @@ ReadRightTop:   EX AF, AF'
                 RRA
                 ; добавление индекса шаблона и смещения правых масок 10
                 ADD A, C
-                ADD A, @PreviewPolygonPrepConst.RightMaskOffset
+                ADD A, PreviewPolygonPrepConst.RightMaskOffset
                 ; сохранение двух частей правой границы в IY
                 LD IYL, A
                 LD IYH, E
                 ; -----------------------------------------
-                ; Первый экранный адрес и запуск цикла
+                ; первый экранный адрес и запуск цикла
                 ; -----------------------------------------
                 ; расчёт левой байтовой колонки без строковых разрядов IXH
                 LD A, IXH
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 ; объединение колонки с сохранённым младшим адресом начальной строки
                 OR #00
                 LD C, A
                 ; добавление подготовленного горизонтального начала
-                LD A, (@PreviewPolygonState.ColumnBase)
+                LD A, (PreviewPolygonState.ColumnBase)
                 ADD A, C
                 LD C, A
                 ; выбор страницы развёрнутой записи и первой страницы масок
-                LD D, @PreviewPolygonConst.SpanPage
-                LD H, @PreviewPolygonPrepConst.FirstMaskPage
+                LD D, PreviewPolygonConst.SpanPage
+                LD H, PreviewPolygonPrepConst.FirstMaskPage
                 ; чтение минимальной строки для первичной проверки общего цикла
-                LD A, (@PreviewPolygonState.LeftEndRow)
+                LD A, (PreviewPolygonState.LeftEndRow)
                 ; сохранение CPU-SP, который уже указывает на сохранённый HL
-                LD (@PreviewPolygonState.SavedStack), SP
+                LD (PreviewPolygonState.SavedStack), SP
                 ; подмена SP для дробной поправки границ на минус один пиксель
-                LD SP, @PreviewPolygonConst.ErrorStep
+                LD SP, PreviewPolygonConst.ErrorStep
                 ; первичный вход в проверку строки без предварительного продвижения
-                JP @D3D.StepPreviewPolygonRow.CheckLastRow
+                JP D3D.StepPreviewPolygonRow.CheckLastRow
 
                 ; -----------------------------------------
                 endmodule

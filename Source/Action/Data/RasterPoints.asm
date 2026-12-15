@@ -1,5 +1,5 @@
                 module ActionRasterPoints
-                ; Документация [физическое состояние линии](../../../Docs/ActionRasterWorkData.md)
+                ; документация [физическое состояние линии](../../../Docs/ActionRasterWorkData.md)
                 assert $ == #8D2A
                 ; -----------------------------------------
                 ; исходная физическая запись FirstPoint

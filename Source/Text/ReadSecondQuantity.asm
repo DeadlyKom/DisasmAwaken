@@ -1,10 +1,10 @@
                 module Text
                 module ReadSecondQuantity
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [байтовая сумма, код количества и флаги инверсии](../../Docs/WeightFields.md)
-                ; Явные числа после 14 строк могут читать соседние байты [проверка](../../Docs/SecondaryContextAliases.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [байтовая сумма, код количества и флаги инверсии](../../Docs/WeightFields.md)
+                ; явные числа после 14 строк могут читать соседние байты [проверка](../../Docs/SecondaryContextAliases.md)
                 ; -----------------------------------------
-                ; Чтение кодированного количества второго набора либо его свойства s или n
+                ; чтение кодированного количества второго набора либо его свойства s или n
                 ; исходная запись 5, файловые смещения #01EC..#0200
                 ; In:
                 ;   IX - начало необязательного индекса либо точки, доступна выбранная строка и компонента смещения соответствующего набора
@@ -41,14 +41,14 @@ Entry:          EXX
                 ; выбор адреса за одной записью до свойств второго набора
                 LD DE, #C9F2
                 ; получение вторичного индекса суммой исходных компонент
-                CALL @Text.SumSecondaryIndex.Entry
+                CALL Text.SumSecondaryIndex.Entry
                 ; выбор прямого чтения количества второго набора
-                LD HL, @Text.ReadSecondQuantity.ReadDirect
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.ReadSecondQuantity.ReadDirect
+                JP Text.ParseFieldSuffix.Entry
 
                 ; выбор второй базы количеств перед общим декодированием
-ReadDirect:     LD DE, @SecondaryEquipmentData.Quantities
-                JR @Text.ReadEquipmentQuantity.ReadAtBase
+ReadDirect:     LD DE, SecondaryEquipmentData.Quantities
+                JR Text.ReadEquipmentQuantity.ReadAtBase
 
                 endmodule
                 endmodule

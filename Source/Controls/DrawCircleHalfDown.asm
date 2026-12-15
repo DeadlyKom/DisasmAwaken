@@ -1,8 +1,8 @@
                 module Controls
                 module DrawCircleHalfDown
-                ; Документация [алгоритм и проверка](../../Docs/ControlsCircleHalf.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsCircleHalf.md)
                 ; -----------------------------------------
-                ; Рисование нижней половины внутреннего сечения с исходной разностью квадратов
+                ; рисование нижней половины внутреннего сечения с исходной разностью квадратов
                 ; исходная запись 22, банк 1, смещения #11DF..#11F3
                 ; In:
                 ;   HL содержит адрес правой границы строки 0..95 линейного растра, DE задаёт E как младший адрес левой границы, входной D произвольный
@@ -29,21 +29,21 @@
                 ;   сопоставлены регистры кроме R, восемь банков RAM, значения и кратность всех непиксельных записей, четыре положения стека
                 ;   неканонические маски, нормы больше 65025, горизонтально отсечённые ядра, R, кратность пиксельных записей, IRQ, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Сохранение исходного AF, любой обычный либо нелокальный выход половины восстановит это слово.
+                ; сохранение исходного AF, любой обычный либо нелокальный выход половины восстановит это слово.
 Entry:          PUSH AF
-                ; Создание нулевой ошибки, старших Bprime=FF и Dprime=0 без изменения входных Cprime и Eprime.
+                ; создание нулевой ошибки, старших Bprime=FF и Dprime=0 без изменения входных Cprime и Eprime.
                 EXX
                 LD HL, #0000
                 LD D, H
-                LD B, @ControlsCircleHalfConst.NegativeXHigh
+                LD B, ControlsCircleHalfConst.NegativeXHigh
                 EXX
-                ; Выбор нижнего направления строк в исходном физическом поле Direction.
-                LD A, @ControlsCircleHalfConst.DirectionDown
-                LD (@ControlsCircleWork.Value.Direction), A
-                ; Чтение общего Mode перед передачей в ядро, исходный AF уже сохранён на CPU-стеке.
-                LD A, (@ControlsCircleWork.Value.Mode)
+                ; выбор нижнего направления строк в исходном физическом поле Direction.
+                LD A, ControlsCircleHalfConst.DirectionDown
+                LD (ControlsCircleWork.Value.Direction), A
+                ; чтение общего Mode перед передачей в ядро, исходный AF уже сохранён на CPU-стеке.
+                LD A, (ControlsCircleWork.Value.Mode)
                 AND A
-                JP @Controls.CircleRasterCore.Entry
+                JP Controls.CircleRasterCore.Entry
 
                 endmodule
                 endmodule

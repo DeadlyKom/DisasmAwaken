@@ -105,8 +105,8 @@ InsetRight      equ #FC                                                         
                 endmodule
 
                 module SpanOpcode
-LeftPair        equ #2C72                                                       ; байты LD (HL),D и INC L в младшем порядке
-WriteRight      equ #71                                                         ; байт команды LD (HL),C
+LeftPair        equ #2C72                                                       ; байты LD (HL), D и INC L в младшем порядке
+WriteRight      equ #71                                                         ; байт команды LD (HL), C
                 endmodule
 
                 module StationTables
@@ -128,7 +128,7 @@ HeightInset     equ #0B                                                         
                 endmodule
 
                 module FontConst
-RouteHalfPage   equ #49                                                         ; старшая часть половинного адреса таблицы #9200 перед ADD HL,HL
+RouteHalfPage   equ #49                                                         ; старшая часть половинного адреса таблицы #9200 перед ADD HL, HL
 GlyphTopLimit   equ #B9                                                         ; первая недопустимая верхняя строка восьмипиксельного глифа
 WidthPage       equ #89                                                         ; страница 256 исходных байтов ширины символов
 GlyphBase       equ #8A00                                                       ; начало исходных восьмибайтовых изображений символов
@@ -149,8 +149,8 @@ Width           equ #03                                                         
 
                 module GlyphOpcode
 SkipJump        equ #C3                                                         ; JP общего успешного выхода вместо пиксельной части
-ResumeFirst     equ #68                                                         ; исходный первый байт префикса, LD L,B
-ResumePair      equ #2648                                                       ; исходные второй и третий байты, LD C,B и начало LD H,nn
+ResumeFirst     equ #68                                                         ; исходный первый байт префикса, LD L, B
+ResumePair      equ #2648                                                       ; исходные второй и третий байты, LD C, B и начало LD H, nn
                 endmodule
 
                 module NumberConst
@@ -189,7 +189,7 @@ MinSize         equ #04                                                         
 
                 module DrawOpcode
 Disabled        equ #C9                                                         ; RET немедленно завершает обёртку рисования
-Enabled         equ #21                                                         ; LD HL,nn разрешает загрузку индекса и переход в рисователь
+Enabled         equ #21                                                         ; LD HL, nn разрешает загрузку индекса и переход в рисователь
                 endmodule
 
                 module DrawListLimit
@@ -226,7 +226,7 @@ ExpandedHeight  equ #0A                                                         
                 endmodule
 
                 module TrackConst
-CenterXY        equ #6080                                                       ; исходный программный центр, X=128,Y=96 в пикселях
+CenterXY        equ #6080                                                       ; исходный программный центр, X=128, Y=96 в пикселях
 Class00Min      equ #0003                                                       ; минимум обеих осей при нулевых старших разрядах Flags
 Class40Min      equ #0002                                                       ; минимум для класса #40
 CellBitsMask    equ #00F8                                                       ; старшие пять битов пиксельной координаты, без позиции внутри знакоместа
@@ -252,9 +252,9 @@ SourceLow       equ #00                                                         
 SourceHigh      equ #01                                                         ; старший байт исходного SP относительно IX
 TargetLow       equ #0A                                                         ; младший байт целевого SP относительно IX
 TargetHigh      equ #0B                                                         ; старший байт целевого SP относительно IX
-                assert CursorSeed + Stride == @Controls.ScrollTextWindow.FirstSource + 1
-                assert Stride == @Controls.ScrollTextWindow.SecondSource - @Controls.ScrollTextWindow.FirstSource
-                assert TargetLow == @Controls.ScrollTextWindow.FirstTarget - @Controls.ScrollTextWindow.FirstSource
+                assert CursorSeed + Stride == Controls.ScrollTextWindow.FirstSource + 1
+                assert Stride == Controls.ScrollTextWindow.SecondSource - Controls.ScrollTextWindow.FirstSource
+                assert TargetLow == Controls.ScrollTextWindow.FirstTarget - Controls.ScrollTextWindow.FirstSource
                 assert SourceHigh == SourceLow + 1
                 assert TargetHigh == TargetLow + 1
                 endmodule
@@ -607,9 +607,9 @@ SecondSeed      equ #42                                                         
 
                 module PreviewQueueBuildConst
 Objects         equ #CDC0                                                       ; начало исходных записей объектов
-                assert Objects == @PreviewObjectHeader.Value
+                assert Objects == PreviewObjectHeader.Value
 RecordStep      equ #40                                                         ; шаг записи объекта, первые десять байтов читает проход
-                assert Objects + RecordStep == @PreviewObjectEnd.Value
+                assert Objects + RecordStep == PreviewObjectEnd.Value
 MarkerHigh      equ #80                                                         ; старший байт специальной записи конца либо отключения
 CoeffMinBad     equ #80                                                         ; неподдерживаемый модуль коэффициента минус 128
 RawHighLimit    equ #70                                                         ; исключённый модуль старшего байта исходной координаты
@@ -664,7 +664,7 @@ CodeInvert      equ #F0                                                         
                 module PreviewFaceMathConst
 SignBit         equ #07                                                         ; номер знакового разряда старшего байта слова
 VertexPage      equ #C6                                                         ; страница существующих записей проекции
-SparseAt        equ #05                                                         ; порог A для выбора индексов 0,2,4 вместо 0,1,2
+SparseAt        equ #05                                                         ; порог A для выбора индексов 0, 2, 4 вместо 0, 1, 2
                 endmodule
 
                 module PreviewEdgeRasterConst
@@ -817,7 +817,7 @@ BasicEndCalc    equ #2758                                                       
 
 
                 module MusicCommandConst
-EnableDeferred  equ #06                                                         ; LD B,n вместо JR в переключателе отложенной команды
+EnableDeferred  equ #06                                                         ; LD B, n вместо JR в переключателе отложенной команды
 SkipToneLimit   equ #1D                                                         ; смещение JR для обхода сравнения с целевой нотой
                 endmodule
 
@@ -842,7 +842,7 @@ MixerMaskC      equ #24                                                         
                 endmodule
 
 
-                ; Числовые коды и лимит очереди, не набор битовых флагов
+                ; числовые коды и лимит очереди, не набор битовых флагов
                 module TextQueueConst
 End             equ #00                                                         ; конечный маркер кольца
 Free            equ #01                                                         ; свободная запись
@@ -851,14 +851,14 @@ Capacity        equ #10                                                         
                 endmodule
 
 
-                ; Полные управляющие байты 7FFD для межбанковых вызовов Action
+                ; полные управляющие байты 7FFD для межбанковых вызовов Action
                 module ActionBankPage
 Runtime         equ #10                                                         ; ROM 1 и банк 0, фиксированное значение на выходе обёрток
 Controls        equ #11                                                         ; ROM 1 и банк 1 с очередью Controls
                 endmodule
 
 
-                ; Размер таблицы, исходные ограничения координат и страница адресов строк
+                ; размер таблицы, исходные ограничения координат и страница адресов строк
                 module BufferPointConst
 ByteCount       equ #46                                                         ; 35 физических записей по два байта
 MinCoordinate   equ #01                                                         ; нулевая координата заменяется шагом EdgeStep
@@ -871,7 +871,7 @@ LineHighPage    equ #94                                                         
                 endmodule
 
 
-                ; Центр и фаза исходного табличного преобразования точек
+                ; центр и фаза исходного табличного преобразования точек
                 module BufferPointMotionConst
 CenterY         equ #30                                                         ; центр Y в исходном преобразовании
 CenterX         equ #80                                                         ; центр X в исходном преобразовании
@@ -880,39 +880,39 @@ QuarterCycle    equ #40                                                         
                 endmodule
 
 
-                ; Страницы двух исходных плоскостей квадратов
+                ; страницы двух исходных плоскостей квадратов
                 module ControlsSquareConst
 LowPage         equ #C3                                                         ; младшие байты квадратов индексов 0..255
 HighPage        equ #C4                                                         ; старшие байты квадратов тех же индексов
                 endmodule
 
 
-                ; Исходная маска и порог прямого допуска сравнения компонентов
+                ; исходная маска и порог прямого допуска сравнения компонентов
                 module ComponentCompareConst
 HighMask        equ #7F                                                         ; разряд 7 исключён, младшие семь разрядов задают число
 DirectLimit     equ #0A                                                         ; меньшая старшая часть сразу возвращает NZ
                 endmodule
 
 
-                ; Поля упакованной затравки масок малой фигуры
+                ; поля упакованной затравки масок малой фигуры
                 module SmallMaskConst
 CountMask       equ #07                                                         ; числовое поле количества арифметических сдвигов
 PixelsMask      equ #F8                                                         ; начальные пиксели до сдвигов и повторов
                 endmodule
 
 
-                ; Текущий байт результата генератора экспоненциальной таблицы
+                ; текущий байт результата генератора экспоненциальной таблицы
                 module ExponentialConst
 ValueByte       equ #00                                                         ; текущий байт результата экспоненциальной таблицы по IX
                 endmodule
 
 
-                ; Исходные пределы и фазы малого рисователя
+                ; исходные пределы и фазы малого рисователя
                 module SmallBodyConst
 MaskByte        equ #00                                                         ; текущий байт симметричного профиля, читаемый по IX
 LargeModePri    equ #01                                                         ; большой растр после малого профиля с основной затравкой
 PrimaryEntry    equ #D9DF                                                       ; вход на AF, выполняется XOR A и выбирается основная затравка
-                assert PrimaryEntry == @Controls.DrawSmallBody.Entry + 1
+                assert PrimaryEntry == Controls.DrawSmallBody.Entry + 1
 ModeLimit       equ #04                                                         ; первый режим, для которого рисование не выполняется
 RadiusLimit     equ #09                                                         ; исключённый верхний радиус
 RadiusMin       equ #02                                                         ; минимальный допустимый радиус
@@ -931,7 +931,7 @@ UpperHalfBit    equ #07                                                         
                 endmodule
 
 
-                ; Границы и числовые результаты координатного классификатора
+                ; границы и числовые результаты координатного классификатора
                 module ActionRegionTypeConst
 HLower          equ #47                                                         ; нижняя граница H областей 1 и 2
 HMiddle         equ #4A                                                         ; граница H между областью 0 и областями 1, 2
@@ -948,7 +948,7 @@ OutsideCode     equ #03                                                         
                 endmodule
 
 
-                ; Разбиение выходного байта и исключённый старший индекс
+                ; разбиение выходного байта и исключённый старший индекс
                 module ControlsSeededParametersConst
 HashMask        equ #07                                                         ; три младших разряда свёртки зерна
 PairMask        equ #03                                                         ; двухбитное числовое поле
@@ -957,7 +957,7 @@ OutsideHigh     equ #04                                                         
                 endmodule
 
 
-                ; Исходные таблицы и размеры набора параметров
+                ; исходные таблицы и размеры набора параметров
                 module ControlsParameterTablesConst
 OutputByte      equ #00                                                         ; текущий байт выходного набора параметров по IX
 ValueTemplates  equ #DF25                                                       ; начало шаблонов параметров, группа 4 перекрывает коэффициенты
@@ -969,13 +969,13 @@ ExtraRows       equ #08                                                         
                 endmodule
 
 
-                ; Полный исходный управляющий байт верхнего окна ACTION
+                ; полный исходный управляющий байт верхнего окна ACTION
                 module ActionParameterActivationConst
 Bank0Value      equ #10                                                         ; управляющий байт выбора верхнего банка 0
                 endmodule
 
 
-                ; Исходные маски упаковки адреса и шаг экранной группы
+                ; исходные маски упаковки адреса и шаг экранной группы
                 module ControlsThreeRowGlyphConst
 HighMergeMask   equ #F8                                                         ; старшие разряды для объединения группы Y и номера строки
 LowMergeMask    equ #C7                                                         ; разряды объединения байтового X и группы Y
@@ -985,7 +985,7 @@ CharHeight      equ #08                                                         
                 endmodule
 
 
-                ; Исходные экранные зоны и управляющие коды трёх знаков
+                ; исходные экранные зоны и управляющие коды трёх знаков
                 module ControlsGlyphIndicatorsConst
 SkipFirstMode   equ #01                                                         ; числовой код пропуска первого знака
 VectorSentinel  equ #80                                                         ; точный OR-маркер отсутствия второго входа
@@ -1019,7 +1019,7 @@ TopRow7SP       equ #4FB8                                                       
 BottomRow7SP    equ #4FD8                                                       ; исходный SP очистки, нижняя группа, строка 7
                 endmodule
 
-                ; Исходные адреса и предел шестой шкалы панели ACTION
+                ; исходные адреса и предел шестой шкалы панели ACTION
                 module ActionPanelGaugesConst
 FirstTarget     equ #49A1                                                       ; верхний байт первой шестистрочной шкалы
 SecondTarget    equ #49E1                                                       ; верхний байт второй шестистрочной шкалы
@@ -1031,13 +1031,13 @@ MaxSixthValue   equ #2E                                                         
 SixthEndValue   equ #2F                                                         ; первое значение, требующее насыщения, 47
                 endmodule
 
-                ; Исходный шаг обработки околонулевого знакового слова
+                ; исходный шаг обработки околонулевого знакового слова
                 module ActionNearZeroWordConst
 Step            equ #0002                                                       ; величина вычитания из модуля исходного слова
                 endmodule
 
 
-                ; Константы проверки ракет, указатели сообщений относятся к Controls банка 1
+                ; константы проверки ракет, указатели сообщений относятся к Controls банка 1
                 module ActionMissileLaunchConst
 NoTarget        equ #00FF                                                       ; код отсутствия захвата
 DelayTicks      equ #0005                                                       ; положительное значение, уменьшаемое UpdateFrame
@@ -1046,7 +1046,7 @@ EmptyStockText  equ #F280                                                       
                 endmodule
 
 
-                ; Адреса текстов списания ракеты, Controls банка 1
+                ; адреса текстов списания ракеты, Controls банка 1
                 module ActionMissileConsumeConst
 LaunchedText    equ #F2E9                                                       ; сообщение о пуске
 RemainingText   equ #F26D                                                       ; начало фразы остатка
@@ -1054,14 +1054,14 @@ MissilesText    equ #F277                                                       
                 endmodule
 
 
-                ; Преобразование индексов записей и индекс PLAYER, память не выделяется
+                ; преобразование индексов записей и индекс PLAYER, память не выделяется
                 module ActionRecordIndexConst
 BaseHigh        equ #A1                                                         ; база преобразований с шагом 64 байта
 PlayerIndex     equ #1A                                                         ; индекс PLAYER, #A100+#40*#1A=#A780
                 endmodule
 
 
-                ; Подтверждённые значения создания записи ракеты
+                ; подтверждённые значения создания записи ракеты
                 module ActionMissileCreateConst
 ActionSound     equ #EDA8                                                       ; поток канала A в ACTION банка 0
 LostText        equ #F248                                                       ; сообщение о потерянной цели, Controls банка 1
@@ -1072,17 +1072,17 @@ ParamSelectBit  equ #03                                                         
 ParamSelectMask equ #08                                                         ; маска выбора PreferredParam вместо FallbackParam по ReuseByte
 MissileClass    equ #0011                                                       ; ClassCode создаваемой записи
 PlayerIndex     equ #001A                                                       ; совместимое имя индекса стрелявшего PLAYER
-                assert PlayerIndex == @ActionRecordIndexConst.PlayerIndex
+                assert PlayerIndex == ActionRecordIndexConst.PlayerIndex
                 endmodule
 
 
-                ; Подтверждённый предел модуля старшего байта координаты
+                ; подтверждённый предел модуля старшего байта координаты
                 module ActionProjectedBoundsConst
 HighByteLimit   equ #0A                                                         ; модуль signed8 старшего байта должен быть меньше 10
                 endmodule
 
 
-                ; Исходные параметры таблицы двух граничных осей
+                ; исходные параметры таблицы двух граничных осей
                 module ActionProjectionClipConst
 SquarePage      equ #98                                                         ; старший байт исходной страницы нормированных квадратов
 WidthBase       equ #48                                                         ; перед SRA задаёт центр первой оси 36
@@ -1090,7 +1090,7 @@ HeightBase      equ #42                                                         
                 endmodule
 
 
-                ; Проверенные коды и пределы локальных входов E506 и E51F
+                ; проверенные коды и пределы локальных входов E506 и E51F
                 module ActionCloseRecordConst
 IgnoredClass    equ #14                                                         ; второй класс без обработки в корневом входе
 TransferClass   equ #12                                                         ; авторский T_STATION, часть станции и класс передачи следующему режиму
@@ -1099,7 +1099,7 @@ HighLimit       equ #04                                                         
                 endmodule
 
 
-                ; Исходные параметры сопровождения и назначения цели
+                ; исходные параметры сопровождения и назначения цели
                 module ActionAimFollowConst
 DistanceLimit   equ #0010                                                       ; оба модуля должны быть строго меньше 16
 CenterX         equ #0077                                                       ; экранный центр X
@@ -1111,7 +1111,7 @@ RecordBias      equ #5F00                                                       
                 endmodule
 
 
-                ; Исходные маркеры связанной очереди, это полные числовые значения
+                ; исходные маркеры связанной очереди, это полные числовые значения
                 module ActionRenderQueueConst
 EndLink         equ #01                                                         ; конец цепочки Next, не свободное физическое смещение
 FullOffset      equ #FC                                                         ; буфер из 18 узлов исчерпан
@@ -1119,14 +1119,14 @@ Page            equ #8F                                                         
                 endmodule
 
 
-                ; Исходные параметры выбора и единичного коэффициента
+                ; исходные параметры выбора и единичного коэффициента
                 module ActionRenderCoefficientsConst
 OneAxisBit      equ #00                                                         ; номер бита режима одной фазы
 Unit            equ #7F                                                         ; исходный единичный байтовый коэффициент
                 endmodule
 
 
-                ; Исходные параметры копирования OBJECT3D
+                ; исходные параметры копирования OBJECT3D
                 module ActionObjectCopyConst
 PointerPage     equ #9E                                                         ; страница исходных little-endian указателей
 NearDepthEnd    equ #1F                                                         ; исключающий порог старшего байта глубины для второго указателя пары
@@ -1135,7 +1135,7 @@ LengthMask      equ #0F                                                         
                 endmodule
 
 
-                ; Исходные центры и полный код отказа перспективы ACTION
+                ; исходные центры и полный код отказа перспективы ACTION
                 module ActionPerspectiveConst
 FirstCentre     equ #30                                                         ; исходный центр первого экранного слова
 SecondCentre    equ #80                                                         ; исходный центр второго экранного слова
@@ -1143,7 +1143,7 @@ RejectedHigh    equ #80                                                         
                 endmodule
 
 
-                ; Исходные коды группы и страница рабочего стека
+                ; исходные коды группы и страница рабочего стека
                 module ActionVertexGroupConst
 WorkHigh        equ #8E                                                         ; старший байт страницы рабочего стека и кодов
 WorkPage        equ #8E00                                                       ; исходная страница рабочего SP
@@ -1152,14 +1152,14 @@ AntipodeCode    equ #0081                                                       
                 endmodule
 
 
-                ; Исходная подготовка прохода объекта
+                ; исходная подготовка прохода объекта
                 module ActionObjectVerticesConst
 InitialOffset   equ #04                                                         ; рабочий SP первой точки на четыре байта выше начала страницы
 ScaleLimit      equ #06                                                         ; верхний показатель масштаба для выбора смещений JR
                 endmodule
 
 
-                ; Парные признаки границ, младшая тетрада снаружи, старшая её отрицание
+                ; парные признаки границ, младшая тетрада снаружи, старшая её отрицание
                 module ActionVertexCodeConst
 FirstLimit      equ #60                                                         ; первая координата допустима от 0 до 95
 InverseMask     equ #F0                                                         ; инверсия старшей копии тетрады сторон
@@ -1305,7 +1305,7 @@ SecondPhase     equ #9500                                                       
 ThirdPhase      equ #9600                                                       ; третья таблица выборок
 FourthPhase     equ #9700                                                       ; четвёртая таблица выборок
 SumChain        equ #9900                                                       ; 256 созданных копий PhaseSum
-CopyChain       equ #A800                                                       ; 304 пары POP HL и LD (nn),HL с завершающим JP
+CopyChain       equ #A800                                                       ; 304 пары POP HL и LD (nn), HL с завершающим JP
                 endmodule
 
 
@@ -1352,7 +1352,7 @@ InitialValue    equ #00C8                                                       
 
 
                 module ActionRecordUpdateConst
-LowByteEntry    equ #E5A5                                                       ; вход LD A,L по байту операнда LimitBias в банке 0
+LowByteEntry    equ #E5A5                                                       ; вход LD A, L по байту операнда LimitBias в банке 0
 LimitBias       equ #007D                                                       ; из старшего байта масштабированного HL получается граница B
 NearLimit       equ #0008                                                       ; исключённый предел нормализованных старших байтов в близкой области
 WarningArmed    equ #0080                                                       ; бит 7 разрешает однократный запрос после входа в близкую область
@@ -1373,7 +1373,7 @@ SignBit         equ #07                                                         
                 endmodule
 
 
-                ; Константы исходного алгоритма CF0B..D164, память не выделяется
+                ; константы исходного алгоритма CF0B..D164, память не выделяется
                 module ControlsProjectConst
 SignBit         equ #0007                                                       ; разряд знака High в фазе проекции
 HighMask        equ #007F                                                       ; старшие семь бит 23-разрядного модуля
@@ -1391,7 +1391,7 @@ ProjectionOK    equ #0001                                                       
                 endmodule
 
 
-                ; Числовые классы существующих фильтров ACTION
+                ; числовые классы существующих фильтров ACTION
                 module ActionFilterClassConst
 Class5          equ #05                                                         ; исходный числовой код класса 5
 Class6          equ #06                                                         ; исходный числовой код класса 6
@@ -1401,7 +1401,7 @@ Class14         equ #0E                                                         
 
 
 
-                ; Числовые пороги исходного выбора записи по потоку 10
+                ; числовые пороги исходного выбора записи по потоку 10
                 module ActionRandomRecordConst
 Threshold       equ #A0                                                         ; граница младшего байта нового слова
 DefaultCode     equ #1A                                                         ; индекс PLAYER, возвращаемый без поиска обычных записей
@@ -1412,7 +1412,7 @@ ClassLimit      equ #10                                                         
 
 
 
-                ; Числовые коды исходной цели Class09
+                ; числовые коды исходной цели Class09
                 module ActionClass9Const
 ProximityState  equ #0D                                                         ; HandleSelectedRecordProximity, связь сохраняется
 WideVectorState equ #01                                                         ; StepSelectedWideVector, обычная ветвь класса 9 сбрасывает связь
@@ -1422,14 +1422,14 @@ FlagThreshold   equ #70                                                         
 
 
 
-                ; Исходный код записи при выборе связи класса 0
+                ; исходный код записи при выборе связи класса 0
                 module ActionClass0Const
 LinkedState     equ #02                                                         ; HandleLinkedTargetState, состояние обработки связи
                 endmodule
 
 
 
-                ; Пороги и числовые классы исходного выбора опоры F51E
+                ; пороги и числовые классы исходного выбора опоры F51E
                 module ActionPreferredRecordConst
 RLimit          equ #E6                                                         ; граница чтения R для дополнительного выбора
 WordLimit       equ #28                                                         ; верхняя исключённая граница нового L
@@ -1440,7 +1440,7 @@ SpawnState      equ #0B                                                         
 
 
 
-                ; Бит знака и единица исходного отрицания DE:HL
+                ; бит знака и единица исходного отрицания DE:HL
                 module ActionAbs32Const
 SignBit         equ #07                                                         ; разряд знака полного числа в старшем байте D
 NegateUnit      equ #0001                                                       ; единица, прибавляемая к дополненному младшему слову
@@ -1448,7 +1448,7 @@ NegateUnit      equ #0001                                                       
 
 
 
-                ; Исходная страница и смещения кодировщика знакового отношения
+                ; исходная страница и смещения кодировщика знакового отношения
                 module ActionRatioCodeConst
 SignBit         equ #07                                                         ; разряд знака старшего байта слова
 TableHigh       equ #9A                                                         ; старший байт исходной страницы 9A00
@@ -1459,24 +1459,24 @@ NegativeLimit   equ #C0                                                         
 
 
 
-                ; Исходная граница записи первого байтового кода
+                ; исходная граница записи первого байтового кода
                 module ActionCodeStepConst
 FirstMinDiff    equ #02                                                         ; первый код записывается только при модуле разности не меньше двух
                 endmodule
 
 
 
-                ; Граница и маркер исходного счётчика записей класса 3
+                ; граница и маркер исходного счётчика записей класса 3
                 module ActionClass3CountConst
 BeforeHigh      equ #A0C1                                                       ; исходная позиция High перед первым шагом списка, память не выделяется
-                assert BeforeHigh == @ActionObjectRecords.Record00.Components.Component0.High - FActionRecord
+                assert BeforeHigh == ActionObjectRecords.Record00.Components.Component0.High - FActionRecord
 EndLow          equ #80                                                         ; полный Low маркера при High=80
 MaxCount        equ #02                                                         ; насыщение счётчика и конечное сравнение
                 endmodule
 
 
 
-                ; Смещения читаемого представления, формат остальных байтов не переопределяется
+                ; смещения читаемого представления, формат остальных байтов не переопределяется
                 module ActionNearWordsConst
 Upper0Low       equ #02                                                         ; младший байт первого читаемого слова
 Upper0High      equ #03                                                         ; старший байт первого слова
@@ -1490,7 +1490,7 @@ Limit           equ #3C                                                         
 
 
 
-                ; Исходное насыщение трёх изменяемых координат
+                ; исходное насыщение трёх изменяемых координат
                 module ActionClampWordsConst
 HighMask        equ #80                                                         ; бит 15 модуля исключает сохранение нижнего слова
 Saturation      equ #7F00                                                       ; исходная подстановка при модуле не меньше 8000
@@ -1498,14 +1498,14 @@ Saturation      equ #7F00                                                       
 
 
 
-                ; Признак отсутствия близкой широкой цели
+                ; признак отсутствия близкой широкой цели
                 module ActionNearSearchConst
 NotFoundLow     equ #7F                                                         ; L при отсутствии, найденный L всегда от 0 до 59
                 endmodule
 
 
 
-                ; Исходные значения сброса управления и накопителей клавиатурных каналов
+                ; исходные значения сброса управления и накопителей клавиатурных каналов
                 module ActionControlDecayConst
 ResetWord       equ #0088                                                       ; значение LimitWord и SpeedWord на падающем фронте
 RequestOn       equ #01                                                         ; запрос перерисовки шкалы
@@ -1517,7 +1517,7 @@ StepUnit        equ #01                                                         
 
 
 
-                ; Исходные шаги накопителей клавиатурного повтора и границы signed8
+                ; исходные шаги накопителей клавиатурного повтора и границы signed8
                 module ActionControlKeyConst
 One             equ #01                                                         ; единичный запрос либо шаг знакового значения
 OppositeReset   equ #C8                                                         ; сброс накопителя противоположного направления
@@ -1533,23 +1533,23 @@ NegativeFirst   equ #FF                                                         
 
 
 
-                ; Исходные проверки опкода и шага слова шестой шкалы
+                ; исходные проверки опкода и шага слова шестой шкалы
                 module ActionGaugeKeyConst
-MotionOpcode    equ #3A                                                         ; опкод LD A,(nn) в начале координатной цепочки 6E72
+MotionOpcode    equ #3A                                                         ; опкод LD A, (nn) в начале координатной цепочки 6E72
 StepWord        equ #0008                                                       ; величина изменения слова по модулю 65536
 NegAllowBit     equ #04                                                         ; бит младшего байта, допускающий уменьшение отрицательного слова
                 endmodule
 
 
 
-                ; Полное значение конфигурации межбанкового обработчика
+                ; полное значение конфигурации межбанкового обработчика
                 module ActionBankCallbackConst
 CallbackPage    equ #13                                                         ; банк 3 и ROM 1, при блокировке запись игнорируется аппаратурой
                 endmodule
 
 
 
-                ; Направление и старший байт отрицательного X исходного растрового ядра
+                ; направление и старший байт отрицательного X исходного растрового ядра
                 module ControlsCircleHalfConst
 DirectionDown   equ #01                                                         ; ненулевое направление к следующим строкам
 NegativeXHigh   equ #FF                                                         ; старший байт состояния отрицательного X, Cprime хранит его младший код
@@ -1557,7 +1557,7 @@ NegativeXHigh   equ #FF                                                         
 
 
 
-                ; Исходные адреса переноса загрузочного участка станции, память не выделяется
+                ; исходные адреса переноса загрузочного участка станции, память не выделяется
                 module ControlsStationRelayConst
 SourceCode      equ #DCA9                                                       ; первый исходный байт копируемого участка банка 1
 RuntimeCode     equ #4000                                                       ; исходное назначение в фиксированной RAM банка 5
@@ -1566,7 +1566,7 @@ BlockSize       equ #0100                                                       
 
 
 
-                ; Исходные блоки подготовки возврата к станции, память не выделяется
+                ; исходные блоки подготовки возврата к станции, память не выделяется
                 module ControlsStationPrepareConst
 SaveBytes       equ #0200                                                       ; исходная длина сохраняемого состояния от четырёх байтов BCD
 CodeSource      equ #DD23                                                       ; источник следующей стадии в банке 1
@@ -1575,7 +1575,7 @@ NextEntry       equ #4200                                                       
 
 
 
-                ; Коды принудительного обновления исходной панели
+                ; коды принудительного обновления исходной панели
                 module ActionPanelRefreshConst
 RequestAll      equ #01                                                         ; записывается в каждый из шести операндов запроса
 AllCounterPairs equ #FF                                                         ; биты 0..2 допускают H, E и D по цепочке, биты 7..3 не читаются
@@ -1583,7 +1583,7 @@ AllCounterPairs equ #FF                                                         
 
 
 
-                ; Порог и поправка горизонтального сечения
+                ; порог и поправка горизонтального сечения
                 module ControlsHorizontalCircleConst
 OffsetLimit     equ #78                                                         ; порог внешнего горизонтального смещения
 ReleaseBias     equ #77                                                         ; вычитаемое при подготовке порога A prime
@@ -1591,7 +1591,7 @@ ReleaseBias     equ #77                                                         
 
 
 
-                ; Размеры и пороги исходного большого кругового окна
+                ; размеры и пороги исходного большого кругового окна
                 module ControlsLargeCircleConst
 HalfHeight      equ #30                                                         ; вертикальный порог и базовая строка центра
 CenterX         equ #80                                                         ; базовый горизонтальный центр
@@ -1601,14 +1601,14 @@ FarCornerX      equ #F8                                                         
 
 
 
-                ; Шахматный рисунок проецируемого тела
+                ; шахматный рисунок проецируемого тела
                 module ActionBodyPattern
 Checker         equ #FFAA                                                       ; младший AA, XOR FF меняет фазу на 55
                 endmodule
 
 
 
-                ; Страницы и шаг фазовых пар вычислителя смещения
+                ; страницы и шаг фазовых пар вычислителя смещения
                 module ActionObjectOffsetConst
 PhasePage       equ #99                                                         ; страница фазовых пар
 SquarePage      equ #98                                                         ; страница табличных квадратов
@@ -1617,26 +1617,26 @@ PhaseStep       equ #40                                                         
 
 
 
-                ; Полные числовые коды и порог исходного состояния 0C
+                ; полные числовые коды и порог исходного состояния 0C
                 module ActionClass18ProximityConst
 ClassCode       equ #12                                                         ; искомый полный код класса, десятичное значение 18
 NearLimit       equ #02                                                         ; исключённая граница старшего байта модуля, близость требует модуля меньше 512
                 endmodule
 
 
-                ; Полный числовой код резервного выбора записи
+                ; полный числовой код резервного выбора записи
                 module ActionSelectClass8Const
 ClassCode       equ #08                                                         ; искомый полный код класса, сравнение не использует битовую маску
                 endmodule
 
 
-                ; Номер точно сбрасываемого разряда, другие значения ReuseByte сохраняются
+                ; номер точно сбрасываемого разряда, другие значения ReuseByte сохраняются
                 module ActionSelectedRecordProximityConst
 ClearedReuseBit equ #02                                                         ; бит с маской 04, полный игровой смысл разряда ещё не установлен
                 endmodule
 
 
-                ; Пороги и исходный код состояния дополнительных обработчиков классов
+                ; пороги и исходный код состояния дополнительных обработчиков классов
                 module ActionClassSetupConst
 Class8State     equ #12                                                         ; исходный код состояния класса 8 до принятого общего выбора
 EarlyRLimit     equ #06                                                         ; исключённая граница аппаратного R для специальной ветви класса 3
@@ -1645,7 +1645,7 @@ HighLimit       equ #03                                                         
                 endmodule
 
 
-                ; Исходные пороги и коды переходов E935, исходные байты сохраняются
+                ; исходные пороги и коды переходов E935, исходные байты сохраняются
                 module ActionPhaseTransitionConst
 RandomHighMin   equ #FA                                                         ; минимальный старший байт случайного слова для ожидания
 RandomLowMin    equ #EF                                                         ; минимальный младший байт того же случайного слова
@@ -1657,7 +1657,7 @@ RiseTimer       equ #1E                                                         
                 endmodule
 
 
-                ; Полные коды допуска и маркеры исходного списка целей
+                ; полные коды допуска и маркеры исходного списка целей
                 module ActionCandidateListConst
 AllowedClass0   equ #00                                                         ; первый допускаемый код, его игровое название не установлено
 AllowedClass4   equ #04                                                         ; второй допускаемый код
@@ -1670,14 +1670,14 @@ ListEnd         equ #FE                                                         
                 endmodule
 
 
-                ; Исходный допуск R и индекс обработчика связанной записи
+                ; исходный допуск R и индекс обработчика связанной записи
                 module ActionTargetTransitionConst
 RefreshMin      equ #64                                                         ; минимальное прочитанное R для допуска к просмотру списка
 LinkedState     equ #0E                                                         ; исходный индекс обработчика связанной записи
                 endmodule
 
 
-                ; Исходные пороги широких векторов и выбора состояния 6
+                ; исходные пороги широких векторов и выбора состояния 6
                 module ActionNearPhaseConst
 SmallLimit      equ #04                                                         ; исключающий верхний порог близости, результаты 0..3 допускаются
 RandomBase      equ #28                                                         ; базовая часть изменяемого порога половины H
@@ -1686,7 +1686,7 @@ SelectedState   equ #06                                                         
                 endmodule
 
 
-                ; Исходные шаги фаз и переход State11 в State10
+                ; исходные шаги фаз и переход State11 в State10
                 module ActionTimedPhaseConst
 Phase1Step      equ #04                                                         ; шаг циклического OffsetPhase1
 Phase2Step      equ #02                                                         ; шаг циклического OffsetPhase2
@@ -1695,29 +1695,29 @@ TimedLinkState  equ #10                                                         
                 endmodule
 
 
-                ; Исходное специальное значение связи, новая память не выделяется
+                ; исходное специальное значение связи, новая память не выделяется
                 module ActionLinkedContextConst
 SpecialRecord   equ #A780                                                       ; адрес для LinkedIndex=FF, отдельный от обычного индекса 255
-                assert SpecialRecord == @ActionSpecialRecord.Value
+                assert SpecialRecord == ActionSpecialRecord.Value
                 endmodule
 
 
-                ; Фиксированный контекст особой связи 1A
+                ; фиксированный контекст особой связи 1A
                 module ActionLinkedVectorsConst
 SpecialLink     equ #1A                                                         ; совместимый индекс PLAYER для фиксированных векторов
-                assert SpecialLink == @ActionRecordIndexConst.PlayerIndex
+                assert SpecialLink == ActionRecordIndexConst.PlayerIndex
 FixedMiddle     equ #FFB0                                                       ; исходное второе выходное слово особого контекста
 FixedLast       equ #FFFF                                                       ; исходное третье выходное слово особого контекста
                 endmodule
 
 
-                ; Числовой ограничитель после восьмибайтовых строк шаблона
+                ; числовой ограничитель после восьмибайтовых строк шаблона
                 module ActionSpawnTemplateConst
 EndCode         equ #80                                                         ; точное значение старшего байта ограничителя, остальные значения продолжают цикл
                 endmodule
 
 
-                ; Исходные параметры создаваемой записи класса 9
+                ; исходные параметры создаваемой записи класса 9
                 module ActionChildSpawnConst
 LowLimit        equ #0A                                                         ; исключающий верхний порог нового младшего байта потока 11
 RequiredClass   equ #08                                                         ; полный класс родителя, записываемый в ProximityClass ребёнка
@@ -1735,7 +1735,7 @@ TargetStep      equ #02                                                         
                 endmodule
 
 
-                ; Исходные параметры периодического создания класса 3
+                ; исходные параметры периодического создания класса 3
                 module ActionPeriodicClass3Const
 PhaseMask       equ #0F                                                         ; общая фаза по модулю 16 вызовов
 ParentState     equ #09                                                         ; состояние родителя при недоступной связи либо окончании счётчика
@@ -1751,13 +1751,13 @@ InitialByte10   equ #1E                                                         
                 endmodule
 
 
-                ; Начальное состояние детей специализированного входа класса 8
+                ; начальное состояние детей специализированного входа класса 8
                 module ActionClass8SpawnConst
 ChildState      equ #02                                                         ; входной A создателя детей, состояние родителя не изменяется
                 endmodule
 
 
-                ; Исходные признаки выбранной записи State0E
+                ; исходные признаки выбранной записи State0E
                 module ActionLinkedProximityConst
 RequiredClass   equ #13                                                         ; полный класс выбранной записи, 19 десятично
 NearLimit       equ #01                                                         ; исключающий порог старшего байта, ближние модули меньше 256
@@ -1765,7 +1765,7 @@ EffectBit       equ #04                                                         
                 endmodule
 
 
-                ; Исходные параметры малого эффекта и последующего затухания родителя
+                ; исходные параметры малого эффекта и последующего затухания родителя
                 module ActionSmallEffectConst
 EffectState     equ #1A                                                         ; State записи FVisualEffect, передаётся через альтернативный A
 MinimumFrames   equ #1A                                                         ; минимальное число оставшихся обновлений обхода, 26
@@ -1774,7 +1774,7 @@ DecayCount      equ #12                                                         
                 endmodule
 
 
-                ; Полные фильтры и исходные параметры State0A
+                ; полные фильтры и исходные параметры State0A
                 module ActionClass17SweepConst
 EffectLimit     equ #03                                                         ; максимум вызовов большого эффекта за один допущенный проход
 CandidateClass  equ #11                                                         ; полный класс кандидата, 17 десятично
@@ -1782,12 +1782,12 @@ TargetClass     equ #12                                                         
 SpawnState      equ #0B                                                         ; состояние периодического создания класса 3
 SpawnBaseCount  equ #02                                                         ; младший бит R прибавляется к этому исходному числу созданий
 SpecialLink     equ #1A                                                         ; совместимый индекс PLAYER, допускающий прямую поправку C
-                assert SpecialLink == @ActionRecordIndexConst.PlayerIndex
+                assert SpecialLink == ActionRecordIndexConst.PlayerIndex
 DirectDelta     equ #20                                                         ; положительная исходная поправка, 32, при режиме увеличивается на 10
                 endmodule
 
 
-                ; Физические поля и исходные числовые параметры создания класса 19
+                ; физические поля и исходные числовые параметры создания класса 19
                 module ActionClass19SpawnConst
 CountMask       equ #03                                                         ; младшие два бита, число оставшихся попыток 0..3
 KeepUpper       equ #FC                                                         ; сохранение остальных шести битов ReuseByte родителя
@@ -1808,7 +1808,7 @@ ChildEffectMask equ #10                                                         
                 endmodule
 
 
-                ; Исходные параметры выбора широкого вектора и перехода State01
+                ; исходные параметры выбора широкого вектора и перехода State01
                 module ActionWideStateConst
 BeforeFirst     equ #9B1B                                                       ; адрес перед первой строкой, первое ADD даёт 9B27
 VectorStride    equ #000C                                                       ; три dword по четыре байта
@@ -1820,7 +1820,7 @@ Class18Near     equ #0C                                                         
                 endmodule
 
 
-                ; Исходные пороги и состояния обработчика State05
+                ; исходные пороги и состояния обработчика State05
                 module ActionLinkedPhaseConst
 OwnState        equ #05                                                         ; собственный индекс, исключённый из повторного косвенного вызова
 ListRMin        equ #7E                                                         ; нижняя граница R для нового поиска связи
@@ -1838,14 +1838,14 @@ NoLink          equ #FF                                                         
                 endmodule
 
 
-                ; Общие индексы подтверждённых признаков LinkFlags
+                ; общие индексы подтверждённых признаков LinkFlags
                 module ActionLinkFlagsConst
 BackLinkBit     equ #00                                                         ; бит 0, запрос обработки атаки, имя сохранено по писателю обратной связи
 AntimissileBit  equ #03                                                         ; бит 3, выбор порога с учётом противоракетных систем
                 endmodule
 
 
-                ; Исходные индексы битов и сообщения State08
+                ; исходные индексы битов и сообщения State08
                 module ActionArrivalConst
 RocketAttackBit equ #01                                                         ; бит 1 LinkFlags, ракетная атака цели, устанавливается до проверки активности
 RocketHitBit    equ #02                                                         ; бит 2 LinkFlags, ракетное поражение цели в ближней области State08
@@ -1854,7 +1854,7 @@ StateOffset     equ #0A                                                         
                 endmodule
 
 
-                ; Исходные параметры двух линий прицела
+                ; исходные параметры двух линий прицела
                 module ActionPairedAimConst
 DefaultPhase    equ #00                                                         ; исходный аккумулятор фазового допуска
 DefaultStep     equ #32                                                         ; исходный шаг, изменяется полем 04 набора параметров
@@ -1867,7 +1867,7 @@ YOffset         equ #06                                                         
                 endmodule
 
 
-                ; Исходные значения записи класса 20
+                ; исходные значения записи класса 20
                 module ActionClass20SpawnConst
 PositiveDepth   equ #7530                                                       ; положительная третья компонента, 30000
 NegativeDepth   equ #8AD0                                                       ; отрицательная третья компонента, -30000
@@ -1884,18 +1884,18 @@ TargetValue     equ #02                                                         
                 endmodule
 
 
-                ; Исходный порог повторной обработки класса
+                ; исходный порог повторной обработки класса
                 module ActionRandomClassGateConst
 WordThreshold   equ #F000                                                       ; допуск последних 4096 возможных слов потока
                 endmodule
 
-                ; Исходные параметры команды свободного полёта
+                ; исходные параметры команды свободного полёта
                 module ActionFreeFlightConst
 Delay           equ #14                                                         ; задержка повторной команды, двадцать шагов обработчика
 ReturnOpcode    equ #C9                                                         ; RET вместо первого чтения координатной цепочки
                 endmodule
 
-                ; Исходные параметры команды возврата к станции
+                ; исходные параметры команды возврата к станции
                 module ActionStationReturnConst
 Sound           equ #EE1B                                                       ; исходный поток AY-канала A перед проверкой оборудования
 Delay           equ #14                                                         ; задержка повторной команды, двадцать шагов обработчика
@@ -1903,24 +1903,24 @@ SpentEquipment  equ #FF                                                         
 Page            equ #19                                                         ; банк 1, теневой экран, ROM 1, paging не блокируется
                 endmodule
 
-                ; Исходные параметры команд выброса, байтовый обход не заменяется обходом записей
+                ; исходные параметры команд выброса, байтовый обход не заменяется обходом записей
                 module ActionEjectConst
 Sound           equ #EE1B                                                       ; исходный поток AY-канала A обеих команд
 Delay           equ #14                                                         ; задержка повторной команды, двадцать шагов обработчика
 ScanBytes       equ #1E                                                         ; ровно тридцать байтов, оба поля первых пятнадцати записей
 CargoIndexBias  equ #642C                                                       ; прибавление к адресу даёт байтовое смещение от 9BD4 по модулю 65536
-                assert CargoIndexBias == #10000 - @ActionOwnedCargoRows.Row00
+                assert CargoIndexBias == #10000 - ActionOwnedCargoRows.Row00
                 endmodule
 
-                ; Исходные параметры переключателя направления вида
+                ; исходные параметры переключателя направления вида
                 module ActionViewDirectionConst
 Sound           equ #EE1B                                                       ; исходный поток AY-канала A
 Delay           equ #14                                                         ; задержка повторной команды, двадцать шагов обработчика
 ForwardPair     equ #0000                                                       ; две NOP, загруженный коэффициент не меняется
-RearPair        equ #44ED                                                       ; NEG, в памяти ED,44, восьмибитное отрицание коэффициента
+RearPair        equ #44ED                                                       ; NEG, в памяти ED, 44, восьмибитное отрицание коэффициента
                 endmodule
 
-                ; Исходные параметры притягивания и байтового сбора, новые области не выделяются
+                ; исходные параметры притягивания и байтового сбора, новые области не выделяются
                 module ActionTractorCollectConst
 PullStep        equ #32                                                         ; шаг компоненты XW/YW/ZW на 50 внутренних единиц слова
 NegativeStep    equ #FFCE                                                       ; отрицательный шаг для исходных ADD и SBC
@@ -1949,14 +1949,14 @@ HighToReuse     equ #17                                                         
                 assert HighToReuse == FActionRecord.ReuseByte - FActionRecord.Components.Component0.High
                 endmodule
 
-                ; Длины исходного копируемого загрузчика гиперперехода
+                ; длины исходного копируемого загрузчика гиперперехода
                 module ActionHyperReloadConst
 StateLength     equ #01E1                                                       ; ровно 481 байт сохранения и восстановления
 CodeSource      equ #71CB                                                       ; исходный адрес в перенесённом ядре до копирования
 CopyLength      equ #0063                                                       ; 90 байтов кода и девять байтов ключа
                 endmodule
 
-                ; Документация [строки текстовой очереди полёта](../../Docs/ControlsFlightMessages.md)
+                ; документация [строки текстовой очереди полёта](../../Docs/ControlsFlightMessages.md)
                 module ControlsFlightText
 SystemsReady    equ #F1AB                                                       ; Все системы готовы. /
 SystemsNormal   equ #F1C0                                                       ; Все системы работают / нормально. /
@@ -1989,17 +1989,17 @@ NoMines         equ #F412                                                       
 NoCargo         equ #F41C                                                       ; Нет груза. /
                 endmodule
 
-                ; Документация [пары знаков 4x6](../../Docs/ControlsTextFont.md)
+                ; документация [пары знаков 4x6](../../Docs/ControlsTextFont.md)
                 module ControlsTextFont
 Pixels          equ #C600                                                       ; исходный растр 104 пар, старшая и младшая тетрады содержат соседние знаки
                 endmodule
 
-                ; Смещение к маске уже пройденной пары входа клавиатуры
+                ; смещение к маске уже пройденной пары входа клавиатуры
                 module ActionKeyScanConst
 PrevMaskBack    equ #01                                                         ; расстояние от начала следующей пары до InputMask предыдущей
                 endmodule
 
-                ; Документация [условный временный модуль](../../Docs/ControlsTemporaryModule.md)
+                ; документация [условный временный модуль](../../Docs/ControlsTemporaryModule.md)
                 module ControlsTemporaryModuleConst
 Entry           equ #6500                                                       ; исходная цель вызова распакованного потока, содержимое определяется загружаемыми байтами
                 endmodule
@@ -2033,17 +2033,17 @@ CommandPort     equ #001F                                                       
                 module VoxelBasisRotationConst
 CosineLowPage   equ #EA                                                         ; младшая плоскость знаковых коэффициентов банка 3
 QuarterTurn     equ #40                                                         ; сдвиг индекса от косинуса к синусу
-                assert CosineLowPage == HIGH(@VoxelCosineLow.Angle00.Value)
-                assert CosineLowPage + 1 == HIGH(@VoxelCosineHigh.Angle00.Value)
+                assert CosineLowPage == HIGH(VoxelCosineLow.Angle00.Value)
+                assert CosineLowPage + 1 == HIGH(VoxelCosineHigh.Angle00.Value)
                 endmodule
 
-                ; Исходные значения операндов изменяемых команд, память не выделяется
+                ; исходные значения операндов изменяемых команд, память не выделяется
                 module ModifiedCodeTemplateConst
 ZeroTarget      equ #0000                                                       ; исходное слово адреса до подготовки изменяемого продолжения
 TimedCallTarget equ #CDCD                                                       ; исходный адрес CALL вступления, Entry заменяет его до исполнения
                 endmodule
 
-                ; Подтверждённые коды таблицы действий BAR, память не выделяется
+                ; подтверждённые коды таблицы действий BAR, память не выделяется
                 module ArchiveFighterAction
 Idle            equ #00                                                         ; стойка без движения
 WalkFwd         equ #01                                                         ; ходьба по направлению стороны бойца

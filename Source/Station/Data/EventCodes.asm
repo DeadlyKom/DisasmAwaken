@@ -1,5 +1,5 @@
                 module StationEventCodes
-                ; Документация [физические поля и потребители](../../../Docs/InterfaceEventAndSpecialRecord.md)
+                ; документация [физические поля и потребители](../../../Docs/InterfaceEventAndSpecialRecord.md)
                 assert $ == #9839
                 ; -----------------------------------------
                 ; исходная физическая запись Value

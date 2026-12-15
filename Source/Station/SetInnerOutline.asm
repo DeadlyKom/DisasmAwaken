@@ -1,9 +1,9 @@
                 module Station
                 module SetInnerOutline
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [внутренний контур рамки](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [внутренний контур рамки](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Выбор пустой середины и боковых пикселей на два бита от внешнего края
+                ; выбор пустой середины и боковых пикселей на два бита от внешнего края
                 ; исходная запись 4, файловые смещения #6210..#621E
                 ; In:
                 ;   AF' - Z=1 заменяет левый край серединой, Carry=1 заменяет правый край серединой
@@ -19,13 +19,13 @@
                 ; -----------------------------------------
                 ; выбор узоров по альтернативным условиям отсечения с сохранением обоих AF
 Entry:          EX AF, AF'
-                LD E, @SpanPattern.Empty
-                LD D, @SpanPattern.InnerLeft
-                JR NZ, @Station.SetInnerOutline.KeepLeft                        ; переход, если Z' сброшен, собственный левый край сохраняется
+                LD E, SpanPattern.Empty
+                LD D, SpanPattern.InnerLeft
+                JR NZ, Station.SetInnerOutline.KeepLeft                         ; переход, если Z' сброшен, собственный левый край сохраняется
 
                 LD D, E
-KeepLeft:       LD C, @SpanPattern.InnerRight
-                JR NC, @Station.SetInnerOutline.KeepRight                       ; переход, если Carry' сброшен, собственный правый край сохраняется
+KeepLeft:       LD C, SpanPattern.InnerRight
+                JR NC, Station.SetInnerOutline.KeepRight                        ; переход, если Carry' сброшен, собственный правый край сохраняется
 
                 LD C, E
 KeepRight:      EX AF, AF'

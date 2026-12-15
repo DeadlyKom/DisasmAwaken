@@ -1,9 +1,9 @@
                 module Final
                 module PrepareFrame
-                ; Документация [Final](../../Docs/FunctionDetails/Final.md)
-                ; Подробный разбор [контракт обёртки построителя](../../Docs/FinalPrepareFrameContract.md)
+                ; документация [Final](../../Docs/FunctionDetails/Final.md)
+                ; подробный разбор [контракт обёртки построителя](../../Docs/FinalPrepareFrameContract.md)
                 ; -----------------------------------------
-                ; Подготовка изменяемой цепочки команд финальной анимации
+                ; подготовка изменяемой цепочки команд финальной анимации
                 ; исходная запись 29, файловые смещения #0196..#01DE
                 ; In:
                 ;   BC задаёт сохраняемый C, остальные регистры входных аргументов не задают
@@ -14,7 +14,7 @@
                 ; Out:
                 ;   HL=A937, DE=8003, B=0, C сохранён, AF=019B, SP увеличен на два при RET
                 ;   область 8000..A937 содержит 10552 байта схемы цепочки, включая восемь нетронутых байтов вставок и два байта будущего операнда SP
-                ;   8000..8003 содержат ED 73 35 A9, A934 содержит LD SP,nn, A937 содержит RET
+                ;   8000..8003 содержат ED 73 35 A9, A934 содержит LD SP, nn, A937 содержит RET
                 ;   AfterRow10=912A, AfterRow18=9EE6, операнды образцов имеют конечное состояние BuildDisplayChain
                 ;   адрес и длина EmitAttributeRow восстановлены на 627D и 0017, прерывания запрещены
                 ;   альтернативные пары, IX, IY, I и IM сохранены, R меняется, портовых операций нет
@@ -31,21 +31,21 @@
                 ; создание исполняемой цепочки поверх уже скопированных исходных bitmap
 Entry:          DI
                 LD HL, #C000
-                LD (@FinalTemplates.BitmapLine.Entry + 1), HL
+                LD (FinalTemplates.BitmapLine.Entry + 1), HL
                 LD HL, #4010
-                LD (@FinalTemplates.BitmapLine.WriteFirstHalf + 1), HL
+                LD (FinalTemplates.BitmapLine.WriteFirstHalf + 1), HL
                 LD HL, #C010
-                LD (@FinalTemplates.BitmapLine.ReadSecondHalf + 1), HL
+                LD (FinalTemplates.BitmapLine.ReadSecondHalf + 1), HL
                 LD HL, #4020
-                LD (@FinalTemplates.BitmapLine.WriteLastHalf + 1), HL
+                LD (FinalTemplates.BitmapLine.WriteLastHalf + 1), HL
                 LD HL, #5820
-                LD (@FinalTemplates.AttributeRow.AttrStack + 1), HL
-                LD HL, @FinalTemplates.AttributeRow.Entry
-                LD (@Final.EmitAttributeRow.Entry + 1), HL
+                LD (FinalTemplates.AttributeRow.AttrStack + 1), HL
+                LD HL, FinalTemplates.AttributeRow.Entry
+                LD (Final.EmitAttributeRow.Entry + 1), HL
                 LD HL, #0017
-                LD (@Final.EmitAttributeRow.TemplateSize + 1), HL
-                ; Запись заголовка исполняемой цепочки по адресу будущего входа.
-                LD HL, @FinalDisplayChainConst.GeneratedEntry
+                LD (Final.EmitAttributeRow.TemplateSize + 1), HL
+                ; запись заголовка исполняемой цепочки по адресу будущего входа.
+                LD HL, FinalDisplayChainConst.GeneratedEntry
                 LD (HL), #ED
                 INC HL
                 LD (HL), #73
@@ -53,7 +53,7 @@ Entry:          DI
                 PUSH HL
                 INC HL
                 INC HL
-                CALL @Final.BuildDisplayChain.Entry
+                CALL Final.BuildDisplayChain.Entry
                 EX DE, HL
                 LD (HL), #31
                 INC HL

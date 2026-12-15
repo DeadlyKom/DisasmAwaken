@@ -1,8 +1,8 @@
                 module Music
                 module FinishChannelC
-                ; Документация [огибающая и вывод AY](../../Docs/MusicAyOutput.md)
+                ; документация [огибающая и вывод AY](../../Docs/MusicAyOutput.md)
                 ; -----------------------------------------
-                ; Завершение счётчика скольжения C, восстановление амплитуды и обновление чередования
+                ; завершение счётчика скольжения C, восстановление амплитуды и обновление чередования
                 ; исходная запись 10, файловые смещения #07CB..#07EA
                 ; In:
                 ;   HL, DE, BC задают сохраняемый контекст, HL может измениться при исходном счётчике чередования 1
@@ -30,34 +30,34 @@
                 ; чтение перезагрузки счётчика тонального скольжения C
 Entry:          LD A, #00
                 ; сохранение перезагрузки либо уже уменьшенного счётчика тонального скольжения C
-StoreSlideDelay:LD (@MusicState.SlideCounterC), A
+StoreSlideDelay:LD (MusicState.SlideCounterC), A
                 ; восстановление рассчитанной амплитуды и её флагов из альтернативного AF
 RestoreLevel:   EX AF, AF'
                 ; запись рассчитанной амплитуды в буфер AY канала C
-UpdateGate:     LD (@MusicGateState.AmplitudeC), A
+UpdateGate:     LD (MusicGateState.AmplitudeC), A
                 ; чтение текущего счётчика чередования канала C
                 LD A, #00
                 ; расчёт уменьшенного счётчика с байтовым оборачиванием
                 DEC A
-                JP M, @Music.OutputAyFrame.Entry                                ; переход, если результат DEC отрицателен, сохранить счётчик и продолжить синтез
+                JP M, Music.OutputAyFrame.Entry                                 ; переход, если результат DEC отрицателен, сохранить счётчик и продолжить синтез
 
-                JR NZ, @Music.FinishChannelC.StoreGateDelay                     ; переход, если счётчик после DEC ненулевой, записать уменьшенное значение
+                JR NZ, Music.FinishChannelC.StoreGateDelay                      ; переход, если счётчик после DEC ненулевой, записать уменьшенное значение
 
                 ; формирование FF для переключения всего байта состояния
                 DEC A
-                LD HL, @MusicGateState.StateC
+                LD HL, MusicGateState.StateC
                 ; инверсия полного байта состояния после истечения счётчика
                 XOR (HL)
                 LD (HL), A
                 ; выбор перезагрузки для нового ненулевого состояния
                 LD A, #00
-                JR NZ, @Music.FinishChannelC.StoreGateDelay                     ; переход, если новое состояние ненулевое, использовать длительность выключенного состояния
+                JR NZ, Music.FinishChannelC.StoreGateDelay                      ; переход, если новое состояние ненулевое, использовать длительность выключенного состояния
 
                 ; выбор перезагрузки для нового нулевого состояния
                 LD A, #00
                 ; сохранение уменьшенного либо перезагруженного счётчика
-StoreGateDelay: LD (@MusicGateState.CounterC), A
-                ; JP @Music.OutputAyFrame.Entry, продолжение в OutputAyFrame.asm
+StoreGateDelay: LD (MusicGateState.CounterC), A
+                ; JP Music.OutputAyFrame.Entry, продолжение в OutputAyFrame.asm
 
                 endmodule
                 endmodule

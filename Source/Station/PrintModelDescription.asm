@@ -1,9 +1,9 @@
                 module Station
                 module PrintModelDescription
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [реальные страницы, выходной AF выбора банка и сохранённая граница прокрутки](../../Docs/DescriptionBankCalls.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [реальные страницы, выходной AF выбора банка и сохранённая граница прокрутки](../../Docs/DescriptionBankCalls.md)
                 ; -----------------------------------------
-                ; Банковая печать выбранного описания модели с возвратом в станционный банк
+                ; банковая печать выбранного описания модели с возвратом в станционный банк
                 ; исходная запись 4, файловые смещения #0BFE..#0C0E
                 ; In:
                 ;   HL - слово прокрутки, младший L задаёт пропускаемые строки по договору PrintPreviewTextRows
@@ -27,14 +27,14 @@
                 ; -----------------------------------------
                 ; выбор банка 4 для исходного описательного текста и его печатателя
 Entry:          LD A, #14
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; чтение селектора из существующего станционного состояния
-                LD A, (@ShipPanelState.Selector)
+                LD A, (ShipPanelState.Selector)
                 ; реальная печать с байтовым пропуском строк через D3D
-                CALL @D3D.PrintPreviewTextRows.Entry
+                CALL D3D.PrintPreviewTextRows.Entry
                 ; возврат в банк 0, выходной AF теперь принадлежит выбору страницы
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 endmodule

@@ -1,7 +1,7 @@
                 module ArchiveStartTileMasks
-                ; Документация [маски слоёв](../../../Docs/BankArchiveTileLayers.md)
+                ; документация [маски слоёв](../../../Docs/BankArchiveTileLayers.md)
                 ; В каждом байте старший бит соответствует левому пикселю знакоместа.
-                ; Основная группа, объединение через OR.
+                ; основная группа, объединение через OR.
 Base00:         FArchiveTileRaster {
                     #FF,                                                        ; Row0
                     #FF,                                                        ; Row1
@@ -134,7 +134,7 @@ Base11:         FArchiveTileRaster {
                     #FF                                                         ; Row7
                 }
 
-                ; Вторая группа, стирание исходных битов через CPL и AND.
+                ; вторая группа, стирание исходных битов через CPL и AND.
 Erase00:        FArchiveTileRaster {
                     #FF,                                                        ; Row0
                     #FF,                                                        ; Row1

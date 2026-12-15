@@ -1,8 +1,8 @@
                 module Station
                 module DescribeKeyForLang
-                ; Подробный разбор [возврат в банк языка](../../Docs/SignatureReturn.md)
+                ; подробный разбор [возврат в банк языка](../../Docs/SignatureReturn.md)
                 ; -----------------------------------------
-                ; Характеристика входного ключа с возвратом банка языка 6
+                ; характеристика входного ключа с возвратом банка языка 6
                 ; In:
                 ;   HL - FirstWord, DE - SecondWord, BC сохраняемый контекст, AF - A Variant=0..255
                 ;   MAP загружен в банк 1, фиксированный станционный код и рабочий ключ доступны
@@ -25,12 +25,12 @@
                 ;   точные признаки и формулы результата описаны в WorldSignature.md, алгоритм ядра не меняется
                 ; -----------------------------------------
                 ; получение исходной характеристики через DescribeKeyBanked, временный возврат в банк 0
-Entry:          CALL @Station.DescribeKeyBanked.Entry
+Entry:          CALL Station.DescribeKeyBanked.Entry
                 ; сохранение основного AF результата перед выбором банка языка
                 EX AF, AF'
                 ; выбор банка LANG 6 с установленным ROM 1
                 LD A, #16
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; восстановление AF характеристики, результат выбора страницы остаётся в альтернативном AF
                 EX AF, AF'
                 RET

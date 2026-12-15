@@ -1,5 +1,5 @@
                 module ActionRenderQueueCursor
-                ; Документация [поля очереди и параметров](../../../Docs/ActionQueueParameterPhysicalData.md)
+                ; документация [поля очереди и параметров](../../../Docs/ActionQueueParameterPhysicalData.md)
                 assert $ == #9BA1
                 ; -----------------------------------------
                 ; исходная физическая запись Value

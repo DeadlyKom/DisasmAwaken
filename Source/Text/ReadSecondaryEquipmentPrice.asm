@@ -1,9 +1,9 @@
                 module Text
                 module ReadSecondaryEquipmentPrice
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [дополнительные базы исходного стекового чтения](../../Docs/MarketAccess.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [дополнительные базы исходного стекового чтения](../../Docs/MarketAccess.md)
                 ; -----------------------------------------
-                ; Чтение слова с шагом два по базе #95D4
+                ; чтение слова с шагом два по базе #95D4
                 ; исходная запись 5, файловые смещения #058A..#058F
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним адрес возврата, старший байт индекса игнорируется
@@ -26,8 +26,8 @@
                 ;   PrintSecondaryRows использует то же слово для колонки «Цена» второго набора
                 ; -----------------------------------------
                 ; выбор первой цены второго набора
-Entry:          LD DE, @SecondEquipmentPrices.Row00.Price
-                JP @Text.ReadStridedWord.ReadAtBase
+Entry:          LD DE, SecondEquipmentPrices.Row00.Price
+                JP Text.ReadStridedWord.ReadAtBase
 
                 endmodule
                 endmodule

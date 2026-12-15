@@ -1,8 +1,8 @@
                 module Help
                 module PrintIndexedLine
-                ; Документация [таблица строк и CR-заголовки](../../Docs/HelpTextOutput.md)
+                ; документация [таблица строк и CR-заголовки](../../Docs/HelpTextOutput.md)
                 ; -----------------------------------------
-                ; Печать по физическому указателю строки с начальной позицией X=0, Y=8
+                ; печать по физическому указателю строки с начальной позицией X=0, Y=8
                 ; запись 8, банк 7, файловые смещения #0042..#0056
                 ; In:
                 ;   HL содержит индекс 0..1023 в HelpLineCache, HELP выбран в банке 7
@@ -23,10 +23,10 @@
                 ; -----------------------------------------
                 ; подготовка начальной позиции вывода строки независимо от прежнего курсора
 Entry:          LD BC, #0800
-                LD (@TextWindow.CursorX), BC
+                LD (TextWindow.CursorX), BC
                 ; расчёт адреса двухбайтовой записи без проверки входного индекса
                 ADD HL, HL
-                LD DE, @HelpLineCache.Line0000
+                LD DE, HelpLineCache.Line0000
                 ADD HL, DE
                 ; чтение рабочего указателя из физической таблицы строк
                 LD A, (HL)
@@ -37,7 +37,7 @@ Entry:          LD BC, #0800
                 OR H
                 RET Z                                                           ; выход, если указатель строки равен нулю
 
-                JP @Station.PrintJustified.Entry
+                JP Station.PrintJustified.Entry
 
                 endmodule
                 endmodule

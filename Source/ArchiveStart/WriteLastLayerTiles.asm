@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module WriteLastLayerTiles
-                ; Документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
+                ; документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
                 ; -----------------------------------------
                 ; запись двух завершающих плиток выбранной стороны
                 ; In:
@@ -19,19 +19,19 @@
                 ;   последовательные восьмибайтовые растры читаются при нулевом MaskOffsetPatch
                 ; -----------------------------------------
                 ; применение пропусков стороны к указателю растров и пар координат
-Entry:          LD IX, @ArchiveStartTileOffsets.LeftEnd0
-                LD HL, (@ArchiveStart.WriteLayerVariant.SourceSkipPatch + 1)
+Entry:          LD IX, ArchiveStartTileOffsets.LeftEnd0
+                LD HL, (ArchiveStart.WriteLayerVariant.SourceSkipPatch + 1)
                 ADD HL, BC
                 LD B, H
                 LD C, L
-                LD DE, (@ArchiveStart.WriteLayerVariant.CoordSkipPatch + 1)
+                LD DE, (ArchiveStart.WriteLayerVariant.CoordSkipPatch + 1)
                 ADD IX, DE
 
                 ; запись первой плитки и передача следующего адреса второй плитке
-                CALL @ArchiveStart.ApplyOffsetTile.Entry
+                CALL ArchiveStart.ApplyOffsetTile.Entry
                 LD B, D
                 LD C, E
-                CALL @ArchiveStart.ApplyOffsetTile.Entry
+                CALL ArchiveStart.ApplyOffsetTile.Entry
                 RET
 
                 endmodule

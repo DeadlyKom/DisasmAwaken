@@ -1,10 +1,10 @@
                 module Station
                 module PrintDecodedMessage
-                ; Физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [два числовых селектора, точные строки, переносы и ранние выходы текста](../../Docs/DecodedMessage.md)
+                ; физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [два числовых селектора, точные строки, переносы и ранние выходы текста](../../Docs/DecodedMessage.md)
                 ; -----------------------------------------
-                ; Выбор и печать сообщения расшифровки по числовому полю MessageIndex предложения
+                ; выбор и печать сообщения расшифровки по числовому полю MessageIndex предложения
                 ; исходная запись 4, файловые смещения #1122..#112A
                 ; In:
                 ;   DE - сохраняемый контекст, BC - сохраняемый контекст, банк станции 0 и исходный LF-блок DecodedMessageText.Entry доступны
@@ -33,11 +33,11 @@
                 ;   без IRQ и NMI в проверенных сценариях bit7 R сохранён, младшие 7 бит увеличены на полный M1 по модулю 128
                 ; -----------------------------------------
                 ; чтение целого числового селектора, исходный ноль выбирает сообщение о системе, единица предупреждение об иносигнале
-Entry:          LD A, (@MissionOffer.Entry.MessageIndex)
+Entry:          LD A, (MissionOffer.Entry.MessageIndex)
                 ; выбор исходного блока с начальным LF перед двумя сообщениями
-                LD HL, @DecodedMessageText.Entry
+                LD HL, DecodedMessageText.Entry
                 ; передача селектора и таблицы в общий поиск LF с последующей печатью и тем же адресом возврата
-                JP @Station.PrintAfterLF.Entry
+                JP Station.PrintAfterLF.Entry
 
                 endmodule
                 endmodule

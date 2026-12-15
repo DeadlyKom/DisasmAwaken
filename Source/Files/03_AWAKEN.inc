@@ -19,19 +19,19 @@
                 include "../Basic/Data/EntryLine.asm"
                 ent
                 assert $ == #0077
-                ; После 119 байтов программы ROM переносит четыре байта автозапуска и ещё один байт сектора.
-                ; Документация [чтение первого сектора](../../Docs/BasicProgram.md#чтение-первого-сектора-командой-run)
+                ; после 119 байтов программы ROM переносит четыре байта автозапуска и ещё один байт сектора.
+                ; документация [чтение первого сектора](../../Docs/BasicProgram.md#чтение-первого-сектора-командой-run)
                 include "../Basic/Data/Autostart.asm"
                 assert $ == #007B
                 include "../Basic/Data/DetachedLineSuffix.asm"
                 assert $ == #0084
                 include "../Basic/Data/DetachedSectorNumber.asm"
                 assert $ == #0090
-                ; Физический хвост буфера, при RUN исходные байты вытесняются до входа USR
-                ; Документация [чтение первого сектора](../../Docs/BasicProgram.md#чтение-первого-сектора-командой-run)
+                ; физический хвост буфера, при RUN исходные байты вытесняются до входа USR
+                ; документация [чтение первого сектора](../../Docs/BasicProgram.md#чтение-первого-сектора-командой-run)
                 incbin "../Resources/03_AWAKEN/FirstSectorBufferTail.bin"
                 assert $ == #0100
-                ; Эта страница читается вместе со вступлением по адресу 6400 отдельным дисковым вызовом.
+                ; эта страница читается вместе со вступлением по адресу 6400 отдельным дисковым вызовом.
                 disp #6400
                 include "../Intro/Data/CoordinateSeed.asm"
                 ent
@@ -40,7 +40,7 @@
                 include "../Intro/InitializeIntro.asm"
                 ent
                 assert $ == #02B3
-                ; Документация [снимок стека и выборка](../../Docs/IntroStationTransition.md#снимок-стека-в-выборке-текстуры)
+                ; документация [снимок стека и выборка](../../Docs/IntroStationTransition.md#снимок-стека-в-выборке-текстуры)
                 disp #65B3
                 include "../Intro/Data/StackSampleBefore.asm"
                 ent
@@ -261,7 +261,7 @@
                 include "../Intro/BuildMirroredTexture.asm"
                 ent
                 assert $ == #0B31
-                ; Начальный экран до переноса распаковщика, 6144 bitmap и 768 атрибутов.
+                ; начальный экран до переноса распаковщика, 6144 bitmap и 768 атрибутов.
                 incbin "../Intro/Data/InitialScreenBitmap.bin"
                 assert $ == #2331
                 disp #8631
@@ -272,12 +272,12 @@
                 include "../IntroUnpack/UnpackScreen.asm"
                 ent
                 assert $ == #26CB
-                ; Поток после кода распаковщика, он переносится по адресу 6ECB.
+                ; поток после кода распаковщика, он переносится по адресу 6ECB.
                 incbin "../Intro/Data/StationScreenPacked.bin"
                 assert $ == #2C6B
-                ; Следующие 149 байтов не читаются установленным экранным потоком.
-                ; Неиспользуемое содержимое хвоста текущей версии, исходные байты и промежуточные копии сохранены.
-                ; Жизненный цикл копий [разбор](../../Docs/IntroScreenResources.md#состояние-после-настоящей-загрузки-станции).
+                ; следующие 149 байтов не читаются установленным экранным потоком.
+                ; неиспользуемое содержимое хвоста текущей версии, исходные байты и промежуточные копии сохранены.
+                ; жизненный цикл копий [разбор](../../Docs/IntroScreenResources.md#состояние-после-настоящей-загрузки-станции).
                 incbin "../Intro/Data/DetachedScreenTail.bin"
                 assert $ == #2C94
                 disp #7494
@@ -304,6 +304,6 @@
                 include "../IntroUnpack/UnpackTailGate.asm"
                 ent
                 assert $ == #2CFF
-                ; Опкод JR Z, смещение по #7500 приходит из RAM за концом секторов.
+                ; опкод JR Z, смещение по #7500 приходит из RAM за концом секторов.
                 incbin "../Resources/03_AWAKEN/DetachedJumpOpcode.bin"
                 assert $ == #2D00

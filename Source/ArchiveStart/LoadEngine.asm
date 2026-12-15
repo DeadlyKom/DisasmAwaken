@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module LoadEngine
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; загрузка ENGINE.C по #4000 после подтверждения в IRQ
                 ; In:
@@ -14,20 +14,20 @@
                 ;   стек IRQ здесь сохраняется до первой инструкции самого ENGINE
                 ; -----------------------------------------
                 ; выбор страницы 0 и перенос ключа в буфер TR-DOS
-Entry:          LD A, @ArchiveStartConst.PrimaryPage
-                CALL @ArchiveStart.SelectPage.Dispatch
-                LD HL, @ArchiveStartEngineKey.Value
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+Entry:          LD A, ArchiveStartConst.PrimaryPage
+                CALL ArchiveStart.SelectPage.Dispatch
+                LD HL, ArchiveStartEngineKey.Value
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
 
                 ; подготовка адреса загрузки и переход в ПЗУ
-                LD C, @TrDos.LoadFile
-                LD A, @ArchiveStartConst.LoadByName
-                LD HL, @ArchiveStartConst.EngineAddress
+                LD C, TrDos.LoadFile
+                LD A, ArchiveStartConst.LoadByName
+                LD HL, ArchiveStartConst.EngineAddress
                 PUSH HL
                 IM 1
-                JP @TrDos.Dispatch
+                JP TrDos.Dispatch
 
                 endmodule
                 endmodule

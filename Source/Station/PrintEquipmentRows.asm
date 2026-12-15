@@ -1,9 +1,9 @@
                 module Station
                 module PrintEquipmentRows
-                ; Исходные тексты [границы ресурсов и общие LF](../../Docs/StationInterfaceTextResources.md)
-                ; Документация [параллельные таблицы, счётчик маркера 80, физические кадры и особый EXX-выход](../../Docs/EquipmentListPanels.md)
+                ; исходные тексты [границы ресурсов и общие LF](../../Docs/StationInterfaceTextResources.md)
+                ; документация [параллельные таблицы, счётчик маркера 80, физические кадры и особый EXX-выход](../../Docs/EquipmentListPanels.md)
                 ; -----------------------------------------
-                ; Имена оснащения и четыре параллельные колонки количества, цены, веса и проверки типа корабля
+                ; имена оснащения и четыре параллельные колонки количества, цены, веса и проверки типа корабля
                 ; исходная запись 4, файловые смещения #14F8..#15EA
                 ; In:
                 ;   HL полный индекс TopRow, имена выбираются младшим байтом, таблицы используют полное слово с оборачиванием 16 бит
@@ -38,31 +38,31 @@
                 ; сохранение полного TopRow для параллельной адресации таблиц
 Entry:          EX DE, HL
                 ; создание FEquipmentRowsFrame.PricesBase
-                LD HL, @EquipmentListData.Prices
+                LD HL, EquipmentListData.Prices
                 PUSH HL
                 ; чтение типа текущего корабля для SavedShipAF и последующего операнда
-                LD A, (@CurrentModels.ShipIndex)
+                LD A, (CurrentModels.ShipIndex)
                 PUSH AF
                 ; сохранение ShipSetsBase для четырёх типов на строку
-                LD HL, @EquipmentListData.ShipSets
+                LD HL, EquipmentListData.ShipSets
                 PUSH HL
                 ; сохранение ThresholdBase для пар минимальная модель и вес
-                LD HL, @EquipmentListData.Weights
+                LD HL, EquipmentListData.Weights
                 PUSH HL
                 ; сохранение QuantityBase для одного байта количества на строку
-                LD HL, @EquipmentListData.Quantities
+                LD HL, EquipmentListData.Quantities
                 PUSH HL
                 ; поиск CR-имён только по младшему байту TopRow, начало текста X=0 и Y=24
-                LD HL, @EquipmentListText.Names
-AtNameStream:   LD BC, @EquipmentListConst.FirstCursor
-                LD (@TextWindow.CursorX), BC
+                LD HL, EquipmentListText.Names
+AtNameStream:   LD BC, EquipmentListConst.FirstCursor
+                LD (TextWindow.CursorX), BC
                 ; создание FEquipmentRowsFrame.TopRow поверх пяти сохранённых слов
                 PUSH DE
                 LD A, E
-                CALL @Station.PrintAfterCR.Entry
+                CALL Station.PrintAfterCR.Entry
                 ; возврат Y к первой числовой строке независимо от статуса вывода имён
-                LD A, @EquipmentListConst.FirstRowY
-                LD (@TextWindow.CursorY), A
+                LD A, EquipmentListConst.FirstRowY
+                LD (TextWindow.CursorY), A
                 ; расчёт адреса количества по полному слову TopRow
                 POP BC
                 POP HL
@@ -88,7 +88,7 @@ AtNameStream:   LD BC, @EquipmentListConst.FirstCursor
                 EXX
                 ; восстановление CurrentModels.ShipIndex и обновление существующего ShipOperand
                 POP AF
-                LD (@EquipmentListState.ShipOperand), A
+                LD (EquipmentListState.ShipOperand), A
                 ; расчёт адреса первого слова цены
                 POP HL
                 ADD HL, BC
@@ -97,8 +97,8 @@ AtNameStream:   LD BC, @EquipmentListConst.FirstCursor
                 XOR A
                 EX AF, AF'
                 ; выбор X количества перед чтением следующего байта
-NextRow:        LD A, (@TextStreamState.Column2X)
-                LD (@TextWindow.CursorX), A
+NextRow:        LD A, (TextStreamState.Column2X)
+                LD (TextWindow.CursorX), A
                 ; расчёт счётчика до проверки ограничителя, попытка чтения 80 также учитывается
                 EX AF, AF'
                 INC A
@@ -106,27 +106,27 @@ NextRow:        LD A, (@TextStreamState.Column2X)
                 LD A, (HL)
                 INC HL
                 ; проверка отдельного маркера конца количеств 80
-                CP @EquipmentListConst.EndQuantity
+                CP EquipmentListConst.EndQuantity
                 RET Z                                                           ; выход, если прочитан маркер конца количеств 80, попытка уже посчитана
 
                 ; проверка инверсного кодирования количества по bit7
                 AND A
-                JP P, @Station.PrintEquipmentRows.TestQuantity                  ; переход, если количество неотрицательно, инверсия не требуется
+                JP P, Station.PrintEquipmentRows.TestQuantity                   ; переход, если количество неотрицательно, инверсия не требуется
 
                 CPL
                 ; проверка нулевого количества после возможного CPL
 TestQuantity:   AND A
-                JR NZ, @Station.PrintEquipmentRows.PrintQuantity                ; переход, если количество ненулевое, печатать число вместо дефиса
+                JR NZ, Station.PrintEquipmentRows.PrintQuantity                 ; переход, если количество ненулевое, печатать число вместо дефиса
 
                 ; печать дефиса для нуля, в том числе исходного FF
-                LD A, @SystemNameConst.Dash
-                CALL @Station.DrawGlyph.Entry
-                JR @Station.PrintEquipmentRows.AfterQuantity
+                LD A, SystemNameConst.Dash
+                CALL Station.DrawGlyph.Entry
+                JR Station.PrintEquipmentRows.AfterQuantity
 
 PrintQuantity:  LD C, A
                 LD B, #00
-                CALL @Station.Print4DigitCore.Entry
-AfterQuantity:  JR C, @Station.PrintEquipmentRows.PrintPrice                    ; переход, если количество выведено успешно, продолжить ценой
+                CALL Station.Print4DigitCore.Entry
+AfterQuantity:  JR C, Station.PrintEquipmentRows.PrintPrice                     ; переход, если количество выведено успешно, продолжить ценой
 
                 DEC A
                 RET Z                                                           ; выход, если глиф количества вернул код физической границы 1
@@ -135,8 +135,8 @@ AfterQuantity:  JR C, @Station.PrintEquipmentRows.PrintPrice                    
                 RET Z                                                           ; выход, если глиф количества вернул код высоты 2
 
                 ; чтение полного слова цены и продвижение его указателя на два байта
-PrintPrice:     LD A, (@TextStreamState.Column3X)
-                LD (@TextWindow.CursorX), A
+PrintPrice:     LD A, (TextStreamState.Column3X)
+                LD (TextWindow.CursorX), A
                 LD A, (DE)
                 LD C, A
                 INC DE
@@ -145,8 +145,8 @@ PrintPrice:     LD A, (@TextStreamState.Column3X)
                 INC DE
                 ; выбор нулевого бюджета ведущих нулей цены
                 XOR A
-                CALL @Station.PrintWord.Entry
-                JR C, @Station.PrintEquipmentRows.PrintWeight                   ; переход, если цена выведена успешно, продолжить весом
+                CALL Station.PrintWord.Entry
+                JR C, Station.PrintEquipmentRows.PrintWeight                    ; переход, если цена выведена успешно, продолжить весом
 
                 DEC A
                 RET Z                                                           ; выход, если глиф цены вернул код физической границы 1
@@ -155,22 +155,22 @@ PrintPrice:     LD A, (@TextStreamState.Column3X)
                 RET Z                                                           ; выход, если глиф цены вернул код высоты 2
 
                 ; расчёт X веса с исходным четырёхпиксельным отступом
-PrintWeight:    LD A, (@TextStreamState.Column4X)
-                ADD A, @EquipmentListConst.ColumnInset
-                LD (@TextWindow.CursorX), A
+PrintWeight:    LD A, (TextStreamState.Column4X)
+                ADD A, EquipmentListConst.ColumnInset
+                LD (TextWindow.CursorX), A
                 EXX
                 ; проверка текущей модели станции относительно первого байта пары
                 LD A, #00
                 CP (HL)
                 INC HL
-                JR NC, @Station.PrintEquipmentRows.WeightValue                  ; переход, если KeySize не меньше порога, прочитать байт веса
+                JR NC, Station.PrintEquipmentRows.WeightValue                   ; переход, если KeySize не меньше порога, прочитать байт веса
 
                 ; пропуск недоступного веса и возврат основного набора для дефиса
                 INC HL
                 EXX
-                LD A, @SystemNameConst.Dash
-                CALL @Station.DrawGlyph.Entry
-                JR @Station.PrintEquipmentRows.AfterWeight
+                LD A, SystemNameConst.Dash
+                CALL Station.DrawGlyph.Entry
+                JR Station.PrintEquipmentRows.AfterWeight
 
                 ; чтение доступного байта веса и возврат основного набора для числа
 WeightValue:    LD A, (HL)
@@ -178,8 +178,8 @@ WeightValue:    LD A, (HL)
                 EXX
                 LD C, A
                 LD B, #00
-                CALL @Station.Print4DigitCore.Entry
-AfterWeight:    JR C, @Station.PrintEquipmentRows.CheckShip                     ; переход, если вес или дефис выведен успешно, продолжить проверкой корабля
+                CALL Station.Print4DigitCore.Entry
+AfterWeight:    JR C, Station.PrintEquipmentRows.CheckShip                      ; переход, если вес или дефис выведен успешно, продолжить проверкой корабля
 
                 DEC A
                 RET Z                                                           ; выход, если глиф веса вернул код физической границы 1
@@ -188,9 +188,9 @@ AfterWeight:    JR C, @Station.PrintEquipmentRows.CheckShip                     
                 RET Z                                                           ; выход, если глиф веса вернул код высоты 2
 
                 ; расчёт X колонки Уст с четырёхпиксельным отступом
-CheckShip:      LD A, (@TextStreamState.Column5X)
-                ADD A, @EquipmentListConst.ColumnInset
-                LD (@TextWindow.CursorX), A
+CheckShip:      LD A, (TextStreamState.Column5X)
+                ADD A, EquipmentListConst.ColumnInset
+                LD (TextWindow.CursorX), A
                 ; переход к набору четырёх типов и создание FEquipmentMarkFrame.TablePointer
                 EXX
                 EX DE, HL
@@ -198,32 +198,32 @@ CheckShip:      LD A, (@TextStreamState.Column5X)
                 LD A, #00
                 ; проверка отрицательного типа корабля, тогда маркер пропускается
                 OR A
-                JP M, @Station.PrintEquipmentRows.MaybeMark                     ; переход, если ShipOperand имеет bit7=1, пропустить маркер с Carry=0
+                JP M, Station.PrintEquipmentRows.MaybeMark                      ; переход, если ShipOperand имеет bit7=1, пропустить маркер с Carry=0
 
                 ; поиск типа корабля в четырёх исходных байтах набора
                 CP (HL)
                 INC HL
-                JR Z, @Station.PrintEquipmentRows.MaybeMark                     ; переход, если тип совпал с первым байтом, пропустить маркер
+                JR Z, Station.PrintEquipmentRows.MaybeMark                      ; переход, если тип совпал с первым байтом, пропустить маркер
 
                 CP (HL)
                 INC HL
-                JR Z, @Station.PrintEquipmentRows.MaybeMark                     ; переход, если тип совпал со вторым байтом, пропустить маркер
+                JR Z, Station.PrintEquipmentRows.MaybeMark                      ; переход, если тип совпал со вторым байтом, пропустить маркер
 
                 CP (HL)
                 INC HL
-                JR Z, @Station.PrintEquipmentRows.MaybeMark                     ; переход, если тип совпал с третьим байтом, пропустить маркер
+                JR Z, Station.PrintEquipmentRows.MaybeMark                      ; переход, если тип совпал с третьим байтом, пропустить маркер
 
                 CP (HL)
                 INC HL
-                JR Z, @Station.PrintEquipmentRows.MaybeMark                     ; переход, если тип совпал с четвёртым байтом, пропустить маркер
+                JR Z, Station.PrintEquipmentRows.MaybeMark                      ; переход, если тип совпал с четвёртым байтом, пропустить маркер
 
                 ; установка Carry только при отсутствии типа во всём наборе
                 SCF
-MaybeMark:      LD A, @EquipmentListConst.ShipMismatch
-                CALL C, @Station.DrawGlyph.Entry                                ; вызов, если неотрицательный тип отсутствует в наборе, вывести маркер FB
+MaybeMark:      LD A, EquipmentListConst.ShipMismatch
+                CALL C, Station.DrawGlyph.Entry                                 ; вызов, если неотрицательный тип отсутствует в наборе, вывести маркер FB
                 ; восстановление начала набора, основной и альтернативный наборы пока обменены
                 POP HL
-                JR C, @Station.PrintEquipmentRows.NextTables                    ; переход, если маркер выведен успешно, завершить строку с обратным EXX
+                JR C, Station.PrintEquipmentRows.NextTables                     ; переход, если маркер выведен успешно, завершить строку с обратным EXX
 
                 DEC A
                 RET Z                                                           ; выход, если маркер вернул код границы 1, обратный EXX ещё не исполнен
@@ -232,21 +232,21 @@ MaybeMark:      LD A, @EquipmentListConst.ShipMismatch
                 RET Z                                                           ; выход, если маркер вернул код высоты 2, обратный EXX ещё не исполнен
 
                 ; расчёт адреса следующего четырёхбайтового набора и восстановление обычного порядка EXX
-NextTables:     LD BC, @EquipmentListConst.ShipSetSize
+NextTables:     LD BC, EquipmentListConst.ShipSetSize
                 ADD HL, BC
                 EX DE, HL
                 EXX
                 ; расчёт следующего Y по модулю 256 и проверка границы Height
-                LD A, (@TextWindow.Height)
+                LD A, (TextWindow.Height)
                 LD C, A
-                LD A, (@TextWindow.CursorY)
-                ADD A, @ScreenConst.PixelsPerChar
+                LD A, (TextWindow.CursorY)
+                ADD A, ScreenConst.PixelsPerChar
                 CP C
                 RET NC                                                          ; выход, если следующий Y не меньше Height, текущий CursorY не менять
 
                 ; обновление CursorY только после успешной проверки следующей строки
-                LD (@TextWindow.CursorY), A
-                JP @Station.PrintEquipmentRows.NextRow
+                LD (TextWindow.CursorY), A
+                JP Station.PrintEquipmentRows.NextRow
 
                 endmodule
                 endmodule

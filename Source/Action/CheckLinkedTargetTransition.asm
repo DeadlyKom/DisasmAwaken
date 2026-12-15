@@ -1,13 +1,13 @@
                 module Action
                 module CheckLinkedTargetTransition
-                ; Документация [алгоритм и проверка](../../Docs/ActionTargetTransition.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionTargetTransition.md)
                 ; -----------------------------------------
-                ; Проверка допуска к выбору связанной записи либо перехода к фазовому ожиданию
+                ; проверка допуска к выбору связанной записи либо перехода к фазовому ожиданию
                 ; исходная запись 17, адреса E91E..E934
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступную FActionRecord
                 ;   действуют договоры CheckCandidateListReady, FindNearestListedRecord и CheckObjectPhaseTransition
-                ;   из R читается реальное значение после двух M1 инструкции LD A,R, от этого значения зависит допуск
+                ;   из R читается реальное значение после двух M1 инструкции LD A, R, от этого значения зависит допуск
                 ;   ACTION банка 0 выбран, восемь дополнительных байтов CPU-стека доступны, IRQ и повторный вход исключены
                 ; Out:
                 ;   DE и BC сохраняются на всех путях
@@ -31,21 +31,21 @@
                 ;   проверены реальные дети, точные регистры, флаги, R, восемь банков и все записи, полный игровой кадр не исполнялся
                 ;   полное произведение входов, аппаратные IRQ, точные T, сборка и нативный запуск не выполнялись
                 ; -----------------------------------------
-                ; Проверка реального R после двух M1 инструкции LD A,R, без предположения равномерного распределения.
+                ; проверка реального R после двух M1 инструкции LD A, R, без предположения равномерного распределения.
 Entry:          LD A, R
-                CP @ActionTargetTransitionConst.RefreshMin
-                JR C, @Action.CheckObjectPhaseTransition.Entry                  ; переход, если прочитанный R меньше 64, выполнить хвостовую проверку фазового перехода
+                CP ActionTargetTransitionConst.RefreshMin
+                JR C, Action.CheckObjectPhaseTransition.Entry                   ; переход, если прочитанный R меньше 64, выполнить хвостовую проверку фазового перехода
 
-                ; Проверка разрешённого класса и наличия непропущенного байта в списке кандидатов.
-                CALL @Action.CheckCandidateListReady.Entry
-                JR Z, @Action.CheckObjectPhaseTransition.Entry                  ; переход, если класс запрещён либо достигнут FE, выполнить хвостовую проверку фазового перехода
+                ; проверка разрешённого класса и наличия непропущенного байта в списке кандидатов.
+                CALL Action.CheckCandidateListReady.Entry
+                JR Z, Action.CheckObjectPhaseTransition.Entry                   ; переход, если класс запрещён либо достигнут FE, выполнить хвостовую проверку фазового перехода
 
-                ; Поиск минимального расстояния, без доступного кандидата возвращается прежний ChosenIndex.
-                CALL @Action.FindNearestListedRecord.Entry
-                ; Обновление состояния и связанного индекса независимо от наличия нового улучшения в выборе.
-                LD (IX + @FActionRecord.StateCode), @ActionTargetTransitionConst.LinkedState
-                LD (IX + @FActionRecord.LinkedIndex), A
-                ; Установка Carry для этого пути, успешный фазовый переход в другом хвосте также возвращает Carry.
+                ; поиск минимального расстояния, без доступного кандидата возвращается прежний ChosenIndex.
+                CALL Action.FindNearestListedRecord.Entry
+                ; обновление состояния и связанного индекса независимо от наличия нового улучшения в выборе.
+                LD (IX + FActionRecord.StateCode), ActionTargetTransitionConst.LinkedState
+                LD (IX + FActionRecord.LinkedIndex), A
+                ; установка Carry для этого пути, успешный фазовый переход в другом хвосте также возвращает Carry.
                 SCF
                 RET
 

@@ -1,9 +1,9 @@
                 module Final
                 module NextBitmapLine
-                ; Документация [Final](../../Docs/FunctionDetails/Final.md)
-                ; Подробный разбор [ULA-адрес, остаточный AF и три стоимости R](../../Docs/FinalNextBitmapLine.md)
+                ; документация [Final](../../Docs/FunctionDetails/Final.md)
+                ; подробный разбор [ULA-адрес, остаточный AF и три стоимости R](../../Docs/FinalNextBitmapLine.md)
                 ; -----------------------------------------
-                ; Переход к следующей пиксельной строке в экранной раскладке Spectrum
+                ; переход к следующей пиксельной строке в экранной раскладке Spectrum
                 ; исходная запись 29, файловые смещения #0296..#02A4
                 ; In:
                 ;   HL адрес одного из 6144 байтов bitmap Spectrum по 4000..57FF

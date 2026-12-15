@@ -1,9 +1,9 @@
                 module Action
                 module ConfigureClass0Link
-                ; Изменяемый порог [параметры и проверка](../../Docs/ActionParameterThresholds.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass0Link.md)
+                ; изменяемый порог [параметры и проверка](../../Docs/ActionParameterThresholds.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass0Link.md)
                 ; -----------------------------------------
-                ; Применение подстановки либо выбор новой связи после порога R с общим входом SelectLink
+                ; применение подстановки либо выбор новой связи после порога R с общим входом SelectLink
                 ; исходная запись 17, адреса 660E..662A
                 ; In:
                 ;   HL, DE, BC, AF аргументов не задают, IX указывает доступную FActionRecord
@@ -29,28 +29,28 @@
                 ;   проверены регистры включая R, все восемь банков RAM, значения стека и кратность записей
                 ;   полное игровое значение StateCode и LinkOverride, полный домен состояний и списков, распределение, период, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Применение исходной подстановки, только её ненулевой результат с NZ завершает вызов.
-Entry:          CALL @Action.CopyRecordLinkOverride.Entry
+                ; применение исходной подстановки, только её ненулевой результат с NZ завершает вызов.
+Entry:          CALL Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, оставить результат подстановки
 
-                ; Чтение R после 8 M1 для запрета FF либо 14 M1 для разрешённого нуля.
+                ; чтение R после 8 M1 для запрета FF либо 14 M1 для разрешённого нуля.
                 LD A, R
-                ; Проверка текущего Class0RLimit, исходный порог 70 может быть изменён ApplyParameterSet.
-                CP @ActionClass9Const.FlagThreshold
-                ; Обновление исходного кода StateCode перед общим выбором связи.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
-                ; Сброс LinkedIndex до проверки Carry, дополнительный вход других обработчиков классов.
-SelectLink:     LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
+                ; проверка текущего Class0RLimit, исходный порог 70 может быть изменён ApplyParameterSet.
+                CP ActionClass9Const.FlagThreshold
+                ; обновление исходного кода StateCode перед общим выбором связи.
+                LD (IX + FActionRecord.StateCode), ActionClass0Const.LinkedState
+                ; сброс LinkedIndex до проверки Carry, дополнительный вход других обработчиков классов.
+SelectLink:     LD (IX + FActionRecord.LinkedIndex), ActionClass9Const.NoLinkIndex
                 RET C                                                           ; выход, если входной Carry установлен, оставить LinkedIndex=FF без поиска
 
-                ; Поиск допустимого индекса либо получение отдельного кода 26 через настоящий поток 10.
-                CALL @Action.FindFilteredRecordOrPlayer.Entry
+                ; поиск допустимого индекса либо получение отдельного кода 26 через настоящий поток 10.
+                CALL Action.FindFilteredRecordOrPlayer.Entry
                 RET Z                                                           ; выход, если поиск вернул маркер с Z, оставить LinkedIndex=FF
 
-                ; Обновление LinkedIndex возвращённым A, индекс 0 допускается по NZ так же, как отдельный код 26.
-                LD (IX + @FActionRecord.LinkedIndex), A
-                ; Запись исходного кода StateCode после принятого результата выбора.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
+                ; обновление LinkedIndex возвращённым A, индекс 0 допускается по NZ так же, как отдельный код 26.
+                LD (IX + FActionRecord.LinkedIndex), A
+                ; запись исходного кода StateCode после принятого результата выбора.
+                LD (IX + FActionRecord.StateCode), ActionClass0Const.LinkedState
                 RET
 
                 endmodule

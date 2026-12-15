@@ -7,8 +7,6 @@
                 include "../Controls/RunTemporaryModule.asm"
                 ent
                 assert $ == #007F
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                assert $ == #007F
                 disp #5E1F
                 include "../Controls/LoadLegacyPackedBlock.asm"
                 ent
@@ -25,15 +23,15 @@
                 include "../Controls/CallLegacyDosRom.asm"                      ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #013B
-                ; Совпадающие байты счётчика и двух ключей STATIONF, потребитель CONTROL неизвестен
-                ; Документация [префикс станционного контекста](../../Docs/ControlsTemporaryModule.md)
+                ; совпадающие байты счётчика и двух ключей STATIONF, потребитель CONTROL неизвестен
+                ; документация [префикс станционного контекста](../../Docs/ControlsTemporaryModule.md)
                 incbin "../Controls/Resources/LegacyContextPrefix.bin"
                 assert $ == #0148
-                ; Изменённая часть заголовка исходного NDATA, потребители полей не установлены
+                ; изменённая часть заголовка исходного NDATA, потребители полей не установлены
                 incbin "../Controls/Resources/LegacyResetRevisedHeader.bin"
                 assert $ == #0150
-                ; Хвост шаблона NDATA для сброса перед возвратом на станцию в раннем CONTROL
-                ; Документация [происхождение шаблона](../../Docs/ControlsTemporaryModule.md)
+                ; хвост шаблона NDATA для сброса перед возвратом на станцию в раннем CONTROL
+                ; документация [происхождение шаблона](../../Docs/ControlsTemporaryModule.md)
                 incbin "../Controls/Resources/LegacyResetContextTail.bin"
                 assert $ == #01BD
                 disp #DC9B
@@ -41,14 +39,12 @@
                 ent
                 assert $ == #01CB
                 ; Unknown, соседние исходные байты перед подготовкой станции
-                assert $ == #01CB
                 disp #4000
                 include "../Controls/LoadStationDirectRelay.asm"
                 ent
                 assert $ == #01FC
                 ; Unknown, соседний диапазон сохраняется без классификации
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/ControlsDirectStationRelay.md)
-                assert $ == #01FC
+                ; документация [таблицы и сохранённые промежутки](../../Docs/ControlsDirectStationRelay.md)
                 disp #4031
                 include "../Controls/Data/DirectStationKey.asm"
                 ent
@@ -58,14 +54,12 @@
                 ent
                 assert $ == #0245
                 ; Unknown, переносимый загрузочный блок после подготовки станции
-                assert $ == #0245
                 disp #4200
                 include "../Controls/LoadStationStateRelay.asm"
                 ent
                 assert $ == #0276
                 ; Unknown, соседний диапазон сохраняется без классификации
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/ControlsDirectStationRelay.md)
-                assert $ == #0276
+                ; документация [таблицы и сохранённые промежутки](../../Docs/ControlsDirectStationRelay.md)
                 disp #4231
                 include "../Controls/Data/StateStationKey.asm"
                 ent
@@ -73,8 +67,6 @@
                 disp #DD5D
                 include "../Controls/StepWordRandom.asm"
                 ent
-                assert $ == #02A9
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
                 assert $ == #02A9
                 disp #DD87
                 include "../Controls/ResetFlightContext.asm"                    ; (0) жёсткий порядок, последовательное исполнение
@@ -92,9 +84,7 @@
                 include "../Controls/BuildSeededIndices.asm"
                 ent
                 assert $ == #03FE
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/ControlsParameterTables.md)
-                assert $ == #03FE
+                ; документация [таблицы и сохранённые промежутки](../../Docs/ControlsParameterTables.md)
                 disp #DEDC
                 include "../Controls/Data/ParameterRowGroups.asm"
                 ent
@@ -116,8 +106,7 @@
                 ent
                 assert $ == #04B3
                 ; Unknown, исходные байты после правил параметров
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/ControlsResetFlightContext.md)
-                assert $ == #04B3
+                ; документация [таблицы и сохранённые промежутки](../../Docs/ControlsResetFlightContext.md)
                 disp #DF91
                 include "../Controls/Data/VectorsNoDiablo.asm"
                 ent
@@ -134,12 +123,12 @@
                 include "../Controls/OrThreeRowGlyph.asm"                       ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #06D3
-                ; Четыре трёхстрочных знака, восемь исходных фаз каждого
+                ; четыре трёхстрочных знака, восемь исходных фаз каждого
                 disp #E1B1
                 include "../Controls/Data/ThreeRowGlyphs.asm"
                 ent
                 assert $ == #0793
-                ; Физические адреса для перенаправленного RET, полный рисователь ещё Unknown
+                ; физические адреса для перенаправленного RET, полный рисователь ещё Unknown
                 disp #E271
                 include "../Controls/Data/RasterReturns.asm"
                 ent
@@ -148,22 +137,22 @@
                 include "../Controls/DrawRadar.asm"
                 ent
                 assert $ == #0B7F
-                ; Физические записи ControlsObjectGlyphPointers
+                ; физические записи ControlsObjectGlyphPointers
                 disp #E65D
                 include "../Controls/Data/ObjectGlyphPointers.asm"
                 ent
                 assert $ == #0BA7
-                ; Физические записи ControlsObjectPixelMasks
+                ; физические записи ControlsObjectPixelMasks
                 disp #E685
                 include "../Controls/Data/ObjectPixelMasks.asm"
                 ent
                 assert $ == #0BAF
-                ; Физические записи ControlsObjectClearMasks
+                ; физические записи ControlsObjectClearMasks
                 disp #E68D
                 include "../Controls/Data/ObjectClearMasks.asm"
                 ent
                 assert $ == #0BDF
-                ; Физические записи ControlsObjectGlyphs
+                ; физические записи ControlsObjectGlyphs
                 disp #E6BD
                 include "../Controls/Data/ObjectGlyphs.asm"
                 ent
@@ -172,7 +161,7 @@
                 include "../Controls/DrawSixRowGauge.asm"
                 ent
                 assert $ == #0E95
-                ; Семь физических масок частичного столбца шкалы
+                ; семь физических масок частичного столбца шкалы
                 disp #E973
                 include "../Controls/Data/GaugeMasks.asm"
                 ent
@@ -241,12 +230,11 @@
                 include "../Controls/DrawCounterNibble.asm"                     ; (2) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #16CD
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                ; Документация [29 сообщений и секторный хвост](../../Docs/ControlsFlightMessages.md)
+                ; документация [29 сообщений и секторный хвост](../../Docs/ControlsFlightMessages.md)
                 incbin "../Controls/Resources/FlightMessages.bin"
                 assert $ == #194A
                 ; Unknown, 182 байта хвоста секторов после логического конца CONTROL
-                ; Физический суффикс выделенных секторов, неиспользуемость не установлена
-                ; Документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
+                ; физический суффикс выделенных секторов, неиспользуемость не установлена
+                ; документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
                 incbin "../Resources/23_CONTROL/SectorTail.bin"
                 assert $ == #1A00

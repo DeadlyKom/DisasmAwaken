@@ -1,8 +1,8 @@
                 module Action
                 module UpdateLinkedOrNearPhase
-                ; Документация [алгоритм и проверка](../../Docs/ActionLinkedNearState.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLinkedNearState.md)
                 ; -----------------------------------------
-                ; Проверка перехода к связи и условное продолжение в обработке близкого вектора
+                ; проверка перехода к связи и условное продолжение в обработке близкого вектора
                 ; исходная запись 17, адреса F081..F086
                 ; In:
                 ;   IX указывает FActionRecord, действуют договоры CheckLinkedTargetTransition и UpdateNearVectorPhase
@@ -51,11 +51,11 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Проверка перехода к связанной записи либо фазового перехода с точным смыслом возвращаемого Carry.
-Entry:          CALL @Action.CheckLinkedTargetTransition.Entry
-                JP C, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если Carry установлен после выбора связи либо фазового перехода, пропустить обработку близкого вектора
+                ; проверка перехода к связанной записи либо фазового перехода с точным смыслом возвращаемого Carry.
+Entry:          CALL Action.CheckLinkedTargetTransition.Entry
+                JP C, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если Carry установлен после выбора связи либо фазового перехода, пропустить обработку близкого вектора
 
-                ; JP @Action.UpdateNearVectorPhase.Entry, продолжение в UpdateNearVectorPhase.asm
+                ; JP Action.UpdateNearVectorPhase.Entry, продолжение в UpdateNearVectorPhase.asm
 
                 endmodule
                 endmodule

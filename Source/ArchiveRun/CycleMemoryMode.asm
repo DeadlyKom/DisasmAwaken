@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module CycleMemoryMode
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; переключение режима памяти и обновление подписи на двух экранах
                 ; In:
@@ -22,22 +22,22 @@
                 ;   альтернативные регистры, IY, I, IM, IFF и Count сохранены
                 ; -----------------------------------------
                 ; стирание прежней подписи режима по её фиксированному адресу
-Entry:          LD HL, @ArchiveRunConst.ModeCaption
-                LD (@ArchiveRunState.Menu.Cursor), HL
-                CALL @ArchiveRun.XorModeCaption.Entry
+Entry:          LD HL, ArchiveRunConst.ModeCaption
+                LD (ArchiveRunState.Menu.Cursor), HL
+                CALL ArchiveRun.XorModeCaption.Entry
 
                 ; увеличение режима и проверка замыкания цикла
-                LD A, (@ArchiveRunMenus.Memory.Current)
+                LD A, (ArchiveRunMenus.Memory.Current)
                 INC A
-                LD HL, @ArchiveRunMenus.Memory.Count
+                LD HL, ArchiveRunMenus.Memory.Count
                 CP (HL)
-                JR NZ, @ArchiveRun.CycleMemoryMode.StoreMode                    ; переход, если новый индекс ещё не равен числу режимов, сохранить его
+                JR NZ, ArchiveRun.CycleMemoryMode.StoreMode                     ; переход, если новый индекс ещё не равен числу режимов, сохранить его
 
                 XOR A
 
                 ; сохранение и вывод нового режима
-StoreMode:      LD (@ArchiveRunMenus.Memory.Current), A
-                CALL @ArchiveRun.XorModeCaption.Entry
+StoreMode:      LD (ArchiveRunMenus.Memory.Current), A
+                CALL ArchiveRun.XorModeCaption.Entry
                 RET
 
                 endmodule

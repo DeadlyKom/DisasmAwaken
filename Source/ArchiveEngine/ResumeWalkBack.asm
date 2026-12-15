@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ResumeWalkBack
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [отражение индекса](../../Docs/ArchiveEngineAnimation.md#договор-отражения-индекса)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [отражение индекса](../../Docs/ArchiveEngineAnimation.md#договор-отражения-индекса)
                 ; -----------------------------------------
                 ; выбор отражённого индекса при запросе WalkBack после WalkFwd
                 ; In:
@@ -24,9 +24,9 @@
                 ; -----------------------------------------
                 ; проверка, что переход идёт с противоположного направления
 Entry:          LD C, A
-                LD A, (IX + @FArchiveEngineFighter.LoadedAction)
-                CP @ArchiveFighterAction.WalkFwd
-                JR Z, @ArchiveEngine.MirrorFrameIndex.Entry                     ; переход, если загружено действие WalkFwd, пересчитать индекс
+                LD A, (IX + FArchiveEngineFighter.LoadedAction)
+                CP ArchiveFighterAction.WalkFwd
+                JR Z, ArchiveEngine.MirrorFrameIndex.Entry                      ; переход, если загружено действие WalkFwd, пересчитать индекс
 
                 LD A, C
                 RET

@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module ClearSelectedScreen
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; заполнение выбранной страницы нулевым растром и атрибутами #07
                 ; In:
@@ -21,17 +21,17 @@
                 ;   страница не переключается, собственных записей CPU-стека нет
                 ; -----------------------------------------
                 ; заполнение растра и первой ячейки атрибутов перекрывающимся переносом
-Entry:          LD HL, @ArchiveRunConst.Window
+Entry:          LD HL, ArchiveRunConst.Window
                 LD D, H
                 LD E, L
                 INC DE
                 LD (HL), #00
-                LD BC, @ArchiveRunConst.BitmapBytes
+                LD BC, ArchiveRunConst.BitmapBytes
                 LDIR
 
                 ; размножение атрибута с исходным захватом байта #DB00
-                LD (HL), @ArchiveRunConst.BlankAttribute
-                LD BC, @ArchiveRunConst.AttributeBytes
+                LD (HL), ArchiveRunConst.BlankAttribute
+                LD BC, ArchiveRunConst.AttributeBytes
                 LDIR
                 RET
 

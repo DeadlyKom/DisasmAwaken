@@ -1,7 +1,7 @@
                 module FinalTemplates
                 module BitmapLine
-                ; Документация [исполнение копии без IRQ](../../Docs/FinalCycle.md#договор-копии-bitmapline-без-irq)
-                ; Документация [FinalTemplates](../../Docs/FunctionDetails/FinalTemplates.md)
+                ; документация [исполнение копии без IRQ](../../Docs/FinalCycle.md#договор-копии-bitmapline-без-irq)
+                ; документация [FinalTemplates](../../Docs/FunctionDetails/FinalTemplates.md)
                 ; -----------------------------------------
                 ; 52-байтовый образец переноса 32 байтов строки через два набора регистров и временный SP
                 ; исходная запись 29, файловые смещения #0247..#027A

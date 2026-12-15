@@ -1,8 +1,8 @@
                 module Action
                 module ClampPatchedVectorWords
-                ; Документация [алгоритм и проверка](../../Docs/ActionClampVectorWords.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClampVectorWords.md)
                 ; -----------------------------------------
-                ; Сведение трёх изменяемых 32-битных значений к словам с исходным насыщением и знаком по биту 23
+                ; сведение трёх изменяемых 32-битных значений к словам с исходным насыщением и знаком по биту 23
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #214B..#21B2
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают
@@ -26,63 +26,63 @@
                 ;   проверены регистры включая R, кратность записей, остаток CPU-стека и все восемь банков RAM
                 ;   полное произведение трёх dword, аппаратный порядок байтов записи, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Чтение первого значения из изменяемых операндов FirstHigh и FirstLow.
+                ; чтение первого значения из изменяемых операндов FirstHigh и FirstLow.
 Entry:          LD DE, #0000
                 LD HL, #0000
-                ; Расчёт модуля полного DE:HL с исходной особенностью минимального signed32.
-                CALL @Action.AbsSigned32.Entry
-                ; Проверка модуля на превышение 7FFF по верхнему слову и биту 15 нижнего.
+                ; расчёт модуля полного DE:HL с исходной особенностью минимального signed32.
+                CALL Action.AbsSigned32.Entry
+                ; проверка модуля на превышение 7FFF по верхнему слову и биту 15 нижнего.
                 LD A, H
-                AND @ActionClampWordsConst.HighMask
+                AND ActionClampWordsConst.HighMask
                 OR D
                 OR E
-                JR Z, @Action.ClampPatchedVectorWords.SaveFirst                 ; переход, если модуль не больше 7FFF, сохранить младшее слово без насыщения
+                JR Z, .SaveFirst                                                ; переход, если модуль не больше 7FFF, сохранить младшее слово без насыщения
 
-                ; Подстановка исходного насыщения 7F00, более высокое значение 7FFF не используется.
-                LD HL, @ActionClampWordsConst.Saturation
-                ; Сохранение модуля на CPU-стеке до завершения следующих компонент.
-SaveFirst:      PUSH HL
-                ; Чтение второго значения из изменяемых операндов SecondHigh и SecondLow.
+                ; подстановка исходного насыщения 7F00, более высокое значение 7FFF не используется.
+                LD HL, ActionClampWordsConst.Saturation
+                ; сохранение модуля на CPU-стеке до завершения следующих компонент.
+.SaveFirst      PUSH HL
+                ; чтение второго значения из изменяемых операндов SecondHigh и SecondLow.
                 LD DE, #0000
                 LD HL, #0000
-                ; Расчёт модуля полного DE:HL с исходной особенностью минимального signed32.
-                CALL @Action.AbsSigned32.Entry
-                ; Проверка модуля на превышение 7FFF по верхнему слову и биту 15 нижнего.
+                ; расчёт модуля полного DE:HL с исходной особенностью минимального signed32.
+                CALL Action.AbsSigned32.Entry
+                ; проверка модуля на превышение 7FFF по верхнему слову и биту 15 нижнего.
                 LD A, H
-                AND @ActionClampWordsConst.HighMask
+                AND ActionClampWordsConst.HighMask
                 OR D
                 OR E
-                JR Z, @Action.ClampPatchedVectorWords.SaveSecond                ; переход, если модуль не больше 7FFF, сохранить младшее слово без насыщения
+                JR Z, .SaveSecond                                               ; переход, если модуль не больше 7FFF, сохранить младшее слово без насыщения
 
-                ; Подстановка исходного насыщения 7F00, более высокое значение 7FFF не используется.
-                LD HL, @ActionClampWordsConst.Saturation
-                ; Сохранение модуля на CPU-стеке до завершения следующих компонент.
-SaveSecond:     PUSH HL
-                ; Чтение третьего значения из изменяемых операндов ThirdHigh и ThirdLow.
+                ; подстановка исходного насыщения 7F00, более высокое значение 7FFF не используется.
+                LD HL, ActionClampWordsConst.Saturation
+                ; сохранение модуля на CPU-стеке до завершения следующих компонент.
+.SaveSecond     PUSH HL
+                ; чтение третьего значения из изменяемых операндов ThirdHigh и ThirdLow.
                 LD DE, #0000
                 LD HL, #0000
-                ; Расчёт модуля полного DE:HL с исходной особенностью минимального signed32.
-                CALL @Action.AbsSigned32.Entry
-                ; Проверка модуля на превышение 7FFF по верхнему слову и биту 15 нижнего.
+                ; расчёт модуля полного DE:HL с исходной особенностью минимального signed32.
+                CALL Action.AbsSigned32.Entry
+                ; проверка модуля на превышение 7FFF по верхнему слову и биту 15 нижнего.
                 LD A, H
-                AND @ActionClampWordsConst.HighMask
+                AND ActionClampWordsConst.HighMask
                 OR D
                 OR E
-                JR Z, @Action.ClampPatchedVectorWords.CollectWords              ; переход, если модуль не больше 7FFF, сохранить младшее слово без насыщения
+                JR Z, .CollectWords                                             ; переход, если модуль не больше 7FFF, сохранить младшее слово без насыщения
 
-                ; Подстановка исходного насыщения 7F00, более высокое значение 7FFF не используется.
-                LD HL, @ActionClampWordsConst.Saturation
-                ; Преобразование временных модулей в окончательный порядок HL, DE, BC.
-CollectWords:   LD B, H
+                ; подстановка исходного насыщения 7F00, более высокое значение 7FFF не используется.
+                LD HL, ActionClampWordsConst.Saturation
+                ; преобразование временных модулей в окончательный порядок HL, DE, BC.
+.CollectWords   LD B, H
                 LD C, L
                 POP DE
                 POP HL
-                ; Проверка бита 23 исходной первой компоненты по младшему байту FirstHigh.
-                LD A, (@ActionClampVectorWordsState.FirstHigh)
+                ; проверка бита 23 исходной первой компоненты по младшему байту FirstHigh.
+                LD A, (ActionClampVectorWordsState.FirstHigh)
                 OR A
-                JP P, @Action.ClampPatchedVectorWords.SignSecond                ; переход, если исходный бит 23 первой компоненты нулевой, сохранить положительное слово
+                JP P, .SignSecond                                               ; переход, если исходный бит 23 первой компоненты нулевой, сохранить положительное слово
 
-                ; Расчёт отрицательного первого слова по модулю 65536.
+                ; расчёт отрицательного первого слова по модулю 65536.
                 LD A, L
                 CPL
                 LD L, A
@@ -90,12 +90,12 @@ CollectWords:   LD B, H
                 CPL
                 LD H, A
                 INC HL
-                ; Проверка бита 23 исходной второй компоненты по младшему байту SecondHigh.
-SignSecond:     LD A, (@ActionClampVectorWordsState.SecondHigh)
+                ; проверка бита 23 исходной второй компоненты по младшему байту SecondHigh.
+.SignSecond     LD A, (ActionClampVectorWordsState.SecondHigh)
                 OR A
-                JP P, @Action.ClampPatchedVectorWords.SignThird                 ; переход, если исходный бит 23 второй компоненты нулевой, сохранить положительное слово
+                JP P, .SignThird                                                ; переход, если исходный бит 23 второй компоненты нулевой, сохранить положительное слово
 
-                ; Расчёт отрицательного второго слова по модулю 65536.
+                ; расчёт отрицательного второго слова по модулю 65536.
                 LD A, E
                 CPL
                 LD E, A
@@ -103,12 +103,12 @@ SignSecond:     LD A, (@ActionClampVectorWordsState.SecondHigh)
                 CPL
                 LD D, A
                 INC DE
-                ; Проверка бита 23 исходной третьей компоненты по младшему байту ThirdHigh.
-SignThird:      LD A, (@ActionClampVectorWordsState.ThirdHigh)
+                ; проверка бита 23 исходной третьей компоненты по младшему байту ThirdHigh.
+.SignThird      LD A, (ActionClampVectorWordsState.ThirdHigh)
                 OR A
                 RET P                                                           ; выход, если исходный бит 23 третьей компоненты нулевой, сохранить положительное слово
 
-                ; Расчёт отрицательного третьего слова, конечные флаги остаются после последнего CPL.
+                ; расчёт отрицательного третьего слова, конечные флаги остаются после последнего CPL.
                 LD A, C
                 CPL
                 LD C, A

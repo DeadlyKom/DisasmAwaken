@@ -1,8 +1,8 @@
                 module Action
                 module ConfigureClass2Link
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass2Link.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass2Link.md)
                 ; -----------------------------------------
-                ; Подстановка и выбор связи среди классов 6 и 7 после аппаратного порога
+                ; подстановка и выбор связи среди классов 6 и 7 после аппаратного порога
                 ; исходная запись 17, адреса 6549..6565
                 ; In:
                 ;   HL, DE, BC числовых аргументов не задают, AF задаёт входной Carry ранней подстановки, IX указывает доступную FActionRecord
@@ -38,28 +38,28 @@
                 ;   при стабильном LinkOverride второй RET NZ недостижим из обычного Entry, но сохранён для самостоятельного SelectSixSeven
                 ;   1024 дополнительных сценария этого входа проверяют все ClassCode первой активной записи, подстановки 0 и FF, выход по порогу и достижение фильтра
                 ; -----------------------------------------
-                ; Применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
-Entry:          CALL @Action.CopyRecordLinkOverride.Entry
+                ; применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
+Entry:          CALL Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
-                ; Проверка аппаратного R перед поиском классов 6 и 7.
+                ; проверка аппаратного R перед поиском классов 6 и 7.
                 LD A, R
-                CP @ActionClass9Const.FlagThreshold
-                ; Обновление StateCode и LinkedIndex до решения о выполнении поиска, флаги CP сохраняются.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
+                CP ActionClass9Const.FlagThreshold
+                ; обновление StateCode и LinkedIndex до решения о выполнении поиска, флаги CP сохраняются.
+                LD (IX + FActionRecord.StateCode), ActionClass0Const.LinkedState
+                LD (IX + FActionRecord.LinkedIndex), ActionClass9Const.NoLinkIndex
                 RET C                                                           ; выход, если прочитанный R меньше 70, оставить StateCode=02 и LinkedIndex=FF
 
-                ; Повторное применение подстановки, этот вход также используется классом 6 без новой проверки R.
-SelectSixSeven: CALL @Action.CopyRecordLinkOverride.Entry
+                ; повторное применение подстановки, этот вход также используется классом 6 без новой проверки R.
+SelectSixSeven: CALL Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если повторная подстановка LinkOverride находится в 1..FE, сохранить её результат
 
-                ; Поиск первой допустимой записи полного класса 6 либо 7.
-                CALL @Action.FindRecordClass6Or7.Entry
+                ; поиск первой допустимой записи полного класса 6 либо 7.
+                CALL Action.FindRecordClass6Or7.Entry
                 RET Z                                                           ; выход, если фильтр классов 6 и 7 вернул Z, сохранить текущий LinkedIndex
 
-                ; Сохранение выбранного индекса, фильтр принимает также нулевой индекс при NZ.
-                LD (IX + @FActionRecord.LinkedIndex), A
+                ; сохранение выбранного индекса, фильтр принимает также нулевой индекс при NZ.
+                LD (IX + FActionRecord.LinkedIndex), A
                 RET
 
                 endmodule

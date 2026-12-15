@@ -1,7 +1,7 @@
                 module SmallEffectFrames
-                ; Документация [таблицы и кадры](../../../Docs/VoxelPhysicalResources.md)
+                ; документация [таблицы и кадры](../../../Docs/VoxelPhysicalResources.md)
                 assert $ == #D800
-                ; Кадр 0, 12 строк по 16 байтов.
+                ; кадр 0, 12 строк по 16 байтов.
 Frame00:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -218,7 +218,7 @@ F00R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 1, 12 строк по 16 байтов.
+                ; кадр 1, 12 строк по 16 байтов.
 Frame01:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -435,7 +435,7 @@ F01R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 2, 12 строк по 16 байтов.
+                ; кадр 2, 12 строк по 16 байтов.
 Frame02:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -652,7 +652,7 @@ F02R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 3, 12 строк по 16 байтов.
+                ; кадр 3, 12 строк по 16 байтов.
 Frame03:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -869,7 +869,7 @@ F03R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 4, 12 строк по 16 байтов.
+                ; кадр 4, 12 строк по 16 байтов.
 Frame04:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -1086,7 +1086,7 @@ F04R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 5, 12 строк по 16 байтов.
+                ; кадр 5, 12 строк по 16 байтов.
 Frame05:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -1303,7 +1303,7 @@ F05R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 6, 12 строк по 16 байтов.
+                ; кадр 6, 12 строк по 16 байтов.
 Frame06:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -1520,7 +1520,7 @@ F06R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 7, 12 строк по 16 байтов.
+                ; кадр 7, 12 строк по 16 байтов.
 Frame07:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -1737,7 +1737,7 @@ F07R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 8, 12 строк по 16 байтов.
+                ; кадр 8, 12 строк по 16 байтов.
 Frame08:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -1954,7 +1954,7 @@ F08R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 9, 12 строк по 16 байтов.
+                ; кадр 9, 12 строк по 16 байтов.
 Frame09:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -2171,7 +2171,7 @@ F09R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 10, 12 строк по 16 байтов.
+                ; кадр 10, 12 строк по 16 байтов.
 Frame10:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -2388,7 +2388,7 @@ F10R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 11, 12 строк по 16 байтов.
+                ; кадр 11, 12 строк по 16 байтов.
 Frame11:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -2605,7 +2605,7 @@ F11R11:         FEffectByteRow16 {
                     #00,                                                        ; Pair14
                     #00                                                         ; Pair15
                 }
-                ; Кадр 12, 12 строк по 16 байтов.
+                ; кадр 12, 12 строк по 16 байтов.
 Frame12:        FEffectByteRow16 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01

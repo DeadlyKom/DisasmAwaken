@@ -1,9 +1,9 @@
                 module Station
                 module GetItemField
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [Interface.md](../../Docs/Interface.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [Interface.md](../../Docs/Interface.md)
                 ; -----------------------------------------
-                ; Вычисление адреса поля шестнадцатибайтовой записи станционного интерфейса
+                ; вычисление адреса поля шестнадцатибайтовой записи станционного интерфейса
                 ; исходная запись 4, файловые смещения #3EED..#3EFE
                 ; In:
                 ;   HL - индекс шестнадцатибайтовой записи FInterfaceItem, AF - A байтовое смещение поля

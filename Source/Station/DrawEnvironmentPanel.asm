@@ -1,8 +1,8 @@
                 module Station
                 module DrawEnvironmentPanel
-                ; Документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
+                ; документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
                 ; -----------------------------------------
-                ; Рамка установок среды, сброс подсветки и сохранение числа обработанных значений
+                ; рамка установок среды, сброс подсветки и сохранение числа обработанных значений
                 ; исходная запись 4, файловые смещения #0E51..#0E69
                 ; In:
                 ;   EnvironmentPanelState.ItemIndex содержит индекс FInterfaceItem, штатно 41, либо Entry временно содержит C9
@@ -30,20 +30,20 @@
                 ; чтение изменяемого индекса панели среды перед рисованием рамки
 Entry:          LD HL, #0000
                 ; рисование рамки и заголовка с подготовкой окна
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; сброс прежней XOR-полосы, фон панели заменяется
                 LD A, #FF
-                LD (@PanelHoverState.EnvironmentRow), A
+                LD (PanelHoverState.EnvironmentRow), A
                 ; выбор политики без переноса и колонки значений среды
-                CALL @Station.SetupEnvironmentText.Entry
+                CALL Station.SetupEnvironmentText.Entry
                 ; чтение полного слова прокрутки панели среды
-                LD HL, (@EnvironmentPanelState.TopRow)
+                LD HL, (EnvironmentPanelState.TopRow)
                 ; RenderRows принимает HL от прокрутки, рамка и настройка уже подготовлены
-RenderRows:     CALL @Station.PrintEnvironmentRows.Entry
+RenderRows:     CALL Station.PrintEnvironmentRows.Entry
                 ; получение альтернативного счётчика обработанных значений
                 EX AF, AF'
                 ; обновление байтового ограничения строк обработчика наведения
-                LD (@EnvironmentPanelState.RowCount), A
+                LD (EnvironmentPanelState.RowCount), A
                 RET
 
                 endmodule

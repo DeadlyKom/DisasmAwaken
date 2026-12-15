@@ -1,5 +1,5 @@
                 module ActionExtraMaskOddLeft4
-                ; Документация [дополнительные пары AND/OR](../../../../Docs/ActionPolygonExtraMaskPairs.md)
+                ; документация [дополнительные пары AND/OR](../../../../Docs/ActionPolygonExtraMaskPairs.md)
                 assert $ == #8D8A
                 ; -----------------------------------------
                 ; исходная физическая запись Mode5

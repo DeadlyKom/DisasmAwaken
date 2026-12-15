@@ -1,8 +1,8 @@
                 module Action
                 module PrepareObjectOffsetTransform
-                ; Документация [алгоритм и проверка](../../Docs/ActionObjectOffsetTransfer.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionObjectOffsetTransfer.md)
                 ; -----------------------------------------
-                ; Проверка маркера записи и подготовка смещений для вычислителя 6D06
+                ; проверка маркера записи и подготовка смещений для вычислителя 6D06
                 ; исходная запись 17, адреса F0F8..F137
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступную FActionRecord
@@ -42,41 +42,41 @@
                 ;   196608 прежних сценариев останавливаются перед 6D06 либо на раннем RET, новая композиция проверяет 15616 случаев до полного внешнего возврата
                 ;   полное произведение всех аргументов, точные T, IRQ и нативная игра не доказаны
                 ; -----------------------------------------
-                ; Проверка маркера отсутствующей записи перед обновлением операндов.
-Entry:          LD A, (IX + @FActionRecord.Components.Component0.High)
+                ; проверка маркера отсутствующей записи перед обновлением операндов.
+Entry:          LD A, (IX + FActionRecord.Components.Component0.High)
                 CP #80
                 RET Z                                                           ; выход, если старший байт первой компоненты равен 80
 
-                ; Подготовка трёх байтов смещений вычислителя, второй сдвинут на 128 по модулю байта.
-                LD A, (IX + @FActionRecord.OffsetPhase0)
-                LD (@ActionObjectOffsetTransferState.Offset0), A
-                LD A, (IX + @FActionRecord.OffsetPhase1)
+                ; подготовка трёх байтов смещений вычислителя, второй сдвинут на 128 по модулю байта.
+                LD A, (IX + FActionRecord.OffsetPhase0)
+                LD (ActionObjectOffsetTransferState.Offset0), A
+                LD A, (IX + FActionRecord.OffsetPhase1)
                 ADD A, #80
-                LD (@ActionObjectOffsetTransferState.Offset1), A
-                LD A, (IX + @FActionRecord.OffsetPhase2)
-                LD (@ActionObjectOffsetTransferState.Offset2), A
-                ; Расчёт кандидата следующего счётчика с сохранением старого значения в E.
-                LD A, (IX + @FActionRecord.OffsetScaleLow)
+                LD (ActionObjectOffsetTransferState.Offset1), A
+                LD A, (IX + FActionRecord.OffsetPhase2)
+                LD (ActionObjectOffsetTransferState.Offset2), A
+                ; расчёт кандидата следующего счётчика с сохранением старого значения в E.
+                LD A, (IX + FActionRecord.OffsetScaleLow)
                 LD E, A
                 INC A
-                CP (IX + @FActionRecord.Phase2OrTarget)
-                JR C, @Action.PrepareObjectOffsetTransform.StoreCounter         ; переход, если байтовый кандидат меньше Phase2OrTarget, записать его
+                CP (IX + FActionRecord.Phase2OrTarget)
+                JR C, .StoreCounter                                             ; переход, если байтовый кандидат меньше Phase2OrTarget, записать его
 
                 DEC A
-StoreCounter:   LD (IX + @FActionRecord.OffsetScaleLow), A
-                ; Проверка класса и состояния перед сбросом фазового счётчика.
-                LD A, (IX + @FActionRecord.ClassCode)
+.StoreCounter   LD (IX + FActionRecord.OffsetScaleLow), A
+                ; проверка класса и состояния перед сбросом фазового счётчика.
+                LD A, (IX + FActionRecord.ClassCode)
                 CP #10
-                JR NC, @Action.PrepareObjectOffsetTransform.LoadPhase           ; переход, если класс не меньше 16, сохранить фазовый счётчик
+                JR NC, .LoadPhase                                               ; переход, если класс не меньше 16, сохранить фазовый счётчик
 
-                LD A, (IX + @FActionRecord.StateCode)
+                LD A, (IX + FActionRecord.StateCode)
                 CP #13
-                JR Z, @Action.PrepareObjectOffsetTransform.LoadPhase            ; переход, если состояние равно 13, сохранить фазовый счётчик
+                JR Z, .LoadPhase                                                ; переход, если состояние равно 13, сохранить фазовый счётчик
 
-                LD (IX + @FActionRecord.OffsetScaleHigh), #00
-                ; Подготовка D для вычислителя и хвостовая передача с прежним CPU-стеком.
-LoadPhase:      LD D, (IX + @FActionRecord.OffsetScaleHigh)
-                JP @Action.ApplyObjectOffsetVector.Entry
+                LD (IX + FActionRecord.OffsetScaleHigh), #00
+                ; подготовка D для вычислителя и хвостовая передача с прежним CPU-стеком.
+.LoadPhase      LD D, (IX + FActionRecord.OffsetScaleHigh)
+                JP Action.ApplyObjectOffsetVector.Entry
 
                 endmodule
                 endmodule

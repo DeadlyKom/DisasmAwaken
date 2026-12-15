@@ -1,9 +1,9 @@
                 module Station
                 module UpdatePointer
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [указатель и сохранение фона](../../Docs/Pointer.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [указатель и сохранение фона](../../Docs/Pointer.md)
                 ; -----------------------------------------
-                ; Восстановление старого указателя и рисование нового при ненулевых параметрах движения
+                ; восстановление старого указателя и рисование нового при ненулевых параметрах движения
                 ; исходная запись 4, файловые смещения #06B8..#06BE
                 ; In:
                 ;   X=#6307 в пределах 0..255, Y=#6308 в пределах 0..191, адресные таблицы #8200..#84FF построены
@@ -23,12 +23,12 @@
                 ;   HL', DE', BC', IY, I и IFF сохраняются, SP восстанавливается на допустимом пути владельца
                 ; -----------------------------------------
                 ; проверка восьми байтов параметров движения через TestMotionParameters
-Entry:          CALL @Station.TestMotionParameters.Entry
+Entry:          CALL Station.TestMotionParameters.Entry
                 RET Z                                                           ; выход, если все восемь байтов параметров движения равны нулю
 
                 ; восстановление прежнего фона перед последовательным продолжением в DrawPointer
-                CALL @Station.RestorePointer.Entry
-                ; JP @Station.DrawPointer.Entry, продолжение в DrawPointer.asm
+                CALL Station.RestorePointer.Entry
+                ; JP Station.DrawPointer.Entry, продолжение в DrawPointer.asm
 
                 endmodule
                 endmodule

@@ -1,7 +1,7 @@
                 module ArchiveStart
                 module FrameInterrupt
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
-                ; Договор [регистры и счётчик R](../../Docs/BankStripArchiveConsumer.md#счётчик-r-внешнего-isr)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; договор [регистры и счётчик R](../../Docs/BankStripArchiveConsumer.md#счётчик-r-внешнего-isr)
                 ; -----------------------------------------
                 ; кадровое прерывание с временным стеком и сохранением страницы
                 ; In:
@@ -23,8 +23,8 @@
                 ; -----------------------------------------
                 ; сохранение адреса прерванного стека и обоих наборов регистров
 Entry:          EI
-                LD (@ArchiveStart.FrameInterrupt.RestoreStack + 1), SP
-                LD SP, @ArchiveStart.FrameInterrupt.Entry
+                LD (ArchiveStart.FrameInterrupt.RestoreStack + 1), SP
+                LD SP, ArchiveStart.FrameInterrupt.Entry
                 PUSH IX
                 PUSH HL
                 PUSH DE
@@ -38,11 +38,11 @@ Entry:          EI
                 PUSH AF
 
                 ; сохранение кода страницы и выполнение кадровой работы
-                LD A, (@ArchiveStartData.Page.CurrentCode)
-                LD (@ArchiveStartData.Page.IrqSavedCode), A
-                CALL @ArchiveStart.HandleBankFrame.Entry
-                LD A, (@ArchiveStartData.Page.IrqSavedCode)
-                CALL @ArchiveStart.SelectPage.Dispatch
+                LD A, (ArchiveStartData.Page.CurrentCode)
+                LD (ArchiveStartData.Page.IrqSavedCode), A
+                CALL ArchiveStart.HandleBankFrame.Entry
+                LD A, (ArchiveStartData.Page.IrqSavedCode)
+                CALL ArchiveStart.SelectPage.Dispatch
 
                 ; восстановление регистров и прежнего стека
                 POP AF

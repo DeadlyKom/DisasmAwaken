@@ -1,8 +1,8 @@
                 module Music
                 module SetToneSlideB
-                ; Документация [музыкальные эффекты](../../Docs/MusicEffects.md)
+                ; документация [музыкальные эффекты](../../Docs/MusicEffects.md)
                 ; -----------------------------------------
-                ; Чтение задержки и шага неограниченного скольжения тона B
+                ; чтение задержки и шага неограниченного скольжения тона B
                 ; исходная запись 10, файловые смещения #0B5D..#0B73
                 ; In:
                 ;   DE указывает на задержку и младший, старший байты шага, F сохраняется
@@ -17,10 +17,10 @@
                 ;   параметры применяются последующим блоком подготовки строки, текущий синтез этой командой не выполняется
                 ;   индексные регистры, I, IM и IFF сохранены, SP увеличен на два обычным RET
                 ; -----------------------------------------
-                ; Чтение задержки и шага неограниченного скольжения тона B
+                ; чтение задержки и шага неограниченного скольжения тона B
 Entry:          LD A, (DE)
                 INC DE
-                LD (@MusicChannelBRow.PendingDelay), A
+                LD (MusicChannelBRow.PendingDelay), A
                 ; чтение младшего и старшего байтов шага B с продвижением полного указателя потока
                 EX DE, HL
                 LD E, (HL)
@@ -28,10 +28,10 @@ Entry:          LD A, (DE)
                 LD D, (HL)
                 INC HL
                 EX DE, HL
-                LD (@MusicChannelBRow.PendingStep), HL
+                LD (MusicChannelBRow.PendingStep), HL
                 ; выбор ветви без ограничения целевой нотой для последующего применения шага B
-                LD A, @MusicCommandConst.SkipToneLimit
-                LD (@MusicChannelBRow.PendingBranch), A
+                LD A, MusicCommandConst.SkipToneLimit
+                LD (MusicChannelBRow.PendingBranch), A
                 ; включение отложенного блока скольжения B через E' по коду из D'
                 EXX
                 LD E, D

@@ -1,9 +1,9 @@
                 module Station
                 module SuspendPointer
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [указатель и сохранение фона](../../Docs/Pointer.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [указатель и сохранение фона](../../Docs/Pointer.md)
                 ; -----------------------------------------
-                ; Запрет периодического обновления указателя с восстановлением его фона
+                ; запрет периодического обновления указателя с восстановлением его фона
                 ; исходная запись 4, файловые смещения #066F..#0683
                 ; In:
                 ;   действует предусловие RestorePointer, стек вмещает динамический FPointerGuardFrame
@@ -24,9 +24,9 @@ Entry:          PUSH IX
                 PUSH BC
                 ; запрет периодического обновления перед восстановлением пикселей фона
                 LD A, #01
-                LD (@PointerState.UpdateBlocked), A
+                LD (PointerState.UpdateBlocked), A
                 ; восстановление фона только при активном рисунке указателя
-                CALL @Station.RestorePointer.Entry
+                CALL Station.RestorePointer.Entry
                 ; снятие FPointerGuardFrame с полным восстановлением основного контекста и IX
                 POP BC
                 POP DE

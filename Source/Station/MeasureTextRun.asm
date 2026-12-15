@@ -1,9 +1,9 @@
                 module Station
                 module MeasureTextRun
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [Font.md](../../Docs/Font.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [Font.md](../../Docs/Font.md)
                 ; -----------------------------------------
-                ; Измерение пиксельной ширины текста до CR, LF или разделителя B с продвижением HL
+                ; измерение пиксельной ширины текста до CR, LF или разделителя B с продвижением HL
                 ; исходная запись 4, файловые смещения #5DA6..#5DC9
                 ; In:
                 ;   HL - начало читаемого текста, BC - B дополнительный однобайтовый разделитель
@@ -25,33 +25,33 @@ Entry:          PUSH DE
                 PUSH BC
                 ; обнуление накопленной ширины перед просмотром текста
                 LD C, #00
-                LD D, @FontConst.WidthPage
+                LD D, FontConst.WidthPage
 NextChar:       LD A, (HL)
                 ; проверка безусловного ограничителя возврата каретки
-                CP @TextConst.CarriageReturn
-                JR Z, @Station.MeasureTextRun.ReturnWidth                       ; переход, если найден CR, возвращается накопленная ширина
+                CP TextConst.CarriageReturn
+                JR Z, Station.MeasureTextRun.ReturnWidth                        ; переход, если найден CR, возвращается накопленная ширина
 
                 ; проверка второго безусловного ограничителя перевода строки
-                CP @TextConst.LineFeed
-                JR Z, @Station.MeasureTextRun.ReturnWidth                       ; переход, если найден LF, возвращается накопленная ширина
+                CP TextConst.LineFeed
+                JR Z, Station.MeasureTextRun.ReturnWidth                        ; переход, если найден LF, возвращается накопленная ширина
 
                 ; проверка дополнительного разделителя, переданного в B
                 CP B
-                JR Z, @Station.MeasureTextRun.ReturnWidth                       ; переход, если символ равен разделителю B, возвращается накопленная ширина
+                JR Z, Station.MeasureTextRun.ReturnWidth                        ; переход, если символ равен разделителю B, возвращается накопленная ширина
 
                 ; выбор ширины текущего символа по его восьмибитному коду
                 LD E, A
                 LD A, (DE)
                 ; расчёт новой суммарной ширины в байтовом накопителе
                 ADD A, C
-                JR C, @Station.MeasureTextRun.Saturate                          ; переход, если сумма ширин превысила 255, возвращается насыщение #FF
+                JR C, Station.MeasureTextRun.Saturate                           ; переход, если сумма ширин превысила 255, возвращается насыщение #FF
 
-                JR Z, @Station.MeasureTextRun.Saturate                          ; переход, если байтовая сумма ширин равна нулю, исходный алгоритм также выбирает насыщение
+                JR Z, Station.MeasureTextRun.Saturate                           ; переход, если байтовая сумма ширин равна нулю, исходный алгоритм также выбирает насыщение
 
                 ; продвижение только после принятия ширины текущего символа
                 INC HL
                 LD C, A
-                JP @Station.MeasureTextRun.NextChar
+                JP Station.MeasureTextRun.NextChar
 
                 ; выбор #FF без потребления символа, вызвавшего насыщение
 Saturate:       LD C, #FF

@@ -1,9 +1,9 @@
                 module Intro
                 module DrawLookupTextureFrame
-                ; Документация [столбцовый и табличный эффекты](../../Docs/IntroGeneratedEffects.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [столбцовый и табличный эффекты](../../Docs/IntroGeneratedEffects.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
                 ; -----------------------------------------
-                ; Ожидание кадра, обновление масштаба и фаз перед формированием текстурного кадра
+                ; ожидание кадра, обновление масштаба и фаз перед формированием текстурного кадра
                 ; исходная запись 3, файловые смещения #0893..#089B
                 ; In:
                 ;   параметры масштаба и фаз подготовлены, действуют условия RenderLookupTexture для цепочек, таблиц и назначений
@@ -30,13 +30,13 @@
                 ;   обычный экранный путь предполагает исходный CALL в 6BDA, зеркальный режим описан отдельно
                 ; -----------------------------------------
                 ; ожидание одного IRQ по договору ROM, WaitInterrupt возвращает управление с запрещёнными прерываниями
-Entry:          CALL @Intro.WaitInterrupt.Entry
+Entry:          CALL Intro.WaitInterrupt.Entry
                 ; обновление счётчиков масштаба и операнда PointerRow без изменения IFF
-                CALL @Intro.AdvanceTextureScale.Entry
+                CALL Intro.AdvanceTextureScale.Entry
                 ; обновление трёх фаз, дочерние AdvanceParameters выполняют EI и оставляют IFF равным единице
-                CALL @Intro.AdvanceTexturePhases.Entry
+                CALL Intro.AdvanceTexturePhases.Entry
                 ; передача рендеру без нового CALL, отсутствие следующего IRQ при временном SP остаётся предусловием
-                ; JP @Intro.RenderLookupTexture.Entry, продолжение в RenderLookupTexture.asm
+                ; JP Intro.RenderLookupTexture.Entry, продолжение в RenderLookupTexture.asm
 
                 endmodule
                 endmodule

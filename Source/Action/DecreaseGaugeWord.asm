@@ -1,8 +1,8 @@
                 module Action
                 module DecreaseGaugeWord
-                ; Документация [алгоритм и проверка](../../Docs/ActionKeyGaugeDecrease.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionKeyGaugeDecrease.md)
                 ; -----------------------------------------
-                ; Уменьшение слова шестой шкалы с исходными клавиатурными ограничениями
+                ; уменьшение слова шестой шкалы с исходными клавиатурными ограничениями
                 ; исходная запись 17, адреса 76A3..76C6
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают
@@ -24,34 +24,34 @@
                 ;   исходное знаковое условие не заменяется общим насыщением, переполнения слова сохраняются
                 ;   полное произведение слова и ограничения, игровые единицы, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Проверка опкода координатной цепочки до чтения общего запроса.
-Entry:          LD A, (@ActionGaugeWordKeysState.MotionOpcode)
-                CP @ActionGaugeKeyConst.MotionOpcode
+                ; проверка опкода координатной цепочки до чтения общего запроса.
+Entry:          LD A, (ActionGaugeWordKeysState.MotionOpcode)
+                CP ActionGaugeKeyConst.MotionOpcode
                 RET NZ                                                          ; выход, если MotionOpcode отличается от 3A, сохранить слово
 
-                ; Проверка общего запроса SkipDetail через AND A, флаг H отличается от OR увеличивающего входа.
-                LD A, (@ActionProjectionClipState.SkipDetail)
+                ; проверка общего запроса SkipDetail через AND A, флаг H отличается от OR увеличивающего входа.
+                LD A, (ActionProjectionClipState.SkipDetail)
                 AND A
                 RET NZ                                                          ; выход, если SkipDetail ненулевой, сохранить слово и запрос шкалы
 
-                ; Чтение слова и проверка знака, отрицательная половина имеет дополнительное условие допуска.
-                LD HL, (@ActionPanelGaugesState.SpeedWord)
-                BIT @ActionAbs32Const.SignBit, H
-                LD DE, @ActionGaugeKeyConst.StepWord
-                JR Z, @Action.DecreaseGaugeWord.SubtractStep                    ; переход, если слово неотрицательное, уменьшить его без проверки младшего бита 4
+                ; чтение слова и проверка знака, отрицательная половина имеет дополнительное условие допуска.
+                LD HL, (ActionPanelGaugesState.SpeedWord)
+                BIT ActionAbs32Const.SignBit, H
+                LD DE, ActionGaugeKeyConst.StepWord
+                JR Z, .SubtractStep                                             ; переход, если слово неотрицательное, уменьшить его без проверки младшего бита 4
 
-                ; Проверка бита 4 младшего байта отрицательного слова, это исходное побитовое условие.
-                BIT @ActionGaugeKeyConst.NegAllowBit, L
+                ; проверка бита 4 младшего байта отрицательного слова, это исходное побитовое условие.
+                BIT ActionGaugeKeyConst.NegAllowBit, L
                 RET Z                                                           ; выход, если у отрицательного слова бит 4 младшего байта нулевой, сохранить SpeedWord
 
-                ; Расчёт SpeedWord-8 с предварительно очищенным Carry.
-SubtractStep:   OR A
+                ; расчёт SpeedWord-8 с предварительно очищенным Carry.
+.SubtractStep   OR A
                 SBC HL, DE
-                ; Обновление SpeedWord результатом вычитания по модулю 65536.
-                LD (@ActionPanelGaugesState.SpeedWord), HL
-                ; Создание запроса перерисовки шестой шкалы после изменения слова.
-                LD A, @ActionControlDecayConst.RequestOn
-                LD (@ActionPanelGaugesState.SixthRequest), A
+                ; обновление SpeedWord результатом вычитания по модулю 65536.
+                LD (ActionPanelGaugesState.SpeedWord), HL
+                ; создание запроса перерисовки шестой шкалы после изменения слова.
+                LD A, ActionControlDecayConst.RequestOn
+                LD (ActionPanelGaugesState.SixthRequest), A
                 RET
 
                 endmodule

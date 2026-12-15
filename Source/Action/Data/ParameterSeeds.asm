@@ -1,5 +1,5 @@
                 module ActionParameterSeeds
-                ; Документация [физические входные состояния](../../../Docs/ActionInputContextData.md)
+                ; документация [физические входные состояния](../../../Docs/ActionInputContextData.md)
                 assert $ == #9BC1
                 ; -----------------------------------------
                 ; исходная физическая запись Value

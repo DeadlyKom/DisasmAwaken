@@ -1,8 +1,8 @@
                 module Help
                 module IndexTextLines
-                ; Документация [индексирование и предел исходного LDIR](../../Docs/HelpLineIndex.md)
+                ; документация [индексирование и предел исходного LDIR](../../Docs/HelpLineIndex.md)
                 ; -----------------------------------------
-                ; Индексирование выбранной LF-записи по правилам переноса строк и обнуление остатка таблицы
+                ; индексирование выбранной LF-записи по правилам переноса строк и обнуление остатка таблицы
                 ; запись 8, банк 7, файловые смещения #0000..#0041
                 ; In:
                 ;   BC содержит исходный C первого лимита SkipLfRecords, требуемые LF должны находиться до исчерпания поиска согласно договору помощника
@@ -29,31 +29,31 @@
                 ; поиск выбранной записи, SkipLfRecords пропускает номер плюс один байт LF
 Entry:          LD A, #00
                 LD HL, #E3E2
-                CALL @Station.SkipLfRecords.Entry
+                CALL Station.SkipLfRecords.Entry
                 ; создание списка начал строк, X сбрасывается один раз, Y перед каждой строкой
                 LD DE, #0000
                 XOR A
-                LD (@TextWindow.CursorX), A
-                LD IX, @HelpLineCache.Line0000
+                LD (TextWindow.CursorX), A
+                LD IX, HelpLineCache.Line0000
                 ; запись рабочего адреса текущей строки в физическую двухбайтовую запись
-StoreLine:      LD (IX + @FHelpLinePointer.TextAddress), L
-                LD (IX + @FHelpLinePointer.TextAddress + 1), H
+StoreLine:      LD (IX + FHelpLinePointer.TextAddress), L
+                LD (IX + FHelpLinePointer.TextAddress + 1), H
                 INC IX
                 INC IX
                 LD A, #08
-                LD (@TextWindow.CursorY), A
+                LD (TextWindow.CursorY), A
                 PUSH DE
                 ; поиск конца визуальной строки без рисования, Carry завершает запись
-                CALL @Station.SkipJustifyRow.Entry
+                CALL Station.SkipJustifyRow.Entry
                 POP DE
                 INC DE
-                JP NC, @Help.IndexTextLines.StoreLine                           ; переход, если строка закончилась переносом, требуется следующая
+                JP NC, Help.IndexTextLines.StoreLine                            ; переход, если строка закончилась переносом, требуется следующая
 
                 ; обнуление остатка таблицы, исходный код требует от 1 до 1023 занятых слов
                 PUSH DE
                 PUSH IX
                 ; расчёт числа свободных слов и перевод его в байтовый счётчик
-                LD HL, @HelpLineConst.Capacity
+                LD HL, HelpLineConst.Capacity
                 OR A
                 SBC HL, DE
                 ADD HL, HL

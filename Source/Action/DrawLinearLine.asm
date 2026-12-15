@@ -1,10 +1,10 @@
                 module Action
                 module DrawLinearLine
                 ; [Домены изменяемых opcode линии](../../Docs/ModifiedOpcodeDomains.md#четыре-рисователя-линий)
-                ; Физическое состояние [упакованные точки и полные коды режима](../../Docs/ActionRasterWorkData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionLineRaster.md)
+                ; физическое состояние [упакованные точки и полные коды режима](../../Docs/ActionRasterWorkData.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLineRaster.md)
                 ; -----------------------------------------
-                ; Растеризация отрезка в линейный буфер страницы 80 с режимами AND, OR и XOR без конечной точки
+                ; растеризация отрезка в линейный буфер страницы 80 с режимами AND, OR и XOR без конечной точки
                 ; исходная запись 17, адреса DDF0..DEEF
                 ; In:
                 ;   FirstPoint и SecondPoint задают Second от 0 до 255 и First от 0 до 95 в пикселях, младший байт соответствует Second
@@ -21,7 +21,7 @@
                 ;   AF' при равных концах сохраняется, иначе A' равен половине большей длины с округлением вниз, F' определяется последней коррекцией ошибки или маски
                 ;   IX и IY сохраняются, I, IM, IFF и paging сохраняются, SP восстановлен и после RET равен входному SP+2
                 ;   R добавляет 7 M1 при равных концах, иначе стоимость префикса, пикселей и коррекций по формулам Note, бит 7 R сохраняется
-                ;   при разных концах First упорядочивается по возрастанию, при равной First исходный порядок сохраняется, выданы max(abs(deltaSecond),abs(deltaFirst)) пикселей
+                ;   при разных концах First упорядочивается по возрастанию, при равной First исходный порядок сохраняется, выданы max(abs(deltaSecond), abs(deltaFirst)) пикселей
                 ;   первый нормализованный конец включён, последний исключён, при равных концах основной вход ничего не записывает
                 ;   переписаны SavedSP и два opcode выбранного из четырёх ядер, остальные ядра сохраняются, порты не используются
                 ;   для пологого пути A может содержать загруженный неизменённый соседний байт, точные AF и AF' задаются числовой моделью raster
@@ -46,20 +46,20 @@
                 ;   77824 сценария вызывающего сверили R обоих прямых рисователей, включая 512 равных концов, точные T, все совместные входы, IRQ, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Проверка совпадающих концов
-                ; Чтение двух упакованных точек, сравнение полного слова с очищенным Carry.
-Entry:          LD HL, (@ActionLineRasterState.FirstPoint)
-                LD DE, (@ActionLineRasterState.SecondPoint)
+                ; проверка совпадающих концов
+                ; чтение двух упакованных точек, сравнение полного слова с очищенным Carry.
+Entry:          LD HL, (ActionLineRasterState.FirstPoint)
+                LD DE, (ActionLineRasterState.SecondPoint)
                 OR A
                 SBC HL, DE
                 RET Z                                                           ; выход, если оба упакованных конца совпадают, пиксели и изменяемые opcode не записывать
 
                 ADD HL, DE
                 ; -----------------------------------------
-                ; Рабочий SP как шаг строки
-                ; Сохранение CPU-стека в операнде и установка SP=32 для ADD HL,SP между линейными строками.
+                ; рабочий SP как шаг строки
+                ; сохранение CPU-стека в операнде и установка SP=32 для ADD HL, SP между линейными строками.
                 ; -----------------------------------------
-                ; Дополнительный вход DrawPacked
+                ; дополнительный вход DrawPacked
                 ; In, HL и DE содержат упакованные концы, Second в младшем байте, First в старшем, BC и AF числовых аргументов не задают.
                 ; In, режим и маски согласованы как у основного входа, весь путь пиксельных записей доступен и не пересекается с исполняемым кодом или внешним CPU-стеком.
                 ; Out, для разных концов действует основной договор, исходные FirstPoint и SecondPoint не читаются.
@@ -67,30 +67,30 @@ Entry:          LD HL, (@ActionLineRasterState.FirstPoint)
                 ; Corrupt, регистры, пиксели, временный SP и операнды из основного договора, R растеризатора сверяется по формуле M1, точные T не доказаны.
                 ; Note, 77824 сценария прямого вызывающего включили 512 реальных равных отрезков с First=95, общий профиль равных точек у верхней границы буфера не доказан.
                 ; -----------------------------------------
-                ; Сохранение CPU-стека и установка исходного SP=32 для шага линейной строки.
-DrawPacked:     LD (@ActionLineRasterState.SavedSP), SP
-                LD SP, @ActionLineRasterConst.RowBytes
-                ; Расчёт разности First, при отрицательном результате концы меняются местами.
+                ; сохранение CPU-стека и установка исходного SP=32 для шага линейной строки.
+DrawPacked:     LD (ActionLineRasterState.SavedSP), SP
+                LD SP, ActionLineRasterConst.RowBytes
+                ; расчёт разности First, при отрицательном результате концы меняются местами.
                 LD A, D
                 SUB H
-                JR NC, @Action.DrawLinearLine.OrderedY                          ; переход, если First второго конца не меньше First первого, обмен концов не нужен
+                JR NC, Action.DrawLinearLine.OrderedY                           ; переход, если First второго конца не меньше First первого, обмен концов не нужен
 
                 EX DE, HL
                 NEG
                 ; -----------------------------------------
-                ; Адрес и маска первого пикселя
-                ; Чтение фазы Second AND 7 и выбор прямой либо инверсной таблицы по изменяемому MaskOffset.
+                ; адрес и маска первого пикселя
+                ; чтение фазы Second AND 7 и выбор прямой либо инверсной таблицы по изменяемому MaskOffset.
 OrderedY:       LD D, A
                 LD A, L
-                AND @ActionLineRasterConst.PhaseMask
+                AND ActionLineRasterConst.PhaseMask
                 ADD A, #00
                 LD C, A
-                LD A, @ActionLineRasterConst.MaskPage
+                LD A, ActionLineRasterConst.MaskPage
                 ADC A, #00
                 LD B, A
                 LD A, (BC)
                 LD C, A
-                ; Расчёт линейного адреса 8000+First*32+Second DIV 8, SCF вводит старший бит страницы 80.
+                ; расчёт линейного адреса 8000+First*32+Second DIV 8, SCF вводит старший бит страницы 80.
                 LD A, L
                 SRL H
                 RR L
@@ -99,187 +99,187 @@ OrderedY:       LD D, A
                 SCF
                 RR H
                 RR L
-                ; Расчёт разности Second и выбор горизонтального направления.
+                ; расчёт разности Second и выбор горизонтального направления.
                 SUB E
-                JR C, @Action.DrawLinearLine.Rightward                          ; переход, если Second первого конца меньше Second второго, рисовать вправо
+                JR C, Action.DrawLinearLine.Rightward                           ; переход, если Second первого конца меньше Second второго, рисовать вправо
 
-                ; Проверка большой длины для левого направления, равенство выбирает пологое ядро.
+                ; проверка большой длины для левого направления, равенство выбирает пологое ядро.
                 CP D
-                JR C, @Action.DrawLinearLine.SteepLeft                          ; переход, если модуль deltaSecond меньше deltaFirst, выбрать крутое левое ядро
+                JR C, Action.DrawLinearLine.SteepLeft                           ; переход, если модуль deltaSecond меньше deltaFirst, выбрать крутое левое ядро
 
                 ; -----------------------------------------
-                ; Пологое левое ядро
-                ; Подготовка D как большой длины, E как меньшей и альтернативного A как половины большой длины.
+                ; пологое левое ядро
+                ; подготовка D как большой длины, E как меньшей и альтернативного A как половины большой длины.
                 LD E, D
                 LD D, A
                 LD B, A
                 SRL A
                 EX AF, AF'
-                ; Обновление opcode пикселя и условия переноса между байтами для текущего режима.
-                LD A, (@ActionLineRasterState.PixelOpcode)
-                LD (@Action.DrawLinearLine.ApplyLeft), A
-                LD A, (@ActionLineRasterState.BranchOpcode)
-                LD (@Action.DrawLinearLine.LeftBoundary), A
+                ; обновление opcode пикселя и условия переноса между байтами для текущего режима.
+                LD A, (ActionLineRasterState.PixelOpcode)
+                LD (Action.DrawLinearLine.ApplyLeft), A
+                LD A, (ActionLineRasterState.BranchOpcode)
+                LD (Action.DrawLinearLine.LeftBoundary), A
                 LD A, (HL)
-                ; Исходный NOP заменяется AND C, OR C либо XOR C, значения исходного образа не исправляются.
+                ; исходный NOP заменяется AND C, OR C либо XOR C, значения исходного образа не исправляются.
 ApplyLeft:      NOP
                 RLC C
-LeftBoundary:   JR C, @Action.DrawLinearLine.LeftByte                           ; переход, если вращение маски требует предыдущего байта, режим AND меняет opcode проверки Carry на NC
+LeftBoundary:   JR C, Action.DrawLinearLine.LeftByte                            ; переход, если вращение маски требует предыдущего байта, режим AND меняет opcode проверки Carry на NC
 
-                ; Расчёт следующей ошибки, пиксельный аккумулятор временно сохраняется в альтернативном AF.
+                ; расчёт следующей ошибки, пиксельный аккумулятор временно сохраняется в альтернативном AF.
 LeftError:      EX AF, AF'
                 SUB E
-                JR C, @Action.DrawLinearLine.LeftRow                            ; переход, если ошибка после вычитания меньшей длины отрицательна, перейти к следующей строке
+                JR C, Action.DrawLinearLine.LeftRow                             ; переход, если ошибка после вычитания меньшей длины отрицательна, перейти к следующей строке
 
                 EX AF, AF'
-                DJNZ @Action.DrawLinearLine.ApplyLeft
+                DJNZ Action.DrawLinearLine.ApplyLeft
 
                 LD (HL), A
-                JP @Action.DrawLinearLine.RestoreStack
+                JP Action.DrawLinearLine.RestoreStack
 
-                ; Сохранение накопленного байта перед переходом в предыдущий байт линейной строки.
+                ; сохранение накопленного байта перед переходом в предыдущий байт линейной строки.
 LeftByte:       LD (HL), A
                 DEC L
                 LD A, (HL)
-                JP @Action.DrawLinearLine.LeftError
+                JP Action.DrawLinearLine.LeftError
 
-                ; Коррекция отрицательной ошибки и сохранение байта перед прибавлением шага строки.
+                ; коррекция отрицательной ошибки и сохранение байта перед прибавлением шага строки.
 LeftRow:        ADD A, D
                 EX AF, AF'
                 LD (HL), A
                 ADD HL, SP
                 LD A, (HL)
-                DJNZ @Action.DrawLinearLine.ApplyLeft
+                DJNZ Action.DrawLinearLine.ApplyLeft
 
-                JP @Action.DrawLinearLine.RestoreStack
+                JP Action.DrawLinearLine.RestoreStack
 
                 ; -----------------------------------------
-                ; Крутое левое ядро
-                ; Подготовка количества строк и ошибки, каждое прохождение записывает один пиксельный байт.
+                ; крутое левое ядро
+                ; подготовка количества строк и ошибки, каждое прохождение записывает один пиксельный байт.
 SteepLeft:      LD E, A
                 LD A, D
                 LD B, D
                 SRL A
                 EX AF, AF'
-                ; Обновление opcode выбранного крутого ядра.
-                LD A, (@ActionLineRasterState.PixelOpcode)
-                LD (@Action.DrawLinearLine.ApplyDownLeft), A
-                LD A, (@ActionLineRasterState.BranchOpcode)
-                LD (@Action.DrawLinearLine.LeftDownBound), A
-                ; Чтение текущего пиксельного байта, маска применяется подготовленной командой.
+                ; обновление opcode выбранного крутого ядра.
+                LD A, (ActionLineRasterState.PixelOpcode)
+                LD (Action.DrawLinearLine.ApplyDownLeft), A
+                LD A, (ActionLineRasterState.BranchOpcode)
+                LD (Action.DrawLinearLine.LeftDownBound), A
+                ; чтение текущего пиксельного байта, маска применяется подготовленной командой.
 LeftDownPixel:  LD A, (HL)
 ApplyDownLeft:  NOP
                 LD (HL), A
                 ADD HL, SP
-                ; Расчёт ошибки после обязательного продвижения на строку.
+                ; расчёт ошибки после обязательного продвижения на строку.
                 EX AF, AF'
                 SUB E
-                JR NC, @Action.DrawLinearLine.LeftDownNext                      ; переход, если ошибка неотрицательна, горизонтальную фазу не менять
+                JR NC, Action.DrawLinearLine.LeftDownNext                       ; переход, если ошибка неотрицательна, горизонтальную фазу не менять
 
                 ADD A, D
                 RLC C
-LeftDownBound:  JR C, @Action.DrawLinearLine.LeftDownByte                       ; переход, если горизонтальный шаг пересёк байт, режим AND меняет opcode проверки Carry на NC
+LeftDownBound:  JR C, Action.DrawLinearLine.LeftDownByte                        ; переход, если горизонтальный шаг пересёк байт, режим AND меняет opcode проверки Carry на NC
 
 LeftDownNext:   EX AF, AF'
-                DJNZ @Action.DrawLinearLine.LeftDownPixel
+                DJNZ Action.DrawLinearLine.LeftDownPixel
 
-                JP @Action.DrawLinearLine.RestoreStack
+                JP Action.DrawLinearLine.RestoreStack
 
 LeftDownByte:   DEC L
                 EX AF, AF'
-                DJNZ @Action.DrawLinearLine.LeftDownPixel
+                DJNZ Action.DrawLinearLine.LeftDownPixel
 
-                JP @Action.DrawLinearLine.RestoreStack
+                JP Action.DrawLinearLine.RestoreStack
 
                 ; -----------------------------------------
-                ; Правое направление
-                ; Расчёт модуля deltaSecond, затем выбор крутой либо пологой ветви.
+                ; правое направление
+                ; расчёт модуля deltaSecond, затем выбор крутой либо пологой ветви.
 Rightward:      NEG
                 CP D
-                JR C, @Action.DrawLinearLine.SteepRight                         ; переход, если модуль deltaSecond меньше deltaFirst, выбрать крутое правое ядро
+                JR C, Action.DrawLinearLine.SteepRight                          ; переход, если модуль deltaSecond меньше deltaFirst, выбрать крутое правое ядро
 
-                ; Подготовка большой и меньшей длин пологого правого ядра.
+                ; подготовка большой и меньшей длин пологого правого ядра.
                 LD E, D
                 LD D, A
                 LD B, A
                 SRL A
                 EX AF, AF'
-                ; Обновление opcode пикселя и перехода между байтами правого ядра.
-                LD A, (@ActionLineRasterState.PixelOpcode)
-                LD (@Action.DrawLinearLine.ApplyRight), A
-                LD A, (@ActionLineRasterState.BranchOpcode)
-                LD (@Action.DrawLinearLine.RightBoundary), A
+                ; обновление opcode пикселя и перехода между байтами правого ядра.
+                LD A, (ActionLineRasterState.PixelOpcode)
+                LD (Action.DrawLinearLine.ApplyRight), A
+                LD A, (ActionLineRasterState.BranchOpcode)
+                LD (Action.DrawLinearLine.RightBoundary), A
                 LD A, (HL)
 ApplyRight:     NOP
                 RRC C
-RightBoundary:  JR C, @Action.DrawLinearLine.RightByte                          ; переход, если вращение маски требует следующего байта, режим AND меняет opcode проверки Carry на NC
+RightBoundary:  JR C, Action.DrawLinearLine.RightByte                           ; переход, если вращение маски требует следующего байта, режим AND меняет opcode проверки Carry на NC
 
-                ; Расчёт следующей ошибки пологого правого ядра.
+                ; расчёт следующей ошибки пологого правого ядра.
 RightError:     EX AF, AF'
                 SUB E
-                JR C, @Action.DrawLinearLine.RightRow                           ; переход, если ошибка отрицательна, скорректировать её и перейти к следующей строке
+                JR C, Action.DrawLinearLine.RightRow                            ; переход, если ошибка отрицательна, скорректировать её и перейти к следующей строке
 
                 EX AF, AF'
-                DJNZ @Action.DrawLinearLine.ApplyRight
+                DJNZ Action.DrawLinearLine.ApplyRight
 
                 LD (HL), A
-                JP @Action.DrawLinearLine.RestoreStack
+                JP Action.DrawLinearLine.RestoreStack
 
-                ; Сохранение накопленного байта перед переходом в следующий байт строки.
+                ; сохранение накопленного байта перед переходом в следующий байт строки.
 RightByte:      LD (HL), A
                 INC L
                 LD A, (HL)
-                JP @Action.DrawLinearLine.RightError
+                JP Action.DrawLinearLine.RightError
 
-                ; Коррекция ошибки и переход на следующую линейную строку.
+                ; коррекция ошибки и переход на следующую линейную строку.
 RightRow:       ADD A, D
                 EX AF, AF'
                 LD (HL), A
                 ADD HL, SP
                 LD A, (HL)
-                DJNZ @Action.DrawLinearLine.ApplyRight
+                DJNZ Action.DrawLinearLine.ApplyRight
 
-                JP @Action.DrawLinearLine.RestoreStack
+                JP Action.DrawLinearLine.RestoreStack
 
                 ; -----------------------------------------
-                ; Крутое правое ядро
-                ; Подготовка длины по строкам и половинной ошибки.
+                ; крутое правое ядро
+                ; подготовка длины по строкам и половинной ошибки.
 SteepRight:     LD E, A
                 LD A, D
                 LD B, D
                 SRL A
                 EX AF, AF'
-                ; Обновление opcode выбранного правого крутого ядра.
-                LD A, (@ActionLineRasterState.PixelOpcode)
-                LD (@Action.DrawLinearLine.ApplyDownRight), A
-                LD A, (@ActionLineRasterState.BranchOpcode)
-                LD (@Action.DrawLinearLine.RightDownBound), A
-                ; Чтение и запись текущего пиксельного байта до продвижения на следующую строку.
+                ; обновление opcode выбранного правого крутого ядра.
+                LD A, (ActionLineRasterState.PixelOpcode)
+                LD (Action.DrawLinearLine.ApplyDownRight), A
+                LD A, (ActionLineRasterState.BranchOpcode)
+                LD (Action.DrawLinearLine.RightDownBound), A
+                ; чтение и запись текущего пиксельного байта до продвижения на следующую строку.
 RightDownPixel: LD A, (HL)
 ApplyDownRight: NOP
                 LD (HL), A
                 ADD HL, SP
-                ; Расчёт ошибки и необходимости продвижения горизонтальной фазы.
+                ; расчёт ошибки и необходимости продвижения горизонтальной фазы.
                 EX AF, AF'
                 SUB E
-                JR NC, @Action.DrawLinearLine.RightDownNext                     ; переход, если ошибка неотрицательна, горизонтальную фазу не менять
+                JR NC, Action.DrawLinearLine.RightDownNext                      ; переход, если ошибка неотрицательна, горизонтальную фазу не менять
 
                 ADD A, D
                 RRC C
-RightDownBound: JR C, @Action.DrawLinearLine.RightDownByte                      ; переход, если горизонтальный шаг требует следующего байта, режим AND меняет opcode проверки Carry на NC
+RightDownBound: JR C, Action.DrawLinearLine.RightDownByte                       ; переход, если горизонтальный шаг требует следующего байта, режим AND меняет opcode проверки Carry на NC
 
 RightDownNext:  EX AF, AF'
-                DJNZ @Action.DrawLinearLine.RightDownPixel
+                DJNZ Action.DrawLinearLine.RightDownPixel
 
-                JP @Action.DrawLinearLine.RestoreStack
+                JP Action.DrawLinearLine.RestoreStack
 
 RightDownByte:  INC L
                 EX AF, AF'
-                DJNZ @Action.DrawLinearLine.RightDownPixel
+                DJNZ Action.DrawLinearLine.RightDownPixel
 
                 ; -----------------------------------------
-                ; Возврат к CPU-стеку
-                ; Восстановление исходного SP перед настоящим RET, временный шаг строки больше не используется.
+                ; возврат к CPU-стеку
+                ; восстановление исходного SP перед настоящим RET, временный шаг строки больше не используется.
 RestoreStack:   LD SP, #0000
                 RET
 

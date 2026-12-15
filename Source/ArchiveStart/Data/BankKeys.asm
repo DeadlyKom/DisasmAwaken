@@ -1,5 +1,5 @@
                 module ArchiveStartBankKeys
-                ; Документация [загрузка файлов BANK](../../../Docs/BankStripArchiveConsumer.md#загрузка)
+                ; документация [загрузка файлов BANK](../../../Docs/BankStripArchiveConsumer.md#загрузка)
 Bank0:          FTrDosFileKey { { "BANK0   " }, #43 }                           ; логическая страница 8
 Bank1:          FTrDosFileKey { { "BANK1   " }, #43 }                           ; логическая страница 9
 Bank2:          FTrDosFileKey { { "BANK2   " }, #43 }                           ; логическая страница 10

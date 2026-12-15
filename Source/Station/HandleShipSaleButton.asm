@@ -1,8 +1,8 @@
                 module Station
                 module HandleShipSaleButton
-                ; Документация [установка цели и немедленное продолжение, Carry события и жёсткий порядок include](../../Docs/TradeButtonActions.md)
+                ; документация [установка цели и немедленное продолжение, Carry события и жёсткий порядок include](../../Docs/TradeButtonActions.md)
                 ; -----------------------------------------
-                ; Установка callback и последовательный вход в SelectSaleMode после общего действия кнопки
+                ; установка callback и последовательный вход в SelectSaleMode после общего действия кнопки
                 ; исходная запись 4, файловые смещения #1CC7..#1CCF
                 ; In:
                 ;   HL входа не параметр, DE индекс новой кнопки, штатно 28, BC сохраняемый контекст, AF полный селектор
@@ -34,13 +34,13 @@
                 ;   проверка полного bitmap отсутствует, путь немедленного продолжения не является доказательством нативной игры
                 ; -----------------------------------------
                 ; переход к установке цели и последующему выбору режима без нового CPU-кадра
-Entry:          JP @Station.HandleShipSaleButton.BindAndSelect
+Entry:          JP .BindAndSelect
 
                 ; выбор адреса SelectSaleMode как следующего callback
-BindAndSelect:  LD HL, @Station.SelectSaleMode.Entry
+.BindAndSelect  LD HL, Station.SelectSaleMode.Entry
                 ; активация кнопки, её выходной Carry проверит физически следующее продолжение режима
-                CALL @Station.ActivateInterfaceCallback.Entry
-                ; JP @Station.SelectSaleMode.Entry, продолжение в SelectSaleMode.asm
+                CALL Station.ActivateInterfaceCallback.Entry
+                ; JP Station.SelectSaleMode.Entry, продолжение в SelectSaleMode.asm
 
                 endmodule
                 endmodule

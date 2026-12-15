@@ -1,14 +1,14 @@
                 module Action
                 module FindPreferredClass7
-                ; Документация [алгоритм и проверка](../../Docs/ActionPreferredRecord.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPreferredRecord.md)
                 ; -----------------------------------------
-                ; Поиск опорного класса 7 с продолжением к классу 5 при отсутствии
+                ; поиск опорного класса 7 с продолжением к классу 5 при отсутствии
                 ; исходная запись 17, окно ACTION C000..FFFF, физический банк 0, смещения #9541..#954A
                 ; In:
                 ;   HL задаёт L нового слова только для CheckPreferredRandomWord, DE задаёт сохраняемый E, BC не задаёт аргумента
                 ;   AF задаёт выбранный байт опоры для ApplyPreferredToClass18 и двух ContinuePreferred, его F также сохраняется через обмен AF
                 ;   ACTION банка 0 доступен, действуют договоры FindRecordByCode, RecordIYToIndex и ResetRecordUpdateBases
-                ;   исходное непосредственное слово LD HL,nn по F573 равно нулю, три Base доступны для записи
+                ;   исходное непосредственное слово LD HL, nn по F573 равно нулю, три Base доступны для записи
                 ;   достижимы подходящие активные записи либо маркер, CPU-стек не пересекает список, код и состояния, шесть дополнительных байтов доступны
                 ;   только основной вход может вызвать NextRandomWord2, Stream2 доступен для записи, IRQ не вмешиваются
                 ; Out:
@@ -33,14 +33,14 @@
                 ;   StatusCode является числовым полицейским статусом по 9BCD, тот же полный байт возвращается на станцию для подписи и штрафов
                 ;   [перенос и использование полицейского статуса](../../Docs/PlayerSavedFields.md) подтверждают назначение этого байта
                 ; -----------------------------------------
-                ; Поиск первого активного класса 7, если предыдущий приоритет не дал опоры.
-Entry:          LD D, @ActionFilterClassConst.Class7
-                CALL @Action.FindRecordByCode.Entry
-                JR Z, @Action.FindPreferredClass5.Entry                         ; переход, если класс 7 не найден, проверить класс 5
+                ; поиск первого активного класса 7, если предыдущий приоритет не дал опоры.
+Entry:          LD D, ActionFilterClassConst.Class7
+                CALL Action.FindRecordByCode.Entry
+                JR Z, Action.FindPreferredClass5.Entry                          ; переход, если класс 7 не найден, проверить класс 5
 
-                ; Расчёт индекса найденного IY с сохранением исходного HL.
-                CALL @Action.RecordIYToIndex.Entry
-                ; JP @Action.ContinuePreferredClass7.Entry, продолжение в ContinuePreferredClass7.asm
+                ; расчёт индекса найденного IY с сохранением исходного HL.
+                CALL Action.RecordIYToIndex.Entry
+                ; JP Action.ContinuePreferredClass7.Entry, продолжение в ContinuePreferredClass7.asm
 
                 endmodule
                 endmodule

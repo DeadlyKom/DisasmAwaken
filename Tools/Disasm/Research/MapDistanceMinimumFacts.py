@@ -3,16 +3,16 @@ FUNCTIONS={0xC653:('UpdateMapDistanceMinimum','Обновление миниму
 DOCUMENTS={('Map',0xC653):('MapDistanceMinimum','оборачиваемые разности, строгое сравнение и самомодифицируемый минимум')}
 LABELS={('Map',0xC65B):'AbsoluteX',('Map',0xC663):'Measure'}
 CONTRACTS={('Map',0xC653):(
- ['HL - адрес двух последовательных байтов X,Y, DE - D целевой Y, E целевой X',
-  'MapDistanceState.Minimum содержит текущее беззнаковое слово минимума в операнде LD DE,nn',
+ ['HL - адрес двух последовательных байтов X, Y, DE - D целевой Y, E целевой X',
+  'MapDistanceState.Minimum содержит текущее беззнаковое слово минимума в операнде LD DE, nn',
   'KARTA выбран и доступен для самомодификации, обычный стек доступен',
   'при подсчёте R отсутствуют принятые IRQ и NMI'],
  ['dx=(X-E)&FF, dy=(Y-D)&FF, их модули берутся после знаковой интерпретации байтов',
   'q=abs(dx)^2+abs(dy)^2, 0<=q<=32768, сумма помещается в слово',
   'Carry=1 и Minimum=q только при q<входного Minimum, иначе Carry=0 и Minimum сохранён',
   'HL=входной HL+1 modulo 65536, DE и BC сохранены, AF - A=high(abs(dx)^2)',
-  'при отказе F точно соответствует SBC HL,DE для q-Minimum с Carry=0',
-  'при обновлении S,Z,P/V остаются от q-Minimum, H=N=0, Carry=1, биты 5 и 3 берутся из A',
+  'при отказе F точно соответствует SBC HL, DE для q-Minimum с Carry=0',
+  'при обновлении S, Z, P/V остаются от q-Minimum, H=N=0, Carry=1, биты 5 и 3 берутся из A',
   "HL'=q при обновлении, иначе (q-Minimum)&FFFF, DE'=входной Minimum, B'=0, C' сохранён",
   "AF' - A'=high(abs(dy)^2), F' соответствует логическим флагам low(abs(dy)^2), H=N=Carry=0",
   'IX, IY, I и IFF сохранены, SP обычного возврата равен входному SP+2'],

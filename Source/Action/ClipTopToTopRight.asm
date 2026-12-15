@@ -1,8 +1,8 @@
                 module Action
                 module ClipTopToTopRight
-                ; Документация [алгоритм и проверка](../../Docs/ActionClipCases.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClipCases.md)
                 ; -----------------------------------------
-                ; Отсечение ребра, первая точка сверху, вторая сверху справа
+                ; отсечение ребра, первая точка сверху, вторая сверху справа
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #60BE..#60C8
                 ; In:
                 ;   FirstPoint и SecondPoint содержат согласованные signed16 координаты и парные ClipCode зон имени функции
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   порядок пересечений, углов, второй точки и отметок задаётся всеми явными условиями этого входа в ActionClipCases.md
                 ;   OutputSize увеличен на два за каждую добавленную точку, SeenFlags меняется только установкой младших четырёх битов
-                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера,4, DE=C993
+                ;   при обычном полном возврате через C993 A=OutputSize, F от CP размера, 4, DE=C993
                 ;   при специальном возврате через ExitClipContour HL=CA5B, BC=00C8, AF=C989
                 ;   при обычном возврате HL, BC, AF' и IX определяются точной последовательностью договоров помощников, числовая композиция приведена в ReferenceActionClipping.py
                 ;   HL', DE', BC', IY, I, IM, IFF и paging сохраняются, SP после полного возврата равен входному SP+8, R меняется
@@ -26,13 +26,13 @@
                 ;   точное приращение R и время, все совместные входы, IRQ, сборка и нативный вывод не доказаны
                 ; -----------------------------------------
                 ; вход таблицы, первая точка сверху, вторая сверху справа
-Entry:          LD HL, @ActionClipCasesState.SeenFlags
+Entry:          LD HL, ActionClipCasesState.SeenFlags
                 ; проверка прежней отметки, верхний правый угол
-                BIT @ActionClipSeenBits.TopRight, (HL)
-                JP NZ, @Action.AppendTopRightClipCorner.Entry                   ; переход, если верхний правый угол уже отмечен, запросить его добавление
+                BIT ActionClipSeenBits.TopRight, (HL)
+                JP NZ, Action.AppendTopRightClipCorner.Entry                    ; переход, если верхний правый угол уже отмечен, запросить его добавление
 
                 ; сохранение отметки этого угла, условие от предыдущего BIT остаётся действительным
-                SET @ActionClipSeenBits.TopRight, (HL)
+                SET ActionClipSeenBits.TopRight, (HL)
                 RET
 
                 endmodule

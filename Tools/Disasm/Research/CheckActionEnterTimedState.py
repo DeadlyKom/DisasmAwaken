@@ -42,7 +42,7 @@ def check_near_motion_callers(baseline, flat):
     assert panel_prefix == disk[panel_offset:panel_offset + len(panel_prefix)]
     assert panel_prefix == bytes.fromhex('3E11 CD1BAB 2ABF9B ED5BBD9B 06FF C342F1')
     panel_source = (ROOT / 'Source/Action/RefreshFlightPanel.asm').read_text(encoding='utf-8')
-    assert 'JP @Controls.DrawBcdCounter.Entry' in panel_source
+    assert 'JP Controls.DrawBcdCounter.Entry' in panel_source
     for row in incoming:
         if row['pc'] == 0x616F and row['region'] == 'Action':
             row.update(target_region='Controls', page=1, preceding_page_select_bytes=panel_prefix.hex())

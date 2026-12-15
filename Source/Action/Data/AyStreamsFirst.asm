@@ -1,5 +1,5 @@
                 module ActionAyStreams
-                ; Документация [строки звуковых потоков](../../../Docs/ActionAyStreams.md)
+                ; документация [строки звуковых потоков](../../../Docs/ActionAyStreams.md)
                 assert $ == #ED8F
 EventBit1Row00: FActionAyFrame {
                     #14,                                                        ; ToneLow, младший байт периода

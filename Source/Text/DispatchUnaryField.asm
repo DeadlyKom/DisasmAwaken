@@ -1,9 +1,9 @@
                 module Text
                 module DispatchUnaryField
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [таблицы, первое совпадение y и стек ошибки](../../Docs/FieldDispatchers.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [таблицы, первое совпадение y и стек ошибки](../../Docs/FieldDispatchers.md)
                 ; -----------------------------------------
-                ; Выбор одного из семи унарных обработчиков по байту поля
+                ; выбор одного из семи унарных обработчиков по байту поля
                 ; исходная запись 5, файловые смещения #07B6..#07C2
                 ; In:
                 ;   BC - C сохраняемый контекст, IX - читаемый байт символа поля, CPU-стек допускает CALL FindToken
@@ -24,13 +24,13 @@
                 ;   вход передаёт управление DispatchToken настоящим JP, последовательного продолжения в следующем файле нет
                 ; -----------------------------------------
                 ; чтение символа поля перед поиском записи выбранной таблицы
-Entry:          LD A, (IX + @ScriptConst.Cursor)
+Entry:          LD A, (IX + ScriptConst.Cursor)
                 INC IX
                 ; выбор якоря за одной записью до соответствующей таблицы полей
-                LD HL, @ScriptTables.UnaryAnchor
+                LD HL, ScriptTables.UnaryAnchor
                 ; выбор числа физических записей, поиск остановится на первом совпадении
-                LD B, @ScriptConst.UnaryCount
-                JP @Text.DispatchToken.Entry
+                LD B, ScriptConst.UnaryCount
+                JP Text.DispatchToken.Entry
 
                 endmodule
                 endmodule

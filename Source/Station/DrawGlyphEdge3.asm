@@ -1,7 +1,7 @@
                 module Station
                 module DrawGlyphEdge3
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
                 ; XOR строк глифа, сдвиг вправо на 3 пикселей, только крайний байт экрана
                 ; исходная запись 4, файловые смещения #53B0..#5401
@@ -30,7 +30,7 @@ Entry:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -39,7 +39,7 @@ Rows7:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -48,7 +48,7 @@ Rows6:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -57,7 +57,7 @@ Rows5:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -66,7 +66,7 @@ Rows4:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -75,7 +75,7 @@ Rows3:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -84,7 +84,7 @@ Rows2:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 INC E
@@ -93,11 +93,11 @@ Rows1:          LD A, (DE)
                 RRA
                 RRA
                 RRA
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 XOR (HL)
                 LD (HL), A
                 EXX
-                JP @Station.ReturnGlyph.Entry
+                JP Station.ReturnGlyph.Entry
 
                 endmodule
                 endmodule

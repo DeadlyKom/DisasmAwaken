@@ -1,7 +1,7 @@
                 module LargeEffectFrames
-                ; Документация [таблицы и кадры](../../../Docs/VoxelPhysicalResources.md)
+                ; документация [таблицы и кадры](../../../Docs/VoxelPhysicalResources.md)
                 assert $ == #C400
-                ; Кадр 0, 20 строк по 32 байтов.
+                ; кадр 0, 20 строк по 32 байтов.
 Frame00:        FEffectByteRow32 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -682,7 +682,7 @@ F00R19:         FEffectByteRow32 {
                     #00,                                                        ; Pair30
                     #00                                                         ; Pair31
                 }
-                ; Кадр 1, 20 строк по 32 байтов.
+                ; кадр 1, 20 строк по 32 байтов.
 Frame01:        FEffectByteRow32 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -1363,7 +1363,7 @@ F01R19:         FEffectByteRow32 {
                     #00,                                                        ; Pair30
                     #00                                                         ; Pair31
                 }
-                ; Кадр 2, 20 строк по 32 байтов.
+                ; кадр 2, 20 строк по 32 байтов.
 Frame02:        FEffectByteRow32 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -2044,7 +2044,7 @@ F02R19:         FEffectByteRow32 {
                     #00,                                                        ; Pair30
                     #00                                                         ; Pair31
                 }
-                ; Кадр 3, 20 строк по 32 байтов.
+                ; кадр 3, 20 строк по 32 байтов.
 Frame03:        FEffectByteRow32 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -2725,7 +2725,7 @@ F03R19:         FEffectByteRow32 {
                     #00,                                                        ; Pair30
                     #00                                                         ; Pair31
                 }
-                ; Кадр 4, 20 строк по 32 байтов.
+                ; кадр 4, 20 строк по 32 байтов.
 Frame04:        FEffectByteRow32 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -3406,7 +3406,7 @@ F04R19:         FEffectByteRow32 {
                     #00,                                                        ; Pair30
                     #00                                                         ; Pair31
                 }
-                ; Кадр 5, 20 строк по 32 байтов.
+                ; кадр 5, 20 строк по 32 байтов.
 Frame05:        FEffectByteRow32 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -4087,7 +4087,7 @@ F05R19:         FEffectByteRow32 {
                     #00,                                                        ; Pair30
                     #00                                                         ; Pair31
                 }
-                ; Кадр 6, 20 строк по 32 байтов.
+                ; кадр 6, 20 строк по 32 байтов.
 Frame06:        FEffectByteRow32 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01
@@ -4768,7 +4768,7 @@ F06R19:         FEffectByteRow32 {
                     #8F,                                                        ; Pair30
                     #05                                                         ; Pair31
                 }
-                ; Кадр 7, 20 строк по 32 байтов.
+                ; кадр 7, 20 строк по 32 байтов.
 Frame07:        FEffectByteRow32 {
                     #00,                                                        ; Pair00
                     #00,                                                        ; Pair01

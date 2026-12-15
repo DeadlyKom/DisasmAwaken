@@ -1,9 +1,9 @@
                 module Station
                 module UpdateEquipmentHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
                 ; -----------------------------------------
-                ; Обновление XOR-полосы оснащения корабля с сохранением номера только по Z=0
+                ; обновление XOR-полосы оснащения корабля с сохранением номера только по Z=0
                 ; исходная запись 4, файловые смещения #14BC..#14CB
                 ; In:
                 ;   IX - допустимая FInterfaceItem оснащения корабля, подготовлены указатель, шрифт, таблицы адресации и банковое XOR-ядро
@@ -33,17 +33,17 @@
                 ;   DrawEquipmentList записывает счётчик попыток с маркером 80 в старший операнд 7212, после отказа заголовка он равен нулю
                 ; -----------------------------------------
                 ; выбор отступа 27 пикселей и текущего EquipmentListState.RowCount, исходно 30
-Entry:          LD DE, @PanelHoverConst.IndentedRows
+Entry:          LD DE, PanelHoverConst.IndentedRows
                 ; выбор точного рисователя, который должен быть последним в списке
-                LD HL, @Station.DrawEquipmentList.Entry
+                LD HL, Station.DrawEquipmentList.Entry
                 ; чтение изменяемого номера прежней XOR-полосы, FF означает её отсутствие
                 LD A, #FF
                 ; проверка положения указателя и обновление полосы через UpdateRowHover
-                CALL @Station.UpdateRowHover.Entry
+                CALL Station.UpdateRowHover.Entry
                 RET Z                                                           ; выход, если UpdateRowHover вернул Z=1, сохранить прежний номер
 
                 ; сохранение полного результата A только по Z=0, нулевая строка тоже допустима
-                LD (@ScriptSelection.EquipmentRow), A
+                LD (ScriptSelection.EquipmentRow), A
                 RET
 
                 endmodule

@@ -1,8 +1,8 @@
                 module Action
                 module HandleSelectedRecordProximity
-                ; Документация [алгоритм и проверка](../../Docs/ActionSelectedRecordProximity.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionSelectedRecordProximity.md)
                 ; -----------------------------------------
-                ; Проверка выбранной записи, резервный поиск класса 8 и обработка близости
+                ; проверка выбранной записи, резервный поиск класса 8 и обработка близости
                 ; исходная запись 17, адреса F04A..F074
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает текущую FActionRecord
@@ -70,34 +70,34 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Выбор адреса по полному байтовому индексу ProximityIndex, ограничение числом исходных слотов отсутствует.
-Entry:          LD A, (IX + @FActionRecord.ProximityIndex)
-                CALL @Action.SelectRecordByIndex.Entry
-                ; Проверка доступности выбранной записи по полному старшему байту первой компоненты.
-                LD A, (IY + @FActionRecord.Components.Component0.High)
-                CP @ActionReuseConst.ReusableHigh
-                JP Z, @Action.SelectClass8ForRecord.Entry                       ; переход, если старший байт выбранной первой компоненты равен 80, выполнить резервный поиск класса 8
+                ; выбор адреса по полному байтовому индексу ProximityIndex, ограничение числом исходных слотов отсутствует.
+Entry:          LD A, (IX + FActionRecord.ProximityIndex)
+                CALL Action.SelectRecordByIndex.Entry
+                ; проверка доступности выбранной записи по полному старшему байту первой компоненты.
+                LD A, (IY + FActionRecord.Components.Component0.High)
+                CP ActionReuseConst.ReusableHigh
+                JP Z, Action.SelectClass8ForRecord.Entry                        ; переход, если старший байт выбранной первой компоненты равен 80, выполнить резервный поиск класса 8
 
-                ; Проверка полного класса выбранной записи относительно требуемого ProximityClass.
-                LD A, (IY + @FActionRecord.ClassCode)
-                CP (IX + @FActionRecord.ProximityClass)
-                JP NZ, @Action.SelectClass8ForRecord.Entry                      ; переход, если полный ClassCode не совпал с ProximityClass, выполнить резервный поиск класса 8
+                ; проверка полного класса выбранной записи относительно требуемого ProximityClass.
+                LD A, (IY + FActionRecord.ClassCode)
+                CP (IX + FActionRecord.ProximityClass)
+                JP NZ, Action.SelectClass8ForRecord.Entry                       ; переход, если полный ClassCode не совпал с ProximityClass, выполнить резервный поиск класса 8
 
-                ; Расчёт максимума старших байтов модулей трёх обёрнутых разностей выбранной и текущей записей.
-                CALL @Action.MaxRecordDeltaHigh.Entry
-                ; Проверка близости по общему порогу модулей меньше 512.
-                CP @ActionClass18ProximityConst.NearLimit
-                JR NC, @Action.HandleSelectedRecordProximity.StepFar            ; переход, если максимальный старший байт не меньше двух, подвести фазовые коды к выбранной записи
+                ; расчёт максимума старших байтов модулей трёх обёрнутых разностей выбранной и текущей записей.
+                CALL Action.MaxRecordDeltaHigh.Entry
+                ; проверка близости по общему порогу модулей меньше 512.
+                CP ActionClass18ProximityConst.NearLimit
+                JR NC, .StepFar                                                 ; переход, если максимальный старший байт не меньше двух, подвести фазовые коды к выбранной записи
 
-                ; Обновление выбранного ReuseByte, сброс только бита 2 с сохранением всех остальных разрядов.
-                RES @ActionSelectedRecordProximityConst.ClearedReuseBit, (IY + @FActionRecord.ReuseByte)
-                ; Освобождение текущей записи с внешним RET, при совпадении указателей её ReuseByte окончательно станет FF.
-                JP @Action.MarkRecordForReuse.Entry
+                ; обновление выбранного ReuseByte, сброс только бита 2 с сохранением всех остальных разрядов.
+                RES ActionSelectedRecordProximityConst.ClearedReuseBit, (IY + FActionRecord.ReuseByte)
+                ; освобождение текущей записи с внешним RET, при совпадении указателей её ReuseByte окончательно станет FF.
+                JP Action.MarkRecordForReuse.Entry
 
-                ; Подвод двух фазовых кодов текущей записи через настоящую цепочку геометрии и шага.
-StepFar:        CALL @Action.StepCodesTowardRecord.Entry
-                ; Передача общему подготовителю смещений с исходным внешним CPU-стеком.
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; подвод двух фазовых кодов текущей записи через настоящую цепочку геометрии и шага.
+.StepFar        CALL Action.StepCodesTowardRecord.Entry
+                ; передача общему подготовителю смещений с исходным внешним CPU-стеком.
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

@@ -1,9 +1,9 @@
                 module Station
                 module ParseSettingsLabel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [обратное преобразование значений и самостоятельный стековый выход прокрутки](../../Docs/SettingsParser.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [обратное преобразование значений и самостоятельный стековый выход прокрутки](../../Docs/SettingsParser.md)
                 ; -----------------------------------------
-                ; Преобразование нультерминированной подписи обратно в двухбайтовые настройки по прежнему типу записи
+                ; преобразование нультерминированной подписи обратно в двухбайтовые настройки по прежнему типу записи
                 ; исходная запись 4, файловые смещения #4191..#41CC
                 ; In:
                 ;   HL - сохраняемый контекст, DE - массив двухбайтовых FSettingWord, BC - нультерминированная подпись
@@ -34,49 +34,49 @@ Entry:          PUSH HL
                 ; проверка следующего символа подписи, ноль не преобразуется в настройку
 NextCharacter:  LD A, (BC)
                 AND A
-                JR Z, @Station.ParseSettingsLabel.Finish                        ; переход, если достигнут нулевой ограничитель, вернуть сохранённый HL
+                JR Z, Station.ParseSettingsLabel.Finish                         ; переход, если достигнут нулевой ограничитель, вернуть сохранённый HL
 
                 ; расчёт индекса клавиши относительно первого кода 1D с байтовым вычитанием
-                SUB @KeyboardConst.FirstCode
+                SUB KeyboardConst.FirstCode
                 ; расчёт двухбайтового шага в одном байте, перенос этого удвоения далее теряется
                 ADD A, A
                 ; расчёт младшего адреса от Code1D, только перенос этого сложения добавляется к старшему 96
-                ADD A, @SettingsParseConst.TableLow
+                ADD A, SettingsParseConst.TableLow
                 LD L, A
-                LD A, @SettingsParseConst.TableHigh
+                LD A, SettingsParseConst.TableHigh
                 ADC A, #00
                 LD H, A
                 ; чтение прежнего типа FSettingWord до замены его значения
                 LD A, (DE)
                 ; проверка числовой ветви 0..126
-                CP @SettingsLabelConst.FirstRow
-                JR C, @Station.ParseSettingsLabel.Numeric                       ; переход, если прежний ValueOrRow меньше 7F, вычесть код нуля
+                CP SettingsLabelConst.FirstRow
+                JR C, Station.ParseSettingsLabel.Numeric                        ; переход, если прежний ValueOrRow меньше 7F, вычесть код нуля
 
-                JR Z, @Station.ParseSettingsLabel.CopyKey                       ; переход, если прежний ValueOrRow равен 7F, скопировать клавиатурную пару
+                JR Z, Station.ParseSettingsLabel.CopyKey                        ; переход, если прежний ValueOrRow равен 7F, скопировать клавиатурную пару
 
                 ; проверка конца двух маркеров 80 и 81
-                CP @SettingsParseConst.AfterTags
-                JR NC, @Station.ParseSettingsLabel.CopyKey                      ; переход, если прежний ValueOrRow не меньше 82, скопировать клавиатурную пару
+                CP SettingsParseConst.AfterTags
+                JR NC, Station.ParseSettingsLabel.CopyKey                       ; переход, если прежний ValueOrRow не меньше 82, скопировать клавиатурную пару
 
                 ; проверка символа Y только для прежнего маркерного типа
                 LD A, (BC)
-                CP @SettingsLabelConst.YesChar
-                LD A, @SettingsLabelConst.YesTag
-                JR Z, @Station.ParseSettingsLabel.StoreValue                    ; переход, если символ равен Y, записать маркер 81
+                CP SettingsLabelConst.YesChar
+                LD A, SettingsLabelConst.YesTag
+                JR Z, Station.ParseSettingsLabel.StoreValue                     ; переход, если символ равен Y, записать маркер 81
 
                 ; проверка символа N после исключения Y
                 LD A, (BC)
-                CP @SettingsLabelConst.NoChar
-                LD A, @SettingsLabelConst.NoTag
-                JR Z, @Station.ParseSettingsLabel.StoreValue                    ; переход, если символ равен N, записать маркер 80
+                CP SettingsLabelConst.NoChar
+                LD A, SettingsLabelConst.NoTag
+                JR Z, Station.ParseSettingsLabel.StoreValue                     ; переход, если символ равен N, записать маркер 80
 
                 ; преобразование любого оставшегося символа вычетом 30 без проверки диапазона цифр
 Numeric:        LD A, (BC)
-                SUB @SettingsLabelConst.DigitZero
+                SUB SettingsLabelConst.DigitZero
                 ; обновление только ValueOrRow, следующий KeyMask сохраняется прежним
 StoreValue:     LD (DE), A
                 INC DE
-                JR @Station.ParseSettingsLabel.NextRecord
+                JR Station.ParseSettingsLabel.NextRecord
 
                 ; копирование RowMask и KeyMask вычисленной клавиши в полную FSettingWord
 CopyKey:        LD A, (HL)
@@ -88,7 +88,7 @@ CopyKey:        LD A, (HL)
                 ; переход к следующей двухбайтовой записи и следующему однобайтовому символу
 NextRecord:     INC DE
                 INC BC
-                JR @Station.ParseSettingsLabel.NextCharacter
+                JR Station.ParseSettingsLabel.NextCharacter
 
                 ; восстановление HL после принятого нуля, AF=0054 от AND A
 Finish:         POP HL

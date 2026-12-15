@@ -1,8 +1,8 @@
                 module Action
                 module CreateLinkedMissileRecord
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass17Spawn.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass17Spawn.md)
                 ; -----------------------------------------
-                ; Создание связанной ракеты игрока или персонажа из альтернативных компонент
+                ; создание связанной ракеты игрока или персонажа из альтернативных компонент
                 ; исходная запись 17, перенесённый код банка 5, адреса 60E8..6144
                 ; In:
                 ;   HL и DE числовых аргументов не задают, B задаёт копируемый индекс в Phase0OrLink, C обычный индекс целевой записи
@@ -37,56 +37,56 @@
                 ;   сверены точные регистры, флаги, R, восемь банков, кратность записей и настоящие поисковые и индексные дети
                 ;   полное произведение входов, аппаратные IRQ, время, сборка и нативная игра не проверялись
                 ; -----------------------------------------
-                ; Сохранение начального EffectReserve в исходном операнде до поиска свободной записи.
-Entry:          LD (@ActionClass17SpawnState.InitialParam), A
-                ; Поиск свободного слота с сохранением обеих входных частей BC.
+                ; сохранение начального EffectReserve в исходном операнде до поиска свободной записи.
+Entry:          LD (ActionClass17SpawnState.InitialParam), A
+                ; поиск свободного слота с сохранением обеих входных частей BC.
                 PUSH BC
-                CALL @Action.FindReusableRecord.Entry
+                CALL Action.FindReusableRecord.Entry
                 POP BC
                 RET Z                                                           ; выход, если поиск достиг маркера без свободного слота, начальный параметр уже сохранён
 
-                ; Копирование трёх Components из альтернативного набора в реальную выделенную запись.
-InitializeSlot: EXX
-                LD (IY + @FActionRecord.Components.Component0.Low), L
-                LD (IY + @FActionRecord.Components.Component0.High), H
-                LD (IY + @FActionRecord.Components.Component1.Low), E
-                LD (IY + @FActionRecord.Components.Component1.High), D
-                LD (IY + @FActionRecord.Components.Component2.Low), C
-                LD (IY + @FActionRecord.Components.Component2.High), B
+                ; копирование трёх Components из альтернативного набора в реальную выделенную запись.
+.InitializeSlot EXX
+                LD (IY + FActionRecord.Components.Component0.Low), L
+                LD (IY + FActionRecord.Components.Component0.High), H
+                LD (IY + FActionRecord.Components.Component1.Low), E
+                LD (IY + FActionRecord.Components.Component1.High), D
+                LD (IY + FActionRecord.Components.Component2.Low), C
+                LD (IY + FActionRecord.Components.Component2.High), B
                 EXX
-                ; Обновление исходных нулевых фаз, полей связи, модели и состояния дочерней записи.
+                ; обновление исходных нулевых фаз, полей связи, модели и состояния дочерней записи.
                 XOR A
-                LD (IY + @FActionRecord.ModelOffset), #90
-                LD (IY + @FActionRecord.OffsetPhase0), A
-                LD (IY + @FActionRecord.OffsetPhase1), A
-                LD (IY + @FActionRecord.OffsetPhase2), A
-                LD (IY + @FActionRecord.StateCode), #08
-                LD (IY + @FActionRecord.LinkedIndex), A
-                LD (IY + @FActionRecord.LinkFlags), A
-                ; Сохранение индекса стрелявшего B в Phase0OrLink и индекса цели C в Phase2OrTarget ракеты.
-                LD (IY + @FActionRecord.Phase0OrLink), B
-                LD (IY + @FActionRecord.Phase2OrTarget), C
-                ; Преобразование альтернативного A в начальный Unknown11, альтернативный AF получает 0044 от XOR.
+                LD (IY + FActionRecord.ModelOffset), #90
+                LD (IY + FActionRecord.OffsetPhase0), A
+                LD (IY + FActionRecord.OffsetPhase1), A
+                LD (IY + FActionRecord.OffsetPhase2), A
+                LD (IY + FActionRecord.StateCode), #08
+                LD (IY + FActionRecord.LinkedIndex), A
+                LD (IY + FActionRecord.LinkFlags), A
+                ; сохранение индекса стрелявшего B в Phase0OrLink и индекса цели C в Phase2OrTarget ракеты.
+                LD (IY + FActionRecord.Phase0OrLink), B
+                LD (IY + FActionRecord.Phase2OrTarget), C
+                ; преобразование альтернативного A в начальный Unknown11, альтернативный AF получает 0044 от XOR.
                 EX AF, AF'
-                LD (IY + @FActionRecord.Unknown11), A
-                ; Обновление полного класса 17, изменяемого начального параметра и шага кодов движения.
-                LD (IY + @FActionRecord.ClassCode), #11
-                LD (IY + @FActionRecord.EffectReserve), #00
-                LD (IY + @FActionRecord.TargetCodeStep), #02
-                ; Расчёт адреса обычной целевой записи по входному C без особой обработки FF.
+                LD (IY + FActionRecord.Unknown11), A
+                ; обновление полного класса 17, изменяемого начального параметра и шага кодов движения.
+                LD (IY + FActionRecord.ClassCode), #11
+                LD (IY + FActionRecord.EffectReserve), #00
+                LD (IY + FActionRecord.TargetCodeStep), #02
+                ; расчёт адреса обычной целевой записи по входному C без особой обработки FF.
                 LD A, C
-                CALL @Action.RecordIndexToAddress.Entry
-                ; Расчёт адреса LinkFlags цели и установка флага ракетной атаки до обновления её LinkedIndex.
+                CALL Action.RecordIndexToAddress.Entry
+                ; расчёт адреса LinkFlags цели и установка флага ракетной атаки до обновления её LinkedIndex.
                 LD A, L
                 ADD A, #0C
                 LD L, A
-                SET @ActionArrivalConst.RocketAttackBit, (HL)
-                ; Преобразование созданного адреса IY в обычный индекс и запись обратной ссылки у цели.
+                SET ActionArrivalConst.RocketAttackBit, (HL)
+                ; преобразование созданного адреса IY в обычный индекс и запись обратной ссылки у цели.
                 DEC L
                 EX DE, HL
-                CALL @Action.RecordIYToIndex.Entry
+                CALL Action.RecordIYToIndex.Entry
                 LD (DE), A
-                ; Установка Carry как результата успешного создания, остальные флаги преобразования индекса сохраняются.
+                ; установка Carry как результата успешного создания, остальные флаги преобразования индекса сохраняются.
                 SCF
                 RET
 

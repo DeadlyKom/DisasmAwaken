@@ -1,8 +1,8 @@
                 module Station
                 module PrintHelpLine
-                ; Документация [банк 7, сохранение экранной страницы, счётчик строк и отключение переноса](../../Docs/StationHelpCalls.md)
+                ; документация [банк 7, сохранение экранной страницы, счётчик строк и отключение переноса](../../Docs/StationHelpCalls.md)
                 ; -----------------------------------------
-                ; Межбанковая печать по индексу таблицы HELP с возвратом банка станции
+                ; межбанковая печать по индексу таблицы HELP с возвратом банка станции
                 ; исходная запись 4, файловые смещения #0C7B..#0C88
                 ; In:
                 ;   HL содержит индекс 0..1023, таблица HELP подготовлена и выполняется договор Help.PrintIndexedLine
@@ -20,12 +20,12 @@
                 ; -----------------------------------------
                 ; выбор банка 7 перед чтением таблицы строк HELP
 Entry:          LD A, #17
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; печать строки по индексу HL, нулевой указатель возвращается без вывода
-                CALL @Help.PrintIndexedLine.Entry
+                CALL Help.PrintIndexedLine.Entry
                 ; возврат банка 0, статус AF печатателя заменяется флагами переключения
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 endmodule

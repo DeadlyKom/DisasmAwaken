@@ -1,9 +1,9 @@
                 module Map
                 module SqrtSquareDiff
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [MapMath.md](../../Docs/MapMath.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [MapMath.md](../../Docs/MapMath.md)
                 ; -----------------------------------------
-                ; Поразрядный целочисленный корень из 16-битной разности D в квадрате, A в квадрате и входного Carry
+                ; поразрядный целочисленный корень из 16-битной разности D в квадрате, A в квадрате и входного Carry
                 ; исходная запись 7, файловые смещения #2554..#257D
                 ; In:
                 ;   DE - D беззнаковый первый аргумент, AF - A второй аргумент и Carry дополнительный заём
@@ -28,31 +28,31 @@ Entry:          PUSH BC
                 PUSH AF
                 ; получение квадрата первого аргумента D
                 LD A, D
-                CALL @Map.LookupSquare.Entry
+                CALL Map.LookupSquare.Entry
                 LD H, D
                 LD L, E
                 ; восстановление второго аргумента A и входного Carry перед его возведением в квадрат
                 POP AF
-                CALL @Map.LookupSquare.Entry
+                CALL Map.LookupSquare.Entry
                 ; расчёт разности квадратов с входным заёмом по модулю 65536
                 SBC HL, DE
                 LD B, #80
                 XOR A
                 ; сохранение постоянной разности для всех восьми пробных разрядов корня
-                LD (@MapState.SqrtTarget), HL
-TryBit:         LD HL, (@MapState.SqrtTarget)
+                LD (MapState.SqrtTarget), HL
+TryBit:         LD HL, (MapState.SqrtTarget)
                 ; расчёт кандидата корня с очередным установленным битом
                 ADD A, B
-                CALL @Map.LookupSquare.Entry
+                CALL Map.LookupSquare.Entry
                 ; проверка, помещается ли квадрат кандидата в сохранённую разность
                 SBC HL, DE
-                JR NC, @Map.SqrtSquareDiff.NextBit                              ; переход, если квадрат кандидата не превышает разность, пробный бит сохраняется
+                JR NC, Map.SqrtSquareDiff.NextBit                               ; переход, если квадрат кандидата не превышает разность, пробный бит сохраняется
 
                 ; отмена пробного бита, квадрат кандидата оказался слишком большим
                 SUB B
                 ; выбор следующего младшего разряда результата
 NextBit:        SRL B
-                JR NC, @Map.SqrtSquareDiff.TryBit                               ; переход, если младший разряд результата ещё не проверен
+                JR NC, Map.SqrtSquareDiff.TryBit                                ; переход, если младший разряд результата ещё не проверен
 
                 POP HL
                 POP DE

@@ -1,9 +1,9 @@
                 module Station
                 module PrintAfterCR
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [поиск и выбор текстовой записи](../../Docs/TextSelection.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [поиск и выбор текстовой записи](../../Docs/TextSelection.md)
                 ; -----------------------------------------
-                ; Пропуск A+1 ограничителей CR и печать следующего текстового потока
+                ; пропуск A+1 ограничителей CR и печать следующего текстового потока
                 ; исходная запись 4, файловые смещения #436E..#4373
                 ; In:
                 ;   HL - начало блока текстовых записей с читаемым запасом поиска
@@ -20,8 +20,8 @@
                 ;   все ограничения поиска, состояния курсора, отказов и завершения вызываемых алгоритмов сохраняются
                 ; -----------------------------------------
                 ; поиск начала текста за требуемым количеством CR перед обычной печатью
-Entry:          CALL @Station.SkipCrRecords.Entry
-                JP @Station.PrintText.Entry
+Entry:          CALL Station.SkipCrRecords.Entry
+                JP Station.PrintText.Entry
 
                 endmodule
                 endmodule

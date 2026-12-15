@@ -1,4 +1,6 @@
 """Прямой обход правого ребра, отдельный отрицательный хвост и последовательное продолжение."""
+from ActionPolygonLeftEdgeFacts import DIVISION_OVERVIEW
+
 FUNCTIONS={0xD3AD:('UpdatePolygonRightEdge','Поиск восходящего правого ребра и вычисление его упакованного шага и дробной ошибки')}
 LOCAL={0xD3B5:'NextRow',0xD3BC:'ReadNextRow',0xD43A:'ExactPositive',0xD456:'ShortPositive',0xD466:'NegativeSlope'}
 FALLTHROUGH=True
@@ -21,8 +23,8 @@ CONTRACTS={('Action',0xD3AD):(
      'DE сохраняет D, E при abs(dx)<Height равен первоначальной Second, при длинном dx>=0 равен (abs(dx) DIV Height) XOR #FF',
      'при длинном dx<0 E равен ((abs(dx) DIV Height) XOR #FF) DIV 2, исходный последний бит объединяется в A через RLA',
      'BC сохраняется',
-     'AF при длинном наклоне содержит A=старший байт упакованного шага и F от последнего ADD A,20',
-     'при коротком dx>=0 A=Height-dx и F от NEG разности dx-Height, при коротком dx<0 A=abs(dx) и F от CP abs(dx),Height',
+     'AF при длинном наклоне содержит A=старший байт упакованного шага и F от последнего ADD A, 20',
+     'при коротком dx>=0 A=Height-dx и F от NEG разности dx-Height, при коротком dx<0 A=abs(dx) и F от CP abs(dx), Height',
      "HL' сохраняет L', H'=Height DIV 2",
      "DE'=(#2000+32*s) AND #FFFF, s=ceil(dx/Height) для ненулевого dx, при dx=0 s=1 с дробной компенсацией, BC' сохраняется",
      "AF', IX и IY сохраняются",
@@ -76,7 +78,8 @@ for number,(start,jump,target) in enumerate(((0xD3DE,0xD3E2,0xD3E5),(0xD3E5,0xD3
     (0xD483,0xD487,0xD48A),(0xD48A,0xD48E,0xD491),(0xD491,0xD495,0xD498),
     (0xD498,0xD49C,0xD49F),(0xD49F,0xD4A3,0xD4A6))):
     LOCAL[target]=('PositiveBit' if number<8 else 'NegativeBit')+str(number%8)
-    COMMENTS[start]=(['Расчёт следующего разряда частного по удвоенному остатку и очередному разряду модуля dx.'],None)
+    if number%8==0:
+        COMMENTS[start]=(list(DIVISION_OVERVIEW),None)
     COMMENTS[jump]=([], 'переход, если пробное вычитание высоты не дало заёма, сохранить уменьшенный остаток')
 
 

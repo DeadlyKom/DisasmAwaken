@@ -1,9 +1,9 @@
                 module Map
                 module PrintVariantLabel
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [XOR-класс ключа, число шагов и байтовое оборачивание номера](../../Docs/VariantLabel.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [XOR-класс ключа, число шагов и байтовое оборачивание номера](../../Docs/VariantLabel.md)
                 ; -----------------------------------------
-                ; Вывод дефиса либо детерминированной буквы и номера варианта ключа
+                ; вывод дефиса либо детерминированной буквы и номера варианта ключа
                 ; исходная запись 7, файловые смещения #08C9..#0907
                 ; In:
                 ;   HL - первое слово ключа, DE - второе слово, AF - A порядковый байт варианта 0..255
@@ -35,8 +35,8 @@
                 ;   bit7 R сохранён, младшие 7 бит увеличены на полный счёт M1 по модулю 128
                 ; -----------------------------------------
                 ; создание начального рабочего FSignatureKey из переданного ключа для воспроизводимой подписи
-Entry:          LD (@SignatureState.WorkKey + FSignatureKey.FirstWord), HL
-                LD (@SignatureState.WorkKey + FSignatureKey.SecondWord), DE
+Entry:          LD (SignatureState.WorkKey + FSignatureKey.FirstWord), HL
+                LD (SignatureState.WorkKey + FSignatureKey.SecondWord), DE
                 ; сохранение порядкового байта в C и байтового счётчика A+1 в B, ноль означает 256 шагов
                 LD C, A
                 INC A
@@ -48,29 +48,29 @@ Entry:          LD (@SignatureState.WorkKey + FSignatureKey.FirstWord), HL
                 XOR H
                 AND #07
                 DEC A
-                JP P, @Map.PrintVariantLabel.TestClass                          ; переход, если исходный XOR-класс был не меньше 1, использовать уменьшенный код
+                JP P, Map.PrintVariantLabel.TestClass                           ; переход, если исходный XOR-класс был не меньше 1, использовать уменьшенный код
 
                 ; приведение исходного класса 0 к той же ветви дефиса, что и класса 1
                 XOR A
-TestClass:      JR NZ, @Map.PrintVariantLabel.NextKeyStep                       ; переход, если исходный класс равен 2..7, выполнить шаги ключа и числовую подпись
+TestClass:      JR NZ, Map.PrintVariantLabel.NextKeyStep                        ; переход, если исходный класс равен 2..7, выполнить шаги ключа и числовую подпись
 
                 ; вывод единственного дефиса для классов 0 и 1 без обновления рабочего ключа
                 LD A, #2D
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 RET
 
                 ; расчёт следующего рабочего ключа, BC со счётчиком и исходным вариантом сохраняется ядром
-NextKeyStep:    CALL @Station.StepSignatureKey.Entry
-                DJNZ @Map.PrintVariantLabel.NextKeyStep
+NextKeyStep:    CALL Station.StepSignatureKey.Entry
+                DJNZ Map.PrintVariantLabel.NextKeyStep
 
                 ; сохранение последней XOR-свёртки в B и расчёт буквы из её младших четырёх разрядов
                 LD B, A
                 AND #0F
                 ADD A, #80
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 ; вывод дефиса между буквой и десятичным номером
                 LD A, #2D
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 ; расчёт байтового номера из старшей тетрады свёртки, единицы и исходного варианта
                 LD A, B
                 AND #F0
@@ -85,7 +85,7 @@ NextKeyStep:    CALL @Station.StepSignatureKey.Entry
                 LD B, #00
                 XOR A
                 ; хвостовая печать номера с исходным адресом возврата вызывающей стороны
-                JP @Station.PrintWord.Entry
+                JP Station.PrintWord.Entry
 
                 endmodule
                 endmodule

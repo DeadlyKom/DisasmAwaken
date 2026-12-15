@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module NextBitmapRowDE
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; переход DE к следующей строке экрана в том же столбце
                 ; In:

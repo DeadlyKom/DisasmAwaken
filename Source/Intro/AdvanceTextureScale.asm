@@ -1,10 +1,10 @@
                 module Intro
                 module AdvanceTextureScale
-                ; Физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Документация [масштаб текстуры](../../Docs/IntroTextureScale.md)
+                ; физические параметры [источники и потребители](../../Docs/IntroPhysicalParameters.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [масштаб текстуры](../../Docs/IntroTextureScale.md)
                 ; -----------------------------------------
-                ; Начальное нарастание масштаба и последующий циклический выбор из таблицы #6C62
+                ; начальное нарастание масштаба и последующий циклический выбор из таблицы #6C62
                 ; исходная запись 3, файловые смещения #0921..#0952
                 ; In:
                 ;   WarmupLeft - счётчик 1..161, RampLevel - уровень 0..63, CycleIndex - индекс 0..39
@@ -33,50 +33,50 @@
                 ; проверка завершения начального изменения масштаба по счётчику в операнде
 Entry:          LD A, #A1
                 DEC A
-                JR NZ, @Intro.AdvanceTextureScale.StoreWarmup                   ; переход, если первый счётчик после уменьшения не равен нулю
+                JR NZ, .StoreWarmup                                             ; переход, если первый счётчик после уменьшения не равен нулю
 
 
                 ; удержание WarmupLeft на единице, замена нуля единицей перед записью операнда
                 INC A
-StoreWarmup:    LD (@IntroScaleState.WarmupLeft), A
+.StoreWarmup    LD (IntroScaleState.WarmupLeft), A
                 ; проверка уже уменьшенного счётчика, исходное значение 2 также направляется в цикл
                 DEC A
-                JR Z, @Intro.AdvanceTextureScale.CycleScale                     ; переход, если первый счётчик достиг единицы и нужен табличный масштаб
+                JR Z, .CycleScale                                               ; переход, если первый счётчик достиг единицы и нужен табличный масштаб
 
 
                 ; расчёт следующего уровня нарастания с насыщением на 63
                 LD A, #00
                 INC A
                 BIT 6, A
-                JR Z, @Intro.AdvanceTextureScale.StoreRamp                      ; переход, если второй счётчик ещё не достиг 64
+                JR Z, .StoreRamp                                                ; переход, если второй счётчик ещё не достиг 64
 
 
                 DEC A
-StoreRamp:      LD (@IntroScaleState.RampLevel), A
+.StoreRamp      LD (IntroScaleState.RampLevel), A
                 ; расчёт номера строки как 39 плюс половина нового уровня с отбрасыванием остатка
                 SRL A
                 ADD A, #27
-                JR @Intro.SelectTexturePointerRow.Entry
+                JR Intro.SelectTexturePointerRow.Entry
 
 
                 ; расчёт следующего индекса таблицы, сначала продвижение, затем чтение нового значения
-CycleScale:     LD A, #00
+.CycleScale     LD A, #00
                 INC A
                 CP #28
-                JR NZ, @Intro.AdvanceTextureScale.StoreCycle                    ; переход, если индекс циклического масштаба ещё не достиг 40
+                JR NZ, .StoreCycle                                              ; переход, если индекс циклического масштаба ещё не достиг 40
 
 
                 ; оборачивание последнего индекса 39 в ноль после увеличения до 40
                 SUB A
-StoreCycle:     LD (@IntroScaleState.CycleIndex), A
+.StoreCycle     LD (IntroScaleState.CycleIndex), A
                 ; чтение отсчёта масштаба и расчёт номера строки 56 плюс исходное значение таблицы
                 LD E, A
                 LD D, #00
-                LD HL, @IntroScaleCycle.P00
+                LD HL, IntroScaleCycle.P00
                 ADD HL, DE
                 LD A, (HL)
                 ADD A, #38
-                ; JP @Intro.SelectTexturePointerRow.Entry, продолжение в SelectTexturePointerRow.asm
+                ; JP Intro.SelectTexturePointerRow.Entry, продолжение в SelectTexturePointerRow.asm
 
                 endmodule
                 endmodule

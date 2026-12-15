@@ -1,8 +1,8 @@
                 module Action
                 module CheckObjectPhaseTransition
-                ; Документация [алгоритм и проверка](../../Docs/ActionPhaseTransition.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPhaseTransition.md)
                 ; -----------------------------------------
-                ; Проверка случайного ожидания и перехода к фазовому смещению записи
+                ; проверка случайного ожидания и перехода к фазовому смещению записи
                 ; исходная запись 17, адреса E935..E97B
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступную FActionRecord
@@ -29,58 +29,58 @@
                 ;   78848 сценариев сравнивают реальные инструкции и поток с независимой формулой, точные регистры, флаги, R, восемь банков и кратность записей
                 ;   полное произведение всех входов, аппаратные IRQ, точные T, сборка и нативный запуск не проверялись
                 ; -----------------------------------------
-                ; Обновление физического потока 5, результат HL используется обеими случайными проверками.
-Entry:          CALL @Action.NextRandomWord5.Entry
-                ; Проверка старшего байта нового слова перед допуском случайного ожидания.
+                ; обновление физического потока 5, результат HL используется обеими случайными проверками.
+Entry:          CALL Action.NextRandomWord5.Entry
+                ; проверка старшего байта нового слова перед допуском случайного ожидания.
                 LD A, H
-                CP @ActionPhaseTransitionConst.RandomHighMin
-                JR C, @Action.CheckObjectPhaseTransition.CheckFirst             ; переход, если H меньше FA, пропустить случайный переход и проверить поля записи
+                CP ActionPhaseTransitionConst.RandomHighMin
+                JR C, .CheckFirst                                               ; переход, если H меньше FA, пропустить случайный переход и проверить поля записи
 
-                ; Проверка младшего байта того же нового слова без повторного вызова генератора.
+                ; проверка младшего байта того же нового слова без повторного вызова генератора.
                 LD A, L
-                CP @ActionPhaseTransitionConst.RandomLowMin
-                JR C, @Action.CheckObjectPhaseTransition.CheckFirst             ; переход, если L меньше EF, пропустить случайный переход и проверить поля записи
+                CP ActionPhaseTransitionConst.RandomLowMin
+                JR C, .CheckFirst                                               ; переход, если L меньше EF, пропустить случайный переход и проверить поля записи
 
-                ; Сохранение текущего состояния перед установкой ожидания 13, последующие проверки не пропускаются.
-                LD A, (IX + @FActionRecord.StateCode)
-                LD (IX + @FActionRecord.SavedStateCode), A
-                LD (IX + @FActionRecord.StateCode), @ActionPhaseTransitionConst.WaitState
-                ; Проверка первого байта, отрицательная половина сворачивается побитовым дополнением.
-CheckFirst:     LD A, (IX + @FActionRecord.ViewPosition.X.High)
+                ; сохранение текущего состояния перед установкой ожидания 13, последующие проверки не пропускаются.
+                LD A, (IX + FActionRecord.StateCode)
+                LD (IX + FActionRecord.SavedStateCode), A
+                LD (IX + FActionRecord.StateCode), ActionPhaseTransitionConst.WaitState
+                ; проверка первого байта, отрицательная половина сворачивается побитовым дополнением.
+.CheckFirst     LD A, (IX + FActionRecord.ViewPosition.X.High)
                 OR A
-                JP P, @Action.CheckObjectPhaseTransition.FoldFirst              ; переход, если бит 7 ViewPosition.X.High сброшен, сравнить исходный байт с порогом
+                JP P, .FoldFirst                                                ; переход, если бит 7 ViewPosition.X.High сброшен, сравнить исходный байт с порогом
 
                 CPL
-                ; Проверка допуска первого свёрнутого байта, допустимы только значения 0 и 1.
-FoldFirst:      CP @ActionPhaseTransitionConst.PairFoldLimit
+                ; проверка допуска первого свёрнутого байта, допустимы только значения 0 и 1.
+.FoldFirst      CP ActionPhaseTransitionConst.PairFoldLimit
                 RET NC                                                          ; выход, если первый свёрнутый байт не меньше 2, сохранить результат случайной проверки
 
-                ; Проверка знака второго байта перед такой же свёрткой без прибавления единицы.
-                LD A, (IX + @FActionRecord.ViewPosition.Y.High)
+                ; проверка знака второго байта перед такой же свёрткой без прибавления единицы.
+                LD A, (IX + FActionRecord.ViewPosition.Y.High)
                 OR A
-                JP P, @Action.CheckObjectPhaseTransition.FoldSecond             ; переход, если бит 7 ViewPosition.Y.High сброшен, сравнить исходный байт с порогом
+                JP P, .FoldSecond                                               ; переход, если бит 7 ViewPosition.Y.High сброшен, сравнить исходный байт с порогом
 
                 CPL
-                ; Проверка допуска второго свёрнутого байта, допустимы только значения 0 и 1.
-FoldSecond:     CP @ActionPhaseTransitionConst.PairFoldLimit
+                ; проверка допуска второго свёрнутого байта, допустимы только значения 0 и 1.
+.FoldSecond     CP ActionPhaseTransitionConst.PairFoldLimit
                 RET NC                                                          ; выход, если второй свёрнутый байт не меньше 2, не менять таймер смещения
 
-                ; Проверка знака третьего байта, для него используется отдельный порог.
-                LD A, (IX + @FActionRecord.ViewPosition.Depth.High)
+                ; проверка знака третьего байта, для него используется отдельный порог.
+                LD A, (IX + FActionRecord.ViewPosition.Depth.High)
                 OR A
-                JP P, @Action.CheckObjectPhaseTransition.FoldThird              ; переход, если бит 7 ViewPosition.Depth.High сброшен, сравнить исходный байт с порогом
+                JP P, .FoldThird                                                ; переход, если бит 7 ViewPosition.Depth.High сброшен, сравнить исходный байт с порогом
 
                 CPL
-                ; Проверка допуска третьего свёрнутого байта, допустимы значения 0..5.
-FoldThird:      CP @ActionPhaseTransitionConst.ThirdFoldLimit
+                ; проверка допуска третьего свёрнутого байта, допустимы значения 0..5.
+.FoldThird      CP ActionPhaseTransitionConst.ThirdFoldLimit
                 RET NC                                                          ; выход, если третий свёрнутый байт не меньше 6, не устанавливать фазовое смещение
 
-                ; Сохранение текущего состояния, в том числе уже установленного 13, перед переходом в 14.
-                LD A, (IX + @FActionRecord.StateCode)
-                LD (IX + @FActionRecord.SavedStateCode), A
-                LD (IX + @FActionRecord.StateCode), @ActionPhaseTransitionConst.RiseState
-                ; Обновление длительности фазового смещения исходным значением 30.
-                LD (IX + @FActionRecord.PhaseMoveTimer), @ActionPhaseTransitionConst.RiseTimer
+                ; сохранение текущего состояния, в том числе уже установленного 13, перед переходом в 14.
+                LD A, (IX + FActionRecord.StateCode)
+                LD (IX + FActionRecord.SavedStateCode), A
+                LD (IX + FActionRecord.StateCode), ActionPhaseTransitionConst.RiseState
+                ; обновление длительности фазового смещения исходным значением 30.
+                LD (IX + FActionRecord.PhaseMoveTimer), ActionPhaseTransitionConst.RiseTimer
                 RET
 
                 endmodule

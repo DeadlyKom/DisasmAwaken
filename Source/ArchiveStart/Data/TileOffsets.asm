@@ -1,5 +1,5 @@
                 module ArchiveStartTileOffsets
-                ; Документация [сетка знакомест](../../../Docs/BankArchiveTileLayers.md)
+                ; документация [сетка знакомест](../../../Docs/BankArchiveTileLayers.md)
 Cell00:         FArchiveTileOffset {
                     #03,                                                        ; X
                     #00                                                         ; Y

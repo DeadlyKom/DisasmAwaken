@@ -1,9 +1,9 @@
                 module Station
                 module RestorePointer
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [указатель и сохранение фона](../../Docs/Pointer.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [указатель и сохранение фона](../../Docs/Pointer.md)
                 ; -----------------------------------------
-                ; Восстановление двух сохранённых байтов каждой видимой строки указателя
+                ; восстановление двух сохранённых байтов каждой видимой строки указателя
                 ; исходная запись 4, файловые смещения #07F3..#0820
                 ; In:
                 ;   при RestoredFlag=0 BackgroundAddr и VisibleRows=1..8 описывают сохранённые строки по BackgroundBase
@@ -28,13 +28,13 @@ Entry:          LD A, #00
 
                 ; пометка фона восстановленным перед копированием его пикселей
                 INC A
-                LD (@PointerState.RestoredFlag), A
+                LD (PointerState.RestoredFlag), A
                 ; восстановление экранного адреса из самоподменяемого слова BackgroundAddr
                 LD DE, #0000
-                LD HL, @PointerConst.BackgroundBase
+                LD HL, PointerConst.BackgroundBase
                 LD C, #FF
                 ; чтение числа строк из того же операнда VisibleRows, который исполняется рисователем
-                LD A, (@PointerState.VisibleRows)
+                LD A, (PointerState.VisibleRows)
                 LD B, A
                 ; восстановление двух сохранённых байтов строки, независимо от правого отсечения рисунка
 RestoreRow:     LDI
@@ -45,18 +45,18 @@ RestoreRow:     LDI
                 INC D
                 LD A, D
                 ; проверка границы восьми пиксельных строк знакоместа
-                AND @PointerConst.Low3Mask
-                JP NZ, @Station.RestorePointer.RestoreNext                      ; переход, если граница знакоместа ещё не достигнута, продолжить восстановление
+                AND PointerConst.Low3Mask
+                JP NZ, Station.RestorePointer.RestoreNext                       ; переход, если граница знакоместа ещё не достигнута, продолжить восстановление
 
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, @Station.RestorePointer.RestoreNext                       ; переход, если перенос младшего адреса уже перевёл в следующую треть
+                JR C, Station.RestorePointer.RestoreNext                        ; переход, если перенос младшего адреса уже перевёл в следующую треть
 
                 LD A, D
-                SUB @PointerConst.CellHeight
+                SUB PointerConst.CellHeight
                 LD D, A
-RestoreNext:    DJNZ @Station.RestorePointer.RestoreRow
+RestoreNext:    DJNZ Station.RestorePointer.RestoreRow
 
                 RET
 

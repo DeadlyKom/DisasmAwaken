@@ -1,8 +1,8 @@
                 module Action
                 module CompareTopRightProducts
-                ; Документация [алгоритм и проверка](../../Docs/ActionClipComparisons.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClipComparisons.md)
                 ; -----------------------------------------
-                ; Вычитание RightProduct из TopProduct с передачей заёма младшего слова
+                ; вычитание RightProduct из TopProduct с передачей заёма младшего слова
                 ; исходная запись 17, банковое окно ACTION банка 0, смещения #6681..#6694
                 ; In:
                 ;   физические TopProduct и RightProduct содержат два 32-битных произведения, значения не изменяются
@@ -10,7 +10,7 @@
                 ; Out:
                 ;   HL содержит старшее слово разности первого произведения и второго с заёмом от младших слов
                 ;   DE сохраняется, BC содержит старшее слово второго произведения
-                ;   A сохраняется, F равен точным флагам последнего SBC HL,BC
+                ;   A сохраняется, F равен точным флагам последнего SBC HL, BC
                 ;   HL', DE', BC', AF', IX и IY сохраняются, I, IM, IFF и paging сохраняются
                 ;   SP после RET равен входному SP+2, RAM и порты не записываются, R увеличивается на 12 по модулю младших семи бит
                 ; Corrupt:
@@ -22,16 +22,16 @@
                 ;   IRQ, сборка и нативный запуск не проверены
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Чтение исходных значений
-                ; Подготовка младших слов произведений к вычитанию.
-Entry:          LD HL, (@ActionClipProductsData.TopProduct.LowWord)
-                LD BC, (@ActionClipProductsData.RightProduct.LowWord)
-                ; Расчёт разности с предварительно очищенным Carry.
+                ; чтение исходных значений
+                ; подготовка младших слов произведений к вычитанию.
+Entry:          LD HL, (ActionClipProductsData.TopProduct.LowWord)
+                LD BC, (ActionClipProductsData.RightProduct.LowWord)
+                ; расчёт разности с предварительно очищенным Carry.
                 OR A
                 SBC HL, BC
-                ; Расчёт старшей разности с заёмом младшего вычитания, загрузки слов не меняют Carry.
-                LD HL, (@ActionClipProductsData.TopProduct.HighWord)
-                LD BC, (@ActionClipProductsData.RightProduct.HighWord)
+                ; расчёт старшей разности с заёмом младшего вычитания, загрузки слов не меняют Carry.
+                LD HL, (ActionClipProductsData.TopProduct.HighWord)
+                LD BC, (ActionClipProductsData.RightProduct.HighWord)
                 SBC HL, BC
                 RET
 

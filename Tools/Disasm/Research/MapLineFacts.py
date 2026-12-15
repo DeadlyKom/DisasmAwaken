@@ -7,13 +7,13 @@ LABELS={('Map',address):label for address,label in (
  (0xD39C,'InitRight'),(0xD3B4,'StepRightX'),(0xD3B9,'ErrorRightX'),(0xD3C2,'ByteRightX'),(0xD3C8,'RowRightX'),(0xD3DC,'ReadRightX'),
  (0xD3E0,'InitRightY'),(0xD3F2,'StepRightY'),(0xD406,'ErrorRightY'),(0xD40F,'MoreRightY'),(0xD413,'ByteRightY'))}
 CONTRACTS={('Map',0xD2EE):(
- ['MapLineWork.Start и Finish содержат два байтовых X,Y, KARTA выбран',
+ ['MapLineWork.Start и Finish содержат два байтовых X, Y, KARTA выбран',
   'MapScreenTables построены, реальные экранные координаты обоих концов и всех промежуточных точек лежат в bitmap',
   'Mode=ClearMode и MaskOffset=ClearMaskLow либо Mode=SetMode/XorMode и MaskOffset=SetMaskLow',
   'тело рисователя и соответствующие два байта выбранного ядра доступны для самомодификации'],
  ['при разных концах концы упорядочиваются по возрастанию Y, при равных Y порядок не меняется',
- 'ровно M=max(abs(dx),dy) пикселей обработаны, начальный включён, последний после упорядочивания исключён',
- 'HL - адрес исключённого конца, DE - D=M, E=min(abs(dx),dy), BC - B=0, C фазовая маска исключённого конца',
+ 'ровно M=max(abs(dx), dy) пикселей обработаны, начальный включён, последний после упорядочивания исключён',
+ 'HL - адрес исключённого конца, DE - D=M, E=min(abs(dx), dy), BC - B=0, C фазовая маска исключённого конца',
  'AF горизонтального ядра содержит A, конечный экранный байт по HL, F от последнего поворота маски, смены '
  'колонки либо строки',
  'AF вертикального ядра относится к расчёту последнего перехода строки, A не является возвращаемым пикселем',

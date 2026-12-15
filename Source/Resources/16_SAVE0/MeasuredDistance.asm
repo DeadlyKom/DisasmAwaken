@@ -1,5 +1,5 @@
                 module Save0MeasuredDistance
-                ; Документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
+                ; документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
                 assert $ == #00CD
                 ; -----------------------------------------
                 ; исходная физическая запись State

@@ -1,9 +1,9 @@
                 module Station
                 module OpenContractPanels
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Восстановление границ и порядка панелей контракта 31, 33, 32
+                ; восстановление границ и порядка панелей контракта 31, 33, 32
                 ; исходная запись 4, файловые смещения #2033..#2044
                 ; In:
                 ;   каждый исходный рисователь содержит актуальный индекс по адресу Entry+1, список и FInterfaceItem допустимы по договору RestoreItemBounds
@@ -26,14 +26,14 @@
                 ;   модель сверяет исходные команды и каждый собственный шаг R, весь 512-байтовый список и исходный код B400 сохранены раздельно
                 ; -----------------------------------------
                 ; восстановление следующей панели в исходной последовательности 31, 33, 32
-Entry:          LD HL, @Station.DrawMissionOfferName.Entry
-                CALL @Station.RestoreItemBounds.Entry
+Entry:          LD HL, Station.DrawMissionOfferName.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 31, 33, 32
-                LD HL, @Station.DrawNewMissionOfferButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawNewMissionOfferButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 31, 33, 32
-                LD HL, @Station.DrawMissionConditions.Entry
-                JP @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawMissionConditions.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

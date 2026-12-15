@@ -1,8 +1,8 @@
                 module Station
                 module DrawGameSettings
-                ; Документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
+                ; документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
                 ; -----------------------------------------
-                ; Рамка установок игры, сброс подсветки и сохранение числа обработанных значений
+                ; рамка установок игры, сброс подсветки и сохранение числа обработанных значений
                 ; исходная запись 4, файловые смещения #18E3..#18FB
                 ; In:
                 ;   GameSettingsPanelState.ItemIndex содержит индекс FInterfaceItem, штатно 42, либо Entry временно содержит C9
@@ -30,20 +30,20 @@
                 ; чтение изменяемого индекса панели установок игры
 Entry:          LD HL, #0000
                 ; рисование рамки и заголовка с подготовкой окна
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; сброс прежней XOR-полосы после замены фона
                 LD A, #FF
-                LD (@PanelHoverState.GameSettingsRow), A
+                LD (PanelHoverState.GameSettingsRow), A
                 ; отключение переноса и выбор колонки игровых значений
-                CALL @Station.SetupGameSettingsText.Entry
+                CALL Station.SetupGameSettingsText.Entry
                 ; чтение полного слова прокрутки установок игры
-                LD HL, (@GameSettingsPanelState.TopRow)
+                LD HL, (GameSettingsPanelState.TopRow)
                 ; RenderRows принимает HL от прокрутки без новой рамки
-RenderRows:     CALL @Station.PrintGameSettingsRows.Entry
+RenderRows:     CALL Station.PrintGameSettingsRows.Entry
                 ; получение альтернативного счётчика обработанных значений
                 EX AF, AF'
                 ; обновление байтового ограничения наведения по обработанным значениям
-                LD (@GameSettingsPanelState.RowCount), A
+                LD (GameSettingsPanelState.RowCount), A
                 RET
 
                 endmodule

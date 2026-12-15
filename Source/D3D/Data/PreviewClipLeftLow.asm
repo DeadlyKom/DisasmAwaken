@@ -1,5 +1,5 @@
                 module PreviewClipLeftLow
-                ; Документация [кэши произведений и разности](../../../Docs/PreviewClipProducts.md)
+                ; документация [кэши произведений и разности](../../../Docs/PreviewClipProducts.md)
                 assert $ == #C2EE
                 ; -----------------------------------------
                 ; исходная физическая запись Value

@@ -1,9 +1,9 @@
                 module Text
                 module PushWordFieldWriter
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [создание указателя, рамка оператора и отдельный вход Store](../../Docs/ScalarWriters.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [создание указателя, рамка оператора и отдельный вход Store](../../Docs/ScalarWriters.md)
                 ; -----------------------------------------
-                ; Создание указателя на писатель суммы денег игрока
+                ; создание указателя на писатель суммы денег игрока
                 ; исходная запись 5, файловые смещения #0642..#0656
                 ; In:
                 ;   Entry принимает HL' следующую позицию стека выражений, доступны два байта записи
@@ -33,23 +33,23 @@
                 ;   тип и адрес поля заданы физической записью игрока, знак и правила операции определяет Operator
                 ; -----------------------------------------
                 ; выбор статического входа Invoke как значения писателя поля
-Entry:          LD DE, @Text.PushWordFieldWriter.Invoke
+Entry:          LD DE, Text.PushWordFieldWriter.Invoke
                 ; добавление адреса Invoke в стек выражений без выполнения записи поля
-                JP @Text.PushExpressionWord.Entry
+                JP Text.PushExpressionWord.Entry
 
                 ; снятие адреса оператора из FFieldInvokeFrame в DE
 Invoke:         POP DE
                 ; выбор Store как возврата оператора
-                LD HL, @Text.PushWordFieldWriter.Store
+                LD HL, Text.PushWordFieldWriter.Store
                 ; замена слова Operator адресом Store, остальная рамка сохраняется
                 PUSH HL
                 ; чтение текущего значения целевого поля в HL перед обменом с адресом оператора
-                LD HL, (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Money)
+                LD HL, (PlayerSaveHeader.Entry + FPlayerSaveHeader.Money)
                 EX DE, HL
                 JP (HL)
 
                 ; сохранение полного слова DE в исходное поле
-Store:          LD (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Money), DE
+Store:          LD (PlayerSaveHeader.Entry + FPlayerSaveHeader.Money), DE
                 RET
 
                 endmodule

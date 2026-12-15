@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module SelectPage
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; переход к аппаратному селектору, выбранному настройкой RUN
                 ; In:

@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module RestoreLayerStack
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; общий выход из трёх исполняемых растровых слоёв
                 ; In:

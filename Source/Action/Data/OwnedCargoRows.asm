@@ -1,5 +1,5 @@
                 module ActionOwnedCargoRows
-                ; Документация [физические пары груза и байтовый поиск](../../../Docs/ActionOwnedCargoPhysicalData.md)
+                ; документация [физические пары груза и байтовый поиск](../../../Docs/ActionOwnedCargoPhysicalData.md)
                 assert $ == #9BD4
                 ; -----------------------------------------
                 ; исходная физическая запись Row00

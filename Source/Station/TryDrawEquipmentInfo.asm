@@ -1,8 +1,8 @@
                 module Station
                 module TryDrawEquipmentInfo
-                ; Документация [LF-описание, сохранённый указатель, полный счётчик и байтовый пропуск](../../Docs/EquipmentInfo.md)
+                ; документация [LF-описание, сохранённый указатель, полный счётчик и байтовый пропуск](../../Docs/EquipmentInfo.md)
                 ; -----------------------------------------
-                ; Условное рисование документации только при точном указателе в списке
+                ; условное рисование документации только при точном указателе в списке
                 ; исходная запись 4, файловые смещения #0D5B..#0D61
                 ; In:
                 ;   HL и BC сохраняемый контекст TestDrawPointer, текущий список имеет исходный ограничитель
@@ -23,11 +23,11 @@
                 ;   временный C9 рисователя добавляет один M1 и потребляет внешний возврат, обычное тело и его IRQ имеют отдельный договор
                 ; -----------------------------------------
                 ; поиск точного указателя рисователя в текущем списке
-Entry:          LD DE, @Station.DrawEquipmentInfo.Entry
-                CALL @Station.TestDrawPointer.Entry
+Entry:          LD DE, Station.DrawEquipmentInfo.Entry
+                CALL Station.TestDrawPointer.Entry
                 RET NZ                                                          ; выход, если точный указатель рисователя отсутствует в списке
 
-                ; JP @Station.DrawEquipmentInfo.Entry, продолжение в DrawEquipmentInfo.asm
+                ; JP Station.DrawEquipmentInfo.Entry, продолжение в DrawEquipmentInfo.asm
 
                 endmodule
                 endmodule

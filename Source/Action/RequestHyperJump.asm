@@ -1,9 +1,9 @@
                 module Action
                 module RequestHyperJump
-                ; Документация [запрос гиперперехода и расход до сравнения контекстов](../../Docs/ActionHyperJump.md)
-                ; Документация [физический байт стоимости](../../Docs/ActionNewsOrdersAndJumpCost.md)
+                ; документация [запрос гиперперехода и расход до сравнения контекстов](../../Docs/ActionHyperJump.md)
+                ; документация [физический байт стоимости](../../Docs/ActionNewsOrdersAndJumpCost.md)
                 ; -----------------------------------------
-                ; Проверка гиперследа, списание выбранного запаса и перенос пятибайтового контекста перед перезагрузкой ACTION
+                ; проверка гиперследа, списание выбранного запаса и перенос пятибайтового контекста перед перезагрузкой ACTION
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 70F6..7175
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, CommandDelay должен быть нулём, HyperTrail.Value=FF запрещает действие
@@ -32,90 +32,90 @@
                 ;   сверены регистры кроме R и тактов, все банки RAM и кратность записей, принятые пути остановлены непосредственно перед сообщением по 7176
                 ;   настоящий подготовитель с выводом сообщения, 256 потребителями и полными задержками проверен отдельно, TR-DOS и нативная игра не исполнялись
                 ; -----------------------------------------
-                ; Проверка задержки перед запросом гиперперехода.
-Entry:          LD A, (@ActionMissileLaunchState.CommandDelay)
+                ; проверка задержки перед запросом гиперперехода.
+Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 AND A
                 RET NZ                                                          ; выход, если CommandDelay ненулевой, сохранить состояние
 
-                ; Проверка полного кода HyperTrail.Value, только FF запрещает действие.
-                LD A, (@ActionShipEquipment.HyperTrail.Value)
+                ; проверка полного кода HyperTrail.Value, только FF запрещает действие.
+                LD A, (ActionShipEquipment.HyperTrail.Value)
                 INC A
                 RET Z                                                           ; выход, если HyperTrail.Value равен FF, запас сохранить
 
-                ; Выбор маршрута расхода через существующий операнд Selector, исходный байт сравнения равен 00.
-                LD A, (@ActionPreferredByteState.Value.Preferred)
+                ; выбор маршрута расхода через существующий операнд Selector, исходный байт сравнения равен 00.
+                LD A, (ActionPreferredByteState.Value.Preferred)
                 CP #00
-                JP Z, @Action.RequestHyperJump.TryFallback                      ; переход, если Preferred равен Selector, попробовать одинарную стоимость из Fallback
+                JP Z, Action.RequestHyperJump.TryFallback                       ; переход, если Preferred равен Selector, попробовать одинарную стоимость из Fallback
 
-                ; Расчёт двойной стоимости в слове DE, удвоение не оборачивается по байту.
-                LD A, (@ActionHyperJumpCost.Value.Cost)
+                ; расчёт двойной стоимости в слове DE, удвоение не оборачивается по байту.
+                LD A, (ActionHyperJumpCost.Value.Cost)
                 LD E, A
                 LD D, #00
-                LD A, (@ActionPreferredByteState.Value.Preferred)
+                LD A, (ActionPreferredByteState.Value.Preferred)
                 LD L, A
                 LD H, #00
                 OR A
                 RL E
                 RL D
-                ; Проверка доступного Preferred 16-битным вычитанием с предварительно очищенным Carry.
+                ; проверка доступного Preferred 16-битным вычитанием с предварительно очищенным Carry.
                 XOR A
                 SBC HL, DE
-                JP NC, @Action.RequestHyperJump.SpendPreferred                  ; переход, если Preferred покрывает двойную стоимость, записать остаток
+                JP NC, Action.RequestHyperJump.SpendPreferred                   ; переход, если Preferred покрывает двойную стоимость, записать остаток
 
                 RET
 
-                ; Списание Preferred до любого сравнения контекстов, последующий ранний выход расход не отменяет.
+                ; списание Preferred до любого сравнения контекстов, последующий ранний выход расход не отменяет.
 SpendPreferred: LD A, L
-                LD (@ActionPreferredByteState.Value.Preferred), A
-                JP @Action.RequestHyperJump.CompareContexts
+                LD (ActionPreferredByteState.Value.Preferred), A
+                JP Action.RequestHyperJump.CompareContexts
 
-                ; Расчёт одинарной стоимости и проверка Fallback 16-битным вычитанием.
-TryFallback:    LD A, (@ActionHyperJumpCost.Value.Cost)
+                ; расчёт одинарной стоимости и проверка Fallback 16-битным вычитанием.
+TryFallback:    LD A, (ActionHyperJumpCost.Value.Cost)
                 LD E, A
                 LD D, #00
-                LD A, (@ActionPreferredByteState.Value.Fallback)
+                LD A, (ActionPreferredByteState.Value.Fallback)
                 LD L, A
                 LD H, #00
                 XOR A
                 SBC HL, DE
-                JP NC, @Action.RequestHyperJump.SpendFallback                   ; переход, если Fallback покрывает стоимость, записать остаток
+                JP NC, Action.RequestHyperJump.SpendFallback                    ; переход, если Fallback покрывает стоимость, записать остаток
 
                 RET
 
-                ; Списание Fallback до сравнения пятибайтовых контекстов.
+                ; списание Fallback до сравнения пятибайтовых контекстов.
 SpendFallback:  LD A, L
-                LD (@ActionPreferredByteState.Value.Fallback), A
-                ; Проверка первого слова соседних пятибайтовых контекстов после уже выполненного расхода.
-CompareContexts:LD HL, (@ActionOtherContext.Value.OtherFirst)
-                LD DE, (@ActionParameterSeeds.Value.SeedFirst)
+                LD (ActionPreferredByteState.Value.Fallback), A
+                ; проверка первого слова соседних пятибайтовых контекстов после уже выполненного расхода.
+CompareContexts:LD HL, (ActionOtherContext.Value.OtherFirst)
+                LD DE, (ActionParameterSeeds.Value.SeedFirst)
                 XOR A
                 SBC HL, DE
-                JP NZ, @Action.RequestHyperJump.CopyContext                     ; переход, если первые слова различаются, скопировать новый контекст
+                JP NZ, Action.RequestHyperJump.CopyContext                      ; переход, если первые слова различаются, скопировать новый контекст
 
-                ; Проверка второго слова контекстов, Carry от равного предыдущего вычитания сброшен.
-                LD HL, (@ActionOtherContext.Value.OtherSecond)
-                LD DE, (@ActionParameterSeeds.Value.SeedSecond)
+                ; проверка второго слова контекстов, Carry от равного предыдущего вычитания сброшен.
+                LD HL, (ActionOtherContext.Value.OtherSecond)
+                LD DE, (ActionParameterSeeds.Value.SeedSecond)
                 XOR A
                 SBC HL, DE
-                JP NZ, @Action.RequestHyperJump.CopyContext                     ; переход, если вторые слова различаются, скопировать новый контекст
+                JP NZ, Action.RequestHyperJump.CopyContext                      ; переход, если вторые слова различаются, скопировать новый контекст
 
-                ; Проверка пятого байта при двух совпавших словах.
-                LD A, (@ActionParameterSeeds.Value.StepControl)
+                ; проверка пятого байта при двух совпавших словах.
+                LD A, (ActionParameterSeeds.Value.StepControl)
                 LD B, A
-                LD A, (@ActionContextIndex.Value.PlanetIndex)
+                LD A, (ActionContextIndex.Value.PlanetIndex)
                 SBC A, B
-                JP NZ, @Action.RequestHyperJump.CopyContext                     ; переход, если пятые байты различаются, скопировать новый контекст
+                JP NZ, Action.RequestHyperJump.CopyContext                      ; переход, если пятые байты различаются, скопировать новый контекст
 
                 RET
 
-                ; Копирование всех пяти байтов второго контекста в первый перед подготовителем перезагрузки.
-CopyContext:    LD HL, (@ActionOtherContext.Value.OtherFirst)
-                LD (@ActionParameterSeeds.Value.SeedFirst), HL
-                LD HL, (@ActionOtherContext.Value.OtherSecond)
-                LD (@ActionParameterSeeds.Value.SeedSecond), HL
-                LD A, (@ActionContextIndex.Value.PlanetIndex)
-                LD (@ActionParameterSeeds.Value.StepControl), A
-                ; JP @Action.PrepareHyperJumpRelay.Entry, продолжение в PrepareHyperJumpRelay.asm
+                ; копирование всех пяти байтов второго контекста в первый перед подготовителем перезагрузки.
+CopyContext:    LD HL, (ActionOtherContext.Value.OtherFirst)
+                LD (ActionParameterSeeds.Value.SeedFirst), HL
+                LD HL, (ActionOtherContext.Value.OtherSecond)
+                LD (ActionParameterSeeds.Value.SeedSecond), HL
+                LD A, (ActionContextIndex.Value.PlanetIndex)
+                LD (ActionParameterSeeds.Value.StepControl), A
+                ; JP Action.PrepareHyperJumpRelay.Entry, продолжение в PrepareHyperJumpRelay.asm
 
                 endmodule
                 endmodule

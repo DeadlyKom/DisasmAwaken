@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module NextBitmapRowHL
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; переход HL к следующей строке экрана в том же столбце
                 ; In:

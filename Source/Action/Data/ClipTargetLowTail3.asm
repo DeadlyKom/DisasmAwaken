@@ -1,5 +1,5 @@
                 module ActionClipTargetLowTail3
-                ; Документация [физические младшие байты диспетчера](../../../Docs/ClipTargetLowPhysicalData.md)
+                ; документация [физические младшие байты диспетчера](../../../Docs/ClipTargetLowPhysicalData.md)
                 assert $ == #CF3B
                 ; -----------------------------------------
                 ; исходная физическая запись First3Tail

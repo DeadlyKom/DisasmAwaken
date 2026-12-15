@@ -1,7 +1,7 @@
                 module ArchiveRun
                 module MenuInterrupt
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
-                ; Договор [прерывание меню](../../Docs/StartArchiveMenu.md#полный-договор-прерывания-меню)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; договор [прерывание меню](../../Docs/StartArchiveMenu.md#полный-договор-прерывания-меню)
                 ; -----------------------------------------
                 ; обработчик IRQ с восьмикадровой задержкой мигания стрелки
                 ; In:
@@ -44,14 +44,14 @@ Entry:          EI
                 ; проверка счётчика до очередной смены стрелки
 BlinkCounter:   LD A, #00
                 OR A
-                JR NZ, @ArchiveRun.MenuInterrupt.CountDown                      ; переход, если задержка ещё не истекла, уменьшить остаток без рисования
+                JR NZ, ArchiveRun.MenuInterrupt.CountDown                       ; переход, если задержка ещё не истекла, уменьшить остаток без рисования
 
-                CALL @ArchiveRun.ToggleSelectionMarker.Entry
-                LD A, (@ArchiveRunState.BlinkPeriod)
+                CALL ArchiveRun.ToggleSelectionMarker.Entry
+                LD A, (ArchiveRunState.BlinkPeriod)
 
                 ; сохранение остатка задержки в операнде и восстановление регистров
 CountDown:      DEC A
-                LD (@ArchiveRun.MenuInterrupt.BlinkCounter + 1), A
+                LD (ArchiveRun.MenuInterrupt.BlinkCounter + 1), A
                 POP IY
                 POP IX
                 POP BC

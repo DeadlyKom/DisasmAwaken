@@ -1,9 +1,9 @@
                 module Text
                 module PushByteJWriter
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [создание указателя, рамка оператора и отдельный вход Store](../../Docs/ScalarWriters.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [создание указателя, рамка оператора и отдельный вход Store](../../Docs/ScalarWriters.md)
                 ; -----------------------------------------
-                ; Создание указателя писателя байта по #9851
+                ; создание указателя писателя байта по #9851
                 ; исходная запись 5, файловые смещения #066E..#0684
                 ; In:
                 ;   Entry принимает HL' следующую позицию стека выражений, доступны два байта записи
@@ -33,14 +33,14 @@
                 ;   игровые единицы поля не выводятся из этой операции записи
                 ; -----------------------------------------
                 ; выбор статического входа Invoke как значения писателя поля
-Entry:          LD DE, @Text.PushByteJWriter.Invoke
+Entry:          LD DE, Text.PushByteJWriter.Invoke
                 ; добавление адреса Invoke в стек выражений без выполнения записи поля
-                JP @Text.PushExpressionWord.Entry
+                JP Text.PushExpressionWord.Entry
 
                 ; снятие адреса оператора из FFieldInvokeFrame в DE
 Invoke:         POP DE
                 ; выбор Store как возврата оператора
-                LD HL, @Text.PushByteJWriter.Store
+                LD HL, Text.PushByteJWriter.Store
                 ; замена слова Operator адресом Store, остальная рамка сохраняется
                 PUSH HL
                 ; чтение текущего значения целевого поля в HL перед обменом с адресом оператора

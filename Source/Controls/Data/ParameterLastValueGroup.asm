@@ -1,5 +1,5 @@
                 module ParameterLastValueGroup
-                ; Документация [группы исходных шаблонов](../../../Docs/ControlsParameterTables.md)
+                ; документация [группы исходных шаблонов](../../../Docs/ControlsParameterTables.md)
                 assert $ == #DF55
                 ; -----------------------------------------
                 ; исходная физическая запись Group3

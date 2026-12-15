@@ -1,9 +1,9 @@
                 module Text
                 module AssignValue
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [все семь писателей, одиннадцать операторов и восстановление указателя выражений](../../Docs/AssignmentPipeline.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [все семь писателей, одиннадцать операторов и восстановление указателя выражений](../../Docs/AssignmentPipeline.md)
                 ; -----------------------------------------
-                ; Присваивание через физическую запись Writer, Operator, Right и возврат к NextCommand
+                ; присваивание через физическую запись Writer, Operator, Right и возврат к NextCommand
                 ; исходная запись 5, файловые смещения #009F..#00D4
                 ; In:
                 ;   HL' - сохраняемая вершина стека выражений до присваивания, CPU-стек допускает временные рамки
@@ -41,16 +41,16 @@ Entry:          EXX
                 ; сохранение исходного указателя, который восстановит Resume после записи поля
                 PUSH HL
                 ; выбор физической шестибайтовой записи Writer, Operator, Right
-                LD HL, @AssignmentScratch.Entry
+                LD HL, AssignmentScratch.Entry
                 EXX
                 ; получение и запись указателя писателя первого слова рабочей записи
-                CALL @Text.DispatchWriteField.Entry
+                CALL Text.DispatchWriteField.Entry
                 ; поиск оператора и запись его адреса во второе слово
-                CALL @Text.EmitOperator.Entry
+                CALL Text.EmitOperator.Entry
                 ; получение RHS и запись правого значения в третье слово
-                CALL @Text.DispatchReadField.Entry
+                CALL Text.DispatchReadField.Entry
                 ; выбор Resume как возврата после Store писателя
-                LD HL, @Text.AssignValue.Resume
+                LD HL, Text.AssignValue.Resume
                 ; создание продолжения, которое восстановит прежний стек выражений
                 PUSH HL
                 EXX
@@ -82,7 +82,7 @@ Entry:          EXX
                 ; временное помещение RHS на CPU-стек перед переносом в основной BC
                 PUSH DE
                 ; выбор смещения минус пять от старшего байта Right к началу записи
-                LD DE, @AssignmentConst.BackFromHigh
+                LD DE, AssignmentConst.BackFromHigh
                 ; возврат альтернативного указателя к началу рабочей записи
                 ADD HL, DE
                 EXX
@@ -95,7 +95,7 @@ Resume:         EXX
                 ; восстановление исходного альтернативного HL, временная запись не становится новым стеком
                 POP HL
                 EXX
-                JP @Text.NextCommand.Entry
+                JP Text.NextCommand.Entry
 
                 endmodule
                 endmodule

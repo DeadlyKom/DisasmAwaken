@@ -1,9 +1,9 @@
                 module Text
                 module DispatchToken
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
                 ; -----------------------------------------
-                ; Поиск токена и косвенная передача управления на адрес из таблицы
+                ; поиск токена и косвенная передача управления на адрес из таблицы
                 ; исходная запись 5, файловые смещения #07DA..#07E2
                 ; In:
                 ;   HL - адрес за одной FScriptToken до первой записи, BC - B записей, AF - A искомый символ
@@ -21,7 +21,7 @@
                 ;   сам диспетчер не меняет альтернативные и индексные регистры на успешном пути
                 ; -----------------------------------------
                 ; поиск записи символа перед хвостовой передачей управления её обработчику
-Entry:          CALL @Text.FindToken.Entry
+Entry:          CALL Text.FindToken.Entry
                 INC HL
                 LD A, (HL)
                 INC HL

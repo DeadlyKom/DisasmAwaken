@@ -1,11 +1,11 @@
                 module Text
                 module RunMarketScript
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
-                ; Исходный сценарий [товары, незаконная продажа и границы проверки](../../Docs/OriginalTradeScript.md)
-                ; Сценарий [кораблей](../../Docs/ShipTrade.md) и [оснащения](../../Docs/EquipmentTrade.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [команды, стек, CR и условные блоки](../../Docs/ScriptControl.md)
+                ; исходный сценарий [товары, незаконная продажа и границы проверки](../../Docs/OriginalTradeScript.md)
+                ; сценарий [кораблей](../../Docs/ShipTrade.md) и [оснащения](../../Docs/EquipmentTrade.md)
                 ; -----------------------------------------
-                ; Инициализация интерпретатора и последовательный вход в чтение команд
+                ; инициализация интерпретатора и последовательный вход в чтение команд
                 ; исходная запись 5, файловые смещения #0000..#000B
                 ; In:
                 ;   CPU-стек содержит возврат вызывающему, LANG выбран в банке 6 и доступен для записи
@@ -24,13 +24,13 @@
                 ;   сохранённый стек и флаг общие, вложенный запуск перезаписывает контекст предыдущего сценария
                 ; -----------------------------------------
                 ; выбор исходного сценария торгового языка, указатель начального текста фиксирован образом
-Entry:          LD IX, @MarketScript.Entry
+Entry:          LD IX, MarketScript.Entry
                 ; сохранение стека вызывающего в операнде SkipLine.Entry
-                LD (@ScriptRuntimeState.SavedSP), SP
+                LD (ScriptRuntimeState.SavedSP), SP
                 ; сброс режима завершения на следующем конце строки
                 XOR A
-                LD (@ScriptRuntimeState.StopAtLine), A
-                ; JP @Text.NextCommand.Entry, продолжение в NextCommand.asm
+                LD (ScriptRuntimeState.StopAtLine), A
+                ; JP Text.NextCommand.Entry, продолжение в NextCommand.asm
 
                 endmodule
                 endmodule

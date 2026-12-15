@@ -1,5 +1,5 @@
                 module ControlsGaugeMasks
-                ; Документация [шестистрочная шкала](../../../Docs/ControlsSixRowGauge.md)
+                ; документация [шестистрочная шкала](../../../Docs/ControlsSixRowGauge.md)
                 assert $ == #E973
                 ; -----------------------------------------
                 ; исходная физическая запись Index00

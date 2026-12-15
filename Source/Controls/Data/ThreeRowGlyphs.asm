@@ -1,5 +1,5 @@
                 module ControlsThreeRowGlyphs
-                ; Документация [трёхстрочные знаки и рисователь](../../../Docs/ControlsThreeRowGlyph.md)
+                ; документация [трёхстрочные знаки и рисователь](../../../Docs/ControlsThreeRowGlyph.md)
                 assert $ == #E1B1
                 ; -----------------------------------------
                 ; исходная физическая запись Plus00

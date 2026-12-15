@@ -1,5 +1,5 @@
                 module ActionPanelFirstLevel
-                ; Документация [физическое состояние панели](../../../Docs/ActionPanelPhysicalData.md)
+                ; документация [физическое состояние панели](../../../Docs/ActionPanelPhysicalData.md)
                 assert $ == #A794
                 ; -----------------------------------------
                 ; исходная физическая запись Value

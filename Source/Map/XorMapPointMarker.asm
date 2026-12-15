@@ -1,9 +1,9 @@
                 module Map
                 module XorMapPointMarker
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [упаковка точки, строгие границы и семь двухбайтовых строк](../../Docs/MapPointMarker.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [упаковка точки, строгие границы и семь двухбайтовых строк](../../Docs/MapPointMarker.md)
                 ; -----------------------------------------
-                ; Отсечение и XOR семистрочного фазового маркера точки карты
+                ; отсечение и XOR семистрочного фазового маркера точки карты
                 ; исходная запись 7, файловые смещения #0231..#0324
                 ; In:
                 ;   HL - начало ресурса с восемью фазами по 16 байтов, первые 14 байтов каждой фазы доступны для чтения
@@ -48,8 +48,8 @@ Entry:          LD A, B
                 PUSH HL
                 PUSH DE
                 ; чтение разнесённых байтов начала области и их перепаковка в OriginX и OriginY
-                LD HL, (@MapViewState.OriginHigh)
-                LD DE, (@MapViewState.OriginLow)
+                LD HL, (MapViewState.OriginHigh)
+                LD DE, (MapViewState.OriginLow)
                 LD A, D
                 LD D, L
                 LD L, A
@@ -78,23 +78,23 @@ Entry:          LD A, B
                 RET NZ                                                          ; выход, если старший байт DX или DY ненулевой, маркер находится вне байтовой области
 
                 ; расчёт исключённой правой границы Width-8 и сравнение с DX
-                LD A, (@MapViewState.Width)
-                SUB @MapMarkerConst.RightInset
+                LD A, (MapViewState.Width)
+                SUB MapMarkerConst.RightInset
                 CP E
                 RET C                                                           ; выход, если DX больше правой границы Width-8, маркер не помещается
 
                 RET Z                                                           ; выход, если DX равен исключённой правой границе Width-8
 
                 ; расчёт исключённой нижней границы Height-7 и сравнение с DY
-                LD A, (@MapViewState.Height)
-                SUB @MapMarkerConst.BottomInset
+                LD A, (MapViewState.Height)
+                SUB MapMarkerConst.BottomInset
                 CP L
                 RET C                                                           ; выход, если DY больше нижней границы Height-7, маркер не помещается
 
                 RET Z                                                           ; выход, если DY равен исключённой нижней границе Height-7
 
                 ; поиск первой экранной строки через RowHigh[DY] и RowLow[DY]
-                LD H, @MapMarkerConst.RowHighPage
+                LD H, MapMarkerConst.RowHighPage
                 LD D, (HL)
                 INC H
                 LD A, (HL)
@@ -129,16 +129,16 @@ DrawRow0:       LD A, (DE)
                 INC D
                 LD A, D
                 AND #07
-                JP NZ, @Map.XorMapPointMarker.DrawRow1                          ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
+                JP NZ, Map.XorMapPointMarker.DrawRow1                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, @Map.XorMapPointMarker.DrawRow1                           ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
+                JR C, Map.XorMapPointMarker.DrawRow1                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB @MapMarkerConst.RightInset
+                SUB MapMarkerConst.RightInset
                 LD D, A
                 ; объединение двух байтов строки 2 маркера с экраном через XOR
 DrawRow1:       LD A, (DE)
@@ -155,16 +155,16 @@ DrawRow1:       LD A, (DE)
                 INC D
                 LD A, D
                 AND #07
-                JP NZ, @Map.XorMapPointMarker.DrawRow2                          ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
+                JP NZ, Map.XorMapPointMarker.DrawRow2                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, @Map.XorMapPointMarker.DrawRow2                           ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
+                JR C, Map.XorMapPointMarker.DrawRow2                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB @MapMarkerConst.RightInset
+                SUB MapMarkerConst.RightInset
                 LD D, A
                 ; объединение двух байтов строки 3 маркера с экраном через XOR
 DrawRow2:       LD A, (DE)
@@ -181,16 +181,16 @@ DrawRow2:       LD A, (DE)
                 INC D
                 LD A, D
                 AND #07
-                JP NZ, @Map.XorMapPointMarker.DrawRow3                          ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
+                JP NZ, Map.XorMapPointMarker.DrawRow3                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, @Map.XorMapPointMarker.DrawRow3                           ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
+                JR C, Map.XorMapPointMarker.DrawRow3                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB @MapMarkerConst.RightInset
+                SUB MapMarkerConst.RightInset
                 LD D, A
                 ; объединение двух байтов строки 4 маркера с экраном через XOR
 DrawRow3:       LD A, (DE)
@@ -207,16 +207,16 @@ DrawRow3:       LD A, (DE)
                 INC D
                 LD A, D
                 AND #07
-                JP NZ, @Map.XorMapPointMarker.DrawRow4                          ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
+                JP NZ, Map.XorMapPointMarker.DrawRow4                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, @Map.XorMapPointMarker.DrawRow4                           ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
+                JR C, Map.XorMapPointMarker.DrawRow4                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB @MapMarkerConst.RightInset
+                SUB MapMarkerConst.RightInset
                 LD D, A
                 ; объединение двух байтов строки 5 маркера с экраном через XOR
 DrawRow4:       LD A, (DE)
@@ -233,16 +233,16 @@ DrawRow4:       LD A, (DE)
                 INC D
                 LD A, D
                 AND #07
-                JP NZ, @Map.XorMapPointMarker.DrawRow5                          ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
+                JP NZ, Map.XorMapPointMarker.DrawRow5                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, @Map.XorMapPointMarker.DrawRow5                           ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
+                JR C, Map.XorMapPointMarker.DrawRow5                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB @MapMarkerConst.RightInset
+                SUB MapMarkerConst.RightInset
                 LD D, A
                 ; объединение двух байтов строки 6 маркера с экраном через XOR
 DrawRow5:       LD A, (DE)
@@ -259,16 +259,16 @@ DrawRow5:       LD A, (DE)
                 INC D
                 LD A, D
                 AND #07
-                JP NZ, @Map.XorMapPointMarker.DrawRow6                          ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
+                JP NZ, Map.XorMapPointMarker.DrawRow6                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, @Map.XorMapPointMarker.DrawRow6                           ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
+                JR C, Map.XorMapPointMarker.DrawRow6                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB @MapMarkerConst.RightInset
+                SUB MapMarkerConst.RightInset
                 LD D, A
                 ; объединение двух байтов строки 7 маркера с экраном через XOR
 DrawRow6:       LD A, (DE)

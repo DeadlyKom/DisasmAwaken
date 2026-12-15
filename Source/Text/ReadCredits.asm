@@ -1,9 +1,9 @@
                 module Text
                 module ReadCredits
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [байтовая и словная запись, альтернативные пары и композиция](../../Docs/ExpressionPushes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [байтовая и словная запись, альтернативные пары и композиция](../../Docs/ExpressionPushes.md)
                 ; -----------------------------------------
-                ; Чтение денег игрока и добавление значения в стек выражений
+                ; чтение денег игрока и добавление значения в стек выражений
                 ; исходная запись 5, файловые смещения #01B5..#01B8
                 ; In:
                 ;   HL' - адрес следующих двух доступных для записи байтов стека выражений, без перекрытия текущего кода и CPU-стека
@@ -20,8 +20,8 @@
                 ;   игровые единицы исходного слова отдельно не доказываются одним чтением
                 ; -----------------------------------------
                 ; чтение исходного слова перед последовательным входом в PushExpressionWord
-Entry:          LD DE, (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Money)
-                ; JP @Text.PushExpressionWord.Entry, продолжение в PushExpressionWord.asm
+Entry:          LD DE, (PlayerSaveHeader.Entry + FPlayerSaveHeader.Money)
+                ; JP Text.PushExpressionWord.Entry, продолжение в PushExpressionWord.asm
 
                 endmodule
                 endmodule

@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module EnableMenuInterrupts
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; заполнение таблицы IM2 и подключение кадрового обработчика меню
                 ; In:
@@ -22,20 +22,20 @@
                 ;   после RET ожидающее IRQ уже может быть принято, дальнейшие изменения задаёт MenuInterrupt
                 ; -----------------------------------------
                 ; заполнение 257 байтов одинаковым значением для всех значений шины
-Entry:          LD HL, @ArchiveRunConst.VectorBase
+Entry:          LD HL, ArchiveRunConst.VectorBase
                 LD D, H
                 LD E, L
                 INC DE
-                LD (HL), @ArchiveRunConst.VectorFill
-                LD BC, @ArchiveRunConst.VectorTail
+                LD (HL), ArchiveRunConst.VectorFill
+                LD BC, ArchiveRunConst.VectorTail
                 LDIR
 
                 ; запись переходника и включение нового режима IRQ
                 LD A, #C3
-                LD (@ArchiveRunConst.VectorJump), A
-                LD HL, @ArchiveRun.MenuInterrupt.Entry
-                LD (@ArchiveRunConst.VectorOperand), HL
-                LD A, @ArchiveRunConst.VectorPage
+                LD (ArchiveRunConst.VectorJump), A
+                LD HL, ArchiveRun.MenuInterrupt.Entry
+                LD (ArchiveRunConst.VectorOperand), HL
+                LD A, ArchiveRunConst.VectorPage
                 LD I, A
                 IM 2
                 EI

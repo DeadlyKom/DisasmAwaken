@@ -92,7 +92,7 @@ def inspect():
     symbols = json.loads(symbol_bytes)
     fields = {}
     for field, offset in (('EventHandler', 6), ('DrawHandler', 12)):
-        names = re.findall(r'@([\w.]+),\s*; FInterfaceItem\.' + field + r'\s*$', table_text, re.M)
+        names = re.findall(r'@?([\w.]+),\s*; FInterfaceItem\.' + field + r'\s*$', table_text, re.M)
         assert len(names) == 46 and len(set(names)) == 46
         items = []
         for index, name in enumerate(names):

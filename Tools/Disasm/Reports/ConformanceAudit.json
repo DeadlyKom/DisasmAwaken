@@ -2,7 +2,7 @@
   "method": "static_source_audit_without_assembly",
   "documentation_link_targets": {
     "files_checked": 3198,
-    "local_links_checked": 24597,
+    "local_links_checked": 24604,
     "external_links_skipped": 44,
     "errors": [],
     "anchors_checked": true,
@@ -73,7 +73,8 @@
   "missing_includes_or_resources": [],
   "missing_include_order": [],
   "global_definitions": 74814,
-  "global_references": 19174,
+  "global_references": 18917,
+  "local_label_references_checked": 883,
   "unresolved_global_references": [],
   "duplicate_global_definitions": [],
   "global_reference_case_mismatches": [],
@@ -240,8 +241,11 @@
     "assembly_executed": false,
     "native_execution": false
   },
-  "conditional_branch_comment_prefixes_checked": 4459,
+  "conditional_branch_comment_prefixes_checked": 4714,
   "right_comment_columns_checked": 59369,
+  "comment_separator_spacing_checked": 135382,
+  "comment_case_checked": 135382,
+  "allocation_layout_files_checked": 45,
   "physical_primitive_structure_fields_alignment_checked": 1590,
   "structure_fields_with_unresolved_annotations": [
     {
@@ -1527,8 +1531,8 @@
       "only_added_two_Station_RET_rows_and_analysis_roots": true,
       "previous_D3D_region_unchanged": true,
       "source_sha256": {
-        "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
-        "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+        "Source/Station/ReturnLegacyMissionAction.asm": "60a642c37a28ccf28b40d8a2e73f7f00ff5457d8d44530b10ec06868598f6398",
+        "Source/Station/ReturnLegacyMissionSelection.asm": "e74192db7c30787e4dd799de52bf9b3c73453f31cc8ab2999b3bf9aa98253ea7"
       },
       "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
       "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",

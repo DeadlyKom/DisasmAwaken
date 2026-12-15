@@ -1,9 +1,9 @@
                 module Text
                 module PushCargo7BitWriter
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [захват адреса и значения, рамка оператора и точный способ сохранения](../../Docs/IndexedWriters.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [захват адреса и значения, рамка оператора и точный способ сохранения](../../Docs/IndexedWriters.md)
                 ; -----------------------------------------
-                ; Создание захватывающего писателя семибитового поля через ReadCargoField
+                ; создание захватывающего писателя семибитового поля через ReadCargoField
                 ; исходная запись 5, файловые смещения #0685..#06B5
                 ; In:
                 ;   HL' указывает на два доступных байта следующего слова выражения, действует входной договор ReadCargoField
@@ -30,21 +30,21 @@
                 ;   R изменяется на всех трёх входах, число M1 полного вызова зависит от ветви Store и выбранного оператора
                 ;   целевой адрес и левый операнд захватываются при создании, маркер либо условие инверсии читается из памяти только в Store
                 ;   Invoke добавляет SavedTarget между StoreReturn и AfterStore, Store снимает этот адрес POP HL
-                ;   D!=0 выбирает E=127, но при D=0 значение E>=128 только маскируется, общего насыщения min(result,127) нет
+                ;   D!=0 выбирает E=127, но при D=0 значение E>=128 только маскируется, общего насыщения min(result, 127) нет
                 ;   поле груза читает весь байт, поле рынка только биты 6..0, Store сохраняет текущий bit7 обоих полей
                 ;   суффикс c грузового поля выбирает Price, но сохраняет это же семибитовое правило Store
                 ; -----------------------------------------
                 ; получение адреса и текущего байта грузовой записи для захвата
-Entry:          CALL @Text.ReadCargoField.Entry
+Entry:          CALL Text.ReadCargoField.Entry
                 ; выбор E читателя как захваченного левого операнда, для груза bit7 может остаться
 Capture:        LD A, E
                 ; обновление общего операнда Target адресом целевого байта
-                LD (@PackedWriterState.Target), HL
+                LD (PackedWriterState.Target), HL
                 ; обновление общего InitialValue байтом левого операнда
-                LD (@PackedWriterState.InitialValue), A
+                LD (PackedWriterState.InitialValue), A
                 ; выбор общего Invoke семибитового писателя
-                LD DE, @Text.PushCargo7BitWriter.Invoke
-                JP @Text.PushExpressionWord.Entry
+                LD DE, Text.PushCargo7BitWriter.Invoke
+                JP Text.PushExpressionWord.Entry
 
                 ; снятие адреса оператора из рамки вызова
 Invoke:         POP DE
@@ -55,7 +55,7 @@ Invoke:         POP DE
                 ; сохранение Target на CPU-стеке до завершения операции
                 PUSH HL
                 ; выбор Store как аппаратного возврата оператора
-                LD HL, @Text.PushCargo7BitWriter.Store
+                LD HL, Text.PushCargo7BitWriter.Store
                 ; создание шестибайтовой рамки FIndexedOperatorFrame
                 PUSH HL
                 ; создание DE из захваченного левого байта с нулевым старшим байтом
@@ -70,7 +70,7 @@ Store:          POP HL
                 LD A, D
                 ; проверка ненулевого старшего байта результата перед выбором младших семи разрядов
                 OR A
-                JR Z, @Text.PushCargo7BitWriter.MaskLow                         ; переход, если D равен нулю, использовать младший E после маскирования
+                JR Z, Text.PushCargo7BitWriter.MaskLow                          ; переход, если D равен нулю, использовать младший E после маскирования
 
                 ; выбор E=127 при любом ненулевом D, старший D не изменяется
                 LD E, #7F

@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module AccumulateVerticalOffset
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [произвольный максимум и условная запись](../../Docs/ArchiveEngineAnimation.md#договор-накопления-вертикального-кандидата)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [произвольный максимум и условная запись](../../Docs/ArchiveEngineAnimation.md#договор-накопления-вертикального-кандидата)
                 ; -----------------------------------------
                 ; расчёт требуемого вертикального смещения по нижней строке кадра
                 ; In:
@@ -31,18 +31,18 @@
                 ;   R сохраняет старший бит и увеличивает младшие семь на число M1 по модулю 128
                 ; -----------------------------------------
                 ; вычисление байтовой нижней строки кадра и проверка ScrollYTrigger
-Entry:          LD A, (IX + @FArchiveEngineFighter.DrawY)
+Entry:          LD A, (IX + FArchiveEngineFighter.DrawY)
                 LD C, A
-                LD A, (IX + @FArchiveEngineFighter.FrameHeight)
+                LD A, (IX + FArchiveEngineFighter.FrameHeight)
                 ADD A, C
-                CP @ArchiveEngineConst.ScrollYTrigger
+                CP ArchiveEngineConst.ScrollYTrigger
                 RET C                                                           ; выход, если нижняя строка меньше порога 166
 
                 ; ограничение кандидата максимальным смещением окна
-                SUB @ArchiveEngineConst.ScrollYTrigger
-                LD HL, @ArchiveEngineScene.View.MaxVertical
+                SUB ArchiveEngineConst.ScrollYTrigger
+                LD HL, ArchiveEngineScene.View.MaxVertical
                 CP (HL)
-                JR C, @ArchiveEngine.AccumulateVerticalOffset.CompareMaximum    ; переход, если кандидат меньше предела, оставить его
+                JR C, ArchiveEngine.AccumulateVerticalOffset.CompareMaximum     ; переход, если кандидат меньше предела, оставить его
 
                 LD A, (HL)
 
@@ -50,7 +50,7 @@ Entry:          LD A, (IX + @FArchiveEngineFighter.DrawY)
 CompareMaximum: CP B
                 RET C                                                           ; выход, если кандидат меньше ранее найденного смещения
 
-                LD (@ArchiveEngineScene.View.VerticalOffset), A
+                LD (ArchiveEngineScene.View.VerticalOffset), A
                 LD B, A
                 RET
 

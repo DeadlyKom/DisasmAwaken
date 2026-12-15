@@ -1,9 +1,9 @@
                 module ActionContextMapAndOptions
-                ; Документация [средняя часть переносимого состояния](../../../Docs/ActionContextTail.md)
+                ; документация [средняя часть переносимого состояния](../../../Docs/ActionContextTail.md)
                 assert $ == #9C8B
 BeforeMap:      db #00                                                          ; старший байт архивного DALNO, современный читатель неизвестен
                 ; -----------------------------------------
-                ; Переносимая группа StoredMapPoints
+                ; переносимая группа StoredMapPoints
                 assert $ == #9C8C
 Point00:        FStoredMapPoint {
                     #FFFF,                                                      ; FirstWord, исходное значение ACTION
@@ -108,7 +108,7 @@ Point20:        FStoredMapPoint {
                 }
 Point21:        db #80                                                          ; граница станционного списка
                 ; -----------------------------------------
-                ; Переносимая группа StoredMapOrder
+                ; переносимая группа StoredMapOrder
                 assert $ == #9CF2
 Order00:        FStoredMapOrder {
                     #22,                                                        ; Layout, исходное значение ACTION
@@ -124,7 +124,7 @@ Order00:        FStoredMapOrder {
                     #00                                                         ; Order09, исходное значение ACTION
                 }
                 ; -----------------------------------------
-                ; Переносимая группа MapAuxiliaryPoints
+                ; переносимая группа MapAuxiliaryPoints
                 assert $ == #9CFD
 Aux00:          FMapCoordinateKey {
                     #4B39,                                                      ; FirstWord, исходное значение ACTION
@@ -167,7 +167,7 @@ Aux09:          FMapCoordinateKey {
                     #0000                                                       ; SecondWord, исходное значение ACTION
                 }
                 ; -----------------------------------------
-                ; Переносимая группа MapAuxiliaryCodes
+                ; переносимая группа MapAuxiliaryCodes
                 assert $ == #9D25
 Codes00:        FMapMarkerCodes {
                     #01,                                                        ; ActiveCode, исходное значение ACTION
@@ -183,7 +183,7 @@ Codes00:        FMapMarkerCodes {
                     #80                                                         ; Unknown10, сохранённый ограничитель сокращённой таблицы ACTION
                 }
                 ; -----------------------------------------
-                ; Переносимая группа InterfaceChoices
+                ; переносимая группа InterfaceChoices
                 assert $ == #9D30
 MouseOption:    FSettingWord {
                     #81,                                                        ; ValueOrRow, исходное значение ACTION
@@ -202,7 +202,7 @@ FillMode:       FSettingWord {
                     #00                                                         ; KeyMask, исходное значение ACTION
                 }
                 ; -----------------------------------------
-                ; Переносимая группа PointerKeys
+                ; переносимая группа PointerKeys
                 assert $ == #9D38
 PointerUp:      FKeyBinding {
                     #FB,                                                        ; RowMask, исходное значение ACTION
@@ -229,7 +229,7 @@ PointerAction1: FKeyBinding {
                     #04                                                         ; KeyMask, исходное значение ACTION
                 }
                 ; -----------------------------------------
-                ; Переносимая группа InterfaceColors
+                ; переносимая группа InterfaceColors
                 assert $ == #9D44
 InkBits:        FSettingWord {
                     #00,                                                        ; ValueOrRow, исходное значение ACTION
@@ -244,7 +244,7 @@ HighRotate:     FSettingWord {
                     #00                                                         ; KeyMask, исходное значение ACTION
                 }
                 ; -----------------------------------------
-                ; Переносимая группа ControlOptions
+                ; переносимая группа ControlOptions
                 assert $ == #9D4A
 FlightMouse:    FSettingWord {
                     #81,                                                        ; ValueOrRow, исходное значение ACTION

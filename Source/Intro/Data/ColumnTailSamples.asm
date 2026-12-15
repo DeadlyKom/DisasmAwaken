@@ -1,5 +1,5 @@
                 module IntroColumnTailSamples
-                ; Документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
+                ; документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
                 assert $ == #6B73
 P00:            FIntroColumnTailSample { #C7 }                                  ; код выборки для хвоста каждой из 32 страниц
 P01:            FIntroColumnTailSample { #C7 }                                  ; код выборки для хвоста каждой из 32 страниц

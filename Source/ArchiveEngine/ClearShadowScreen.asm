@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ClearShadowScreen
-                ; Документация [запуск и цикл ENGINE](../../Docs/ArchiveEngineStartup.md)
-                ; Договор [ветви селектора, записи и очистка](../../Docs/ArchiveEngineStartup.md#договор-очистки-экрана)
+                ; документация [запуск и цикл ENGINE](../../Docs/ArchiveEngineStartup.md)
+                ; договор [ветви селектора, записи и очистка](../../Docs/ArchiveEngineStartup.md#договор-очистки-экрана)
                 ; -----------------------------------------
                 ; очистка растра и атрибутов теневого экрана
                 ; In:
@@ -25,21 +25,21 @@
                 ;   Pentagon даёт 13854 M1 и 145356 базовых тактов, Scorpion 13851 и 145367, ATM-2 13862 и 145465
                 ;   R сохраняет бит 7, младшие семь увеличены на общее число M1 по модулю 128
                 ; -----------------------------------------
-Entry:          LD A, @ArchiveEngineConst.ScreenPage
-                CALL @ArchiveEngine.SelectPage.Entry
+Entry:          LD A, ArchiveEngineConst.ScreenPage
+                CALL ArchiveEngine.SelectPage.Entry
 
                 ; заполнение растра и первого байта атрибутов одним перекрывающимся переносом
-                LD HL, @ArchiveEngineConst.ScreenBitmap
+                LD HL, ArchiveEngineConst.ScreenBitmap
                 LD D, H
                 LD E, L
                 INC DE
                 LD (HL), #00
-                LD BC, @ArchiveEngineConst.BitmapSize
+                LD BC, ArchiveEngineConst.BitmapSize
                 LDIR
 
                 ; установка первого атрибута и его размножение до конца экрана
-                LD (HL), @ArchiveEngineConst.EmptyAttribute
-                LD BC, @ArchiveEngineConst.AttributeTail
+                LD (HL), ArchiveEngineConst.EmptyAttribute
+                LD BC, ArchiveEngineConst.AttributeTail
                 LDIR
                 RET
 

@@ -25,7 +25,7 @@ def parse(text,table,symbols):
   if not code.strip():continue
   op=code[16:].strip()
   if op.lower().startswith(('module ','assert ')) or op.lower()=='endmodule':continue
-  match=re.fullmatch(r'([A-Za-z][A-Za-z0-9_]{0,14}):\s+FMusicEffectTarget\s*\{\s*@([A-Za-z][A-Za-z0-9_.]*)\s*\}',code)
+  match=re.fullmatch(r'([A-Za-z][A-Za-z0-9_]{0,14}):\s+FMusicEffectTarget\s*\{\s*@?([A-Za-z][A-Za-z0-9_.]*)\s*\}',code)
   if not match:raise ValueError('Недопустимая строка музыкальной таблицы '+code)
   n=len(found);assert n<len(entries);opcode,label,target=entries[n];assert match[1]==label and match[2]=='Music.'+target+'.Entry'
   value=symbols[match[2].upper()];found.append(value);labels[(module+'.'+label).upper()]=start+2*n

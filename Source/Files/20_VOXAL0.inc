@@ -3,7 +3,6 @@
                 ; логическая длина 11264, полный секторный размер 11264
                 ; -----------------------------------------
                 assert $ == #0000
-                assert $ == #0000
                 disp #C000
                 include "../Voxel/Data/Palette.asm"
                 ent
@@ -16,8 +15,8 @@
                 include "../Voxel/Data/SmallEffectFrames.asm"
                 ent
                 assert $ == #21C0
-                ; Исходный хвост HIPERJMP.van после 13 кадров телепорта
-                ; Документация [разметка VOXAL0](../../Docs/VoxelPhysicalResources.md)
+                ; исходный хвост HIPERJMP.van после 13 кадров телепорта
+                ; документация [разметка VOXAL0](../../Docs/VoxelPhysicalResources.md)
                 incbin "../Voxel/Resources/TeleportResourceTail.bin"
                 assert $ == #2500
                 disp #E500
@@ -28,8 +27,8 @@
                 include "../Voxel/SignedSeededProduct.asm"
                 ent
                 assert $ == #2965
-                ; Заполнение ADRXX00 перед исходной таблицей CSTB.dat
-                ; Документация [выравнивание таблицы](../../Docs/VoxelBasisRotation.md)
+                ; заполнение ADRXX00 перед исходной таблицей CSTB.dat
+                ; документация [выравнивание таблицы](../../Docs/VoxelBasisRotation.md)
                 incbin "../Voxel/Resources/CosineTableAlignment.bin"
                 assert $ == #2A00
                 disp #EA00

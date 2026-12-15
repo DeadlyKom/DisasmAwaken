@@ -1,8 +1,8 @@
                 module Action
                 module PrepareProjectionScale
-                ; Документация [масштаб заголовка](../../Docs/ActionScaleHeader.md)
+                ; документация [масштаб заголовка](../../Docs/ActionScaleHeader.md)
                 ; -----------------------------------------
-                ; Масштабирование мантиссы заголовка на степень двух и настройка трёх относительных переходов
+                ; масштабирование мантиссы заголовка на степень двух и настройка трёх относительных переходов
                 ; исходная запись 17, код ACTION банка 0, адреса E1B9..E1D0
                 ; In:
                 ;   HL слово FActionModelHeader, L содержит BoundMantissa 0..255, H содержит ScaleExponent от 1 до 6
@@ -30,26 +30,26 @@
                 ;   переход для этого недопустимого H не исполнялся, естественное появление индекса 8F и явный отказ рендерера не доказаны
                 ;   физические единицы мантиссы и полный окружающий обход этим локальным договором не доказаны
                 ; -----------------------------------------
-                ; Расчёт числа пропускаемых удвоений по показателю H заголовка, допустимы только H от 1 до 6.
+                ; расчёт числа пропускаемых удвоений по показателю H заголовка, допустимы только H от 1 до 6.
 Entry:          LD A, #06
                 SUB H
-                ; Обновление трёх смещений JR одним значением 6-H, следующие два перехода используют тот же масштаб осей.
-                LD (@ActionScaleHeaderState.SizeSkip), A
-                LD (@ActionScaleHeaderState.FirstAxisSkip), A
-                LD (@ActionScaleHeaderState.SecondAxisSkip), A
-                ; Расчёт масштабированной мантиссы, очистить H перед исходной цепочкой из пяти удвоений.
+                ; обновление трёх смещений JR одним значением 6-H, следующие два перехода используют тот же масштаб осей.
+                LD (ActionScaleHeaderState.SizeSkip), A
+                LD (ActionScaleHeaderState.FirstAxisSkip), A
+                LD (ActionScaleHeaderState.SecondAxisSkip), A
+                ; расчёт масштабированной мантиссы, очистить H перед исходной цепочкой из пяти удвоений.
                 LD H, #00
-                ; Пропуск 6-H однобайтовых ADD, остаётся H-1 удвоений, исходный FE заменён выше.
-SelectShifts:   JR @Action.PrepareProjectionScale.SelectShifts
+                ; пропуск 6-H однобайтовых ADD, остаётся H-1 удвоений, исходный FE заменён выше.
+.SelectShifts   JR .SelectShifts
 
                 ADD HL, HL
                 ADD HL, HL
                 ADD HL, HL
                 ADD HL, HL
                 ADD HL, HL
-                ; Сохранение полученного слова в ScaledBound для последующего вычисления допуска.
-                LD (@ActionScaleHeaderState.ScaledBound), HL
-                ; JP @Action.CheckCloseRecordBounds.Entry, продолжение в CheckCloseRecordBounds.asm
+                ; сохранение полученного слова в ScaledBound для последующего вычисления допуска.
+                LD (ActionScaleHeaderState.ScaledBound), HL
+                ; JP Action.CheckCloseRecordBounds.Entry, продолжение в CheckCloseRecordBounds.asm
 
                 endmodule
                 endmodule

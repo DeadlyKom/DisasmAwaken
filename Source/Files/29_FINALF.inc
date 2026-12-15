@@ -19,8 +19,8 @@
                 include "../Final/Interrupt.asm"                                ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #017A
-                ; Неиспользуемые 24 байта перед рамкой IRQ в проверенных сценариях финала
-                ; Документация [временный стек прерывания](../../Docs/FinalCycle.md)
+                ; неиспользуемые 24 байта перед рамкой IRQ в проверенных сценариях финала
+                ; документация [временный стек прерывания](../../Docs/FinalCycle.md)
                 incbin "../Final/Data/UnusedBeforeIrqFrame.bin"
                 assert $ == #0192
                 disp #6192
@@ -47,23 +47,21 @@
                 include "../FinalTemplates/BitmapLine.asm"
                 ent
                 assert $ == #027B
-                ; Неиспользуемый промежуток в проверенных сценариях финала, исходные байты сохранены
+                ; неиспользуемый промежуток в проверенных сценариях финала, исходные байты сохранены
                 incbin "../Final/Data/UnusedBitmapTemplateGap.bin"
                 assert $ == #027D
                 disp #627D
                 include "../FinalTemplates/AttributeRow.asm"
                 ent
                 assert $ == #0294
-                ; Неиспользуемый промежуток в проверенных сценариях финала, исходные байты сохранены
+                ; неиспользуемый промежуток в проверенных сценариях финала, исходные байты сохранены
                 incbin "../Final/Data/UnusedAttributeTemplateGap.bin"
                 assert $ == #0296
                 disp #6296
                 include "../Final/NextBitmapLine.asm"
                 ent
                 assert $ == #02A5
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/FinalSyncAndPreviewRecord.md)
-                assert $ == #02A5
+                ; документация [таблицы и сохранённые промежутки](../../Docs/FinalSyncAndPreviewRecord.md)
                 disp #62A5
                 include "../Final/Data/SyncPointers.asm"
                 ent
@@ -77,12 +75,12 @@
                 ; исходный ресурс ZX_BITMAP
                 incbin "../Final/Resources/Frame2.bitmap"
                 assert $ == #4AA9
-                ; Исходный байт #A3 по #AAA9, последний байт логической длины FINALF, загружается TR-DOS
-                ; Три bitmap заканчиваются на #AAA8, следующий байт не используется в проверенных сценариях финала
-                ; Документация [загрузка байта и границы проверенных обращений](../../Docs/FinalCycle.md)
+                ; исходный байт #A3 по #AAA9, последний байт логической длины FINALF, загружается TR-DOS
+                ; три bitmap заканчиваются на #AAA8, следующий байт не используется в проверенных сценариях финала
+                ; документация [загрузка байта и границы проверенных обращений](../../Docs/FinalCycle.md)
                 incbin "../Final/Data/UnusedBitmapTail.bin"
                 assert $ == #4AAA
-                ; Физический суффикс выделенных секторов, неиспользуемость не установлена
-                ; Документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
+                ; физический суффикс выделенных секторов, неиспользуемость не установлена
+                ; документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
                 incbin "../Resources/29_FINALF/SectorTail.bin"
                 assert $ == #4B00

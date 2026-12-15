@@ -1,8 +1,8 @@
                 module Controls
                 module BuildSmallBodyMasks
-                ; Документация [алгоритм и проверка](../../Docs/ControlsSmallMasks.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsSmallMasks.md)
                 ; -----------------------------------------
-                ; Подготовка строковых масок малой фигуры из упакованной затравки радиуса
+                ; подготовка строковых масок малой фигуры из упакованной затравки радиуса
                 ; исходная запись 22, банк 1, смещения #19B0..#19DD
                 ; In:
                 ;   HL и DE входных аргументов не задают, BC задаёт сохраняемый C, AF задаёт A=2..8 как радиус
@@ -29,46 +29,46 @@
 Entry:          LD E, A
                 LD D, #00
                 ; выбор базы Primary до проверки альтернативного селектора
-                LD HL, @ControlsSmallMaskSeeds.PrimaryR0
+                LD HL, ControlsSmallMaskSeeds.PrimaryR0
                 ; сохранение исходного радиуса и F в альтернативном AF, получение селектора из A'
                 EX AF, AF'
                 ; проверка нулевого селектора для выбора затравки
                 AND A
-                JR Z, @Controls.BuildSmallBodyMasks.SelectSeed                  ; переход, если селектор равен нулю, использовать Primary через SelectSeed
+                JR Z, .SelectSeed                                               ; переход, если селектор равен нулю, использовать Primary через SelectSeed
 
                 ; выбор базы Alternate для любого ненулевого селектора
-                LD HL, @ControlsSmallMaskSeeds.AlternateR0
+                LD HL, ControlsSmallMaskSeeds.AlternateR0
                 ; поиск упакованной затравки с исходным радиусом
-SelectSeed:     ADD HL, DE
+.SelectSeed     ADD HL, DE
                 ; выделение числового количества сдвигов из разрядов 2..0 Packed
                 LD A, (HL)
-                AND @SmallMaskConst.CountMask
+                AND SmallMaskConst.CountMask
                 LD B, A
                 ; выделение начальной пиксельной маски из разрядов 7..3 Packed
                 LD A, (HL)
-                AND @SmallMaskConst.PixelsMask
-                LD HL, @ControlsSmallMaskRows.Row00
+                AND SmallMaskConst.PixelsMask
+                LD HL, ControlsSmallMaskRows.Row00
                 ; создание последовательности строк арифметическим сдвигом маски, бит 7 сохраняется
-ShiftMask:      LD (HL), A
+.ShiftMask      LD (HL), A
                 INC HL
                 SRA A
-                DJNZ @Controls.BuildSmallBodyMasks.ShiftMask
+                DJNZ .ShiftMask
 
                 ; подготовка числа повторов последней сдвинутой маски по исходному радиусу
                 LD B, E
                 ; заполнение продолжающей части неизменной сдвинутой маской
-RepeatMask:     LD (HL), A
+.RepeatMask     LD (HL), A
                 INC HL
-                DJNZ @Controls.BuildSmallBodyMasks.RepeatMask
+                DJNZ .RepeatMask
 
                 ; поиск альтернативной затравки для обязательной замены Row00 независимо от первого выбора
-                LD HL, @ControlsSmallMaskSeeds.AlternateR0
+                LD HL, ControlsSmallMaskSeeds.AlternateR0
                 ADD HL, DE
                 LD A, (HL)
                 ; выделение пиксельной части альтернативной затравки, эти F возвращаются вызывающему
-                AND @SmallMaskConst.PixelsMask
+                AND SmallMaskConst.PixelsMask
                 ; повторное обновление Row00 альтернативной маской после построения остальных строк
-                LD (@ControlsSmallMaskRows.Row00), A
+                LD (ControlsSmallMaskRows.Row00), A
                 RET
 
                 endmodule

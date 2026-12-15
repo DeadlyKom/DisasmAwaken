@@ -1,6 +1,6 @@
                 module ParameterRowGroups
-                ; Документация [группы исходных шаблонов](../../../Docs/ControlsParameterTables.md)
-                assert $ == @ControlsParameterTablesConst.RowTemplates
+                ; документация [группы исходных шаблонов](../../../Docs/ControlsParameterTables.md)
+                assert $ == ControlsParameterTablesConst.RowTemplates
                 ; -----------------------------------------
                 ; исходная физическая запись Group0
 Group0:         FParameterRowGroup {

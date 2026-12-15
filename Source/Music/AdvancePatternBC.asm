@@ -1,9 +1,9 @@
                 module Music
                 module AdvancePatternBC
                 ; [Фазовый допуск C и opcode входа тика](../../Docs/ModifiedOpcodeDomains.md#фаза-c-и-вход-tickdispatch)
-                ; Документация [декодирование паттернов](../../Docs/MusicPattern.md)
+                ; документация [декодирование паттернов](../../Docs/MusicPattern.md)
                 ; -----------------------------------------
-                ; Распределение фаз разбора B и C, счётчиков строк и кодов подготовки следующего кадра
+                ; распределение фаз разбора B и C, счётчиков строк и кодов подготовки следующего кадра
                 ; исходная запись 10, файловые смещения #087C..#08DB
                 ; In:
                 ;   HL, DE и BC вместе с HL', DE' и BC' несут завершённый контекст синтеза, B′ существенен даже при пропуске разбора B
@@ -33,14 +33,14 @@
 Entry:          LD A, #03
                 ; расчёт следующей фазы с байтовым оборачиванием
                 DEC A
-                LD (@MusicEnvelopeState.Phase), A
-                JR Z, @Music.AdvancePatternBC.AdvanceC                          ; переход, если прежняя фаза равна 1, обработать счётчик C
+                LD (MusicEnvelopeState.Phase), A
+                JR Z, .AdvanceC                                                 ; переход, если прежняя фаза равна 1, обработать счётчик C
 
                 ; проверка прежней фазы 2 вторым уменьшением рабочего A
                 DEC A
                 RET NZ                                                          ; выход, если прежняя фаза не равна ни 1, ни 2, пропустить разбор каналов
 
-                LD HL, @MusicPatternState.RowCounterB
+                LD HL, MusicPatternState.RowCounterB
                 ; расчёт оставшейся длительности строки B
                 DEC (HL)
                 ; подготовка отключённых маркеров B/H/E=18 для последующего EXX
@@ -48,38 +48,38 @@ Entry:          LD A, #03
                 LD H, E
                 LD B, E
                 EXX
-                JR NZ, @Music.AdvancePatternBC.SelectReset                      ; переход, если уменьшенный счётчик B ненулевой, пропустить декодер и сохранить рабочий комплект
+                JR NZ, .SelectReset                                             ; переход, если уменьшенный счётчик B ненулевой, пропустить декодер и сохранить рабочий комплект
 
                 ; чтение строки B и сохранение её следующего указателя
                 LD DE, #0000
                 LD H, #DB
-                CALL @Music.DecodePatternB.Entry
-                LD (@MusicPatternState.PatternB), DE
+                CALL Music.DecodePatternB.Entry
+                LD (MusicPatternState.PatternB), DE
                 ; перезагрузка длительности строки B после декодирования
                 LD A, #00
-                LD (@MusicPatternState.RowCounterB), A
+                LD (MusicPatternState.RowCounterB), A
                 ; выбор команды сохранения скольжения B, рабочий B=1 заменяет её кодом сброса 22
-SelectReset:    LD A, #01
-                DJNZ @Music.AdvancePatternBC.StoreReset
+.SelectReset    LD A, #01
+                DJNZ .StoreReset
 
                 LD A, #22
                 ; перенос кода сброса и возврат к подготовленному комплекту через EXX
-StoreReset:     LD (@MusicChannelBRow.ResetOpcode), A
+.StoreReset     LD (MusicChannelBRow.ResetOpcode), A
                 EXX
                 ; перенос маркеров орнамента, ноты и скольжения B в изменяемые команды подготовки
                 LD A, B
-                LD (@MusicChannelBRow.OrnamentBlock), A
+                LD (MusicChannelBRow.OrnamentBlock), A
                 LD A, H
-                LD (@MusicChannelBRow.NoteBlock), A
+                LD (MusicChannelBRow.NoteBlock), A
                 LD A, E
-                LD (@MusicChannelBRow.SlideBlock), A
+                LD (MusicChannelBRow.SlideBlock), A
                 RET
 
                 ; подготовка кода 01 для применения строки A в следующем тике
-AdvanceC:       INC A
-                LD (@MusicChannelARow.EntryOpcode), A
+.AdvanceC       INC A
+                LD (MusicChannelARow.EntryOpcode), A
                 ; уменьшение текущего счётчика строки паттерна C
-                LD HL, @MusicPatternState.RowCounterC
+                LD HL, MusicPatternState.RowCounterC
                 ; расчёт оставшейся длительности строки C
                 DEC (HL)
                 RET NZ                                                          ; выход, если уменьшенный счётчик C ненулевой, сохранить прежние параметры канала
@@ -87,11 +87,11 @@ AdvanceC:       INC A
                 ; чтение строки C и сохранение её следующего указателя
                 LD DE, #0000
                 LD H, #DB
-                CALL @Music.DecodePatternC.Entry
-                LD (@MusicPatternState.PatternC), DE
+                CALL Music.DecodePatternC.Entry
+                LD (MusicPatternState.PatternC), DE
                 ; перезагрузка длительности строки C после декодирования
                 LD A, #00
-                LD (@MusicPatternState.RowCounterC), A
+                LD (MusicPatternState.RowCounterC), A
                 ; проверка признака новой ноты C уменьшением возвращённого B
                 DEC B
                 RET NZ                                                          ; выход, если декодер вернул B, отличный от 1, сохранить накопленное скольжение C
@@ -99,7 +99,7 @@ AdvanceC:       INC A
                 ; сброс накопленного скольжения C только при признаке новой ноты B=1
                 LD H, B
                 LD L, B
-                LD (@MusicSynthesisC.SlideOffset), HL
+                LD (MusicSynthesisC.SlideOffset), HL
                 RET
 
                 endmodule

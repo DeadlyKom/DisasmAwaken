@@ -1,8 +1,8 @@
                 module Music
                 module SetTonePortamentoC
-                ; Документация [музыкальные эффекты](../../Docs/MusicEffects.md)
+                ; документация [музыкальные эффекты](../../Docs/MusicEffects.md)
                 ; -----------------------------------------
-                ; Настройка ограниченного скольжения от прежней ноты к новой цели C
+                ; настройка ограниченного скольжения от прежней ноты к новой цели C
                 ; исходная запись 10, файловые смещения #0BC9..#0BED
                 ; In:
                 ;   DE указывает на пять байтов, задержка, два пропускаемых байта, младший и старший байты шага
@@ -19,11 +19,11 @@
                 ;   C восстанавливает прежнюю ноту из изменяемого операнда E6EC, заполненного декодером при постановке эффекта в стек
                 ;   индексные регистры, I, IM и IFF сохранены, SP увеличен на два обычным RET
                 ; -----------------------------------------
-                ; Настройка ограниченного скольжения от прежней ноты к новой цели C
+                ; настройка ограниченного скольжения от прежней ноты к новой цели C
 Entry:          LD A, (DE)
                 INC DE
-                LD (@MusicState.SlideCounterC), A
-                LD (@MusicState.SlideReloadC), A
+                LD (MusicState.SlideCounterC), A
+                LD (MusicState.SlideReloadC), A
                 ; пропуск двух промежуточных байтов перед чтением знакового слова шага C
                 EX DE, HL
                 INC HL
@@ -33,16 +33,16 @@ Entry:          LD A, (DE)
                 LD D, (HL)
                 INC HL
                 EX DE, HL
-                LD (@MusicState.SlideStepC), HL
+                LD (MusicState.SlideStepC), HL
                 ; отключение чередования C и выбор пути ограничения целевой нотой
                 XOR A
                 LD B, A
-                LD (@MusicGateState.CounterC), A
-                LD (@MusicState.SlideBranchC), A
+                LD (MusicGateState.CounterC), A
+                LD (MusicState.SlideBranchC), A
                 ; сохранение новой цели C перед восстановлением ноты, захваченной декодером
-                LD HL, @MusicEffectState.CurrentNoteC
+                LD HL, MusicEffectState.CurrentNoteC
                 LD A, (HL)
-                LD (@MusicEffectState.TargetNoteC), A
+                LD (MusicEffectState.TargetNoteC), A
                 ; восстановление прежней ноты C из изменяемого операнда, подготовленного декодером
                 LD (HL), #00
                 RET

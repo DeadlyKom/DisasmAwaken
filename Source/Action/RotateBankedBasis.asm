@@ -1,8 +1,8 @@
                 module Action
                 module RotateBankedBasis
-                ; Документация [алгоритм и проверка](../../Docs/ActionRenderFrameSetup.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionRenderFrameSetup.md)
                 ; -----------------------------------------
-                ; Поворот базисных векторов через VOXAL в странице 3
+                ; поворот базисных векторов через VOXAL в странице 3
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #4DB7..#4DC4
                 ; In:
                 ;   HL, DE, BC и AF передаются в поворот с A = #13, F сохраняется до дочернего входа
@@ -18,14 +18,14 @@
                 ;   записи в 7FFD идут в порядке #13, #10
                 ;   модель сверяет обёртку с прямым исполнением исходного поворота, математические свойства поворота отдельно не доказываются
                 ; -----------------------------------------
-                ; Выбор страницы VOXAL с поворотом базисных векторов.
+                ; выбор страницы VOXAL с поворотом базисных векторов.
 Entry:          LD A, #13
-                CALL @Action.SelectMemoryPage.Entry
-                ; Поворот базиса по подготовленной тройке углов.
-                CALL @Voxel.RotateBasisVectors.Entry
-                ; Возврат страницы ACTION с сохранением флагов поворота.
+                CALL Action.SelectMemoryPage.Entry
+                ; поворот базиса по подготовленной тройке углов.
+                CALL Voxel.RotateBasisVectors.Entry
+                ; возврат страницы ACTION с сохранением флагов поворота.
                 LD A, #10
-                CALL @Action.SelectMemoryPage.Entry
+                CALL Action.SelectMemoryPage.Entry
                 RET
 
                 endmodule

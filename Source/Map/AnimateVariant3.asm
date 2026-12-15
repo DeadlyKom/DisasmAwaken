@@ -1,9 +1,9 @@
                 module Map
                 module AnimateVariant3
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [счётчик в AF', движение курсоров, мигание, шесть потоков и трёхстрочные фазы](../../Docs/AnimatedVariants.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [счётчик в AF', движение курсоров, мигание, шесть потоков и трёхстрочные фазы](../../Docs/AnimatedVariants.md)
                 ; -----------------------------------------
-                ; Анимационный шаг варианта 3 и последующее исполнение оставшихся обёрток
+                ; анимационный шаг варианта 3 и последующее исполнение оставшихся обёрток
                 ; исходная запись 7, файловые смещения #0717..#0733
                 ; In:
                 ;   BC - B задаёт BaseY, C задаёт BaseX, AF' - A' содержит счётчик, Carry F' сохраняется через DEC
@@ -28,26 +28,26 @@
                 ; -----------------------------------------
                 ; чтение изменяемого ресурса варианта 3 перед обработкой мигания
 Entry:          LD HL, #0000
-                CALL @Map.SelectBlinkingVariant.Entry
+                CALL Map.SelectBlinkingVariant.Entry
                 ; обновление общего SpriteSource ресурсом текущей фазы мигания
-                LD (@MapVariantState.SpriteSource), HL
+                LD (MapVariantState.SpriteSource), HL
                 ; чтение изменяемого курсора варианта 3
-                LD HL, @MapVariantPaths.Radius16.Point30
+                LD HL, MapVariantPaths.Radius16.Point30
 ReadPoint:      LD A, (HL)
                 ; проверка байта 80, только он завершает циклическую траекторию
-                CP @MapVariantConst.EndPath
-                JR NZ, @Map.AnimateVariant3.DrawPoint                           ; переход, если первый байт отличается от 80, обработать пару смещений
+                CP MapVariantConst.EndPath
+                JR NZ, Map.AnimateVariant3.DrawPoint                            ; переход, если первый байт отличается от 80, обработать пару смещений
 
                 ; возврат курсора к первой паре собственной траектории
-                LD HL, @MapVariantPaths.Radius16.Point00
-                JR @Map.AnimateVariant3.ReadPoint
+                LD HL, MapVariantPaths.Radius16.Point00
+                JR Map.AnimateVariant3.ReadPoint
 
-DrawPoint:      CALL @Map.XorVariantPhase.Entry
+DrawPoint:      CALL Map.XorVariantPhase.Entry
                 ; сохранение следующей пары, в том числе после пропуска рисования
-                LD (@MapVariantState.Cursor3), HL
+                LD (MapVariantState.Cursor3), HL
                 RET M                                                           ; выход, если уменьшенный счётчик находится в 80..FF, следующие варианты не обрабатывать
 
-                ; JP @Map.AnimateVariant4.Entry, продолжение в AnimateVariant4.asm
+                ; JP Map.AnimateVariant4.Entry, продолжение в AnimateVariant4.asm
 
                 endmodule
                 endmodule

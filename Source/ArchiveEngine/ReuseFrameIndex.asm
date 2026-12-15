@@ -1,6 +1,6 @@
                 module ArchiveEngine
                 module ReuseFrameIndex
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
                 ; -----------------------------------------
                 ; перенос номера текущего шага в начальный индекс новой группы
                 ; In:
@@ -12,7 +12,7 @@
                 ; Note:
                 ;   индекс переносится без проверки размера новой группы, граничный случай описан в документации
                 ; -----------------------------------------
-Entry:          LD B, (IX + @FArchiveEngineFighter.StepIndex)
+Entry:          LD B, (IX + FArchiveEngineFighter.StepIndex)
                 RET
 
                 endmodule

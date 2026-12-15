@@ -1,9 +1,9 @@
                 module Text
                 module ReadBank4PrimaryFields
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [точные c/t/s и c/v, исходный селектор и возврат 127](../../Docs/RecordFieldSelectors.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [точные c/t/s и c/v, исходный селектор и возврат 127](../../Docs/RecordFieldSelectors.md)
                 ; -----------------------------------------
-                ; Чтение свойств первого набора по индексу банка 4
+                ; чтение свойств первого набора по индексу банка 4
                 ; исходная запись 5, файловые смещения #02D6..#02E9
                 ; In:
                 ;   IX - начало необязательного индекса либо точки, таблицы читаемы, действуют договоры ParseFieldSuffix и стекового чтения
@@ -30,7 +30,7 @@
                 ;   неизвестный суффикс передаёт управление SkipLine без обычного числового результата
                 ; -----------------------------------------
                 ; получение индекса по двум байтам банка 4 с возвратом LANG 6
-Entry:          CALL @Station.SumBank4Index.Entry
+Entry:          CALL Station.SumBank4Index.Entry
                 ; установка числа свойств в альтернативном B
                 EXX
                 LD B, #03
@@ -38,8 +38,8 @@ Entry:          CALL @Station.SumBank4Index.Entry
                 ; выбор адреса за одной записью до таблицы свойств набора
                 LD DE, #CA1C
                 ; выбор локального возврата константы 127 для отсутствующей точки
-                LD HL, @Text.ReadBank4PrimaryFields.NoSuffix
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.ReadBank4PrimaryFields.NoSuffix
+                JP Text.ParseFieldSuffix.Entry
 
                 ; возврат исходной константы 127 без чтения полей записи
 NoSuffix:       LD DE, #007F

@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module AdvanceFighterFrames
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор [два счётчика, регистры и стек](../../Docs/ArchiveEngineAnimation.md#составной-договор-счётчиков-обоих-бойцов)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор [два счётчика, регистры и стек](../../Docs/ArchiveEngineAnimation.md#составной-договор-счётчиков-обоих-бойцов)
                 ; -----------------------------------------
                 ; обновление счётчиков анимации обеих записей бойцов
                 ; In:
@@ -22,10 +22,10 @@
                 ;   R сохраняет бит 7, младшие семь увеличены на общее число M1 по модулю 128
                 ;   процедура не читает BAR, не применяет координаты шага, не рисует и не переключает страницы
                 ; -----------------------------------------
-Entry:          LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.AdvanceFighterStep.Entry
-                LD IX, @ArchiveFighters.Second
-                CALL @ArchiveEngine.AdvanceFighterStep.Entry
+Entry:          LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.AdvanceFighterStep.Entry
+                LD IX, ArchiveFighters.Second
+                CALL ArchiveEngine.AdvanceFighterStep.Entry
                 RET
 
                 endmodule

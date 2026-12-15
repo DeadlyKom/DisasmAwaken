@@ -1,5 +1,5 @@
                 module Bank4RouteCopies
-                ; Документация [копии маршрутов кадров BANK](../../../Docs/BankArchiveRouteCopies.md)
+                ; документация [копии маршрутов кадров BANK](../../../Docs/BankArchiveRouteCopies.md)
                 assert $ == #1E12
                 ; -----------------------------------------
                 ; исходная физическая запись Route00

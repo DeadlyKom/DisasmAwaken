@@ -1,11 +1,11 @@
                 module Intro
                 module InitializeIntro
-                ; Физические данные [два экранных ресурса](../../Docs/IntroScreenResources.md)
-                ; Документация [вступление и передача загрузчику](../../Docs/IntroStationTransition.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
+                ; физические данные [два экранных ресурса](../../Docs/IntroScreenResources.md)
+                ; документация [вступление и передача загрузчику](../../Docs/IntroStationTransition.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
                 ; -----------------------------------------
-                ; Перенос завершающего загрузчика, вывод экрана и создание таблиц вступления
+                ; перенос завершающего загрузчика, вывод экрана и создание таблиц вступления
                 ; исходная запись 3, файловые смещения #0200..#02B2
                 ; In:
                 ;   загружены исходные 44 сектора по 6400..8FFF из файлового смещения 0100, экран и рабочие банки доступны
@@ -31,11 +31,11 @@
                 ;   переносимый загрузчик самостоятельно сбрасывает SP и готовит обращение к TR-DOS, дальнейшее чтение не входит в договор этой границы
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Перенос загрузчика и последовательное использование области экранного ресурса
+                ; перенос загрузчика и последовательное использование области экранного ресурса
 Entry:          DI
                 ; перенос 256 байтов завершающего загрузчика в фиксированную RAM до подготовки эффектов
                 LD HL, #65B7
-                LD DE, @IntroStationRuntime.Entry
+                LD DE, IntroStationRuntime.Entry
                 LD BC, #0100
                 LDIR
                 ; замена стека вступления, прежний адрес возврата загрузчика больше не используется
@@ -56,15 +56,15 @@ Entry:          DI
                 LDIR
                 ; заполнение только первых 128 строк bitmap единицами, атрибуты сохраняются от исходного экрана
                 LD C, #FF
-                CALL @Intro.FillBitmap.Entry
+                CALL Intro.FillBitmap.Entry
                 ; подготовка исходного системного IY и сохранение существующего указателя CPU-стека для эффектов
                 LD IY, #5C3A
-                LD (@IntroStackSnapshot.Value.Stack), SP
+                LD (IntroStackSnapshot.Value.Stack), SP
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Очистка исходных рабочих областей
+                ; очистка исходных рабочих областей
                 ; выбор банка 1 и распространение первого нуля на всё окно C000..FFFF
-                CALL @Intro.SelectIntroPage.Entry
+                CALL Intro.SelectIntroPage.Entry
                 LD HL, #C000
                 LD DE, #C001
                 LD BC, #3FFF
@@ -79,15 +79,15 @@ Entry:          DI
                 ; -----------------------------------------
                 ; очистка исходного окна от #8F93 до #BFFF после переноса распаковщика
                 ; первый ноль распространяется вперёд, копия по #7493 и далее остаётся в банке 5
-                LD HL, @IntroScreenConst.SourceClearFrom
-                LD DE, @IntroScreenConst.SourceClearFrom + 1
-                LD BC, @IntroScreenConst.SourceClearRest
+                LD HL, IntroScreenConst.SourceClearFrom
+                LD DE, IntroScreenConst.SourceClearFrom + 1
+                LD BC, IntroScreenConst.SourceClearRest
                 LD (HL), #00
                 LDIR
                 ; -----------------------------------------
                 ; очистка первых #1300 байтов банка 4, остальная часть этим LDIR не заполняется
                 LD A, #14
-                CALL @Intro.SelectMemoryPage.Entry
+                CALL Intro.SelectMemoryPage.Entry
                 LD HL, #C000
                 LD DE, #C001
                 LD BC, #12FF
@@ -95,7 +95,7 @@ Entry:          DI
                 LDIR
                 ; очистка всего верхнего окна банка 6 перед построением текстур
                 LD A, #16
-                CALL @Intro.SelectMemoryPage.Entry
+                CALL Intro.SelectMemoryPage.Entry
                 LD HL, #C000
                 LD DE, #C001
                 LD BC, #3FFF
@@ -103,21 +103,21 @@ Entry:          DI
                 LDIR
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Построение таблиц и последовательный показ эффектов
+                ; построение таблиц и последовательный показ эффектов
                 ; создание экранных адресов и двух исходных текстур до входов эффектов
-                CALL @Intro.BuildScreenTables.Entry
-                CALL @Intro.BuildIntroTexture.Entry
-                CALL @Intro.BuildAlternatingTexture.Entry
+                CALL Intro.BuildScreenTables.Entry
+                CALL Intro.BuildIntroTexture.Entry
+                CALL Intro.BuildAlternatingTexture.Entry
                 ; разрешение штатных прерываний перед процедурами с кадровым ожиданием
                 EI
                 ; инициализация и показ последовательных эффектов, IY может меняться исходным ROM и дочерними процедурами
-                CALL @Intro.InitializeLookupEffect.Entry
-                CALL @Intro.BuildMirroredTexture.Entry
-                CALL @Intro.InitializeColumnEffect.Entry
-                CALL @Intro.InitializeScrolledTexture.Entry
+                CALL Intro.InitializeLookupEffect.Entry
+                CALL Intro.BuildMirroredTexture.Entry
+                CALL Intro.InitializeColumnEffect.Entry
+                CALL Intro.InitializeScrolledTexture.Entry
                 ; заполнение первых 128 строк нулями перед заключительной прокруткой
                 LD C, #00
-                CALL @Intro.FillBitmap.Entry
+                CALL Intro.FillBitmap.Entry
                 ; заполнение первых 512 атрибутов кодом 88, нижние восемь строк атрибутов не затрагиваются этим LDIR
                 LD HL, #5800
                 LD DE, #5801
@@ -126,10 +126,10 @@ Entry:          DI
                 LDIR
                 ; запуск 300 шагов заключительного эффекта, досрочный выход по Space обрабатывает RunTimedEffect
                 LD BC, #012C
-                LD HL, @Intro.DrawFinalTextureFrame.Entry
-                CALL @Intro.RunTimedEffect.Entry
+                LD HL, Intro.DrawFinalTextureFrame.Entry
+                CALL Intro.RunTimedEffect.Entry
                 ; передача уже перенесённому загрузчику без нового адреса возврата
-EnterStation:   JP @IntroStationRuntime.Entry
+EnterStation:   JP IntroStationRuntime.Entry
 
                 ; -----------------------------------------
                 endmodule

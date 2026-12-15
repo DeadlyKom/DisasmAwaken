@@ -1,5 +1,5 @@
                 module MouseInput
-                ; Документация [мышь](../../../Docs/MouseInput.md)
+                ; документация [мышь](../../../Docs/MouseInput.md)
                 ; семь независимых байтов флагов и два последних аппаратных счётчика
                 assert $ == #6585
 State:          FMouseInput {

@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module SetupInterrupts
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; установка IM2 с общим вектором обработчика меню BANK
                 ; In:
@@ -22,20 +22,20 @@
                 ; -----------------------------------------
                 ; заполнение 257 байтов общего вектора
 Entry:          DI
-                LD HL, @ArchiveStartConst.VectorBase
+                LD HL, ArchiveStartConst.VectorBase
                 LD D, H
                 LD E, L
                 INC DE
-                LD (HL), @ArchiveStartConst.VectorFill
-                LD BC, @ArchiveStartConst.VectorTail
+                LD (HL), ArchiveStartConst.VectorFill
+                LD BC, ArchiveStartConst.VectorTail
                 LDIR
 
                 ; запись переходника и включение прерываний перед возвратом
                 LD A, #C3
-                LD (@ArchiveStartConst.VectorJump), A
-                LD HL, @ArchiveStart.FrameInterrupt.Entry
-                LD (@ArchiveStartConst.VectorOperand), HL
-                LD A, @ArchiveStartConst.VectorPage
+                LD (ArchiveStartConst.VectorJump), A
+                LD HL, ArchiveStart.FrameInterrupt.Entry
+                LD (ArchiveStartConst.VectorOperand), HL
+                LD A, ArchiveStartConst.VectorPage
                 LD I, A
                 IM 2
                 EI

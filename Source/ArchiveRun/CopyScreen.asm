@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module CopyScreen
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; перенос 6912 байтов растра и атрибутов в выбранную страницу
                 ; In:
@@ -18,8 +18,8 @@
                 ;   полный перенос даёт 13827 M1, младшие семь битов R увеличены на 3 по модулю 128, бит 7 сохранён
                 ;   страница не переключается, собственных записей CPU-стека нет
                 ; -----------------------------------------
-Entry:          LD DE, @ArchiveRunConst.Window
-                LD BC, @ArchiveRunConst.ScreenBytes
+Entry:          LD DE, ArchiveRunConst.Window
+                LD BC, ArchiveRunConst.ScreenBytes
                 LDIR
                 RET
 

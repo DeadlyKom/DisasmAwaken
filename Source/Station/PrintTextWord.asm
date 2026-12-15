@@ -1,9 +1,9 @@
                 module Station
                 module PrintTextWord
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [вывод слова и статусы переноса](../../Docs/WordOutput.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [вывод слова и статусы переноса](../../Docs/WordOutput.md)
                 ; -----------------------------------------
-                ; Печать до пробела, CR, LF либо отказа с остановкой после переноса по ширине
+                ; печать до пробела, CR, LF либо отказа с остановкой после переноса по ширине
                 ; исходная запись 4, файловые смещения #4DA7..#4DCC
                 ; In:
                 ;   HL - начало текста, достигающего пробела, CR, LF либо отказа вывода
@@ -29,32 +29,32 @@
 Entry:          LD A, (HL)
                 INC HL
                 ; проверка CR, который должен передать вызывающему признак E=1
-                CP @TextConst.CarriageReturn
-                JR Z, @Station.PrintTextWord.CarriageReturn                     ; переход, если прочитан CR, вернуть E=1 без сдвига курсора
+                CP TextConst.CarriageReturn
+                JR Z, Station.PrintTextWord.CarriageReturn                      ; переход, если прочитан CR, вернуть E=1 без сдвига курсора
 
                 ; проверка LF, завершающего текущий текст
-                CP @TextConst.LineFeed
+                CP TextConst.LineFeed
                 SCF
                 RET Z                                                           ; выход, если прочитан LF, Carry принудительно установлен
 
                 ; проверка пробела как границы слова, его ширина не добавляется к курсору
-                CP @TextConst.Space
-                JR Z, @Station.PrintTextWord.Space                              ; переход, если прочитан пробел, вернуть границу слова без рисования пробела
+                CP TextConst.Space
+                JR Z, Station.PrintTextWord.Space                               ; переход, если прочитан пробел, вернуть границу слова без рисования пробела
 
-                CALL @Station.DrawGlyph.Entry
-                JR C, @Station.PrintTextWord.Entry                              ; переход, если глиф принят, читать следующий символ слова
+                CALL Station.DrawGlyph.Entry
+                JR C, Station.PrintTextWord.Entry                               ; переход, если глиф принят, читать следующий символ слова
 
                 ; проверка особого кода отказа физического X
                 AND A
-                JR Z, @Station.PrintTextWord.Entry                              ; переход, если отказ глифа имеет код 0 по физическому X, пропустить символ и продолжить
+                JR Z, Station.PrintTextWord.Entry                               ; переход, если отказ глифа имеет код 0 по физическому X, пропустить символ и продолжить
 
                 ; проверка отказа по ширине для попытки перехода строки
-                CP @GlyphStatus.Width
-                JR NZ, @Station.PrintTextWord.Stop                              ; переход, если отказ глифа не связан с шириной, вернуть остановку без перехода строки
+                CP GlyphStatus.Width
+                JR NZ, Station.PrintTextWord.Stop                               ; переход, если отказ глифа не связан с шириной, вернуть остановку без перехода строки
 
                 ; возврат HL к невыведенному символу перед попыткой перехода строки
                 DEC HL
-                CALL @Station.AdvanceTextRow.Entry
+                CALL Station.AdvanceTextRow.Entry
                 ; возврат остановки независимо от успеха AdvanceTextRow, повтор выполняет вызывающий код
 Stop:           XOR A
                 RET

@@ -1,5 +1,5 @@
                 module ActionModels
-                ; Документация [формат потоков OBJECT3D](../../../Docs/ActionModelPackets.md)
+                ; документация [формат потоков OBJECT3D](../../../Docs/ActionModelPackets.md)
                 assert $ == #D8BA
 TRASH:          FActionModelHeader {
                     #28,                                                        ; BoundMantissa, мантисса границы близости и проекции

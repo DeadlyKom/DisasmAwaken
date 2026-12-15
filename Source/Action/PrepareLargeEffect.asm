@@ -1,8 +1,8 @@
                 module Action
                 module PrepareLargeEffect
-                ; Документация [алгоритм и проверка](../../Docs/ActionLargeEffectEntry.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLargeEffectEntry.md)
                 ; -----------------------------------------
-                ; Настройка дочернего кода и чтение заголовка большого эффекта
+                ; настройка дочернего кода и чтение заголовка большого эффекта
                 ; исходная запись 17, код ACTION банка 0, смещения #8A29..#8A3C
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, альтернативный AF учитывается при отказе выделения эффекта
@@ -40,18 +40,18 @@
                 ;   дополнительно полное тело эффекта достигнуто в 1352 сценариях композиции State0E, новая сборка ради правки заголовка не запускалась
                 ;   литералы 40, A0, C400, 14, 0280, EE4D, 0012, FFEB и коды страниц шестнадцатеричные, граница класса 16, числа сценариев и глубины рамок десятичные
                 ; -----------------------------------------
-                ; Проверка класса для выбора ChildMask.
-Entry:          LD A, (IX + @FActionRecord.ClassCode)
+                ; проверка класса для выбора ChildMask.
+Entry:          LD A, (IX + FActionRecord.ClassCode)
                 CP #08
                 LD A, #A0
-                JR NZ, @Action.PrepareLargeEffect.StoreChildMask                ; переход, если класс отличается от 8, оставить #A0
+                JR NZ, Action.PrepareLargeEffect.StoreChildMask                 ; переход, если класс отличается от 8, оставить #A0
 
                 LD A, #40
-StoreChildMask: LD (@ActionLargeEffectContinuationState.ChildMask), A
-                ; Чтение заголовка из страницы OBJECT3D.
-                LD A, (IX + @FActionRecord.ModelOffset)
-                CALL @Action.ReadObjectHeaderWord.Entry
-                ; JP @Action.AllocateLargeEffect.Entry, продолжение в AllocateLargeEffect.asm
+StoreChildMask: LD (ActionLargeEffectContinuationState.ChildMask), A
+                ; чтение заголовка из страницы OBJECT3D.
+                LD A, (IX + FActionRecord.ModelOffset)
+                CALL Action.ReadObjectHeaderWord.Entry
+                ; JP Action.AllocateLargeEffect.Entry, продолжение в AllocateLargeEffect.asm
 
                 endmodule
                 endmodule

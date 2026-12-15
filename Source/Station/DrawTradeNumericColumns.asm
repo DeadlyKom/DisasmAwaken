@@ -1,10 +1,10 @@
                 module Station
                 module DrawTradeNumericColumns
-                ; Исходные тексты [границы ресурсов и общие LF](../../Docs/StationInterfaceTextResources.md)
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [две физические пары полей, маркеры, частичные выходы и счётчик попыток строк](../../Docs/TradeNumericColumns.md)
+                ; исходные тексты [границы ресурсов и общие LF](../../Docs/StationInterfaceTextResources.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [две физические пары полей, маркеры, частичные выходы и счётчик попыток строк](../../Docs/TradeNumericColumns.md)
                 ; -----------------------------------------
-                ; Наименования товаров и четыре числовые колонки с двумя отдельными байтами количества и цены
+                ; наименования товаров и четыре числовые колонки с двумя отдельными байтами количества и цены
                 ; исходная запись 4, файловые смещения #1342..#13FF
                 ; In:
                 ;   HL - начальный индекс строки, оба массива имеют читаемые пары и достижимый FF в первом байте рыночной пары
@@ -38,46 +38,46 @@
                 ;   в модели входной индекс 0, 1 либо 29, аппаратные IRQ и нативная торговля не исполняются
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Отдельный проход названий товаров
+                ; отдельный проход названий товаров
                 ; -----------------------------------------
                 ; сохранение полного начального индекса в DE до вывода названий
 Entry:          EX DE, HL
                 ; выбор CursorX=0 и CursorY=32 перед списком названий
-                LD HL, @TradeTableConst.StartCursor
+                LD HL, TradeTableConst.StartCursor
                 LD (#6320), HL
                 ; выбор исходного CR-списка товаров и единиц измерения
-                LD HL, @TradeTableText.Names
+                LD HL, TradeTableText.Names
                 ; сохранение полного индекса, выбор названий ниже использует только младший E
                 PUSH DE
                 LD A, E
                 ; поиск выбранного CR-наименования и вывод всего оставшегося текстового списка по размерам окна
-                CALL @Station.PrintAfterCR.Entry
+                CALL Station.PrintAfterCR.Entry
                 ; возврат Y к первой числовой строке после отдельного прохода названий
-                LD A, @TradeTableConst.StartY
+                LD A, TradeTableConst.StartY
                 LD (#6321), A
                 POP HL
                 ; -----------------------------------------
-                ; Адреса пар и счётчик начатых строк
+                ; адреса пар и счётчик начатых строк
                 ; -----------------------------------------
                 ; расчёт двухбайтового смещения в обоих массивах по полному индексу
                 ADD HL, HL
                 LD B, H
                 LD C, L
                 ; поиск рыночной пары StockAndSaleBan, Price по удвоенному индексу
-                LD HL, @MarketRows.Row00
+                LD HL, MarketRows.Row00
                 ADD HL, BC
                 EX DE, HL
                 ; поиск пары количества и цены из колонки Наличие с тем же смещением
-                LD HL, @TradeColumnState.OwnedRows
+                LD HL, TradeColumnState.OwnedRows
                 ADD HL, BC
                 ; создание счётчика попыток числовых строк в A', начальное AF'=0044
                 XOR A
                 EX AF, AF'
                 ; -----------------------------------------
-                ; Колонки продажи
+                ; колонки продажи
                 ; -----------------------------------------
                 ; выбор X количества продажи, выполняется даже перед конечным FF
-Row:            LD A, (@TextStreamState.Column2X)
+Row:            LD A, (TextStreamState.Column2X)
                 LD (#6320), A
                 ; проверка целого байта FF до отделения старшего разряда рыночного количества
                 LD A, (DE)
@@ -90,19 +90,19 @@ Row:            LD A, (@TextStreamState.Column2X)
                 EX AF, AF'
                 ; восстановление StockAndSaleBan после проверки FF и выделение семибитового количества
                 DEC A
-                AND @TradeTableConst.QuantityMask
-                JR NZ, @Station.DrawTradeNumericColumns.SaleNumber              ; переход, если количество продажи ненулевое, напечатать число
+                AND TradeTableConst.QuantityMask
+                JR NZ, Station.DrawTradeNumericColumns.SaleNumber               ; переход, если количество продажи ненулевое, напечатать число
 
                 ; вывод дефиса вместо нулевого количества продажи
-                LD A, @SystemNameConst.Dash
-                CALL @Station.DrawGlyph.Entry
-                JR @Station.DrawTradeNumericColumns.SaleStatus
+                LD A, SystemNameConst.Dash
+                CALL Station.DrawGlyph.Entry
+                JR Station.DrawTradeNumericColumns.SaleStatus
 
                 ; вывод семибитового количества без ведущих нулей
 SaleNumber:     LD C, A
                 LD B, #00
-                CALL @Station.Print4DigitCore.Entry
-SaleStatus:     JR C, @Station.DrawTradeNumericColumns.SaleMark                 ; переход, если вывод количества успешен, обработать его старший разряд
+                CALL Station.Print4DigitCore.Entry
+SaleStatus:     JR C, Station.DrawTradeNumericColumns.SaleMark                  ; переход, если вывод количества успешен, обработать его старший разряд
 
                 ; проверка вертикальной причины 1, ширина 3 сама обход не завершает
                 DEC A
@@ -116,16 +116,16 @@ SaleStatus:     JR C, @Station.DrawTradeNumericColumns.SaleMark                 
 SaleMark:       LD A, (DE)
                 INC DE
                 RLA
-                JR NC, @Station.DrawTradeNumericColumns.SalePrice               ; переход, если запрет продажи снят, пропустить глиф FE
+                JR NC, Station.DrawTradeNumericColumns.SalePrice                ; переход, если запрет продажи снят, пропустить глиф FE
 
                 ; выбор фиксированного X=109 для рыночного значка, независимо от Column3X
-                LD A, @TradeTableConst.SaleMarkX
+                LD A, TradeTableConst.SaleMarkX
                 LD (#6320), A
-                LD A, @TradeTableConst.MarkGlyph
+                LD A, TradeTableConst.MarkGlyph
                 ; вывод глифа FE, его отказ не проверяется перед ценой
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 ; выбор колонки цены продажи
-SalePrice:      LD A, (@TextStreamState.Column3X)
+SalePrice:      LD A, (TextStreamState.Column3X)
                 LD (#6320), A
                 ; чтение полного байта цены, указатель сразу переводится к следующей рыночной паре
                 LD A, (DE)
@@ -133,8 +133,8 @@ SalePrice:      LD A, (@TextStreamState.Column3X)
                 LD C, A
                 LD B, #00
                 ; вывод цены продажи без ведущих нулей
-                CALL @Station.Print4DigitCore.Entry
-                JR C, @Station.DrawTradeNumericColumns.OwnedCount               ; переход, если цена продажи выведена успешно, перейти к наличию
+                CALL Station.Print4DigitCore.Entry
+                JR C, Station.DrawTradeNumericColumns.OwnedCount                ; переход, если цена продажи выведена успешно, перейти к наличию
 
                 ; проверка физического отказа Y для цены продажи
                 DEC A
@@ -145,31 +145,31 @@ SalePrice:      LD A, (@TextStreamState.Column3X)
                 RET Z                                                           ; выход, если вывод цены продажи вернул причину 2
 
                 ; -----------------------------------------
-                ; Колонки наличия
+                ; колонки наличия
                 ; -----------------------------------------
                 ; выбор колонки имеющегося количества
-OwnedCount:     LD A, (@TextStreamState.Column4X)
+OwnedCount:     LD A, (TextStreamState.Column4X)
                 LD (#6320), A
                 ; выделение семибитового количества до исходной проверки INC, FF здесь превращается в 127
                 LD A, (HL)
-                AND @TradeTableConst.QuantityMask
+                AND TradeTableConst.QuantityMask
                 INC A
                 RET Z                                                           ; выход, если результат INC равен нулю, после AND 7F это условие недостижимо
 
                 ; возврат количества после проверки INC
                 DEC A
-                JR NZ, @Station.DrawTradeNumericColumns.OwnedNumber             ; переход, если имеющееся количество ненулевое, напечатать число
+                JR NZ, Station.DrawTradeNumericColumns.OwnedNumber              ; переход, если имеющееся количество ненулевое, напечатать число
 
                 ; вывод дефиса вместо нулевого имеющегося количества
-                LD A, @SystemNameConst.Dash
-                CALL @Station.DrawGlyph.Entry
-                JR @Station.DrawTradeNumericColumns.OwnedStatus
+                LD A, SystemNameConst.Dash
+                CALL Station.DrawGlyph.Entry
+                JR Station.DrawTradeNumericColumns.OwnedStatus
 
                 ; вывод имеющегося количества без ведущих нулей
 OwnedNumber:    LD C, A
                 LD B, #00
-                CALL @Station.Print4DigitCore.Entry
-OwnedStatus:    JR C, @Station.DrawTradeNumericColumns.OwnedMark                ; переход, если имеющееся количество выведено успешно, проверить его старший разряд
+                CALL Station.Print4DigitCore.Entry
+OwnedStatus:    JR C, Station.DrawTradeNumericColumns.OwnedMark                 ; переход, если имеющееся количество выведено успешно, проверить его старший разряд
 
                 ; проверка физического отказа Y для имеющегося количества
                 DEC A
@@ -183,24 +183,24 @@ OwnedStatus:    JR C, @Station.DrawTradeNumericColumns.OwnedMark                
 OwnedMark:      LD A, (HL)
                 INC HL
                 RLA
-                JR NC, @Station.DrawTradeNumericColumns.OwnedPrice              ; переход, если bit7 имеющегося количества сброшен, пропустить глиф FE
+                JR NC, Station.DrawTradeNumericColumns.OwnedPrice               ; переход, если bit7 имеющегося количества сброшен, пропустить глиф FE
 
                 ; выбор фиксированного X=134 для значка наличия
-                LD A, @TradeTableConst.OwnedMarkX
+                LD A, TradeTableConst.OwnedMarkX
                 LD (#6320), A
-                LD A, @TradeTableConst.MarkGlyph
+                LD A, TradeTableConst.MarkGlyph
                 ; вывод глифа FE без проверки его статуса
-                CALL @Station.DrawGlyph.Entry
+                CALL Station.DrawGlyph.Entry
                 ; выбор колонки цены имеющегося товара
-OwnedPrice:     LD A, (@TextStreamState.Column5X)
+OwnedPrice:     LD A, (TextStreamState.Column5X)
                 LD (#6320), A
                 ; чтение полного байта цены, указатель переводится к следующей паре до печати
                 LD C, (HL)
                 LD B, #00
                 INC HL
                 ; вывод цены имеющегося товара без ведущих нулей
-                CALL @Station.Print4DigitCore.Entry
-                JR C, @Station.DrawTradeNumericColumns.NextRow                  ; переход, если цена наличия выведена успешно, проверить следующую строку
+                CALL Station.Print4DigitCore.Entry
+                JR C, Station.DrawTradeNumericColumns.NextRow                   ; переход, если цена наличия выведена успешно, проверить следующую строку
 
                 ; проверка физического отказа Y для цены наличия
                 DEC A
@@ -211,21 +211,21 @@ OwnedPrice:     LD A, (@TextStreamState.Column5X)
                 RET Z                                                           ; выход, если вывод цены наличия вернул причину 2
 
                 ; -----------------------------------------
-                ; Принятие следующей строки
+                ; принятие следующей строки
                 ; -----------------------------------------
                 ; чтение высоты перед расчётом Y следующей строки
 NextRow:        LD A, (#AEAB)
                 LD C, A
                 ; расчёт следующего Y с исходным байтовым сложением восьми пикселей
                 LD A, (#6321)
-                ADD A, @ScreenConst.PixelsPerChar
+                ADD A, ScreenConst.PixelsPerChar
                 ; проверка следующего Y относительно высоты окна
                 CP C
                 RET NC                                                          ; выход, если следующий Y не меньше высоты, текущий CursorY оставить прежним
 
                 ; обновление CursorY только после принятой проверки высоты
                 LD (#6321), A
-                JP @Station.DrawTradeNumericColumns.Row
+                JP Station.DrawTradeNumericColumns.Row
 
                 ; -----------------------------------------
                 endmodule

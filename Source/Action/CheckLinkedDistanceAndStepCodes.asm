@@ -1,8 +1,8 @@
                 module Action
                 module CheckLinkedDistanceAndStepCodes
-                ; Документация [алгоритм и проверка](../../Docs/ActionLinkedMotionGate.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLinkedMotionGate.md)
                 ; -----------------------------------------
-                ; Проверка расстояния связанной записи перед шагом кодов либо переходом во временное состояние
+                ; проверка расстояния связанной записи перед шагом кодов либо переходом во временное состояние
                 ; исходная запись 17, адреса 624B..6264
                 ; In:
                 ;   HL, DE, BC и альтернативные пары задают исходные аргументы EncodeHalfCoordinateDeltas согласно StepRecordTargetCodes
@@ -39,29 +39,29 @@
                 ;   наблюдались 94..118 M1 ближнего пути и 443..966 M1 геометрии, это пределы серии, а не всех возможных аргументов
                 ;   полное произведение входов, аппаратные IRQ, время, сборка и нативная игра не проверялись
                 ; -----------------------------------------
-                ; Сохранение трёх основных аргументов геометрии перед выбором и проверкой связанной записи.
+                ; сохранение трёх основных аргументов геометрии перед выбором и проверкой связанной записи.
 Entry:          PUSH HL
                 PUSH DE
                 PUSH BC
-                ; Поиск IY по обычному полному LinkedIndex, FF не является специальным значением этого входа.
-                LD A, (IX + @FActionRecord.LinkedIndex)
-                CALL @Action.SelectRecordByIndex.Entry
-                ; Проверка доступности выбранной записи по полному Component0.High=80.
-                LD A, (IY + @FActionRecord.Components.Component0.High)
-                CP @ActionReuseConst.ReusableHigh
-                JR Z, @Action.CheckLinkedDistanceAndStepCodes.RestoreArgs       ; переход, если Component0.High цели равен 80, восстановить аргументы без расчёта расстояния
+                ; поиск IY по обычному полному LinkedIndex, FF не является специальным значением этого входа.
+                LD A, (IX + FActionRecord.LinkedIndex)
+                CALL Action.SelectRecordByIndex.Entry
+                ; проверка доступности выбранной записи по полному Component0.High=80.
+                LD A, (IY + FActionRecord.Components.Component0.High)
+                CP ActionReuseConst.ReusableHigh
+                JR Z, .RestoreArgs                                              ; переход, если Component0.High цели равен 80, восстановить аргументы без расчёта расстояния
 
-                ; Расчёт квантованного максимума расстояния по трём компонентам текущей и выбранной записей.
-                CALL @Action.MaxRecordDeltaHigh.Entry
-                ; Проверка ближней области по максимуму старших байтов модулей разностей.
+                ; расчёт квантованного максимума расстояния по трём компонентам текущей и выбранной записей.
+                CALL Action.MaxRecordDeltaHigh.Entry
+                ; проверка ближней области по максимуму старших байтов модулей разностей.
                 CP #0A
-                JR C, @Action.EnterTimedPhaseFromMotion.Entry                   ; переход, если максимум меньше 0A, восстановить рамку и установить временное состояние
+                JR C, Action.EnterTimedPhaseFromMotion.Entry                    ; переход, если максимум меньше 0A, восстановить рамку и установить временное состояние
 
-                ; Восстановление аргументов перед обязательным последовательным продолжением в StepRecordTargetCodes.
-RestoreArgs:    POP BC
+                ; восстановление аргументов перед обязательным последовательным продолжением в StepRecordTargetCodes.
+.RestoreArgs    POP BC
                 POP DE
                 POP HL
-                ; JP @Action.StepRecordTargetCodes.Entry, продолжение в StepRecordTargetCodes.asm
+                ; JP Action.StepRecordTargetCodes.Entry, продолжение в StepRecordTargetCodes.asm
 
                 endmodule
                 endmodule

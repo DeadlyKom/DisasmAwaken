@@ -1,8 +1,8 @@
                 module D3D
                 module UpdatePreviewLeftEdge
-                ; Документация [кольцевые цепочки, все знаки и длины наклона, точные шаги, флаги и временный стек](../../Docs/PreviewPolygonFill.md)
+                ; документация [кольцевые цепочки, все знаки и длины наклона, точные шаги, флаги и временный стек](../../Docs/PreviewPolygonFill.md)
                 ; -----------------------------------------
-                ; Выбор восходящего левого ребра, деление наклона и подготовка шага и ошибки
+                ; выбор восходящего левого ребра, деление наклона и подготовка шага и ошибки
                 ; исходная запись 6, банк 4, файловые смещения #128C..#134A
                 ; In:
                 ;   HL - H текущая страница масок C0 либо C1, входной L не используется
@@ -32,7 +32,7 @@
                 ;   контракт относится к корректной восходящей цепочке, бесконечный поиск повреждённого кольца не исправляется
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Контекст левой цепочки
+                ; контекст левой цепочки
                 ; -----------------------------------------
                 ; сохранение страницы масок и D=D1 в HL, входной L дальше не нужен
 Entry:          LD L, D
@@ -50,26 +50,26 @@ Entry:          LD L, D
                 ; сохранение текущей строки Y для поиска более высокой конечной точки
                 LD D, A
                 ; -----------------------------------------
-                ; Обратный поиск конца ребра
+                ; обратный поиск конца ребра
                 ; -----------------------------------------
                 ; переход к предыдущему строковому байту в кольце страницы C8
 Previous:       DEC L
-                JR Z, @D3D.WrapPreviewLeftEdge.Entry                            ; переход, если после уменьшения L получен нуль, выбрать последнюю строку кольца
+                JR Z, D3D.WrapPreviewLeftEdge.Entry                             ; переход, если после уменьшения L получен нуль, выбрать последнюю строку кольца
 
                 DEC L
                 ; чтение строки кандидата конца левого ребра
 ReadRow:        LD A, (HL)
                 ; расчёт высоты кандидата относительно текущей строки Y
                 SUB D
-                JR Z, @D3D.UpdatePreviewLeftEdge.Previous                       ; переход, если высота нулевая, продолжить поиск без перечитывания начальной колонки
+                JR Z, D3D.UpdatePreviewLeftEdge.Previous                        ; переход, если высота нулевая, продолжить поиск без перечитывания начальной колонки
 
-                JR C, @D3D.UpdatePreviewLeftEdge.Previous                       ; переход, если строка кандидата ниже текущей Y по байтовому сравнению, продолжить обратный поиск
+                JR C, D3D.UpdatePreviewLeftEdge.Previous                        ; переход, если строка кандидата ниже текущей Y по байтовому сравнению, продолжить обратный поиск
 
                 ; сохранение указателя выбранного конца для следующего обновления цепочки
-                LD (@PreviewPolygonEdgeState.LeftVertex), HL
+                LD (PreviewPolygonEdgeState.LeftVertex), HL
                 ; сохранение высоты h и периода восстановления левой ошибки
                 LD D, A
-                LD (@PreviewPolygonState.LeftHeight), A
+                LD (PreviewPolygonState.LeftHeight), A
                 ; расчёт начальной половины высоты с округлением вниз
                 SRL A
                 ; сохранение начальной ошибки в L', правый накопитель H' не меняется
@@ -78,36 +78,36 @@ ReadRow:        LD A, (HL)
                 EXX
                 ; чтение и сохранение строки окончания выбранного левого ребра
                 LD A, (HL)
-                LD (@PreviewPolygonState.LeftEndRow), A
+                LD (PreviewPolygonState.LeftEndRow), A
                 ; выбор колонки конечной точки перед её строковым байтом
                 DEC L
                 LD A, (HL)
                 ; расчёт знакового горизонтального смещения относительно начальной колонки E
 Slope:          SUB E
-                JP C, @D3D.UpdatePreviewLeftEdge.Negative                       ; переход, если конечная колонка меньше начальной, подготовить отрицательный наклон
+                JP C, D3D.UpdatePreviewLeftEdge.Negative                        ; переход, если конечная колонка меньше начальной, подготовить отрицательный наклон
 
                 ; проверка длинного неотрицательного наклона по сравнению с высотой h
                 CP D
-                JP C, @D3D.UpdatePreviewLeftEdge.ShortPositive                  ; переход, если горизонтальная длина меньше высоты h, выбрать целый шаг плюс один
+                JP C, D3D.UpdatePreviewLeftEdge.ShortPositive                   ; переход, если горизонтальная длина меньше высоты h, выбрать целый шаг плюс один
 
                 ; -----------------------------------------
-                ; Неотрицательный длинный наклон
+                ; неотрицательный длинный наклон
                 ; -----------------------------------------
                 ; подготовка байтового делимого с нулевым старшим остатком и Carry
                 LD E, A
                 XOR A
-                CALL @D3D.DividePreviewSlopeByte.Entry
+                CALL D3D.DividePreviewSlopeByte.Entry
                 ; объединение восьми битов дополненного частного из E и Carry
                 RL E
                 ; проверка остатка деления для выбора точного целого шага
                 AND A
-                JR Z, @D3D.UpdatePreviewLeftEdge.ExactPositive                  ; переход, если остаток равен нулю, дробная поправка не нужна
+                JR Z, D3D.UpdatePreviewLeftEdge.ExactPositive                   ; переход, если остаток равен нулю, дробная поправка не нужна
 
                 ; расчёт вычитаемой ошибки h-r при целом шаге q+1
                 SUB D
                 NEG
                 ; обновление операнда дробной части левой границы
-                LD (@PreviewPolygonState.LeftSubtract), A
+                LD (PreviewPolygonState.LeftSubtract), A
                 ; расчёт q+1 отрицанием дополненного частного
                 LD A, E
                 NEG
@@ -121,20 +121,20 @@ Slope:          SUB E
                 RRA
                 RR C
                 ; добавление строкового шага 2000 в старшую часть BC'
-                ADD A, @PreviewPolygonConst.RowStepHigh
+                ADD A, PreviewPolygonConst.RowStepHigh
                 LD B, A
                 EXX
                 ; восстановление масок, текущей строки, исходных флагов и D=D1
                 POP HL
                 POP AF
                 LD D, L
-                JP @D3D.StepPreviewPolygonRow.CheckRightEnd
+                JP D3D.StepPreviewPolygonRow.CheckRightEnd
 
                 ; -----------------------------------------
-                ; Точный неотрицательный наклон
+                ; точный неотрицательный наклон
                 ; -----------------------------------------
                 ; обнуление вычитаемой ошибки при нулевом остатке
-ExactPositive:  LD (@PreviewPolygonState.LeftSubtract), A
+ExactPositive:  LD (PreviewPolygonState.LeftSubtract), A
                 ; восстановление q инверсией дополненного частного
                 LD A, E
                 CPL
@@ -148,51 +148,51 @@ ExactPositive:  LD (@PreviewPolygonState.LeftSubtract), A
                 SRA A
                 RR C
                 ; добавление строкового шага к целой пиксельной части BC'
-                ADD A, @PreviewPolygonConst.RowStepHigh
+                ADD A, PreviewPolygonConst.RowStepHigh
                 LD B, A
                 EXX
                 ; восстановление сохранённого основного контекста левого обновления
                 POP HL
                 POP AF
                 LD D, L
-                JP @D3D.StepPreviewPolygonRow.CheckRightEnd
+                JP D3D.StepPreviewPolygonRow.CheckRightEnd
 
                 ; -----------------------------------------
-                ; Короткий неотрицательный наклон
+                ; короткий неотрицательный наклон
                 ; -----------------------------------------
                 ; расчёт ошибки h-dx, целый шаг один пиксель компенсируется при заёме
 ShortPositive:  SUB D
                 NEG
                 ; обновление вычитаемой левой ошибки без вызова делителя
-                LD (@PreviewPolygonState.LeftSubtract), A
+                LD (PreviewPolygonState.LeftSubtract), A
                 ; подготовка BC'=2020, следующая строка и один пиксель вправо
                 EXX
-                LD C, @PreviewPolygonConst.PixelStepLo
+                LD C, PreviewPolygonConst.PixelStepLo
                 LD B, C
                 EXX
                 ; восстановление основного контекста перед проверкой правого ребра
                 POP HL
                 POP AF
                 LD D, L
-                JP @D3D.StepPreviewPolygonRow.CheckRightEnd
+                JP D3D.StepPreviewPolygonRow.CheckRightEnd
 
                 ; -----------------------------------------
-                ; Отрицательный наклон
+                ; отрицательный наклон
                 ; -----------------------------------------
                 ; расчёт модуля отрицательной горизонтальной разности
 Negative:       NEG
                 ; проверка, требуется ли деление отрицательного наклона
                 CP D
-                JR C, @D3D.UpdatePreviewLeftEdge.ShortNegative                  ; переход, если модуль смещения меньше высоты h, целый пиксельный шаг нулевой
+                JR C, D3D.UpdatePreviewLeftEdge.ShortNegative                   ; переход, если модуль смещения меньше высоты h, целый пиксельный шаг нулевой
 
                 ; подготовка модуля делимого, нулевого A и Carry
                 LD E, A
                 XOR A
-                CALL @D3D.DividePreviewSlopeByte.Entry
+                CALL D3D.DividePreviewSlopeByte.Entry
                 ; объединение дополненного частного, остаток A задаёт дробную ошибку
                 RL E
                 ; обновление левой ошибки остатком отрицательного наклона
-                LD (@PreviewPolygonState.LeftSubtract), A
+                LD (PreviewPolygonState.LeftSubtract), A
                 ; расчёт отрицательной целой части -q через дополненное частное плюс один
                 LD A, E
                 INC A
@@ -208,30 +208,30 @@ Negative:       NEG
                 SRA A
                 RR C
                 ; добавление строкового шага к знаковому целому смещению
-                ADD A, @PreviewPolygonConst.RowStepHigh
+                ADD A, PreviewPolygonConst.RowStepHigh
                 LD B, A
                 EXX
                 ; восстановление основного контекста, AF возвращается без изменения
                 POP HL
                 POP AF
                 LD D, L
-                JP @D3D.StepPreviewPolygonRow.CheckRightEnd
+                JP D3D.StepPreviewPolygonRow.CheckRightEnd
 
                 ; -----------------------------------------
-                ; Короткий отрицательный наклон
+                ; короткий отрицательный наклон
                 ; -----------------------------------------
                 ; сохранение всего модуля смещения как дробной ошибки
-ShortNegative:  LD (@PreviewPolygonState.LeftSubtract), A
+ShortNegative:  LD (PreviewPolygonState.LeftSubtract), A
                 ; подготовка BC'=2000 без целого пиксельного смещения
                 EXX
                 LD C, #00
-                LD B, @PreviewPolygonConst.RowStepHigh
+                LD B, PreviewPolygonConst.RowStepHigh
                 EXX
                 ; восстановление исходных HL, AF и D перед общим продолжением
                 POP HL
                 POP AF
                 LD D, L
-                JP @D3D.StepPreviewPolygonRow.CheckRightEnd
+                JP D3D.StepPreviewPolygonRow.CheckRightEnd
 
                 ; -----------------------------------------
                 endmodule

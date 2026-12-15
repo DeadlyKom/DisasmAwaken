@@ -1,9 +1,9 @@
                 module Text
                 module FindToken
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
                 ; -----------------------------------------
-                ; Поиск A в B трёхбайтовых записях со смещением на три от HL
+                ; поиск A в B трёхбайтовых записях со смещением на три от HL
                 ; исходная запись 5, файловые смещения #07E3..#07ED
                 ; In:
                 ;   HL - адрес за три байта до первой записи, BC - B записей, AF - A искомый символ
@@ -28,9 +28,9 @@ NextBinding:    ADD HL, DE
                 CP (HL)
                 RET Z                                                           ; выход, если символ текущей записи совпадает с искомым
 
-                DJNZ @Text.FindToken.NextBinding
+                DJNZ Text.FindToken.NextBinding
 
-                JP @Text.SkipLine.Entry
+                JP Text.SkipLine.Entry
 
                 endmodule
                 endmodule

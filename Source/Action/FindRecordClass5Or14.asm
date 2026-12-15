@@ -1,13 +1,13 @@
                 module Action
                 module FindRecordClass5Or14
-                ; Документация [алгоритм и проверка](../../Docs/ActionRecords5Or14.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionRecords5Or14.md)
                 ; -----------------------------------------
-                ; Поиск первой активной записи с классом 5 либо 14
+                ; поиск первой активной записи с классом 5 либо 14
                 ; исходная запись 17, адреса E745..E760
                 ; In:
                 ;   HL сохраняется, DE задаёт сохраняемый D и начальный E, BC и AF аргументов не задают
                 ;   ACTION банка 0 доступен, поиск начинается с физического Record00 с шагом FActionRecord
-                ;   достижим подходящий активный элемент либо маркер 80,80, вмешательство IRQ исключено
+                ;   достижим подходящий активный элемент либо маркер 80, 80, вмешательство IRQ исключено
                 ;   на CPU-стеке внешний возврат, шесть байтов ниже него доступны настоящему RecordIYToIndex
                 ; Out:
                 ;   HL и D сохраняются, BC=FActionRecord, IY указывает найденный элемент либо маркер
@@ -25,27 +25,27 @@
                 ;   настоящие итератор и преобразование индекса исполнены, сопоставлены все регистры включая R, восемь банков RAM и кратность записей
                 ;   полное произведение списков, аппаратный порядок записи слов, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Выбор позиции перед Record00, NextActiveRecord прибавляет шаг до первого чтения.
-Entry:          LD IY, @ActionObjectRecords.Record00-@FActionRecord
-                LD BC, @FActionRecord
-                ; Поиск следующей активной записи либо маркера, пропущенные строки не проверяются по ClassCode.
-ScanNext:       CALL @Action.NextActiveRecord.Entry
-                RET Z                                                           ; выход, если NextActiveRecord вернул маркер конца 80,80
+                ; выбор позиции перед Record00, NextActiveRecord прибавляет шаг до первого чтения.
+Entry:          LD IY, ActionObjectRecords.Record00-FActionRecord
+                LD BC, FActionRecord
+                ; поиск следующей активной записи либо маркера, пропущенные строки не проверяются по ClassCode.
+.ScanNext       CALL Action.NextActiveRecord.Entry
+                RET Z                                                           ; выход, если NextActiveRecord вернул маркер конца 80, 80
 
-                ; Чтение полного ClassCode активной записи для двух сравнений.
-                LD E, (IY + @FActionRecord.ClassCode)
+                ; чтение полного ClassCode активной записи для двух сравнений.
+                LD E, (IY + FActionRecord.ClassCode)
                 LD A, E
-                ; Проверка первого числового класса фильтра.
-                CP @ActionFilterClassConst.Class5
-                JR Z, @Action.FindRecordClass5Or14.IndexRecord                  ; переход, если ClassCode равен 5, получить индекс
+                ; проверка первого числового класса фильтра.
+                CP ActionFilterClassConst.Class5
+                JR Z, .IndexRecord                                              ; переход, если ClassCode равен 5, получить индекс
 
-                ; Проверка второго числового класса фильтра.
-                CP @ActionFilterClassConst.Class14
-                JR NZ, @Action.FindRecordClass5Or14.ScanNext                    ; переход, если ClassCode отличается от 14, продолжить поиск
+                ; проверка второго числового класса фильтра.
+                CP ActionFilterClassConst.Class14
+                JR NZ, .ScanNext                                                ; переход, если ClassCode отличается от 14, продолжить поиск
 
-                ; Расчёт байтового индекса найденного IY с сохранением исходного HL.
-IndexRecord:    CALL @Action.RecordIYToIndex.Entry
-                ; Формирование результата по ClassCode+1, исходный FF оборачивается в ноль и возвращает Z.
+                ; расчёт байтового индекса найденного IY с сохранением исходного HL.
+.IndexRecord    CALL Action.RecordIYToIndex.Entry
+                ; формирование результата по ClassCode+1, исходный FF оборачивается в ноль и возвращает Z.
                 INC E
                 RET
 

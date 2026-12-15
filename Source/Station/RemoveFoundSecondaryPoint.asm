@@ -1,9 +1,9 @@
                 module Station
                 module RemoveFoundSecondaryPoint
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
                 ; -----------------------------------------
-                ; Сдвиг физического остатка второго списка на одну запись и освобождение последней записи
+                ; сдвиг физического остатка второго списка на одну запись и освобождение последней записи
                 ; исходная запись 4, файловые смещения #1ED0..#1EF5
                 ; In:
                 ;   DE - адрес старшего байта SecondWord совпавшей записи B, как от FindSecondaryMapPoint, по шагу пять достижим первый байт 7F..FE
@@ -37,7 +37,7 @@ Entry:          DEC DE
                 ; проверка первого байта после удаляемой записи, 7F..FE не переносятся
                 LD A, (HL)
                 INC A
-                JP M, @Station.RemoveFoundSecondaryPoint.ClearLast              ; переход, если следующая запись уже содержит первый байт 7F..FE, освободить текущую без переноса
+                JP M, Station.RemoveFoundSecondaryPoint.ClearLast               ; переход, если следующая запись уже содержит первый байт 7F..FE, освободить текущую без переноса
 
                 ; создание FSecondaryDeleteFrame с адресами RemovedRecord и NextRecord
                 PUSH DE
@@ -47,7 +47,7 @@ FindEnd:        ADD HL, BC
                 ; проверка конца после INC очередного первого байта
                 LD A, (HL)
                 INC A
-                JP P, @Station.RemoveFoundSecondaryPoint.FindEnd                ; переход, если первый байт 00..7E либо FF, продолжить поиск конца физического остатка
+                JP P, Station.RemoveFoundSecondaryPoint.FindEnd                 ; переход, если первый байт 00..7E либо FF, продолжить поиск конца физического остатка
 
                 ; восстановление NextRecord и расчёт длины переноса до байта перед концом
                 POP DE
@@ -61,11 +61,11 @@ FindEnd:        ADD HL, BC
                 ; перенос физического остатка LDIR без отдельного удаления пустот
                 LDIR
                 ; расчёт начала последней освобождаемой записи от позиции конца
-ClearLast:      LD BC, @StoredPointConst.PreviousRecord
+ClearLast:      LD BC, StoredPointConst.PreviousRecord
                 ADD HL, BC
                 ; освобождение только первого байта, затем последовательное продолжение нормализации и рисунка
-                LD (HL), @StoredPointConst.Empty
-                ; JP @Station.RefreshSecondaryListPanels.Entry, продолжение в RefreshSecondaryListPanels.asm
+                LD (HL), StoredPointConst.Empty
+                ; JP Station.RefreshSecondaryListPanels.Entry, продолжение в RefreshSecondaryListPanels.asm
 
                 endmodule
                 endmodule

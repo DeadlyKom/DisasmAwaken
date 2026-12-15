@@ -1,8 +1,8 @@
                 module Music
                 module StageChannelBRow
-                ; Документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
+                ; документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
                 ; -----------------------------------------
-                ; Сброс накопленного скольжения, подготовка ноты, орнамента и параметров скольжения строки B
+                ; сброс накопленного скольжения, подготовка ноты, орнамента и параметров скольжения строки B
                 ; исходная запись 10, файловые смещения #03B9..#041D
                 ; In:
                 ;   DE и C задают сохраняемый контекст, B сохраняется при всех выключенных блоках
@@ -35,66 +35,66 @@ Entry:          XOR A
                 LD L, A
                 LD H, A
                 ; изменяемая команда, 22 записывает нулевой HL в SlideOffset, 01 загружает BC адресом E198 без записи
-                LD (@MusicChannelBRow.SlideOffset), HL
+                LD (MusicChannelBRow.SlideOffset), HL
                 ; изменяемый JR пропускает полный сброс ноты, код 06 включает его тело
-                JR @Music.StageChannelBRow.ApplyVolume
+                JR Music.StageChannelBRow.ApplyVolume
 
                 ; сброс позиции сэмпла, накопителей шума и огибающей, позиции орнамента и счётчиков
-                LD (@MusicChannelBRow.SampleCursor), A
-                LD (@MusicChannelBRow.NoiseAccum), A
-                LD (@MusicChannelBRow.EnvelopeAccum), A
-                LD (@MusicChannelBRow.OrnamentCursor), A
-                LD (@MusicChannelBRow.SlideCounter), A
-                LD (@MusicChannelBRow.GateCounter), A
+                LD (MusicChannelBRow.SampleCursor), A
+                LD (MusicChannelBRow.NoiseAccum), A
+                LD (MusicChannelBRow.EnvelopeAccum), A
+                LD (MusicChannelBRow.OrnamentCursor), A
+                LD (MusicChannelBRow.SlideCounter), A
+                LD (MusicChannelBRow.GateCounter), A
                 ; сброс накопленной тональной поправки сэмпла
-                LD (@MusicChannelBRow.ToneAccum), HL
+                LD (MusicChannelBRow.ToneAccum), HL
                 ; изменяемая инструкция, NOP оставляет ноль для включения B, CPL создаёт FF для выключения
                 CPL
-                LD (@MusicChannelBRow.Disabled), A
+                LD (MusicChannelBRow.Disabled), A
                 ; чтение ожидающей ноты и запись её текущего индекса
                 LD A, #00
-                LD (@MusicChannelBRow.CurrentNote), A
+                LD (MusicChannelBRow.CurrentNote), A
                 ; перенос ожидающего указателя сэмпла в синтез B
                 LD HL, #0000
-                LD (@MusicChannelBRow.SamplePointer), HL
+                LD (MusicChannelBRow.SamplePointer), HL
                 ; сброс направленного изменения амплитуды значением 10
                 LD A, #10
-                LD (@MusicChannelBRow.AmplitudeAdjust), A
+                LD (MusicChannelBRow.AmplitudeAdjust), A
                 ; перенос смещения строки громкости независимо от наличия новой ноты
 ApplyVolume:    LD A, #00
-                LD (@MusicChannelBRow.VolumeOffset), A
+                LD (MusicChannelBRow.VolumeOffset), A
                 ; изменяемый JR пропускает настройку орнамента, код 06 включает её тело
-                JR @Music.StageChannelBRow.ApplySlide
+                JR Music.StageChannelBRow.ApplySlide
 
                 ; сброс позиции орнамента перед сменой его указателя
                 XOR A
-                LD (@MusicChannelBRow.OrnamentCursor), A
+                LD (MusicChannelBRow.OrnamentCursor), A
                 ; перенос ожидающего указателя орнамента в синтез B
                 LD HL, #0000
-                LD (@MusicChannelBRow.OrnamentPointer), HL
+                LD (MusicChannelBRow.OrnamentPointer), HL
                 ; перенос ожидающей маски огибающей в расчёт амплитуды B
                 LD A, #00
-                LD (@MusicChannelBRow.EnvelopeMask), A
+                LD (MusicChannelBRow.EnvelopeMask), A
                 ; изменяемый JR пропускает настройку скольжения, код 06 включает её тело
-ApplySlide:     JR @Music.StageGateB.Entry
+ApplySlide:     JR Music.StageGateB.Entry
 
                 ; перенос ожидающей целевой ноты для ограничения скольжения
                 LD A, #00
-                LD (@MusicChannelBRow.TargetNote), A
+                LD (MusicChannelBRow.TargetNote), A
                 ; запуск счётчика задержки вместе с установкой его перезагрузки
                 LD A, #00
-                LD (@MusicChannelBRow.SlideCounter), A
-                LD (@MusicChannelBRow.SlideReload), A
+                LD (MusicChannelBRow.SlideCounter), A
+                LD (MusicChannelBRow.SlideReload), A
                 ; перенос слова шага скольжения B
                 LD HL, #0000
-                LD (@MusicChannelBRow.SlideStep), HL
+                LD (MusicChannelBRow.SlideStep), HL
                 ; перенос смещения JR, выбирающего ограничение целевой нотой либо его обход
                 LD A, #00
-                LD (@MusicChannelBRow.SlideBranch), A
+                LD (MusicChannelBRow.SlideBranch), A
                 ; отключение текущего чередования разрешения канала при подготовке скольжения
                 XOR A
-                LD (@MusicChannelBRow.GateCounter), A
-                ; JP @Music.StageGateB.Entry, продолжение в StageGateB.asm
+                LD (MusicChannelBRow.GateCounter), A
+                ; JP Music.StageGateB.Entry, продолжение в StageGateB.asm
 
                 endmodule
                 endmodule

@@ -1,9 +1,9 @@
                 module Text
                 module CheckThresholdSet30
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [неактивные байты, пороги, второй порядок баз и флаги результата](../../Docs/ThresholdSets.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [неактивные байты, пороги, второй порядок баз и флаги результата](../../Docs/ThresholdSets.md)
                 ; -----------------------------------------
-                ; Проверка 30 активных строк по числовому признаку L текущего ключа
+                ; проверка 30 активных строк по числовому признаку L текущего ключа
                 ; исходная запись 5, файловые смещения #04EF..#0519
                 ; In:
                 ;   на вершине CPU-стека слово индекса поверх возврата, оно снимается и дальше не используется
@@ -33,41 +33,41 @@
                 ; снятие слова индекса со стека, текущий ключ выбирается независимо от этого слова
 Entry:          POP HL
                 ; получение числовых признаков текущего ключа с возвратом банка LANG
-                CALL @Station.DescribeCurrentKeyForLang.Entry
+                CALL Station.DescribeCurrentKeyForLang.Entry
                 ; выбор признака L как предела для всех активных строк
                 LD A, L
                 ; обновление непосредственного операнда Limit в CP-цикле
-                LD (@ThresholdSetState.Limit), A
+                LD (ThresholdSetState.Limit), A
                 ; выбор 30 порогов с двухбайтовым шагом
-                LD HL, @EquipmentListData.Weights
+                LD HL, EquipmentListData.Weights
                 ; выбор последовательных кодированных байтов активности
-                LD DE, @EquipmentListData.Quantities
+                LD DE, EquipmentListData.Quantities
                 ; выбор числа проверяемых строк первого набора
                 LD B, #1E
                 ; чтение текущего кодированного байта активности
 NextRow:        LD A, (DE)
                 ; проверка старшего разряда перед декодированием инверсией
                 OR A
-                JP P, @Text.CheckThresholdSet30.CheckActive                     ; переход, если bit7 активности снят, использовать исходный байт
+                JP P, Text.CheckThresholdSet30.CheckActive                      ; переход, если bit7 активности снят, использовать исходный байт
 
                 ; декодирование старшего байта инверсией, FF становится нулём
                 CPL
                 ; проверка неактивного нулевого результата, исходные 0 и FF пропускаются
 CheckActive:    OR A
-                JR Z, @Text.CheckThresholdSet30.Advance                         ; переход, если строка неактивна, не проверять её порог
+                JR Z, Text.CheckThresholdSet30.Advance                          ; переход, если строка неактивна, не проверять её порог
 
                 ; чтение самомодифицированного числового предела L
                 LD A, #00
                 ; проверка текущего порога по отношению к пределу
                 CP (HL)
                 LD A, #00
-                JR C, @Text.CheckThresholdSet30.ReturnResult                    ; переход, если порог активной строки больше предела, вернуть 0
+                JR C, Text.CheckThresholdSet30.ReturnResult                     ; переход, если порог активной строки больше предела, вернуть 0
 
                 ; переход к следующему порогу с шагом два и байту активности с шагом один
 Advance:        INC HL
                 INC HL
                 INC DE
-                DJNZ @Text.CheckThresholdSet30.NextRow
+                DJNZ Text.CheckThresholdSet30.NextRow
 
                 ; выбор результата 1 после проверки всех строк без нарушения
                 LD A, #01

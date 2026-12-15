@@ -1,10 +1,10 @@
                 module Final
                 module ReadSpeedKeys
-                ; Внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
-                ; Документация [точные флаги, порты, приоритет и R](../../Docs/FinalSpeedKeys.md)
-                ; Документация [Final](../../Docs/FunctionDetails/Final.md)
+                ; внутренние входы [алгоритм](../../Docs/ArithmeticFinalInternalLabels.md)
+                ; документация [точные флаги, порты, приоритет и R](../../Docs/FinalSpeedKeys.md)
+                ; документация [Final](../../Docs/FunctionDetails/Final.md)
                 ; -----------------------------------------
-                ; Изменение счётчика задержки клавишами Q и A с границами 0..100
+                ; изменение счётчика задержки клавишами Q и A с границами 0..100
                 ; исходная запись 29, файловые смещения #0123..#0147
                 ; In:
                 ;   HL, DE и BC сохраняемый контекст, AF не задаёт числового аргумента, входные S/Z/PV существенны при отсутствии клавиш
@@ -32,13 +32,13 @@
 Entry:          LD A, #FB
                 IN A, (#FE)
                 RRA
-                JP NC, @Final.ReadSpeedKeys.DecreaseDelay                       ; переход, если нажата Q, уменьшить задержку
+                JP NC, Final.ReadSpeedKeys.DecreaseDelay                        ; переход, если нажата Q, уменьшить задержку
 
 
                 LD A, #FD
                 IN A, (#FE)
                 RRA
-                JP NC, @Final.ReadSpeedKeys.IncreaseDelay                       ; переход, если нажата A, увеличить задержку
+                JP NC, Final.ReadSpeedKeys.IncreaseDelay                        ; переход, если нажата A, увеличить задержку
 
 
                 RET
@@ -49,7 +49,7 @@ DecreaseDelay:  LD A, (#60D4)
                 RET Z                                                           ; выход, если задержка уже равна нулю, Q не уменьшает её дальше
 
                 DEC A
-                JP @Final.ReadSpeedKeys.StoreDelay
+                JP Final.ReadSpeedKeys.StoreDelay
 
 
 IncreaseDelay:  LD A, (#60D4)

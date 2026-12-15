@@ -1,5 +1,5 @@
                 module ActionPanelEvents
-                ; Документация [физическое состояние панели](../../../Docs/ActionPanelPhysicalData.md)
+                ; документация [физическое состояние панели](../../../Docs/ActionPanelPhysicalData.md)
                 assert $ == #A78C
                 ; -----------------------------------------
                 ; исходная физическая запись Value

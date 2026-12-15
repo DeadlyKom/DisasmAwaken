@@ -1,5 +1,5 @@
                 module AntichristSampleRefs
-                ; Документация [исходная композиция](../../../Docs/MusicComposition.md)
+                ; документация [исходная композиция](../../../Docs/MusicComposition.md)
                 assert $ == #E769
                 ; -----------------------------------------
                 ; исходная физическая запись Sample00

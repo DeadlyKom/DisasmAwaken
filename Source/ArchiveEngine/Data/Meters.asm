@@ -1,5 +1,5 @@
                 module ArchiveEngineMeters
-                ; Документация [экранные индикаторы](../../../Docs/ArchiveEngineMeters.md)
+                ; документация [экранные индикаторы](../../../Docs/ArchiveEngineMeters.md)
 Value:          FArchiveEngineMeters {
                     #00,                                                        ; LeftTarget, заполняется при старте сцены
                     #00,                                                        ; RightTarget, заполняется при старте сцены

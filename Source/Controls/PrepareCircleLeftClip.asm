@@ -1,8 +1,8 @@
                 module Controls
                 module PrepareCircleLeftClip
-                ; Документация [алгоритм и проверка](../../Docs/ControlsCircleSetup.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsCircleSetup.md)
                 ; -----------------------------------------
-                ; Подготовка фиксированного левого столбца 1 и правого криволинейного края
+                ; подготовка фиксированного левого столбца 1 и правого криволинейного края
                 ; исходная запись 22, банк 1, смещения #14E4..#1500
                 ; In:
                 ;   HL, DE, BC и AF входных аргументов не задают
@@ -23,16 +23,16 @@
                 ;   пиксели не записываются, байтовый перенос при расчёте X сохраняется как в оригинале
                 ; -----------------------------------------
                 ; подготовка радиуса и альтернативного состояния без рисования
-Entry:          CALL @Controls.LoadCircleMidpoint.Entry
+Entry:          CALL Controls.LoadCircleMidpoint.Entry
                 ; выбор центральной строки для правого криволинейного края
-                LD A, (@ControlsCircleSetupState.CenterY)
+                LD A, (ControlsCircleSetupState.CenterY)
                 LD C, A
                 ; вычисление X правого края как 128+Radius-WorkX по модулю байта
                 LD A, #80
                 ADD A, D
                 SUB B
                 ; построение адреса и включающей маски правого края, SavedB получает WorkX
-                CALL @Controls.BuildRightSpanMask.Entry
+                CALL Controls.BuildRightSpanMask.Entry
                 ; вычисление младшего адреса фиксированного левого столбца 1
                 LD A, L
                 AND #E0
@@ -41,7 +41,7 @@ Entry:          CALL @Controls.LoadCircleMidpoint.Entry
                 ; сохранение адреса в B перед чтением Mode, LD не меняют флаги
                 LD B, A
                 ; проверка нулевого Mode для выходного Z, возвращаемый A ниже заменяется адресом
-                LD A, (@ControlsInteriorRowsState.Mode)
+                LD A, (ControlsInteriorRowsState.Mode)
                 AND A
                 ; возврат адреса в A и нулевой маски B с сохранением F от проверки Mode
                 LD A, B

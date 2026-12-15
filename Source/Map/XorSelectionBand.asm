@@ -1,9 +1,9 @@
                 module Map
                 module XorSelectionBand
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [ядро подсветки строк в банке 1](../../Docs/SelectionBand.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [ядро подсветки строк в банке 1](../../Docs/SelectionBand.md)
                 ; -----------------------------------------
-                ; Инверсия восьми пиксельных строк с 0..31 полными байтами и попарными флагами краёв
+                ; инверсия восьми пиксельных строк с 0..31 полными байтами и попарными флагами краёв
                 ; исходная запись 7, файловые смещения #0908..#09B8
                 ; In:
                 ;   HL - экранный адрес начала, соответствующий пиксельному Y=0..184 и байтовой колонке X=0..31
@@ -38,29 +38,29 @@
                 ;   bit7 R сохранён, младшие 7 бит увеличены на полный счёт M1 по модулю 128
                 ; -----------------------------------------
                 ; выбор пятибитового максимума 31 для расчёта пропуска полных байтов
-Entry:          LD A, @SelectionBandConst.Low5Mask
+Entry:          LD A, SelectionBandConst.Low5Mask
                 ; расчёт числа пропускаемых четырёхбайтовых участков как 31-B
                 SUB B
                 ; расчёт байтового смещения JR двумя удвоениями числа пропусков
                 ADD A, A
                 ADD A, A
                 ; обновление одного операнда WidthSkip в банке 1 до начала восьмистрочного прохода
-                LD (@MapHighlightState.WidthSkip), A
+                LD (MapHighlightState.WidthSkip), A
                 ; выбор восьми пиксельных строк независимо от ширины
-                LD B, @ScreenConst.PixelsPerChar
+                LD B, ScreenConst.PixelsPerChar
                 ; сохранение младшего адреса текущей строки перед обработкой её байтов
 NextRow:        LD C, L
                 ; проверка очередного бита пропуска левого края через RRC E
                 RRC E
-                JR C, @Map.XorSelectionBand.WidthJump                           ; переход, если бит пропуска левого края равен 1, не применять частичную маску #1F
+                JR C, Map.XorSelectionBand.WidthJump                            ; переход, если бит пропуска левого края равен 1, не применять частичную маску #1F
 
                 ; инверсия пяти младших пикселей левого края и переход к полным байтам
-                LD A, @SelectionBandConst.Low5Mask
+                LD A, SelectionBandConst.Low5Mask
                 XOR (HL)
                 LD (HL), A
                 INC L
                 ; изменяемый JR выбирает вход развёрнутого ядра с требуемым числом полных байтов
-WidthJump:      JR @Map.XorSelectionBand.Full31
+WidthJump:      JR Map.XorSelectionBand.Full31
 
                 ; развёрнутая инверсия 31 полного байта, более короткие входы пропускают начальные участки
 Full31:         LD A, (HL)
@@ -189,10 +189,10 @@ Full1:          LD A, (HL)
                 INC L
                 ; проверка следующего бита пропуска правого края, даже при нулевом числе полных байтов
 RightEdge:      RRC E
-                JR C, @Map.XorSelectionBand.AdvanceRow                          ; переход, если бит пропуска правого края равен 1, не применять частичную маску #F8
+                JR C, Map.XorSelectionBand.AdvanceRow                           ; переход, если бит пропуска правого края равен 1, не применять частичную маску #F8
 
                 ; инверсия пяти старших пикселей правого края без дополнительного шага L
-                LD A, @SelectionBandConst.High5Mask
+                LD A, SelectionBandConst.High5Mask
                 XOR (HL)
                 LD (HL), A
                 ; возврат младшего адреса начала строки перед вертикальным переходом
@@ -201,22 +201,22 @@ AdvanceRow:     LD L, C
                 INC H
                 ; проверка окончания восьмистрочного знакоместа по трём младшим разрядам H
                 LD A, H
-                AND @ScreenConst.PixelOffsetMask
-                JP NZ, @Map.XorSelectionBand.CountRows                          ; переход, если новая строка остаётся внутри знакоместа, не корректировать строку знакомест
+                AND ScreenConst.PixelOffsetMask
+                JP NZ, Map.XorSelectionBand.CountRows                           ; переход, если новая строка остаётся внутри знакоместа, не корректировать строку знакомест
 
                 ; расчёт младшего адреса следующей строки знакомест через прибавление 32
                 LD A, L
-                ADD A, @ScreenConst.ByteColumns
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
-                JR C, @Map.XorSelectionBand.CountRows                           ; переход, если прибавление 32 дало перенос, сохранить уже увеличенный H
+                JR C, Map.XorSelectionBand.CountRows                            ; переход, если прибавление 32 дало перенос, сохранить уже увеличенный H
 
                 ; расчёт коррекции H на минус восемь при переходе знакоместа без переноса L
                 LD A, H
-                SUB @ScreenConst.PixelsPerChar
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; расчёт оставшегося числа пиксельных строк
 CountRows:      DEC B
-                JP NZ, @Map.XorSelectionBand.NextRow                            ; переход, если обработаны ещё не все восемь строк, продолжить с очередной парой битов E
+                JP NZ, Map.XorSelectionBand.NextRow                             ; переход, если обработаны ещё не все восемь строк, продолжить с очередной парой битов E
 
                 RET
 

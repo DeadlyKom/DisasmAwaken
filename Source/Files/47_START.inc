@@ -1,5 +1,5 @@
-                ; Архивный START.C, фиксированный вход #6000 и продолжение в окне #C000.
-                ; Документация [загрузка и кадры](../../Docs/BankStripArchiveConsumer.md)
+                ; архивный START.C, фиксированный вход #6000 и продолжение в окне #C000.
+                ; документация [загрузка и кадры](../../Docs/BankStripArchiveConsumer.md)
                 assert $ == #0000
                 disp #6000
                 include "../ArchiveStart/RunBankMenu.asm"
@@ -171,14 +171,14 @@
                 include "../ArchiveStart/Data/TileMasks.asm"
                 ent
                 assert $ == #0725
-                ; Две совпадающие 27-байтовые записи, назначение остаётся открытым.
+                ; две совпадающие 27-байтовые записи, назначение остаётся открытым.
                 incbin "../../Tools/Disasm/Extracted/Archived/47_START.C.sectors.bin", #0725, #0036
                 assert $ == #075B
                 disp #675B
                 include "../ArchiveStart/SetupInterrupts.asm"
                 ent
                 assert $ == #077C
-                ; Нижние 14 нулевых байтов не использовались в двух проверенных профилях.
+                ; нижние 14 нулевых байтов не использовались в двух проверенных профилях.
                 incbin "../../Tools/Disasm/Extracted/Archived/47_START.C.sectors.bin", #077C, #000E
                 assert $ == #078A
                 disp #678A
@@ -193,7 +193,7 @@
                 include "../ArchiveStart/Data/StripBuffers.asm"
                 ent
                 assert $ == #0C87
-                ; Три исходных байта между буферами полос и исполняемыми слоями.
+                ; три исходных байта между буферами полос и исполняемыми слоями.
                 incbin "../../Tools/Disasm/Extracted/Archived/47_START.C.sectors.bin", #0C87, #0003
                 assert $ == #0C8A
                 disp #6C8A
@@ -296,6 +296,6 @@
                 include "../ArchiveStart/Data/RouteTable.asm"
                 ent
                 assert $ == #80C7
-                ; Секторный хвост начинается после двенадцатого маршрута.
+                ; секторный хвост начинается после двенадцатого маршрута.
                 incbin "../../Tools/Disasm/Extracted/Archived/47_START.C.tail.bin"
                 assert $ == #8100

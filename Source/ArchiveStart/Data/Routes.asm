@@ -1,9 +1,9 @@
                 module ArchiveStartRoutes
-                ; Документация [рабочие маршруты](../../../Docs/BankStripArchiveConsumer.md#таблицы-и-вывод)
+                ; документация [рабочие маршруты](../../../Docs/BankStripArchiveConsumer.md#таблицы-и-вывод)
 LeftIndex:      db #FF                                                          ; первый шаг индекса оборачивается в 0
 RightIndex:     db #FF                                                          ; первый шаг индекса оборачивается в 0
 
-                ; Пустой исходный буфер левого маршрута, заполняется из таблицы C000.
+                ; пустой исходный буфер левого маршрута, заполняется из таблицы C000.
 Left:           FArchiveBankStripRoute {
                     #00,                                                        ; BankIndex
                     #00,                                                        ; FrameCount
@@ -33,7 +33,7 @@ Left:           FArchiveBankStripRoute {
                     #0000                                                       ; Direct11
                 }
 
-                ; Пустой исходный буфер правого маршрута, заполняется из таблицы C000.
+                ; пустой исходный буфер правого маршрута, заполняется из таблицы C000.
 Right:          FArchiveBankStripRoute {
                     #00,                                                        ; BankIndex
                     #00,                                                        ; FrameCount

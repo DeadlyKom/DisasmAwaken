@@ -1,9 +1,9 @@
                 module Station
                 module GlyphBottomError
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
-                ; Возврат кода 1 при верхней строке глифа не меньше 185
+                ; возврат кода 1 при верхней строке глифа не меньше 185
                 ; исходная запись 4, файловые смещения #4E88..#4E8C
                 ; In:
                 ;   AF - F от сравнения физического Y с 185
@@ -20,8 +20,8 @@
                 ;   IX, IY, I и IFF сохраняются, пиксели не записываются, самостоятельный CALL без кадра недопустим
                 ; -----------------------------------------
                 ; возврат кода нижней границы с сохранением флагов предшествующего CP
-Entry:          LD A, @GlyphStatus.Vertical
-                JP @Station.ReturnGlyph.Status
+Entry:          LD A, GlyphStatus.Vertical
+                JP Station.ReturnGlyph.Status
 
                 endmodule
                 endmodule

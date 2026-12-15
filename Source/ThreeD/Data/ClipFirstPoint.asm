@@ -1,5 +1,5 @@
                 module ThreeDClipPoints
-                ; Документация [точки и пересечения](../../../Docs/ThreeDOverlayMirror.md)
+                ; документация [точки и пересечения](../../../Docs/ThreeDOverlayMirror.md)
                 assert $ == #CF0B
 FirstPoint:     FRenderProjectedPoint {
                     #0000,                                                      ; Second, исходная горизонтальная координата

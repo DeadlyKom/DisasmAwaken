@@ -1,8 +1,8 @@
                 module Controls
                 module XorBufferMarker
-                ; Документация [алгоритм и проверка](../../Docs/ControlsMarker.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsMarker.md)
                 ; -----------------------------------------
-                ; Наложение одиннадцати байтов маркера на линейный буфер через XOR
+                ; наложение одиннадцати байтов маркера на линейный буфер через XOR
                 ; исходная запись 23, банк 1, смещения #15B6..#160E
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают, Position читается словом из 9B19
@@ -23,7 +23,7 @@
                 ;   Position FEB8..FEBF либо FFB8..FFBF инвертирует ActionObjectRecords.Record00.ReuseByte, штатный источник таких положений не установлен
                 ; -----------------------------------------
                 ; чтение сохраняемого положения маркера из общей RAM
-Entry:          LD BC, (@ControlsMarkerState.Position)
+Entry:          LD BC, (ControlsMarkerState.Position)
                 ; вычисление линейного байтового смещения Position DIV 8 тремя сдвигами через Carry
                 LD H, B
                 LD A, C
@@ -45,7 +45,7 @@ Entry:          LD BC, (@ControlsMarkerState.Position)
                 LD L, A
                 LD H, #00
                 ; выбор физического экземпляра масок без копирования таблицы
-                LD BC, @MarkerPhaseMasks.Phase00
+                LD BC, MarkerPhaseMasks.Phase00
                 ADD HL, BC
                 EX DE, HL
                 ; подготовка шага 32 байта между растровыми строками линейного буфера

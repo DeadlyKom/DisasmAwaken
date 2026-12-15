@@ -46,7 +46,7 @@ CONTRACTS={('Station',0x6E9C):(
   'действуют договоры LANG, GenerateMissionOffer, DrawPlayerStatus и общего FinishAction родительской процедуры'],
  ['ActiveCode=0, Row00.QuantityAndMark обнулено при полном займе изменённых HL-DE, иначе получает младший байт разности',
   'выполнен исходный LANG с событием 11, оба T пересчитали PlayerSaveHeader.Entry.UsedTonnage',
-  'PlayerSaveHeader.Entry.Money получает max(прежние деньги-1000,0)',
+  'PlayerSaveHeader.Entry.Money получает max(прежние деньги-1000, 0)',
   'выведено сообщение отмены, выполнены два HALT, новое предложение и дополнительный DrawPlayerStatus',
   *COMMON_OUT,
   'SP после исходного возврата равен входному SP+14, двенадцать байтов сохранений и два байта PC сняты'],

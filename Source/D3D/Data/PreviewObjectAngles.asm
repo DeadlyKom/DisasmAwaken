@@ -1,5 +1,5 @@
                 module PreviewObjectAngles
-                ; Документация [параметры обхода очереди](../../../Docs/PreviewQueueRender.md)
+                ; документация [параметры обхода очереди](../../../Docs/PreviewQueueRender.md)
                 assert $ == #C21E
                 ; -----------------------------------------
                 ; исходная физическая запись Value

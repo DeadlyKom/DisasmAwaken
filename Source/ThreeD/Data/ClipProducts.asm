@@ -1,5 +1,5 @@
                 module ThreeDClipProductsData
-                ; Документация [произведения пересечений](../../../Docs/ThreeDOverlayMirror.md)
+                ; документация [произведения пересечений](../../../Docs/ThreeDOverlayMirror.md)
                 assert $ == #CF2B
 RightProduct:   FClipProduct {
                     #0000,                                                      ; LowWord, исходное младшее слово числителя

@@ -1,10 +1,10 @@
                 module Action
                 module ReverseScaledVector
-                ; Физическое состояние [панель и счётчик](../../Docs/ActionPanelPhysicalData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionVectorReverse.md)
-                ; Прямой вызов [исходный владелец страницы и границы доказательства](../../Docs/ActionVectorReverse.md#единственный-прямой-вызов-и-банковый-контекст)
+                ; физическое состояние [панель и счётчик](../../Docs/ActionPanelPhysicalData.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionVectorReverse.md)
+                ; прямой вызов [исходный владелец страницы и границы доказательства](../../Docs/ActionVectorReverse.md#единственный-прямой-вызов-и-банковый-контекст)
                 ; -----------------------------------------
-                ; Инвертирование трёх масштабированных компонент и обновление общего знакового слова с разрешением его обработки
+                ; инвертирование трёх масштабированных компонент и обновление общего знакового слова с разрешением его обработки
                 ; исходная запись 17, адреса 6EDE..6F1C
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, DE и BC сохраняются
@@ -31,13 +31,13 @@
                 ;   при исходном размещении CALL в банке 0 и отсутствии внешнего переключения обращения к Component0 и Component2 сохраняют банк 0
                 ;   косвенные входы и другой runtime-код не исключены, полный игровой смысл события и нативная реакция ещё не подтверждены
                 ; -----------------------------------------
-                ; Разрешение следующей обработки SpeedWord через существующий EnabledCode, самого вызова StepNearZeroWord здесь нет.
+                ; разрешение следующей обработки SpeedWord через существующий EnabledCode, самого вызова StepNearZeroWord здесь нет.
 Entry:          LD A, #01
-                LD (@ActionNearZeroWordState.EnabledCode), A
+                LD (ActionNearZeroWordState.EnabledCode), A
                 ; -----------------------------------------
-                ; Инвертирование первой компоненты
-                ; Расчёт отрицания Component0 по модулю 65536, величина 8000 остаётся 8000.
-                LD HL, (@ActionScaledVectorState.Component0)
+                ; инвертирование первой компоненты
+                ; расчёт отрицания Component0 по модулю 65536, величина 8000 остаётся 8000.
+                LD HL, (ActionScaledVectorState.Component0)
                 LD A, L
                 CPL
                 LD L, A
@@ -45,11 +45,11 @@ Entry:          LD A, #01
                 CPL
                 LD H, A
                 INC HL
-                LD (@ActionScaledVectorState.Component0), HL
+                LD (ActionScaledVectorState.Component0), HL
                 ; -----------------------------------------
-                ; Инвертирование третьей компоненты
-                ; Расчёт отрицания Component2, исходный физический порядок 0, 2, 1 сохраняется.
-                LD HL, (@ActionScaledVectorState.Component2)
+                ; инвертирование третьей компоненты
+                ; расчёт отрицания Component2, исходный физический порядок 0, 2, 1 сохраняется.
+                LD HL, (ActionScaledVectorState.Component2)
                 LD A, L
                 CPL
                 LD L, A
@@ -57,11 +57,11 @@ Entry:          LD A, #01
                 CPL
                 LD H, A
                 INC HL
-                LD (@ActionScaledVectorState.Component2), HL
+                LD (ActionScaledVectorState.Component2), HL
                 ; -----------------------------------------
-                ; Инвертирование второй компоненты
-                ; Расчёт отрицания Component1 без изменения её модуля.
-                LD HL, (@ActionScaledVectorState.Component1)
+                ; инвертирование второй компоненты
+                ; расчёт отрицания Component1 без изменения её модуля.
+                LD HL, (ActionScaledVectorState.Component1)
                 LD A, L
                 CPL
                 LD L, A
@@ -69,11 +69,11 @@ Entry:          LD A, #01
                 CPL
                 LD H, A
                 INC HL
-                LD (@ActionScaledVectorState.Component1), HL
+                LD (ActionScaledVectorState.Component1), HL
                 ; -----------------------------------------
-                ; Обновление общего знакового слова
-                ; Расчёт отрицания SpeedWord до сдвига, оборачивание выполняется в пределах слова.
-                LD HL, (@ActionPanelGaugesState.SpeedWord)
+                ; обновление общего знакового слова
+                ; расчёт отрицания SpeedWord до сдвига, оборачивание выполняется в пределах слова.
+                LD HL, (ActionPanelGaugesState.SpeedWord)
                 LD A, L
                 CPL
                 LD L, A
@@ -81,12 +81,12 @@ Entry:          LD A, #01
                 CPL
                 LD H, A
                 INC HL
-                ; Расчёт арифметической половины отрицания с сохранением знакового бита.
+                ; расчёт арифметической половины отрицания с сохранением знакового бита.
                 SRA H
                 RR L
-                ; Обновление результата прибавлением единицы, INC HL не заменяет флаги последнего RR L.
+                ; обновление результата прибавлением единицы, INC HL не заменяет флаги последнего RR L.
                 INC HL
-                LD (@ActionPanelGaugesState.SpeedWord), HL
+                LD (ActionPanelGaugesState.SpeedWord), HL
                 RET
 
                 ; -----------------------------------------

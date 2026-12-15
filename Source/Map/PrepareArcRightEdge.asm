@@ -1,9 +1,9 @@
                 module Map
                 module PrepareArcRightEdge
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [загрузка полей, точные крайние адреса и побочная запись LeftMask](../../Docs/ArcPreparation.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [загрузка полей, точные крайние адреса и побочная запись LeftMask](../../Docs/ArcPreparation.md)
                 ; -----------------------------------------
-                ; Подготовка правого края дуги и изменяемой левой колонки
+                ; подготовка правого края дуги и изменяемой левой колонки
                 ; исходная запись 7, файловые смещения #2260..#2277
                 ; In:
                 ;   LeftColumn и RightColumn обозначают изменяемые операнды OR, исходно 1 и 30
@@ -29,16 +29,16 @@
                 ;   растровый проход и шесть направляющих входов описаны отдельно, диспетчер DFC3 ещё разбирается
                 ; -----------------------------------------
                 ; загрузка общих смещений и альтернативной начальной пары через LoadArcRasterInputs
-Entry:          CALL @Map.LoadArcRasterInputs.Entry
+Entry:          CALL Map.LoadArcRasterInputs.Entry
                 ; выбор исходной строки RowY для правого табличного края
-                LD A, (@MapArcState.RowY)
+                LD A, (MapArcState.RowY)
                 LD C, A
                 ; расчёт байтового X правого края как ReferenceX+Radius-OffsetX
-                LD A, (@MapArcState.ReferenceX)
+                LD A, (MapArcState.ReferenceX)
                 ADD A, D
                 SUB B
                 ; поиск адреса и маски правого края, помощник дополнительно сохраняет OffsetX в LeftMask
-                CALL @Map.PrepareRightRasterPoint.Entry
+                CALL Map.PrepareRightRasterPoint.Entry
                 ; расчёт изменяемой левой колонки для другого края того же символьного ряда
                 LD A, L
                 AND #E0

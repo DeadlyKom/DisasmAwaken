@@ -1,12 +1,12 @@
                 module ActionBoot
                 module InitializeFlight
-                ; Имена ресурсов [физические ключи](../../Docs/ActionBootFileKeys.md)
-                ; Документация [загрузка банков и вход в полёт](../../Docs/ActionFlightCycle.md)
-                ; Режимы CPU [граница перед DI](../../Docs/ActionFlightCycle.md#режимы-cpu-на-границе-startflight)
-                ; Документация [адреса старых операндов CONTROL](../../Docs/ControlsLegacyLoadChain.md)
-                ; Документация [ActionBoot](../../Docs/FunctionDetails/ActionBoot.md)
+                ; имена ресурсов [физические ключи](../../Docs/ActionBootFileKeys.md)
+                ; документация [загрузка банков и вход в полёт](../../Docs/ActionFlightCycle.md)
+                ; режимы CPU [граница перед DI](../../Docs/ActionFlightCycle.md#режимы-cpu-на-границе-startflight)
+                ; документация [адреса старых операндов CONTROL](../../Docs/ControlsLegacyLoadChain.md)
+                ; документация [ActionBoot](../../Docs/FunctionDetails/ActionBoot.md)
                 ; -----------------------------------------
-                ; Перенос ядра в #6000, загрузка графических банков и запуск полётного режима
+                ; перенос ядра в #6000, загрузка графических банков и запуск полётного режима
                 ; исходная запись 17, файловые смещения #0043..#00ED
                 ; In:
                 ;   HL указывает исходное полётное ядро, доступны файлы оригинального диска и запись в 7FFD
@@ -37,70 +37,70 @@ Entry:          LD SP, #C000
                 LD BC, #1F8F
                 LDIR
                 LD A, #1E
-                CALL @Action.SelectMemoryPage.Entry
-                ; Поиск сравнивает восемь символов имени и отдельный байт типа файла.
-                LD A, @FTrDosFileKey
-                LD (@TrDosState.SearchKeyLength), A
-                LD HL, @ActionBootFileKeys.Panel
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Action.SelectMemoryPage.Entry
+                ; поиск сравнивает восемь символов имени и отдельный байт типа файла.
+                LD A, FTrDosFileKey
+                LD (TrDosState.SearchKeyLength), A
+                LD HL, ActionBootFileKeys.Panel
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
                 LD HL, #C000
                 PUSH HL
                 LD A, #03
                 LD C, #0E
-                CALL @TrDos.Dispatch
+                CALL TrDos.Dispatch
                 POP HL
                 LD D, H
                 LD E, L
-                CALL @Action.UnpackResource.Entry
+                CALL Action.UnpackResource.Entry
                 LD A, #1B
-                CALL @Action.SelectMemoryPage.Entry
-                LD HL, @ActionBootFileKeys.Voxal0
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Action.SelectMemoryPage.Entry
+                LD HL, ActionBootFileKeys.Voxal0
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
-                CALL @ActionBoot.LoadFileToBank.Entry
-                LD HL, @ActionBootFileKeys.Voxal
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL ActionBoot.LoadFileToBank.Entry
+                LD HL, ActionBootFileKeys.Voxal
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
                 LD HL, #EC00
                 PUSH HL
                 LD A, #03
                 LD C, #0E
-                CALL @TrDos.Dispatch
+                CALL TrDos.Dispatch
                 POP HL
                 LD A, #19
-                CALL @Action.SelectMemoryPage.Entry
-                LD HL, @ActionBootFileKeys.Control0
-                CALL @ActionBoot.GetFileLocation.Entry
-                ; Запись координат и числа секторов CONTROL0 по адресам операндов старой копии.
-                LD (@Controls.LoadLegacyPackedBlock.Entry + 1), HL
-                LD (@Controls.LoadLegacyPackedBlock.SectorCount + 1), A
-                CALL @ActionBoot.LoadFileToBank.Entry
-                LD HL, @ActionBootFileKeys.Control
-                CALL @ActionBoot.GetFileLocation.Entry
-                ; Выбор начала CONTROL в банке 1 как адреса загрузки, вызов временного модуля здесь не выполняется.
-                LD HL, @Controls.RunTemporaryModule.Entry
-                CALL @ActionBoot.LoadFileAtAddress.Entry
+                CALL Action.SelectMemoryPage.Entry
+                LD HL, ActionBootFileKeys.Control0
+                CALL ActionBoot.GetFileLocation.Entry
+                ; запись координат и числа секторов CONTROL0 по адресам операндов старой копии.
+                LD (Controls.LoadLegacyPackedBlock.Entry + 1), HL
+                LD (Controls.LoadLegacyPackedBlock.SectorCount + 1), A
+                CALL ActionBoot.LoadFileToBank.Entry
+                LD HL, ActionBootFileKeys.Control
+                CALL ActionBoot.GetFileLocation.Entry
+                ; выбор начала CONTROL в банке 1 как адреса загрузки, вызов временного модуля здесь не выполняется.
+                LD HL, Controls.RunTemporaryModule.Entry
+                CALL ActionBoot.LoadFileAtAddress.Entry
                 LD A, #1C
-                CALL @Action.SelectMemoryPage.Entry
-                LD HL, @ActionBootFileKeys.Object3D
-                LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+                CALL Action.SelectMemoryPage.Entry
+                LD HL, ActionBootFileKeys.Object3D
+                LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
-                CALL @ActionBoot.LoadFileToBank.Entry
+                CALL ActionBoot.LoadFileToBank.Entry
                 LD A, #18
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @ActionBoot.InitializeRandomStates.Entry
-                CALL @ActionBoot.BuildExponentialTable.Entry
-                CALL @ActionBoot.BuildLogarithmTable.Entry
-                CALL @ActionBoot.BuildBitmapTables.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL ActionBoot.InitializeRandomStates.Entry
+                CALL ActionBoot.BuildExponentialTable.Entry
+                CALL ActionBoot.BuildLogarithmTable.Entry
+                CALL ActionBoot.BuildBitmapTables.Entry
                 LD A, #19
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Controls.InitializeTextWindow.Entry
-                JP @Action.StartFlight.Entry
+                CALL Action.SelectMemoryPage.Entry
+                CALL Controls.InitializeTextWindow.Entry
+                JP Action.StartFlight.Entry
 
 
                 endmodule

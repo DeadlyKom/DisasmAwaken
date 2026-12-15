@@ -1,8 +1,8 @@
                 module Music
                 module SetTonePortamentoA
-                ; Документация [музыкальные эффекты](../../Docs/MusicEffects.md)
+                ; документация [музыкальные эффекты](../../Docs/MusicEffects.md)
                 ; -----------------------------------------
-                ; Настройка ограниченного скольжения от прежней ноты к новой цели A
+                ; настройка ограниченного скольжения от прежней ноты к новой цели A
                 ; исходная запись 10, файловые смещения #0B23..#0B46
                 ; In:
                 ;   DE указывает на пять байтов, задержка, два пропускаемых байта, младший и старший байты шага
@@ -20,10 +20,10 @@
                 ;   A и B сохраняют прежнюю ноту из текущего состояния до применения отложенного блока
                 ;   индексные регистры, I, IM и IFF сохранены, SP увеличен на два обычным RET
                 ; -----------------------------------------
-                ; Настройка ограниченного скольжения от прежней ноты к новой цели A
+                ; настройка ограниченного скольжения от прежней ноты к новой цели A
 Entry:          LD A, (DE)
                 INC DE
-                LD (@MusicEffectState.PendingDelayA), A
+                LD (MusicEffectState.PendingDelayA), A
                 ; пропуск двух промежуточных байтов перед чтением знакового слова шага
                 EX DE, HL
                 INC HL
@@ -33,16 +33,16 @@ Entry:          LD A, (DE)
                 LD D, (HL)
                 INC HL
                 EX DE, HL
-                LD (@MusicEffectState.PendingStepA), HL
+                LD (MusicEffectState.PendingStepA), HL
                 ; выбор ограничения целевой нотой, B обнуляется как признак сохранения прежней основы
                 XOR A
                 LD B, A
-                LD (@MusicEffectState.PendingBranchA), A
+                LD (MusicEffectState.PendingBranchA), A
                 ; сохранение новой целевой ноты и возврат прежней ноты в ожидающий операнд A
-                LD HL, @MusicEffectState.PendingNoteA
+                LD HL, MusicEffectState.PendingNoteA
                 LD A, (HL)
-                LD (@MusicEffectState.PendingTargetA), A
-                LD A, (@MusicEffectState.CurrentNoteA)
+                LD (MusicEffectState.PendingTargetA), A
+                LD A, (MusicEffectState.CurrentNoteA)
                 LD (HL), A
                 EXX
                 LD E, D

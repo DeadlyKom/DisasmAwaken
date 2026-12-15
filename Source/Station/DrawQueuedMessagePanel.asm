@@ -1,10 +1,10 @@
                 module Station
                 module DrawQueuedMessagePanel
-                ; Физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [отдельные входы наведения и действия, разные фильтры закрытия и изменяемая строка уведомления](../../Docs/MessagePanels.md)
+                ; физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [отдельные входы наведения и действия, разные фильтры закрытия и изменяемая строка уведомления](../../Docs/MessagePanels.md)
                 ; -----------------------------------------
-                ; Рамка уведомления и вывод выбранной изменяемым операндом строки с выравниванием
+                ; рамка уведомления и вывод выбранной изменяемым операндом строки с выравниванием
                 ; исходная запись 4, файловые смещения #1136..#1144
                 ; In:
                 ;   QueuedMessageState.ItemIndex содержит индекс допустимой FInterfaceItem
@@ -35,13 +35,13 @@
                 ; чтение изменяемого индекса уведомления для рамки и регистрации
 Entry:          LD HL, #0000
                 ; рисование рамки и заголовка, установка внутренней области содержимого
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; чтение изменяемого номера сообщения, записанного QueueTextRow в операнд Row
                 LD A, #00
                 ; выбор исходной таблицы уведомлений, начинающейся с LF
-                LD HL, @QueuedMessageText.Entry
+                LD HL, QueuedMessageText.Entry
                 ; поиск выбранной LF-записи и вывод с исходным выравниванием слов
-                CALL @Station.JustifyAfterLF.Entry
+                CALL Station.JustifyAfterLF.Entry
                 RET
 
                 endmodule

@@ -1,9 +1,9 @@
                 module Text
                 module FindDelimitedRecord
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [два уровня CPIR, нулевые счётчики и операнды повторений](../../Docs/DelimitedRecord.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [два уровня CPIR, нулевые счётчики и операнды повторений](../../Docs/DelimitedRecord.md)
                 ; -----------------------------------------
-                ; Поиск записи через заданное число разделителей FF и FE и байтовое смещение
+                ; поиск записи через заданное число разделителей FF и FE и байтовое смещение
                 ; исходная запись 5, файловые смещения #0849..#086E
                 ; In:
                 ;   DE - шестнадцатибитное смещение от найденного разделителя FE
@@ -13,7 +13,7 @@
                 ;   для обычного табличного поиска каждый разделитель найден до полного оборота адресов и код LANG доступен для записи
                 ; Out:
                 ;   HL - (адрес найденного FE + входной DE) AND #FFFF, DE сохранён
-                ;   BC - B=0, C сохранён, AF - A=#FE, флаги от последнего ADD HL,DE
+                ;   BC - B=0, C сохранён, AF - A=#FE, флаги от последнего ADD HL, DE
                 ;   S/Z/PV сохраняются от последнего CPIR, при найденном FE S=0, Z=1
                 ;   PV=1, если после последнего поиска BC ядра не нулевой, H/C от сложения адреса и DE, N=0
                 ;   альтернативные регистры, IX, IY, I и IFF сохранены, SP восстановлен
@@ -31,13 +31,13 @@
                 ;   повторный вход с другими счётчиками до завершения нарушает самомодифицированные операнды
                 ; -----------------------------------------
                 ; обновление операнда GroupCount числом разделителей FF
-Entry:          LD (@DelimitedRecordState.GroupCount), A
+Entry:          LD (DelimitedRecordState.GroupCount), A
                 ; чтение числа разделителей FE до использования B первым циклом
                 LD A, B
                 ; обновление операнда RecordCount исходным B
-                LD (@DelimitedRecordState.RecordCount), A
+                LD (DelimitedRecordState.RecordCount), A
                 ; выбор исходного начала таблицы с двумя уровнями разделителей
-                LD HL, @StationScriptFields.Group01
+                LD HL, StationScriptFields.Group01
                 ; выбор разделителя первого уровня FF
                 LD A, #FF
                 ; чтение самомодифицированного числа FF, ноль означает 256 поисков
@@ -49,7 +49,7 @@ FindGroup:      PUSH BC
                 ; поиск следующего FF с продвижением HL за найденный байт
                 CPIR
                 POP BC
-                DJNZ @Text.FindDelimitedRecord.FindGroup
+                DJNZ Text.FindDelimitedRecord.FindGroup
 
                 ; выбор разделителя второго уровня FE вычетом единицы из FF
                 DEC A
@@ -62,7 +62,7 @@ FindRecord:     PUSH BC
                 ; поиск следующего FE начиная с позиции после предыдущего разделителя
                 CPIR
                 POP BC
-                DJNZ @Text.FindDelimitedRecord.FindRecord
+                DJNZ Text.FindDelimitedRecord.FindRecord
 
                 ; возврат HL на сам найденный FE, он является базой входного смещения
                 DEC HL

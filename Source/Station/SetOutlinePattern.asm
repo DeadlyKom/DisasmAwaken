@@ -1,9 +1,9 @@
                 module Station
                 module SetOutlinePattern
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Выбор нулевой середины и одиночных боковых пикселей с подавлением краёв по AF'
+                ; выбор нулевой середины и одиночных боковых пикселей с подавлением краёв по AF'
                 ; исходная запись 4, файловые смещения #61C0..#61CE
                 ; In:
                 ;   AF' - Z=1 заменяет левый край серединой, Carry=1 заменяет правый край серединой
@@ -19,13 +19,13 @@
                 ; -----------------------------------------
                 ; выбор крайних образцов по альтернативному AF с сохранением обоих AF
 Entry:          EX AF, AF'
-                LD E, @SpanPattern.Empty
-                LD D, @SpanPattern.OutlineLeft
-                JR NZ, @Station.SetOutlinePattern.KeepLeft                      ; переход, если входной Z' сброшен и левый край сохраняет собственный образец
+                LD E, SpanPattern.Empty
+                LD D, SpanPattern.OutlineLeft
+                JR NZ, Station.SetOutlinePattern.KeepLeft                       ; переход, если входной Z' сброшен и левый край сохраняет собственный образец
 
                 LD D, E
-KeepLeft:       LD C, @SpanPattern.OutlineRight
-                JR NC, @Station.SetOutlinePattern.KeepRight                     ; переход, если входной Carry' сброшен и правый край сохраняет собственный образец
+KeepLeft:       LD C, SpanPattern.OutlineRight
+                JR NC, Station.SetOutlinePattern.KeepRight                      ; переход, если входной Carry' сброшен и правый край сохраняет собственный образец
 
                 LD C, E
 KeepRight:      EX AF, AF'

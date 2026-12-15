@@ -1,9 +1,9 @@
                 module Station
                 module DrawContextMenu
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [рамка, пустой заголовок и печать настоящего ресурса меню](../../Docs/ContextMenuDraw.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [рамка, пустой заголовок и печать настоящего ресурса меню](../../Docs/ContextMenuDraw.md)
                 ; -----------------------------------------
-                ; Регистрация и рамка контекстного меню, сброс выделения и печать восьми команд
+                ; регистрация и рамка контекстного меню, сброс выделения и печать восьми команд
                 ; исходная запись 4, файловые смещения #182F..#1844
                 ; In:
                 ;   операнд PopupState.MenuDrawIndex по #7584 установлен загрузчиком в 40, исходный дисковый байт равен нулю
@@ -36,19 +36,19 @@
                 ; чтение индекса из операнда, загрузчик заменяет исходный ноль на номер Item40
 Entry:          LD HL, #0000
                 ; регистрация Item40 и рисование рамки с пустым заголовком через общую LF-границу
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; выбор маркера отсутствия прежней выделенной строки
                 LD A, #FF
                 ; сброс самомодифицируемого номера перед рисованием нового меню
-                LD (@PopupState.PreviousRow), A
+                LD (PopupState.PreviousRow), A
                 ; выбор режима переноса текста вместо пропуска остатка строки
                 LD A, #01
                 ; включение переноса для содержимого после нулевого Style заголовка
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; выбор исходного CP866-ресурса восьми команд меню
-                LD HL, @ContextMenuText.Entry
+                LD HL, ContextMenuText.Entry
                 ; печать меню с хвостовым возвратом непосредственно вызывающему обработчику
-                JP @Station.PrintText.Entry
+                JP Station.PrintText.Entry
 
                 endmodule
                 endmodule

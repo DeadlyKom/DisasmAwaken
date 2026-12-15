@@ -1,9 +1,9 @@
                 module Text
                 module ReadEquipmentQuantity
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [байтовая сумма, код количества и флаги инверсии](../../Docs/WeightFields.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [байтовая сумма, код количества и флаги инверсии](../../Docs/WeightFields.md)
                 ; -----------------------------------------
-                ; Чтение кодированного количества оснащения либо его свойства s или n
+                ; чтение кодированного количества оснащения либо его свойства s или n
                 ; исходная запись 5, файловые смещения #01C8..#01E5
                 ; In:
                 ;   IX - начало необязательного индекса либо точки, доступна выбранная строка и компонента смещения соответствующего набора
@@ -40,19 +40,19 @@ Entry:          EXX
                 ; выбор адреса за одной записью до свойств первого набора
                 LD DE, #C9EC
                 ; получение байтового индекса оснащения по выбранной строке и базе списка
-                CALL @Text.GetEquipIndex.Entry
+                CALL Text.GetEquipIndex.Entry
                 ; выбор прямого чтения количества для пути без точки
-                LD HL, @Text.ReadEquipmentQuantity.ReadDirect
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.ReadEquipmentQuantity.ReadDirect
+                JP Text.ParseFieldSuffix.Entry
 
                 ; выбор базы кодированных количеств первого набора
-ReadDirect:     LD DE, @EquipmentQuantityCodes.Item00
+ReadDirect:     LD DE, EquipmentQuantityCodes.Item00
                 ; расчёт адреса кодированного количества по полному индексу HL
 ReadAtBase:     ADD HL, DE
                 LD A, (HL)
                 ; проверка старшего разряда кодированного количества
                 OR A
-                JP P, @Text.ReadEquipmentQuantity.ReturnValue                   ; переход, если bit7 снят, вернуть исходный байт
+                JP P, Text.ReadEquipmentQuantity.ReturnValue                    ; переход, если bit7 снят, вернуть исходный байт
 
                 ; декодирование инверсией с сохранением S/Z/PV исходного байта
                 CPL

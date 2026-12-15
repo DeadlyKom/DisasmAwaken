@@ -1,9 +1,9 @@
                 module Station
                 module GlyphHeightError
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
-                ; Возврат кода 2 при достижении относительной высоты текстового окна
+                ; возврат кода 2 при достижении относительной высоты текстового окна
                 ; исходная запись 4, файловые смещения #4E6B..#4E70
                 ; In:
                 ;   AF - A проверенная относительная строка
@@ -21,8 +21,8 @@
                 ; -----------------------------------------
                 ; подготовка флагов отказа по относительной высоте без изменения сохранённого кадра
 Entry:          AND A
-                LD A, @GlyphStatus.Height
-                JP @Station.ReturnGlyph.Status
+                LD A, GlyphStatus.Height
+                JP Station.ReturnGlyph.Status
 
                 endmodule
                 endmodule

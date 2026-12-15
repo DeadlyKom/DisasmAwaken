@@ -1,8 +1,8 @@
                 module Action
                 module ClearMissileTargets
-                ; Документация [команды захватов и наведения](../../Docs/ActionTargetCommands.md)
+                ; документация [команды захватов и наведения](../../Docs/ActionTargetCommands.md)
                 ; -----------------------------------------
-                ; Снятие трёх захватов ракет с задержкой повторной команды и сообщением
+                ; снятие трёх захватов ракет с задержкой повторной команды и сообщением
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 72BE..72E1
                 ; In:
                 ;   HL, DE и BC задают сохраняемый контекст, AF входного аргумента не задаёт
@@ -22,27 +22,27 @@
                 ;   сообщение F354 содержит текст о снятии наведённых целей, его фактический вывод требует потребителя очереди
                 ;   1568 композиционных сценариев проверяют обе команды, остаточные слова стека и R не сверялись
                 ; -----------------------------------------
-                ; Проверка задержки перед снятием существующих захватов.
-Entry:          LD A, (@ActionMissileLaunchState.CommandDelay)
+                ; проверка задержки перед снятием существующих захватов.
+Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 AND A
                 RET NZ                                                          ; выход, если CommandDelay ненулевой, захваты сохранить
 
-                ; Обновление задержки принятой команды, повторный запрос допускается после её отсчёта.
+                ; обновление задержки принятой команды, повторный запрос допускается после её отсчёта.
                 LD A, #07
-                LD (@ActionMissileLaunchState.CommandDelay), A
-                ; Выбор исходного потока AY-канала A в банке 0.
-                LD HL, @ActionMissileCreateConst.ActionSound
-                LD (@ActionAyEffectState.CursorA), HL
-                ; Снятие всех трёх захватов независимо от приёма сообщения очередью.
+                LD (ActionMissileLaunchState.CommandDelay), A
+                ; выбор исходного потока AY-канала A в банке 0.
+                LD HL, ActionMissileCreateConst.ActionSound
+                LD (ActionAyEffectState.CursorA), HL
+                ; снятие всех трёх захватов независимо от приёма сообщения очередью.
                 LD A, #FF
-                LD (@ActionMissileTargets.Value.Target0), A
-                LD (@ActionMissileTargets.Value.Target1), A
-                LD (@ActionMissileTargets.Value.Target2), A
-                ; Сохранение DE вызывающего вокруг передачи указателя сообщения.
+                LD (ActionMissileTargets.Value.Target0), A
+                LD (ActionMissileTargets.Value.Target1), A
+                LD (ActionMissileTargets.Value.Target2), A
+                ; сохранение DE вызывающего вокруг передачи указателя сообщения.
                 PUSH DE
-                ; Выбор сообщения о снятии наведённых целей.
-                LD DE, @ControlsFlightText.TargetsForgot
-                CALL @Action.QueueTextItemBank1.Entry
+                ; выбор сообщения о снятии наведённых целей.
+                LD DE, ControlsFlightText.TargetsForgot
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 RET
 

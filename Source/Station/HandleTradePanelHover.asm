@@ -1,9 +1,9 @@
                 module Station
                 module HandleTradePanelHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [зависимость подсветки от рисунка, событие колонки, банковый запуск и дополнительные входы рисователя](../../Docs/TradePanel.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [зависимость подсветки от рисунка, событие колонки, банковый запуск и дополнительные входы рисователя](../../Docs/TradePanel.md)
                 ; -----------------------------------------
-                ; Хвостовой вход обновления торговой строки наведения
+                ; хвостовой вход обновления торговой строки наведения
                 ; исходная запись 4, файловые смещения #129A..#129C
                 ; In:
                 ;   тот же контекст и условия, что у UpdateTradeRowHover
@@ -19,7 +19,7 @@
                 ;   это Event вход наведения, Event+3 начинается в HandleTradePanelClick, нового CALL этот вход не создаёт
                 ; -----------------------------------------
                 ; передача наведения торговой строке, соседнее действие начинается по Event+3
-Entry:          JP @Station.UpdateTradeRowHover.Entry
+Entry:          JP Station.UpdateTradeRowHover.Entry
 
                 endmodule
                 endmodule

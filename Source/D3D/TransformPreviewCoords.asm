@@ -1,20 +1,20 @@
                 module D3D
                 module TransformPreviewCoords
-                ; Документация [координатное преобразование](../../Docs/PreviewTransform.md)
+                ; документация [координатное преобразование](../../Docs/PreviewTransform.md)
                 ; -----------------------------------------
-                ; Три скалярных произведения с переносом знакового умножителя, ранним переполнением и продолжением через IY
+                ; три скалярных произведения с переносом знакового умножителя, ранним переполнением и продолжением через IY
                 ; исходная запись 6, банк 4, файловые смещения #2B7E..#2C27
                 ; In:
                 ;   BC - сохраняемый B, младший C становится рабочим нулём умножителя
                 ;   IY - адрес продолжения без снятия адреса с CPU-стека
-                ;   InputFirst, InputSecond, InputThird содержат три знаковых слова в исходных операндах LD DE,nn
+                ;   InputFirst, InputSecond, InputThird содержат три знаковых слова в исходных операндах LD DE, nn
                 ;   Coeff11..Coeff33 содержат девять знаковых коэффициентов по договору MultiplyPreviewCoordinate
                 ;   банк 4 выбран, рабочие слова результата и ReturnTarget доступны для записи, повторный вход запрещён
                 ;   доставка маскируемых прерываний исключена, NMI не возникает, SP во время алгоритма хранит арифметическую сумму
                 ; Out:
                 ;   HL - последняя принятая сумма либо обёрнутая сумма, вызвавшая ранний выход по переполнению
                 ;   DE - выход последнего MultiplyPreviewCoordinate, BC - B входной, C=0
-                ;   AF - A знаковый байт последнего умножения, F от последнего ADC HL,SP, P/V=1 означает раннее переполнение
+                ;   AF - A знаковый байт последнего умножения, F от последнего ADC HL, SP, P/V=1 означает раннее переполнение
                 ;   при отсутствии переполнения ResultFirst, ResultSecond, ResultThird получают три вычисленных слова
                 ;   при переполнении записаны только предыдущие завершённые строки, текущая и последующие сохраняют прежние слова
                 ;   HL' и BC' сохранены, DE' содержит адрес последнего продолжения RowNFirst, RowNPair либо RowNTotal
@@ -37,121 +37,121 @@
                 ; чтение первой координаты из изменяемого операнда для первой строки
 Entry:          LD DE, #0000
                 ; чтение коэффициента первой строки и первой координаты
-                LD A, (@PreviewTransformState.Coeff11)
+                LD A, (PreviewTransformState.Coeff11)
                 ; передача координаты в DE' перед назначением основного DE адресом продолжения
                 EXX
                 ; выбор продолжения первого произведения без CPU-стека
-                LD DE, @D3D.TransformPreviewCoords.Row1First
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row1First
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; сохранение первого произведения в SP как арифметического слова
-Row1First:      LD SP, HL
+.Row1First      LD SP, HL
                 ; чтение второй исходной координаты для первой строки
                 LD DE, #0000
                 ; чтение второго коэффициента первой строки
-                LD A, (@PreviewTransformState.Coeff12)
+                LD A, (PreviewTransformState.Coeff12)
                 EXX
-                LD DE, @D3D.TransformPreviewCoords.Row1Pair
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row1Pair
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; расчёт суммы второго произведения и первого, Carry умножителя участвует
-Row1Pair:       ADC HL, SP
-                JP PE, @D3D.TransformPreviewCoords.Continue                     ; переход, если сумма первых двух произведений первой строки переполнилась
+.Row1Pair       ADC HL, SP
+                JP PE, .Continue                                                ; переход, если сумма первых двух произведений первой строки переполнилась
 
                 ; сохранение принятой суммы двух произведений в SP
                 LD SP, HL
                 ; чтение третьей исходной координаты для первой строки
                 LD DE, #0000
                 ; чтение третьего коэффициента первой строки
-                LD A, (@PreviewTransformState.Coeff13)
+                LD A, (PreviewTransformState.Coeff13)
                 EXX
-                LD DE, @D3D.TransformPreviewCoords.Row1Total
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row1Total
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; расчёт полной первой строки с переносом третьего умножения
-Row1Total:      ADC HL, SP
-                JP PE, @D3D.TransformPreviewCoords.Continue                     ; переход, если полная первая строка переполнилась, её результат не записывать
+.Row1Total      ADC HL, SP
+                JP PE, .Continue                                                ; переход, если полная первая строка переполнилась, её результат не записывать
 
                 ; сохранение принятой первой строки в существующем рабочем слове
-                LD (@PreviewTransformState.ResultFirst), HL
+                LD (PreviewTransformState.ResultFirst), HL
                 ; повторное чтение первой координаты для второй строки
-                LD DE, (@PreviewTransformState.InputFirst)
+                LD DE, (PreviewTransformState.InputFirst)
                 ; чтение первого коэффициента второй строки
-                LD A, (@PreviewTransformState.Coeff21)
+                LD A, (PreviewTransformState.Coeff21)
                 EXX
-                LD DE, @D3D.TransformPreviewCoords.Row2First
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row2First
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; сохранение первого произведения второй строки в SP
-Row2First:      LD SP, HL
+.Row2First      LD SP, HL
                 ; повторное чтение второй координаты
-                LD DE, (@PreviewTransformState.InputSecond)
+                LD DE, (PreviewTransformState.InputSecond)
                 ; чтение второго коэффициента второй строки
-                LD A, (@PreviewTransformState.Coeff22)
+                LD A, (PreviewTransformState.Coeff22)
                 EXX
-                LD DE, @D3D.TransformPreviewCoords.Row2Pair
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row2Pair
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; расчёт пары произведений второй строки с переносом умножителя
-Row2Pair:       ADC HL, SP
-                JP PE, @D3D.TransformPreviewCoords.Continue                     ; переход, если сумма первых двух произведений второй строки переполнилась
+.Row2Pair       ADC HL, SP
+                JP PE, .Continue                                                ; переход, если сумма первых двух произведений второй строки переполнилась
 
                 ; сохранение принятой частичной суммы второй строки в SP
                 LD SP, HL
                 ; повторное чтение третьей координаты
-                LD DE, (@PreviewTransformState.InputThird)
+                LD DE, (PreviewTransformState.InputThird)
                 ; чтение третьего коэффициента второй строки
-                LD A, (@PreviewTransformState.Coeff23)
+                LD A, (PreviewTransformState.Coeff23)
                 EXX
-                LD DE, @D3D.TransformPreviewCoords.Row2Total
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row2Total
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; расчёт полной второй строки с переносом третьего умножения
-Row2Total:      ADC HL, SP
-                JP PE, @D3D.TransformPreviewCoords.Continue                     ; переход, если полная вторая строка переполнилась, её результат не записывать
+.Row2Total      ADC HL, SP
+                JP PE, .Continue                                                ; переход, если полная вторая строка переполнилась, её результат не записывать
 
                 ; сохранение принятой второй строки
-                LD (@PreviewTransformState.ResultSecond), HL
+                LD (PreviewTransformState.ResultSecond), HL
                 ; повторное чтение первой координаты для третьей строки
-                LD DE, (@PreviewTransformState.InputFirst)
+                LD DE, (PreviewTransformState.InputFirst)
                 ; чтение первого коэффициента третьей строки
-                LD A, (@PreviewTransformState.Coeff31)
+                LD A, (PreviewTransformState.Coeff31)
                 EXX
-                LD DE, @D3D.TransformPreviewCoords.Row3First
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row3First
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; сохранение первого произведения третьей строки в SP
-Row3First:      LD SP, HL
+.Row3First      LD SP, HL
                 ; повторное чтение второй координаты для третьей строки
-                LD DE, (@PreviewTransformState.InputSecond)
+                LD DE, (PreviewTransformState.InputSecond)
                 ; чтение второго коэффициента третьей строки
-                LD A, (@PreviewTransformState.Coeff32)
+                LD A, (PreviewTransformState.Coeff32)
                 EXX
-                LD DE, @D3D.TransformPreviewCoords.Row3Pair
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row3Pair
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; расчёт пары произведений третьей строки с переносом умножителя
-Row3Pair:       ADC HL, SP
-                JP PE, @D3D.TransformPreviewCoords.Continue                     ; переход, если сумма первых двух произведений третьей строки переполнилась
+.Row3Pair       ADC HL, SP
+                JP PE, .Continue                                                ; переход, если сумма первых двух произведений третьей строки переполнилась
 
                 ; сохранение принятой частичной суммы третьей строки в SP
                 LD SP, HL
                 ; повторное чтение третьей координаты для третьей строки
-                LD DE, (@PreviewTransformState.InputThird)
+                LD DE, (PreviewTransformState.InputThird)
                 ; чтение третьего коэффициента третьей строки
-                LD A, (@PreviewTransformState.Coeff33)
+                LD A, (PreviewTransformState.Coeff33)
                 EXX
-                LD DE, @D3D.TransformPreviewCoords.Row3Total
-                JP @D3D.MultiplyPreviewCoordinate.Entry
+                LD DE, .Row3Total
+                JP D3D.MultiplyPreviewCoordinate.Entry
 
                 ; расчёт полной третьей строки с переносом третьего умножения
-Row3Total:      ADC HL, SP
-                JP PE, @D3D.TransformPreviewCoords.Continue                     ; переход, если полная третья строка переполнилась, её результат не записывать
+.Row3Total      ADC HL, SP
+                JP PE, .Continue                                                ; переход, если полная третья строка переполнилась, её результат не записывать
 
                 ; сохранение принятой третьей строки
-                LD (@PreviewTransformState.ResultThird), HL
+                LD (PreviewTransformState.ResultThird), HL
                 ; продолжение по IY с текущими флагами переполнения и рабочим SP
-Continue:       JP (IY)
+.Continue       JP (IY)
 
                 endmodule
                 endmodule

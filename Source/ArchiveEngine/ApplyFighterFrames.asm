@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module ApplyFighterFrames
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор [страница BAR и два обработчика](../../Docs/ArchiveEngineAnimation.md#составной-договор-применения-кадров)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор [страница BAR и два обработчика](../../Docs/ArchiveEngineAnimation.md#составной-договор-применения-кадров)
                 ; -----------------------------------------
                 ; подготовка текущих кадров обоих бойцов в общей странице BAR
                 ; In:
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   при применении второго кадра HL=DE=FrameDest второго, B=0, C содержит младший OffsetY шага, A=0
                 ;   при ожидании второго кадра HL, DE, BC и AF' остаются после первого вызова, AF=#0044
-                ;   F применения относится к последнему ADD HL,ScenePixels, AF' рабочий по ветвям ApplyFighterAction
+                ;   F применения относится к последнему ADD HL, ScenePixels, AF' рабочий по ветвям ApplyFighterAction
                 ;   HL', DE', BC', IY, I, IM и IFF сохранены, IX указывает на ArchiveFighters.Second
                 ;   LoadedAction=Request и FramePending=0 для обеих записей, параметры кадров обновлены только по ветвям применения
                 ;   выбрана логическая страница 0, State.CurrentCode=0, прежняя страница не восстанавливается
@@ -27,12 +27,12 @@
                 ;   собственная обёртка добавляет 9 M1 и 96 базовых тактов к SelectPage и двум ApplyFighterAction
                 ;   R сохраняет бит 7, младшие семь увеличены на общее число M1 по модулю 128
                 ; -----------------------------------------
-Entry:          LD A, @ArchiveEngineConst.BarPage
-                CALL @ArchiveEngine.SelectPage.Entry
-                LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.ApplyFighterAction.Entry
-                LD IX, @ArchiveFighters.Second
-                CALL @ArchiveEngine.ApplyFighterAction.Entry
+Entry:          LD A, ArchiveEngineConst.BarPage
+                CALL ArchiveEngine.SelectPage.Entry
+                LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.ApplyFighterAction.Entry
+                LD IX, ArchiveFighters.Second
+                CALL ArchiveEngine.ApplyFighterAction.Entry
                 RET
 
                 endmodule

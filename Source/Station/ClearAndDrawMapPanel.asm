@@ -1,9 +1,9 @@
                 module Station
                 module ClearAndDrawMapPanel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [размеры внутренней области, три запроса, paging и два уровня проверки](../../Docs/MapPanel.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [размеры внутренней области, три запроса, paging и два уровня проверки](../../Docs/MapPanel.md)
                 ; -----------------------------------------
-                ; Проверка геометрии и заливка тела перед последовательным общим рисунком карты
+                ; проверка геометрии и заливка тела перед последовательным общим рисунком карты
                 ; исходная запись 4, файловые смещения #0FFA..#1003
                 ; In:
                 ;   MapPanelState.ItemIndex задаёт запись панели, TextWindow соответствует её внутреннему окну, банк станции 0 выбран
@@ -24,14 +24,14 @@
                 ;   сохранение R полным проходом не обещается, пропуск HALT в интеграционной модели не доказывает реальный ISR и время ожидания
                 ; -----------------------------------------
                 ; чтение текущего индекса панели для проверки перед заливкой
-Entry:          LD HL, (@MapPanelState.ItemIndex)
+Entry:          LD HL, (MapPanelState.ItemIndex)
                 ; проверка пригодности геометрии до изменения внутреннего тела
-                CALL @Station.CheckItemRect.Entry
+                CALL Station.CheckItemRect.Entry
                 RET NC                                                          ; выход, если CheckItemRect не установил Carry, заливку и общий рисунок не выполнять
 
                 ; заливка тела перед последовательным входом DrawMapPanelContents, который повторно читает геометрию
-                CALL @Station.FillWindowBody.Entry
-                ; JP @Station.DrawMapPanelContents.Entry, продолжение в DrawMapPanelContents.asm
+                CALL Station.FillWindowBody.Entry
+                ; JP Station.DrawMapPanelContents.Entry, продолжение в DrawMapPanelContents.asm
 
                 endmodule
                 endmodule

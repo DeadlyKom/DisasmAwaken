@@ -1,5 +1,5 @@
                 module ArchiveEngineIrqStack
-                ; Документация [кадровое прерывание и стек](../../../Docs/ArchiveEngineStartup.md#прерывание)
+                ; документация [кадровое прерывание и стек](../../../Docs/ArchiveEngineStartup.md#прерывание)
 Value:          FArchiveEngineIrqStack {
                     #0000,                                                      ; AtmOutputEntry, место адреса #2A53 для RET из ПЗУ
                     #0000,                                                      ; AtmAFOrReturn, место AF и затем возврата из ПЗУ

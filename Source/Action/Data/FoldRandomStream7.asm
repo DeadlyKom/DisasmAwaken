@@ -1,5 +1,5 @@
                 module ActionRandomStreams
-                ; Документация [генератор со свёрткой переносов](../../../Docs/ActionFoldedRandom.md)
+                ; документация [генератор со свёрткой переносов](../../../Docs/ActionFoldedRandom.md)
                 assert $ == #EBFC
                 ; -----------------------------------------
                 ; исходная физическая запись Stream7

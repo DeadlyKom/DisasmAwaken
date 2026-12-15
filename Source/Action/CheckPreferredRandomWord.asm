@@ -1,14 +1,14 @@
                 module Action
                 module CheckPreferredRandomWord
-                ; Документация [алгоритм и проверка](../../Docs/ActionPreferredChance.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPreferredChance.md)
                 ; -----------------------------------------
-                ; Проверка младшего слова потока 2 и внешнего байта для выбора отдельного кода 26
+                ; проверка младшего слова потока 2 и внешнего байта для выбора отдельного кода 26
                 ; исходная запись 17, адреса F527..F534
                 ; In:
                 ;   HL задаёт L нового слова только для CheckPreferredRandomWord, DE задаёт сохраняемый E, BC не задаёт аргумента
                 ;   AF задаёт выбранный байт опоры для ApplyPreferredToClass18 и двух ContinuePreferred, его F также сохраняется через обмен AF
                 ;   ACTION банка 0 доступен, действуют договоры FindRecordByCode, RecordIYToIndex и ResetRecordUpdateBases
-                ;   исходное непосредственное слово LD HL,nn по F573 равно нулю, три Base доступны для записи
+                ;   исходное непосредственное слово LD HL, nn по F573 равно нулю, три Base доступны для записи
                 ;   достижимы подходящие активные записи либо маркер, CPU-стек не пересекает список, код и состояния, шесть дополнительных байтов доступны
                 ;   только основной вход может вызвать NextRandomWord2, Stream2 доступен для записи, IRQ не вмешиваются
                 ; Out:
@@ -33,19 +33,19 @@
                 ;   StatusCode является числовым полицейским статусом по 9BCD, тот же полный байт возвращается на станцию для подписи и штрафов
                 ;   [перенос и использование полицейского статуса](../../Docs/PlayerSavedFields.md) подтверждают назначение этого байта
                 ; -----------------------------------------
-                ; Проверка младшего байта нового слова, при прямом входе аргумент находится в L.
+                ; проверка младшего байта нового слова, при прямом входе аргумент находится в L.
 Entry:          LD A, L
-                CP @ActionPreferredRecordConst.WordLimit
-                JR NC, @Action.FindPreferredClass0.Entry                        ; переход, если L не меньше 28, искать опору по классам
+                CP ActionPreferredRecordConst.WordLimit
+                JR NC, Action.FindPreferredClass0.Entry                         ; переход, если L не меньше 28, искать опору по классам
 
-                ; Проверка полного полицейского статуса перед разрешением опоры PLAYER.
-                LD A, (@ActionPreferredChanceState.StatusCode)
-                CP @ActionPreferredRecordConst.GateLimit
-                ; Подготовка индекса PLAYER без поиска обычной записи в списке.
-                LD A, @ActionRecordIndexConst.PlayerIndex
-                JR NC, @Action.ApplyPreferredToClass18.Entry                    ; переход, если полицейский StatusCode не меньше #50, использовать PLAYER как опору
+                ; проверка полного полицейского статуса перед разрешением опоры PLAYER.
+                LD A, (ActionPreferredChanceState.StatusCode)
+                CP ActionPreferredRecordConst.GateLimit
+                ; подготовка индекса PLAYER без поиска обычной записи в списке.
+                LD A, ActionRecordIndexConst.PlayerIndex
+                JR NC, Action.ApplyPreferredToClass18.Entry                     ; переход, если полицейский StatusCode не меньше #50, использовать PLAYER как опору
 
-                ; JP @Action.FindPreferredClass0.Entry, продолжение в FindPreferredClass0.asm
+                ; JP Action.FindPreferredClass0.Entry, продолжение в FindPreferredClass0.asm
 
                 endmodule
                 endmodule

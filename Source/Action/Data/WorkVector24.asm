@@ -1,5 +1,5 @@
                 module ActionWorkVector
-                ; Документация [вычитание рабочего вектора](../../../Docs/ActionSubtractWorkVector.md)
+                ; документация [вычитание рабочего вектора](../../../Docs/ActionSubtractWorkVector.md)
                 assert $ == #9B78
 Value:          FActionWorkVector24 {
                     {                                                           ; Component0, исходная физическая компонента

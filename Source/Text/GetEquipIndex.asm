@@ -1,9 +1,9 @@
                 module Text
                 module GetEquipIndex
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
                 ; -----------------------------------------
-                ; Сложение выбранной строки и смещения списка оснащения, байтовый индекс возвращается в BC
+                ; сложение выбранной строки и смещения списка оснащения, байтовый индекс возвращается в BC
                 ; исходная запись 5, файловые смещения #0900..#090B
                 ; In:
                 ;   ScriptSelection.EquipmentRow и EquipmentBase доступны в общей памяти станции
@@ -18,9 +18,9 @@
                 ;   значение #FF выбранной строки отдельно не проверяется, границы таблицы не проверяются
                 ; -----------------------------------------
                 ; чтение выбранной строки и компоненты смещения списка оснащения
-Entry:          LD A, (@ScriptSelection.EquipmentRow)
+Entry:          LD A, (ScriptSelection.EquipmentRow)
                 LD C, A
-                LD A, (@ScriptSelection.EquipmentBase)
+                LD A, (ScriptSelection.EquipmentBase)
                 ; расчёт байтового индекса оснащения, переполнение не расширяет результат до слова
                 ADD A, C
                 LD C, A

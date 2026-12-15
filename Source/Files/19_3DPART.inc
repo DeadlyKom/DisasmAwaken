@@ -387,11 +387,11 @@
                 include "../ThreeD/ComposeRenderMatrix.asm"
                 ent
                 assert $ == #0EE3
-                ; Выравнивание ADRXX00 перед младшей страницей L95
-                ; Документация [авторская разметка](../../Docs/ThreeDOverlayMirror.md)
+                ; выравнивание ADRXX00 перед младшей страницей L95
+                ; документация [авторская разметка](../../Docs/ThreeDOverlayMirror.md)
                 incbin "../ThreeD/Resources/ClipDispatchAlignment.bin"
                 assert $ == #0F00
-                ; Документация [префикс таблицы и два рабочих байта](../../Docs/ClipDispatchPrefixData.md)
+                ; документация [префикс таблицы и два рабочих байта](../../Docs/ClipDispatchPrefixData.md)
                 disp #CF00
                 include "../ThreeD/Data/ClipDispatchPrefix.asm"
                 ent
@@ -405,8 +405,7 @@
                 ent
                 assert $ == #0F10
                 ; Unknown, сохранённые физические байты вне доказанных процедур и типизированных записей
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
-                assert $ == #0F10
+                ; документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
                 disp #CF10
                 include "../ThreeD/Data/ClipTargetLowRow1.asm"
                 ent
@@ -416,8 +415,7 @@
                 ent
                 assert $ == #0F20
                 ; Unknown, сохранённые физические байты вне доказанных процедур и типизированных записей
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
-                assert $ == #0F20
+                ; документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
                 disp #CF20
                 include "../ThreeD/Data/ClipTargetLowRow2.asm"
                 ent
@@ -427,11 +425,9 @@
                 ent
                 assert $ == #0F3B
                 ; Unknown, сохранённые физические байты вне доказанных процедур и типизированных записей
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/PolygonFillPhysicalData.md)
-                assert $ == #0F3B
+                ; документация [таблицы и сохранённые промежутки](../../Docs/PolygonFillPhysicalData.md)
                 ; Unknown, соседние байты не объявляются свободными
-                ; Документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
-                assert $ == #0F3B
+                ; документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
                 disp #CF3B
                 include "../ThreeD/Data/ClipTargetLowTail3.asm"
                 ent
@@ -456,7 +452,7 @@
                 include "../ThreeD/MultiplySignedScaled.asm"
                 ent
                 assert $ == #1194
-                ; Переход к смещению C0 внутри страницы перед записью пролёта
+                ; переход к смещению C0 внутри страницы перед записью пролёта
                 incbin "../ThreeD/Resources/PolygonRowsAlignment.bin"
                 assert $ == #11C0
                 disp #D1C0
@@ -551,7 +547,7 @@
                 include "../ThreeD/CheckFaceOrientation.asm"
                 ent
                 assert $ == #2009
-                ; Заполнение до 16-байтовой границы масок MASKS
+                ; заполнение до 16-байтовой границы масок MASKS
                 incbin "../ThreeD/Resources/LineMasksAlignment.bin"
                 assert $ == #2010
                 disp #E010
@@ -559,7 +555,7 @@
                 ent
                 assert $ == #2020
                 ; Unknown, сохранённые физические байты вне доказанных процедур и типизированных записей
-                ; Физический суффикс выделенных секторов, неиспользуемость не установлена
-                ; Документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
+                ; физический суффикс выделенных секторов, неиспользуемость не установлена
+                ; документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
                 incbin "../Resources/19_3DPART/SectorTail.bin"
                 assert $ == #2100

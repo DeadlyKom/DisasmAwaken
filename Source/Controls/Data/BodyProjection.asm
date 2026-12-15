@@ -1,6 +1,6 @@
                 module ControlsBodyProjection
-                ; Документация [вход проекции и малый рисователь](../../../Docs/ControlsSmallBodies.md)
-                ; Документация [производитель проекции и разряды Flags](../../../Docs/ControlsBodyProjection.md)
+                ; документация [вход проекции и малый рисователь](../../../Docs/ControlsSmallBodies.md)
+                ; документация [производитель проекции и разряды Flags](../../../Docs/ControlsBodyProjection.md)
                 assert $ == #D17D
                 ; -----------------------------------------
                 ; исходная физическая запись Value

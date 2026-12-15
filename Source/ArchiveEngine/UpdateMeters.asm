@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module UpdateMeters
-                ; Документация [экранные индикаторы](../../Docs/ArchiveEngineMeters.md)
-                ; Договор [смешанные ветви, регистры и возврат страницы](../../Docs/ArchiveEngineMeters.md#договор-обновления-в-irq)
+                ; документация [экранные индикаторы](../../Docs/ArchiveEngineMeters.md)
+                ; договор [смешанные ветви, регистры и возврат страницы](../../Docs/ArchiveEngineMeters.md#договор-обновления-в-irq)
                 ; -----------------------------------------
                 ; добавление до одного столбца в каждой полосе с восстановлением страницы
                 ; In:
@@ -27,18 +27,18 @@
                 ;   R сохраняет бит 7, младшие семь увеличены на число исполненных M1 по модулю 128
                 ; -----------------------------------------
                 ; сохранение страницы прерванного кадра и выбор теневого экрана
-Entry:          LD A, (@ArchiveEnginePages.State.CurrentCode)
-                LD (@ArchiveEnginePages.State.IrqSavedCode), A
-                LD A, @ArchiveEngineConst.ScreenPage
-                CALL @ArchiveEngine.SelectPage.Entry
+Entry:          LD A, (ArchiveEnginePages.State.CurrentCode)
+                LD (ArchiveEnginePages.State.IrqSavedCode), A
+                LD A, ArchiveEngineConst.ScreenPage
+                CALL ArchiveEngine.SelectPage.Entry
 
                 ; обновление левого и правого индикаторов
-                CALL @ArchiveEngine.ExtendLeftMeter.Entry
-                CALL @ArchiveEngine.ExtendRightMeter.Entry
+                CALL ArchiveEngine.ExtendLeftMeter.Entry
+                CALL ArchiveEngine.ExtendRightMeter.Entry
 
                 ; восстановление страницы кадра перед продолжением IRQ
-                LD A, (@ArchiveEnginePages.State.IrqSavedCode)
-                CALL @ArchiveEngine.SelectPage.Entry
+                LD A, (ArchiveEnginePages.State.IrqSavedCode)
+                CALL ArchiveEngine.SelectPage.Entry
                 RET
 
                 endmodule

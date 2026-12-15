@@ -1,9 +1,9 @@
                 module Station
                 module ResetIndexTable
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [CellMap.md](../../Docs/CellMap.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [CellMap.md](../../Docs/CellMap.md)
                 ; -----------------------------------------
-                ; Заполнение #0080 байт таблицы #8500 значением #FF
+                ; заполнение #0080 байт таблицы #8500 значением #FF
                 ; исходная запись 4, файловые смещения #3ED7..#3EEA
                 ; In:
                 ;   StationState.ItemIndex длиной #0080 байт доступна для записи, CPU-стек не перекрывает её
@@ -21,11 +21,11 @@ Entry:          PUSH HL
                 PUSH DE
                 PUSH BC
                 ; подготовка исходной инициализации первых 128 байтов индексной таблицы
-                LD HL, @StationState.ItemIndex
-                LD DE, @StationState.ItemIndex + 1
-                LD BC, @StationTables.IndexInitTail
+                LD HL, StationState.ItemIndex
+                LD DE, StationState.ItemIndex + 1
+                LD BC, StationTables.IndexInitTail
                 ; запись первого свободного байта для последующего распространения
-                LD (HL), @ItemIndexConst.FreeHigh
+                LD (HL), ItemIndexConst.FreeHigh
                 ; заполнение остальных 127 байтов, вторая половина страницы не затрагивается
                 LDIR
                 POP BC

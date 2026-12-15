@@ -22,19 +22,19 @@ def inspect_callers():
     source = [(ROOT / path).read_text(encoding='utf-8') for path in paths]
     # Проверка трёх прямых вызовов, комментарии не считаются инструкциями.
     instructions = [line.split(';', 1)[0].strip() for line in source[0].splitlines()]
-    assert instructions.count('CALL @Action.ApproachWordAndAccumulate.Entry') == 3
+    assert instructions.count('CALL Action.ApproachWordAndAccumulate.Entry') == 3
     # Проверка состояния и класса, записываемых создателем связанной ракеты.
     creator = [line.split(';', 1)[0].strip() for line in source[1].splitlines()]
-    assert 'LD (IY + @FActionRecord.StateCode), #08' in creator
-    assert 'LD (IY + @FActionRecord.ClassCode), #11' in creator
+    assert 'LD (IY + FActionRecord.StateCode), #08' in creator
+    assert 'LD (IY + FActionRecord.ClassCode), #11' in creator
     # Проверка сохранения состояния класса 11 на входе Entry диспетчера.
     dispatch = source[2].split('Entry:', 1)[1].split('StoreRemainder:', 1)[0]
     assert dispatch.index('CP #12') < dispatch.index('CP #10')
-    assert 'JP Z, @Action.SetClass18ObjectState.Entry' in dispatch
-    assert 'JR NC, @Action.DispatchObjectState.CallHandler' in dispatch
+    assert 'JP Z, Action.SetClass18ObjectState.Entry' in dispatch
+    assert 'JR NC, Action.DispatchObjectState.CallHandler' in dispatch
     # Проверка физической записи обработчика State08 в таблице.
     state = source[3].split('State08:', 1)[1].split('}', 1)[0]
-    assert '@Action.ApproachTargetRecordAndResolve.Entry' in state
+    assert 'Action.ApproachTargetRecordAndResolve.Entry' in state
     return dict(method='static_source_relationship_not_native_execution',
                 direct_helper_calls=3, created_state=8, created_class=17,
                 class_17_preserves_state_at_dispatch_entry=True,

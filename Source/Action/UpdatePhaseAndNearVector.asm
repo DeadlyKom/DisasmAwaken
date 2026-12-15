@@ -1,8 +1,8 @@
                 module Action
                 module UpdatePhaseAndNearVector
-                ; Документация [алгоритм и проверка](../../Docs/ActionPhaseNearState.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPhaseNearState.md)
                 ; -----------------------------------------
-                ; Обновление фазового перехода и обязательная обработка близкого широкого вектора
+                ; обновление фазового перехода и обязательная обработка близкого широкого вектора
                 ; исходная запись 17, адреса F07C..F080
                 ; In:
                 ;   IX указывает FActionRecord, действуют договоры CheckObjectPhaseTransition и UpdateNearVectorPhase
@@ -59,10 +59,10 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Обновление фазового перехода, его Carry не запрещает последующий поиск близкого вектора.
-Entry:          CALL @Action.CheckObjectPhaseTransition.Entry
-                ; Обязательная передача общего CPU-стека обработчику близких широких векторов.
-                JR @Action.UpdateNearVectorPhase.Entry
+                ; обновление фазового перехода, его Carry не запрещает последующий поиск близкого вектора.
+Entry:          CALL Action.CheckObjectPhaseTransition.Entry
+                ; обязательная передача общего CPU-стека обработчику близких широких векторов.
+                JR Action.UpdateNearVectorPhase.Entry
 
                 endmodule
                 endmodule

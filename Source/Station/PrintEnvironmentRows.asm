@@ -1,7 +1,7 @@
                 module Station
                 module PrintEnvironmentRows
-                ; Физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
-                ; Документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
+                ; физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
+                ; документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
                 ; -----------------------------------------
                 ; CR-подписи установок среды и общий цикл текущих значений со счётчиком в A'
                 ; исходная запись 4, файловые смещения #0E6A..#0EAB
@@ -17,7 +17,7 @@
                 ;   HL', DE', BC' сохранены, AF' - A' содержит число обработанных ненулевых значений по модулю 256
                 ;   IX, IY, I, IM и IFF сохранены
                 ;   F' принадлежит последнему INC счётчика, при нуле обработанных значений A'F'=0044, SP после RET входному+2
-                ;   первый курсор подписи X=0,Y=8, перед значениями Y=8, перед каждым значением X=Column2X, bitmap содержит принятую часть вывода
+                ;   первый курсор подписи X=0, Y=8, перед значениями Y=8, перед каждым значением X=Column2X, bitmap содержит принятую часть вывода
                 ; Corrupt:
                 ;   HL, DE, BC, AF, AF', курсор, bitmap и изменяемые операнды PrintAfterCR и DrawKeyLabel, R и временные слова CPU-стека
                 ; Note:
@@ -29,38 +29,38 @@
                 ; сохранение полного исходного индекса в DE и подготовка курсора подписей
 Entry:          EX DE, HL
                 LD HL, #0800
-                LD (@TextWindow.CursorX), HL
+                LD (TextWindow.CursorX), HL
                 ; поиск CR-подписи, только E задаёт число пропускаемых разделителей
-                LD HL, @SettingsRowConst.EnvLabels
+                LD HL, SettingsRowConst.EnvLabels
                 PUSH DE
                 LD A, E
-                CALL @Station.PrintAfterCR.Entry
+                CALL Station.PrintAfterCR.Entry
                 ; сброс Y перед значениями независимо от результата подписей
                 LD A, #08
-                LD (@TextWindow.CursorY), A
+                LD (TextWindow.CursorY), A
                 ; расчёт полного адреса начального значения, старший байт индекса не отбрасывается
                 POP HL
-                LD BC, @SettingsText.Interface
+                LD BC, SettingsText.Interface
                 ADD HL, BC
                 ; ResetCount принимает HL значений, DE и B сохраняются, исходный Y подготовлен вызывающим кодом
 ResetCount:     XOR A
                 EX AF, AF'
                 ; обновление X колонки перед каждым значением, включая нулевой ограничитель
-DrawValue:      LD A, (@TextStreamState.Column2X)
-                LD (@TextWindow.CursorX), A
+DrawValue:      LD A, (TextStreamState.Column2X)
+                LD (TextWindow.CursorX), A
                 ; проверка нуля, ограничивающего массив значений
                 LD A, (HL)
                 OR A
                 RET Z                                                           ; выход, если текущее значение равно нулю, оно не учитывается в счётчике
 
                 ; вывод одного значения, специальные клавиши дают четыре глифа
-                CALL @Station.DrawKeyLabel.Entry
+                CALL Station.DrawKeyLabel.Entry
                 ; переход к следующему значению и обновление альтернативного байтового счётчика до проверки статуса
                 INC HL
                 EX AF, AF'
                 INC A
                 EX AF, AF'
-                JR C, @Station.PrintEnvironmentRows.NextRow                     ; переход, если последний глиф принят, проверить следующую строку
+                JR C, Station.PrintEnvironmentRows.NextRow                      ; переход, если последний глиф принят, проверить следующую строку
 
                 ; проверка вертикального отказа глифа с кодом 1
                 DEC A
@@ -71,16 +71,16 @@ DrawValue:      LD A, (@TextStreamState.Column2X)
                 RET Z                                                           ; выход, если последний статус глифа равен 2, значение уже учтено
 
                 ; расчёт следующего байтового Y с шагом 8 и проверка высоты окна
-NextRow:        LD A, (@TextWindow.Height)
+NextRow:        LD A, (TextWindow.Height)
                 LD C, A
-                LD A, (@TextWindow.CursorY)
+                LD A, (TextWindow.CursorY)
                 ADD A, #08
                 CP C
                 RET NC                                                          ; выход, если новый Y не меньше высоты, последняя обработанная строка уже учтена
 
                 ; обновление принятого Y перед следующим значением
-                LD (@TextWindow.CursorY), A
-                JP @Station.PrintEnvironmentRows.DrawValue
+                LD (TextWindow.CursorY), A
+                JP Station.PrintEnvironmentRows.DrawValue
 
                 endmodule
                 endmodule

@@ -1,9 +1,9 @@
                 module Text
                 module ApplyAddFieldOperation
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
                 ; -----------------------------------------
-                ; Установка режима 1 и вызов унарного поля перед NextCommand
+                ; установка режима 1 и вызов унарного поля перед NextCommand
                 ; исходная запись 5, файловые смещения #0090..#009B
                 ; In:
                 ;   IX у допустимого унарного символа, далее корректные данные выбранного обработчика
@@ -35,8 +35,8 @@ SetMode:        LD L, A
                 LD A, L
                 EX AF, AF'
                 ; поиск и исполнение унарного поля с подготовленным режимом
-                CALL @Text.DispatchUnaryField.Entry
-                JP @Text.NextCommand.Entry
+                CALL Text.DispatchUnaryField.Entry
+                JP Text.NextCommand.Entry
 
                 endmodule
                 endmodule

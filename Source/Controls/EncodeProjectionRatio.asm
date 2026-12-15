@@ -1,11 +1,11 @@
                 module Controls
                 module EncodeProjectionRatio
-                ; Документация [алгоритм и проверка](../../Docs/ControlsBodyProjection.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsBodyProjection.md)
                 ; -----------------------------------------
-                ; Нормализация отношения модулей с возвратом из внешней проекции при отказе
+                ; нормализация отношения модулей с возвратом из внешней проекции при отказе
                 ; исходная запись 22, банк 1, смещения #10CA..#1109
                 ; In:
-                ;   HL и C задают N=256*HL+C, DE и B задают Q=256*DE+B, 0<=N,Q<=7FFFFF
+                ;   HL и C задают N=256*HL+C, DE и B задают Q=256*DE+B, 0<=N, Q<=7FFFFF
                 ;   C'=3 для X либо 2 для Y, B' содержит уже накопленные флаги
                 ;   банк 1 выбран, на стеке внутренний возврат, следом внешний возврат проекции
                 ; Out:
@@ -22,61 +22,61 @@
                 ;   результат внешней ветви не заменяется точным делением N/Q, сохранены усечения и SCF/RR только старшего байта
                 ;   физический конец файла продолжается в ContinueProjectionRatio без дополнительной инструкции
                 ; -----------------------------------------
-                ; Сохранение числителя и сравнение старших слов, младшие байты проверяются только при равенстве.
+                ; сохранение числителя и сравнение старших слов, младшие байты проверяются только при равенстве.
 Entry:          PUSH HL
                 EXX
                 DEC C
                 EXX
                 OR A
                 SBC HL, DE
-                JP C, @Controls.ContinueProjectionRatio.NormalizeInside         ; переход, если старшее слово N меньше старшего слова Q, отношение находится внутри
+                JP C, Controls.ContinueProjectionRatio.NormalizeInside          ; переход, если старшее слово N меньше старшего слова Q, отношение находится внутри
 
-                JP Z, @Controls.EncodeProjectionRatio.CompareLow                ; переход, если старшие слова равны, требуется сравнение младших байтов
+                JP Z, Controls.EncodeProjectionRatio.CompareLow                 ; переход, если старшие слова равны, требуется сравнение младших байтов
 
 PrepareOutside: POP HL
                 LD A, H
                 AND A
-                JR Z, @Controls.BuildBodyProjection.LoadLowWords                ; переход, если N меньше 65536, загружаются его младшие разряды
+                JR Z, Controls.BuildBodyProjection.LoadLowWords                 ; переход, если N меньше 65536, загружаются его младшие разряды
 
-                LD A, @ControlsProjectConst.WordBits
-                ; Расчёт нормализации полного числителя и синхронный сдвиг делителя.
+                LD A, ControlsProjectConst.WordBits
+                ; расчёт нормализации полного числителя и синхронный сдвиг делителя.
 ShiftFullInput: SLA C
                 ADC HL, HL
-                JP C, @Controls.ContinueProjectionRatio.OutsideCarry            ; переход, если числитель вышел за 24 разряда, завершается внешняя нормализация
+                JP C, Controls.ContinueProjectionRatio.OutsideCarry             ; переход, если числитель вышел за 24 разряда, завершается внешняя нормализация
 
                 SLA B
                 RL E
                 RL D
                 DEC A
-                JR NZ, @Controls.EncodeProjectionRatio.ShiftFullInput           ; переход, если остались сдвиги полной трёхбайтовой величины
+                JR NZ, Controls.EncodeProjectionRatio.ShiftFullInput            ; переход, если остались сдвиги полной трёхбайтовой величины
 
-ShiftLowWords:  LD A, @ControlsProjectConst.WordBits
-                ; Расчёт нормализации младших слов, младшие C и B здесь больше не сдвигаются.
+ShiftLowWords:  LD A, ControlsProjectConst.WordBits
+                ; расчёт нормализации младших слов, младшие C и B здесь больше не сдвигаются.
 NormalizeWords: ADD HL, HL
-                JP C, @Controls.ContinueProjectionRatio.OutsideCarry            ; переход, если числитель вышел за слово, завершается внешняя нормализация
+                JP C, Controls.ContinueProjectionRatio.OutsideCarry             ; переход, если числитель вышел за слово, завершается внешняя нормализация
 
                 EX DE, HL
                 ADD HL, HL
                 EX DE, HL
                 DEC A
-                JR NZ, @Controls.EncodeProjectionRatio.NormalizeWords           ; переход, если остались сдвиги младшего слова
+                JR NZ, Controls.EncodeProjectionRatio.NormalizeWords            ; переход, если остались сдвиги младшего слова
 
-                LD A, @ControlsProjectConst.WordBits
-                ; Расчёт последней байтовой ступени нормализации короткого числителя.
+                LD A, ControlsProjectConst.WordBits
+                ; расчёт последней байтовой ступени нормализации короткого числителя.
 NormalizeHigh:  SLA H
-                JP C, @Controls.ContinueProjectionRatio.OutsideCarry            ; переход, если старший байт числителя вышел в Carry, завершается нормализация
+                JP C, Controls.ContinueProjectionRatio.OutsideCarry             ; переход, если старший байт числителя вышел в Carry, завершается нормализация
 
                 SLA D
                 DEC A
-                JR NZ, @Controls.EncodeProjectionRatio.NormalizeHigh            ; переход, если остались сдвиги старшего байта
+                JR NZ, Controls.EncodeProjectionRatio.NormalizeHigh             ; переход, если остались сдвиги старшего байта
 
                 RET
 
-                ; Сравнение младших байтов при равенстве старших слов.
+                ; сравнение младших байтов при равенстве старших слов.
 CompareLow:     PUSH BC
                 LD A, C
                 SUB B
-                ; JP @Controls.ContinueProjectionRatio.Entry, продолжение в ContinueProjectionRatio.asm
+                ; JP Controls.ContinueProjectionRatio.Entry, продолжение в ContinueProjectionRatio.asm
 
                 endmodule
                 endmodule

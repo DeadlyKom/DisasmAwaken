@@ -1,9 +1,9 @@
                 module Station
                 module SetOutlineCopy
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Исходная копия выбора нулевой середины и одиночных боковых пикселей по AF'
+                ; исходная копия выбора нулевой середины и одиночных боковых пикселей по AF'
                 ; исходная запись 4, файловые смещения #6224..#6232
                 ; In:
                 ;   AF' - Z=1 заменяет левый край серединой, Carry=1 заменяет правый край серединой
@@ -19,13 +19,13 @@
                 ; -----------------------------------------
                 ; выбор крайних образцов по альтернативному AF с сохранением обоих AF
 Entry:          EX AF, AF'
-                LD E, @SpanPattern.Empty
-                LD D, @SpanPattern.OutlineLeft
-                JR NZ, @Station.SetOutlineCopy.KeepLeft                         ; переход, если входной Z' сброшен и левый край сохраняет собственный образец
+                LD E, SpanPattern.Empty
+                LD D, SpanPattern.OutlineLeft
+                JR NZ, Station.SetOutlineCopy.KeepLeft                          ; переход, если входной Z' сброшен и левый край сохраняет собственный образец
 
                 LD D, E
-KeepLeft:       LD C, @SpanPattern.OutlineRight
-                JR NC, @Station.SetOutlineCopy.KeepRight                        ; переход, если входной Carry' сброшен и правый край сохраняет собственный образец
+KeepLeft:       LD C, SpanPattern.OutlineRight
+                JR NC, Station.SetOutlineCopy.KeepRight                         ; переход, если входной Carry' сброшен и правый край сохраняет собственный образец
 
                 LD C, E
 KeepRight:      EX AF, AF'

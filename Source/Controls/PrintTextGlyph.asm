@@ -1,8 +1,8 @@
                 module Controls
                 module PrintTextGlyph
-                ; Документация [вывод текстового окна](../../Docs/ControlsTextDisplay.md)
+                ; документация [вывод текстового окна](../../Docs/ControlsTextDisplay.md)
                 ; -----------------------------------------
-                ; Подготовка вывода знака 4 на 6 пикселей с проверкой правой границы
+                ; подготовка вывода знака 4 на 6 пикселей с проверкой правой границы
                 ; исходная запись 23, банк 1, смещения #14E6..#1512
                 ; In:
                 ;   HL, DE, BC входных аргументов не задают, AF задаёт A исходного кода знака
@@ -36,7 +36,7 @@ Entry:          SUB #20
                 LD E, L
                 ADD HL, HL
                 ADD HL, DE
-                LD BC, @ControlsTextFont.Pixels
+                LD BC, ControlsTextFont.Pixels
                 ADD HL, BC
                 EX DE, HL
                 ; сохранение чётности индекса в альтернативном A на время подготовки экранного адреса
@@ -45,15 +45,15 @@ Entry:          SUB #20
                 LD C, #00
                 LD A, C
                 CP #18
-                JR C, @Controls.PrintTextGlyph.SetDestination                   ; переход, если колонка меньше 24, использовать её без прокрутки
+                JR C, .SetDestination                                           ; переход, если колонка меньше 24, использовать её без прокрутки
 
                 ; сохранение адреса знака на время стековой прокрутки окна
                 PUSH DE
-                CALL @Controls.ScrollTextWindow.Entry
+                CALL Controls.ScrollTextWindow.Entry
                 POP DE
                 LD C, #00
                 ; вычисление экранного байта нижнего ряда, два знака делят один байт
-SetDestination: LD B, C
+.SetDestination LD B, C
                 LD H, #50
                 LD A, #F4
                 SRL B
@@ -62,8 +62,8 @@ SetDestination: LD B, C
                 ; обновление колонки для следующего знака до физического продолжения в DrawGlyphRows
                 INC C
                 LD A, C
-                LD (@ControlsTextDisplayState.TextColumn), A
-                ; JP @Controls.DrawGlyphRows.Entry, продолжение в DrawGlyphRows.asm
+                LD (ControlsTextDisplayState.TextColumn), A
+                ; JP Controls.DrawGlyphRows.Entry, продолжение в DrawGlyphRows.asm
 
                 endmodule
                 endmodule

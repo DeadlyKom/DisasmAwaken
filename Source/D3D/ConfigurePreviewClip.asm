@@ -1,8 +1,8 @@
                 module D3D
                 module ConfigurePreviewClip
-                ; Документация [границы просмотра](../../Docs/PreviewClipBounds.md)
+                ; документация [границы просмотра](../../Docs/PreviewClipBounds.md)
                 ; -----------------------------------------
-                ; Настройка четырёх углов и повторённых операндов границ корабельного просмотра
+                ; настройка четырёх углов и повторённых операндов границ корабельного просмотра
                 ; исходная запись 6, банк 4, файловые смещения #2011..#207E
                 ; In:
                 ;   HL - H верхний предел X, L верхний предел Y, DE - D нижний предел X, E нижний предел Y, все компоненты байтовые
@@ -20,68 +20,68 @@
                 ;   верхняя строка H берётся из TextWindow.Height минус 14, верхняя колонка L из TextWindow.Width минус 13 в исходном DrawShipPreview, нижние пределы там нулевые
                 ;   процедура не проверяет порядок границ и не включает нижние пределы в расчёт полупределов
                 ;   при верхнем пределе FF прибавление единицы оборачивается в ноль до деления, это исходное поведение
-                ;   полупределы и первые копии X и Y меняют младшие байты слов, остальные копии меняют байтовые операнды LD (HL),n или LD L,n
+                ;   полупределы и первые копии X и Y меняют младшие байты слов, остальные копии меняют байтовые операнды LD (HL), n или LD L, n
                 ;   всего записываются 34 байта существующих операндов в банке 4, экран и порт страниц не меняются, CPU-стек напрямую не используется для записей
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Полупределы и четыре угла
+                ; полупределы и четыре угла
                 ; -----------------------------------------
                 ; расчёт байтового полупредела X с исходным оборачиванием FF в ноль
 Entry:          LD A, H
                 INC A
                 SRL A
-                LD (@D3DClipState.HalfXLow), A
+                LD (D3DClipState.HalfXLow), A
                 ; расчёт байтового полупредела Y, младший бит суммы останется в Carry до возврата
                 LD A, L
                 INC A
                 SRL A
-                LD (@D3DClipState.HalfYLow), A
+                LD (D3DClipState.HalfYLow), A
                 ; сохранение углов с одновременно верхними и одновременно нижними компонентами
-                LD (@D3DClipState.MaxCorner), HL
-                LD (@D3DClipState.MinCorner), DE
+                LD (D3DClipState.MaxCorner), HL
+                LD (D3DClipState.MinCorner), DE
                 ; перестановка только младших компонент для двух остальных углов
                 LD A, L
                 LD L, E
                 LD E, A
-                LD (@D3DClipState.MaxXMinY), HL
-                LD (@D3DClipState.MinXMaxY), DE
+                LD (D3DClipState.MaxXMinY), HL
+                LD (D3DClipState.MinXMaxY), DE
                 ; -----------------------------------------
-                ; Повторённые операнды пределов
+                ; повторённые операнды пределов
                 ; -----------------------------------------
                 ; обновление копий верхнего X и исключённого предела X+1
                 LD A, H
-                LD (@D3DClipState.MaxX0), A
-                LD (@D3DClipState.MaxX1), A
-                LD (@D3DClipState.MaxX2), A
-                LD (@D3DClipState.MaxX3), A
-                LD (@D3DClipState.MaxX4), A
+                LD (D3DClipState.MaxX0), A
+                LD (D3DClipState.MaxX1), A
+                LD (D3DClipState.MaxX2), A
+                LD (D3DClipState.MaxX3), A
+                LD (D3DClipState.MaxX4), A
                 INC A
-                LD (@D3DClipState.AfterMaxX), A
+                LD (D3DClipState.AfterMaxX), A
                 ; обновление копий нижнего X, меняются только указанные байтовые операнды
                 LD A, D
-                LD (@D3DClipState.MinX0), A
-                LD (@D3DClipState.MinX1), A
-                LD (@D3DClipState.MinX2), A
-                LD (@D3DClipState.MinX3), A
-                LD (@D3DClipState.MinX4), A
+                LD (D3DClipState.MinX0), A
+                LD (D3DClipState.MinX1), A
+                LD (D3DClipState.MinX2), A
+                LD (D3DClipState.MinX3), A
+                LD (D3DClipState.MinX4), A
                 ; обновление копий верхнего Y и исключённого предела Y+1
                 LD A, E
-                LD (@D3DClipState.MaxY0), A
-                LD (@D3DClipState.MaxY1), A
-                LD (@D3DClipState.MaxY2), A
-                LD (@D3DClipState.MaxY3), A
-                LD (@D3DClipState.MaxY4), A
-                LD (@D3DClipState.MaxY5), A
+                LD (D3DClipState.MaxY0), A
+                LD (D3DClipState.MaxY1), A
+                LD (D3DClipState.MaxY2), A
+                LD (D3DClipState.MaxY3), A
+                LD (D3DClipState.MaxY4), A
+                LD (D3DClipState.MaxY5), A
                 INC A
-                LD (@D3DClipState.AfterMaxY), A
+                LD (D3DClipState.AfterMaxY), A
                 ; обновление копий нижнего Y без изменения флагов последнего INC верхнего Y
                 LD A, L
-                LD (@D3DClipState.MinY0), A
-                LD (@D3DClipState.MinY1), A
-                LD (@D3DClipState.MinY2), A
-                LD (@D3DClipState.MinY3), A
-                LD (@D3DClipState.MinY4), A
-                LD (@D3DClipState.MinY5), A
+                LD (D3DClipState.MinY0), A
+                LD (D3DClipState.MinY1), A
+                LD (D3DClipState.MinY2), A
+                LD (D3DClipState.MinY3), A
+                LD (D3DClipState.MinY4), A
+                LD (D3DClipState.MinY5), A
                 RET
 
                 ; -----------------------------------------

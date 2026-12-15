@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module LoadBankFile
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; перенос ключа и загрузка одного BANK в окно #C000
                 ; In:
@@ -21,16 +21,16 @@
                 ;   собственные команды дают 25 M1 до входа #3D13 и ещё одну M1 на завершающем RET, без IRQ и команд ROM
                 ; -----------------------------------------
                 ; копирование ключа и сохранение следующего адреса до вызова ROM
-Entry:          LD DE, @TrDosState.Descriptor
-                LD BC, @FTrDosFileKey
+Entry:          LD DE, TrDosState.Descriptor
+                LD BC, FTrDosFileKey
                 LDIR
-                LD (@ArchiveStartLoadState.Value.NextKey), HL
+                LD (ArchiveStartLoadState.Value.NextKey), HL
 
                 ; чтение логических байтов файла в выбранное окно
-                LD HL, @ArchiveStartConst.Window
-                LD A, @ArchiveStartConst.LoadByName
-                LD C, @TrDos.LoadFile
-                CALL @TrDos.Dispatch
+                LD HL, ArchiveStartConst.Window
+                LD A, ArchiveStartConst.LoadByName
+                LD C, TrDos.LoadFile
+                CALL TrDos.Dispatch
                 RET
 
                 endmodule

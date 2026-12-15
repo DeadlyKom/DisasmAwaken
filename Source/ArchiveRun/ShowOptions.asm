@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module ShowOptions
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; удаление основного списка и вывод Options
                 ; In:
@@ -21,10 +21,10 @@
                 ;   младшие семь битов R увеличены на это число, бит 7 сохранён, альтернативные регистры, IY, I, IM и IFF сохранены
                 ; -----------------------------------------
                 ; стирание старых подписей через XOR и наложение новых
-Entry:          LD HL, @ArchiveRunMenus.MainCount
-                CALL @ArchiveRun.RenderMenu.Entry
-                LD HL, @ArchiveRunMenus.OptionsCount
-                CALL @ArchiveRun.RenderMenu.Entry
+Entry:          LD HL, ArchiveRunMenus.MainCount
+                CALL ArchiveRun.RenderMenu.Entry
+                LD HL, ArchiveRunMenus.OptionsCount
+                CALL ArchiveRun.RenderMenu.Entry
                 RET
 
                 endmodule

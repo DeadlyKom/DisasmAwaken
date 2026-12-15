@@ -1,7 +1,7 @@
                 module Station
                 module QueueTextRowForLang
-                ; Подробный разбор [подготовка строки текста](../../Docs/QueuedText.md)
-                ; Подготовка строки текста в банке 0 с возвратом банка языка 6
+                ; подробный разбор [подготовка строки текста](../../Docs/QueuedText.md)
+                ; подготовка строки текста в банке 0 с возвратом банка языка 6
                 ; In:
                 ;   AF - A индекс строки, тень страницы согласована с #7FFD и bit5 снят
                 ;   выполнен договор QueueTextRow после выбора банка 0, стек вне сменяемого окна
@@ -25,14 +25,14 @@
 Entry:          PUSH AF
                 ; выбор банка 0 с ROM 1 перед работой со списком и записью элемента
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; возврат исходного A строки и F перед основным вызовом
                 POP AF
                 ; подготовка строки и геометрии настоящими станционными процедурами
-                CALL @Station.QueueTextRow.Entry
+                CALL Station.QueueTextRow.Entry
                 ; возврат LANG в банк 6, финальный AF будет результатом выбора страницы
                 LD A, #16
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 endmodule

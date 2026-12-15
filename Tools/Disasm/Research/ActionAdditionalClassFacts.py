@@ -178,6 +178,8 @@ def build(kind):
         notes[notes.index('общий SelectLink может вернуть отдельный код 26, он не объявляется индексом найденной записи')]='код 1A специальной ветви записывается непосредственно по условиям Gate и Stream8, общий SelectLink этим классом не вызывается'
     if kind in (1,5,6,8):
         notes.append('при продолжении после подстановки последний генератор равен Stream0 до общего SelectLink, после его вызова Stream10, поиск и возврат сохраняют результаты этого потока')
+    if kind==1:
+        notes.append('дополнительный шаг Stream0 меняет следующий выбор планировщика, [проверка кадров 8 и 16](../../Docs/ActionRandomInitialization.md#разные-количества-оснащения-перед-вылетом)')
     if kind==3:
         notes.append('единственный возможный генератор этого класса равен Stream8, при фильтре классов 5/14 генераторы не вызываются')
     comments={a:([BEFORE[a]] if a in BEFORE else [],RIGHT.get(a)) for a in BEFORE.keys()|RIGHT.keys() if start<=a<end}

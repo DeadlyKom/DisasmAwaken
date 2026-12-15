@@ -1,9 +1,9 @@
                 module Station
                 module OpenGameOptions
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
                 ; -----------------------------------------
-                ; Перенос окна установок игры в конец списка и восстановление его геометрии
+                ; перенос окна установок игры в конец списка и восстановление его геометрии
                 ; исходная запись 4, файловые смещения #47E9..#47EE
                 ; In:
                 ;   операнд индекса DrawGameSettings установлен загрузчиком в 42, действует договор RestoreItemBounds
@@ -22,8 +22,8 @@
                 ;   модель сверяет собственные исходные команды и каждый их шаг R, весь 512-байтовый список, поля записи и неизменность экрана
                 ; -----------------------------------------
                 ; выбор окна установок игры по обёртке Item42
-Entry:          LD HL, @Station.DrawGameSettings.Entry
-                JP @Station.RestoreItemBounds.Entry
+Entry:          LD HL, Station.DrawGameSettings.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

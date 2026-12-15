@@ -105,7 +105,7 @@ def parse(text, origin, entry):
         shift = 8 if match[1] == 'HIGH' else 0
         return f'#{(value >> shift) & 255:02X}'
 
-    decoded = re.sub(r'(LOW|HIGH)\(@([A-Za-z_][A-Za-z0-9_.]*)\)', resolve, text)
+    decoded = re.sub(r'(LOW|HIGH)\(@?([A-Za-z_][A-Za-z0-9_.]*)\)', resolve, text)
     return parse_records(decoded, entry, origin)
 
 

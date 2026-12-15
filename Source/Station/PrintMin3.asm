@@ -1,9 +1,9 @@
                 module Station
                 module PrintMin3
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [числовой вывод](../../Docs/NumberOutput.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [числовой вывод](../../Docs/NumberOutput.md)
                 ; -----------------------------------------
-                ; Вывод старым числовым ядром с дополнением слева минимум до трёх символов
+                ; вывод старым числовым ядром с дополнением слева минимум до трёх символов
                 ; исходная запись 4, файловые смещения #5BD7..#5C00
                 ; In:
                 ;   BC - исходное беззнаковое слово, обычный десятичный результат для 0..9999
@@ -24,26 +24,26 @@
 Entry:          PUSH HL
                 PUSH DE
                 ; проверка числа относительно 99 для выбора ведущего разряда
-Hundreds:       LD HL, @NumberConst.Max2Digits
+Hundreds:       LD HL, NumberConst.Max2Digits
                 OR A
                 SBC HL, BC
-                JP C, @Station.PrintMin3.Number                                 ; переход, если число больше 99, два ведущих нуля не нужны
+                JP C, Station.PrintMin3.Number                                  ; переход, если число больше 99, два ведущих нуля не нужны
 
-                LD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintMin3.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                LD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintMin3.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
                 ; проверка числа относительно 9 для выбора ведущего разряда
-Tens:           LD HL, @NumberConst.Max1Digit
+Tens:           LD HL, NumberConst.Max1Digit
                 OR A
                 SBC HL, BC
-                JP C, @Station.PrintMin3.Number                                 ; переход, если число больше 9, второй ведущий ноль не нужен
+                JP C, Station.PrintMin3.Number                                  ; переход, если число больше 9, второй ведущий ноль не нужен
 
-                LD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintMin3.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                LD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintMin3.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
-Number:         CALL @Station.Print4DigitCore.Entry
+Number:         CALL Station.Print4DigitCore.Entry
 Restore:        POP DE
                 POP HL
                 RET

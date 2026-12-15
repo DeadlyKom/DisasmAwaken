@@ -1,9 +1,9 @@
                 module Station
                 module BuildSpriteLineTable
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [формула трёх страниц, выход за экран и оба комплекта AF](../../Docs/SpriteLineTable.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [формула трёх страниц, выход за экран и оба комплекта AF](../../Docs/SpriteLineTable.md)
                 ; -----------------------------------------
-                ; Построение 256 адресов строк и 256 байтовых колонок просмотра без экранного отсечения
+                ; построение 256 адресов строк и 256 байтовых колонок просмотра без экранного отсечения
                 ; исходная запись 4, файловые смещения #05CE..#060F
                 ; In:
                 ;   DE - D байтовое начало Y, E байтовое начало X, исходные таблицы 8200, 8300 и 8400 соответствуют адресации ULA
@@ -28,17 +28,17 @@
                 ;   флаги альтернативного AF соответствуют последним INC H перед EX AF, AF', Carry унаследован от продвижения строки
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Начало строк и отделение колонки
+                ; начало строк и отделение колонки
                 ; -----------------------------------------
                 ; расчёт байтового начала X с внутренним отступом 8 пикселей
 Entry:          LD A, E
-                ADD A, @SpriteLineConst.XInset
+                ADD A, SpriteLineConst.XInset
                 LD E, A
                 ; расчёт байтового начала Y с внутренним отступом 16 пикселей
                 LD A, D
-                ADD A, @SpriteLineConst.YInset
+                ADD A, SpriteLineConst.YInset
                 LD L, A
-                LD H, @StationScreenPage.RowHigh
+                LD H, StationScreenPage.RowHigh
                 LD D, (HL)
                 INC H
                 LD A, (HL)
@@ -47,16 +47,16 @@ Entry:          LD A, E
                 LD L, E
                 ADD A, (HL)
                 LD E, A
-                AND @ScreenConst.ColumnMask
+                AND ScreenConst.ColumnMask
                 ; сохранение начальной байтовой колонки в альтернативном AF
                 EX AF, AF'
                 LD A, E
                 ; выделение только строковых разрядов младшего адреса
-                AND @SpriteLineConst.RowLowMask
+                AND SpriteLineConst.RowLowMask
                 LD E, A
-                LD HL, @PreviewLineTable.RowHigh
+                LD HL, PreviewLineTable.RowHigh
                 ; -----------------------------------------
-                ; Две таблицы для 256 строк
+                ; две таблицы для 256 строк
                 ; -----------------------------------------
                 ; сохранение старшего и младшего адресов одной строки в разных страницах
 StoreRow:       LD (HL), D
@@ -67,42 +67,42 @@ StoreRow:       LD (HL), D
                 INC D
                 LD A, D
                 ; проверка перехода через восьмую пиксельную строку знакоместа
-                AND @ScreenConst.PixelOffsetMask
-                JP NZ, @Station.BuildSpriteLineTable.NextRow                    ; переход, если строка внутри восьмёрки ещё не закончилась
+                AND ScreenConst.PixelOffsetMask
+                JP NZ, Station.BuildSpriteLineTable.NextRow                     ; переход, если строка внутри восьмёрки ещё не закончилась
 
                 ; расчёт следующего строкового блока в младшем адресе
                 LD A, E
-                ADD A, @ScreenConst.ByteColumns
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
-                JR C, @Station.BuildSpriteLineTable.NextRow                     ; переход, если младший адрес переполнился, сохранить новый старший адрес
+                JR C, Station.BuildSpriteLineTable.NextRow                      ; переход, если младший адрес переполнился, сохранить новый старший адрес
 
                 LD A, D
                 ; возврат старшего адреса к началу восьмистрочного блока без оборачивания всей области
-                SUB @ScreenConst.PixelsPerChar
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; проверка завершения всех 256 записей по оборачиванию L
 NextRow:        INC L
-                JR NZ, @Station.BuildSpriteLineTable.StoreRow                   ; переход, если записаны ещё не все 256 адресов строк
+                JR NZ, Station.BuildSpriteLineTable.StoreRow                    ; переход, если записаны ещё не все 256 адресов строк
 
                 ; выбор страницы колонок, два INC H также определяют будущие F'
                 INC H
                 INC H
                 EX AF, AF'
                 ; -----------------------------------------
-                ; Таблица 256 байтовых колонок
+                ; таблица 256 байтовых колонок
                 ; -----------------------------------------
                 ; заполнение одной восьмёрки одинаковой байтовой колонкой
-ColumnGroup:    LD B, @ScreenConst.PixelsPerChar
+ColumnGroup:    LD B, ScreenConst.PixelsPerChar
 StoreColumn:    LD (HL), A
                 INC L
-                DJNZ @Station.BuildSpriteLineTable.StoreColumn
+                DJNZ Station.BuildSpriteLineTable.StoreColumn
 
                 ; расчёт следующей байтовой колонки после восьми одинаковых значений
                 INC A
                 ; проверка завершения страницы после группы из восьми значений
                 INC L
                 DEC L
-                JR NZ, @Station.BuildSpriteLineTable.ColumnGroup                ; переход, если таблица 256 колонок ещё не заполнена
+                JR NZ, Station.BuildSpriteLineTable.ColumnGroup                 ; переход, если таблица 256 колонок ещё не заполнена
 
                 RET
 

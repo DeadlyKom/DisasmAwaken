@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module PixelAddress
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; перевод пиксельных координат в адрес растра ZX Spectrum
                 ; In:

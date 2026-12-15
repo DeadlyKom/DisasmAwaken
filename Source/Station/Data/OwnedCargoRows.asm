@@ -1,5 +1,5 @@
                 module OwnedCargoRows
-                ; Документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
+                ; документация [сохраняемые поля игрока](../../../Docs/PlayerSavedFields.md)
                 assert $ == #9852
 Row00:          FOwnedCargoRow {
                     #00,                                                        ; FOwnedCargoRow.QuantityAndMark, исходный ноль, количество груза 0, бит 7 не выбирает код FE в рисователе

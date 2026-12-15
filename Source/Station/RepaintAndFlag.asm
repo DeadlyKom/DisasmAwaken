@@ -1,9 +1,9 @@
                 module Station
                 module RepaintAndFlag
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [стековая цепочка перерисовки](../../Docs/RepaintChain.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [стековая цепочка перерисовки](../../Docs/RepaintChain.md)
                 ; -----------------------------------------
-                ; Выбор SCF для выхода перерисовки с сохранением полного селектора
+                ; выбор SCF для выхода перерисовки с сохранением полного селектора
                 ; исходная запись 4, файловые смещения #6BEB..#6BF1
                 ; In:
                 ;   HL - запасная обёртка, DE - индекс выбранного элемента, BC - контекст вызывающего кода
@@ -45,11 +45,11 @@
                 ; сохранение полного селектора во временном AF'
 Entry:          EX AF, AF'
                 ; выбор кода SCF для обязательного Carry после выполненной перерисовки
-                LD A, @RepaintConst.SetCarry
+                LD A, RepaintConst.SetCarry
                 ; обновление изменяемой инструкции общего выхода
-                LD (@RepaintState.ExitInstruction), A
+                LD (RepaintState.ExitInstruction), A
                 EX AF, AF'
-                ; JP @Station.RepaintItemCore.Entry, продолжение в RepaintItemCore.asm
+                ; JP Station.RepaintItemCore.Entry, продолжение в RepaintItemCore.asm
 
                 endmodule
                 endmodule

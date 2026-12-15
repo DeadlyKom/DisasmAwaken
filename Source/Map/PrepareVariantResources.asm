@@ -1,9 +1,9 @@
                 module Map
                 module PrepareVariantResources
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [приоритет категорий, второй список и количество от одного до шести](../../Docs/VariantResources.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [приоритет категорий, второй список и количество от одного до шести](../../Docs/VariantResources.md)
                 ; -----------------------------------------
-                ; Подготовка до шести изменяемых указателей ресурсов вариантов выбранной точки
+                ; подготовка до шести изменяемых указателей ресурсов вариантов выбранной точки
                 ; исходная запись 7, файловые смещения #0781..#07B3
                 ; In:
                 ;   BC содержит сохраняемый C, входной B будет заменён количеством, AF содержит A, исходное количество вариантов
@@ -31,45 +31,45 @@
                 ; -----------------------------------------
                 ; сохранение исходного количества в B и операнде Count для расчёта порядкового варианта
 Entry:          LD B, A
-                LD (@MapVariantState.Count), A
+                LD (MapVariantState.Count), A
                 ; выбор ресурса порядкового варианта 0 и запись исходного изменяемого указателя
-                CALL @Map.SelectVariantResource.Entry
-                LD (@MapVariantState.Resource0), HL
+                CALL Map.SelectVariantResource.Entry
+                LD (MapVariantState.Resource0), HL
                 ; проверка остатка после подготовки очередного указателя
                 DEC B
                 RET Z                                                           ; выход, если после указателя 0 остаток B стал нулём
 
                 ; выбор ресурса порядкового варианта 1 и запись исходного изменяемого указателя
-                CALL @Map.SelectVariantResource.Entry
-                LD (@MapVariantState.Resource1), HL
+                CALL Map.SelectVariantResource.Entry
+                LD (MapVariantState.Resource1), HL
                 ; проверка остатка после подготовки очередного указателя
                 DEC B
                 RET Z                                                           ; выход, если после указателя 1 остаток B стал нулём
 
                 ; выбор ресурса порядкового варианта 2 и запись исходного изменяемого указателя
-                CALL @Map.SelectVariantResource.Entry
-                LD (@MapVariantState.Resource2), HL
+                CALL Map.SelectVariantResource.Entry
+                LD (MapVariantState.Resource2), HL
                 ; проверка остатка после подготовки очередного указателя
                 DEC B
                 RET Z                                                           ; выход, если после указателя 2 остаток B стал нулём
 
                 ; выбор ресурса порядкового варианта 3 и запись исходного изменяемого указателя
-                CALL @Map.SelectVariantResource.Entry
-                LD (@MapVariantState.Resource3), HL
+                CALL Map.SelectVariantResource.Entry
+                LD (MapVariantState.Resource3), HL
                 ; проверка остатка после подготовки очередного указателя
                 DEC B
                 RET Z                                                           ; выход, если после указателя 3 остаток B стал нулём
 
                 ; выбор ресурса порядкового варианта 4 и запись исходного изменяемого указателя
-                CALL @Map.SelectVariantResource.Entry
-                LD (@MapVariantState.Resource4), HL
+                CALL Map.SelectVariantResource.Entry
+                LD (MapVariantState.Resource4), HL
                 ; проверка остатка после подготовки очередного указателя
                 DEC B
                 RET Z                                                           ; выход, если после указателя 4 остаток B стал нулём
 
                 ; выбор ресурса порядкового варианта 5 и запись исходного изменяемого указателя
-                CALL @Map.SelectVariantResource.Entry
-                LD (@MapVariantState.Resource5), HL
+                CALL Map.SelectVariantResource.Entry
+                LD (MapVariantState.Resource5), HL
                 RET
 
                 endmodule

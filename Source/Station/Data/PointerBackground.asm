@@ -1,5 +1,5 @@
                 module PointerBackground
-                ; Документация [указатель](../../../Docs/Pointer.md)
+                ; документация [указатель](../../../Docs/Pointer.md)
                 ; исходные значения, во время работы каждая запись хранит два экранных байта
                 assert $ == #6575
 Row0:           FPointerSavedRow {

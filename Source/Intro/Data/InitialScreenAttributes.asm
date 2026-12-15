@@ -1,5 +1,5 @@
                 module IntroInitialScreen
-                ; Документация [экранные ресурсы](../../../Docs/IntroScreenResources.md)
+                ; документация [экранные ресурсы](../../../Docs/IntroScreenResources.md)
                 assert $ == #8631
 Row00:          FChooseScreenAttributes {
                     #C0,                                                        ; Column00, ink=0, paper=0, bright=1, flash=1

@@ -25,7 +25,7 @@ def render(source):
 
 def parse(text):
     # Преобразование только установленных символических целей для проверки физических слов.
-    text=re.sub(r'@Controls\.DrawRadar\.DrawPhase(0[0-9]|1[0-5])\b',
+    text=re.sub(r'@?Controls\.DrawRadar\.DrawPhase(0[0-9]|1[0-5])\b',
         lambda match:f'#{TARGETS[int(match[1])]:04X}',text)
     clean=[line.partition(';')[0].strip() for line in text.splitlines()]
     clean=[line for line in clean if line]

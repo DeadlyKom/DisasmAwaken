@@ -1,5 +1,5 @@
                 module StationBootFileKeys
-                ; Документация [ключи загрузчика станции](../../../Docs/StationBootResourceTables.md)
+                ; документация [ключи загрузчика станции](../../../Docs/StationBootResourceTables.md)
                 assert $ == #402A
 Karta:          FTrDosFileKey { { "KARTA   " }, #43 }                           ; восемь символов имени с исходными пробелами и тип C, терминатора нет
 Muz1:           FTrDosFileKey { { "MUZ1    " }, #43 }                           ; восемь символов имени с исходными пробелами и тип C, терминатора нет

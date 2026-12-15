@@ -1,9 +1,9 @@
                 module Intro
                 module RunTextureSampler
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Документация [алгоритм и проверка](../../Docs/IntroPointerSampler.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [алгоритм и проверка](../../Docs/IntroPointerSampler.md)
                 ; -----------------------------------------
-                ; Запуск развёрнутого обработчика #9100 со стеком указателей источников
+                ; запуск развёрнутого обработчика #9100 со стеком указателей источников
                 ; исходная запись 3, файловые смещения #08E3..#08EC
                 ; In:
                 ;   HL - начало N строк по 64 слова указателей, BC - начальный адрес назначения
@@ -21,7 +21,7 @@
                 ; Corrupt:
                 ;   HL, DE, BC, AF, IX, только IXL, R, SavedSP и N*64 байта назначений
                 ; Note:
-                ;   POP DE получает слово, LD L,E выбирает индекс страницы 93, LD E,(HL) заменяет только младший байт источника
+                ;   POP DE получает слово, LD L, E выбирает индекс страницы 93, LD E, (HL) заменяет только младший байт источника
                 ;   первые 63 записи строки выполняют INC C без переноса в B, последняя передаёт управление NextTextureSampleRow
                 ;   продолжение выполняет INC BC, перенос в B происходит только при C=FF именно перед этим INC BC
                 ;   для выровненного начального C, кратного 64, BC увеличивается на 64*N modulo 65536
@@ -29,10 +29,10 @@
                 ;   2848 сценариев проверили исходную сгенерированную цепочку, все банки RAM, регистры кроме T, полный M1/R и кратность записей
                 ;   нулевой IXL означал бы 256 строк, этот случай, произвольные перекрытия, время, IRQ и нативный запуск не доказаны
                 ; -----------------------------------------
-Entry:          LD (@IntroSamplerState.SavedSP), SP
+Entry:          LD (IntroSamplerState.SavedSP), SP
                 LD SP, HL
-                LD H, @IntroSamplerConst.LookupPage
-RunChain:       JP @IntroSamplerConst.ChainEntry
+                LD H, IntroSamplerConst.LookupPage
+RunChain:       JP IntroSamplerConst.ChainEntry
 
 
                 endmodule

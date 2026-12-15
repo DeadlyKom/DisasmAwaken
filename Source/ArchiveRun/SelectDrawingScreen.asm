@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module SelectDrawingScreen
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; выбор экранной страницы для записи без переключения показа
                 ; In:
@@ -18,14 +18,14 @@
                 ; -----------------------------------------
                 ; объединение номера страницы записи и прежнего бита показа
 Entry:          SLA A
-                OR @ArchiveRunConst.PagingBase
+                OR ArchiveRunConst.PagingBase
                 LD B, A
-                LD A, (@ArchiveRunState.Visible)
+                LD A, (ArchiveRunState.Visible)
                 SLA A
                 SLA A
                 SLA A
                 OR B
-                LD BC, @Hardware.PagingPort
+                LD BC, Hardware.PagingPort
                 OUT (C), A
                 RET
 

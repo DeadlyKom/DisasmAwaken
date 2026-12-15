@@ -1,8 +1,8 @@
                 module Action
                 module RequestMissile0
-                ; Документация [запросы запуска ракет](../../Docs/ActionMissileRequests.md)
+                ; документация [запросы запуска ракет](../../Docs/ActionMissileRequests.md)
                 ; -----------------------------------------
-                ; Условный запрос запуска по Target0 с продолжением в общий хвост
+                ; условный запрос запуска по Target0 с продолжением в общий хвост
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 704C..705C
                 ; In:
                 ;   HL, DE и BC числовых аргументов не задают, входной Z допускает обработку только при Z=1
@@ -26,20 +26,20 @@
                 ;   при обоих предварительных отказах 7FFD получает 11 и 10, очередь может молча отклонить сообщение
                 ;   точная стоимость R и содержимое временных рамок стека в родительской модели отдельно не проверяются
                 ; -----------------------------------------
-                ; Проверка допуска клавиатурного диспетчера по входному Z.
+                ; проверка допуска клавиатурного диспетчера по входному Z.
 Entry:          RET NZ                                                          ; выход, если Z сброшен, запрос Target0 не обрабатывать
 
-                ; Проверка захвата Target0 и наличия запаса через общий предварительный допуск.
-                LD A, (@ActionMissileTargets.Value.Target0)
-                CALL @Action.CheckMissileLaunch.Entry
+                ; проверка захвата Target0 и наличия запаса через общий предварительный допуск.
+                LD A, (ActionMissileTargets.Value.Target0)
+                CALL Action.CheckMissileLaunch.Entry
                 RET Z                                                           ; выход, если код цели отсутствует или выбранный запас равен нулю
 
-                ; Сохранение кода цели в C и снятие выбранного захвата до попытки выделения слота.
-                LD A, (@ActionMissileTargets.Value.Target0)
+                ; сохранение кода цели в C и снятие выбранного захвата до попытки выделения слота.
+                LD A, (ActionMissileTargets.Value.Target0)
                 LD C, A
                 LD A, #FF
-                LD (@ActionMissileTargets.Value.Target0), A
-                ; JP @Action.CompleteMissileLaunch.Entry, продолжение в CompleteMissileLaunch.asm
+                LD (ActionMissileTargets.Value.Target0), A
+                ; JP Action.CompleteMissileLaunch.Entry, продолжение в CompleteMissileLaunch.asm
 
                 endmodule
                 endmodule

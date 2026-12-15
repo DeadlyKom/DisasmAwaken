@@ -1,8 +1,8 @@
                 module Action
                 module TransformWorkComponents
-                ; Документация [алгоритм и проверка](../../Docs/ActionComponentTransform.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionComponentTransform.md)
                 ; -----------------------------------------
-                ; Преобразование старших слов трёх рабочих компонент с очисткой Low и знаковым кодированием результата
+                ; преобразование старших слов трёх рабочих компонент с очисткой Low и знаковым кодированием результата
                 ; исходная запись 17, перенесённый ACTION фиксированного банка 5, смещения #0E56..#0E7C
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, B сохраняется, C будет заменён нулём
@@ -31,29 +31,29 @@
                 ;   полное произведение векторов и матриц, единицы, точные T, IRQ, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Входные слова вычислителя
-                ; Чтение Middle/High Component0 и обновление реального Input0, Low пока не участвует.
-Entry:          LD HL, (@ActionComponentWork.Component0.Middle)
-                LD (@ActionPatchedVectorState.Input0), HL
-                ; Чтение Middle/High Component1 и обновление Input1.
-                LD HL, (@ActionComponentWork.Component1.Middle)
-                LD (@ActionPatchedVectorState.Input1), HL
-                ; Чтение Middle/High Component2 и обновление Input2 до изменения рабочих Low.
-                LD HL, (@ActionComponentWork.Component2.Middle)
-                LD (@ActionPatchedVectorState.Input2), HL
+                ; входные слова вычислителя
+                ; чтение Middle/High Component0 и обновление реального Input0, Low пока не участвует.
+Entry:          LD HL, (ActionComponentWork.Component0.Middle)
+                LD (ActionPatchedVectorState.Input0), HL
+                ; чтение Middle/High Component1 и обновление Input1.
+                LD HL, (ActionComponentWork.Component1.Middle)
+                LD (ActionPatchedVectorState.Input1), HL
+                ; чтение Middle/High Component2 и обновление Input2 до изменения рабочих Low.
+                LD HL, (ActionComponentWork.Component2.Middle)
+                LD (ActionPatchedVectorState.Input2), HL
                 ; -----------------------------------------
                 ; CPU SP и младшие рабочие байты
-                ; Сохранение действительного CPU SP перед арифметическим использованием регистра вычислителем.
-                LD (@ActionComponentStackState.SavedCpuSP), SP
-                ; Подготовка нуля и очистка трёх Low, они остаются очищенными и при отказе вычислителя.
+                ; сохранение действительного CPU SP перед арифметическим использованием регистра вычислителем.
+                LD (ActionComponentStackState.SavedCpuSP), SP
+                ; подготовка нуля и очистка трёх Low, они остаются очищенными и при отказе вычислителя.
                 XOR A
-                LD (@ActionComponentWork.Component0.Low), A
-                LD (@ActionComponentWork.Component1.Low), A
-                LD (@ActionComponentWork.Component2.Low), A
-                ; Подготовка продолжения, которое восстановит CPU SP перед условным RET кодировщика.
-                LD IY, @Action.RestoreComponentStack.Entry
-                ; Передача вычислителю через JP, адрес возврата по арифметическому SP не записывается.
-                JP @Action.ComputePatchedVector.Entry
+                LD (ActionComponentWork.Component0.Low), A
+                LD (ActionComponentWork.Component1.Low), A
+                LD (ActionComponentWork.Component2.Low), A
+                ; подготовка продолжения, которое восстановит CPU SP перед условным RET кодировщика.
+                LD IY, Action.RestoreComponentStack.Entry
+                ; передача вычислителю через JP, адрес возврата по арифметическому SP не записывается.
+                JP Action.ComputePatchedVector.Entry
 
                 ; -----------------------------------------
                 endmodule

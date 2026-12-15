@@ -1,5 +1,5 @@
                 module ArchiveStartData
-                ; Документация [режимы страниц и фазы](../../../Docs/BankStripArchiveConsumer.md)
+                ; документация [режимы страниц и фазы](../../../Docs/BankStripArchiveConsumer.md)
 Page:           FArchiveStartPaging {
                     #00,                                                        ; CurrentCode
                     #00,                                                        ; Visible, основной экран

@@ -1,9 +1,9 @@
                 module Station
                 module HandleTradeControl
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Подготовка отложенного callback открытия товарных панелей
+                ; подготовка отложенного callback открытия товарных панелей
                 ; исходная запись 4, файловые смещения #204B..#2054
                 ; In:
                 ;   DE - индекс элемента, BC - сохраняемый контекст, AF - селектор по договору ActivateInterfaceCallback
@@ -27,11 +27,11 @@
                 ;   модель проверяет исходные префиксы и отдельные RET, выполнение общего помощника и аппаратный ввод этим не доказываются
                 ; -----------------------------------------
                 ; передача с внешней трёхбайтовой обёртки во вход Action
-Entry:          JP @Station.HandleTradeControl.Action
+Entry:          JP Station.HandleTradeControl.Action
 
                 ; сохранение адреса OpenTradePanels через общий обработчик, прямого вызова действия здесь нет
-Action:         LD HL, @Station.OpenTradePanels.Entry
-                CALL @Station.ActivateInterfaceCallback.Entry
+Action:         LD HL, Station.OpenTradePanels.Entry
+                CALL Station.ActivateInterfaceCallback.Entry
                 RET
 
                 endmodule

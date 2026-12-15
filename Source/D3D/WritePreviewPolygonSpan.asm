@@ -1,8 +1,8 @@
                 module D3D
                 module WritePreviewPolygonSpan
-                ; Документация [две цепочки, точные шаги и регистры, маски, перенос строки, SP и внутренние входы](../../Docs/PreviewPolygonFill.md)
+                ; документация [две цепочки, точные шаги и регистры, маски, перенос строки, SP и внутренние входы](../../Docs/PreviewPolygonFill.md)
                 ; -----------------------------------------
-                ; Развёрнутая запись 0..31 полного байта и маскированный правый край с продолжением в цикл строк
+                ; развёрнутая запись 0..31 полного байта и маскированный правый край с продолжением в цикл строк
                 ; исходная запись 6, банк 4, файловые смещения #11C0..#1206
                 ; In:
                 ;   HL - адрес выбранного входа Entry, Fill30..Fill1 либо RightEdge, исходный Entry пишет 31 полный байт
@@ -30,76 +30,76 @@
                 ;   самостоятельного RET нет, физический порядок двух ASM обязателен, схема рассчитана на отсутствие аппаратных IRQ
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Полные внутренние байты строки
+                ; полные внутренние байты строки
                 ; -----------------------------------------
                 ; запись выбранного числа полных байтов, входы от Entry до Fill1 отделены парой инструкций
 Entry:          LD (BC), A
                 INC C
-Fill30:         LD (BC), A
+.Fill30         LD (BC), A
                 INC C
-Fill29:         LD (BC), A
+.Fill29         LD (BC), A
                 INC C
-Fill28:         LD (BC), A
+.Fill28         LD (BC), A
                 INC C
-Fill27:         LD (BC), A
+.Fill27         LD (BC), A
                 INC C
-Fill26:         LD (BC), A
+.Fill26         LD (BC), A
                 INC C
-Fill25:         LD (BC), A
+.Fill25         LD (BC), A
                 INC C
-Fill24:         LD (BC), A
+.Fill24         LD (BC), A
                 INC C
-Fill23:         LD (BC), A
+.Fill23         LD (BC), A
                 INC C
-Fill22:         LD (BC), A
+.Fill22         LD (BC), A
                 INC C
-Fill21:         LD (BC), A
+.Fill21         LD (BC), A
                 INC C
-Fill20:         LD (BC), A
+.Fill20         LD (BC), A
                 INC C
-Fill19:         LD (BC), A
+.Fill19         LD (BC), A
                 INC C
-Fill18:         LD (BC), A
+.Fill18         LD (BC), A
                 INC C
-Fill17:         LD (BC), A
+.Fill17         LD (BC), A
                 INC C
-Fill16:         LD (BC), A
+.Fill16         LD (BC), A
                 INC C
-Fill15:         LD (BC), A
+.Fill15         LD (BC), A
                 INC C
-Fill14:         LD (BC), A
+.Fill14         LD (BC), A
                 INC C
-Fill13:         LD (BC), A
+.Fill13         LD (BC), A
                 INC C
-Fill12:         LD (BC), A
+.Fill12         LD (BC), A
                 INC C
-Fill11:         LD (BC), A
+.Fill11         LD (BC), A
                 INC C
-Fill10:         LD (BC), A
+.Fill10         LD (BC), A
                 INC C
-Fill9:          LD (BC), A
+.Fill9          LD (BC), A
                 INC C
-Fill8:          LD (BC), A
+.Fill8          LD (BC), A
                 INC C
-Fill7:          LD (BC), A
+.Fill7          LD (BC), A
                 INC C
-Fill6:          LD (BC), A
+.Fill6          LD (BC), A
                 INC C
-Fill5:          LD (BC), A
+.Fill5          LD (BC), A
                 INC C
-Fill4:          LD (BC), A
+.Fill4          LD (BC), A
                 INC C
-Fill3:          LD (BC), A
+.Fill3          LD (BC), A
                 INC C
-Fill2:          LD (BC), A
+.Fill2          LD (BC), A
                 INC C
-Fill1:          LD (BC), A
+.Fill1          LD (BC), A
                 INC C
                 ; -----------------------------------------
-                ; Правый край и последовательное продолжение
+                ; правый край и последовательное продолжение
                 ; -----------------------------------------
                 ; возврат основного AF после вывода полных байтов, шаблон остаётся в AF'
-RightEdge:      EX AF, AF'
+.RightEdge      EX AF, AF'
                 ; выбор пары масок правого пиксельного края из упакованного IY
                 LD E, IYL
                 EX DE, HL
@@ -113,7 +113,7 @@ RightEdge:      EX AF, AF'
                 OR (HL)
                 ; запись правого края перед общим продвижением строки
                 LD (BC), A
-                ; JP @D3D.StepPreviewPolygonRow.Entry, продолжение в StepPreviewPolygonRow.asm
+                ; JP D3D.StepPreviewPolygonRow.Entry, продолжение в StepPreviewPolygonRow.asm
 
                 ; -----------------------------------------
                 endmodule

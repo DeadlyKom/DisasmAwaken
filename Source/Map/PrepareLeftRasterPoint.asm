@@ -1,9 +1,9 @@
                 module Map
                 module PrepareLeftRasterPoint
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [табличные координаты краёв и ограниченный поиск без замены SP](../../Docs/RasterPreparation.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [табличные координаты краёв и ограниченный поиск без замены SP](../../Docs/RasterPreparation.md)
                 ; -----------------------------------------
-                ; Адрес левой растровой точки и одноразрядная маска в B
+                ; адрес левой растровой точки и одноразрядная маска в B
                 ; исходная запись 7, файловые смещения #2514..#252D
                 ; In:
                 ;   BC - C относительный Y для RowHigh и RowLow, AF - A относительный X для ColumnByte и маски
@@ -25,7 +25,7 @@
 Entry:          LD L, C
                 LD C, A
                 ; поиск старшего и младшего байтов строки, затем прибавление ColumnByte[X]
-                LD H, @MapMarkerConst.RowHighPage
+                LD H, MapMarkerConst.RowHighPage
                 LD B, (HL)
                 INC H
                 LD A, (HL)
@@ -43,7 +43,7 @@ Entry:          LD L, C
                 ; сдвиг маски к требуемому пикселю, число повторов находится в A
 RotateMask:     RRC B
                 DEC A
-                JR NZ, @Map.PrepareLeftRasterPoint.RotateMask                   ; переход, если остаются сдвиги левой маски, продолжить вращение B
+                JR NZ, Map.PrepareLeftRasterPoint.RotateMask                    ; переход, если остаются сдвиги левой маски, продолжить вращение B
 
                 ; сохранение младшего адреса левой точки в E для второго края растрового пролёта
                 LD E, L

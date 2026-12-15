@@ -1,9 +1,9 @@
                 module Station
                 module RefreshMapPanel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [размеры внутренней области, три запроса, paging и два уровня проверки](../../Docs/MapPanel.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [размеры внутренней области, три запроса, paging и два уровня проверки](../../Docs/MapPanel.md)
                 ; -----------------------------------------
-                ; Перерисовка карты через снимок банка 7, очистку тела и дополнительный HALT перед показом
+                ; перерисовка карты через снимок банка 7, очистку тела и дополнительный HALT перед показом
                 ; исходная запись 4, файловые смещения #0FF0..#0FF9
                 ; In:
                 ;   действуют договоры BeginScreenUpdate, ClearAndDrawMapPanel и EndScreenUpdate, paging доступен
@@ -27,13 +27,13 @@
                 ;   сохранение R полным проходом не обещается, пропуск HALT в интеграционной модели не доказывает реальный ISR и время ожидания
                 ; -----------------------------------------
                 ; сохранение старого базового экрана и начало обновления с показом снимка банка 7
-Entry:          CALL @Station.BeginScreenUpdate.Entry
+Entry:          CALL Station.BeginScreenUpdate.Entry
                 ; очистка внутреннего тела и общий банковый рисунок содержимого
-                CALL @Station.ClearAndDrawMapPanel.Entry
+                CALL Station.ClearAndDrawMapPanel.Entry
                 ; отдельное ожидание перед показом базового экрана, выполняется и при отказе геометрии
                 HALT
                 ; передача в EndScreenUpdate с исходным адресом возврата
-                JP @Station.EndScreenUpdate.Entry
+                JP Station.EndScreenUpdate.Entry
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Music
                 module SetOrnamentPositionA
-                ; Документация [музыкальные эффекты](../../Docs/MusicEffects.md)
+                ; документация [музыкальные эффекты](../../Docs/MusicEffects.md)
                 ; -----------------------------------------
-                ; Чтение позиции орнамента канала A
+                ; чтение позиции орнамента канала A
                 ; исходная запись 10, файловые смещения #0B52..#0B5C
                 ; In:
                 ;   DE указывает на байт позиции, входной F сохраняется
@@ -18,12 +18,12 @@
                 ;   байт позиции копируется без проверки длины сэмпла либо орнамента
                 ;   индексные регистры, I, IM и IFF сохранены, SP увеличен на два обычным RET
                 ; -----------------------------------------
-                ; Чтение позиции орнамента канала A
+                ; чтение позиции орнамента канала A
 Entry:          LD A, (DE)
                 INC DE
-                LD (@MusicChannelAState.OrnamentPos), A
-                LD A, @MusicCommandConst.EnableDeferred
-                LD (@MusicChannelAState.OrnamentCommand), A
+                LD (MusicChannelAState.OrnamentPos), A
+                LD A, MusicCommandConst.EnableDeferred
+                LD (MusicChannelAState.OrnamentCommand), A
                 RET
 
                 endmodule

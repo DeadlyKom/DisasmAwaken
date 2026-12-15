@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module PrepareScenePages
-                ; Документация [разделение фона](../../Docs/Scene1PixelPairs.md#код-во-внекаталожных-секторах)
-                ; Проверка [регистры, SP и R полного копирования](../../Docs/Scene1PixelPairs.md#системный-контракт-подготовки-страниц)
+                ; документация [разделение фона](../../Docs/Scene1PixelPairs.md#код-во-внекаталожных-секторах)
+                ; проверка [регистры, SP и R полного копирования](../../Docs/Scene1PixelPairs.md#системный-контракт-подготовки-страниц)
                 ; -----------------------------------------
                 ; настройка окна и копирование исходного фона в две страницы
                 ; In:
@@ -31,44 +31,44 @@
                 ;   временная рамка ниже входного SP занимает 4, 6 либо 10 байтов соответственно
                 ; -----------------------------------------
                 ; расчёт пропуска от конца 32-байтовой части строки до начала следующей
-Entry:          LD HL, (@ArchiveEngineScene.View.RowBytes)
-                LD DE, @ArchiveEngineConst.WindowNegWidth
+Entry:          LD HL, (ArchiveEngineScene.View.RowBytes)
+                LD DE, ArchiveEngineConst.WindowNegWidth
                 ADD HL, DE
-                LD (@ArchiveEngine.CopyViewportRows.AdvanceSource + 1), HL
+                LD (ArchiveEngine.CopyViewportRows.AdvanceSource + 1), HL
 
                 ; исходное сложение шага с шириной экрана, результат HL далее замещается
-                LD HL, (@ArchiveEngineScene.View.RowBytes)
-                LD DE, @ArchiveEngineConst.CharRowBytes
+                LD HL, (ArchiveEngineScene.View.RowBytes)
+                LD DE, ArchiveEngineConst.CharRowBytes
                 ADD HL, DE
 
                 ; центрирование окна, вычитание его ширины и деление свободного места пополам
-                LD HL, (@ArchiveEngineScene.View.SourceWidth)
-                LD DE, @ArchiveEngineConst.WindowNegWidth
+                LD HL, (ArchiveEngineScene.View.SourceWidth)
+                LD DE, ArchiveEngineConst.WindowNegWidth
                 ADD HL, DE
                 SRL H
                 RR L
-                LD DE, @ArchiveEngineConst.ScenePixels
+                LD DE, ArchiveEngineConst.ScenePixels
                 ADD HL, DE
-                LD (@ArchiveEngineScene.View.ViewColumn), HL
+                LD (ArchiveEngineScene.View.ViewColumn), HL
 
                 ; перенос 178 полных строк в первую расширенную страницу
-                LD BC, @ArchiveEngineConst.SceneHeadBytes
-                LD A, @ArchiveEngineConst.SceneHeadPage
-                CALL @ArchiveEngine.SelectPage.Entry
-                LD HL, @ArchiveEngineConst.ScenePixels
-                LD DE, @ArchiveEngineConst.ScreenBitmap
+                LD BC, ArchiveEngineConst.SceneHeadBytes
+                LD A, ArchiveEngineConst.SceneHeadPage
+                CALL ArchiveEngine.SelectPage.Entry
+                LD HL, ArchiveEngineConst.ScenePixels
+                LD DE, ArchiveEngineConst.ScreenBitmap
                 LDIR
 
                 ; расчёт начала второй части из конечного адреса первой и шага строки
                 EX DE, HL
-                LD BC, (@ArchiveEngineScene.View.RowBytes)
+                LD BC, (ArchiveEngineScene.View.RowBytes)
                 ADD HL, BC
-                LD H, HIGH(@ArchiveEngineConst.ScreenBitmap)
+                LD H, HIGH(ArchiveEngineConst.ScreenBitmap)
                 EX DE, HL
                 ; перенос остатка и дополнительной строки во вторую страницу
-                LD A, @ArchiveEngineConst.SceneTailPage
-                CALL @ArchiveEngine.SelectPage.Entry
-                LD BC, @ArchiveEngineConst.SceneTailBytes
+                LD A, ArchiveEngineConst.SceneTailPage
+                CALL ArchiveEngine.SelectPage.Entry
+                LD BC, ArchiveEngineConst.SceneTailBytes
                 LDIR
                 RET
 

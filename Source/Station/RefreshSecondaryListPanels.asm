@@ -1,9 +1,9 @@
                 module Station
                 module RefreshSecondaryListPanels
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
                 ; -----------------------------------------
-                ; Нормализация курсора и таблицы порядка B перед общим рисунком карты и сведений
+                ; нормализация курсора и таблицы порядка B перед общим рисунком карты и сведений
                 ; исходная запись 4, файловые смещения #1EF6..#1F05
                 ; In:
                 ;   действует договор Map.RefreshSecondaryPointOrder, обратный поиск от SecondaryPointState.Cursor достигает положительного байта
@@ -24,20 +24,20 @@
                 ;   TextWindow, ItemIndex, DirtyCells, CellSpanSkip, три запроса карты, таблицы и изменяемые текстовые и растровые операнды по детям
                 ;   временные FScreenUpdateFrame, кадры панелей, вложенные слова CALL и побочные записи достигнутого ISR
                 ; Note:
-                ;   сам этот вход не ставит Pending, оригинальные 7F,FF,80 обрабатываются по отдельному договору нормализатора
+                ;   сам этот вход не ставит Pending, оригинальные 7F, FF, 80 обрабатываются по отдельному договору нормализатора
                 ;   отдельная проверка 88 общих рисунков включает все количества B от нуля до десяти и два исходных экранных бита
                 ;   интеграционная модель пропускает opcode HALT вместе с ожиданием и ISR, полного R детей и аппаратного кадра она не доказывает
                 ;   шесть собственных инструкций дают 6 M1 до общего хвоста, его 5 M1 и вклады банковых детей считаются отдельно
                 ; -----------------------------------------
                 ; выбор KARTA для нормализации курсора и таблицы порядка B
-Entry:          LD A, @SystemNameConst.MapPage
-                CALL @Station.SelectRamBank.Entry
+Entry:          LD A, SystemNameConst.MapPage
+                CALL Station.SelectRamBank.Entry
                 ; исходный пересчёт Cursor, количества и плотных смещений, включая обратный поиск ниже начала
-                CALL @Map.RefreshSecondaryPointOrder.Entry
+                CALL Map.RefreshSecondaryPointOrder.Entry
                 ; возврат станции перед хвостовым общим рисунком
-                LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectRamBank.Entry
-                JP @Station.RefreshStoredMapPanels.Entry
+                LD A, StationIrqConst.StationPage
+                CALL Station.SelectRamBank.Entry
+                JP Station.RefreshStoredMapPanels.Entry
 
                 endmodule
                 endmodule

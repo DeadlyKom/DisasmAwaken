@@ -1,9 +1,9 @@
                 module Map
                 module SelectVariantResource
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [приоритет категорий, второй список и количество от одного до шести](../../Docs/VariantResources.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [приоритет категорий, второй список и количество от одного до шести](../../Docs/VariantResources.md)
                 ; -----------------------------------------
-                ; Выбор ресурса текущего, выбранного, сохранённого либо прочего варианта
+                ; выбор ресурса текущего, выбранного, сохранённого либо прочего варианта
                 ; исходная запись 7, файловые смещения #07B4..#0826
                 ; In:
                 ;   BC - B остаток количества, C сохраняемый контекст, порядковый вариант равен (MapVariantState.Count-B) modulo 256
@@ -38,81 +38,81 @@ Entry:          LD L, B
                 LD A, #00
                 SUB L
                 ; сравнение вторых слов выбранного и текущего ключей
-                LD HL, (@MapSelection.SecondWord)
-                LD DE, (@SignatureInput.Entry.SecondWord)
+                LD HL, (MapSelection.SecondWord)
+                LD DE, (SignatureInput.Entry.SecondWord)
                 OR A
                 SBC HL, DE
-                JR NZ, @Map.SelectVariantResource.TestSelected                  ; переход, если вторые слова ключей различаются, проверить выбранный вариант
+                JR NZ, Map.SelectVariantResource.TestSelected                   ; переход, если вторые слова ключей различаются, проверить выбранный вариант
 
                 ; сравнение первых слов при совпавших вторых
-                LD HL, (@MapSelection.FirstWord)
-                LD DE, (@SignatureInput.Entry.FirstWord)
+                LD HL, (MapSelection.FirstWord)
+                LD DE, (SignatureInput.Entry.FirstWord)
                 OR A
                 SBC HL, DE
-                JR NZ, @Map.SelectVariantResource.TestSelected                  ; переход, если первые слова ключей различаются, проверить выбранный вариант
+                JR NZ, Map.SelectVariantResource.TestSelected                   ; переход, если первые слова ключей различаются, проверить выбранный вариант
 
                 ; сравнение текущего порядкового варианта при совпавшем ключе
                 LD L, A
-                LD A, (@SignatureInput.Entry.Variant)
+                LD A, (SignatureInput.Entry.Variant)
                 CP L
                 LD A, L
-                JR NZ, @Map.SelectVariantResource.TestSelected                  ; переход, если текущий вариант отличается от искомого, проверить выбранный
+                JR NZ, Map.SelectVariantResource.TestSelected                   ; переход, если текущий вариант отличается от искомого, проверить выбранный
 
                 ; выбор ресурса текущего варианта с высшим приоритетом
-                LD HL, @MapVariantResources.Current
+                LD HL, MapVariantResources.Current
                 RET
 
                 ; проверка выбранного варианта после отказа категории текущего
 TestSelected:   LD L, A
-                LD A, (@MapSelection.Variant)
+                LD A, (MapSelection.Variant)
                 CP L
                 LD A, L
-                LD HL, @MapVariantResources.Selected
+                LD HL, MapVariantResources.Selected
                 RET Z                                                           ; выход, если выбранный вариант равен искомому, HL у выбранного ресурса
 
                 ; сохранение искомого варианта в операнде сравнения второго списка
-                LD (@MapVariantState.Wanted), A
+                LD (MapVariantState.Wanted), A
                 ; сохранение остатка количества и C вокруг поиска пятибайтовых записей
                 PUSH BC
                 ; подготовка указателя перед первой записью второго списка и физического шага 5
-                LD IX, @StoredMapPointsB.Point00 - @FStoredMapPoint
-                LD BC, @FStoredMapPoint
+                LD IX, StoredMapPointsB.Point00 - FStoredMapPoint
+                LD BC, FStoredMapPoint
                 ; чтение второго слова выбранного ключа перед внешним проходом
-ReloadSecond:   LD DE, (@MapSelection.SecondWord)
+ReloadSecond:   LD DE, (MapSelection.SecondWord)
                 ; поиск следующей записи второго списка
 NextStored:     ADD IX, BC
                 ; проверка первого отрицательного байта, в этом поиске FF тоже завершает список
-                LD A, (IX + @FStoredMapPoint.FirstWord)
+                LD A, (IX + FStoredMapPoint.FirstWord)
                 OR A
-                JP M, @Map.SelectVariantResource.UseDefault                     ; переход, если первый байт отрицательный, выбрать обычный ресурс без пропуска FF
+                JP M, Map.SelectVariantResource.UseDefault                      ; переход, если первый байт отрицательный, выбрать обычный ресурс без пропуска FF
 
                 ; сравнение второго слова записи с выбранным ключом
-                LD L, (IX + @FStoredMapPoint.SecondWord)
-                LD H, (IX + @FStoredMapPoint.SecondWord + 1)
+                LD L, (IX + FStoredMapPoint.SecondWord)
+                LD H, (IX + FStoredMapPoint.SecondWord + 1)
                 OR A
                 SBC HL, DE
-                JR NZ, @Map.SelectVariantResource.NextStored                    ; переход, если вторые слова различаются, проверить следующую запись
+                JR NZ, Map.SelectVariantResource.NextStored                     ; переход, если вторые слова различаются, проверить следующую запись
 
                 ; сравнение первого слова записи после совпадения второго
                 LD L, A
-                LD H, (IX + @FStoredMapPoint.FirstWord + 1)
-                LD DE, (@MapSelection.FirstWord)
+                LD H, (IX + FStoredMapPoint.FirstWord + 1)
+                LD DE, (MapSelection.FirstWord)
                 OR A
                 SBC HL, DE
-                JR NZ, @Map.SelectVariantResource.ReloadSecond                  ; переход, если первые слова различаются, восстановить SecondWord и продолжить поиск
+                JR NZ, Map.SelectVariantResource.ReloadSecond                   ; переход, если первые слова различаются, восстановить SecondWord и продолжить поиск
 
                 ; чтение сохранённого искомого варианта и сравнение с пятым байтом записи
                 LD A, #00
-                CP (IX + @FStoredMapPoint.Variant)
-                JR NZ, @Map.SelectVariantResource.ReloadSecond                  ; переход, если порядковый вариант записи отличается от искомого, продолжить поиск
+                CP (IX + FStoredMapPoint.Variant)
+                JR NZ, Map.SelectVariantResource.ReloadSecond                   ; переход, если порядковый вариант записи отличается от искомого, продолжить поиск
 
                 ; выбор ресурса варианта, найденного во втором списке
-                LD HL, @MapVariantResources.Stored
+                LD HL, MapVariantResources.Stored
                 POP BC
                 RET
 
                 ; выбор обычного ресурса при первом отрицательном байте второго списка
-UseDefault:     LD HL, @MapVariantResources.Default
+UseDefault:     LD HL, MapVariantResources.Default
                 POP BC
                 RET
 

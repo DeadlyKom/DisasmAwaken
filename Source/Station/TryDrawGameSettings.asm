@@ -1,8 +1,8 @@
                 module Station
                 module TryDrawGameSettings
-                ; Документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
+                ; документация [два CR-списка, общий хвост значений, полный индекс и счётчик обработанных полей](../../Docs/SettingsRowPanels.md)
                 ; -----------------------------------------
-                ; Условное рисование установок игры при точном указателе панели в списке
+                ; условное рисование установок игры при точном указателе панели в списке
                 ; исходная запись 4, файловые смещения #18DC..#18E2
                 ; In:
                 ;   HL и BC сохраняемый контекст TestDrawPointer, список с исходным ограничителем доступен
@@ -23,11 +23,11 @@
                 ;   CALL и сохранение HL помощника оставляют четыре временных байта RAM после возврата, обычный рисователь имеет отдельный договор IRQ
                 ; -----------------------------------------
                 ; поиск точного адреса панели установок игры в списке рисования
-Entry:          LD DE, @Station.DrawGameSettings.Entry
-                CALL @Station.TestDrawPointer.Entry
+Entry:          LD DE, Station.DrawGameSettings.Entry
+                CALL Station.TestDrawPointer.Entry
                 RET NZ                                                          ; выход, если точный указатель панели установок игры отсутствует
 
-                ; JP @Station.DrawGameSettings.Entry, продолжение в DrawGameSettings.asm
+                ; JP Station.DrawGameSettings.Entry, продолжение в DrawGameSettings.asm
 
                 endmodule
                 endmodule

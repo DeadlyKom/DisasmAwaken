@@ -1,9 +1,9 @@
                 module Text
                 module ReadSecondaryEquipmentWeight
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [дополнительные базы исходного стекового чтения](../../Docs/MarketAccess.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [дополнительные базы исходного стекового чтения](../../Docs/MarketAccess.md)
                 ; -----------------------------------------
-                ; Чтение байта с шагом два по базе #9633
+                ; чтение байта с шагом два по базе #9633
                 ; исходная запись 5, файловые смещения #0590..#0595
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним адрес возврата, старший байт индекса игнорируется
@@ -26,8 +26,8 @@
                 ;   байт печатается как вес второго набора и служит множителем третьего слагаемого ComputeWeightedLoad
                 ; -----------------------------------------
                 ; выбор первого множителя второго набора пар
-Entry:          LD DE, @SecondWeightFactors.Row00.Factor
-                JP @Text.ReadStridedByte.ReadAtBase
+Entry:          LD DE, SecondWeightFactors.Row00.Factor
+                JP Text.ReadStridedByte.ReadAtBase
 
                 endmodule
                 endmodule

@@ -1,9 +1,9 @@
                 module Map
                 module SelectMapPoint
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [перепаковка координат, половина размеров и исходные особенности отсечения](../../Docs/MapViewCenter.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [перепаковка координат, половина размеров и исходные особенности отсечения](../../Docs/MapViewCenter.md)
                 ; -----------------------------------------
-                ; Запись выбранного ключа, поиск его пятого байта и центрирование карты
+                ; запись выбранного ключа, поиск его пятого байта и центрирование карты
                 ; исходная запись 7, файловые смещения #0325..#0332
                 ; In:
                 ;   HL - второе слово выбираемого ключа, DE - первое слово, KARTA выбран
@@ -33,17 +33,17 @@
                 ;   bit7 R сохранён, младшие 7 бит увеличены на полное число выборок M1 по модулю 128
                 ; -----------------------------------------
                 ; сохранение первого и второго слов нового выбора в исходных полях MapSelection
-Entry:          LD (@MapSelection.FirstWord), DE
-                LD (@MapSelection.SecondWord), HL
+Entry:          LD (MapSelection.FirstWord), DE
+                LD (MapSelection.SecondWord), HL
                 ; сохранение исходного ключа вокруг поиска пятого байта в списке точек
                 PUSH HL
                 PUSH DE
                 ; поиск и запись порядкового варианта выбранного пункта
-                CALL @Map.ReadStoredMapVariant.Entry
+                CALL Map.ReadStoredMapVariant.Entry
                 ; возврат исходных координатных слов перед последовательным центрированием
                 POP DE
                 POP HL
-                ; JP @Map.CenterMapView.Entry, продолжение в CenterMapView.asm
+                ; JP Map.CenterMapView.Entry, продолжение в CenterMapView.asm
 
                 endmodule
                 endmodule

@@ -1,5 +1,5 @@
                 module BasicProgramEntryLine
-                ; Документация [исходная BASIC-программа](../../../Docs/BasicProgram.md)
+                ; документация [исходная BASIC-программа](../../../Docs/BasicProgram.md)
                 assert $ == #5DA0
 Line20:         FBasicLineHeader { #00, #14, #000E }
 Statement:      db #F9, #C0, "23873", #0E                                       ; RANDOMIZE USR, печатное число и маркер сохранённого числового значения

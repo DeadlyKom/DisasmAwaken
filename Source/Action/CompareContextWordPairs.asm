@@ -1,9 +1,9 @@
                 module Action
                 module CompareContextWordPairs
-                ; Физические поля [локальный контекст](../../Docs/ActionLocalContextPhysicalData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ActionContextWordPairs.md)
+                ; физические поля [локальный контекст](../../Docs/ActionLocalContextPhysicalData.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionContextWordPairs.md)
                 ; -----------------------------------------
-                ; Сравнение двух пар слов контекста с ранним выходом по первой разности
+                ; сравнение двух пар слов контекста с ранним выходом по первой разности
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #0BC3..#0BD8
                 ; In:
                 ;   HL, DE, BC входных аргументов не задают, AF задаёт сохраняемый A
@@ -25,18 +25,18 @@
                 ;   сопоставлены регистры включая R, отсутствие записей каждого сценария и итоговое совпадение восьми банков RAM
                 ;   полное произведение четырёх слов, игровые роли второго контекста, IRQ, точные T, сборка и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Чтение первой пары слов, первая разность определяет ранний выход.
-Entry:          LD HL, (@ControlsParameterTablesState.SeedFirst)
-                LD DE, (@ActionContextWordPairsState.OtherFirst)
-                ; Расчёт разности первых слов с очищенным Carry, входной A не изменяется.
+                ; чтение первой пары слов, первая разность определяет ранний выход.
+Entry:          LD HL, (ControlsParameterTablesState.SeedFirst)
+                LD DE, (ActionContextWordPairsState.OtherFirst)
+                ; расчёт разности первых слов с очищенным Carry, входной A не изменяется.
                 OR A
                 SBC HL, DE
                 RET NZ                                                          ; выход, если SeedFirst отличается от OtherFirst, вернуть первую разность
 
-                ; Чтение второй пары только после равенства первой.
-                LD HL, (@ControlsParameterTablesState.SeedSecond)
-                LD DE, (@ActionContextWordPairsState.OtherSecond)
-                ; Расчёт независимой разности вторых слов без переноса предыдущего сравнения.
+                ; чтение второй пары только после равенства первой.
+                LD HL, (ControlsParameterTablesState.SeedSecond)
+                LD DE, (ActionContextWordPairsState.OtherSecond)
+                ; расчёт независимой разности вторых слов без переноса предыдущего сравнения.
                 OR A
                 SBC HL, DE
                 RET

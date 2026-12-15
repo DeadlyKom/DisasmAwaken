@@ -1,9 +1,9 @@
                 module Station
                 module EndScreenUpdate
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [два физических экрана и указатель](../../Docs/ScreenUpdate.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [два физических экрана и указатель](../../Docs/ScreenUpdate.md)
                 ; -----------------------------------------
-                ; Возобновление указателя и переключение отображения на обновлённый базовый экран
+                ; возобновление указателя и переключение отображения на обновлённый базовый экран
                 ; исходная запись 4, файловые смещения #4496..#449E
                 ; In:
                 ;   HL, DE, BC - сохраняемый контекст, AF - исходный F сохраняется
@@ -26,10 +26,10 @@
                 ;   дополнительный вход ShowBase найден через [действия интерфейса](../../Docs/StationEventActions.md)
                 ; -----------------------------------------
                 ; возобновление указателя на уже обновлённом базовом экране до его показа
-Entry:          CALL @Station.ResumePointer.Entry
+Entry:          CALL Station.ResumePointer.Entry
                 ; выбор базового экрана банка 5, окна банка 0 и ROM 1
-ShowBase:       LD A, @ScreenUpdateConst.VisiblePage
-                CALL @Station.SelectMemoryPage.Entry
+ShowBase:       LD A, ScreenUpdateConst.VisiblePage
+                CALL Station.SelectMemoryPage.Entry
                 RET
 
                 endmodule

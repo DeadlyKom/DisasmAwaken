@@ -1,9 +1,9 @@
                 module Final
                 module EmitAttributeRow
-                ; Документация [Final](../../Docs/FunctionDetails/Final.md)
-                ; Подробный разбор [выдача ряда атрибутов](../../Docs/FinalAttributeRowEmission.md)
+                ; документация [Final](../../Docs/FunctionDetails/Final.md)
+                ; подробный разбор [выдача ряда атрибутов](../../Docs/FinalAttributeRowEmission.md)
                 ; -----------------------------------------
-                ; Копирование 23-байтового образца атрибутов и переход к следующему 32-байтовому ряду
+                ; копирование 23-байтового образца атрибутов и переход к следующему 32-байтовому ряду
                 ; исходная запись 29, файловые смещения #0234..#0246
                 ; In:
                 ;   DE указывает 23 свободных байта вне кода, шаблона и CPU-стека, приёмник доступен для записи
@@ -26,13 +26,13 @@
                 ;   проверка сверяет все регистры, R/T и кратность записей, копия не исполняется, изменённые длины, перекрытия и IRQ не проверены
                 ; -----------------------------------------
                 ; копирование атрибутного образца и расчёт конца следующего 32-байтового ряда
-Entry:          LD HL, @FinalTemplates.AttributeRow.Entry
+Entry:          LD HL, FinalTemplates.AttributeRow.Entry
 TemplateSize:   LD BC, #0017
                 LDIR
-                LD HL, (@FinalTemplates.AttributeRow.AttrStack + 1)
+                LD HL, (FinalTemplates.AttributeRow.AttrStack + 1)
                 LD BC, #0020
                 ADD HL, BC
-                LD (@FinalTemplates.AttributeRow.AttrStack + 1), HL
+                LD (FinalTemplates.AttributeRow.AttrStack + 1), HL
                 RET
 
 

@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module XorModeCaption
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; наложение подписи текущего режима на оба экрана
                 ; In:
@@ -20,16 +20,16 @@
                 ;   альтернативные регистры, IY, I, IM и IFF сохранены, установка подписи не очищает прежний текст
                 ; -----------------------------------------
                 ; получение подписи режима и вывод через обе страницы
-Entry:          LD A, (@ArchiveRunMenus.Memory.Current)
-                CALL @ArchiveRun.FindModeCaption.Entry
+Entry:          LD A, (ArchiveRunMenus.Memory.Current)
+                CALL ArchiveRun.FindModeCaption.Entry
                 LD A, #00
-                CALL @ArchiveRun.SelectDrawingScreen.Entry
+                CALL ArchiveRun.SelectDrawingScreen.Entry
                 PUSH IX
-                CALL @ArchiveRun.XorMenuText.Entry
+                CALL ArchiveRun.XorMenuText.Entry
                 POP IX
                 LD A, #01
-                CALL @ArchiveRun.SelectDrawingScreen.Entry
-                CALL @ArchiveRun.XorMenuText.Entry
+                CALL ArchiveRun.SelectDrawingScreen.Entry
+                CALL ArchiveRun.XorMenuText.Entry
                 RET
 
                 endmodule

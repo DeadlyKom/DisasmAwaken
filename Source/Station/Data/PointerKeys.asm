@@ -1,5 +1,5 @@
                 module PointerKeys
-                ; Документация [опрос ввода](../../../Docs/PointerInputs.md)
+                ; документация [опрос ввода](../../../Docs/PointerInputs.md)
                 ; исходные привязки, RowMask выбирает строку, KeyMask проверяет её активные низкие разряды
                 assert $ == #99B6
 Up:             FKeyBinding { #FB, #01 }                                        ; RowMask, KeyMask для Up

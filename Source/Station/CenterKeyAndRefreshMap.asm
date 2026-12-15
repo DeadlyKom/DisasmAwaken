@@ -1,9 +1,9 @@
                 module Station
                 module CenterKeyAndRefreshMap
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
                 ; -----------------------------------------
-                ; Абсолютный банковый выбор ключа, чтение варианта из A и центрирование перед рисунком
+                ; абсолютный банковый выбор ключа, чтение варианта из A и центрирование перед рисунком
                 ; исходная запись 4, файловые смещения #1FC0..#1FCF
                 ; In:
                 ;   HL - SecondWord выбираемого ключа, DE - FirstWord, размер MapViewState готов для CenterMapView
@@ -27,14 +27,14 @@
                 ;   шесть собственных инструкций дают 6 M1 до RefreshStoredMapPanels, вклады вызванных детей добавляются отдельно
                 ; -----------------------------------------
                 ; абсолютный выбор страницы KARTA, прежний экранный бит здесь не сохраняется
-Entry:          LD A, @SystemNameConst.MapPage
-                CALL @Station.SelectMemoryPage.Entry
+Entry:          LD A, SystemNameConst.MapPage
+                CALL Station.SelectMemoryPage.Entry
                 ; запись выбранных слов, поиск варианта в первом A и центрирование видимого начала
-                CALL @Map.SelectMapPoint.Entry
+                CALL Map.SelectMapPoint.Entry
                 ; абсолютный возврат станции перед общим рисунком
-                LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectMemoryPage.Entry
-                JP @Station.RefreshStoredMapPanels.Entry
+                LD A, StationIrqConst.StationPage
+                CALL Station.SelectMemoryPage.Entry
+                JP Station.RefreshStoredMapPanels.Entry
 
                 endmodule
                 endmodule

@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module SelectFighterAction
-                ; Документация [клавиши и выбор действия](../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
-                ; Договор [регистры и записи селектора](../../Docs/FighterAssets.md#договор-селектора-действий)
+                ; документация [клавиши и выбор действия](../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
+                ; договор [регистры и записи селектора](../../Docs/FighterAssets.md#договор-селектора-действий)
                 ; -----------------------------------------
                 ; потребление накопленного ввода и выбор первого подходящего правила текущего действия
                 ; In:
@@ -27,28 +27,28 @@
                 ;   нет собственных CALL, PUSH и портовых операций, R увеличивается по числу M1 с сохранением бита 7
                 ; -----------------------------------------
                 ; чтение таблицы и накопителей, проверка повторного набора дополнительных клавиш
-Entry:          LD E, (IX + @FArchiveEngineFighter.Rules.Low)
-                LD D, (IX + @FArchiveEngineFighter.Rules.High)
-                LD C, (IX + @FArchiveEngineFighter.PrimaryBits)
-                LD B, (IX + @FArchiveEngineFighter.ExtraBits)
-                LD A, (IX + @FArchiveEngineFighter.PreviousExtra)
+Entry:          LD E, (IX + FArchiveEngineFighter.Rules.Low)
+                LD D, (IX + FArchiveEngineFighter.Rules.High)
+                LD C, (IX + FArchiveEngineFighter.PrimaryBits)
+                LD B, (IX + FArchiveEngineFighter.ExtraBits)
+                LD A, (IX + FArchiveEngineFighter.PreviousExtra)
                 CP B
-                JR NZ, @ArchiveEngine.SelectFighterAction.Remember              ; переход, если набор дополнительных клавиш изменился, сохранить его
+                JR NZ, ArchiveEngine.SelectFighterAction.Remember               ; переход, если набор дополнительных клавиш изменился, сохранить его
 
                 XOR A
-                LD (IX + @FArchiveEngineFighter.ExtraBits), A
+                LD (IX + FArchiveEngineFighter.ExtraBits), A
                 LD B, A
-                JR @ArchiveEngine.SelectFighterAction.Clear
+                JR ArchiveEngine.SelectFighterAction.Clear
 
-Remember:       LD (IX + @FArchiveEngineFighter.PreviousExtra), B
+Remember:       LD (IX + FArchiveEngineFighter.PreviousExtra), B
 
                 ; очистка обоих накопителей после передачи значений в регистры
 Clear:          XOR A
-                LD (IX + @FArchiveEngineFighter.PrimaryBits), A
-                LD (IX + @FArchiveEngineFighter.ExtraBits), A
+                LD (IX + FArchiveEngineFighter.PrimaryBits), A
+                LD (IX + FArchiveEngineFighter.ExtraBits), A
 
                 ; чтение указателя блока по текущему запросу и проверка числа правил
-                LD A, (IX + @FArchiveEngineFighter.Request)
+                LD A, (IX + FArchiveEngineFighter.Request)
                 LD L, A
                 LD H, #00
                 ADD HL, HL
@@ -70,7 +70,7 @@ CheckRule:      EX AF, AF'
                 AND (HL)
                 INC HL
                 XOR (HL)
-                JR NZ, @ArchiveEngine.SelectFighterAction.NextRule              ; переход, если основная группа не совпала, пропустить правило
+                JR NZ, ArchiveEngine.SelectFighterAction.NextRule               ; переход, если основная группа не совпала, пропустить правило
 
                 ; проверка дополнительной группы для прошедшего первое сравнение правила
                 INC HL
@@ -78,7 +78,7 @@ CheckRule:      EX AF, AF'
                 AND (HL)
                 INC HL
                 XOR (HL)
-                JR Z, @ArchiveEngine.SelectFighterAction.Match                  ; переход, если обе группы совпали, применить правило
+                JR Z, ArchiveEngine.SelectFighterAction.Match                   ; переход, если обе группы совпали, применить правило
 
                 ; возврат к одинаковой позиции внутри записи перед переходом к следующей
                 DEC HL
@@ -89,14 +89,14 @@ NextRule:       INC HL
                 INC HL
                 EX AF, AF'
                 DEC A
-                JR NZ, @ArchiveEngine.SelectFighterAction.CheckRule             ; переход, если остались непроверенные правила
+                JR NZ, ArchiveEngine.SelectFighterAction.CheckRule              ; переход, если остались непроверенные правила
 
                 RET
 
                 ; замена запроса номером действия из совпавшей записи
 Match:          INC HL
                 LD A, (HL)
-                LD (IX + @FArchiveEngineFighter.Request), A
+                LD (IX + FArchiveEngineFighter.Request), A
                 RET
 
                 endmodule

@@ -1,14 +1,14 @@
                 module Action
                 module UpdatePreferredClass18
-                ; Документация [алгоритм и проверка](../../Docs/ActionPreferredRecord.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPreferredRecord.md)
                 ; -----------------------------------------
-                ; Выбор опоры по R и потоку 2 либо по приоритету классов с обновлением класса 18
+                ; выбор опоры по R и потоку 2 либо по приоритету классов с обновлением класса 18
                 ; исходная запись 17, окно ACTION C000..FFFF, физический банк 0, смещения #951E..#9526
                 ; In:
                 ;   HL задаёт L нового слова только для CheckPreferredRandomWord, DE задаёт сохраняемый E, BC не задаёт аргумента
                 ;   AF задаёт выбранный байт опоры для ApplyPreferredToClass18 и двух ContinuePreferred, его F также сохраняется через обмен AF
                 ;   ACTION банка 0 доступен, действуют договоры FindRecordByCode, RecordIYToIndex и ResetRecordUpdateBases
-                ;   исходное непосредственное слово LD HL,nn по F573 равно нулю, три Base доступны для записи
+                ;   исходное непосредственное слово LD HL, nn по F573 равно нулю, три Base доступны для записи
                 ;   достижимы подходящие активные записи либо маркер, CPU-стек не пересекает список, код и состояния, шесть дополнительных байтов доступны
                 ;   только основной вход может вызвать NextRandomWord2, Stream2 доступен для записи, IRQ не вмешиваются
                 ; Out:
@@ -33,15 +33,15 @@
                 ;   StatusCode является числовым полицейским статусом по 9BCD, тот же полный байт возвращается на станцию для подписи и штрафов
                 ;   [перенос и использование полицейского статуса](../../Docs/PlayerSavedFields.md) подтверждают назначение этого байта
                 ; -----------------------------------------
-                ; Чтение R после двух M1 от входа, старший бит сохраняется, распределение не предполагается.
+                ; чтение R после двух M1 от входа, старший бит сохраняется, распределение не предполагается.
 Entry:          LD A, R
-                ; Проверка разрешения дополнительного выбора по потоку 2.
-                CP @ActionPreferredRecordConst.RLimit
-                JR C, @Action.FindPreferredClass0.Entry                         ; переход, если прочитанный R меньше E6, искать опору по классам 0, 7 и 5
+                ; проверка разрешения дополнительного выбора по потоку 2.
+                CP ActionPreferredRecordConst.RLimit
+                JR C, Action.FindPreferredClass0.Entry                          ; переход, если прочитанный R меньше E6, искать опору по классам 0, 7 и 5
 
-                ; Обновление настоящего Stream2 перед проверкой его нового младшего байта.
-                CALL @Action.NextRandomWord2.Entry
-                ; JP @Action.CheckPreferredRandomWord.Entry, продолжение в CheckPreferredRandomWord.asm
+                ; обновление настоящего Stream2 перед проверкой его нового младшего байта.
+                CALL Action.NextRandomWord2.Entry
+                ; JP Action.CheckPreferredRandomWord.Entry, продолжение в CheckPreferredRandomWord.asm
 
                 endmodule
                 endmodule

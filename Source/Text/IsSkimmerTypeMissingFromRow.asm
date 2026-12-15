@@ -1,9 +1,9 @@
                 module Text
                 module IsSkimmerTypeMissingFromRow
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [условия совпадения, код bit7 и два общих стековых входа](../../Docs/MembershipFlags.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [условия совпадения, код bit7 и два общих стековых входа](../../Docs/MembershipFlags.md)
                 ; -----------------------------------------
-                ; Проверка отсутствия типа скимера в строке оснащения
+                ; проверка отсутствия типа скимера в строке оснащения
                 ; исходная запись 5, файловые смещения #05B2..#05BA
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним адрес возврата, старший байт индекса отбрасывается
@@ -22,10 +22,10 @@
                 ;   зарегистрированное свойство читает таблицу типов скимера, штатный сценарий вызова не установлен
                 ; -----------------------------------------
                 ; выбор таблицы четырёхбайтовых наборов типов скимера
-Entry:          LD DE, @EquipmentSkimmerTypeSets.Row00.Type0
+Entry:          LD DE, EquipmentSkimmerTypeSets.Row00.Type0
                 ; чтение текущего типа скимера перед общим сравнением
-                LD A, (@CurrentModels.SkimmerIndex)
-                JP @Text.IsShipTypeMissingFromRow.CheckAtBase
+                LD A, (CurrentModels.SkimmerIndex)
+                JP Text.IsShipTypeMissingFromRow.CheckAtBase
 
                 endmodule
                 endmodule

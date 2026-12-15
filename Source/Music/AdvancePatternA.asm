@@ -1,8 +1,8 @@
                 module Music
                 module AdvancePatternA
-                ; Документация [отложенные состояния каналов](../../Docs/MusicPattern.md)
+                ; документация [отложенные состояния каналов](../../Docs/MusicPattern.md)
                 ; -----------------------------------------
-                ; Счётчик строки A, переход позиции, чтение трёх указателей через SP и подготовка маркеров строки A
+                ; счётчик строки A, переход позиции, чтение трёх указателей через SP и подготовка маркеров строки A
                 ; исходная запись 10, файловые смещения #047F..#04E2
                 ; In:
                 ;   HL входного указателя не задаёт, DE несёт подготовительные маркеры, E=18 либо 06 задаёт начальные B и H подготовительного комплекта
@@ -35,37 +35,37 @@
                 ;   точные комплекты и ветви описаны в MusicPattern.md, последующий синтез не входит в локальный договор
                 ; -----------------------------------------
                 ; чтение текущей длительности строки A
-Entry:          LD HL, @MusicPatternState.RowCounterA
+Entry:          LD HL, MusicPatternState.RowCounterA
                 ; расчёт оставшейся длительности с байтовым оборачиванием
                 DEC (HL)
                 ; подготовка отключённых маркеров H и B из E перед переключением комплекта
                 LD H, E
                 LD B, E
                 EXX
-                JR NZ, @Music.AdvancePatternA.SelectReset                       ; переход, если уменьшенная длительность A ненулевая, пропустить декодер и сохранить рабочий поток
+                JR NZ, .SelectReset                                             ; переход, если уменьшенная длительность A ненулевая, пропустить декодер и сохранить рабочий поток
 
                 ; проверка следующей команды A, ноль вне декодера завершает текущую позицию
                 LD DE, #DC10
                 LD A, (DE)
                 OR A
-                JR NZ, @Music.AdvancePatternA.DecodeRow                         ; переход, если следующая команда A ненулевая, декодировать прежний поток без смены позиции
+                JR NZ, .DecodeRow                                               ; переход, если следующая команда A ненулевая, декодировать прежний поток без смены позиции
 
                 ; сброс базового шума при переходе позиции и сохранение обычного стека
-                LD (@MusicEnvelopeState.Noise), A
+                LD (MusicEnvelopeState.Noise), A
                 LD D, A
-                LD (@MusicAdvanceAState.SavedStack), SP
+                LD (MusicAdvanceAState.SavedStack), SP
                 ; проверка следующего байта списка позиций на маркер FF
                 LD HL, #E7C9
                 LD A, (HL)
                 INC A
-                JR NZ, @Music.AdvancePatternA.ReadPosition                      ; переход, если байт позиции не равен FF, использовать текущий курсор списка
+                JR NZ, .ReadPosition                                            ; переход, если байт позиции не равен FF, использовать текущий курсор списка
 
                 ; выбор адреса петли вместо достигнутого маркера FF
                 LD HL, #E7C9
                 ; чтение байта выбранной позиции и сохранение адреса следующей позиции
-ReadPosition:   LD E, (HL)
+.ReadPosition   LD E, (HL)
                 INC HL
-                LD (@MusicAdvanceAState.PositionCursor), HL
+                LD (MusicAdvanceAState.PositionCursor), HL
                 ; расчёт адреса трёх относительных указателей, к базе прибавляется дважды байт позиции
                 LD HL, #0000
                 ADD HL, DE
@@ -80,37 +80,37 @@ ReadPosition:   LD E, (HL)
                 ; чтение относительного указателя B, прибавление базы и сохранение абсолютного потока
                 POP HL
                 ADD HL, BC
-                LD (@MusicPatternState.PatternB), HL
+                LD (MusicPatternState.PatternB), HL
                 ; чтение относительного указателя C, прибавление базы и сохранение абсолютного потока
                 POP HL
                 ADD HL, BC
-                LD (@MusicPatternState.PatternC), HL
+                LD (MusicPatternState.PatternC), HL
                 ; восстановление обычного SP перед CALL декодера и его отложенными эффектами
                 LD SP, #0000
                 ; выбор страницы DB таблиц перед декодированием новой строки A
-DecodeRow:      LD H, #DB
-                CALL @Music.DecodePatternA.Entry
+.DecodeRow      LD H, #DB
+                CALL Music.DecodePatternA.Entry
                 ; сохранение следующей команды после терминатора и всех параметров эффектов
-                LD (@MusicAdvanceAState.PatternA), DE
+                LD (MusicAdvanceAState.PatternA), DE
                 ; перезагрузка длительности строки A из изменяемого операнда
                 LD A, #00
-                LD (@MusicPatternState.RowCounterA), A
+                LD (MusicPatternState.RowCounterA), A
                 ; выбор кода сохранения скольжения, рабочий B=1 заменяет его кодом сброса 22
-SelectReset:    LD A, #01
-                DJNZ @Music.AdvancePatternA.StoreReset
+.SelectReset    LD A, #01
+                DJNZ .StoreReset
 
                 LD A, #22
                 ; перенос кода сброса и возврат к подготовительному комплекту через EXX
-StoreReset:     LD (@MusicChannelARow.ResetOpcode), A
+.StoreReset     LD (MusicChannelARow.ResetOpcode), A
                 EXX
                 ; перенос маркеров орнамента, ноты и скольжения в изменяемые блоки строки A
                 LD A, B
-                LD (@MusicChannelARow.OrnamentBlock), A
+                LD (MusicChannelARow.OrnamentBlock), A
                 LD A, H
-                LD (@MusicChannelARow.NoteBlock), A
+                LD (MusicChannelARow.NoteBlock), A
                 LD A, E
-                LD (@MusicChannelARow.SlideBlock), A
-                ; JP @Music.RenderChannelA.Entry, продолжение в RenderChannelA.asm
+                LD (MusicChannelARow.SlideBlock), A
+                ; JP Music.RenderChannelA.Entry, продолжение в RenderChannelA.asm
 
                 endmodule
                 endmodule

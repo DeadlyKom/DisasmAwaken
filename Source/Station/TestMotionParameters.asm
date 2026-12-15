@@ -1,9 +1,9 @@
                 module Station
                 module TestMotionParameters
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationCore.md](../../Docs/StationCore.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationCore.md](../../Docs/StationCore.md)
                 ; -----------------------------------------
-                ; Объединение четырёх слов параметров в признак нулевого движения
+                ; объединение четырёх слов параметров в признак нулевого движения
                 ; исходная запись 4, файловые смещения #069D..#06B7
                 ; In:
                 ;   четыре слова по #6586, #6588, #66E8 и #66EA доступны для чтения

@@ -1,8 +1,8 @@
                 module Action
                 module DrawBankedProjectedBody
-                ; Документация [алгоритм и проверка](../../Docs/ProjectedBodyEntry.md)
+                ; документация [алгоритм и проверка](../../Docs/ProjectedBodyEntry.md)
                 ; -----------------------------------------
-                ; Проекция и рисование тела в банке CONTROL с шахматным рисунком
+                ; проекция и рисование тела в банке CONTROL с шахматным рисунком
                 ; исходная запись 17, банк 5, перенесённое ядро ACTION 6000..7F8E, смещения #0EBB..#0ECB
                 ; In:
                 ;   Component0..2 содержат исходные данные проекции, 7FFD не заблокирован
@@ -17,15 +17,15 @@
                 ;   4959 сценариев проверяют настоящий порт, исходные страницы, обе формы рисования и отказ проекции
                 ;   внутренние значения рамки проекции и R полного прохода остаются вне проверки
                 ; -----------------------------------------
-                ; Выбор AA с XOR-чередованием FF, соседние строки используют AA и 55.
-Entry:          LD DE, @ActionBodyPattern.Checker
-                ; Подключение CONTROL для проекции и рисования.
-                LD A, @ActionBankPage.Controls
-                CALL @Action.SelectMemoryPage.Entry
-                CALL @Controls.ProjectAndDrawBody.Entry
-                ; Возврат верхнего окна ACTION с сохранением F рисователя.
-                LD A, @ActionBankPage.Runtime
-                CALL @Action.SelectMemoryPage.Entry
+                ; выбор AA с XOR-чередованием FF, соседние строки используют AA и 55.
+Entry:          LD DE, ActionBodyPattern.Checker
+                ; подключение CONTROL для проекции и рисования.
+                LD A, ActionBankPage.Controls
+                CALL Action.SelectMemoryPage.Entry
+                CALL Controls.ProjectAndDrawBody.Entry
+                ; возврат верхнего окна ACTION с сохранением F рисователя.
+                LD A, ActionBankPage.Runtime
+                CALL Action.SelectMemoryPage.Entry
                 RET
 
                 endmodule

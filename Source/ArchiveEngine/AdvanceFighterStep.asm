@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module AdvanceFighterStep
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Проверка [полный байт повтора и договор счётчика](../../Docs/ArchiveEngineAnimation.md#полный-байт-повтора-и-договор-счётчика)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; проверка [полный байт повтора и договор счётчика](../../Docs/ArchiveEngineAnimation.md#полный-байт-повтора-и-договор-счётчика)
                 ; -----------------------------------------
                 ; отсчёт задержки кадра и выбор дальнейшего индекса или действия
                 ; In:
@@ -29,43 +29,43 @@
                 ;   собственных CALL, PUSH, записей CPU-стека и портов нет, IRQ и повторный вход в модель не включены
                 ; -----------------------------------------
                 ; проверка смены запроса перед изменением текущей задержки
-Entry:          LD A, (IX + @FArchiveEngineFighter.Request)
-                CP (IX + @FArchiveEngineFighter.LoadedAction)
-                JR NZ, @ArchiveEngine.AdvanceFighterStep.NewRequest             ; переход, если запрошено другое действие, пометить загрузку
+Entry:          LD A, (IX + FArchiveEngineFighter.Request)
+                CP (IX + FArchiveEngineFighter.LoadedAction)
+                JR NZ, ArchiveEngine.AdvanceFighterStep.NewRequest              ; переход, если запрошено другое действие, пометить загрузку
 
                 ; уменьшение задержки и проверка истечения текущего кадра
-                LD A, (IX + @FArchiveEngineFighter.StepTicks)
+                LD A, (IX + FArchiveEngineFighter.StepTicks)
                 DEC A
-                LD (IX + @FArchiveEngineFighter.StepTicks), A
+                LD (IX + FArchiveEngineFighter.StepTicks), A
                 RET NZ                                                          ; выход, если остаток задержки ненулевой
 
                 ; пометка нового кадра и проверка выхода за число шагов
                 LD A, #01
-                LD (IX + @FArchiveEngineFighter.FramePending), A
-                LD A, (IX + @FArchiveEngineFighter.StepIndex)
+                LD (IX + FArchiveEngineFighter.FramePending), A
+                LD A, (IX + FArchiveEngineFighter.StepIndex)
                 INC A
-                LD (IX + @FArchiveEngineFighter.StepIndex), A
-                CP (IX + @FArchiveEngineFighter.StepCount)
+                LD (IX + FArchiveEngineFighter.StepIndex), A
+                CP (IX + FArchiveEngineFighter.StepCount)
                 RET C                                                           ; выход, если новый индекс ещё внутри текущей группы
 
                 ; проверка бита повтора при достижении конца группы
-                BIT @ArchiveEngineConst.ActionRepeatBit, (IX + @FArchiveEngineFighter.ActionFlags)
-                JR Z, @ArchiveEngine.AdvanceFighterStep.LoadNext                ; переход, если повтор выключен, запросить следующее действие
+                BIT ArchiveEngineConst.ActionRepeatBit, (IX + FArchiveEngineFighter.ActionFlags)
+                JR Z, ArchiveEngine.AdvanceFighterStep.LoadNext                 ; переход, если повтор выключен, запросить следующее действие
 
-                LD A, (IX + @FArchiveEngineFighter.RepeatStep)
-                LD (IX + @FArchiveEngineFighter.StepIndex), A
+                LD A, (IX + FArchiveEngineFighter.RepeatStep)
+                LD (IX + FArchiveEngineFighter.StepIndex), A
                 RET
 
                 ; запрос следующего действия и сброс индекса
-LoadNext:       LD A, (IX + @FArchiveEngineFighter.NextAction)
-                LD (IX + @FArchiveEngineFighter.Request), A
+LoadNext:       LD A, (IX + FArchiveEngineFighter.NextAction)
+                LD (IX + FArchiveEngineFighter.Request), A
                 XOR A
-                LD (IX + @FArchiveEngineFighter.StepIndex), A
+                LD (IX + FArchiveEngineFighter.StepIndex), A
                 RET
 
                 ; пометка перехода без изменения задержки прежнего действия
 NewRequest:     LD A, #01
-                LD (IX + @FArchiveEngineFighter.FramePending), A
+                LD (IX + FArchiveEngineFighter.FramePending), A
                 RET
 
                 endmodule

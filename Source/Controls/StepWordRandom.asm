@@ -1,8 +1,8 @@
                 module Controls
                 module StepWordRandom
-                ; Документация [алгоритм и проверка](../../Docs/ControlsWordRandom.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsWordRandom.md)
                 ; -----------------------------------------
-                ; Обновление двухсловного состояния генератора и возврат XOR его четырёх байтов
+                ; обновление двухсловного состояния генератора и возврат XOR его четырёх байтов
                 ; исходная запись 23, банк 1, смещения #027F..#02A8
                 ; In:
                 ;   HL и DE входных аргументов не задают, BC сохраняется, AF входных аргументов не задаёт
@@ -11,7 +11,7 @@
                 ; Out:
                 ;   HL=входной Second, DE=новый Second, BC сохраняется
                 ;   First получает входной Second, новый Second вычисляется исходной двухсловной рекурсией, точная формула дана в документации
-                ;   A равен XOR четырёх байтов нового состояния, F имеет S,Z и биты 5,3 от A, PV задаёт чётность A, H,N,C сброшены
+                ;   A равен XOR четырёх байтов нового состояния, F имеет S, Z и биты 5, 3 от A, PV задаёт чётность A, H, N, C сброшены
                 ;   HL', DE', BC', AF', IX и IY, I, IM и IFF сохраняются, SP=входной SP+2, R получает 32 M1
                 ; Corrupt:
                 ;   HL, DE, AF, четыре байта состояния, два байта CPU-стека, R
@@ -24,8 +24,8 @@
                 ; сохранение BC вызывающего кода перед использованием его байтов для смешивания состояния
 Entry:          PUSH BC
                 ; загрузка двух исходных слов генератора, значения не берутся из регистра R
-                LD HL, (@ActionWordRandomState.Value.First)
-                LD DE, (@ActionWordRandomState.Value.Second)
+                LD HL, (ActionWordRandomState.Value.First)
+                LD DE, (ActionWordRandomState.Value.Second)
                 ; сохранение байтов First в BC перед смешиванием, C ниже заменяется
                 LD C, H
                 LD B, L
@@ -55,8 +55,8 @@ Entry:          PUSH BC
                 LD H, D
                 LD D, A
                 ; обновление физического двухсловного состояния в исходном порядке
-                LD (@ActionWordRandomState.Value.First), HL
-                LD (@ActionWordRandomState.Value.Second), DE
+                LD (ActionWordRandomState.Value.First), HL
+                LD (ActionWordRandomState.Value.Second), DE
                 ; вычисление выходного байта как XOR четырёх байтов уже обновлённого состояния
                 LD A, D
                 XOR E

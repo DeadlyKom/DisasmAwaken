@@ -1,5 +1,5 @@
                 module PreviewModelDominion
-                ; Документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
+                ; документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
                 assert $ == #F163
                 ; размер и показатель сохранены из фактического заголовка
 Header:         FPreviewModelHeader {

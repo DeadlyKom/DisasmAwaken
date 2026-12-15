@@ -1,8 +1,8 @@
                 module D3D
                 module RenderPreviewQueue
-                ; Документация [восстановление настоящего SP, десять полей узла, выбор рисователя и неизменность Next](../../Docs/PreviewQueueRender.md)
+                ; документация [восстановление настоящего SP, десять полей узла, выбор рисователя и неизменность Next](../../Docs/PreviewQueueRender.md)
                 ; -----------------------------------------
-                ; Обход связанной очереди, загрузка параметров узла и выбор внутреннего либо отсечённого рисователя
+                ; обход связанной очереди, загрузка параметров узла и выбор внутреннего либо отсечённого рисователя
                 ; исходная запись 6, банк 4, файловые смещения #2EF1..#2F5D
                 ; In:
                 ;   HL имеет сохраняемый младший L только для пустой очереди, DE, BC и AF не задают параметры обхода
@@ -15,7 +15,7 @@
                 ; Out:
                 ;   HL адрес Next последнего обработанного узла, при пустой цепочке H=C7 и L входной
                 ;   DE и BC, альтернативные и индексные регистры принадлежат последнему исполненному помощнику
-                ;   AF содержит A=1,F=42 от CP 1 при завершении цепочки
+                ;   AF содержит A=1, F=42 от CP 1 при завершении цепочки
                 ;   Flags, ModelOffset, три параметра ориентации и четыре изменяемых слова загружены из последнего узла
                 ;   узлы C7, их Next, Head и NextFree не изменяются, матрицы, проекции, состояние рисователей и bitmap рабочие
                 ;   SP после RET равен входному+2, I, IFF и IM сохраняются, банк не переключается
@@ -34,15 +34,15 @@
                 ;   все конечные регистры непустой цепочки, внешний кадр E07F от исходных объектов, IRQ и нативный запуск этим не доказаны
                 ; -----------------------------------------
                 ; чтение головы активной очереди и выбор страницы физических узлов
-Entry:          LD A, (@PreviewDrawState.Value.Head)
-                LD H, @PreviewQueueConst.Page
-                JP @D3D.RenderPreviewQueue.CheckNext
+Entry:          LD A, (PreviewDrawState.Value.Head)
+                LD H, PreviewQueueConst.Page
+                JP .CheckNext
 
                 ; -----------------------------------------
-                ; Параметры очередного объекта
+                ; параметры очередного объекта
                 ; -----------------------------------------
                 ; сохранение адреса Next узла для возврата после рисования
-NextObject:     PUSH HL
+.NextObject     PUSH HL
                 ; переход к паре Flags и ModelOffset, продвижение остаётся внутри страницы C7
                 INC L
                 LD E, (HL)
@@ -50,84 +50,84 @@ NextObject:     PUSH HL
                 LD D, (HL)
                 INC L
                 ; запись пары флагов и байтового смещения модели в состояние рисования
-                LD (@PreviewDrawState.Value.Flags), DE
+                LD (PreviewDrawState.Value.Flags), DE
                 ; чтение первых двух параметров ориентации из полей AngleFirst и AngleSecond
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
                 ; сохранение первых двух параметров в физическом экземпляре ориентации
-                LD (@PreviewObjectAngles.Value.First), DE
+                LD (PreviewObjectAngles.Value.First), DE
                 ; чтение и сохранение третьего параметра AngleThird
                 LD A, (HL)
                 INC L
-                LD (@PreviewObjectAngles.Value.Third), A
+                LD (PreviewObjectAngles.Value.Third), A
                 ; чтение FirstResult и подготовка изменяемого слова первого результата проектора
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@PreviewTransformState.ResultFirst), DE
+                LD (PreviewTransformState.ResultFirst), DE
                 ; чтение SecondResult и подготовка изменяемого слова второго результата
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@PreviewTransformState.ResultSecond), DE
+                LD (PreviewTransformState.ResultSecond), DE
                 ; чтение ThirdResult и подготовка изменяемого слова третьего результата
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@PreviewTransformState.ResultThird), DE
+                LD (PreviewTransformState.ResultThird), DE
                 ; чтение SecondInput для изменяемого операнда второй исходной координаты
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@PreviewTransformState.InputSecond), DE
+                LD (PreviewTransformState.InputSecond), DE
                 ; выбор физических Flags и ModelOffset для построения матрицы объекта
-                LD HL, @PreviewDrawState.Value.Flags
+                LD HL, PreviewDrawState.Value.Flags
                 ; построение исходной матрицы модели по трём параметрам ориентации
-                CALL @D3D.BuildPreviewModelMatrix.Entry
+                CALL D3D.BuildPreviewModelMatrix.Entry
                 ; композиция матрицы объекта с матрицей сцены
-                CALL @D3D.ComposePreviewMatrix.Entry
+                CALL D3D.ComposePreviewMatrix.Entry
                 ; проекция физических групп выбранной модели в страницу C6
-                CALL @D3D.ProjectPreviewModelGroups.Entry
+                CALL D3D.ProjectPreviewModelGroups.Entry
                 ; классификация записанных вершин по текущему окну и накопление общего кода
-                CALL @D3D.ClassifyPreviewVertices.Entry
-                JR Z, @D3D.RenderPreviewQueue.ResumeNode                        ; переход, если классификатор вернул Z=1, пропустить рисование объекта
+                CALL D3D.ClassifyPreviewVertices.Entry
+                JR Z, .ResumeNode                                               ; переход, если классификатор вернул Z=1, пропустить рисование объекта
 
                 ; сохранение общего кода и проверка общей внешней стороны по дополнению старшей тетрады
                 LD B, A
                 CPL
-                AND @PreviewClipDispatchConst.ComplementMask
-                JR NZ, @D3D.RenderPreviewQueue.ResumeNode                       ; переход, если дополнение старшей тетрады ненулевое, пропустить объект с общей внешней стороной
+                AND PreviewClipDispatchConst.ComplementMask
+                JR NZ, .ResumeNode                                              ; переход, если дополнение старшей тетрады ненулевое, пропустить объект с общей внешней стороной
 
                 ; проверка младшей тетрады общего кода для выбора рисователя
                 LD A, B
-                AND @PreviewClipDispatchConst.SideMask
-                JR NZ, @D3D.RenderPreviewQueue.ClippedFaces                     ; переход, если есть внешние вершины, выбрать полный поток с отсечением
+                AND PreviewClipDispatchConst.SideMask
+                JR NZ, .ClippedFaces                                            ; переход, если есть внешние вершины, выбрать полный поток с отсечением
 
                 ; рисование полностью внутренней проекции проходом DD4F
-                CALL @D3D.RenderPreviewInsideFaces.Entry
-                JP @D3D.RenderPreviewQueue.ResumeNode
+                CALL D3D.RenderPreviewInsideFaces.Entry
+                JP .ResumeNode
 
                 ; рисование смешанной проекции проходом DBE9 с отсечением
-ClippedFaces:   CALL @D3D.RenderPreviewClippedFaces.Entry
+.ClippedFaces   CALL D3D.RenderPreviewClippedFaces.Entry
                 ; -----------------------------------------
-                ; Следующий узел и завершение цепочки
+                ; следующий узел и завершение цепочки
                 ; -----------------------------------------
                 ; восстановление адреса Next и чтение исходной ссылки узла
-ResumeNode:     POP HL
+.ResumeNode     POP HL
                 LD A, (HL)
                 ; проверка точного маркера конца, нулевой индекс остаётся допустимым узлом
-CheckNext:      CP @PreviewQueueConst.EndMarker
+.CheckNext      CP PreviewQueueConst.EndMarker
                 RET Z                                                           ; выход, если прочитанный индекс равен 1, активная цепочка завершена
 
                 ; выбор младшего адреса следующего узла без изменения страницы C7
                 LD L, A
-                JP @D3D.RenderPreviewQueue.NextObject
+                JP .NextObject
 
                 ; -----------------------------------------
                 endmodule

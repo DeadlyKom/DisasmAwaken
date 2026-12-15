@@ -1,8 +1,8 @@
                 module D3D
                 module CountPreviewTextRows
-                ; Документация [описания моделей](../../Docs/PreviewDescriptions.md)
+                ; документация [описания моделей](../../Docs/PreviewDescriptions.md)
                 ; -----------------------------------------
-                ; Подсчёт выровненных строк выбранного описания корабля либо скимера
+                ; подсчёт выровненных строк выбранного описания корабля либо скимера
                 ; исходная запись 6, банк 4, файловые смещения #2124..#213B
                 ; In:
                 ;   HL и DE входных аргументов не задают, BC содержит сохраняемый до подсчёта B, C заменяется RowOperand
@@ -30,24 +30,24 @@
                 ;   полный M1 поиска LF и текстового алгоритма здесь не доказан, модель отдельно наблюдает их вклад в R по модулю 128
                 ; -----------------------------------------
                 ; выбор основного потока описаний кораблей по умолчанию
-Entry:          LD HL, @PreviewShipText.Dominion
+Entry:          LD HL, PreviewShipText.Dominion
                 ; проверка особого селектора 1 для потока описаний скимеров
                 DEC A
-                JR NZ, @D3D.CountPreviewTextRows.SelectedText                   ; переход, если исходный селектор не равен 1, сохранить основной поток
+                JR NZ, .SelectedText                                            ; переход, если исходный селектор не равен 1, сохранить основной поток
 
                 ; выбор исходного потока описаний скимеров
-                LD HL, @PreviewSkimText.Fervest
+                LD HL, PreviewSkimText.Fervest
                 ; чтение компонента строки, его значение станет C первого лимита поиска
-SelectedText:   LD A, (@D3DPreviewState.RowOperand)
+.SelectedText   LD A, (D3DPreviewState.RowOperand)
                 LD C, A
                 ; чтение компонента смещения списка
-                LD A, (@D3DPreviewState.BaseOperand)
+                LD A, (D3DPreviewState.BaseOperand)
                 ; расчёт номера описания по модулю 256
                 ADD A, C
                 ; поиск начала записи через A+1 исходных разделителей LF
-                CALL @Station.SkipLfRecords.Entry
+                CALL Station.SkipLfRecords.Entry
                 ; подсчёт реальных выровненных строк выбранного текста без рисования
-                CALL @Station.CountTextRows.Entry
+                CALL Station.CountTextRows.Entry
                 RET
 
                 endmodule

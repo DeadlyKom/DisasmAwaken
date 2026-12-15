@@ -1,9 +1,9 @@
                 module Station
                 module DispatchInterfaceEvent
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [новый и повторный ввод, выбранный индекс, подавление вызова и фоновые действия](../../Docs/EventDispatch.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [новый и повторный ввод, выбранный индекс, подавление вызова и фоновые действия](../../Docs/EventDispatch.md)
                 ; -----------------------------------------
-                ; Выбор владельца события, удаление других всплывающих элементов и переход во вход действия обработчика
+                ; выбор владельца события, удаление других всплывающих элементов и переход во вход действия обработчика
                 ; исходная запись 4, файловые смещения #3DBA..#3E1E
                 ; In:
                 ;   AF - A входной байт события, Z=1 означает повтор прежнего кода, Z=0 новый код, Carry сохраняется в кодируемом контексте
@@ -37,21 +37,21 @@
                 ;   FDispatchSelectedFrame описывает десять байтов на входе RemoveOtherPopups, включая его аппаратный возврат
                 ;   модель останавливается перед конечным обработчиком, его игровой алгоритм ею не подтверждается
                 ; -----------------------------------------
-Entry:          JR NZ, @Station.DispatchInterfaceEvent.SaveEvent                ; переход, если входной код отличается от прежнего, сохранить новый код без бита повтора
+Entry:          JR NZ, Station.DispatchInterfaceEvent.SaveEvent                 ; переход, если входной код отличается от прежнего, сохранить новый код без бита повтора
 
                 ; установка старшего бита повторного кода при равенстве входов
-                OR @InterfaceEventConst.HeldMask
+                OR InterfaceEventConst.HeldMask
                 ; выбор исходного исключения, пока действительный индекс владельца не найден
-SaveEvent:      LD HL, @PopupConst.NoSelection
+SaveEvent:      LD HL, PopupConst.NoSelection
                 ; обновление исключённого индекса для последующей очистки всплывающих элементов
-                LD (@PopupState.SkippedIndex), HL
+                LD (PopupState.SkippedIndex), HL
                 ; сохранение кодированного события и флагов до поиска владельца
                 PUSH AF
                 ; поиск владельца ячейки по текущим пиксельным координатам указателя
-                CALL @Station.GetPointerOwner.Entry
+                CALL Station.GetPointerOwner.Entry
                 ; проверка отсутствующего владельца по нулевому коду карты
                 AND A
-                JP Z, @Station.DispatchInterfaceEvent.NoOwner                   ; переход, если владелец равен нулю, обработать фоновое событие
+                JP Z, Station.DispatchInterfaceEvent.NoOwner                    ; переход, если владелец равен нулю, обработать фоновое событие
 
                 ; расчёт смещения индексной пары по коду владельца минус один
                 DEC A
@@ -66,7 +66,7 @@ SaveEvent:      LD HL, @PopupConst.NoSelection
                 LD L, A
                 ; проверка старшего байта индекса на #FF через увеличение
                 INC H
-                JP Z, @Station.DispatchInterfaceEvent.NoOwner                   ; переход, если индекс владельца недействителен, обработать фоновое событие
+                JP Z, Station.DispatchInterfaceEvent.NoOwner                    ; переход, если индекс владельца недействителен, обработать фоновое событие
 
                 ; восстановление старшего байта действительного индекса
                 DEC H
@@ -74,26 +74,26 @@ SaveEvent:      LD HL, @PopupConst.NoSelection
                 LD D, H
                 LD E, L
                 ; исключение самого выбранного элемента из удаления всплывающей группы
-                LD (@PopupState.SkippedIndex), HL
+                LD (PopupState.SkippedIndex), HL
                 ; создание SavedIndexHL в FDispatchSelectedFrame
                 PUSH HL
                 ; создание SavedIndexDE перед аппаратным ReturnCleanup
                 PUSH DE
                 ; удаление других элементов группы #20, оно может запретить текущее событие
-                CALL @Station.RemoveOtherPopups.Entry
+                CALL Station.RemoveOtherPopups.Entry
                 ; восстановление обеих копий выбранного индекса после очистки
                 POP DE
                 POP HL
                 ; чтение разрешения событий после возможного запроса перестроения
-                LD A, (@InterfaceState.EventEnabled)
+                LD A, (InterfaceState.EventEnabled)
                 ; проверка ненулевого EventEnabled до чтения обработчика
                 OR A
-                JR Z, @Station.DispatchInterfaceEvent.Suppressed                ; переход, если очистка либо прежнее состояние запрещает события, вернуть сохранённый AF
+                JR Z, Station.DispatchInterfaceEvent.Suppressed                 ; переход, если очистка либо прежнее состояние запрещает события, вернуть сохранённый AF
 
                 ; выбор нулевого физического поля перед поиском начала FInterfaceItem
                 XOR A
                 ; поиск физической записи выбранного индекса
-                CALL @Station.GetItemField.Entry
+                CALL Station.GetItemField.Entry
                 ; передача физического начала записи в IX для обработчика действия
                 PUSH HL
                 POP IX
@@ -105,7 +105,7 @@ SaveEvent:      LD HL, @PopupConst.NoSelection
                 ; чтение исходных Flags для интерактивной геометрии
                 LD A, (HL)
                 ; обновление FlagsCache перед передачей события обработчику
-                LD (@TrackState.FlagsCache), A
+                LD (TrackState.FlagsCache), A
                 ; переход от Flags к младшему байту EventHandler
                 INC HL
                 INC HL
@@ -123,7 +123,7 @@ SaveEvent:      LD HL, @PopupConst.NoSelection
                 ; расчёт передаваемого селектора события вычитанием единицы по модулю 256
                 DEC A
                 ; обновление EventCode тем же байтом, который передаётся в A
-                LD (@InterfaceState.EventCode), A
+                LD (InterfaceState.EventCode), A
                 JP (HL)
 
                 ; восстановление сохранённого события без DEC на пути подавленного вызова
@@ -131,28 +131,28 @@ Suppressed:     POP AF
                 RET
 
                 ; чтение состояния скрытого интерфейса при фоновом событии
-NoOwner:        LD A, (@MenuCommandState.Hidden)
+NoOwner:        LD A, (MenuCommandState.Hidden)
                 ; проверка необходимости снова разрешить рисователи на перестроении
                 AND A
-                JR Z, @Station.DispatchInterfaceEvent.BackgroundEvent           ; переход, если Hidden уже равен нулю, не менять запрос перестроения
+                JR Z, Station.DispatchInterfaceEvent.BackgroundEvent            ; переход, если Hidden уже равен нулю, не менять запрос перестроения
 
                 ; подготовка снятого Hidden и запроса полного перестроения
                 XOR A
                 ; снятие запрета EnableDrawList после события вне владельца
-                LD (@MenuCommandState.Hidden), A
+                LD (MenuCommandState.Hidden), A
                 ; запрос перестроения интерфейса после снятия Hidden
-                LD (@InterfaceState.EventEnabled), A
+                LD (InterfaceState.EventEnabled), A
                 ; восстановление кодированного события для фоновых команд
 BackgroundEvent:POP AF
                 ; проверка исходного кодированного значения 1 через DEC
                 DEC A
-                JR Z, @Station.PrepareContextMenu.Entry                         ; переход, если код равен 1, подготовить меню с передаваемым A=0
+                JR Z, Station.PrepareContextMenu.Entry                          ; переход, если код равен 1, подготовить меню с передаваемым A=0
 
                 ; проверка исходного кодированного значения 2 вторым DEC
                 DEC A
                 RET NZ                                                          ; выход, если код отличается от 2, иначе продолжить очистку всплывающих элементов
 
-                ; JP @Station.RemoveOtherPopups.Entry, продолжение в RemoveOtherPopups.asm
+                ; JP Station.RemoveOtherPopups.Entry, продолжение в RemoveOtherPopups.asm
 
                 endmodule
                 endmodule

@@ -1,7 +1,7 @@
                 module Station
                 module SumBank4Index
-                ; Подробный разбор [индекс банка 4](../../Docs/Bank4Index.md)
-                ; Сумма двух байтов банка 4 с возвратом банка языка 6
+                ; подробный разбор [индекс банка 4](../../Docs/Bank4Index.md)
+                ; сумма двух байтов банка 4 с возвратом банка языка 6
                 ; In:
                 ;   банк 4 содержит операнды D3DPreviewState.RowOperand и BaseOperand, между ними лежит код ADD A, n
                 ;   аппаратный порт и CurrentPage согласованы, bit5 снят, CPU-стек вне сменяемого окна
@@ -22,11 +22,11 @@
                 ;   сумма даёт индекс модели из списка, тот же выбор использует SetupPreviewModel перед масштабированием индекса
                 ; выбор банка 4 с ROM 1 для чтения двух компонентов индекса
 Entry:          LD A, #14
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; чтение номера строки в C, код ADD A, n в B затем отбрасывается
-                LD BC, (@D3DPreviewState.RowOperand)
+                LD BC, (D3DPreviewState.RowOperand)
                 ; чтение начального индекса списка моделей
-                LD A, (@D3DPreviewState.BaseOperand)
+                LD A, (D3DPreviewState.BaseOperand)
                 ; расчёт суммы компонентов по модулю 256
                 ADD A, C
                 ; передача суммы в C и обнуление B без добавления переноса
@@ -34,7 +34,7 @@ Entry:          LD A, #14
                 LD B, #00
                 ; возврат банка LANG 6, сумма BC сохраняется вызовом выбора страницы
                 LD A, #16
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 endmodule

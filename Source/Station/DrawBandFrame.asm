@@ -1,9 +1,9 @@
                 module Station
                 module DrawBandFrame
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [StationSpans.md](../../Docs/StationSpans.md)
                 ; -----------------------------------------
-                ; Рисование рамки с выбираемой верхней полосой и горизонтальным разделителем
+                ; рисование рамки с выбираемой верхней полосой и горизонтальным разделителем
                 ; исходная запись 4, файловые смещения #6093..#60C8
                 ; In:
                 ;   DE - D высота рамки в знакоместах 3..24, E полная ширина в байтах 2..32
@@ -28,18 +28,18 @@
                 ;   шесть изменяемых операндов имеют обычный набор ResetBandMode либо заполненный набор SetBandFillMode
                 ;   в заполненном режиме строки 3..10 всегда SetCutoutPattern, строки 12 и 13..15 и середина также заполнены
                 ;   нижнее знакоместо заполненного режима содержит пять строк SetCutoutPattern, одну фиксированную SetOutlinePattern, SetSixBitPattern и ClearSpanPattern
-                ;   строки 2,11 и третья снизу сохраняют обычный боковой узор, их фиксированные вызовы не подменяются
+                ;   строки 2, 11 и третья снизу сохраняют обычный боковой узор, их фиксированные вызовы не подменяются
                 ; -----------------------------------------
                 ; перенос бита 0 типа верхней полосы в Carry, остальные биты типа на рисунок не влияют
 Entry:          RRA
                 ; выбор установщика верхней полосы из изменяемого слова StationRaster.BandDefault
-                LD HL, @Station.SetOutlinePattern.Entry
-                JR NC, @Station.DrawBandFrame.SetBand                           ; переход, если бит 0 типа сброшен, верхняя полоса остаётся с пустой серединой
+                LD HL, Station.SetOutlinePattern.Entry
+                JR NC, Station.DrawBandFrame.SetBand                            ; переход, если бит 0 типа сброшен, верхняя полоса остаётся с пустой серединой
 
                 ; выбор заполненной середины верхней полосы с боковыми пропусками
-                LD HL, @Station.SetCutoutPattern.Entry
+                LD HL, Station.SetCutoutPattern.Entry
                 ; запись установщика узора в операнд первого CALL продолжения FinishBandFrame
-SetBand:        LD (@StationRaster.BandPattern), HL
+SetBand:        LD (StationRaster.BandPattern), HL
                 ; расчёт внутренней ширины без двух крайних байтов рамки
                 DEC E
                 DEC E
@@ -47,34 +47,34 @@ SetBand:        LD (@StationRaster.BandPattern), HL
                 DEC D
                 DEC D
                 DEC D
-                CALL @Station.PrepareFrameRaster.Entry
+                CALL Station.PrepareFrameRaster.Entry
                 ; расчёт смещения пропуска неиспользуемых пар записи средних байтов
                 LD A, #1E
                 SUB E
                 ADD A, A
                 ; настройка пропуска лишних средних байтов развёрнутого писателя строки
-                LD (@StationRaster.SpanSkip), A
+                LD (StationRaster.SpanSkip), A
                 ; сохранение счётчика высоты до замены DE байтовыми узорами
                 LD B, D
                 ; проверка видимости первого верхнего знакоместа
-                CALL @Station.AdvanceClipRow.Entry
+                CALL Station.AdvanceClipRow.Entry
                 RET NC                                                          ; выход, если верхнее знакоместо достигло нижней границы экрана
 
-                JP M, @Station.FinishBandFrame.Entry                            ; переход, если верхнее знакоместо выше экрана, его первые три строки пропускаются
+                JP M, Station.FinishBandFrame.Entry                             ; переход, если верхнее знакоместо выше экрана, его первые три строки пропускаются
 
                 ; обнуление первой пиксельной строки верхней полосы
-                CALL @Station.ClearSpanPattern.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.ClearSpanPattern.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; рисование шести средних пикселей в крайних байтах второй строки
-                CALL @Station.SetSixBitPattern.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.SetSixBitPattern.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; выбор боковых пикселей для третьей строки
-                CALL @Station.SetOutlinePattern.Entry
-                CALL @Station.DrawSpanRow.Entry
+                CALL Station.SetOutlinePattern.Entry
+                CALL Station.DrawSpanRow.Entry
                 ; сброс Sign перед последовательным продолжением видимой верхней полосы
                 XOR A
 
-                ; JP @Station.FinishBandFrame.Entry, продолжение в FinishBandFrame.asm
+                ; JP Station.FinishBandFrame.Entry, продолжение в FinishBandFrame.asm
 
                 endmodule
                 endmodule

@@ -1,5 +1,5 @@
                 module ActionSineTable
-                ; Документация [исходная синусоида ACTION](../../../Docs/ActionSineTable.md)
+                ; документация [исходная синусоида ACTION](../../../Docs/ActionSineTable.md)
                 assert $ == #9900
                 ; -----------------------------------------
                 ; исходная физическая запись Angle00

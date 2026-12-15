@@ -1,8 +1,8 @@
                 module D3D
                 module PrintPreviewTextRows
-                ; Документация [описания моделей](../../Docs/PreviewDescriptions.md)
+                ; документация [описания моделей](../../Docs/PreviewDescriptions.md)
                 ; -----------------------------------------
-                ; Печать выбранного описания корабля либо скимера с байтовым пропуском строк
+                ; печать выбранного описания корабля либо скимера с байтовым пропуском строк
                 ; исходная запись 6, банк 4, файловые смещения #2154..#2170
                 ; In:
                 ;   HL - слово прокрутки, только L определяет число пропускаемых строк, H передаётся как D в PrintFromRow
@@ -28,27 +28,27 @@
                 ; сохранение полного слова прокрутки на время выбора текста
 Entry:          PUSH HL
                 ; выбор основного потока описаний кораблей
-                LD HL, @PreviewShipText.Dominion
+                LD HL, PreviewShipText.Dominion
                 ; проверка селектора потока скимеров
                 DEC A
-                JR NZ, @D3D.PrintPreviewTextRows.SelectedText                   ; переход, если исходный селектор не равен 1, сохранить основной поток
+                JR NZ, .SelectedText                                            ; переход, если исходный селектор не равен 1, сохранить основной поток
 
                 ; выбор потока описаний скимеров
-                LD HL, @PreviewSkimText.Fervest
+                LD HL, PreviewSkimText.Fervest
                 ; чтение компонента строки с передачей его в C поиска
-SelectedText:   LD A, (@D3DPreviewState.RowOperand)
+.SelectedText   LD A, (D3DPreviewState.RowOperand)
                 LD C, A
-                LD A, (@D3DPreviewState.BaseOperand)
+                LD A, (D3DPreviewState.BaseOperand)
                 ; расчёт байтового номера описания без расширения переносом
                 ADD A, C
                 ; поиск записи по исходным LF без проверки допустимого номера
-                CALL @Station.SkipLfRecords.Entry
+                CALL Station.SkipLfRecords.Entry
                 ; извлечение прокрутки в DE, только младший E задаёт число пропускаемых строк
                 POP DE
                 ; задание курсора X=0, Y=8 перед пропуском и печатью
                 LD BC, #0800
                 ; печать выбранного текста с реальным пропуском выровненных строк
-                CALL @Station.PrintFromRow.Entry
+                CALL Station.PrintFromRow.Entry
                 RET
 
                 endmodule

@@ -1,16 +1,16 @@
                 module Text
                 module CheckSecondEntryThreshold
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [сохранённый AF, прямой порог и четыре суффикса](../../Docs/EntryThreshold.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [сохранённый AF, прямой порог и четыре суффикса](../../Docs/EntryThreshold.md)
                 ; -----------------------------------------
-                ; Сравнение порога записи второго набора с признаком L текущего ключа
+                ; сравнение порога записи второго набора с признаком L текущего ключа
                 ; исходная запись 5, файловые смещения #02BB..#02CF
                 ; In:
                 ;   IX - начало необязательного индекса или точки, доступны компоненты индекса соответствующего списка
                 ;   первый набор использует GetEquipIndex, второй SumSecondaryIndex, текущий ключ доступен
                 ;   при обычном возврате точка отсутствует либо свойство c, v, s, k допустимо, действует договор банковых запросов LANG
                 ; Out:
-                ;   без точки HL - H прочитанный порог, L флаги сохранённого ADD HL,DE до банкового вызова
+                ;   без точки HL - H прочитанный порог, L флаги сохранённого ADD HL, DE до банкового вызова
                 ;   без точки DE=A=1 при L характеристики не меньше порога, иначе DE=A=0
                 ;   без точки BC - B=0, C исходный байтовый индекс списка, сохраняемый банковым запросом
                 ;   без точки AF - при успехе F=0 после INC A, при отказе F от CP признака с порогом, Carry=1 и Z=0
@@ -41,14 +41,14 @@ Entry:          EXX
                 ; выбор адреса за одной записью до свойств второго набора
                 LD DE, #CA04
                 ; получение вторичного байтового индекса
-                CALL @Text.SumSecondaryIndex.Entry
+                CALL Text.SumSecondaryIndex.Entry
                 ; выбор прямого чтения порога второго набора
-                LD HL, @Text.CheckSecondEntryThreshold.ReadDirect
-                JP @Text.ParseFieldSuffix.Entry
+                LD HL, Text.CheckSecondEntryThreshold.ReadDirect
+                JP Text.ParseFieldSuffix.Entry
 
                 ; выбор второй базы порогов перед общим сравнением
-ReadDirect:     LD DE, @SecondWeightFactors.Row00.Threshold
-                JR @Text.CheckEquipmentThreshold.CheckAtBase
+ReadDirect:     LD DE, SecondWeightFactors.Row00.Threshold
+                JR Text.CheckEquipmentThreshold.CheckAtBase
 
                 endmodule
                 endmodule

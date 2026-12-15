@@ -1,8 +1,8 @@
                 module Action
                 module ConfigureClass1Link
-                ; Документация [алгоритм и проверка](../../Docs/ActionClass1Link.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionClass1Link.md)
                 ; -----------------------------------------
-                ; Подстановка и условный общий выбор связи со сменой класса на 0 после успеха
+                ; подстановка и условный общий выбор связи со сменой класса на 0 после успеха
                 ; исходная запись 17, адреса 6594..65AC
                 ; In:
                 ;   HL, DE, BC числовых аргументов не задают, AF задаёт входной Carry ранней подстановки, IX указывает доступную FActionRecord
@@ -41,26 +41,26 @@
                 ;   при продолжении после подстановки последний генератор равен Stream0 до общего SelectLink, после его вызова Stream10, поиск и возврат сохраняют результаты этого потока
                 ;   дополнительный шаг Stream0 меняет следующий выбор планировщика, [проверка кадров 8 и 16](../../Docs/ActionRandomInitialization.md#разные-количества-оснащения-перед-вылетом)
                 ; -----------------------------------------
-                ; Применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
-Entry:          CALL @Action.CopyRecordLinkOverride.Entry
+                ; применение исходной подстановки до выбора состояния, ноль разрешён и продолжает обработку.
+Entry:          CALL Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
-                ; Подготовка StateCode=01 перед условным выбором и возможной сменой самого класса.
-                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.WideVectorState
-                ; Обновление Stream0, исходное состояние других потоков сохраняется до общего поиска.
-                CALL @Action.NextRandomWord0.Entry
-                ; Расчёт аппаратно зависимого предиката по новому слову Stream0.
+                ; подготовка StateCode=01 перед условным выбором и возможной сменой самого класса.
+                LD (IX + FActionRecord.StateCode), ActionClass9Const.WideVectorState
+                ; обновление Stream0, исходное состояние других потоков сохраняется до общего поиска.
+                CALL Action.NextRandomWord0.Entry
+                ; расчёт аппаратно зависимого предиката по новому слову Stream0.
                 LD A, R
                 AND H
                 OR L
                 RET NZ                                                          ; выход, если выражение прочитанный R AND H OR L ненулевое, сохранить StateCode=01
 
-                ; Вызов общего выбора с отдельным возвратом, поэтому рамка здесь глубже хвостовых переходов.
-                CALL @Action.ConfigureClass0Link.SelectLink
+                ; вызов общего выбора с отдельным возвратом, поэтому рамка здесь глубже хвостовых переходов.
+                CALL Action.ConfigureClass0Link.SelectLink
                 RET Z                                                           ; выход, если общий выбор вернул Z, сохранить прежний ClassCode
 
-                ; Обновление полного ClassCode до 00 после успешного общего выбора.
-                LD (IX + @FActionRecord.ClassCode), @ActionRandomRecordConst.ClassZero
+                ; обновление полного ClassCode до 00 после успешного общего выбора.
+                LD (IX + FActionRecord.ClassCode), ActionRandomRecordConst.ClassZero
                 RET
 
                 endmodule

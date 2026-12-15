@@ -1,8 +1,8 @@
                 module Station
                 module TryDrawEquipmentList
-                ; Документация [параллельные таблицы, счётчик маркера 80, физические кадры и особый EXX-выход](../../Docs/EquipmentListPanels.md)
+                ; документация [параллельные таблицы, счётчик маркера 80, физические кадры и особый EXX-выход](../../Docs/EquipmentListPanels.md)
                 ; -----------------------------------------
-                ; Условное рисование списка оснащения только при точном указателе в списке
+                ; условное рисование списка оснащения только при точном указателе в списке
                 ; исходная запись 4, файловые смещения #14CC..#14D2
                 ; In:
                 ;   список рисования читаем до исходного ограничителя, при точном указателе DrawEquipmentList действуют его условия
@@ -23,11 +23,11 @@
                 ;   собственный CALL сохраняет возврат 7226 по входному SP−2, TestDrawPointer сохраняет HL по входному SP−4
                 ; -----------------------------------------
                 ; поиск точного адреса рисователя, равный ключ чужого алиаса не подходит
-Entry:          LD DE, @Station.DrawEquipmentList.Entry
-                CALL @Station.TestDrawPointer.Entry
+Entry:          LD DE, Station.DrawEquipmentList.Entry
+                CALL Station.TestDrawPointer.Entry
                 RET NZ                                                          ; выход, если точный указатель DrawEquipmentList отсутствует
 
-                ; JP @Station.DrawEquipmentList.Entry, продолжение в DrawEquipmentList.asm
+                ; JP Station.DrawEquipmentList.Entry, продолжение в DrawEquipmentList.asm
 
                 endmodule
                 endmodule

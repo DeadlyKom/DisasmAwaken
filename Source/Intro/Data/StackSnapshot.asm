@@ -1,5 +1,5 @@
                 module IntroStackSnapshot
-                ; Документация [передача управления станции](../../../Docs/IntroStationTransition.md)
+                ; документация [передача управления станции](../../../Docs/IntroStationTransition.md)
                 assert $ == #65B4
                 ; -----------------------------------------
                 ; исходная физическая запись Value

@@ -1,9 +1,9 @@
                 module Map
                 module ClassifyKeyRegion
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [прямоугольники, числовые признаки и шаг рабочего ключа](../../Docs/WorldSignature.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [прямоугольники, числовые признаки и шаг рабочего ключа](../../Docs/WorldSignature.md)
                 ; -----------------------------------------
-                ; Классификация байтов H и L по трём прямоугольникам и внешней области
+                ; классификация байтов H и L по трём прямоугольникам и внешней области
                 ; исходная запись 7, файловые смещения #2779..#27B9
                 ; In:
                 ;   HL - два независимых беззнаковых байта классифицируемого первого слова
@@ -27,16 +27,16 @@
                 ; проверка верхнего байта на нижнюю границу прямоугольника 0
 Entry:          LD A, H
                 CP #4A
-                JR C, @Map.ClassifyKeyRegion.TryRegion1                         ; переход, если H меньше #4A, проверить область 1
+                JR C, Map.ClassifyKeyRegion.TryRegion1                          ; переход, если H меньше #4A, проверить область 1
 
                 ; проверка исключённой верхней границы H области 0
                 CP #4E
-                JR NC, @Map.ClassifyKeyRegion.TryRegion1                        ; переход, если H не меньше #4E, проверить область 1
+                JR NC, Map.ClassifyKeyRegion.TryRegion1                         ; переход, если H не меньше #4E, проверить область 1
 
                 ; проверка нижней границы L области 0
                 LD A, L
                 CP #36
-                JR C, @Map.ClassifyKeyRegion.TryRegion1                         ; переход, если L меньше #36, проверить область 1
+                JR C, Map.ClassifyKeyRegion.TryRegion1                          ; переход, если L меньше #36, проверить область 1
 
                 ; проверка исключённой верхней границы L области 0
                 CP #3A
@@ -46,16 +46,16 @@ Entry:          LD A, H
                 ; проверка диапазона H области 1
 TryRegion1:     LD A, H
                 CP #47
-                JR C, @Map.ClassifyKeyRegion.TryRegion2                         ; переход, если H меньше #47, проверить область 2
+                JR C, Map.ClassifyKeyRegion.TryRegion2                          ; переход, если H меньше #47, проверить область 2
 
                 ; проверка исключённой верхней границы H области 1
                 CP #4A
-                JR NC, @Map.ClassifyKeyRegion.TryRegion2                        ; переход, если H не меньше #4A, проверить область 2
+                JR NC, Map.ClassifyKeyRegion.TryRegion2                         ; переход, если H не меньше #4A, проверить область 2
 
                 ; проверка нижней границы L области 1
                 LD A, L
                 CP #34
-                JR C, @Map.ClassifyKeyRegion.TryRegion2                         ; переход, если L меньше #34, проверить область 2
+                JR C, Map.ClassifyKeyRegion.TryRegion2                          ; переход, если L меньше #34, проверить область 2
 
                 ; проверка исключённой верхней границы L области 1
                 CP #38

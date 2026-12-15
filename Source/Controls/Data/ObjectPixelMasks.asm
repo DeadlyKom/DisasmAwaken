@@ -1,5 +1,5 @@
                 module ControlsObjectPixelMasks
-                ; Документация [координаты и значки объектов](../../../Docs/ControlsObjectProjection.md)
+                ; документация [координаты и значки объектов](../../../Docs/ControlsObjectProjection.md)
                 assert $ == #E685
                 ; -----------------------------------------
                 ; исходная физическая запись Phase00

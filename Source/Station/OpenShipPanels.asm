@@ -1,9 +1,9 @@
                 module Station
                 module OpenShipPanels
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Сброс выбора и восстановление шести корабельных панелей в исходном порядке
+                ; сброс выбора и восстановление шести корабельных панелей в исходном порядке
                 ; исходная запись 4, файловые смещения #209D..#20C4
                 ; In:
                 ;   условия ResetShipPanelSelection, актуальные индексы рисователей и сохранённые границы всех шести панелей
@@ -30,25 +30,25 @@
                 ; -----------------------------------------
                 ; выбор селектора 0 и сброс корабельного списка до восстановления границ
 Entry:          XOR A
-                CALL @Station.ResetShipPanelSelection.Entry
+                CALL Station.ResetShipPanelSelection.Entry
                 ; восстановление следующей панели в исходной последовательности 30, 29, 28, 25, 27, 26
-                LD HL, @Station.DrawShipTradeConfirmButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawShipTradeConfirmButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 30, 29, 28, 25, 27, 26
-                LD HL, @Station.DrawPurchaseModeButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawPurchaseModeButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 30, 29, 28, 25, 27, 26
-                LD HL, @Station.DrawSaleModeButton.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawSaleModeButton.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 30, 29, 28, 25, 27, 26
-                LD HL, @Station.DrawModelListPanel.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawModelListPanel.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 30, 29, 28, 25, 27, 26
-                LD HL, @Station.DrawModelDescriptionPanel.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawModelDescriptionPanel.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 30, 29, 28, 25, 27, 26
-                LD HL, @Station.DrawShipPreview.Entry
-                JP @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawShipPreview.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

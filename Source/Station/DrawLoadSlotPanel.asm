@@ -1,9 +1,9 @@
                 module Station
                 module DrawLoadSlotPanel
-                ; Физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
-                ; Документация [пять физических строк, сброс наведения и отделение рисунка от дискового действия](../../Docs/SaveSlots.md)
+                ; физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
+                ; документация [пять физических строк, сброс наведения и отделение рисунка от дискового действия](../../Docs/SaveSlots.md)
                 ; -----------------------------------------
-                ; Рамка и пять строк выбора позиции чтения, без выполнения дискового протокола
+                ; рамка и пять строк выбора позиции чтения, без выполнения дискового протокола
                 ; исходная запись 4, файловые смещения #17C7..#17DB
                 ; In:
                 ;   активный LD HL содержит SaveSlotState.LoadIndex, штатно 44, либо первый байт заменён на C9
@@ -29,16 +29,16 @@
                 ; -----------------------------------------
                 ; чтение изменяемого индекса панели позиций чтения
 Entry:          LD HL, #0000
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; обновление строки наведения в FF после нового фона
                 LD A, #FF
-                LD (@PanelHoverState.FromPositionRow), A
+                LD (PanelHoverState.FromPositionRow), A
                 ; запрет автоматического переноса коротких строк выбора
                 XOR A
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; чтение пяти CR-строк С позиции 1..5 для хвостовой печати
-                LD HL, @SaveSlotText.LoadOptions
-                JP @Station.PrintText.Entry
+                LD HL, SaveSlotText.LoadOptions
+                JP Station.PrintText.Entry
 
                 endmodule
                 endmodule

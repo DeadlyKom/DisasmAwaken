@@ -1,9 +1,9 @@
                 module Station
                 module UpdateEquipmentInfo
-                ; Физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
-                ; Документация [LF-описание, сохранённый указатель, полный счётчик и байтовый пропуск](../../Docs/EquipmentInfo.md)
+                ; физические тексты [адреса, записи и управляющие коды](../../Docs/StationPanelTextResources.md)
+                ; документация [LF-описание, сохранённый указатель, полный счётчик и байтовый пропуск](../../Docs/EquipmentInfo.md)
                 ; -----------------------------------------
-                ; Поиск LF-описания оснащения, сохранение его начала и полного числа визуальных строк
+                ; поиск LF-описания оснащения, сохранение его начала и полного числа визуальных строк
                 ; исходная запись 4, файловые смещения #0D72..#0D89
                 ; In:
                 ;   BC содержит сохраняемый для поиска контекст, A и HL входа параметрами не являются
@@ -27,17 +27,17 @@
                 ; -----------------------------------------
                 ; обновление политики печати, ненулевой Style разрешает перенос
 Entry:          LD A, #01
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; поиск TextIndex плюс одного LF от исходного блока документации
                 LD A, #00
-                LD HL, @EquipmentInfoConst.TextBase
-                CALL @Station.SkipLfRecords.Entry
+                LD HL, EquipmentInfoConst.TextBase
+                CALL Station.SkipLfRecords.Entry
                 ; обновление слова начала текста непосредственно в LD HL печатателя
-                LD (@EquipmentInfoState.SourcePointer), HL
+                LD (EquipmentInfoState.SourcePointer), HL
                 ; подсчёт сухих визуальных строк без изменения bitmap
-                CALL @Station.CountTextRows.Entry
+                CALL Station.CountTextRows.Entry
                 ; обновление полного числа строк в операнде действия панели
-                LD (@EquipmentInfoState.LineCount), DE
+                LD (EquipmentInfoState.LineCount), DE
                 RET
 
                 endmodule

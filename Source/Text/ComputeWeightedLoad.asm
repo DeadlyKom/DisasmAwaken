@@ -1,24 +1,24 @@
                 module Text
                 module ComputeWeightedLoad
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [формула суммы, коды масштаба, количества и три операнда](../../Docs/WeightedLoad.md)
-                ; Чтения дополнительного слагаемого за таблицами [проверка](../../Docs/SecondaryContextAliases.md)
-                ; Условные чтения цен груза [адреса и ограничения](../../Docs/CargoField.md#цена-как-условное-дополнительное-слагаемое-загрузки)
-                ; Условные чтения ListedSpeed скимеров [адреса и ограничения](../../Docs/StationTransportTradeTables.md#условные-чтения-скорости-хвостом-расчёта-загрузки)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [формула суммы, коды масштаба, количества и три операнда](../../Docs/WeightedLoad.md)
+                ; чтения дополнительного слагаемого за таблицами [проверка](../../Docs/SecondaryContextAliases.md)
+                ; условные чтения цен груза [адреса и ограничения](../../Docs/CargoField.md#цена-как-условное-дополнительное-слагаемое-загрузки)
+                ; условные чтения ListedSpeed скимеров [адреса и ограничения](../../Docs/StationTransportTradeTables.md#условные-чтения-скорости-хвостом-расчёта-загрузки)
                 ; -----------------------------------------
-                ; Байтовая взвешенная сумма трёх таблиц с добавлением выбранной строки
+                ; байтовая взвешенная сумма трёх таблиц с добавлением выбранной строки
                 ; исходная запись 5, файловые смещения #086F..#08FF
                 ; In:
                 ;   HL - полный шестнадцатибитный индекс строки, к которой прибавляется единица до масштабирования
                 ;   доступны StationCargoScale, количества, множители оснащения и код скимера по #984A
                 ;   LANG в текущем банке доступен для записи трёх самомодифицируемых операндов
                 ; Out:
-                ;   HL - #964F при #984A=#FF, иначе #9829+((ROL8(#984A,2)+#984A) AND #FF)
+                ;   HL - #964F при #984A=#FF, иначе #9829+((ROL8(#984A, 2)+#984A) AND #FF)
                 ;   DE - #9904 при #984A=#FF, иначе байтовое смещение дополнительной записи с нулевым D
                 ;   BC - B=0, C сумма трёх таблиц по модулю 256 до дополнительного слагаемого
-                ;   AF - A сумма с дополнительным слагаемым по модулю 256, F от последнего ADD A,C
+                ;   AF - A сумма с дополнительным слагаемым по модулю 256, F от последнего ADD A, C
                 ;   HL', DE', BC' сохраняются
-                ;   AF' - A'=C, F' от последнего ADD A,C третьего цикла до дополнительного слагаемого
+                ;   AF' - A'=C, F' от последнего ADD A, C третьего цикла до дополнительного слагаемого
                 ;   IX, IY, I и IFF сохраняются, SP равен входному SP+2 после RET
                 ;   SelectedRow, FirstWeight и SecondWeight содержат последние записанные операнды
                 ; Corrupt:
@@ -44,9 +44,9 @@ Entry:          ADD HL, HL
                 LD DE, #9852
                 ADD HL, DE
                 ; обновление операнда SelectedRow, совпавшая строка получает дополнительную единицу
-                LD (@WeightedLoadState.SelectedRow), HL
+                LD (WeightedLoadState.SelectedRow), HL
                 ; выбор 30 кодов масштаба и обнуление байтового накопителя
-                LD HL, @StationCargoScale.Row00.Code
+                LD HL, StationCargoScale.Row00.Code
                 LD A, #1E
                 LD C, #00
                 ; сохранение счётчика строк в альтернативном AF на время расчёта слагаемого
@@ -61,7 +61,7 @@ CargoRow:       EX AF, AF'
                 OR A
                 SBC HL, DE
                 POP HL
-                JR NZ, @Text.ComputeWeightedLoad.ScaleCargo                     ; переход, если адрес строки отличается от выбранного, не прибавлять единицу
+                JR NZ, Text.ComputeWeightedLoad.ScaleCargo                      ; переход, если адрес строки отличается от выбранного, не прибавлять единицу
 
                 ; расчёт выбранного количества с дополнительной единицей, 127 превращается в 128
                 INC A
@@ -72,7 +72,7 @@ ScaleCargo:     INC DE
                 INC HL
                 ; проверка кода масштаба через знаковый результат вычета единицы
                 DEC B
-                JP M, @Text.ComputeWeightedLoad.AddCargo                        ; переход, если код равен 0 либо #81..#FF, добавить количество без деления
+                JP M, Text.ComputeWeightedLoad.AddCargo                         ; переход, если код равен 0 либо #81..#FF, добавить количество без деления
 
                 ; расчёт целой шестнадцатой части количества через четыре вращения и AND #0F
                 RRCA
@@ -82,7 +82,7 @@ ScaleCargo:     INC DE
                 AND #0F
                 ; проверка кода 1, для него сохраняется частное от деления на 16
                 DEC B
-                JP M, @Text.ComputeWeightedLoad.AddCargo                        ; переход, если код масштаба равен 1, добавить шестнадцатую часть количества
+                JP M, Text.ComputeWeightedLoad.AddCargo                         ; переход, если код масштаба равен 1, добавить шестнадцатую часть количества
 
                 ; обнуление вклада при коде масштаба 2..#80
                 XOR A
@@ -92,23 +92,23 @@ AddCargo:       ADD A, C
                 EX AF, AF'
                 ; проверка числа оставшихся строк первого набора
                 DEC A
-                JP NZ, @Text.ComputeWeightedLoad.CargoRow                       ; переход, если обработаны не все 30 строк первого набора
+                JP NZ, Text.ComputeWeightedLoad.CargoRow                        ; переход, если обработаны не все 30 строк первого набора
 
                 ; выбор 30 байтовых множителей с шагом два и 30 кодов количества
-                LD HL, @EquipmentWeights.Row00.Weight
-                LD DE, @EquipmentListData.Quantities
+                LD HL, EquipmentWeights.Row00.Weight
+                LD DE, EquipmentListData.Quantities
                 LD A, #1E
 WeightRow:      EX AF, AF'
                 LD A, (DE)
                 INC DE
                 ; проверка старшего разряда кода количества
                 OR A
-                JP P, @Text.ComputeWeightedLoad.SetWeight                       ; переход, если бит 7 кода снят, использовать исходное количество
+                JP P, Text.ComputeWeightedLoad.SetWeight                        ; переход, если бит 7 кода снят, использовать исходное количество
 
                 ; декодирование количества с установленным битом 7, #FF становится 0
                 CPL
                 ; обновление операнда FirstWeight для повторных сложений
-SetWeight:      LD (@WeightedLoadState.FirstWeight), A
+SetWeight:      LD (WeightedLoadState.FirstWeight), A
                 LD B, (HL)
                 INC HL
                 INC HL
@@ -116,7 +116,7 @@ SetWeight:      LD (@WeightedLoadState.FirstWeight), A
                 XOR A
                 ; расчёт произведения повторными сложениями по модулю 256, B=0 даёт 256 шагов и тот же ноль
 Multiply:       ADD A, #00
-                DJNZ @Text.ComputeWeightedLoad.Multiply
+                DJNZ Text.ComputeWeightedLoad.Multiply
 
                 ; накопление взвешенного вклада второго набора
                 ADD A, C
@@ -124,23 +124,23 @@ Multiply:       ADD A, #00
                 EX AF, AF'
                 ; проверка числа оставшихся строк второго набора
                 DEC A
-                JP NZ, @Text.ComputeWeightedLoad.WeightRow                      ; переход, если обработаны не все 30 строк второго набора
+                JP NZ, Text.ComputeWeightedLoad.WeightRow                       ; переход, если обработаны не все 30 строк второго набора
 
                 ; выбор 14 множителей с шагом два и 14 кодов количества третьего набора
-                LD HL, @SecondWeightFactors.Row00.Factor
-                LD DE, @SecondaryEquipmentData.Quantities
+                LD HL, SecondWeightFactors.Row00.Factor
+                LD DE, SecondaryEquipmentData.Quantities
                 LD A, #0E
 SecondRow:      EX AF, AF'
                 LD A, (DE)
                 INC DE
                 ; проверка старшего разряда кода количества третьего набора
                 OR A
-                JP P, @Text.ComputeWeightedLoad.SetSecond                       ; переход, если бит 7 кода снят, использовать исходное количество
+                JP P, Text.ComputeWeightedLoad.SetSecond                        ; переход, если бит 7 кода снят, использовать исходное количество
 
                 ; декодирование количества третьего набора через инверсию
                 CPL
                 ; обновление операнда SecondWeight перед третьим циклом умножения
-SetSecond:      LD (@WeightedLoadState.SecondWeight), A
+SetSecond:      LD (WeightedLoadState.SecondWeight), A
                 LD B, (HL)
                 INC HL
                 INC HL
@@ -148,7 +148,7 @@ SetSecond:      LD (@WeightedLoadState.SecondWeight), A
                 XOR A
                 ; расчёт произведения третьего набора повторными сложениями
 MultiplySecond: ADD A, #00
-                DJNZ @Text.ComputeWeightedLoad.MultiplySecond
+                DJNZ Text.ComputeWeightedLoad.MultiplySecond
 
                 ; накопление взвешенного вклада третьего набора
                 ADD A, C
@@ -156,24 +156,24 @@ MultiplySecond: ADD A, #00
                 EX AF, AF'
                 ; проверка числа оставшихся строк третьего набора
                 DEC A
-                JP NZ, @Text.ComputeWeightedLoad.SecondRow                      ; переход, если обработаны не все 14 строк третьего набора
+                JP NZ, Text.ComputeWeightedLoad.SecondRow                       ; переход, если обработаны не все 14 строк третьего набора
 
                 ; чтение кода дополнительной записи, #FF означает отсутствие слагаемого
-                LD A, (@CurrentModels.SkimmerIndex)
+                LD A, (CurrentModels.SkimmerIndex)
                 INC A
-                JR Z, @Text.ComputeWeightedLoad.AddOption                       ; переход, если код дополнительной записи равен #FF, прибавить ноль
+                JR Z, Text.ComputeWeightedLoad.AddOption                        ; переход, если код дополнительной записи равен #FF, прибавить ноль
 
                 ; восстановление исходного кода после проверки #FF
                 DEC A
                 LD E, A
-                ; расчёт ROL8(код,2), переносимые старшие разряды сохраняются в младших
+                ; расчёт ROL8(код, 2), переносимые старшие разряды сохраняются в младших
                 RLCA
                 RLCA
-                ; расчёт байтового смещения как ROL8(код,2)+код, это не общее умножение на пять
+                ; расчёт байтового смещения как ROL8(код, 2)+код, это не общее умножение на пять
                 ADD A, E
                 LD E, A
                 LD D, #00
-                LD HL, @StationSkimmerTradeRows.Skimmer0.LoadAddend
+                LD HL, StationSkimmerTradeRows.Skimmer0.LoadAddend
                 ; расчёт адреса дополнительного байта относительно #9829
                 ADD HL, DE
                 LD A, (HL)

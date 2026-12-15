@@ -1,9 +1,9 @@
                 module Text
                 module ReadFieldUpperR
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [композиция ReadBank4SecondaryFields и PushExpressionWord](../../Docs/ExpressionPushes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [композиция ReadBank4SecondaryFields и PushExpressionWord](../../Docs/ExpressionPushes.md)
                 ; -----------------------------------------
-                ; Получение результата через ReadBank4SecondaryFields и запись слова в стек выражений
+                ; получение результата через ReadBank4SecondaryFields и запись слова в стек выражений
                 ; исходная запись 5, файловые смещения #02EA..#02EF
                 ; In:
                 ;   HL' - адрес следующих двух доступных для записи байтов стека выражений, без перекрытия текущего кода и CPU-стека
@@ -25,9 +25,9 @@
                 ;   если читатель передаёт управление SkipLine вместо возврата, запись результата не достигается
                 ; -----------------------------------------
                 ; получение результата DE через ReadBank4SecondaryFields с его исходными побочными эффектами
-Entry:          CALL @Text.ReadBank4SecondaryFields.Entry
+Entry:          CALL Text.ReadBank4SecondaryFields.Entry
                 ; добавление слова DE через общий PushExpressionWord, новый CALL не создаётся
-                JP @Text.PushExpressionWord.Entry
+                JP Text.PushExpressionWord.Entry
 
                 endmodule
                 endmodule

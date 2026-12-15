@@ -1,9 +1,9 @@
                 module Station
                 module DrawVariantPanel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [установка callback, тактовая маска, геометрия указателя и два банковых контекста](../../Docs/PeriodicVariants.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [установка callback, тактовая маска, геометрия указателя и два банковых контекста](../../Docs/PeriodicVariants.md)
                 ; -----------------------------------------
-                ; Рисование полосовой панели, установка периодического callback и подготовка ресурсов вариантов
+                ; рисование полосовой панели, установка периодического callback и подготовка ресурсов вариантов
                 ; исходная запись 4, файловые смещения #1B38..#1B68
                 ; In:
                 ;   VariantPanelState.ItemIndex задаёт индекс FInterfaceItem для полосовой рамки, банк станции 0 выбран
@@ -39,36 +39,36 @@
                 ; чтение исходного изменяемого индекса записи панели
 Entry:          LD HL, #0000
                 ; настройка шести операндов полосовой рамки по текущему FillMode
-                CALL @Station.SetBandFillMode.Entry
+                CALL Station.SetBandFillMode.Entry
                 ; рисование панели и заголовка с настоящим HALT вложенного рисователя
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; восстановление обычных операндов рамки для последующих элементов
-                CALL @Station.ResetBandMode.Entry
+                CALL Station.ResetBandMode.Entry
                 ; проверка текущей геометрии после рисунка для выбора периодической цели
-                LD HL, (@VariantPanelState.ItemIndex)
-                CALL @Station.CheckItemRect.Entry
+                LD HL, (VariantPanelState.ItemIndex)
+                CALL Station.CheckItemRect.Entry
                 ; подготовка EmptyCallback для неподходящей геометрии
-                LD HL, @Station.EmptyCallback.Entry
-                JR NC, @Station.DrawVariantPanel.StoreCallback                  ; переход, если CheckItemRect не установил Carry, сохранить EmptyCallback
+                LD HL, Station.EmptyCallback.Entry
+                JR NC, Station.DrawVariantPanel.StoreCallback                   ; переход, если CheckItemRect не установил Carry, сохранить EmptyCallback
 
                 ; выбор периодического обновления для принятой геометрии панели
-                LD HL, @Station.UpdateVariantPanel.Entry
+                LD HL, Station.UpdateVariantPanel.Entry
                 ; запись выбранного адреса в операнд периодического CALL главного цикла
-StoreCallback:  LD (@MenuCommandState.PeriodicCall), HL
-                CALL @Station.GetSelectedVariantCount.Entry
+StoreCallback:  LD (MenuCommandState.PeriodicCall), HL
+                CALL Station.GetSelectedVariantCount.Entry
                 RET Z                                                           ; выход, если количество вариантов равно нулю, ресурсные операнды не менять
 
                 ; сохранение количества в AF' на время выбора KARTA
                 EX AF, AF'
                 ; выбор банка KARTA с сохранением текущего бита отображаемого экрана
-                LD A, @SystemNameConst.MapPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, SystemNameConst.MapPage
+                CALL Station.SelectRamBank.Entry
                 ; возврат количества в A перед подготовкой ровно нужных ресурсов
                 EX AF, AF'
-                CALL @Map.PrepareVariantResources.Entry
+                CALL Map.PrepareVariantResources.Entry
                 ; возврат банка станции с сохранением текущего показа базового либо теневого экрана
-                LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectRamBank.Entry
+                LD A, StationIrqConst.StationPage
+                CALL Station.SelectRamBank.Entry
                 RET
 
                 endmodule

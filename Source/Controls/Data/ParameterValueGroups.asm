@@ -1,6 +1,6 @@
                 module ParameterValueGroups
-                ; Документация [группы исходных шаблонов](../../../Docs/ControlsParameterTables.md)
-                assert $ == @ControlsParameterTablesConst.ValueTemplates
+                ; документация [группы исходных шаблонов](../../../Docs/ControlsParameterTables.md)
+                assert $ == ControlsParameterTablesConst.ValueTemplates
                 ; -----------------------------------------
                 ; исходная физическая запись Group0
 Group0:         FParameterValueGroup {

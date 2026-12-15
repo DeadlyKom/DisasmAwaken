@@ -1,8 +1,8 @@
                 module Action
                 module RequestMissile1
-                ; Документация [запросы запуска ракет](../../Docs/ActionMissileRequests.md)
+                ; документация [запросы запуска ракет](../../Docs/ActionMissileRequests.md)
                 ; -----------------------------------------
-                ; Условный запрос запуска по Target1 с переходом в общий хвост
+                ; условный запрос запуска по Target1 с переходом в общий хвост
                 ; исходная запись 17, перенесённое ядро банка 5, адреса 7075..7087
                 ; In:
                 ;   HL, DE и BC числовых аргументов не задают, входной Z допускает обработку только при Z=1
@@ -24,21 +24,21 @@
                 ;   при обоих предварительных отказах 7FFD получает 11 и 10, очередь может молча отклонить сообщение
                 ;   точная стоимость R и содержимое временных рамок стека в родительской модели отдельно не проверяются
                 ; -----------------------------------------
-                ; Проверка допуска клавиатурного диспетчера по входному Z.
+                ; проверка допуска клавиатурного диспетчера по входному Z.
 Entry:          RET NZ                                                          ; выход, если Z сброшен, запрос Target1 не обрабатывать
 
-                ; Проверка захвата Target1 и наличия запаса через общий предварительный допуск.
-                LD A, (@ActionMissileTargets.Value.Target1)
-                CALL @Action.CheckMissileLaunch.Entry
+                ; проверка захвата Target1 и наличия запаса через общий предварительный допуск.
+                LD A, (ActionMissileTargets.Value.Target1)
+                CALL Action.CheckMissileLaunch.Entry
                 RET Z                                                           ; выход, если код цели отсутствует или выбранный запас равен нулю
 
-                ; Сохранение кода цели в C и снятие Target1 до попытки выделения слота.
-                LD A, (@ActionMissileTargets.Value.Target1)
+                ; сохранение кода цели в C и снятие Target1 до попытки выделения слота.
+                LD A, (ActionMissileTargets.Value.Target1)
                 LD C, A
                 LD A, #FF
-                LD (@ActionMissileTargets.Value.Target1), A
-                ; Продолжение по общему хвосту создания, поправки состояния и списания запаса.
-                JR @Action.CompleteMissileLaunch.Entry
+                LD (ActionMissileTargets.Value.Target1), A
+                ; продолжение по общему хвосту создания, поправки состояния и списания запаса.
+                JR Action.CompleteMissileLaunch.Entry
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Action
                 module HandleLinkedPhaseState
-                ; Документация [алгоритм и проверка](../../Docs/ActionLinkedPhaseState.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionLinkedPhaseState.md)
                 ; -----------------------------------------
-                ; Обновление связанной записи с отдельным случайным окном и шагом третьей фазы
+                ; обновление связанной записи с отдельным случайным окном и шагом третьей фазы
                 ; исходная запись 17, адреса F289..F355
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает FActionRecord с полями связанного и фазового состояний
@@ -68,42 +68,42 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Проверка существования связи, только исходный FF после INC становится нулём.
-Entry:          LD A, (IX + @FActionRecord.LinkedIndex)
+                ; проверка существования связи, только исходный FF после INC становится нулём.
+Entry:          LD A, (IX + FActionRecord.LinkedIndex)
                 INC A
-                JR NZ, @Action.HandleLinkedPhaseState.CheckLinked               ; переход, если LinkedIndex не равен FF, проверить существующую связь
+                JR NZ, .CheckLinked                                             ; переход, если LinkedIndex не равен FF, проверить существующую связь
 
-                ; Проверка R перед поиском новой связи, порог этого состояния равен 7E.
+                ; проверка R перед поиском новой связи, порог этого состояния равен 7E.
                 LD A, R
-                CP @ActionLinkedPhaseConst.ListRMin
-CheckList:      JR C, @Action.HandleLinkedPhaseState.RefreshClass               ; переход, если прочитанный R меньше 7E, обновить класс без поиска кандидата
+                CP ActionLinkedPhaseConst.ListRMin
+.CheckList      JR C, .RefreshClass                                             ; переход, если прочитанный R меньше 7E, обновить класс без поиска кандидата
 
-                CALL @Action.CheckCandidateListReady.Entry
-                JR Z, @Action.HandleLinkedPhaseState.RefreshClass               ; переход, если допуск списка вернул Z, обновить класс без выбора кандидата
+                CALL Action.CheckCandidateListReady.Entry
+                JR Z, .RefreshClass                                             ; переход, если допуск списка вернул Z, обновить класс без выбора кандидата
 
-                ; Поиск ближайшего кандидата с сохранением исходного поведения старого результата.
-                CALL @Action.FindNearestListedRecord.Entry
-                ; Обновление State0E и связи найденным либо сохранённым результатом дочернего поиска.
-                LD (IX + @FActionRecord.StateCode), @ActionLinkedPhaseConst.LinkedState
-                LD (IX + @FActionRecord.LinkedIndex), A
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; поиск ближайшего кандидата с сохранением исходного поведения старого результата.
+                CALL Action.FindNearestListedRecord.Entry
+                ; обновление State0E и связи найденным либо сохранённым результатом дочернего поиска.
+                LD (IX + FActionRecord.StateCode), ActionLinkedPhaseConst.LinkedState
+                LD (IX + FActionRecord.LinkedIndex), A
+                JP Action.PrepareObjectOffsetTransform.Entry
 
-                ; Обновление класса и повторная проверка фактически изменённой связи.
-RefreshClass:   CALL @Action.DispatchRecordClass.Entry
-                LD A, (IX + @FActionRecord.LinkedIndex)
+                ; обновление класса и повторная проверка фактически изменённой связи.
+.RefreshClass   CALL Action.DispatchRecordClass.Entry
+                LD A, (IX + FActionRecord.LinkedIndex)
                 INC A
-                JP NZ, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если после диспетчера LinkedIndex не равен FF, продолжить общий расчёт
+                JP NZ, Action.PrepareObjectOffsetTransform.Entry                ; переход, если после диспетчера LinkedIndex не равен FF, продолжить общий расчёт
 
-                ; Проверка сохранённого состояния против собственного State05 перед косвенным хвостом.
-                LD A, (IX + @FActionRecord.SavedStateCode)
-                CP @ActionLinkedPhaseConst.OwnState
-                JP Z, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если SavedStateCode равен 5, не вызывать этот же обработчик повторно
+                ; проверка сохранённого состояния против собственного State05 перед косвенным хвостом.
+                LD A, (IX + FActionRecord.SavedStateCode)
+                CP ActionLinkedPhaseConst.OwnState
+                JP Z, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если SavedStateCode равен 5, не вызывать этот же обработчик повторно
 
-                ; Расчёт адреса следующего обработчика с исходным байтовым оборачиванием SLA.
-SelectSaved:    SLA A
+                ; расчёт адреса следующего обработчика с исходным байтовым оборачиванием SLA.
+.SelectSaved    SLA A
                 LD L, A
                 LD H, #00
-                LD DE, @ActionObjectStateHandlers.State00
+                LD DE, ActionObjectStateHandlers.State00
                 ADD HL, DE
                 LD A, (HL)
                 INC HL
@@ -111,94 +111,94 @@ SelectSaved:    SLA A
                 LD L, A
                 JP (HL)
 
-                ; Проверка EffectReserve перед случайными действиями связанной записи.
-CheckLinked:    LD A, (IX + @FActionRecord.EffectReserve)
-                CP @ActionLinkedPhaseConst.ParameterLimit
-                JP NC, @Action.HandleLinkedPhaseState.PrepareLinked             ; переход, если EffectReserve не меньше 23, сразу подготовить связь
+                ; проверка EffectReserve перед случайными действиями связанной записи.
+.CheckLinked    LD A, (IX + FActionRecord.EffectReserve)
+                CP ActionLinkedPhaseConst.ParameterLimit
+                JP NC, .PrepareLinked                                           ; переход, если EffectReserve не меньше 23, сразу подготовить связь
 
-                ; Проверка одного значения R с сохранением в C для второй границы.
+                ; проверка одного значения R с сохранением в C для второй границы.
                 LD A, R
-                CP @ActionLinkedPhaseConst.EffectRMin
+                CP ActionLinkedPhaseConst.EffectRMin
                 LD C, A
-                JR C, @Action.HandleLinkedPhaseState.CheckSpawn                 ; переход, если прочитанный R меньше 64, проверить окно класса 19
+                JR C, .CheckSpawn                                               ; переход, если прочитанный R меньше 64, проверить окно класса 19
 
-                LD A, (IX + @FActionRecord.ClassCode)
-                CP @ActionLinkedPhaseConst.Class8
-                JR Z, @Action.HandleLinkedPhaseState.CheckSpawn                 ; переход, если полный ClassCode равен 8, не устанавливать State06
+                LD A, (IX + FActionRecord.ClassCode)
+                CP ActionLinkedPhaseConst.Class8
+                JR Z, .CheckSpawn                                               ; переход, если полный ClassCode равен 8, не устанавливать State06
 
-                CP @ActionLinkedPhaseConst.Class9
-                JR Z, @Action.HandleLinkedPhaseState.CheckSpawn                 ; переход, если полный ClassCode равен 9, не устанавливать State06
+                CP ActionLinkedPhaseConst.Class9
+                JR Z, .CheckSpawn                                               ; переход, если полный ClassCode равен 9, не устанавливать State06
 
-                ; Обновление StateCode до 6 после старшего случайного допуска.
-                LD (IX + @FActionRecord.StateCode), @ActionLinkedPhaseConst.EffectState
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; обновление StateCode до 6 после старшего случайного допуска.
+                LD (IX + FActionRecord.StateCode), ActionLinkedPhaseConst.EffectState
+                JP Action.PrepareObjectOffsetTransform.Entry
 
-                ; Проверка нижней включённой границы R>=28 для создания класса 19, направление отличается от State02.
-CheckSpawn:     LD A, C
-                CP @ActionLinkedPhaseConst.SpawnRMin
-                JR C, @Action.HandleLinkedPhaseState.PrepareLinked              ; переход, если тот же R меньше 28, пропустить создание и подготовить связь
+                ; проверка нижней включённой границы R>=28 для создания класса 19, направление отличается от State02.
+.CheckSpawn     LD A, C
+                CP ActionLinkedPhaseConst.SpawnRMin
+                JR C, .PrepareLinked                                            ; переход, если тот же R меньше 28, пропустить создание и подготовить связь
 
-                ; Проверка полных классов, исключённых из попытки класса 19.
-                LD A, (IX + @FActionRecord.ClassCode)
-                CP @ActionLinkedPhaseConst.Class3
-                JR Z, @Action.HandleLinkedPhaseState.PrepareLinked              ; переход, если ClassCode равен 3, пропустить создание класса 19
+                ; проверка полных классов, исключённых из попытки класса 19.
+                LD A, (IX + FActionRecord.ClassCode)
+                CP ActionLinkedPhaseConst.Class3
+                JR Z, .PrepareLinked                                            ; переход, если ClassCode равен 3, пропустить создание класса 19
 
-                CP @ActionLinkedPhaseConst.Class2
-                JR Z, @Action.HandleLinkedPhaseState.PrepareLinked              ; переход, если ClassCode равен 2, пропустить создание класса 19
+                CP ActionLinkedPhaseConst.Class2
+                JR Z, .PrepareLinked                                            ; переход, если ClassCode равен 2, пропустить создание класса 19
 
-                CP @ActionLinkedPhaseConst.Class8
-                JR NZ, @Action.HandleLinkedPhaseState.SpawnClass19              ; переход, если ClassCode не равен 8, вызвать общий создатель класса 19
+                CP ActionLinkedPhaseConst.Class8
+                JR NZ, .SpawnClass19                                            ; переход, если ClassCode не равен 8, вызвать общий создатель класса 19
 
-                ; Проверка бита 2 запроса полного класса 8 перед общим создателем.
-                BIT 2, (IX + @FActionRecord.ReuseByte)
-                JR NZ, @Action.HandleLinkedPhaseState.PrepareLinked             ; переход, если бит 2 ReuseByte установлен, пропустить попытку класса 19
+                ; проверка бита 2 запроса полного класса 8 перед общим создателем.
+                BIT 2, (IX + FActionRecord.ReuseByte)
+                JR NZ, .PrepareLinked                                           ; переход, если бит 2 ReuseByte установлен, пропустить попытку класса 19
 
-                ; Создание класса 19 по младшему двухбитовому счётчику с исходными изменениями списка.
-SpawnClass19:   CALL @Action.CreateCargoAndUpdateList.Entry
-                LD A, (IX + @FActionRecord.ClassCode)
-                CP @ActionLinkedPhaseConst.Class8
-                JP Z, @Action.PrepareObjectOffsetTransform.Entry                ; переход, если полный ClassCode равен 8, сохранить состояние после попытки
+                ; создание класса 19 по младшему двухбитовому счётчику с исходными изменениями списка.
+.SpawnClass19   CALL Action.CreateCargoAndUpdateList.Entry
+                LD A, (IX + FActionRecord.ClassCode)
+                CP ActionLinkedPhaseConst.Class8
+                JP Z, Action.PrepareObjectOffsetTransform.Entry                 ; переход, если полный ClassCode равен 8, сохранить состояние после попытки
 
-                ; Обновление State0F для остальных полных классов независимо от выделения ребёнка.
-                LD (IX + @FActionRecord.StateCode), @ActionLinkedPhaseConst.PhaseState
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; обновление State0F для остальных полных классов независимо от выделения ребёнка.
+                LD (IX + FActionRecord.StateCode), ActionLinkedPhaseConst.PhaseState
+                JP Action.PrepareObjectOffsetTransform.Entry
 
-                ; Подготовка указателя цели и кэша Components без загрузки выбранных глобальных векторных слов.
-PrepareLinked:  CALL @Action.PrepareLinkedRecordContext.Entry
-                JR NZ, @Action.HandleLinkedPhaseState.CheckCounter              ; переход, если подготовленный контекст доступен, проверить MissileDelay
+                ; подготовка указателя цели и кэша Components без загрузки выбранных глобальных векторных слов.
+.PrepareLinked  CALL Action.PrepareLinkedRecordContext.Entry
+                JR NZ, .CheckCounter                                            ; переход, если подготовленный контекст доступен, проверить MissileDelay
 
-                ; Обновление LinkedIndex до FF при недоступной подготовленной записи.
-                LD (IX + @FActionRecord.LinkedIndex), @ActionLinkedPhaseConst.NoLink
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; обновление LinkedIndex до FF при недоступной подготовленной записи.
+                LD (IX + FActionRecord.LinkedIndex), ActionLinkedPhaseConst.NoLink
+                JP Action.PrepareObjectOffsetTransform.Entry
 
-                ; Проверка результата DEC MissileDelay до записи и возможного общего создания класса 17.
-CheckCounter:   LD A, (IX + @FActionRecord.MissileDelay)
+                ; проверка результата DEC MissileDelay до записи и возможного общего создания класса 17.
+.CheckCounter   LD A, (IX + FActionRecord.MissileDelay)
                 DEC A
-                JP M, @Action.HandleLinkedPhaseState.SpawnClass9                ; переход, если результат DEC отрицателен, сохранить прежний MissileDelay
+                JP M, .SpawnClass9                                              ; переход, если результат DEC отрицателен, сохранить прежний MissileDelay
 
-                ; Обновление MissileDelay неотрицательным результатом декремента.
-                LD (IX + @FActionRecord.MissileDelay), A
-                JP Z, @Action.CreateMissileAndContinueOffsets.Entry             ; переход, если результат DEC равен нулю, вызвать общий класс 17
+                ; обновление MissileDelay неотрицательным результатом декремента.
+                LD (IX + FActionRecord.MissileDelay), A
+                JP Z, Action.CreateMissileAndContinueOffsets.Entry              ; переход, если результат DEC равен нулю, вызвать общий класс 17
 
-                ; Создание класса 9 проверяется только после подготовки связи и допуска счётчика.
-SpawnClass9:    CALL @Action.SpawnClass9ForClass8.Entry
-                LD A, (IX + @FActionRecord.ClassCode)
-                CP @ActionLinkedPhaseConst.Class8
-                JP Z, @Action.AcquireLinkAndApplyOffsets.Entry                  ; переход, если полный ClassCode равен 8, выполнить State12 и локальный возвратный хвост
+                ; создание класса 9 проверяется только после подготовки связи и допуска счётчика.
+.SpawnClass9    CALL Action.SpawnClass9ForClass8.Entry
+                LD A, (IX + FActionRecord.ClassCode)
+                CP ActionLinkedPhaseConst.Class8
+                JP Z, Action.AcquireLinkAndApplyOffsets.Entry                   ; переход, если полный ClassCode равен 8, выполнить State12 и локальный возвратный хвост
 
-                ; Обновление третьей фазы и счётчика направления настоящим отдельным фазовым помощником.
-                CALL @Action.StepRandomizedThirdPhase.Entry
-                ; Подготовка противоположно ориентированных аргументов из кэша текущей записи и уже существующих глобальных Input0/1/2.
-LoadMotion:     LD DE, (@ActionPatchedVectorState.Input0)
-                LD BC, (@ActionPatchedVectorState.Input1)
-                LD HL, (@ActionLinkedContextState.Component0)
+                ; обновление третьей фазы и счётчика направления настоящим отдельным фазовым помощником.
+                CALL Action.StepRandomizedThirdPhase.Entry
+                ; подготовка противоположно ориентированных аргументов из кэша текущей записи и уже существующих глобальных Input0/1/2.
+.LoadMotion     LD DE, (ActionPatchedVectorState.Input0)
+                LD BC, (ActionPatchedVectorState.Input1)
+                LD HL, (ActionLinkedContextState.Component0)
                 EXX
-                LD HL, (@ActionLinkedContextState.Component1)
-                LD DE, (@ActionLinkedContextState.Component2)
-                LD BC, (@ActionPatchedVectorState.Input2)
+                LD HL, (ActionLinkedContextState.Component1)
+                LD DE, (ActionLinkedContextState.Component2)
+                LD BC, (ActionPatchedVectorState.Input2)
                 EXX
-                ; Продолжение по общему CheckMotion состояния 02 без новой возвратной рамки.
-                JP @Action.HandleLinkedTargetState.CheckMotion
+                ; продолжение по общему CheckMotion состояния 02 без новой возвратной рамки.
+                JP Action.HandleLinkedTargetState.CheckMotion
 
                 endmodule
                 endmodule

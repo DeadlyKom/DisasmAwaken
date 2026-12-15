@@ -1,8 +1,8 @@
                 module Controls
                 module WriteLegacyDiskPort
-                ; Документация [старое чтение секторов, распаковка и восстановление полётного контекста](../../Docs/ControlsLegacyLoadChain.md)
+                ; документация [старое чтение секторов, распаковка и восстановление полётного контекста](../../Docs/ControlsLegacyLoadChain.md)
                 ; -----------------------------------------
-                ; Подготовка ROM-входа вывода байта в порт
+                ; подготовка ROM-входа вывода байта в порт
                 ; исходная запись 23, согласованные адреса старой копии, фактический перенос игрой неизвестен, адреса 5ED2..5ED5
                 ; In:
                 ;   BC, адрес порта, AF, байт A, на CPU-стеке внешний адрес возврата, доступно переключение ROM
@@ -13,9 +13,9 @@
                 ; Note:
                 ;   в четырёх проверенных ROM по 2A53 находятся ED 79 C9, общего сервиса 3D13 нет
                 ; -----------------------------------------
-                ; Выбор ROM-процедуры, выполняющей OUT (C), A.
-Entry:          LD IX, @TrDosLegacy.PortOutput
-                ; JP @Controls.CallLegacyDosRom.Entry, продолжение в CallLegacyDosRom.asm
+                ; выбор ROM-процедуры, выполняющей OUT (C), A.
+Entry:          LD IX, TrDosLegacy.PortOutput
+                ; JP Controls.CallLegacyDosRom.Entry, продолжение в CallLegacyDosRom.asm
 
                 endmodule
                 endmodule

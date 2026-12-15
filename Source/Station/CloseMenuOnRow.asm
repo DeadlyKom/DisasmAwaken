@@ -1,9 +1,9 @@
                 module Station
                 module CloseMenuOnRow
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [выбор команды, фильтр закрытия и сохранение геометрии](../../Docs/MenuCommands.md)
                 ; -----------------------------------------
-                ; Удаление элемента при совпадении строки указателя и текстового начала
+                ; удаление элемента при совпадении строки указателя и текстового начала
                 ; исходная запись 4, файловые смещения #685E..#6872
                 ; In:
                 ;   DE - индекс удаляемого элемента, действует договор DropItemDraw
@@ -31,7 +31,7 @@ Entry:          LD A, (#6308)
                 SRL A
                 LD C, A
                 ; чтение младшего байта пиксельного начала текстового окна
-                LD A, (@TextWindow.OriginYLow)
+                LD A, (TextWindow.OriginYLow)
                 ; расчёт символьной строки текстового начала
                 SRL A
                 SRL A
@@ -40,7 +40,7 @@ Entry:          LD A, (#6308)
                 CP C
                 RET NZ                                                          ; выход, если строки не совпали, элемент не удалять
 
-                ; JP @Station.DropItemDraw.Entry, продолжение в DropItemDraw.asm
+                ; JP Station.DropItemDraw.Entry, продолжение в DropItemDraw.asm
 
                 endmodule
                 endmodule

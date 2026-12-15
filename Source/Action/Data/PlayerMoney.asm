@@ -1,5 +1,5 @@
                 module ActionPlayerMoney
-                ; Документация [перенос полей игрока](../../../Docs/ActionTransferredPlayerFields.md)
+                ; документация [перенос полей игрока](../../../Docs/ActionTransferredPlayerFields.md)
                 assert $ == #9BD0
                 ; -----------------------------------------
                 ; исходная физическая запись Initial

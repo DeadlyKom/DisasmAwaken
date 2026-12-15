@@ -1,8 +1,8 @@
                 module Station
                 module SetAllFilledBandMode
-                ; Документация [заполненная одиннадцатая строка полосовой рамки](../../Docs/StationAllFilledBand.md)
+                ; документация [заполненная одиннадцатая строка полосовой рамки](../../Docs/StationAllFilledBand.md)
                 ; -----------------------------------------
-                ; Настройка заполненной рамки с заполнением одиннадцатой строки
+                ; настройка заполненной рамки с заполнением одиннадцатой строки
                 ; исходная запись 4, станционный банк 0, адреса CCAA..CCAE
                 ; In:
                 ;   AF задаёт входной Carry, бит 0 StationRaster.FillMode выбирает обычный режим при единице
@@ -19,10 +19,10 @@
                 ;   общий вход ReadFillMode пропускает загрузку SetOutlinePattern в DE
                 ;   штатный вызов CCAA пока не установлен
                 ; -----------------------------------------
-                ; Выбор заполненного узора для одиннадцатой строки рамки.
-Entry:          LD DE, @Station.SetCutoutPattern.Entry
-                ; Передача выбранного узора общей проверке режима.
-                JR @Station.SetBandFillMode.ReadFillMode
+                ; выбор заполненного узора для одиннадцатой строки рамки.
+Entry:          LD DE, Station.SetCutoutPattern.Entry
+                ; передача выбранного узора общей проверке режима.
+                JR Station.SetBandFillMode.ReadFillMode
 
                 endmodule
                 endmodule

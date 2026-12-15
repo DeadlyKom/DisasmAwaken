@@ -1,4 +1,6 @@
 """Физические указатели состояний EF50..EF7B перед кодом EF7C."""
+import re
+
 from PreviewSceneTables import render as render_records, parse as parse_records
 
 FIELDS = (('Handler', 2, 'адрес обработчика состояния'),)
@@ -75,5 +77,5 @@ def render(source):
 
 def parse(text):
     for address, name in KNOWN_HANDLERS.items():
-        text = text.replace('@'+name, '#'+format(address, '04X'))
+        text = re.sub(r'@?' + re.escape(name) + r'(?![\w.])', '#'+format(address, '04X'), text)
     return parse_records(text, TABLE, 0x6000)

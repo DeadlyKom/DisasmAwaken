@@ -1,8 +1,8 @@
                 module Action
                 module CheckMissileLaunch
-                ; Документация [проверка перед пуском](../../Docs/ActionMissileLaunch.md)
+                ; документация [проверка перед пуском](../../Docs/ActionMissileLaunch.md)
                 ; -----------------------------------------
-                ; Проверка кода захваченной цели и остатка ракет, очистка трёх захватов при пустом запасе
+                ; проверка кода захваченной цели и остатка ракет, очистка трёх захватов при пустом запасе
                 ; исходная запись 17, перенесённый код банка 5, адреса 70A4..70C5
                 ; In:
                 ;   HL числового аргумента не задаёт, DE и BC сохраняются
@@ -27,33 +27,33 @@
                 ;   проверка композиционная, реальные дочерние процедуры и переключения банков исполнялись без подмен
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Проверка наличия кода захваченной цели
-                ; Инкремент распознаёт FF, Carry сохраняется для точного результата этого отказа.
+                ; проверка наличия кода захваченной цели
+                ; инкремент распознаёт FF, Carry сохраняется для точного результата этого отказа.
 Entry:          INC A
-                JR Z, @Action.ReportMissingMissileTarget.Entry                  ; переход, если входной код цели равен FF, передать сообщение и завершить проверку
+                JR Z, Action.ReportMissingMissileTarget.Entry                   ; переход, если входной код цели равен FF, передать сообщение и завершить проверку
 
-                ; Установка задержки команд при любом имеющемся коде цели, до проверки запаса.
-                LD A, @ActionMissileLaunchConst.DelayTicks
-                LD (@ActionMissileLaunchState.CommandDelay), A
+                ; установка задержки команд при любом имеющемся коде цели, до проверки запаса.
+                LD A, ActionMissileLaunchConst.DelayTicks
+                LD (ActionMissileLaunchState.CommandDelay), A
                 ; -----------------------------------------
-                ; Проверка выбранного остатка ракет
-                CALL @Action.SelectMissileStock.Entry
-                ; Проверка фактически возвращённого A, флаги читателя могли относиться к нулевому Preferred.
+                ; проверка выбранного остатка ракет
+                CALL Action.SelectMissileStock.Entry
+                ; проверка фактически возвращённого A, флаги читателя могли относиться к нулевому Preferred.
                 AND A
                 RET NZ                                                          ; выход, если выбранный остаток ненулевой, два условия допуска выполнены
 
                 ; -----------------------------------------
-                ; Снятие всех трёх захватов при пустом запасе
-                LD A, @ActionMissileLaunchConst.NoTarget
-                LD (@ActionMissileTargets.Value.Target2), A
-                LD (@ActionMissileTargets.Value.Target1), A
-                LD (@ActionMissileTargets.Value.Target0), A
-                ; Сохранение DE и постановка сообщения об исчерпанных ракетах.
+                ; снятие всех трёх захватов при пустом запасе
+                LD A, ActionMissileLaunchConst.NoTarget
+                LD (ActionMissileTargets.Value.Target2), A
+                LD (ActionMissileTargets.Value.Target1), A
+                LD (ActionMissileTargets.Value.Target0), A
+                ; сохранение DE и постановка сообщения об исчерпанных ракетах.
                 PUSH DE
-                LD DE, @ActionMissileLaunchConst.EmptyStockText
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ActionMissileLaunchConst.EmptyStockText
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                ; Формирование нулевого результата отказа независимо от приёма сообщения очередью.
+                ; формирование нулевого результата отказа независимо от приёма сообщения очередью.
                 XOR A
                 RET
 

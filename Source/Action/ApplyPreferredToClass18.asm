@@ -1,14 +1,14 @@
                 module Action
                 module ApplyPreferredToClass18
-                ; Документация [алгоритм и проверка](../../Docs/ActionPreferredApply.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPreferredApply.md)
                 ; -----------------------------------------
-                ; Запись выбранной опоры в первый класс 18 только при отсутствии класса 3
+                ; запись выбранной опоры в первый класс 18 только при отсутствии класса 3
                 ; исходная запись 17, адреса F557..F571
                 ; In:
                 ;   HL задаёт L нового слова только для CheckPreferredRandomWord, DE задаёт сохраняемый E, BC не задаёт аргумента
                 ;   AF задаёт выбранный байт опоры для ApplyPreferredToClass18 и двух ContinuePreferred, его F также сохраняется через обмен AF
                 ;   ACTION банка 0 доступен, действуют договоры FindRecordByCode, RecordIYToIndex и ResetRecordUpdateBases
-                ;   исходное непосредственное слово LD HL,nn по F573 равно нулю, три Base доступны для записи
+                ;   исходное непосредственное слово LD HL, nn по F573 равно нулю, три Base доступны для записи
                 ;   достижимы подходящие активные записи либо маркер, CPU-стек не пересекает список, код и состояния, шесть дополнительных байтов доступны
                 ;   только основной вход может вызвать NextRandomWord2, Stream2 доступен для записи, IRQ не вмешиваются
                 ; Out:
@@ -33,26 +33,26 @@
                 ;   StatusCode является числовым полицейским статусом по 9BCD, тот же полный байт возвращается на станцию для подписи и штрафов
                 ;   [перенос и использование полицейского статуса](../../Docs/PlayerSavedFields.md) подтверждают назначение этого байта
                 ; -----------------------------------------
-                ; Сохранение выбранных A и F в альтернативном AF на время поиска классов 3 и 18.
+                ; сохранение выбранных A и F в альтернативном AF на время поиска классов 3 и 18.
 Entry:          EX AF, AF'
-                ; Поиск запрещающего активного класса 3.
-                LD D, @ActionPreferredRecordConst.Class3
-                CALL @Action.FindRecordByCode.Entry
-                JR NZ, @Action.ResetRecordUpdateBases.Entry                     ; переход, если активный класс 3 найден, не обновлять класс 18
+                ; поиск запрещающего активного класса 3.
+                LD D, ActionPreferredRecordConst.Class3
+                CALL Action.FindRecordByCode.Entry
+                JR NZ, Action.ResetRecordUpdateBases.Entry                      ; переход, если активный класс 3 найден, не обновлять класс 18
 
-                ; Поиск первого активного класса 18 после доказанного отсутствия класса 3.
-                LD D, @ActionRandomRecordConst.Class18
-                CALL @Action.FindRecordByCode.Entry
-                JR Z, @Action.ResetRecordUpdateBases.Entry                      ; переход, если класс 18 не найден, только обнулить базовые операнды
+                ; поиск первого активного класса 18 после доказанного отсутствия класса 3.
+                LD D, ActionRandomRecordConst.Class18
+                CALL Action.FindRecordByCode.Entry
+                JR Z, Action.ResetRecordUpdateBases.Entry                       ; переход, если класс 18 не найден, только обнулить базовые операнды
 
-                ; Обновление StateCode целевой записи исходным кодом 0B.
-                LD (IY + @FActionRecord.StateCode), @ActionPreferredRecordConst.SpawnState
-                ; Восстановление выбранных A и F, в альтернативном AF остаётся результат поиска класса 18.
+                ; обновление StateCode целевой записи исходным кодом 0B.
+                LD (IY + FActionRecord.StateCode), ActionPreferredRecordConst.SpawnState
+                ; восстановление выбранных A и F, в альтернативном AF остаётся результат поиска класса 18.
                 EX AF, AF'
-                ; Запись выбранного байта опоры в Phase0OrLink и исходного кода 02 в SavedStateCode целевой записи.
-                LD (IY + @FActionRecord.Phase0OrLink), A
-                LD (IY + @FActionRecord.SavedStateCode), @ActionClass0Const.LinkedState
-                ; JP @Action.ResetRecordUpdateBases.Entry, продолжение в ResetRecordUpdateBases.asm
+                ; запись выбранного байта опоры в Phase0OrLink и исходного кода 02 в SavedStateCode целевой записи.
+                LD (IY + FActionRecord.Phase0OrLink), A
+                LD (IY + FActionRecord.SavedStateCode), ActionClass0Const.LinkedState
+                ; JP Action.ResetRecordUpdateBases.Entry, продолжение в ResetRecordUpdateBases.asm
 
                 endmodule
                 endmodule

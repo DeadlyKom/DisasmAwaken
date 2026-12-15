@@ -1,9 +1,9 @@
                 module Controls
                 module OrThreeRowGlyph
-                ; Документация [алгоритм и проверка](../../Docs/ControlsThreeRowGlyph.md)
-                ; Адреса записей [проверка временного модуля](../../Docs/ControlsTemporaryModule.md#шесть-экранных-записей-трёхстрочного-знака)
+                ; документация [алгоритм и проверка](../../Docs/ControlsThreeRowGlyph.md)
+                ; адреса записей [проверка временного модуля](../../Docs/ControlsTemporaryModule.md#шесть-экранных-записей-трёхстрочного-знака)
                 ; -----------------------------------------
-                ; Наложение трёхстрочного фазового знака операцией OR на два байта каждой строки экрана
+                ; наложение трёхстрочного фазового знака операцией OR на два байта каждой строки экрана
                 ; исходная запись 23, банк 1, смещения #0670..#06D2
                 ; In:
                 ;   HL входных аргументов не задаёт, DE задаёт начало восьми последовательных фаз по шесть байтов
@@ -35,7 +35,7 @@ Entry:          LD A, B
                 AND A
                 RRA
                 XOR B
-                AND @ControlsThreeRowGlyphConst.HighMergeMask
+                AND ControlsThreeRowGlyphConst.HighMergeMask
                 XOR B
                 LD H, A
                 ; вычисление младшего экранного адреса из группы строк Y и байтового столбца X DIV 8
@@ -44,14 +44,14 @@ Entry:          LD A, B
                 RLCA
                 RLCA
                 XOR B
-                AND @ControlsThreeRowGlyphConst.LowMergeMask
+                AND ControlsThreeRowGlyphConst.LowMergeMask
                 XOR B
                 RLCA
                 RLCA
                 LD L, A
                 ; вычисление номера фазы X AND LowThreeMask и её смещения 6*фаза через сохранённые 2*фаза в C
                 LD A, C
-                AND @ControlsThreeRowGlyphConst.LowThreeMask
+                AND ControlsThreeRowGlyphConst.LowThreeMask
                 ADD A, A
                 LD C, A
                 ADD A, A
@@ -76,21 +76,21 @@ Entry:          LD A, B
                 ; вычисление адреса средней строки, проверка границы восьмистрочной группы
                 INC H
                 LD A, H
-                AND @ControlsThreeRowGlyphConst.LowThreeMask
-                JP NZ, @Controls.OrThreeRowGlyph.DrawMiddle                     ; переход, если младшие три разряда новой H ненулевые, адрес средней строки уже готов
+                AND ControlsThreeRowGlyphConst.LowThreeMask
+                JP NZ, .DrawMiddle                                              ; переход, если младшие три разряда новой H ненулевые, адрес средней строки уже готов
 
                 ; вычисление следующей группы строк прибавлением CharRowStride к младшему адресу
                 LD A, L
-                ADD A, @ControlsThreeRowGlyphConst.CharRowStride
+                ADD A, ControlsThreeRowGlyphConst.CharRowStride
                 LD L, A
-                JR C, @Controls.OrThreeRowGlyph.DrawMiddle                      ; переход, если прибавление CharRowStride перенесло младший L, сохранить увеличенную H
+                JR C, .DrawMiddle                                               ; переход, если прибавление CharRowStride перенесло младший L, сохранить увеличенную H
 
                 ; коррекция H на CharHeight страниц после перехода группы без переноса L
                 LD A, H
-                SUB @ControlsThreeRowGlyphConst.CharHeight
+                SUB ControlsThreeRowGlyphConst.CharHeight
                 LD H, A
                 ; наложение двух байтов средней строки, младший L после пары возвращается к левому байту
-DrawMiddle:     LD A, (DE)
+.DrawMiddle     LD A, (DE)
                 OR (HL)
                 LD (HL), A
                 INC DE
@@ -103,21 +103,21 @@ DrawMiddle:     LD A, (DE)
                 ; вычисление адреса нижней строки, проверка следующей границы группы
                 INC H
                 LD A, H
-                AND @ControlsThreeRowGlyphConst.LowThreeMask
-                JP NZ, @Controls.OrThreeRowGlyph.DrawBottom                     ; переход, если младшие три разряда новой H ненулевые, адрес нижней строки уже готов
+                AND ControlsThreeRowGlyphConst.LowThreeMask
+                JP NZ, .DrawBottom                                              ; переход, если младшие три разряда новой H ненулевые, адрес нижней строки уже готов
 
                 ; вычисление младшего адреса следующей группы для нижней строки
                 LD A, L
-                ADD A, @ControlsThreeRowGlyphConst.CharRowStride
+                ADD A, ControlsThreeRowGlyphConst.CharRowStride
                 LD L, A
-                JR C, @Controls.OrThreeRowGlyph.DrawBottom                      ; переход, если прибавление CharRowStride перенесло младший L, сохранить увеличенную H
+                JR C, .DrawBottom                                               ; переход, если прибавление CharRowStride перенесло младший L, сохранить увеличенную H
 
                 ; коррекция H на CharHeight страниц при переходе группы без переноса L
                 LD A, H
-                SUB @ControlsThreeRowGlyphConst.CharHeight
+                SUB ControlsThreeRowGlyphConst.CharHeight
                 LD H, A
                 ; наложение нижней пары, последний OR определяет выходные A и F
-DrawBottom:     LD A, (DE)
+.DrawBottom     LD A, (DE)
                 OR (HL)
                 LD (HL), A
                 INC DE

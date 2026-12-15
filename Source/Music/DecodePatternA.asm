@@ -1,8 +1,8 @@
                 module Music
                 module DecodePatternA
-                ; Документация [декодирование паттернов](../../Docs/MusicPattern.md)
+                ; документация [декодирование паттернов](../../Docs/MusicPattern.md)
                 ; -----------------------------------------
-                ; Декодирование строки A с накоплением отложенных эффектов на CPU-стеке
+                ; декодирование строки A с накоплением отложенных эффектов на CPU-стеке
                 ; исходная запись 10, файловые смещения #0939..#0988
                 ; In:
                 ;   HL задаёт страницу H таблиц указателей, штатный вызов начинает с H=DB, L первоначально произволен
@@ -38,31 +38,31 @@ ReadCommand:    LD A, (DE)
                 INC DE
                 ; проверка исходного диапазона F0..FF добавлением с переносом
                 ADD A, B
-                JR C, @Music.PatternCommandsA.OrnamentSample                    ; переход, если исходный код F0..FF, выбрать совместную команду сэмпла и орнамента
+                JR C, Music.PatternCommandsA.OrnamentSample                     ; переход, если исходный код F0..FF, выбрать совместную команду сэмпла и орнамента
 
                 ; проверка исходного диапазона D0..EF добавлением с переносом
                 ADD A, C
-                JR C, @Music.DecodePatternA.SampleOrEnd                         ; переход, если исходный код D0..EF, выбрать сэмпл либо завершение строки
+                JR C, Music.DecodePatternA.SampleOrEnd                          ; переход, если исходный код D0..EF, выбрать сэмпл либо завершение строки
 
                 ; проверка исходного диапазона C0..CF добавлением с переносом
                 ADD A, B
-                JR C, @Music.PatternCommandsA.SetVolume                         ; переход, если исходный код C0..CF, выбрать громкость либо выключение ноты
+                JR C, Music.PatternCommandsA.SetVolume                          ; переход, если исходный код C0..CF, выбрать громкость либо выключение ноты
 
                 ; проверка исходного диапазона B0..BF добавлением с переносом
                 ADD A, B
-                JR C, @Music.PatternCommandsA.EnvelopeOrDelay                   ; переход, если исходный код B0..BF, выбрать подкоманду огибающей либо задержки
+                JR C, Music.PatternCommandsA.EnvelopeOrDelay                    ; переход, если исходный код B0..BF, выбрать подкоманду огибающей либо задержки
 
                 ; проверка исходного диапазона 50..AF добавлением с переносом
                 ADD A, #60
-                JR C, @Music.PatternCommandsA.Entry                             ; переход, если исходный код 50..AF, выбрать ноту
+                JR C, Music.PatternCommandsA.Entry                              ; переход, если исходный код 50..AF, выбрать ноту
 
                 ; проверка исходного диапазона 40..4F добавлением с переносом
                 ADD A, B
-                JR C, @Music.DecodePatternA.SetOrnament                         ; переход, если исходный код 40..4F, выбрать орнамент
+                JR C, Music.DecodePatternA.SetOrnament                          ; переход, если исходный код 40..4F, выбрать орнамент
 
                 ; проверка исходного диапазона 10..3F добавлением с переносом
                 ADD A, #30
-                JR C, @Music.DecodePatternA.EnvelopeSample                      ; переход, если исходный код 10..3F, выбрать совместную команду огибающей и сэмпла
+                JR C, Music.DecodePatternA.EnvelopeSample                       ; переход, если исходный код 10..3F, выбрать совместную команду огибающей и сэмпла
 
                 ; расчёт младшего адреса отложенного обработчика, таблица пересекается с исходным кодом
                 RLA
@@ -75,26 +75,26 @@ ReadCommand:    LD A, (DE)
                 LD L, A
                 ; помещение адреса отложенного обработчика в стек, он будет исполнен последующим RET после окончания строки
                 PUSH HL
-                JR @Music.DecodePatternA.ReadCommand
+                JR Music.DecodePatternA.ReadCommand
 
-EnvelopeSample: JR Z, @Music.PatternCommandsA.EnvelopeSample                    ; переход, если код совместной команды равен нулю, выбрать сэмпл со снятой маской огибающей
+EnvelopeSample: JR Z, Music.PatternCommandsA.EnvelopeSample                     ; переход, если код совместной команды равен нулю, выбрать сэмпл со снятой маской огибающей
 
                 ; запись формы общей огибающей и чтение периода старшим байтом вперёд
-                LD (@MusicEnvelopeState.Shape), A
+                LD (MusicEnvelopeState.Shape), A
                 LD A, (DE)
                 INC DE
                 LD (#DF51), A
                 LD A, (DE)
                 INC DE
-                LD (@MusicEnvelopeState.Base), A
+                LD (MusicEnvelopeState.Base), A
                 LD A, #10
-                JR @Music.PatternCommandsA.EnvelopeSample
+                JR Music.PatternCommandsA.EnvelopeSample
 
 SampleOrEnd:    RET Z                                                           ; выход, если преобразованный код сэмпла равен нулю, завершить строку по команде D0
 
                 ; расчёт удвоенного индекса сэмпла из команды D1..EF
                 ADD A, A
-                JR @Music.PatternCommandsA.StoreSample
+                JR Music.PatternCommandsA.StoreSample
 
                 ; расчёт адреса указателя орнамента, текущая страница H сохраняется
 SetOrnament:    ADD A, A
@@ -103,11 +103,11 @@ SetOrnament:    ADD A, A
                 LD C, (HL)
                 INC L
                 LD B, (HL)
-                LD (@MusicChannelARow.PendingOrnament), BC
+                LD (MusicChannelARow.PendingOrnament), BC
                 EXX
                 LD B, D
                 EXX
-                JR @Music.DecodePatternA.Entry
+                JR Music.DecodePatternA.Entry
 
                 endmodule
                 endmodule

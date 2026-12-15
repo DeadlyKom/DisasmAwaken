@@ -1,5 +1,5 @@
                 module AntichristOrnamentRefs
-                ; Документация [исходная композиция](../../../Docs/MusicComposition.md)
+                ; документация [исходная композиция](../../../Docs/MusicComposition.md)
                 assert $ == #E7A9
                 ; -----------------------------------------
                 ; исходная физическая запись Ornament00

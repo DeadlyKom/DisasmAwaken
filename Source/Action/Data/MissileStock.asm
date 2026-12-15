@@ -1,5 +1,5 @@
                 module ActionMissileStockState
-                ; Документация [выбор остатка ракет](../../../Docs/ActionMissileStock.md)
+                ; документация [выбор остатка ракет](../../../Docs/ActionMissileStock.md)
                 assert $ == #9C12
                 ; -----------------------------------------
                 ; исходная физическая запись Value

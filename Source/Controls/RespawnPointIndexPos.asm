@@ -1,8 +1,8 @@
                 module Controls
                 module RespawnPointIndexPos
-                ; Документация [алгоритм и проверка](../../Docs/ControlsPointRespawn.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsPointRespawn.md)
                 ; -----------------------------------------
-                ; Возврат точки с чередованием сторон для неотрицательного индекса управляющей таблицы
+                ; возврат точки с чередованием сторон для неотрицательного индекса управляющей таблицы
                 ; исходная запись 22, банк 1, смещения #0E16..#0E5C
                 ; In:
                 ;   HL, DE, BC, AF входных аргументов не задают, используются PositivePhase, PositiveStep и PositiveYOffset
@@ -12,7 +12,7 @@
                 ; Out:
                 ;   HL и B сохранены, DE содержит D=X и E=Y, C=PositiveStep, A=X
                 ;   PositivePhase заменён на исходный байт XOR 01, новое нулевое значение выбирает первую ветвь, любое ненулевое вторую
-                ;   v=MIN(первое чтение R MOD Step,94), первая ветвь Y=(v+YOffset) AND FF и X=HighX
+                ;   v=MIN(первое чтение R MOD Step, 94), первая ветвь Y=(v+YOffset) AND FF и X=HighX
                 ;   вторая ветвь Y=95-v и X=LowX, обе формулы X приведены в ControlsPointRespawn.md
                 ;   F соответствует последней проверке CP либо коррекции ADD/SUB координаты X, R включает все выполненные M1
                 ;   HL', DE', BC', AF', IX и IY, I, IM и IFF сохраняются, SP=входной SP+2
@@ -29,68 +29,68 @@
 Entry:          LD A, #00
                 ; переключение только младшего бита фазового селектора
                 XOR #01
-                ; сохранение новой фазы в исходном операнде LD A,nn
-                LD (@ControlsPointRespawnState.PositivePhase), A
+                ; сохранение новой фазы в исходном операнде LD A, nn
+                LD (ControlsPointRespawnState.PositivePhase), A
                 ; чтение шага, нулевой шаг создаёт непродвигающийся цикл
                 LD C, #00
-                JR NZ, @Controls.RespawnPointIndexPos.SecondSample              ; переход, если новая фаза ненулевая, выбрать второе сочетание сторон
+                JR NZ, .SecondSample                                            ; переход, если новая фаза ненулевая, выбрать второе сочетание сторон
 
                 ; получение первого байта R для остатка по ненулевому шагу
                 LD A, R
                 ; проверка остатка относительно шага перед очередным вычитанием
-FirstModulo:    CP C
-                JR C, @Controls.RespawnPointIndexPos.CapFirstY                  ; переход, если остаток меньше шага, ограничить вертикальную координату
+.FirstModulo    CP C
+                JR C, .CapFirstY                                                ; переход, если остаток меньше шага, ограничить вертикальную координату
 
                 SUB C
-                JP @Controls.RespawnPointIndexPos.FirstModulo
+                JP .FirstModulo
 
                 ; проверка ограничения остатка сверху значением 94
-CapFirstY:      CP #5E
-                JR C, @Controls.RespawnPointIndexPos.OffsetFirstY               ; переход, если остаток меньше 94, не загружать ограничитель
+.CapFirstY      CP #5E
+                JR C, .OffsetFirstY                                             ; переход, если остаток меньше 94, не загружать ограничитель
 
                 LD A, #5E
                 ; вычисление Y первой ветви с исходным байтовым смещением
-OffsetFirstY:   ADD A, #00
+.OffsetFirstY   ADD A, #00
                 LD E, A
                 ; получение второго R и смещение горизонтальной координаты на 128
                 LD A, R
                 ADD A, #80
                 ; проверка верхней границы смещённого X
                 CP #FE
-                JR C, @Controls.RespawnPointIndexPos.AcceptFirstX               ; переход, если X меньше 254, сохранить координату без коррекции
+                JR C, .AcceptFirstX                                             ; переход, если X меньше 254, сохранить координату без коррекции
 
                 SUB #01
                 ; возврат горизонтальной координаты в D, вертикальная уже находится в E
-AcceptFirstX:   LD D, A
+.AcceptFirstX   LD D, A
                 RET
 
                 ; получение первого R для отражённой вертикальной ветви
-SecondSample:   LD A, R
+.SecondSample   LD A, R
                 ; проверка остатка второй ветви относительно шага
-SecondModulo:   CP C
-                JR C, @Controls.RespawnPointIndexPos.CapSecondY                 ; переход, если остаток меньше шага, ограничить его перед отражением
+.SecondModulo   CP C
+                JR C, .CapSecondY                                               ; переход, если остаток меньше шага, ограничить его перед отражением
 
                 SUB C
-                JP @Controls.RespawnPointIndexPos.SecondModulo
+                JP .SecondModulo
 
                 ; проверка верхнего ограничения 94 для отражённой координаты
-CapSecondY:     CP #5E
-                JR C, @Controls.RespawnPointIndexPos.MirrorSecondY              ; переход, если остаток меньше 94, сохранить его без загрузки ограничителя
+.CapSecondY     CP #5E
+                JR C, .MirrorSecondY                                            ; переход, если остаток меньше 94, сохранить его без загрузки ограничителя
 
                 LD A, #5E
                 ; вычисление отражённой координаты Y=95-остаток
-MirrorSecondY:  SUB #5F
+.MirrorSecondY  SUB #5F
                 NEG
                 LD E, A
                 ; получение второго R без горизонтального смещения
                 LD A, R
                 ; проверка нулевого X перед заменой на 1
                 CP #01
-                JR NC, @Controls.RespawnPointIndexPos.AcceptSecondX             ; переход, если X не равен нулю, не выполнять прибавление 1
+                JR NC, .AcceptSecondX                                           ; переход, если X не равен нулю, не выполнять прибавление 1
 
                 ADD A, #01
                 ; возврат второго сочетания X в D и Y в E
-AcceptSecondX:  LD D, A
+.AcceptSecondX  LD D, A
                 RET
 
                 endmodule

@@ -1,7 +1,7 @@
                 module Station
                 module DrawGlyphShift5
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
                 ; XOR строк глифа, сдвиг вправо на 5 пикселей, до двух соседних байтов
                 ; исходная запись 4, файловые смещения #568C..#5734
@@ -169,7 +169,7 @@ Rows1:          LD A, (DE)
                 XOR (HL)
                 LD (HL), A
                 EXX
-                JP @Station.ReturnGlyph.Entry
+                JP Station.ReturnGlyph.Entry
 
                 endmodule
                 endmodule

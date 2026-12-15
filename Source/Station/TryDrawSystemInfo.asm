@@ -1,9 +1,9 @@
                 module Station
                 module TryDrawSystemInfo
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [порядок полей, два ключа, список до шести вариантов и банковые договоры](../../Docs/SystemInfoPanel.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [порядок полей, два ключа, список до шести вариантов и банковые договоры](../../Docs/SystemInfoPanel.md)
                 ; -----------------------------------------
-                ; Проверка присутствия панели систем перед последовательным рисованием её содержимого
+                ; проверка присутствия панели систем перед последовательным рисованием её содержимого
                 ; исходная запись 4, файловые смещения #1934..#193A
                 ; In:
                 ;   DrawListState.HeadOperand задаёт список с ограничителем старшего байта 1, HL и BC сохраняемые входы
@@ -26,12 +26,12 @@
                 ;   CALL оставляет слово возврата 768E, PUSH помощника сохраняет исходный HL ещё на два байта ниже
                 ; -----------------------------------------
                 ; выбор полного указателя панели систем для поиска в текущем списке рисования
-Entry:          LD DE, @Station.DrawSystemInfoPanel.Entry
+Entry:          LD DE, Station.DrawSystemInfoPanel.Entry
                 ; проверка присутствия указателя до любого рисунка, индекс записи не сравнивается
-                CALL @Station.TestDrawPointer.Entry
+                CALL Station.TestDrawPointer.Entry
                 RET NZ                                                          ; выход, если указатель панели систем отсутствует в списке рисования
 
-                ; JP @Station.DrawSystemInfoPanel.Entry, продолжение в DrawSystemInfoPanel.asm
+                ; JP Station.DrawSystemInfoPanel.Entry, продолжение в DrawSystemInfoPanel.asm
 
                 endmodule
                 endmodule

@@ -1,9 +1,9 @@
                 module Station
                 module GetItemFrameBit
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [объединение входов и чтение бита контура](../../Docs/InterfaceInput.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [объединение входов и чтение бита контура](../../Docs/InterfaceInput.md)
                 ; -----------------------------------------
-                ; Чтение бита 0 Flags элемента по индексу в DE с сохранением контекста
+                ; чтение бита 0 Flags элемента по индексу в DE с сохранением контекста
                 ; исходная запись 4, файловые смещения #3E97..#3EA4
                 ; In:
                 ;   HL - произвольное сохраняемое значение, DE - индекс, BC сохраняется
@@ -25,14 +25,14 @@ Entry:          PUSH HL
                 PUSH BC
                 ; передача DE-индекса в GetItemFlags через HL
                 EX DE, HL
-                CALL @Station.GetItemFlags.Entry
+                CALL Station.GetItemFlags.Entry
                 ; чтение физического Flags до восстановления исходного контекста
                 LD A, (HL)
                 POP BC
                 POP DE
                 POP HL
                 ; выделение только бита 0, используемого выбором контура
-                AND @InterfaceFlags.FrameBitMask
+                AND InterfaceFlags.FrameBitMask
                 RET
 
                 endmodule

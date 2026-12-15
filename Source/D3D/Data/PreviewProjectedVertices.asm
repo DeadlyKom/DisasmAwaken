@@ -1,5 +1,5 @@
                 module PreviewProjectedVertices
-                ; Документация [записи проекции и код сторон](../../../Docs/PreviewVertexClass.md)
+                ; документация [записи проекции и код сторон](../../../Docs/PreviewVertexClass.md)
                 assert $ == #C600
                 ; -----------------------------------------
                 ; исходная физическая запись Vertex00

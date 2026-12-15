@@ -1,11 +1,11 @@
                 module ThreeD
                 module ClipPolygon
-                ; Место в странице CF00 [адресные байты и наложенные рабочие записи](../../Docs/ClipTargetLowPhysicalData.md)
-                ; Физические таблицы [адресные строки, шаблоны и крайние маски](../../Docs/PolygonFillPhysicalData.md)
-                ; Физические ячейки [префикс CF00 и рабочие состояния](../../Docs/ClipDispatchPrefixData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; место в странице CF00 [адресные байты и наложенные рабочие записи](../../Docs/ClipTargetLowPhysicalData.md)
+                ; физические таблицы [адресные строки, шаблоны и крайние маски](../../Docs/PolygonFillPhysicalData.md)
+                ; физические ячейки [префикс CF00 и рабочие состояния](../../Docs/ClipDispatchPrefixData.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Обход замкнутого списка вершин с табличным отсечением и ранним завершением контура
+                ; обход замкнутого списка вершин с табличным отсечением и ранним завершением контура
                 ; исходная запись 19, банк 0, смещения #0000..#0070
                 ; In:
                 ;   HL указывает на список B байтовых смещений точек в странице 8E, DE и основной AF аргументов не задают
@@ -40,15 +40,15 @@
                 ;   численный эталон композиционный по исходным путям, независимое геометрическое доказательство, точное R/T, все совместные входы, IRQ, сборка и нативный вывод не заявляются
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Инициализация контура
-                ; Обнуление запрета углов, размера и прежних отметок перед замыканием списка.
+                ; инициализация контура
+                ; обнуление запрета углов, размера и прежних отметок перед замыканием списка.
 Entry:          XOR A
-                LD (@ActionClipPointWritersState.CornerBlock), A
-                LD (@ActionClipIntersectionsState.OutputSize), A
-                LD (@ActionClipCasesState.SeenFlags), A
+                LD (ActionClipPointWritersState.CornerBlock), A
+                LD (ActionClipIntersectionsState.OutputSize), A
+                LD (ActionClipCasesState.SeenFlags), A
                 ; -----------------------------------------
-                ; Замыкание последней вершины на первую
-                ; Сохранение начала списка и расчёт полного адреса последнего байтового индекса как HL+B-1.
+                ; замыкание последней вершины на первую
+                ; сохранение начала списка и расчёт полного адреса последнего байтового индекса как HL+B-1.
                 PUSH HL
                 LD A, B
                 DEC A
@@ -57,70 +57,70 @@ Entry:          XOR A
                 LD A, H
                 ADC A, #00
                 LD H, A
-                ; Чтение последнего индекса и двух слов точки с её парным ClipCode.
+                ; чтение последнего индекса и двух слов точки с её парным ClipCode.
                 LD L, (HL)
-                LD H, @ActionVertexGroupConst.WorkHigh
+                LD H, ActionVertexGroupConst.WorkHigh
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@ThreeDClipPoints.SecondPoint.Second), DE
+                LD (ThreeDClipPoints.SecondPoint.Second), DE
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@ThreeDClipPoints.SecondPoint.First), DE
+                LD (ThreeDClipPoints.SecondPoint.First), DE
                 LD A, (HL)
-                LD (@ThreeDClipPoints.SecondPoint.ClipCode), A
+                LD (ThreeDClipPoints.SecondPoint.ClipCode), A
                 ; -----------------------------------------
-                ; Сохранение предыдущей вершины
-                ; Копирование текущей SecondPoint в FirstPoint перед чтением следующего входного индекса.
-CopyLastPoint:  LD HL, (@ThreeDClipPoints.SecondPoint.Second)
-                LD (@ThreeDClipPoints.FirstPoint.Second), HL
-                LD HL, (@ThreeDClipPoints.SecondPoint.First)
-                LD (@ThreeDClipPoints.FirstPoint.First), HL
-                LD A, (@ThreeDClipPoints.SecondPoint.ClipCode)
-                LD (@ThreeDClipPoints.FirstPoint.ClipCode), A
-                ; Восстановление указателя списка, чтение очередного индекса и сохранение рамки следующего возврата.
+                ; сохранение предыдущей вершины
+                ; копирование текущей SecondPoint в FirstPoint перед чтением следующего входного индекса.
+CopyLastPoint:  LD HL, (ThreeDClipPoints.SecondPoint.Second)
+                LD (ThreeDClipPoints.FirstPoint.Second), HL
+                LD HL, (ThreeDClipPoints.SecondPoint.First)
+                LD (ThreeDClipPoints.FirstPoint.First), HL
+                LD A, (ThreeDClipPoints.SecondPoint.ClipCode)
+                LD (ThreeDClipPoints.FirstPoint.ClipCode), A
+                ; восстановление указателя списка, чтение очередного индекса и сохранение рамки следующего возврата.
                 POP HL
                 LD A, (HL)
                 INC HL
                 PUSH HL
                 PUSH BC
-                ; Чтение новой SecondPoint по байтовому индексу страницы 8E.
+                ; чтение новой SecondPoint по байтовому индексу страницы 8E.
                 LD L, A
-                LD H, @ActionVertexGroupConst.WorkHigh
+                LD H, ActionVertexGroupConst.WorkHigh
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@ThreeDClipPoints.SecondPoint.Second), DE
+                LD (ThreeDClipPoints.SecondPoint.Second), DE
                 LD E, (HL)
                 INC L
                 LD D, (HL)
                 INC L
-                LD (@ThreeDClipPoints.SecondPoint.First), DE
+                LD (ThreeDClipPoints.SecondPoint.First), DE
                 LD A, (HL)
-                LD (@ThreeDClipPoints.SecondPoint.ClipCode), A
+                LD (ThreeDClipPoints.SecondPoint.ClipCode), A
                 ; -----------------------------------------
-                ; Выбор обработчика ребра
-                ; Расчёт индекса по инверсии старшей тетрады первой точки и младшей тетраде второй, обмен точек не выполняется.
-                LD A, (@ThreeDClipPoints.FirstPoint.ClipCode)
+                ; выбор обработчика ребра
+                ; расчёт индекса по инверсии старшей тетрады первой точки и младшей тетраде второй, обмен точек не выполняется.
+                LD A, (ThreeDClipPoints.FirstPoint.ClipCode)
                 CPL
-                AND @ActionVertexCodeConst.InverseMask
+                AND ActionVertexCodeConst.InverseMask
                 LD L, A
-                LD A, (@ThreeDClipPoints.SecondPoint.ClipCode)
-                AND @ActionPolygonConst.OutsideMask
+                LD A, (ThreeDClipPoints.SecondPoint.ClipCode)
+                AND ActionPolygonConst.OutsideMask
                 OR L
                 LD L, A
-                ; Чтение младшего и старшего байтов цели из двух исходных страниц CF и D0.
-                LD H, @ActionPolygonConst.TableLowPage
+                ; чтение младшего и старшего байтов цели из двух исходных страниц CF и D0.
+                LD H, ActionPolygonConst.TableLowPage
                 LD E, (HL)
                 INC H
                 LD D, (HL)
                 EX DE, HL
-                ; Сохранение единственного возврата ContinueClipPolygon поверх счётчика BC и указателя списка.
-                LD DE, @ThreeD.ContinueClipPolygon.Entry
+                ; сохранение единственного возврата ContinueClipPolygon поверх счётчика BC и указателя списка.
+                LD DE, ThreeD.ContinueClipPolygon.Entry
                 PUSH DE
                 JP (HL)
 

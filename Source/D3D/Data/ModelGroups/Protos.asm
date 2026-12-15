@@ -1,5 +1,5 @@
                 module PreviewModelProtos
-                ; Документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
+                ; документация [физические группы модели](../../../../Docs/PreviewModelGroups.md)
                 assert $ == #F467
                 ; размер и показатель сохранены из фактического заголовка
 Header:         FPreviewModelHeader {

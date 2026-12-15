@@ -1,8 +1,8 @@
                 module Controls
                 module ResetFlightContext
-                ; Документация [сброс полётного контекста и активация параметров](../../Docs/ControlsResetFlightContext.md)
+                ; документация [сброс полётного контекста и активация параметров](../../Docs/ControlsResetFlightContext.md)
                 ; -----------------------------------------
-                ; Сброс рабочих векторов, списков объектов и эффектов и перенос ключа перед активацией параметров
+                ; сброс рабочих векторов, списков объектов и эффектов и перенос ключа перед активацией параметров
                 ; исходная запись 23, исходное окно CONTROL банка 1, адреса DD87..DE09
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, доступен HyperDiablo.Value, две таблицы широких векторов и OtherContext
@@ -27,93 +27,93 @@
                 ;   2048 сценариев проверили все байты оборудования, восемь результатов свёртки, выбор шаблона и обе границы списков
                 ;   регистры префикса сверены кроме R и тактов, все банки и последовательность записей сверены до полного возврата через настоящий дочерний код
                 ;   остаточный загрузчик содержит прямой CALL DD87, его перенос в настоящей игре и нативный запуск не доказаны
-                ;   отдельная модель исполнила записанный #02 как LD (BC),A в префиксе ScheduleSpawn, BC задан моделью
+                ;   отдельная модель исполнила записанный #02 как LD (BC), A в префиксе ScheduleSpawn, BC задан моделью
                 ;   разбор вариантов [opcode планировщика](../../Docs/ModifiedOpcodeDomains.md#opcode-планировщика-из-свёртки-ключа)
                 ;   полный планировщик после подмены, остальные opcode и штатное значение BC этой моделью не доказаны
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Подготовка полётных векторов
-                ; Проверка кода оборудования, только FF выбирает исходный набор без гиперсистемы.
-Entry:          LD A, (@ActionShipEquipment.HyperDiablo.Value)
+                ; подготовка полётных векторов
+                ; проверка кода оборудования, только FF выбирает исходный набор без гиперсистемы.
+Entry:          LD A, (ActionShipEquipment.HyperDiablo.Value)
                 INC A
-                LD BC, @ControlsResetFlightConst.NoDiabloWord
-                JR Z, @Controls.ResetFlightContext.StoreVector                  ; переход, если HyperDiablo.Value равен FF, сохранить старшее слово 0200
+                LD BC, ControlsResetFlightConst.NoDiabloWord
+                JR Z, .StoreVector                                              ; переход, если HyperDiablo.Value равен FF, сохранить старшее слово 0200
 
-                LD B, @ControlsResetFlightConst.DiabloHigh
-                ; Обновление старших слов трёх компонент, младшие байты остаются прежними.
-StoreVector:    LD HL, #0000
-                LD (@ActionTransformWorkVector.Value.Component2.LowWord + 1), BC
-                LD (@ActionTransformWorkVector.Value.Component0.LowWord + 1), HL
-                LD (@ActionTransformWorkVector.Value.Component1.LowWord + 1), HL
-                ; Выбор одного из двух исходных шаблонов широких векторов по сохранённому Z.
-                LD HL, @ControlsVectorsNoDiablo.Vector00
-                JR Z, @Controls.ResetFlightContext.CopyVectors                  ; переход, если HyperDiablo.Value равен FF, копировать шаблон DF91
+                LD B, ControlsResetFlightConst.DiabloHigh
+                ; обновление старших слов трёх компонент, младшие байты остаются прежними.
+.StoreVector    LD HL, #0000
+                LD (ActionTransformWorkVector.Value.Component2.LowWord + 1), BC
+                LD (ActionTransformWorkVector.Value.Component0.LowWord + 1), HL
+                LD (ActionTransformWorkVector.Value.Component1.LowWord + 1), HL
+                ; выбор одного из двух исходных шаблонов широких векторов по сохранённому Z.
+                LD HL, ControlsVectorsNoDiablo.Vector00
+                JR Z, .CopyVectors                                              ; переход, если HyperDiablo.Value равен FF, копировать шаблон DF91
 
-                LD HL, @ControlsVectorsWithDiablo.Vector00
-                ; Копирование шести широких векторов в рабочий список.
-CopyVectors:    LD DE, @ActionWideVectors.Vector00
-                LD BC, @ControlsResetFlightConst.VectorBytes
+                LD HL, ControlsVectorsWithDiablo.Vector00
+                ; копирование шести широких векторов в рабочий список.
+.CopyVectors    LD DE, ActionWideVectors.Vector00
+                LD BC, ControlsResetFlightConst.VectorBytes
                 LDIR
                 ; -----------------------------------------
-                ; Освобождение записей объектов
-                ; Подготовка позиции перед первой физической записью и размера шага.
-                LD IY, @ActionObjectRecords.Record00 - @FActionRecord
-                LD DE, @FActionRecord
-NextObject:     ADD IY, DE
-                ; Проверка обоих байтов маркера 8080 перед сбросом текущей записи.
-                LD A, (IY + @FActionRecord.Components.Component0.Low)
-                CP @ActionReuseConst.ReusableHigh
-                JR NZ, @Controls.ResetFlightContext.ClearObject                 ; переход, если младший байт компоненты отличается от 80, освободить запись
+                ; освобождение записей объектов
+                ; подготовка позиции перед первой физической записью и размера шага.
+                LD IY, ActionObjectRecords.Record00 - FActionRecord
+                LD DE, FActionRecord
+.NextObject     ADD IY, DE
+                ; проверка обоих байтов маркера 8080 перед сбросом текущей записи.
+                LD A, (IY + FActionRecord.Components.Component0.Low)
+                CP ActionReuseConst.ReusableHigh
+                JR NZ, .ClearObject                                             ; переход, если младший байт компоненты отличается от 80, освободить запись
 
-                CP (IY + @FActionRecord.Components.Component0.High)
-                JR Z, @Controls.ResetFlightContext.BeginEffects                 ; переход, если оба байта равны 80, закончить обход объектов
+                CP (IY + FActionRecord.Components.Component0.High)
+                JR Z, .BeginEffects                                             ; переход, если оба байта равны 80, закончить обход объектов
 
-                ; Установка заголовка доступной записи и признака однократного пропуска.
-ClearObject:    LD (IY + @FActionRecord.Components.Component0.Low), #00
-                LD (IY + @FActionRecord.Components.Component0.High), #80
-                LD (IY + @FActionRecord.ReuseByte), @ActionReuseConst.SkipOnce
-                JR @Controls.ResetFlightContext.NextObject
+                ; установка заголовка доступной записи и признака однократного пропуска.
+.ClearObject    LD (IY + FActionRecord.Components.Component0.Low), #00
+                LD (IY + FActionRecord.Components.Component0.High), #80
+                LD (IY + FActionRecord.ReuseByte), ActionReuseConst.SkipOnce
+                JR .NextObject
 
                 ; -----------------------------------------
-                ; Освобождение записей эффектов
-                ; Выбор позиции до первого эффекта.
-BeginEffects:   LD IX, @ActionBankedCallbackState.ContextBase
-                LD DE, @FVisualEffect
-NextEffect:     ADD IX, DE
-                ; Проверка знака полного байта State до очистки текущего эффекта.
-                LD A, (IX + @FVisualEffect.State)
+                ; освобождение записей эффектов
+                ; выбор позиции до первого эффекта.
+.BeginEffects   LD IX, ActionBankedCallbackState.ContextBase
+                LD DE, FVisualEffect
+.NextEffect     ADD IX, DE
+                ; проверка знака полного байта State до очистки текущего эффекта.
+                LD A, (IX + FVisualEffect.State)
                 AND A
-                JP M, @Controls.ResetFlightContext.CopyContext                  ; переход, если State отрицателен, закончить обход эффектов
+                JP M, .CopyContext                                              ; переход, если State отрицателен, закончить обход эффектов
 
-                ; Освобождение записи эффекта без изменения остальных полей.
-                LD (IX + @FVisualEffect.State), #00
-                JR @Controls.ResetFlightContext.NextEffect
+                ; освобождение записи эффекта без изменения остальных полей.
+                LD (IX + FVisualEffect.State), #00
+                JR .NextEffect
 
                 ; -----------------------------------------
-                ; Перенос ключа и запись опкода
-                ; Копирование двух слов ключа и связанного байта в активный контекст.
-CopyContext:    LD HL, (@ActionOtherContext.Value.OtherFirst)
-                LD (@ActionParameterSeeds.Value.SeedFirst), HL
+                ; перенос ключа и запись опкода
+                ; копирование двух слов ключа и связанного байта в активный контекст.
+.CopyContext    LD HL, (ActionOtherContext.Value.OtherFirst)
+                LD (ActionParameterSeeds.Value.SeedFirst), HL
                 EX DE, HL
-                LD HL, (@ActionOtherContext.Value.OtherSecond)
-                LD (@ActionParameterSeeds.Value.SeedSecond), HL
-                LD A, (@ActionContextIndex.Value.PlanetIndex)
-                LD (@ActionParameterSeeds.Value.StepControl), A
-                ; Расчёт трёхбитной свёртки четырёх байтов двух слов.
+                LD HL, (ActionOtherContext.Value.OtherSecond)
+                LD (ActionParameterSeeds.Value.SeedSecond), HL
+                LD A, (ActionContextIndex.Value.PlanetIndex)
+                LD (ActionParameterSeeds.Value.StepControl), A
+                ; расчёт трёхбитной свёртки четырёх байтов двух слов.
                 LD A, L
                 XOR H
                 XOR E
                 XOR D
-                AND @ControlsResetFlightConst.FoldMask
+                AND ControlsResetFlightConst.FoldMask
                 LD C, A
-                JR NZ, @Controls.ResetFlightContext.StoreOpcode                 ; переход, если свёртка ненулевая, сохранить её как байт опкода
+                JR NZ, .StoreOpcode                                             ; переход, если свёртка ненулевая, сохранить её как байт опкода
 
-                LD C, @ControlsResetFlightConst.ZeroFoldOpcode
-StoreOpcode:    LD A, C
-                ; Обновление опкода планировщика в общей RAM, байт непосредственного операнда остаётся прежним.
-                LD (@Action.ScheduleSpawn.OpcodeGate), A
+                LD C, ControlsResetFlightConst.ZeroFoldOpcode
+.StoreOpcode    LD A, C
+                ; обновление опкода планировщика в общей RAM, байт непосредственного операнда остаётся прежним.
+                LD (Action.ScheduleSpawn.OpcodeGate), A
                 ; -----------------------------------------
-                ; JP @Controls.BuildAndActivateParameters.Entry, продолжение в BuildAndActivateParameters.asm
+                ; JP Controls.BuildAndActivateParameters.Entry, продолжение в BuildAndActivateParameters.asm
 
                 ; -----------------------------------------
                 endmodule

@@ -1,9 +1,9 @@
                 module Action
                 module ConsumeMissileStock
-                ; Физические поля [локальный контекст](../../Docs/ActionLocalContextPhysicalData.md)
-                ; Документация [списание ракет](../../Docs/ActionMissileConsume.md)
+                ; физические поля [локальный контекст](../../Docs/ActionLocalContextPhysicalData.md)
+                ; документация [списание ракет](../../Docs/ActionMissileConsume.md)
                 ; -----------------------------------------
-                ; Уменьшение выбранного запаса и отдельного байта 9BD2, передача сообщения о пуске и нового остатка очереди
+                ; уменьшение выбранного запаса и отдельного байта 9BD2, передача сообщения о пуске и нового остатка очереди
                 ; исходная запись 17, перенесённый код банка 5, адреса 70C6..70EC
                 ; In:
                 ;   HL адрес выбранного поля FMissileStock, Preferred при ненулевом Preferred, иначе Fallback
@@ -27,36 +27,36 @@
                 ;   хвост не доказывает создание объекта ракеты, четыре запроса не являются атомарной записью фразы
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Списание запаса, выбранного до входа
-                ; Предусловие задаёт одно из физических полей FMissileStock, защиты от нуля здесь нет.
+                ; списание запаса, выбранного до входа
+                ; предусловие задаёт одно из физических полей FMissileStock, защиты от нуля здесь нет.
 Entry:          DEC (HL)
-                ; Уменьшение учтённого тоннажа на единицу независимо от выбранного типа ракеты.
-                LD A, (@ActionFlightTonnage.Value.Used)
-                ; Расчёт нового значения отдельного байта по модулю 256, без переноса в 9BD3.
+                ; уменьшение учтённого тоннажа на единицу независимо от выбранного типа ракеты.
+                LD A, (ActionFlightTonnage.Value.Used)
+                ; расчёт нового значения отдельного байта по модулю 256, без переноса в 9BD3.
                 DEC A
-                LD (@ActionFlightTonnage.Value.Used), A
+                LD (ActionFlightTonnage.Value.Used), A
                 ; -----------------------------------------
-                ; Передача сообщения о пуске в очередь банка 1
-                ; Отказ заполненной очереди не отменяет уже выполненное списание.
+                ; передача сообщения о пуске в очередь банка 1
+                ; отказ заполненной очереди не отменяет уже выполненное списание.
                 PUSH DE
-                LD DE, @ActionMissileConsumeConst.LaunchedText
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ActionMissileConsumeConst.LaunchedText
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
-                ; Передача начала фразы остатка отдельным запросом, приём предыдущей записи не проверяется.
+                ; передача начала фразы остатка отдельным запросом, приём предыдущей записи не проверяется.
                 PUSH DE
-                LD DE, @ActionMissileConsumeConst.RemainingText
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ActionMissileConsumeConst.RemainingText
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 ; -----------------------------------------
-                ; Повторный выбор и передача остатка
-                ; При исчерпании Preferred число теперь читается из Fallback.
-                CALL @Action.SelectMissileStock.Entry
-                ; Добавление числовой записи с кодом 02, обёртка оставляет её в DE.
-                CALL @Action.QueueNumberBank1.Entry
-                ; Передача конца фразы с сохранением числовой записи DE, запрос также может быть отклонён.
+                ; повторный выбор и передача остатка
+                ; при исчерпании Preferred число теперь читается из Fallback.
+                CALL Action.SelectMissileStock.Entry
+                ; добавление числовой записи с кодом 02, обёртка оставляет её в DE.
+                CALL Action.QueueNumberBank1.Entry
+                ; передача конца фразы с сохранением числовой записи DE, запрос также может быть отклонён.
                 PUSH DE
-                LD DE, @ActionMissileConsumeConst.MissilesText
-                CALL @Action.QueueTextItemBank1.Entry
+                LD DE, ActionMissileConsumeConst.MissilesText
+                CALL Action.QueueTextItemBank1.Entry
                 POP DE
                 RET
 

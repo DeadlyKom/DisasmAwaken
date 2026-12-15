@@ -1,9 +1,9 @@
                 module Station
                 module HandleModelDescriptionClick
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [развилки селектора, точная граница текста и сохранение результата реальной прокрутки](../../Docs/DescriptionAction.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [развилки селектора, точная граница текста и сохранение результата реальной прокрутки](../../Docs/DescriptionAction.md)
                 ; -----------------------------------------
-                ; Выбор панели описания, закрытие по строке заголовка либо прокрутка выбранного текста
+                ; выбор панели описания, закрытие по строке заголовка либо прокрутка выбранного текста
                 ; исходная запись 4, файловые смещения #0BC2..#0BE8
                 ; In:
                 ;   HL - запасная обёртка, DE - индекс панели, BC - контекст, AF - полный селектор по договору RepaintAndFlag
@@ -34,35 +34,35 @@
                 ;   до входа ScrollWindowRows выполнено 14 собственных выборок M1, это граница вызова с адресом возврата на стеке, а не выход процедуры
                 ; -----------------------------------------
                 ; выбор панели и возможная перерисовка до локального действия
-Entry:          CALL @Station.RepaintAndFlag.Entry
+Entry:          CALL Station.RepaintAndFlag.Entry
                 RET C                                                           ; выход, если RepaintAndFlag вернул Carry, локальное действие не выполнять
 
                 ; проверка селектора 1 после обработки панели общим входом
                 DEC A
-                JR Z, @Station.HandleModelDescriptionClick.SelectionOnly        ; переход, если возвращённый селектор равен 1, завершить выбор без закрытия и прокрутки
+                JR Z, Station.HandleModelDescriptionClick.SelectionOnly         ; переход, если возвращённый селектор равен 1, завершить выбор без закрытия и прокрутки
 
                 ; проверка строки заголовка и удаление панели при совпадении
-                CALL @Station.CloseMenuOnRow.Entry
+                CALL Station.CloseMenuOnRow.Entry
                 RET Z                                                           ; выход, если строки совпали и панель уже удалена
 
                 ; подсчёт полного числа проходов выбранного описания до настройки ограничения
-                CALL @Station.CountModelDescriptionRows.Entry
+                CALL Station.CountModelDescriptionRows.Entry
                 ; выбор банкового рисователя текста для принятого шага прокрутки
-                LD HL, @Station.PrintModelDescription.Entry
+                LD HL, Station.PrintModelDescription.Entry
                 ; обновление существующего операнда CALL в цикле прокрутки
-                LD (@ScrollState.RenderCall), HL
+                LD (ScrollState.RenderCall), HL
                 ; чтение полного слова границы, записанного CountModelDescriptionRows
                 LD HL, #0000
                 ; обновление ограничения индекса полным числом проходов
-                LD (@ScrollState.EndLimit), HL
+                LD (ScrollState.EndLimit), HL
                 ; выбор восьмипиксельного отступа от верхнего края текстового окна
-                LD A, @DescriptionConst.TopOffset
+                LD A, DescriptionConst.TopOffset
                 ; чтение сохранённого слова начального индекса
                 LD HL, #0000
                 ; прокрутка с реальной печатью описания и восстановлением указателя
-                CALL @Station.ScrollWindowRows.Entry
+                CALL Station.ScrollWindowRows.Entry
                 ; сохранение всего итогового индекса в исходном операнде
-                LD (@ModelDescriptionState.TopRow), HL
+                LD (ModelDescriptionState.TopRow), HL
                 RET
 
                 ; завершение выбора без вызова закрытия и подсчёта текста

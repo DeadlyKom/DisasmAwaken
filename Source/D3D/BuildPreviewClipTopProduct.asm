@@ -1,8 +1,8 @@
                 module D3D
                 module BuildPreviewClipTopProduct
-                ; Документация [производители четырёх кэшей, внутренние входы, разности слов, точные регистры и второй множитель 8000](../../Docs/PreviewClipProducts.md)
+                ; документация [производители четырёх кэшей, внутренние входы, разности слов, точные регистры и второй множитель 8000](../../Docs/PreviewClipProducts.md)
                 ; -----------------------------------------
-                ; Формирование кэша Top относительно границы с исходным порядком аргументов умножения
+                ; формирование кэша Top относительно границы с исходным порядком аргументов умножения
                 ; исходная запись 6, банк 4, файловые смещения #25E8..#2606
                 ; In:
                 ;   HL, DE, BC и AF не являются параметрами полного Entry, два физических конца содержат координатные слова
@@ -29,8 +29,8 @@
                 ;   сам производитель не проверяет коды сторон или геометрическую допустимость, готовность кэша для следующего обработчика проверяется отдельно
                 ; -----------------------------------------
                 ; чтение колонок второго и первого конца для полной подготовки разности
-Entry:          LD BC, (@PreviewClipSecond.Value.SecondAxis)
-                LD HL, (@PreviewClipFirst.Value.SecondAxis)
+Entry:          LD BC, (PreviewClipSecond.Value.SecondAxis)
+                LD HL, (PreviewClipFirst.Value.SecondAxis)
                 ; сброс Carry перед разностью колонок без изменения A
                 OR A
                 ; расчёт разности колонок по модулю 65536
@@ -40,17 +40,17 @@ Entry:          LD BC, (@PreviewClipSecond.Value.SecondAxis)
                 ; внутренний вход с готовым DE, чтение изменяемого слова граничной строки
 FromDelta:      LD BC, #0000
                 ; чтение строки первого конца
-                LD HL, (@PreviewClipFirst.Value.FirstAxis)
+                LD HL, (PreviewClipFirst.Value.FirstAxis)
                 ; сброс Carry перед первой строковой разностью, заём колонки сюда не переносится
                 OR A
                 ; расчёт строкового аргумента HL по модулю 65536
                 SBC HL, BC
                 ; вызов настоящего знакового умножителя с сохранением его особенности второго 8000
-                CALL @D3D.MultiplyPreviewSignedWords.Entry
+                CALL D3D.MultiplyPreviewSignedWords.Entry
                 ; запись младшего слова результата в физический кэш Top
-                LD (@PreviewClipTopProduct.Value.LowWord), DE
+                LD (PreviewClipTopProduct.Value.LowWord), DE
                 ; запись старшего слова без изменения флагов умножителя
-                LD (@PreviewClipTopProduct.Value.HighWord), HL
+                LD (PreviewClipTopProduct.Value.HighWord), HL
                 RET
 
                 endmodule

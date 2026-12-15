@@ -1,10 +1,10 @@
                 module Station
                 module MarkGeometry
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [интерактивная геометрия и стековые выходы](../../Docs/TrackGeometry.md)
-                ; Проверка входов [GeometryReturnEntriesVerification.json](../../Tools/Disasm/Reports/GeometryReturnEntriesVerification.json)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [интерактивная геометрия и стековые выходы](../../Docs/TrackGeometry.md)
+                ; проверка входов [GeometryReturnEntriesVerification.json](../../Tools/Disasm/Reports/GeometryReturnEntriesVerification.json)
                 ; -----------------------------------------
-                ; Внутренний выход с удалением кадра попадания и запросом перестроения
+                ; внутренний выход с удалением кадра попадания и запросом перестроения
                 ; исходная запись 4, файловые смещения #6A11..#6A14
                 ; In:
                 ;   на SP находятся FGeometryHitFrame и за ним FPointerGuardFrame
@@ -25,7 +25,7 @@
                 ; внутренний вход, отбрасывание FGeometryHitFrame перед общим выполненным выходом
 Entry:          POP BC
                 POP BC
-                JR @Station.FinishGeometry.Entry
+                JR Station.FinishGeometry.Entry
 
                 endmodule
                 endmodule

@@ -1,5 +1,5 @@
                 module MapAuxiliaryPoints
-                ; Документация [общие ключи и коды маркеров](../../../Docs/AuxiliaryMapPoints.md)
+                ; документация [общие ключи и коды маркеров](../../../Docs/AuxiliaryMapPoints.md)
                 assert $ == #997B
                 ; FirstWord и SecondWord сохраняют исходный четырёхбайтовый координатный ключ
 Key00:          FMapCoordinateKey { #4B39, #0006 }

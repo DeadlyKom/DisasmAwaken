@@ -1,9 +1,9 @@
                 module Station
                 module PrintText
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [управляющие коды текстового потока](../../Docs/TextStream.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [управляющие коды текстового потока](../../Docs/TextStream.md)
                 ; -----------------------------------------
-                ; Вывод байтового текстового потока с управляющими позициями и переносом строки
+                ; вывод байтового текстового потока с управляющими позициями и переносом строки
                 ; исходная запись 4, файловые смещения #5D08..#5DA5
                 ; In:
                 ;   HL - начало байтового потока, достигающего выхода либо удовлетворяющего ограничениям на завершение
@@ -33,25 +33,25 @@
 Entry:          LD A, (HL)
                 INC HL
                 ; проверка LF, завершающего поток с потреблением ограничителя
-                CP @TextConst.LineFeed
+                CP TextConst.LineFeed
                 RET Z                                                           ; выход, если прочитан LF, HL указывает на следующий байт
 
                 ; проверка CR для перехода к следующей строке текстового окна
-                CP @TextConst.CarriageReturn
-                JR Z, @Station.PrintText.NewLine                                ; переход, если прочитан CR, выполнить байтовый шаг Y и сброс X
+                CP TextConst.CarriageReturn
+                JR Z, Station.PrintText.NewLine                                 ; переход, если прочитан CR, выполнить байтовый шаг Y и сброс X
 
                 ; проверка диапазона управляющих кодов 0..6 перед вызовом глифа
-                CP @TextConst.FirstGlyph
-                JR C, @Station.PrintText.Control                                ; переход, если код меньше 7, обработать остановку, позицию либо хвост измерения
+                CP TextConst.FirstGlyph
+                JR C, Station.PrintText.Control                                 ; переход, если код меньше 7, обработать остановку, позицию либо хвост измерения
 
-                CALL @Station.DrawGlyph.Entry
-                JP C, @Station.PrintText.Entry                                  ; переход, если глиф принят, читать следующий байт потока
+                CALL Station.DrawGlyph.Entry
+                JP C, Station.PrintText.Entry                                   ; переход, если глиф принят, читать следующий байт потока
 
                 ; возврат указателя к символу, чей глиф отказал
                 DEC HL
                 ; проверка кода отказа 0 по физическому X
                 AND A
-                JR Z, @Station.RecoverTextX.Entry                               ; переход, если DrawGlyph вернул код 0, выбрать пропуск символа либо строки
+                JR Z, Station.RecoverTextX.Entry                                ; переход, если DrawGlyph вернул код 0, выбрать пропуск символа либо строки
 
                 ; проверка кода 1 отказа физического Y с преобразованием статуса в A=0
                 DEC A
@@ -66,30 +66,30 @@ Entry:          LD A, (HL)
                 ; выбор политики после кода 3 отказа по ширине, режим находится в изменяемом операнде
                 LD A, #00
                 AND A
-                JR NZ, @Station.PrintText.WrapLine                              ; переход, если режим ненулевой, перенести строку и повторить текущий символ
+                JR NZ, Station.PrintText.WrapLine                               ; переход, если режим ненулевой, перенести строку и повторить текущий символ
 
                 ; поиск ближайшего CR либо LF с отбрасыванием остальных кодов без обработки
 SkipLine:       LD A, (HL)
                 INC HL
                 ; проверка LF во время пропуска строки
-                CP @TextConst.LineFeed
+                CP TextConst.LineFeed
                 RET Z                                                           ; выход, если найден LF, остаток потока не печатается
 
                 ; проверка CR во время пропуска строки
-                CP @TextConst.CarriageReturn
-                JP NZ, @Station.PrintText.SkipLine                              ; переход, если найденный байт не CR, поиск конца строки продолжается
+                CP TextConst.CarriageReturn
+                JP NZ, Station.PrintText.SkipLine                               ; переход, если найденный байт не CR, поиск конца строки продолжается
 
                 ; возврат на CR для его обычной обработки в PrintText.Entry
                 DEC HL
-                JP @Station.PrintText.Entry
+                JP Station.PrintText.Entry
 
                 ; чтение относительного Y для явного CR
-NewLine:        LD A, (@TextWindow.CursorY)
+NewLine:        LD A, (TextWindow.CursorY)
                 ; расчёт нового Y с исходным байтовым переполнением
-                ADD A, @ScreenConst.PixelsPerChar
+                ADD A, ScreenConst.PixelsPerChar
                 PUSH BC
                 LD C, A
-                LD A, (@TextWindow.Height)
+                LD A, (TextWindow.Height)
                 LD B, A
                 LD A, C
                 ; проверка нового Y относительно высоты окна, BC затем восстанавливается
@@ -99,18 +99,18 @@ NewLine:        LD A, (@TextWindow.CursorY)
                 RET C                                                           ; выход, если новый Y не меньше высоты, курсор сохранён
 
                 ; обновление Y и сброс X только после принятия новой строки
-                LD (@TextWindow.CursorY), A
+                LD (TextWindow.CursorY), A
                 XOR A
-                LD (@TextWindow.CursorX), A
-                JP @Station.PrintText.Entry
+                LD (TextWindow.CursorX), A
+                JP Station.PrintText.Entry
 
                 ; чтение Y для автоматического переноса без потребления отказавшего символа
-WrapLine:       LD A, (@TextWindow.CursorY)
+WrapLine:       LD A, (TextWindow.CursorY)
                 ; расчёт нового Y автоматического переноса по модулю 256
-                ADD A, @ScreenConst.PixelsPerChar
+                ADD A, ScreenConst.PixelsPerChar
                 PUSH BC
                 LD C, A
-                LD A, (@TextWindow.Height)
+                LD A, (TextWindow.Height)
                 LD B, A
                 LD A, C
                 ; проверка высоты при автоматическом переносе
@@ -120,10 +120,10 @@ WrapLine:       LD A, (@TextWindow.CursorY)
                 RET C                                                           ; выход, если новый Y не меньше высоты, HL остаётся на повторяемом символе
 
                 ; обновление курсора перед повторной попыткой того же глифа
-                LD (@TextWindow.CursorY), A
+                LD (TextWindow.CursorY), A
                 XOR A
-                LD (@TextWindow.CursorX), A
-                JP @Station.PrintText.Entry
+                LD (TextWindow.CursorX), A
+                JP Station.PrintText.Entry
 
                 ; распознавание кода 1, затем кодов пяти настроенных колонок
 Control:        DEC A
@@ -131,44 +131,44 @@ Control:        DEC A
                 RET Z                                                           ; выход, если исходный управляющий код равен 1
 
                 DEC A
-                JR NZ, @Station.PrintText.Column3                               ; переход, если исходный код не равен 2, проверить следующую колонку
+                JR NZ, Station.PrintText.Column3                                ; переход, если исходный код не равен 2, проверить следующую колонку
 
                 ; выбор настроенного X из операнда Column2X, следующий байт потока не потребляется
                 LD A, #00
-                LD (@TextWindow.CursorX), A
-                JP @Station.PrintText.Entry
+                LD (TextWindow.CursorX), A
+                JP Station.PrintText.Entry
 
 Column3:        DEC A
-                JR NZ, @Station.PrintText.Column4                               ; переход, если исходный код не равен 3, проверить следующую колонку
+                JR NZ, Station.PrintText.Column4                                ; переход, если исходный код не равен 3, проверить следующую колонку
 
                 ; выбор настроенного X из операнда Column3X, следующий байт потока не потребляется
                 LD A, #00
-                LD (@TextWindow.CursorX), A
-                JP @Station.PrintText.Entry
+                LD (TextWindow.CursorX), A
+                JP Station.PrintText.Entry
 
 Column4:        DEC A
-                JR NZ, @Station.PrintText.Column5                               ; переход, если исходный код не равен 4, проверить следующую колонку
+                JR NZ, Station.PrintText.Column5                                ; переход, если исходный код не равен 4, проверить следующую колонку
 
                 ; выбор настроенного X из операнда Column4X, следующий байт потока не потребляется
                 LD A, #00
-                LD (@TextWindow.CursorX), A
-                JP @Station.PrintText.Entry
+                LD (TextWindow.CursorX), A
+                JP Station.PrintText.Entry
 
 Column5:        DEC A
-                JR NZ, @Station.PrintText.Column6                               ; переход, если исходный код не равен 5, проверить последнюю колонку
+                JR NZ, Station.PrintText.Column6                                ; переход, если исходный код не равен 5, проверить последнюю колонку
 
                 ; выбор настроенного X из операнда Column5X, следующий байт потока не потребляется
                 LD A, #00
-                LD (@TextWindow.CursorX), A
-                JP @Station.PrintText.Entry
+                LD (TextWindow.CursorX), A
+                JP Station.PrintText.Entry
 
 Column6:        DEC A
-                JR NZ, @Station.MeasureTextRun.Entry                            ; переход, если исходный код не равен 6, единственный оставшийся код 0 передаёт управление измерителю
+                JR NZ, Station.MeasureTextRun.Entry                             ; переход, если исходный код не равен 6, единственный оставшийся код 0 передаёт управление измерителю
 
                 ; выбор настроенного X из операнда Column6X, следующий байт потока не потребляется
                 LD A, #00
-                LD (@TextWindow.CursorX), A
-                JP @Station.PrintText.Entry
+                LD (TextWindow.CursorX), A
+                JP Station.PrintText.Entry
 
                 endmodule
                 endmodule

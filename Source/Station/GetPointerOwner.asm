@@ -1,9 +1,9 @@
                 module Station
                 module GetPointerOwner
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [CellMap.md](../../Docs/CellMap.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [CellMap.md](../../Docs/CellMap.md)
                 ; -----------------------------------------
-                ; Преобразование пиксельных координат указателя в знакоместо и чтение его владельца
+                ; преобразование пиксельных координат указателя в знакоместо и чтение его владельца
                 ; исходная запись 4, файловые смещения #3D96..#3DA5
                 ; In:
                 ;   StationState.PointerXY - пиксельные X и Y в двух последовательных байтах
@@ -20,7 +20,7 @@
                 ;   DE, альтернативные и индексные регистры, I и IFF сохраняются, SP восстанавливается
                 ; -----------------------------------------
                 ; чтение пиксельных координат указателя, младший байт X и старший Y
-Entry:          LD BC, (@StationState.PointerXY)
+Entry:          LD BC, (StationState.PointerXY)
                 ; расчёт строки знакомест делением пиксельного Y на восемь
                 SRL B
                 SRL B
@@ -30,7 +30,7 @@ Entry:          LD BC, (@StationState.PointerXY)
                 SRL C
                 SRL C
 
-                ; JP @Station.GetCellOwner.Entry, продолжение в GetCellOwner.asm
+                ; JP Station.GetCellOwner.Entry, продолжение в GetCellOwner.asm
 
                 endmodule
                 endmodule

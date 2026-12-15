@@ -1,5 +1,5 @@
                 module ActionFlightCounter
-                ; Документация [физическое состояние панели](../../../Docs/ActionPanelPhysicalData.md)
+                ; документация [физическое состояние панели](../../../Docs/ActionPanelPhysicalData.md)
                 assert $ == #9BBD
                 ; -----------------------------------------
                 ; исходная физическая запись Value

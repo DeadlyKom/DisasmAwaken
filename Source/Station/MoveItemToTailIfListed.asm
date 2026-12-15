@@ -1,9 +1,9 @@
                 module Station
                 module MoveItemToTailIfListed
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [два различных ключа поиска, сохранённые аргументы и физический хвост списка](../../Docs/ItemMoveGuard.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [два различных ключа поиска, сохранённые аргументы и физический хвост списка](../../Docs/ItemMoveGuard.md)
                 ; -----------------------------------------
-                ; Проверка присутствия DrawHandler в списке перед переносом элемента по его индексу
+                ; проверка присутствия DrawHandler в списке перед переносом элемента по его индексу
                 ; исходная запись 4, файловые смещения #5E27..#5E37
                 ; In:
                 ;   HL - кандидат новой обёртки для возможного добавления помощником MoveItemToTail, DE - индекс FInterfaceItem
@@ -34,19 +34,19 @@ Entry:          PUSH DE
                 EX DE, HL
                 ; выбор поля указателя рисования, геометрия и Flags этой записи не читаются
                 LD A, FInterfaceItem.DrawHandler
-                CALL @Station.GetItemField.Entry
+                CALL Station.GetItemField.Entry
                 ; чтение полного DrawHandler в DE для первого поиска по указателю
                 LD E, (HL)
                 INC HL
                 LD D, (HL)
                 ; проверка присутствия самого указателя, индекс его операнда здесь ещё не сравнивается
-                CALL @Station.TestDrawPointer.Entry
+                CALL Station.TestDrawPointer.Entry
                 ; восстановление исходных HL и DE до условного выхода либо переноса по индексу
                 POP HL
                 POP DE
                 RET NZ                                                          ; выход, если DrawHandler отсутствует в списке, новую обёртку не добавлять
 
-                ; JP @Station.MoveItemToTail.Entry, продолжение в MoveItemToTail.asm
+                ; JP Station.MoveItemToTail.Entry, продолжение в MoveItemToTail.asm
 
                 endmodule
                 endmodule

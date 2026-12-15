@@ -1,5 +1,5 @@
                 module ActionWordRandomState
-                ; Документация [двухсловный генератор](../../../Docs/ControlsWordRandom.md)
+                ; документация [двухсловный генератор](../../../Docs/ControlsWordRandom.md)
                 assert $ == #9B15
                 ; -----------------------------------------
                 ; исходная физическая запись Value

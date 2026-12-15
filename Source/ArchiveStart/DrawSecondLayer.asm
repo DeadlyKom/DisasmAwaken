@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module DrawSecondLayer
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; исполнение команд растрового вывода второго слоя
                 ; In:
@@ -13,8 +13,8 @@
                 ;   JR и CALL внутри растрового блока отсутствуют, возврат через изменённый JP
                 ; -----------------------------------------
                 ; сохранение SP и передача управления растровому блоку
-Entry:          LD (@ArchiveStart.RestoreLayerStack.Entry + 1), SP
-                JP @ArchiveStartLayerPrograms.Second.Entry
+Entry:          LD (ArchiveStart.RestoreLayerStack.Entry + 1), SP
+                JP ArchiveStartLayerPrograms.Second.Entry
 
                 endmodule
                 endmodule

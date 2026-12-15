@@ -1,9 +1,9 @@
                 module Station
                 module DrawModelListPanel
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [полный путь рамки, характеристики, выбора полей и D3D, сохранённый счётчик строк](../../Docs/ModelListPanel.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [полный путь рамки, характеристики, выбора полей и D3D, сохранённый счётчик строк](../../Docs/ModelListPanel.md)
                 ; -----------------------------------------
-                ; Рисование списка рыночных либо текущих кораблей и скимеров с обновлением высоты наведения
+                ; рисование списка рыночных либо текущих кораблей и скимеров с обновлением высоты наведения
                 ; исходная запись 4, файловые смещения #0A8C..#0AE2
                 ; In:
                 ;   ModelListState.ItemIndex содержит актуальный индекс FInterfaceItem, первоначально загрузчик записывает 25, Opcode равен 21 для работы либо C9 для отключения
@@ -40,32 +40,32 @@
                 ; чтение изменяемого индекса панели, C9 отключает весь вход
 Entry:          LD HL, #0000
                 ; реальные регистрация, рамка и заголовок по общему договору элемента
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; задание обычной политики текста и отмена прежней полосы наведения
                 XOR A
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 LD A, #FF
-                LD (@PanelHoverState.ShipsRow), A
+                LD (PanelHoverState.ShipsRow), A
                 ; задание колонки цены на 36 пикселях
-                LD A, @PreviewPriceConst.PriceColumn
-                LD (@TextStreamState.Column2X), A
+                LD A, PreviewPriceConst.PriceColumn
+                LD (TextStreamState.Column2X), A
                 ; проверка режима, ноль требует рыночную базу по уровню текущей системы
-                LD A, (@ShipPanelState.OwnedMode)
+                LD A, (ShipPanelState.OwnedMode)
                 OR A
-                JR Z, @Station.DrawModelListPanel.MarketBase                    ; переход, если OwnedMode равен нулю, получить рыночную базу из характеристики системы
+                JR Z, Station.DrawModelListPanel.MarketBase                     ; переход, если OwnedMode равен нулю, получить рыночную базу из характеристики системы
 
                 ; проверка селектора текущего корабля либо скимера
-                LD A, (@ShipPanelState.Selector)
+                LD A, (ShipPanelState.Selector)
                 OR A
-                LD A, (@CurrentModels.ShipIndex)
-                JR Z, @Station.DrawModelListPanel.HaveIndex                     ; переход, если Selector равен нулю, оставить текущий индекс корабля
+                LD A, (CurrentModels.ShipIndex)
+                JR Z, Station.DrawModelListPanel.HaveIndex                      ; переход, если Selector равен нулю, оставить текущий индекс корабля
 
                 ; выбор текущего индекса скимера для любого ненулевого селектора станции
-                LD A, (@CurrentModels.SkimmerIndex)
-HaveIndex:      JR @Station.DrawModelListPanel.PriceCall
+                LD A, (CurrentModels.SkimmerIndex)
+HaveIndex:      JR Station.DrawModelListPanel.PriceCall
 
                 ; получение настоящей банковой характеристики текущего пятибайтового ключа
-MarketBase:     CALL @Station.DescribeCurrentKey.Entry
+MarketBase:     CALL Station.DescribeCurrentKey.Entry
                 ; расчёт смещения двухбайтовой FModelAvailability по уровню 1..16
                 DEC L
                 LD A, L
@@ -73,12 +73,12 @@ MarketBase:     CALL @Station.DescribeCurrentKey.Entry
                 LD E, A
                 LD D, #00
                 ; выбор начала физического массива уровней и рассчитанной записи
-                LD HL, @ModelAvailability.Level01
+                LD HL, ModelAvailability.Level01
                 ADD HL, DE
                 ; проверка поля таблицы, ноль выбирает ShipBase, неноль SkimmerBase
-                LD A, (@ShipPanelState.Selector)
+                LD A, (ShipPanelState.Selector)
                 OR A
-                JR Z, @Station.DrawModelListPanel.ReadBase                      ; переход, если Selector равен нулю, читать поле ShipBase
+                JR Z, Station.DrawModelListPanel.ReadBase                       ; переход, если Selector равен нулю, читать поле ShipBase
 
                 ; выбор соседнего физического поля SkimmerBase
                 INC HL
@@ -87,19 +87,19 @@ ReadBase:       LD A, (HL)
 PriceCall:      EX AF, AF'
                 ; выбор банка 4 с исходным D3D для реального ценового текста
                 LD A, #14
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; передача режима в H и полного селектора в A без нормализации
-                LD A, (@ShipPanelState.OwnedMode)
+                LD A, (ShipPanelState.OwnedMode)
                 LD H, A
-                LD A, (@ShipPanelState.Selector)
+                LD A, (ShipPanelState.Selector)
                 ; вызов настоящего рисователя цен и его временных разделителей
-                CALL @D3D.DrawPreviewPrices.Entry
+                CALL D3D.DrawPreviewPrices.Entry
                 ; возврат в станционный банк 0 с сохранением альтернативного счётчика
                 LD A, #10
-                CALL @Station.SelectRamBank.Entry
+                CALL Station.SelectRamBank.Entry
                 ; получение счётчика из альтернативного AF и сохранение его в операнде наведения
                 EX AF, AF'
-                LD (@ModelListState.HoverRows), A
+                LD (ModelListState.HoverRows), A
                 RET
 
                 endmodule

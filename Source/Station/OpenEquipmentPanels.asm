@@ -1,9 +1,9 @@
                 module Station
                 module OpenEquipmentPanels
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [продажа выбранного груза, отложенные callback и порядок групп панелей](../../Docs/ControlPanelGroups.md)
                 ; -----------------------------------------
-                ; Сброс индекса текста оснащения и восстановление панелей 39, 36, 37, 38
+                ; сброс индекса текста оснащения и восстановление панелей 39, 36, 37, 38
                 ; исходная запись 4, файловые смещения #2071..#208C
                 ; In:
                 ;   каждый исходный рисователь содержит актуальный индекс по адресу Entry+1, список и FInterfaceItem допустимы по договору RestoreItemBounds
@@ -28,19 +28,19 @@
                 ; -----------------------------------------
                 ; сброс индекса LF-текста описания оснащения перед открытием группы
 Entry:          XOR A
-                LD (@EquipmentInfoState.TextIndex), A
+                LD (EquipmentInfoState.TextIndex), A
                 ; восстановление следующей панели в исходной последовательности 39, 36, 37, 38
-                LD HL, @Station.DrawEquipmentInfo.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawEquipmentInfo.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 39, 36, 37, 38
-                LD HL, @Station.DrawEquipmentSale.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawEquipmentSale.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 39, 36, 37, 38
-                LD HL, @Station.DrawEquipmentPurchase.Entry
-                CALL @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawEquipmentPurchase.Entry
+                CALL Station.RestoreItemBounds.Entry
                 ; восстановление следующей панели в исходной последовательности 39, 36, 37, 38
-                LD HL, @Station.DrawEquipmentList.Entry
-                JP @Station.RestoreItemBounds.Entry
+                LD HL, Station.DrawEquipmentList.Entry
+                JP Station.RestoreItemBounds.Entry
 
                 endmodule
                 endmodule

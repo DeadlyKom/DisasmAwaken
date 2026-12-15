@@ -1,6 +1,6 @@
                 module Save1StoredMapPoints
-                ; Документация [состояние дискового слота](../../../Docs/SavedStateLayout.md)
-                ; Смещения относятся к файлу, перенос в 983B выполняют исходные обработчики.
+                ; документация [состояние дискового слота](../../../Docs/SavedStateLayout.md)
+                ; смещения относятся к файлу, перенос в 983B выполняют исходные обработчики.
                 assert $ == #00CF
 Point00A:       FStoredMapPoint {
                     #FFFF,                                                      ; FStoredMapPoint.FirstWord, значение дискового слота

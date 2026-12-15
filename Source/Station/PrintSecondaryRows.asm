@@ -1,8 +1,8 @@
                 module Station
                 module PrintSecondaryRows
-                ; Документация [второй список, общая печать, выбор и события LANG](../../Docs/SecondaryEquipmentRows.md)
+                ; документация [второй список, общая печать, выбор и события LANG](../../Docs/SecondaryEquipmentRows.md)
                 ; -----------------------------------------
-                ; Выбор пяти баз второго списка для общего печатателя
+                ; выбор пяти баз второго списка для общего печатателя
                 ; исходная запись 4, перенос STATIONF с 05CE в 6322, адреса 7403..741D
                 ; In:
                 ;   HL полный начальный индекс, CurrentModels.SkimmerIndex доступен
@@ -27,22 +27,22 @@
                 ; -----------------------------------------
                 ; сохранение полного индекса и выбор базы слов цен
 Entry:          EX DE, HL
-                LD HL, @SecondEquipmentPrices.Row00.Price
+                LD HL, SecondEquipmentPrices.Row00.Price
                 PUSH HL
                 ; чтение типа скимера для отметки отсутствующего типа
-                LD A, (@CurrentModels.SkimmerIndex)
+                LD A, (CurrentModels.SkimmerIndex)
                 PUSH AF
                 ; сохранение четырёхбайтовых наборов допустимых типов
-                LD HL, @EquipmentSkimmerTypeSets.Row00.Type0
+                LD HL, EquipmentSkimmerTypeSets.Row00.Type0
                 PUSH HL
                 ; сохранение базы пар порога и веса
-                LD HL, @SecondWeightFactors.Row00.Threshold
+                LD HL, SecondWeightFactors.Row00.Threshold
                 PUSH HL
                 ; сохранение базы количеств и выбор исходного текста
-                LD HL, @SecondaryEquipmentData.Quantities
+                LD HL, SecondaryEquipmentData.Quantities
                 PUSH HL
-                LD HL, @SecondaryEquipmentData.Names
-                JP @Station.PrintEquipmentRows.AtNameStream
+                LD HL, SecondaryEquipmentData.Names
+                JP Station.PrintEquipmentRows.AtNameStream
 
                 endmodule
                 endmodule

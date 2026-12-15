@@ -1,8 +1,8 @@
                 module Controls
                 module PrepareCircleRightClip
-                ; Документация [алгоритм и проверка](../../Docs/ControlsCircleSetup.md)
+                ; документация [алгоритм и проверка](../../Docs/ControlsCircleSetup.md)
                 ; -----------------------------------------
-                ; Подготовка левого криволинейного края и фиксированного правого столбца 31
+                ; подготовка левого криволинейного края и фиксированного правого столбца 31
                 ; исходная запись 22, банк 1, смещения #14CB..#14E3
                 ; In:
                 ;   HL, DE, BC и AF входных аргументов не задают
@@ -24,18 +24,18 @@
                 ;   без ограничений CenterY это лишь байтово-точная адресная формула, а не обещание допустимого растра
                 ; -----------------------------------------
                 ; подготовка радиуса и альтернативного состояния без рисования
-Entry:          CALL @Controls.LoadCircleMidpoint.Entry
+Entry:          CALL Controls.LoadCircleMidpoint.Entry
                 ; выбор центральной строки для левого криволинейного края
-                LD A, (@ControlsCircleSetupState.CenterY)
+                LD A, (ControlsCircleSetupState.CenterY)
                 LD C, A
                 ; вычисление X левого края как 128+WorkX-Radius по модулю байта
                 LD A, #80
                 ADD A, B
                 SUB D
                 ; построение адреса и включающей маски левого края настоящим помощником
-                CALL @Controls.BuildLeftSpanMask.Entry
+                CALL Controls.BuildLeftSpanMask.Entry
                 ; чтение Mode сохранено, его промежуточные флаги ниже заменяет OR
-                LD A, (@ControlsInteriorRowsState.Mode)
+                LD A, (ControlsInteriorRowsState.Mode)
                 AND A
                 ; вычисление адреса фиксированного правого столбца 31 без записи пикселей
                 LD A, E

@@ -1,9 +1,9 @@
                 module Text
                 module TestExpression
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [порядок операций, скобки и границы выражения](../../Docs/ExpressionControl.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [порядок операций, скобки и границы выражения](../../Docs/ExpressionControl.md)
                 ; -----------------------------------------
-                ; Вычисление условия слева направо до непотреблённого разделителя ветви
+                ; вычисление условия слева направо до непотреблённого разделителя ветви
                 ; исходная запись 5, файловые смещения #0039..#0056
                 ; In:
                 ;   IX у первого символа поля слева, после него минимум один допустимый оператор и правое поле
@@ -35,27 +35,27 @@
                 ; выбор альтернативного указателя для сброса временного стека условия
 Entry:          EXX
                 ; выбор исходного рабочего стека выражений, прежняя вершина не сохраняется
-                LD HL, @ExpressionStack.Entry
+                LD HL, ExpressionStack.Entry
                 EXX
                 ; чтение левого поля и запись первого слова результата
-                CALL @Text.DispatchReadField.Entry
+                CALL Text.DispatchReadField.Entry
                 ; поиск следующего оператора и добавление его адреса после левого значения
-NextOperation:  CALL @Text.EmitOperator.Entry
+NextOperation:  CALL Text.EmitOperator.Entry
                 ; чтение правого поля, которое может содержать вложенное скобочное выражение
-                CALL @Text.DispatchReadField.Entry
+                CALL Text.DispatchReadField.Entry
                 ; свёртка Left, Handler, Right в одно слово результата выбранного оператора
-                CALL @Text.CallExpression.Entry
+                CALL Text.CallExpression.Entry
                 ; проверка границы готового условного выражения без продвижения курсора
-                LD A, (IX + @ScriptConst.Cursor)
+                LD A, (IX + ScriptConst.Cursor)
                 ; проверка разделителя обычной ветви после операции
                 CP #3A
-                JR Z, @Text.NextCommand.Entry                                   ; переход, если текущий символ двоеточие, передать его следующей команде
+                JR Z, Text.NextCommand.Entry                                    ; переход, если текущий символ двоеточие, передать его следующей команде
 
                 ; проверка разделителя обратной ветви
                 CP #40
-                JR NZ, @Text.TestExpression.NextOperation                       ; переход, если символ не @ и не двоеточие, продолжить цепочку операций
+                JR NZ, Text.TestExpression.NextOperation                        ; переход, если символ не @ и не двоеточие, продолжить цепочку операций
 
-                JR @Text.NextCommand.Entry
+                JR Text.NextCommand.Entry
 
                 endmodule
                 endmodule

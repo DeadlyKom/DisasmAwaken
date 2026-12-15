@@ -1,9 +1,9 @@
                 module Station
                 module SelectMapPointAndRefresh
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [пиксельное начало выбора, вложенное сохранение окна и различие двух панелей](../../Docs/MapSelectionPanel.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [пиксельное начало выбора, вложенное сохранение окна и различие двух панелей](../../Docs/MapSelectionPanel.md)
                 ; -----------------------------------------
-                ; Выбор ближайшей видимой точки карты, перерисовка карты и обновление панелей систем и планет
+                ; выбор ближайшей видимой точки карты, перерисовка карты и обновление панелей систем и планет
                 ; исходная запись 4, файловые смещения #0FB9..#0FEE
                 ; In:
                 ;   TextWindow содержит внутреннее окно основной панели карты, его младшие начала плюс 5 и 13 задают пиксельное начало видимой области
@@ -38,38 +38,38 @@
                 ;   пропуск HALT в интеграционной модели не доказывает полный R, реальный ISR либо время ожидания
                 ; -----------------------------------------
                 ; выбор абсолютной страницы карты, прежний бит отображаемого экрана не сохраняется
-Entry:          LD A, @SystemNameConst.MapPage
-                CALL @Station.SelectMemoryPage.Entry
-                ; расчёт пиксельного начала выбора по младшим началам TextWindow с внутренними добавками X=5,Y=13
-                LD A, (@TextWindow.OriginXLow)
+Entry:          LD A, SystemNameConst.MapPage
+                CALL Station.SelectMemoryPage.Entry
+                ; расчёт пиксельного начала выбора по младшим началам TextWindow с внутренними добавками X=5, Y=13
+                LD A, (TextWindow.OriginXLow)
                 ADD A, #05
                 LD L, A
-                LD A, (@TextWindow.OriginYLow)
+                LD A, (TextWindow.OriginYLow)
                 ADD A, #0D
                 LD H, A
                 ; выбор ближайшей точки через настоящие фильтр видимости, минимум расстояния и чтение сохранённого варианта
-                CALL @Map.SelectNearestVisiblePoint.Entry
+                CALL Map.SelectNearestVisiblePoint.Entry
                 ; абсолютный возврат станционной страницы после банкового выбора
-                LD A, @StationIrqConst.StationPage
-                CALL @Station.SelectMemoryPage.Entry
+                LD A, StationIrqConst.StationPage
+                CALL Station.SelectMemoryPage.Entry
                 ; создание снимка старого экрана и начало скрытого обновления
-                CALL @Station.BeginScreenUpdate.Entry
+                CALL Station.BeginScreenUpdate.Entry
                 ; очистка внутреннего тела и рисунок карты с новым выбранным ключом
-                CALL @Station.ClearAndDrawMapPanel.Entry
+                CALL Station.ClearAndDrawMapPanel.Entry
                 ; сохранение девяти байтов окна карты до возможного изменения информационной панелью
-                CALL @Station.SaveTextWindow.Entry
+                CALL Station.SaveTextWindow.Entry
                 ; условный рисунок сведений о выбранной и текущей системах
-                CALL @Station.TryDrawSystemInfo.Entry
+                CALL Station.TryDrawSystemInfo.Entry
                 ; восстановление окна после панели сведений, будущий рисунок планет этим сохранением не охвачен
-                CALL @Station.RestoreTextWindow.Entry
+                CALL Station.RestoreTextWindow.Entry
                 ; чтение индекса панели планет для переноса существующего элемента к концу списка
-                LD DE, (@VariantPanelState.ItemIndex)
+                LD DE, (VariantPanelState.ItemIndex)
                 ; проверка полного указателя и перенос по индексу при согласованном списке
-                CALL @Station.MoveItemToTailIfListed.Entry
+                CALL Station.MoveItemToTailIfListed.Entry
                 ; условный рисунок панели планет с её собственным текстовым окном и ресурсами
-                CALL @Station.TryDrawVariantPanel.Entry
+                CALL Station.TryDrawVariantPanel.Entry
                 ; возобновление указателя и показ базового экрана, TextWindow после панели планет не восстанавливается
-                CALL @Station.EndScreenUpdate.Entry
+                CALL Station.EndScreenUpdate.Entry
                 RET
 
                 endmodule

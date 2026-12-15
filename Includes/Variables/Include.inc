@@ -8,7 +8,7 @@
 CurrentPage     equ #6306                                                       ; теневая копия полного байта #7FFD
 PointerXY       equ #6307                                                       ; байты пиксельных координат указателя, сначала X, затем Y
 ItemIndex       equ #8500                                                       ; таблица индексов элементов интерфейса
-                assert ItemIndex == @StationInitialItemIndex.Pair00.Low
+                assert ItemIndex == StationInitialItemIndex.Pair00.Low
 DirtyCells      equ #8600                                                       ; карта 768 знакомест для восстановления фона
 Items           equ #F0FD                                                       ; исходные записи FInterfaceItem
 DrawList        equ #F3DE                                                       ; список обработчиков с ограничителем #0101
@@ -43,7 +43,7 @@ CargoBase       equ #7026                                                       
                 module MapState
 LeftMask        equ #DFB8                                                       ; временно сохранённая маска левого края в PrepareRightRasterPoint
 LastDistance    equ #9908                                                       ; байт результата MeasureCoordinateDistance, включая FF переполнения
-                assert LastDistance == @StationMeasuredDistance.State.Value
+                assert LastDistance == StationMeasuredDistance.State.Value
 RasterStack     equ #DFB4                                                       ; указатель на существующий стековый FArcReturnFrame внешнего вызова
 SqrtTarget      equ #DFB6                                                       ; временная разность квадратов для двоичного поиска корня
 RasterDown      equ #DFB9                                                       ; ноль выбирает движение вверх, ненулевой байт движение вниз
@@ -188,7 +188,7 @@ HeadOperand     equ #9CA6                                                       
 
                 module InterfaceState
 EventCode       equ #9839                                                       ; код DispatchInterfaceEvent после DEC A, Rotate в ActivateItem возвращает бит 7 в Carry
-                assert EventCode == @StationEventCodes.Value.InterfaceCode
+                assert EventCode == StationEventCodes.Value.InterfaceCode
 HoverItem       equ #9A8D                                                       ; операнд LD IX основного цикла, физическая запись наведённого элемента
 HoverCallback   equ #9A90                                                       ; слово CALL основного цикла, EventHandler наведённого элемента
 EventEnabled    equ #9A82                                                       ; операнд MainLoop, ноль запрашивает перестроение и запрещает события
@@ -340,7 +340,7 @@ PreviousAction  equ #9AD0                                                       
 
                 module RankState
 Score           equ #984C                                                       ; слово счётчика, определяющего печатаемый ранг
-                assert Score == @PlayerSaveHeader.Entry + @FPlayerSaveHeader.RankScore
+                assert Score == PlayerSaveHeader.Entry + FPlayerSaveHeader.RankScore
                 endmodule
 
                 module SystemNameState
@@ -379,10 +379,10 @@ Height          equ #6305                                                       
 
 
                 module MapSectorTables
-Cell00          equ #F200                                                       ; таблица сектора X,Y банка KARTA
-Cell10          equ #F300                                                       ; таблица сектора X+1,Y банка KARTA
-Cell01          equ #F400                                                       ; таблица сектора X,Y+1 банка KARTA
-Cell11          equ #F500                                                       ; таблица сектора X+1,Y+1 банка KARTA
+Cell00          equ #F200                                                       ; таблица сектора X, Y банка KARTA
+Cell10          equ #F300                                                       ; таблица сектора X+1, Y банка KARTA
+Cell01          equ #F400                                                       ; таблица сектора X, Y+1 банка KARTA
+Cell11          equ #F500                                                       ; таблица сектора X+1, Y+1 банка KARTA
                 endmodule
 
 
@@ -451,7 +451,7 @@ ReferenceX      equ #DFBF                                                       
                 endmodule
 
                 module MapLinePatch
-MaskOffset      equ #D306                                                       ; изменяемый операнд ADD A,n при выборе восьмифазной маски
+MaskOffset      equ #D306                                                       ; изменяемый операнд ADD A, n при выборе восьмифазной маски
 LeftXPixel      equ #D338                                                       ; NOP заменяется командой изменения пикселя, X основной шаг влево
 LeftXCross      equ #D33B                                                       ; код условного JR при переходе в левый байт
 LeftYPixel      equ #D377                                                       ; NOP заменяется командой изменения пикселя, Y основной шаг влево
@@ -463,30 +463,30 @@ RightYCross     equ #D40D                                                       
                 endmodule
 
                 module MapDistanceState
-Minimum         equ #C668                                                       ; слово минимума в исходном операнде LD DE,nn помощника расстояния
+Minimum         equ #C668                                                       ; слово минимума в исходном операнде LD DE, nn помощника расстояния
                 endmodule
 
                 module MapVisibleState
-Points          equ #F600                                                       ; циклическая страница принятых относительных пар X,Y
+Points          equ #F600                                                       ; циклическая страница принятых относительных пар X, Y
 Pointers        equ #F700                                                       ; параллельная страница адресов исходных секторных слов
                 endmodule
 
                 module MapVisiblePatch
-Minimum         equ #C3D0                                                       ; минимальный квадрат расстояния в операнде LD DE,nn видимого поиска
-SelectedPoint   equ #C3E8                                                       ; выбранный адрес пары F6 в операнде LD HL,nn, не сбрасывается при пустом списке
-SavedStack      equ #C5B6                                                       ; слово исходного SP в операнде заключительного LD SP,nn
+Minimum         equ #C3D0                                                       ; минимальный квадрат расстояния в операнде LD DE, nn видимого поиска
+SelectedPoint   equ #C3E8                                                       ; выбранный адрес пары F6 в операнде LD HL, nn, не сбрасывается при пустом списке
+SavedStack      equ #C5B6                                                       ; слово исходного SP в операнде заключительного LD SP, nn
 WidthFirst      equ #C52B                                                       ; порог ширины при прямом X в Cell00
 WidthSecond     equ #C590                                                       ; порог ширины при прямом X в Cell01
 InverseWidthA   equ #C55C                                                       ; обратный порог (1-w)&FF для Cell10
 InverseWidthB   equ #C5CA                                                       ; обратный порог (1-w)&FF для Cell11
-HeightPositive  equ #C511                                                       ; прямой порог h в младшем байте LD BC,nn
-HeightNegative  equ #C579                                                       ; обратный порог (1-h)&FF в младшем байте LD BC,nn
+HeightPositive  equ #C511                                                       ; прямой порог h в младшем байте LD BC, nn
+HeightNegative  equ #C579                                                       ; обратный порог (1-h)&FF в младшем байте LD BC, nn
                 endmodule
 
                 module MapArcPatch
 ModeControl     equ #DFC4                                                       ; параметр первого LD A, бит 0 выбирает JR C либо JR NC хвостов
 HalfYCompare    equ #E006                                                       ; операнд CP n сравнения AbsY с HalfY, соседний байт является опкодом EX AF
-HalfXEdgeBias   equ #E109                                                       ; операнд ADD A,n правого края, HalfX, соседний байт является опкодом SUB B
+HalfXEdgeBias   equ #E109                                                       ; операнд ADD A, n правого края, HalfX, соседний байт является опкодом SUB B
 LowTailJump     equ #E426                                                       ; код условия поиска младшего бита одиночного хвоста
 HighTailJump    equ #E438                                                       ; код условия поиска старшего бита одиночного хвоста
 RightLowJump    equ #E44F                                                       ; код условия младшего хвоста правого адреса
@@ -545,7 +545,7 @@ Entry           equ #E262                                                       
                 module DecodedPanelState
 ItemIndex       equ #6DD5                                                       ; изменяемый индекс FInterfaceItem панели расшифровки
 ArtifactCode    equ #98A0                                                       ; код количества X артефакта, строка 18 списка оснащения
-                assert ArtifactCode == @EquipmentQuantityCodes.Item18
+                assert ArtifactCode == EquipmentQuantityCodes.Item18
                 endmodule
 
                 module QueuedMessageState
@@ -596,7 +596,7 @@ HoverRows       equ #7063                                                       
 
                 module ScriptCallState
 EventCode       equ #983A                                                       ; код события, читаемый торговым ReadEventCode
-                assert EventCode == @StationEventCodes.Value.ScriptCode
+                assert EventCode == StationEventCodes.Value.ScriptCode
                 endmodule
 
                 module EquipmentInfoState
@@ -640,11 +640,11 @@ ShipOperand     equ #7306                                                       
 
                 module EquipmentListData
 Prices          equ #9592                                                       ; слова цен, шаг два байта по полному индексу
-                assert Prices == @EquipmentPrices.Row00.Price
+                assert Prices == EquipmentPrices.Row00.Price
 ShipSets        equ #9400                                                       ; четыре байта типов корабля на каждую строку
-                assert ShipSets == @EquipmentShipTypeSets.Row00.Type0
+                assert ShipSets == EquipmentShipTypeSets.Row00.Type0
 Weights         equ #95F0                                                       ; пары минимальной модели станции и байтового веса
-                assert Weights == @EquipmentWeights.Row00.Threshold
+                assert Weights == EquipmentWeights.Row00.Threshold
 Quantities      equ #988E                                                       ; количества с инверсным кодированием и отдельным маркером 80
                 endmodule
 
@@ -652,20 +652,20 @@ Quantities      equ #988E                                                       
 TopRow          equ #737D                                                       ; слово начального индекса в LD HL прокрутки
 Row             equ #73D8                                                       ; младший байт LD DE и номер подсвеченной строки
 RowCount        equ #73D9                                                       ; старший байт LD DE и число попыток печати
-                assert TopRow == @Station.ScrollSecondaryRows.ReadTop + 1
-                assert Row == @Station.TryDrawSecondaryList.Entry + 1
+                assert TopRow == Station.ScrollSecondaryRows.ReadTop + 1
+                assert Row == Station.TryDrawSecondaryList.Entry + 1
                 assert RowCount == Row + 1
                 endmodule
 
                 module SecondaryEquipmentData
 Quantities      equ #98F6                                                       ; байтовые количества второго набора
-                assert Quantities == @StationSecondaryQuantities.Item00.Code
+                assert Quantities == StationSecondaryQuantities.Item00.Code
 Names           equ #F066                                                       ; исходный CR-поток топлива и подписей доставки
                 endmodule
 
                 module CenteredItemDrawState
 RegisterTarget  equ #C2F9                                                       ; операнд вызова регистрации, временно указывает на пустой RET
-                assert RegisterTarget == @Station.DrawCenteredItem.RegisterCall + 1
+                assert RegisterTarget == Station.DrawCenteredItem.RegisterCall + 1
                 endmodule
 
                 module IntroTailState
@@ -734,9 +734,9 @@ MinY5           equ #E74E                                                       
 
                 module D3DPreviewState
 ThirdCoordinate equ #CDC4                                                       ; третья координата во внутренних единицах слова, управление допускает 512..4095
-                assert ThirdCoordinate == @PreviewObjectHeader.Value.Third
+                assert ThirdCoordinate == PreviewObjectHeader.Value.Third
 ModelOffset     equ #CDC6                                                       ; байтовое смещение модели в исходной записи просмотра
-                assert ModelOffset == @PreviewObjectHeader.Value.ModelOffset
+                assert ModelOffset == PreviewObjectHeader.Value.ModelOffset
 RowOperand      equ #E146                                                       ; изменяемый операнд LD A с компонентом строки
 BaseOperand     equ #E148                                                       ; изменяемый операнд ADD A со смещением списка
                 endmodule
@@ -761,19 +761,19 @@ Triangle2       equ #F548                                                       
 Triangle3       equ #F2BB                                                       ; существующий байт заголовка грани в банке D3D 4
 Triangle4       equ #F1BE                                                       ; существующий байт заголовка грани в банке D3D 4
 Triangle5       equ #F1DB                                                       ; существующий байт заголовка грани в банке D3D 4
-                assert Quad0 == @PreviewPrimitivesOrsan.Primitive1B
-                assert Quad1 == @PreviewPrimitivesKridon.Primitive0A
-                assert Quad2 == @PreviewPrimitivesAlgol.Primitive16
-                assert Quad3 == @PreviewPrimitivesProtos.Primitive10
-                assert Quad4 == @PreviewPrimitivesMemfis.Primitive0D
-                assert Quad5 == @PreviewPrimitivesBaros.Primitive13
-                assert Quad6 == @PreviewPrimitivesSofist.Primitive0D
-                assert Triangle0 == @PreviewPrimitivesFirs.Primitive09
-                assert Triangle1 == @PreviewPrimitivesFervest.Primitive14
-                assert Triangle2 == @PreviewPrimitivesFervest.Primitive15
-                assert Triangle3 == @PreviewPrimitivesFirs.Primitive0A
-                assert Triangle4 == @PreviewPrimitivesDominion.Primitive0A
-                assert Triangle5 == @PreviewPrimitivesDominion.Primitive10
+                assert Quad0 == PreviewPrimitivesOrsan.Primitive1B
+                assert Quad1 == PreviewPrimitivesKridon.Primitive0A
+                assert Quad2 == PreviewPrimitivesAlgol.Primitive16
+                assert Quad3 == PreviewPrimitivesProtos.Primitive10
+                assert Quad4 == PreviewPrimitivesMemfis.Primitive0D
+                assert Quad5 == PreviewPrimitivesBaros.Primitive13
+                assert Quad6 == PreviewPrimitivesSofist.Primitive0D
+                assert Triangle0 == PreviewPrimitivesFirs.Primitive09
+                assert Triangle1 == PreviewPrimitivesFervest.Primitive14
+                assert Triangle2 == PreviewPrimitivesFervest.Primitive15
+                assert Triangle3 == PreviewPrimitivesFirs.Primitive0A
+                assert Triangle4 == PreviewPrimitivesDominion.Primitive0A
+                assert Triangle5 == PreviewPrimitivesDominion.Primitive10
                 endmodule
 
                 module ModelListState
@@ -985,7 +985,7 @@ Cursor          equ #7CCC                                                       
                 endmodule
 
 
-                ; Изменяемые операнды огибающей MUZ1 и исходный буфер AY, память не выделяется
+                ; изменяемые операнды огибающей MUZ1 и исходный буфер AY, память не выделяется
                 module MusicEnvelopeState
 RowTempo        equ #DF62                                                       ; изменяемый темп строки из заголовка модуля либо команды 09
 AyShape         equ #DC0D                                                       ; однократный буфер формы AY13, ноль пропускает аппаратную запись
@@ -1005,7 +1005,7 @@ Delay           equ #DF74                                                       
                 endmodule
 
 
-                ; Исходные изменяемые операнды MusicChannelAState, память не выделяется
+                ; исходные изменяемые операнды MusicChannelAState, память не выделяется
                 module MusicChannelAState
 GateCommand     equ #DE90                                                       ; код команды длительностей, 18 пропускает тело, 06 включает его
 EnabledTicks    equ #DE97                                                       ; ожидающая длительность включённого состояния
@@ -1022,7 +1022,7 @@ OrnamentCursor  equ #E07C                                                       
                 endmodule
 
 
-                ; Исходные изменяемые операнды MusicChannelBState, память не выделяется
+                ; исходные изменяемые операнды MusicChannelBState, память не выделяется
                 module MusicChannelBState
 GateCommand     equ #DF1E                                                       ; код команды длительностей, 18 пропускает тело, 06 включает его
 EnabledTicks    equ #DF25                                                       ; ожидающая длительность включённого состояния
@@ -1039,7 +1039,7 @@ OrnamentCursor  equ #E17C                                                       
                 endmodule
 
 
-                ; Исходные изменяемые операнды MusicChannelBRow, память не выделяется
+                ; исходные изменяемые операнды MusicChannelBRow, память не выделяется
                 module MusicChannelBRow
 ResetOpcode     equ #DEBC                                                       ; 22 сбрасывает SlideOffset, 01 загружает BC адресом без записи
 NoteBlock       equ #DEBF                                                       ; код пропуска сброса ноты, 18 пропускает тело, 06 включает его
@@ -1077,7 +1077,7 @@ SlideBranch     equ #E1AF                                                       
                 endmodule
 
 
-                ; Исходные операнды счётчиков и байты буфера AY, память не выделяется
+                ; исходные операнды счётчиков и байты буфера AY, память не выделяется
                 module MusicGateState
 AmplitudeA      equ #DC08                                                       ; буфер амплитуды AY канала A
 CounterA        equ #E0D7                                                       ; текущий счётчик чередования канала A
@@ -1097,7 +1097,7 @@ EnabledTicksC   equ #E2E7                                                       
                 endmodule
 
 
-                ; Исходные операнды и буфер аппаратного вывода AY, память не выделяется
+                ; исходные операнды и буфер аппаратного вывода AY, память не выделяется
                 module MusicAyState
 Registers       equ #DC00                                                       ; начало исходного буфера четырнадцати регистров AY
 EnvelopePeriod  equ #DC0B                                                       ; слово периода огибающей в буфере AY11 и AY12
@@ -1106,7 +1106,7 @@ NoiseSeed       equ #DFE9                                                       
                 endmodule
 
 
-                ; Исходные изменяемые операнды музыкальных команд, память не выделяется
+                ; исходные изменяемые операнды музыкальных команд, память не выделяется
                 module MusicEffectState
 PendingDelayA   equ #DE7A                                                       ; ожидающая задержка тонального скольжения A
 PendingStepA    equ #DE82                                                       ; ожидающее слово шага тонального скольжения A
@@ -1116,13 +1116,13 @@ PendingNoteA    equ #DE4D                                                       
 CurrentNoteA    equ #E0BB                                                       ; текущая нота в сравнении ограниченного скольжения A
 TargetNoteC     equ #E2B1                                                       ; целевая нота ограниченного скольжения C
 CurrentNoteC    equ #E2B9                                                       ; текущий индекс ноты C
-PreviousNoteC   equ #E6EC                                                       ; сохранённая декодером прежняя нота C, изменяемый операнд LD (HL),n
+PreviousNoteC   equ #E6EC                                                       ; сохранённая декодером прежняя нота C, изменяемый операнд LD (HL), n
 SampleCursorC   equ #E1F9                                                       ; текущая позиция сэмпла C
 OrnamentCursorC equ #E27A                                                       ; текущая позиция орнамента C
                 endmodule
 
 
-                ; Исходные операнды синтеза A, память не выделяется
+                ; исходные операнды синтеза A, память не выделяется
                 module MusicSynthesisA
 SamplePointer   equ #DFF6                                                       ; указатель заголовка и четырёхбайтовых шагов сэмпла
 AmplitudeAdjust equ #E011                                                       ; накопленная поправка базового уровня, нейтральное значение 10
@@ -1140,7 +1140,7 @@ SlideBranch     equ #E0AF                                                       
 TargetNote      equ #E0B3                                                       ; целевая нота ограниченного скольжения
                 endmodule
 
-                ; Исходные операнды синтеза C, память не выделяется
+                ; исходные операнды синтеза C, память не выделяется
                 module MusicSynthesisC
 SamplePointer   equ #E1F5                                                       ; указатель заголовка и четырёхбайтовых шагов сэмпла
 AmplitudeAdjust equ #E20F                                                       ; накопленная поправка базового уровня, нейтральное значение 10
@@ -1162,10 +1162,10 @@ MixerSeed       equ #DFE8                                                       
                 endmodule
 
 
-                ; Исходные изменяемые операнды MusicChannelARow, память не выделяется
+                ; исходные изменяемые операнды MusicChannelARow, память не выделяется
                 module MusicChannelARow
 EntryOpcode     equ #DE1F                                                       ; C3 выбирает JP к синтезу, 01 исполняет LD BC и продолжает подготовку строки
-ResetOpcode     equ #DE2E                                                       ; 22 сбрасывает SlideOffset через LD (nn),HL, 01 сохраняет его через LD BC,nn
+ResetOpcode     equ #DE2E                                                       ; 22 сбрасывает SlideOffset через LD (nn), HL, 01 сохраняет его через LD BC, nn
 NoteBlock       equ #DE31                                                       ; код пропуска сброса ноты, 18 пропускает тело, 06 включает его
 EnableCode      equ #DE48                                                       ; NOP 00 включает канал, CPL 2F задаёт выключенное состояние FF
 PendingNote     equ #DE4D                                                       ; ожидающий индекс ноты канала A
@@ -1182,7 +1182,7 @@ PendingBranch   equ #DE88                                                       
                 endmodule
 
 
-                ; Существующие счётчики и операнды паттернов, память не выделяется
+                ; существующие счётчики и операнды паттернов, память не выделяется
                 module MusicPatternState
 RowCounterA     equ #DE1E                                                       ; текущий байтовый счётчик длительности строки A
 RowCounterB     equ #DC0E                                                       ; текущий байтовый счётчик длительности строки B
@@ -1195,7 +1195,7 @@ RowDelayC       equ #E3D0                                                       
                 endmodule
 
 
-                ; Исходные изменяемые операнды MusicAdvanceAState, память не выделяется
+                ; исходные изменяемые операнды MusicAdvanceAState, память не выделяется
                 module MusicAdvanceAState
 PatternA        equ #DF89                                                       ; изменяемый указатель следующей команды A, нулевой командный байт выбирает новую позицию
 PositionCursor  equ #DF98                                                       ; указатель следующего байта списка позиций
@@ -1206,19 +1206,19 @@ SavedStack      equ #DFBD                                                       
                 endmodule
 
 
-                ; Существующий изменяемый операнд восстановления SP, память не выделяется
+                ; существующий изменяемый операнд восстановления SP, память не выделяется
                 module MusicInitializeState
 SavedStack      equ #DB4D                                                       ; слово SP в исходной команде LD SP, nn
                 endmodule
 
 
-                ; Существующий изменяемый операнд в банке 1, память не выделяется
+                ; существующий изменяемый операнд в банке 1, память не выделяется
                 module ControlsTextQueueState
 WriteCursor     equ #EC5D                                                       ; адрес следующего проверяемого элемента в LD HL, nn
                 endmodule
 
 
-                ; Существующие операнды банка 1, память не выделяется
+                ; существующие операнды банка 1, память не выделяется
                 module ControlsTextDisplayState
 ActiveString    equ #ECA3                                                       ; указатель следующего байта активной строки
 ReadCursor      equ #ECAA                                                       ; последний прочитанный элемент очереди
@@ -1227,36 +1227,36 @@ SavedScrollSP   equ #EFC1                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsBcdCounterState
 RotateGate      equ #F10E                                                       ; сохраняемый вращаемый байт в операнде LD A
-LowPairs        equ #9BBF                                                       ; две младшие BCD-пары в порядке L,H
-                assert LowPairs == @ActionFlightCounter.Value.Low
-HighPairs       equ #9BBD                                                       ; две старшие BCD-пары в порядке E,D
-                assert HighPairs == @ActionFlightCounter.Value.MidHigh
+LowPairs        equ #9BBF                                                       ; две младшие BCD-пары в порядке L, H
+                assert LowPairs == ActionFlightCounter.Value.Low
+HighPairs       equ #9BBD                                                       ; две старшие BCD-пары в порядке E, D
+                assert HighPairs == ActionFlightCounter.Value.MidHigh
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsMarkerState
 Position        equ #9B19                                                       ; положение маркера, смещение по битам в линейном буфере
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsBufferCopyState
-SavedStack      equ #CA8A                                                       ; слово SP в исходном LD SP,nn
-RemainingPages  equ #CA84                                                       ; счётчик в исходном LD A,nn
+SavedStack      equ #CA8A                                                       ; слово SP в исходном LD SP, nn
+RemainingPages  equ #CA84                                                       ; счётчик в исходном LD A, nn
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsBufferPointsState
-Seed            equ #CA8F                                                       ; слово состояния в исходном операнде LD BC,nn
+Seed            equ #CA8F                                                       ; слово состояния в исходном операнде LD BC, nn
                 endmodule
 
 
-                ; Существующие страницы общей RAM, содержимое строится при загрузке Action
+                ; существующие страницы общей RAM, содержимое строится при загрузке Action
                 module BufferBitmapTables
 RowHigh         equ #9400                                                       ; 256 исходных байтов соответствующей страницы
 RowLow          equ #9500                                                       ; 256 исходных байтов соответствующей страницы
@@ -1265,13 +1265,13 @@ ColumnMask      equ #9700                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsSpanMasksState
 SavedB          equ #D18A                                                       ; существующий временный байт сохранения B
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsPointRespawnState
 PositivePhase   equ #CE17                                                       ; фазовый байт входа при неотрицательном индексе
 PositiveStep    equ #CE1E                                                       ; ненулевой шаг входа при неотрицательном индексе
@@ -1282,14 +1282,14 @@ NegativeYOffset equ #CE78                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsPointMotionState
 YControl        equ #9B95                                                       ; управление проходом Y
-                assert YControl == @ActionFlightControls.Value.YControl
+                assert YControl == ActionFlightControls.Value.YControl
 XControl        equ #9B96                                                       ; управление проходом X
-                assert XControl == @ActionFlightControls.Value.XControl
+                assert XControl == ActionFlightControls.Value.XControl
 TurnControl     equ #9B97                                                       ; отрицание задаёт индекс синусоиды
-                assert TurnControl == @ActionFlightControls.Value.TurnControl
+                assert TurnControl == ActionFlightControls.Value.TurnControl
 YWrapOffset     equ #CB2B                                                       ; исходное нулевое смещение нового Y
 XWrapOffset     equ #CBC4                                                       ; исходное нулевое смещение нового X
 YCosCoeff       equ #CC7E                                                       ; операнд косинуса для нового Y
@@ -1302,15 +1302,15 @@ TurnYStore      equ #CE0B                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsEvenSpanState
 TailOffset      equ #CEB4                                                       ; изменяемое знаковое смещение JR
 Direction       equ #D18B                                                       ; направление строк большого круга, Z установлен при движении вверх
-                assert Direction == @ControlsCircleWork.Value.Direction
+                assert Direction == ControlsCircleWork.Value.Direction
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsInteriorRowsState
 Mode            equ #D18C                                                       ; общий байт режима, его нулевое состояние возвращается в Z
 RowStep         equ #D5B5                                                       ; операнд LD DE, nn, шаг строки -32 либо 32
@@ -1319,28 +1319,28 @@ BoundaryBranch  equ #D601                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsSquaresState
 SquareDiff      equ #D188                                                       ; рабочее слово D*D-A*A-Carry по модулю 65536
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsRasterStepState
 SavedSP         equ #D186                                                       ; указатель сохранённого AF и внешнего возврата рисователя
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsSmallBodiesState
 Mode            equ #CEF9                                                       ; исходный режим, принимаются только 0..3
-                assert Mode == @ControlsBodyDrawMode.Value.Mode
+                assert Mode == ControlsBodyDrawMode.Value.Mode
 Pattern         equ #D240                                                       ; два байта рисунка и XOR-чередования, операнд LD IX, nn
 LeftMask        equ #DA83                                                       ; изменяемый операнд старшего байта выровненной маски
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsCircleSetupState
 WorkY           equ #D181                                                       ; младший байт исходной рабочей пары Y и X
 WorkX           equ #D182                                                       ; старший байт исходной рабочей пары Y и X
@@ -1349,35 +1349,35 @@ SectionRadius   equ #D185                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsCircleSpanState
 CenterX         equ #D184                                                       ; байтовая горизонтальная координата центра сечения
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsWordRandomState
 First           equ #9B15                                                       ; первое слово состояния, получает прежнее Second
 Second          equ #9B17                                                       ; второе слово состояния, результат двухсловной рекурсии
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsParameterTablesState
 SeedFirst       equ #9BC1                                                       ; первое слово зерна из существующего контекста
-                assert SeedFirst == @ActionParameterSeeds.Value.SeedFirst
+                assert SeedFirst == ActionParameterSeeds.Value.SeedFirst
 SeedSecond      equ #9BC3                                                       ; второе слово зерна из существующего контекста
-                assert SeedSecond == @ActionParameterSeeds.Value.SeedSecond
+                assert SeedSecond == ActionParameterSeeds.Value.SeedSecond
 StepControl     equ #9BC5                                                       ; управляющий байт числа шагов генератора
-                assert StepControl == @ActionParameterSeeds.Value.StepControl
+                assert StepControl == ActionParameterSeeds.Value.StepControl
 SeedIndex       equ #688B                                                       ; число широких векторов, BuildParameterTables задаёт свёртку 0..6, операнд LD A по 688A
 Parameters      equ #9BA4                                                       ; пятнадцать последовательных вычисляемых байтов
-                assert Parameters == @ActionParameterSet.Value.Link1ABaseLimit
+                assert Parameters == ActionParameterSet.Value.Link1ABaseLimit
 ClassLimits     equ #7B97                                                       ; первый из девяти операндов CP выбора класса ScheduleSpawn, шаг шесть
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionApplyParametersState
 Link1ABaseLimit equ #F79C                                                       ; поле 00, базовый порог связи 1A, используется при сброшенном бите 3
 OtherLinkLimit  equ #F798                                                       ; поле 02, порог CheckRecordEffectThreshold при LinkedIndex, отличном от 1A
@@ -1397,61 +1397,61 @@ SpawnField11    equ #7DE4                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsGlyphIndicatorsState
-RestoreSP       equ #E089                                                       ; изменяемый операнд LD SP,nn по E088, заполняется входным SP
+RestoreSP       equ #E089                                                       ; изменяемый операнд LD SP, nn по E088, заполняется входным SP
                 endmodule
 
 
-                ; Существующие изменяемые операнды частичного RET-диспетчера, память не выделяется
+                ; существующие изменяемые операнды частичного RET-диспетчера, память не выделяется
                 module ControlsRasterReturnsState
 EntryIndex      equ #E2BC                                                       ; операнд LD A, n по E2BB, после выбора содержит младшую тетраду
 RepeatIndex     equ #E471                                                       ; операнд LD A, n по E470, полный последующий алгоритм ещё не разобран
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionPanelGaugesState
-FirstRequest    equ #664A                                                       ; операнд первого LD A,n, ненулевой код запрашивает обновление первой шкалы
-SecondRequest   equ #665C                                                       ; операнд второго LD A,n, запрос сохраняется после обновления
-ThirdRequest    equ #666B                                                       ; операнд третьего LD A,n, сбрасывается после вывода
-FourthRequest   equ #667D                                                       ; операнд четвёртого LD A,n, сбрасывается после вывода
-FifthRequest    equ #668E                                                       ; операнд пятого LD A,n, сбрасывается после вывода
-SixthRequest    equ #669F                                                       ; операнд шестого LD A,n, сбрасывается перед расчётом значения
-FourthValue     equ #6682                                                       ; операнд LD A,n с готовым значением четвёртой шкалы
-FifthValue      equ #6693                                                       ; операнд LD A,n с готовым значением пятой шкалы
+FirstRequest    equ #664A                                                       ; операнд первого LD A, n, ненулевой код запрашивает обновление первой шкалы
+SecondRequest   equ #665C                                                       ; операнд второго LD A, n, запрос сохраняется после обновления
+ThirdRequest    equ #666B                                                       ; операнд третьего LD A, n, сбрасывается после вывода
+FourthRequest   equ #667D                                                       ; операнд четвёртого LD A, n, сбрасывается после вывода
+FifthRequest    equ #668E                                                       ; операнд пятого LD A, n, сбрасывается после вывода
+SixthRequest    equ #669F                                                       ; операнд шестого LD A, n, сбрасывается перед расчётом значения
+FourthValue     equ #6682                                                       ; операнд LD A, n с готовым значением четвёртой шкалы
+FifthValue      equ #6693                                                       ; операнд LD A, n с готовым значением пятой шкалы
 FirstValue      equ #A794                                                       ; уровень защиты игрока SHILD, источник первой шкалы
-                assert FirstValue == @ActionPanelFirstLevel.Value.Value
-ThirdValue      equ #A8BC                                                       ; операнд LD A,n по A8BB внутри UpdateFrame, источник третьей шкалы
+                assert FirstValue == ActionPanelFirstLevel.Value.Value
+ThirdValue      equ #A8BC                                                       ; операнд LD A, n по A8BB внутри UpdateFrame, источник третьей шкалы
 SpeedWord       equ #A78F                                                       ; знаковая скорость, масштабирует вектор движения и задаёт шестую шкалу
-                assert SpeedWord == @ActionPanelSignedWord.Value.Value
+                assert SpeedWord == ActionPanelSignedWord.Value.Value
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionNearZeroWordState
-EnabledCode     equ #6EAD                                                       ; операнд LD A,n, ноль запрещает обработку, ненулевой код допускает
+EnabledCode     equ #6EAD                                                       ; операнд LD A, n, ноль запрещает обработку, ненулевой код допускает
                 endmodule
 
 
-                ; Существующий операнд задержки команд, память не выделяется
+                ; существующий операнд задержки команд, память не выделяется
                 module ActionMissileLaunchState
-CommandDelay    equ #A85F                                                       ; операнд LD A,n в UpdateFrame, проверка с имеющимся кодом цели записывает 5
+CommandDelay    equ #A85F                                                       ; операнд LD A, n в UpdateFrame, проверка с имеющимся кодом цели записывает 5
                 endmodule
 
 
-                ; Существующие слова изменяемого кода банка 0, память не выделяется
+                ; существующие слова изменяемого кода банка 0, память не выделяется
                 module ActionPatchSwapState
-Pair0A          equ #CB8B                                                       ; операнд LD A,n и следующий байт кода, полное слово обмена
-Pair0B          equ #CB54                                                       ; операнд LD A,n и следующий байт кода, полное слово обмена
-Pair1A          equ #CBD8                                                       ; операнд LD A,n и следующий байт кода, полное слово обмена
-Pair1B          equ #CB6F                                                       ; операнд LD A,n и следующий байт кода, полное слово обмена
-Pair2A          equ #CBEE                                                       ; операнд LD A,n и следующий байт кода, полное слово обмена
-Pair2B          equ #CBBC                                                       ; операнд LD A,n и следующий байт кода, полное слово обмена
+Pair0A          equ #CB8B                                                       ; операнд LD A, n и следующий байт кода, полное слово обмена
+Pair0B          equ #CB54                                                       ; операнд LD A, n и следующий байт кода, полное слово обмена
+Pair1A          equ #CBD8                                                       ; операнд LD A, n и следующий байт кода, полное слово обмена
+Pair1B          equ #CB6F                                                       ; операнд LD A, n и следующий байт кода, полное слово обмена
+Pair2A          equ #CBEE                                                       ; операнд LD A, n и следующий байт кода, полное слово обмена
+Pair2B          equ #CBBC                                                       ; операнд LD A, n и следующий байт кода, полное слово обмена
                 endmodule
 
 
-                ; Разнесённые исходные операнды и выходы, память не выделяется
+                ; разнесённые исходные операнды и выходы, память не выделяется
                 module ActionPatchedVectorState
 Input0          equ #AF48                                                       ; существующее слово переходного вычислителя
 Input1          equ #AF56                                                       ; существующее слово переходного вычислителя
@@ -1462,7 +1462,7 @@ Output2         equ #D7A2                                                       
 SavedIX         equ #AFF1                                                       ; существующее слово переходного вычислителя
                 endmodule
 
-                ; Исходные байтовые коэффициенты ACTION банка 0
+                ; исходные байтовые коэффициенты ACTION банка 0
                 module ActionPatchedVectorCoeffs
 C00             equ #CB3E                                                       ; signed8, исходный 80 даёт нулевой модуль
 C01             equ #CB54                                                       ; signed8, исходный 80 даёт нулевой модуль
@@ -1476,37 +1476,37 @@ C22             equ #CC09                                                       
                 endmodule
 
 
-                ; Существующий операнд восстановления настоящего SP
+                ; существующий операнд восстановления настоящего SP
                 module ActionVectorWrapperState
 SavedSP         equ #AD08                                                       ; значение SP после PUSH IX и PUSH IY, память не выделяется
                 endmodule
 
 
-                ; Существующий непосредственный байт инициализации EffectReserve
+                ; существующий непосредственный байт инициализации EffectReserve
                 module ActionMissileCreateState
-InitParameter   equ #612E                                                       ; четвёртый байт LD (IY+d),n, память не выделяется
+InitParameter   equ #612E                                                       ; четвёртый байт LD (IY+d), n, память не выделяется
                 endmodule
 
-                ; Исходный операнд AY-потребителя ACTION банка 0
+                ; исходный операнд AY-потребителя ACTION банка 0
                 module ActionAyEffectState
-CursorA         equ #ECA9                                                       ; операнд LD HL,nn по ECA8, поток канала A, не Controls банка 1
+CursorA         equ #ECA9                                                       ; операнд LD HL, nn по ECA8, поток канала A, не Controls банка 1
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionAyEffectsState
-CursorB         equ #ECF6                                                       ; операнд LD HL,nn по ECF5, поток канала B, банк 0
-ChannelCLevel   equ #ED83                                                       ; операнд LD A,n по ED82, исходный байт уровня C до деления на два
+CursorB         equ #ECF6                                                       ; операнд LD HL, nn по ECF5, поток канала B, банк 0
+ChannelCLevel   equ #ED83                                                       ; операнд LD A, n по ED82, исходный байт уровня C до деления на два
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionRecordLinkEventState
-PendingRecord   equ #635C                                                       ; операнд LD HL,nn по 635B, CaptureProjectedRecord записывает сюда HL'
+PendingRecord   equ #635C                                                       ; операнд LD HL, nn по 635B, CaptureProjectedRecord записывает сюда HL'
                 endmodule
 
 
-                ; Существующие операнды локальной проверки двух допусков
+                ; существующие операнды локальной проверки двух допусков
                 module ActionProjectedCaptureState
 Gate            equ #E310                                                       ; ненулевой байт запрещает запись результата
 Limit           equ #E331                                                       ; беззнаковое слово допуска обеих осей
@@ -1514,91 +1514,91 @@ ProjectedX      equ #E33A                                                       
                 endmodule
 
 
-                ; Исходные раздельные страницы генерируемого логарифма, память не выделяется
+                ; исходные раздельные страницы генерируемого логарифма, память не выделяется
                 module ActionLogarithmTable
 LowPage         equ #9100                                                       ; младшие байты T[0..255]
 HighPage        equ #9200                                                       ; старшие байты T[0..255]
                 endmodule
 
 
-                ; Исходные страницы генерируемой таблицы, память не выделяется
+                ; исходные страницы генерируемой таблицы, память не выделяется
                 module ActionExponentialTable
 Values          equ #9300                                                       ; 256 физических байтов приближённой экспоненты
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionLogRatioState
 ShiftFraction   equ #AF14                                                       ; изменяемое смещение JR NZ по AF13, обычные значения 0..7
 ShiftInteger    equ #AF2F                                                       ; изменяемое смещение JR NZ по AF2E, обычные значения 0..7
                 endmodule
 
 
-                ; Существующие операнды масштаба заголовка, память не выделяется
+                ; существующие операнды масштаба заголовка, память не выделяется
                 module ActionScaleHeaderState
 SizeSkip        equ #E1C8                                                       ; смещение первого JR, число пропущенных удвоений
 FirstAxisSkip   equ #E232                                                       ; смещение следующего JR первой оси
 SecondAxisSkip  equ #E26B                                                       ; смещение следующего JR второй оси
-ScaledBound     equ #E2C5                                                       ; операнд LD HL,nn, результат масштабирования мантиссы
+ScaledBound     equ #E2C5                                                       ; операнд LD HL, nn, результат масштабирования мантиссы
                 endmodule
 
 
-                ; Существующие маска и операнды проекционного отбора, память не выделяется
+                ; существующие маска и операнды проекционного отбора, память не выделяется
                 module ActionProjectedBoundsState
 CompanionMask   equ #E021                                                       ; полный байт маски, AND с Gate, игровой смысл ещё не установлен
-AbsoluteX       equ #E372                                                       ; операнд LD BC,nn в E371, модуль отношения X
-AbsoluteY       equ #E375                                                       ; операнд LD DE,nn в E374, модуль отношения Y
+AbsoluteX       equ #E372                                                       ; операнд LD BC, nn в E371, модуль отношения X
+AbsoluteY       equ #E375                                                       ; операнд LD DE, nn в E374, модуль отношения Y
                 endmodule
 
 
-                ; Исходный байт выбора продолжения после граничного отбора
+                ; исходный байт выбора продолжения после граничного отбора
                 module ActionProjectionClipState
 SkipDetail      equ #6F59                                                       ; 00 допускает E299, полный ненулевой байт переводит E40F
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionScaledVectorState
-Component0      equ #E5B3                                                       ; операнд LD DE,nn по E5B2, первая масштабированная компонента
-Component1      equ #E5D2                                                       ; операнд LD DE,nn по E5D1, вторая масштабированная компонента
-Component2      equ #E5ED                                                       ; операнд LD DE,nn по E5EC, третья масштабированная компонента
+Component0      equ #E5B3                                                       ; операнд LD DE, nn по E5B2, первая масштабированная компонента
+Component1      equ #E5D2                                                       ; операнд LD DE, nn по E5D1, вторая масштабированная компонента
+Component2      equ #E5ED                                                       ; операнд LD DE, nn по E5EC, третья масштабированная компонента
                 endmodule
 
 
-                ; Исходные байты обработчика близкой записи, память не выделяется
+                ; исходные байты обработчика близкой записи, память не выделяется
                 module ActionCloseRecordState
-InhibitCode     equ #E507                                                       ; операнд LD A,n, 00 допускает корневой вход, ненулевой байт запрещает
+InhibitCode     equ #E507                                                       ; операнд LD A, n, 00 допускает корневой вход, ненулевой байт запрещает
                 endmodule
 
 
-                ; Исходные состояние точки и изменяемый запрос, память не выделяется
+                ; исходные состояние точки и изменяемый запрос, память не выделяется
                 module ActionAimFollowState
 Position        equ #9B19                                                       ; два байта X и Y сопровождающей точки
-Request         equ #AA8E                                                       ; операнд LD A,n по AA8D, ненулевой запрос назначения цели
+Request         equ #AA8E                                                       ; операнд LD A, n по AA8D, ненулевой запрос назначения цели
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionRenderQueueInsertState
 Head            equ #9BA1                                                       ; младший байт головы страницы 8F, 01 конец цепочки
-                assert Head == @ActionRenderQueueCursor.Value.Head
+                assert Head == ActionRenderQueueCursor.Value.Head
 FreeOffset      equ #9BA2                                                       ; свободное смещение с шагом 14, FC буфер исчерпан
-                assert FreeOffset == @ActionRenderQueueCursor.Value.FreeOffset
+                assert FreeOffset == ActionRenderQueueCursor.Value.FreeOffset
 HeaderWord0     equ #9B8D                                                       ; снимок ModeBits в low и ModelByteOffset в high, переносится через HeaderWord0 узла очереди
-                assert HeaderWord0 == @ActionRenderHeader.Value.ModeBits
+                assert HeaderWord0 == ActionRenderHeader.Value.ModeBits
 PhasePair       equ #9B12                                                       ; слово Phase0/Phase1, low и high физической FRenderPhases
 Phase2          equ #9B14                                                       ; третий байт физической FRenderPhases
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionRenderQueueControlState
-SavedEntrySP    equ #E4A7                                                       ; операнд LD SP,nn по E4A6, исходный стек всего обхода
-SavedNodeSP     equ #E4D6                                                       ; операнд LD SP,nn по E4D5, стек со словом указателя узла
+SavedEntrySP    equ #E4A7                                                       ; операнд LD SP, nn по E4A6, исходный стек всего обхода
+SavedNodeSP     equ #E4D6                                                       ; операнд LD SP, nn по E4D5, стек со словом указателя узла
                 endmodule
 
 
-                ; Раздельные существующие операнды коэффициентов и три исходные фазы
+                ; раздельные существующие операнды коэффициентов и три исходные фазы
                 module ActionRenderCoefficientsState
 Coeff11         equ #CB38                                                       ; непосредственный байт коэффициента следующего вычислителя
 Coeff21         equ #CB3A                                                       ; непосредственный байт коэффициента следующего вычислителя
@@ -1612,36 +1612,36 @@ Coeff33         equ #CD26                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionRenderMatrixState
-Coeff11         equ #D5FC                                                       ; непосредственный байт LD A,n следующего преобразования
-Coeff12         equ #D61E                                                       ; непосредственный байт LD A,n следующего преобразования
-Coeff13         equ #D60D                                                       ; непосредственный байт LD A,n следующего преобразования
-Coeff21         equ #D62F                                                       ; непосредственный байт LD A,n следующего преобразования
-Coeff22         equ #D651                                                       ; непосредственный байт LD A,n следующего преобразования
-Coeff23         equ #D640                                                       ; непосредственный байт LD A,n следующего преобразования
-Coeff31         equ #D662                                                       ; непосредственный байт LD A,n следующего преобразования
-Coeff32         equ #D684                                                       ; непосредственный байт LD A,n следующего преобразования
-Coeff33         equ #D673                                                       ; непосредственный байт LD A,n следующего преобразования
+Coeff11         equ #D5FC                                                       ; непосредственный байт LD A, n следующего преобразования
+Coeff12         equ #D61E                                                       ; непосредственный байт LD A, n следующего преобразования
+Coeff13         equ #D60D                                                       ; непосредственный байт LD A, n следующего преобразования
+Coeff21         equ #D62F                                                       ; непосредственный байт LD A, n следующего преобразования
+Coeff22         equ #D651                                                       ; непосредственный байт LD A, n следующего преобразования
+Coeff23         equ #D640                                                       ; непосредственный байт LD A, n следующего преобразования
+Coeff31         equ #D662                                                       ; непосредственный байт LD A, n следующего преобразования
+Coeff32         equ #D684                                                       ; непосредственный байт LD A, n следующего преобразования
+Coeff33         equ #D673                                                       ; непосредственный байт LD A, n следующего преобразования
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionObjectCopyState
 Buffer          equ #9F1C                                                       ; существующий рабочий буфер потока OBJECT3D, не новая область памяти
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionPerspectiveState
 DepthShiftSkip  equ #D7AC                                                       ; изменяемый JR глубины, допустимое смещение 6-exponent от 0 до 5
 FirstShiftSkip  equ #D7C7                                                       ; изменяемый JR первой координаты, тот же показатель масштаба
 SecondShiftSkip equ #D9B9                                                       ; изменяемый JR второй координаты, тот же показатель масштаба
-SavedDepth      equ #D9C3                                                       ; операнд LD DE,nn перед делением второй координаты
+SavedDepth      equ #D9C3                                                       ; операнд LD DE, nn перед делением второй координаты
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionVertexGroupState
 NextOffset      equ #D699                                                       ; младший байт рабочего SP страницы 8E, сохраняется только младший байт результата
 PackedFirst     equ #D69C                                                       ; первая пара локальных координат, младшая первая ось и старшая вторая
@@ -1666,171 +1666,171 @@ SavedSP         equ #D79D                                                       
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionObjectVerticesState
 ModelByteOffset equ #9B8E                                                       ; байтовое смещение указателя OBJECT3D в исходной таблице 9E00
-                assert ModelByteOffset == @ActionRenderHeader.Value.ModelByteOffset
+                assert ModelByteOffset == ActionRenderHeader.Value.ModelByteOffset
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionFaceOrientationState
 SavedSP         equ #DFE4                                                       ; операнд восстановления CPU-стека после POP координат из страницы 8E
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionClipIntersectionsState
 OutputSize      equ #9BA3                                                       ; байтовое смещение выхода в странице 90
-                assert OutputSize == @ActionClipOutputState.Value.OutputSize
+                assert OutputSize == ActionClipOutputState.Value.OutputSize
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionClipPointWritersState
 CornerBlock     equ #CF03                                                       ; полный байт запрета вывода углов
-                assert CornerBlock == @ActionClipDispatchPrefix.Value.CornerBlock
+                assert CornerBlock == ActionClipDispatchPrefix.Value.CornerBlock
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionClipCasesState
 SeenFlags       equ #CF07                                                       ; отметки TL, TR, BL, BR в битах 3..0, старшая тетрада сохраняется
-                assert SeenFlags == @ActionClipDispatchPrefix.Value.SeenFlags
+                assert SeenFlags == ActionClipDispatchPrefix.Value.SeenFlags
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionLineRasterState
 FirstPoint      equ #8D2A                                                       ; упакованные пиксельные координаты, Second в младшем байте и First в старшем
-                assert FirstPoint == @ActionRasterPoints.FirstPoint
+                assert FirstPoint == ActionRasterPoints.FirstPoint
 SecondPoint     equ #8D2C                                                       ; второй упакованный конец отрезка
-                assert SecondPoint == @ActionRasterPoints.SecondPoint
+                assert SecondPoint == ActionRasterPoints.SecondPoint
 PixelOpcode     equ #8D4E                                                       ; числовая команда A1 для AND, B1 для OR либо A9 для XOR
-                assert PixelOpcode == @ActionRasterMode.Value.PixelOpcode
+                assert PixelOpcode == ActionRasterMode.Value.PixelOpcode
 BranchOpcode    equ #8D4F                                                       ; числовая команда 30 для JR NC режима AND либо 38 для JR C режимов OR/XOR
-                assert BranchOpcode == @ActionRasterMode.Value.BranchOpcode
-MaskOffset      equ #DE0F                                                       ; изменяемый операнд ADD A,nn, 18 для AND либо 10 для OR/XOR
+                assert BranchOpcode == ActionRasterMode.Value.BranchOpcode
+MaskOffset      equ #DE0F                                                       ; изменяемый операнд ADD A, nn, 18 для AND либо 10 для OR/XOR
 SavedSP         equ #DEED                                                       ; операнд восстановления CPU SP перед RET
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionPolygonPreparationState
 Vertices        equ #9000                                                       ; исходные пары Second, First, длина задаётся OutputSize
 Patterns        equ #D100                                                       ; пять исходных пар шаблон и XOR соседней строки
-                assert Patterns == @ActionPolygonPatterns.Mode0.Pattern
-Mode            equ #D560                                                       ; операнд LD A,nn, номер шаблона от 0 до 4 в проверенном профиле
+                assert Patterns == ActionPolygonPatterns.Mode0.Pattern
+Mode            equ #D560                                                       ; операнд LD A, nn, номер шаблона от 0 до 4 в проверенном профиле
 LastIndex       equ #D3B7                                                       ; операнд CP, последний нечётный индекс списка
-MaximumRow      equ #D4C2                                                       ; операнд LD L,nn, нижняя исключённая строка
-LeftEndRow      equ #D4C4                                                       ; операнд LD E,nn, предел левого ребра, сначала минимальная строка
-RightEndRow     equ #D387                                                       ; операнд LD L,nn, предел правого ребра, сначала минимальная строка
-LeftCursor      equ #D275                                                       ; операнд LD HL,nn, строковый байт текущей вершины левой цепочки
-RightCursor     equ #D3B0                                                       ; операнд LD HL,nn, строковый байт текущей вершины правой цепочки
+MaximumRow      equ #D4C2                                                       ; операнд LD L, nn, нижняя исключённая строка
+LeftEndRow      equ #D4C4                                                       ; операнд LD E, nn, предел левого ребра, сначала минимальная строка
+RightEndRow     equ #D387                                                       ; операнд LD L, nn, предел правого ребра, сначала минимальная строка
+LeftCursor      equ #D275                                                       ; операнд LD HL, nn, строковый байт текущей вершины левой цепочки
+RightCursor     equ #D3B0                                                       ; операнд LD HL, nn, строковый байт текущей вершины правой цепочки
 WideDelta       equ #D1FF                                                       ; операнд XOR для переключения шаблона многобайтовой строки
 NarrowDelta     equ #D258                                                       ; операнд XOR для переключения шаблона однобайтовой строки
-SavedSP         equ #D264                                                       ; операнд LD SP,nn, CPU-стек после сохранения входного HL
+SavedSP         equ #D264                                                       ; операнд LD SP, nn, CPU-стек после сохранения входного HL
 RowLimit        equ #D22A                                                       ; операнд CP, ближайший предел строкового цикла
 RowBranch       equ #D22C                                                       ; смещение JR NC, значение 45 выбирает подготовку левого ребра
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionPolygonLeftEdgeState
-Height          equ #D217                                                       ; операнд ADD A,nn, высота текущего левого ребра
+Height          equ #D217                                                       ; операнд ADD A, nn, высота текущего левого ребра
 Subtract        equ #D213                                                       ; операнд SUB nn, вычитаемая часть ошибки левой границы
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionPolygonRightEdgeState
-Height          equ #D223                                                       ; операнд ADD A,nn, высота правого ребра
+Height          equ #D223                                                       ; операнд ADD A, nn, высота правого ребра
 Subtract        equ #D21F                                                       ; операнд SUB nn, вычитаемая часть ошибки правой границы
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionPacketRendererState
 FaceGate        equ #8D5A                                                       ; полный байт состояния ориентации, 0 отрицательный результат, 1 неотрицательный
-                assert FaceGate == @ActionFaceGate.Value.Code
+                assert FaceGate == ActionFaceGate.Value.Code
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionClippedPacketRendererState
 CurrentSecond   equ #8D3A                                                       ; полное слово Second первой точки текущего сегмента
-                assert CurrentSecond == @ActionClipLineHead.Value.CurrentSecond
+                assert CurrentSecond == ActionClipLineHead.Value.CurrentSecond
 CurrentFirst    equ #8D3C                                                       ; полное слово First первой точки текущего сегмента
-                assert CurrentFirst == @ActionClipLineHead.Value.CurrentFirst
+                assert CurrentFirst == ActionClipLineHead.Value.CurrentFirst
 NextSecond      equ #8D3E                                                       ; полное слово Second следующей точки ломаной
-                assert NextSecond == @ActionClipLineHead.Value.NextSecond
+                assert NextSecond == ActionClipLineHead.Value.NextSecond
 NextFirst       equ #8D4A                                                       ; полное слово First следующей точки ломаной
-                assert NextFirst == @ActionClipLineTail.Value.NextFirst
+                assert NextFirst == ActionClipLineTail.Value.NextFirst
 CurrentCode     equ #8D4C                                                       ; ClipCode первой точки текущего сегмента
-                assert CurrentCode == @ActionClipLineTail.Value.CurrentCode
+                assert CurrentCode == ActionClipLineTail.Value.CurrentCode
 NextCode        equ #8D4D                                                       ; ClipCode следующей точки ломаной
-                assert NextCode == @ActionClipLineTail.Value.NextCode
+                assert NextCode == ActionClipLineTail.Value.NextCode
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionWorkBufferState
-SavedSP         equ #D129                                                       ; операнд LD SP,nn, исходный CPU SP перед временной записью буфера
+SavedSP         equ #D129                                                       ; операнд LD SP, nn, исходный CPU SP перед временной записью буфера
                 endmodule
 
 
-                ; Операнды исходного кода, новая память не выделяется
+                ; операнды исходного кода, новая память не выделяется
                 module IntroScaleState
-WarmupLeft      equ #6C22                                                       ; оставшееся начальное нарастание, операнд LD A,n, исходно A1
-RampLevel       equ #6C2E                                                       ; нарастающий уровень 0..63, операнд LD A,n
-CycleIndex      equ #6C3F                                                       ; индекс цикла 0..39, операнд LD A,n
-PointerRow      equ #6BB2                                                       ; выбранный адрес строки F000+16*A, операнд LD HL,nn
+WarmupLeft      equ #6C22                                                       ; оставшееся начальное нарастание, операнд LD A, n, исходно A1
+RampLevel       equ #6C2E                                                       ; нарастающий уровень 0..63, операнд LD A, n
+CycleIndex      equ #6C3F                                                       ; индекс цикла 0..39, операнд LD A, n
+PointerRow      equ #6BB2                                                       ; выбранный адрес строки F000+16*A, операнд LD HL, nn
                 endmodule
 
 
-                ; Существующий операнд восстановления CPU SP
+                ; существующий операнд восстановления CPU SP
                 module IntroSamplerState
-SavedSP         equ #6BF3                                                       ; слово непосредственного операнда LD SP,nn продолжения 6BED
+SavedSP         equ #6BF3                                                       ; слово непосредственного операнда LD SP, nn продолжения 6BED
                 endmodule
 
 
-                ; Существующий операнд восстановления CPU SP
+                ; существующий операнд восстановления CPU SP
                 module IntroScrolledState
-SavedSP         equ #66F8                                                       ; операнд LD SP,nn продолжения NextSampledRow
-PointerLow      equ #66D4                                                       ; младший байт операнда LD HL,nn курсора указателей
+SavedSP         equ #66F8                                                       ; операнд LD SP, nn продолжения NextSampledRow
+PointerLow      equ #66D4                                                       ; младший байт операнда LD HL, nn курсора указателей
 PointerHigh     equ #66D5                                                       ; старший байт того же операнда, задаётся второй фазой
-SourceLow       equ #66EC                                                       ; младший байт операнда LD BC,nn смещения источника, независимая маска 3F
+SourceLow       equ #66EC                                                       ; младший байт операнда LD BC, nn смещения источника, независимая маска 3F
 SourceHigh      equ #66ED                                                       ; старший байт того же операнда, независимая маска 3F и установленный бит 7
                 endmodule
 
 
                 module IntroLookupState
-SavedSP         equ #6BBD                                                       ; исходный операнд LD SP,nn в PresentLookupTexture
-PointerRowPhase equ #6D40                                                       ; байт фазы LD A,n, 00 и 80 чередуют уменьшение D, остальные коды исключают уменьшение
+SavedSP         equ #6BBD                                                       ; исходный операнд LD SP, nn в PresentLookupTexture
+PointerRowPhase equ #6D40                                                       ; байт фазы LD A, n, 00 и 80 чередуют уменьшение D, остальные коды исключают уменьшение
                 endmodule
 
 
                 module IntroAttrState
 FramePhase      equ #67F2                                                       ; байт фазы PresentInterlacedFrame, ноль либо 80 в штатном чередовании
-SavedSP         equ #692A                                                       ; операнд LD SP,nn после 128 байтов созданного писателя
+SavedSP         equ #692A                                                       ; операнд LD SP, nn после 128 байтов созданного писателя
                 endmodule
 
 
                 module IntroScatterState
-RecordCursor    equ #6831                                                       ; операнд LD SP,nn, указатель следующей записи длиной четыре байта
+RecordCursor    equ #6831                                                       ; операнд LD SP, nn, указатель следующей записи длиной четыре байта
 CpuSavedSP      equ #68A1                                                       ; операнд восстановления CPU SP после 38 строк
 AddressPatch    equ #6839                                                       ; два исходных NOP, заменяются на 00 00 либо 00 14
                 endmodule
 
 
-                ; Существующие операнды кода, отдельная память не выделяется
+                ; существующие операнды кода, отдельная память не выделяется
                 module ActionOffsetState
-Active0         equ #E5B3                                                       ; операнд LD DE,nn перед вычитанием для Component0
-Active1         equ #E5D2                                                       ; операнд LD DE,nn перед вычитанием для Component1
-Active2         equ #E5ED                                                       ; операнд LD DE,nn перед вычитанием для Component2
+Active0         equ #E5B3                                                       ; операнд LD DE, nn перед вычитанием для Component0
+Active1         equ #E5D2                                                       ; операнд LD DE, nn перед вычитанием для Component1
+Active2         equ #E5ED                                                       ; операнд LD DE, nn перед вычитанием для Component2
 Original0       equ #E68C                                                       ; операнд LoadOriginal0, исходное Active0 до арифметического деления
 Original1       equ #E692                                                       ; операнд LoadOriginal1, исходное Active1 до арифметического деления
 Original2       equ #E698                                                       ; операнд LoadOriginal2, исходное Active2 до арифметического деления
@@ -1838,67 +1838,67 @@ SavedCpuSP      equ #E605                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionRecordScaleState
 ShiftSkip       equ #E59E                                                       ; изменяемое смещение JR по E59D, 6-e
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionRecordUpdateState
 Base0           equ #E5B0                                                       ; изменяемый операнд LoadBase0 перед вычитанием Active0
 Base1           equ #E5CF                                                       ; изменяемый операнд LoadBase1 перед вычитанием Active1
 Base2           equ #E5EA                                                       ; изменяемый операнд LoadBase2 перед вычитанием Active2
-WarningLatch    equ #E644                                                       ; операнд LD A,n, бит 7 разрешает однократное сообщение о зоне стыковки
+WarningLatch    equ #E644                                                       ; операнд LD A, n, бит 7 разрешает однократное сообщение о зоне стыковки
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionThirdGlyphStackState
-SavedCpuSP      equ #6CB2                                                       ; существующее слово LD SP,nn по 6CB1, заполняется перед векторным вычислением
+SavedCpuSP      equ #6CB2                                                       ; существующее слово LD SP, nn по 6CB1, заполняется перед векторным вычислением
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionThirdGlyphVectorState
 SourceWord0     equ #9B79                                                       ; разряды 23..8 первой компоненты ActionWorkVector станции, младший байт не читается
 SourceWord1     equ #9B7C                                                       ; разряды 23..8 второй компоненты ActionWorkVector станции, младший байт не читается
 SourceWord2     equ #9B7F                                                       ; разряды 23..8 третьей компоненты ActionWorkVector станции, младший байт не читается
-                assert SourceWord0 == @ActionWorkVector.Value.Component0.LowWord + 1
-                assert SourceWord1 == @ActionWorkVector.Value.Component1.LowWord + 1
-                assert SourceWord2 == @ActionWorkVector.Value.Component2.LowWord + 1
+                assert SourceWord0 == ActionWorkVector.Value.Component0.LowWord + 1
+                assert SourceWord1 == ActionWorkVector.Value.Component1.LowWord + 1
+                assert SourceWord2 == ActionWorkVector.Value.Component2.LowWord + 1
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionComponentStackState
-SavedCpuSP      equ #6C41                                                       ; существующий операнд LD SP,nn перед EncodeSignedComponents
+SavedCpuSP      equ #6C41                                                       ; существующий операнд LD SP, nn перед EncodeSignedComponents
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionClassDispatchState
 ClassTable      equ #64F0                                                       ; существующие 26 адресов, индекс вне таблицы исходный код не ограничивает
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionPreferredChanceState
 StatusCode      equ #9BCD                                                       ; полётный полицейский статус, для особой опоры сравнивается с #50
-                assert StatusCode == @ActionFlightStatus.Value.Code
+                assert StatusCode == ActionFlightStatus.Value.Code
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionContextWordPairsState
 OtherFirst      equ #9BC6                                                       ; первое сравниваемое слово другого контекста, полный игровой смысл ещё не доказан
-                assert OtherFirst == @ActionOtherContext.Value.OtherFirst
+                assert OtherFirst == ActionOtherContext.Value.OtherFirst
 OtherSecond     equ #9BC8                                                       ; второе сравниваемое слово другого контекста
-                assert OtherSecond == @ActionOtherContext.Value.OtherSecond
+                assert OtherSecond == ActionOtherContext.Value.OtherSecond
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionVectorHighMaximumState
 High0           equ #9B71                                                       ; старший байт первой трёхбайтовой рабочей компоненты
 High1           equ #9B74                                                       ; старший байт второй трёхбайтовой рабочей компоненты
@@ -1906,7 +1906,7 @@ High2           equ #9B77                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionClampVectorWordsState
 FirstHigh       equ #7F0F                                                       ; старшее слово первого signed32, младший байт задаёт исходный бит 23
 FirstLow        equ #7F12                                                       ; младшее слово первого signed32
@@ -1917,7 +1917,7 @@ ThirdLow        equ #7F3A                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionControlDecayState
 Request         equ #6F56                                                       ; текущий общий запрос, очищается после переноса в SkipDetail
 XPrev           equ #6F7B                                                       ; старый запрет затухания X, проверяется до замены
@@ -1929,7 +1929,7 @@ YPhase          equ #6FC2                                                       
 TurnPrev        equ #6FE5                                                       ; старый запрет затухания поворота
 TurnNext        equ #6FE8                                                       ; новый запрет поворота для следующего вызова
 TurnPhase       equ #6FF6                                                       ; восьмибитная кольцевая фаза поворота
-LimitWord       equ #7693                                                       ; исходный операнд LD DE,nn обработчика 7680, игровой смысл ограничения ещё не полностью установлен
+LimitWord       equ #7693                                                       ; исходный операнд LD DE, nn обработчика 7680, игровой смысл ограничения ещё не полностью установлен
 XStep0          equ #7736                                                       ; байтовый операнд обработчика 7730
 XStep1          equ #7713                                                       ; байтовый операнд обработчика 770D
 YStep0          equ #7759                                                       ; байтовый операнд обработчика 7753
@@ -1939,79 +1939,79 @@ TurnStep1       equ #76F0                                                       
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionGaugeWordKeysState
-MotionOpcode    equ #6E72                                                       ; исходный опкод LD A,(nn), только 3A допускает изменение слова
+MotionOpcode    equ #6E72                                                       ; исходный опкод LD A, (nn), только 3A допускает изменение слова
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionBankedCallbackState
 ContextBase     equ #A783                                                       ; позиция указателя перед первой записью обхода эффектов у известных целей
-                assert ContextBase == @ActionSpecialRecord.Value.Component1 + 1
-                assert ContextBase + FVisualEffect == @ActionVisualEffects.Effect0
+                assert ContextBase == ActionSpecialRecord.Value.Component1 + 1
+                assert ContextBase + FVisualEffect == ActionVisualEffects.Effect0
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ControlsCircleKernelsState
-NormalOdd       equ #D672                                                       ; изменяемый байт LD A,n после одиночного байта обычного ядра
-NormalFastOdd   equ #D705                                                       ; изменяемый байт LD A,n перед обычной PUSH-заливкой
+NormalOdd       equ #D672                                                       ; изменяемый байт LD A, n после одиночного байта обычного ядра
+NormalFastOdd   equ #D705                                                       ; изменяемый байт LD A, n перед обычной PUSH-заливкой
 NormalPushJump  equ #D716                                                       ; изменяемое смещение JR к обычному PUSH-хвосту
-LeftOdd         equ #D772                                                       ; изменяемый байт LD A,n после левого неподвижного края
-LeftFastOdd     equ #D7FD                                                       ; изменяемый байт LD A,n перед левой PUSH-заливкой
+LeftOdd         equ #D772                                                       ; изменяемый байт LD A, n после левого неподвижного края
+LeftFastOdd     equ #D7FD                                                       ; изменяемый байт LD A, n перед левой PUSH-заливкой
 LeftPushJump    equ #D80E                                                       ; изменяемое смещение JR к левому PUSH-хвосту
-RightOdd        equ #D86C                                                       ; изменяемый байт LD A,n после правого неподвижного края
-RightFastOdd    equ #D8EF                                                       ; изменяемый байт LD A,n перед правой PUSH-заливкой
+RightOdd        equ #D86C                                                       ; изменяемый байт LD A, n после правого неподвижного края
+RightFastOdd    equ #D8EF                                                       ; изменяемый байт LD A, n перед правой PUSH-заливкой
 RightPushJump   equ #D900                                                       ; изменяемое смещение JR к правому PUSH-хвосту
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionRestoreBodyStackState
-SavedSP         equ #6AAE                                                       ; операнд LD SP,nn, записанный входом подготовки тела
+SavedSP         equ #6AAE                                                       ; операнд LD SP, nn, записанный входом подготовки тела
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionObjectPhaseWaitState
-PhaseGate       equ #EFBD                                                       ; вращаемый байт в операнде LD A,n, младший бит допускает инкремент
+PhaseGate       equ #EFBD                                                       ; вращаемый байт в операнде LD A, n, младший бит допускает инкремент
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionObjectOffsetTransferState
-Offset0         equ #B045                                                       ; операнд первого LD A,n вычислителя B044
-Offset1         equ #B04F                                                       ; операнд второго LD A,n, исходный байт плюс 128
-Offset2         equ #B05C                                                       ; операнд третьего LD A,n
+Offset0         equ #B045                                                       ; операнд первого LD A, n вычислителя B044
+Offset1         equ #B04F                                                       ; операнд второго LD A, n, исходный байт плюс 128
+Offset2         equ #B05C                                                       ; операнд третьего LD A, n
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionObjectOffsetVectorState
-Coefficient0    equ #6D0E                                                       ; операнд LD A,n для очередного масштабированного умножения
-Coefficient1    equ #6D1C                                                       ; операнд LD A,n для очередного масштабированного умножения
-Coefficient2    equ #6D2A                                                       ; операнд LD A,n для очередного масштабированного умножения
+Coefficient0    equ #6D0E                                                       ; операнд LD A, n для очередного масштабированного умножения
+Coefficient1    equ #6D1C                                                       ; операнд LD A, n для очередного масштабированного умножения
+Coefficient2    equ #6D2A                                                       ; операнд LD A, n для очередного масштабированного умножения
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionWideProjectionLoopState
 Published0      equ #9B87                                                       ; старший байт первого результата выбранной записи
 Published1      equ #9B88                                                       ; старший байт второго результата выбранной записи
 Published2      equ #9B89                                                       ; старший байт третьего результата выбранной записи
 PlanetIndex     equ #9BCA                                                       ; индекс выбранной планеты, задаёт строку публикации при совпадении ключей
-                assert PlanetIndex == @ActionContextIndex.Value.PlanetIndex
+                assert PlanetIndex == ActionContextIndex.Value.PlanetIndex
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionLargeEffectContinuationState
 ChildMask       equ #EAC4                                                       ; операнд OR для кода дочерней записи
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionBodyMotionState
 PhaseWord       equ #6781                                                       ; изменяемое слово фазового входа
 WideStepX       equ #68D5                                                       ; знаковый шаг X для широких векторов
@@ -2020,14 +2020,14 @@ WideStepDepth   equ #6925                                                       
                 endmodule
 
 
-                ; Существующее состояние, память не выделяется
+                ; существующее состояние, память не выделяется
                 module ActionVisualEffectListState
 Enabled         equ #6D39                                                       ; операнд допуска кадрового обхода
 Frames          equ #6D3D                                                       ; операнд числа оставшихся кадров
 SavedSP         equ #6DD2                                                       ; операнд восстановления настоящего SP
                 endmodule
 
-                ; Изменяемые операнды кода банка 3, память не выделяется
+                ; изменяемые операнды кода банка 3, память не выделяется
                 module VoxelSpriteState
 InputX          equ #EC9D                                                       ; слово исходного X в операнде LD HL, повторно читается перед подготовкой шагов
 InputY          equ #ECD2                                                       ; слово исходного Y в операнде LD HL, повторно читается перед подготовкой шагов
@@ -2045,7 +2045,7 @@ FirstPair       equ #F921                                                       
 SavedSP         equ #F92A                                                       ; входной SP до временной подмены шагом X
                 endmodule
 
-                ; Существующие операнды проекции эффекта в банке 3
+                ; существующие операнды проекции эффекта в банке 3
                 module VoxelProjectionState
 VerticalSkip    equ #F9FA                                                       ; смещение перехода к удвоениям вертикальной поправки
 HorizontalSkip  equ #FA1D                                                       ; смещение перехода к удвоениям горизонтальной поправки
@@ -2055,130 +2055,130 @@ Vertical        equ #FA6D                                                       
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionCandidateListState
 BeforeFirst     equ #A01B                                                       ; адрес перед первым байтом списка A01C, память не выделяется
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionNearestCandidateState
 ClosestHigh     equ #E9E7                                                       ; изменяемый байт CP n, текущий минимум старших байтов модулей
-ChosenIndex     equ #E9FE                                                       ; изменяемый байт LD A,n, индекс последнего выбранного кандидата
+ChosenIndex     equ #E9FE                                                       ; изменяемый байт LD A, n, индекс последнего выбранного кандидата
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionNearPhaseState
 RandomHighMin   equ #F09D                                                       ; изменяемый байт CP n, порог половины старшего байта потока 0
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionLinkedContextState
-RecordPointer   equ #E796                                                       ; существующий операнд LD IY,nn следующего обработчика по E794
-Component0      equ #F1ED                                                       ; существующий операнд LD DE,nn по F1EC для компоненты 0 текущей записи
-Component1      equ #F1F0                                                       ; существующий операнд LD BC,nn по F1EF для компоненты 1 текущей записи
-Component2      equ #F1FE                                                       ; существующий операнд LD BC,nn по F1FD для альтернативного BC компоненты 2
+RecordPointer   equ #E796                                                       ; существующий операнд LD IY, nn следующего обработчика по E794
+Component0      equ #F1ED                                                       ; существующий операнд LD DE, nn по F1EC для компоненты 0 текущей записи
+Component1      equ #F1F0                                                       ; существующий операнд LD BC, nn по F1EF для компоненты 1 текущей записи
+Component2      equ #F1FE                                                       ; существующий операнд LD BC, nn по F1FD для альтернативного BC компоненты 2
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionChildSpawnState
-InitialState    equ #E8F1                                                       ; существующий операнд LD (IY+StateCode),n, начальное состояние дочерних записей
+InitialState    equ #E8F1                                                       ; существующий операнд LD (IY+StateCode), n, начальное состояние дочерних записей
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionPeriodicClass3State
-SpawnPhase      equ #F3F1                                                       ; существующий операнд LD A,n, общая четырёхбитная фаза допуска создания
+SpawnPhase      equ #F3F1                                                       ; существующий операнд LD A, n, общая четырёхбитная фаза допуска создания
                 endmodule
 
 
-                ; Исходное слово для выбора модели, память не выделяется
+                ; исходное слово для выбора модели, память не выделяется
                 module ActionPeriodicRegionState
-Coordinate      equ #9BC1                                                       ; слово H,L для ClassifyCoordinateRegion в этом контексте
+Coordinate      equ #9BC1                                                       ; слово H, L для ClassifyCoordinateRegion в этом контексте
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionClass17SweepState
-SweepPhase      equ #F49D                                                       ; существующий операнд LD A,n, общая вращаемая фаза допуска обхода
+SweepPhase      equ #F49D                                                       ; существующий операнд LD A, n, общая вращаемая фаза допуска обхода
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionLinkedOverlayState
 LinkRLimit      equ #E823                                                       ; операнд CP n, обратная связь обновляется при прочитанном R не меньше порога
                 endmodule
 
 
-                ; Существующий операнд общего создателя, память не выделяется
+                ; существующий операнд общего создателя, память не выделяется
                 module ActionClass17SpawnState
 InitialParam    equ #612E                                                       ; начальный EffectReserve, записывается до поиска слота
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionArrivalState
 RankScore       equ #9BCE                                                       ; очки ранга за уничтожение целей классов 0, 5, 6 или 7 при ненулевом Unknown11
-                assert RankScore == @ActionRankScore.Value.Value
+                assert RankScore == ActionRankScore.Value.Value
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionPairedAimState
-Phase           equ #63B7                                                       ; изменяемый операнд LD A,n, на каждом вызове получает сумму по модулю 256
-PhaseStep       equ #63B9                                                       ; изменяемый операнд ADD A,n, поле 04 набора параметров задаёт шаг фазового допуска
+Phase           equ #63B7                                                       ; изменяемый операнд LD A, n, на каждом вызове получает сумму по модулю 256
+PhaseStep       equ #63B9                                                       ; изменяемый операнд ADD A, n, поле 04 набора параметров задаёт шаг фазового допуска
                 endmodule
 
 
-                ; Существующие операнды и состояние, память не выделяется
+                ; существующие операнды и состояние, память не выделяется
                 module ActionClass20SpawnState
 DepthSignMode   equ #6E75                                                       ; 00 передний вид и +30000, ED задний вид и -30000, читается первый опкод пары
-                assert DepthSignMode == @Action.UpdateMotionFromControls.NegateFirst
+                assert DepthSignMode == Action.UpdateMotionFromControls.NegateFirst
                 endmodule
 
-                ; Вход существующей перенесённой копии, допустим после LDIR из InitializeIntro
-                ; Документация [переход к станции](../../Docs/IntroStationTransition.md)
+                ; вход существующей перенесённой копии, допустим после LDIR из InitializeIntro
+                ; документация [переход к станции](../../Docs/IntroStationTransition.md)
                 module IntroStationRuntime
 Entry           equ #5D3B                                                       ; первые байты Intro.LoadStation после переноса из 65B7
                 endmodule
 
-                ; Существующий изменяемый операнд отображения, память не выделяется
+                ; существующий изменяемый операнд отображения, память не выделяется
                 module ActionOverlayModeState
 Mode            equ #AA9A                                                       ; режим, 1 без отображения, 2 короткие рамки, 3 полный проход
-                assert Mode == @Action.UpdateFrame.OverlayMode + 1
+                assert Mode == Action.UpdateFrame.OverlayMode + 1
                 endmodule
 
-                ; Существующий операнд по 7318, новая память не выделяется
+                ; существующий операнд по 7318, новая память не выделяется
                 module ActionTractorModeState
 Mode            equ #7318                                                       ; ноль выбирает RequestPairedAimLines, ненулевой байт притягивание и сбор Target0
-                assert Mode == @Action.RequestAimOrCollectTarget.Entry + 1
+                assert Mode == Action.RequestAimOrCollectTarget.Entry + 1
                 endmodule
 
-                ; Существующий операнд восстановления обычного стека после чтения компонент через SP
+                ; существующий операнд восстановления обычного стека после чтения компонент через SP
                 module ActionTractorCollectState
-SavedSP         equ #73A4                                                       ; обычный SP после PUSH базы, подставляется в LD SP,nn по RestoreStack
-                assert SavedSP == @Action.RequestAimOrCollectTarget.RestoreStack + 1
+SavedSP         equ #73A4                                                       ; обычный SP после PUSH базы, подставляется в LD SP, nn по RestoreStack
+                assert SavedSP == Action.RequestAimOrCollectTarget.RestoreStack + 1
                 endmodule
 
-                ; Существующие операнды фаз ускорения, новая память не выделяется
+                ; существующие операнды фаз ускорения, новая память не выделяется
                 module ActionBoostState
 FastPhase       equ #750D                                                       ; байтовая фаза, переполнение допускает шаг SlowPhase
-                assert FastPhase == @Action.AdvanceBoost.StepFastPhase+1
+                assert FastPhase == Action.AdvanceBoost.StepFastPhase+1
 SlowPhase       equ #7515                                                       ; медленная фаза, очередное значение ограничивается маской 07
-                assert SlowPhase == @Action.AdvanceBoost.StepSlowPhase+1
+                assert SlowPhase == Action.AdvanceBoost.StepSlowPhase+1
 FirstRotation   equ #752C                                                       ; первое RRCA, старый бит 0 допускает второе вращение
-                assert FirstRotation == @Action.AdvanceBoost.RotateFirst+1
+                assert FirstRotation == Action.AdvanceBoost.RotateFirst+1
 SecondRotation  equ #7534                                                       ; второе RRCA, старый бит 0 допускает создание класса 20
-                assert SecondRotation == @Action.AdvanceBoost.RotateSecond+1
+                assert SecondRotation == Action.AdvanceBoost.RotateSecond+1
                 endmodule
 
                 endif

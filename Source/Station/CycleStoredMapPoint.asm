@@ -1,9 +1,9 @@
                 module Station
                 module CycleStoredMapPoint
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [физические пятибайтовые записи, точные диапазоны сдвигов и общие хвосты](../../Docs/StoredPointEdits.md)
                 ; -----------------------------------------
-                ; Циклический переход по первому списку с пропуском FF и центрированием выбранного ключа
+                ; циклический переход по первому списку с пропуском FF и центрированием выбранного ключа
                 ; исходная запись 4, файловые смещения #1F3A..#1F61
                 ; In:
                 ;   StoredPointCycle.Cursor у записи A, по шагу пять достижим конец 7F..FE либо положительная запись, поля читаемы
@@ -32,14 +32,14 @@
                 ; -----------------------------------------
                 ; запрос обновления планет до проверки доступности циклического выбора A
 Entry:          LD A, #01
-                LD (@VariantPanelState.RefreshPending), A
+                LD (VariantPanelState.RefreshPending), A
                 ; проверка первой физической записи A, последующие занятые записи не обходят этот запрет
                 LD A, (#990A)
                 INC A
                 RET Z                                                           ; выход, если первый байт Point00 равен FF, циклический выбор не выполняется
 
                 ; чтение сохранённого самомодифицируемого курсора первого списка
-                LD HL, @StoredMapPointsA.Point00
+                LD HL, StoredMapPointsA.Point00
                 ; подготовка шага FStoredMapPoint и поиск начинается со следующей физической записи
                 LD DE, FStoredMapPoint
                 ; расчёт следующей позиции циклического прохода
@@ -47,14 +47,14 @@ FindNext:       ADD HL, DE
                 ; проверка пустоты и конца через INC первого байта
                 LD A, (HL)
                 INC A
-                JP P, @Station.CycleStoredMapPoint.SkipEmpty                    ; переход, если первый байт 00..7E либо FF, оборачивание к началу не требуется
+                JP P, Station.CycleStoredMapPoint.SkipEmpty                     ; переход, если первый байт 00..7E либо FF, оборачивание к началу не требуется
 
                 ; возврат выбора к Point00 при первом байте 7F..FE без повторного чтения её маркера
-                LD HL, @StoredMapPointsA.Point00
-SkipEmpty:      JR Z, @Station.CycleStoredMapPoint.FindNext                     ; переход, если исходный первый байт равен FF, пропустить пустоту
+                LD HL, StoredMapPointsA.Point00
+SkipEmpty:      JR Z, Station.CycleStoredMapPoint.FindNext                      ; переход, если исходный первый байт равен FF, пропустить пустоту
 
                 ; обновление изменяемого Cursor фактически выбранным адресом
-                LD (@StoredPointCycle.Cursor), HL
+                LD (StoredPointCycle.Cursor), HL
                 ; чтение FirstWord в DE и SecondWord в HL перед общим центрированием, пятый байт не читается
                 LD E, (HL)
                 INC HL
@@ -64,7 +64,7 @@ SkipEmpty:      JR Z, @Station.CycleStoredMapPoint.FindNext                     
                 INC HL
                 LD H, (HL)
                 LD L, A
-                JR @Station.CenterKeyAndRefreshMap.Entry
+                JR Station.CenterKeyAndRefreshMap.Entry
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Action
                 module AdvanceObjectOffsetFall
-                ; Документация [алгоритм и проверка](../../Docs/ActionObjectOffsetFall.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionObjectOffsetFall.md)
                 ; -----------------------------------------
-                ; Уменьшение байта смещения и возврат сохранённого состояния по таймеру
+                ; уменьшение байта смещения и возврат сохранённого состояния по таймеру
                 ; исходная запись 17, адреса EF9A..EFB4
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступную FActionRecord
@@ -55,20 +55,20 @@
                 ;   общий сброс OffsetScaleHigh зависит от StateCode после собственного перехода, это существенно при SavedStateCode=13
                 ;   полное произведение входов, точные T, IRQ и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Изменение байта смещения на два с сохранением байтового оборачивания.
-Entry:          LD A, (IX + @FActionRecord.OffsetPhase0)
+                ; изменение байта смещения на два с сохранением байтового оборачивания.
+Entry:          LD A, (IX + FActionRecord.OffsetPhase0)
                 SUB #02
-                LD (IX + @FActionRecord.OffsetPhase0), A
-                ; Уменьшение таймера хода, нулевой результат завершает фазу.
-                LD A, (IX + @FActionRecord.PhaseMoveTimer)
+                LD (IX + FActionRecord.OffsetPhase0), A
+                ; уменьшение таймера хода, нулевой результат завершает фазу.
+                LD A, (IX + FActionRecord.PhaseMoveTimer)
                 DEC A
-                LD (IX + @FActionRecord.PhaseMoveTimer), A
-                JP NZ, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если таймер после уменьшения ненулевой, продолжить общий обработчик
+                LD (IX + FActionRecord.PhaseMoveTimer), A
+                JP NZ, Action.PrepareObjectOffsetTransform.Entry                ; переход, если таймер после уменьшения ненулевой, продолжить общий обработчик
 
-                ; Смена состояния после истечения таймера.
-                LD A, (IX + @FActionRecord.SavedStateCode)
-                LD (IX + @FActionRecord.StateCode), A
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; смена состояния после истечения таймера.
+                LD A, (IX + FActionRecord.SavedStateCode)
+                LD (IX + FActionRecord.StateCode), A
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

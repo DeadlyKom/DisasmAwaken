@@ -1,9 +1,9 @@
                 module Station
                 module UpdateShipListHover
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [точные ограничения, изменяемые строки и различие пиксельного и строчного входов](../../Docs/PanelHover.md)
                 ; -----------------------------------------
-                ; Обновление XOR-полосы списка Корабли с сохранением номера только по Z=0
+                ; обновление XOR-полосы списка Корабли с сохранением номера только по Z=0
                 ; исходная запись 4, файловые смещения #0A7C..#0A8B
                 ; In:
                 ;   IX - допустимая FInterfaceItem списка Корабли, подготовлены указатель, шрифт, таблицы адресации и банковое XOR-ядро
@@ -33,17 +33,17 @@
                 ;   DrawModelListPanel записывает вычисленный счётчик в 67D2, поэтому во время игры D не обязан равняться исходному 30
                 ; -----------------------------------------
                 ; выбор отступа 27 пикселей и текущего счётчика ModelListState.HoverRows, исходно 30
-Entry:          LD DE, @PanelHoverConst.IndentedRows
+Entry:          LD DE, PanelHoverConst.IndentedRows
                 ; выбор точного рисователя, который должен быть последним в списке
-                LD HL, @Station.DrawModelListPanel.Entry
+                LD HL, Station.DrawModelListPanel.Entry
                 ; чтение изменяемого номера прежней XOR-полосы, FF означает её отсутствие
                 LD A, #FF
                 ; проверка положения указателя и обновление полосы через UpdateRowHover
-                CALL @Station.UpdateRowHover.Entry
+                CALL Station.UpdateRowHover.Entry
                 RET Z                                                           ; выход, если UpdateRowHover вернул Z=1, сохранить прежний номер
 
                 ; сохранение полного результата A только по Z=0, нулевая строка тоже допустима
-                LD (@PanelHoverState.ShipsRow), A
+                LD (PanelHoverState.ShipsRow), A
                 RET
 
                 endmodule

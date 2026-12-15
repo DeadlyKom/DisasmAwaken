@@ -1,9 +1,9 @@
                 module Text
                 module IsShipTypeMissingFromRow
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [условия совпадения, код bit7 и два общих стековых входа](../../Docs/MembershipFlags.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [условия совпадения, код bit7 и два общих стековых входа](../../Docs/MembershipFlags.md)
                 ; -----------------------------------------
-                ; Проверка отсутствия типа корабля в строке ограничений оснащения
+                ; проверка отсутствия типа корабля в строке ограничений оснащения
                 ; исходная запись 5, файловые смещения #0558..#0576
                 ; In:
                 ;   на вершине CPU-стека слово индекса, под ним адрес возврата, старший байт индекса отбрасывается
@@ -24,9 +24,9 @@
                 ;   при совпадении с одним из четырёх типов сценарий покупки выдаёт M07
                 ; -----------------------------------------
                 ; чтение текущего типа корабля для проверки ограничения строки
-Entry:          LD A, (@CurrentModels.ShipIndex)
+Entry:          LD A, (CurrentModels.ShipIndex)
                 ; выбор базы четырёхбайтовых записей первого входа
-                LD DE, @EquipmentListData.ShipSets
+                LD DE, EquipmentListData.ShipSets
                 ; чтение индекса поверх возврата, общий вход принимает базу в DE и искомый байт в A
 CheckAtBase:    POP HL
                 ; отбрасывание старшего байта индекса
@@ -39,17 +39,17 @@ CheckAtBase:    POP HL
                 ; проверка совпадения с первым байтом записи
                 CP (HL)
                 INC HL
-                JR Z, @Text.IsShipTypeMissingFromRow.ReturnResult               ; переход, если первый байт совпал с искомым, вернуть 0
+                JR Z, Text.IsShipTypeMissingFromRow.ReturnResult                ; переход, если первый байт совпал с искомым, вернуть 0
 
                 ; проверка совпадения со вторым байтом записи
                 CP (HL)
                 INC HL
-                JR Z, @Text.IsShipTypeMissingFromRow.ReturnResult               ; переход, если второй байт совпал с искомым, вернуть 0
+                JR Z, Text.IsShipTypeMissingFromRow.ReturnResult                ; переход, если второй байт совпал с искомым, вернуть 0
 
                 ; проверка совпадения с третьим байтом записи
                 CP (HL)
                 INC HL
-                JR Z, @Text.IsShipTypeMissingFromRow.ReturnResult               ; переход, если третий байт совпал с искомым, вернуть 0
+                JR Z, Text.IsShipTypeMissingFromRow.ReturnResult                ; переход, если третий байт совпал с искомым, вернуть 0
 
                 ; проверка четвёртого байта без последующего продвижения HL
                 CP (HL)

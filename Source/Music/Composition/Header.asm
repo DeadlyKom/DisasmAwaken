@@ -1,6 +1,6 @@
                 module AntichristHeader
-                ; Документация [исходная композиция](../../../Docs/MusicComposition.md)
-                ; Поле ToneTableIndex [доказательство по периодам](../../../Docs/MusicToneTableIndex.md)
+                ; документация [исходная композиция](../../../Docs/MusicComposition.md)
+                ; поле ToneTableIndex [доказательство по периодам](../../../Docs/MusicToneTableIndex.md)
                 assert $ == #E700
                 ; -----------------------------------------
                 ; исходная физическая запись Entry

@@ -1,9 +1,9 @@
                 module Text
                 module ActivateResourceRecord
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [режим A альтернативного набора, реальные записи и путь до NextCommand](../../Docs/UnaryModes.md)
                 ; -----------------------------------------
-                ; Поиск совпавшего заголовка и запись 1 в ресурс при ненулевом режиме
+                ; поиск совпавшего заголовка и запись 1 в ресурс при ненулевом режиме
                 ; исходная запись 5, файловые смещения #010E..#0176
                 ; In:
                 ;   A' - режим, при нуле возврат происходит до чтения аргумента
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   при нулевом режиме HL, DE и BC сохранены, A=0, F=44, IX не продвигается
                 ;   при ненулевом HL у байта после CR найденной текстовой строки, DE полное числовое смещение
-                ;   при ненулевом BC - B=0, C счётчик FF из #9A1C, AF - A=FE, F от адресного ADD HL,DE поиска
+                ;   при ненулевом BC - B=0, C счётчик FF из #9A1C, AF - A=FE, F от адресного ADD HL, DE поиска
                 ;   при ненулевом в вычисленный байт ресурса записано 1, IX у первого непрочитанного символа аргумента
                 ;   AF' содержит входной основной AF, HL', DE', BC', IY, I и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
@@ -39,7 +39,7 @@ Entry:          EX AF, AF'
                 RET Z                                                           ; выход, если режим равен нулю, аргумент и ресурс не изменяются
 
                 ; чтение полного смещения и сохранение его на время поиска заголовка
-                CALL @Text.ReadDecimal5.Entry
+                CALL Text.ReadDecimal5.Entry
                 PUSH HL
                 ; выбор исходного начала текстовых заголовков ресурса
                 LD HL, #CF18
@@ -56,16 +56,16 @@ NextHeader:     LD BC, #0000
                 PUSH HL
                 POP IX
                 ; чтение первой компоненты текстового заголовка
-                CALL @Text.ReadDecimal5.Entry
+                CALL Text.ReadDecimal5.Entry
                 LD C, L
                 PUSH IX
                 POP HL
                 POP IX
                 ; чтение требуемого номера группы из сохранённого байта
-                LD A, (@ControlOptions.ResourceSelect.GroupCount)
+                LD A, (ControlOptions.ResourceSelect.GroupCount)
                 ; проверка младшего байта первой компоненты заголовка
                 CP C
-                JP NZ, @Text.ActivateResourceRecord.NextHeader                  ; переход, если группа заголовка отличается, искать следующее подчёркивание
+                JP NZ, Text.ActivateResourceRecord.NextHeader                   ; переход, если группа заголовка отличается, искать следующее подчёркивание
 
                 ; пропуск одного разделяющего байта перед номером записи
                 INC HL
@@ -73,16 +73,16 @@ NextHeader:     LD BC, #0000
                 PUSH HL
                 POP IX
                 ; чтение второй компоненты заголовка
-                CALL @Text.ReadDecimal5.Entry
+                CALL Text.ReadDecimal5.Entry
                 LD C, L
                 PUSH IX
                 POP HL
                 POP IX
                 ; чтение требуемого номера записи
-                LD A, (@ControlOptions.ResourceSelect.RecordCount)
+                LD A, (ControlOptions.ResourceSelect.RecordCount)
                 ; проверка младшего байта второй компоненты
                 CP C
-                JP NZ, @Text.ActivateResourceRecord.NextHeader                  ; переход, если номер записи отличается, искать следующий заголовок
+                JP NZ, Text.ActivateResourceRecord.NextHeader                   ; переход, если номер записи отличается, искать следующий заголовок
 
                 ; пропуск одного разделяющего байта перед третьей компонентой
                 INC HL
@@ -90,7 +90,7 @@ NextHeader:     LD BC, #0000
                 PUSH HL
                 POP IX
                 ; чтение третьей компоненты заголовка
-                CALL @Text.ReadDecimal5.Entry
+                CALL Text.ReadDecimal5.Entry
                 LD C, L
                 PUSH IX
                 POP HL
@@ -102,7 +102,7 @@ NextHeader:     LD BC, #0000
                 LD A, E
                 ; проверка младшего байта третьей компоненты
                 CP C
-                JP NZ, @Text.ActivateResourceRecord.NextHeader                  ; переход, если младшие байты смещения отличаются, искать следующий заголовок
+                JP NZ, Text.ActivateResourceRecord.NextHeader                   ; переход, если младшие байты смещения отличаются, искать следующий заголовок
 
                 ; снятие найденного полного смещения перед записью ресурса
                 POP DE
@@ -110,16 +110,16 @@ NextHeader:     LD BC, #0000
 SkipPayloadLine:LD A, (HL)
                 INC HL
                 ; проверка завершения текстовой строки ресурса
-                CP @TextConst.CarriageReturn
-                JR NZ, @Text.ActivateResourceRecord.SkipPayloadLine             ; переход, если CR ещё не встретился, продолжить пропуск строки
+                CP TextConst.CarriageReturn
+                JR NZ, Text.ActivateResourceRecord.SkipPayloadLine              ; переход, если CR ещё не встретился, продолжить пропуск строки
 
                 ; загрузка счётчика FF и пары FF/FE для физического поиска записи
-                LD A, (@ControlOptions.ResourceSelect.GroupCount)
-                LD BC, (@ControlOptions.ResourceSelect)
+                LD A, (ControlOptions.ResourceSelect.GroupCount)
+                LD BC, (ControlOptions.ResourceSelect)
                 ; сохранение адреса после CR на время поиска физического байта
                 PUSH HL
                 ; поиск физического FE и прибавление полного смещения
-                CALL @Text.FindDelimitedRecord.Entry
+                CALL Text.FindDelimitedRecord.Entry
                 ; обновление найденного байта ресурса значением 1
                 LD (HL), #01
                 ; восстановление адреса после найденной текстовой строки

@@ -1,8 +1,8 @@
                 module ArchiveStart
                 module RunBankMenu
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
-                ; Запуск архивного меню BANK, загрузка двух экранов и шести банков, установка IRQ и основной цикл
+                ; запуск архивного меню BANK, загрузка двух экранов и шести банков, установка IRQ и основной цикл
                 ; In:
                 ;   START загружен по #6000, банк 0 содержит его продолжение от #C000
                 ;   MemoryMode по #5F5E содержит 0..2, таблицы, операнды и рабочие буферы START доступны для записи
@@ -26,60 +26,60 @@
                 ;   полный путь и границы модели описаны в BankStripArchiveConsumer.md, произвольные IRQ и аппаратура не доказаны
                 ; -----------------------------------------
                 ; настройка стека, чёрного бордюра и аппаратного селектора по коду RUN
-Entry:          LD SP, @ArchiveStart.RunBankMenu.Entry
+Entry:          LD SP, ArchiveStart.RunBankMenu.Entry
                 XOR A
                 OUT (#FE), A
-                LD A, (@ArchiveStartConst.MemoryMode)
+                LD A, (ArchiveStartConst.MemoryMode)
                 ADD A, A
                 LD E, A
                 LD D, #00
-                LD HL, @ArchiveStartModes.Targets
+                LD HL, ArchiveStartModes.Targets
                 ADD HL, DE
                 LD E, (HL)
                 INC HL
                 LD D, (HL)
-                LD (@ArchiveStart.SelectPage.Dispatch + 1), DE
+                LD (ArchiveStart.SelectPage.Dispatch + 1), DE
 
                 ; загрузка первого экрана в текущую экранную страницу
-                LD A, (@ArchiveStartData.Page.NextVisible)
-                CALL @ArchiveStart.ShowScreen.Entry
-                LD HL, @ArchiveStartFileKeys.Choose1
-                CALL @ArchiveStart.LoadChooseScreen.Entry
+                LD A, (ArchiveStartData.Page.NextVisible)
+                CALL ArchiveStart.ShowScreen.Entry
+                LD HL, ArchiveStartFileKeys.Choose1
+                CALL ArchiveStart.LoadChooseScreen.Entry
 
                 ; загрузка второго экрана после переключения показа
-                LD A, (@ArchiveStartData.Page.NextVisible)
+                LD A, (ArchiveStartData.Page.NextVisible)
                 XOR #01
-                CALL @ArchiveStart.ShowScreen.Entry
-                LD HL, @ArchiveStartFileKeys.Choose2
-                CALL @ArchiveStart.LoadChooseScreen.Entry
+                CALL ArchiveStart.ShowScreen.Entry
+                LD HL, ArchiveStartFileKeys.Choose2
+                CALL ArchiveStart.LoadChooseScreen.Entry
 
                 ; запись адреса возврата перед тремя динамическими областями
-                LD HL, @ArchiveStart.RestoreLayerStack.Entry
-                LD (@ArchiveStartLayerPrograms.First.Restore + 1), HL
-                LD (@ArchiveStartLayerPrograms.Second.Restore + 1), HL
-                LD (@ArchiveStartLayerPrograms.Third.Restore + 1), HL
+                LD HL, ArchiveStart.RestoreLayerStack.Entry
+                LD (ArchiveStartLayerPrograms.First.Restore + 1), HL
+                LD (ArchiveStartLayerPrograms.Second.Restore + 1), HL
+                LD (ArchiveStartLayerPrograms.Third.Restore + 1), HL
 
                 ; загрузка шести BANK и возврат к рабочей странице меню
-                CALL @ArchiveStart.LoadBanks.Entry
+                CALL ArchiveStart.LoadBanks.Entry
                 XOR A
                 OUT (#FE), A
-                LD A, (@ArchiveStartData.Page.DefaultCode)
-                CALL @ArchiveStart.SelectPage.Dispatch
+                LD A, (ArchiveStartData.Page.DefaultCode)
+                CALL ArchiveStart.SelectPage.Dispatch
 
                 ; подключение двух маршрутов и кадрового прерывания
-                CALL @ArchiveStart.CommitLeftRoute.Entry
-                CALL @ArchiveStart.CommitRightRoute.Entry
-                CALL @ArchiveStart.SetupInterrupts.Entry
+                CALL ArchiveStart.CommitLeftRoute.Entry
+                CALL ArchiveStart.CommitRightRoute.Entry
+                CALL ArchiveStart.SetupInterrupts.Entry
 
                 ; ожидание первого IRQ перед циклом
 InitialHalt:    HALT
 
                 ; подготовка полос и обработка клавиш в основном цикле
-Frame:          CALL @ArchiveStart.StageLeftStrip.Entry
-                CALL @ArchiveStart.StageRightStrip.Entry
-                CALL @ArchiveStart.ScanLeftKeys.Entry
-                CALL @ArchiveStart.ScanRightKeys.Entry
-                JR @ArchiveStart.RunBankMenu.Frame
+Frame:          CALL ArchiveStart.StageLeftStrip.Entry
+                CALL ArchiveStart.StageRightStrip.Entry
+                CALL ArchiveStart.ScanLeftKeys.Entry
+                CALL ArchiveStart.ScanRightKeys.Entry
+                JR ArchiveStart.RunBankMenu.Frame
 
                 endmodule
                 endmodule

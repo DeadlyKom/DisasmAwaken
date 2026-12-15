@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module FinishMenuText
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; восстановление адреса начала строки после вывода подписи
                 ; In:
@@ -15,7 +15,7 @@
                 ;   POP и RET не восстанавливают и не записывают потреблённые слова RAM стека
                 ; -----------------------------------------
 Entry:          POP HL
-                LD (@ArchiveRunState.Menu.Cursor), HL
+                LD (ArchiveRunState.Menu.Cursor), HL
                 RET
 
                 endmodule

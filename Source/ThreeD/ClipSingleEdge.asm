@@ -1,11 +1,11 @@
                 module ThreeD
                 module ClipSingleEdge
-                ; Место в странице CF00 [адресные байты и наложенные рабочие записи](../../Docs/ClipTargetLowPhysicalData.md)
-                ; Физические таблицы [адресные строки, шаблоны и крайние маски](../../Docs/PolygonFillPhysicalData.md)
-                ; Физические ячейки [префикс CF00 и рабочие состояния](../../Docs/ClipDispatchPrefixData.md)
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; место в странице CF00 [адресные байты и наложенные рабочие записи](../../Docs/ClipTargetLowPhysicalData.md)
+                ; физические таблицы [адресные строки, шаблоны и крайние маски](../../Docs/PolygonFillPhysicalData.md)
+                ; физические ячейки [префикс CF00 и рабочие состояния](../../Docs/ClipDispatchPrefixData.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Отсечение одиночного ребра с обменом внутренней первой точки и рамкой трёх возвратов
+                ; отсечение одиночного ребра с обменом внутренней первой точки и рамкой трёх возвратов
                 ; исходная запись 19, банк 0, смещения #0941..#099A
                 ; In:
                 ;   FirstPoint и SecondPoint содержат signed16 координаты и согласованные парные ClipCode, размеры и исходные поля доступны на запись
@@ -16,7 +16,7 @@
                 ;   если FirstPoint.ClipCode=F0, обе пятибайтовые точки полностью меняются местами, в том числе при двух внутренних точках
                 ;   CornerBlock=1, OutputSize начинается с нуля, SeenFlags обновляется установкой младших отметок без очистки прежних
                 ;   в страницу 90 записано до двух точек в порядке выбранного табличного пути, углы фактически не добавляются
-                ;   при обычном полном выходе A=OutputSize, F от CP размера,4, DE=Finish, HL и BC определяются последней цепочкой помощников
+                ;   при обычном полном выходе A=OutputSize, F от CP размера, 4, DE=Finish, HL и BC определяются последней цепочкой помощников
                 ;   при специальном выходе через ExitClipContour HL=CA5B, BC=00C8, AF=C989
                 ;   HL', DE', BC', IY, I, IM, IFF и paging сохраняются, AF' и IX соответствуют последним достигнутым помощникам
                 ;   SP после RET равен входному SP+2, R меняется, исходный порядок точек не восстанавливается
@@ -32,62 +32,62 @@
                 ;   числовой эталон композиционный по исходным путям, точное R/T, все совместные входы, независимое геометрическое доказательство, IRQ, сборка и нативный вывод не заявляются
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Подготовка одиночного ребра
-                ; Установка полного запрета фактического вывода углов, прежние отметки SeenFlags не очищаются.
-Entry:          LD A, @ActionSingleEdgeConst.NoCorners
-                LD (@ActionClipPointWritersState.CornerBlock), A
-                ; Проверка внутренней первой точки по полному парному коду F0.
-                LD A, (@ThreeDClipPoints.FirstPoint.ClipCode)
-                CP @ActionVertexCodeConst.InverseMask
-                JR NZ, @ThreeD.ClipSingleEdge.PickCase                          ; переход, если первая точка не имеет внутреннего кода F0, сохранить исходный порядок
+                ; подготовка одиночного ребра
+                ; установка полного запрета фактического вывода углов, прежние отметки SeenFlags не очищаются.
+Entry:          LD A, ActionSingleEdgeConst.NoCorners
+                LD (ActionClipPointWritersState.CornerBlock), A
+                ; проверка внутренней первой точки по полному парному коду F0.
+                LD A, (ThreeDClipPoints.FirstPoint.ClipCode)
+                CP ActionVertexCodeConst.InverseMask
+                JR NZ, ThreeD.ClipSingleEdge.PickCase                           ; переход, если первая точка не имеет внутреннего кода F0, сохранить исходный порядок
 
-                ; Обмен кодов и обоих слов точек, выполняется также при двух внутренних концах.
+                ; обмен кодов и обоих слов точек, выполняется также при двух внутренних концах.
                 LD B, A
-                LD A, (@ThreeDClipPoints.SecondPoint.ClipCode)
-                LD (@ThreeDClipPoints.FirstPoint.ClipCode), A
+                LD A, (ThreeDClipPoints.SecondPoint.ClipCode)
+                LD (ThreeDClipPoints.FirstPoint.ClipCode), A
                 LD A, B
-                LD (@ThreeDClipPoints.SecondPoint.ClipCode), A
-                LD HL, (@ThreeDClipPoints.FirstPoint.Second)
-                LD DE, (@ThreeDClipPoints.SecondPoint.Second)
-                LD (@ThreeDClipPoints.SecondPoint.Second), HL
-                LD (@ThreeDClipPoints.FirstPoint.Second), DE
-                LD HL, (@ThreeDClipPoints.FirstPoint.First)
-                LD DE, (@ThreeDClipPoints.SecondPoint.First)
-                LD (@ThreeDClipPoints.SecondPoint.First), HL
-                LD (@ThreeDClipPoints.FirstPoint.First), DE
+                LD (ThreeDClipPoints.SecondPoint.ClipCode), A
+                LD HL, (ThreeDClipPoints.FirstPoint.Second)
+                LD DE, (ThreeDClipPoints.SecondPoint.Second)
+                LD (ThreeDClipPoints.SecondPoint.Second), HL
+                LD (ThreeDClipPoints.FirstPoint.Second), DE
+                LD HL, (ThreeDClipPoints.FirstPoint.First)
+                LD DE, (ThreeDClipPoints.SecondPoint.First)
+                LD (ThreeDClipPoints.SecondPoint.First), HL
+                LD (ThreeDClipPoints.FirstPoint.First), DE
                 ; -----------------------------------------
-                ; Выбор обработчика после обмена
-                ; Обнуление размера и расчёт индекса по текущему порядку двух точек.
+                ; выбор обработчика после обмена
+                ; обнуление размера и расчёт индекса по текущему порядку двух точек.
 PickCase:       XOR A
-                LD (@ActionClipIntersectionsState.OutputSize), A
-                LD A, (@ThreeDClipPoints.FirstPoint.ClipCode)
+                LD (ActionClipIntersectionsState.OutputSize), A
+                LD A, (ThreeDClipPoints.FirstPoint.ClipCode)
                 CPL
-                AND @ActionVertexCodeConst.InverseMask
+                AND ActionVertexCodeConst.InverseMask
                 LD L, A
-                LD A, (@ThreeDClipPoints.SecondPoint.ClipCode)
-                AND @ActionPolygonConst.OutsideMask
+                LD A, (ThreeDClipPoints.SecondPoint.ClipCode)
+                AND ActionPolygonConst.OutsideMask
                 OR L
                 LD L, A
-                ; Чтение младшего и старшего байтов цели из исходных страниц CF и D0.
-                LD H, @ActionPolygonConst.TableLowPage
+                ; чтение младшего и старшего байтов цели из исходных страниц CF и D0.
+                LD H, ActionPolygonConst.TableLowPage
                 LD E, (HL)
                 INC H
                 LD D, (HL)
                 EX DE, HL
-                ; Сохранение трёх одинаковых возвратов Finish поверх внешнего адреса, CALL обработчика не используется.
-                LD DE, @ThreeD.ClipSingleEdge.Finish
+                ; сохранение трёх одинаковых возвратов Finish поверх внешнего адреса, CALL обработчика не используется.
+                LD DE, ThreeD.ClipSingleEdge.Finish
                 PUSH DE
                 PUSH DE
                 PUSH DE
                 JP (HL)
 
                 ; -----------------------------------------
-                ; Общий возврат одиночного ребра
-                ; Чтение размера, снятие двух оставшихся подставных слов и проверка двух выходных точек.
-Finish:         LD A, (@ActionClipIntersectionsState.OutputSize)
+                ; общий возврат одиночного ребра
+                ; чтение размера, снятие двух оставшихся подставных слов и проверка двух выходных точек.
+Finish:         LD A, (ActionClipIntersectionsState.OutputSize)
                 POP DE
                 POP DE
-                CP @ActionSingleEdgeConst.SegmentBytes
+                CP ActionSingleEdgeConst.SegmentBytes
                 RET
 
                 ; -----------------------------------------

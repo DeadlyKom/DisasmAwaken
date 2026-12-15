@@ -1,8 +1,8 @@
                 module Action
                 module UpdateNearVectorPhase
-                ; Документация [алгоритм и проверка](../../Docs/ActionNearPhase.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionNearPhase.md)
                 ; -----------------------------------------
-                ; Проверка близких широких векторов, случайного состояния 6 и шага фазы записи
+                ; проверка близких широких векторов, случайного состояния 6 и шага фазы записи
                 ; исходная запись 17, адреса F087..F0BD
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IX указывает доступные StateCode и OffsetPhase1 записи
@@ -57,48 +57,48 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Поиск первого близкого широкого вектора, его результат L не подменяется глобальным максимумом.
-Entry:          CALL @Action.FindFirstNearWideVector.Entry
-                ; Проверка результата поиска перед случайным переводом текущей записи в состояние 6.
+                ; поиск первого близкого широкого вектора, его результат L не подменяется глобальным максимумом.
+Entry:          CALL Action.FindFirstNearWideVector.Entry
+                ; проверка результата поиска перед случайным переводом текущей записи в состояние 6.
                 LD A, L
-                CP @ActionNearPhaseConst.SmallLimit
-                JR NC, @Action.UpdateNearVectorPhase.CheckGlobal                ; переход, если результат L не меньше 4, пропустить поток 0 и проверить глобальные байты
+                CP ActionNearPhaseConst.SmallLimit
+                JR NC, .CheckGlobal                                             ; переход, если результат L не меньше 4, пропустить поток 0 и проверить глобальные байты
 
-                ; Расчёт порога 40+4*L для половины старшего байта нового слова потока 0.
+                ; расчёт порога 40+4*L для половины старшего байта нового слова потока 0.
                 ADD A, A
                 ADD A, A
-                ADD A, @ActionNearPhaseConst.RandomBase
-                ; Обновление исходного операнда CP n рассчитанным порогом без выделения новой памяти.
-                LD (@ActionNearPhaseState.RandomHighMin), A
-                ; Получение одного нового слова потока 0 для обеих случайных проверок.
-                CALL @Action.NextRandomWord0.Entry
-                ; Расчёт беззнаковой половины старшего байта нового слова.
+                ADD A, ActionNearPhaseConst.RandomBase
+                ; обновление исходного операнда CP n рассчитанным порогом без выделения новой памяти.
+                LD (ActionNearPhaseState.RandomHighMin), A
+                ; получение одного нового слова потока 0 для обеих случайных проверок.
+                CALL Action.NextRandomWord0.Entry
+                ; расчёт беззнаковой половины старшего байта нового слова.
                 LD A, H
                 SRL A
-                ; Проверка половины старшего байта по только что рассчитанному RandomHighMin.
+                ; проверка половины старшего байта по только что рассчитанному RandomHighMin.
                 CP #28
-                JR C, @Action.UpdateNearVectorPhase.CheckGlobal                 ; переход, если половина H меньше RandomHighMin, проверить глобальные байты
+                JR C, .CheckGlobal                                              ; переход, если половина H меньше RandomHighMin, проверить глобальные байты
 
-                ; Проверка точного младшего байта 7F того же нового слова.
+                ; проверка точного младшего байта 7F того же нового слова.
                 LD A, L
-                CP @ActionNearPhaseConst.RandomLowCode
-                JR NZ, @Action.UpdateNearVectorPhase.CheckGlobal                ; переход, если младший байт нового слова отличается от 7F, проверить глобальные байты
+                CP ActionNearPhaseConst.RandomLowCode
+                JR NZ, .CheckGlobal                                             ; переход, если младший байт нового слова отличается от 7F, проверить глобальные байты
 
-                ; Обновление состояния 6, эта ветвь пропускает увеличение фазового индекса.
-                LD (IX + @FActionRecord.StateCode), @ActionNearPhaseConst.SelectedState
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; обновление состояния 6, эта ветвь пропускает увеличение фазового индекса.
+                LD (IX + FActionRecord.StateCode), ActionNearPhaseConst.SelectedState
+                JP Action.PrepareObjectOffsetTransform.Entry
 
-                ; Проверка отдельного глобального максимума, High0..High2 не являются результатом предыдущего поиска.
-CheckGlobal:    CALL @Action.MaxFoldedVectorHigh.Entry
+                ; проверка отдельного глобального максимума, High0..High2 не являются результатом предыдущего поиска.
+.CheckGlobal    CALL Action.MaxFoldedVectorHigh.Entry
                 LD A, L
-                CP @ActionNearPhaseConst.SmallLimit
-                JR NC, @Action.PrepareObjectOffsetTransform.Entry               ; переход, если глобальный максимум не меньше 4, сохранить фазу и продолжить общий хвост
+                CP ActionNearPhaseConst.SmallLimit
+                JR NC, Action.PrepareObjectOffsetTransform.Entry                ; переход, если глобальный максимум не меньше 4, сохранить фазу и продолжить общий хвост
 
-                ; Обновление циклического индекса OffsetPhase1 на единицу, FF переходит в 00.
-                LD A, (IX + @FActionRecord.OffsetPhase1)
+                ; обновление циклического индекса OffsetPhase1 на единицу, FF переходит в 00.
+                LD A, (IX + FActionRecord.OffsetPhase1)
                 INC A
-                LD (IX + @FActionRecord.OffsetPhase1), A
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                LD (IX + FActionRecord.OffsetPhase1), A
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

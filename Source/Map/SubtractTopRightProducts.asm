@@ -1,15 +1,15 @@
                 module Map
                 module SubtractTopRightProducts
-                ; Документация [Map](../../Docs/FunctionDetails/Map.md)
-                ; Подробный разбор [самостоятельные входы, точные флаги, байтовый курсор и специальный стековый кадр](../../Docs/ClipTail.md)
+                ; документация [Map](../../Docs/FunctionDetails/Map.md)
+                ; подробный разбор [самостоятельные входы, точные флаги, байтовый курсор и специальный стековый кадр](../../Docs/ClipTail.md)
                 ; -----------------------------------------
-                ; Старшее слово и флаги 32-битной разности верхнего и правого произведений
+                ; старшее слово и флаги 32-битной разности верхнего и правого произведений
                 ; исходная запись 7, файловые смещения #1AF0..#1B03
                 ; In:
                 ;   MapClipWork.TopProduct и RightProduct содержат два 32-битных произведения с младшим словом вперёд
                 ; Out:
                 ;   HL=high(TopProduct)-high(RightProduct)-заём из low(TopProduct)-low(RightProduct), modulo 65536
-                ;   DE сохранён, BC=high(RightProduct), AF сохраняет A и получает флаги последнего SBC HL,BC с этим заёмом
+                ;   DE сохранён, BC=high(RightProduct), AF сохраняет A и получает флаги последнего SBC HL, BC с этим заёмом
                 ;   S отражает бит 31 оборачиваемой разности, Carry полный 32-битный беззнаковый заём
                 ;   Z проверяет только старшее слово разности после заёма, младшее слово в результат Z не входит
                 ;   HL', DE', BC', AF', IX, IY, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2, записей RAM нет
@@ -21,13 +21,13 @@
                 ;   S без учёта P/V не заменяет математическое знаковое сравнение при переполнении
                 ; -----------------------------------------
                 ; подготовка младших слов для получения заёма в старшее слово разности
-Entry:          LD HL, (@MapClipWork.TopProduct.LowWord)
-                LD BC, (@MapClipWork.RightProduct.LowWord)
+Entry:          LD HL, (MapClipWork.TopProduct.LowWord)
+                LD BC, (MapClipWork.RightProduct.LowWord)
                 OR A
                 SBC HL, BC
                 ; подготовка старших слов с сохранением заёма от младшего SBC
-                LD HL, (@MapClipWork.TopProduct.HighWord)
-                LD BC, (@MapClipWork.RightProduct.HighWord)
+                LD HL, (MapClipWork.TopProduct.HighWord)
+                LD BC, (MapClipWork.RightProduct.HighWord)
                 SBC HL, BC
                 RET
 

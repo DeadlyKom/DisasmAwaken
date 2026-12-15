@@ -1,9 +1,9 @@
                 module Station
                 module FillItemBitmap
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [Interface.md](../../Docs/Interface.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [Interface.md](../../Docs/Interface.md)
                 ; -----------------------------------------
-                ; Чтение геометрии интерфейсного элемента, настройка текстового окна и заполнение видимой части bitmap
+                ; чтение геометрии интерфейсного элемента, настройка текстового окна и заполнение видимой части bitmap
                 ; исходная запись 4, файловые смещения #5FF5..#5FFF
                 ; In:
                 ;   HL - индекс существующей записи FInterfaceItem, первые четыре байта содержат X, Y, Width, Height
@@ -27,7 +27,7 @@
 Entry:          PUSH HL
                 ; выбор первого физического поля записи, координаты X
                 XOR A
-                CALL @Station.GetItemField.Entry
+                CALL Station.GetItemField.Entry
                 ; чтение исходных X, Y и ширины в C, B и E
                 LD C, (HL)
                 INC HL
@@ -36,7 +36,7 @@ Entry:          PUSH HL
                 LD E, (HL)
                 INC HL
 
-                ; JP @Station.FinishItemFill.Entry, продолжение в FinishItemFill.asm
+                ; JP Station.FinishItemFill.Entry, продолжение в FinishItemFill.asm
 
                 endmodule
                 endmodule

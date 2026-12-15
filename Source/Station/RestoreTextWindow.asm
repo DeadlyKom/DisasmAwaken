@@ -1,9 +1,9 @@
                 module Station
                 module RestoreTextWindow
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [TextWindow.md](../../Docs/TextWindow.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [TextWindow.md](../../Docs/TextWindow.md)
                 ; -----------------------------------------
-                ; Восстановление девяти байтов текстового окна из изменяемых операндов LD A
+                ; восстановление девяти байтов текстового окна из изменяемых операндов LD A
                 ; исходная запись 4, файловые смещения #4436..#4463
                 ; In:
                 ;   операнды восстановителя содержат последний снимок SaveTextWindow либо исходные байты игры
@@ -18,27 +18,27 @@
                 ; -----------------------------------------
                 ; восстановление младших байтов начала X и Y из последнего снимка
 Entry:          LD A, #00
-                LD (@TextWindow.OriginXLow), A
+                LD (TextWindow.OriginXLow), A
                 LD A, #00
-                LD (@TextWindow.OriginYLow), A
+                LD (TextWindow.OriginYLow), A
                 ; восстановление знакового расширения начала окна
                 LD A, #00
-                LD (@TextWindow.OriginXHigh), A
+                LD (TextWindow.OriginXHigh), A
                 LD A, #00
-                LD (@TextWindow.OriginYHigh), A
+                LD (TextWindow.OriginYHigh), A
                 ; восстановление пиксельной ширины и высоты
                 LD A, #00
-                LD (@TextWindow.Width), A
+                LD (TextWindow.Width), A
                 LD A, #00
-                LD (@TextWindow.Height), A
+                LD (TextWindow.Height), A
                 ; восстановление байта режима текстового вывода
                 LD A, #00
-                LD (@TextWindow.Style), A
+                LD (TextWindow.Style), A
                 ; восстановление относительного курсора X и Y
                 LD A, #00
-                LD (@TextWindow.CursorX), A
+                LD (TextWindow.CursorX), A
                 LD A, #00
-                LD (@TextWindow.CursorY), A
+                LD (TextWindow.CursorY), A
                 RET
 
                 endmodule

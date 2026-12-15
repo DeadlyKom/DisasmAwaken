@@ -1,5 +1,5 @@
                 module IntroAttributeNibbleSeeds
-                ; Документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
+                ; документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
                 assert $ == #6993
 A0:             FIntroAttributeSeed { #88 }                                     ; упакованные старший и младший полубайты атрибута
 A1:             FIntroAttributeSeed { #88 }                                     ; упакованные старший и младший полубайты атрибута

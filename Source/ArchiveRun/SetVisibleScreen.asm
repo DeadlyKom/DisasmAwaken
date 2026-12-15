@@ -1,6 +1,6 @@
                 module ArchiveRun
                 module SetVisibleScreen
-                ; Документация [архивное меню](../../Docs/StartArchiveMenu.md)
+                ; документация [архивное меню](../../Docs/StartArchiveMenu.md)
                 ; -----------------------------------------
                 ; выбор видимого экрана и той же страницы для доступа через #C000
                 ; In:
@@ -17,14 +17,14 @@
                 ;   единственная собственная запись RAM меняет Visible, временных записей CPU-стека нет
                 ; -----------------------------------------
                 ; сохранение номера и расчёт отдельных битов страницы и видимого экрана
-Entry:          LD (@ArchiveRunState.Visible), A
+Entry:          LD (ArchiveRunState.Visible), A
                 SLA A
                 LD B, A
                 SLA A
                 SLA A
                 OR B
-                OR @ArchiveRunConst.PagingBase
-                LD BC, @Hardware.PagingPort
+                OR ArchiveRunConst.PagingBase
+                LD BC, Hardware.PagingPort
                 OUT (C), A
                 RET
 

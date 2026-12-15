@@ -1,14 +1,14 @@
                 module Action
                 module FindPreferredClass5
-                ; Документация [алгоритм и проверка](../../Docs/ActionPreferredRecord.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionPreferredRecord.md)
                 ; -----------------------------------------
-                ; Поиск последнего опорного класса 5 либо переход к сбросу баз
+                ; поиск последнего опорного класса 5 либо переход к сбросу баз
                 ; исходная запись 17, окно ACTION C000..FFFF, физический банк 0, смещения #954D..#9556
                 ; In:
                 ;   HL задаёт L нового слова только для CheckPreferredRandomWord, DE задаёт сохраняемый E, BC не задаёт аргумента
                 ;   AF задаёт выбранный байт опоры для ApplyPreferredToClass18 и двух ContinuePreferred, его F также сохраняется через обмен AF
                 ;   ACTION банка 0 доступен, действуют договоры FindRecordByCode, RecordIYToIndex и ResetRecordUpdateBases
-                ;   исходное непосредственное слово LD HL,nn по F573 равно нулю, три Base доступны для записи
+                ;   исходное непосредственное слово LD HL, nn по F573 равно нулю, три Base доступны для записи
                 ;   достижимы подходящие активные записи либо маркер, CPU-стек не пересекает список, код и состояния, шесть дополнительных байтов доступны
                 ;   только основной вход может вызвать NextRandomWord2, Stream2 доступен для записи, IRQ не вмешиваются
                 ; Out:
@@ -33,14 +33,14 @@
                 ;   StatusCode является числовым полицейским статусом по 9BCD, тот же полный байт возвращается на станцию для подписи и штрафов
                 ;   [перенос и использование полицейского статуса](../../Docs/PlayerSavedFields.md) подтверждают назначение этого байта
                 ; -----------------------------------------
-                ; Поиск первого активного класса 5, последнего в исходной цепи приоритетов.
-Entry:          LD D, @ActionFilterClassConst.Class5
-                CALL @Action.FindRecordByCode.Entry
-                JR Z, @Action.ResetRecordUpdateBases.Entry                      ; переход, если класс 5 не найден, только обнулить три базовых операнда
+                ; поиск первого активного класса 5, последнего в исходной цепи приоритетов.
+Entry:          LD D, ActionFilterClassConst.Class5
+                CALL Action.FindRecordByCode.Entry
+                JR Z, Action.ResetRecordUpdateBases.Entry                       ; переход, если класс 5 не найден, только обнулить три базовых операнда
 
-                ; Расчёт индекса последнего допустимого опорного класса.
-                CALL @Action.RecordIYToIndex.Entry
-                ; JP @Action.ApplyPreferredToClass18.Entry, продолжение в ApplyPreferredToClass18.asm
+                ; расчёт индекса последнего допустимого опорного класса.
+                CALL Action.RecordIYToIndex.Entry
+                ; JP Action.ApplyPreferredToClass18.Entry, продолжение в ApplyPreferredToClass18.asm
 
                 endmodule
                 endmodule

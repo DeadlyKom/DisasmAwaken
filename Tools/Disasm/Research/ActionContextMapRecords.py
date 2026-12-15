@@ -22,7 +22,7 @@ GROUPS = (
 def render(action, station):
     types = structures()
     lines = ['                module ' + MODULE,
-             '                ; Документация [средняя часть переносимого состояния](../../../Docs/ActionContextTail.md)',
+             '                ; документация [средняя часть переносимого состояния](../../../Docs/ActionContextTail.md)',
              f'                assert $ == #{ORIGIN + START:04X}',
              f'BeforeMap:      db #{action[START]:02X}'.ljust(80) + '; старший байт архивного DALNO, современный читатель неизвестен']
     differences = {}
@@ -34,7 +34,7 @@ def render(action, station):
         position = begin
         compared = bytearray()
         lines.extend(('                ; -----------------------------------------',
-                      '                ; Переносимая группа ' + name,
+                      '                ; переносимая группа ' + name,
                       f'                assert $ == #{ORIGIN + begin:04X}'))
         for index, (station_label, kind, arguments) in enumerate(records(station_source)):
             if position == end:

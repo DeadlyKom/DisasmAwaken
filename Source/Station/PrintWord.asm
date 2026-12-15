@@ -1,9 +1,9 @@
                 module Station
                 module PrintWord
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [числовой вывод](../../Docs/NumberOutput.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [числовой вывод](../../Docs/NumberOutput.md)
                 ; -----------------------------------------
-                ; Десятичный вывод беззнакового слова с байтовым бюджетом ведущих нулей
+                ; десятичный вывод беззнакового слова с байтовым бюджетом ведущих нулей
                 ; исходная запись 4, файловые смещения #5C01..#5CAA
                 ; In:
                 ;   BC - беззнаковое число 0..65535
@@ -34,70 +34,70 @@ Entry:          PUSH HL
                 PUSH AF
                 EX AF, AF'
                 ; проверка числа относительно 9999 для выбора ведущего разряда
-                LD HL, @NumberConst.Max4Digits
+                LD HL, NumberConst.Max4Digits
                 OR A
                 SBC HL, BC
-                JP C, @Station.PrintWord.FiveDigits                             ; переход, если число больше 9999, требуется отдельная цифра десятков тысяч
+                JP C, Station.PrintWord.FiveDigits                              ; переход, если число больше 9999, требуется отдельная цифра десятков тысяч
 
                 ; расчёт следующего байтового бюджета ведущих нулей, переполнение сохраняется
                 DEC A
-                JP M, @Station.PrintWord.Thousands                              ; переход, если результат уменьшения бюджета имеет бит 7, ноль этого разряда пропускается
+                JP M, Station.PrintWord.Thousands                               ; переход, если результат уменьшения бюджета имеет бит 7, ноль этого разряда пропускается
 
                 EX AF, AF'
-                LD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintWord.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                LD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintWord.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
                 EX AF, AF'
                 ; проверка числа относительно 999 для выбора ведущего разряда
-Thousands:      LD HL, @NumberConst.Max3Digits
+Thousands:      LD HL, NumberConst.Max3Digits
                 OR A
                 SBC HL, BC
-                JP C, @Station.PrintWord.Hundreds                               ; переход, если число больше 999, дополнение этого разряда не требуется
+                JP C, Station.PrintWord.Hundreds                                ; переход, если число больше 999, дополнение этого разряда не требуется
 
                 ; расчёт следующего байтового бюджета ведущих нулей, переполнение сохраняется
                 DEC A
-                JP M, @Station.PrintWord.Hundreds                               ; переход, если результат уменьшения бюджета имеет бит 7, ноль этого разряда пропускается
+                JP M, Station.PrintWord.Hundreds                                ; переход, если результат уменьшения бюджета имеет бит 7, ноль этого разряда пропускается
 
                 EX AF, AF'
-                LD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintWord.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                LD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintWord.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
                 EX AF, AF'
                 ; проверка числа относительно 99 для выбора ведущего разряда
-Hundreds:       LD HL, @NumberConst.Max2Digits
+Hundreds:       LD HL, NumberConst.Max2Digits
                 OR A
                 SBC HL, BC
-                JP C, @Station.PrintWord.Tens                                   ; переход, если число больше 99, дополнение этого разряда не требуется
+                JP C, Station.PrintWord.Tens                                    ; переход, если число больше 99, дополнение этого разряда не требуется
 
                 ; расчёт следующего байтового бюджета ведущих нулей, переполнение сохраняется
                 DEC A
-                JP M, @Station.PrintWord.Tens                                   ; переход, если результат уменьшения бюджета имеет бит 7, ноль этого разряда пропускается
+                JP M, Station.PrintWord.Tens                                    ; переход, если результат уменьшения бюджета имеет бит 7, ноль этого разряда пропускается
 
                 EX AF, AF'
-                LD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintWord.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                LD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintWord.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
                 EX AF, AF'
                 ; проверка числа относительно 9 для выбора ведущего разряда
-Tens:           LD HL, @NumberConst.Max1Digit
+Tens:           LD HL, NumberConst.Max1Digit
                 OR A
                 SBC HL, BC
-                JP C, @Station.PrintWord.Number                                 ; переход, если число больше 9, дополнение разряда десятков не требуется
+                JP C, Station.PrintWord.Number                                  ; переход, если число больше 9, дополнение разряда десятков не требуется
 
                 ; расчёт следующего байтового бюджета ведущих нулей, переполнение сохраняется
                 DEC A
-                JP M, @Station.PrintWord.Number                                 ; переход, если результат уменьшения бюджета имеет бит 7, ноль этого разряда пропускается
+                JP M, Station.PrintWord.Number                                  ; переход, если результат уменьшения бюджета имеет бит 7, ноль этого разряда пропускается
 
                 EX AF, AF'
-                LD A, @NumberConst.DigitZero
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintWord.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                LD A, NumberConst.DigitZero
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintWord.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
                 EX AF, AF'
-Number:         CALL @Station.Print4DigitCore.Entry
+Number:         CALL Station.Print4DigitCore.Entry
                 ; восстановление исходного AF' с сохранением основного статуса последнего глифа
 Restore:        EX AF, AF'
                 POP AF
@@ -110,45 +110,45 @@ FiveDigits:     EX AF, AF'
                 LD H, B
                 LD L, C
                 ; расчёт цифры десятков тысяч, первое пробное вычитание сразу отделяет 10000..19999
-                LD BC, @NumberConst.TwentyThousand
+                LD BC, NumberConst.TwentyThousand
                 XOR A
-                ADD A, @NumberConst.DigitZero
+                ADD A, NumberConst.DigitZero
                 SBC HL, BC
                 INC A
-                JP C, @Station.PrintWord.Remainder                              ; переход, если исходное число не больше 19999, старшая цифра найдена, восстановить остаток
+                JP C, Station.PrintWord.Remainder                               ; переход, если исходное число не больше 19999, старшая цифра найдена, восстановить остаток
 
-                LD BC, @NumberConst.TenThousand
+                LD BC, NumberConst.TenThousand
                 SBC HL, BC
                 INC A
-                JP C, @Station.PrintWord.Remainder                              ; переход, если исходное число не больше 29999, старшая цифра найдена, восстановить остаток
-
-                SBC HL, BC
-                INC A
-                JP C, @Station.PrintWord.Remainder                              ; переход, если исходное число не больше 39999, старшая цифра найдена, восстановить остаток
+                JP C, Station.PrintWord.Remainder                               ; переход, если исходное число не больше 29999, старшая цифра найдена, восстановить остаток
 
                 SBC HL, BC
                 INC A
-                JP C, @Station.PrintWord.Remainder                              ; переход, если исходное число не больше 49999, старшая цифра найдена, восстановить остаток
+                JP C, Station.PrintWord.Remainder                               ; переход, если исходное число не больше 39999, старшая цифра найдена, восстановить остаток
 
                 SBC HL, BC
                 INC A
-                JP C, @Station.PrintWord.Remainder                              ; переход, если исходное число не больше 59999, старшая цифра найдена, восстановить остаток
+                JP C, Station.PrintWord.Remainder                               ; переход, если исходное число не больше 49999, старшая цифра найдена, восстановить остаток
+
+                SBC HL, BC
+                INC A
+                JP C, Station.PrintWord.Remainder                               ; переход, если исходное число не больше 59999, старшая цифра найдена, восстановить остаток
 
                 INC A
-                JP @Station.PrintWord.HighDigit
+                JP Station.PrintWord.HighDigit
 
                 ; восстановление остатка последнего неудачного вычитания десяти тысяч
-Remainder:      LD BC, @NumberConst.TenThousand
+Remainder:      LD BC, NumberConst.TenThousand
                 ADD HL, BC
 HighDigit:      LD B, H
                 LD C, L
-                CALL @Station.DrawGlyph.Entry
-                JP NC, @Station.PrintWord.Restore                               ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
+                CALL Station.DrawGlyph.Entry
+                JP NC, Station.PrintWord.Restore                                ; переход, если DrawGlyph отказал в выводе, возврат с его статусом без последующих разрядов
 
                 EX AF, AF'
                 ; выбор бюджета четырёх нулей, остаток после старшей цифры обязан занимать четыре разряда
                 LD A, #04
-                JP @Station.PrintWord.Thousands
+                JP Station.PrintWord.Thousands
 
                 endmodule
                 endmodule

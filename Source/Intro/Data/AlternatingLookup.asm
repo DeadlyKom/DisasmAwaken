@@ -1,5 +1,5 @@
                 module IntroAlternatingLookup
-                ; Документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
+                ; документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
                 assert $ == #6663
 P00:            FIntroLookupParameter { #14 }                                   ; начальный IYL очередной последовательности
 P01:            FIntroLookupParameter { #1C }                                   ; начальный IYL очередной последовательности

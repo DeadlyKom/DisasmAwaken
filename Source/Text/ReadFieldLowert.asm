@@ -1,9 +1,9 @@
                 module Text
                 module ReadFieldLowert
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [уже проверенная первая цифра, ширины компонент и стек выражений](../../Docs/NumericFieldReads.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [уже проверенная первая цифра, ширины компонент и стек выражений](../../Docs/NumericFieldReads.md)
                 ; -----------------------------------------
-                ; Чтение байта ресурса с сохранёнными счётчиками FF/FE и десятичным смещением
+                ; чтение байта ресурса с сохранёнными счётчиками FF/FE и десятичным смещением
                 ; исходная запись 5, файловые смещения #0355..#0361
                 ; In:
                 ;   HL' - два доступных байта следующего слова выражения, без перекрытия кода и CPU-стека
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   HL - адрес прочитанного байта после поиска и прибавления смещения, DE смещение по модулю 65536
                 ;   BC - B=0, C первый сохранённый счётчик FF
-                ;   AF - A прочитанный байт, F от финального ADD HL,DE в FindDelimitedRecord, не от значения байта
+                ;   AF - A прочитанный байт, F от финального ADD HL, DE в FindDelimitedRecord, не от значения байта
                 ;   HL' увеличен на два, записаны A и нулевой старший байт, DE', BC', AF', IY, I и IFF сохранены
                 ;   IX первый непрочитанный символ последней компоненты, SP обычного возврата равен входному SP+2
                 ;   операнды GroupCount и RecordCount изменены исходным поиском
@@ -29,14 +29,14 @@
                 ;   игровое назначение групп и записей ресурса ещё не установлено
                 ; -----------------------------------------
                 ; чтение полного смещения внутри выбранной записи ресурса
-Entry:          CALL @Text.ReadDecimal5.Entry
+Entry:          CALL Text.ReadDecimal5.Entry
                 ; передача смещения в DE для исходного поиска разделителей
                 EX DE, HL
                 ; чтение сохранённого числа разделителей FF
-                LD A, (@ControlOptions.ResourceSelect.GroupCount)
+                LD A, (ControlOptions.ResourceSelect.GroupCount)
                 ; чтение обоих сохранённых счётчиков, старший байт B задаёт число FE
-                LD BC, (@ControlOptions.ResourceSelect)
-                JR @Text.ReadFieldLowerp.ReadDelimitedAt
+                LD BC, (ControlOptions.ResourceSelect)
+                JR Text.ReadFieldLowerp.ReadDelimitedAt
 
                 endmodule
                 endmodule

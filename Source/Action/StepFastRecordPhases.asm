@@ -1,8 +1,8 @@
                 module Action
                 module StepFastRecordPhases
-                ; Документация [алгоритм и проверка](../../Docs/ActionFastPhaseState.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionFastPhaseState.md)
                 ; -----------------------------------------
-                ; Увеличение второй и третьей фаз на два и три перед общим расчётом локальных смещений
+                ; увеличение второй и третьей фаз на два и три перед общим расчётом локальных смещений
                 ; исходная запись 17, адреса F6AB..F6BC
                 ; In:
                 ;   IX указывает FActionRecord, OffsetPhase1 и OffsetPhase2 доступны для записи
@@ -21,15 +21,15 @@
                 ;   проверены точные регистры, флаги, R, восемь банков и кратность промежуточных записей до полного внешнего RET
                 ;   полное произведение входов, аппаратные IRQ, сборка и нативный запуск не выполнялись
                 ; -----------------------------------------
-                ; Обновление второй фазы двумя отдельными INC, промежуточное значение сохраняется в исходном порядке.
-Entry:          INC (IX + @FActionRecord.OffsetPhase1)
-                INC (IX + @FActionRecord.OffsetPhase1)
-                ; Обновление третьей фазы тремя отдельными INC с байтовым оборачиванием.
-                INC (IX + @FActionRecord.OffsetPhase2)
-                INC (IX + @FActionRecord.OffsetPhase2)
-                INC (IX + @FActionRecord.OffsetPhase2)
-                ; Передача исходного внешнего возврата общему вычислителю локальных фаз.
-                JP @Action.ApplyRecordLocalOffsets.Entry
+                ; обновление второй фазы двумя отдельными INC, промежуточное значение сохраняется в исходном порядке.
+Entry:          INC (IX + FActionRecord.OffsetPhase1)
+                INC (IX + FActionRecord.OffsetPhase1)
+                ; обновление третьей фазы тремя отдельными INC с байтовым оборачиванием.
+                INC (IX + FActionRecord.OffsetPhase2)
+                INC (IX + FActionRecord.OffsetPhase2)
+                INC (IX + FActionRecord.OffsetPhase2)
+                ; передача исходного внешнего возврата общему вычислителю локальных фаз.
+                JP Action.ApplyRecordLocalOffsets.Entry
 
                 endmodule
                 endmodule

@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module ResolveStrip
-                ; Документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
+                ; документация [меню BANK](../../Docs/BankStripArchiveConsumer.md)
                 ; -----------------------------------------
                 ; чтение указателя полосы и адреса её экрана
                 ; In:

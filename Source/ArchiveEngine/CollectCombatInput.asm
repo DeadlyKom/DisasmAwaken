@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module CollectCombatInput
-                ; Документация [клавиши и выбор действия](../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
-                ; Договор [опрос обоих бойцов и временный стек](../../Docs/FighterAssets.md#составной-договор-опроса-двух-бойцов)
+                ; документация [клавиши и выбор действия](../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
+                ; договор [опрос обоих бойцов и временный стек](../../Docs/FighterAssets.md#составной-договор-опроса-двух-бойцов)
                 ; -----------------------------------------
                 ; опрос клавиш и накопление двух групп битов для каждого бойца в IRQ
                 ; In:
@@ -24,12 +24,12 @@
                 ;   число M1 равно 322+S1+S2+5*K, Si=1 при ненулевой стороне бойца, K число сработавших клавиш обоих опросов
                 ;   R сохраняет бит 7, младшие семь увеличены на число M1 по модулю 128, физические задержки портов не учтены
                 ; -----------------------------------------
-Entry:          LD BC, @ArchiveEngineConst.InitialKeyPort
+Entry:          LD BC, ArchiveEngineConst.InitialKeyPort
                 IN A, (C)
-                LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.PollFighterKeys.Entry
-                LD IX, @ArchiveFighters.Second
-                CALL @ArchiveEngine.PollFighterKeys.Entry
+                LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.PollFighterKeys.Entry
+                LD IX, ArchiveFighters.Second
+                CALL ArchiveEngine.PollFighterKeys.Entry
                 RET
 
                 endmodule

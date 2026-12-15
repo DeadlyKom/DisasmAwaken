@@ -1,9 +1,9 @@
                 module StationBoot
                 module InitializeStation
-                ; Документация [перенос станционного ядра](../../Docs/StationBootstrap.md)
-                ; Документация [StationBoot](../../Docs/FunctionDetails/StationBoot.md)
+                ; документация [перенос станционного ядра](../../Docs/StationBootstrap.md)
+                ; документация [StationBoot](../../Docs/FunctionDetails/StationBoot.md)
                 ; -----------------------------------------
-                ; Перенос ядра из #65CE в #6322 и очистка экрана банка 7
+                ; перенос ядра из #65CE в #6322 и очистка экрана банка 7
                 ; исходная запись 4, файловые смещения #0319..#0342
                 ; In:
                 ;   загрузчик перенесён в #4000, исходное ядро доступно по #65CE, 7FFD разблокирован
@@ -26,17 +26,17 @@ Entry:          LD HL, #65CE
                 DI
                 XOR A
                 OUT (#FE), A
-                LD (@ActiveItemState.Active), A
+                LD (ActiveItemState.Active), A
                 LD A, #17
-                CALL @Station.SelectMemoryPage.Entry
+                CALL Station.SelectMemoryPage.Entry
                 LD HL, #C000
                 LD DE, #C001
                 LD BC, #1AFF
                 LD (HL), L
                 LDIR
                 LD A, #18
-                CALL @Station.SelectMemoryPage.Entry
-                JR @StationBoot.StartStation.Entry
+                CALL Station.SelectMemoryPage.Entry
+                JR StationBoot.StartStation.Entry
 
 
                 endmodule

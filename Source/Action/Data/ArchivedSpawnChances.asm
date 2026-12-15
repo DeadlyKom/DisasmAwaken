@@ -1,5 +1,5 @@
                 module ActionArchivedSpawnChances
-                ; Документация [авторский хвост параметров и WERPO](../../../Docs/ActionQueueParameterPhysicalData.md)
+                ; документация [авторский хвост параметров и WERPO](../../../Docs/ActionQueueParameterPhysicalData.md)
                 assert $ == #9BB3
 ParameterTail:  db #00                                                          ; последний байт авторского PLANDICTAT, отдельное назначение неизвестно
 Value:          FArchivedSpawnChances {

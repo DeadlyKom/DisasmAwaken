@@ -1,8 +1,8 @@
                 module Controls
                 module QueueTextItem
-                ; Документация [производитель текстовой очереди](../../Docs/TextQueueProducer.md)
+                ; документация [производитель текстовой очереди](../../Docs/TextQueueProducer.md)
                 ; -----------------------------------------
-                ; Ограниченный поиск свободной записи очереди и сохранение числа либо указателя строки
+                ; ограниченный поиск свободной записи очереди и сохранение числа либо указателя строки
                 ; исходная запись 23, банк 1, файловые смещения #117B..#11A1
                 ; In:
                 ;   HL сохраняется, DE задаёт запись, D записывается первым байтом HighKind, E вторым LowValue
@@ -32,43 +32,43 @@ Entry:          PUSH HL
                 PUSH BC
                 PUSH AF
                 ; чтение изменяемого курсора записи, он может указывать на конечный маркер
-                LD HL, @ControlsTextQueue.Slot00
+                LD HL, ControlsTextQueue.Slot00
                 ; ограничение поиска шестнадцатью чтениями, обход маркера тоже входит в лимит
-                LD B, @TextQueueConst.Capacity
+                LD B, TextQueueConst.Capacity
                 ; проверка HighKind текущего физического элемента на свободное значение 01
-FindFree:       LD A, (HL)
+.FindFree       LD A, (HL)
                 DEC A
-                JR Z, @Controls.QueueTextItem.StoreItem                         ; переход, если исходный HighKind равен 01, сохранить запись в свободное место
+                JR Z, .StoreItem                                                ; переход, если исходный HighKind равен 01, сохранить запись в свободное место
 
                 ; восстановление HighKind после DEC для проверки конечного значения 00
                 INC A
-                JR Z, @Controls.QueueTextItem.WrapSearch                        ; переход, если исходный HighKind равен 00, перейти к началу кольца
+                JR Z, .WrapSearch                                               ; переход, если исходный HighKind равен 00, перейти к началу кольца
 
                 ; выбор следующей двухбайтовой записи после занятого элемента
                 INC HL
                 INC HL
-                DJNZ @Controls.QueueTextItem.FindFree
+                DJNZ .FindFree
 
                 ; восстановление входных AF, BC и HL, в том числе при молчаливом отказе
-RestoreRegs:    POP AF
+.RestoreRegs    POP AF
                 POP BC
                 POP HL
                 RET
 
                 ; возврат к Slot00 после маркера, DJNZ расходует отдельную попытку
-WrapSearch:     LD HL, @ControlsTextQueue.Slot00
-                DJNZ @Controls.QueueTextItem.FindFree
+.WrapSearch     LD HL, ControlsTextQueue.Slot00
+                DJNZ .FindFree
 
-                JR @Controls.QueueTextItem.RestoreRegs
+                JR .RestoreRegs
 
                 ; запись HighKind из D, затем LowValue из E, без проверки зарезервированных значений D
-StoreItem:      LD (HL), D
+.StoreItem      LD (HL), D
                 INC HL
                 LD (HL), E
                 INC HL
                 ; сохранение адреса после записанного элемента в операнде WriteCursor
-                LD (@ControlsTextQueueState.WriteCursor), HL
-                JR @Controls.QueueTextItem.RestoreRegs
+                LD (ControlsTextQueueState.WriteCursor), HL
+                JR .RestoreRegs
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Action
                 module CreateMissileAndContinueOffsets
-                ; Документация [алгоритм и проверка](../../Docs/ActionSpawnContinue.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionSpawnContinue.md)
                 ; -----------------------------------------
-                ; Создание ракеты по текущей связи и продолжение общего расчёта смещений
+                ; создание ракеты по текущей связи и продолжение общего расчёта смещений
                 ; исходная запись 17, адреса F24F..F254
                 ; In:
                 ;   HL, DE, BC, AF и альтернативные пары соответствуют CreateMissileFromCurrentLink
@@ -53,9 +53,9 @@
                 ;   для фактора m>0 умножение даёт 35+floor(log2(m))+2*popcount(m) M1, при m=0 даёт 32 M1
                 ;   к каждому умножению добавляются семь M1 при V<0, две при бите 7 коэффициента и четыре при бите 7 его XOR HIGH V
                 ; -----------------------------------------
-                ; Создание связанной записи класса 17 без проверки Carry перед общим продолжением.
-Entry:          CALL @Action.CreateMissileFromCurrentLink.Entry
-                JP @Action.PrepareObjectOffsetTransform.Entry
+                ; создание связанной записи класса 17 без проверки Carry перед общим продолжением.
+Entry:          CALL Action.CreateMissileFromCurrentLink.Entry
+                JP Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule
                 endmodule

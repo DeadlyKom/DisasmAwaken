@@ -1,20 +1,20 @@
                 module ThreeDClipTargetLowRows4F
-                ; Документация [физические младшие байты диспетчера](../../../Docs/ClipTargetLowPhysicalData.md)
+                ; документация [физические младшие байты диспетчера](../../../Docs/ClipTargetLowPhysicalData.md)
                 assert $ == #CF40
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSides4
 FirstSides4:    FClipTargetLowRow {
-                    LOW(@ThreeD.ClipBottomToInside.Entry),                      ; SecondSides0, младший байт @ThreeD.ClipBottomToInside.Entry, индекс 40
-                    LOW(@ThreeD.ClipBottomToRight.Entry),                       ; SecondSides1, младший байт @ThreeD.ClipBottomToRight.Entry, индекс 41
-                    LOW(@ThreeD.ClipBottomToLeft.Entry),                        ; SecondSides2, младший байт @ThreeD.ClipBottomToLeft.Entry, индекс 42
+                    LOW(ThreeD.ClipBottomToInside.Entry),                       ; SecondSides0, младший байт ThreeD.ClipBottomToInside.Entry, индекс 40
+                    LOW(ThreeD.ClipBottomToRight.Entry),                        ; SecondSides1, младший байт ThreeD.ClipBottomToRight.Entry, индекс 41
+                    LOW(ThreeD.ClipBottomToLeft.Entry),                         ; SecondSides2, младший байт ThreeD.ClipBottomToLeft.Entry, индекс 42
                     #00,                                                        ; SecondSides3, индекс 43 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ReturnClipCase.Entry),                          ; SecondSides4, младший байт @ThreeD.ReturnClipCase.Entry, индекс 44
-                    LOW(@ThreeD.ClipBottomToBottomRight.Entry),                 ; SecondSides5, младший байт @ThreeD.ClipBottomToBottomRight.Entry, индекс 45
-                    LOW(@ThreeD.ClipBottomToBottomLeft.Entry),                  ; SecondSides6, младший байт @ThreeD.ClipBottomToBottomLeft.Entry, индекс 46
+                    LOW(ThreeD.ReturnClipCase.Entry),                           ; SecondSides4, младший байт ThreeD.ReturnClipCase.Entry, индекс 44
+                    LOW(ThreeD.ClipBottomToBottomRight.Entry),                  ; SecondSides5, младший байт ThreeD.ClipBottomToBottomRight.Entry, индекс 45
+                    LOW(ThreeD.ClipBottomToBottomLeft.Entry),                   ; SecondSides6, младший байт ThreeD.ClipBottomToBottomLeft.Entry, индекс 46
                     #00,                                                        ; SecondSides7, индекс 47 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipBottomToTop.Entry),                         ; SecondSides8, младший байт @ThreeD.ClipBottomToTop.Entry, индекс 48
-                    LOW(@ThreeD.ClipBottomToTopRight.Entry),                    ; SecondSides9, младший байт @ThreeD.ClipBottomToTopRight.Entry, индекс 49
-                    LOW(@ThreeD.ClipBottomToTopLeft.Entry),                     ; SecondSidesA, младший байт @ThreeD.ClipBottomToTopLeft.Entry, индекс 4A
+                    LOW(ThreeD.ClipBottomToTop.Entry),                          ; SecondSides8, младший байт ThreeD.ClipBottomToTop.Entry, индекс 48
+                    LOW(ThreeD.ClipBottomToTopRight.Entry),                     ; SecondSides9, младший байт ThreeD.ClipBottomToTopRight.Entry, индекс 49
+                    LOW(ThreeD.ClipBottomToTopLeft.Entry),                      ; SecondSidesA, младший байт ThreeD.ClipBottomToTopLeft.Entry, индекс 4A
                     #00,                                                        ; SecondSidesB, индекс 4B вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesC, индекс 4C вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesD, индекс 4D вне 81 нормальной пары, исходный байт сохранён
@@ -24,17 +24,17 @@ FirstSides4:    FClipTargetLowRow {
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSides5
 FirstSides5:    FClipTargetLowRow {
-                    LOW(@ThreeD.ClipBottomRightToInside.Entry),                 ; SecondSides0, младший байт @ThreeD.ClipBottomRightToInside.Entry, индекс 50
-                    LOW(@ThreeD.ClipBottomRightToRight.Entry),                  ; SecondSides1, младший байт @ThreeD.ClipBottomRightToRight.Entry, индекс 51
-                    LOW(@ThreeD.ClipBottomRightToLeft.Entry),                   ; SecondSides2, младший байт @ThreeD.ClipBottomRightToLeft.Entry, индекс 52
+                    LOW(ThreeD.ClipBottomRightToInside.Entry),                  ; SecondSides0, младший байт ThreeD.ClipBottomRightToInside.Entry, индекс 50
+                    LOW(ThreeD.ClipBottomRightToRight.Entry),                   ; SecondSides1, младший байт ThreeD.ClipBottomRightToRight.Entry, индекс 51
+                    LOW(ThreeD.ClipBottomRightToLeft.Entry),                    ; SecondSides2, младший байт ThreeD.ClipBottomRightToLeft.Entry, индекс 52
                     #00,                                                        ; SecondSides3, индекс 53 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipBottomRightToBottom.Entry),                 ; SecondSides4, младший байт @ThreeD.ClipBottomRightToBottom.Entry, индекс 54
-                    LOW(@ThreeD.ReturnClipCase.Entry),                          ; SecondSides5, младший байт @ThreeD.ReturnClipCase.Entry, индекс 55
-                    LOW(@ThreeD.ClipBottomRightToBottomLeft.Entry),             ; SecondSides6, младший байт @ThreeD.ClipBottomRightToBottomLeft.Entry, индекс 56
+                    LOW(ThreeD.ClipBottomRightToBottom.Entry),                  ; SecondSides4, младший байт ThreeD.ClipBottomRightToBottom.Entry, индекс 54
+                    LOW(ThreeD.ReturnClipCase.Entry),                           ; SecondSides5, младший байт ThreeD.ReturnClipCase.Entry, индекс 55
+                    LOW(ThreeD.ClipBottomRightToBottomLeft.Entry),              ; SecondSides6, младший байт ThreeD.ClipBottomRightToBottomLeft.Entry, индекс 56
                     #00,                                                        ; SecondSides7, индекс 57 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipBottomRightToTop.Entry),                    ; SecondSides8, младший байт @ThreeD.ClipBottomRightToTop.Entry, индекс 58
-                    LOW(@ThreeD.ExitClipContour.Entry),                         ; SecondSides9, младший байт @ThreeD.ExitClipContour.Entry, индекс 59
-                    LOW(@ThreeD.ClipBottomRightToTopLeft.Entry),                ; SecondSidesA, младший байт @ThreeD.ClipBottomRightToTopLeft.Entry, индекс 5A
+                    LOW(ThreeD.ClipBottomRightToTop.Entry),                     ; SecondSides8, младший байт ThreeD.ClipBottomRightToTop.Entry, индекс 58
+                    LOW(ThreeD.ExitClipContour.Entry),                          ; SecondSides9, младший байт ThreeD.ExitClipContour.Entry, индекс 59
+                    LOW(ThreeD.ClipBottomRightToTopLeft.Entry),                 ; SecondSidesA, младший байт ThreeD.ClipBottomRightToTopLeft.Entry, индекс 5A
                     #00,                                                        ; SecondSidesB, индекс 5B вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesC, индекс 5C вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesD, индекс 5D вне 81 нормальной пары, исходный байт сохранён
@@ -44,17 +44,17 @@ FirstSides5:    FClipTargetLowRow {
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSides6
 FirstSides6:    FClipTargetLowRow {
-                    LOW(@ThreeD.ClipBottomLeftToInside.Entry),                  ; SecondSides0, младший байт @ThreeD.ClipBottomLeftToInside.Entry, индекс 60
-                    LOW(@ThreeD.ClipBottomLeftToRight.Entry),                   ; SecondSides1, младший байт @ThreeD.ClipBottomLeftToRight.Entry, индекс 61
-                    LOW(@ThreeD.ClipBottomLeftToLeft.Entry),                    ; SecondSides2, младший байт @ThreeD.ClipBottomLeftToLeft.Entry, индекс 62
+                    LOW(ThreeD.ClipBottomLeftToInside.Entry),                   ; SecondSides0, младший байт ThreeD.ClipBottomLeftToInside.Entry, индекс 60
+                    LOW(ThreeD.ClipBottomLeftToRight.Entry),                    ; SecondSides1, младший байт ThreeD.ClipBottomLeftToRight.Entry, индекс 61
+                    LOW(ThreeD.ClipBottomLeftToLeft.Entry),                     ; SecondSides2, младший байт ThreeD.ClipBottomLeftToLeft.Entry, индекс 62
                     #00,                                                        ; SecondSides3, индекс 63 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipBottomLeftToBottom.Entry),                  ; SecondSides4, младший байт @ThreeD.ClipBottomLeftToBottom.Entry, индекс 64
-                    LOW(@ThreeD.ExitClipContour.Entry),                         ; SecondSides5, младший байт @ThreeD.ExitClipContour.Entry, индекс 65
-                    LOW(@ThreeD.ReturnClipCase.Entry),                          ; SecondSides6, младший байт @ThreeD.ReturnClipCase.Entry, индекс 66
+                    LOW(ThreeD.ClipBottomLeftToBottom.Entry),                   ; SecondSides4, младший байт ThreeD.ClipBottomLeftToBottom.Entry, индекс 64
+                    LOW(ThreeD.ExitClipContour.Entry),                          ; SecondSides5, младший байт ThreeD.ExitClipContour.Entry, индекс 65
+                    LOW(ThreeD.ReturnClipCase.Entry),                           ; SecondSides6, младший байт ThreeD.ReturnClipCase.Entry, индекс 66
                     #00,                                                        ; SecondSides7, индекс 67 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipBottomLeftToTop.Entry),                     ; SecondSides8, младший байт @ThreeD.ClipBottomLeftToTop.Entry, индекс 68
-                    LOW(@ThreeD.ClipBottomLeftToTopRight.Entry),                ; SecondSides9, младший байт @ThreeD.ClipBottomLeftToTopRight.Entry, индекс 69
-                    LOW(@ThreeD.ClipBottomLeftToTopLeft.Entry),                 ; SecondSidesA, младший байт @ThreeD.ClipBottomLeftToTopLeft.Entry, индекс 6A
+                    LOW(ThreeD.ClipBottomLeftToTop.Entry),                      ; SecondSides8, младший байт ThreeD.ClipBottomLeftToTop.Entry, индекс 68
+                    LOW(ThreeD.ClipBottomLeftToTopRight.Entry),                 ; SecondSides9, младший байт ThreeD.ClipBottomLeftToTopRight.Entry, индекс 69
+                    LOW(ThreeD.ClipBottomLeftToTopLeft.Entry),                  ; SecondSidesA, младший байт ThreeD.ClipBottomLeftToTopLeft.Entry, индекс 6A
                     #00,                                                        ; SecondSidesB, индекс 6B вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesC, индекс 6C вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesD, индекс 6D вне 81 нормальной пары, исходный байт сохранён
@@ -84,17 +84,17 @@ FirstSides7:    FClipTargetLowRow {
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSides8
 FirstSides8:    FClipTargetLowRow {
-                    LOW(@ThreeD.ClipTopToInside.Entry),                         ; SecondSides0, младший байт @ThreeD.ClipTopToInside.Entry, индекс 80
-                    LOW(@ThreeD.ClipTopToRight.Entry),                          ; SecondSides1, младший байт @ThreeD.ClipTopToRight.Entry, индекс 81
-                    LOW(@ThreeD.ClipTopToLeft.Entry),                           ; SecondSides2, младший байт @ThreeD.ClipTopToLeft.Entry, индекс 82
+                    LOW(ThreeD.ClipTopToInside.Entry),                          ; SecondSides0, младший байт ThreeD.ClipTopToInside.Entry, индекс 80
+                    LOW(ThreeD.ClipTopToRight.Entry),                           ; SecondSides1, младший байт ThreeD.ClipTopToRight.Entry, индекс 81
+                    LOW(ThreeD.ClipTopToLeft.Entry),                            ; SecondSides2, младший байт ThreeD.ClipTopToLeft.Entry, индекс 82
                     #00,                                                        ; SecondSides3, индекс 83 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipTopToBottom.Entry),                         ; SecondSides4, младший байт @ThreeD.ClipTopToBottom.Entry, индекс 84
-                    LOW(@ThreeD.ClipTopToBottomRight.Entry),                    ; SecondSides5, младший байт @ThreeD.ClipTopToBottomRight.Entry, индекс 85
-                    LOW(@ThreeD.ClipTopToBottomLeft.Entry),                     ; SecondSides6, младший байт @ThreeD.ClipTopToBottomLeft.Entry, индекс 86
+                    LOW(ThreeD.ClipTopToBottom.Entry),                          ; SecondSides4, младший байт ThreeD.ClipTopToBottom.Entry, индекс 84
+                    LOW(ThreeD.ClipTopToBottomRight.Entry),                     ; SecondSides5, младший байт ThreeD.ClipTopToBottomRight.Entry, индекс 85
+                    LOW(ThreeD.ClipTopToBottomLeft.Entry),                      ; SecondSides6, младший байт ThreeD.ClipTopToBottomLeft.Entry, индекс 86
                     #00,                                                        ; SecondSides7, индекс 87 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ReturnClipCase.Entry),                          ; SecondSides8, младший байт @ThreeD.ReturnClipCase.Entry, индекс 88
-                    LOW(@ThreeD.ClipTopToTopRight.Entry),                       ; SecondSides9, младший байт @ThreeD.ClipTopToTopRight.Entry, индекс 89
-                    LOW(@ThreeD.ClipTopToTopLeft.Entry),                        ; SecondSidesA, младший байт @ThreeD.ClipTopToTopLeft.Entry, индекс 8A
+                    LOW(ThreeD.ReturnClipCase.Entry),                           ; SecondSides8, младший байт ThreeD.ReturnClipCase.Entry, индекс 88
+                    LOW(ThreeD.ClipTopToTopRight.Entry),                        ; SecondSides9, младший байт ThreeD.ClipTopToTopRight.Entry, индекс 89
+                    LOW(ThreeD.ClipTopToTopLeft.Entry),                         ; SecondSidesA, младший байт ThreeD.ClipTopToTopLeft.Entry, индекс 8A
                     #00,                                                        ; SecondSidesB, индекс 8B вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesC, индекс 8C вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesD, индекс 8D вне 81 нормальной пары, исходный байт сохранён
@@ -104,17 +104,17 @@ FirstSides8:    FClipTargetLowRow {
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSides9
 FirstSides9:    FClipTargetLowRow {
-                    LOW(@ThreeD.ClipTopRightToInside.Entry),                    ; SecondSides0, младший байт @ThreeD.ClipTopRightToInside.Entry, индекс 90
-                    LOW(@ThreeD.ClipTopRightToRight.Entry),                     ; SecondSides1, младший байт @ThreeD.ClipTopRightToRight.Entry, индекс 91
-                    LOW(@ThreeD.ClipTopRightToLeft.Entry),                      ; SecondSides2, младший байт @ThreeD.ClipTopRightToLeft.Entry, индекс 92
+                    LOW(ThreeD.ClipTopRightToInside.Entry),                     ; SecondSides0, младший байт ThreeD.ClipTopRightToInside.Entry, индекс 90
+                    LOW(ThreeD.ClipTopRightToRight.Entry),                      ; SecondSides1, младший байт ThreeD.ClipTopRightToRight.Entry, индекс 91
+                    LOW(ThreeD.ClipTopRightToLeft.Entry),                       ; SecondSides2, младший байт ThreeD.ClipTopRightToLeft.Entry, индекс 92
                     #00,                                                        ; SecondSides3, индекс 93 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipTopRightToBottom.Entry),                    ; SecondSides4, младший байт @ThreeD.ClipTopRightToBottom.Entry, индекс 94
-                    LOW(@ThreeD.ClipTopRightToBottomRight.Entry),               ; SecondSides5, младший байт @ThreeD.ClipTopRightToBottomRight.Entry, индекс 95
-                    LOW(@ThreeD.ClipTopRightToBottomLeft.Entry),                ; SecondSides6, младший байт @ThreeD.ClipTopRightToBottomLeft.Entry, индекс 96
+                    LOW(ThreeD.ClipTopRightToBottom.Entry),                     ; SecondSides4, младший байт ThreeD.ClipTopRightToBottom.Entry, индекс 94
+                    LOW(ThreeD.ClipTopRightToBottomRight.Entry),                ; SecondSides5, младший байт ThreeD.ClipTopRightToBottomRight.Entry, индекс 95
+                    LOW(ThreeD.ClipTopRightToBottomLeft.Entry),                 ; SecondSides6, младший байт ThreeD.ClipTopRightToBottomLeft.Entry, индекс 96
                     #00,                                                        ; SecondSides7, индекс 97 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipTopRightToTop.Entry),                       ; SecondSides8, младший байт @ThreeD.ClipTopRightToTop.Entry, индекс 98
-                    LOW(@ThreeD.ReturnClipCase.Entry),                          ; SecondSides9, младший байт @ThreeD.ReturnClipCase.Entry, индекс 99
-                    LOW(@ThreeD.ExitClipContour.Entry),                         ; SecondSidesA, младший байт @ThreeD.ExitClipContour.Entry, индекс 9A
+                    LOW(ThreeD.ClipTopRightToTop.Entry),                        ; SecondSides8, младший байт ThreeD.ClipTopRightToTop.Entry, индекс 98
+                    LOW(ThreeD.ReturnClipCase.Entry),                           ; SecondSides9, младший байт ThreeD.ReturnClipCase.Entry, индекс 99
+                    LOW(ThreeD.ExitClipContour.Entry),                          ; SecondSidesA, младший байт ThreeD.ExitClipContour.Entry, индекс 9A
                     #00,                                                        ; SecondSidesB, индекс 9B вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesC, индекс 9C вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesD, индекс 9D вне 81 нормальной пары, исходный байт сохранён
@@ -124,17 +124,17 @@ FirstSides9:    FClipTargetLowRow {
                 ; -----------------------------------------
                 ; исходная физическая запись FirstSidesA
 FirstSidesA:    FClipTargetLowRow {
-                    LOW(@ThreeD.ClipTopLeftToInside.Entry),                     ; SecondSides0, младший байт @ThreeD.ClipTopLeftToInside.Entry, индекс A0
-                    LOW(@ThreeD.ClipTopLeftToRight.Entry),                      ; SecondSides1, младший байт @ThreeD.ClipTopLeftToRight.Entry, индекс A1
-                    LOW(@ThreeD.ClipTopLeftToLeft.Entry),                       ; SecondSides2, младший байт @ThreeD.ClipTopLeftToLeft.Entry, индекс A2
+                    LOW(ThreeD.ClipTopLeftToInside.Entry),                      ; SecondSides0, младший байт ThreeD.ClipTopLeftToInside.Entry, индекс A0
+                    LOW(ThreeD.ClipTopLeftToRight.Entry),                       ; SecondSides1, младший байт ThreeD.ClipTopLeftToRight.Entry, индекс A1
+                    LOW(ThreeD.ClipTopLeftToLeft.Entry),                        ; SecondSides2, младший байт ThreeD.ClipTopLeftToLeft.Entry, индекс A2
                     #00,                                                        ; SecondSides3, индекс A3 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipTopLeftToBottom.Entry),                     ; SecondSides4, младший байт @ThreeD.ClipTopLeftToBottom.Entry, индекс A4
-                    LOW(@ThreeD.ClipTopLeftToBottomRight.Entry),                ; SecondSides5, младший байт @ThreeD.ClipTopLeftToBottomRight.Entry, индекс A5
-                    LOW(@ThreeD.ExitClipContour.Entry),                         ; SecondSides6, младший байт @ThreeD.ExitClipContour.Entry, индекс A6
+                    LOW(ThreeD.ClipTopLeftToBottom.Entry),                      ; SecondSides4, младший байт ThreeD.ClipTopLeftToBottom.Entry, индекс A4
+                    LOW(ThreeD.ClipTopLeftToBottomRight.Entry),                 ; SecondSides5, младший байт ThreeD.ClipTopLeftToBottomRight.Entry, индекс A5
+                    LOW(ThreeD.ExitClipContour.Entry),                          ; SecondSides6, младший байт ThreeD.ExitClipContour.Entry, индекс A6
                     #00,                                                        ; SecondSides7, индекс A7 вне 81 нормальной пары, исходный байт сохранён
-                    LOW(@ThreeD.ClipTopLeftToTop.Entry),                        ; SecondSides8, младший байт @ThreeD.ClipTopLeftToTop.Entry, индекс A8
-                    LOW(@ThreeD.ClipTopLeftToTopRight.Entry),                   ; SecondSides9, младший байт @ThreeD.ClipTopLeftToTopRight.Entry, индекс A9
-                    LOW(@ThreeD.ReturnClipCase.Entry),                          ; SecondSidesA, младший байт @ThreeD.ReturnClipCase.Entry, индекс AA
+                    LOW(ThreeD.ClipTopLeftToTop.Entry),                         ; SecondSides8, младший байт ThreeD.ClipTopLeftToTop.Entry, индекс A8
+                    LOW(ThreeD.ClipTopLeftToTopRight.Entry),                    ; SecondSides9, младший байт ThreeD.ClipTopLeftToTopRight.Entry, индекс A9
+                    LOW(ThreeD.ReturnClipCase.Entry),                           ; SecondSidesA, младший байт ThreeD.ReturnClipCase.Entry, индекс AA
                     #00,                                                        ; SecondSidesB, индекс AB вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesC, индекс AC вне 81 нормальной пары, исходный байт сохранён
                     #00,                                                        ; SecondSidesD, индекс AD вне 81 нормальной пары, исходный байт сохранён

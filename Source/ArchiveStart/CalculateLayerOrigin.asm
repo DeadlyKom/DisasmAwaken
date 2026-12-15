@@ -1,6 +1,6 @@
                 module ArchiveStart
                 module CalculateLayerOrigin
-                ; Документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
+                ; документация [растровые слои](../../Docs/BankArchiveTileLayers.md)
                 ; -----------------------------------------
                 ; вычисление начала сетки плиток для пары селекторов
                 ; In:
@@ -22,7 +22,7 @@ Entry:          LD A, #03
                 ADD A, A
                 ADD A, A
                 ADD A, L
-                LD (@ArchiveStartLayerWork.OriginX), A
+                LD (ArchiveStartLayerWork.OriginX), A
 
                 ; вычисление вертикального начала по возрастанию старшего индекса
                 LD A, H
@@ -30,7 +30,7 @@ Entry:          LD A, #03
                 ADD A, A
                 ADD A, A
                 SUB H
-                LD (@ArchiveStartLayerWork.OriginY), A
+                LD (ArchiveStartLayerWork.OriginY), A
                 RET
 
                 endmodule

@@ -1,8 +1,8 @@
                 module Station
                 module HandleStatusPanelAction
-                ; Документация [входной Z, ранний Carry, два физических кадра и возвращение AF после рисунка](../../Docs/StatusPanelAction.md)
+                ; документация [входной Z, ранний Carry, два физических кадра и возвращение AF после рисунка](../../Docs/StatusPanelAction.md)
                 ; -----------------------------------------
-                ; Геометрия по входному Z, перенос статусного элемента и условный рисунок с восстановлением AF
+                ; геометрия по входному Z, перенос статусного элемента и условный рисунок с восстановлением AF
                 ; исходная запись 4, файловые смещения #21C3..#21DB
                 ; In:
                 ;   HL запасной рисователь, DE индекс статусного элемента, штатно 0, BC контекст выбранных помощников
@@ -37,24 +37,24 @@
                 ;   модель сверяет собственные исходные команды и каждый их шаг R обоих входов, полный R внешних callback и рисунка этим не доказан
                 ; -----------------------------------------
                 ; переход к общему действию статусной панели без создания CPU-кадра
-Entry:          JP @Station.HandleStatusPanelAction.ApplyAction
+Entry:          JP Station.HandleStatusPanelAction.ApplyAction
 
                 ; проверка входного Z для самостоятельной ветви интерактивной геометрии
-ApplyAction:    CALL Z, @Station.TrackItemGeometry.Entry                        ; вызов, если входной Z установлен, выполнить TrackItemGeometry независимо от значения A
+ApplyAction:    CALL Z, Station.TrackItemGeometry.Entry                         ; вызов, если входной Z установлен, выполнить TrackItemGeometry независимо от значения A
                 RET C                                                           ; выход, если текущий Carry установлен, сохранить результат геометрии либо исходного контекста
 
                 ; создание SavedAF кадра FActionReturnFrame после возможной геометрии
                 PUSH AF
                 ; закрытие прежнего активного элемента, его callback не заменяет сохранённый AF
-                CALL @Station.CloseActiveItem.Entry
+                CALL Station.CloseActiveItem.Entry
                 ; поиск статусного индекса и перенос существующего рисователя в конец списка
-                CALL @Station.MoveItemToTail.Entry
-                JP Z, @Station.RestoreActionAF.Entry                            ; переход, если выбранный рисователь уже последний, восстановить SavedAF без рисунка
+                CALL Station.MoveItemToTail.Entry
+                JP Z, Station.RestoreActionAF.Entry                             ; переход, если выбранный рисователь уже последний, восстановить SavedAF без рисунка
 
                 ; удаление указателя перед обновлением bitmap
-                CALL @Station.SuspendPointer.Entry
+                CALL Station.SuspendPointer.Entry
                 ; выбор синтетического возврата через возобновление указателя
-                LD DE, @Station.ResumeActionPointer.Entry
+                LD DE, Station.ResumeActionPointer.Entry
                 ; создание DrawReturn перед SavedAF и внешним ReturnAddress
                 PUSH DE
                 ; вызов фактического рисователя через подготовленный стек, его RET вернёт в ResumeActionPointer

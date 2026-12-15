@@ -1,5 +1,5 @@
                 module AntichristSample0F
-                ; Документация [исходная композиция](../../../../Docs/MusicComposition.md)
+                ; документация [исходная композиция](../../../../Docs/MusicComposition.md)
                 assert $ == #F6AE
                 ; -----------------------------------------
                 ; исходная физическая запись Header

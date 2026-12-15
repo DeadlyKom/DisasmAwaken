@@ -1,8 +1,8 @@
                 module ThreeD
                 module CompareBottomLeftProducts
-                ; Документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
+                ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
-                ; Вычитание LeftProduct из BottomProduct с передачей заёма младшего слова
+                ; вычитание LeftProduct из BottomProduct с передачей заёма младшего слова
                 ; исходная запись 19, банк 0, смещения #0695..#06A8
                 ; In:
                 ;   физические BottomProduct и LeftProduct содержат два 32-битных произведения, значения не изменяются
@@ -10,7 +10,7 @@
                 ; Out:
                 ;   HL содержит старшее слово разности первого произведения и второго с заёмом от младших слов
                 ;   DE сохраняется, BC содержит старшее слово второго произведения
-                ;   A сохраняется, F равен точным флагам последнего SBC HL,BC
+                ;   A сохраняется, F равен точным флагам последнего SBC HL, BC
                 ;   HL', DE', BC', AF', IX и IY сохраняются, I, IM, IFF и paging сохраняются
                 ;   SP после RET равен входному SP+2, RAM и порты не записываются, R увеличивается на 12 по модулю младших семи бит
                 ; Corrupt:
@@ -25,16 +25,16 @@
                 ;   IRQ, сборка и нативный запуск не проверены
                 ; -----------------------------------------
                 ; -----------------------------------------
-                ; Чтение исходных значений
-                ; Подготовка младших слов произведений к вычитанию.
-Entry:          LD HL, (@ThreeDClipProductsData.BottomProduct.LowWord)
-                LD BC, (@ThreeDClipProductsData.LeftProduct.LowWord)
-                ; Расчёт разности с предварительно очищенным Carry.
+                ; чтение исходных значений
+                ; подготовка младших слов произведений к вычитанию.
+Entry:          LD HL, (ThreeDClipProductsData.BottomProduct.LowWord)
+                LD BC, (ThreeDClipProductsData.LeftProduct.LowWord)
+                ; расчёт разности с предварительно очищенным Carry.
                 OR A
                 SBC HL, BC
-                ; Расчёт старшей разности с заёмом младшего вычитания, загрузки слов не меняют Carry.
-                LD HL, (@ThreeDClipProductsData.BottomProduct.HighWord)
-                LD BC, (@ThreeDClipProductsData.LeftProduct.HighWord)
+                ; расчёт старшей разности с заёмом младшего вычитания, загрузки слов не меняют Carry.
+                LD HL, (ThreeDClipProductsData.BottomProduct.HighWord)
+                LD BC, (ThreeDClipProductsData.LeftProduct.HighWord)
                 SBC HL, BC
                 RET
 

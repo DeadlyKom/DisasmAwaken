@@ -1,10 +1,10 @@
                 module Station
                 module FinishGeometry
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [интерактивная геометрия и стековые выходы](../../Docs/TrackGeometry.md)
-                ; Проверка входов [GeometryReturnEntriesVerification.json](../../Tools/Disasm/Reports/GeometryReturnEntriesVerification.json)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [интерактивная геометрия и стековые выходы](../../Docs/TrackGeometry.md)
+                ; проверка входов [GeometryReturnEntriesVerification.json](../../Tools/Disasm/Reports/GeometryReturnEntriesVerification.json)
                 ; -----------------------------------------
-                ; Запрос перестроения и возврат исходного контекста с Carry после изменения геометрии
+                ; запрос перестроения и возврат исходного контекста с Carry после изменения геометрии
                 ; исходная запись 4, файловые смещения #6A04..#6A10
                 ; In:
                 ;   SP указывает на ранее созданный FPointerGuardFrame, вложенных слов поверх него уже нет
@@ -24,7 +24,7 @@
                 ; -----------------------------------------
                 ; запрос перестроения интерфейса, указатель пока остаётся запрещённым
 Entry:          XOR A
-                LD (@InterfaceState.EventEnabled), A
+                LD (InterfaceState.EventEnabled), A
                 ; снятие базового FPointerGuardFrame с восстановлением исходных регистров
                 POP BC
                 POP DE

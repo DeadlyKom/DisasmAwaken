@@ -1,9 +1,9 @@
                 module Intro
                 module NextTextureSampleRow
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Документация [алгоритм и проверка](../../Docs/IntroPointerSampler.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; документация [алгоритм и проверка](../../Docs/IntroPointerSampler.md)
                 ; -----------------------------------------
-                ; Продолжение после #9100, следующий столбец BC и строка источников до восстановления SP
+                ; продолжение после #9100, следующий столбец BC и строка источников до восстановления SP
                 ; исходная запись 3, файловые смещения #08ED..#08F5
                 ; In:
                 ;   HL - H=93, DE - последний адрес выборки строки, BC - адрес последней записи строки после 63 INC C
@@ -26,7 +26,7 @@
                 ; -----------------------------------------
 Entry:          INC BC
                 DEC IXL
-                JR NZ, @Intro.RunTextureSampler.RunChain                        ; переход, если остались строки выборок по счётчику IXL
+                JR NZ, Intro.RunTextureSampler.RunChain                         ; переход, если остались строки выборок по счётчику IXL
 
 
                 LD SP, #3131

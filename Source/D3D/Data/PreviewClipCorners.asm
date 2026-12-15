@@ -1,5 +1,5 @@
                 module PreviewClipCorners
-                ; Документация [концы и состояние отсечения](../../../Docs/PreviewClipSegment.md)
+                ; документация [концы и состояние отсечения](../../../Docs/PreviewClipSegment.md)
                 assert $ == #C24F
                 ; -----------------------------------------
                 ; исходная физическая запись Value

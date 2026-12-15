@@ -1,9 +1,9 @@
                 module Station
                 module GlyphOriginXError
-                ; Документация [Station](../../Docs/FunctionDetails/Station.md)
-                ; Подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
+                ; документация [Station](../../Docs/FunctionDetails/Station.md)
+                ; подробный разбор [GlyphRendering.md](../../Docs/GlyphRendering.md)
                 ; -----------------------------------------
-                ; Обработка ненулевого старшего байта физического начала глифа по X
+                ; обработка ненулевого старшего байта физического начала глифа по X
                 ; исходная запись 4, файловые смещения #4E77..#4E7E
                 ; In:
                 ;   AF - A ненулевой старший байт физического X
@@ -21,11 +21,11 @@
                 ; -----------------------------------------
                 ; проверка знака ненулевого старшего байта физического X
 Entry:          AND A
-                JP M, @Station.ReturnGlyph.Entry                                ; переход, если физическое начало отрицательно по X, глиф пропускается с успешным статусом
+                JP M, Station.ReturnGlyph.Entry                                 ; переход, если физическое начало отрицательно по X, глиф пропускается с успешным статусом
 
                 ; выбор нулевого статуса без Carry для положительного выхода X за байтовую координату
                 XOR A
-                JP @Station.ReturnGlyph.Status
+                JP Station.ReturnGlyph.Status
 
                 endmodule
                 endmodule

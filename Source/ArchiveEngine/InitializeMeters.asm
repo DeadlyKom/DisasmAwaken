@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module InitializeMeters
-                ; Документация [экранные индикаторы](../../Docs/ArchiveEngineMeters.md)
-                ; Договор [регистры, записи и рамка инициализации](../../Docs/ArchiveEngineMeters.md#полный-договор-инициализации)
+                ; документация [экранные индикаторы](../../Docs/ArchiveEngineMeters.md)
+                ; договор [регистры, записи и рамка инициализации](../../Docs/ArchiveEngineMeters.md#полный-договор-инициализации)
                 ; -----------------------------------------
                 ; настройка целей заполнения и вывод исходных рамок индикаторов
                 ; In:
@@ -24,35 +24,35 @@
                 ;   Pentagon даёт 957 M1 и 9484 базовых такта, R сохраняет бит 7 и увеличивает младшие семь по M1
                 ; -----------------------------------------
                 ; установка предела заполнения обеих полос
-Entry:          LD A, @ArchiveEngineConst.MeterFull
-                LD (@ArchiveEngineMeters.Value.LeftTarget), A
-                LD (@ArchiveEngineMeters.Value.RightTarget), A
-                LD A, @ArchiveEngineConst.ScreenPage
-                CALL @ArchiveEngine.SelectPage.Entry
+Entry:          LD A, ArchiveEngineConst.MeterFull
+                LD (ArchiveEngineMeters.Value.LeftTarget), A
+                LD (ArchiveEngineMeters.Value.RightTarget), A
+                LD A, ArchiveEngineConst.ScreenPage
+                CALL ArchiveEngine.SelectPage.Entry
 
                 ; заполнение атрибутов левого и правого индикаторов
-                LD HL, @ArchiveEngineConst.MeterAttrLeft
+                LD HL, ArchiveEngineConst.MeterAttrLeft
                 LD D, H
                 LD E, L
                 INC DE
-                LD BC, @ArchiveEngineConst.MeterTail
-                LD (HL), @ArchiveEngineConst.MeterAttribute
+                LD BC, ArchiveEngineConst.MeterTail
+                LD (HL), ArchiveEngineConst.MeterAttribute
                 LDIR
-                LD HL, @ArchiveEngineConst.MeterAttrRight
+                LD HL, ArchiveEngineConst.MeterAttrRight
                 LD D, H
                 LD E, L
                 INC DE
-                LD BC, @ArchiveEngineConst.MeterTail
-                LD (HL), @ArchiveEngineConst.MeterAttribute
+                LD BC, ArchiveEngineConst.MeterTail
+                LD (HL), ArchiveEngineConst.MeterAttribute
                 LDIR
 
                 ; перенос исходных растров на теневой экран
-                LD HL, @ArchiveEngineMeterImages.Left
-                LD DE, @ArchiveEngineConst.MeterLeftTop
-                CALL @ArchiveEngine.CopyMeterBitmap.Entry
-                LD HL, @ArchiveEngineMeterImages.Right
-                LD DE, @ArchiveEngineConst.MeterRightTop
-                CALL @ArchiveEngine.CopyMeterBitmap.Entry
+                LD HL, ArchiveEngineMeterImages.Left
+                LD DE, ArchiveEngineConst.MeterLeftTop
+                CALL ArchiveEngine.CopyMeterBitmap.Entry
+                LD HL, ArchiveEngineMeterImages.Right
+                LD DE, ArchiveEngineConst.MeterRightTop
+                CALL ArchiveEngine.CopyMeterBitmap.Entry
                 RET
 
                 endmodule

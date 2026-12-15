@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module CheckFirstFacing
-                ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
-                ; Договор и проверка [сторона первого бойца](../../Docs/ArchiveEngineAnimation.md#договор-проверки-стороны-первого-бойца)
+                ; документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
+                ; договор и проверка [сторона первого бойца](../../Docs/ArchiveEngineAnimation.md#договор-проверки-стороны-первого-бойца)
                 ; -----------------------------------------
                 ; запрос разворота первого бойца при несоответствии стороны взаимному X
                 ; In:
@@ -27,31 +27,31 @@
                 ;   R сохраняет старший бит и увеличивает младшие семь на число M1 по модулю 128
                 ; -----------------------------------------
                 ; проверка текущей стороны первого бойца
-Entry:          LD A, (@ArchiveFighters.First)
+Entry:          LD A, (ArchiveFighters.First)
                 OR A
-                JR Z, @ArchiveEngine.CheckFirstFacing.Direct                    ; переход, если сторона прямая, проверить противоположное условие
+                JR Z, ArchiveEngine.CheckFirstFacing.Direct                     ; переход, если сторона прямая, проверить противоположное условие
 
                 ; сравнение X первого и второго бойцов для зеркальной стороны
-                LD A, (@ArchiveFighters.Second.PositionX)
+                LD A, (ArchiveFighters.Second.PositionX)
                 LD B, A
-                LD A, (@ArchiveFighters.First.PositionX)
+                LD A, (ArchiveFighters.First.PositionX)
                 CP B
-                JR NC, @ArchiveEngine.CheckFirstFacing.Done                     ; переход, если первый боец справа или на том же X, оставить сторону
+                JR NC, ArchiveEngine.CheckFirstFacing.Done                      ; переход, если первый боец справа или на том же X, оставить сторону
 
-                LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.RequestFighterTurn.Entry
+                LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.RequestFighterTurn.Entry
 Done:           RET
 
                 ; сравнение тех же X для прямой стороны
-Direct:         LD A, (@ArchiveFighters.Second.PositionX)
+Direct:         LD A, (ArchiveFighters.Second.PositionX)
                 LD B, A
-                LD A, (@ArchiveFighters.First.PositionX)
+                LD A, (ArchiveFighters.First.PositionX)
                 CP B
-                JR C, @ArchiveEngine.CheckFirstFacing.Done                      ; переход, если первый боец левее второго, оставить сторону
+                JR C, ArchiveEngine.CheckFirstFacing.Done                       ; переход, если первый боец левее второго, оставить сторону
 
-                LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.RequestFighterTurn.Entry
-                JR @ArchiveEngine.CheckFirstFacing.Done
+                LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.RequestFighterTurn.Entry
+                JR ArchiveEngine.CheckFirstFacing.Done
 
                 endmodule
                 endmodule

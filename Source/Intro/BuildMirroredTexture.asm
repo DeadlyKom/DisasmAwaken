@@ -1,10 +1,10 @@
                 module Intro
                 module BuildMirroredTexture
-                ; Документация [отражение и размещение текстуры](../../Docs/IntroMirroredTexture.md)
-                ; Документация [Intro](../../Docs/FunctionDetails/Intro.md)
-                ; Имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
+                ; документация [отражение и размещение текстуры](../../Docs/IntroMirroredTexture.md)
+                ; документация [Intro](../../Docs/FunctionDetails/Intro.md)
+                ; имена внутренних входов [алгоритмы вступления](../../Docs/IntroInternalLabels.md)
                 ; -----------------------------------------
-                ; Построение отражённой текстуры и перенос результата в страницу 4
+                ; построение отражённой текстуры и перенос результата в страницу 4
                 ; исходная запись 3, файловые смещения #0AB6..#0B30
                 ; In:
                 ;   банк 1 содержит строки указателей, доступны таблицы и цепочки InitializeLookupEffect
@@ -24,27 +24,27 @@
                 ;   произвольные времена IRQ и нативный запуск не проверены
                 ; -----------------------------------------
 Entry:          EI
-                ; Превращение второго вызова выборщика в хвостовой переход без экранного переноса.
+                ; превращение второго вызова выборщика в хвостовой переход без экранного переноса.
                 LD A, #C3
-                LD (@Intro.PresentLookupTexture.SecondSampler), A
+                LD (Intro.PresentLookupTexture.SecondSampler), A
                 LD A, #50
-                CALL @Intro.SelectTexturePointerRow.Entry
+                CALL Intro.SelectTexturePointerRow.Entry
                 SUB A
-                LD (@IntroState.LookupHL), A
-                LD (@IntroState.LookupBCAlt), A
-                LD (@IntroState.LookupHLAlt), A
-                LD (@IntroState.LookupDEAlt), A
+                LD (IntroState.LookupHL), A
+                LD (IntroState.LookupBCAlt), A
+                LD (IntroState.LookupHLAlt), A
+                LD (IntroState.LookupDEAlt), A
                 LD H, #64
                 LD DE, #9400
                 LD C, #03
-                CALL @Intro.BuildPhaseTable.Entry
-                CALL @Intro.BuildPhaseTable.Entry
+                CALL Intro.BuildPhaseTable.Entry
+                CALL Intro.BuildPhaseTable.Entry
                 LD C, #05
-                CALL @Intro.BuildPhaseTable.Entry
-                CALL @Intro.BuildPhaseTable.Entry
-                CALL @Intro.RenderLookupTexture.Entry
+                CALL Intro.BuildPhaseTable.Entry
+                CALL Intro.BuildPhaseTable.Entry
+                CALL Intro.RenderLookupTexture.Entry
                 EI
-                ; Выбор центральных 32 колонок и 32 строк, адрес #80D0 соответствует строке 3 и колонке 16.
+                ; выбор центральных 32 колонок и 32 строк, адрес #80D0 соответствует строке 3 и колонке 16.
                 LD HL, #80D0
                 LD DE, #8000
                 LD IXL, #20
@@ -58,21 +58,21 @@ MirrorRow:      LD BC, #0020
                 LD L, E
                 DEC L
                 LD B, #20
-                ; Расчёт байтового кода по модулю 256, заём при вычитании #89 переносится между полубайтами.
+                ; расчёт байтового кода по модулю 256, заём при вычитании #89 переносится между полубайтами.
 MirrorPixel:    LD A, (HL)
                 SUB #89
                 LD (HL), A
                 LD (DE), A
                 INC DE
                 DEC L
-                DJNZ @Intro.BuildMirroredTexture.MirrorPixel
+                DJNZ Intro.BuildMirroredTexture.MirrorPixel
 
                 POP HL
                 DEC IXL
-                JR NZ, @Intro.BuildMirroredTexture.MirrorRow                    ; переход, если ещё не обработаны все 32 строки отражаемой текстуры
+                JR NZ, Intro.BuildMirroredTexture.MirrorRow                     ; переход, если ещё не обработаны все 32 строки отражаемой текстуры
 
 
-                ; Отражение первых 2048 байтов в обратном порядке во вторую половину.
+                ; отражение первых 2048 байтов в обратном порядке во вторую половину.
                 LD HL, #87FF
                 LD DE, #8800
                 LD BC, #0800
@@ -83,16 +83,16 @@ MirrorHalf:     LD A, (HL)
                 DEC BC
                 LD A, B
                 OR C
-                JR NZ, @Intro.BuildMirroredTexture.MirrorHalf                   ; переход, если ещё не отражены все #0800 байтов второй половины
+                JR NZ, Intro.BuildMirroredTexture.MirrorHalf                    ; переход, если ещё не отражены все #0800 байтов второй половины
 
 
                 LD A, #14
-                CALL @Intro.SelectMemoryPage.Entry
+                CALL Intro.SelectMemoryPage.Entry
                 LD HL, #8000
                 LD DE, #C000
                 LD BC, #1000
                 LDIR
-                JP @Intro.SelectIntroPage.Entry
+                JP Intro.SelectIntroPage.Entry
 
 
                 endmodule

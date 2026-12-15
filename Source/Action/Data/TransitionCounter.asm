@@ -1,5 +1,5 @@
                 module ActionTransitionCounter
-                ; Документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
+                ; документация [состояние переноса и рендера](../../../Docs/MapDistanceAndRenderState.md)
                 assert $ == #9C88
                 ; -----------------------------------------
                 ; исходная физическая запись Value

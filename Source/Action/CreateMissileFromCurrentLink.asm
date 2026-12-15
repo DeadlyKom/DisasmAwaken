@@ -1,8 +1,8 @@
                 module Action
                 module CreateMissileFromCurrentLink
-                ; Документация [алгоритм и проверка](../../Docs/ActionSpawnCurrentLink.md)
+                ; документация [алгоритм и проверка](../../Docs/ActionSpawnCurrentLink.md)
                 ; -----------------------------------------
-                ; Подготовка компонент и индексов текущей записи для создания связанной ракеты
+                ; подготовка компонент и индексов текущей записи для создания связанной ракеты
                 ; исходная запись 17, адреса F255..F27F
                 ; In:
                 ;   HL сохраняется до общего создателя, DE, BC и AF числовых аргументов не задают
@@ -34,33 +34,33 @@
                 ;   проверены точные регистры, флаги, R, восемь банков и кратность записей, компоненты и позиции родителя изменялись по повторяемым формулам
                 ;   полное произведение входов, аппаратные IRQ, время, сборка и нативная игра не проверялись
                 ; -----------------------------------------
-                ; Подготовка обычного индекса цели из текущего LinkedIndex перед переносом компонент.
-Entry:          LD C, (IX + @FActionRecord.LinkedIndex)
-                ; Копирование трёх Components текущей записи в альтернативный набор для общего создателя.
+                ; подготовка обычного индекса цели из текущего LinkedIndex перед переносом компонент.
+Entry:          LD C, (IX + FActionRecord.LinkedIndex)
+                ; копирование трёх Components текущей записи в альтернативный набор для общего создателя.
                 EXX
-                LD L, (IX + @FActionRecord.Components.Component0.Low)
-                LD H, (IX + @FActionRecord.Components.Component0.High)
-                LD E, (IX + @FActionRecord.Components.Component1.Low)
-                LD D, (IX + @FActionRecord.Components.Component1.High)
-                LD C, (IX + @FActionRecord.Components.Component2.Low)
-                LD B, (IX + @FActionRecord.Components.Component2.High)
+                LD L, (IX + FActionRecord.Components.Component0.Low)
+                LD H, (IX + FActionRecord.Components.Component0.High)
+                LD E, (IX + FActionRecord.Components.Component1.Low)
+                LD D, (IX + FActionRecord.Components.Component1.High)
+                LD C, (IX + FActionRecord.Components.Component2.Low)
+                LD B, (IX + FActionRecord.Components.Component2.High)
                 EXX
-                ; Обновление альтернативного A нулём для ракеты персонажа в Unknown11, альтернативные флаги становятся 44.
+                ; обновление альтернативного A нулём для ракеты персонажа в Unknown11, альтернативные флаги становятся 44.
                 EX AF, AF'
                 XOR A
                 EX AF, AF'
-                ; Расчёт обычного индекса текущего IX для отдельного поля Phase0OrLink ребёнка.
-                CALL @Action.RecordIXToIndex.Entry
+                ; расчёт обычного индекса текущего IX для отдельного поля Phase0OrLink ребёнка.
+                CALL Action.RecordIXToIndex.Entry
                 LD B, A
-                ; Проверка бита 3 ReuseByte перед выбором начального EffectReserve.
-                BIT @ActionMissileCreateConst.ParamSelectBit, (IX + @FActionRecord.ReuseByte)
-                LD A, @ActionMissileCreateConst.FallbackParam
-                JR Z, @Action.CreateMissileFromCurrentLink.CreateLinked         ; переход, если бит 3 ReuseByte сброшен, создать запись с параметром 0A
+                ; проверка бита 3 ReuseByte перед выбором начального EffectReserve.
+                BIT ActionMissileCreateConst.ParamSelectBit, (IX + FActionRecord.ReuseByte)
+                LD A, ActionMissileCreateConst.FallbackParam
+                JR Z, Action.CreateMissileFromCurrentLink.CreateLinked          ; переход, если бит 3 ReuseByte сброшен, создать запись с параметром 0A
 
-                ; Обновление параметра до 32 при установленном бите 3 без изменения самого ReuseByte.
-                LD A, @ActionMissileCreateConst.PreferredParam
-                ; Создание и обратная связь выполняются общим хвостом без дополнительного CALL.
-CreateLinked:   JP @Action.CreateLinkedMissileRecord.Entry
+                ; обновление параметра до 32 при установленном бите 3 без изменения самого ReuseByte.
+                LD A, ActionMissileCreateConst.PreferredParam
+                ; создание и обратная связь выполняются общим хвостом без дополнительного CALL.
+CreateLinked:   JP Action.CreateLinkedMissileRecord.Entry
 
                 endmodule
                 endmodule

@@ -1,8 +1,8 @@
                 module Station
                 module DrawEquipmentInfo
-                ; Документация [LF-описание, сохранённый указатель, полный счётчик и байтовый пропуск](../../Docs/EquipmentInfo.md)
+                ; документация [LF-описание, сохранённый указатель, полный счётчик и байтовый пропуск](../../Docs/EquipmentInfo.md)
                 ; -----------------------------------------
-                ; Рамка документации оснащения, поиск и подсчёт LF-текста, печать от TopRow
+                ; рамка документации оснащения, поиск и подсчёт LF-текста, печать от TopRow
                 ; исходная запись 4, файловые смещения #0D62..#0D71
                 ; In:
                 ;   ItemIndex является существующим операндом индекса FInterfaceItem, штатно 39, либо Entry временно содержит C9
@@ -28,13 +28,13 @@
                 ; чтение изменяемого индекса документации оснащения
 Entry:          LD HL, #0000
                 ; рисование рамки и заголовка с подготовкой геометрии содержимого
-                CALL @Station.DrawCaptionItem.Entry
+                CALL Station.DrawCaptionItem.Entry
                 ; повторный поиск и подсчёт выбранного описания
-                CALL @Station.UpdateEquipmentInfo.Entry
+                CALL Station.UpdateEquipmentInfo.Entry
                 ; чтение полного слова верхней строки перед байтовым пропуском
-                LD HL, (@EquipmentInfoState.TopRow)
+                LD HL, (EquipmentInfoState.TopRow)
                 ; печать сохранённого описания с исходным TopRow
-                CALL @Station.PrintEquipmentInfo.Entry
+                CALL Station.PrintEquipmentInfo.Entry
                 RET
 
                 endmodule

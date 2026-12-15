@@ -1,9 +1,9 @@
                 module Text
                 module PushEquipmentQuantityWriter
-                ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [захват адреса и значения, рамка оператора и точный способ сохранения](../../Docs/IndexedWriters.md)
+                ; документация [Text](../../Docs/FunctionDetails/Text.md)
+                ; подробный разбор [захват адреса и значения, рамка оператора и точный способ сохранения](../../Docs/IndexedWriters.md)
                 ; -----------------------------------------
-                ; Создание захватывающего писателя кодированного количества через ReadEquipmentQuantity
+                ; создание захватывающего писателя кодированного количества через ReadEquipmentQuantity
                 ; исходная запись 5, файловые смещения #06BC..#06E3
                 ; In:
                 ;   HL' указывает на два доступных байта следующего слова выражения, действует входной договор ReadEquipmentQuantity
@@ -34,14 +34,14 @@
                 ;   прямой читатель использует код количества, арифметический результат хранится по правилу текущего bit7
                 ; -----------------------------------------
                 ; получение адреса и декодированного количества оснащения
-Entry:          CALL @Text.ReadEquipmentQuantity.Entry
+Entry:          CALL Text.ReadEquipmentQuantity.Entry
                 ; обновление захваченного адреса общего писателя кодированных количеств
-Capture:        LD (@EncodedWriterState.Target), HL
+Capture:        LD (EncodedWriterState.Target), HL
                 ; сохранение A читателя как левого операнда
-                LD (@EncodedWriterState.InitialValue), A
+                LD (EncodedWriterState.InitialValue), A
                 ; выбор общего Invoke писателя кодированного количества
-                LD DE, @Text.PushEquipmentQuantityWriter.Invoke
-                JP @Text.PushExpressionWord.Entry
+                LD DE, Text.PushEquipmentQuantityWriter.Invoke
+                JP Text.PushExpressionWord.Entry
 
                 ; снятие адреса оператора из рамки вызова писателя количества
 Invoke:         POP DE
@@ -52,7 +52,7 @@ Invoke:         POP DE
                 ; сохранение адреса количества для последующего Store
                 PUSH HL
                 ; выбор Store как возврата оператора
-                LD HL, @Text.PushEquipmentQuantityWriter.Store
+                LD HL, Text.PushEquipmentQuantityWriter.Store
                 ; создание рамки StoreReturn, SavedTarget, AfterStore
                 PUSH HL
                 ; создание левого DE с нулевым D из захваченного A
@@ -68,7 +68,7 @@ Store:          POP HL
                 BIT 7, (HL)
                 ; выбор только младшего E результата, D не участвует в сохранении
                 LD A, E
-                JR Z, @Text.PushEquipmentQuantityWriter.StoreValue              ; переход, если текущий bit7 цели снят, записать E без инверсии
+                JR Z, Text.PushEquipmentQuantityWriter.StoreValue               ; переход, если текущий bit7 цели снят, записать E без инверсии
 
                 ; инверсия младшего E по текущему bit7 цели, старший разряд результата может сменить кодировку
                 CPL

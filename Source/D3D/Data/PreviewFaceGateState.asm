@@ -1,5 +1,5 @@
                 module PreviewFaceGateState
-                ; Документация [код предыдущей ориентации](../../../Docs/PreviewFaceStream.md)
+                ; документация [код предыдущей ориентации](../../../Docs/PreviewFaceStream.md)
                 assert $ == #C27B
                 ; -----------------------------------------
                 ; исходная физическая запись Value

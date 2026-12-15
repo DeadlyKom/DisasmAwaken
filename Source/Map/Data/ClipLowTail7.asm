@@ -1,5 +1,5 @@
                 module MapClipLowTail7
-                ; Документация [страницы диспетчера отсечения KARTA](../../../Docs/MapClipTablePages.md)
+                ; документация [страницы диспетчера отсечения KARTA](../../../Docs/MapClipTablePages.md)
                 assert $ == #DE7B
                 ; -----------------------------------------
                 ; исходная физическая запись First7Tail

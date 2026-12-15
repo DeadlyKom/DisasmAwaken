@@ -1,5 +1,5 @@
                 module StationInitialItemIndex
-                ; Документация [исходная страница индексных пар](../../../Docs/StationInitialWorkspace.md)
+                ; документация [исходная страница индексных пар](../../../Docs/StationInitialWorkspace.md)
                 assert $ == #8500
                 ; -----------------------------------------
                 ; исходная физическая запись Pair00

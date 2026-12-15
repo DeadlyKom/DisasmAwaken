@@ -1,7 +1,7 @@
                 module ArchiveEngine
                 module RestoreCombatFrame
-                ; Документация [возврат фона](../../Docs/Scene1PixelPairs.md#восстановление-фона-под-бойцом)
-                ; Договор [порядок восстановления, регистры и стек](../../Docs/Scene1PixelPairs.md#составной-договор-восстановления-кадра)
+                ; документация [возврат фона](../../Docs/Scene1PixelPairs.md#восстановление-фона-под-бойцом)
+                ; договор [порядок восстановления, регистры и стек](../../Docs/Scene1PixelPairs.md#составной-договор-восстановления-кадра)
                 ; -----------------------------------------
                 ; восстановление фона из-под двух цифр и обоих предыдущих кадров бойцов
                 ; In:
@@ -13,7 +13,7 @@
                 ; Out:
                 ;   HL и DE указывают за последней строкой источника и назначения второго прямоугольника
                 ;   B=0, C=92-PreviousWidth второго, A=e, F=#42 OR (e AND #28), e исключённая строка второго прямоугольника
-                ;   A'=C, F' от последнего ADD HL,BC источника, HL', DE', BC', IY, I, IM и IFF сохранены
+                ;   A'=C, F' от последнего ADD HL, BC источника, HL', DE', BC', IY, I, IM и IFF сохранены
                 ;   IX указывает на ArchiveFighters.Second, записи бойцов и буфер цифр сохранены
                 ;   сначала возвращены 32 байта цифр, затем фон первого и второго прямоугольников, поздняя запись заменяет раннюю
                 ;   выбрана последняя фоновая страница второго прямоугольника, прежняя страница не восстанавливается
@@ -28,11 +28,11 @@
                 ;   собственная обёртка добавляет 8 M1 и 89 базовых тактов к сумме трёх вызовов
                 ;   R сохраняет бит 7, младшие семь увеличены на общее число M1 по модулю 128
                 ; -----------------------------------------
-Entry:          CALL @ArchiveEngine.RestoreTimerBackground.Entry
-                LD IX, @ArchiveFighters.First
-                CALL @ArchiveEngine.RestoreFighterBackground.Entry
-                LD IX, @ArchiveFighters.Second
-                CALL @ArchiveEngine.RestoreFighterBackground.Entry
+Entry:          CALL ArchiveEngine.RestoreTimerBackground.Entry
+                LD IX, ArchiveFighters.First
+                CALL ArchiveEngine.RestoreFighterBackground.Entry
+                LD IX, ArchiveFighters.Second
+                CALL ArchiveEngine.RestoreFighterBackground.Entry
                 RET
 
                 endmodule

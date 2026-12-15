@@ -110,7 +110,7 @@ def inspect_jlist_candidate():
     assert lines[685] == b' \x05i160'
     generator = ROOT/'Source/Station/GenerateMissionOffer.asm'
     source = generator.read_text(encoding='utf-8')
-    assert 'LD (@MissionOffer.Entry.MessageIndex), A' in source
+    assert 'LD (MissionOffer.Entry.MessageIndex), A' in source
     flow = json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
     functions = json.loads((ROOT/'Tools/Disasm/Reports/Functions.json').read_bytes())
     instructions = next(region['instructions'] for region in flow if region['name'] == 'Station')
