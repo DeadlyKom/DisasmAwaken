@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from CheckAwakenBasicRun import BasicReadPorts
-from CheckBootBankFileReads import check_intro_transition
+from CheckBootBankFileReads import check_intro_transition, watch_addresses
 from CheckControlsLegacySectorRead import run_with_rom
 from skoolkit.simutils import PC, SP, H, L, D, E, F, A, xA
 
@@ -18,8 +18,29 @@ from skoolkit.simutils import PC, SP, H, L, D, E, F, A, xA
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def check(*, repeat_profile=False, missing_ship=False):
+def inspect_bootstrap_tails(cpu, basic_rom, dos_rom, set_rom, source):
+    fixed_addresses = [0xA100+64*record+offset for record in range(26) for offset in range(0x27,0x40)]
+    aliases = [address+0x4000 for address in fixed_addresses]
+    original = bytes(source[address-0x6000] for address in fixed_addresses)
+    assert original == bytes(650)
+    checkpoints = []
+    for stop in (0xA82D,0xA85E):
+        entry = cpu.registers[PC]
+        assert bytes(cpu.memory[address] for address in fixed_addresses) == original
+        with watch_addresses(cpu,(*fixed_addresses,*aliases),2) as accesses:
+            run_with_rom(cpu,basic_rom,dos_rom,set_rom,stop,step_limit=5000000)
+        assert bytes(cpu.memory[address] for address in fixed_addresses) == original
+        assert not accesses, accesses[:12]
+        checkpoints.append(dict(entry=entry,stop=stop,SP=cpu.registers[SP],page=cpu.memory.o7ffd,
+                                observed_accesses=len(accesses)))
+    return dict(fixed_addresses=650, aliases=650, physical_bank=2, original_values_preserved=True,
+                original_tail_sha256=sha256(original).hexdigest(), checkpoints=checkpoints,
+                no_IRQ_delivered_in_observed_intervals=True, ordinary_flight_frames_executed=0)
+
+
+def check(*, repeat_profile=False, missing_ship=False, watch_bootstrap_tail=False):
     assert not (repeat_profile and missing_ship)
+    assert not watch_bootstrap_tail or not (repeat_profile or missing_ship)
     active = False
     steps = IRQs = 0
     frames, activations, callback_calls, activation_returns = [], [], [], []
@@ -216,11 +237,14 @@ def check(*, repeat_profile=False, missing_ship=False):
         extra_destinations = [address for sector, address in mouse.read_destinations[start_reads:]
                               if sector == next_sector]
         assert extra_destinations == [0x5D25]
-        return dict(PC=cpu.registers[PC], SP=cpu.registers[SP], page=memory.o7ffd,
+        departure = dict(PC=cpu.registers[PC], SP=cpu.registers[SP], page=memory.o7ffd,
             context_sha256=sha256(context).hexdigest(), action_sectors=reads,
             extra_next_file_sector_destination=extra_destinations,
             copied_exit_reached=True, ACTION_loaded=True,
             full_ACTION_and_context_compared=True)
+        if watch_bootstrap_tail:
+            departure['bootstrap_tail_observation'] = inspect_bootstrap_tails(cpu,basic_rom,dos_rom,set_rom,source)
+        return departure
 
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -283,10 +307,11 @@ def check(*, repeat_profile=False, missing_ship=False):
         ROM_sha256={path: sha256(raw).hexdigest() for path, raw in zip(paths, roms)},
         UI_RAM_registers_callback_and_stack_not_assigned=True,
         trdos_calls_substituted=False, all_mouse_paths_or_IRQ_schedules_proved=False,
-        ACTION_bootstrap_or_flight_frames_executed=False,
+        ACTION_bootstrap_or_flight_frames_executed=watch_bootstrap_tail,
         assembly_executed=False, native_execution=False)
     report_name = ('DepartureMissingShipVerification.json' if missing_ship else
                    'DepartureRepeatMouseOriginVerification.json' if repeat_profile
+                   else 'DepartureBootstrapRecordTailsVerification.json' if watch_bootstrap_tail
                    else 'DepartureMouseOriginVerification.json')
     (ROOT / 'Tools/Disasm/Reports' / report_name).write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

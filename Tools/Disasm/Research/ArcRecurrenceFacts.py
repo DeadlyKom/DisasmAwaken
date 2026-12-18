@@ -1,9 +1,9 @@
 """Доказанная двухкраевая рекурсия, диспетчер отсечённых состояний DFC3 разбирается отдельно."""
 LABELS={('Map',address):name for address,name in ((0xE357,'BothEdges'),(0xE374,'CheckLower'),(0xE385,'ReturnSavedAF'),
- (0xE387,'SaveBothFrame'),(0xE38B,'BothVertical'),(0xE39F,'StepBothDown'),(0xE3A2,'AddVerticalStep'),
+ (0xE387,'SaveBothFrame'),(0xE38B,'BothVertical'),(0xE39F,'StepBothDown'),(0xE3A2,'AddVStep'),
  (0xE3B0,'RotateRight'),(0xE3B4,'BeginXStep'),(0xE3B7,'CompleteXStep'),(0xE3C1,'CrossLeftByte'),
  (0xE3CD,'CrossRightByte'),(0xE3D9,'CrossLeftHorz'),(0xE3E1,'CrossRightHorz'),(0xE3E9,'BothHorizontal'),
- (0xE3F6,'RotateRightHorz'),(0xE3FA,'BeginHorzXStep'),(0xE3FF,'EndHorzXStep'),(0xE415,'MoveHorzDown'))}
+ (0xE3F6,'RotateRightH'),(0xE3FA,'BeginHorzXStep'),(0xE3FF,'EndHorzXStep'),(0xE415,'MoveHorzDown'))}
 DOCUMENTS={('Map',0xE69D):('ArcRecurrence','симметричные края вниз и сохранённый AF'),
  ('Map',0xE6A4):('ArcRecurrence','симметричные края вверх и сохранённый AF')}
 COMMENTS={

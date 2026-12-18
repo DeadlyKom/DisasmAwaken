@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "original_local_instructions_checked": 28,
   "ROM_path": "Tools/Disasm/Research/Runtime/Unreal/rom/128.rom",
   "ROM_sha256": "c1ff621d7910105d4ee45c31e9fd8fd0d79a545c78b66c69a562ee1ffbae8d72",
@@ -68,6 +68,58 @@
       "full_ROM_image_unchanged": true
     }
   ],
+  "alternate_ROM_pages": {
+    "path": "Tools/Disasm/Research/Runtime/Unreal/rom/plus2a.rom",
+    "sha256": "ee8218fa43ecb672ed45370114294228213a82318c6d1b007ec86bee3293d1f2",
+    "physical_page_offsets": [
+      16384,
+      32768
+    ],
+    "profiles": [
+      {
+        "prepared_7ffd": 0,
+        "invocation": 1,
+        "ROM_page": 0,
+        "actual_probe": 121,
+        "saved_cursor": 39332,
+        "key_start": 39092,
+        "key_bytes": "00000000",
+        "instructions": 27,
+        "exact_ROM_and_key_read_sequence_checked": true,
+        "exact_write_sequence_checked": true,
+        "all_eight_RAM_banks_compared": true,
+        "full_ROM_image_unchanged": true
+      },
+      {
+        "prepared_7ffd": 0,
+        "invocation": 2,
+        "ROM_page": 0,
+        "actual_probe": 121,
+        "saved_cursor": 39333,
+        "key_start": 39096,
+        "key_bytes": "00000000",
+        "instructions": 27,
+        "exact_ROM_and_key_read_sequence_checked": true,
+        "exact_write_sequence_checked": true,
+        "all_eight_RAM_banks_compared": true,
+        "full_ROM_image_unchanged": true
+      },
+      {
+        "prepared_7ffd": 16,
+        "actual_probe": 0,
+        "iterations": 64,
+        "key_reads": 0,
+        "final_pc": 31950,
+        "saved_cursor": 39331,
+        "working_cursor": 39395,
+        "exact_write_sequence_checked": true,
+        "all_eight_RAM_banks_compared": true,
+        "full_ROM_image_unchanged": true,
+        "stopped_by_observer": true
+      }
+    ],
+    "assigned_to_two_page_model_without_machine_boot": true
+  },
   "full_ROM_pages_used_without_probe_patch": true,
   "cursor_and_memory_retained_between_two_calls": true,
   "page_selection_is_prepared_fixture": true,
@@ -81,7 +133,7 @@
   "assembly_executed": false,
   "native_execution": false,
   "module_port_inventory": {
-    "original_instructions_checked": 50957,
+    "original_instructions_checked": 50959,
     "station_constant_selector_calls": [
       {
         "pc": 25516,

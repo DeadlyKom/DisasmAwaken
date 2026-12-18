@@ -41,12 +41,12 @@ def main():
               '                incbin "../Resources/17_ACTION/BeforeWorkVector24.bin"')
     assert include_text.count(needle) == 1
     replacement = ('                disp #9B6F\n'
-                   '                include "../Action/Data/TransformWorkVector24.asm"\n                ent')
+                   '                include "../Action/Data/StarPosition24.asm"\n                ent')
     pending = {ROOT / TRANSFORM_PATH: text.encode('utf-8'), includes: include_text.replace(needle, replacement).encode('utf-8')}
     for name, data in (('SourceMap', mapping), ('Symbols', symbols), ('Inventory', inventory)):
         pending[reports / (name+'.json')] = encode(data)
-    candidate = ROOT / 'Tools/Disasm/Research/Candidates/ActionTransformWorkVector'
-    history = ROOT / 'Tools/Disasm/Research/History/BeforeActionTransformWorkVector'
+    candidate = ROOT / 'Tools/Disasm/Research/Candidates/ActionStarPosition'
+    history = ROOT / 'Tools/Disasm/Research/History/BeforeActionStarPosition'
     assert not candidate.exists() and not history.exists()
     before = {path: path.read_bytes() if path.exists() else None for path in pending}
     before[previous] = original
@@ -69,7 +69,7 @@ def main():
     previous.unlink()
     result = dict(passed=True, typed_bytes=9, physical_records=1, reused_structure='FActionWorkVector24',
                   original_bytes_preserved=True, assembly_executed=False)
-    (reports / 'ActionTransformWorkVectorClassification.json').write_bytes(encode(result))
+    (reports / 'ActionStarPositionClassification.json').write_bytes(encode(result))
     print(json.dumps(result, indent=2))
 
 

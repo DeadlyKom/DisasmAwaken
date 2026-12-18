@@ -13,7 +13,7 @@ from skoolkit.simulator import Simulator
 from skoolkit.simutils import PC, SP, R, get_registers
 
 
-def reference(coordinates, parameters, opcode, initial_iyl, rom):
+def reference(coordinates, parameters, opcode, initial_iyl, rom, *, origins=None):
     table = bytearray([255]*32768)
     iyl = initial_iyl
     de = 0
@@ -23,12 +23,16 @@ def reference(coordinates, parameters, opcode, initial_iyl, rom):
         step = 4*number
         origin = 0x4000-256*number
         table[:128] = bytes(((origin+k*step)&65535)>>8 for k in range(128))
+        if origins is not None:
+            origins[:64] = [None] * 64
         for index in range(256):
             low = (table[coordinates[index]>>1]*2)&255
             high = table[coordinates[(index+64)&255]>>1]|128
             de = high*256+low+1
             table[de-0x8001] = index
             table[de-0x8000] = iyl
+            if origins is not None:
+                origins[(de-0x8001)//2] = number-1
     fills = []
     # Два прохода переносят только пары с маркером FF во втором байте.
     for _ in range(2):
@@ -40,10 +44,81 @@ def reference(coordinates, parameters, opcode, initial_iyl, rom):
                 low = table[source-0x8000] if source>=0x8000 else rom[source]
                 high = table[source+1-0x8000] if source>=0x8000 else rom[source+1]
                 table[address-0x8000:address+2-0x8000] = bytes((low,high))
+                if origins is not None:
+                    origins[(address-0x8000)//2] = origins[(source-0x8000)//2] if source >= 0x8000 else None
                 de = high*256+low
                 count += 1
         fills.append(count)
     return table, iyl, de, last_a, 0x42|int(last_a<255), fills
+
+
+def check_original_parameter_use():
+    """Готовые пары текстуры при координатах из исходного BuildScreenTables."""
+    from collections import Counter
+
+    flat = original_memory()
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entry = next(row for row in manifest['entries'] if row['slot'] == 3)
+    for start, end in ((0x6400, 0x6500), (0x6638, 0x66A3), (0x6763, 0x67F1), (0x69B6, 0x69FE)):
+        assert bytes(flat[start:end]) == disk[entry['offset']+start-0x6300:entry['offset']+end-0x6300]
+    rom = (ROOT / 'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom').read_bytes()
+    banks = [bytearray(0x4000) for _ in range(8)]
+    banks[5][:] = bytes(flat[0x4000:0x8000])
+    memory = RecordedBanks(banks=banks, out7ffd=0x14)
+    memory.roms = (list(rom), list(rom))
+    simulator = Simulator(memory)
+    ports = PortTrace(simulator)
+    simulator.set_tracer(ports)
+    initial = get_registers({'SP': 0x5FFE, 'PC': 0x69B6}, None, False)
+    memory[0x5FFE], memory[0x5FFF] = 255, 63
+    simulator.registers[:] = initial
+    simulator.run(0x69B6, 0x3FFF)
+    prepared = [bank.copy() for bank in memory.banks]
+    coordinates = bytes(prepared[5][0x2400:0x2500])
+    assert coordinates == bytes(flat[0x6400:0x6481]) + bytes(flat[0x6401:0x6480][::-1])
+    parameters = bytes(prepared[5][0x2663:0x26A2])
+    assert max(parameters) < 63 and prepared[5][0x26A2] == 0x29
+    origins = [None] * 16384
+    table, *_ = reference(coordinates, parameters, 0x6F, 0, rom, origins=origins)
+    copied_origins = origins[0x1000:0x3000]
+    by_parameter = Counter(copied_origins)
+    assert set(by_parameter) == {None, *range(63)}
+    original = bytes(value >> 2 if offset % 2 == 0 else value
+                     for offset, value in enumerate(table[0x2000:0x6000]))
+
+    for parameter in (None, *range(64)):
+        for current, baseline in zip(memory.banks, prepared):
+            current[:] = baseline
+        memory.out7ffd(0x14)
+        ports.writes.clear()
+        expected = bytearray(original)
+        if parameter is not None:
+            address = 0x6663 + parameter
+            changed = (memory[address] + 1) & 63
+            memory[address] = changed
+            for index, owner in enumerate(copied_origins):
+                if owner == parameter:
+                    expected[2*index+1] = changed
+        simulator.registers[:] = initial
+        simulator.run(0x6638, 0x3FFF)
+        assert simulator.registers[SP] == 0x6000 and memory.o7ffd == 0x16
+        assert ports.writes == [(0x7FFD, 0x11), (0x7FFD, 0x16)]
+        assert memory.banks[2] == memory.banks[6] == expected, parameter
+        affected = by_parameter[parameter] if parameter is not None else 0
+        assert sum(new != old for new, old in zip(memory.banks[6], original)) == affected
+
+    report = dict(passed=True, original_disk_sha256=manifest['sha256'], original_alternating_texture_CPU_cases=65,
+        coordinates_built_by_original_BuildScreenTables=True, initial_rom_sha256=sha256(rom).hexdigest(),
+        all_63_reader_parameters_affect_final_texture=True, change_to_parameter_63_preserves_final_texture=True,
+        pair_count=len(copied_origins), unattributed_pairs=by_parameter[None],
+        affected_pairs_by_parameter=[by_parameter[index] for index in range(64)],
+        both_output_banks_match=True, lifecycle_after_texture_build_not_executed=True,
+        assembly_executed=False, native_execution=False)
+    (ROOT / 'Tools/Disasm/Reports/IntroTextureParameterUseVerification.json').write_text(
+        json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    return report
 
 
 def main():

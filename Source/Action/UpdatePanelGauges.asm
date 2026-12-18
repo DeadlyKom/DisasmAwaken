@@ -8,7 +8,7 @@
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, IY сохраняется
                 ;   шесть изменяемых операндов Request задают запросы, любой ненулевой байт допускает соответствующую шкалу
-                ;   FirstValue, ThirdValue, FourthValue и FifthValue задают четыре прямых байтовых входа
+                ;   FirstValue, LaserReserve, Temperature и PlanetProximity задают четыре прямых байтовых входа
                 ;   ActionPreferredByteState.Value задаёт пару выбора второй шкалы, SpeedWord задаёт знаковое слово шестой
                 ;   действуют договоры DrawBankedGauge и SelectFuelStock, банк 1 содержит CONTROL, 7FFD доступен для записи
                 ;   код, внешняя рамка и шесть дополнительных байтов CPU-стека находятся в общей RAM, IRQ не вмешиваются
@@ -29,11 +29,12 @@
                 ;   первая, третья, четвёртая и пятая шкалы передают весь исходный байт, исходный рисователь не ограничивает эти аргументы диапазоном 0..48
                 ;   пять запросов являются изменяемыми операндами существующих инструкций, дополнительная RAM не выделяется
                 ;   проверка родительского маршрута композиционная, полный совместный перебор всех входных полей не выполнялся
-                ;   FirstValue является уровнем защиты SHILD, SpeedWord знаковой скоростью, игровой смысл ThirdValue и физическая единица скорости остаются открытыми
+                ;   FirstValue хранит защиту SHILD, LaserReserve запас команды «Лазер», SpeedWord знаковую скорость во внутренних единицах игры
                 ; -----------------------------------------
                 ; -----------------------------------------
                 ; первая шкала
                 ; проверка запроса первой шкалы, запрос хранится в операнде этой инструкции.
+                assert $ + 1 == ActionPanelGaugesState.FirstRequest
 Entry:          LD A, #00
                 AND A
                 JR Z, .SecondGauge                                              ; переход, если FirstRequest равен нулю, первая шкала не обновляется
@@ -48,6 +49,7 @@ Entry:          LD A, #00
                 ; -----------------------------------------
                 ; вторая шкала
                 ; проверка запроса второй шкалы, этот запрос сохраняется после вывода.
+                assert $ + 1 == ActionPanelGaugesState.SecondRequest
 .SecondGauge    LD A, #00
                 AND A
                 JR Z, .ThirdGauge                                               ; переход, если SecondRequest равен нулю, вторая шкала не обновляется
@@ -61,12 +63,13 @@ Entry:          LD A, #00
                 ; -----------------------------------------
                 ; третья шкала
                 ; проверка запроса третьей шкалы.
+                assert $ + 1 == ActionPanelGaugesState.ThirdRequest
 .ThirdGauge     LD A, #00
                 AND A
                 JR Z, .FourthGauge                                              ; переход, если ThirdRequest равен нулю, третья шкала не обновляется
 
-                ; обновление третьей шкалы текущим операндом ThirdValue из UpdateFrame.
-                LD A, (ActionPanelGaugesState.ThirdValue)
+                ; обновление третьей шкалы текущим операндом LaserReserve из UpdateFrame.
+                LD A, (ActionPanelGaugesState.LaserReserve)
                 LD HL, ActionPanelGaugesConst.ThirdTarget
                 CALL Action.DrawBankedGauge.Entry
                 ; сброс одноразового запроса третьей шкалы.
@@ -75,11 +78,13 @@ Entry:          LD A, #00
                 ; -----------------------------------------
                 ; четвёртая шкала
                 ; проверка запроса четвёртой шкалы.
+                assert $ + 1 == ActionPanelGaugesState.FourthRequest
 .FourthGauge    LD A, #00
                 AND A
                 JR Z, .FifthGauge                                               ; переход, если FourthRequest равен нулю, четвёртая шкала не обновляется
 
-                ; чтение готового значения четвёртой шкалы из изменяемого операнда.
+                ; вывод температуры из изменяемого операнда.
+                assert $ + 1 == ActionPanelGaugesState.Temperature
                 LD A, #00
                 LD HL, ActionPanelGaugesConst.FourthTarget
                 CALL Action.DrawBankedGauge.Entry
@@ -89,11 +94,13 @@ Entry:          LD A, #00
                 ; -----------------------------------------
                 ; пятая шкала
                 ; проверка запроса пятой шкалы.
+                assert $ + 1 == ActionPanelGaugesState.FifthRequest
 .FifthGauge     LD A, #00
                 AND A
                 JR Z, .SixthGauge                                               ; переход, если FifthRequest равен нулю, пятая шкала не обновляется
 
-                ; чтение готового значения пятой шкалы из изменяемого операнда.
+                ; вывод показателя сближения с планетой из изменяемого операнда.
+                assert $ + 1 == ActionPanelGaugesState.PlanetProximity
                 LD A, #00
                 LD HL, ActionPanelGaugesConst.FifthTarget
                 CALL Action.DrawBankedGauge.Entry
@@ -103,6 +110,7 @@ Entry:          LD A, #00
                 ; -----------------------------------------
                 ; шестая шкала
                 ; проверка запроса шестой шкалы.
+                assert $ + 1 == ActionPanelGaugesState.SixthRequest
 .SixthGauge     LD A, #00
                 AND A
                 JR Z, .Done                                                     ; переход, если SixthRequest равен нулю, обновление панели завершено

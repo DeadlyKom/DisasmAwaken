@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "ec791725f18695a66f770ad1d3c30ab4a4fcced4c55d0d6b13ed4e9e3075db57",
+  "producer_sha256": "994755107ce23e6b60bce3fb5c0fd6e9b4560484d25b018d7385f67ef3997a9e",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "original_instructions_checked": {
@@ -639,6 +639,1750 @@
   "fixed_code_candidates": 17,
   "upper_code_candidates": 29,
   "upper_candidates_with_different_initial_bank2_opcodes": 29,
+  "other_regions": {
+    "instruction_counts": {
+      "Basic": 10,
+      "Intro": 1166,
+      "IntroTemplates": 52,
+      "IntroUnpack": 164,
+      "StationBoot": 304,
+      "Station": 11624,
+      "Text": 1325,
+      "Map": 4636,
+      "Help": 65,
+      "Music": 1381,
+      "Final": 317,
+      "FinalTemplates": 61,
+      "StationExit": 28,
+      "StationFinalExit": 38,
+      "D3D": 4086
+    },
+    "numerical_candidates": [
+      {
+        "region": "Station",
+        "PC": 26925,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 27031,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 27151,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 27294,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 27421,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 28704,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 29107,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 29559,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 30099,
+        "operation": "LD HL,#E32E",
+        "operand_kind": "immediate_word",
+        "address": 58158,
+        "width": 0,
+        "matched_addresses": [
+          58158,
+          58159
+        ]
+      },
+      {
+        "region": "Station",
+        "PC": 30157,
+        "operation": "LD (#A235),HL",
+        "operand_kind": "write",
+        "address": 41525,
+        "width": 2,
+        "matched_addresses": [
+          41525,
+          41526
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/ScrollWindowRows.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Station",
+        "PC": 41986,
+        "operation": "LD (#A437),A",
+        "operand_kind": "write",
+        "address": 42039,
+        "width": 1,
+        "matched_addresses": [
+          42039
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/RestoreTextWindow.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Station",
+        "PC": 41992,
+        "operation": "LD (#A43C),A",
+        "operand_kind": "write",
+        "address": 42044,
+        "width": 1,
+        "matched_addresses": [
+          42044
+        ],
+        "registered_patch_bank": 2,
+        "registered_patch_path": "Source/Station/RestoreTextWindow.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Station",
+        "PC": 49924,
+        "operation": "LD HL,#E4AA",
+        "operand_kind": "immediate_word",
+        "address": 58538,
+        "width": 0,
+        "matched_addresses": [
+          58538,
+          58539
+        ],
+        "initial_bank2_opcode_bytes": "830379",
+        "original_opcode_bytes": "21aae4"
+      },
+      {
+        "region": "Map",
+        "PC": 53578,
+        "operation": "LD (#E1BA),A",
+        "operand_kind": "write",
+        "address": 57786,
+        "width": 1,
+        "matched_addresses": [
+          57786
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32bae1",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/DrawClippedMapArc.asm",
+        "registered_patch_operation": "SUB #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Map",
+        "PC": 53584,
+        "operation": "LD (#E1F3),A",
+        "operand_kind": "write",
+        "address": 57843,
+        "width": 1,
+        "matched_addresses": [
+          57843
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32f3e1",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/DrawClippedMapArc.asm",
+        "registered_patch_operation": "ADD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Map",
+        "PC": 53590,
+        "operation": "LD (#E1E8),A",
+        "operand_kind": "write",
+        "address": 57832,
+        "width": 1,
+        "matched_addresses": [
+          57832
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32e8e1",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/DrawClippedMapArc.asm",
+        "registered_patch_operation": "ADD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Map",
+        "PC": 53604,
+        "operation": "LD (#E173),A",
+        "operand_kind": "write",
+        "address": 57715,
+        "width": 1,
+        "matched_addresses": [
+          57715
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3273e1",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/DrawClippedMapArc.asm",
+        "registered_patch_operation": "SUB #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Map",
+        "PC": 53607,
+        "operation": "LD (#E22A),A",
+        "operand_kind": "write",
+        "address": 57898,
+        "width": 1,
+        "matched_addresses": [
+          57898
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "322ae2",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/DrawClippedArcPair.asm",
+        "registered_patch_operation": "SUB #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Map",
+        "PC": 53624,
+        "operation": "LD (#E1BE),A",
+        "operand_kind": "write",
+        "address": 57790,
+        "width": 1,
+        "matched_addresses": [
+          57790
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32bee1",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/DrawClippedMapArc.asm",
+        "registered_patch_operation": "SUB #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Map",
+        "PC": 53655,
+        "operation": "LD (#E273),A",
+        "operand_kind": "write",
+        "address": 57971,
+        "width": 1,
+        "matched_addresses": [
+          57971
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3273e2",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/PrepareArcRightEdge.asm",
+        "registered_patch_operation": "OR #01",
+        "bytes_before_patch": "01"
+      },
+      {
+        "region": "Map",
+        "PC": 53669,
+        "operation": "LD (#E5EE),A",
+        "operand_kind": "write",
+        "address": 58862,
+        "width": 1,
+        "matched_addresses": [
+          58862
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32eee5",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/SeekRasterRowUp.asm",
+        "registered_patch_operation": "OR #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Map",
+        "PC": 53672,
+        "operation": "LD (#E62C),A",
+        "operand_kind": "write",
+        "address": 58924,
+        "width": 1,
+        "matched_addresses": [
+          58924
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "322ce6",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/SeekRasterRowDown.asm",
+        "registered_patch_operation": "OR #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Map",
+        "PC": 57295,
+        "operation": "LD (#E438),A",
+        "operand_kind": "write",
+        "address": 58424,
+        "width": 1,
+        "matched_addresses": [
+          58424
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3238e4",
+        "registered_patch_bank": 1,
+        "registered_patch_path": "Source/Map/RasterizeArcEdges.asm",
+        "registered_patch_operation": "JR C,#E43E",
+        "bytes_before_patch": "38"
+      },
+      {
+        "region": "Help",
+        "PC": 56162,
+        "operation": "LD HL,#E37C",
+        "operand_kind": "immediate_word",
+        "address": 58236,
+        "width": 0,
+        "matched_addresses": [
+          58236,
+          58237
+        ],
+        "initial_bank2_opcode_bytes": "ff0000",
+        "original_opcode_bytes": "217ce3"
+      },
+      {
+        "region": "Music",
+        "PC": 56134,
+        "operation": "LD (#E136),A",
+        "operand_kind": "write",
+        "address": 57654,
+        "width": 1,
+        "matched_addresses": [
+          57654
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3236e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "OR #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 56137,
+        "operation": "LD (#E235),A",
+        "operand_kind": "write",
+        "address": 57909,
+        "width": 1,
+        "matched_addresses": [
+          57909
+        ],
+        "initial_bank2_opcode_bytes": "80ff00",
+        "original_opcode_bytes": "3235e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "OR #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 56149,
+        "operation": "LD (#E178),HL",
+        "operand_kind": "write",
+        "address": 57720,
+        "width": 2,
+        "matched_addresses": [
+          57720,
+          57721
+        ],
+        "initial_bank2_opcode_bytes": "80ff00",
+        "original_opcode_bytes": "2278e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD SP,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 56152,
+        "operation": "LD (#E276),HL",
+        "operand_kind": "write",
+        "address": 57974,
+        "width": 2,
+        "matched_addresses": [
+          57974,
+          57975
+        ],
+        "initial_bank2_opcode_bytes": "008000",
+        "original_opcode_bytes": "2276e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD SP,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 56161,
+        "operation": "LD (#E1F5),HL",
+        "operand_kind": "write",
+        "address": 57845,
+        "width": 2,
+        "matched_addresses": [
+          57845,
+          57846
+        ],
+        "initial_bank2_opcode_bytes": "80ff00",
+        "original_opcode_bytes": "22f5e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD SP,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 56175,
+        "operation": "LD (#E22B),A",
+        "operand_kind": "write",
+        "address": 57899,
+        "width": 1,
+        "matched_addresses": [
+          57899
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "322be2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "ADD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 56182,
+        "operation": "LD (#E1EE),A",
+        "operand_kind": "write",
+        "address": 57838,
+        "width": 1,
+        "matched_addresses": [
+          57838
+        ],
+        "initial_bank2_opcode_bytes": "80e000",
+        "original_opcode_bytes": "32eee1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#FF",
+        "bytes_before_patch": "ff"
+      },
+      {
+        "region": "Music",
+        "PC": 56850,
+        "operation": "LD (#E2E7),A",
+        "operand_kind": "write",
+        "address": 58087,
+        "width": 1,
+        "matched_addresses": [
+          58087
+        ],
+        "initial_bank2_opcode_bytes": "f7c9ee",
+        "original_opcode_bytes": "32e7e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/FinishChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57028,
+        "operation": "LD (#E13D),A",
+        "operand_kind": "write",
+        "address": 57661,
+        "width": 1,
+        "matched_addresses": [
+          57661
+        ],
+        "initial_bank2_opcode_bytes": "aadaaa",
+        "original_opcode_bytes": "323de1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57034,
+        "operation": "LD (#E17C),A",
+        "operand_kind": "write",
+        "address": 57724,
+        "width": 1,
+        "matched_addresses": [
+          57724
+        ],
+        "initial_bank2_opcode_bytes": "80db3a",
+        "original_opcode_bytes": "327ce1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57043,
+        "operation": "LD (#E16C),HL",
+        "operand_kind": "write",
+        "address": 57708,
+        "width": 2,
+        "matched_addresses": [
+          57708,
+          57709
+        ],
+        "initial_bank2_opcode_bytes": "dc82dd",
+        "original_opcode_bytes": "226ce1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD HL,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 57052,
+        "operation": "LD (#E1BB),A",
+        "operand_kind": "write",
+        "address": 57787,
+        "width": 1,
+        "matched_addresses": [
+          57787
+        ],
+        "initial_bank2_opcode_bytes": "acdeac",
+        "original_opcode_bytes": "32bbe1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "CP #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57068,
+        "operation": "LD (#E12C),A",
+        "operand_kind": "write",
+        "address": 57644,
+        "width": 1,
+        "matched_addresses": [
+          57644
+        ],
+        "initial_bank2_opcode_bytes": "52e152",
+        "original_opcode_bytes": "322ce1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "ADD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57074,
+        "operation": "LD (#E17C),A",
+        "operand_kind": "write",
+        "address": 57724,
+        "width": 1,
+        "matched_addresses": [
+          57724
+        ],
+        "initial_bank2_opcode_bytes": "cbe1b9",
+        "original_opcode_bytes": "327ce1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57080,
+        "operation": "LD (#E178),HL",
+        "operand_kind": "write",
+        "address": 57720,
+        "width": 2,
+        "matched_addresses": [
+          57720,
+          57721
+        ],
+        "initial_bank2_opcode_bytes": "2de32d",
+        "original_opcode_bytes": "2278e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD SP,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 57085,
+        "operation": "LD (#E136),A",
+        "operand_kind": "write",
+        "address": 57654,
+        "width": 1,
+        "matched_addresses": [
+          57654
+        ],
+        "initial_bank2_opcode_bytes": "e3d3e3",
+        "original_opcode_bytes": "3236e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "OR #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57092,
+        "operation": "LD (#E1B3),A",
+        "operand_kind": "write",
+        "address": 57779,
+        "width": 1,
+        "matched_addresses": [
+          57779
+        ],
+        "initial_bank2_opcode_bytes": "1fe51f",
+        "original_opcode_bytes": "32b3e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57106,
+        "operation": "LD (#E1A8),HL",
+        "operand_kind": "write",
+        "address": 57768,
+        "width": 2,
+        "matched_addresses": [
+          57768,
+          57769
+        ],
+        "initial_bank2_opcode_bytes": "abe707",
+        "original_opcode_bytes": "22a8e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD HL,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 57111,
+        "operation": "LD (#E1AF),A",
+        "operand_kind": "write",
+        "address": 57775,
+        "width": 1,
+        "matched_addresses": [
+          57775
+        ],
+        "initial_bank2_opcode_bytes": "e759e8",
+        "original_opcode_bytes": "32afe1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "JR #E1CD",
+        "bytes_before_patch": "1d"
+      },
+      {
+        "region": "Music",
+        "PC": 57126,
+        "operation": "LD (#E1E9),A",
+        "operand_kind": "write",
+        "address": 57833,
+        "width": 1,
+        "matched_addresses": [
+          57833
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32e9e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/FinishChannelB.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57152,
+        "operation": "LD (#E17C),A",
+        "operand_kind": "write",
+        "address": 57724,
+        "width": 1,
+        "matched_addresses": [
+          57724
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "327ce1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57170,
+        "operation": "LD (#E2F1),HL",
+        "operand_kind": "write",
+        "address": 58097,
+        "width": 2,
+        "matched_addresses": [
+          58097,
+          58098
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "22f1e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/OutputAyFrame.asm",
+        "registered_patch_operation": "LD HL,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 57179,
+        "operation": "LD (#E2EE),HL",
+        "operand_kind": "write",
+        "address": 58094,
+        "width": 2,
+        "matched_addresses": [
+          58094,
+          58095
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "22eee2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/OutputAyFrame.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 57182,
+        "operation": "LD (#E2FA),A",
+        "operand_kind": "write",
+        "address": 58106,
+        "width": 1,
+        "matched_addresses": [
+          58106
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32fae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/OutputAyFrame.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57187,
+        "operation": "LD (#E37D),A",
+        "operand_kind": "write",
+        "address": 58237,
+        "width": 1,
+        "matched_addresses": [
+          58237
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "327de3",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/AdvancePatternBC.asm",
+        "registered_patch_operation": "LD A,#03",
+        "bytes_before_patch": "03"
+      },
+      {
+        "region": "Music",
+        "PC": 57205,
+        "operation": "LD (#E2FA),A",
+        "operand_kind": "write",
+        "address": 58106,
+        "width": 1,
+        "matched_addresses": [
+          58106
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32fae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/OutputAyFrame.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57667,
+        "operation": "LD (#E13D),A",
+        "operand_kind": "write",
+        "address": 57661,
+        "width": 1,
+        "matched_addresses": [
+          57661
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "323de1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57715,
+        "operation": "LD (#E16C),HL",
+        "operand_kind": "write",
+        "address": 57708,
+        "width": 2,
+        "matched_addresses": [
+          57708,
+          57709
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "226ce1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD HL,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 57731,
+        "operation": "LD (#E17C),A",
+        "operand_kind": "write",
+        "address": 57724,
+        "width": 1,
+        "matched_addresses": [
+          57724
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "327ce1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57737,
+        "operation": "LD A,(#E1BB)",
+        "operand_kind": "read",
+        "address": 57787,
+        "width": 1,
+        "matched_addresses": [
+          57787
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3abbe1"
+      },
+      {
+        "region": "Music",
+        "PC": 57795,
+        "operation": "LD (#E1BB),A",
+        "operand_kind": "write",
+        "address": 57787,
+        "width": 1,
+        "matched_addresses": [
+          57787
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32bbe1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelB.asm",
+        "registered_patch_operation": "CP #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57856,
+        "operation": "LD (#E1F9),A",
+        "operand_kind": "write",
+        "address": 57849,
+        "width": 1,
+        "matched_addresses": [
+          57849
+        ],
+        "initial_bank2_opcode_bytes": "008000",
+        "original_opcode_bytes": "32f9e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57922,
+        "operation": "LD (#E23C),A",
+        "operand_kind": "write",
+        "address": 57916,
+        "width": 1,
+        "matched_addresses": [
+          57916
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "323ce2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57969,
+        "operation": "LD (#E26A),HL",
+        "operand_kind": "write",
+        "address": 57962,
+        "width": 2,
+        "matched_addresses": [
+          57962,
+          57963
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "226ae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD HL,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 57985,
+        "operation": "LD (#E27A),A",
+        "operand_kind": "write",
+        "address": 57978,
+        "width": 1,
+        "matched_addresses": [
+          57978
+        ],
+        "initial_bank2_opcode_bytes": "800000",
+        "original_opcode_bytes": "327ae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 57991,
+        "operation": "LD A,(#E2B9)",
+        "operand_kind": "read",
+        "address": 58041,
+        "width": 1,
+        "matched_addresses": [
+          58041
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3ab9e2"
+      },
+      {
+        "region": "Music",
+        "PC": 58049,
+        "operation": "LD (#E2B9),A",
+        "operand_kind": "write",
+        "address": 58041,
+        "width": 1,
+        "matched_addresses": [
+          58041
+        ],
+        "initial_bank2_opcode_bytes": "800000",
+        "original_opcode_bytes": "32b9e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "CP #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58077,
+        "operation": "LD HL,#E1EE",
+        "operand_kind": "immediate_word",
+        "address": 57838,
+        "width": 0,
+        "matched_addresses": [
+          57838,
+          57839
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "21eee1"
+      },
+      {
+        "region": "Music",
+        "PC": 58117,
+        "operation": "LD (#E2EE),HL",
+        "operand_kind": "write",
+        "address": 58094,
+        "width": 2,
+        "matched_addresses": [
+          58094,
+          58095
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "22eee2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/OutputAyFrame.asm",
+        "registered_patch_operation": "LD DE,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 58122,
+        "operation": "LD (#E2FA),A",
+        "operand_kind": "write",
+        "address": 58106,
+        "width": 1,
+        "matched_addresses": [
+          58106
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32fae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/OutputAyFrame.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58239,
+        "operation": "LD (#E37D),A",
+        "operand_kind": "write",
+        "address": 58237,
+        "width": 1,
+        "matched_addresses": [
+          58237
+        ],
+        "initial_bank2_opcode_bytes": "000080",
+        "original_opcode_bytes": "327de3",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/AdvancePatternBC.asm",
+        "registered_patch_operation": "LD A,#03",
+        "bytes_before_patch": "03"
+      },
+      {
+        "region": "Music",
+        "PC": 58691,
+        "operation": "LD (#E22B),A",
+        "operand_kind": "write",
+        "address": 57899,
+        "width": 1,
+        "matched_addresses": [
+          57899
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "322be2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "ADD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58700,
+        "operation": "LD (#E1EE),A",
+        "operand_kind": "write",
+        "address": 57838,
+        "width": 1,
+        "matched_addresses": [
+          57838
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32eee1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#FF",
+        "bytes_before_patch": "ff"
+      },
+      {
+        "region": "Music",
+        "PC": 58719,
+        "operation": "LD (#E235),A",
+        "operand_kind": "write",
+        "address": 57909,
+        "width": 1,
+        "matched_addresses": [
+          57909
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3235e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "OR #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58731,
+        "operation": "LD (#E276),BC",
+        "operand_kind": "write",
+        "address": 57974,
+        "width": 2,
+        "matched_addresses": [
+          57974,
+          57975
+        ],
+        "initial_bank2_opcode_bytes": "00000000",
+        "original_opcode_bytes": "ed4376e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD SP,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 58736,
+        "operation": "LD (#E235),A",
+        "operand_kind": "write",
+        "address": 57909,
+        "width": 1,
+        "matched_addresses": [
+          57909
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3235e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "OR #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58740,
+        "operation": "LD (#E27A),A",
+        "operand_kind": "write",
+        "address": 57978,
+        "width": 1,
+        "matched_addresses": [
+          57978
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "327ae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58751,
+        "operation": "LD (#E1F5),BC",
+        "operand_kind": "write",
+        "address": 57845,
+        "width": 2,
+        "matched_addresses": [
+          57845,
+          57846
+        ],
+        "initial_bank2_opcode_bytes": "00008000",
+        "original_opcode_bytes": "ed43f5e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD SP,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 58794,
+        "operation": "LD A,(#E2B9)",
+        "operand_kind": "read",
+        "address": 58041,
+        "width": 1,
+        "matched_addresses": [
+          58041
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3ab9e2"
+      },
+      {
+        "region": "Music",
+        "PC": 58797,
+        "operation": "LD (#E6EC),A",
+        "operand_kind": "write",
+        "address": 59116,
+        "width": 1,
+        "matched_addresses": [
+          59116
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32ece6",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/SetTonePortamentoC.asm",
+        "registered_patch_operation": "LD (HL),#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58844,
+        "operation": "LD (#E276),BC",
+        "operand_kind": "write",
+        "address": 57974,
+        "width": 2,
+        "matched_addresses": [
+          57974,
+          57975
+        ],
+        "initial_bank2_opcode_bytes": "00000000",
+        "original_opcode_bytes": "ed4376e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD SP,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 58849,
+        "operation": "LD (#E27A),A",
+        "operand_kind": "write",
+        "address": 57978,
+        "width": 1,
+        "matched_addresses": [
+          57978
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "327ae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58854,
+        "operation": "LD (#E2B9),A",
+        "operand_kind": "write",
+        "address": 58041,
+        "width": 1,
+        "matched_addresses": [
+          58041
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32b9e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "CP #00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58860,
+        "operation": "LD (#E1F9),A",
+        "operand_kind": "write",
+        "address": 57849,
+        "width": 1,
+        "matched_addresses": [
+          57849
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32f9e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58863,
+        "operation": "LD (#E23C),A",
+        "operand_kind": "write",
+        "address": 57916,
+        "width": 1,
+        "matched_addresses": [
+          57916
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "323ce2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58869,
+        "operation": "LD (#E27A),A",
+        "operand_kind": "write",
+        "address": 57978,
+        "width": 1,
+        "matched_addresses": [
+          57978
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "327ae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 58875,
+        "operation": "LD (#E1EE),A",
+        "operand_kind": "write",
+        "address": 57838,
+        "width": 1,
+        "matched_addresses": [
+          57838
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32eee1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#FF",
+        "bytes_before_patch": "ff"
+      },
+      {
+        "region": "Music",
+        "PC": 58881,
+        "operation": "LD (#E26A),HL",
+        "operand_kind": "write",
+        "address": 57962,
+        "width": 2,
+        "matched_addresses": [
+          57962,
+          57963
+        ],
+        "initial_bank2_opcode_bytes": "800000",
+        "original_opcode_bytes": "226ae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD HL,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 59024,
+        "operation": "LD A,(#E1BB)",
+        "operand_kind": "read",
+        "address": 57787,
+        "width": 1,
+        "matched_addresses": [
+          57787
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3abbe1"
+      },
+      {
+        "region": "Music",
+        "PC": 59068,
+        "operation": "LD (#E2A6),HL",
+        "operand_kind": "write",
+        "address": 58022,
+        "width": 2,
+        "matched_addresses": [
+          58023
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "22a6e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD HL,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 59073,
+        "operation": "LD (#E2AD),A",
+        "operand_kind": "write",
+        "address": 58029,
+        "width": 1,
+        "matched_addresses": [
+          58029
+        ],
+        "initial_bank2_opcode_bytes": "800000",
+        "original_opcode_bytes": "32ade2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "JR #E2CB",
+        "bytes_before_patch": "1d"
+      },
+      {
+        "region": "Music",
+        "PC": 59097,
+        "operation": "LD (#E2A6),HL",
+        "operand_kind": "write",
+        "address": 58022,
+        "width": 2,
+        "matched_addresses": [
+          58023
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "22a6e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD HL,#0000",
+        "bytes_before_patch": "0000"
+      },
+      {
+        "region": "Music",
+        "PC": 59105,
+        "operation": "LD (#E2AD),A",
+        "operand_kind": "write",
+        "address": 58029,
+        "width": 1,
+        "matched_addresses": [
+          58029
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32ade2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "JR #E2CB",
+        "bytes_before_patch": "1d"
+      },
+      {
+        "region": "Music",
+        "PC": 59108,
+        "operation": "LD HL,#E2B9",
+        "operand_kind": "immediate_word",
+        "address": 58041,
+        "width": 0,
+        "matched_addresses": [
+          58041,
+          58042
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "21b9e2"
+      },
+      {
+        "region": "Music",
+        "PC": 59112,
+        "operation": "LD (#E2B1),A",
+        "operand_kind": "write",
+        "address": 58033,
+        "width": 1,
+        "matched_addresses": [
+          58033
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32b1e2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 59120,
+        "operation": "LD (#E1F9),A",
+        "operand_kind": "write",
+        "address": 57849,
+        "width": 1,
+        "matched_addresses": [
+          57849
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32f9e1",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "Music",
+        "PC": 59126,
+        "operation": "LD (#E27A),A",
+        "operand_kind": "write",
+        "address": 57978,
+        "width": 1,
+        "matched_addresses": [
+          57978
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "327ae2",
+        "registered_patch_bank": 3,
+        "registered_patch_path": "Source/Music/RenderChannelC.asm",
+        "registered_patch_operation": "LD A,#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "D3D",
+        "PC": 57399,
+        "operation": "LD (#E6F3),A",
+        "operand_kind": "write",
+        "address": 59123,
+        "width": 1,
+        "matched_addresses": [
+          59123
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32f3e6",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/AppendPreviewClipBottomIntersection.asm",
+        "registered_patch_operation": "LD (HL),#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "D3D",
+        "PC": 57402,
+        "operation": "LD (#E72E),A",
+        "operand_kind": "write",
+        "address": 59182,
+        "width": 1,
+        "matched_addresses": [
+          59182
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "322ee7",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+        "registered_patch_operation": "LD (HL),#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "D3D",
+        "PC": 57413,
+        "operation": "LD (#E5F4),A",
+        "operand_kind": "write",
+        "address": 58868,
+        "width": 1,
+        "matched_addresses": [
+          58868
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32f4e5",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/BuildPreviewClipTopProduct.asm",
+        "registered_patch_operation": "LD BC,#0000",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "D3D",
+        "PC": 57419,
+        "operation": "LD (#E6A8),A",
+        "operand_kind": "write",
+        "address": 59048,
+        "width": 1,
+        "matched_addresses": [
+          59048
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32a8e6",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/AppendPreviewClipTopIntersection.asm",
+        "registered_patch_operation": "LD (HL),#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "D3D",
+        "PC": 57422,
+        "operation": "LD (#E73F),A",
+        "operand_kind": "write",
+        "address": 59199,
+        "width": 1,
+        "matched_addresses": [
+          59199
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "323fe7",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+        "registered_patch_operation": "LD (HL),#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "D3D",
+        "PC": 57435,
+        "operation": "LD (#E6E8),A",
+        "operand_kind": "write",
+        "address": 59112,
+        "width": 1,
+        "matched_addresses": [
+          59112
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "32e8e6",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/AppendPreviewClipBottomIntersection.asm",
+        "registered_patch_operation": "LD L,#FF",
+        "bytes_before_patch": "ff"
+      },
+      {
+        "region": "D3D",
+        "PC": 57452,
+        "operation": "LD (#E627),A",
+        "operand_kind": "write",
+        "address": 58919,
+        "width": 1,
+        "matched_addresses": [
+          58919
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "3227e6",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/BuildPreviewClipLeftProduct.asm",
+        "registered_patch_operation": "LD BC,#0000",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "D3D",
+        "PC": 57461,
+        "operation": "LD (#E72B),A",
+        "operand_kind": "write",
+        "address": 59179,
+        "width": 1,
+        "matched_addresses": [
+          59179
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "322be7",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+        "registered_patch_operation": "LD (HL),#00",
+        "bytes_before_patch": "00"
+      },
+      {
+        "region": "D3D",
+        "PC": 57464,
+        "operation": "LD (#E73C),A",
+        "operand_kind": "write",
+        "address": 59196,
+        "width": 1,
+        "matched_addresses": [
+          59196
+        ],
+        "initial_bank2_opcode_bytes": "000000",
+        "original_opcode_bytes": "323ce7",
+        "registered_patch_bank": 4,
+        "registered_patch_path": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+        "registered_patch_operation": "LD (HL),#00",
+        "bytes_before_patch": "00"
+      }
+    ],
+    "upper_window_code_candidates": 88,
+    "registered_initial_bank2_upper_code_matches": 0
+  },
+  "modified_code_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+  "original_UI_departure_handoff": {
+    "model_report_sha256": "4ee1e9707d47ecdd66268323c0bd4000b2d945c9584fc3a50f0c936d2bbb8e3e",
+    "source_ACTION_slot": 17,
+    "overlaid_context_range": [
+      39869,
+      40380
+    ],
+    "ACTION_entry": 24576,
+    "port_7ffd": 24,
+    "fixed_RAM_bank": 2,
+    "affected_bytes_at_handoff": [
+      {
+        "address": 41525,
+        "record_index": 4,
+        "field_offset": 53,
+        "field_symbol": "ActionObjectRecords.Record04.Unknown35",
+        "ACTION_file_offset": 16949,
+        "original_disk_offset": 253237,
+        "value": 0
+      },
+      {
+        "address": 41526,
+        "record_index": 4,
+        "field_offset": 54,
+        "field_symbol": "ActionObjectRecords.Record04.Unknown36",
+        "ACTION_file_offset": 16950,
+        "original_disk_offset": 253238,
+        "value": 0
+      },
+      {
+        "address": 42039,
+        "record_index": 12,
+        "field_offset": 55,
+        "field_symbol": "ActionObjectRecords.Record0C.Unknown37",
+        "ACTION_file_offset": 17463,
+        "original_disk_offset": 253751,
+        "value": 0
+      },
+      {
+        "address": 42044,
+        "record_index": 12,
+        "field_offset": 60,
+        "field_symbol": "ActionObjectRecords.Record0C.Unknown3C",
+        "ACTION_file_offset": 17468,
+        "original_disk_offset": 253756,
+        "value": 0
+      }
+    ],
+    "post_entry_lifetime_proved": false,
+    "model_reexecuted": false
+  },
   "initial_fixed_bank2_bytes_from_ACTION_load": true,
   "current_runtime_bank2_modifications_or_paging_at_candidates_proved": false,
   "numeric_alias_does_not_prove_actual_object_tail_access": true,

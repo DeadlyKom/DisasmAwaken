@@ -1,7 +1,7 @@
                 module MapAuxiliaryPoints
                 ; документация [общие ключи и коды маркеров](../../../Docs/AuxiliaryMapPoints.md)
                 assert $ == #997B
-                ; FirstWord и SecondWord сохраняют исходный четырёхбайтовый координатный ключ
+                ; исходный ключ системы «Эта-11/64-А», совпадает с ключом MissionOffer.Entry
 Key00:          FMapCoordinateKey { #4B39, #0006 }
                 ; FirstWord и SecondWord сохраняют исходный четырёхбайтовый координатный ключ
 Key01:          FMapCoordinateKey { #0000, #0000 }

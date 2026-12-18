@@ -10,8 +10,53 @@ from pathlib import Path
 import re
 
 from InspectInterfaceFlagAccessors import memory_store_kind
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+from CheckMapCharacterTextIdentity import constant_HL_candidates
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def inspect_layout_address_operands(flow, functions, entries, disk):
+    fixed = {0x9970,0x9CF2}
+    assert 0x9BBD+(0x9970-0x983B)==0x9CF2
+    targets = fixed|{address+0x4000 for address in fixed}
+    candidates = []
+    checked = 0
+    for group in flow:
+        for row in group['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)] == raw
+            checked += 1
+            operand = absolute_operand(raw)
+            if operand is None:
+                continue
+            mode,address,width = operand
+            if targets.intersection((address+i)&0xFFFF for i in range(width or 2)):
+                candidates.append(dict(region=group['name'],PC=row['address'],operation=row['operation'],mode=mode,target=address))
+    assert [(row['region'],row['PC'],row['mode'],row['target']) for row in candidates]==[
+        ('Map',0xC143,'immediate_word',0x9970),('Map',0xCA2E,'read',0x9970),('Map',0xCA34,'write',0x9970)]
+
+    bases = {(address-displacement)&0xFFFF for address in targets for displacement in range(-128,128)}
+    prefixes = {pair:constant_HL_candidates(flow,functions,bases,observed_pair=pair)['candidates']
+                for pair in ('IX','IY')}
+    assert not prefixes['IY']
+    assert [(row['region'],row['instruction_prefix'][-1]['address'],row['value']) for row in prefixes['IX']]==[
+        ('Map',0xC0F9,0x997B),('Map',0xC40F,0x9905),('Map',0xC7EA,0x9938),
+        ('Action',0x6F1D,0x9D4C),('Controls',0xDA3A,0xD990)]
+
+    code = {(group['name'],row['address']):row['operation'] for group in flow for row in group['instructions']}
+    assert [code['Action',pc] for pc in (0x6F1D,0x6F24,0x6F28,0x6F29,0x6F2B,0x6F2E,0x6F30,0x6F36)]==[
+        'LD IX,#9D4C','LD L,#1C','DEC L','JR Z,#6F55','LD B,(IX+#00)','INC IX','INC IX','AND (IX-#01)']
+    key_table = set(range(0x9D4C,0x9D4C+2*(0x1C-1)))
+    assert not targets.intersection(key_table) and max(key_table)==0x9D81
+    assert code['Controls',0xDA5F]=='LD A,(IX+#00)'
+    return dict(original_instructions_checked=checked, station_and_Action_fixed_and_mirror_addresses=sorted(targets),
+        direct_operand_candidates=candidates,signed_index_displacements=[-128,127],constant_index_prefixes=prefixes,
+        Action_key_table=dict(address_interval=[min(key_table),max(key_table)],original_pair_stride=2,
+                              requires_restored_IX_and_counter_at_callback_return=True),
+        Controls_row_masks=dict(bank=1,first_row=0xD990,read_PC=0xDA5F),
+        runtime_derived_index_bases_exhausted=False)
 
 
 def inspect():
@@ -517,6 +562,7 @@ def inspect():
         phase='Map', physical_target_bank=2, target_CPU_addresses=sorted(targets),
         original_instructions_checked=len(code), store_kind_counts=dict(Counter(row['kind'] for row in sites)),
         store_sites=sites, direct_absolute_overlaps=direct_hits,
+        registered_address_operands=inspect_layout_address_operands(flow,functions,entries,disk),
         excluded_indirect_sites=excluded, offset_loop_count_profiles=profiles,
         offset_loop_destination_interval=[0x9971, 0x9A6F],
         table_destination_domains=table_domains,

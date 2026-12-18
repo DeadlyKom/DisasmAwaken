@@ -71,9 +71,9 @@
     "K.t",
     "0"
   ],
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "absolute_capacity_write_inspection": {
-    "instructions_checked": 50957,
+    "instructions_checked": 50959,
     "sites": [
       {
         "region": "Text",

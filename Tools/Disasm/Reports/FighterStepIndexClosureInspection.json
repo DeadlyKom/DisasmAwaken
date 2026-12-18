@@ -726,6 +726,47 @@
   ],
   "immediately_preceding_action": 11,
   "header_and_step_reads_into_unindexed_window": 0,
+  "direct_pointer_evidence": {
+    "archive_engine_instructions_checked": 1325,
+    "active_game_instructions_checked": 50959,
+    "cpu_windows_end_exclusive": [
+      [
+        50396,
+        50414
+      ],
+      [
+        54492,
+        54510
+      ]
+    ],
+    "original_ENGINE_word_matches": 0,
+    "BAR_word_match": {
+      "file_offset": 1612,
+      "sprite_step": {
+        "offset": 1602,
+        "bank": 3,
+        "address": 50412,
+        "width": 6,
+        "height": 105
+      },
+      "logical_page": 11,
+      "resource_slot": 43,
+      "resource_range_end_exclusive": [
+        1260,
+        2520
+      ]
+    },
+    "active_game_numeric_matches": [
+      {
+        "region": "Map",
+        "PC": 54486,
+        "slot": 7,
+        "operation": "LD DE,#D4DD",
+        "kind": "immediate_word"
+      }
+    ],
+    "indirect_stack_and_graphics_stream_accesses_excluded": false
+  },
   "includes_all_requests_0_to_35": true,
   "intact_BAR_fighter_fields_and_bases_required": true,
   "excludes_all_other_accesses_to_unindexed_window": false,

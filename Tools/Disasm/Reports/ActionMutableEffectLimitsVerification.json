@@ -14,6 +14,24 @@
   "all_link_and_flag_bytes_observed": true,
   "actual_apply_parameter_set_executed": true,
   "actual_consumer_gate_executed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_operand_bindings": [
+    {
+      "name": "OtherLinkLimit",
+      "reader": 63383,
+      "writer": 44136,
+      "operand": 63384,
+      "disk_offset": 275096
+    },
+    {
+      "name": "Link1ABaseLimit",
+      "reader": 63387,
+      "writer": 44129,
+      "operand": 63388,
+      "disk_offset": 275100
+    }
+  ],
+  "both_operands_written_once_in_bank_0_in_field_order": true,
   "field_00_operand": 63388,
   "field_02_operand": 63384,
   "ps1_ps2_and_fallback_unchanged": [

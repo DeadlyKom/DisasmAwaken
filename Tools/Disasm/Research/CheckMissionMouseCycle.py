@@ -2,6 +2,7 @@
 
 Документация: ../../../Docs/MissionOffer.md#принятие-и-отмена-после-rom-загрузки
 """
+import argparse
 from collections import Counter
 from contextlib import redirect_stdout
 from hashlib import sha256
@@ -23,14 +24,17 @@ ACTIVE, COMPLETED = 0x99A3, 0x99A4
 ENTRY, CANCEL = 0x6E9C, 0x6F5D
 
 
-def follow(cpu, mouse, basic, *, accepted_observer=None):
+def follow(cpu, mouse, basic, *, accepted_observer=None, interface_watch=None,
+           expected_words=bytes(8)):
     memory = cpu.memory
     fields = dict.fromkeys(OFFER, 2) | dict.fromkeys((ACTIVE, COMPLETED, 0x9850, 0x9852, 0x9853), 2)
     fields.update(dict.fromkeys((ENTRY, CANCEL, 0x6F54), 5))
+    if interface_watch:
+        fields.update(interface_watch)
     controls = observer_controls(basic, fields)
     before_attempts = tuple(mouse.attempts)
     original_words = bytes(memory[UNKNOWN.start:UNKNOWN.stop])
-    assert original_words == bytes(8) and memory[ACTIVE] == memory[COMPLETED] == 0
+    assert original_words == expected_words and memory[ACTIVE] == memory[COMPLETED] == 0
     assert bytes(memory[0x983F:0x9843]) != bytes(memory[OFFER.start:OFFER.start + 4])
     frames, events = [], []
     steps = 0
@@ -98,7 +102,7 @@ def follow(cpu, mouse, basic, *, accepted_observer=None):
                 observer_controls=controls)
 
 
-def inspect():
+def inspect(run_cycle=follow):
     original = opening.check_intro_transition
     write = Path.write_text
     base = opening.ROOT / 'Tools/Disasm/Reports/ContractCallbackFirstPressChordVerification.json'
@@ -110,7 +114,7 @@ def inspect():
 
         def finish(cpu, ports, basic, dos, set_rom, *, mark_context):
             reached = station(cpu, ports, basic, dos, set_rom, mark_context=mark_context)
-            result.update(follow(cpu, cpu.tracer, basic))
+            result.update(run_cycle(cpu, cpu.tracer, basic))
             return reached
 
         return original(*args, **(kwargs | {'flight_check': finish}))
@@ -130,8 +134,137 @@ def inspect():
                 native_execution=False, assembly_executed=False)
 
 
+def inspect_interface_bit3():
+    from CheckInterfaceBit3Purchases import CACHE, FLAGS, observe
+    from CheckStationFlightCycle import payload
+
+    original_station = payload(4)
+    instructions = {0x9AF6: 'f5', 0x9C07: 'f1', 0x9DF7: '7e', 0x9DF8: '3220ca'}
+    for pc, encoding in instructions.items():
+        raw = bytes.fromhex(encoding)
+        offset = pc - 0x6000
+        assert original_station[offset:offset+len(raw)] == raw, (pc, encoding)
+
+    def run_profile(mask):
+        frames = []
+        addresses = dict.fromkeys((0xC000 + offset for offset in (*FLAGS, CACHE)), 0)
+        addresses[0x9C3E] = 2
+
+        def observe_cycle(cpu, mouse, basic):
+            def cycle(machine, pointer, _, rom):
+                return follow(machine, pointer, rom, interface_watch=addresses)
+
+            result, snapshots = observe(cpu, mouse, None, basic, cycle, mask, frame_count=22)
+            frames.extend(snapshots)
+            return result
+
+        return inspect(observe_cycle), frames
+
+    baseline, left = run_profile(0)
+    changed, right = run_profile(8)
+    assert baseline == changed
+    evidence = []
+    for event, original, variant in zip(baseline['frames'], left, right, strict=True):
+        differences = []
+        for bank, (before, after) in enumerate(zip(original['banks'], variant['banks'], strict=True)):
+            differences.extend((bank, offset, old, new) for offset, (old, new) in
+                               enumerate(zip(before, after, strict=True)) if old != new)
+        flags = [(offset, old, new) for bank, offset, old, new in differences if bank == 0 and offset in FLAGS]
+        assert {offset for offset, _, _ in flags} == set(FLAGS)
+        assert all(old ^ new == 8 for _, old, new in flags)
+        other = [(bank, offset, old, new) for bank, offset, old, new in differences
+                 if bank != 0 or offset not in FLAGS]
+        same = {key: original[key] == variant[key] for key in original if key != 'banks'}
+        assert all(same.values()), (event, same, other)
+        frame = event['frame']
+        expected = ([] if frame == 1 else [(0, CACHE, 1, 9)])
+        if frame == 2:
+            expected.append((2, 0x1C3E, 1, 9))
+        assert other == expected, (frame, other)
+        evidence.append(dict(frame=event['frame'], active=event['active'], credits=event['credits'],
+                             differences_outside_flags=other, equal_frame_metadata=same))
+    watched = {0xC000 + offset for offset in (*FLAGS, CACHE)} | {0x9C3E}
+    accesses = [event for event in baseline['accesses'] if event['address'] in watched]
+    flag_accesses = [event for event in accesses if event['address'] - 0xC000 in FLAGS]
+    assert flag_accesses and all(event['kind'] == 'read' for event in flag_accesses)
+    cache_accesses = [event for event in accesses if event['address'] == 0xC000 + CACHE]
+    assert [(event['frame'], event['kind'], event['PC'], event['count']) for event in cache_accesses] == [
+        (frame, 'write', 0x9DF8, 1) for frame in (2, 8, 9, 10, 17, 18, 19)]
+    stack_accesses = [event for event in accesses if event['address'] == 0x9C3E]
+    assert {(event['kind'], event['PC']) for event in stack_accesses} == {('write', 0x9AF6), ('read', 0x9C07)}
+    assert sum(event['count'] for event in stack_accesses if event['kind'] == 'write') == 44
+    return dict(passed=True, frames=evidence, interface_accesses=accesses,
+                changed_input_offsets=FLAGS, assigned_bit=3,
+                original_instruction_bytes=instructions,
+                cached_Flags_offset=CACHE, mission_state_and_watched_accesses_equal=True,
+                original_disk_sha256=baseline['disk_sha256'], original_ROM_executed=True,
+                input_ports_only_after_flag_preparation=True, assembly_executed=False, native_execution=False)
+
+
+def inspect_preserved_words():
+    from CheckInterfaceBit3Purchases import observe
+
+    pattern = bytes.fromhex('3581e2496cb7da04')
+    offset = UNKNOWN.start - 0x8000
+
+    def run_profile(words):
+        frames = []
+
+        def observe_cycle(cpu, mouse, basic):
+            assert bytes(cpu.memory[UNKNOWN.start:UNKNOWN.stop]) == bytes(len(words))
+            cpu.memory.banks[2][offset:offset + len(words)] = words
+
+            def cycle(machine, pointer, _, rom):
+                return follow(machine, pointer, rom, expected_words=words)
+
+            result, snapshots = observe(cpu, mouse, None, basic, cycle, 0, frame_count=22)
+            frames.extend(snapshots)
+            return result
+
+        return inspect(observe_cycle), frames
+
+    baseline, left = run_profile(bytes(len(pattern)))
+    changed, right = run_profile(pattern)
+    assert baseline.pop('untouched_words') == bytes(len(pattern)).hex()
+    assert changed.pop('untouched_words') == pattern.hex()
+    assert baseline == changed
+    evidence = []
+    for event, before, after in zip(baseline['frames'], left, right, strict=True):
+        assert {k: v for k, v in before.items() if k != 'banks'} == {
+            k: v for k, v in after.items() if k != 'banks'}, event
+        for bank, (original, variant) in enumerate(zip(before['banks'], after['banks'], strict=True)):
+            expected = (original[:offset] + pattern + original[offset + len(pattern):]
+                        if bank == 2 else original)
+            assert expected == variant, (event, bank)
+        evidence.append(event | dict(instructions=before['steps'], path_sha256=before['path_sha256'],
+                                     io_sha256=before['io_sha256']))
+    writes = [event for event in baseline['accesses']
+              if event['frame'] == 17 and event['kind'] == 'write'
+              and event['address'] in OFFER]
+    assert {event['address'] for event in writes} == set(OFFER) - set(UNKNOWN), writes
+    return dict(passed=True, original_disk_sha256=baseline['disk_sha256'],
+                prepared_bank=2, prepared_addresses=list(UNKNOWN), prepared_bytes=pattern.hex(),
+                frames=evidence, cancellation_offer_writes=writes,
+                intermediate_cpu_accesses=0, equal_cpu_state_paths_ports_and_remaining_RAM=True,
+                original_ROM_executed=True, input_ports_only_after_preparation=True,
+                assembly_executed=False, native_execution=False)
+
+
 if __name__ == '__main__':
-    evidence = inspect()
-    report = opening.ROOT / 'Tools/Disasm/Reports/MissionMouseCycleVerification.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--interface-bit3', action='store_true')
+    mode.add_argument('--preserved-words', action='store_true')
+    args = parser.parse_args()
+    if args.interface_bit3:
+        evidence = inspect_interface_bit3()
+        filename = 'MissionMouseInterfaceBit3Verification.json'
+    elif args.preserved_words:
+        evidence = inspect_preserved_words()
+        filename = 'MissionMousePreservedWordsVerification.json'
+    else:
+        evidence = inspect()
+        filename = 'MissionMouseCycleVerification.json'
+    report = opening.ROOT / 'Tools/Disasm/Reports' / filename
     report.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print('Проверено принятие и расторжение миссии мышью после ROM-загрузки')

@@ -46,7 +46,11 @@ def name_operands(region,address,operation):
     return operation
 
 
+from IntroPhysicalParameters import LOOKUP_OPERANDS
+
 variables='\n                module IntroLookupState\n'
+for address, (name, note) in LOOKUP_OPERANDS.items():
+    variables += f'{name:<16}equ #{address + 1:04X}'.ljust(80) + f'; {note}\n'
 variables+=('SavedSP'.ljust(16)+'equ #6BBD').ljust(80)+'; исходный операнд LD SP,nn в PresentLookupTexture\n'
 variables+='                endmodule\n'
 constants='\n                module IntroLookupConst\n'

@@ -21,9 +21,9 @@
                 ;   I, IM и IFF сохраняются, SP равен входному SP+2
                 ;   банки 2 и 1 содержат таблицу #8000..#FFFF, выбран банк 1 полным байтом управления #11
                 ; Corrupt:
-                ;   HL, DE, BC, AF, IX, IYL, R, банки 2 и 1, изменяемые операнды #6786, #678E, #6793, #679E, два байта под SP, управление 7FFD и SP
+                ;   HL, DE, BC, AF, IX, IYL, R, банки 2 и 1, ParameterPtr, IndexOpcode, CoordStep, CoordOrigin, два байта под SP, управление 7FFD и SP
                 ; Note:
-                ;   источник параметров читается 63 раза в обоих вариантах, операнд #6786 в конце равен исходному HL+63
+                ;   источник параметров читается 63 раза в обоих вариантах, ParameterPtr в конце равен исходному HL+63
                 ;   A заменяет второй байт инструкции с префиксом FD по #678D, другие коды входным договором не разрешены
                 ;   параметр с номером j=1..63 задаёт шаг 4*j и начало #4000-#100*j
                 ;   старшие байты 128 последовательных сумм записываются в #8000..#807F, эта область является рабочей
@@ -32,56 +32,60 @@
                 ;   два прохода по #8100..#FFFF заменяют пару только при втором байте #FF, в том числе при исходном параметре #FF
                 ;   пара берётся со следующей страницы с тем же младшим адресом, для #FFFE это ROM по #00FE..#00FF
                 ;   два прохода не гарантируют исчезновения всех маркеров #FF, конечный A зависит от ROM
-                ;   конечные операнды #6793=#00FC и #679E=#0100, #678E сохраняет входной код, под входным SP остаётся BC=#0100
+                ;   в конце CoordStep=#00FC и CoordOrigin=#0100, IndexOpcode сохраняет входной код, под входным SP остаётся BC=#0100
                 ;   счёт M1 равен 786760+8*g, где g суммарное число перенесённых пар в двух проходах
                 ;   R увеличивает младшие семь битов на число M1 modulo 128, старший сохраняется
                 ;   36 сценариев проверили оба кода, три страницы координат, исходный поток и постоянные #00/#FF, два ROM
                 ;   проверены все физические банки и регистры кроме времени, полный перебор входов, IRQ и нативный показ не заявлены
                 ; -----------------------------------------
                 ; настройка указателя параметров и варианта изменения регистра IYL в теле цикла
-Entry:          LD (#6786), HL
-                LD (#678E), A
+Entry:          LD (IntroLookupState.ParameterPtr), HL
+                LD (IntroLookupState.IndexOpcode), A
                 CALL Intro.SelectIntroPage.Entry
                 LD HL, #0000
-                LD (#6793), HL
+                LD (IntroLookupState.CoordStep), HL
                 LD HL, #4000
-                LD (#679E), HL
+                LD (IntroLookupState.CoordOrigin), HL
                 ; заполнение области #8000..#FFFF маркером #FF, начальный байт и ещё #7FFF байтов через LDIR
                 LD HL, #8000
                 LD BC, #7FFF
                 LD A, C
                 CALL Intro.FillForward.Entry
                 LD B, #3F
-NextParameter:  PUSH BC
+.NextParameter  PUSH BC
+                assert $ + 1 == IntroLookupState.ParameterPtr
                 LD HL, #2121
                 LD A, (HL)
                 INC HL
-                LD (#6786), HL
+                LD (IntroLookupState.ParameterPtr), HL
+                assert $ + 1 == IntroLookupState.IndexOpcode
                 LD IYL, A
                 LD BC, #8000
+                assert $ + 1 == IntroLookupState.CoordStep
                 LD DE, #0000
                 ; расчёт следующего шага координат, DE увеличивается на четыре
                 INC E
                 INC E
                 INC E
                 INC DE
-                LD (#6793), DE
+                LD (IntroLookupState.CoordStep), DE
+                assert $ + 1 == IntroLookupState.CoordOrigin
                 LD HL, #4000
                 DEC H
-                LD (#679E), HL
+                LD (IntroLookupState.CoordOrigin), HL
                 ; создание 128 старших байтов последовательности HL с шагом DE
-Accumulate:     LD A, H
+.Accumulate     LD A, H
                 LD (BC), A
                 ADD HL, DE
                 INC C
                 BIT 7, C
-                JP Z, Intro.BuildTextureLookup.Accumulate                       ; переход, если ещё не записаны 128 координат
+                JP Z, .Accumulate                                               ; переход, если ещё не записаны 128 координат
 
 
                 LD BC, #6400
                 LD IX, #6440
                 ; поиск двух координат в одной таблице со сдвигом индексов на 64
-StoreLookup:    LD H, #80
+.StoreLookup    LD H, #80
                 LD A, (BC)
                 LD L, A
                 SRL L
@@ -99,18 +103,18 @@ StoreLookup:    LD H, #80
                 LD (DE), A
                 INC IXL
                 INC C
-                JR NZ, Intro.BuildTextureLookup.StoreLookup                     ; переход, если ещё не обработаны все 256 индексов исходной таблицы
+                JR NZ, .StoreLookup                                             ; переход, если ещё не обработаны все 256 индексов исходной таблицы
 
 
                 POP BC
-                DJNZ Intro.BuildTextureLookup.NextParameter
+                DJNZ .NextParameter
 
                 LD IXL, #02
-BeginGapPass:   LD HL, #8100
-CheckGap:       INC L
+.BeginGapPass   LD HL, #8100
+.CheckGap       INC L
                 LD A, (HL)
                 CP #FF
-                JR NZ, Intro.BuildTextureLookup.NextPair                        ; переход, если второй байт записи уже отличается от #FF
+                JR NZ, .NextPair                                                ; переход, если второй байт записи уже отличается от #FF
 
 
                 ; восстановление пропуска парой байтов из следующей страницы таблицы
@@ -122,13 +126,13 @@ CheckGap:       INC L
                 LD (HL), E
                 INC L
                 LD (HL), D
-NextPair:       INC HL
+.NextPair       INC HL
                 BIT 7, H
-                JR NZ, Intro.BuildTextureLookup.CheckGap                        ; переход, если адрес таблицы ещё не переполнил #FFFF
+                JR NZ, .CheckGap                                                ; переход, если адрес таблицы ещё не переполнил #FFFF
 
 
                 DEC IXL
-                JR NZ, Intro.BuildTextureLookup.BeginGapPass                    ; переход, если остался второй проход заполнения пропусков
+                JR NZ, .BeginGapPass                                            ; переход, если остался второй проход заполнения пропусков
 
 
                 RET

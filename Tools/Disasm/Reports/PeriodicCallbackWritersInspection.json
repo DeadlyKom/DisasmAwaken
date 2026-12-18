@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "producer_sha256": "4122c6d3132429a071b48ffc32ba0caee06dfe151da0a42e15456a106e107fcd",
+  "producer_sha256": "5d8c1dfbd0d394ecddb0b28a8d285494f5c0d310f12988e89a50c8de298d8776",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
-  "original_instruction_positions_checked": 2529,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+  "original_instruction_positions_checked": 50959,
   "all_direct_absolute_LD_store_positions_checked": 2514,
   "target_bytes": [
     39561,
@@ -101,6 +101,213 @@
     55946
   ],
   "upper_alias_direct_store_matches": [],
+  "adjacent_deferred_callback_request_operands": {
+    "original_instruction_positions_checked": 50959,
+    "fixed_code_bank": 5,
+    "possible_mirror_addresses": [
+      59627,
+      63703
+    ],
+    "explicit_operand_matches": [
+      {
+        "region": "Station",
+        "PC": 26572,
+        "mode": "write",
+        "target": 26859
+      },
+      {
+        "region": "Station",
+        "PC": 26766,
+        "mode": "immediate_word",
+        "target": 26858
+      },
+      {
+        "region": "Station",
+        "PC": 26833,
+        "mode": "write",
+        "target": 26859
+      },
+      {
+        "region": "Station",
+        "PC": 30883,
+        "mode": "immediate_word",
+        "target": 30934
+      },
+      {
+        "region": "Station",
+        "PC": 30915,
+        "mode": "write",
+        "target": 30935
+      },
+      {
+        "region": "Station",
+        "PC": 31285,
+        "mode": "write",
+        "target": 26859
+      },
+      {
+        "region": "Station",
+        "PC": 31349,
+        "mode": "write",
+        "target": 26859
+      },
+      {
+        "region": "Station",
+        "PC": 31430,
+        "mode": "write",
+        "target": 30935
+      },
+      {
+        "region": "Station",
+        "PC": 31587,
+        "mode": "write",
+        "target": 30935
+      },
+      {
+        "region": "Station",
+        "PC": 31682,
+        "mode": "write",
+        "target": 30935
+      },
+      {
+        "region": "Station",
+        "PC": 31846,
+        "mode": "write",
+        "target": 30935
+      },
+      {
+        "region": "Station",
+        "PC": 31888,
+        "mode": "write",
+        "target": 30935
+      },
+      {
+        "region": "Station",
+        "PC": 32010,
+        "mode": "write",
+        "target": 30935
+      },
+      {
+        "region": "Station",
+        "PC": 32054,
+        "mode": "write",
+        "target": 30935
+      },
+      {
+        "region": "Station",
+        "PC": 32292,
+        "mode": "write",
+        "target": 26859
+      }
+    ],
+    "checked_request_writers": [
+      {
+        "PC": 26572,
+        "target": 26859,
+        "consumer": 26858,
+        "value": 1,
+        "checked_prefix_start": 26570,
+        "path": "Source/Station/ShipModelChoice.asm"
+      },
+      {
+        "PC": 26833,
+        "target": 26859,
+        "consumer": 26858,
+        "value": 0,
+        "checked_prefix_start": 26828,
+        "path": "Source/Station/RefreshShipPanels.asm"
+      },
+      {
+        "PC": 31285,
+        "target": 26859,
+        "consumer": 26858,
+        "value": 1,
+        "checked_prefix_start": 31283,
+        "path": "Source/Station/SelectSaleMode.asm"
+      },
+      {
+        "PC": 31349,
+        "target": 26859,
+        "consumer": 26858,
+        "value": 1,
+        "checked_prefix_start": 31347,
+        "path": "Source/Station/SelectPurchaseMode.asm"
+      },
+      {
+        "PC": 32292,
+        "target": 26859,
+        "consumer": 26858,
+        "value": 1,
+        "checked_prefix_start": 32290,
+        "path": "Source/Station/ResetShipPanelSelection.asm"
+      },
+      {
+        "PC": 30915,
+        "target": 30935,
+        "consumer": 30934,
+        "value": 0,
+        "checked_prefix_start": 30909,
+        "path": "Source/Station/RefreshVariantPanel.asm"
+      },
+      {
+        "PC": 31430,
+        "target": 30935,
+        "consumer": 30934,
+        "value": 1,
+        "checked_prefix_start": 31428,
+        "path": "Source/Station/OpenMapPanelGroup.asm"
+      },
+      {
+        "PC": 31587,
+        "target": 30935,
+        "consumer": 30934,
+        "value": 1,
+        "checked_prefix_start": 31585,
+        "path": "Source/Station/ToggleStoredMapPoint.asm"
+      },
+      {
+        "PC": 31682,
+        "target": 30935,
+        "consumer": 30934,
+        "value": 1,
+        "checked_prefix_start": 31680,
+        "path": "Source/Station/ToggleSecondaryMapPoint.asm"
+      },
+      {
+        "PC": 31846,
+        "target": 30935,
+        "consumer": 30934,
+        "value": 1,
+        "checked_prefix_start": 31844,
+        "path": "Source/Station/ClearSecondaryMapPoints.asm"
+      },
+      {
+        "PC": 31888,
+        "target": 30935,
+        "consumer": 30934,
+        "value": 1,
+        "checked_prefix_start": 31886,
+        "path": "Source/Station/CycleStoredMapPoint.asm"
+      },
+      {
+        "PC": 32010,
+        "target": 30935,
+        "consumer": 30934,
+        "value": 1,
+        "checked_prefix_start": 32008,
+        "path": "Source/Station/CenterCurrentMapPoint.asm"
+      },
+      {
+        "PC": 32054,
+        "target": 30935,
+        "consumer": 30934,
+        "value": 1,
+        "checked_prefix_start": 32052,
+        "path": "Source/Station/SelectSecondaryListCursor.asm"
+      }
+    ],
+    "other_indirect_writers_and_callback_lifetimes_exhausted": false
+  },
   "all_registered_phases_scanned_for_upper_alias": true,
   "writer_count": 9,
   "fixed_empty_writer_count": 7,

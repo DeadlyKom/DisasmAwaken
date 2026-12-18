@@ -1,0 +1,4921 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "unchanged_original_save_sectors": true,
+  "subscriber_physical_bank": 0,
+  "subscriber_cpu_range": [
+    57572,
+    57954
+  ],
+  "subscriber_sha256": "a17db901454ae1994b8da6620f336fe75b01c65123a6e3556be96977c3223243",
+  "profiles": [
+    {
+      "file": "SAVE0",
+      "passed": true,
+      "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "original_opening_report_sha256": "8b179e54e091493bc90e41473d7760958572ab50bd0e841f9009eb4476d9f513",
+      "calls": [
+        {
+          "frame": 4,
+          "command": 10,
+          "A": 63,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 8,
+          "A": 16,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 5,
+          "A": 255,
+          "key_length": 9
+        }
+      ],
+      "events": [
+        {
+          "frame": 4,
+          "PC": 29879,
+          "bank": 5
+        },
+        {
+          "frame": 4,
+          "PC": 29945,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 27992,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 49152,
+          "bank": 1
+        }
+      ],
+      "frames": [
+        {
+          "frame": 1,
+          "pointer": [
+            144,
+            62
+          ],
+          "buttons": 255,
+          "steps": 13356,
+          "path_sha256": "65f3c15fa2e334a92ad243c22b5c3212bdccd1fd0493279b72551fd2656fe56e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "8ff93c5d008a64cb1b850ee9ef3767660e359a0751f2ee428aa84fd04612a0cd",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            59,
+            7,
+            66,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57835484,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "633b9078e13ebed2b6b058c346a41b0d5a76cbeb097794aca76a23ca71ab66aa",
+            "ef799aef90dc1520d3e519dcc607b28a923e2349f8ebd45b00c9a389a6392c4f",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "0eb338d0779133dc15376ba00ce98d62367781f67d65371db2e1b398a50acb0c",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 2,
+          "pointer": [
+            144,
+            62
+          ],
+          "buttons": 255,
+          "steps": 11332,
+          "path_sha256": "fc5a441e53f5c53837f2b62ab12fd41df38da880bab2f1f0444103fddd082068",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "8ff93c5d008a64cb1b850ee9ef3767660e359a0751f2ee428aa84fd04612a0cd",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            21,
+            7,
+            66,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57890466,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "9501746eaba59c120808c3fd72996242a6b5196d32bbaaf7e5a66fcc16a980a4",
+            "1a218fbf96a4d229eb9d067ddddae0eb819f8c5a111bb765b9eb660c2da77268",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "4200d1e42a47249a1ebf25cdfa3f54402d8612b194350c08ac5aee6d217c6bbb",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 3,
+          "pointer": [
+            144,
+            62
+          ],
+          "buttons": 255,
+          "steps": 15024,
+          "path_sha256": "4bed6a564e5e5d731658994fc94ddf76157d77b8e7eb0924794fe9afa2514a4e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "8ff93c5d008a64cb1b850ee9ef3767660e359a0751f2ee428aa84fd04612a0cd",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            91,
+            7,
+            66,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57960020,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "3ad8d38bc108f177b47abbf0bb8776c66ec1c18057872bb6071e6230ae9db187",
+            "0577eb31ed5ac91c220e91a0e2b7603d280b28339d414a94c338a9a57a31cfd8",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "4200d1e42a47249a1ebf25cdfa3f54402d8612b194350c08ac5aee6d217c6bbb",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 4,
+          "pointer": [
+            144,
+            62
+          ],
+          "buttons": 253,
+          "steps": 193825,
+          "path_sha256": "33c19f5c5d7ae8d94da7678f6d578b27ef6913fe4dd385f3989ec5ddd8f1925b",
+          "sectors": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              57,
+              10
+            ],
+            [
+              57,
+              11
+            ]
+          ],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "8ff93c5d008a64cb1b850ee9ef3767660e359a0751f2ee428aa84fd04612a0cd",
+          "registers": [
+            0,
+            68,
+            0,
+            16,
+            0,
+            44,
+            117,
+            52,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            1,
+            55,
+            66,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            59494490,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "ddbb6c12eb5779d83128438c2c5b17a1dfde767dd5c560abcd4fbda863abbf20",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "0b280e3cb65366c702beebb126b43ff9f53c31fa2785858aa1a4b7023ac9a518",
+            "3b12cc6d388a8810b9bff27c450ba434f450d75ed1e603bd8113631cfc4d696d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "4afc93853eeb27e99d80635603a80f8684fb37f44e34413bf4d92cfbbc448594",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 5,
+          "pointer": [
+            144,
+            62
+          ],
+          "buttons": 255,
+          "steps": 238832,
+          "path_sha256": "fdc7d2cfc196122653c8e334eae9f492dc1f2fbaf9eb0f77e11c4259a9dc8130",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "5e20839f5d1337a3b2b65850b2e626a04ed8b74952ad7aa04aea2b3bf9a1af74",
+          "registers": [
+            0,
+            84,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            114,
+            7,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61105055,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "1b03bbd5b67b9ca79879e1f9c64cf89585e2cd709160635d0444d98c650adfc4",
+            "f7b2b9585dc7676627373ad2df09af27afc2bc08d8ab7c70805fd0b432f49f85",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "a9800ac0040e3370903846a194445c980dd5f1786e086f9289e0babbe4fd640d",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e5f8cd4f19bd291ac665f24e02299b4129f096d560b808101200619681cc1493"
+          ]
+        },
+        {
+          "frame": 6,
+          "pointer": [
+            144,
+            62
+          ],
+          "buttons": 255,
+          "steps": 15076,
+          "path_sha256": "c5b928b6bd7af0d9cbd70dd666a2270dede8b8fd9a9302dc40a1f4a0dbd7d71b",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "5e20839f5d1337a3b2b65850b2e626a04ed8b74952ad7aa04aea2b3bf9a1af74",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            108,
+            7,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61174754,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "06359dcfff89a69fc7ac81e9279f70ff19e2dfd2b4ab9095d5c0f5f82f4748ea",
+            "d34214d16efad65a78dccdc9ecf19903fd5ea83df1da84a1137eeeb762976dc7",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "580dbc96b07b67c62d5e2ed4ede3e2f703725c9fdf1b6f137da2f19359991ee7",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e5f8cd4f19bd291ac665f24e02299b4129f096d560b808101200619681cc1493"
+          ]
+        },
+        {
+          "frame": 7,
+          "pointer": [
+            144,
+            62
+          ],
+          "buttons": 255,
+          "steps": 15171,
+          "path_sha256": "9ce33457f16804a1bcafe94ea47efffabfe8560be713b2e8cdbdc6f8753da11d",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "5e20839f5d1337a3b2b65850b2e626a04ed8b74952ad7aa04aea2b3bf9a1af74",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            69,
+            7,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61245092,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "dc13f583a831fc1da88bf6e044fa5c6478e76885623190e70dd86742c89d6686",
+            "13bf3d95d4244034de3ccccf75a00ca46b54d5d1c9f3e0443a87d625ca10562c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "580dbc96b07b67c62d5e2ed4ede3e2f703725c9fdf1b6f137da2f19359991ee7",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e5f8cd4f19bd291ac665f24e02299b4129f096d560b808101200619681cc1493"
+          ]
+        },
+        {
+          "frame": 8,
+          "pointer": [
+            144,
+            62
+          ],
+          "buttons": 255,
+          "steps": 15023,
+          "path_sha256": "49d8097fc4e1cd65ebc4551a520131a1cd786e367ce0cede5386ce063d1db4fd",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "5e20839f5d1337a3b2b65850b2e626a04ed8b74952ad7aa04aea2b3bf9a1af74",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            10,
+            7,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61314642,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "4fc938adfd0572a8cfe17a68918f0e3d7139066d257b7e2c589ea013e3d29974",
+            "4b882c6465983dfe99d63b553d45f8636a89874de3325b977c4817b886815d6b",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "580dbc96b07b67c62d5e2ed4ede3e2f703725c9fdf1b6f137da2f19359991ee7",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e5f8cd4f19bd291ac665f24e02299b4129f096d560b808101200619681cc1493"
+          ]
+        },
+        {
+          "frame": 9,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15642,
+          "path_sha256": "0e11ddf1d9e2927e041172aa607c3abcce506f92e3be9558e29020dc345f4e57",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "3ada7ad003796d6a4cb58040d67d9ecefe9d53bdab27ada5946b17ff8671e448",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            113,
+            7,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61388548,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "06a9339eb790d48e5ffb2b31b50785b3460972dcf49c10ef8179ca0dedf7cff7",
+            "68b4cea2a0f74149103e92ad31ab49c0d66ae50d36d0329b6dd9ecb31aca0e5c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "a1334d8bfb71fd21abb9bb07c31bfb60cfb5e22522d4dbf549ffea51666cf427",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e5f8cd4f19bd291ac665f24e02299b4129f096d560b808101200619681cc1493"
+          ]
+        },
+        {
+          "frame": 10,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 253,
+          "steps": 44318,
+          "path_sha256": "0d8c58350413ec1663f7eae19e1124153a025ed68b099d6210a14ad46f539802",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "0b9048a1a7a690dd2580f4297f919d424495ab3fbc84dfb1a57a2e03e2abe298",
+          "registers": [
+            3,
+            0,
+            0,
+            87,
+            0,
+            3,
+            122,
+            196,
+            241,
+            45,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            2,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61596326,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0204e7d458660629b55a5b481a0101e1ca87b3e5c1d3e58e5bcea06b863abfce",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "ca68319ebf5e7139c46c8a0973b3fdbc924dbcbfb2d7d3492a084eb713185690",
+            "472e724569ebd5db27e6613b1e32ba4d1e2c1751377e2b3fcefbd59bb3e1ea4d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "7dc7d1fc67c725c3b4136ec7344a71694071cc04980f0b385762b0ae6749b027",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e5f8cd4f19bd291ac665f24e02299b4129f096d560b808101200619681cc1493"
+          ]
+        },
+        {
+          "frame": 11,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 31673,
+          "path_sha256": "36c043c0f90634de75fc6388f47a3d51ab8c20a56371cbc940583a60aae4ec61",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "3ada7ad003796d6a4cb58040d67d9ecefe9d53bdab27ada5946b17ff8671e448",
+          "registers": [
+            9,
+            141,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            49,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61757429,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "acc2ce6d0011d78916e850efc54d6028ef723cee78e56603092e64d32da77d46",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "41c132c8c50fe017b3703b98e8b06e5f73d2874355e59654f26cea62714c8b8d",
+            "ba627059a25cdf4086d9f4eadd67bea0b97aaac65644fb3dcdb46a0379380e69",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "16f2d88d6a71228f1c4bbe7b6a258f97a68bf4ccf3d7b2950a20920eb3573b9f",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e5f8cd4f19bd291ac665f24e02299b4129f096d560b808101200619681cc1493"
+          ]
+        },
+        {
+          "frame": 12,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 443869,
+          "path_sha256": "e9a8683dc5fa80e19d280097365a6d07d2e00e7198bbd18842e65be190abcf88",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "9a90c1be142dd05a6623823374b2aca89bcf4b1c0343c84835032594da9e83c5",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            41,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64852363,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "d353a591ba6ee2aaeebd99d7bb1e09f537d4d0c78c73999c0466ee98cbbb8629",
+            "8a37e909b9e3b947b561151647ef3084642a58146bb2e648ec8d4a0ab74e43f5",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "09b26edc3fb964335146c90acb1368accc120a96e6748bc254ac4efbdad36e23",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 13,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 4283,
+          "path_sha256": "f3ce574791147448c82ac2ee939c03d48b39d04866b9032a5f7c3a3f2f9f2ad1",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "9a90c1be142dd05a6623823374b2aca89bcf4b1c0343c84835032594da9e83c5",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            122,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64878972,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "3decd3ddf6ad532e8c33e980713f34f7d25bab2cac89755e44d4d234ad2dc3af",
+            "1d44e0fce2d92cf9a0b03f67ce45ae9a79737513ee1719d974fbdfe01528c53d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "0b59aaf9f11746e9c545bc89a2d7e6b09ba6005625bc5db056835196aca2475b",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 14,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15091,
+          "path_sha256": "02e4db81bef2b13af9a11f1b5a5e058ff71e76a40e0233351162ca8db9eb44a9",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "9a90c1be142dd05a6623823374b2aca89bcf4b1c0343c84835032594da9e83c5",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            3,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64948750,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "49ef0d058fbbfc065c467038c6814c677ca7661323f2cf1da285a4738275e0db",
+            "7ba0d13b2bfb44731c18adc655c90ce1e1b988c2609a214aa7abdda771c2d129",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "652bbda7975b1d51300b393b8cd6a53dbdb17ed7ba070402460b674fce446947",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        }
+      ],
+      "transferred_bytes": 512,
+      "transferred_sha256": "cf3886691e1c91fc6e52a89366bc07965e71eca19a4c4deaf3acbc3c1837e610",
+      "sectors": [
+        [
+          57,
+          10
+        ],
+        [
+          57,
+          11
+        ]
+      ],
+      "marker_passes": [
+        {
+          "frame": 12,
+          "codes": [
+            [
+              39331,
+              0
+            ],
+            [
+              39332,
+              0
+            ],
+            [
+              39333,
+              1
+            ],
+            [
+              39334,
+              1
+            ],
+            [
+              39335,
+              1
+            ],
+            [
+              39336,
+              1
+            ],
+            [
+              39337,
+              1
+            ],
+            [
+              39338,
+              1
+            ],
+            [
+              39339,
+              1
+            ],
+            [
+              39340,
+              1
+            ],
+            [
+              39341,
+              0
+            ],
+            [
+              39342,
+              129
+            ]
+          ],
+          "markers": [
+            {
+              "key_address": 39299,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39303,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39307,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39311,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39315,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39319,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39323,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39327,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            }
+          ],
+          "screen_unchanged": true
+        }
+      ],
+      "subscriber_accesses": [],
+      "input_ports_only": true,
+      "original_ROM_executed": true,
+      "native_execution": false,
+      "assembly_executed": false
+    },
+    {
+      "file": "SAVE1",
+      "passed": true,
+      "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "original_opening_report_sha256": "8b179e54e091493bc90e41473d7760958572ab50bd0e841f9009eb4476d9f513",
+      "calls": [
+        {
+          "frame": 4,
+          "command": 10,
+          "A": 63,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 8,
+          "A": 11,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 5,
+          "A": 255,
+          "key_length": 9
+        }
+      ],
+      "events": [
+        {
+          "frame": 4,
+          "PC": 29879,
+          "bank": 5
+        },
+        {
+          "frame": 4,
+          "PC": 29945,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 27992,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 49152,
+          "bank": 1
+        }
+      ],
+      "frames": [
+        {
+          "frame": 1,
+          "pointer": [
+            144,
+            70
+          ],
+          "buttons": 255,
+          "steps": 13374,
+          "path_sha256": "d051a21665ab8c21156cd2765b88739e227b445ff64d35e0cd3bf94ac1bf0430",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "6b92dd3f4260a0a0a458754afcdd92b80cdd94071c815d37945a507d83df4068",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            77,
+            8,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57835554,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "870de6af609bf0cf39cdc348bc06a40e3e049e7add84fd9934dd609dfdf63daf",
+            "ef799aef90dc1520d3e519dcc607b28a923e2349f8ebd45b00c9a389a6392c4f",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "8de70dc9b302bb24d35654e475e1bd49cd6f4e469569982288e2e7ea15e2136d",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 2,
+          "pointer": [
+            144,
+            70
+          ],
+          "buttons": 255,
+          "steps": 11315,
+          "path_sha256": "d8d15f7ebf51714b3dd2160c46aa60b734a32577f85867e3a41d820019ee3361",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "6b92dd3f4260a0a0a458754afcdd92b80cdd94071c815d37945a507d83df4068",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            22,
+            8,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57890468,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "7b7caad6c7f95b77290260f79fd042b2a18e6069d2ccf008b661a80cc54f2c6f",
+            "1a218fbf96a4d229eb9d067ddddae0eb819f8c5a111bb765b9eb660c2da77268",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "fe4ad4a18e36e87fe90fd6cf9f9105014fb2efb6fd317fccdf2bac7f86ae5257",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 3,
+          "pointer": [
+            144,
+            70
+          ],
+          "buttons": 255,
+          "steps": 15023,
+          "path_sha256": "49d8097fc4e1cd65ebc4551a520131a1cd786e367ce0cede5386ce063d1db4fd",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "6b92dd3f4260a0a0a458754afcdd92b80cdd94071c815d37945a507d83df4068",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            91,
+            8,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57960018,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "134759e704fc4ca49f27beb1f21a99707c5402488a170a6246c8eaa9a110d70d",
+            "0577eb31ed5ac91c220e91a0e2b7603d280b28339d414a94c338a9a57a31cfd8",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "fe4ad4a18e36e87fe90fd6cf9f9105014fb2efb6fd317fccdf2bac7f86ae5257",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 4,
+          "pointer": [
+            144,
+            70
+          ],
+          "buttons": 253,
+          "steps": 191747,
+          "path_sha256": "7c1edf74d208227f3b209ac9ffd98c8bac66698351006b0509839c8fe74ba203",
+          "sectors": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              56,
+              16
+            ],
+            [
+              57,
+              1
+            ]
+          ],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "6b92dd3f4260a0a0a458754afcdd92b80cdd94071c815d37945a507d83df4068",
+          "registers": [
+            1,
+            68,
+            0,
+            11,
+            0,
+            44,
+            117,
+            52,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            112,
+            55,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            59474535,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "ddbb6c12eb5779d83128438c2c5b17a1dfde767dd5c560abcd4fbda863abbf20",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "a5ee24b73e34a794eb9bb81466a74f88b2ee94510736701e38addf0d208670d0",
+            "3b12cc6d388a8810b9bff27c450ba434f450d75ed1e603bd8113631cfc4d696d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "9d8013ac5eaab3f550113d3d460d3e178ff6abc4ea9bd86e406aebae6e47ca7b",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 5,
+          "pointer": [
+            144,
+            70
+          ],
+          "buttons": 255,
+          "steps": 243025,
+          "path_sha256": "069ecd4cfb515ade1fabf153f283efa7d04007ce314969a364f4bafedff99447",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "db17baa7cf8197772cc077f49c084a6e9137e75a06a507965dfb7ecfad359559",
+          "registers": [
+            0,
+            84,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            32,
+            8,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61104944,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "ec4bc9f75dcfe84db49bc361db6111e7ae3cb9fdf6840ab298f4a1e1cb228406",
+            "d34214d16efad65a78dccdc9ecf19903fd5ea83df1da84a1137eeeb762976dc7",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "82eac4c9db5496004108d13f9d98b627852d658d84ea2540ad16c5acd2c1bc4e",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e9459fc9e8755cd76caec5e42ec77ac670dbcb404d18728153a91767b85f148c"
+          ]
+        },
+        {
+          "frame": 6,
+          "pointer": [
+            144,
+            70
+          ],
+          "buttons": 255,
+          "steps": 15151,
+          "path_sha256": "f2a6b1c91794c35f2c817264d51ab5ca5e63d11c385ee43d7644bb6675fcbc2e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "db17baa7cf8197772cc077f49c084a6e9137e75a06a507965dfb7ecfad359559",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            101,
+            8,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61175202,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "421995f5cd5a1507763b82c87d15584dc741a98ce12738c3a771053ed37211fa",
+            "13bf3d95d4244034de3ccccf75a00ca46b54d5d1c9f3e0443a87d625ca10562c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "1d6c91ab92559347e803c12e11248496a7eda3641378cdde5308ab403849e351",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e9459fc9e8755cd76caec5e42ec77ac670dbcb404d18728153a91767b85f148c"
+          ]
+        },
+        {
+          "frame": 7,
+          "pointer": [
+            144,
+            70
+          ],
+          "buttons": 255,
+          "steps": 15024,
+          "path_sha256": "4bed6a564e5e5d731658994fc94ddf76157d77b8e7eb0924794fe9afa2514a4e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "db17baa7cf8197772cc077f49c084a6e9137e75a06a507965dfb7ecfad359559",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            43,
+            8,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61244756,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "afba86b971e11a8dc87428321be0ee5fb5432a8e6ccda6921dbddf6c5b0682a0",
+            "4b882c6465983dfe99d63b553d45f8636a89874de3325b977c4817b886815d6b",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "1d6c91ab92559347e803c12e11248496a7eda3641378cdde5308ab403849e351",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e9459fc9e8755cd76caec5e42ec77ac670dbcb404d18728153a91767b85f148c"
+          ]
+        },
+        {
+          "frame": 8,
+          "pointer": [
+            144,
+            70
+          ],
+          "buttons": 255,
+          "steps": 15095,
+          "path_sha256": "8914b307ce38cca12b7a3de8bcd6fc763913de7714ff5c21e6d104ac861f85a8",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "db17baa7cf8197772cc077f49c084a6e9137e75a06a507965dfb7ecfad359559",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            56,
+            8,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61314531,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "e41d7975f9894599b0ac634127ffce88bf7c1637df50779b5d5bb0bf70cd878b",
+            "68b4cea2a0f74149103e92ad31ab49c0d66ae50d36d0329b6dd9ecb31aca0e5c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "1d6c91ab92559347e803c12e11248496a7eda3641378cdde5308ab403849e351",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e9459fc9e8755cd76caec5e42ec77ac670dbcb404d18728153a91767b85f148c"
+          ]
+        },
+        {
+          "frame": 9,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15719,
+          "path_sha256": "d14307c11ee785371ccdbed57f1eea4b14471184233ebd7b0658822a828f324f",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "a0947f73fb421c764deb46bf28ea3f641c800d133fecf7e3fbdb98c69364c5b8",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            108,
+            8,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61389002,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "5ee455853ba4dd27f63f84a2598870719427467b1c39f68e50a035faf489c4c1",
+            "906e693e2022883f3889b2401dd08ebb36fdc00e862fc2034b0cb0f699dabaee",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "fac365c6e4634780a50fd5393f698129382e52d6b4bba43a5555384c77646680",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e9459fc9e8755cd76caec5e42ec77ac670dbcb404d18728153a91767b85f148c"
+          ]
+        },
+        {
+          "frame": 10,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 253,
+          "steps": 44365,
+          "path_sha256": "9912d50b73f9e0a95232bc15ea3a4152ededf7e5577de90d9ea13a02095b654c",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "704d7dfcd8cba72d65b308c4c038c8a926d38ec6615d268ecde679f05e56ae74",
+          "registers": [
+            3,
+            0,
+            0,
+            87,
+            0,
+            3,
+            122,
+            196,
+            241,
+            45,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            45,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61597142,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0204e7d458660629b55a5b481a0101e1ca87b3e5c1d3e58e5bcea06b863abfce",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "dffa3886bbf6807da25f5f9acda1d9ee308ec89cc4068ae17135a3f94a4671fe",
+            "e13860f9bc776213d4ce98ec0f503f3a271be5b1615db2965e2ff9a275fe1623",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "0795414cd714c26d9fb619f83f7e180651341d57230e2ac80fdcc0a40a8deb37",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e9459fc9e8755cd76caec5e42ec77ac670dbcb404d18728153a91767b85f148c"
+          ]
+        },
+        {
+          "frame": 11,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 31549,
+          "path_sha256": "943fd52d7b2f207e8db639012da04137a30a9678b00704608558fa384d86c49c",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "a0947f73fb421c764deb46bf28ea3f641c800d133fecf7e3fbdb98c69364c5b8",
+          "registers": [
+            9,
+            141,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            95,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61757316,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "acc2ce6d0011d78916e850efc54d6028ef723cee78e56603092e64d32da77d46",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "42d3032fefed9f59a2f8be99084075dc0b1c18c1be773c5254539a1b3002c014",
+            "bd939ad5476c8674e2e0da335578b50210833f94c724829c50dd72ffa1dfb65d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "96183899f0e4d96257809e2fbba91478e691f930ee5a234042a94423a690f709",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "e9459fc9e8755cd76caec5e42ec77ac670dbcb404d18728153a91767b85f148c"
+          ]
+        },
+        {
+          "frame": 12,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 443797,
+          "path_sha256": "9ba794fa454e0afb1c6c41e3dde7bc7d4bd23a8160fe1759ff73ec9d046bb43d",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "f3e5c71ee8c49aa73f3d932a4bbef5486bbaf47c396d2b1f5abef8c5ca8fcddb",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            15,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64852025,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "69fd7798a863e7d0cc975eb6a8d28e1bbc514838f268c4f901e41542a2877e88",
+            "1d44e0fce2d92cf9a0b03f67ce45ae9a79737513ee1719d974fbdfe01528c53d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "e9e364d1f0d5c17aae63d59f5ae33653fc2af7fe8fdfe52ef2c3835304fbbdc1",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 13,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 4356,
+          "path_sha256": "7a5bacac4ad4a44cae3ac50dd3de2a518a797eb632bc0fd3fd3bc5bec0cc5c3c",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "f3e5c71ee8c49aa73f3d932a4bbef5486bbaf47c396d2b1f5abef8c5ca8fcddb",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            41,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64878863,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "233612054ade5086cc0e2e8608b81015028a9e643e4f5011941a38656a5ec81d",
+            "7ba0d13b2bfb44731c18adc655c90ce1e1b988c2609a214aa7abdda771c2d129",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "a3ecf378b63b5d7dbd4bf3e36431326b9caf3da772736b506ab041fdccbcfddc",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 14,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15197,
+          "path_sha256": "733a2a588789b3a1175cf1cf5082e907f6df70083847b49cae50c2df7ed4d7c4",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "f3e5c71ee8c49aa73f3d932a4bbef5486bbaf47c396d2b1f5abef8c5ca8fcddb",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            29,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64949448,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "aaef514b2f7c7fbc07e4fb438c5ade555d5ea400715be4ace919195c1aeb540b",
+            "c5a6cbb859dc7b7f1915c7d59d2740b910fa63688d1788e4f99649033067330a",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "ab3b12fe8ec907e0c61b509e63cb42e97414b768b2eadb36faa72e19ca113fcd",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        }
+      ],
+      "transferred_bytes": 512,
+      "transferred_sha256": "6f91999c3cf574ca099d1cd805120cd3048320a5d3992b7f5c7e850101aaa189",
+      "sectors": [
+        [
+          56,
+          16
+        ],
+        [
+          57,
+          1
+        ]
+      ],
+      "marker_passes": [
+        {
+          "frame": 12,
+          "codes": [
+            [
+              39331,
+              0
+            ],
+            [
+              39332,
+              0
+            ],
+            [
+              39333,
+              1
+            ],
+            [
+              39334,
+              1
+            ],
+            [
+              39335,
+              1
+            ],
+            [
+              39336,
+              1
+            ],
+            [
+              39337,
+              1
+            ],
+            [
+              39338,
+              1
+            ],
+            [
+              39339,
+              1
+            ],
+            [
+              39340,
+              1
+            ],
+            [
+              39341,
+              0
+            ],
+            [
+              39342,
+              129
+            ]
+          ],
+          "markers": [
+            {
+              "key_address": 39299,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39303,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39307,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39311,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39315,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39319,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39323,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39327,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            }
+          ],
+          "screen_unchanged": true
+        }
+      ],
+      "subscriber_accesses": [],
+      "input_ports_only": true,
+      "original_ROM_executed": true,
+      "native_execution": false,
+      "assembly_executed": false
+    },
+    {
+      "file": "SAVE2",
+      "passed": true,
+      "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "original_opening_report_sha256": "8b179e54e091493bc90e41473d7760958572ab50bd0e841f9009eb4476d9f513",
+      "calls": [
+        {
+          "frame": 4,
+          "command": 10,
+          "A": 63,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 8,
+          "A": 12,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 5,
+          "A": 255,
+          "key_length": 9
+        }
+      ],
+      "events": [
+        {
+          "frame": 4,
+          "PC": 29879,
+          "bank": 5
+        },
+        {
+          "frame": 4,
+          "PC": 29945,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 27992,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 49152,
+          "bank": 1
+        }
+      ],
+      "frames": [
+        {
+          "frame": 1,
+          "pointer": [
+            144,
+            78
+          ],
+          "buttons": 255,
+          "steps": 13374,
+          "path_sha256": "d051a21665ab8c21156cd2765b88739e227b445ff64d35e0cd3bf94ac1bf0430",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "1294fd34169963c2240cd800434dd3a871e68be1cfcd6e18b5f7f591fdd9c39f",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            77,
+            9,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57835554,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "d73f7686e08c15d3a69afd15dfaa7411dd1afa3e833134adf7affc42041ac405",
+            "ef799aef90dc1520d3e519dcc607b28a923e2349f8ebd45b00c9a389a6392c4f",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "384fb6f07814c72c7c14d9c5bc2d26d56f853989698f19227e49c405f50682bb",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 2,
+          "pointer": [
+            144,
+            78
+          ],
+          "buttons": 255,
+          "steps": 11315,
+          "path_sha256": "d8d15f7ebf51714b3dd2160c46aa60b734a32577f85867e3a41d820019ee3361",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "1294fd34169963c2240cd800434dd3a871e68be1cfcd6e18b5f7f591fdd9c39f",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            22,
+            9,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57890468,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "b489702025b4bc0e851cb5c0f135126bf81ad636c80a4ad89e96fca6ab6205d3",
+            "1a218fbf96a4d229eb9d067ddddae0eb819f8c5a111bb765b9eb660c2da77268",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "9daa38c68ebd1bf347e986ead4ea72db393f5b7966f2de83e783a41967b49cbe",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 3,
+          "pointer": [
+            144,
+            78
+          ],
+          "buttons": 255,
+          "steps": 15023,
+          "path_sha256": "49d8097fc4e1cd65ebc4551a520131a1cd786e367ce0cede5386ce063d1db4fd",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "1294fd34169963c2240cd800434dd3a871e68be1cfcd6e18b5f7f591fdd9c39f",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            91,
+            9,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57960018,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "1ed51fc706c66e1dc6013c3f0c33bfbcf2dbfb57e0c68c83c8211f8080ab52af",
+            "0577eb31ed5ac91c220e91a0e2b7603d280b28339d414a94c338a9a57a31cfd8",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "9daa38c68ebd1bf347e986ead4ea72db393f5b7966f2de83e783a41967b49cbe",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 4,
+          "pointer": [
+            144,
+            78
+          ],
+          "buttons": 253,
+          "steps": 192584,
+          "path_sha256": "3c5e1a29d8cd96b090f976640896a38f668e40c7aea62fbbb389f57cdac5d54d",
+          "sectors": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              57,
+              2
+            ],
+            [
+              57,
+              3
+            ]
+          ],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "1294fd34169963c2240cd800434dd3a871e68be1cfcd6e18b5f7f591fdd9c39f",
+          "registers": [
+            2,
+            68,
+            0,
+            12,
+            0,
+            44,
+            117,
+            52,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            19,
+            55,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            59481631,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "ddbb6c12eb5779d83128438c2c5b17a1dfde767dd5c560abcd4fbda863abbf20",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "f208454ae72aa8d7f29e05e89ed9a2a4b58c186cf66207619660c6736967e84c",
+            "f156616b4078a2ffb41840c81cb07438eff6ca0b766462bc58c0f46d6a145358",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "a19e912cc6009d41f24bb6d247d0fd7e9cf40aa38c6367e08bb4fe8e917f3ad6",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 5,
+          "pointer": [
+            144,
+            78
+          ],
+          "buttons": 255,
+          "steps": 242085,
+          "path_sha256": "592057d9bf5b0fb1659e056f74235399c7b91123fed4639677fbb781e10976ce",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "a6b9e90bc2cd9c1f240cc4c64c35eec860d7ca54373784272481cbf2d0ea1568",
+          "registers": [
+            0,
+            84,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            57,
+            9,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61104943,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "9bc1bc74fbdd3a6442de94dedf34922dfea5db7ca2835e8deaabbfbf2caad082",
+            "d34214d16efad65a78dccdc9ecf19903fd5ea83df1da84a1137eeeb762976dc7",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "aac519968a7a2fbe3430ad01dfb8fb45da4062a5834824df4a5ae84300f3b1f6",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "040be60b9669db2828b3cf2a90d26502e5f61d52e9cb25bed05dce74ada6ac76"
+          ]
+        },
+        {
+          "frame": 6,
+          "pointer": [
+            144,
+            78
+          ],
+          "buttons": 255,
+          "steps": 15151,
+          "path_sha256": "f2a6b1c91794c35f2c817264d51ab5ca5e63d11c385ee43d7644bb6675fcbc2e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "a6b9e90bc2cd9c1f240cc4c64c35eec860d7ca54373784272481cbf2d0ea1568",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            126,
+            9,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61175201,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "b61fcf538b2b5d39ddb7184de888b0acfe145159ad4a5428096e4e060cc4d1e7",
+            "13bf3d95d4244034de3ccccf75a00ca46b54d5d1c9f3e0443a87d625ca10562c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "bc0ee5eef71cb6c006b4821442a5f658f438c49285e7cfa4323de9a720c1d771",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "040be60b9669db2828b3cf2a90d26502e5f61d52e9cb25bed05dce74ada6ac76"
+          ]
+        },
+        {
+          "frame": 7,
+          "pointer": [
+            144,
+            78
+          ],
+          "buttons": 255,
+          "steps": 15024,
+          "path_sha256": "4bed6a564e5e5d731658994fc94ddf76157d77b8e7eb0924794fe9afa2514a4e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "a6b9e90bc2cd9c1f240cc4c64c35eec860d7ca54373784272481cbf2d0ea1568",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            68,
+            9,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61244755,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "62886eddfc7175209c04acd424f87b888dead471cfa32e0856609885c1e80a53",
+            "4b882c6465983dfe99d63b553d45f8636a89874de3325b977c4817b886815d6b",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "bc0ee5eef71cb6c006b4821442a5f658f438c49285e7cfa4323de9a720c1d771",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "040be60b9669db2828b3cf2a90d26502e5f61d52e9cb25bed05dce74ada6ac76"
+          ]
+        },
+        {
+          "frame": 8,
+          "pointer": [
+            144,
+            78
+          ],
+          "buttons": 255,
+          "steps": 15095,
+          "path_sha256": "8914b307ce38cca12b7a3de8bcd6fc763913de7714ff5c21e6d104ac861f85a8",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "a6b9e90bc2cd9c1f240cc4c64c35eec860d7ca54373784272481cbf2d0ea1568",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            81,
+            9,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61314530,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "eec08bbc33589db20ba12f494f41ee970652352cb78dce05ff9891d9d0d0864e",
+            "68b4cea2a0f74149103e92ad31ab49c0d66ae50d36d0329b6dd9ecb31aca0e5c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "bc0ee5eef71cb6c006b4821442a5f658f438c49285e7cfa4323de9a720c1d771",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "040be60b9669db2828b3cf2a90d26502e5f61d52e9cb25bed05dce74ada6ac76"
+          ]
+        },
+        {
+          "frame": 9,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15720,
+          "path_sha256": "ce4a77c06b8e5669c4995f2e2035f3c7a411bade22429aba264084e711151678",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "2d25ef8306eaea225ebfe5cd669a9b2eec51734f0520f7833345268250148e53",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            6,
+            9,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61389005,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "a68a5d896ca29cd80d0fcf5d04c416c2b770dc8fb69b6b282dece0add4cb899c",
+            "906e693e2022883f3889b2401dd08ebb36fdc00e862fc2034b0cb0f699dabaee",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "7eab35a8619d712cc1a1afa16c5284dbe61be70e49b5643f592ef00ab92f495a",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "040be60b9669db2828b3cf2a90d26502e5f61d52e9cb25bed05dce74ada6ac76"
+          ]
+        },
+        {
+          "frame": 10,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 253,
+          "steps": 44365,
+          "path_sha256": "cc65497548a8a4a40c5ed0c3d9d3f4fb733fc298d68b420a300e332f048a65a4",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "2bbb9d1ac4d0c2a383f5bc27a0e6c4e47d2c6491d0ec411ad932aa1ce6643fcd",
+          "registers": [
+            3,
+            0,
+            0,
+            87,
+            0,
+            3,
+            122,
+            196,
+            241,
+            45,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            71,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61597145,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0204e7d458660629b55a5b481a0101e1ca87b3e5c1d3e58e5bcea06b863abfce",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "ef67c2dfb884574a01608c2fa38ab44f9b5be7206a05cd27119bb7882e3516b5",
+            "e13860f9bc776213d4ce98ec0f503f3a271be5b1615db2965e2ff9a275fe1623",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "910b09452cba83e6171cff1b8b4f34393188f924b010c67e8b8aef7389f4a79a",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "040be60b9669db2828b3cf2a90d26502e5f61d52e9cb25bed05dce74ada6ac76"
+          ]
+        },
+        {
+          "frame": 11,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 31548,
+          "path_sha256": "f9e6042c712e256ca4df060bbee2ddeb8065cb18b29cbe64281f7b3e34cd7e5d",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "2d25ef8306eaea225ebfe5cd669a9b2eec51734f0520f7833345268250148e53",
+          "registers": [
+            9,
+            141,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            120,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61757315,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "acc2ce6d0011d78916e850efc54d6028ef723cee78e56603092e64d32da77d46",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "4c85043bb147ed220ab195d2e895be090d10756a75c25eeea0be02da2d943abf",
+            "bd939ad5476c8674e2e0da335578b50210833f94c724829c50dd72ffa1dfb65d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "5e4b92d009bb6f4f00579de05368b73edec35d18ff7e78526266faf02b55636e",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "040be60b9669db2828b3cf2a90d26502e5f61d52e9cb25bed05dce74ada6ac76"
+          ]
+        },
+        {
+          "frame": 12,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 443798,
+          "path_sha256": "ae31ceaaf0fd890a0cf8aa6e54a02ab9fbfeba394db8de8bb098ba0ae6c42058",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "d52b3bcbcab18b2e60a9b86ec55f45c89db70a5f4383283ab4a4670cef8103fa",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            41,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64852028,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "3ed8094cad129637aafed3b9a85d363e22b9e53377e30048bce0260f66cb4950",
+            "1d44e0fce2d92cf9a0b03f67ce45ae9a79737513ee1719d974fbdfe01528c53d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "9779032c0d6128c6ec6e151d947a1728dc466c3f632abaaf377f8d6f975b99c2",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 13,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 4355,
+          "path_sha256": "5291d017d846f0fc567bdac746facfff1247670b417915b67fb96cce834e1487",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "d52b3bcbcab18b2e60a9b86ec55f45c89db70a5f4383283ab4a4670cef8103fa",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            66,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64878862,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "125fa676679bb675912cc4cd8ce8daaf4007239cd4b155783b9f4d5f38692010",
+            "7ba0d13b2bfb44731c18adc655c90ce1e1b988c2609a214aa7abdda771c2d129",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "1c1de5b4bb4796d1669b2fd05caa4b583b099e045b85c45fb40c460a01675955",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 14,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15198,
+          "path_sha256": "944076f1cf533f7ae7edc0eedd825c73522db190ea91c6ddfd5e85e50298c99c",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "d52b3bcbcab18b2e60a9b86ec55f45c89db70a5f4383283ab4a4670cef8103fa",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            55,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64949451,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "aa7a8d6c4b389f5dd1aae6bf462aa450ccd1c7951478ee20ed096c5f02acabff",
+            "c5a6cbb859dc7b7f1915c7d59d2740b910fa63688d1788e4f99649033067330a",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "290f823c421d84574398f6fa812b53dd114803cfda408615f3d185a17575c601",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        }
+      ],
+      "transferred_bytes": 512,
+      "transferred_sha256": "39615841139ad50f01b0618453066ba27d8a287746718dea6139cfe0fca53d27",
+      "sectors": [
+        [
+          57,
+          2
+        ],
+        [
+          57,
+          3
+        ]
+      ],
+      "marker_passes": [
+        {
+          "frame": 12,
+          "codes": [
+            [
+              39331,
+              0
+            ],
+            [
+              39332,
+              0
+            ],
+            [
+              39333,
+              1
+            ],
+            [
+              39334,
+              1
+            ],
+            [
+              39335,
+              1
+            ],
+            [
+              39336,
+              1
+            ],
+            [
+              39337,
+              1
+            ],
+            [
+              39338,
+              1
+            ],
+            [
+              39339,
+              1
+            ],
+            [
+              39340,
+              1
+            ],
+            [
+              39341,
+              0
+            ],
+            [
+              39342,
+              129
+            ]
+          ],
+          "markers": [
+            {
+              "key_address": 39299,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39303,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39307,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39311,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39315,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39319,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39323,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39327,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            }
+          ],
+          "screen_unchanged": true
+        }
+      ],
+      "subscriber_accesses": [],
+      "input_ports_only": true,
+      "original_ROM_executed": true,
+      "native_execution": false,
+      "assembly_executed": false
+    },
+    {
+      "file": "SAVE3",
+      "passed": true,
+      "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "original_opening_report_sha256": "8b179e54e091493bc90e41473d7760958572ab50bd0e841f9009eb4476d9f513",
+      "calls": [
+        {
+          "frame": 4,
+          "command": 10,
+          "A": 63,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 8,
+          "A": 13,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 5,
+          "A": 255,
+          "key_length": 9
+        }
+      ],
+      "events": [
+        {
+          "frame": 4,
+          "PC": 29879,
+          "bank": 5
+        },
+        {
+          "frame": 4,
+          "PC": 29945,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 27992,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 49152,
+          "bank": 1
+        }
+      ],
+      "frames": [
+        {
+          "frame": 1,
+          "pointer": [
+            144,
+            86
+          ],
+          "buttons": 255,
+          "steps": 13374,
+          "path_sha256": "d051a21665ab8c21156cd2765b88739e227b445ff64d35e0cd3bf94ac1bf0430",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "7df4e6d5153e83cdb9cbd52d8b6fed0bdaa4ecb5e50f41e0500cdc3355c8cffc",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            77,
+            10,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57835554,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "683926cd18b97bbc505131376157b2d3c2f209dac296628d8f83df5572cced82",
+            "ef799aef90dc1520d3e519dcc607b28a923e2349f8ebd45b00c9a389a6392c4f",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "984e2a8ae19c59cd764800a336f1d58e144a74f5ad506d09d04df58136967a8d",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 2,
+          "pointer": [
+            144,
+            86
+          ],
+          "buttons": 255,
+          "steps": 11315,
+          "path_sha256": "d8d15f7ebf51714b3dd2160c46aa60b734a32577f85867e3a41d820019ee3361",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "7df4e6d5153e83cdb9cbd52d8b6fed0bdaa4ecb5e50f41e0500cdc3355c8cffc",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            22,
+            10,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57890468,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "9c2c73ebabe434c179fc48ce2104fd9223fe156178f8a7db106d89bcc4458a0e",
+            "1a218fbf96a4d229eb9d067ddddae0eb819f8c5a111bb765b9eb660c2da77268",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "7749e9e5074757ffd79d7b344e4edcc26b6e0c141b1792f4158a4050f3cf421b",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 3,
+          "pointer": [
+            144,
+            86
+          ],
+          "buttons": 255,
+          "steps": 15023,
+          "path_sha256": "49d8097fc4e1cd65ebc4551a520131a1cd786e367ce0cede5386ce063d1db4fd",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "7df4e6d5153e83cdb9cbd52d8b6fed0bdaa4ecb5e50f41e0500cdc3355c8cffc",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            91,
+            10,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57960018,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "f882c61d6d69d947ba99f0e35e4bd866df57697fd04930abad36ee9ff6b25e88",
+            "0577eb31ed5ac91c220e91a0e2b7603d280b28339d414a94c338a9a57a31cfd8",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "7749e9e5074757ffd79d7b344e4edcc26b6e0c141b1792f4158a4050f3cf421b",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 4,
+          "pointer": [
+            144,
+            86
+          ],
+          "buttons": 253,
+          "steps": 192651,
+          "path_sha256": "72205fd407a06cd162279fbeea726ef9d578ee0991d4e5957943f5a821a529d2",
+          "sectors": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              57,
+              4
+            ],
+            [
+              57,
+              5
+            ]
+          ],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "7df4e6d5153e83cdb9cbd52d8b6fed0bdaa4ecb5e50f41e0500cdc3355c8cffc",
+          "registers": [
+            3,
+            68,
+            0,
+            13,
+            0,
+            44,
+            117,
+            52,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            88,
+            55,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            59482242,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "ddbb6c12eb5779d83128438c2c5b17a1dfde767dd5c560abcd4fbda863abbf20",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "7bb1595282d1a743203dafa5da6b5ffb92a6d1fc1db243f84196fb3711f8e23c",
+            "f156616b4078a2ffb41840c81cb07438eff6ca0b766462bc58c0f46d6a145358",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "4d003a5841cfaf7b067ab641e115d9b72ca04e233f0a6cf2c3872ee83206868a",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 5,
+          "pointer": [
+            144,
+            86
+          ],
+          "buttons": 255,
+          "steps": 241933,
+          "path_sha256": "92f7ba13864de5359a80ff88bf146cc430cfa93b77c55a1e98d2d0239570c742",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "6548ff286602096217d95b3498ea9c0b2425f7c4eb49570071d72ab625cb8c4d",
+          "registers": [
+            0,
+            84,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            102,
+            10,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61104946,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "8861c4584e692529b0d7ac78f9255890d4c2db48212252525b39bf82e15737e9",
+            "d34214d16efad65a78dccdc9ecf19903fd5ea83df1da84a1137eeeb762976dc7",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "4cf3d3e5de63a62d0310bb4548ce9de967b9302fc2ea238d5ee2bec61d646490",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "cd3f14a7101a6ea07c37d5c7141a17b9fe31a0e4dbed824d8ec7294d3655a677"
+          ]
+        },
+        {
+          "frame": 6,
+          "pointer": [
+            144,
+            86
+          ],
+          "buttons": 255,
+          "steps": 15151,
+          "path_sha256": "f2a6b1c91794c35f2c817264d51ab5ca5e63d11c385ee43d7644bb6675fcbc2e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "6548ff286602096217d95b3498ea9c0b2425f7c4eb49570071d72ab625cb8c4d",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            43,
+            10,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61175204,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "3967928adef3c9ac0305b40f4eae4b66aae7f5ab93f87497779aed0991c68d9a",
+            "13bf3d95d4244034de3ccccf75a00ca46b54d5d1c9f3e0443a87d625ca10562c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "40eaffcbf2fc41a4a446769ef6bd56a20190699b984ef67d1c83d047471899b9",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "cd3f14a7101a6ea07c37d5c7141a17b9fe31a0e4dbed824d8ec7294d3655a677"
+          ]
+        },
+        {
+          "frame": 7,
+          "pointer": [
+            144,
+            86
+          ],
+          "buttons": 255,
+          "steps": 15023,
+          "path_sha256": "49d8097fc4e1cd65ebc4551a520131a1cd786e367ce0cede5386ce063d1db4fd",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "6548ff286602096217d95b3498ea9c0b2425f7c4eb49570071d72ab625cb8c4d",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            112,
+            10,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61244754,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "16350ca6c506b29628110b28a145f27f3fedad3007666e7b1bf965050dde2c56",
+            "4b882c6465983dfe99d63b553d45f8636a89874de3325b977c4817b886815d6b",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "40eaffcbf2fc41a4a446769ef6bd56a20190699b984ef67d1c83d047471899b9",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "cd3f14a7101a6ea07c37d5c7141a17b9fe31a0e4dbed824d8ec7294d3655a677"
+          ]
+        },
+        {
+          "frame": 8,
+          "pointer": [
+            144,
+            86
+          ],
+          "buttons": 255,
+          "steps": 15096,
+          "path_sha256": "6a3494186da38037f50854c35a09e4837db1556ec20f8723060e800ce73e172a",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "6548ff286602096217d95b3498ea9c0b2425f7c4eb49570071d72ab625cb8c4d",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            126,
+            10,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61314533,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "73b9adc3a722a79b5f1bfe0e8a389d1c72819791f4766e6ac6fffec2347b8c81",
+            "68b4cea2a0f74149103e92ad31ab49c0d66ae50d36d0329b6dd9ecb31aca0e5c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "40eaffcbf2fc41a4a446769ef6bd56a20190699b984ef67d1c83d047471899b9",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "cd3f14a7101a6ea07c37d5c7141a17b9fe31a0e4dbed824d8ec7294d3655a677"
+          ]
+        },
+        {
+          "frame": 9,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15719,
+          "path_sha256": "d14307c11ee785371ccdbed57f1eea4b14471184233ebd7b0658822a828f324f",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "b8756ee16bb6bdce4cb840bf572001daaad032e318df0e9089ad65a7d22449df",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            50,
+            10,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61389004,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "dbbfa8df96b65841b65c5890c5433916de6d7c2773f974e9473413fca5d89f1c",
+            "906e693e2022883f3889b2401dd08ebb36fdc00e862fc2034b0cb0f699dabaee",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "c9c99b5b0ab1efa3ac13d443f44a354d305656c33fec16f980f21eb7fc4c150a",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "cd3f14a7101a6ea07c37d5c7141a17b9fe31a0e4dbed824d8ec7294d3655a677"
+          ]
+        },
+        {
+          "frame": 10,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 253,
+          "steps": 44365,
+          "path_sha256": "cc65497548a8a4a40c5ed0c3d9d3f4fb733fc298d68b420a300e332f048a65a4",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "6fcf8345b812c330f507b83ce9fe09db4dbc3e0f6cf0734b1974695516d34659",
+          "registers": [
+            3,
+            0,
+            0,
+            87,
+            0,
+            3,
+            122,
+            196,
+            241,
+            45,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            115,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61597144,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0204e7d458660629b55a5b481a0101e1ca87b3e5c1d3e58e5bcea06b863abfce",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "850f7e8385073a5414ed311b46984e1bcaeb2f8fff73189faddc29cb4a3651fb",
+            "e13860f9bc776213d4ce98ec0f503f3a271be5b1615db2965e2ff9a275fe1623",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "9a0424f8cb3f973714ba960a96375f89b7c7d58528d1c5436d2f1ab24b976749",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "cd3f14a7101a6ea07c37d5c7141a17b9fe31a0e4dbed824d8ec7294d3655a677"
+          ]
+        },
+        {
+          "frame": 11,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 31549,
+          "path_sha256": "fd98cacf17168307fbd02307f1eb0bfe6f26bcc58200a2fa8ecce3e5985e9330",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "b8756ee16bb6bdce4cb840bf572001daaad032e318df0e9089ad65a7d22449df",
+          "registers": [
+            9,
+            141,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            37,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61757318,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "acc2ce6d0011d78916e850efc54d6028ef723cee78e56603092e64d32da77d46",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "0204525ea8cfef95b2b5213a3e88cd56f08c8dd34269fe56e5d7b68ecf1913bf",
+            "bd939ad5476c8674e2e0da335578b50210833f94c724829c50dd72ffa1dfb65d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "614d25194264cc7016159a923aa76f98bf7caf2c660106993f65fc42f7c4300f",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "cd3f14a7101a6ea07c37d5c7141a17b9fe31a0e4dbed824d8ec7294d3655a677"
+          ]
+        },
+        {
+          "frame": 12,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 443797,
+          "path_sha256": "c8924eedb3e2643831a85e282d7cb08fe5c91bd38c086fd675543c67c69744de",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "7bb8fb6020429efac48ef7fd5e7a9cbeabff2b08799324910b3626f227d9ff11",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            85,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64852027,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "382841869dc5025bc1280e84567252fc1ac7841e2909b5d89ebb1f4f21d76d97",
+            "1d44e0fce2d92cf9a0b03f67ce45ae9a79737513ee1719d974fbdfe01528c53d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "18213e8ee0f3913c571848e6bd13bf49ba06f3981e8da088d7d787dd5fbfb1d6",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 13,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 4355,
+          "path_sha256": "5291d017d846f0fc567bdac746facfff1247670b417915b67fb96cce834e1487",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "7bb8fb6020429efac48ef7fd5e7a9cbeabff2b08799324910b3626f227d9ff11",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            110,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64878861,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "e617642b72eb3fe32974cbd2c18b551f38fd717f1c4e16a98d0cc3501bcfb3f1",
+            "7ba0d13b2bfb44731c18adc655c90ce1e1b988c2609a214aa7abdda771c2d129",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "a9de76e7a161e3850783f7e98a5720c4c5520c2d08198fe9471f956bc2b97748",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 14,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15198,
+          "path_sha256": "944076f1cf533f7ae7edc0eedd825c73522db190ea91c6ddfd5e85e50298c99c",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "7bb8fb6020429efac48ef7fd5e7a9cbeabff2b08799324910b3626f227d9ff11",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            99,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64949450,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "210928264b6f255741d39f76a1822d0e823ad4a74471336f9e0aab683a510778",
+            "c5a6cbb859dc7b7f1915c7d59d2740b910fa63688d1788e4f99649033067330a",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "6c35c3e01e14e6ea56895554c26c6e9238455f94ad1711e35a7ed075d1868b2d",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        }
+      ],
+      "transferred_bytes": 512,
+      "transferred_sha256": "b5b9675c7d00b6a5d453bb4a09927f0bc8b20f58a324b9a5f75a56279460bf08",
+      "sectors": [
+        [
+          57,
+          4
+        ],
+        [
+          57,
+          5
+        ]
+      ],
+      "marker_passes": [
+        {
+          "frame": 12,
+          "codes": [
+            [
+              39331,
+              0
+            ],
+            [
+              39332,
+              0
+            ],
+            [
+              39333,
+              1
+            ],
+            [
+              39334,
+              1
+            ],
+            [
+              39335,
+              1
+            ],
+            [
+              39336,
+              1
+            ],
+            [
+              39337,
+              1
+            ],
+            [
+              39338,
+              1
+            ],
+            [
+              39339,
+              1
+            ],
+            [
+              39340,
+              1
+            ],
+            [
+              39341,
+              0
+            ],
+            [
+              39342,
+              129
+            ]
+          ],
+          "markers": [
+            {
+              "key_address": 39299,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39303,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39307,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39311,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39315,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39319,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39323,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39327,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            }
+          ],
+          "screen_unchanged": true
+        }
+      ],
+      "subscriber_accesses": [],
+      "input_ports_only": true,
+      "original_ROM_executed": true,
+      "native_execution": false,
+      "assembly_executed": false
+    },
+    {
+      "file": "SAVE4",
+      "passed": true,
+      "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "original_opening_report_sha256": "8b179e54e091493bc90e41473d7760958572ab50bd0e841f9009eb4476d9f513",
+      "calls": [
+        {
+          "frame": 4,
+          "command": 10,
+          "A": 63,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 8,
+          "A": 14,
+          "key_length": 9
+        },
+        {
+          "frame": 4,
+          "command": 5,
+          "A": 255,
+          "key_length": 9
+        }
+      ],
+      "events": [
+        {
+          "frame": 4,
+          "PC": 29879,
+          "bank": 5
+        },
+        {
+          "frame": 4,
+          "PC": 29945,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 27992,
+          "bank": 5
+        },
+        {
+          "frame": 12,
+          "PC": 49152,
+          "bank": 1
+        }
+      ],
+      "frames": [
+        {
+          "frame": 1,
+          "pointer": [
+            144,
+            94
+          ],
+          "buttons": 255,
+          "steps": 11239,
+          "path_sha256": "054ee7c9f30e6a89081d948e74aef8625978c2ac54406e7ae4c392ce1bf0e547",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "0001820fed9c020ad9176483addbcd6c18a2ee4785d72c8bf1b7c5acb230f1b4",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            74,
+            11,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57820130,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "930c831a3e263e456f4e6da69ba6b0d5bd833483dad7ef541c383070a75cd467",
+            "ef799aef90dc1520d3e519dcc607b28a923e2349f8ebd45b00c9a389a6392c4f",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "a7f6575d0d3320f5c317a76ffb22ed611247279ea9669881ab73d7898237b2f9",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 2,
+          "pointer": [
+            144,
+            94
+          ],
+          "buttons": 255,
+          "steps": 15171,
+          "path_sha256": "9ce33457f16804a1bcafe94ea47efffabfe8560be713b2e8cdbdc6f8753da11d",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "0001820fed9c020ad9176483addbcd6c18a2ee4785d72c8bf1b7c5acb230f1b4",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            35,
+            11,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57890468,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "fa1a62434db3e667c240deb21f6c9a51094959e80fc3dd7ce9b8d61ad7f04973",
+            "1a218fbf96a4d229eb9d067ddddae0eb819f8c5a111bb765b9eb660c2da77268",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "a7f6575d0d3320f5c317a76ffb22ed611247279ea9669881ab73d7898237b2f9",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 3,
+          "pointer": [
+            144,
+            94
+          ],
+          "buttons": 255,
+          "steps": 15023,
+          "path_sha256": "49d8097fc4e1cd65ebc4551a520131a1cd786e367ce0cede5386ce063d1db4fd",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "0001820fed9c020ad9176483addbcd6c18a2ee4785d72c8bf1b7c5acb230f1b4",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            104,
+            11,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            57960018,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "3f82027422480a6822c216d1b51287d6e624a3682f467fce48bf3333950b5ee3",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "47e8b9f2ba5c619d6342659aac8cd52fc3885c13b8f12e4c6b95787b39109872",
+            "0577eb31ed5ac91c220e91a0e2b7603d280b28339d414a94c338a9a57a31cfd8",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "a7f6575d0d3320f5c317a76ffb22ed611247279ea9669881ab73d7898237b2f9",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 4,
+          "pointer": [
+            144,
+            94
+          ],
+          "buttons": 253,
+          "steps": 192712,
+          "path_sha256": "0d791fafec03b4914253b411633e4a53ed5a9c55588371752271c82a363cea87",
+          "sectors": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              57,
+              6
+            ],
+            [
+              57,
+              7
+            ]
+          ],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "0001820fed9c020ad9176483addbcd6c18a2ee4785d72c8bf1b7c5acb230f1b4",
+          "registers": [
+            4,
+            68,
+            0,
+            14,
+            0,
+            44,
+            117,
+            52,
+            243,
+            189,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            33,
+            55,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            59482772,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "ddbb6c12eb5779d83128438c2c5b17a1dfde767dd5c560abcd4fbda863abbf20",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "90d11f3a1ee0f9e97aa2d97d7288f395069f940a43212116d79faea83306cbe1",
+            "f156616b4078a2ffb41840c81cb07438eff6ca0b766462bc58c0f46d6a145358",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "97c8a8920e689945e72b88b946a8ac627ed8b16997ffe214fffdd5f7bdf248fc",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "43197c73f5f25108466716895ceab78048591d3d805b582d1f882d3b7b30dfcc"
+          ]
+        },
+        {
+          "frame": 5,
+          "pointer": [
+            144,
+            94
+          ],
+          "buttons": 255,
+          "steps": 241800,
+          "path_sha256": "56ae535c9a5f77e16388a7706503ea72ddce1e875515a9d30b2b30d0eb2dbbc1",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "c85fda284fce04e8200937b99cb9bb1ff85132de552b360a162fa5d9ccef0612",
+          "registers": [
+            0,
+            84,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            42,
+            11,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61104944,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "cab401634df501261b6d4483dda30d36823b3f2a1055a81cbed620d701e4c9a0",
+            "d34214d16efad65a78dccdc9ecf19903fd5ea83df1da84a1137eeeb762976dc7",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "cf9f738785e848d98b0c6c9126536cfa62fcf0be7f81d8858d4298a19c506e1b",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "d254e7b47b7ecd67e4e1c04b1a5c348cf9a9fa90801e3376bdee1f0f1e0fd3dc"
+          ]
+        },
+        {
+          "frame": 6,
+          "pointer": [
+            144,
+            94
+          ],
+          "buttons": 255,
+          "steps": 15151,
+          "path_sha256": "f2a6b1c91794c35f2c817264d51ab5ca5e63d11c385ee43d7644bb6675fcbc2e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "c85fda284fce04e8200937b99cb9bb1ff85132de552b360a162fa5d9ccef0612",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            111,
+            11,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61175202,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "26f16f57660dd3efc05ecd8a87384a2763959f26f53f7e0625bf857d3e6b1d03",
+            "13bf3d95d4244034de3ccccf75a00ca46b54d5d1c9f3e0443a87d625ca10562c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "fc67c52f72d10b8232d108609cf1e9925705209302acbd5d7c81e01637fdc5c8",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "d254e7b47b7ecd67e4e1c04b1a5c348cf9a9fa90801e3376bdee1f0f1e0fd3dc"
+          ]
+        },
+        {
+          "frame": 7,
+          "pointer": [
+            144,
+            94
+          ],
+          "buttons": 255,
+          "steps": 15024,
+          "path_sha256": "4bed6a564e5e5d731658994fc94ddf76157d77b8e7eb0924794fe9afa2514a4e",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "c85fda284fce04e8200937b99cb9bb1ff85132de552b360a162fa5d9ccef0612",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            53,
+            11,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61244756,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "1be31764ccabca37b2d8f03f13f3ae750c1891f783138392765bd99e9a0d29bf",
+            "4b882c6465983dfe99d63b553d45f8636a89874de3325b977c4817b886815d6b",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "fc67c52f72d10b8232d108609cf1e9925705209302acbd5d7c81e01637fdc5c8",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "d254e7b47b7ecd67e4e1c04b1a5c348cf9a9fa90801e3376bdee1f0f1e0fd3dc"
+          ]
+        },
+        {
+          "frame": 8,
+          "pointer": [
+            144,
+            94
+          ],
+          "buttons": 255,
+          "steps": 15095,
+          "path_sha256": "8914b307ce38cca12b7a3de8bcd6fc763913de7714ff5c21e6d104ac861f85a8",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "c85fda284fce04e8200937b99cb9bb1ff85132de552b360a162fa5d9ccef0612",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            66,
+            11,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61314531,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "b83752796f1de1dfb8b32ba3c30041c295318c160285dda95eecc91d4f1147c8",
+            "68b4cea2a0f74149103e92ad31ab49c0d66ae50d36d0329b6dd9ecb31aca0e5c",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "fc67c52f72d10b8232d108609cf1e9925705209302acbd5d7c81e01637fdc5c8",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "d254e7b47b7ecd67e4e1c04b1a5c348cf9a9fa90801e3376bdee1f0f1e0fd3dc"
+          ]
+        },
+        {
+          "frame": 9,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15719,
+          "path_sha256": "d14307c11ee785371ccdbed57f1eea4b14471184233ebd7b0658822a828f324f",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "474c780c19999c4bed25103f190256d965e31d65702d42c152299330ec845722",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            118,
+            11,
+            2,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            61389002,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "19906caf7d259466b2be2baf63ba7d5f49cc4ac72a20d058fb6726cba9bf37fa",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "1f42e3798ca6867676f9ccf3750915d9a8f09c9021995c8feec414a5dd3589b2",
+            "906e693e2022883f3889b2401dd08ebb36fdc00e862fc2034b0cb0f699dabaee",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "3ffb2db3f9a18a09c4fc06d41d85bceea92bca7af681b849f4eb2e1cf6948032",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "d254e7b47b7ecd67e4e1c04b1a5c348cf9a9fa90801e3376bdee1f0f1e0fd3dc"
+          ]
+        },
+        {
+          "frame": 10,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 253,
+          "steps": 44365,
+          "path_sha256": "9912d50b73f9e0a95232bc15ea3a4152ededf7e5577de90d9ea13a02095b654c",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "f09ab7c35ad955b2c7393aac669520528c2f1fb4ab8f5053664caca9aed8694b",
+          "registers": [
+            3,
+            0,
+            0,
+            87,
+            0,
+            3,
+            122,
+            196,
+            241,
+            45,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            55,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61597142,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0204e7d458660629b55a5b481a0101e1ca87b3e5c1d3e58e5bcea06b863abfce",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "224a1e1df1df0f392f9352f3f5004974e2c702cc74bebebdc215b1b065490c22",
+            "e13860f9bc776213d4ce98ec0f503f3a271be5b1615db2965e2ff9a275fe1623",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "c75e7fcef18f9c2eca311651014cf7fa9aeeb3f2c9e4612d16d29068d5a5f9c9",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "d254e7b47b7ecd67e4e1c04b1a5c348cf9a9fa90801e3376bdee1f0f1e0fd3dc"
+          ]
+        },
+        {
+          "frame": 11,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 31549,
+          "path_sha256": "943fd52d7b2f207e8db639012da04137a30a9678b00704608558fa384d86c49c",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "474c780c19999c4bed25103f190256d965e31d65702d42c152299330ec845722",
+          "registers": [
+            9,
+            141,
+            1,
+            0,
+            2,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            105,
+            1,
+            0,
+            133,
+            56,
+            219,
+            0,
+            91,
+            20,
+            39553,
+            61757316,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "acc2ce6d0011d78916e850efc54d6028ef723cee78e56603092e64d32da77d46",
+            "a2d5da7766c8b5ff297f2c1a2f392300673abf96bb002bd911eb63682fc1f678",
+            "b7d7fcd61daa2ddbf9a01628b7c8f243575fd88234431b1bd81b498473b70652",
+            "bd939ad5476c8674e2e0da335578b50210833f94c724829c50dd72ffa1dfb65d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "7cd83fbffbfc288ecce567cf52d993fc6b6653129f80d56e2c4c7bcd9983f78d",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "d254e7b47b7ecd67e4e1c04b1a5c348cf9a9fa90801e3376bdee1f0f1e0fd3dc"
+          ]
+        },
+        {
+          "frame": 12,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 443797,
+          "path_sha256": "9ba794fa454e0afb1c6c41e3dde7bc7d4bd23a8160fe1759ff73ec9d046bb43d",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [
+            3
+          ],
+          "bitmap_sha256": "beba8ca17b053c1840d92b87745607ad5594cba55d4af6e84672334f891a4dd4",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            25,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64852025,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "0833a4852c64d21217c599858e3707d7fc0f8735bb34607bffe4ce42b69529ee",
+            "1d44e0fce2d92cf9a0b03f67ce45ae9a79737513ee1719d974fbdfe01528c53d",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "333f35fb36ff5a44bfa10b5ca27bbedbce3c580cfede8ae8618e2f4c18703eb6",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 13,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 4356,
+          "path_sha256": "7a5bacac4ad4a44cae3ac50dd3de2a518a797eb632bc0fd3fd3bc5bec0cc5c3c",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "beba8ca17b053c1840d92b87745607ad5594cba55d4af6e84672334f891a4dd4",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            51,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64878863,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "498241aa7a398843971393918956c664fc700633687062a987ed82597753b55a",
+            "7ba0d13b2bfb44731c18adc655c90ce1e1b988c2609a214aa7abdda771c2d129",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "2c6866f4db4f636223d760f7adde435cac90c6d0f2cce5f278e700c22b890da7",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        },
+        {
+          "frame": 14,
+          "pointer": [
+            32,
+            160
+          ],
+          "buttons": 255,
+          "steps": 15197,
+          "path_sha256": "733a2a588789b3a1175cf1cf5082e907f6df70083847b49cae50c2df7ed4d7c4",
+          "sectors": [],
+          "layout": 34,
+          "changed_offsets": [],
+          "bitmap_sha256": "beba8ca17b053c1840d92b87745607ad5594cba55d4af6e84672334f891a4dd4",
+          "registers": [
+            0,
+            68,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            243,
+            205,
+            92,
+            58,
+            24575,
+            0,
+            128,
+            39,
+            0,
+            84,
+            133,
+            56,
+            219,
+            0,
+            91,
+            0,
+            39553,
+            64949448,
+            1,
+            2,
+            0,
+            0
+          ],
+          "bank_sha256": [
+            "0d1314690ed0b90ae8ab8dd9a6bdec1f84b274060a0d3d7e804b00a84a2f86a9",
+            "550d9004b90a06c33dc30c9ed04a7e9b56c531e90ffd3a9ae05619ab9d7b19f2",
+            "c81eb63182389068e0a02a04ff3680ce46f66906c0522aec9ea7c7b39d03a6be",
+            "c5a6cbb859dc7b7f1915c7d59d2740b910fa63688d1788e4f99649033067330a",
+            "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+            "40a9da7ddaea2c0a3a51ea208a3bcfdde0e82fe572f1a2a6b266d70415b285bf",
+            "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+            "0eb6d689a020fbec70070cea12a35e399a9f905e3c4388959624e2543baaa24d"
+          ]
+        }
+      ],
+      "transferred_bytes": 512,
+      "transferred_sha256": "36bad78201c11dcd1340e881376f9c3f956ea7dde767532b4ed4f60c8de9ad12",
+      "sectors": [
+        [
+          57,
+          6
+        ],
+        [
+          57,
+          7
+        ]
+      ],
+      "marker_passes": [
+        {
+          "frame": 12,
+          "codes": [
+            [
+              39331,
+              0
+            ],
+            [
+              39332,
+              0
+            ],
+            [
+              39333,
+              1
+            ],
+            [
+              39334,
+              1
+            ],
+            [
+              39335,
+              1
+            ],
+            [
+              39336,
+              1
+            ],
+            [
+              39337,
+              1
+            ],
+            [
+              39338,
+              1
+            ],
+            [
+              39339,
+              1
+            ],
+            [
+              39340,
+              1
+            ],
+            [
+              39341,
+              0
+            ],
+            [
+              39342,
+              129
+            ]
+          ],
+          "markers": [
+            {
+              "key_address": 39299,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39303,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39307,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39311,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39315,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39319,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39323,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            },
+            {
+              "key_address": 39327,
+              "glyph": 52931,
+              "first_word": 0,
+              "second_word": 0
+            }
+          ],
+          "screen_unchanged": true
+        }
+      ],
+      "subscriber_accesses": [],
+      "input_ports_only": true,
+      "original_ROM_executed": true,
+      "native_execution": false,
+      "assembly_executed": false
+    }
+  ],
+  "names_associated_with_slots": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

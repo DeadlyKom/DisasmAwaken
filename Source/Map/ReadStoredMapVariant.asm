@@ -15,12 +15,14 @@
                 ;   при конце списка DE=MapSelection.SecondWord, BC=5, F=44, IX у начала ограничителя
                 ;   при конце HL остаётся от последнего сравнения, если сравнений не было, сохраняется входной HL
                 ;   нулевой пятый байт найденной записи отличается от отсутствия по F, а не по A
-                ;   все альтернативные регистры, IY, I и IFF сохранены, SP обычного возврата равен входному SP+2
+                ;   все альтернативные регистры, IY, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
                 ;   HL, DE, BC, AF, IX, MapSelection.Variant, R
                 ; Note:
                 ;   первым сравнивается SecondWord, затем FirstWord, при новом внешнем проходе DE перезагружается
                 ;   FF пропускается, 80..FE завершает поиск, первый байт 00..7F считается допустимым младшим байтом ключа
+                ;   до первой записи 5 M1, пустая запись даёт 8 M1, несовпадение SecondWord 14, несовпадение FirstWord с перезагрузкой SecondWord 25
+                ;   совпавшая запись даёт 28 M1, ограничитель 11, старший бит R сохраняется, младшие семь бит растут на полный счёт
                 ;   новая область памяти не выделяется, исходный IX=9905 с последующим ADD IX, 5 даёт первую запись 990A
                 ;   Variant используется как порядковый вариант ключа в SelectVariantResource и характеристике ключа, это не независимые биты
                 ;   после прямого переноса исходного SAVE5 ключ 0, 0 совпадает с первой нулевой записью по #990A
@@ -32,20 +34,20 @@
 Entry:          LD IX, StoredMapPointsA.Point00 - FStoredMapPoint
                 LD BC, FStoredMapPoint
                 ; чтение второго слова искомого ключа перед новым внешним проходом
-ReloadSecond:   LD DE, (MapSelection.SecondWord)
+.ReloadSecond   LD DE, (MapSelection.SecondWord)
                 ; поиск следующей записи размером FStoredMapPoint
-NextPoint:      ADD IX, BC
+.NextPoint      ADD IX, BC
                 ; проверка младшего байта FirstWord как маркера пустоты или конца списка
                 LD A, (IX + FStoredMapPoint.FirstWord)
                 AND A
-                JP M, Map.ReadStoredMapVariant.TestMarker                       ; переход, если первый байт отрицательный, различить пустоту FF и конец списка
+                JP M, .TestMarker                                               ; переход, если первый байт отрицательный, различить пустоту FF и конец списка
 
                 ; сравнение второго слова физической записи с выбранным SecondWord
                 LD L, (IX + FStoredMapPoint.SecondWord)
                 LD H, (IX + FStoredMapPoint.SecondWord + 1)
                 OR A
                 SBC HL, DE
-                JR NZ, Map.ReadStoredMapVariant.NextPoint                       ; переход, если вторые слова различаются, проверить следующую запись
+                JR NZ, .NextPoint                                               ; переход, если вторые слова различаются, проверить следующую запись
 
                 ; сравнение первого слова с сохранённым в A младшим байтом физической записи
                 LD L, A
@@ -53,20 +55,20 @@ NextPoint:      ADD IX, BC
                 LD DE, (MapSelection.FirstWord)
                 OR A
                 SBC HL, DE
-                JR NZ, Map.ReadStoredMapVariant.ReloadSecond                    ; переход, если первые слова различаются, восстановить SecondWord перед следующей записью
+                JR NZ, .ReloadSecond                                            ; переход, если первые слова различаются, восстановить SecondWord перед следующей записью
 
                 ; чтение порядкового варианта совпавшей записи
                 LD A, (IX + FStoredMapPoint.Variant)
-                JR Map.ReadStoredMapVariant.StoreVariant
+                JR .StoreVariant
 
                 ; проверка специального маркера пустой записи среди отрицательных байтов
-TestMarker:     CP #FF
-                JP Z, Map.ReadStoredMapVariant.NextPoint                        ; переход, если первый байт равен FF, пропустить пустую запись
+.TestMarker     CP #FF
+                JP Z, .NextPoint                                                ; переход, если первый байт равен FF, пропустить пустую запись
 
                 ; выбор нулевого значения при достижении отрицательного не-FF ограничителя
                 XOR A
                 ; сохранение найденного пятого байта либо нуля без изменения различающих флагов
-StoreVariant:   LD (MapSelection.Variant), A
+.StoreVariant   LD (MapSelection.Variant), A
                 RET
 
                 endmodule

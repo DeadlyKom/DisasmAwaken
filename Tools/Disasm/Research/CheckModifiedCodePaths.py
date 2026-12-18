@@ -99,6 +99,28 @@ def direct_write_candidates(records,flow):
                 upper_window_numeric_overlap_is_not_runtime_write_proof=True)
 
 
+def action_boot_fixed_writes(flow):
+    """Записи перенесённого загрузчика в фиксированные операнды уже загруженного ACTION."""
+    from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+
+    action=next(region['instructions'] for region in flow if region['name']=='Action')
+    boot=next(region['instructions'] for region in flow if region['name']=='ActionBoot')
+    occupied={
+        address for item in action
+        # По этим адресам исполняется оригинальный ACTION, загруженный от #6000.
+        if 0x8000<=item['address']<0xC000 and item['offset']==item['address']-0x6000
+        for address in range(item['address'],item['address']+len(bytes.fromhex(item['hex'])))
+    }
+    pairs=set()
+    for instruction in boot:
+        operand=absolute_operand(bytes.fromhex(instruction['hex']))
+        if operand is None or operand[0]!='write':continue
+        _, target, size=operand
+        if occupied.intersection(range(target,target+size)):
+            pairs.add((instruction['address'],target,size))
+    return pairs
+
+
 def audit(records,source_map):
     errors=[];physical=0;path_only=0
     reports=ROOT/'Tools/Disasm/Reports'
@@ -128,6 +150,21 @@ def audit(records,source_map):
     if activation!=['LD A,#10','CALL #AB1B','CALL #AC5D']:
         errors.append(dict(kind='parameter_activation_bank0_selection_changed',actual=activation))
     direct=direct_write_candidates(records,flow)
+    boot_pairs=action_boot_fixed_writes(flow)
+    # InitializeFlight вызывает InitializeRandomStates после переноса ядра ниже #8000.
+    # Проверенные записи исполняются при входе в игру, прочие совпадения требуют своей квалификации.
+    expected_boot_pairs={(0x434C,0xAA9A,1),(0x4351,0xA8BC,1)}
+    if boot_pairs!=expected_boot_pairs:
+        errors.append(dict(kind='action_boot_fixed_write_candidates_changed',actual=sorted(boot_pairs)))
+    registered_boot_pairs={(item['writer'],item['target'],item['size']) for item in records
+                           if item['region']=='ActionBoot' and item.get('target_region')=='Action'
+                           and 0x8000<=item['target']<0xC000}
+    for writer,target,size in sorted(expected_boot_pairs-registered_boot_pairs):
+        errors.append(dict(kind='unregistered_action_boot_fixed_code_writer',
+                           region='ActionBoot',writer=writer,target=target,size=size))
+    for writer,target,size in sorted(registered_boot_pairs-expected_boot_pairs):
+        errors.append(dict(kind='unexpected_action_boot_fixed_code_writer',
+                           region='ActionBoot',writer=writer,target=target,size=size))
     # Проверка исходных байтов участка, выбирающего банк 4 для изменения заголовков OBJECT3D.
     bank4_qualification=0
     for region in flow:
@@ -250,6 +287,8 @@ def audit(records,source_map):
             if not set(range(item['target'],item['target']+item['size']))<=covered:
                 errors.append(dict(region=item['region'],writer=item['writer'],kind='incomplete_target_instruction_spans'))
     return dict(passed=not errors,records_checked=len(records),
+                action_boot_fixed_writes_checked=len(boot_pairs),
+                action_boot_fixed_writes_registered=len(registered_boot_pairs),
                 direct_fixed_window_pairs_checked=direct['fixed_window_pairs_checked'],
                 missing_fixed_window_code_writers=sum(item['fixed_window_pair'] for item in direct['missing_candidates']),
                 missing_music_bank3_code_writers=sum(item['region']=='Music' and item['writer_slot']==item['target_slot']==10
@@ -348,6 +387,12 @@ def main():
     result['missing_scroll_render_call_writer_probe_rejected']=True
     assert any(error['kind']=='unregistered_fixed_window_code_writer' for error in rejected_missing['errors'])
     result['missing_fixed_window_writer_probe_rejected']=True
+    boot_probe=[item for item in records if not (item['region']=='ActionBoot'
+                and item['writer']==0x434C and item['target']==0xAA9A)]
+    rejected_boot=audit(boot_probe,source_map)
+    assert not rejected_boot['passed'] and any(error['kind']=='unregistered_action_boot_fixed_code_writer'
+                                              for error in rejected_boot['errors'])
+    result['missing_action_boot_fixed_writer_probe_rejected']=True
     # Проверка чувствительности к пропуску писателя музыкального банка, без изменения реестра на диске.
     music_probe=[item for item in records if not (item['region']=='Music'
                  and item['writer']==0xDE4E and item['target']==0xE0BB)]

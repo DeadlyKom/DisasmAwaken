@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Tools/Disasm/Research"))
 from MarketScriptTable import PATH as MARKET_SCRIPT_PATH, START as MARKET_SCRIPT_START, parse as parse_market_script
+from SourcePresentation import structure_source_lines
 
 
 def structure_symbols(source_path=None):
@@ -18,7 +19,7 @@ def structure_symbols(source_path=None):
     current = None
     offset = 0
     source_path=Path(source_path) if source_path is not None else ROOT / "Includes/Structs/Include.inc"
-    for line in source_path.read_text(encoding="utf-8").splitlines():
+    for _, line in structure_source_lines(source_path):
         code = line.split(";", 1)[0].strip()
         declaration = re.fullmatch(r"struct\s+(\w+)", code, re.I)
         if declaration:
@@ -110,7 +111,7 @@ def main():
     # Чтение адресных привязок из исходника, без выделения памяти и ассемблирования.
     for include in ("Includes/Variables/Include.inc", "Includes/Const/Include.inc"):
         current_module = None
-        for line in (ROOT / include).read_text(encoding="utf-8").splitlines():
+        for _, line in structure_source_lines(ROOT / include):
             code = line.split(";", 1)[0].strip()
             module = re.fullmatch(r"module\s+(\w+)", code, re.I)
             binding = re.fullmatch(r"(\w+)\s+equ\s+#([0-9A-Fa-f]+)", code, re.I)
@@ -969,6 +970,11 @@ def main():
                     local[key] = address
                     local_label_count += 1
                 if not operation:
+                    continue
+                placement = re.fullmatch(r'assert \$ \+ 1 == ([A-Za-z_]\w*(?:\.\w+)+)', operation)
+                if placement:
+                    if len(actual) >= len(addresses) or number(placement[1]) != addresses[len(actual)] + 1:
+                        raise ValueError(f'Адрес операнда {placement[1]} отличается от оригинала')
                     continue
                 actual.append((scope, operation))
             actual = [normalize(re.sub(r'(?<![\w@.])\.([A-Za-z_]\w*)',
@@ -2565,6 +2571,15 @@ def main():
                 raw.extend(value.to_bytes(width,"little"))
         if len(instances) != count or symbols[structure.upper()] != sum(widths) or raw != sources[7][offset:offset+length]:
             raise ValueError("Изменились рабочие физические записи отсечения")
+        if structure == "FClipCornerState":
+            base = 0xC000 + offset
+            for field in ("SeenFlags", "BlockCode"):
+                declared_address = base + symbols[f"FCLIPCORNERSTATE.{field.upper()}"]
+                if symbols[f"MAPCLIPWORK.CORNERS.{field.upper()}"] != declared_address:
+                    raise ValueError("Смещение поля состояния углов изменилось: " + field)
+            if (symbols["MAPCLIPSTATE.CORNERBLOCK"] != symbols["MAPCLIPWORK.CORNERS.BLOCKCODE"]
+                    or text.count("assert MapClipState.CornerBlock == Corners.BlockCode\n") != 1):
+                raise ValueError("CornerBlock должен указывать на физический байт BlockCode")
         clip_work_records[structure] = count
 
     # Проверка десяти дополнительных ключей и общих кодов без добавленного ограничителя.
@@ -2672,6 +2687,8 @@ def main():
     arc_workspace_records = 0
     arc_workspace_path = "Source/Map/Data/ArcWorkspace.asm"
     if any(item["path"] == arc_workspace_path for item in source_map):
+        from ArcWorkspaceTable import RASTER_FIELDS
+
         fields = ("AbsY", "AbsX", "QuadrantCode", "Radius", "OffsetY", "OffsetX", "RowY", "CenterX", "StartY",
                   "RasterStack", "SqrtTarget", "LeftMask", "RasterDown", "UpperRow", "LowerRow",
                   "MaxY", "ReferenceX", "HalfY", "HalfXLimit", "HalfXSquare")
@@ -2687,6 +2704,13 @@ def main():
         for field, width, value in zip(fields, widths, values):
             if symbols["FMAPARCWORKSPACE."+field.upper()] != len(raw):
                 raise ValueError("Изменилось физическое смещение поля дуги " + field)
+            namespace = "MapState" if field in RASTER_FIELDS else "MapArcState"
+            alias = f"{namespace}.{field}"
+            address = 0xDFAB + len(raw)
+            if symbols[alias.upper()] != address or symbols[f"MAPARCWORK.STATE.{field.upper()}"] != address:
+                raise ValueError("Адресное имя не соответствует полю дуги " + alias)
+            if text.count(f"assert {alias} == State.{field}\n") != 1:
+                raise ValueError("Нет однозначной проверки адресного имени " + alias)
             raw.extend(value.to_bytes(width, "little"))
         if symbols["FMAPARCWORKSPACE"] != 24 or raw != sources[7][0x1FAB:0x1FC3]:
             raise ValueError("Изменились исходные 24 байта состояния дуги")

@@ -38,6 +38,7 @@ Entry:          LD BC, (MapClipWork.SecondPoint.X)
                 ; перенос первой разности во второй операнд DE умножения
                 EX DE, HL
                 ; подготовка второго вычитания для первого операнда HL
+                assert $ + 1 == MapClipState.ProductTopY
                 LD BC, MapClipConst.MinCoordinate
                 LD HL, (MapClipWork.FirstPoint.Y)
                 OR A

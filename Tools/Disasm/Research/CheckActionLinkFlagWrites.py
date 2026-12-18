@@ -7,12 +7,14 @@
 from collections import Counter
 from hashlib import sha256
 import json
+from pathlib import Path
 import re
 from zipfile import ZipFile
 
 from CheckIntro import ROOT
 from CheckActionParameterActivation import flat_action
 from CheckMusic import Simulator, get_registers, PC
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 from SourcePresentation import instructions
 from VerifySources import structure_symbols
 
@@ -43,6 +45,11 @@ def zero_origin(rows, index):
     raise AssertionError('Перед записью LinkFlags из A не доказан XOR A')
 
 
+def instruction_operations(text):
+    # Проверки адресов в исходнике не занимают байтов и не имеют строки дизассемблера.
+    return [op for op in instructions(text) if op.split(maxsplit=1)[0].lower()!='assert']
+
+
 def collect(disk, entries):
     flow = json.loads((ROOT / 'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
     functions = json.loads((ROOT / 'Tools/Disasm/Reports/Functions.json').read_bytes())
@@ -51,7 +58,7 @@ def collect(disk, entries):
     # Проверка соответствия каждого символизованного операнда физическому представлению инструкции.
     for function in functions:
         text = (ROOT / function['path']).read_text(encoding='utf-8-sig')
-        operations = instructions(text)
+        operations = instruction_operations(text)
         selected = [i for i, operation in enumerate(operations)
                     if 'FActionRecord.LinkFlags' in operation and not operation.startswith('LD BC,')]
         if function['name'] in INDIRECT:
@@ -76,7 +83,7 @@ def collect(disk, entries):
             if match := re.fullmatch(r'SET([0-7]),\((I[XY]\+#0C|HL)\)', operation):
                 bit, operand = int(match[1]), match[2]
                 assert bit in (0, 1, 2, 3)
-                name = re.fullmatch(r'SET\s+@?([A-Za-z0-9_.]+),\s*\(.+\)', source)[1]
+                name = re.fullmatch(r'SET\s+([A-Za-z0-9_.]+),\s*\(.+\)', source)[1]
                 assert BITS[name] == bit
                 if operand == 'HL':
                     assert row['address'] == INDIRECT[function['name']]
@@ -86,7 +93,7 @@ def collect(disk, entries):
                         item['address_precondition'] = 'HL_from_aligned_PendingRecord_plus_0C'
                     else:
                         assert previous[-4:] == ['CALL#E6A7', 'LDA,L', 'ADDA,#0C', 'LDL,A']
-                        assert operations[index - 4] == 'CALL @Action.RecordIndexToAddress.Entry'
+                        assert operations[index - 4] == 'CALL Action.RecordIndexToAddress.Entry'
                         item['address_precondition'] = 'RecordIndexToAddress_then_low_byte_plus_0C_without_carry'
                 item.update(kind='set_bit', bit=bit, operand=operand)
                 writers.append(item)
@@ -135,13 +142,24 @@ def inspect_indexed_operand_domain():
     counts={};indexed=[];other=[];absolute_record=[];absolute_player=[];pointer_literals=[]
     record_fields={0xA100+64*index+12 for index in range(26)}
     player_field=0xA78C
+    lower_targets=record_fields|{player_field}
+    all_targets=lower_targets|{address+0x4000 for address in lower_targets}
+    global_absolute=[];global_instruction_count=0
     for region in flow:
-        if region['name'] not in regions:continue
-        counts[region['name']]=len(region['instructions'])
+        is_flight=region['name'] in regions
+        if is_flight:counts[region['name']]=len(region['instructions'])
         for row in region['instructions']:
             raw=bytes.fromhex(row['hex']);start=entries[row['slot']]['offset']+row['offset']
             assert disk[start:start+len(raw)]==raw
+            global_instruction_count+=1
             operation=row['operation']
+            if operand := absolute_operand(raw):
+                mode,address,width=operand
+                touched=all_targets&{(address+n)&65535 for n in range(width or 2)}
+                if touched:
+                    global_absolute.append(dict(region=region['name'],pc=row['address'],slot=row['slot'],
+                        operation=operation,mode=mode,operand_address=address,matched_addresses=sorted(touched)))
+            if not is_flight:continue
             # Поиск абсолютных обращений и непосредственных баз, PLAYER учитывается отдельно.
             if not operation.startswith(('IN ','OUT ')):
                 pair=r'(?:HL|DE|BC|SP|IX|IY)'
@@ -173,7 +191,7 @@ def inspect_indexed_operand_domain():
                        and f['offset']<=row['offset']<f['end_offset'])
             own_rows=[i for i in region['instructions'] if i['slot']==owner['slot']
                       and owner['offset']<=i['offset']<owner['end_offset']]
-            own_operations=instructions((ROOT/owner['path']).read_text('utf-8-sig'))
+            own_operations=instruction_operations((ROOT/owner['path']).read_text('utf-8-sig'))
             assert len(own_rows)==len(own_operations)
             source=own_operations[own_rows.index(row)]
             item=dict(region=region['name'],pc=row['address'],operation=row['operation'],
@@ -195,6 +213,32 @@ def inspect_indexed_operand_domain():
     assert [(item['region'],item['pc'],item['operation'],item['slot']) for item in absolute_player]==[
         ('Action',0xA8EB,'LD A,(#A78C)',17),('Action',0xA8F4,'LD (#A78C),A',17),
         ('Action',0xA942,'LD (#A78C),A',17),('Action',0xA952,'LD (#A78C),A',17)]
+    contexts={
+        ('Station',0x9BE3): (0xA10C,'LD (WindowFillChain.State + FWindowReturnChain.Row5), HL','station_window_return_chain_row_5'),
+        ('Music',0xE6B3): (0xE2CC,'LD (MusicState.SlideReloadC), A','music_bank3_channel_C_slide_reload'),
+        ('Music',0xE6CE): (0xE2CC,'LD (MusicState.SlideReloadC), A','music_bank3_channel_C_slide_reload'),
+        ('Action',0xE145): (0xE14C,'LD IY, .ResumeXform','render_transform_continuation_address'),
+        ('Action',0xE56A): (0xE68C,'LD (ActionOffsetState.Original0), HL','render_offset_restore_operand'),
+    }
+    player_sites={row['pc'] for row in absolute_player+pointer_literals}
+    assert {(row['region'],row['pc']) for row in global_absolute} == set(contexts)|{('Action',pc) for pc in player_sites}
+    for candidate in global_absolute:
+        key=candidate['region'],candidate['pc']
+        if key not in contexts:
+            assert candidate['operand_address']==player_field
+            candidate['context']='separate_PLAYER_panel_event_flags'
+            continue
+        address,source_operation,context=contexts[key]
+        assert candidate['operand_address']==address and candidate['matched_addresses']==[address]
+        region=next(group for group in flow if group['name']==key[0])
+        row=next(row for row in region['instructions'] if row['address']==key[1] and row['slot']==candidate['slot'])
+        owner=next(f for f in functions if f['region']==key[0] and f['slot']==row['slot']
+                   and f['offset']<=row['offset']<f['end_offset'])
+        own_rows=[i for i in region['instructions'] if i['slot']==owner['slot']
+                  and owner['offset']<=i['offset']<owner['end_offset']]
+        own_operations=instruction_operations((ROOT/owner['path']).read_text('utf-8-sig'))
+        assert len(own_rows)==len(own_operations) and own_operations[own_rows.index(row)]==source_operation
+        candidate.update(context=context,path=owner['path'])
     assert {row['pc'] for row in other}==set(other_fields)
     assert {row['pc'] for row in readers}=={0xF759,0xF79D}
     action={row['address']:row for region in flow if region['name']=='Action' for row in region['instructions']}
@@ -209,6 +253,10 @@ def inspect_indexed_operand_domain():
         qualified_writers_including_HL=len(writers),SET_read_modify_write_in_writer_set=True,
         canonical_record_field_addresses=sorted(record_fields),separate_PLAYER_flags_address=player_field,
         absolute_record_field_accesses=absolute_record,absolute_PLAYER_flags_accesses=absolute_player,
+        all_registered_regions_absolute_and_immediate_alias_scan=dict(
+            checked_original_instructions=global_instruction_count,high_alias_requires_bank=2,
+            decoder_source_sha256=sha256(Path(__file__).with_name('InspectRenderHeaderAbsoluteAccesses.py').read_bytes()).hexdigest(),
+            numerical_candidates=global_absolute,known_record_array_accesses_found=False),
         immediate_pair_pointer_candidates_to_fields_or_preceding_byte=pointer_literals,
         absolute_scan_word_overlap_and_16_bit_wrap_checked=True,absolute_scan_excludes_port_operands=True,
         full_byte_then_bit1_prefix=[dict(pc=row['address'],operation=row['operation']) for row in prefix],

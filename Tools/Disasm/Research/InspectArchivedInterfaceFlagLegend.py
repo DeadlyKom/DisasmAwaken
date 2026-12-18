@@ -6,8 +6,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from zipfile import ZipFile
 
-from ArchivedSourceInventory import ARCHIVE_SHA256, load_sources
+from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
+from ArchivedXasSources import xas_sources_from_disk
 from CheckIntro import ROOT
 from VerifySources import structure_symbols
 
@@ -113,6 +115,107 @@ def inspect_single_bit_operations(sources):
                 usage_of_current_interface_flag_proved=False)
 
 
+def inspect_other_assembly_sources(sources, encoded_hits):
+    """Поиск тех же операций в текстовых экспортах C и расшифрованных XAS."""
+    integer=r'(?:#[0-9A-F]+|%[01]+|[0-9]+)'
+    prefix=r'^\s*(?:[A-Za-z_]\w*:?\s+)?'
+    bit=re.compile(prefix+rf'(BIT|SET|RES)\s+({integer})(?:\s*,\s*|\s+)(\S.*)$',re.I)
+    mask=re.compile(prefix+rf'(AND|OR|XOR)\s+({integer})\s*$',re.I)
+
+    def operation(line):
+        instruction=line.partition(';')[0]
+        match=bit.match(instruction)
+        if match:
+            mnemonic, literal, operand=match.groups()
+        elif match:=mask.match(instruction):
+            mnemonic,literal=match.groups()
+            operand=''
+        else:
+            return None
+        mnemonic=mnemonic.upper()
+        value=int(literal[1:],16 if literal[0]=='#' else 2) if literal[0] in '#%' else int(literal)
+        if (mnemonic in ('BIT','SET','RES') and value==3
+                or mnemonic in ('AND','OR','XOR') and value==8
+                or mnemonic=='AND' and value==0xF7):
+            return mnemonic,value,operand.strip().upper()
+        return None
+
+    assert operation('Ld83f SET #03, C')==('SET',3,'C')
+    assert operation(' BIT %11 A ') == ('BIT',3,'A')
+    assert operation(' XOR 8 ; экран')==('XOR',8,'')
+    assert all(operation(line) is None for line in ('; SET 3,E','AND 7','SET 13,E','BIT 0 A'))
+    with ZipFile(ARCHIVE) as archive:
+        xas,_,_=xas_sources_from_disk(archive.read('awk5.trd'))
+    by_slot={row['slot']:row for row in xas}
+    files=[]
+    hits=[]
+    lines_by_file={}
+    for row in sources:
+        format_name=row['recognition']
+        if format_name=='plain_ASM_with_C_extension':
+            raw_lines=row['content'].replace(b'\r\n',b'\r').replace(b'\n',b'\r').split(b'\r')
+            lines=[(raw.hex(),raw.decode('cp866')) for raw in raw_lines]
+        elif format_name=='XAS_9_07_tokenized':
+            decoded=by_slot[row['slot']]
+            assert row['member']=='awk5.trd' and row['sha256']==decoded['sha256']
+            lines=[(line['original_hex'],line['expanded_tokens']) for line in decoded['lines']]
+        else:
+            continue
+        path=(row['member'],row['name'])
+        lines_by_file[path]=lines
+        files.append(dict(member=path[0],name=path[1],slot=row['slot'],format=format_name,
+                          sha256=row['sha256'],lines=len(lines)))
+        for line,(raw,text) in enumerate(lines,1):
+            match=operation(text)
+            if match:
+                mnemonic,value,operand=match
+                hits.append(dict(member=path[0],name=path[1],line=line,raw_hex=raw,text=text.strip(),
+                                 mnemonic=mnemonic,value=value,operand=operand))
+    expected={'S3D     C':[490], 'XCLP    C':[111,113,397,398,407,408,428,429,433,435],
+              'XR2     C':[739], 'XR22    C':[201], 'LAND2   C':[971], 'SHOW    X':[34,66,101]}
+    assert len(files)==27 and len(hits)==17, [(row['name'],row['line'],row['text']) for row in hits]
+    assert {name:[row['line'] for row in hits if row['name']==name] for name in expected}==expected
+    for row in hits:
+        name=row['name']
+        if name=='LAND2   C':
+            role='keyboard_KUP_to_direction_bit'
+            mirror=None
+            context=[text.strip() for _,text in lines_by_file[row['member'],name][965:972]]
+            assert context==['LD HL,(KUP)','LD B,L','IN A,(C)','AND H','JR NZ,$+4','SET 3,E','LD HL,(KDOWN)']
+        elif name=='SHOW    X':
+            mirror=None
+            lines=[' '.join(text.split()) for _,text in lines_by_file[row['member'],name]]
+            if row['line']==34:
+                role='alternate_screen_bit_in_port_7FFD_value'
+                context=lines[30:35]
+                assert context==['SCRS LD A #17','LD BC #7FFD','OUT A','XOR 8','LD (SCRS+1) A']
+            elif row['line']==66:
+                role='keyboard_selects_next_ink_for_second_screen'
+                assert lines[35:37]==['LD A #FE','IN A #FE']
+                assert lines[40]=='JR NZ M2' and lines[51:54]==['M2','BIT 2 A','JR NZ M3']
+                context=lines[64:77]
+                assert context==['M3','BIT 3 A','JR NZ M4','LD A (COL2+1)','LD C A','INC A',
+                                 'AND 7','LD B A','LD A C','AND %11111000','OR B','LD (COL2+1) A','JP M11']
+            else:
+                assert row['line']==101
+                role='keyboard_selects_next_bitmap_for_second_screen'
+                assert lines[91:95]==['LD A #7E','IN A #FE','BIT 4 A','JR NZ M6']
+                context=lines[99:106]
+                assert context==['M6','BIT 3 A','JR NZ M7','LD DE (ASCR2+1)','CALL NXT',
+                                 'LD (ASCR2+1) HL','JP M11']
+        else:
+            role='plain_export_of_previously_matched_encoded_operation'
+            encoded_name='XR2     a' if name=='XR22    C' else name[:-1]+'a'
+            encoded_line=row['line']-1 if name=='XCLP    C' else 1835 if name=='XR22    C' else row['line']
+            mirror=next(item for item in encoded_hits if item['name']==encoded_name and item['line']==encoded_line)
+            assert mirror['mnemonic']==row['mnemonic']
+            context=None
+        row.update(known_role=role,encoded_mirror=mirror,context=context)
+    return dict(sources=files,hits=hits,preexisting_pair_matches=13,new_independent_matches=4,
+                tokenized_and_plain_assembly_sources_checked=True,
+                current_interface_bit3_role_established=False)
+
+
 def inspect():
     sources, _, _ = load_sources()
     source = next(row for row in sources
@@ -154,6 +257,7 @@ def inspect():
         assert value & 8 == 0
         flags_literals.append(dict(line=index + 1, value=value, raw_hex=line.hex()))
     assert len(flags_literals) == 51
+    literal_operations=inspect_single_bit_operations(sources)
     return dict(passed=True, archive_sha256=ARCHIVE_SHA256,
         source={key: source[key] for key in ('member', 'slot', 'name', 'bytes', 'disk_offset', 'sha256')},
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -174,7 +278,8 @@ def inspect():
         current_record_bytes=16, current_flags_offset=4,
         archived_binary_status_literals=flags_literals,
         archived_binary_status_literal_bit3_set_count=0,
-        literal_operations_on_single_bit=inspect_single_bit_operations(sources),
+        literal_operations_on_single_bit=literal_operations,
+        literal_operations_in_other_assembly_sources=inspect_other_assembly_sources(sources,literal_operations['hits']),
         current_bit3_purpose_proved=False, current_bit3_unused_proved=False,
         archived_legend_is_current_binary_specification=False,
         game_instructions_or_resources_modified=False,

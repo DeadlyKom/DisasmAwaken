@@ -15,7 +15,7 @@
                 ;   HL'=Stream0, DE'=последнее новое слово, B'=0, C'=младший байт последней смеси n, AF' сохранён
                 ;   IX, IY, I, IM, IFF и выбранная страница сохранены, SP обычного возврата равен входному SP+2
                 ;   LowWord и FoldByte Stream0 обновлены, LowWord потоков 3, 4, 1, 5, 8, 9, 10 и 2 заполнены, их FoldByte сохранены
-                ;   по 5CC2 записаны POP AF и RET, ActionOverlayModeState.Mode=1, ActionPanelGaugesState.ThirdValue=2E
+                ;   по 5CC2 записаны POP AF и RET, ActionOverlayModeState.Mode=1, ActionPanelGaugesState.LaserReserve=2E
                 ; Corrupt:
                 ;   HL, BC только по B, AF, HL', DE', BC', R, Stream0 и восемь младших слов других потоков, переходник, два операнда и шесть временных байтов стека
                 ; Note:
@@ -65,7 +65,7 @@ Entry:          LD HL, #C9F1
                 LD A, #01
                 LD (ActionOverlayModeState.Mode), A
                 LD A, #2E
-                LD (ActionPanelGaugesState.ThirdValue), A
+                LD (ActionPanelGaugesState.LaserReserve), A
                 RET
 
 

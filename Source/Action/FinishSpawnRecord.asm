@@ -20,7 +20,9 @@
                 ;   пересечение масок #55 и #2A равно нулю, поле 11 на основном пути получает SpawnField11, исходно 20
                 ;   кандидат поля 13 равен L OR SpawnValueMask, при кандидате не меньше SpawnValueCap записывается cap-1 по модулю 256
                 ;   исходные mask=32 и cap=64 дают min(99, L OR 32), изменяемый cap=00 даёт FF, класс 8 позже заменяет поле 13 на F0
-                ;   последовательные проверки класса #06 и #07 используют тот же A, специальные записи между ними и StoreState недостижимы
+                ;   проверки классов #06 и #07 используют тот же A, переход к .StoreState обходит четыре специальные записи
+                ;   у классов #06 и #07 после диспетчера остаётся значение SpawnField11, дальнейшие состояния в эту проверку не входят
+                ;   [пять путей до внешнего RET](../../Docs/ActionSpawnRecordFinish.md#параметр-11-после-диспетчера-нло)
                 ; -----------------------------------------
                 ; сброс первого байта смещения перед инициализацией.
 Entry:          LD (IX + FActionRecord.OffsetPhase0), #00
@@ -54,12 +56,12 @@ InitParameters: CALL Action.NextRandomWord12.Entry
                 LD H, #64
                 ; проверка строгой границы, кандидат равный SpawnValueCap также заменяется на предел минус один
                 CP H
-                JR C, Action.FinishSpawnRecord.StoreLimit                       ; переход, если кандидат меньше текущего SpawnValueCap, сохранить кандидата
+                JR C, .StoreLimit                                               ; переход, если кандидат меньше текущего SpawnValueCap, сохранить кандидата
 
                 ; расчёт предельного значения по модулю 256, SpawnValueCap=00 даёт FF
                 LD A, H
                 DEC A
-StoreLimit:     LD (IX + FActionRecord.EffectReserve), A
+.StoreLimit     LD (IX + FActionRecord.EffectReserve), A
                 ; расчёт ReserveCeiling из старшего байта потока 13, независимо от ограниченного EffectReserve
                 LD A, E
                 OR #A0
@@ -73,7 +75,7 @@ StoreLimit:     LD (IX + FActionRecord.EffectReserve), A
                 ; проверка специальной инициализации класса 8 после заполнения общих полей
                 LD A, (IX + FActionRecord.ClassCode)
                 CP #08
-                JR NZ, Action.FinishSpawnRecord.CheckClassSix                   ; переход, если класс отличается от #08, сохранить общие поля
+                JR NZ, .CheckClassSix                                           ; переход, если класс отличается от #08, сохранить общие поля
 
                 ; замена обоих резервов класса 8 и копирование начальных фаз вместо прежних значений потока 3
                 LD (IX + FActionRecord.EffectReserve), #F0
@@ -84,22 +86,22 @@ StoreLimit:     LD (IX + FActionRecord.EffectReserve), A
                 LD (IX + FActionRecord.LocalPhase1), A
                 LD A, (IX + FActionRecord.OffsetPhase2)
                 LD (IX + FActionRecord.Phase2OrTarget), A
-CheckClassSix:  LD A, (IX + FActionRecord.ClassCode)
+.CheckClassSix  LD A, (IX + FActionRecord.ClassCode)
                 CP #06
-                JR NZ, Action.FinishSpawnRecord.StoreState                      ; переход, если класс отличается от #06
+                JR NZ, .StoreState                                              ; переход, если класс отличается от #06
 
                 ; проверка того же A без промежуточного изменения, при A=6 сравнение с 7 всегда даст NZ
                 CP #07
-                JR NZ, Action.FinishSpawnRecord.StoreState                      ; переход, если тот же класс отличается от #07, после предыдущей проверки переход всегда выполняется
+                JR NZ, .StoreState                                              ; переход, если тот же класс отличается от #07, после предыдущей проверки переход всегда выполняется
 
                 ; недостижимый по исходным последовательным проверкам блок сохранён с первоначальными байтами
-                ; В OBJGENER этот набор следует за проверками класса #06 T_UFO и класса #07 T_UFO2.
+                ; в OBJGENER этот набор следует за проверками класса #06 T_UFO и класса #07 T_UFO2.
                 LD (IX + FActionRecord.EffectReserve), #F0
                 LD (IX + FActionRecord.ReserveCeiling), #FA
                 LD (IX + FActionRecord.Unknown11), #6E
                 LD (IX + FActionRecord.OffsetScaleHigh), #00
                 ; сохранение начального состояния и выбор байта повторного использования по R.
-StoreState:     LD A, (IX + FActionRecord.StateCode)
+.StoreState     LD A, (IX + FActionRecord.StateCode)
                 LD (IX + FActionRecord.SavedStateCode), A
                 ; расчёт ReuseByte как следующего младшего полубайта R, значение 15 переходит в ноль
                 LD A, R
@@ -110,16 +112,16 @@ StoreState:     LD A, (IX + FActionRecord.StateCode)
                 ; проверка дополнительного разряда ReuseByte только для класса 8
                 LD A, (IX + FActionRecord.ClassCode)
                 CP #08
-                JR NZ, Action.FinishSpawnRecord.StoreReuse                      ; переход, если класс отличается от #08, оставить исходную выборку
+                JR NZ, .StoreReuse                                              ; переход, если класс отличается от #08, оставить исходную выборку
 
                 ; повторное чтение R выполняется позже первой выборки, бит 6 относится к этому новому значению
                 LD A, R
                 AND #40
-                JR Z, Action.FinishSpawnRecord.StoreReuse                       ; переход, если бит 6 второго чтения R сброшен, оставить исходную выборку
+                JR Z, .StoreReuse                                               ; переход, если бит 6 второго чтения R сброшен, оставить исходную выборку
 
                 ; установка разряда 2 не является прибавлением четырёх, ранее установленный бит сохраняется
                 SET 2, C
-StoreReuse:     LD (IX + FActionRecord.ReuseByte), C
+.StoreReuse     LD (IX + FActionRecord.ReuseByte), C
                 ; подготовка нулевого таймера движения и отсутствия ближайшего индекса и класса
                 LD (IX + FActionRecord.PhaseMoveTimer), #00
                 LD (IX + FActionRecord.ProximityIndex), #FF
@@ -131,10 +133,10 @@ ReadHeader:     LD A, (IX + FActionRecord.ModelOffset)
                 LD A, H
                 CP #04
                 LD A, #02
-                JR NZ, Action.FinishSpawnRecord.StoreScale                      ; переход, если показатель отличается от 4, записать 2
+                JR NZ, .StoreScale                                              ; переход, если показатель отличается от 4, записать 2
 
                 DEC A
-StoreScale:     LD (IX + FActionRecord.TargetCodeStep), A
+.StoreScale     LD (IX + FActionRecord.TargetCodeStep), A
                 ; передача диспетчеру без нового адреса возврата, его выбранный обработчик продолжает внешний вызов
                 JP Action.DispatchRecordClass.Entry
 

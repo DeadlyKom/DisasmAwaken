@@ -33,94 +33,94 @@
                 ;   эта процедура не выполняет рисование и не устанавливает режим четырёх изменяемых JR хвостов дуги
                 ; -----------------------------------------
                 ; обновление изменяемых пар нижнего правого и верхнего левого углов из входных HL и DE
-Entry:          LD (#DAD7), HL
-                LD (#DAB6), DE
+Entry:          LD (MapClipState.CornerBottomR), HL
+                LD (MapClipState.CornerTopLeft), DE
                 ; перестановка только X между двумя парами для нижнего левого и верхнего правого углов
                 LD A, L
                 LD L, E
                 LD E, A
                 ; обновление двух оставшихся пар углов без изменения исходных значений Y
-                LD (#DACC), HL
-                LD (#DAC1), DE
+                LD (MapClipState.CornerBottomL), HL
+                LD (MapClipState.CornerTopRight), DE
                 ; выбор MaxY для нижнего произведения и значений насыщения выходных пересечений
                 LD A, H
-                LD (#D90D), A
-                LD (#D9DA), A
-                LD (#D9ED), A
-                LD (#DA29), A
-                LD (#DA87), A
+                LD (MapClipState.ProductBottomY), A
+                LD (MapClipState.BottomYWithMinX), A
+                LD (MapClipState.BottomYWithX), A
+                LD (MapClipState.LeftMaxY), A
+                LD (MapClipState.RightMaxY), A
                 ; расчёт исключённого порога Y как MaxY+1 по модулю 256
                 INC A
-                LD (#D468), A
+                LD (MapClipState.StopY), A
                 ; выбор MinY для верхнего произведения и нижнего насыщения отрицательных Y
                 LD A, D
-                LD (#D8EE), A
-                LD (#D98F), A
-                LD (#D9A2), A
-                LD (#DA3A), A
-                LD (#DA98), A
+                LD (MapClipState.ProductTopY), A
+                LD (MapClipState.TopYWithMinX), A
+                LD (MapClipState.TopYWithX), A
+                LD (MapClipState.LeftMinY), A
+                LD (MapClipState.RightMinY), A
                 ; выбор MaxX для правого произведения и положительного насыщения X
                 LD A, E
-                LD (#D940), A
-                LD (#D997), A
-                LD (#D9E2), A
-                LD (#DA84), A
-                LD (#DA95), A
-                LD (#DAA7), A
+                LD (MapClipState.ProductRightX), A
+                LD (MapClipState.TopMaxX), A
+                LD (MapClipState.BottomMaxX), A
+                LD (MapClipState.RightXAtMaxY), A
+                LD (MapClipState.RightXAtMinY), A
+                LD (MapClipState.RightXWithY), A
                 ; расчёт исключённого порога X как MaxX+1 по модулю 256
                 INC A
-                LD (#D44D), A
+                LD (MapClipState.StopX), A
                 ; выбор MinX для левого произведения и отрицательного насыщения X
                 LD A, L
-                LD (#D921), A
-                LD (#D98C), A
-                LD (#D9D7), A
-                LD (#DA26), A
-                LD (#DA37), A
-                LD (#DA49), A
+                LD (MapClipState.ProductLeftX), A
+                LD (MapClipState.TopMinX), A
+                LD (MapClipState.BottomMinX), A
+                LD (MapClipState.LeftXAtMaxY), A
+                LD (MapClipState.LeftXAtMinY), A
+                LD (MapClipState.LeftXWithY), A
                 ; расчёт индекса исключённой нижней строки, H=(MaxY+1)&FF
                 INC H
                 ; восстановление MaxY только в A для изменяемых ограничений растрового ядра
                 LD A, H
                 DEC A
-                LD (#DFBE), A
-                LD (#E0ED), A
-                LD (#E112), A
+                LD (MapArcState.MaxY), A
+                LD (MapArcPatch.LeftStartMaxY), A
+                LD (MapArcPatch.RightStartMaxY), A
                 ; расчёт оборачиваемого MaxX+1 для двух ограничений ядра дуги
                 LD A, E
                 INC A
-                LD (#E078), A
-                LD (#E1DB), A
+                LD (MapArcPatch.OutsideWidth), A
+                LD (MapArcPatch.FarCornerWidth), A
                 ; сброс переноса перед делением оборачиваемой ширины пополам
                 OR A
                 ; расчёт HalfX без входного переноса, значение размножается по рабочим операндам
                 RRA
                 LD (MapArcPatch.HalfXEdgeBias), A
                 LD (MapArcState.ReferenceX), A
-                LD (#E00A), A
-                LD (#E017), A
-                LD (#E021), A
-                LD (#E071), A
-                LD (#E1BA), A
-                LD (#E089), A
-                LD (#E1F3), A
-                LD (#E07E), A
-                LD (#E1E8), A
-                LD (#DFC2), A
-                LD (#DFC1), A
-                LD (#E0E4), A
+                LD (MapArcPatch.CenterHalfX), A
+                LD (MapArcPatch.NearHalfX), A
+                LD (MapArcPatch.FarHalfX), A
+                LD (MapArcPatch.OutsideHalfX), A
+                LD (MapArcPatch.CornerHalfX), A
+                LD (MapArcPatch.HalfXWideBack), A
+                LD (MapArcPatch.HalfXFarBack), A
+                LD (MapArcPatch.HalfXRestore), A
+                LD (MapArcPatch.HalfXNearBack), A
+                LD (MapArcState.HalfXSquare), A
+                LD (MapArcState.HalfXLimit), A
+                LD (MapArcPatch.HalfXLeftStart), A
                 ; расчёт HalfX-2 по модулю 256, заём намеренно остаётся входом следующего RRA
                 SUB #02
-                LD (#E173), A
-                LD (#E22A), A
-                LD (#E0C3), A
+                LD (MapArcPatch.FarEdgeBias), A
+                LD (MapArcPatch.LimitBias), A
+                LD (MapArcPatch.OneEdgeBias), A
                 ; расчёт HalfY из оборачиваемого MaxY+1 и переноса сравнения HalfX с двумя
                 LD A, H
                 RRA
-                LD (#DFC0), A
+                LD (MapArcState.HalfY), A
                 LD (MapArcPatch.HalfYCompare), A
-                LD (#E094), A
-                LD (#E1BE), A
+                LD (MapArcPatch.OutsideHalfY), A
+                LD (MapArcPatch.CornerHalfY), A
                 ; сохранение MaxX в C для заключительного обращения к таблице колонок
                 LD C, E
                 ; поиск адреса исключённой нижней строки по двум разнесённым таблицам
@@ -143,16 +143,16 @@ Entry:          LD (#DAD7), HL
                 LD (MapState.UpperRow), DE
                 ; чтение ColumnByte[0] и обновление трёх левых операндов OR
                 LD A, (HL)
-                LD (#E11A), A
-                LD (#E273), A
-                LD (#E5DC), A
+                LD (MapArcPatch.ArcLeftColumn), A
+                LD (MapArcPatch.PrepLeftColumn), A
+                LD (MapArcPatch.SpanLeftColumn), A
                 ; чтение ColumnByte[MaxX] и обновление правых колонок и обоих поисков строки
                 LD L, C
                 LD A, (HL)
-                LD (#E0F5), A
-                LD (#E25B), A
-                LD (#E5EE), A
-                LD (#E62C), A
+                LD (MapArcPatch.ArcRightColumn), A
+                LD (MapArcPatch.PrepRightColumn), A
+                LD (MapArcPatch.SeekUpColumn), A
+                LD (MapArcPatch.SeekDownColumn), A
                 RET
 
                 endmodule

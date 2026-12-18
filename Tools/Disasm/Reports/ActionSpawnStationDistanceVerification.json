@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 197337,
+  "outcomes": {
+    "template": 696,
+    "random": 196641
+  },
+  "original_instruction_sites_checked": 51,
+  "phase_entry": 31051,
+  "stops": [
+    30809,
+    31125
+  ],
+  "coordinate_addresses": [
+    39801,
+    39804,
+    39807
+  ],
+  "each_signed_word_varied_over_65536_values": true,
+  "joint_boundary_word_values": [
+    0,
+    111,
+    112,
+    256,
+    32767,
+    32768,
+    65280,
+    65424,
+    65425
+  ],
+  "exact_gate_original_word_store_SP_R_and_M1": true,
+  "full_joint_domain_executed": false,
+  "generation_entered": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

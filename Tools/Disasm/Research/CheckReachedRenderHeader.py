@@ -8,7 +8,7 @@ from hashlib import sha256
 import io
 import json
 
-from CheckActionStationTemplateFlight import DESTINATION, FRAME, observe_flight
+from CheckActionStationTemplateFlight import DESTINATION, FRAME, FlightKeys, observe_flight, observe_sites
 from CheckBootBankFileReads import check_intro_transition, watch_addresses
 from CheckPurchasedHyperJump import QUEUE_END, QUEUE_ROW_BYTES, QUEUE_START, check_flight
 from CheckStationFlightCycle import DISK, ROOT, payload
@@ -358,6 +358,91 @@ def inspect():
                 TRDOS_ROM_sha256=sha256(dos).hexdigest(), target_bank=2, positive_controls=controls,
                 **reached['flight_transition'], trdos_substituted=False, native_execution=False,
                 assembly_executed=False, global_upper_bit_role_proved=False)
+
+
+def inspect_rendered_station_mode_bits():
+    """Полный достигнутый кадр со ST16k при разных старших битах заголовка из очереди."""
+    from CheckPlayerPanelNavigation import steer
+
+    basic = (ROOT / 'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom').read_bytes()
+    dos = (ROOT / 'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom').read_bytes()
+    symbols = json.loads((ROOT / 'Tools/Disasm/Reports/Symbols.json').read_bytes())
+    action = payload(17)
+    assert action[0x84B9:0x84BE] == bytes.fromhex('F9 E1 22 8D 9B')
+    assert action[0x84DB] == 0xCD and action[0x84FE] == 0x7E
+    masks = (2, 4, 8, 16, 32, 64, 128, 254)
+
+    def trace(cpu, ports, basic_rom, dos_rom, set_rom, *, mark_context):
+        boot = check_flight(cpu, ports, basic_rom, dos_rom, set_rom, mark_context=mark_context,
+                            stock=(7, 0), symbols=symbols, coordinates=(250, 68), finish_first_frame=False)
+        assert boot['selected_context'] == DESTINATION and boot['accepted']
+        memory, registers = cpu.memory, cpu.registers
+        keys = FlightKeys(memory)
+        cpu.set_tracer(keys)
+        for frame in range(1, 177):
+            steer(keys, frame)
+            cpu.run(FRAME, FRAME, interrupts=True)
+            assert (registers[PC], registers[SP], memory.o7ffd) == (FRAME, 0xBFFC, 16)
+        assert memory.banks[2][0x2112] == 0x12
+        saved_banks = [bytes(bank) for bank in memory.banks]
+        saved_registers = registers.copy()
+        opcodes = cpu.opcodes.copy()
+        queue_mode = 0x8F03
+        original_mode = 1
+
+        def replay(high_bits):
+            for bank, saved in zip(memory.banks, saved_banks, strict=True):
+                bank[:] = saved
+            registers[:] = saved_registers
+            memory.out7ffd(16)
+            steer(keys, 177)
+            keys.events.clear()
+            stages = []
+
+            def at_stage(pc):
+                assert memory.o7ffd & 7 == 0
+                bank = memory.banks[2]
+                if pc == 0xE4BA:
+                    assert registers[SP] == queue_mode
+                    header = bytes(bank[queue_mode - 0x8000:queue_mode - 0x8000 + 2])
+                    assert header == b'\x01\x00', header.hex()
+                    bank[queue_mode - 0x8000] |= high_bits
+                else:
+                    assert bank[MODE - 0x8000] == original_mode | high_bits
+                    assert bank[MODEL - 0x8000] == 0
+                stages.append(pc)
+
+            observe_sites(cpu, (0xE4BA, 0xE4DB, 0xE4FE), at_stage)
+            try:
+                cpu.run(FRAME, FRAME, interrupts=True)
+            finally:
+                cpu.opcodes[:] = opcodes
+            assert stages == [0xE4BA, 0xE4DB, 0xE4FE]
+            assert (registers[PC], registers[SP], memory.o7ffd) == (FRAME, 0xBFFC, 16)
+            final_banks = [bytearray(bank) for bank in memory.banks]
+            for address in (MODE, queue_mode):
+                offset = address - 0x8000
+                assert final_banks[2][offset] == original_mode | high_bits
+                final_banks[2][offset] = original_mode
+            return final_banks, list(registers), list(keys.events), stages
+
+        base = replay(0)
+        for mask in masks:
+            assert replay(mask) == base, hex(mask)
+        return dict(normalized_final_RAM_sha256=sha256(b''.join(base[0])).hexdigest(),
+                    render_stages=base[3], paging_writes=base[2], queue_header_address=queue_mode)
+
+    with redirect_stdout(io.StringIO()):
+        reached = check_intro_transition(basic, dos, 0, mark_context=False, flight_check=trace)
+    report = dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                  complete_frame=177, station_model='ST16k', original_mode=1, model_byte_offset=0,
+                  high_bit_masks=masks, final_banks_equal_except_two_mode_bytes=True,
+                  final_all_registers_and_ports_equal=True, upper_bits_reach_real_renderer=True,
+                  current_global_upper_bit_roles_proved=False, native_execution=False,
+                  assembly_executed=False, **reached['flight_transition'])
+    (ROOT / 'Tools/Disasm/Reports/ReachedStationRenderModeBitsVerification.json').write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    return report
 
 
 if __name__ == '__main__':

@@ -7,6 +7,68 @@ from skoolkit.simulator import Simulator
 from skoolkit.simutils import get_registers,A,F,D,E,H,L,SP,PC,xA
 from CheckRowHighlight import make_context
 from CheckWorldSignature import logical_flags
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+
+
+def inspect_writer_predecessors(flow,disk,entries,reports):
+    """Проверка прямых входов и прямых записей в префикс вычисления квадранта."""
+    import re
+
+    start,end=0xC093,0xC0A4
+    connections=[]
+    writes=[]
+    map_code={}
+    for group in flow:
+        region=group['name']
+        for row in group['instructions']:
+            pc=row['address']
+            raw=bytes.fromhex(row['hex'])
+            offset=entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)]==raw
+            if region=='Map':
+                map_code[pc]=row
+            control=re.fullmatch(r'(?:CALL|JP|JR|DJNZ) (?:[A-Z]+,)?#([0-9A-F]{4})',row['operation'])
+            if control and start<=int(control[1],16)<end:
+                connections.append((region,pc,int(control[1],16)))
+            operand=absolute_operand(raw)
+            if operand and operand[0]=='write':
+                _,address,width=operand
+                if address<end and start<address+width:
+                    writes.append((region,pc,address,width))
+    expected_foreign=[('Station',0xC08A,0xC093),('Station',0xC097,0xC09C),
+                      ('Action',0xC116,0xC098),('Action',0xC36B,0xC09B),
+                      ('ThreeD',0xC116,0xC098),('ThreeD',0xC36B,0xC09B)]
+    assert set(connections)==set(expected_foreign)|{('Map',0xC086,start)}
+    assert map_code[0xC091]['hex']=='3011' and map_code[0xC091]['operation']=='JR NC,#C0A4'
+    assert 0xC091+len(bytes.fromhex(map_code[0xC091]['hex']))==start
+    assert set(writes)=={('Station',0xCCCF,0xC095,2),('Station',0xCCDF,0xC095,2),
+                         ('Action',0xA9A5,0xC09F,1)}
+    registry=json.loads((reports/'ModifiedCode.json').read_bytes())
+    bank4=json.loads((reports/'ActionBank4DataWrites.json').read_bytes())
+    assert not any(row['target_slot']==7 and row['target']<end and start<row['target']+row['size']
+                   for row in registry)
+    writing_contexts=[]
+    for region,pc,address,width in writes:
+        matches=[row for row in [*registry,*bank4]
+                 if (row['region'],row['writer'],row['target'],row['size'])==(region,pc,address,width)]
+        assert len(matches)==1
+        row=matches[0]
+        assert (row['target_slot'],row['target_bank'])==((4,0) if region=='Station' else (24,4))
+        writing_contexts.append(dict(region=region,PC=pc,target=address,size=width,
+                                     physical_slot=row['target_slot'],physical_bank=row['target_bank']))
+    dispatch=json.loads((reports/'MapClipDispatch.json').read_bytes())
+    effective=[row for row in dispatch['pairs'] if row['effective_after_inside_first_swap']]
+    assert len(effective)==73
+    map_offset=entries[7]['offset']
+    for row in effective:
+        index=row['index']
+        target=disk[map_offset+0x1E00+index]|(disk[map_offset+0x1F00+index]<<8)
+        assert row['target']==target and not start<=target<end and target!=0xDFC3
+    return dict(range_end_exclusive=[start,end],map_taken_predecessor=0xC086,
+                map_fallthrough_predecessor=0xC091,foreign_direct_numerical_targets=expected_foreign,
+                overlapping_explicit_writes=writing_contexts,
+                valid_clip_dispatch_indices_excluded=len(effective),
+                runtime_indirect_root_and_computed_writers_exhausted=False)
 
 
 def check_quadrant_writer_domain():
@@ -19,6 +81,7 @@ def check_quadrant_writer_domain():
  entry=next(row for row in manifest['entries'] if row['slot']==7)
  source=disk[entry['offset']:entry['offset']+entry['length']]
  flow=json.loads((reports/'ControlFlow.json').read_bytes())
+ predecessors=inspect_writer_predecessors(flow,disk,{row['slot']:row for row in manifest['entries']},reports)
  suffix=[row for region in flow if region['name']=='Map' for row in region['instructions']
          if 0xC093<=row['address']<0xC0A4]
  assert [row['operation'] for row in suffix]==['EX AF,AF\'','LD H,A','XOR A','RLC E','CCF',
@@ -45,10 +108,12 @@ def check_quadrant_writer_domain():
   for row in region['instructions']:
    if re.fullmatch(r'(?:CALL|JP|JR) (?:(?:[A-Z]+),)?#DFC3',row['operation']):
     callers.append(dict(region=region['name'],pc=row['address'],operation=row['operation']))
+ assert callers==[dict(region='Map',pc=0xC0A1,operation='CALL #DFC3')]
  report=dict(passed=True,original_disk_sha256=manifest['sha256'],original_suffix_instructions_checked=11,
      high_byte_pairs=65536,quadrant_value_counts=counts,all_prior_workspace_byte_values_sampled=True,
      start=0xC093,stop=0xDFC3,upper_bits_always_zero_after_original_writer=True,
      actual_CALL_and_return_frame_executed=True,registered_direct_numeric_dispatcher_targets=callers,
+     incoming_edges_and_direct_writes=predecessors,
      full_geometry_prefix_not_rerun=True,dispatcher_not_executed=True,
      original_initial_0F_intent_proved=False,all_indirect_writers_or_entries_excluded=False,
      IRQ_executed=False,assembly_executed=False,native_execution=False)

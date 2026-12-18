@@ -31,6 +31,7 @@
                 ; -----------------------------------------
                 ; расчёт байтового предела C' из B и изменяемого HalfX-2
 Entry:          LD A, B
+                assert $ + 1 == MapArcPatch.LimitBias
                 SUB MapArcConst.InitialBias
                 ; перенос подготовленного предела в A', общий вход UseLimit принимает его в основном A
 UseLimit:       EX AF, AF'

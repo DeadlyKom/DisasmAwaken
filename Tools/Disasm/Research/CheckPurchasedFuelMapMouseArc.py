@@ -22,7 +22,7 @@ from CheckStationMapStackOrigin import observer_controls
 from skoolkit.simutils import A, PC, SP
 
 
-def inspect():
+def inspect(*, after_quadrant_write=False):
     original_loader = mouse.check_intro_transition
     original_writer = Path.write_text
     previous_report = ROOT / 'Tools/Disasm/Reports/MapCallbackFirstPressChordVerification.json'
@@ -34,7 +34,7 @@ def inspect():
     def preserve_report(path, data, *args, **kwargs):
         return len(data) if path == previous_report else original_writer(path, data, *args, **kwargs)
 
-    def profile(stock, initial_quadrant):
+    def profile(stock, initial_quadrant, extra_bits=0):
         trace = {}
 
         def boot(*args, **kwargs):
@@ -56,8 +56,25 @@ def inspect():
                 arc = memory.banks[1]
                 assert bytes(arc[QUADRANT - 0xC000:RADIUS - 0xC000 + 1]) == bytes.fromhex('0F 28')
                 arc[QUADRANT - 0xC000] = initial_quadrant
-                with watch_addresses(cpu, BANKS, BANKS) as accesses:
-                    result = input_route(cpu, ports, basic, dos, set_rom, mark_context=mark_context)
+                injected_at = []
+                original_call = cpu.opcodes[0xCD]
+
+                def before_dispatch():
+                    if cpu.registers[PC] == 0xC0A1 and memory.o7ffd & 7 == 1:
+                        index = QUADRANT - 0xC000
+                        assert arc[index] == 3 and arc[RADIUS - 0xC000] == 9
+                        injected_at.append(cpu.registers[PC])
+                        arc[index] |= extra_bits
+                    return original_call()
+
+                if after_quadrant_write:
+                    cpu.opcodes[0xCD] = before_dispatch
+                try:
+                    with watch_addresses(cpu, BANKS, BANKS) as accesses:
+                        result = input_route(cpu, ports, basic, dos, set_rom, mark_context=mark_context)
+                finally:
+                    if after_quadrant_write:
+                        cpu.opcodes[0xCD] = original_call
                 assert (cpu.registers[PC], cpu.registers[SP], memory.o7ffd) == (0x9A81, 0x5FFF, 0x10)
                 first = next(event for event in accesses if event[1] == QUADRANT)
                 assert first == ('write', QUADRANT, 0xC09E)
@@ -68,10 +85,17 @@ def inspect():
                                   if kind == 'read' and address == QUADRANT}
                 writes = observed['write', QUADRANT, 0xC09E]
                 assert quadrant_reads == (set() if stock == 2 else {(0xDFE6, writes), (0xE20C, 2 * writes)})
+                final_banks = [bytes(bank) for bank in memory.banks]
+                if after_quadrant_write:
+                    assert injected_at == [0xC0A1] * writes
+                    index = QUADRANT - 0xC000
+                    assert arc[index] == 3 | extra_bits
+                    final_banks[1] = final_banks[1][:index] + b'\x03' + final_banks[1][index + 1:]
+                    trace.update(dispatch_calls=injected_at)
                 trace.update(purchased_stock=stock, fuel_price=prices[1], radius=3 * stock,
-                             arc_reads_and_writes=accesses, final_quadrant=arc[QUADRANT - 0xC000],
+                             arc_reads_and_writes=accesses, final_quadrant=final_banks[1][QUADRANT - 0xC000],
                              final_registers=list(cpu.registers), final_ram_sha256=sha256(
-                                 b''.join(bytes(bank) for bank in memory.banks)).hexdigest())
+                                 b''.join(final_banks)).hexdigest())
                 return result
 
             return original_loader(*args, **(kwargs | {'flight_check': route}))
@@ -81,7 +105,25 @@ def inspect():
             origin = mouse.check(first_press_chord=True)
         assert origin['passed'] and trace and previous_report.read_bytes() == previous
         trace['input_frames'] = origin['frames']
+        if after_quadrant_write:
+            trace['original_ISR_entries'] = origin['UI_ISR_entries']
         return trace
+
+    if after_quadrant_write:
+        masks = (4, 8, 16, 32, 64, 128, 252)
+        reference = profile(3, 0x0F)
+        for mask in masks:
+            assert profile(3, 0x0F, mask) == reference, hex(mask)
+        return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                    fuel_from_LANG=3, radius=reference['radius'], low_quadrant=3,
+                    injected_high_bit_masks=masks, injection_before_call=0xC0A1,
+                    dispatch_calls_per_profile=len(reference['dispatch_calls']),
+                    original_ISR_entries_per_profile=reference['original_ISR_entries'],
+                    complete_mouse_frames=len(reference['input_frames']),
+                    final_normalized_RAM_sha256=reference['final_ram_sha256'],
+                    final_CPU_registers_equal=True, final_RAM_equal_except_QuadrantCode=True,
+                    arc_access_trace_and_mouse_frames_equal=True, native_execution=False,
+                    assembly_executed=False, global_high_bit_purpose_proved=False)
 
     small = profile(2, 0x0F)
     visible = profile(3, 0x0F)
@@ -175,17 +217,22 @@ def inspect_fueled_route():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--fill-route', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--fill-route', action='store_true')
+    modes.add_argument('--after-quadrant-write', action='store_true')
     args = parser.parse_args()
     if args.fill_route:
         result = inspect_fueled_route()
         name = 'PurchasedFuelMapFilledRouteArcVerification.json'
     else:
-        result = inspect()
-        name = 'PurchasedFuelMapMouseArcVerification.json'
+        result = inspect(after_quadrant_write=args.after_quadrant_write)
+        name = ('PurchasedFuelMapMouseArcHighBitsVerification.json' if args.after_quadrant_write
+                else 'PurchasedFuelMapMouseArcVerification.json')
     report = ROOT / 'Tools/Disasm/Reports' / name
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     if args.fill_route:
         print('Проверены дуги при заполнении и очистке маршрута с купленным топливом')
+    elif args.after_quadrant_write:
+        print('Сверены полные кадры карты с подстановкой старших битов после записи квадранта')
     else:
         print('Проверено открытие карты мышью с радиусами 6 и 9, включая изменённый исходный квадрант')

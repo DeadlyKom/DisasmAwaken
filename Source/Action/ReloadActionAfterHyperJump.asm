@@ -64,16 +64,16 @@ AfterLoad:      DI
                 LD DE, #9BBD
                 LD BC, ActionHyperReloadConst.StateLength
                 LDIR
-                ; замена CPU-стека и обновление четырёх существующих байтов перед новым загрузчиком.
+                ; замена CPU-стека и частичное обновление координат станции перед новым загрузчиком
                 LD SP, #5FFF
                 LD A, #FF
-                LD (#9B79), A
+                LD (ActionWorkVector.Value.Component0.LowWord + 1), A
                 LD A, #05
-                LD (#9B7A), A
+                LD (ActionWorkVector.Value.Component0.High), A
                 LD A, #FF
-                LD (#9B7C), A
+                LD (ActionWorkVector.Value.Component1.LowWord + 1), A
                 XOR A
-                LD (#9B7F), A
+                LD (ActionWorkVector.Value.Component2.LowWord + 1), A
                 ; повторный запрет прерываний и передача в исходный загрузчик свежезагруженного ACTION.
                 DI
                 JP ActionBoot.RelocateBootstrap.Entry

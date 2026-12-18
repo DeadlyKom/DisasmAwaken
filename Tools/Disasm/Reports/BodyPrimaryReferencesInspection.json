@@ -60,7 +60,7 @@
   },
   "registered_modified_transfers": {
     "passed": true,
-    "registry_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "registry_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
     "registered_transfers_checked": 6,
     "paths": [
       {

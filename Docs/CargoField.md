@@ -274,7 +274,7 @@ Controls.PrepareStationReload. Исполняются подготовка и п
 [InspectCargoCapacityDomain.py](../Tools/Disasm/Research/InspectCargoCapacityDomain.py)
 читает семь Capacity непосредственно из исходного STATIONF по
 `#9802+5*i`. Размер и смещение поля FStationShipTradeRow проверены
-по текущему определению структуры.
+по [объявлению структуры](../Includes/Structs/StationTransportTrade.inc).
 
 | Строка корабля | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

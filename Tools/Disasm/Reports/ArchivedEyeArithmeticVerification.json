@@ -1,12 +1,42 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "ece445bc731566148c6983b1a65f833a75e83f652946c67d64e178977e6268cf",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "b04174e4318e7e4adf419f4440976a6a70577597ea542bb87b61cda8707895ba",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "original_prefix_instructions_checked": 90,
-  "CPU_profiles_count": 546,
+  "CPU_profiles_count": 816,
   "CPU_executed": true,
+  "original_step_operand_bindings": [
+    {
+      "name": "ActionBodyMotionState.WideStepX",
+      "input_word": 58803,
+      "reader": 26836,
+      "writer": 26783,
+      "operand": 26837
+    },
+    {
+      "name": "ActionBodyMotionState.WideStepY",
+      "input_word": 58834,
+      "reader": 26876,
+      "writer": 26802,
+      "operand": 26877
+    },
+    {
+      "name": "ActionBodyMotionState.WideStepDepth",
+      "input_word": 58861,
+      "reader": 26916,
+      "writer": 26821,
+      "operand": 26917
+    }
+  ],
   "count_profiles": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
     9,
     10,
     11
@@ -53,7 +83,10 @@
       "StpB_after": 0,
       "StpG_before": 0,
       "StpG_after": 0,
-      "instructions": 546
+      "instructions": 546,
+      "initial_R": 28,
+      "final_R": 31,
+      "m1": 899
     },
     {
       "count": 10,
@@ -76,7 +109,10 @@
       "StpB_after": 0,
       "StpG_before": 0,
       "StpG_after": 0,
-      "instructions": 546
+      "instructions": 546,
+      "initial_R": 29,
+      "final_R": 32,
+      "m1": 899
     }
   ],
   "all_flat_RAM_compared": true,
@@ -102,7 +138,10 @@
       "StpB_after": 0,
       "StpG_before": 0,
       "StpG_after": 0,
-      "instructions": 546
+      "instructions": 546,
+      "initial_R": 30,
+      "final_R": 33,
+      "m1": 899
     },
     {
       "count": 10,
@@ -125,7 +164,10 @@
       "StpB_after": 0,
       "StpG_before": 0,
       "StpG_after": 0,
-      "instructions": 546
+      "instructions": 546,
+      "initial_R": 31,
+      "final_R": 34,
+      "m1": 899
     }
   ],
   "paired_equal_StpG_examples": [
@@ -150,7 +192,10 @@
       "StpB_after": 255,
       "StpG_before": 1,
       "StpG_after": 0,
-      "instructions": 597
+      "instructions": 597,
+      "initial_R": 32,
+      "final_R": 120,
+      "m1": 984
     },
     {
       "count": 11,
@@ -173,15 +218,134 @@
       "StpB_after": 0,
       "StpG_before": 1,
       "StpG_after": 1,
-      "instructions": 597
+      "instructions": 597,
+      "initial_R": 33,
+      "final_R": 121,
+      "m1": 984
     }
   ],
+  "refresh": {
+    "initial_R_values": 256,
+    "every_step_checked": true,
+    "combined_step_sign_and_zero_profiles": 270,
+    "empty_list_M1": 3,
+    "base_setup_M1": 46,
+    "base_vector_M1": 85,
+    "per_zero_shift_M1": 1,
+    "per_negative_step_per_vector_M1": 1,
+    "totals_by_count": {
+      "0": [
+        3
+      ],
+      "1": [
+        131,
+        132,
+        133,
+        134
+      ],
+      "2": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222
+      ],
+      "3": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        310
+      ],
+      "4": [
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        394,
+        395,
+        398
+      ],
+      "5": [
+        471,
+        472,
+        473,
+        474,
+        476,
+        477,
+        478,
+        481,
+        482,
+        486
+      ],
+      "6": [
+        556,
+        557,
+        558,
+        559,
+        562,
+        563,
+        564,
+        568,
+        569,
+        574
+      ],
+      "9": [
+        811,
+        812,
+        813,
+        814,
+        820,
+        821,
+        822,
+        829,
+        830,
+        838
+      ],
+      "10": [
+        896,
+        897,
+        898,
+        899,
+        906,
+        907,
+        908,
+        916,
+        917,
+        926
+      ],
+      "11": [
+        981,
+        982,
+        983,
+        984,
+        992,
+        993,
+        994,
+        1003,
+        1004,
+        1014
+      ]
+    }
+  },
   "SP_and_final_IY_checked": true,
   "full_registers_flags_R_T_and_write_multiplicity_compared": false,
+  "exact_registers_except_T_and_MEMPTR_compared": true,
+  "normal_count_profiles": 189,
   "counter_motion_words_and_vector_values_synthetic": true,
   "normal_count_provenance_or_historical_eye_role_proved": false,
   "historical_STP_role_proved": false,
-  "stopped_before_search_CALL_6950": true,
+  "positive_counts_stopped_before_search_CALL_6950": true,
+  "empty_list_return_executed": true,
   "IRQ_executed": false,
   "assembly_executed": false,
   "native_execution": false

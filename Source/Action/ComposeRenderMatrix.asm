@@ -39,17 +39,17 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 LD IY, ActionRenderQueueInsertState.HeaderWord0
                 ; проверка бита одной фазы, остальные разряды HeaderWord0 не участвуют в выборе ветви.
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)
-                JR Z, Action.ComposeRenderMatrix.Column1                        ; переход, если бит одной фазы сброшен, вычислить общую композицию
+                JR Z, .Column1                                                  ; переход, если бит одной фазы сброшен, вычислить общую композицию
 
                 ; чтение Phase1 и проверка её младших шести разрядов на кратность четверти оборота.
                 LD A, (ActionRenderPhases.Value.Phase1)
                 AND PreviewMatrixComposeConst.QuarterMask
-                JP Z, Action.ComposeRenderMatrix.QuarterTurns                   ; переход, если Phase1 кратна 64, переставить столбцы без табличного округления
+                JP Z, .QuarterTurns                                             ; переход, если Phase1 кратна 64, переставить столбцы без табличного округления
 
                 ; -----------------------------------------
                 ; первый столбец результата
                 ; чтение раздельных изменяемых Coeff11, Coeff21 и Coeff31 ориентации в B, C и D.
-Column1:        LD B, #00
+.Column1        LD B, #00
                 LD C, #00
                 LD D, #00
                 ; расчёт P(C00, Coeff11) для выходного Coeff11.
@@ -67,7 +67,7 @@ Column1:        LD B, #00
                 LD IXH, A
                 ; проверка, нужен ли средний член для Coeff11.
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)
-                JR NZ, Action.ComposeRenderMatrix.Last11                        ; переход, если бит одной фазы установлен, средний член Coeff11 пропустить
+                JR NZ, .Last11                                                  ; переход, если бит одной фазы установлен, средний член Coeff11 пропустить
 
                 ; расчёт P(C01, Coeff21) для выходного Coeff11.
                 LD A, #00
@@ -83,17 +83,17 @@ Column1:        LD B, #00
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff11.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial11                     ; переход, если сумма Coeff11 не переполнила signed8, принять её напрямую
+                JP PO, .Partial11                                               ; переход, если сумма Coeff11 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff11 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial11                     ; переход, если NEG суммы Coeff11 не переполнился, DEC пропустить
+                JP PO, .Partial11                                               ; переход, если NEG суммы Coeff11 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff11, байт 80 превращается в 7F.
                 DEC A
-Partial11:      LD IXH, A
+.Partial11      LD IXH, A
                 ; расчёт P(C02, Coeff31) для выходного Coeff11.
-Last11:         LD A, #00
+.Last11         LD A, #00
                 SRA A
                 LD L, D
                 SRA L
@@ -106,15 +106,15 @@ Last11:         LD A, #00
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff11.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store11                       ; переход, если сумма Coeff11 не переполнила signed8, принять её напрямую
+                JP PO, .Store11                                                 ; переход, если сумма Coeff11 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff11 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store11                       ; переход, если NEG суммы Coeff11 не переполнился, DEC пропустить
+                JP PO, .Store11                                                 ; переход, если NEG суммы Coeff11 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff11, байт 80 превращается в 7F.
                 DEC A
-Store11:        LD (ActionRenderMatrixState.Coeff11), A
+.Store11        LD (ActionRenderMatrixState.Coeff11), A
                 ; расчёт P(C10, Coeff11) для выходного Coeff21.
                 LD A, #00
                 SRA A
@@ -130,7 +130,7 @@ Store11:        LD (ActionRenderMatrixState.Coeff11), A
                 LD IXH, A
                 ; проверка, нужен ли средний член для Coeff21.
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)
-                JR NZ, Action.ComposeRenderMatrix.Last21                        ; переход, если бит одной фазы установлен, средний член Coeff21 пропустить
+                JR NZ, .Last21                                                  ; переход, если бит одной фазы установлен, средний член Coeff21 пропустить
 
                 ; расчёт P(C11, Coeff21) для выходного Coeff21.
                 LD A, #00
@@ -146,17 +146,17 @@ Store11:        LD (ActionRenderMatrixState.Coeff11), A
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff21.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial21                     ; переход, если сумма Coeff21 не переполнила signed8, принять её напрямую
+                JP PO, .Partial21                                               ; переход, если сумма Coeff21 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff21 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial21                     ; переход, если NEG суммы Coeff21 не переполнился, DEC пропустить
+                JP PO, .Partial21                                               ; переход, если NEG суммы Coeff21 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff21, байт 80 превращается в 7F.
                 DEC A
-Partial21:      LD IXH, A
+.Partial21      LD IXH, A
                 ; расчёт P(C12, Coeff31) для выходного Coeff21.
-Last21:         LD A, #00
+.Last21         LD A, #00
                 SRA A
                 LD L, D
                 SRA L
@@ -169,15 +169,15 @@ Last21:         LD A, #00
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff21.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store21                       ; переход, если сумма Coeff21 не переполнила signed8, принять её напрямую
+                JP PO, .Store21                                                 ; переход, если сумма Coeff21 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff21 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store21                       ; переход, если NEG суммы Coeff21 не переполнился, DEC пропустить
+                JP PO, .Store21                                                 ; переход, если NEG суммы Coeff21 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff21, байт 80 превращается в 7F.
                 DEC A
-Store21:        LD (ActionRenderMatrixState.Coeff21), A
+.Store21        LD (ActionRenderMatrixState.Coeff21), A
                 ; расчёт P(C20, Coeff11) для выходного Coeff31.
                 LD A, #00
                 SRA A
@@ -193,7 +193,7 @@ Store21:        LD (ActionRenderMatrixState.Coeff21), A
                 LD IXH, A
                 ; проверка, нужен ли средний член для Coeff31.
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)
-                JR NZ, Action.ComposeRenderMatrix.Last31                        ; переход, если бит одной фазы установлен, средний член Coeff31 пропустить
+                JR NZ, .Last31                                                  ; переход, если бит одной фазы установлен, средний член Coeff31 пропустить
 
                 ; расчёт P(C21, Coeff21) для выходного Coeff31.
                 LD A, #00
@@ -209,17 +209,17 @@ Store21:        LD (ActionRenderMatrixState.Coeff21), A
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff31.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial31                     ; переход, если сумма Coeff31 не переполнила signed8, принять её напрямую
+                JP PO, .Partial31                                               ; переход, если сумма Coeff31 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff31 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial31                     ; переход, если NEG суммы Coeff31 не переполнился, DEC пропустить
+                JP PO, .Partial31                                               ; переход, если NEG суммы Coeff31 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff31, байт 80 превращается в 7F.
                 DEC A
-Partial31:      LD IXH, A
+.Partial31      LD IXH, A
                 ; расчёт P(C22, Coeff31) для выходного Coeff31.
-Last31:         LD A, #00
+.Last31         LD A, #00
                 SRA A
                 LD L, D
                 SRA L
@@ -232,15 +232,15 @@ Last31:         LD A, #00
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff31.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store31                       ; переход, если сумма Coeff31 не переполнила signed8, принять её напрямую
+                JP PO, .Store31                                                 ; переход, если сумма Coeff31 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff31 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store31                       ; переход, если NEG суммы Coeff31 не переполнился, DEC пропустить
+                JP PO, .Store31                                                 ; переход, если NEG суммы Coeff31 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff31, байт 80 превращается в 7F.
                 DEC A
-Store31:        LD (ActionRenderMatrixState.Coeff31), A
+.Store31        LD (ActionRenderMatrixState.Coeff31), A
                 ; -----------------------------------------
                 ; второй столбец результата
                 ; чтение Coeff12, Coeff22 и Coeff32 ориентации для следующих трёх строк.
@@ -262,7 +262,7 @@ Store31:        LD (ActionRenderMatrixState.Coeff31), A
                 LD IXH, A
                 ; проверка, нужен ли средний член для Coeff12.
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)
-                JR NZ, Action.ComposeRenderMatrix.Last12                        ; переход, если бит одной фазы установлен, средний член Coeff12 пропустить
+                JR NZ, .Last12                                                  ; переход, если бит одной фазы установлен, средний член Coeff12 пропустить
 
                 ; расчёт P(C01, Coeff22) для выходного Coeff12.
                 LD A, (ActionPatchedVectorCoeffs.C01)
@@ -278,17 +278,17 @@ Store31:        LD (ActionRenderMatrixState.Coeff31), A
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff12.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial12                     ; переход, если сумма Coeff12 не переполнила signed8, принять её напрямую
+                JP PO, .Partial12                                               ; переход, если сумма Coeff12 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff12 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial12                     ; переход, если NEG суммы Coeff12 не переполнился, DEC пропустить
+                JP PO, .Partial12                                               ; переход, если NEG суммы Coeff12 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff12, байт 80 превращается в 7F.
                 DEC A
-Partial12:      LD IXH, A
+.Partial12      LD IXH, A
                 ; расчёт P(C02, Coeff32) для выходного Coeff12.
-Last12:         LD A, (ActionPatchedVectorCoeffs.C02)
+.Last12         LD A, (ActionPatchedVectorCoeffs.C02)
                 SRA A
                 LD L, D
                 SRA L
@@ -301,15 +301,15 @@ Last12:         LD A, (ActionPatchedVectorCoeffs.C02)
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff12.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store12                       ; переход, если сумма Coeff12 не переполнила signed8, принять её напрямую
+                JP PO, .Store12                                                 ; переход, если сумма Coeff12 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff12 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store12                       ; переход, если NEG суммы Coeff12 не переполнился, DEC пропустить
+                JP PO, .Store12                                                 ; переход, если NEG суммы Coeff12 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff12, байт 80 превращается в 7F.
                 DEC A
-Store12:        LD (ActionRenderMatrixState.Coeff12), A
+.Store12        LD (ActionRenderMatrixState.Coeff12), A
                 ; расчёт P(C10, Coeff12) для выходного Coeff22.
                 LD A, (ActionPatchedVectorCoeffs.C10)
                 SRA A
@@ -325,7 +325,7 @@ Store12:        LD (ActionRenderMatrixState.Coeff12), A
                 LD IXH, A
                 ; проверка, нужен ли средний член для Coeff22.
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)
-                JR NZ, Action.ComposeRenderMatrix.Last22                        ; переход, если бит одной фазы установлен, средний член Coeff22 пропустить
+                JR NZ, .Last22                                                  ; переход, если бит одной фазы установлен, средний член Coeff22 пропустить
 
                 ; расчёт P(C11, Coeff22) для выходного Coeff22.
                 LD A, (ActionPatchedVectorCoeffs.C11)
@@ -341,17 +341,17 @@ Store12:        LD (ActionRenderMatrixState.Coeff12), A
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff22.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial22                     ; переход, если сумма Coeff22 не переполнила signed8, принять её напрямую
+                JP PO, .Partial22                                               ; переход, если сумма Coeff22 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff22 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial22                     ; переход, если NEG суммы Coeff22 не переполнился, DEC пропустить
+                JP PO, .Partial22                                               ; переход, если NEG суммы Coeff22 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff22, байт 80 превращается в 7F.
                 DEC A
-Partial22:      LD IXH, A
+.Partial22      LD IXH, A
                 ; расчёт P(C12, Coeff32) для выходного Coeff22.
-Last22:         LD A, (ActionPatchedVectorCoeffs.C12)
+.Last22         LD A, (ActionPatchedVectorCoeffs.C12)
                 SRA A
                 LD L, D
                 SRA L
@@ -364,15 +364,15 @@ Last22:         LD A, (ActionPatchedVectorCoeffs.C12)
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff22.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store22                       ; переход, если сумма Coeff22 не переполнила signed8, принять её напрямую
+                JP PO, .Store22                                                 ; переход, если сумма Coeff22 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff22 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store22                       ; переход, если NEG суммы Coeff22 не переполнился, DEC пропустить
+                JP PO, .Store22                                                 ; переход, если NEG суммы Coeff22 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff22, байт 80 превращается в 7F.
                 DEC A
-Store22:        LD (ActionRenderMatrixState.Coeff22), A
+.Store22        LD (ActionRenderMatrixState.Coeff22), A
                 ; расчёт P(C20, Coeff12) для выходного Coeff32.
                 LD A, (ActionPatchedVectorCoeffs.C20)
                 SRA A
@@ -388,7 +388,7 @@ Store22:        LD (ActionRenderMatrixState.Coeff22), A
                 LD IXH, A
                 ; проверка, нужен ли средний член для Coeff32.
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)
-                JR NZ, Action.ComposeRenderMatrix.Last32                        ; переход, если бит одной фазы установлен, средний член Coeff32 пропустить
+                JR NZ, .Last32                                                  ; переход, если бит одной фазы установлен, средний член Coeff32 пропустить
 
                 ; расчёт P(C21, Coeff22) для выходного Coeff32.
                 LD A, (ActionPatchedVectorCoeffs.C21)
@@ -404,17 +404,17 @@ Store22:        LD (ActionRenderMatrixState.Coeff22), A
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff32.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial32                     ; переход, если сумма Coeff32 не переполнила signed8, принять её напрямую
+                JP PO, .Partial32                                               ; переход, если сумма Coeff32 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff32 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial32                     ; переход, если NEG суммы Coeff32 не переполнился, DEC пропустить
+                JP PO, .Partial32                                               ; переход, если NEG суммы Coeff32 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff32, байт 80 превращается в 7F.
                 DEC A
-Partial32:      LD IXH, A
+.Partial32      LD IXH, A
                 ; расчёт P(C22, Coeff32) для выходного Coeff32.
-Last32:         LD A, (ActionPatchedVectorCoeffs.C22)
+.Last32         LD A, (ActionPatchedVectorCoeffs.C22)
                 SRA A
                 LD L, D
                 SRA L
@@ -427,20 +427,20 @@ Last32:         LD A, (ActionPatchedVectorCoeffs.C22)
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff32.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store32                       ; переход, если сумма Coeff32 не переполнила signed8, принять её напрямую
+                JP PO, .Store32                                                 ; переход, если сумма Coeff32 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff32 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store32                       ; переход, если NEG суммы Coeff32 не переполнился, DEC пропустить
+                JP PO, .Store32                                                 ; переход, если NEG суммы Coeff32 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff32, байт 80 превращается в 7F.
                 DEC A
-Store32:        LD (ActionRenderMatrixState.Coeff32), A
+.Store32        LD (ActionRenderMatrixState.Coeff32), A
                 ; -----------------------------------------
                 ; третий столбец либо точная копия
                 ; проверка бита одной фазы после первых двух столбцов, BIT сохраняет Carry последней коррекции.
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (IY + FRenderHeaderState.ModeBits)
-                JP NZ, Action.ComposeRenderMatrix.CopyMiddle                    ; переход, если бит одной фазы установлен, точно скопировать второй столбец сцены
+                JP NZ, .CopyMiddle                                              ; переход, если бит одной фазы установлен, точно скопировать второй столбец сцены
 
                 ; чтение Coeff13, Coeff23 и Coeff33 ориентации для общего третьего столбца.
                 LD B, #00
@@ -473,15 +473,15 @@ Store32:        LD (ActionRenderMatrixState.Coeff32), A
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff13.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial13                     ; переход, если сумма Coeff13 не переполнила signed8, принять её напрямую
+                JP PO, .Partial13                                               ; переход, если сумма Coeff13 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff13 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial13                     ; переход, если NEG суммы Coeff13 не переполнился, DEC пропустить
+                JP PO, .Partial13                                               ; переход, если NEG суммы Coeff13 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff13, байт 80 превращается в 7F.
                 DEC A
-Partial13:      LD IXH, A
+.Partial13      LD IXH, A
                 ; расчёт P(C02, Coeff33) для выходного Coeff13.
                 LD A, (ActionPatchedVectorCoeffs.C02)
                 SRA A
@@ -496,15 +496,15 @@ Partial13:      LD IXH, A
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff13.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store13                       ; переход, если сумма Coeff13 не переполнила signed8, принять её напрямую
+                JP PO, .Store13                                                 ; переход, если сумма Coeff13 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff13 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store13                       ; переход, если NEG суммы Coeff13 не переполнился, DEC пропустить
+                JP PO, .Store13                                                 ; переход, если NEG суммы Coeff13 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff13, байт 80 превращается в 7F.
                 DEC A
-Store13:        LD (ActionRenderMatrixState.Coeff13), A
+.Store13        LD (ActionRenderMatrixState.Coeff13), A
                 ; расчёт P(C10, Coeff13) для выходного Coeff23.
                 LD A, (ActionPatchedVectorCoeffs.C10)
                 SRA A
@@ -532,15 +532,15 @@ Store13:        LD (ActionRenderMatrixState.Coeff13), A
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff23.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial23                     ; переход, если сумма Coeff23 не переполнила signed8, принять её напрямую
+                JP PO, .Partial23                                               ; переход, если сумма Coeff23 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff23 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial23                     ; переход, если NEG суммы Coeff23 не переполнился, DEC пропустить
+                JP PO, .Partial23                                               ; переход, если NEG суммы Coeff23 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff23, байт 80 превращается в 7F.
                 DEC A
-Partial23:      LD IXH, A
+.Partial23      LD IXH, A
                 ; расчёт P(C12, Coeff33) для выходного Coeff23.
                 LD A, (ActionPatchedVectorCoeffs.C12)
                 SRA A
@@ -555,15 +555,15 @@ Partial23:      LD IXH, A
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff23.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store23                       ; переход, если сумма Coeff23 не переполнила signed8, принять её напрямую
+                JP PO, .Store23                                                 ; переход, если сумма Coeff23 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff23 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store23                       ; переход, если NEG суммы Coeff23 не переполнился, DEC пропустить
+                JP PO, .Store23                                                 ; переход, если NEG суммы Coeff23 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff23, байт 80 превращается в 7F.
                 DEC A
-Store23:        LD (ActionRenderMatrixState.Coeff23), A
+.Store23        LD (ActionRenderMatrixState.Coeff23), A
                 ; расчёт P(C20, Coeff13) для выходного Coeff33.
                 LD A, (ActionPatchedVectorCoeffs.C20)
                 SRA A
@@ -591,15 +591,15 @@ Store23:        LD (ActionRenderMatrixState.Coeff23), A
                 SUB E
                 ; расчёт обёрнутой суммы первых двух произведений для Coeff33.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Partial33                     ; переход, если сумма Coeff33 не переполнила signed8, принять её напрямую
+                JP PO, .Partial33                                               ; переход, если сумма Coeff33 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff33 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Partial33                     ; переход, если NEG суммы Coeff33 не переполнился, DEC пропустить
+                JP PO, .Partial33                                               ; переход, если NEG суммы Coeff33 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff33, байт 80 превращается в 7F.
                 DEC A
-Partial33:      LD IXH, A
+.Partial33      LD IXH, A
                 ; расчёт P(C22, Coeff33) для выходного Coeff33.
                 LD A, (ActionPatchedVectorCoeffs.C22)
                 SRA A
@@ -614,21 +614,21 @@ Partial33:      LD IXH, A
                 SUB E
                 ; расчёт обёрнутой суммы частичного результата и третьего произведения для Coeff33.
                 ADD A, IXH
-                JP PO, Action.ComposeRenderMatrix.Store33                       ; переход, если сумма Coeff33 не переполнила signed8, принять её напрямую
+                JP PO, .Store33                                                 ; переход, если сумма Coeff33 не переполнила signed8, принять её напрямую
 
                 ; отражение обёрнутого результата Coeff33 через NEG.
                 NEG
-                JP PO, Action.ComposeRenderMatrix.Store33                       ; переход, если NEG суммы Coeff33 не переполнился, DEC пропустить
+                JP PO, .Store33                                                 ; переход, если NEG суммы Coeff33 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff33, байт 80 превращается в 7F.
                 DEC A
-Store33:        LD (ActionRenderMatrixState.Coeff33), A
+.Store33        LD (ActionRenderMatrixState.Coeff33), A
                 RET
 
                 ; -----------------------------------------
                 ; точная копия среднего столбца
                 ; копирование C01, C11 и C21 в третий выходной столбец без приближённого P с единичным коэффициентом.
-CopyMiddle:     LD A, (ActionPatchedVectorCoeffs.C01)
+.CopyMiddle     LD A, (ActionPatchedVectorCoeffs.C01)
                 LD (ActionRenderMatrixState.Coeff13), A
                 LD A, (ActionPatchedVectorCoeffs.C11)
                 LD (ActionRenderMatrixState.Coeff23), A
@@ -639,7 +639,7 @@ CopyMiddle:     LD A, (ActionPatchedVectorCoeffs.C01)
                 ; -----------------------------------------
                 ; точные четверти оборота
                 ; копирование второго столбца сцены в третий столбец результата до выбора знаков двух остальных.
-QuarterTurns:   LD A, (ActionPatchedVectorCoeffs.C01)
+.QuarterTurns   LD A, (ActionPatchedVectorCoeffs.C01)
                 LD (ActionRenderMatrixState.Coeff13), A
                 LD A, (ActionPatchedVectorCoeffs.C11)
                 LD (ActionRenderMatrixState.Coeff23), A
@@ -649,11 +649,11 @@ QuarterTurns:   LD A, (ActionPatchedVectorCoeffs.C01)
                 LD A, (ActionRenderPhases.Value.Phase1)
                 ; проверка нуля, знака и чётности для различения ровно четырёх возможных фаз.
                 AND A
-                JR Z, Action.ComposeRenderMatrix.Quarter0                       ; переход, если Phase1 равна 0, взять первый и третий столбцы сцены
+                JR Z, .Quarter0                                                 ; переход, если Phase1 равна 0, взять первый и третий столбцы сцены
 
-                JP P, Action.ComposeRenderMatrix.Quarter1                       ; переход, если Phase1 равна 64, взять отрицательный третий и первый столбцы сцены
+                JP P, .Quarter1                                                 ; переход, если Phase1 равна 64, взять отрицательный третий и первый столбцы сцены
 
-                JP PO, Action.ComposeRenderMatrix.Quarter2                      ; переход, если Phase1 равна 128, изменить знаки первого и третьего столбцов сцены
+                JP PO, .Quarter2                                                ; переход, если Phase1 равна 128, изменить знаки первого и третьего столбцов сцены
 
                 ; Phase1 равна 192, первый выходной столбец получает третий столбец сцены, второй получает отрицательный первый.
                 LD A, (ActionPatchedVectorCoeffs.C02)
@@ -674,7 +674,7 @@ QuarterTurns:   LD A, (ActionPatchedVectorCoeffs.C01)
                 RET
 
                 ; Phase1 равна 0, первый выходной столбец получает первый столбец сцены, второй получает третий.
-Quarter0:       LD A, (ActionPatchedVectorCoeffs.C00)
+.Quarter0       LD A, (ActionPatchedVectorCoeffs.C00)
                 LD (ActionRenderMatrixState.Coeff11), A
                 LD A, (ActionPatchedVectorCoeffs.C10)
                 LD (ActionRenderMatrixState.Coeff21), A
@@ -689,7 +689,7 @@ Quarter0:       LD A, (ActionPatchedVectorCoeffs.C00)
                 RET
 
                 ; Phase1 равна 64, первый выходной столбец получает отрицательный третий столбец сцены, второй получает первый.
-Quarter1:       LD A, (ActionPatchedVectorCoeffs.C02)
+.Quarter1       LD A, (ActionPatchedVectorCoeffs.C02)
                 NEG
                 LD (ActionRenderMatrixState.Coeff11), A
                 LD A, (ActionPatchedVectorCoeffs.C12)
@@ -707,7 +707,7 @@ Quarter1:       LD A, (ActionPatchedVectorCoeffs.C02)
                 RET
 
                 ; Phase1 равна 128, первый и третий столбцы сцены копируются с отрицанием.
-Quarter2:       LD A, (ActionPatchedVectorCoeffs.C00)
+.Quarter2       LD A, (ActionPatchedVectorCoeffs.C00)
                 NEG
                 LD (ActionRenderMatrixState.Coeff11), A
                 LD A, (ActionPatchedVectorCoeffs.C10)

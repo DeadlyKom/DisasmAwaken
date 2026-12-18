@@ -6,12 +6,12 @@ TABLES=(('PreviewShipText','Source/D3D/Data/ShipDescriptions.asm',0x3581,0x3BD8,
 
 def render(raw,table):
  module,path,start,end,names=table;blob=raw[start:end];starts=[i for i,v in enumerate(blob) if v==10];assert len(starts)==len(names)+(module=='PreviewSkimText') and starts[0]==0
- lines=['                module '+module,'                ; Документация [описания моделей](../../../Docs/PreviewDescriptions.md)','                ; исходная кодировка CP866, LF разделяет записи, CR разделяет строки и абзацы','                assert $ == #'+format(0xC000+start,'04X')];symbols={}
+ lines=['                module '+module,'                ; документация [описания моделей](../../../Docs/PreviewDescriptions.md)','                ; исходная кодировка CP866, LF разделяет записи, CR разделяет строки и абзацы','                ; игровой текст приведён в кавычках','                assert $ == #'+format(0xC000+start,'04X')];symbols={}
  for j,name in enumerate(names):
   offset=starts[j];stop=starts[j+1] if j+1<len(starts) else len(blob);record=blob[offset:stop];symbols[module+'.'+name]=0xC000+start+offset
   lines+=['                ; -----------------------------------------','                ; исходная запись '+str(j)+', '+record[1:].split(b'\r',1)[0].decode('cp866')]
   for paragraph in record[1:].decode('cp866').split('\r'):
-   if paragraph:lines.append('                ; '+paragraph)
+   if paragraph:lines.append('                ; «'+paragraph.rstrip()+'»')
   for p in range(0,len(record),16):lines.append(((name+':').ljust(16) if p==0 else ' '*16)+'DB '+', '.join('#'+format(v,'02X') for v in record[p:p+16]))
  if len(starts)>len(names):
   assert starts[-1]==len(blob)-1;symbols[module+'.End']=0xC000+end-1;lines+=['                ; исходный конечный LF последнего описания','End:            DB #0A']

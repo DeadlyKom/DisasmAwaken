@@ -9,8 +9,8 @@
     "disk_offset": 421632,
     "sha256": "18080d1d06ba52061082bcb6e13112a8d39b2d01b8a94671a76a57beb36ac25c"
   },
-  "source_script_sha256": "4bdfb335033eb7c84bfa05e87100b801d4c04913fc6c0e34b17dff9b04c44895",
-  "current_structure_sha256": "d06d5361cefd09dfc86622b0b81a93a16dcbdfa30938a033d6e9748a61cca850",
+  "source_script_sha256": "0e212cb0daa4810a6b7ee7609eb04fc4867620f3cb10a802d1a574b4db872ade",
+  "current_structure_sha256": "8d068b154bf3a2e4efdd8b146885e869b3fdebe770cba4c4794fcb0452147f40",
   "legend_rows": [
     {
       "line": 2,
@@ -2047,6 +2047,593 @@
     "awk6_exact_literal_hits": 0,
     "computed_masks_and_multi_bit_literals_excluded": false,
     "usage_of_current_interface_flag_proved": false
+  },
+  "literal_operations_in_other_assembly_sources": {
+    "sources": [
+      {
+        "member": "awk4.trd",
+        "name": "EQUS    C",
+        "slot": 32,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "a1d78397c2e2da944d945d4955578512f9e72fa80ba401dd93a32c8748935407",
+        "lines": 169
+      },
+      {
+        "member": "awk4.trd",
+        "name": "DATAM   C",
+        "slot": 33,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "ac26fe8afbaf776f8182eed1234f408edc3355a3347503f3b0e5a70603b1dd10",
+        "lines": 268
+      },
+      {
+        "member": "awk4.trd",
+        "name": "S3D     C",
+        "slot": 34,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "4ebad3763d98f6412a7ba834ca0f72cf478157ad74bf03f8f8c60b2470bf3c1e",
+        "lines": 800
+      },
+      {
+        "member": "awk4.trd",
+        "name": "VSPRITE C",
+        "slot": 35,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "50b634228e814573b32b33d47946d7bbef75542832e95ba7d4dd06ad5054e828",
+        "lines": 1674
+      },
+      {
+        "member": "awk4.trd",
+        "name": "VOXL    C",
+        "slot": 36,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "49177c552339133c2231d9fa743b1e35bb6771d909857e71afc2023e88c72556",
+        "lines": 717
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "slot": 37,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "c399a9dfa9e92e7d9bb8b754af6e3da75a6f8928e4b852ba124c4ff8e4dd85e8",
+        "lines": 1188
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XR1     C",
+        "slot": 38,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "d372e2382c0e8e4459bcb16debc3825ceadaab389347e0d8ea7824c9a9f0932a",
+        "lines": 640
+      },
+      {
+        "member": "awk4.trd",
+        "name": "OBJX    C",
+        "slot": 39,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "425471010b6bce8076b0c38c6ca657bbfbd67cdba5029ac3c7f93362ed127900",
+        "lines": 163
+      },
+      {
+        "member": "awk4.trd",
+        "name": "BLOK1   C",
+        "slot": 40,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "0bf4f624e33ef0c9a8c6d7f3c11231fcbef84699e92b02b22b527065ceb3a8ad",
+        "lines": 319
+      },
+      {
+        "member": "awk4.trd",
+        "name": "LOADER  C",
+        "slot": 41,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "d41b5a255b715f9ec5ae0df0114f3cbb1e16de603c7568e10cddbed7d123182e",
+        "lines": 25
+      },
+      {
+        "member": "awk4.trd",
+        "name": "CNVVOXSPC",
+        "slot": 42,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "a48e17bdcfa6add07ee4f9c690748c3d108f235b300bd936e13cfe8e269520df",
+        "lines": 19
+      },
+      {
+        "member": "awk4.trd",
+        "name": "CNVVOXTBC",
+        "slot": 43,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "8a855124b709ffe83682ab3c1733e24c354ac7a56f1d23e1a2e6099f0dfa508c",
+        "lines": 28
+      },
+      {
+        "member": "awk4.trd",
+        "name": "CNVVOXS3C",
+        "slot": 44,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "4aea23a844d949168d0a7267d1132b7c528b342c4e823e0e9c7cc74aa3802f8e",
+        "lines": 28
+      },
+      {
+        "member": "awk4.trd",
+        "name": "INVTAB3DC",
+        "slot": 45,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "02f38916e786e275a92867f8e0666fb448a4935777d689d1d18435c07cfc1333",
+        "lines": 16
+      },
+      {
+        "member": "awk4.trd",
+        "name": "LAND2   C",
+        "slot": 46,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "1cf587ed29fce71e088def9e3b08a302e92d667e3379332774bede6d41132a69",
+        "lines": 1052
+      },
+      {
+        "member": "awk4.trd",
+        "name": "LAND    C",
+        "slot": 47,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "0ec6278d2f84a8731a76a08ae68b4b1949da3b823e8020d3b49c5c2cc1270d54",
+        "lines": 964
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XR2     C",
+        "slot": 64,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "d1c3650530d1e4ad699bc16a58dc6ef330bca0360c6d760ef0055c4d8386830d",
+        "lines": 1636
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XR22    C",
+        "slot": 65,
+        "format": "plain_ASM_with_C_extension",
+        "sha256": "f6d22a440219415599f3d2e0494966b3133323b4a9b1b16d10be3c232e1aac7e",
+        "lines": 298
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SOUND=  X",
+        "slot": 8,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "1212a23bd8192fff0793159d316c75fdfd24003828d66b4cd9d241e2fb0277b9",
+        "lines": 112
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SHOW    X",
+        "slot": 9,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "afd758b0559daf966862c68da2b068add6b0e3ec1ddb790161d1402a50c043e1",
+        "lines": 126
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SOUND;  X",
+        "slot": 10,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "783dd5541d73cf8debd48d58e59c00a1c340eff230a5c484d258e323fcfd884b",
+        "lines": 79
+      },
+      {
+        "member": "awk5.trd",
+        "name": "CONV----X",
+        "slot": 11,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "76a12c8aeda42280544319ebc561f2d57899af129092c370f07d9d48d29e2679",
+        "lines": 59
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SOUND=1 X",
+        "slot": 22,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "de7b1c5b2c4779f4b1e2ac52ff81bb5dd51c60f8a448187816840acc6743666e",
+        "lines": 108
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SOUND=1+X",
+        "slot": 23,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "ca58709fa303b9bf2ad91162d8bef91fa95e66f215222ebe0fc481efd2aebc2c",
+        "lines": 156
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SOUND=2+X",
+        "slot": 24,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "5203adae67b579b4e908667bae15da975af2671c11c1309306a005738d3aed30",
+        "lines": 182
+      },
+      {
+        "member": "awk5.trd",
+        "name": "FILTER  X",
+        "slot": 27,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "ce61c2b42cc9ad55423bfe4a5ff800b963aec5564f5458ac2765a0b4821a5cba",
+        "lines": 230
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SOUND=3+X",
+        "slot": 29,
+        "format": "XAS_9_07_tokenized",
+        "sha256": "371f39f9490dac97b35dd1aa7505db5f3d70b4364cedfbeb3dc2c4ea5fcc0ab5",
+        "lines": 251
+      }
+    ],
+    "hits": [
+      {
+        "member": "awk4.trd",
+        "name": "S3D     C",
+        "line": 490,
+        "raw_hex": "202020202020202053455420332c43",
+        "text": "SET 3,C",
+        "mnemonic": "SET",
+        "value": 3,
+        "operand": "C",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 59,
+          "name": "S3D     a",
+          "line": 490,
+          "mnemonic": "SET",
+          "operand_fragment_hex": "0541332c",
+          "raw_hex": "06880541332c0578"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 111,
+        "raw_hex": "202020202020202042495420332c28484c29",
+        "text": "BIT 3,(HL)",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 110,
+          "mnemonic": "BIT",
+          "operand_fragment_hex": "053f332c",
+          "raw_hex": "0688053f332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 113,
+        "raw_hex": "202020202020202053455420332c28484c29",
+        "text": "SET 3,(HL)",
+        "mnemonic": "SET",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 112,
+          "mnemonic": "SET",
+          "operand_fragment_hex": "0541332c",
+          "raw_hex": "06880541332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 397,
+        "raw_hex": "202020202020202042495420332c28484c29",
+        "text": "BIT 3,(HL)",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 396,
+          "mnemonic": "BIT",
+          "operand_fragment_hex": "053f332c",
+          "raw_hex": "0688053f332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 398,
+        "raw_hex": "202020202020202053455420332c28484c29",
+        "text": "SET 3,(HL)",
+        "mnemonic": "SET",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 397,
+          "mnemonic": "SET",
+          "operand_fragment_hex": "0541332c",
+          "raw_hex": "06880541332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 407,
+        "raw_hex": "202020202020202042495420332c28484c29",
+        "text": "BIT 3,(HL)",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 406,
+          "mnemonic": "BIT",
+          "operand_fragment_hex": "053f332c",
+          "raw_hex": "0688053f332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 408,
+        "raw_hex": "202020202020202053455420332c28484c29",
+        "text": "SET 3,(HL)",
+        "mnemonic": "SET",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 407,
+          "mnemonic": "SET",
+          "operand_fragment_hex": "0541332c",
+          "raw_hex": "06880541332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 428,
+        "raw_hex": "202020202020202042495420332c28484c29",
+        "text": "BIT 3,(HL)",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 427,
+          "mnemonic": "BIT",
+          "operand_fragment_hex": "053f332c",
+          "raw_hex": "0688053f332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 429,
+        "raw_hex": "202020202020202053455420332c28484c29",
+        "text": "SET 3,(HL)",
+        "mnemonic": "SET",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 428,
+          "mnemonic": "SET",
+          "operand_fragment_hex": "0541332c",
+          "raw_hex": "06880541332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 433,
+        "raw_hex": "202020202020202042495420332c28484c29",
+        "text": "BIT 3,(HL)",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 432,
+          "mnemonic": "BIT",
+          "operand_fragment_hex": "053f332c",
+          "raw_hex": "0688053f332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XCLP    C",
+        "line": 435,
+        "raw_hex": "202020202020202053455420332c28484c29",
+        "text": "SET 3,(HL)",
+        "mnemonic": "SET",
+        "value": 3,
+        "operand": "(HL)",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "line": 434,
+          "mnemonic": "SET",
+          "operand_fragment_hex": "0541332c",
+          "raw_hex": "06880541332c057d"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "LAND2   C",
+        "line": 971,
+        "raw_hex": "202020202020202053455420332c45",
+        "text": "SET 3,E",
+        "mnemonic": "SET",
+        "value": 3,
+        "operand": "E",
+        "known_role": "keyboard_KUP_to_direction_bit",
+        "encoded_mirror": null,
+        "context": [
+          "LD HL,(KUP)",
+          "LD B,L",
+          "IN A,(C)",
+          "AND H",
+          "JR NZ,$+4",
+          "SET 3,E",
+          "LD HL,(KDOWN)"
+        ]
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XR2     C",
+        "line": 739,
+        "raw_hex": "202020202020202042495420332c42",
+        "text": "BIT 3,B",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operand": "B",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 66,
+          "name": "XR2     a",
+          "line": 739,
+          "mnemonic": "BIT",
+          "operand_fragment_hex": "053f332c",
+          "raw_hex": "0688053f332c0577"
+        },
+        "context": null
+      },
+      {
+        "member": "awk4.trd",
+        "name": "XR22    C",
+        "line": 201,
+        "raw_hex": "4c6438336620202053455420332c43",
+        "text": "Ld83f   SET 3,C",
+        "mnemonic": "SET",
+        "value": 3,
+        "operand": "C",
+        "known_role": "plain_export_of_previously_matched_encoded_operation",
+        "encoded_mirror": {
+          "member": "awk4.trd",
+          "slot": 66,
+          "name": "XR2     a",
+          "line": 1835,
+          "mnemonic": "SET",
+          "operand_fragment_hex": "0541332c",
+          "raw_hex": "4c6438336606830541332c0578"
+        },
+        "context": null
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SHOW    X",
+        "line": 34,
+        "raw_hex": "9d38",
+        "text": "XOR 8",
+        "mnemonic": "XOR",
+        "value": 8,
+        "operand": "",
+        "known_role": "alternate_screen_bit_in_port_7FFD_value",
+        "encoded_mirror": null,
+        "context": [
+          "SCRS LD A #17",
+          "LD BC #7FFD",
+          "OUT A",
+          "XOR 8",
+          "LD (SCRS+1) A"
+        ]
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SHOW    X",
+        "line": 66,
+        "raw_hex": "a133df",
+        "text": "BIT 3 A",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operand": "A",
+        "known_role": "keyboard_selects_next_ink_for_second_screen",
+        "encoded_mirror": null,
+        "context": [
+          "M3",
+          "BIT 3 A",
+          "JR NZ M4",
+          "LD A (COL2+1)",
+          "LD C A",
+          "INC A",
+          "AND 7",
+          "LD B A",
+          "LD A C",
+          "AND %11111000",
+          "OR B",
+          "LD (COL2+1) A",
+          "JP M11"
+        ]
+      },
+      {
+        "member": "awk5.trd",
+        "name": "SHOW    X",
+        "line": 101,
+        "raw_hex": "a133df",
+        "text": "BIT 3 A",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operand": "A",
+        "known_role": "keyboard_selects_next_bitmap_for_second_screen",
+        "encoded_mirror": null,
+        "context": [
+          "M6",
+          "BIT 3 A",
+          "JR NZ M7",
+          "LD DE (ASCR2+1)",
+          "CALL NXT",
+          "LD (ASCR2+1) HL",
+          "JP M11"
+        ]
+      }
+    ],
+    "preexisting_pair_matches": 13,
+    "new_independent_matches": 4,
+    "tokenized_and_plain_assembly_sources_checked": true,
+    "current_interface_bit3_role_established": false
   },
   "current_bit3_purpose_proved": false,
   "current_bit3_unused_proved": false,

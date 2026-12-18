@@ -121,12 +121,207 @@ def inspect_version_matches(archive_path):
                 assembly_executed=False, native_execution=False)
 
 
+def check_archived_station_keys(station, origin):
+    """Исполняет обращения к первым 13 байтам архивного блока."""
+    from skoolkit.simutils import B, C, D, E, F, SP
+
+    starts = {
+        0x80E4: '2A57BA 22FBE6 2A59BA 22F8E6',
+        0x8182: 'ED5B53BA ED4B55BA',
+        0xD6E9: '3A5CBA 325BBA',
+        0xE412: ('F5 2A57BA ED5357BA A7 ED52 3E01 2001 3D ED5BF8E6'
+                 ' 2A59BA ED5359BA A7 ED52 2807 3E01 325CBA 1803 A7 20F6'
+                 ' F1 CAE6DB C3EDDA'),
+        0x9A0A: ('3E00 3C 320B9A FE28 D8 AF 320B9A 2A51BA'
+                 ' 7D C601 27 6F 7C CE00 27 67 2251BA EB 2A4FBA'
+                 ' 7D CE00 27 6F 7C CE00 27 67 224FBA'),
+    }
+    for pc, spelling in starts.items():
+        raw = bytes.fromhex(spelling)
+        assert station[pc - origin:pc - origin + len(raw)] == raw
+
+    memory = bytearray(origin) + bytearray(station)
+    memory.extend(bytes(0x10000 - len(memory)))
+    cpu = Simulator(memory)
+
+    def run(pc, stops, **registers):
+        cpu.registers[:] = get_registers(dict(PC=pc, SP=0x5FFE, **registers), None, False)
+        for _ in range(40):
+            if cpu.registers[PC] in stops:
+                registers = cpu.registers
+                assert registers[SP] == 0x5FFE
+                return dict(pc=registers[PC], de=256 * registers[D] + registers[E],
+                            bc=256 * registers[B] + registers[C], f=registers[F])
+            cpu.run()
+        raise AssertionError((pc, stops))
+
+    def word(address, value):
+        memory[address:address + 2] = value.to_bytes(2, 'little')
+
+    initial = bytes(memory[0xBA4F:0xBA5D])
+    key_cases = 0
+    for first_change, second_change in ((False, False), (True, False), (False, True), (True, True)):
+        current = (0x4B38, 0x4AF3)
+        selected = (0x3102, 0xFFFE)
+        replacement = (selected[0] ^ first_change, selected[1] ^ second_change)
+        expected_key = b''.join(value.to_bytes(2, 'little') for value in replacement)
+        for index in range(2):
+            word(0xBA53 + 2 * index, current[index])
+            word(0xBA57 + 2 * index, selected[index])
+        run(0x80E4, {0x80F0})
+        assert memory[0xE6FB:0xE6FD] == selected[0].to_bytes(2, 'little')
+        assert memory[0xE6F8:0xE6FA] == selected[1].to_bytes(2, 'little')
+        result = run(0x8182, {0x818A})
+        assert (result['de'], result['bc']) == current
+        for flags, continuation in ((0, 0xDAED), (0x40, 0xDBE6)):
+            for planet in range(256):
+                word(0xBA57, selected[0])
+                word(0xBA59, selected[1])
+                word(0xE6F8, replacement[1])
+                memory[0xBA5B:0xBA5D] = bytes((0xA9, planet))
+                result = run(0xE412, {0xDAED, 0xDBE6}, DE=replacement[0], AF=0x9C00 | flags)
+                assert result['pc'] == continuation and result['f'] == flags
+                assert memory[0xBA53:0xBA57] == b'\x38\x4B\xF3\x4A'
+                assert memory[0xBA57:0xBA5B] == expected_key
+                expected = 1 if first_change or second_change else planet
+                assert memory[0xBA5B:0xBA5D] == bytes((0xA9, expected))
+                run(0xD6E9, {0xD6EF})
+                assert memory[0xBA5B:0xBA5D] == bytes((expected, expected))
+                assert memory[0xBA4F:0xBA53] == initial[:4]
+                key_cases += 1
+    assert key_cases == 2048
+    return dict(cases=key_cases, archived_initial_prefix=initial.hex(),
+                instruction_spans={hex(pc): spelling for pc, spelling in starts.items()},
+                clock_offsets=[0, 1, 2, 3], current_key_offsets=[4, 5, 6, 7],
+                selected_key_offsets=[8, 9, 10, 11], current_planet_offset=12,
+                selected_planet_offset=13, complete_map_route_executed=False)
+
+
+def inspect_template_lineage():
+    """Поиск NDATA по общим краям и проверка живого архивного экземпляра.
+
+    Документация: ../../../Docs/ControlsTemporaryModule.md#общий-шаблон-ndata
+    """
+    from CheckArchivedDeliveryOrder import ORIGIN, PACKED, export_accepted_order
+    from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
+    from CheckStationFlightCycle import DISK
+
+    folder = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    archives = json.loads((folder / 'Manifest.json').read_bytes())['archives']
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest() == manifest['sha256']
+    origin, control, _ = read_entry(DISK, b'CONTROL C')
+    shift = 0x13B
+    template = control[shift:shift + 130]
+    edited = template[13:21]
+    assert origin == 0xDADE and edited == (ROOT / RESOURCES[0][2]).read_bytes()
+
+    def scan(name, stream_offset, codec, data):
+        hits = []
+        for offset in find_all(data, template[:12]):
+            candidate = data[offset:offset + 130]
+            if candidate[21:] == template[21:]:
+                hits.append(dict(image=name, stream_offset=stream_offset, codec=codec,
+                                 offset=offset, edited_area_hex=candidate[12:21].hex()))
+        return hits
+
+    images = [('original.trd', DISK)]
+    for row in archives:
+        archive_path = ROOT / row['path']
+        assert sha256(archive_path.read_bytes()).hexdigest() == row['sha256']
+        with ZipFile(archive_path) as bundle:
+            for member in row['members']:
+                name = member['name']
+                if name.lower().endswith(('.scl', '.trd')):
+                    blob = bundle.read(name)
+                    assert sha256(blob).hexdigest() == member['sha256']
+                    images.append((name, blob))
+
+    hits, exact, inventories = [], [], []
+    station = None
+    for name, blob in images:
+        streams = list(iter_packed_streams(blob))
+        inventories.append(dict(image=name, sha256=sha256(blob).hexdigest(), decoded_streams=len(streams)))
+        for stream_offset, codec, data in [(None, 'raw', blob), *streams]:
+            hits.extend(scan(name, stream_offset, codec, data))
+            exact.extend(dict(image=name, stream_offset=stream_offset, offset=offset)
+                         for offset in find_all(data, edited))
+            if name == 'AWAKEN_D.SCL' and stream_offset == PACKED:
+                station = data
+    assert len(images) == 12 and sum(row['decoded_streams'] for row in inventories) == 144
+    assert [(row['image'], row['stream_offset'], row['offset']) for row in hits] == [
+        ('original.trd', None, 0x4D03B),
+        ('AWAKEN_D.SCL', 0x10B36, 0xEA), ('AWAKEN_D.SCL', PACKED, 0x504F),
+        ('AWAKEN_D.SCL', 0x29533, 0x32B1), ('AWAKEN_D.SCL', 0x2C633, 9),
+        ('AWAK_SDC.SCL', None, 0x3B0CC), ('awk1.trd', None, 0x88538),
+        ('CITY53.SCL', 0x21DDB, 0xEA), ('CITY53.SCL', 0x3A7EE, 0x32B1),
+        ('CITY53.SCL', 0x3D8EE, 9),
+    ]
+    assert [(row['image'], row['stream_offset'], row['offset']) for row in exact] == [
+        ('original.trd', None, 0x4D048), ('AWAK_SDC.SCL', None, 0x3B0D9)]
+    assert {row['edited_area_hex'] for row in hits} == {
+        '0006ff0000d0070032', '0101ffff00409c0000', '0101ffff20e8fd0000'}
+
+    # Полностью сверяется секторная запись CONTROL, содержащая точную копию.
+    scl = dict(images)['AWAK_SDC.SCL']
+    assert scl[:8] == b'SINCLAIR' and int.from_bytes(scl[-4:], 'little') == sum(scl[:-4])
+    index = 20
+    header = 9 + index * 14
+    start = 9 + 14 * scl[8] + 256 * sum(scl[22:header + 13:14])
+    current = next(row for row in manifest['entries'] if row['slot'] == 23)
+    size = 256 * scl[header + 13]
+    assert scl[header:header + 14] == DISK[23 * 16:23 * 16 + 14]
+    assert start + shift == 0x3B0CC and scl[start:start + size] == DISK[current['offset']:current['offset'] + size]
+
+    # Это рабочий станционный блок в старой версии, копирование идёт от его начала.
+    base = ORIGIN + 0x504F
+    assert base == 0xBA4F and station[base - ORIGIN + 12:base - ORIGIN + 21] == bytes.fromhex('01 01 FF FF 20 E8 FD 00 00')
+    exported = export_accepted_order(bytearray(ORIGIN) + station)
+    assert exported[:19] == station[base - ORIGIN:base - ORIGIN + 19]
+    assert exported[19:21] == b'\x00\xFF'  # контрольные масса и вместимость в существующей модели
+    operands = (
+        (0xDD1F, 'DD 7E 0F 32 5C BA', 'selected_planet', (13,)),
+        (0xA6AC, '3E FF 32 5D BA', 'ship', (14,)),
+        (0xA5CE, '3E FF 32 5E BA', 'skimmer', (15,)),
+        (0x814B, '3A 5F BA FE 60', 'status', (16,)),
+        (0xA4FD, 'ED 5B 60 BA EB A7 ED 52 22 60 BA', 'money', (17, 18)),
+        (0x9E8F, '3A 62 BA DD 86 0E 4F 3A 63 BA B9', 'used_and_capacity', (19, 20)),
+    )
+    fields = []
+    for pc, code, name, offsets in operands:
+        raw = bytes.fromhex(code)
+        assert station[pc - ORIGIN:pc - ORIGIN + len(raw)] == raw, (pc, name)
+        fields.append(dict(field=name, station_addresses=[base + offset for offset in offsets],
+                           template_offsets=offsets, instruction_address=pc, machine_hex=raw.hex(),
+                           original_control_values=[template[offset] for offset in offsets]))
+    keys = check_archived_station_keys(station, ORIGIN)
+    assert template[:12].hex() == keys['archived_initial_prefix'][:24]
+    assert (template[12], bytes.fromhex(keys['archived_initial_prefix'])[12]) == (0, 1)
+    keys['current_control_byte_at_archived_current_planet_offset'] = template[12]
+    return dict(passed=True, images=inventories, common_edge_matches=hits, exact_edited_area_matches=exact,
+                scl_control_container_offset=start, scl_control_physical_bytes=size,
+                archived_station_fields=fields, archived_station_export_bytes=len(exported),
+                archived_station_keys=keys,
+                current_control_runtime_use_proved=False, current_field_roles_proved=False,
+                assembly_executed=False, native_execution=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--inspect-version-matches', action='store_true')
+    parser.add_argument('--inspect-template-lineage', action='store_true')
     args = parser.parse_args()
+    if args.inspect_template_lineage:
+        if args.publish or args.inspect_version_matches:
+            parser.error('--inspect-template-lineage выполняет отдельную проверку')
+        assert sha256(args.archive.read_bytes()).hexdigest() == 'd3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
+        report = inspect_template_lineage()
+        path = ROOT / 'Tools/Disasm/Reports/ControlsResetTemplateLineageInspection.json'
+        path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(f"сверены {len(report['common_edge_matches'])} экземпляров NDATA и архивный экспорт")
+        return
     if args.inspect_version_matches:
         if args.publish:
             parser.error('--inspect-version-matches не публикует ресурсы')

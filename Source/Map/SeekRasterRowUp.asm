@@ -39,6 +39,7 @@ Entry:          LD C, A
                 LD B, (HL)
                 INC H
                 LD A, (HL)
+                assert $ + 1 == MapArcPatch.SeekUpColumn
                 OR #00
                 LD L, A
                 LD H, B

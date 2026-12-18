@@ -1,5 +1,6 @@
                 module StationArchivedJobs
                 ; документация [источник и физические поля](../../../Docs/StationArchivedJobs.md)
+                ; архивное сравнение [младший байт второго слова срока](../../../Docs/StationArchivedJobs.md#младший-байт-второго-слова-срока-в-statc)
                 assert $ == #9762
 Job00:          FArchivedStationJob {
                     #0000,                                                      ; DestKeyFirst, первое слово ключа доставки

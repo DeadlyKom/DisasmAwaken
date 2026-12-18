@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 50959,
+  "mask_offsets": [
+    10,
+    26,
+    42,
+    58,
+    74,
+    90,
+    106,
+    122,
+    138
+  ],
+  "words": [
+    29584,
+    30484,
+    31384,
+    29674,
+    30124,
+    30574,
+    30934,
+    31204,
+    31654
+  ],
+  "matches": [
+    {
+      "region": "Station",
+      "PC": 30883,
+      "operand": 30934,
+      "instruction": "LD HL,#78D6",
+      "original_disk_offset": 92495,
+      "hex": "21d678",
+      "target": "Station.UpdateVariantPanel.Entry",
+      "target_role": "periodic_variant_panel_callback"
+    },
+    {
+      "region": "Station",
+      "PC": 31201,
+      "operand": 31204,
+      "instruction": "JR Z,#79E4",
+      "original_disk_offset": 92813,
+      "hex": "2801",
+      "target": "Station.ConfirmShipModelTrade.SelectCategory",
+      "target_role": "ship_trade_category_branch"
+    }
+  ],
+  "D3D_immediate_matches": 0,
+  "computed_targets_not_excluded": true,
+  "word_semantics_established": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

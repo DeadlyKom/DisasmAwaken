@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "original_instruction_counts": {
     "ActionBoot": 260,
     "Action": 12040,
@@ -16,119 +16,119 @@
       "pc": 24858,
       "operation": "LD (IY+#0C),A",
       "path": "Source/Action/CreateLinkedMissileRecord.asm",
-      "source_operation": "LD (IY + @FActionRecord.LinkFlags), A"
+      "source_operation": "LD (IY + FActionRecord.LinkFlags), A"
     },
     {
       "region": "Action",
       "pc": 25070,
       "operation": "LD (IY+#0C),A",
       "path": "Source/Action/CreateBoostDebrisRecord.asm",
-      "source_operation": "LD (IY + @FActionRecord.LinkFlags), A"
+      "source_operation": "LD (IY + FActionRecord.LinkFlags), A"
     },
     {
       "region": "Action",
       "pc": 25726,
       "operation": "LD (IY+#0C),#00",
       "path": "Source/Action/CreateCargoAndUpdateList.asm",
-      "source_operation": "LD (IY + @FActionRecord.LinkFlags), #00"
+      "source_operation": "LD (IY + FActionRecord.LinkFlags), #00"
     },
     {
       "region": "Action",
       "pc": 29303,
       "operation": "SET 0,(IX+#0C)",
       "path": "Source/Action/ActivateAntimissileSystem.asm",
-      "source_operation": "SET @ActionLinkFlagsConst.BackLinkBit, (IX + @FActionRecord.LinkFlags)"
+      "source_operation": "SET ActionLinkFlagsConst.BackLinkBit, (IX + FActionRecord.LinkFlags)"
     },
     {
       "region": "Action",
       "pc": 29307,
       "operation": "SET 3,(IX+#0C)",
       "path": "Source/Action/ActivateAntimissileSystem.asm",
-      "source_operation": "SET @ActionLinkFlagsConst.AntimissileBit, (IX + @FActionRecord.LinkFlags)"
+      "source_operation": "SET ActionLinkFlagsConst.AntimissileBit, (IX + FActionRecord.LinkFlags)"
     },
     {
       "region": "Action",
       "pc": 30979,
       "operation": "LD (IY+#0C),A",
       "path": "Source/Action/SpawnAlternate.asm",
-      "source_operation": "LD (IY + @FActionRecord.LinkFlags), A"
+      "source_operation": "LD (IY + FActionRecord.LinkFlags), A"
     },
     {
       "region": "Action",
       "pc": 31339,
       "operation": "LD (IX+#0C),#00",
       "path": "Source/Action/SpawnAlternate.asm",
-      "source_operation": "LD (IX + @FActionRecord.LinkFlags), #00"
+      "source_operation": "LD (IX + FActionRecord.LinkFlags), #00"
     },
     {
       "region": "Action",
       "pc": 32232,
       "operation": "LD (IX+#0C),#00",
       "path": "Source/Action/FinishSpawnRecord.asm",
-      "source_operation": "LD (IX + @FActionRecord.LinkFlags), #00"
+      "source_operation": "LD (IX + FActionRecord.LinkFlags), #00"
     },
     {
       "region": "Action",
       "pc": 59430,
       "operation": "SET 0,(IY+#0C)",
       "path": "Source/Action/CheckAndToggleLinkedOverlay.asm",
-      "source_operation": "SET @ActionLinkFlagsConst.BackLinkBit, (IY + @FActionRecord.LinkFlags)"
+      "source_operation": "SET ActionLinkFlagsConst.BackLinkBit, (IY + FActionRecord.LinkFlags)"
     },
     {
       "region": "Action",
       "pc": 59638,
       "operation": "LD (IY+#0C),#00",
       "path": "Source/Action/SpawnLinkedClass9Records.asm",
-      "source_operation": "LD (IY + @FActionRecord.LinkFlags), #00"
+      "source_operation": "LD (IY + FActionRecord.LinkFlags), #00"
     },
     {
       "region": "Action",
       "pc": 62570,
       "operation": "LD (IY+#0C),#00",
       "path": "Source/Action/SpawnPeriodicClass3Record.asm",
-      "source_operation": "LD (IY + @FActionRecord.LinkFlags), #00"
+      "source_operation": "LD (IY + FActionRecord.LinkFlags), #00"
     },
     {
       "region": "Action",
       "pc": 62853,
       "operation": "SET 1,(IY+#0C)",
       "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
-      "source_operation": "SET @ActionArrivalConst.RocketAttackBit, (IY + @FActionRecord.LinkFlags)"
+      "source_operation": "SET ActionArrivalConst.RocketAttackBit, (IY + FActionRecord.LinkFlags)"
     },
     {
       "region": "Action",
       "pc": 63020,
       "operation": "SET 2,(IY+#0C)",
       "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
-      "source_operation": "SET @ActionArrivalConst.RocketHitBit, (IY + @FActionRecord.LinkFlags)"
+      "source_operation": "SET ActionArrivalConst.RocketHitBit, (IY + FActionRecord.LinkFlags)"
     },
     {
       "region": "Action",
       "pc": 63321,
       "operation": "LD A,(IX+#0C)",
       "path": "Source/Action/UpdateObjects.asm",
-      "source_operation": "LD A, (IX + @FActionRecord.LinkFlags)"
+      "source_operation": "LD A, (IX + FActionRecord.LinkFlags)"
     },
     {
       "region": "Action",
       "pc": 63389,
       "operation": "BIT 3,(IX+#0C)",
       "path": "Source/Action/CheckRecordEffectThreshold.asm",
-      "source_operation": "BIT @ActionLinkFlagsConst.AntimissileBit, (IX + @FActionRecord.LinkFlags)"
+      "source_operation": "BIT ActionLinkFlagsConst.AntimissileBit, (IX + FActionRecord.LinkFlags)"
     },
     {
       "region": "Action",
       "pc": 63423,
       "operation": "LD (IX+#0C),#00",
       "path": "Source/Action/ResumeAfterRecordEffect.asm",
-      "source_operation": "LD (IX + @FActionRecord.LinkFlags), #00"
+      "source_operation": "LD (IX + FActionRecord.LinkFlags), #00"
     },
     {
       "region": "Action",
       "pc": 63555,
       "operation": "LD (IX+#0C),#00",
       "path": "Source/Action/DispatchObjectState.asm",
-      "source_operation": "LD (IX + @FActionRecord.LinkFlags), #00"
+      "source_operation": "LD (IX + FActionRecord.LinkFlags), #00"
     }
   ],
   "other_structure_indexed_0C_sites": [
@@ -137,14 +137,14 @@
       "pc": 28068,
       "operation": "DEC (IX+#0C)",
       "path": "Source/Action/UpdateVisualEffects.asm",
-      "source_operation": "DEC (IX + @FVisualEffect.FrameCount)"
+      "source_operation": "DEC (IX + FVisualEffect.FrameCount)"
     },
     {
       "region": "Action",
       "pc": 28076,
       "operation": "LD (IX+#0C),A",
       "path": "Source/Action/UpdateVisualEffects.asm",
-      "source_operation": "LD (IX + @FVisualEffect.FrameCount), A"
+      "source_operation": "LD (IX + FVisualEffect.FrameCount), A"
     },
     {
       "region": "Action",
@@ -176,7 +176,7 @@
       "pc": 63321,
       "slot": 17,
       "offset": 38745,
-      "source_operation": "LD A, (IX + @FActionRecord.LinkFlags)",
+      "source_operation": "LD A, (IX + FActionRecord.LinkFlags)",
       "original_operation": "LD A,(IX+#0C)",
       "original_hex": "dd7e0c"
     },
@@ -187,7 +187,7 @@
       "pc": 63389,
       "slot": 17,
       "offset": 38813,
-      "source_operation": "BIT @ActionLinkFlagsConst.AntimissileBit, (IX + @FActionRecord.LinkFlags)",
+      "source_operation": "BIT ActionLinkFlagsConst.AntimissileBit, (IX + FActionRecord.LinkFlags)",
       "original_operation": "BIT 3,(IX+#0C)",
       "original_hex": "ddcb0c5e"
     }
@@ -266,6 +266,139 @@
       "context": "separate_PLAYER_panel_event_flags_not_canonical_record_array"
     }
   ],
+  "all_registered_regions_absolute_and_immediate_alias_scan": {
+    "checked_original_instructions": 50959,
+    "high_alias_requires_bank": 2,
+    "decoder_source_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
+    "numerical_candidates": [
+      {
+        "region": "Station",
+        "pc": 39907,
+        "slot": 4,
+        "operation": "LD (#A10C),HL",
+        "mode": "write",
+        "operand_address": 41228,
+        "matched_addresses": [
+          41228
+        ],
+        "context": "station_window_return_chain_row_5",
+        "path": "Source/Station/Interrupt.asm"
+      },
+      {
+        "region": "Music",
+        "pc": 59059,
+        "slot": 10,
+        "operation": "LD (#E2CC),A",
+        "mode": "write",
+        "operand_address": 58060,
+        "matched_addresses": [
+          58060
+        ],
+        "context": "music_bank3_channel_C_slide_reload",
+        "path": "Source/Music/SetToneSlideC.asm"
+      },
+      {
+        "region": "Music",
+        "pc": 59086,
+        "slot": 10,
+        "operation": "LD (#E2CC),A",
+        "mode": "write",
+        "operand_address": 58060,
+        "matched_addresses": [
+          58060
+        ],
+        "context": "music_bank3_channel_C_slide_reload",
+        "path": "Source/Music/SetTonePortamentoC.asm"
+      },
+      {
+        "region": "Action",
+        "pc": 29705,
+        "slot": 17,
+        "operation": "LD HL,#A78C",
+        "mode": "immediate_word",
+        "operand_address": 42892,
+        "matched_addresses": [
+          42892
+        ],
+        "context": "separate_PLAYER_panel_event_flags"
+      },
+      {
+        "region": "Action",
+        "pc": 43243,
+        "slot": 17,
+        "operation": "LD A,(#A78C)",
+        "mode": "read",
+        "operand_address": 42892,
+        "matched_addresses": [
+          42892
+        ],
+        "context": "separate_PLAYER_panel_event_flags"
+      },
+      {
+        "region": "Action",
+        "pc": 43252,
+        "slot": 17,
+        "operation": "LD (#A78C),A",
+        "mode": "write",
+        "operand_address": 42892,
+        "matched_addresses": [
+          42892
+        ],
+        "context": "separate_PLAYER_panel_event_flags"
+      },
+      {
+        "region": "Action",
+        "pc": 43330,
+        "slot": 17,
+        "operation": "LD (#A78C),A",
+        "mode": "write",
+        "operand_address": 42892,
+        "matched_addresses": [
+          42892
+        ],
+        "context": "separate_PLAYER_panel_event_flags"
+      },
+      {
+        "region": "Action",
+        "pc": 43346,
+        "slot": 17,
+        "operation": "LD (#A78C),A",
+        "mode": "write",
+        "operand_address": 42892,
+        "matched_addresses": [
+          42892
+        ],
+        "context": "separate_PLAYER_panel_event_flags"
+      },
+      {
+        "region": "Action",
+        "pc": 57669,
+        "slot": 17,
+        "operation": "LD IY,#E14C",
+        "mode": "immediate_word",
+        "operand_address": 57676,
+        "matched_addresses": [
+          57676
+        ],
+        "context": "render_transform_continuation_address",
+        "path": "Source/Action/RenderSceneFrame.asm"
+      },
+      {
+        "region": "Action",
+        "pc": 58730,
+        "slot": 17,
+        "operation": "LD (#E68C),HL",
+        "mode": "write",
+        "operand_address": 59020,
+        "matched_addresses": [
+          59020
+        ],
+        "context": "render_offset_restore_operand",
+        "path": "Source/Action/PrepareRecordScale.asm"
+      }
+    ],
+    "known_record_array_accesses_found": false
+  },
   "immediate_pair_pointer_candidates_to_fields_or_preceding_byte": [
     {
       "region": "Action",

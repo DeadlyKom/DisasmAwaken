@@ -139,7 +139,7 @@ def component_copy_domains(code):
     """Точное назначение двух линейных серий LDI, при входе через их исходные подготовители."""
     definitions=(
         (0x6A6E,0x6A86,['LD HL,#9B6F','LD DE,#9B1E']+['LDI']*9,
-         list(range(9)),'ActionTransformWorkVector'),
+         list(range(9)),'ActionStarPosition'),
         (0x6BFF,0x6C19,['PUSH IY','POP HL','LD DE,#9B1E']+
          ['LDI']*3+['INC HL']+['LDI']*3+['INC HL']+['LDI']*3,
          [0,1,2,4,5,6,8,9,10],'input_IY'),

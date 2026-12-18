@@ -78,7 +78,7 @@ Entry:          XOR A
                 ; очередное замкнутое ребро
                 ; -----------------------------------------
                 ; перенос предыдущего второго конца в первый, начиная со слова колонки
-NextEdge:       LD HL, (PreviewClipSecond.Value.SecondAxis)
+.NextEdge       LD HL, (PreviewClipSecond.Value.SecondAxis)
                 LD (PreviewClipFirst.Value.SecondAxis), HL
                 ; перенос слова строки предыдущего конца
                 LD HL, (PreviewClipSecond.Value.FirstAxis)
@@ -128,15 +128,15 @@ NextEdge:       LD HL, (PreviewClipSecond.Value.SecondAxis)
                 LD D, (HL)
                 EX DE, HL
                 ; создание одного подставного возврата E1E2 над сохранёнными BC и адресом следующего индекса
-                LD DE, D3D.ClipPreviewPolygon.ResumeEdge
+                LD DE, .ResumeEdge
                 PUSH DE
                 ; передача управления обработчику без дополнительного CALL
                 JP (HL)
 
                 ; обычный возврат обработчика, восстановление счётчика и контекста C
-ResumeEdge:     POP BC
+.ResumeEdge     POP BC
                 ; уменьшение числа оставшихся индексов, при B!=0 следующий обход начинается с переноса концов
-                DJNZ D3D.ClipPreviewPolygon.NextEdge
+                DJNZ .NextEdge
 
                 ; восстановление адреса за входным списком после последнего ребра
                 POP HL

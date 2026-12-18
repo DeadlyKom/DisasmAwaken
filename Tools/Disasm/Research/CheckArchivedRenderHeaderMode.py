@@ -12,7 +12,99 @@ from CheckControlsArchivedHyperEffect import read_entry
 from CheckControlsAuthorDemoHyperJump import MAIN, unpack
 from CheckMusic import PC, SP, Simulator, get_registers
 from CheckStationFlightCycle import DISK, ROOT, payload
+from CheckMapCharacterTextIdentity import constant_HL_candidates
+from InspectActionRecordByte11Accesses import constant_pair_candidates
+from InspectFlightIndexedAccesses import indexed_access
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 from skoolkit.simutils import A, B, F
+
+
+def inspect_index_displacements(flow, functions, fixed_header, upper_header):
+    targets = fixed_header|upper_header
+    bases = {(address-displacement)&0xFFFF for address in targets for displacement in range(-128,128)}
+    code = {(group['name'],row['address']):row for group in flow for row in group['instructions']}
+    expected = {
+        'IX': [('Help',0xDB0F,0xDB7C),('Controls',0xD966,0x9B24),('Controls',0xDE39,0x9BA4)],
+        'IY': [('Action',0x68C9,0x9B27),('Action',0x69C8,0x9B27),('Action',0x6B35,0x9B27),
+               ('Action',0x7DC4,0x9B1B),('Action',0x7E9D,0x9B27),('Action',0x7EB3,0x9B27),
+               ('Action',0xCB25,0x9B8D),('Action',0xF0C2,0x9B1B),('ThreeD',0xCB25,0x9B8D),
+               ('Controls',0xD96C,0x9B1B)],
+    }
+    candidates = []
+    for pair,wanted in expected.items():
+        analysis = constant_HL_candidates(flow,functions,bases,observed_pair=pair)
+        found = [(hit['region'],hit['instruction_prefix'][-1]['address'],hit['value']) for hit in analysis['candidates']]
+        assert found==wanted
+        for region,pc,base in found:
+            row = code[region,pc]
+            owner = next(f for f in functions if f['region']==region and f['slot']==row['slot']
+                         and f['offset']<=row['offset']<f['end_offset'])
+            candidates.append(dict(region=region,PC=pc,pair=pair,base=base,owner=owner['name'],path=owner['path'],
+                required_displacements=sorted(address-base for address in targets if -128<=address-base<=127)))
+
+    # Соединяем исходный шаг вектора с двумя чтениями второй компоненты в общем предикате.
+    assert 0x9B27+8*12==0x9B87
+    near_reads = []
+    for pc,address in ((0x6A40,0x9B8E),(0x6A43,0x9B8D)):
+        operand = indexed_access(bytes.fromhex(code['Action',pc]['hex']))
+        assert operand[0]=='IY' and operand[3]=='read' and 0x9B87+operand[1]==address
+        near_reads.append(dict(PC=pc,displacement=operand[1],address=address))
+    calls = sorted(pc for (region,pc),row in code.items()
+                   if region=='Action' and row['operation']=='CALL #6A29')
+    assert calls==[0x69CF,0x6B3C,0x7EAA]
+    # Оба слова HELP попадают в те же верхние числовые адреса, но только в банке справки.
+    assert code['Help',0xDB13]['operation']=='LD (IX+#00),L'
+    assert code['Help',0xDB16]['operation']=='LD (IX+#01),H'
+    assert 0xDB7C+2*8+1==0xDB8D and 0xDB7C+2*9==0xDB8E
+    return dict(signed_displacement_limits=[-128,127], candidate_base_count=len(bases),
+        constant_index_base_candidates=candidates,
+        wide_predicate_overlap=dict(calls=calls,row_index=8,vector_base=0x9B87,reads=near_reads,
+            requires_the_iteration_and_acceptance_of_first_component=True,
+            global_gameplay_reach_proved=False),
+        help_cache_overlap=dict(original_bank=7,line_indices=[8,9],writes=[0xDB13,0xDB16]),
+        runtime_derived_index_bases_exhausted=False)
+
+
+def inspect_current_header_addresses():
+    reports = ROOT/'Tools/Disasm/Reports'
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest()==manifest['sha256']
+    entries = {entry['slot']:entry for entry in manifest['entries']}
+    flow_bytes = (reports/'ControlFlow.json').read_bytes()
+    functions_bytes = (reports/'Functions.json').read_bytes()
+    flow,functions = json.loads(flow_bytes),json.loads(functions_bytes)
+    fixed_header = {0x9B8D,0x9B8E}
+    upper_header = {address+0x4000 for address in fixed_header}
+    candidates = []
+    checked = 0
+    for group in flow:
+        for row in group['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset']+row['offset']
+            assert DISK[offset:offset+len(raw)] == raw
+            checked += 1
+            operand = absolute_operand(raw)
+            if operand is None:
+                continue
+            mode,address,width = operand
+            if upper_header.intersection((address+i)&0xFFFF for i in range(width or 2)):
+                candidates.append(dict(region=group['name'],PC=row['address'],operation=row['operation'],mode=mode))
+    assert not candidates
+    targets = fixed_header|upper_header|{min(fixed_header)-1,min(upper_header)-1}
+    prefixes = {pair:constant_HL_candidates(flow,functions,targets,observed_pair=pair)
+                for pair in ('HL','IX','IY')}
+    prefixes.update({pair:constant_pair_candidates(flow,functions,targets,pair) for pair in ('DE','BC')})
+    for pair,analysis in prefixes.items():
+        expected = [(phase,pc,0x9B8D) for phase in ('Action','ThreeD')
+                    for pc in {'HL':(0xC99B,),'IY':(0xCB25,)}.get(pair,())]
+        assert [(hit['region'],hit['instruction_prefix'][-1]['address'],hit['value'])
+                for hit in analysis['candidates']] == expected
+    return dict(control_flow_sha256=sha256(flow_bytes).hexdigest(),functions_sha256=sha256(functions_bytes).hexdigest(),
+                original_instructions_checked=checked,upper_alias_physical_bank=2,
+                upper_alias_explicit_candidates=candidates,constant_prefix_targets=sorted(targets),
+                exact_constant_prefixes=prefixes,
+                indexed_displacement_domain=inspect_index_displacements(flow,functions,fixed_header,upper_header),
+                index_displacements_and_runtime_pointers_exhausted=False)
 
 
 def inspect():
@@ -113,6 +205,7 @@ def inspect():
             result['early_bit7_writer'] = writer
     return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(), editions=results,
                 current_D3D_queue=preview_result,
+                current_header_address_scope=inspect_current_header_addresses(),
                 ordinary_phase_producer_shared=True, early_flag_from_model_header=True,
                 current_upper_bits_global_semantics_proved=False, native_execution=False, assembly_executed=False)
 

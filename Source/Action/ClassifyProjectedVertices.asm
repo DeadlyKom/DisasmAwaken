@@ -44,7 +44,7 @@ Entry:          PUSH HL
                 ; -----------------------------------------
                 ; классификация второй координаты
                 ; очистка сторон текущей точки, чтение старшего байта Second и переход к старшему байту First.
-NextPoint:      LD C, #00
+.NextPoint      LD C, #00
                 LD A, (HL)
                 INC L
                 INC L
@@ -52,25 +52,25 @@ NextPoint:      LD C, #00
                 CP ActionPerspectiveConst.RejectedHigh
                 JR Z, Action.AbortProjectedVertexScan.Entry                     ; переход, если старший байт Second равен 80, завершить весь проход без отката кодов
 
-                JR NC, Action.ClassifyProjectedVertices.SecondNegative          ; переход, если старший байт Second больше 80, установить отрицательную сторону
+                JR NC, .SecondNegative                                          ; переход, если старший байт Second больше 80, установить отрицательную сторону
 
                 ; проверка ненулевого положительного старшего байта Second, такая точка лежит за границей 256.
                 AND A
-                JP NZ, Action.ClassifyProjectedVertices.SecondHigh              ; переход, если положительный Second не меньше 256, установить старшую сторону
+                JP NZ, .SecondHigh                                              ; переход, если положительный Second не меньше 256, установить старшую сторону
 
                 ; проверка старшего байта First, знак задаёт отрицательную сторону, ненулевое положительное слово старшую.
                 LD A, (HL)
                 AND A
-                JP M, Action.ClassifyProjectedVertices.FirstNegative            ; переход, если First отрицателен, установить отрицательную сторону
+                JP M, .FirstNegative                                            ; переход, если First отрицателен, установить отрицательную сторону
 
-                JP NZ, Action.ClassifyProjectedVertices.FirstHigh               ; переход, если старший байт положительного First ненулевой, установить сторону First>=96
+                JP NZ, .FirstHigh                                               ; переход, если старший байт положительного First ненулевой, установить сторону First>=96
 
                 DEC L
                 LD A, (HL)
                 INC L
                 ; проверка First>=96 при нулевом старшем байте.
                 CP ActionVertexCodeConst.FirstLimit
-                JR NC, Action.ClassifyProjectedVertices.FirstHigh               ; переход, если First не меньше 96, установить старшую сторону
+                JR NC, .FirstHigh                                               ; переход, если First не меньше 96, установить старшую сторону
 
                 INC L
                 ; расчёт ClipCode, младшая тетрада содержит стороны, старшая побитовое отрицание тех же четырёх признаков.
@@ -91,27 +91,27 @@ NextPoint:      LD C, #00
                 LD A, L
                 INC L
                 CP B
-                JP NZ, Action.ClassifyProjectedVertices.NextPoint               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
+                JP NZ, .NextPoint                                               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
 
                 POP HL
                 EX AF, AF'
                 RET
 
                 ; установка стороны Second<0, маркер 80xx уже исключён.
-SecondNegative: SET ActionVertexCodeConst.SecondNegBit, C
+.SecondNegative SET ActionVertexCodeConst.SecondNegBit, C
                 ; проверка старшего байта First, знак задаёт отрицательную сторону, ненулевое положительное слово старшую.
                 LD A, (HL)
                 AND A
-                JP M, Action.ClassifyProjectedVertices.FirstNegative            ; переход, если First отрицателен, установить отрицательную сторону
+                JP M, .FirstNegative                                            ; переход, если First отрицателен, установить отрицательную сторону
 
-                JP NZ, Action.ClassifyProjectedVertices.FirstHigh               ; переход, если старший байт положительного First ненулевой, установить сторону First>=96
+                JP NZ, .FirstHigh                                               ; переход, если старший байт положительного First ненулевой, установить сторону First>=96
 
                 DEC L
                 LD A, (HL)
                 INC L
                 ; проверка First>=96 при нулевом старшем байте.
                 CP ActionVertexCodeConst.FirstLimit
-                JR NC, Action.ClassifyProjectedVertices.FirstHigh               ; переход, если First не меньше 96, установить старшую сторону
+                JR NC, .FirstHigh                                               ; переход, если First не меньше 96, установить старшую сторону
 
                 INC L
                 ; расчёт ClipCode, младшая тетрада содержит стороны, старшая побитовое отрицание тех же четырёх признаков.
@@ -132,14 +132,14 @@ SecondNegative: SET ActionVertexCodeConst.SecondNegBit, C
                 LD A, L
                 INC L
                 CP B
-                JP NZ, Action.ClassifyProjectedVertices.NextPoint               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
+                JP NZ, .NextPoint                                               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
 
                 POP HL
                 EX AF, AF'
                 RET
 
                 ; установка стороны First>=96, противоположный отрицательный признак здесь не ставится.
-FirstHigh:      SET ActionVertexCodeConst.FirstHighBit, C
+.FirstHigh      SET ActionVertexCodeConst.FirstHighBit, C
                 INC L
                 ; расчёт ClipCode, младшая тетрада содержит стороны, старшая побитовое отрицание тех же четырёх признаков.
                 LD A, C
@@ -159,27 +159,27 @@ FirstHigh:      SET ActionVertexCodeConst.FirstHighBit, C
                 LD A, L
                 INC L
                 CP B
-                JP NZ, Action.ClassifyProjectedVertices.NextPoint               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
+                JP NZ, .NextPoint                                               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
 
                 POP HL
                 EX AF, AF'
                 RET
 
                 ; установка стороны Second>=256.
-SecondHigh:     SET ActionVertexCodeConst.SecondHighBit, C
+.SecondHigh     SET ActionVertexCodeConst.SecondHighBit, C
                 ; проверка старшего байта First, знак задаёт отрицательную сторону, ненулевое положительное слово старшую.
                 LD A, (HL)
                 AND A
-                JP M, Action.ClassifyProjectedVertices.FirstNegative            ; переход, если First отрицателен, установить отрицательную сторону
+                JP M, .FirstNegative                                            ; переход, если First отрицателен, установить отрицательную сторону
 
-                JP NZ, Action.ClassifyProjectedVertices.FirstHigh               ; переход, если старший байт положительного First ненулевой, установить сторону First>=96
+                JP NZ, .FirstHigh                                               ; переход, если старший байт положительного First ненулевой, установить сторону First>=96
 
                 DEC L
                 LD A, (HL)
                 INC L
                 ; проверка First>=96 при нулевом старшем байте.
                 CP ActionVertexCodeConst.FirstLimit
-                JR NC, Action.ClassifyProjectedVertices.FirstHigh               ; переход, если First не меньше 96, установить старшую сторону
+                JR NC, .FirstHigh                                               ; переход, если First не меньше 96, установить старшую сторону
 
                 INC L
                 ; расчёт ClipCode, младшая тетрада содержит стороны, старшая побитовое отрицание тех же четырёх признаков.
@@ -200,14 +200,14 @@ SecondHigh:     SET ActionVertexCodeConst.SecondHighBit, C
                 LD A, L
                 INC L
                 CP B
-                JP NZ, Action.ClassifyProjectedVertices.NextPoint               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
+                JP NZ, .NextPoint                                               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
 
                 POP HL
                 EX AF, AF'
                 RET
 
                 ; установка стороны First<0.
-FirstNegative:  SET ActionVertexCodeConst.FirstNegBit, C
+.FirstNegative  SET ActionVertexCodeConst.FirstNegBit, C
                 INC L
                 ; расчёт ClipCode, младшая тетрада содержит стороны, старшая побитовое отрицание тех же четырёх признаков.
                 LD A, C
@@ -227,7 +227,7 @@ FirstNegative:  SET ActionVertexCodeConst.FirstNegBit, C
                 LD A, L
                 INC L
                 CP B
-                JP NZ, Action.ClassifyProjectedVertices.NextPoint               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
+                JP NZ, .NextPoint                                               ; переход, если байтовое смещение конца текущей записи не равно 5*n, обработать следующую
 
                 POP HL
                 EX AF, AF'

@@ -371,7 +371,7 @@ def main():
                          role=ROLES[row['address']]))
 
     symbols = json.loads((reports / 'Symbols.json').read_bytes())
-    indirect = symbols['Action.RequestAimOrCollectTarget.ReadPayload']
+    indirect = symbols['Action.RequestAimOrCollectTarget.Entry.ReadPayload']
     code = {row['address']: row for row in action['instructions']}
     prefix = b''.join(bytes.fromhex(code[indirect + offset]['hex']) for offset in (0, 1, 3, 4, 5, 7, 8))
     assert prefix == bytes.fromhex('7D C6 11 6F 5E C6 EE 6F 7E')
@@ -609,6 +609,55 @@ def check_attack_threshold_domain():
     assert matrices[0] == matrices[1]
     assert counts['02'] == counts['10'] == dict(linked_attack_call=32640,
         missile_create_call=241, common_tail=32655)
+    # Установление причины отказа по фактически исполненному условному переходу.
+    rejection = {0xF224: 'low', 0xF22A: 'high', 0xF232: 'class', 0xF239: 'delay'}
+    profiles = [(0xF0, 0xF0, high, 0, 0) for high in range(256)]
+    profiles.extend((0xF0, 0xF0, 0x5F, kind, 0) for kind in range(256))
+    profiles.extend((0xF0, 0xF0, 0x5F, 0, delay) for delay in range(256))
+    profiles.extend(((0xF1, 0xF0, 0xFF, 0, 0), (0xF0, 0xF1, 0xFF, 0, 0)))
+    matrix_counts = {}
+    visited = set()
+    for state, entry, attack_call in ((2, 0xF211, 0xF217), (16, 0xF3E3, 0xF3EA)):
+        paths = Counter()
+        for threshold, low, high, kind, delay in profiles:
+            memory.recording = False
+            memory[0xA111], memory[0xA112], memory[0xA114] = threshold, kind, delay
+            cpu.registers[:] = get_registers({'PC': entry, 'SP': 0xBFFE,
+                'IX': 0xA100, 'HL': (high << 8) | low}, None, False)
+            memory.writes, memory.recording = [], True
+            previous = entry
+            for _ in range(24):
+                pc = cpu.registers[PC]
+                if pc in (attack_call, 0xF23C, 0xF0F8):
+                    break
+                visited.add(pc)
+                previous = pc
+                cpu.run()
+            else:
+                raise AssertionError(('Не достигнута граница выбора', state, threshold, low, high, kind, delay))
+            memory.recording = False
+            actual = rejection[previous] if pc == 0xF0F8 else 'attack' if pc == attack_call else 'missile'
+            expected = ('attack' if low < threshold else 'low' if low != 0xF0 else
+                        'high' if high < 0x5F else 'class' if kind == 9 else
+                        'delay' if delay != 0 else 'missile')
+            assert actual == expected and not memory.writes, (state, threshold, low, high, kind, delay)
+            paths[actual] += 1
+        matrix_counts[f'{state:02X}'] = dict(paths)
+    assert matrix_counts['02'] == matrix_counts['10'] == {
+        'low': 1, 'high': 95, 'class': 1, 'delay': 255, 'attack': 1, 'missile': 417}
+    reports = ROOT / 'Tools/Disasm/Reports'
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    slots = {entry['slot']: entry['offset'] for entry in manifest['entries']}
+    flow = json.loads((reports / 'ControlFlow.json').read_bytes())
+    action = next(region for region in flow if region['name'] == 'Action')
+    originals = {row['address']: row for row in action['instructions']}
+    for pc in visited:
+        row = originals[pc]
+        raw = bytes.fromhex(row['hex'])
+        offset = slots[row['slot']] + row['offset']
+        assert bytes(memory[pc:pc + len(raw)]) == disk[offset:offset + len(raw)] == raw
     result = dict(passed=True, total_cases=131072, all_threshold_and_low_byte_pairs=True,
         entries=[0xF211, 0xF3E3], stop_before_linked_attack_call=[0xF217, 0xF3EA],
         stop_before_missile_create_call=0xF23C, common_tail_stop=0xF0F8,
@@ -618,10 +667,13 @@ def check_attack_threshold_domain():
         fixture_H=0x5F, fixture_ClassCode=0, fixture_MissileDelay=0,
         missile_create_possible_threshold_inclusive=[0, 0xF0],
         missile_create_excluded_threshold_inclusive=[0xF1, 0xFF],
+        missile_gate_cases=2 * len(profiles), missile_gate_counts=matrix_counts,
+        whole_high_class_delay_domains_varied_one_at_a_time=True,
+        missile_gate_original_instruction_positions=len(visited), original_disk_sha256=manifest['sha256'],
         memory_writes_in_executed_prefixes=0, children_executed=False,
         random_stream_distribution_proved=False, full_state_entry_executed=False,
         IRQ_execution=False, assembly_executed=False, native_execution=False)
-    (ROOT / 'Tools/Disasm/Reports/ActionAttackThresholdDomainVerification.json').write_text(
+    (reports / 'ActionAttackThresholdDomainVerification.json').write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return result
 

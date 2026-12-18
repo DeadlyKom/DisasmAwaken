@@ -66,7 +66,7 @@ def name_operands(region,address,operation):
     if region=='ActionBoot' and address==0x4306:
         for value,index in ((0xEBDE,0),(0xEBDB,3),(0xEBFF,4),(0xEC02,1),(0xEC05,5),(0xEBE1,8),(0xEBE4,9),(0xEBE7,10),(0xEBEA,2)):
             operation=operation.replace('(#'+format(value,'04X')+')','(@ActionRandomStreams.Stream'+str(index)+'.LowWord)')
-        operation=operation.replace('(#AA9A)','(@ActionOverlayModeState.Mode)').replace('(#A8BC)','(@ActionPanelGaugesState.ThirdValue)')
+        operation=operation.replace('(#AA9A)','(@ActionOverlayModeState.Mode)').replace('(#A8BC)','(@ActionPanelGaugesState.LaserReserve)')
 
     if region=='Action' and address in FUNCTIONS:
         for value,index in ((0xEBDE,0),(0xEC02,1),(0xEBEA,2)):

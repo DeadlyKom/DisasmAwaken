@@ -4,6 +4,7 @@
 """
 
 from collections import Counter
+import argparse
 from contextlib import redirect_stdout
 from hashlib import sha256
 import io
@@ -102,7 +103,40 @@ def follow_row(cpu, mouse, activation, basic):
                 tail_accesses=0, secondary_range_accesses=0)
 
 
-def eject_purchased_cargo(cpu, ports, basic, dos, set_rom):
+def observe_ejected_record(cpu, ports, child, tails, field_offsets):
+    """Наблюдает обычные кадры после отпускания команды сброса."""
+    memory, registers = cpu.memory, cpu.registers
+    addresses = dict.fromkeys(tails | {child + offset for offset in (*field_offsets.values(), 1)}, 2)
+    events, route = [], []
+    initial_coordinates = [word(memory, child + offset) for offset in (0, 2, 4)]
+    initial_state = {name: memory[child + offset] for name, offset in field_offsets.items()}
+    assert initial_coordinates == [200, 200, 200] and initial_state['StateCode'] == 4
+    initial_tail = bytes(memory[address] for address in sorted(tails))
+    initial_reads = len(ports.attempts)
+    for frame in range(1, 65):
+        with watch_addresses(cpu, addresses, addresses) as accesses:
+            cpu.run(0xA85E, 0xA85E, interrupts=True)
+        assert (registers[SP], memory.o7ffd) == (0xBFFC, 0x10)
+        events.extend((frame, *event) for event in accesses)
+        coordinates = [word(memory, child + offset) for offset in (0, 2, 4)]
+        state = {name: memory[child + offset] for name, offset in field_offsets.items()}
+        assert coordinates == [200, 200, (200 - 19 * frame) & 0xFFFF] and state == initial_state
+        route.append(dict(frame=frame, coordinates=coordinates))
+    assert len(ports.attempts) == initial_reads
+    assert not any(event[2] in tails for event in events)
+    assert bytes(memory[address] for address in sorted(tails)) == initial_tail == bytes(len(tails))
+    groups = Counter((mode, address, pc) for _, mode, address, pc in events)
+    assert groups['read', child + field_offsets['StateCode'], 0xF847] == len(route)
+    assert not any(address in (child + field_offsets['Unknown11'], child + field_offsets['PickupKind'])
+                   for _, address, _ in groups)
+    return dict(observed_frames=len(route), watched_tail_bytes=len(tails), record_start=child,
+                initial_coordinates=initial_coordinates, preserved_fields=initial_state,
+                record_snapshots=route, observed_field_offsets=field_offsets,
+                field_accesses=[dict(mode=mode, address=address, PC=pc, count=count)
+                                for (mode, address, pc), count in sorted(groups.items())])
+
+
+def eject_purchased_cargo(cpu, ports, basic, dos, set_rom, *, observe_tail=False):
     memory = cpu.memory
     cpu.set_tracer(ports)
     cpu.registers[PC] = 0x7E5A
@@ -130,6 +164,10 @@ def eject_purchased_cargo(cpu, ports, basic, dos, set_rom):
     player = range(0xA78C, 0xA795)
     watched = dict.fromkeys((*player, *range(cargo, cargo + 30)), 2)
     watched[handler] = 5
+    tails = {base + offset for base in (*records, 0xA740) for offset in range(0x27, 0x40)}
+    if observe_tail:
+        watched.update(dict.fromkeys(tails, 2))
+        assert len(tails) == 650 and all(memory[address] == 0 for address in tails)
     read_port = ports.read_port
     presses = []
 
@@ -153,15 +191,22 @@ def eject_purchased_cargo(cpu, ports, basic, dos, set_rom):
     child, = [base for base in records if memory[base + fields['ClassCode']] == 0x13 and base not in prior_cargo]
     child_fields = {name: memory[child + offset] for name, offset in fields.items()}
     assert child_fields == dict(ClassCode=0x13, Unknown11=1, PickupKind=22)
-    return dict(cargo_slots=[11, 12], input_row=row, input_mask=mask, handler=handler,
+    result = dict(cargo_slots=[11, 12], input_row=row, input_mask=mask, handler=handler,
                 station_credits_carried_to_action=1878, ejected_cargo_byte=cargo + 22,
                 created_cargo_record=dict(address=child, **child_fields),
                 cargo_slot_12_preserved=True, watched_player_accesses=[event for event in accesses if event[1] in player],
                 watched_cargo_writes=[event for event in accesses if event[0] == 'write' and cargo <= event[1] < cargo + 30],
                 selected_departure_entry=0x7E5A, complete_flight_frames_before_press=64)
+    if observe_tail:
+        assert not any(address in tails for _, address, _ in accesses)
+        assert ports.read_port == read_port and cpu.tracer is ports
+        layout = fields | {'StateCode': symbols['FACTIONRECORD.STATECODE']}
+        result['tail_accesses_on_ejection'] = 0
+        result['following_frames'] = observe_ejected_record(cpu, ports, child, tails, layout)
+    return result
 
 
-def inspect(*, departure_after_trade=False):
+def inspect(*, departure_after_trade=False, observe_tail=False):
     original = opening.check_intro_transition
     original_write = Path.write_text
     profiles = []
@@ -177,7 +222,8 @@ def inspect(*, departure_after_trade=False):
                 result = station_fn(cpu, ports, basic, dos, set_rom, mark_context=mark_context)
                 observed.update(follow_row(cpu, cpu.tracer, key, basic))
                 if key == 5 and departure_after_trade:
-                    observed['ejected_purchase'] = eject_purchased_cargo(cpu, ports, basic, dos, set_rom)
+                    observed['ejected_purchase'] = eject_purchased_cargo(cpu, ports, basic, dos, set_rom,
+                                                                       observe_tail=observe_tail)
                 return result
 
             kwargs['flight_check'] = at_station
@@ -199,7 +245,17 @@ def inspect(*, departure_after_trade=False):
 
 
 if __name__ == '__main__':
-    result = inspect(departure_after_trade=True)
-    report = opening.ROOT / 'Tools/Disasm/Reports/StationTradeSavedTailMouseVerification.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cargo-tail', action='store_true')
+    args = parser.parse_args()
+    result = inspect(departure_after_trade=True, observe_tail=args.cargo_tail)
+    filename = ('PurchasedCargoRecordTailVerification.json' if args.cargo_tail
+                else 'StationTradeSavedTailMouseVerification.json')
+    if args.cargo_tail:
+        trade, = (profile for profile in result.pop('profiles') if profile['opening_key'] == 5)
+        result.update(original_disk_sha256=trade['original_disk_sha256'],
+                      ejected_purchase=trade['ejected_purchase'])
+    report = opening.ROOT / 'Tools/Disasm/Reports' / filename
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print('Проверены две торговые панели станции и шесть байтов сохраняемого хвоста')
+    print('Проверены хвосты записей в кадре выброса и 64 следующих кадрах' if args.cargo_tail
+          else 'Проверены две торговые панели станции и шесть байтов сохраняемого хвоста')

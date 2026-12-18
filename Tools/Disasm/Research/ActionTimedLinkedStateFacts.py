@@ -3,7 +3,7 @@ FUNCTIONS={0xF3C8:('StepTimedLinkedOverlay','Уменьшение таймера
 LOCAL={0xF3DA:'CheckLinked'}
 CONTRACTS={('Action',0xF3C8):(
     [
-     'HL, DE, BC и AF числовых аргументов не задают, входной Carry учитывается DEC таймера',
+     'HL, DE, BC и AF числовых аргументов не задают, DEC сохраняет Carry, истечение определяется по Z',
      'IX указывает FActionRecord с PhaseMoveTimer, TimedResumeCode, Unknown11, LinkedIndex и входами общих помощников',
      'действуют договоры PrepareLinkedRecordContext, NextRandomWord0, CheckAndToggleLinkedOverlay и CheckMissileSpawnWindow',
      'ACTION банка 0, перенесённый код банка 5, таблицы и экранные буферы доступны, CPU-стек допускает рамки детей, IRQ исключены',

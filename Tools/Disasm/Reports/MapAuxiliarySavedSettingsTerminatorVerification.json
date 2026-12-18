@@ -1,10 +1,94 @@
 {
   "passed": true,
-  "producer_sha256": "53a63f3fa1ddd0485541b20568c89cd50cfc80343eca7cd86312af1a905716c3",
+  "producer_sha256": "7cd4c3d68cc49d4614e3940bc06711d6ab208ad835190325cc67a59d1330a30e",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "symbols_sha256": "493b6e8e20ed6737a04a13cdd2c8f7a023b17b1c45d70fe3fe34c060e078c232",
+  "symbols_sha256": "d04810a0816e44d17bed3f398136dfb79b3d7a0bbfcb7ac769483286b30234ba",
   "original_instruction_positions_checked": 156,
+  "modified_code_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+  "boundary_absolute_operands": {
+    "original_instructions_checked": 50959,
+    "fixed_and_upper_alias_addresses_checked": [
+      39341,
+      39342,
+      40239,
+      40240,
+      55725,
+      55726,
+      56623,
+      56624
+    ],
+    "candidates": [
+      {
+        "region": "StationBoot",
+        "PC": 16948,
+        "slot": 4,
+        "offset": 1357,
+        "operation": "LD A,(#99AE)",
+        "mode": "read",
+        "target": 39342,
+        "matched_addresses": [
+          39342
+        ],
+        "context": "startup_mouse_poll_gate"
+      },
+      {
+        "region": "StationBoot",
+        "PC": 16965,
+        "slot": 4,
+        "offset": 1374,
+        "operation": "LD DE,#99AE",
+        "mode": "immediate_word",
+        "target": 39342,
+        "matched_addresses": [
+          39342
+        ],
+        "context": "format_interface_settings_label"
+      },
+      {
+        "region": "Station",
+        "PC": 27388,
+        "slot": 4,
+        "offset": 3496,
+        "operation": "LD DE,#99AE",
+        "mode": "immediate_word",
+        "target": 39342,
+        "matched_addresses": [
+          39342
+        ],
+        "context": "parse_edited_interface_settings_label"
+      },
+      {
+        "region": "D3D",
+        "PC": 55592,
+        "slot": 6,
+        "offset": 6440,
+        "operation": "LD (#D9AE),HL",
+        "mode": "write",
+        "target": 55726,
+        "matched_addresses": [
+          55726
+        ],
+        "context": "preview_bank4_packed_vertex_word_patch"
+      },
+      {
+        "region": "D3D",
+        "PC": 55719,
+        "slot": 6,
+        "offset": 6567,
+        "operation": "LD HL,#D9AD",
+        "mode": "immediate_word",
+        "target": 55725,
+        "matched_addresses": [
+          55725,
+          55726
+        ],
+        "context": "preview_bank4_vertex1_resume_address"
+      }
+    ],
+    "direct_fixed_mouse_option_writes": 0,
+    "computed_writes_exhausted": false
+  },
   "cases": [
     {
       "initial_MouseOption": 128,

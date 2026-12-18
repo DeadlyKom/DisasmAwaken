@@ -23,7 +23,7 @@ def inspect(*, fill_route=False):
     code = {row['address']: row for region in flow if region['name'] == 'Map'
             for row in region['instructions']}
     symbols = json.loads((reports / 'Symbols.json').read_bytes())
-    reader = symbols['Map.DrawMapScene.ReadAuxCode']
+    reader = symbols['Map.DrawMapScene.Entry.ReadAuxCode']
     assert code[reader]['operation'] == 'LD A,(HL)'
     extra = set(range(0x997B, 0x99AF))
     captured = []
@@ -53,7 +53,7 @@ def inspect(*, fill_route=False):
                     in_map = pc >= 0xC000 and cpu.memory.o7ffd & 7 == 1
                     if in_map and pc == reader and (cpu.registers[H] << 8 | cpu.registers[L]) == 0x99A3:
                         in_auxiliary = True
-                    if in_map and pc == symbols['Map.DrawMapScene.BeginSecondary']:
+                    if in_map and pc == symbols['Map.DrawMapScene.Entry.BeginSecondary']:
                         in_auxiliary = False
                     if in_map and in_auxiliary and pc == marker_entry:
                         # Снимок экрана не меняет память и не подменяет рисование маркера.
@@ -114,11 +114,17 @@ def inspect(*, fill_route=False):
     try:
         with redirect_stdout(io.StringIO()):
             reached = parent.check(add_route_point=fill_route, second_route_point=fill_route,
-                                   fill_route=fill_route)
+                                   fill_route=fill_route, publish=False)
     finally:
         parent.watch_addresses = original_watch
         parent.check_intro_transition = original_loader
-    # Дополнительный наблюдатель не меняет прежнее доказательство исходного сценария.
+    # Сравниваются результаты исполнения, идентификаторы скрипта и символов
+    # могут измениться при оформлении исходников.
+    metadata = {'producer_sha256', 'symbols_sha256'}
+    baseline = json.loads(previous_parent)
+    current = json.loads(json.dumps(reached))
+    assert {key: value for key, value in current.items() if key not in metadata} == {
+        key: value for key, value in baseline.items() if key not in metadata}
     assert parent_report.read_bytes() == previous_parent
     events = [row for frame in captured for row in frame['accesses']]
     reads = Counter(address for mode, address, pc in events if mode == 'read' and pc == reader)

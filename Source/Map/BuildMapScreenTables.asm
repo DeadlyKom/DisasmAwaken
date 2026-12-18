@@ -16,7 +16,7 @@
                 ;   ColumnByte[i]=(исходная колонка+floor(i/8)) modulo 256, PixelMask[i]=80 SHR (i AND 7)
                 ;   HL=F000, DE адрес строки после всех 256 переходов, B=0, C сохранён
                 ;   A=исходная колонка+32, F=42, исходная колонка находится в диапазоне 0..31
-                ;   AF'=80A3, HL', DE', BC', IX, IY, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2
+                ;   HL', DE', BC' сохранены, AF'=80A3, IX, IY, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2
                 ;   записаны ровно четыре страницы, пиксели экрана и соседние байты EDFF и F200 не меняются
                 ; Corrupt:
                 ;   HL, DE, BC только B, AF, AF', R, четыре страницы MapScreenTables
@@ -59,7 +59,7 @@ Entry:          LD A, E
                 ; выбор начала двух адресных страниц RowHigh и RowLow
                 LD HL, MapScreenTables.RowHigh
                 ; запись старшего и младшего байтов текущей строки в соседние страницы
-StoreRow:       LD (HL), D
+.StoreRow       LD (HL), D
                 INC H
                 LD (HL), E
                 DEC H
@@ -67,21 +67,21 @@ StoreRow:       LD (HL), D
                 INC D
                 LD A, D
                 AND #07
-                JP NZ, Map.BuildMapScreenTables.NextRow                         ; переход, если младшие три разряда D не обнулились, строка остаётся внутри блока
+                JP NZ, .NextRow                                                 ; переход, если младшие три разряда D не обнулились, строка остаётся внутри блока
 
                 ; расчёт следующей символьной строки после восьми пиксельных строк
                 LD A, E
                 ADD A, #20
                 LD E, A
-                JR C, Map.BuildMapScreenTables.NextRow                          ; переход, если добавление 20 переполнило E, высокий адрес уже перешёл в следующую треть
+                JR C, .NextRow                                                  ; переход, если добавление 20 переполнило E, высокий адрес уже перешёл в следующую треть
 
                 ; возврат старшей части адреса после перехода строки без переноса младшего байта
                 LD A, D
                 SUB #08
                 LD D, A
                 ; продвижение индекса двух адресных страниц до байтового оборачивания
-NextRow:        INC L
-                JR NZ, Map.BuildMapScreenTables.StoreRow                        ; переход, если индекс L ещё не обернулся в ноль, записать следующую строку
+.NextRow        INC L
+                JR NZ, .StoreRow                                                ; переход, если индекс L ещё не обернулся в ноль, записать следующую строку
 
                 ; выбор страниц ColumnByte и PixelMask после завершения RowHigh и RowLow
                 INC H
@@ -90,9 +90,9 @@ NextRow:        INC L
                 LD A, #80
                 EX AF, AF'
                 ; формирование восьми пиксельных позиций одной горизонтальной колонки
-NextColumn:     LD B, #08
+.NextColumn     LD B, #08
                 ; запись номера колонки и соответствующей одноразрядной маски в соседние страницы
-StorePixel:     LD (HL), A
+.StorePixel     LD (HL), A
                 EX AF, AF'
                 INC H
                 LD (HL), A
@@ -101,13 +101,13 @@ StorePixel:     LD (HL), A
                 DEC H
                 EX AF, AF'
                 INC L
-                DJNZ Map.BuildMapScreenTables.StorePixel
+                DJNZ .StorePixel
 
                 ; расчёт следующей горизонтальной колонки и проверка оборачивания индекса без изменения L
                 INC A
                 INC L
                 DEC L
-                JR NZ, Map.BuildMapScreenTables.NextColumn                      ; переход, если L не равен нулю, сформировать следующие восемь позиций
+                JR NZ, .NextColumn                                              ; переход, если L не равен нулю, сформировать следующие восемь позиций
 
                 RET
 

@@ -83,6 +83,509 @@
       "initial_panel": "00000000000000000000ff00000000140000ff002e"
     }
   ],
+  "panel_literal_operands": {
+    "copies": [
+      {
+        "copy": "SPACE.SCL:SPACE.C",
+        "player": 42048,
+        "file_bytes": 40960,
+        "matches": {
+          "13": [],
+          "14": [],
+          "17": [
+            6392,
+            6405,
+            6794
+          ],
+          "19": [],
+          "12": [
+            13649,
+            13658,
+            13709,
+            13725
+          ],
+          "15": [
+            276,
+            538,
+            572,
+            625,
+            640,
+            1225,
+            2289,
+            2304,
+            2313,
+            2332,
+            2527,
+            2546,
+            2565,
+            7160,
+            13934
+          ],
+          "20": [
+            267,
+            7072,
+            13570,
+            13578,
+            13667,
+            13675,
+            13728,
+            13736,
+            13753,
+            13761,
+            29084
+          ]
+        }
+      },
+      {
+        "copy": "AWAKEN_D.SCL:SPACE.C",
+        "player": 44672,
+        "file_bytes": 40840,
+        "matches": {
+          "13": [],
+          "14": [],
+          "17": [],
+          "19": [],
+          "12": [
+            5823,
+            15843,
+            15852,
+            15903,
+            15919
+          ],
+          "15": [
+            478,
+            2928,
+            4519,
+            4553,
+            4606,
+            4621,
+            5076,
+            6460,
+            6475,
+            6484,
+            6503,
+            6714,
+            6733,
+            6752,
+            16170
+          ],
+          "20": [
+            2839,
+            15764,
+            15772,
+            15861,
+            15869,
+            15922,
+            15930,
+            15947,
+            15955,
+            29078,
+            29087
+          ]
+        }
+      },
+      {
+        "copy": "awk5.trd:SP.C",
+        "player": 43136,
+        "file_bytes": 38987,
+        "matches": {
+          "13": [],
+          "14": [],
+          "17": [],
+          "19": [],
+          "12": [
+            5291,
+            18912,
+            18921,
+            18969,
+            18985
+          ],
+          "15": [
+            2277,
+            4075,
+            4094,
+            4113,
+            4134,
+            4168,
+            4221,
+            4236,
+            4321,
+            5943,
+            5958,
+            5978,
+            5997
+          ],
+          "20": [
+            2188,
+            18842,
+            18847,
+            18930,
+            18935,
+            18988,
+            18993,
+            19010,
+            19018,
+            34142
+          ]
+        }
+      },
+      {
+        "copy": "Awakenv02:ACTION",
+        "player": 42880,
+        "file_bytes": 40960,
+        "matches": {
+          "13": [
+            31786,
+            31906,
+            32120
+          ],
+          "14": [],
+          "17": [],
+          "19": [
+            24091
+          ],
+          "12": [
+            5703,
+            18668,
+            18677,
+            18755,
+            18771
+          ],
+          "15": [
+            2277,
+            4278,
+            4297,
+            4316,
+            4337,
+            4371,
+            4424,
+            4439,
+            4524,
+            6345,
+            6360,
+            6380,
+            6396
+          ],
+          "20": [
+            2188,
+            18595,
+            18603,
+            18714,
+            18721,
+            18774,
+            18782,
+            18799,
+            18807,
+            34137
+          ]
+        }
+      }
+    ],
+    "current": {
+      "instructions_verified": 50959,
+      "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+      "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+      "hits": [
+        {
+          "field": 42893,
+          "file_offset": 31786,
+          "owner": "Source/Action/RenderClippedRecords.asm",
+          "kind": "code",
+          "code_positions": [
+            {
+              "PC": 56360,
+              "hex": "3a5a8d",
+              "operation": "LD A,(#8D5A)"
+            }
+          ]
+        },
+        {
+          "field": 42893,
+          "file_offset": 31906,
+          "owner": "Source/Action/RenderClippedRecords.asm",
+          "kind": "code",
+          "code_positions": [
+            {
+              "PC": 56479,
+              "hex": "ed534a8d",
+              "operation": "LD (#8D4A),DE"
+            }
+          ]
+        },
+        {
+          "field": 42893,
+          "file_offset": 32120,
+          "owner": "Source/Action/RenderInsideRecords.asm",
+          "kind": "code",
+          "code_positions": [
+            {
+              "PC": 56694,
+              "hex": "3a5a8d",
+              "operation": "LD A,(#8D5A)"
+            }
+          ]
+        },
+        {
+          "field": 42899,
+          "file_offset": 24091,
+          "owner": "Source/Resources/17_ACTION/EmbeddedAuthorNotes.bin",
+          "kind": "binary_resource",
+          "code_positions": []
+        }
+      ],
+      "absolute_access_sites": [],
+      "spanning_word_control": [
+        "read",
+        42892,
+        2
+      ],
+      "fixed_fields": [
+        42893,
+        42894,
+        42897,
+        42899
+      ],
+      "upper_window_bank2_aliases": [
+        59277,
+        59278,
+        59281,
+        59283
+      ],
+      "upper_window_spanning_word_control": [
+        "read",
+        59276,
+        2
+      ],
+      "indexed_prefixes": {
+        "possible_base_values": 524,
+        "candidates": [
+          {
+            "register": "IX",
+            "PC": 27976,
+            "next_PC": 27980,
+            "next_operation": "LD DE,#0012",
+            "region": "Action",
+            "value": 42883,
+            "instruction_prefix": [
+              {
+                "address": 27976,
+                "operation": "LD IX,#A783"
+              }
+            ]
+          },
+          {
+            "register": "IX",
+            "PC": 30143,
+            "next_PC": 30147,
+            "next_operation": "CALL #6441",
+            "region": "Action",
+            "value": 42880,
+            "instruction_prefix": [
+              {
+                "address": 30139,
+                "operation": "LD DE,#642C"
+              },
+              {
+                "address": 30142,
+                "operation": "ADD HL,DE"
+              },
+              {
+                "address": 30143,
+                "operation": "LD IX,#A780"
+              }
+            ]
+          },
+          {
+            "register": "IX",
+            "PC": 30189,
+            "next_PC": 30193,
+            "next_operation": "CALL #6441",
+            "region": "Action",
+            "value": 42880,
+            "instruction_prefix": [
+              {
+                "address": 30185,
+                "operation": "LD A,#01"
+              },
+              {
+                "address": 30187,
+                "operation": "LD L,#80"
+              },
+              {
+                "address": 30189,
+                "operation": "LD IX,#A780"
+              }
+            ]
+          },
+          {
+            "register": "IX",
+            "PC": 56786,
+            "next_PC": 56790,
+            "next_operation": "LD DE,#0012",
+            "region": "Controls",
+            "value": 42883,
+            "instruction_prefix": [
+              {
+                "address": 56786,
+                "operation": "LD IX,#A783"
+              }
+            ]
+          },
+          {
+            "register": "IY",
+            "PC": 27895,
+            "next_PC": 27899,
+            "next_operation": "LD DE,#6D00",
+            "region": "Action",
+            "value": 42883,
+            "instruction_prefix": [
+              {
+                "address": 27894,
+                "operation": "LD A,E"
+              },
+              {
+                "address": 27895,
+                "operation": "LD IY,#A783"
+              }
+            ]
+          },
+          {
+            "register": "IY",
+            "PC": 59327,
+            "next_PC": 59331,
+            "next_operation": "AND A",
+            "region": "Action",
+            "value": 42880,
+            "instruction_prefix": [
+              {
+                "address": 59327,
+                "operation": "LD IY,#A780"
+              }
+            ]
+          }
+        ],
+        "upper_window_constant_base_candidates": 0,
+        "immediate_next_accesses_to_fields": 0,
+        "dispatched_effect_path": {
+          "calls": [
+            {
+              "PC": 31264,
+              "target": 60416
+            },
+            {
+              "PC": 31834,
+              "target": 60416
+            },
+            {
+              "PC": 59993,
+              "target": 60443
+            },
+            {
+              "PC": 63244,
+              "target": 60416
+            }
+          ],
+          "callback_code_bank": 3,
+          "initial_IY": 42883,
+          "stride": 18,
+          "effect_address_interval": [
+            42901,
+            43044
+          ],
+          "first_marker_state": 43052,
+          "requires_original_effect_terminator_and_unlocked_paging": true,
+          "indirect_calls_into_dispatcher_exhausted": false
+        },
+        "linked_player_path": {
+          "calls": [
+            59420,
+            61913
+          ],
+          "special_link_returns_IY": 42880,
+          "special_link_return_reads_no_IY_data": true,
+          "overlay_prefix_ends_before": 59445,
+          "overlay_writes_on_R_gate": [
+            {
+              "PC": 59430,
+              "address": 42892,
+              "mode": "read_write"
+            },
+            {
+              "PC": 59442,
+              "address": 42891,
+              "mode": "write"
+            }
+          ],
+          "state_prefix_ends_at": 61919,
+          "state_first_data_operand_uses": "IX",
+          "later_child_pointer_domains_exhausted": false
+        },
+        "ejected_object_path": {
+          "player_IX_load_and_call_sites": [
+            [
+              30143,
+              30147
+            ],
+            [
+              30189,
+              30193
+            ]
+          ],
+          "reads_from_player_IX": [
+            {
+              "PC": 25672,
+              "address": 42880
+            },
+            {
+              "PC": 25675,
+              "address": 42881
+            },
+            {
+              "PC": 25688,
+              "address": 42882
+            },
+            {
+              "PC": 25691,
+              "address": 42883
+            },
+            {
+              "PC": 25701,
+              "address": 42884
+            },
+            {
+              "PC": 25704,
+              "address": 42885
+            },
+            {
+              "PC": 25730,
+              "address": 42887
+            },
+            {
+              "PC": 25736,
+              "address": 42888
+            },
+            {
+              "PC": 25742,
+              "address": 42889
+            },
+            {
+              "PC": 25748,
+              "address": 42896
+            }
+          ],
+          "object_allocator_marker": 42816,
+          "original_candidate_list_marker": 40998,
+          "list_high_coordinate_read_domain_size": 254,
+          "list_high_coordinate_can_read_PLAYER_0xA781": true,
+          "watched_open_fields_touched": false,
+          "requires_both_original_terminator_values": true,
+          "subsequent_message_calls_exhausted": false
+        },
+        "inherited_or_computed_registers_across_branches_and_calls_excluded": false
+      },
+      "computed_addresses_excluded": false
+    }
+  },
   "test_cases": 1024,
   "branch_after_non_special_entry_executed": false,
   "known_player_fields_preserved": true,

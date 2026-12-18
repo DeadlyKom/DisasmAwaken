@@ -1,12 +1,13 @@
 {
   "passed": true,
   "method": "symbolic_original_insert_code_with_nondeterministic_key_signs",
-  "producer_sha256": "57825b992567c8b4d390cfbec48266b01b21be2e446ee0452566566300a7c2a5",
+  "producer_sha256": "5681ba1be694375ec2c1df9e3c460779faffafc41e7ff32fa561513d6af03e34",
   "source": "Source/D3D/InsertPreviewQueue.asm",
-  "source_sha256": "87a05189e89177df0b20cb82ef465c58342d49209f79cb0aafc58bf7f6dc29ff",
+  "source_sha256": "0bbbdaedf4f852a4e60744d7c9c17e1e1dcc7ba811f1b15f448ae55b6daf74f7",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "structure_source_sha256": "d2932680dbe3de9101af624005c39917ec59e80687d52acb21bc85618ab0a704",
+  "structure_source": "Includes/Structs/Preview.inc",
+  "structure_source_sha256": "0ed6e913f71221fa8e04e88a231da392a7963bf633b51c5b9ba7ab1b9ac00509",
   "decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
   "original_instructions_redecoded": 86,
   "profiles": [
@@ -5638,18 +5639,18 @@
         "only_added_two_Station_RET_rows_and_analysis_roots": true,
         "previous_D3D_region_unchanged": true,
         "source_sha256": {
-          "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
-          "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+          "Source/Station/ReturnLegacyMissionAction.asm": "60a642c37a28ccf28b40d8a2e73f7f00ff5457d8d44530b10ec06868598f6398",
+          "Source/Station/ReturnLegacyMissionSelection.asm": "e74192db7c30787e4dd799de52bf9b3c73453f31cc8ab2999b3bf9aa98253ea7"
         },
         "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-        "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+        "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
         "original_pair_hex": "c9c9",
         "normal_game_entry_proved": false,
         "assembly_executed": false
       },
       "helper_sha256": {
         "PreviewPolygonRowsFacts.py": "fd81b3c1a6156063e534a05b4e803376db4cfaa59c407841adeb4f04910eeb1a",
-        "PreviewClipPolygonFacts.py": "36da669dddc22b8cc6e46f51781fb0ce412da13feee65cd0e3b6c61772012fdd",
+        "PreviewClipPolygonFacts.py": "431a376a71609b26831b176fb7c94cacf5d664a1b8edafe946f8490b6d1ad1c4",
         "PreviewClipDispatchFacts.py": "e7c24afd5b7cf65e0126ab5dbce64c42e530af3d0e213174687a4a12c1618e8c"
       },
       "original_clip_tables_valid_codes_bounded_spans_prepared_vertex_HL_required": true,

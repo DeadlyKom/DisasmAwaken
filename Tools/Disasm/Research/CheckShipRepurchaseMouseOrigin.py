@@ -17,7 +17,7 @@ from skoolkit.simutils import PC, SP
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def check(*, purchase_budget=None):
+def check(*, purchase_budget=None, after_purchase=None):
     assert purchase_budget in (None,43999,44000)
     reports = ROOT/'Tools/Disasm/Reports'
     parent_path = reports/'ShipSaleMouseOriginVerification.json'
@@ -29,6 +29,7 @@ def check(*, purchase_budget=None):
     mask_events = Counter()
     mask_snapshots = {}
     state = {}
+    continuation = None
     frame_steps = [0]
 
     def word(memory,address):
@@ -74,7 +75,7 @@ def check(*, purchase_budget=None):
                 cpu.opcodes[opcode] = execute
 
         def phase(cpu,ports,basic,dos,set_rom,*,mark_context):
-            nonlocal active
+            nonlocal active, continuation
             parent = original_phase(cpu,ports,basic,dos,set_rom,mark_context=mark_context)
             memory,mouse = cpu.memory,cpu.tracer
             state.update(before_ship=memory[0x9849],before_money=word(memory,0x984E),
@@ -142,6 +143,8 @@ def check(*, purchase_budget=None):
                          after_capacity=memory[0x9851],table_after=bytes(memory[0x9802:0x9839]).hex())
             active = False
             mask_snapshots['after'] = bytes(memory.banks[4][:512])
+            if after_purchase is not None:
+                continuation = after_purchase(cpu, mouse, basic, dos, set_rom)
             return parent
 
         kwargs.update(cpu_probe=probe,flight_check=phase)
@@ -217,7 +220,8 @@ def check(*, purchase_budget=None):
         preview_mask_accesses=mask_result,
         only_mouse_inputs_changed=purchase_budget is None,CPU_registers_or_trade_fields_not_assigned=purchase_budget is None,
         observation_scope='after_sale_return_through_purchase_UI',
-        full_game_or_all_other_consumers_proved=False,assembly_executed=False,native_execution=False)
+        full_game_or_all_other_consumers_proved=False,assembly_executed=False,native_execution=False,
+        **({'continuation': continuation} if after_purchase is not None else {}))
 
 
 if __name__=='__main__':

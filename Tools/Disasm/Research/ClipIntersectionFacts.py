@@ -1,4 +1,47 @@
 """Четыре выходных пересечения, полные и кэшированные входы, исходное преобразование координат в байты."""
+VERTICAL_CLAMP_Y = {
+    0xDA28: (0xD0DE, 'LeftMaxY'),
+    0xDA39: (0xD0F2, 'LeftMinY'),
+    0xDA86: (0xD0E1, 'RightMaxY'),
+    0xDA97: (0xD0F5, 'RightMinY'),
+}
+VERTICAL_FIXED_X = {
+    0xDA25: (0xD119, 'LeftXAtMaxY'),
+    0xDA36: (0xD11C, 'LeftXAtMinY'),
+    0xDA48: (0xD11F, 'LeftXWithY'),
+    0xDA83: (0xD102, 'RightXAtMaxY'),
+    0xDA94: (0xD105, 'RightXAtMinY'),
+    0xDAA6: (0xD108, 'RightXWithY'),
+}
+HORIZONTAL_OUTPUT_OPERANDS = {
+    0xD98B: (0xD113, 'TopMinX'),
+    0xD98E: (0xD0EC, 'TopYWithMinX'),
+    0xD996: (0xD0FC, 'TopMaxX'),
+    0xD9A1: (0xD0EF, 'TopYWithX'),
+    0xD9D6: (0xD116, 'BottomMinX'),
+    0xD9D9: (0xD0D8, 'BottomYWithMinX'),
+    0xD9E1: (0xD0FF, 'BottomMaxX'),
+    0xD9EC: (0xD0DB, 'BottomYWithX'),
+}
+CLIP_CLASSIFY_AND_PRODUCTS = {
+    0xD44C: (0xD10C, 'StopX'),
+    0xD467: (0xD0E5, 'StopY'),
+    0xD8ED: (0xD0E9, 'ProductTopY'),
+    0xD90C: (0xD0D5, 'ProductBottomY'),
+    0xD920: (0xD110, 'ProductLeftX'),
+    0xD93F: (0xD0F9, 'ProductRightX'),
+}
+CLIP_CORNERS = {
+    0xDAB5: (0xD0C6, 'CornerTopLeft'),
+    0xDAC0: (0xD0D0, 'CornerTopRight'),
+    0xDACB: (0xD0CD, 'CornerBottomL'),
+    0xDAD6: (0xD0C3, 'CornerBottomR'),
+}
+CLIP_WINDOW_OPERANDS = {**CLIP_CLASSIFY_AND_PRODUCTS, **HORIZONTAL_OUTPUT_OPERANDS,
+                        **VERTICAL_CLAMP_Y, **VERTICAL_FIXED_X, **CLIP_CORNERS}
+CLIP_WINDOW_WRITERS = {writer: (reader + 1, name)
+                       for reader, (writer, name) in CLIP_WINDOW_OPERANDS.items()}
+
 DETAILS={0xD95E:('AppendTopClipIntersection',0xD961,'TopProduct','X','Y',0),
  0xD9A9:('AppendBottomClipIntersection',0xD9AC,'BottomProduct','X','Y',255),
  0xD9F4:('AppendLeftClipIntersection',0xD9F7,'LeftProduct','Y','X',0),

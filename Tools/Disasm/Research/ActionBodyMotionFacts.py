@@ -1,11 +1,17 @@
 """Договор фазового обновления тела, панели и списка широких векторов."""
+WIDE_MOTION_OPERANDS = {
+    0x688A: 'ControlsParameterTablesState.SeedIndex',
+    0x68D4: 'ActionBodyMotionState.WideStepX',
+    0x68FC: 'ActionBodyMotionState.WideStepY',
+    0x6924: 'ActionBodyMotionState.WideStepDepth',
+}
 FUNCTIONS = {0x6780: ('UpdateBodyMotion', 'Фазовое обновление рабочего вектора, запросов панели и широких целей')}
 LOCAL = {
     0x679B: 'SubtractMotion', 0x67AC: 'SubtractX', 0x67CA: 'SubtractY', 0x67E8: 'SubtractDepth',
-    0x6806: 'SaveMidX', 0x6811: 'CompareMidY', 0x6815: 'ReadMidDepth', 0x681F: 'CompareMidDepth',
+    0x6806: 'SaveMidX', 0x6811: 'CompareMidY', 0x6815: 'ReadMidDepth', 0x681F: 'CompareDepth',
     0x6823: 'ScaleGauge', 0x682E: 'SaveGauge', 0x6857: 'RequestGauge',
     0x685F: 'ClearGauge', 0x686C: 'CheckBias', 0x6879: 'SaveBias', 0x687C: 'CheckMode',
-    0x688A: 'MoveWideVectors', 0x689F: 'StoreStepX', 0x68B2: 'StoreStepY', 0x68C5: 'StoreStepDepth',
+    0x688A: 'MoveWideList', 0x689F: 'StoreStepX', 0x68B2: 'StoreStepY', 0x68C5: 'StoreStepDepth',
     0x68CD: 'MoveWideRecord', 0x68DF: 'MoveWideX', 0x6907: 'MoveWideY', 0x692F: 'MoveWideDepth',
     0x6962: 'SaveWideGauge', 0x696B: 'ClearWideGauge', 0x6978: 'CompareIndex',
 }
@@ -20,9 +26,11 @@ CONTRACTS = {('Action', 0x6780): (
     ['чётная фаза пропускает обработку тела, нечётная выбирает обработку по FirstMode',
      'последовательное вычитание может частично изменить вектор до перехода на TransitionBodyMode',
      'после оценки вектора изменяются запросы панели и порог либо счётчик, по достигнутому пути',
-     'MoveWideVectors смещает широкие записи и обновляет вторую пару операндов индикатора'],
+     'MoveWideList смещает широкие записи и обновляет вторую пару операндов индикатора'],
     ['HL, DE, BC, AF, HL\', DE\', BC\', AF\', IY, R, фазовые операнды, векторы и 12*N байтов от ActionWideVectors.Vector00 при N=SeedIndex>0, панель, состояние потока и временные слова стека'],
     ['формулы и граничные проверки всех участков приведены в документации',
+     'от MoveWideList до #6950 при N>0 выполняется 46+Z+N*(85+S) выборок M1, Z число нулевых частных до замены, S число отрицательных шагов',
+     'при N=0 MoveWideList возвращает AF=#0044 за три M1, остальные общие регистры сохраняются, SP увеличивается на два',
      'сквозной вход проверен при нулевом широком списке, хвост широкого списка отдельно при длине от нуля до шести',
      'широкий цикл не ограничивает N шестью, при счётчике 128 в подготовленном станционном контексте ShipIndex меняется 06 на 05, SkimmerIndex сохраняет FF',
      'Проверка [исходные индексы и широкий счётчик](../../Docs/ActionTransferredPlayerFields.md#счётчик-128-с-подготовленным-станционным-контекстом)',
@@ -50,6 +58,8 @@ NOTES = {
     0x68B5: 'Расчёт шага глубины по тому же правилу.',
     0x68CD: 'Смещение всех трёх знаковых 32-битных компонент записи.',
     0x6950: 'Поиск близкого вектора после смещения списка.',
+    0x6953: 'проверка, что все три компоненты первой допущенной записи лежат от -65536 до 65535',
+    0x6957: 'расчёт уровня из младшего байта свёрнутого среднего слова третьей компоненты, все старшие байты равны нулю',
 }
 BRANCHES = {
     0x678A: 'исходная фаза чётная, обработать только широкий список',
@@ -97,15 +107,19 @@ def name_operands(region, address, operation):
         return operation
     operation = operation.replace('IY+#', 'IY + #')
     aliases = {
+        '6682': 'ActionPanelGaugesState.Temperature', '667D': 'ActionPanelGaugesState.FourthRequest',
+        '6693': 'ActionPanelGaugesState.PlanetProximity', '668E': 'ActionPanelGaugesState.FifthRequest',
         '9BD2': 'ActionFlightTonnage.Value.Used',
         '6781': 'ActionBodyMotionState.PhaseWord', '9B81': 'ActionGlyphIndicatorState.Control.FirstMode',
         '68D5': 'ActionBodyMotionState.WideStepX', '68FD': 'ActionBodyMotionState.WideStepY',
         '6925': 'ActionBodyMotionState.WideStepDepth', '7B6B': 'ActionApplyParametersState.SpawnLowLimit',
+        'E5B3': 'ActionScaledVectorState.Component0', 'E5D2': 'ActionScaledVectorState.Component1',
+        'E5ED': 'ActionScaledVectorState.Component2',
     }
     for index in range(3):
         base = 0x9B6F + 3 * index
         for offset, field in ((0, 'LowWord'), (1, 'LowWord + 1'), (2, 'High')):
-            aliases[f'{base + offset:04X}'] = f'ActionTransformWorkVector.Value.Component{index}.{field}'
+            aliases[f'{base + offset:04X}'] = f'ActionStarPosition.Value.Component{index}.{field}'
         for byte in range(4):
             operation = operation.replace(f'(IY + #{index * 4 + byte:02X})',
                                           f'(IY + @FActionWideVector.Component{index}.Byte{byte})')

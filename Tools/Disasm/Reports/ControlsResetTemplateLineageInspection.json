@@ -1,0 +1,281 @@
+{
+  "passed": true,
+  "images": [
+    {
+      "image": "original.trd",
+      "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "decoded_streams": 35
+    },
+    {
+      "image": "AWAKEN_D.SCL",
+      "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+      "decoded_streams": 24
+    },
+    {
+      "image": "AWAK_SDC.SCL",
+      "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "decoded_streams": 20
+    },
+    {
+      "image": "awk1.trd",
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "decoded_streams": 5
+    },
+    {
+      "image": "awk2.trd",
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "decoded_streams": 3
+    },
+    {
+      "image": "awk3.trd",
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "decoded_streams": 0
+    },
+    {
+      "image": "awk4.trd",
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "decoded_streams": 0
+    },
+    {
+      "image": "awk5.trd",
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "decoded_streams": 19
+    },
+    {
+      "image": "awk6.trd",
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "decoded_streams": 16
+    },
+    {
+      "image": "SPACE.SCL",
+      "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "decoded_streams": 0
+    },
+    {
+      "image": "MKDEMO2.SCL",
+      "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+      "decoded_streams": 0
+    },
+    {
+      "image": "CITY53.SCL",
+      "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+      "decoded_streams": 22
+    }
+  ],
+  "common_edge_matches": [
+    {
+      "image": "original.trd",
+      "stream_offset": null,
+      "codec": "raw",
+      "offset": 315451,
+      "edited_area_hex": "0006ff0000d0070032"
+    },
+    {
+      "image": "AWAKEN_D.SCL",
+      "stream_offset": 68406,
+      "codec": "HR",
+      "offset": 234,
+      "edited_area_hex": "0101ffff00409c0000"
+    },
+    {
+      "image": "AWAKEN_D.SCL",
+      "stream_offset": 116790,
+      "codec": "HR",
+      "offset": 20559,
+      "edited_area_hex": "0101ffff20e8fd0000"
+    },
+    {
+      "image": "AWAKEN_D.SCL",
+      "stream_offset": 169267,
+      "codec": "HR",
+      "offset": 12977,
+      "edited_area_hex": "0101ffff00409c0000"
+    },
+    {
+      "image": "AWAKEN_D.SCL",
+      "stream_offset": 181811,
+      "codec": "HR",
+      "offset": 9,
+      "edited_area_hex": "0101ffff20e8fd0000"
+    },
+    {
+      "image": "AWAK_SDC.SCL",
+      "stream_offset": null,
+      "codec": "raw",
+      "offset": 241868,
+      "edited_area_hex": "0006ff0000d0070032"
+    },
+    {
+      "image": "awk1.trd",
+      "stream_offset": null,
+      "codec": "raw",
+      "offset": 558392,
+      "edited_area_hex": "0101ffff00409c0000"
+    },
+    {
+      "image": "CITY53.SCL",
+      "stream_offset": 138715,
+      "codec": "HR",
+      "offset": 234,
+      "edited_area_hex": "0101ffff00409c0000"
+    },
+    {
+      "image": "CITY53.SCL",
+      "stream_offset": 239598,
+      "codec": "HR",
+      "offset": 12977,
+      "edited_area_hex": "0101ffff00409c0000"
+    },
+    {
+      "image": "CITY53.SCL",
+      "stream_offset": 252142,
+      "codec": "HR",
+      "offset": 9,
+      "edited_area_hex": "0101ffff20e8fd0000"
+    }
+  ],
+  "exact_edited_area_matches": [
+    {
+      "image": "original.trd",
+      "stream_offset": null,
+      "offset": 315464
+    },
+    {
+      "image": "AWAK_SDC.SCL",
+      "stream_offset": null,
+      "offset": 241881
+    }
+  ],
+  "scl_control_container_offset": 241553,
+  "scl_control_physical_bytes": 6656,
+  "archived_station_fields": [
+    {
+      "field": "selected_planet",
+      "station_addresses": [
+        47708
+      ],
+      "template_offsets": [
+        13
+      ],
+      "instruction_address": 56607,
+      "machine_hex": "dd7e0f325cba",
+      "original_control_values": [
+        6
+      ]
+    },
+    {
+      "field": "ship",
+      "station_addresses": [
+        47709
+      ],
+      "template_offsets": [
+        14
+      ],
+      "instruction_address": 42668,
+      "machine_hex": "3eff325dba",
+      "original_control_values": [
+        255
+      ]
+    },
+    {
+      "field": "skimmer",
+      "station_addresses": [
+        47710
+      ],
+      "template_offsets": [
+        15
+      ],
+      "instruction_address": 42446,
+      "machine_hex": "3eff325eba",
+      "original_control_values": [
+        0
+      ]
+    },
+    {
+      "field": "status",
+      "station_addresses": [
+        47711
+      ],
+      "template_offsets": [
+        16
+      ],
+      "instruction_address": 33099,
+      "machine_hex": "3a5fbafe60",
+      "original_control_values": [
+        0
+      ]
+    },
+    {
+      "field": "money",
+      "station_addresses": [
+        47712,
+        47713
+      ],
+      "template_offsets": [
+        17,
+        18
+      ],
+      "instruction_address": 42237,
+      "machine_hex": "ed5b60baeba7ed522260ba",
+      "original_control_values": [
+        208,
+        7
+      ]
+    },
+    {
+      "field": "used_and_capacity",
+      "station_addresses": [
+        47714,
+        47715
+      ],
+      "template_offsets": [
+        19,
+        20
+      ],
+      "instruction_address": 40591,
+      "machine_hex": "3a62badd860e4f3a63bab9",
+      "original_control_values": [
+        0,
+        50
+      ]
+    }
+  ],
+  "archived_station_export_bytes": 512,
+  "archived_station_keys": {
+    "cases": 2048,
+    "archived_initial_prefix": "22011010384bf34a384bf34a0101",
+    "instruction_spans": {
+      "0x80e4": "2A57BA 22FBE6 2A59BA 22F8E6",
+      "0x8182": "ED5B53BA ED4B55BA",
+      "0xd6e9": "3A5CBA 325BBA",
+      "0xe412": "F5 2A57BA ED5357BA A7 ED52 3E01 2001 3D ED5BF8E6 2A59BA ED5359BA A7 ED52 2807 3E01 325CBA 1803 A7 20F6 F1 CAE6DB C3EDDA",
+      "0x9a0a": "3E00 3C 320B9A FE28 D8 AF 320B9A 2A51BA 7D C601 27 6F 7C CE00 27 67 2251BA EB 2A4FBA 7D CE00 27 6F 7C CE00 27 67 224FBA"
+    },
+    "clock_offsets": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "current_key_offsets": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "selected_key_offsets": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "current_planet_offset": 12,
+    "selected_planet_offset": 13,
+    "complete_map_route_executed": false,
+    "current_control_byte_at_archived_current_planet_offset": 0
+  },
+  "current_control_runtime_use_proved": false,
+  "current_field_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 
 from CheckIntro import ROOT
+from SourcePresentation import structure_source_lines
 
 START, SIZE = 0x983B, 512
 SLOTS = ((11, 'SAVE1'), (12, 'SAVE2'), (13, 'SAVE3'),
@@ -12,7 +13,7 @@ SLOTS = ((11, 'SAVE1'), (12, 'SAVE2'), (13, 'SAVE3'),
 
 def structures():
     result = {}
-    text = (ROOT / 'Includes/Structs/Include.inc').read_text(encoding='utf-8')
+    text = ''.join(line for _, line in structure_source_lines(ROOT / 'Includes/Structs/Include.inc'))
     for match in re.finditer(r'\bstruct\s+(\w+)\s*\n(.*?)\bends\b', text, re.S | re.I):
         fields = []
         for line in match[2].splitlines():

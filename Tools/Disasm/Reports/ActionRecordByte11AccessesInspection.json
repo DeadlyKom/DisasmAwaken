@@ -4,25 +4,340 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
-  "producer_sha256": "28a8ca78800a48366cc51cf4ebf263e074399c58d799d1910343f4c5c4119ae4",
+  "producer_sha256": "ddda2d96dc73286a6ce4c56bc39e8c2f30e2aa7e1c8fca4fa17995d15cc5253d",
   "owner_source_sha256": {
-    "Source/Action/CreateLinkedMissileRecord.asm": "287033fe9eb4aa59f3eabf9b15b26529069a021c9eece79ca9b9a97a871177ae",
-    "Source/Action/CreateCargoAndUpdateList.asm": "03c8022336e5087911b9c5aa2edd6f5126af061f64aeb632ae31d4ddf60e3686",
-    "Source/Action/ResumeVisualEffect.asm": "b295080b4fa71e397dbf1e9db281e14655c64e8e9281aaf7b7fb5ee28bb617b5",
-    "Source/Action/SpawnAlternate.asm": "900f3e3be7ed9f38121fc73e4c691a489837e3691cefcf664feebf36eb89ab39",
-    "Source/Action/FinishSpawnRecord.asm": "7e1a694632bfc0c1b28bd8fe51e87aebc3f3c7214e63cd0587cdd568614c3744",
-    "Source/Action/SpawnLinkedClass9Records.asm": "4881473926d6edd42324a12919b0f50381db727954e027df96d2acf4cedb3e82",
-    "Source/Action/HandleLinkedTargetState.asm": "e7b126eb3db358d041760c4a7e7addfe92fe61f338d13fb0f458b5980b86efee",
-    "Source/Action/StepTimedLinkedOverlay.asm": "4e04c95cd2d101691d74f1266e79c9ba238250b88b83b7e982b8c90921e24088",
-    "Source/Action/SpawnPeriodicClass3Record.asm": "5e86425162157029f36abd2be03a5ba774da9a3c669dfdf32a2ed34d49bad242",
-    "Source/Action/ApproachTargetRecordAndResolve.asm": "139f42e21d33cb6a0ec5f68621a1d9941b3123c6da138bb924933f5f800505f9",
-    "Source/Action/StepTimedRecordDecay.asm": "4151bde1629dc66cd7731ce2cac01d03a8b75c0746f81a35612ebf0bb183b54e",
-    "Source/Action/StartSmallRecordEffect.asm": "7347e1977e976e2e70548810c53ff8d0b998c6f263324a0c855dd3656cc25249",
-    "Source/Voxel/AllocateEffect.asm": "c43cd2e6f14efe78976b7917c03b50106674a6816af280ad87fc37c144e2cccf"
+    "Source/Action/CreateLinkedMissileRecord.asm": "9acce5a3f81081f9a2b3c870ad4029515185f9594bd905d0d953a616212c87f2",
+    "Source/Action/CreateCargoAndUpdateList.asm": "826fc4566cac105c31435fd992bfc05507a0416548e6041ed0a1abe5307f1edd",
+    "Source/Action/ResumeVisualEffect.asm": "fdfe6653f6b3c6f873676d31cbe0bb89a29fb34227eedfc3ff3d5f158a0603bb",
+    "Source/Action/SpawnAlternate.asm": "a46b8910437a00a9dd5de65377cd0daa743184577d7be42b9831349346420dd0",
+    "Source/Action/FinishSpawnRecord.asm": "cebef934b571b04f911215e0c9f477281ddc29e5db73d5f2eab7e5c34fdf96a9",
+    "Source/Action/SpawnLinkedClass9Records.asm": "54c007d491f7dbbe2202238c166a9272fbd71fb1bfe770b9a7eb388a195e8a08",
+    "Source/Action/HandleLinkedTargetState.asm": "85cf82a3e6e737c3836812132f82d846e5954c628e3a64d7f08f32c088547039",
+    "Source/Action/StepTimedLinkedOverlay.asm": "8e7cf7270f36dc9195da982b993f2ad1cb1b080fe646ed4b04e6a518bf136e21",
+    "Source/Action/SpawnPeriodicClass3Record.asm": "906e6f418dab54f09afd6b585b09fae8f0c463d64ba5578182050c074368d303",
+    "Source/Action/ApproachTargetRecordAndResolve.asm": "b8eedd9a6ea5762ef9077fc5817fa1fe0e98d2b0a5b049b40b7cfea581b4d173",
+    "Source/Action/StepTimedRecordDecay.asm": "13a803a8d3419ec64c3419b442382c9237c88fa478d80325ab21b560decdf137",
+    "Source/Action/StartSmallRecordEffect.asm": "d062c5e190f5a9b44f49217fb3220550ee800195ff9d91da56491dc1428cd533",
+    "Source/Voxel/AllocateEffect.asm": "a018e29627f24a6950f5c7494f9ee4cc443dc7c17c0d49188ac44920e71e294e"
   },
   "original_ACTION_instructions_checked": 12040,
   "explicit_index_sites": 15,
   "object_record_sites": 14,
+  "literal_index_base_inspection": {
+    "candidates": [
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 27895,
+          "operation": "LD IY,#A783",
+          "hex": "fd2183a7",
+          "slot": 17,
+          "offset": 3892
+        },
+        "register": "IY",
+        "base": 42883,
+        "signed_offsets": [
+          -114,
+          -50
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 27976,
+          "operation": "LD IX,#A783",
+          "hex": "dd2183a7",
+          "slot": 17,
+          "offset": 3973
+        },
+        "register": "IX",
+        "base": 42883,
+        "signed_offsets": [
+          -114,
+          -50
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 30143,
+          "operation": "LD IX,#A780",
+          "hex": "dd2180a7",
+          "slot": 17,
+          "offset": 6140
+        },
+        "register": "IX",
+        "base": 42880,
+        "signed_offsets": [
+          -111,
+          -47
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 30189,
+          "operation": "LD IX,#A780",
+          "hex": "dd2180a7",
+          "slot": 17,
+          "offset": 6186
+        },
+        "register": "IX",
+        "base": 42880,
+        "signed_offsets": [
+          -111,
+          -47
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 57669,
+          "operation": "LD IY,#E14C",
+          "hex": "fd214ce1",
+          "slot": 17,
+          "offset": 33093
+        },
+        "register": "IY",
+        "base": 57676,
+        "signed_offsets": [
+          -59,
+          5,
+          69
+        ],
+        "encoded_offsets": [
+          5
+        ],
+        "numeric_upper_alias": 57681,
+        "equivalent_fixed_address": 41297,
+        "direct_base_used_as_projection_continuation": true
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 58989,
+          "operation": "LD IY,#A0C0",
+          "hex": "fd21c0a0",
+          "slot": 17,
+          "offset": 34413
+        },
+        "register": "IY",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 59117,
+          "operation": "LD IY,#A0C0",
+          "hex": "fd21c0a0",
+          "slot": 17,
+          "offset": 34541
+        },
+        "register": "IY",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 59149,
+          "operation": "LD IY,#A0C0",
+          "hex": "fd21c0a0",
+          "slot": 17,
+          "offset": 34573
+        },
+        "register": "IY",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 59177,
+          "operation": "LD IY,#A0C0",
+          "hex": "fd21c0a0",
+          "slot": 17,
+          "offset": 34601
+        },
+        "register": "IY",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 59205,
+          "operation": "LD IY,#A0C0",
+          "hex": "fd21c0a0",
+          "slot": 17,
+          "offset": 34629
+        },
+        "register": "IY",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 59327,
+          "operation": "LD IY,#A780",
+          "hex": "fd2180a7",
+          "slot": 17,
+          "offset": 34751
+        },
+        "register": "IY",
+        "base": 42880,
+        "signed_offsets": [
+          -111,
+          -47
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 59789,
+          "operation": "LD IY,#A0C0",
+          "hex": "fd21c0a0",
+          "slot": 17,
+          "offset": 35213
+        },
+        "register": "IY",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 59809,
+          "operation": "LD IY,#A0C0",
+          "hex": "fd21c0a0",
+          "slot": 17,
+          "offset": 35233
+        },
+        "register": "IY",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 63273,
+          "operation": "LD IX,#A0C0",
+          "hex": "dd21c0a0",
+          "slot": 17,
+          "offset": 38697
+        },
+        "register": "IX",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Controls",
+        "instruction": {
+          "address": 56751,
+          "operation": "LD IY,#A0C0",
+          "hex": "fd21c0a0",
+          "slot": 23,
+          "offset": 721
+        },
+        "register": "IY",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Controls",
+        "instruction": {
+          "address": 56786,
+          "operation": "LD IX,#A783",
+          "hex": "dd2183a7",
+          "slot": 23,
+          "offset": 756
+        },
+        "register": "IX",
+        "base": 42883,
+        "signed_offsets": [
+          -114,
+          -50
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Controls",
+        "instruction": {
+          "address": 58001,
+          "operation": "LD IX,#A0C0",
+          "hex": "dd21c0a0",
+          "slot": 23,
+          "offset": 1971
+        },
+        "register": "IX",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      },
+      {
+        "region": "Controls",
+        "instruction": {
+          "address": 59908,
+          "operation": "LD IX,#A0C0",
+          "hex": "dd21c0a0",
+          "slot": 23,
+          "offset": 3878
+        },
+        "register": "IX",
+        "base": 41152,
+        "signed_offsets": [
+          81
+        ],
+        "encoded_offsets": []
+      }
+    ],
+    "counted_by_base": {
+      "41152": 11,
+      "42880": 3,
+      "42883": 3,
+      "57676": 1
+    },
+    "projection_evidence_path": "Tools/Disasm/Reports/MapCharacterTextIdentityVerification.json",
+    "projection_evidence_sha256": "b928259c1cd8936ea15025fe69aaa007d71fc9f38493c9d15049c0d132145a93",
+    "scope": "unchanged_immediate_bases_and_original_flight_index_displacements",
+    "subsequent_pointer_arithmetic_or_patch_writers_excluded": false
+  },
   "absolute_and_constant_field_address_inspection": {
     "original_instructions_checked": 50959,
     "watched_field_addresses": [
@@ -338,12 +653,12 @@
       }
     ],
     "CPU_execution_scope": "synthetic_pair_controls_only_not_game_paths",
-    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
-    "station_interrupt_source_sha256": "bef0255c12c8b08dbf848038409ba4d11aab4baa4400e5928b3c6e92522ebfa3",
-    "target_source_sha256": "91f0d27c6ce4241b35cf834e433703a5db056c506d4d7d6d390cc05625108a4b",
+    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+    "station_interrupt_source_sha256": "2fed5b6e919f27144ff833a1aba11a8ce75a5877734fa7ee06df3319e66e436d",
+    "target_source_sha256": "cf9688d303347dc1ffcf479847cca9c0c43f037c9a7bdb9986ee1dabbab92c6f",
     "classifier_sha256": {
       "InspectRenderHeaderAbsoluteAccesses.py": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
-      "CheckMapCharacterTextIdentity.py": "ec9578cbb4df2563f956e3e749c251406e6865a4bff280af58378a4d61628c67"
+      "CheckMapCharacterTextIdentity.py": "2a2766d181cf4480d440ae7cb74dac1f54bf127e357d0f9a63bec275e72618a9"
     },
     "original_Action_absolute_operand_to_field_found": false,
     "all_indexed_computed_block_stack_or_generated_accesses_exhausted": false,
@@ -1178,8 +1493,8 @@
     "valid_target_record_base_before_73B1_required": true,
     "actual_callers_and_target_selection_not_executed": true
   },
-  "structure_source_sha256": "d2932680dbe3de9101af624005c39917ec59e80687d52acb21bc85618ab0a704",
-  "object_records_source_sha256": "08f2d637301db388f3e3235f57ed6a260d481a1131bb39e1033d1b0b2e22aeaa",
+  "structure_source_sha256": "93e5d2f29e3396258aaa724996d09e04a27dd8dabedaf8d17ca588910d55e806",
+  "object_records_source_sha256": "fe80b175a3101fa3064b5d9718a1fd82ba4256428f4b72d03c73c4f281bb221d",
   "record_pointer_domains_not_proved_by_numeric_displacement": true,
   "computed_HL_DE_BC_shifted_index_block_stack_ROM_and_generated_accesses_not_exhausted": true,
   "locally_unreachable_block_not_global_entry_exclusion": true,

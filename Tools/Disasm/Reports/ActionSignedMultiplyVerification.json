@@ -13,6 +13,189 @@
   "every_physical_ram_byte_and_write_multiplicity_checked": true,
   "all_words_against_seven_boundaries_both_orders": true,
   "extreme_operand_asymmetry_preserved": true,
+  "final_R_verified_for_entire_action_matrix": true,
+  "initial_R_codes_covered": 256,
+  "refresh_verification": {
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "body_sha256": "30e52449519e780cbe4f42ec1a9c758e4da45259e684c4775601098767523728",
+    "byte_count": 408,
+    "map_body_sha256": "f8e0bfb9379fd815483115a78dda968fbd9a89ae6905535e2f9b7042972c7ad6",
+    "action_witnesses": [
+      {
+        "left": 0,
+        "right": 0,
+        "observed_M1": 46
+      },
+      {
+        "left": 0,
+        "right": 65535,
+        "observed_M1": 63
+      },
+      {
+        "left": 1,
+        "right": 1,
+        "observed_M1": 56
+      },
+      {
+        "left": 128,
+        "right": 3,
+        "observed_M1": 49
+      },
+      {
+        "left": 255,
+        "right": 255,
+        "observed_M1": 63
+      },
+      {
+        "left": 0,
+        "right": 256,
+        "observed_M1": 43
+      },
+      {
+        "left": 256,
+        "right": 0,
+        "observed_M1": 42
+      },
+      {
+        "left": 1,
+        "right": 256,
+        "observed_M1": 44
+      },
+      {
+        "left": 256,
+        "right": 1,
+        "observed_M1": 43
+      },
+      {
+        "left": 256,
+        "right": 256,
+        "observed_M1": 84
+      },
+      {
+        "left": 256,
+        "right": 32768,
+        "observed_M1": 101
+      },
+      {
+        "left": 32768,
+        "right": 256,
+        "observed_M1": 101
+      },
+      {
+        "left": 32768,
+        "right": 32767,
+        "observed_M1": 175
+      },
+      {
+        "left": 65535,
+        "right": 32767,
+        "observed_M1": 61
+      },
+      {
+        "left": 32767,
+        "right": 32769,
+        "observed_M1": 175
+      },
+      {
+        "left": 32768,
+        "right": 32768,
+        "observed_M1": 98
+      },
+      {
+        "left": 256,
+        "right": 4351,
+        "observed_M1": 128
+      }
+    ],
+    "threed_witnesses": [
+      {
+        "left": 0,
+        "right": 0,
+        "observed_M1": 46
+      },
+      {
+        "left": 0,
+        "right": 65535,
+        "observed_M1": 63
+      },
+      {
+        "left": 1,
+        "right": 1,
+        "observed_M1": 56
+      },
+      {
+        "left": 128,
+        "right": 3,
+        "observed_M1": 49
+      },
+      {
+        "left": 255,
+        "right": 255,
+        "observed_M1": 63
+      },
+      {
+        "left": 0,
+        "right": 256,
+        "observed_M1": 43
+      },
+      {
+        "left": 256,
+        "right": 0,
+        "observed_M1": 42
+      },
+      {
+        "left": 1,
+        "right": 256,
+        "observed_M1": 44
+      },
+      {
+        "left": 256,
+        "right": 1,
+        "observed_M1": 43
+      },
+      {
+        "left": 256,
+        "right": 256,
+        "observed_M1": 84
+      },
+      {
+        "left": 256,
+        "right": 32768,
+        "observed_M1": 101
+      },
+      {
+        "left": 32768,
+        "right": 256,
+        "observed_M1": 101
+      },
+      {
+        "left": 32768,
+        "right": 32767,
+        "observed_M1": 175
+      },
+      {
+        "left": 65535,
+        "right": 32767,
+        "observed_M1": 61
+      },
+      {
+        "left": 32767,
+        "right": 32769,
+        "observed_M1": 175
+      },
+      {
+        "left": 32768,
+        "right": 32768,
+        "observed_M1": 98
+      },
+      {
+        "left": 256,
+        "right": 4351,
+        "observed_M1": 128
+      }
+    ],
+    "prefix_M1_layout_equivalent": true
+  },
   "refresh_and_timing_independently_checked": false,
   "all_joint_inputs_exhausted": false,
   "assembly_executed": false,

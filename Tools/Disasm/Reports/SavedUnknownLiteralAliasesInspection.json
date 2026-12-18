@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "fb52840c8bd54090e4242df40f83454e4c8770199a575f82f0ae54ee61939411",
+  "producer_sha256": "2ac5e8472cc6fca592fb08892cba42d6f7437c9e38a18c16723a0026de7ec06c",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "legacy_return_publication": {
@@ -14,11 +14,11 @@
     "only_added_two_Station_RET_rows_and_analysis_roots": true,
     "previous_D3D_region_unchanged": true,
     "source_sha256": {
-      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
-      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+      "Source/Station/ReturnLegacyMissionAction.asm": "60a642c37a28ccf28b40d8a2e73f7f00ff5457d8d44530b10ec06868598f6398",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "e74192db7c30787e4dd799de52bf9b3c73453f31cc8ab2999b3bf9aa98253ea7"
     },
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
     "original_pair_hex": "c9c9",
     "normal_game_entry_proved": false,
     "assembly_executed": false
@@ -198,6 +198,235 @@
   ],
   "Map_first_indexed_read_address": 39178,
   "Map_first_read_is_not_unknown_SAVE_byte": true,
+  "signed_index_base_sites": [
+    {
+      "region": "Map",
+      "row": {
+        "address": 49401,
+        "operation": "LD IX,#997B",
+        "hex": "dd217b99",
+        "slot": 7,
+        "offset": 249
+      }
+    },
+    {
+      "region": "Map",
+      "row": {
+        "address": 50191,
+        "operation": "LD IX,#9905",
+        "hex": "dd210599",
+        "slot": 7,
+        "offset": 1039
+      }
+    },
+    {
+      "region": "Map",
+      "row": {
+        "address": 51178,
+        "operation": "LD IX,#9938",
+        "hex": "dd213899",
+        "slot": 7,
+        "offset": 2026
+      }
+    }
+  ],
+  "signed_index_base_paths": {
+    "loops": [
+      {
+        "entry": 49401,
+        "loop_end": 49444,
+        "base": 39291,
+        "add_ix": 49439,
+        "stride": 4,
+        "first_indexed_record": 39291,
+        "indexed_reads": {
+          "49417": 0,
+          "49420": 1,
+          "49423": 2,
+          "49426": 3
+        },
+        "back_edges": {
+          "49441": 49408
+        },
+        "watched_offsets_from_initial_base": {
+          "9904": -119,
+          "9905": -118,
+          "9907": -116,
+          "9909": -114
+        },
+        "non_wrapping_walk_cannot_return_to_lower_station_fields": true
+      },
+      {
+        "entry": 50191,
+        "loop_end": 50250,
+        "base": 39173,
+        "add_ix": 50202,
+        "stride": 5,
+        "first_indexed_record": 39178,
+        "indexed_reads": {
+          "50204": 0,
+          "50211": 2,
+          "50214": 3,
+          "50223": 1,
+          "50235": 4
+        },
+        "back_edges": {
+          "50220": 50202,
+          "50233": 50198,
+          "50242": 50202
+        },
+        "watched_offsets_from_initial_base": {
+          "9904": -1,
+          "9905": 0,
+          "9907": 2,
+          "9909": 4
+        },
+        "non_wrapping_walk_cannot_return_to_lower_station_fields": true
+      },
+      {
+        "entry": 51178,
+        "loop_end": 51239,
+        "base": 39224,
+        "add_ix": 51189,
+        "stride": 5,
+        "first_indexed_record": 39229,
+        "indexed_reads": {
+          "51191": 0,
+          "51198": 2,
+          "51201": 3,
+          "51210": 1,
+          "51224": 4
+        },
+        "back_edges": {
+          "51207": 51189,
+          "51220": 51185,
+          "51227": 51185
+        },
+        "watched_offsets_from_initial_base": {
+          "9904": -52,
+          "9905": -51,
+          "9907": -49,
+          "9909": -47
+        },
+        "non_wrapping_walk_cannot_return_to_lower_station_fields": true
+      }
+    ],
+    "marker_call_checks": {
+      "entry": 49713,
+      "instructions": 191,
+      "preserves_IX": true
+    }
+  },
+  "mission_offer_unknown_words": {
+    "canonical_addresses": [
+      39092,
+      39093,
+      39094,
+      39095,
+      39096,
+      39097,
+      39098,
+      39099
+    ],
+    "canonical_and_upper_numeric_addresses": [
+      39092,
+      39093,
+      39094,
+      39095,
+      39096,
+      39097,
+      39098,
+      39099,
+      55476,
+      55477,
+      55478,
+      55479,
+      55480,
+      55481,
+      55482,
+      55483
+    ],
+    "absolute_memory_sites": [],
+    "signed_index_base_sites": [
+      {
+        "region": "Map",
+        "row": {
+          "address": 50191,
+          "operation": "LD IX,#9905",
+          "hex": "dd210599",
+          "slot": 7,
+          "offset": 1039
+        }
+      },
+      {
+        "region": "Map",
+        "row": {
+          "address": 51178,
+          "operation": "LD IX,#9938",
+          "hex": "dd213899",
+          "slot": 7,
+          "offset": 2026
+        }
+      }
+    ],
+    "first_record_higher_than_offer": [
+      {
+        "entry": 50191,
+        "loop_end": 50250,
+        "base": 39173,
+        "add_ix": 50202,
+        "stride": 5,
+        "first_indexed_record": 39178,
+        "indexed_reads": {
+          "50204": 0,
+          "50211": 2,
+          "50214": 3,
+          "50223": 1,
+          "50235": 4
+        },
+        "back_edges": {
+          "50220": 50202,
+          "50233": 50198,
+          "50242": 50202
+        },
+        "watched_offsets_from_initial_base": {
+          "9904": -1,
+          "9905": 0,
+          "9907": 2,
+          "9909": 4
+        },
+        "non_wrapping_walk_cannot_return_to_lower_station_fields": true
+      },
+      {
+        "entry": 51178,
+        "loop_end": 51239,
+        "base": 39224,
+        "add_ix": 51189,
+        "stride": 5,
+        "first_indexed_record": 39229,
+        "indexed_reads": {
+          "51191": 0,
+          "51198": 2,
+          "51201": 3,
+          "51210": 1,
+          "51224": 4
+        },
+        "back_edges": {
+          "51207": 51189,
+          "51220": 51185,
+          "51227": 51185
+        },
+        "watched_offsets_from_initial_base": {
+          "9904": -52,
+          "9905": -51,
+          "9907": -49,
+          "9909": -47
+        },
+        "non_wrapping_walk_cannot_return_to_lower_station_fields": true
+      }
+    ],
+    "computed_uses_or_independent_field_roles_resolved": false
+  },
   "all_indirect_or_block_accesses_excluded": false,
   "pointer_loop_wrap_or_arbitrary_indirect_entry_excluded": false,
   "numeric_upper_aliases_do_not_prove_runtime_bank": true,

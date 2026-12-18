@@ -7,9 +7,8 @@
   "sha256": "d7c970768efdeb1bc606776afdae5a3cc892ea071e01e77c108b98cc1678b06e",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "bytes_by_action_kind": {
-    "typed_data": 4277,
-    "binary_resource": 2863,
-    "unclassified": 73
+    "typed_data": 4282,
+    "binary_resource": 2931
   },
   "literal_file_key_offsets": [
     288
@@ -938,7 +937,7 @@
       "length": 9,
       "action_offset": 15215,
       "action_kind": "typed_data",
-      "action_path": "Source/Action/Data/TransformWorkVector24.asm"
+      "action_path": "Source/Action/Data/StarPosition24.asm"
     },
     {
       "datas_offset": 3960,
@@ -1133,8 +1132,8 @@
       "datas_offset": 4233,
       "length": 1,
       "action_offset": 15497,
-      "action_kind": "unclassified",
-      "action_path": "Source/Resources/17_ACTION/Unclassified3C89_3C8A.bin"
+      "action_kind": "binary_resource",
+      "action_path": "Source/Action/Resources/InitialArchivedSkimmerSpeed.bin"
     },
     {
       "datas_offset": 4234,
@@ -1175,8 +1174,8 @@
       "datas_offset": 4541,
       "length": 67,
       "action_offset": 15805,
-      "action_kind": "unclassified",
-      "action_path": "Source/Resources/17_ACTION/Unclassified3DBD_3E00.bin"
+      "action_kind": "binary_resource",
+      "action_path": "Source/Action/Resources/ObjectTablePageAlignment.bin"
     },
     {
       "datas_offset": 4608,
@@ -1252,8 +1251,8 @@
       "datas_offset": 7053,
       "length": 2,
       "action_offset": 18317,
-      "action_kind": "unclassified",
-      "action_path": "Source/Resources/17_ACTION/Unclassified478D_478F.bin"
+      "action_kind": "typed_data",
+      "action_path": "Source/Action/Data/PlayerPanelWord.asm"
     },
     {
       "datas_offset": 7055,
@@ -1266,8 +1265,8 @@
       "datas_offset": 7057,
       "length": 3,
       "action_offset": 18321,
-      "action_kind": "unclassified",
-      "action_path": "Source/Resources/17_ACTION/Unclassified4791_4794.bin"
+      "action_kind": "typed_data",
+      "action_path": "Source/Action/Data/PlayerPanelType.asm"
     },
     {
       "datas_offset": 7060,

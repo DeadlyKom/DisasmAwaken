@@ -4,12 +4,12 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "ENGINE_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
   "BAR_sha256": "5dc5677db4e6bfc55a554ae0d7ae8944a336a5ce5207190d35e1fe778b3df388",
-  "producer_sha256": "cdf17cd8b3c9684b8c5044839f7655aaac7924b561e51c915cda46e4f1c66e19",
+  "producer_sha256": "a573052b50483382be67ba11159a881c5f8e8f2f98230a21dd92ac3e5daa1950",
   "source_sha256": {
-    "Source/ArchiveEngine/SelectFighterAction.asm": "e1a30c65657c92542184e947263d7d2fbbe3296e7bd356c54b2c3238a259f5b5",
-    "Source/ArchiveEngine/AdvanceFighterStep.asm": "d7503bfe5e529609812f3435f745dd29dc046cb7322c711f6e640b0574bdfa35",
-    "Source/ArchiveEngine/RequestFighterTurn.asm": "031b3ea0fe5b378de0df1cfdb7aaef86e14dcde6dc570719c337f7bf8b95dbb4",
-    "Source/ArchiveEngine/ApplyFighterAction.asm": "0ec4c78b4c0385cfff8279fd88a5a0d323b176ac4ccac0da965542cb42933e42"
+    "Source/ArchiveEngine/SelectFighterAction.asm": "124274c4d2484a47b2e6021c55f785d3fdbc3dcdc401f3f8b6ebfec4fc85fe14",
+    "Source/ArchiveEngine/AdvanceFighterStep.asm": "79af767742099d759495100f6a3150259d56535f58a987cbb6492a27444d2c78",
+    "Source/ArchiveEngine/RequestFighterTurn.asm": "6b8c6dba9aed5ff3f0f508b87f333ad44e9a0ec30e95110079ac925daaa9e907",
+    "Source/ArchiveEngine/ApplyFighterAction.asm": "fa1577b84cbf56e7159c0b4d612195644e5ab2822a8da906950aa3ca6353f086"
   },
   "input_pairs": {
     "all_byte_pairs": 2359296,
@@ -1465,6 +1465,212 @@
     0,
     64
   ],
+  "flag_address_inventory": {
+    "instructions_checked": 1325,
+    "fixed_addresses": [
+      18527,
+      18610
+    ],
+    "upper_numeric_aliases": [
+      51295,
+      51378
+    ],
+    "absolute_accesses": [],
+    "literal_index_bases": [
+      {
+        "PC": 16462,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 16469,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      },
+      {
+        "PC": 16480,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      },
+      {
+        "PC": 16487,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 16618,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      },
+      {
+        "PC": 16636,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      },
+      {
+        "PC": 16661,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 16679,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 16735,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 16742,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      },
+      {
+        "PC": 16873,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 16880,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      },
+      {
+        "PC": 16955,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 16962,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      },
+      {
+        "PC": 17430,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 17437,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      },
+      {
+        "PC": 17450,
+        "register": "IX",
+        "base": 18498,
+        "offsets": [
+          29,
+          112
+        ]
+      },
+      {
+        "PC": 17457,
+        "register": "IX",
+        "base": 18581,
+        "offsets": [
+          -54,
+          29
+        ]
+      }
+    ],
+    "cross_record_offsets_absent": [
+      -54,
+      112
+    ],
+    "indexed_flag_sites": [
+      {
+        "PC": 16920,
+        "operation": "BIT#6,(IX+#1D)"
+      },
+      {
+        "PC": 17122,
+        "operation": "LD(IX+#1D),A"
+      }
+    ],
+    "computed_graphics_or_other_indirect_accesses_excluded": false
+  },
+  "physical_BAR_flag_counts": {
+    "0": 32,
+    "64": 5
+  },
+  "physical_BAR_repeat_group_offsets": [
+    216,
+    346,
+    754,
+    1162,
+    1212
+  ],
+  "BAR_group_without_table_pointer": {
+    "offset": 1244,
+    "flags": 0
+  },
   "closure_requires_original_rules_BAR_and_valid_bases": true,
   "arbitrary_extra_has_a_previous_extra_witness": true,
   "edge_witnesses_are_local_not_whole_game_paths": true,

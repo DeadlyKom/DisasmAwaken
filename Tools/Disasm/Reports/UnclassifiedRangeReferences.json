@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "physical_range_integrity_and_registered_region_and_fixed_window_literal_candidates",
-  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
   "ranges": 56,
   "unclassified_bytes": 4713,
   "entries": [
@@ -1665,6 +1665,727 @@
     "semantic_classification_changed": false
   },
   "object_table_alignment_classified": true,
+  "action_tail_contiguous_copy_destinations": {
+    "sites_checked": 21,
+    "action_tail_bytes": 1871,
+    "sites": [
+      {
+        "region": "ActionBoot",
+        "PC": 16906,
+        "slot": 17,
+        "file_offset": 77,
+        "range_end_exclusive": [
+          24576,
+          32655
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            25149,
+            33228
+          ]
+        ],
+        "prefix": [
+          [
+            16900,
+            "LD DE,#6000"
+          ],
+          [
+            16903,
+            "LD BC,#1F8F"
+          ]
+        ]
+      },
+      {
+        "region": "ActionBoot",
+        "PC": 16927,
+        "slot": 17,
+        "file_offset": 98,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            17140,
+            17149
+          ]
+        ],
+        "prefix": [
+          [
+            16918,
+            "LD HL,#42F4"
+          ],
+          [
+            16921,
+            "LD DE,#5CDD"
+          ],
+          [
+            16924,
+            "LD BC,#0009"
+          ]
+        ]
+      },
+      {
+        "region": "ActionBoot",
+        "PC": 16960,
+        "slot": 17,
+        "file_offset": 131,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            17113,
+            17122
+          ]
+        ],
+        "prefix": [
+          [
+            16951,
+            "LD HL,#42D9"
+          ],
+          [
+            16954,
+            "LD DE,#5CDD"
+          ],
+          [
+            16957,
+            "LD BC,#0009"
+          ]
+        ]
+      },
+      {
+        "region": "ActionBoot",
+        "PC": 16974,
+        "slot": 17,
+        "file_offset": 145,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            17104,
+            17113
+          ]
+        ],
+        "prefix": [
+          [
+            16965,
+            "LD HL,#42D0"
+          ],
+          [
+            16968,
+            "LD DE,#5CDD"
+          ],
+          [
+            16971,
+            "LD BC,#0009"
+          ]
+        ]
+      },
+      {
+        "region": "ActionBoot",
+        "PC": 17034,
+        "slot": 17,
+        "file_offset": 205,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            17149,
+            17158
+          ]
+        ],
+        "prefix": [
+          [
+            17025,
+            "LD HL,#42FD"
+          ],
+          [
+            17028,
+            "LD DE,#5CDD"
+          ],
+          [
+            17031,
+            "LD BC,#0009"
+          ]
+        ]
+      },
+      {
+        "region": "ActionBoot",
+        "PC": 17073,
+        "slot": 17,
+        "file_offset": 244,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            17131,
+            17140
+          ],
+          [
+            17122,
+            17131
+          ]
+        ],
+        "prefix": [
+          [
+            17067,
+            "LD DE,#5CDD"
+          ],
+          [
+            17070,
+            "LD BC,#0009"
+          ]
+        ]
+      },
+      {
+        "region": "Action",
+        "PC": 24696,
+        "slot": 17,
+        "file_offset": 693,
+        "range_end_exclusive": [
+          32768,
+          35840
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            1280,
+            4607
+          ]
+        ],
+        "prefix": [
+          [
+            24685,
+            "LD DE,#8000"
+          ],
+          [
+            24688,
+            "LD A,R"
+          ],
+          [
+            24690,
+            "LD L,A"
+          ],
+          [
+            24691,
+            "LD H,#05"
+          ],
+          [
+            24693,
+            "LD BC,#0C00"
+          ]
+        ]
+      },
+      {
+        "region": "Action",
+        "PC": 29115,
+        "slot": 17,
+        "file_offset": 5112,
+        "range_end_exclusive": [
+          22529,
+          23296
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            22528,
+            23295
+          ]
+        ],
+        "prefix": [
+          [
+            29105,
+            "LD HL,#5800"
+          ],
+          [
+            29108,
+            "LD DE,#5801"
+          ],
+          [
+            29111,
+            "LD BC,#02FF"
+          ],
+          [
+            29114,
+            "LD (HL),L"
+          ]
+        ]
+      },
+      {
+        "region": "Action",
+        "PC": 29126,
+        "slot": 17,
+        "file_offset": 5123,
+        "range_end_exclusive": [
+          16896,
+          16995
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            29131,
+            29230
+          ]
+        ],
+        "prefix": [
+          [
+            29117,
+            "LD HL,#71CB"
+          ],
+          [
+            29120,
+            "LD DE,#4200"
+          ],
+          [
+            29123,
+            "LD BC,#0063"
+          ]
+        ]
+      },
+      {
+        "region": "Action",
+        "PC": 16926,
+        "slot": 17,
+        "file_offset": 5158,
+        "range_end_exclusive": [
+          16384,
+          16865
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            39869,
+            40350
+          ]
+        ],
+        "prefix": [
+          [
+            16917,
+            "LD HL,#9BBD"
+          ],
+          [
+            16920,
+            "LD DE,#4000"
+          ],
+          [
+            16923,
+            "LD BC,#01E1"
+          ]
+        ]
+      },
+      {
+        "region": "Action",
+        "PC": 16937,
+        "slot": 17,
+        "file_offset": 5169,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            16986,
+            16995
+          ]
+        ],
+        "prefix": [
+          [
+            16928,
+            "LD HL,#425A"
+          ],
+          [
+            16931,
+            "LD DE,#5CDD"
+          ],
+          [
+            16934,
+            "LD BC,#0009"
+          ]
+        ]
+      },
+      {
+        "region": "Action",
+        "PC": 16958,
+        "slot": 17,
+        "file_offset": 5190,
+        "range_end_exclusive": [
+          39869,
+          40350
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            16384,
+            16865
+          ]
+        ],
+        "prefix": [
+          [
+            16949,
+            "LD HL,#4000"
+          ],
+          [
+            16952,
+            "LD DE,#9BBD"
+          ],
+          [
+            16955,
+            "LD BC,#01E1"
+          ]
+        ]
+      },
+      {
+        "region": "Action",
+        "PC": 43068,
+        "slot": 17,
+        "file_offset": 18492,
+        "range_end_exclusive": [
+          16384,
+          23296
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            49152,
+            56064
+          ]
+        ],
+        "prefix": [
+          [
+            43059,
+            "LD HL,#C000"
+          ],
+          [
+            43062,
+            "LD DE,#4000"
+          ],
+          [
+            43065,
+            "LD BC,#1B00"
+          ]
+        ]
+      },
+      {
+        "region": "Controls",
+        "PC": 56484,
+        "slot": 23,
+        "file_offset": 454,
+        "range_end_exclusive": [
+          16384,
+          16640
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            56489,
+            56745
+          ]
+        ],
+        "prefix": [
+          [
+            56475,
+            "LD HL,#DCA9"
+          ],
+          [
+            56478,
+            "LD DE,#4000"
+          ],
+          [
+            56481,
+            "LD BC,#0100"
+          ]
+        ]
+      },
+      {
+        "region": "Controls",
+        "PC": 16418,
+        "slot": 23,
+        "file_offset": 493,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            16433,
+            16442
+          ]
+        ],
+        "prefix": [
+          [
+            16409,
+            "LD HL,#4031"
+          ],
+          [
+            16412,
+            "LD DE,#5CDD"
+          ],
+          [
+            16415,
+            "LD BC,#0009"
+          ]
+        ]
+      },
+      {
+        "region": "Controls",
+        "PC": 56557,
+        "slot": 23,
+        "file_offset": 527,
+        "range_end_exclusive": [
+          22529,
+          23296
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            22528,
+            23295
+          ]
+        ],
+        "prefix": [
+          [
+            56547,
+            "LD HL,#5800"
+          ],
+          [
+            56550,
+            "LD DE,#5801"
+          ],
+          [
+            56553,
+            "LD BC,#02FF"
+          ],
+          [
+            56556,
+            "LD (HL),L"
+          ]
+        ]
+      },
+      {
+        "region": "Controls",
+        "PC": 56585,
+        "slot": 23,
+        "file_offset": 555,
+        "range_end_exclusive": [
+          16384,
+          16896
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            39869,
+            40381
+          ]
+        ],
+        "prefix": [
+          [
+            56576,
+            "LD HL,#9BBD"
+          ],
+          [
+            56579,
+            "LD DE,#4000"
+          ],
+          [
+            56582,
+            "LD BC,#0200"
+          ]
+        ]
+      },
+      {
+        "region": "Controls",
+        "PC": 56597,
+        "slot": 23,
+        "file_offset": 567,
+        "range_end_exclusive": [
+          16896,
+          17152
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            56611,
+            56867
+          ]
+        ],
+        "prefix": [
+          [
+            56587,
+            "LD HL,#DD23"
+          ],
+          [
+            56590,
+            "LD DE,#4200"
+          ],
+          [
+            56593,
+            "PUSH DE"
+          ],
+          [
+            56594,
+            "LD BC,#0100"
+          ]
+        ]
+      },
+      {
+        "region": "Controls",
+        "PC": 16916,
+        "slot": 23,
+        "file_offset": 601,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            16945,
+            16954
+          ]
+        ],
+        "prefix": [
+          [
+            16907,
+            "LD HL,#4231"
+          ],
+          [
+            16910,
+            "LD DE,#5CDD"
+          ],
+          [
+            16913,
+            "LD BC,#0009"
+          ]
+        ]
+      },
+      {
+        "region": "Controls",
+        "PC": 16937,
+        "slot": 23,
+        "file_offset": 622,
+        "range_end_exclusive": [
+          38971,
+          39452
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            16384,
+            16865
+          ]
+        ],
+        "prefix": [
+          [
+            16928,
+            "LD HL,#4000"
+          ],
+          [
+            16931,
+            "LD DE,#983B"
+          ],
+          [
+            16934,
+            "LD BC,#01E1"
+          ]
+        ]
+      },
+      {
+        "region": "Controls",
+        "PC": 56749,
+        "slot": 23,
+        "file_offset": 719,
+        "range_end_exclusive": [
+          39719,
+          39791
+        ],
+        "source_ranges_end_exclusive": [
+          [
+            57233,
+            57305
+          ],
+          [
+            57305,
+            57377
+          ]
+        ],
+        "prefix": [
+          [
+            56743,
+            "LD DE,#9B27"
+          ],
+          [
+            56746,
+            "LD BC,#0048"
+          ]
+        ]
+      }
+    ],
+    "bootstrap_sites": [
+      {
+        "PC": 24597,
+        "active_register_set": 1,
+        "source_range_end_exclusive": [
+          49152,
+          56063
+        ],
+        "range_end_exclusive": [
+          49153,
+          56064
+        ]
+      },
+      {
+        "PC": 24614,
+        "active_register_set": 0,
+        "source_range_end_exclusive": [
+          16384,
+          22528
+        ],
+        "range_end_exclusive": [
+          16385,
+          22529
+        ]
+      },
+      {
+        "PC": 24621,
+        "active_register_set": 0,
+        "source_range_end_exclusive": [
+          22528,
+          22912
+        ],
+        "range_end_exclusive": [
+          22529,
+          22913
+        ]
+      },
+      {
+        "PC": 24628,
+        "active_register_set": 0,
+        "source_range_end_exclusive": [
+          22912,
+          23295
+        ],
+        "range_end_exclusive": [
+          22913,
+          23296
+        ]
+      },
+      {
+        "PC": 24640,
+        "active_register_set": 0,
+        "source_range_end_exclusive": [
+          24643,
+          25149
+        ],
+        "range_end_exclusive": [
+          16896,
+          17402
+        ]
+      }
+    ],
+    "initialize_flight_initial_HL": 25149,
+    "unique_instruction_positions_checked": 26,
+    "highest_destination": 40349,
+    "original_certificate_report_sha256": "2035614676720c655eeea63e1a92b75aa79575b0a0055d829f4ff44ec25469e6",
+    "original_contiguous_prefix_entry_required": true,
+    "preserved_code_and_no_external_interference_required": true,
+    "stack_and_other_accesses_checked": false
+  },
   "literal_use_contexts": {
     "d3d_bank4": 2,
     "io_port": 4,

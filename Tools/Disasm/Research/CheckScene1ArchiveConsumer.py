@@ -1,5 +1,6 @@
 """Исходный загрузчик, разбиение и растровый цикл scene1po из свободных секторов."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -45,6 +46,22 @@ def start_call(cpu, address, *, stack=0x5BFC, **pairs):
     put(cpu.memory, stack, RETURN_SENTINEL.to_bytes(2, 'little'))
 
 
+def viewport_source_read_counts():
+    """Кратность чтения байтов ресурса по пересечениям диапазонов X и Y."""
+    counts = {}
+    for row in range(HEIGHT):
+        first_y = max(0, row - 191)
+        last_y = min(11, row)
+        row_views = last_y - first_y + 1
+        gap_views = max(0, min(last_y, row - 167) - max(first_y, row - 176) + 1)
+        for column in range(90):
+            full_views = min(58, column) - max(0, column - 31) + 1
+            gap_columns = max(0, min(58, column - 15) - max(0, column - 16) + 1)
+            counts[INPUT + row * ROW_BYTES + column] = (
+                (row_views - gap_views) * full_views + gap_views * gap_columns)
+    return counts
+
+
 def check_background(cpu, ports, raw, *, verify_contract=False, selector_mode=0, before_step=None):
     """Сверяет полный вывод 4974 по раскладке ULA и исходным строкам ресурса."""
     assert selector_mode in (0, 1, 2)
@@ -59,7 +76,7 @@ def check_background(cpu, ports, raw, *, verify_contract=False, selector_mode=0,
     assert counts == 5844
     addresses_read = set()
     if verify_contract:
-        from collections import Counter
+        observed_source_reads = Counter()
         from Analyze import decoder
         from CheckArchiveEngineSource import ARCHIVE,ORIGIN,compare_source
         engine=(ARCHIVE/'46_ENGINE.C.sectors.bin').read_bytes()
@@ -166,6 +183,8 @@ def check_background(cpu, ports, raw, *, verify_contract=False, selector_mode=0,
                 raise AssertionError((x, y, mismatch, len(memory.background_reads), len(reads),
                                       [hex(address) for address in memory.background_reads[mismatch:mismatch + 4]],
                                       [hex(address) for address in reads[mismatch:mismatch + 4]]))
+            if verify_contract:
+                observed_source_reads.update(memory.background_reads)
             memory.background_reads = None
             assert memory.banks[7][:6912] == wanted, (x, y)
             assert ports.pages == [0x1F] and cpu.registers[SP] == 0x5BFE
@@ -180,6 +199,15 @@ def check_background(cpu, ports, raw, *, verify_contract=False, selector_mode=0,
                 intermediate_columns=[15, 16], untouched_bitmap_and_attributes_compared=True)
     if verify_contract:
         assert min_stack==0x5BFC-(4,6,10)[selector_mode]
+        expected_source_reads = viewport_source_read_counts()
+        assert observed_source_reads == expected_source_reads
+        assert sum(observed_source_reads.values()) == 708 * 5844 and min(observed_source_reads.values()) == 1
+        result['source_read_coverage'] = dict(
+            multiplicity_by_independent_interval_formula=True, visible_bytes_each_row=90, rows=HEIGHT,
+            total_reads=sum(observed_source_reads.values()),
+            reads_per_byte=[min(observed_source_reads.values()),max(observed_source_reads.values())],
+            first_row_reads=sum(observed_source_reads[INPUT + column] for column in range(90)),
+            last_row_reads=sum(observed_source_reads[INPUT + (HEIGHT-1)*ROW_BYTES + column] for column in range(90)))
         result['contract']=dict(passed=True,own_original_bytes_checked=0x8C,
             own_M1=own_m1,own_base_T=own_t,own_PC_multiplicity_checked=True,
             exact_registers_AF_AFprime_SP_R_and_base_T_checked=True,
@@ -317,7 +345,33 @@ def check_viewport_contract():
     print(json.dumps(contract,ensure_ascii=False,indent=2));return report
 
 
-def check_scene_length_sources(rom_profile):
+def observe_last_source_row(cpu, expected, last_row_address):
+    memory = cpu.memory
+    original_bitmap = bytes((index * 37 + 91) & 255 for index in range(6912))
+    screen_offset = bitmap_address(0) - 0x4000
+    views = []
+    # При верхних смещениях 10 и 11 окно заканчивается на строках 201 и 202.
+    for y in (10, 11):
+        for x in range(59):
+            memory.banks[7][:6912] = original_bitmap
+            memory[0x4A55] = y
+            put(memory, 0x4A57, (INPUT + x).to_bytes(2, 'little'))
+            start_call(cpu, 0x4974)
+            memory.background_reads = []
+            run_to(cpu, RETURN_SENTINEL)
+            source = (y + 191) * ROW_BYTES + x
+            addresses = [addr for addr in memory.background_reads if last_row_address <= addr < last_row_address + ROW_BYTES]
+            memory.background_reads = None
+            expected_reads = list(range(last_row_address + x, last_row_address + x + 32)) if y == 11 else []
+            assert addresses == expected_reads, (x, y, addresses)
+            screen = bytes(memory.banks[7][:6912])
+            assert screen[screen_offset:screen_offset + 32] == expected[source:source + 32]
+            assert cpu.registers[SP] == 0x5BFE and memory.o7ffd == 0x1F
+            views.append((x, y, screen, addresses))
+    return views
+
+
+def check_scene_length_sources(rom_profile, *, verify_rendered_boundary=False):
     """Сопоставляет слово сцены и длину каталога на выводе исходного ROM-загрузчика."""
     basic, dos, sysvars = rom_profile
     raw = payload(SLOT)
@@ -330,6 +384,7 @@ def check_scene_length_sources(rom_profile):
     last_row_address = INPUT + short_length
     copied_last_row = 0x54 + (HEIGHT - 1 - 178) * ROW_BYTES
     profiles = []
+    scenes = []
 
     def profile(source_rows, logical_length, disk):
         memory = SceneArchiveMemory()
@@ -366,6 +421,10 @@ def check_scene_length_sources(rom_profile):
                              sector_reads=controller.read_destinations,
                              final_row_sha256=hashlib.sha256(expected[-ROW_BYTES:]).hexdigest(),
                              banks_normalized_sha256=[hashlib.sha256(bank).hexdigest() for bank in snapshots]))
+        if verify_rendered_boundary:
+            state = tuple(cpu.registers), ports.pages.copy()
+            scenes.append(observe_last_source_row(cpu, expected, last_row_address))
+            return state
         return tuple(cpu.registers), ports.pages
 
     baseline = profile(HEIGHT, len(raw), DISK)
@@ -375,23 +434,46 @@ def check_scene_length_sources(rom_profile):
     profile(HEIGHT, short_length, short_disk)
     assert all(row['sector_reads'] == profiles[0]['sector_reads'] for row in profiles)
     assert profiles[-1]['final_row_sha256'] != profiles[0]['final_row_sha256']
-    return dict(passed=True, original_disk_sha256=hashlib.sha256(DISK).hexdigest(),
+    result = dict(passed=True, original_disk_sha256=hashlib.sha256(DISK).hexdigest(),
                 original_scene_bytes=len(raw), catalogue_length_offset=length_offset,
                 final_row_address=last_row_address, final_row_offset_in_page14=copied_last_row,
                 profiles=profiles, original_trdos_executed=True, test_disk_in_memory_only=True,
                 assembly_executed=False, native_execution=False)
+    if verify_rendered_boundary:
+        original, zero, full, shortened = scenes
+        assert original == zero == full
+        views = []
+        for (x, y, screen, reads), (short_x, short_y, short_screen, short_reads) in zip(original, shortened, strict=True):
+            assert (x, y, reads) == (short_x, short_y, short_reads)
+            changed = [address + 0xC000 for address, (before, after) in
+                       enumerate(zip(screen, short_screen, strict=True)) if before != after]
+            assert changed == (list(range(0xC000, 0xC020)) if y == 11 else []), (x, y, changed)
+            views.append(dict(horizontal_offset=x, vertical_offset=y, last_source_row_reads=len(reads),
+                              first_source_address=reads[0] if reads else None,
+                              changed_screen_bytes=len(changed),
+                              original_screen_sha256=hashlib.sha256(screen).hexdigest(),
+                              shortened_screen_sha256=hashlib.sha256(short_screen).hexdigest()))
+        result['rendered_boundary'] = dict(views=views, source_rows_variants_identical=True,
+                                           changed_screen_address_range=[0xC000, 0xC01F],
+                                           fixture_sets_view_offsets=True, full_frame_executed=False)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dos-rom', type=Path)
     parser.add_argument('--scene-length-sources', action='store_true')
+    parser.add_argument('--rendered-boundary', action='store_true')
     args = parser.parse_args()
+    if args.rendered_boundary and not args.scene_length_sources:
+        parser.error('--rendered-boundary требует --scene-length-sources')
     if args.scene_length_sources:
         if args.dos_rom is None:
             parser.error('--scene-length-sources требует --dos-rom')
-        result = check_scene_length_sources(model_rom_context(args.dos_rom))
-        report = ROOT / 'Tools/Disasm/Reports/SceneLengthSourcesVerification.json'
+        result = check_scene_length_sources(model_rom_context(args.dos_rom),
+                                            verify_rendered_boundary=args.rendered_boundary)
+        filename = 'SceneRenderedLengthBoundaryVerification.json' if args.rendered_boundary else 'SceneLengthSourcesVerification.json'
+        report = ROOT / 'Tools/Disasm/Reports' / filename
         report.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
         print('Сверены исходная загрузка фона, два варианта SourceRows и укороченная запись каталога')
         return

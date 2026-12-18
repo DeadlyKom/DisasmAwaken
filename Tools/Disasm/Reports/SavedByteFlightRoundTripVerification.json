@@ -1,0 +1,257 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "TRDOS_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "offsets": [
+    204,
+    206
+  ],
+  "station": [
+    39175,
+    39177
+  ],
+  "action": [
+    40073,
+    40075
+  ],
+  "transfer_buffer": [
+    16588,
+    16590
+  ],
+  "original_values": [
+    0,
+    0
+  ],
+  "separate_model_RAM_inputs": [
+    {
+      "input": [
+        165,
+        0
+      ],
+      "changed_RAM_bytes": [
+        {
+          "bank": 2,
+          "offset": 6407,
+          "value": 165
+        }
+      ],
+      "added_accesses": [
+        {
+          "mode": "read",
+          "PC": 16926,
+          "address": 40073,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 16937,
+          "address": 16588,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 16958,
+          "address": 16588,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 16960,
+          "address": 16588,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 32432,
+          "address": 39175,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 56585,
+          "address": 40073,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 16926,
+          "address": 16588,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 16937,
+          "address": 39175,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 16958,
+          "address": 40073,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 16960,
+          "address": 40073,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 32432,
+          "address": 16588,
+          "value": 165,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 56585,
+          "address": 16588,
+          "value": 165,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "input": [
+        0,
+        129
+      ],
+      "changed_RAM_bytes": [
+        {
+          "bank": 2,
+          "offset": 6409,
+          "value": 129
+        }
+      ],
+      "added_accesses": [
+        {
+          "mode": "read",
+          "PC": 16926,
+          "address": 40075,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 16937,
+          "address": 16590,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 16958,
+          "address": 16590,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 16960,
+          "address": 16590,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 32432,
+          "address": 39177,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "read",
+          "PC": 56585,
+          "address": 40075,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 16926,
+          "address": 16590,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 16937,
+          "address": 39177,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 16958,
+          "address": 40075,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 16960,
+          "address": 40075,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 32432,
+          "address": 16590,
+          "value": 129,
+          "count": 1
+        },
+        {
+          "mode": "write",
+          "PC": 56585,
+          "address": 16590,
+          "value": 129,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "observer_controls": {
+    "separate_memory": true,
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "all_RAM_preserved": true,
+    "profiles": [
+      {
+        "upper_bank": 0,
+        "isolated_CPU_operations": 12,
+        "observed_reads": 6,
+        "observed_writes": 6
+      },
+      {
+        "upper_bank": 1,
+        "isolated_CPU_operations": 12,
+        "observed_reads": 6,
+        "observed_writes": 6
+      },
+      {
+        "upper_bank": 2,
+        "isolated_CPU_operations": 12,
+        "observed_reads": 6,
+        "observed_writes": 6
+      }
+    ]
+  },
+  "docking_frame": 246,
+  "flight_and_docking_route_equal": true,
+  "final_registers_equal": true,
+  "independent_regular_consumer_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

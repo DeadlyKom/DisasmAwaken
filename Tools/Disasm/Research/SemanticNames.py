@@ -1185,7 +1185,7 @@ from ClipProductFacts import LABELS as CLIP_PRODUCT_LABELS, DOCUMENTS as CLIP_PR
 LABELS.update(CLIP_PRODUCT_LABELS)
 DOCUMENTS.update(CLIP_PRODUCT_DOCUMENTS)
 
-from ClipIntersectionFacts import LABELS as CLIP_INTERSECTION_LABELS, DOCUMENTS as CLIP_INTERSECTION_DOCUMENTS, name_operands as clip_intersection_name_operands
+from ClipIntersectionFacts import LABELS as CLIP_INTERSECTION_LABELS, DOCUMENTS as CLIP_INTERSECTION_DOCUMENTS, name_operands as clip_intersection_name_operands, CLIP_WINDOW_WRITERS
 LABELS.update(CLIP_INTERSECTION_LABELS)
 DOCUMENTS.update(CLIP_INTERSECTION_DOCUMENTS)
 
@@ -1251,7 +1251,7 @@ DOCUMENTS.update(ARC_KERNEL_DOCUMENTS)
 from ArcGeometryFacts import LABELS as ARC_GEOMETRY_LABELS, name_operands as arc_geometry_name_operands
 LABELS.update(ARC_GEOMETRY_LABELS)
 
-from ArcDispatcherFacts import LABELS as ARC_DISPATCHER_LABELS, DOCUMENTS as ARC_DISPATCHER_DOCUMENTS, name_operands as arc_dispatcher_name_operands
+from ArcDispatcherFacts import LABELS as ARC_DISPATCHER_LABELS, DOCUMENTS as ARC_DISPATCHER_DOCUMENTS, name_operands as arc_dispatcher_name_operands, ARC_WINDOW_WRITERS, ARC_WINDOW_STATE_WRITERS
 LABELS.update(ARC_DISPATCHER_LABELS)
 DOCUMENTS.update(ARC_DISPATCHER_DOCUMENTS)
 
@@ -1820,6 +1820,15 @@ def name_instruction(region, function_address, address, operation):
     operation = action_material_instruction(region, address, operation)
     if region == 'Action' and address in ACTION_FIXED_OPERANDS:
         operation = operation.replace(*ACTION_FIXED_OPERANDS[address])
+    if region == 'Map' and address in CLIP_WINDOW_WRITERS:
+        operand, field = CLIP_WINDOW_WRITERS[address]
+        operation = operation.replace(f'(#{operand:04X})', f'(@MapClipState.{field})')
+    if region == 'Map' and address in ARC_WINDOW_WRITERS:
+        operand, field = ARC_WINDOW_WRITERS[address]
+        operation = operation.replace(f'(#{operand:04X})', f'(@MapArcPatch.{field})')
+    if region == 'Map' and address in ARC_WINDOW_STATE_WRITERS:
+        operand, field = ARC_WINDOW_STATE_WRITERS[address]
+        operation = operation.replace(f'(#{operand:04X})', f'(@{field})')
     return point_motion_instruction(region, function_address, address, operation)
 
 from ControlsPointMotionFacts import LABELS as CONTROLS_POINT_MOTION_LABELS, name_operands as controls_point_motion_name_operands
@@ -2066,7 +2075,7 @@ DOCUMENTS.update({("Action", a): ("ActionRenderQueueControl", "алгоритм 
 
 from ActionRenderCoefficientsFacts import name_operands as action_render_coefficients_name_operands
 DOCUMENTS['Action',0xC99B]=('ActionRenderCoefficients','точные формулы коэффициентов')
-LABELS.update({('Action', 51663): 'ThreePhases', ('Action', 51797): 'StoreCoeff12', ('Action', 51870): 'StoreCoeff22', ('Action', 51926): 'StoreCoeff13', ('Action', 51999): 'StoreCoeff23', ('Action', 51891): 'ScaleCoeff13', ('Action', 51939): 'ReadCoeff33Base'})
+LABELS.update({('Action', 51663): 'ThreePhases', ('Action', 51797): 'StoreCoeff12', ('Action', 51870): 'StoreCoeff22', ('Action', 51926): 'StoreCoeff13', ('Action', 51999): 'StoreCoeff23', ('Action', 51891): 'ScaleCoeff13', ('Action', 51939): 'ReadCoeff33'})
 
 from ActionRenderMatrixFacts import LABELS as ACTION_RENDER_MATRIX_LABELS, name_operands as action_render_matrix_name_operands
 LABELS.update(ACTION_RENDER_MATRIX_LABELS)

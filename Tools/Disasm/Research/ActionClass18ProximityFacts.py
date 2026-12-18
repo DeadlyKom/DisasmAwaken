@@ -31,7 +31,7 @@ CONTRACTS={('Action',0xF356):(
      "AF' - A'=U, F'=(U AND 28) OR (40 при U=0) OR (10 при 2*((P SHR 16) AND 0F)+(U AND 1)>0F), остальные биты F' нулевые",
      'IX восстановлен, IYH сохраняет старший байт найденной записи либо маркера, IYL=W[(Offset1+64) AND FF]',
      'Coefficient0..2 содержат результат построителя, Base0..2 содержат три произведения с одним входным V',
-     'SP=входной SP+2, I, IM, IFF и paging сохраняются, порты не используются',
+     'сам PrepareObjectOffsetTransform сохраняет конфигурацию 7FFD, полученную к началу общего хвоста',
      'Offset0..2 получают OffsetPhase0, wrap8(OffsetPhase1+80) и OffsetPhase2',
      'OffsetScaleLow получает wrap8(старое+1), если этот кандидат ниже Phase2OrTarget, иначе сохраняется прежний байт',
      'OffsetScaleHigh обнулён при ClassCode<10 и StateCode не равном 13, иначе сохранён',
@@ -47,7 +47,7 @@ CONTRACTS={('Action',0xF356):(
     [
      'Kfind означает полные M1 FindRecordByCode, включая RET, дополнительный StepFar имеет 30+G+S M1 до F0F8',
      'Kdist, G и S означают полные M1 MaxRecordDeltaHigh, EncodeHalfCoordinateDeltas и ApplyCodes, включая их RET',
-     'это настоящий адрес State0C исходной таблицы EF50, ClassCode=12 здесь является числом 18, игровое имя класса не назначается',
+     'это цель State0C исходной таблицы #EF50, искомый ClassCode=#12 обозначает часть станции, авторское имя T_STATION',
      'близость требует каждого из трёх модулей меньше 512, это не проверка евклидовой длины',
      'поиск может вернуть текущую запись, в таком случае нулевое расстояние приводит к её освобождению',
      '958 сценариев проверили все 25 позиций, активные отвлекающие классы, самовыбор, границу 511/512 и отсутствие цели',
@@ -66,8 +66,8 @@ from ActionObjectOffsetTransferFacts import CONTRACTS as _FORMULA_OFFSET_CONTRAC
 CONTRACTS['Action', 0xf356][3].extend(_FORMULA_OFFSET_CONTRACTS['Action', 0xF0F8][3][3:9])
 
 COMMENTS={
-    0xF356:(['Поиск первой активной записи полного класса 12, это десятичный код 18.'],None),
-    0xF35B:([], 'переход, если поиск достиг маркера без класса 18, продолжить общий расчёт смещений'),
+    0xF356:(['поиск первой активной части станции по полному ClassCode'],None),
+    0xF35B:([], 'переход, если до маркера не найдена активная часть станции, продолжить общий расчёт смещений'),
     0xF35E:(['Расчёт максимального старшего байта трёх модулей разностей выбранной и текущей записей.'],None),
     0xF361:(['Проверка близости, каждый модуль должен быть строго меньше 512.'],None),
     0xF363:([], 'переход, если максимальный старший байт меньше двух, отметить текущую запись для повторного использования'),
@@ -77,7 +77,7 @@ COMMENTS={
 INCLUDE_BLOCKS=(('Includes/Const/Include.inc','module ActionClass18ProximityConst','''
                 ; Полные числовые коды и порог исходного состояния 0C
                 module ActionClass18ProximityConst
-ClassCode       equ #12                                                         ; искомый полный код класса, десятичное значение 18
+StationPart     equ #12                                                         ; полный ClassCode части станции, авторское имя T_STATION
 NearLimit       equ #02                                                         ; исключённая граница старшего байта модуля, близость требует модуля меньше 512
                 endmodule
 '''),)
@@ -85,7 +85,7 @@ NearLimit       equ #02                                                         
 
 def name_operands(region,function_address,operation):
     if (region,function_address)!=('Action',0xF356):return operation
-    return (operation.replace('LD D, #12','LD D, @ActionClass18ProximityConst.ClassCode')
+    return (operation.replace('LD D, #12','LD D, @ActionClass18ProximityConst.StationPart')
             .replace('CP #02','CP @ActionClass18ProximityConst.NearLimit')
             .replace('CALL #E98D','CALL @Action.FindRecordByCode.Entry')
             .replace('CALL #EAE9','CALL @Action.MaxRecordDeltaHigh.Entry')

@@ -149,7 +149,7 @@ def main():
     write("Docs/ScriptTokens.md","\n".join(language))
 
     # Инвентаризация физического содержимого и известных структур.
-    formats = ["# Форматы данных", "", "Объявления находятся в `Includes/Structs/Include.inc`.", "",
+    formats = ["# Форматы данных", "", "Тематические объявления подключает [Includes/Structs/Include.inc](../Includes/Structs/Include.inc).", "",
                "| Тип | Размер | Подтверждённое назначение |", "| --- | --- | --- |",
                "| FTrDosEntry | #10 | исходная запись каталога |",
                "| FPackedHeader | #06 | HR, распакованная и упакованная длины |",
@@ -209,7 +209,8 @@ def main():
                "| FActionRecord | #40 | 25 физических исходных слотов и маркер, вложенные компоненты и явные неизвестные поля, см. [ActionObjectRecords](ActionObjectRecords.md) |",
                "| FSymmetricSquareValue | #01 | 256 физических нормированных квадратов, см. [ActionProjectionClip](ActionProjectionClip.md) |",
                "| FIndexedDelta | #01 | шестнадцать физических поправок signed8, игровое соответствие индексов неизвестно, см. [ActionTypeDelta](ActionTypeDelta.md) |",
-               "| FObjectGlyphClearPhase | #06 | 8 масок очистки, поля Unknown02..Unknown05 не установлены, см. [ControlsObjectProjection](ControlsObjectProjection.md) |",
+               "| FObjectGlyphClearPhase | #06 | 8 фаз очистки, четыре хвостовых байта каждой фазы условно читаются как два указателя, штатное назначение хвоста открыто, см. [ControlsObjectProjection](ControlsObjectProjection.md#байты-условных-указателей-в-каждой-фазе-очистки) |",
+               "| FArchiveEngineScene | #11 | Физический описатель фона архивного ENGINE, `SourceRows` совпадает с высотой файла, `MaxVertical` задаёт предел кадрового окна. [Поля и границы доказательства](Scene1PixelPairs.md#оставшиеся-поля-записи-сцены) |",
                "| FGlyphIndicatorControl | #03 | физические FirstMode, ThirdGate и TemplateMode, см. [ControlsGlyphIndicators](ControlsGlyphIndicators.md) |",
                "| FGlyphIndicatorXY | #03 | два физических входа X,Y,SignSource, см. [ControlsGlyphIndicators](ControlsGlyphIndicators.md) |",
                "| FGlyphIndicatorYX | #03 | физический третий вход Y,X,SignSource, см. [ControlsGlyphIndicators](ControlsGlyphIndicators.md) |",

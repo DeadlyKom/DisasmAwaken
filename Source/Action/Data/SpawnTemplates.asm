@@ -5,70 +5,70 @@
                 assert $ == #7799
                 ; блок станции ST9k, Template00, адрес #7809.
 Seed00:         FSpawnDataPointer {
-                    #7809                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST9k                                                        ; исходный адрес #7809
                 }
                 ; блок станции ST14k, Template01, адрес #783B.
 Seed01:         FSpawnDataPointer {
-                    #783B                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST14k                                                       ; исходный адрес #783B
                 }
                 ; блок станции ST13k, Template02, адрес #7831.
 Seed02:         FSpawnDataPointer {
-                    #7831                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST13k                                                       ; исходный адрес #7831
                 }
                 ; блок станции ST4k, Template03, адрес #77D7.
 Seed03:         FSpawnDataPointer {
-                    #77D7                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST4k                                                        ; исходный адрес #77D7
                 }
                 ; блок станции ST2k, Template04, адрес #77C3.
 Seed04:         FSpawnDataPointer {
-                    #77C3                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST2k                                                        ; исходный адрес #77C3
                 }
                 ; блок станции ST1k, Template05, адрес #77B9.
 Seed05:         FSpawnDataPointer {
-                    #77B9                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST1k                                                        ; исходный адрес #77B9
                 }
                 ; блок станции ST6k, Template06, адрес #77EB.
 Seed06:         FSpawnDataPointer {
-                    #77EB                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST6k                                                        ; исходный адрес #77EB
                 }
                 ; блок станции ST5k, Template07, адрес #77E1.
 Seed07:         FSpawnDataPointer {
-                    #77E1                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST5k                                                        ; исходный адрес #77E1
                 }
                 ; блок станции ST11k, Template08, адрес #781D.
 Seed08:         FSpawnDataPointer {
-                    #781D                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST11k                                                       ; исходный адрес #781D
                 }
                 ; блок станции ST7k, Template09, адрес #77F5.
 Seed09:         FSpawnDataPointer {
-                    #77F5                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST7k                                                        ; исходный адрес #77F5
                 }
                 ; блок станции ST8k, Template10, адрес #77FF.
 Seed10:         FSpawnDataPointer {
-                    #77FF                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST8k                                                        ; исходный адрес #77FF
                 }
                 ; блок станции ST16k, Template11, адрес #784F.
 Seed11:         FSpawnDataPointer {
-                    #784F                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST16k                                                       ; исходный адрес #784F
                 }
                 ; блок станции ST12k, Template12, адрес #7827.
 Seed12:         FSpawnDataPointer {
-                    #7827                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST12k                                                       ; исходный адрес #7827
                 }
                 ; блок станции ST3k, Template13, адрес #77CD.
 Seed13:         FSpawnDataPointer {
-                    #77CD                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST3k                                                        ; исходный адрес #77CD
                 }
                 ; блок станции ST15k, Template14, адрес #7845.
 Seed14:         FSpawnDataPointer {
-                    #7845                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST15k                                                       ; исходный адрес #7845
                 }
                 ; блок станции ST10k, Template15, адрес #7813.
 Seed15:         FSpawnDataPointer {
-                    #7813                                                       ; FSpawnDataPointer.Address, исходное значение
+                    ST10k                                                       ; исходный адрес #7813
                 }
                 ; авторский блок станции ST1k, три поправки и параметры записи.
-Template05:     FSpawnTemplateRow {
+ST1k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -81,7 +81,7 @@ End05:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST2k, три поправки и параметры записи.
-Template04:     FSpawnTemplateRow {
+ST2k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -94,7 +94,7 @@ End04:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST3k, три поправки и параметры записи.
-Template13:     FSpawnTemplateRow {
+ST3k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -107,7 +107,7 @@ End13:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST4k, три поправки и параметры записи.
-Template03:     FSpawnTemplateRow {
+ST4k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -120,7 +120,7 @@ End03:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST5k, три поправки и параметры записи.
-Template07:     FSpawnTemplateRow {
+ST5k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -133,7 +133,7 @@ End07:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST6k, три поправки и параметры записи.
-Template06:     FSpawnTemplateRow {
+ST6k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -146,7 +146,7 @@ End06:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST7k, три поправки и параметры записи.
-Template09:     FSpawnTemplateRow {
+ST7k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -159,7 +159,7 @@ End09:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST8k, три поправки и параметры записи.
-Template10:     FSpawnTemplateRow {
+ST8k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -172,7 +172,7 @@ End10:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST9k, три поправки и параметры записи.
-Template00:     FSpawnTemplateRow {
+ST9k:           FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -185,7 +185,7 @@ End00:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST10k, три поправки и параметры записи.
-Template15:     FSpawnTemplateRow {
+ST10k:          FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -198,7 +198,7 @@ End15:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST11k, три поправки и параметры записи.
-Template08:     FSpawnTemplateRow {
+ST11k:          FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -211,7 +211,7 @@ End08:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST12k, три поправки и параметры записи.
-Template12:     FSpawnTemplateRow {
+ST12k:          FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -224,7 +224,7 @@ End12:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST13k, три поправки и параметры записи.
-Template02:     FSpawnTemplateRow {
+ST13k:          FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -237,7 +237,7 @@ End02:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST14k, три поправки и параметры записи.
-Template01:     FSpawnTemplateRow {
+ST14k:          FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -250,7 +250,7 @@ End01:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST15k, три поправки и параметры записи.
-Template14:     FSpawnTemplateRow {
+ST15k:          FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение
@@ -263,7 +263,7 @@ End14:          FSpawnTemplateEnd {
                     #80                                                         ; код 80 завершает обход, это числовой код
                 }
                 ; авторский блок станции ST16k, три поправки и параметры записи.
-Template11:     FSpawnTemplateRow {
+ST16k:          FSpawnTemplateRow {
                     #0000,                                                      ; FSpawnTemplateRow.Delta0, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta1, исходное значение
                     #0000,                                                      ; FSpawnTemplateRow.Delta2, исходное значение

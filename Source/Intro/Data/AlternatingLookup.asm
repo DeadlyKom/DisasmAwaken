@@ -1,6 +1,7 @@
                 module IntroAlternatingLookup
                 ; документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)
                 assert $ == #6663
+                ; при исходных координатах P00..P3E определяют вторые байты пар готовой текстуры
 P00:            FIntroLookupParameter { #14 }                                   ; начальный IYL очередной последовательности
 P01:            FIntroLookupParameter { #1C }                                   ; начальный IYL очередной последовательности
 P02:            FIntroLookupParameter { #24 }                                   ; начальный IYL очередной последовательности

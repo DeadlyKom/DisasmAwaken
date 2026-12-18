@@ -1,0 +1,201 @@
+{
+  "passed": true,
+  "constructor": {
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "producer_sha256": "b17cda1741268998ca6d5a8e40df25156b50d1d8dadbd65146f73d7c07762662",
+    "total_cases": 1280
+  },
+  "profiles": [
+    {
+      "ClassCode": 6,
+      "StateCode": 1,
+      "LinkedIndex": 0,
+      "Stream0_seed": 5254,
+      "Stream10_seed": 53324,
+      "input_R": 0,
+      "outcomes": [
+        {
+          "initial_11_min": 0,
+          "initial_11_max": 255,
+          "count": 256,
+          "stream0_low": null,
+          "next_PC": null,
+          "instructions": 989,
+          "final_StateCode": 20,
+          "effect_trace": [
+            61688,
+            58716
+          ],
+          "field_reads": 0,
+          "ending_T": 11341
+        }
+      ]
+    },
+    {
+      "ClassCode": 6,
+      "StateCode": 2,
+      "LinkedIndex": 0,
+      "Stream0_seed": 53324,
+      "Stream10_seed": 53324,
+      "input_R": 0,
+      "outcomes": [
+        {
+          "initial_11_min": 0,
+          "initial_11_max": 21,
+          "count": 22,
+          "stream0_low": 21,
+          "next_PC": 61986,
+          "instructions": 644,
+          "final_StateCode": 17,
+          "effect_trace": [
+            61752,
+            25287,
+            61688,
+            58716
+          ],
+          "field_reads": 1,
+          "ending_T": 9403
+        },
+        {
+          "initial_11_min": 22,
+          "initial_11_max": 255,
+          "count": 234,
+          "stream0_low": 21,
+          "next_PC": 61975,
+          "instructions": 1057,
+          "final_StateCode": 17,
+          "effect_trace": [
+            61752,
+            25287,
+            61688,
+            58716
+          ],
+          "field_reads": 1,
+          "ending_T": 12897
+        }
+      ]
+    },
+    {
+      "ClassCode": 6,
+      "StateCode": 2,
+      "LinkedIndex": 26,
+      "Stream0_seed": 53324,
+      "Stream10_seed": 373,
+      "input_R": 0,
+      "outcomes": [
+        {
+          "initial_11_min": 0,
+          "initial_11_max": 21,
+          "count": 22,
+          "stream0_low": 21,
+          "next_PC": 61986,
+          "instructions": 632,
+          "final_StateCode": 17,
+          "effect_trace": [
+            61752,
+            25287,
+            61688,
+            58716
+          ],
+          "field_reads": 1,
+          "ending_T": 8900
+        },
+        {
+          "initial_11_min": 22,
+          "initial_11_max": 255,
+          "count": 234,
+          "stream0_low": 21,
+          "next_PC": 61975,
+          "instructions": 1061,
+          "final_StateCode": 17,
+          "effect_trace": [
+            61752,
+            25287,
+            61688,
+            58716
+          ],
+          "field_reads": 1,
+          "ending_T": 12207
+        }
+      ]
+    },
+    {
+      "ClassCode": 7,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "Stream0_seed": 5254,
+      "Stream10_seed": 53324,
+      "input_R": 0,
+      "outcomes": [
+        {
+          "initial_11_min": 0,
+          "initial_11_max": 255,
+          "count": 256,
+          "stream0_low": null,
+          "next_PC": null,
+          "instructions": 469,
+          "final_StateCode": 2,
+          "effect_trace": [
+            61752,
+            61688,
+            58716
+          ],
+          "field_reads": 0,
+          "ending_T": 5973
+        }
+      ]
+    },
+    {
+      "ClassCode": 7,
+      "StateCode": 2,
+      "LinkedIndex": 1,
+      "Stream0_seed": 5254,
+      "Stream10_seed": 53324,
+      "input_R": 128,
+      "outcomes": [
+        {
+          "initial_11_min": 0,
+          "initial_11_max": 0,
+          "count": 1,
+          "stream0_low": 0,
+          "next_PC": 61986,
+          "instructions": 644,
+          "final_StateCode": 17,
+          "effect_trace": [
+            61752,
+            25287,
+            61688,
+            58716
+          ],
+          "field_reads": 1,
+          "ending_T": 8446
+        },
+        {
+          "initial_11_min": 1,
+          "initial_11_max": 255,
+          "count": 255,
+          "stream0_low": 0,
+          "next_PC": 61975,
+          "instructions": 1057,
+          "final_StateCode": 17,
+          "effect_trace": [
+            61752,
+            25287,
+            61688,
+            58716
+          ],
+          "field_reads": 1,
+          "ending_T": 11940
+        }
+      ]
+    }
+  ],
+  "object_entry": 63273,
+  "stop_at_next_record_before_examining_its_state": 63285,
+  "original_field_writes_during_first_update": 0,
+  "new_external_call_frame_prepared": true,
+  "object_fields_unchanged_before_update": true,
+  "whole_list_or_full_flight_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

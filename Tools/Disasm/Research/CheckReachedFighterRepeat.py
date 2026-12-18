@@ -9,6 +9,7 @@ from hashlib import sha256
 from io import StringIO
 import json
 from pathlib import Path
+from struct import pack
 from unittest.mock import patch
 
 from CheckArchiveEngineSource import ARCHIVE, ROOT, compare_source
@@ -16,7 +17,7 @@ from CheckArchiveFighterRelease import compare_release
 from CheckArchiveResidualSpriteCode import check as boot_check
 from CheckBankStripArchiveConsumer import ArchivePorts, ExtendedMemory
 from CheckMusic import Simulator
-from FighterAssetData import original
+from FighterAssetData import decode, original
 from skoolkit.simutils import A, F, H, IFF, IXh, IXl, L, PC, SP, T
 
 
@@ -69,15 +70,23 @@ def chord_schedule():
     return tuple(schedule), labels
 
 
-def observe(snapshot, schedule=WALK_SCHEDULE):
+def observe(snapshot, schedule=WALK_SCHEDULE, *, field_probe=None, observe_positions=False,
+            header_mask=None):
     states = (0x4842, 0x4895)
     addresses = {address + 0x1D for address in states}
     flag_accesses, headers, ends, end_stores = Counter(), Counter(), Counter(), Counter()
     phase_headers, pressed_key_reads = Counter(), Counter()
-    bar, _ = original()
+    bar, sprites = original()
     raw = (ARCHIVE / '46_ENGINE.C.sectors.bin').read_bytes()
     assert compare_source(raw) == (1325, 653)
     active = False
+    probe_addresses = tuple(state + offset for state in states for offset in (8, 10))
+    probe_accesses = Counter()
+    path_digest, port_digest, frame_digest = sha256(), sha256(), sha256()
+    compare_frames = field_probe is not None or header_mask is not None
+    prepared_headers = set()
+    unprepared_flag_reads = Counter()
+    loaded_flags = set()
 
     class Memory(ExtendedMemory):
         def watch(self, operation, address, value):
@@ -88,6 +97,12 @@ def observe(snapshot, schedule=WALK_SCHEDULE):
                 canonical -= 0x8000
             if canonical in addresses:
                 flag_accesses[operation, cpu.registers[PC], canonical, value] += 1
+                if operation == 'write':
+                    loaded_flags.add(canonical)
+                elif header_mask is not None and canonical not in loaded_flags:
+                    unprepared_flag_reads[canonical, value] += 1
+            if field_probe is not None and canonical in probe_addresses:
+                probe_accesses[operation, cpu.registers[PC], canonical] += 1
 
         def __getitem__(self, address):
             value = super().__getitem__(address)
@@ -104,6 +119,18 @@ def observe(snapshot, schedule=WALK_SCHEDULE):
         bank[:] = data
     memory.roms = tuple(bytearray(image) for image in snapshot['roms'])
     memory.out7ffd(snapshot['page'])
+    if header_mask is not None:
+        assert header_mask & ~0xBF == 0
+        _, groups, _, _ = decode(bar, sprites)
+        for base in (0, 0x1000):
+            assert bytes(memory.banks[0][base:base + len(bar)]) == bar
+            prepared_headers.update(base + group['offset'] + 1 for group in groups)
+        for offset in prepared_headers:
+            memory.banks[0][offset] ^= header_mask
+    if field_probe is not None:
+        assert bytes(memory.banks[5][address - 0x4000] for address in probe_addresses) == bytes(4)
+        for address, value in zip(probe_addresses, field_probe, strict=True):
+            memory.banks[5][address - 0x4000] = value
     cpu = Simulator(memory)
     memory.cpu = cpu
     cpu.registers[:] = snapshot['registers']
@@ -114,17 +141,32 @@ def observe(snapshot, schedule=WALK_SCHEDULE):
             if port in self.pressed_rows:
                 value = 255 ^ self.pressed_rows[port]
                 pressed_key_reads[phase, registers[PC], port, value] += 1
-                return value
-            return super().read_port(registers, port)
+            else:
+                value = super().read_port(registers, port)
+            if compare_frames:
+                port_digest.update(pack('<BHHB', 0, registers[PC], port, value))
+            return value
+
+        def write_port(self, registers, port, value, offset):
+            if compare_frames:
+                port_digest.update(pack('<BHHB', 1, registers[PC], port, value))
+            return super().write_port(registers, port, value, offset)
 
     ports = ObservedPorts(memory)
     cpu.set_tracer(ports)
     instructions = 0
+    phase_positions = []
+
+    def positions():
+        bank = memory.banks[5]
+        return [list(bank[ix - 0x4000 + 0x14:ix - 0x4000 + 0x16]) for ix in states]
 
     def step():
         nonlocal active, instructions
         registers = cpu.registers
         pc = registers[PC]
+        if compare_frames:
+            path_digest.update(pack('<HB', pc, memory.o7ffd))
         if pc in (0x421C, 0x4221, 0x4228, 0x422C, 0x42E2):
             ix = (registers[IXh] << 8) | registers[IXl]
             assert ix in states
@@ -146,11 +188,11 @@ def observe(snapshot, schedule=WALK_SCHEDULE):
             value = registers[A]
             bar_base = int.from_bytes(state[base+0x0D:base+0x0F],'little')
             assert ((registers[H]<<8)|registers[L])-1 == bar_base+offset+1
-            assert value == state[base+0x1D] == bar[offset+1] and value in (0,0x40)
+            assert value == state[base+0x1D] == (bar[offset+1] ^ (header_mask or 0))
             headers[ix,loaded,value] += 1
             phase_headers[phase, ix, loaded] += 1
         if pc == 0x421C:
-            assert bool(registers[F] & 0x40) == (flags==0)
+            assert bool(registers[F] & 0x40) == (flags & 0x40 == 0)
             assert registers[PC] == (0x421E if flags & 0x40 else 0x4225)
             selected = state[base+0x48] if flags & 0x40 else state[base+0x4F]
             ends[ix,loaded,flags,selected,registers[PC]] += 1
@@ -171,32 +213,63 @@ def observe(snapshot, schedule=WALK_SCHEDULE):
     for phase, (count, key) in enumerate(schedule):
         ports.pressed_rows = {} if key is None else dict((key,) if isinstance(key[0], int) else key)
         expected_port_reads.update((phase, port, 255 ^ mask) for port, mask in ports.pressed_rows.items())
+        if observe_positions:
+            initial_positions = positions()
+            distances = []
         for _ in range(count):
             registers = cpu.registers
             assert registers[PC]==0x4030 and registers[IFF]
             registers[T] = (registers[T]//cpu.frame_duration+1)*cpu.frame_duration
-            assert cpu.accept_interrupt(registers,memory,0x4048)
+            active = compare_frames
+            try:
+                assert cpu.accept_interrupt(registers,memory,0x4048)
+            finally:
+                active = False
             to_frame()
             step()
             to_frame()
             assert registers[SP]==0x6000
+            if observe_positions:
+                first, second = positions()
+                distances.append(abs(first[0] - second[0]))
+            if compare_frames:
+                frame_digest.update(json.dumps(tuple(registers)).encode('ascii'))
+                if field_probe is not None:
+                    assert bytes(memory.banks[5][address - 0x4000] for address in probe_addresses) == field_probe
+                for bank, contents in enumerate(memory.banks):
+                    if bank == 5 and field_probe is not None:
+                        contents = bytearray(contents)
+                        for address in probe_addresses:
+                            contents[address - 0x4000] = 0
+                    if bank == 0 and header_mask is not None:
+                        contents = bytearray(contents)
+                        for offset in prepared_headers:
+                            assert contents[offset] == bar[offset % 0x1000] ^ header_mask
+                            contents[offset] ^= header_mask
+                    if bank == 5 and header_mask is not None:
+                        contents = bytearray(contents)
+                        for address in addresses:
+                            contents[address - 0x4000] &= 0x40
+                    frame_digest.update(contents)
+        if observe_positions:
+            phase_positions.append(dict(initial=initial_positions, final=positions(),
+                                        minimum_horizontal_distance=min(distances)))
     assert {ix for ix,_,_,_,_ in ends}==set(states)
-    assert {flags for _,_,flags,_,_ in ends}=={0,0x40}
-    assert {(ix,flags) for ix,_,flags,_,_ in ends}=={
+    assert {(ix,flags & 0x40) for ix,_,flags,_,_ in ends}=={
         (ix,flags) for ix in states for flags in (0,0x40)}
     assert {(op,pc) for op,pc,_,_ in flag_accesses}=={('read',0x4218),('write',0x42E2)}
     assert sum(ends.values())==sum(count for (op,_,_,_),count in flag_accesses.items() if op=='read')
     assert sum(headers.values())==sum(count for (op,_,_,_),count in flag_accesses.items() if op=='write')
     expected_stores = Counter()
     for (ix,_,flags,selected,_),count in ends.items():
-        if flags==0x40:
+        if flags & 0x40:
             expected_stores[ix,0x4221,ix+0x0F,selected] += count
         else:
             expected_stores[ix,0x4228,ix+0x05,selected] += count
             expected_stores[ix,0x422C,ix+0x0F,0] += count
     assert end_stores == expected_stores
     assert {(phase, port, value) for phase, _, port, value in pressed_key_reads} == expected_port_reads
-    return dict(frames=sum(count for count,_ in schedule),instruction_steps=instructions,
+    result = dict(frames=sum(count for count,_ in schedule),instruction_steps=instructions,
         input_schedule=[dict(frames=count,key=key) for count,key in schedule],
         pressed_key_reads=[dict(phase=phase, PC=pc, port=port, value=value, count=count)
                            for (phase, pc, port, value), count in sorted(pressed_key_reads.items())],
@@ -211,6 +284,131 @@ def observe(snapshot, schedule=WALK_SCHEDULE):
             for (ix,action,flags,selected,next_pc),count in sorted(ends.items())],
         completed_group_stores=[dict(IX=ix,PC=pc,address=address,value=value,count=count)
                                 for (ix,pc,address,value),count in sorted(end_stores.items())])
+    if field_probe is not None:
+        assert not probe_accesses, probe_accesses
+        result['field_probe'] = dict(addresses=probe_addresses, CPU_accesses=0,
+                                    path_sha256=path_digest.hexdigest(), ports_sha256=port_digest.hexdigest(),
+                                    frame_state_except_probed_bytes_sha256=frame_digest.hexdigest())
+    if header_mask is not None:
+        result['header_probe'] = dict(
+            physical_offsets=sorted(prepared_headers), path_sha256=path_digest.hexdigest(),
+            ports_sha256=port_digest.hexdigest(), normalized_frame_state_sha256=frame_digest.hexdigest(),
+            reads_before_first_load=[dict(address=address, value=value, count=count)
+                                     for (address, value), count in sorted(unprepared_flag_reads.items())])
+    if observe_positions:
+        result['position_by_input_phase'] = phase_positions
+    return result
+
+
+def inspect_dimension_neighbours(schedule):
+    result = {}
+    pattern = bytes.fromhex('a5 5a 96 69')
+
+    def capture(snapshot):
+        assert not result
+        baseline = observe(snapshot, schedule, field_probe=bytes(4))
+        changed = observe(snapshot, schedule, field_probe=pattern)
+        assert baseline == changed
+        result.update(baseline)
+
+    report = ROOT / 'Tools/Disasm/Reports/ArchiveResidualSpriteCodeVerification.json'
+    original = report.read_bytes()
+    write_text = Path.write_text
+
+    def preserve_prior(path, value, *args, **kwargs):
+        return len(value) if path == report else write_text(path, value, *args, **kwargs)
+
+    with patch.object(Path, 'write_text', preserve_prior), redirect_stdout(StringIO()):
+        boot = boot_check(engine_snapshot_observer=capture)
+    assert boot['passed'] and result and report.read_bytes() == original
+    probe = result['field_probe']
+    return dict(passed=True, frames_per_profile=result['frames'], instruction_steps_per_profile=result['instruction_steps'],
+                matched_profile_outputs=True, original_values=[0] * len(pattern), prepared_values=list(pattern),
+                tested_input_schedule=result['input_schedule'], field_probe=probe,
+                observed_BAR_actions=sorted({row['action'] for row in result['BAR_headers']}),
+                original_disk_sha256=boot['original_disk_sha256'], original_ROM_and_controller_model_executed=True,
+                catalogue_fixture_required=True, native_execution=False, assembly_executed=False)
+
+
+def inspect_simultaneous_input(*, compare_header_bits=False):
+    """Два бойца движутся и выбирают удары в одной серии кадров."""
+    archive = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveMortalKombatDemo02.zip'
+    controls = compare_release(archive)['controls']
+
+    def presses(first, second):
+        rows = {}
+        for profile, key_name in zip(controls, (first, second), strict=True):
+            key, = [item for item in (*profile['primary'], *profile['extra']) if item['key'] == key_name]
+            rows[key['port']] = rows.get(key['port'], 0) | key['mask']
+        return tuple(sorted(rows.items()))
+
+    schedule = ((32, None), (64, presses('D', 'Y')), (16, None),
+                (32, presses('C', 'K')), (16, None), (32, presses('G', 'P')), (24, None))
+    result = {}
+    variant = {}
+
+    def capture(snapshot):
+        assert not result
+        mask = 0 if compare_header_bits else None
+        result.update(observe(snapshot, schedule, observe_positions=True, header_mask=mask))
+        if compare_header_bits:
+            variant.update(observe(snapshot, schedule, observe_positions=True, header_mask=0xBF))
+
+    report = ROOT / 'Tools/Disasm/Reports/ArchiveResidualSpriteCodeVerification.json'
+    prior = report.read_bytes()
+    write_text = Path.write_text
+
+    def preserve_prior(path, value, *args, **kwargs):
+        return len(value) if path == report else write_text(path, value, *args, **kwargs)
+
+    with patch.object(Path, 'write_text', preserve_prior), redirect_stdout(StringIO()):
+        boot = boot_check(engine_snapshot_observer=capture)
+    assert boot['passed'] and result and report.read_bytes() == prior
+    assert all({row['IX'] for row in result['BAR_headers_by_input_phase'] if row['phase'] == phase}
+               == {0x4842, 0x4895} for phase in (1, 3, 5))
+    approach = result['position_by_input_phase'][1]
+    assert approach == dict(initial=[[37, 12], [52, 12]], final=[[42, 12], [47, 12]],
+                            minimum_horizontal_distance=5)
+    for fighter in (0x4842, 0x4895):
+        branches = {(row['action'], row['flags'], row['repeat_step_or_next_action'])
+                    for row in result['completed_groups'] if row['IX'] == fighter}
+        assert branches >= {(1, 0x40, 0), (0x0C, 0, 0x16), (0x16, 0, 0), (0x0F, 0, 0)}
+    filename = 'ReachedFighterSimultaneousInputVerification.json'
+    if compare_header_bits:
+        prior_reads = Counter({(row['address'], row['value']): row['count']
+                               for row in result['header_probe']['reads_before_first_load']})
+        expected_reads = Counter()
+        for row in result['ActionFlags_accesses']:
+            matched = prior_reads[row['address'], row['value']] if row['operation'] == 'read' else 0
+            assert matched <= row['count']
+            expected_reads[row['operation'], row['PC'], row['address'], row['value']] += matched
+            expected_reads[row['operation'], row['PC'], row['address'], row['value'] ^ 0xBF] += row['count'] - matched
+        observed_reads = Counter({(row['operation'], row['PC'], row['address'], row['value']): row['count']
+                                  for row in variant.pop('ActionFlags_accesses')})
+        assert observed_reads == expected_reads, (observed_reads - expected_reads, expected_reads - observed_reads)
+        expected = [row | {'flags': row['flags'] ^ 0xBF} for row in result['BAR_headers']]
+        assert sorted(map(json.dumps, variant.pop('BAR_headers'))) == sorted(map(json.dumps, expected))
+
+        def branch_counts(rows):
+            counts = Counter()
+            for row in rows:
+                counts[row['IX'], row['action'], row['flags'] & 0x40,
+                       row['repeat_step_or_next_action'], row['next_PC']] += row['count']
+            return counts
+
+        assert branch_counts(variant.pop('completed_groups')) == branch_counts(result['completed_groups'])
+        assert variant == {key: value for key, value in result.items()
+                           if key not in ('ActionFlags_accesses', 'BAR_headers', 'completed_groups')}
+        result['header_probe'].update(xor_mask=0xBF, compared_runtime_addresses=[0x485F, 0x48B2],
+                                      equal_normalized_frames_and_paths=True)
+        filename = 'ReachedFighterSimultaneousHeaderBitsVerification.json'
+    result.update(passed=True, original_disk_sha256=boot['original_disk_sha256'],
+                  original_ROM_and_controller_model_executed=True, catalogue_fixture_required=True,
+                  fighter_fields_not_assigned=True, unknown_flag_roles_established=False,
+                  native_execution=False, assembly_executed=False)
+    (ROOT / 'Tools/Disasm/Reports' / filename).write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return result
 
 
 if __name__ == '__main__':
@@ -218,7 +416,20 @@ if __name__ == '__main__':
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--combat-keys', action='store_true')
     modes.add_argument('--combat-chords', action='store_true')
+    modes.add_argument('--fighter-field-pair', action='store_true')
+    modes.add_argument('--simultaneous-header-bits', action='store_true')
     args = parser.parse_args()
+    if args.simultaneous_header_bits:
+        evidence = inspect_simultaneous_input(compare_header_bits=True)
+        print(json.dumps(dict(passed=True, frames=evidence['frames'])))
+        raise SystemExit(0)
+    if args.fighter_field_pair:
+        schedule, _ = key_schedule()
+        evidence = inspect_dimension_neighbours(schedule)
+        (ROOT / 'Tools/Disasm/Reports/ReachedFighterDimensionNeighboursVerification.json').write_text(
+            json.dumps(evidence, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        print(json.dumps(dict(passed=True, frames=evidence['frames_per_profile'], CPU_accesses=0)))
+        raise SystemExit(0)
     schedule, labels = (chord_schedule() if args.combat_chords else
                         key_schedule() if args.combat_keys else (WALK_SCHEDULE, None))
     result = {}

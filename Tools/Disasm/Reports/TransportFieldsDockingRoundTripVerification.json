@@ -1,0 +1,766 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "TRDOS_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "changed_addresses": [
+    38917,
+    38922,
+    38927,
+    38932,
+    38937,
+    38942,
+    38947,
+    38949,
+    38952,
+    38954,
+    38957,
+    38959,
+    38962,
+    38964,
+    38967
+  ],
+  "changes_applied_to_model_RAM_only": true,
+  "observer_controls": {
+    "separate_memory": true,
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "all_RAM_preserved": true,
+    "profiles": [
+      {
+        "upper_bank": 0,
+        "isolated_CPU_operations": 110,
+        "observed_reads": 55,
+        "observed_writes": 55
+      },
+      {
+        "upper_bank": 1,
+        "isolated_CPU_operations": 110,
+        "observed_reads": 55,
+        "observed_writes": 55
+      },
+      {
+        "upper_bank": 2,
+        "isolated_CPU_operations": 110,
+        "observed_reads": 55,
+        "observed_writes": 55
+      }
+    ]
+  },
+  "original": {
+    "before_departure": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600003075aa05007869960400c05d82030050466402",
+    "after_news": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600003075aa05007869960400c05d82030050466402"
+  },
+  "inverted": {
+    "before_departure": "6400fa7d015ae0ab87013c409c730146b888910148d084a5015078699b0132e02eb900ff30755505ff78696904ffc05d7d03ff50469b02",
+    "after_news": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600003075aa05007869960400c05d82030050466402"
+  },
+  "disk_ACTION": "000000000000000000000101010102020202030303040404050506060707080809090a0a0b0b0c0d0d0e0f0f1011121213141516161718",
+  "original_docking_frame": 246,
+  "original_hyperjump_accepted": true,
+  "station_first_frame": {
+    "event_code": 15,
+    "return_address": 49377,
+    "reads": [
+      {
+        "address": 39158,
+        "PC": 51410
+      },
+      {
+        "address": 39159,
+        "PC": 51410
+      },
+      {
+        "address": 39160,
+        "PC": 51410
+      },
+      {
+        "address": 39161,
+        "PC": 51410
+      },
+      {
+        "address": 39162,
+        "PC": 51410
+      },
+      {
+        "address": 39163,
+        "PC": 51410
+      },
+      {
+        "address": 39164,
+        "PC": 51410
+      },
+      {
+        "address": 39165,
+        "PC": 51410
+      },
+      {
+        "address": 39166,
+        "PC": 51410
+      },
+      {
+        "address": 39167,
+        "PC": 51410
+      },
+      {
+        "address": 39168,
+        "PC": 51410
+      },
+      {
+        "address": 39169,
+        "PC": 51410
+      },
+      {
+        "address": 39170,
+        "PC": 51410
+      },
+      {
+        "address": 39171,
+        "PC": 51410
+      }
+    ],
+    "source_ACTION_addresses": [
+      40056,
+      40057,
+      40058,
+      40059,
+      40060,
+      40061,
+      40062,
+      40063,
+      40064,
+      40065,
+      40066,
+      40067,
+      40068,
+      40069
+    ],
+    "used_tonnage": 15
+  },
+  "station_news_panel": {
+    "passed": true,
+    "frames": 8,
+    "panel_visits": [
+      31406,
+      28116
+    ]
+  },
+  "original_and_variant_equal_after_news": {
+    "PC": 39553,
+    "registers": [
+      0,
+      68,
+      1,
+      0,
+      0,
+      5,
+      0,
+      1,
+      243,
+      205,
+      92,
+      58,
+      24575,
+      0,
+      128,
+      27,
+      9,
+      2,
+      133,
+      56,
+      219,
+      0,
+      91,
+      0,
+      39553,
+      287821650,
+      1,
+      2,
+      0,
+      0
+    ],
+    "banks_sha256": [
+      "0379901fadf03574446c4d8171d38751fb65a5274464520272c07ea054fe5ac9",
+      "2d2b926ca4b43c558e049495a3bbae76ce5e33b0a0b0bb6ee9913f5ff19f7d5e",
+      "eab7a6304bea55b80f35aa0fdb704700f5ab9b5b0249e24daddd60754142685e",
+      "df6aca42697199950b127833fb677d3e21a6b3fb4ffe1b014a27a59322d7aac4",
+      "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+      "cb2307440cdbec193fbec08dc086f08b562b901fa1c5d3aa29ccdab8f007236c",
+      "4597c12774cfe8bbc80b6fcc599abfcea972416ad7372a9284a86d394d293bc7",
+      "20b0ac1213fb70035b2fe4cf7b479227dd69f9d816d68c2c6121d2106dadf34d"
+    ]
+  },
+  "disk_writes_per_address": {
+    "ACTION": 2,
+    "STATIONF": 1
+  },
+  "CPU_access_sites": [
+    {
+      "mode": "read",
+      "PC": 45169,
+      "count": 190
+    },
+    {
+      "mode": "read",
+      "PC": 45171,
+      "count": 44
+    },
+    {
+      "mode": "read",
+      "PC": 45186,
+      "count": 206
+    },
+    {
+      "mode": "read",
+      "PC": 45188,
+      "count": 206
+    },
+    {
+      "mode": "read",
+      "PC": 45214,
+      "count": 347
+    },
+    {
+      "mode": "read",
+      "PC": 45216,
+      "count": 383
+    },
+    {
+      "mode": "read",
+      "PC": 45244,
+      "count": 197
+    },
+    {
+      "mode": "read",
+      "PC": 45258,
+      "count": 472
+    },
+    {
+      "mode": "read",
+      "PC": 45260,
+      "count": 566
+    },
+    {
+      "mode": "read",
+      "PC": 45270,
+      "count": 302
+    },
+    {
+      "mode": "read",
+      "PC": 45272,
+      "count": 236
+    },
+    {
+      "mode": "read",
+      "PC": 51720,
+      "count": 54
+    },
+    {
+      "mode": "read",
+      "PC": 51737,
+      "count": 222
+    },
+    {
+      "mode": "read",
+      "PC": 51739,
+      "count": 84
+    },
+    {
+      "mode": "read",
+      "PC": 51754,
+      "count": 84
+    },
+    {
+      "mode": "read",
+      "PC": 51772,
+      "count": 202
+    },
+    {
+      "mode": "read",
+      "PC": 51784,
+      "count": 14
+    },
+    {
+      "mode": "read",
+      "PC": 51812,
+      "count": 73
+    },
+    {
+      "mode": "read",
+      "PC": 51827,
+      "count": 52
+    },
+    {
+      "mode": "read",
+      "PC": 51829,
+      "count": 20
+    },
+    {
+      "mode": "read",
+      "PC": 51843,
+      "count": 26
+    },
+    {
+      "mode": "read",
+      "PC": 51845,
+      "count": 199
+    },
+    {
+      "mode": "read",
+      "PC": 51855,
+      "count": 6
+    },
+    {
+      "mode": "read",
+      "PC": 51857,
+      "count": 9
+    },
+    {
+      "mode": "read",
+      "PC": 51883,
+      "count": 26
+    },
+    {
+      "mode": "read",
+      "PC": 51885,
+      "count": 199
+    },
+    {
+      "mode": "read",
+      "PC": 51899,
+      "count": 52
+    },
+    {
+      "mode": "read",
+      "PC": 51901,
+      "count": 20
+    },
+    {
+      "mode": "read",
+      "PC": 51911,
+      "count": 191
+    },
+    {
+      "mode": "read",
+      "PC": 51913,
+      "count": 15
+    },
+    {
+      "mode": "read",
+      "PC": 51939,
+      "count": 9
+    },
+    {
+      "mode": "read",
+      "PC": 51941,
+      "count": 73
+    },
+    {
+      "mode": "read",
+      "PC": 51958,
+      "count": 202
+    },
+    {
+      "mode": "read",
+      "PC": 51972,
+      "count": 84
+    },
+    {
+      "mode": "read",
+      "PC": 51984,
+      "count": 194
+    },
+    {
+      "mode": "read",
+      "PC": 51986,
+      "count": 9
+    },
+    {
+      "mode": "read",
+      "PC": 52039,
+      "count": 210
+    },
+    {
+      "mode": "read",
+      "PC": 52041,
+      "count": 14
+    },
+    {
+      "mode": "read",
+      "PC": 52061,
+      "count": 9
+    },
+    {
+      "mode": "read",
+      "PC": 52063,
+      "count": 272
+    },
+    {
+      "mode": "read",
+      "PC": 52088,
+      "count": 5
+    },
+    {
+      "mode": "read",
+      "PC": 52090,
+      "count": 199
+    },
+    {
+      "mode": "read",
+      "PC": 52116,
+      "count": 12
+    },
+    {
+      "mode": "read",
+      "PC": 52118,
+      "count": 7
+    },
+    {
+      "mode": "read",
+      "PC": 52138,
+      "count": 274
+    },
+    {
+      "mode": "read",
+      "PC": 52140,
+      "count": 9
+    },
+    {
+      "mode": "read",
+      "PC": 52165,
+      "count": 84
+    },
+    {
+      "mode": "read",
+      "PC": 52167,
+      "count": 200
+    },
+    {
+      "mode": "read",
+      "PC": 52193,
+      "count": 23
+    },
+    {
+      "mode": "read",
+      "PC": 52195,
+      "count": 54
+    },
+    {
+      "mode": "read",
+      "PC": 52215,
+      "count": 10
+    },
+    {
+      "mode": "read",
+      "PC": 52217,
+      "count": 196
+    },
+    {
+      "mode": "read",
+      "PC": 52242,
+      "count": 279
+    },
+    {
+      "mode": "read",
+      "PC": 52244,
+      "count": 6
+    },
+    {
+      "mode": "read",
+      "PC": 52277,
+      "count": 235
+    },
+    {
+      "mode": "read",
+      "PC": 52279,
+      "count": 12
+    },
+    {
+      "mode": "read",
+      "PC": 52300,
+      "count": 9
+    },
+    {
+      "mode": "read",
+      "PC": 52302,
+      "count": 274
+    },
+    {
+      "mode": "read",
+      "PC": 52328,
+      "count": 13
+    },
+    {
+      "mode": "read",
+      "PC": 52330,
+      "count": 3
+    },
+    {
+      "mode": "read",
+      "PC": 52357,
+      "count": 45
+    },
+    {
+      "mode": "read",
+      "PC": 52359,
+      "count": 191
+    },
+    {
+      "mode": "read",
+      "PC": 52380,
+      "count": 90
+    },
+    {
+      "mode": "read",
+      "PC": 52382,
+      "count": 9
+    },
+    {
+      "mode": "read",
+      "PC": 52408,
+      "count": 13
+    },
+    {
+      "mode": "read",
+      "PC": 52410,
+      "count": 81
+    },
+    {
+      "mode": "read",
+      "PC": 52437,
+      "count": 24
+    },
+    {
+      "mode": "read",
+      "PC": 52439,
+      "count": 242
+    },
+    {
+      "mode": "read",
+      "PC": 52460,
+      "count": 9
+    },
+    {
+      "mode": "read",
+      "PC": 52462,
+      "count": 274
+    },
+    {
+      "mode": "read",
+      "PC": 52488,
+      "count": 5
+    },
+    {
+      "mode": "read",
+      "PC": 52490,
+      "count": 278
+    },
+    {
+      "mode": "read",
+      "PC": 52530,
+      "count": 270
+    },
+    {
+      "mode": "read",
+      "PC": 52532,
+      "count": 10
+    },
+    {
+      "mode": "read",
+      "PC": 52547,
+      "count": 57
+    },
+    {
+      "mode": "read",
+      "PC": 52549,
+      "count": 21
+    },
+    {
+      "mode": "read",
+      "PC": 52575,
+      "count": 3
+    },
+    {
+      "mode": "read",
+      "PC": 52577,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "PC": 52604,
+      "count": 88
+    },
+    {
+      "mode": "read",
+      "PC": 52606,
+      "count": 191
+    },
+    {
+      "mode": "read",
+      "PC": 52621,
+      "count": 20
+    },
+    {
+      "mode": "read",
+      "PC": 52623,
+      "count": 242
+    },
+    {
+      "mode": "read",
+      "PC": 52649,
+      "count": 41
+    },
+    {
+      "mode": "read",
+      "PC": 52651,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "PC": 52678,
+      "count": 10
+    },
+    {
+      "mode": "read",
+      "PC": 52680,
+      "count": 223
+    },
+    {
+      "mode": "read",
+      "PC": 52695,
+      "count": 82
+    },
+    {
+      "mode": "read",
+      "PC": 52697,
+      "count": 45
+    },
+    {
+      "mode": "read",
+      "PC": 52723,
+      "count": 33
+    },
+    {
+      "mode": "read",
+      "PC": 52725,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "PC": 54789,
+      "count": 472
+    },
+    {
+      "mode": "read",
+      "PC": 54791,
+      "count": 111
+    },
+    {
+      "mode": "read",
+      "PC": 54806,
+      "count": 823
+    },
+    {
+      "mode": "read",
+      "PC": 54808,
+      "count": 1377
+    },
+    {
+      "mode": "read",
+      "PC": 54823,
+      "count": 7
+    },
+    {
+      "mode": "read",
+      "PC": 54825,
+      "count": 548
+    },
+    {
+      "mode": "read",
+      "PC": 54840,
+      "count": 1118
+    },
+    {
+      "mode": "read",
+      "PC": 54842,
+      "count": 1418
+    },
+    {
+      "mode": "read",
+      "PC": 54857,
+      "count": 219
+    },
+    {
+      "mode": "read",
+      "PC": 54859,
+      "count": 125
+    },
+    {
+      "mode": "read",
+      "PC": 54874,
+      "count": 74
+    },
+    {
+      "mode": "read",
+      "PC": 54876,
+      "count": 1434
+    },
+    {
+      "mode": "read",
+      "PC": 54891,
+      "count": 1257
+    },
+    {
+      "mode": "read",
+      "PC": 54893,
+      "count": 1299
+    },
+    {
+      "mode": "read",
+      "PC": 54908,
+      "count": 2
+    },
+    {
+      "mode": "read",
+      "PC": 54910,
+      "count": 439
+    },
+    {
+      "mode": "read",
+      "PC": 54925,
+      "count": 11
+    },
+    {
+      "mode": "read",
+      "PC": 54927,
+      "count": 213
+    },
+    {
+      "mode": "read",
+      "PC": 57898,
+      "count": 667
+    },
+    {
+      "mode": "read",
+      "PC": 57900,
+      "count": 667
+    },
+    {
+      "mode": "read",
+      "PC": 57955,
+      "count": 449
+    },
+    {
+      "mode": "read",
+      "PC": 57957,
+      "count": 449
+    },
+    {
+      "mode": "write",
+      "PC": 16364,
+      "count": 165
+    }
+  ],
+  "later_trades_or_all_consumers_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

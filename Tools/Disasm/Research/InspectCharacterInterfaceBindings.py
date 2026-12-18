@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 from ArchivedSourceInventory import ARCHIVE_SHA256, load_sources
+from CheckActiveItem import inspect_dispatch_activation_keys
 from CheckMissionOfferArchivePresence import iter_packed_streams
 from InspectStationComputedIconEntries import inspect as inspect_handlers
 
@@ -149,6 +150,129 @@ def archived_map_button_binding(records, station, owners, disk, help_file, files
                 current_help_disk_offset=help_offset, current_help_historic_button_text_hex=help_bytes.hex())
 
 
+def compare_map_controls_with_help(records, station, owners, disk, help_file):
+    """Сопоставляет полный исходный набор кнопок карты со списком в HELP."""
+    functions = {row['name']: row for row in owners.values()}
+    opener = functions['OpenMapPanelGroup']
+    first = opener['offset']
+    code = station[first:opener['end_offset']]
+    assert code[:5] == bytes.fromhex('3E01 32D778') and len(code) == 71
+    order = [21, 18, 19, 12, 13, 14, 15, 17, 16, 11, 20]
+    target = functions['RestoreItemBounds']['address'].to_bytes(2, 'little')
+    for position, item in enumerate(order):
+        begin = 5 + 6 * position
+        call = b'\xCD' if position < len(order) - 1 else b'\xC3'
+        name = records[item]['DrawHandler'].to_bytes(2, 'little')
+        assert code[begin:begin + 6] == b'\x21' + name + call + target
+
+    caption_lines = {
+        12: ('Память',), 13: ('Маршрут',), 14: ('Стереть', 'маршрут'),
+        15: ('Листать', 'звезды'), 16: ('Позиция',), 17: ('Центр',),
+        18: ('Контракт',), 21: ('Перелет',),
+    }
+    centered_tail = bytes.fromhex('210000C3') + functions['DrawCenteredItem']['address'].to_bytes(2, 'little')
+    captions = []
+    for item in order:
+        if item not in caption_lines:
+            continue
+        record = records[item]
+        draw_offset = owners[record['DrawHandler']]['offset']
+        assert station[draw_offset:draw_offset + len(centered_tail)] == centered_tail
+        offset = 0x84AA
+        for _ in range(record['TextIndex'] + 1):
+            offset = station.index(10, offset) + 1
+        text = station[offset:station.index(10, offset)].decode('cp866').split('\r')
+        lines = caption_lines[item]
+        assert tuple(text[:len(lines)]) == lines
+        captions.append(dict(item=item, TextIndex=record['TextIndex'], text_address=0x6000 + offset,
+                             caption=list(lines), draw=record['draw_function'], event=record['event_function']))
+
+    help_captions = 'Кнопки: центр, абонент, память, листать маршрут, стереть, позиция.'
+    help_offset = help_file['offset'] + 0x08E2 + 0x051B
+    phrase = help_captions.encode('cp866')
+    assert disk[help_offset:help_offset + len(phrase)] == phrase
+    return dict(help_buttons_text=help_captions, original_help_disk_offset=help_offset,
+                original_map_item_order=order, current_centered_buttons=captions,
+                current_three_other_items_have_separate_drawers=sorted(set(order) - set(caption_lines)),
+                help_spelling_proves_current_handler_binding=False)
+
+
+def centered_generic_routes(records, station, flow, disk, entries):
+    """Границы исходных аргументов у трёх общих путей центрирования."""
+    code = {}
+    for region in flow:
+        rows = region['instructions']
+        for row in rows:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset'] + row['offset']
+            assert disk[offset:offset+len(raw)] == raw
+        code[region['name']] = {row['address']: row['operation'] for row in rows}
+
+    original = code['Station']
+    activate = inspect_dispatch_activation_keys(station, flow, disk, entries[4])
+    by_key = {row['key']: row for row in activate['dispatcher_routes']}
+    zero_indices = [record['index'] for record in records if record['TextIndex'] == 0]
+    assert sorted(set(by_key) & set(zero_indices)) == []
+    assert [pc for pc, op in original.items() if op == 'CALL #9EA5'] == [0x9E83, 0xCC9C]
+    assert [original[pc] for pc in (0x9E7D, 0x9E80, 0xCC97, 0xCC9B)] == [
+        'LD DE,#0000', 'CALL #BE38', 'LD (#9E7E),DE', 'HALT']
+    assert [original[pc] for pc in (0x9EA7, 0x9EB7, 0x9EB8, 0x9EB9, 0x9EBA)] == [
+        'PUSH DE', 'POP HL', 'PUSH HL', 'HALT', 'CALL #C2DF']
+
+    boot = code['StationBoot']
+    loader = [boot[pc] for pc in sorted(boot) if 0x4257 <= pc < 0x4278]
+    assert loader == [
+        'LD IX,#F0FD', 'LD C,#00', 'LD DE,#0010', 'LD A,(IX+#00)', 'CP #80', 'JR Z,#4278',
+        'LD L,(IX+#0C)', 'LD H,(IX+#0D)', 'INC HL', 'LD (HL),C', 'INC HL', 'LD (HL),#00',
+        'INC C', 'ADD IX,DE', 'JP #4260']
+    assert all(record['bytes_hex'][:2] != '80' for record in records)
+    assert station[0x90FD + 46 * 16] == 0x80
+
+    switch = (
+        (28, 0x7A24, 0x7A52, 29, 28),
+        (28, 0x7A24, 0x7A7F, 28, 29),  # при отсутствии собственного транспорта
+        (29, 0x7A64, 0x7A7F, 28, 29),
+        (36, 0x7B34, 0x7B3D, 37, 36),
+        (37, 0x7B1A, 0x7B22, 36, 37),
+    )
+    assert [pc for pc, op in original.items() if op == 'JP #A806'] == [
+        0x7A52, 0x7A7F, 0x7B22, 0x7B3D]
+    assert [original[pc] for pc in (0x7A45, 0x7A46, 0x7A4A, 0x7A51)] == [
+        'EX DE,HL', 'LD DE,(#7A83)', 'JR Z,#7A78', 'EX DE,HL']
+    assert [original[pc] for pc in (0x7A7C, 0x7B1F, 0x7B3A)] == [
+        'LD HL,(#7A56)', 'LD HL,(#7B41)', 'LD HL,(#7B26)']
+    operands = {key: records[key]['DrawHandler'] + 1 for key in (28, 29, 36, 37)}
+    assert operands == {28: 0x7A56, 29: 0x7A83, 36: 0x7B41, 37: 0x7B26}
+    assert all(original[address - 1] == 'LD HL,#0000' for address in operands.values())
+    assert [original[pc] for pc in (0xA806, 0xA80E, 0xA80F, 0xA813, 0xA819, 0xA826)] == [
+        'PUSH DE', 'LD H,D', 'LD L,E', 'CALL #C2DF', 'POP HL', 'CALL #C2DF']
+    pairs = []
+    for key, selected, tail, old, new in switch:
+        assert any(step['operation'] == f'LD HL,#{selected:04X}' for step in by_key[key]['path'])
+        indices = [records[index]['TextIndex'] for index in (old, new)]
+        assert all(indices)
+        pairs.append(dict(event_key=key, selected_action=selected, tail=tail,
+                          draw_order=[old, new], TextIndex_in_order=indices))
+
+    pattern = re.compile(r'#C2CB\b')
+    matches = [(region, pc, op) for region, rows in code.items() for pc, op in rows.items()
+               if pattern.search(op)]
+    assert matches == [('Text', 0xC2C5, 'LD HL,#C2CB'),
+                       ('Map', 0xC2BE, 'JP NZ,#C2CB'), ('Map', 0xC2C5, 'JR C,#C2CB')]
+    assert original[0xC2CA] == 'RET' and original[0xC2CB] == 'PUSH HL'
+    assert all(record[field] != 0xC2CB for record in records for field in ('EventHandler', 'DrawHandler'))
+    return dict(toggle_direct_parents=[0x9E83, 0xCC9C], original_activation_keys=sorted(by_key),
+                original_TextIndex_zero_indices=zero_indices, loaded_draw_index_words=operands,
+                trade_switch_profiles=pairs, subscriber_paragraph_selected_on_these_paths=False,
+                unregistered_draw_wrapper=dict(entry=0xC2CB, preceding_Station_RET=0xC2CA,
+                    other_region_numeric_references=matches, original_event_or_draw_handler=False,
+                    station_direct_call_or_jump=False, arbitrary_indirect_entry_excluded=False),
+                limits=['Исходные таблицы и индексы после StartStation, без последующей подмены.',
+                        'Обычные договоры DE, стековой рамки и возврата у вызванных функций.',
+                        'Индекс прежнего активного элемента происходит из проверенных путей активации.',
+                        'Поздние изменения TextIndex, входы через данные, другие писатели индекса и IRQ открыты.'])
+
+
 def inspect():
     seed = inspect_handlers()
     reports = ROOT / 'Tools/Disasm/Reports'
@@ -266,6 +390,8 @@ def inspect():
     sources, _, _ = load_sources()
     files = {row['name']: row['content'].split(b'\r') for row in sources
              if row['member'] == 'awk6.trd'}
+    entries = {entry['slot']: entry for entry in manifest['entries']}
+    routes = centered_generic_routes(records, station, flow, disk, entries)
     result = dict(passed=True, producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                   original_disk_sha256=manifest['sha256'], control_flow_sha256=sha256(flow_bytes).hexdigest(),
                   function_registry_sha256=sha256(functions_bytes).hexdigest(),
@@ -277,11 +403,13 @@ def inspect():
                   centered_subscriber_paragraph=dict(address=0xE4AB, TextIndex=0, text=paragraph,
                       source_sha256=sha256(centered_resource).hexdigest(),
                       news_button_selects_next_record=True, direct_callers=centered_callers,
-                      original_bound_callers_selecting_zero=[], generic_unbound_callers_possible=True),
+                      original_bound_callers_selecting_zero=[], generic_unbound_callers_possible=True,
+                      generic_route_argument_limits=routes),
                   demo_caption_text_scan=dict(encoding='CP866', case_insensitive=True,
                       disk_hits=line_hits, decoded_streams=len(streams), decoded_hits=0),
                   archived_subscriber_binding=archived_subscriber_binding(records, station, help_file, sources, files),
                   archived_map_button_binding=archived_map_button_binding(records, station, owners, disk, help_file, files),
+                  full_map_group=compare_map_controls_with_help(records, station, owners, disk, help_file),
                   caption_index1_original_item=2,
                   caption_index1_item_original_draw_tail=station[news_offset:news_offset + 6].hex(),
                   caption_index1_item_uses_DrawCenteredItem=True,

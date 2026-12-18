@@ -1,6 +1,6 @@
                 module ThreeDClipDispatchPrefix
                 ; документация [адресные байты и рабочие ячейки CF00](../../../Docs/ClipDispatchPrefixData.md)
-                ; В SP.C CornerBlock и SeenFlags находились отдельно от тех же страниц переходов.
+                ; в SP.C CornerBlock и SeenFlags находились отдельно от тех же страниц переходов.
                 ; сопоставление [размещение рабочих байтов](../../../Docs/ClipDispatchPrefixData.md#почему-рабочие-байты-не-портят-допустимые-переходы).
                 assert $ == #CF00
                 ; -----------------------------------------

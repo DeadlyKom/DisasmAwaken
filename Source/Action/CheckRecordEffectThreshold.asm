@@ -32,29 +32,31 @@
 Entry:          LD A, (IX + FActionRecord.LinkedIndex)
                 CP ActionRecordIndexConst.PlayerIndex
                 ; чтение изменяемого OtherLinkLimit, исходный операнд равен 0A.
+                assert $ + 1 == ActionApplyParametersState.OtherLinkLimit
                 LD C, #0A
-                JR NZ, Action.CheckRecordEffectThreshold.CompareValue           ; переход, если LinkedIndex не равен PlayerIndex, использовать OtherLinkLimit
+                JR NZ, .CompareValue                                            ; переход, если LinkedIndex не равен PlayerIndex, использовать OtherLinkLimit
 
                 ; чтение изменяемого Link1ABaseLimit для связи 1A, исходный операнд равен 0A.
+                assert $ + 1 == ActionApplyParametersState.Link1ABaseLimit
                 LD C, #0A
                 ; проверка бита 3 LinkFlags.
                 BIT ActionLinkFlagsConst.AntimissileBit, (IX + FActionRecord.LinkFlags)
-                JR Z, Action.CheckRecordEffectThreshold.CompareValue            ; переход, если бит 3 LinkFlags сброшен, использовать Link1ABaseLimit
+                JR Z, .CompareValue                                             ; переход, если бит 3 LinkFlags сброшен, использовать Link1ABaseLimit
 
                 ; проверка первого и второго байтов выбора порога.
                 LD A, (ActionShipEquipment.AntiMissilePs1.Value)
                 INC A
                 LD C, #1E
-                JR NZ, Action.CheckRecordEffectThreshold.CompareValue           ; переход, если первый байт отличается от #FF, использовать #1E
+                JR NZ, .CompareValue                                            ; переход, если первый байт отличается от #FF, использовать #1E
 
                 LD A, (ActionShipEquipment.AntiMissilePs2.Value)
                 INC A
                 LD C, #3C
-                JR NZ, Action.CheckRecordEffectThreshold.CompareValue           ; переход, если второй байт отличается от #FF, использовать #3C
+                JR NZ, .CompareValue                                            ; переход, если второй байт отличается от #FF, использовать #3C
 
                 LD C, #14
                 ; сравнение байта записи с выбранным порогом.
-CompareValue:   LD A, (IX + FActionRecord.EffectReserve)
+.CompareValue   LD A, (IX + FActionRecord.EffectReserve)
                 SUB C
                 JP NC, Action.DispatchObjectState.StoreRemainder                ; переход, если байт не меньше порога, продолжить диспетчеризацию
 

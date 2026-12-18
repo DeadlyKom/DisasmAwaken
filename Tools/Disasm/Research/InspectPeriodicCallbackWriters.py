@@ -7,7 +7,55 @@ import json
 from pathlib import Path
 import re
 
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def inspect_pending_requests(flow, modified, verify, operations):
+    fixed = {0x68EB,0x78D7}
+    mirrored = {address+0x8000 for address in fixed}
+    targets = fixed|mirrored
+    found = []
+    for group in flow:
+        for row in group['instructions']:
+            verify(group['name'],row)
+            operand = absolute_operand(bytes.fromhex(row['hex']))
+            if operand is None:
+                continue
+            mode,address,width = operand
+            if targets.intersection((address+i)&0xFFFF for i in range(width or 2)):
+                found.append(dict(region=group['name'],PC=row['address'],mode=mode,target=address))
+    contexts = {
+        0x68EB: (0x68EA, [0x67CC,0x68D1,0x7A35,0x7A75,0x7E24]),
+        0x78D7: (0x78D6, [0x78C3,0x7AC6,0x7B63,0x7BC2,0x7C66,0x7C90,0x7D0A,0x7D36]),
+    }
+    installs = [0x688E,0x78A3]
+    assert {row['region'] for row in found}=={'Station'}
+    assert [row['PC'] for row in found if row['mode']=='immediate_word']==installs
+    assert all(row['target'] in fixed for row in found if row['mode']!='immediate_word')
+    assert len(found)==15 and all(row['mode'] in ('write','immediate_word') for row in found)
+    registered = [row for row in modified if row['target_bank']==5 and row['target_slot']==4
+                  and fixed.intersection(range(row['target'],row['target']+row['size']))]
+    assert {(row['region'],row['writer'],row['target']) for row in registered}=={
+        (row['region'],row['PC'],row['target']) for row in found if row['mode']=='write'}
+    expected_zero_prefixes = {0x68D1:(0x68CC,['LD A,(#9E78)','OR A','RET NZ']),
+                              0x78C3:(0x78BD,['LD A,(#9E78)','OR A','RET NZ','XOR A'])}
+    result = []
+    for target,(consumer,writers) in contexts.items():
+        write_op = f'LD (#{target:04X}),A'
+        assert operations(consumer,consumer+2)==['LD A,#00']
+        assert [row['PC'] for row in found if row['mode']=='write' and row['target']==target]==writers
+        for pc in writers:
+            start,prefix = expected_zero_prefixes.get(pc,(pc-2,['LD A,#01']))
+            assert operations(start,pc+3)==prefix+[write_op]
+            patch, = [row for row in registered if row['region']=='Station' and row['writer']==pc and row['target']==target]
+            assert (patch['writer_slot'],patch['size'],patch['target_slot'],patch['target_bank'])==(4,1,4,5)
+            result.append(dict(PC=pc,target=target,consumer=consumer,value=int(pc not in expected_zero_prefixes),
+                               checked_prefix_start=start,path=patch['path']))
+    return dict(original_instruction_positions_checked=sum(len(group['instructions']) for group in flow),
+        fixed_code_bank=5, possible_mirror_addresses=sorted(mirrored), explicit_operand_matches=found,
+        checked_request_writers=result, other_indirect_writers_and_callback_lifetimes_exhausted=False)
 
 
 def inspect():
@@ -89,6 +137,7 @@ def inspect():
         assert record['writer_slot'] == record['target_slot'] == 4 and record['target_bank'] == 2
         writers.append(dict(PC=address, path=record['path'], values_under_checked_prefix=values,
                             writer_bank=record['writer_bank'], target_bank=2))
+    pending = inspect_pending_requests(flow,modified,verify,operations)
     return dict(passed=True, producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'], control_flow_sha256=sha256(flow_bytes).hexdigest(),
         modified_code_sha256=sha256(modified_bytes).hexdigest(), original_instruction_positions_checked=len(checked),
@@ -96,6 +145,7 @@ def inspect():
         target_bytes=[0x9A89, 0x9A8A], original_value=0x9A58, writers=writers,
         bank2_upper_alias_bytes=[0xDA89, 0xDA8A],
         upper_alias_direct_store_matches=upper_alias_candidates,
+        adjacent_deferred_callback_request_operands=pending,
         all_registered_phases_scanned_for_upper_alias=True,
         writer_count=9, fixed_empty_writer_count=7, conditional_writer_count=2,
         all_direct_writers_registered=True, other_phase_numeric_store_matches=[],

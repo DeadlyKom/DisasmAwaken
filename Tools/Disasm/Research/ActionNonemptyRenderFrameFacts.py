@@ -7,16 +7,16 @@ LOCAL = {
     0xE0A7: 'StoreC02', 0xE0B2: 'StoreC12', 0xE0BD: 'StoreC22',
     0xE0DD: 'CheckMarker', 0xE0E2: 'AdvanceRecord', 0xE0E4: 'ReadRecord',
     0xE0FD: 'CheckX', 0xE10F: 'CheckY', 0xE121: 'CheckDepth',
-    0xE142: 'StorePhaseFlag', 0xE14C: 'ResumeTransform',
+    0xE142: 'StorePhaseFlag', 0xE14C: 'ResumeXform',
     0xE171: 'SaveAbsX', 0xE179: 'SaveAbsDepth', 0xE181: 'CompareDepth',
     0xE185: 'CompareX', 0xE189: 'ScaleLevel', 0xE194: 'ClearLevel',
-    0xE195: 'CompareLevel', 0xE19D: 'SaveLevel', 0xE1B2: 'ReadModelHeader',
+    0xE195: 'CompareLevel', 0xE19D: 'SaveLevel', 0xE1B2: 'ReadModelHead',
 }
 LABELS = {('Action', address): name for address, name in LOCAL.items()}
 RENAMES = {'Action.UnknownE020.Entry': 'Action.RenderSceneFrame.Entry'}
 RENAMES.update({f'Action.UnknownE020.Point{address:04X}': 'Action.RenderSceneFrame.' + name
                 for address, name in LOCAL.items() if address != 0xE14C})
-ADDITIONAL_SYMBOLS = {'Action.RenderSceneFrame.ResumeTransform': 0xE14C}
+ADDITIONAL_SYMBOLS = {'Action.RenderSceneFrame.ResumeXform': 0xE14C}
 CONTINUATIONS = {0xE020: 0xE1B9}
 LOCATION = {0xE020: 'код ACTION банка 0'}
 CONTRACTS = {('Action', 0xE020): (
@@ -101,6 +101,6 @@ def name_operands(region, address, operation):
         aliases[operand] = f'ActionPatchedVectorCoeffs.C{index % 3}{index // 3}'
     for operand, alias in aliases.items():
         operation = operation.replace(f'(#{operand})', f'(@{alias})')
-    return (operation.replace('LD IY, #E14C', 'LD IY, @Action.RenderSceneFrame.ResumeTransform')
+    return (operation.replace('LD IY, #E14C', 'LD IY, @Action.RenderSceneFrame.ResumeXform')
             .replace('CP #1F', 'CP @ActionObjectCopyConst.NearDepthEnd')
             .replace('ADD A, #02', 'ADD A, @FObjectDataPointer'))

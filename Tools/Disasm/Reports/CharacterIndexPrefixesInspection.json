@@ -1,0 +1,223 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "instructions": 50959,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "analyzer_sha256": "22cf0d6aa91c47fb26caaed7cf770435623aaadefdead7af2bb57e2a431525eb",
+  "targets": [
+    39291,
+    39292,
+    39293,
+    39294,
+    39295,
+    39296,
+    39297,
+    39298,
+    39299,
+    39300,
+    39301,
+    39302,
+    39303,
+    39304,
+    39305,
+    39306,
+    39307,
+    39308,
+    39309,
+    39310,
+    39311,
+    39312,
+    39313,
+    39314,
+    39315,
+    39316,
+    39317,
+    39318,
+    39319,
+    39320,
+    39321,
+    39322,
+    39323,
+    39324,
+    39325,
+    39326,
+    39327,
+    39328,
+    39329,
+    39330,
+    39331,
+    39332,
+    39333,
+    39334,
+    39335,
+    39336,
+    39337,
+    39338,
+    39339,
+    39340,
+    39341,
+    40189,
+    40190,
+    40191,
+    40192,
+    40193,
+    40194,
+    40195,
+    40196,
+    40197,
+    40198,
+    40199,
+    40200,
+    40201,
+    40202,
+    40203,
+    40204,
+    40205,
+    40206,
+    40207,
+    40208,
+    40209,
+    40210,
+    40211,
+    40212,
+    40213,
+    40214,
+    40215,
+    40216,
+    40217,
+    40218,
+    40219,
+    40220,
+    40221,
+    40222,
+    40223,
+    40224,
+    40225,
+    40226,
+    40227,
+    40228,
+    40229,
+    40230,
+    40231,
+    40232,
+    40233,
+    40234,
+    40235,
+    40236,
+    40237,
+    40238,
+    40239
+  ],
+  "results": {
+    "IX": {
+      "candidates": [
+        {
+          "region": "Map",
+          "value": 39291,
+          "instruction_prefix": [
+            {
+              "address": 49401,
+              "operation": "LD IX,#997B"
+            }
+          ]
+        }
+      ],
+      "supported_positions": 17090
+    },
+    "IY": {
+      "candidates": [],
+      "supported_positions": 16738
+    }
+  },
+  "controls": [
+    {
+      "pair": "IX",
+      "case": "immediate",
+      "bytes": "dd217b99",
+      "inferred": true
+    },
+    {
+      "pair": "IX",
+      "case": "split",
+      "bytes": "dd2699dd2e7b",
+      "inferred": true
+    },
+    {
+      "pair": "IX",
+      "case": "increment",
+      "bytes": "dd217a99dd23",
+      "inferred": true
+    },
+    {
+      "pair": "IX",
+      "case": "add",
+      "bytes": "dd217a99110100dd19",
+      "inferred": true
+    },
+    {
+      "pair": "IX",
+      "case": "copy",
+      "bytes": "3e99dd67dd2e7b",
+      "inferred": true
+    },
+    {
+      "pair": "IX",
+      "case": "unknown_stack_value",
+      "bytes": "dde1dd2e7b",
+      "inferred": false
+    },
+    {
+      "pair": "IX",
+      "case": "control_boundary",
+      "bytes": "dd26991800dd2e7b",
+      "inferred": false
+    },
+    {
+      "pair": "IY",
+      "case": "immediate",
+      "bytes": "fd217b99",
+      "inferred": true
+    },
+    {
+      "pair": "IY",
+      "case": "split",
+      "bytes": "fd2699fd2e7b",
+      "inferred": true
+    },
+    {
+      "pair": "IY",
+      "case": "increment",
+      "bytes": "fd217a99fd23",
+      "inferred": true
+    },
+    {
+      "pair": "IY",
+      "case": "add",
+      "bytes": "fd217a99110100fd19",
+      "inferred": true
+    },
+    {
+      "pair": "IY",
+      "case": "copy",
+      "bytes": "3e99fd67fd2e7b",
+      "inferred": true
+    },
+    {
+      "pair": "IY",
+      "case": "unknown_stack_value",
+      "bytes": "fde1fd2e7b",
+      "inferred": false
+    },
+    {
+      "pair": "IY",
+      "case": "control_boundary",
+      "bytes": "fd26991800fd2e7b",
+      "inferred": false
+    }
+  ],
+  "scope": "unchanged instructions, straight-line constants, offsets and runtime banks not inferred",
+  "game_CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

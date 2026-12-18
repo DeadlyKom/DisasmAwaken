@@ -3,6 +3,126 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "copies": [
     {
+      "copy": "SPACE.SCL:SPACE.C",
+      "origin": 24576,
+      "size": 40960,
+      "sha256": "303fed86f53e1e161443064f504a01ded35969e80f41cd4335e9b97077ac84ee",
+      "candidates": {
+        "27632": {
+          "operation": "SET 1,(IY+#2C),E",
+          "bytes": "fdcb2ccb",
+          "actual_opcode_pc": 27630,
+          "call_target": 64837,
+          "context": "cd45fdcb2ccb1d"
+        },
+        "27646": {
+          "operation": "SET 1,(IY+#2C),E",
+          "bytes": "fdcb2ccb",
+          "actual_opcode_pc": 27644,
+          "call_target": 64837,
+          "context": "cd45fdcb2ccb1d"
+        },
+        "27660": {
+          "operation": "SET 1,(IY+#2C),E",
+          "bytes": "fdcb2ccb",
+          "actual_opcode_pc": 27658,
+          "call_target": 64837,
+          "context": "cd45fdcb2ccb1d"
+        },
+        "28132": {
+          "operation": "SET 1,(IY+#2C),E",
+          "bytes": "fdcb2ccb",
+          "actual_opcode_pc": 28130,
+          "call_target": 64837,
+          "context": "cd45fdcb2ccb1d"
+        },
+        "28146": {
+          "operation": "SET 1,(IY+#2C),E",
+          "bytes": "fdcb2ccb",
+          "actual_opcode_pc": 28144,
+          "call_target": 64837,
+          "context": "cd45fdcb2ccb1d"
+        },
+        "28160": {
+          "operation": "SET 1,(IY+#2C),E",
+          "bytes": "fdcb2ccb",
+          "actual_opcode_pc": 28158,
+          "call_target": 64837,
+          "context": "cd45fdcb2ccb1d"
+        },
+        "56969": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f68",
+          "actual_opcode_pc": 56967,
+          "absolute_address": 56731,
+          "context": "3a9bddcb2f68cb2d"
+        },
+        "56992": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f69",
+          "actual_opcode_pc": 56990,
+          "absolute_address": 56753,
+          "context": "3ab1ddcb2f69cb2d"
+        },
+        "57020": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f6a",
+          "actual_opcode_pc": 57018,
+          "absolute_address": 56780,
+          "context": "3accddcb2f6acb2d"
+        },
+        "57049": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f68",
+          "actual_opcode_pc": 57047,
+          "absolute_address": 56808,
+          "context": "3ae8ddcb2f68cb2d"
+        },
+        "57072": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f69",
+          "actual_opcode_pc": 57070,
+          "absolute_address": 56830,
+          "context": "3afeddcb2f69cb2d"
+        },
+        "57222": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f68",
+          "actual_opcode_pc": 57220,
+          "absolute_address": 56731,
+          "context": "3a9bddcb2f68cb2d"
+        },
+        "57239": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f69",
+          "actual_opcode_pc": 57237,
+          "absolute_address": 56753,
+          "context": "3ab1ddcb2f69cb2d"
+        },
+        "57267": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f6a",
+          "actual_opcode_pc": 57265,
+          "absolute_address": 56780,
+          "context": "3accddcb2f6acb2d"
+        },
+        "57296": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f68",
+          "actual_opcode_pc": 57294,
+          "absolute_address": 56808,
+          "context": "3ae8ddcb2f68cb2d"
+        },
+        "57313": {
+          "operation": "BIT 5,(IX+#2F)",
+          "bytes": "ddcb2f69",
+          "actual_opcode_pc": 57311,
+          "absolute_address": 56830,
+          "context": "3afeddcb2f69cb2d"
+        }
+      }
+    },
+    {
       "copy": "awk5.trd:SP.C",
       "origin": 24576,
       "size": 38987,

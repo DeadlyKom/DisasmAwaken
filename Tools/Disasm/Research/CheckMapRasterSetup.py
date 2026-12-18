@@ -8,6 +8,7 @@ from skoolkit.simulator import Simulator
 from skoolkit.simutils import get_registers,A,F,B,C,D,E,H,L,SP,PC,R,I,IM,IFF
 from ReferenceControlsPointRespawn import refresh
 from CheckRowHighlight import make_context
+from ClipIntersectionFacts import HORIZONTAL_OUTPUT_OPERANDS, VERTICAL_CLAMP_Y, VERTICAL_FIXED_X
 
 
 class WrittenMemory(bytearray):
@@ -37,6 +38,100 @@ def expected(memory,max_x,max_y,min_x,min_y):
  put(0xDFBC,lower,2);put(0xDFBA,upper,2)
  group((0xE11A,0xE273,0xE5DC),memory[0xF000]);group((0xE0F5,0xE25B,0xE5EE,0xE62C),memory[0xF000+max_x])
  return writes,half_y,upper
+
+
+def check_vertical_clamp_y(sim, memory, initial, source):
+ paths = {0xDA28: (0xDA1F, False, 7), 0xDA39: (0xDA30, True, 7),
+          0xDA86: (0xDA7D, False, 239), 0xDA97: (0xDA8E, True, 239)}
+ assert paths.keys() == VERTICAL_CLAMP_Y.keys()
+ results = {}
+ for consumer, (entry, minimum, output_x) in paths.items():
+  writer, name = VERTICAL_CLAMP_Y[consumer]
+  operand = consumer + 1
+  assert bytes(source[writer - 0xC000:writer - 0xC000 + 3]) == b'\x32' + operand.to_bytes(2, 'little')
+  assert bytes(source[consumer - 0xC000:consumer - 0xC000 + 2]) == bytes((0x36, 0 if minimum else 255))
+  for y in range(176):
+   sim.registers[:] = initial
+   r = sim.registers
+   r[H], r[L], r[D], r[E] = (175 if minimum else y), 239, (y if minimum else 0), 7
+   sim.run(start=0xD0C3, stop=0x3FFF)
+   assert memory[consumer:consumer + 2] == bytes((0x36, y))
+   memory[0xDE3B] = 0
+   sim.registers[:] = initial
+   memory.writes.clear()
+   memory.track = True
+   sim.run(start=entry, stop=0x3FFF)
+   memory.track = False
+   assert memory.writes == {0xDE3B, 0xF900, 0xF901}
+   assert memory[0xF900:0xF902] == bytes((output_x, y)) and memory[0xDE3B] == 2
+   assert r[SP] == 0x8000
+  results[name] = dict(cases=176, writer=writer, operand=operand, consumer=consumer,
+                       clamp_path_entry=entry, output_addresses=[0xF900, 0xF901],
+                       entered_after_negative_Y_decision=minimum, full_intersection_executed=False)
+ return results
+
+
+def check_vertical_fixed_x(sim, memory, initial, source):
+ paths = {0xDA25: (0xDA1F, True, 175), 0xDA36: (0xDA30, True, 7), 0xDA48: (0xDA41, True, 57),
+          0xDA83: (0xDA7D, False, 175), 0xDA94: (0xDA8E, False, 7), 0xDAA6: (0xDA9F, False, 57)}
+ assert paths.keys() == VERTICAL_FIXED_X.keys()
+ results = {}
+ for consumer, (entry, left, expected_y) in paths.items():
+  writer, name = VERTICAL_FIXED_X[consumer]
+  operand = consumer + 1
+  assert bytes(source[writer - 0xC000:writer - 0xC000 + 3]) == b'\x32' + operand.to_bytes(2, 'little')
+  assert bytes(source[consumer - 0xC000:consumer - 0xC000 + 2]) == bytes((0x36, 0 if left else 255))
+  for x in range(240):
+   sim.registers[:] = initial
+   r = sim.registers
+   r[H], r[L], r[D], r[E] = 175, (239 if left else x), 7, (x if left else 0)
+   sim.run(start=0xD0C3, stop=0x3FFF)
+   assert memory[consumer:consumer + 2] == bytes((0x36, x))
+   memory[0xDE3B] = 0
+   sim.registers[:] = initial
+   r[L] = 57
+   memory.writes.clear()
+   memory.track = True
+   sim.run(start=entry, stop=0x3FFF)
+   memory.track = False
+   assert memory.writes == {0xDE3B, 0xF900, 0xF901}
+   assert memory[0xF900:0xF902] == bytes((x, expected_y)) and memory[0xDE3B] == 2
+   assert r[SP] == 0x8000
+  results[name] = dict(cases=240, writer=writer, operand=operand, consumer=consumer,
+                       path_entry=entry, expected_y=expected_y, output_addresses=[0xF900, 0xF901])
+ return results
+
+
+def check_horizontal_output(sim, memory, initial, source):
+ paths = ((0xD985, True, 'minimum'), (0xD996, True, 'maximum'), (0xD998, True, 'low_byte'),
+          (0xD9D0, False, 'minimum'), (0xD9E1, False, 'maximum'), (0xD9E3, False, 'low_byte'))
+ bindings = []
+ for consumer, (writer, name) in HORIZONTAL_OUTPUT_OPERANDS.items():
+  operand = consumer + 1
+  opcode = 0x2E if name.endswith('MaxX') else 0x36
+  value = 255 if name.startswith('BottomY') or name.endswith('MaxX') else 0
+  assert bytes(source[writer - 0xC000:writer - 0xC000 + 3]) == b'\x32' + operand.to_bytes(2, 'little')
+  assert bytes(source[consumer - 0xC000:consumer - 0xC000 + 2]) == bytes((opcode, value))
+  bindings.append(dict(name=name, writer=writer, consumer=consumer, operand=operand))
+ for entry, top, mode in paths:
+  for x in range(240):
+   y = x % 176
+   sim.registers[:] = initial
+   r = sim.registers
+   r[H], r[L], r[D], r[E] = (175 if top else y), (x if mode == 'maximum' else 239), (y if top else 0), (x if mode == 'minimum' else 0)
+   sim.run(start=0xD0C3, stop=0x3FFF)
+   memory[0xDE3B] = 0
+   sim.registers[:] = initial
+   r[L] = x
+   memory.writes.clear()
+   memory.track = True
+   sim.run(start=entry, stop=0x3FFF)
+   memory.track = False
+   assert memory.writes == {0xDE3B, 0xF900, 0xF901}
+   assert memory[0xF900:0xF902] == bytes((x, y)) and memory[0xDE3B] == 2
+   assert r[SP] == 0x8000
+ return dict(cases=len(paths) * 240, paths=[dict(entry=pc, top=top, mode=mode) for pc,top,mode in paths],
+             source_bindings=bindings, maximum_x_and_y_value_domains_exhausted_separately=True)
 
 
 def main():
@@ -87,6 +182,7 @@ def main():
    assert r[8:12]==initial[8:12] and r[16:24]==initial[16:24] and r[I]==initial_r
    cases+=1;injected+=bool(half_y&128);addresses=sorted(writes)
  assert initial_R_codes==set(range(256))
+ vertical_clamps = check_vertical_clamp_y(sim, memory, initial, source)
  report=dict(passed=True,cases=cases,distinct_written_bytes=len(addresses),target_bytes=addresses,half_y_high_bit_from_half_x_subtract_cases=injected,
   method='original_D0C3_all_maximum_and_minimum_byte_pairs_independent_write_catalog_and_exact_registers',
   half_x_formula='((max_x+1) AND 255) SHR 1',half_y_formula='(((max_y+1) AND 255) SHR 1) OR (128 if half_x<2 else 0)',
@@ -94,7 +190,10 @@ def main():
   configured_clipping_execution_tested=False,calls_stubbed=False,irq_executed=False,native_execution=False,assembly_executed=False,
   refresh_verification=dict(cases=cases,exact_M1=102,static_instruction_count=98,original_disk_sha256=manifest['sha256'],
    initial_R_codes=sorted(initial_R_codes),witnesses=witnesses,witness_count=len(witnesses),I_IM_IFF_preserved=True,
-   every_instruction_R_checked_only_in_witnesses=True,independent_R_boundary_product_proved=False))
+   every_instruction_R_checked_only_in_witnesses=True,independent_R_boundary_product_proved=False),
+  right_minimum_y_path=vertical_clamps['RightMinY'], vertical_clamp_y_paths=vertical_clamps,
+  vertical_fixed_x_paths=check_vertical_fixed_x(sim,memory,initial,source),
+  horizontal_output_paths=check_horizontal_output(sim,memory,initial,source))
  old=json.loads((ROOT/'Tools/Disasm/Reports/MapRasterSetupVerification.json').read_bytes());assert all(report[k]==v for k,v in old.items())
  (ROOT/'Tools/Disasm/Reports/MapRasterSetupVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps({k:v for k,v in report.items() if k not in ('target_bytes','refresh_verification')},ensure_ascii=False,indent=2))
 

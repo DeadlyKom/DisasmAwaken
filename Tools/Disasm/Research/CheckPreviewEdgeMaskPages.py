@@ -3,6 +3,7 @@
 Документация: ../../../Docs/PreviewEdgeMaskPages.md#источники-индекса-в-исходных-моделях
 """
 import json
+import re
 from collections import Counter
 from hashlib import sha256
 
@@ -913,6 +914,141 @@ def inspect_archived_extra_pattern_occurrences():
     (ROOT/'Tools/Disasm/Reports/PreviewArchivedExtraPatternOccurrencesInspection.json').write_text(
         json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(copies,ensure_ascii=False,indent=2))
+    return report
+
+
+def inspect_extra_mask_word_sequence():
+    """Поиск ряда первых слов дополнительных пар при разных шагах записи."""
+    from zipfile import ZipFile
+    from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
+    from CheckStationFlightCycle import DISK, payload
+
+    block = payload(6)[:512]
+    offsets = range(0x0A, 0xDA, 0x10)
+    words = [block[offset:offset + 2] for offset in offsets]
+    values = [int.from_bytes(word, 'little') for word in words]
+    physical_records = [block[offset:offset + 6] for offset in offsets]
+    assert len(set(physical_records)) == len(physical_records) == 13
+    triples = [tuple(int.from_bytes(record[index:index + 2], 'little') for index in (0, 2, 4))
+               for record in physical_records]
+    assert [middle for _, middle, _ in triples] == [0x4000] * 3 + [0xC000] * 6 + [0x4000] * 4
+    assert [last for _, _, last in triples[3:9]] == [0x9CA8, 0x9CAC, 0x9CB4] * 2
+    assert block[0xDA:0xE0] == bytes.fromhex('FFFF00000000')
+    grid_indices = (0, 10, 20, 1, 6, 11, 15, 18, 23)
+    assert values[:9] == [0x7390 + 90 * index for index in grid_indices]
+    assert all((value - 0x7390) % 90 for value in values[9:])
+    pattern = words[:len(grid_indices)]
+
+    def scan(data):
+        for start in find_all(data, pattern[0]):
+            for stride in range(2, 65):
+                if all(data[start + stride * index:start + stride * index + 2] == word
+                       for index, word in enumerate(pattern[1:], 1)):
+                    yield start, stride
+
+    controls = []
+    for stride in (2, 6, 16, 64):
+        sample = b''.join(word + b'\xA5' * (stride - 2) for word in pattern)
+        assert list(scan(sample)) == [(0, stride)]
+        changed = bytearray(sample)
+        changed[stride * 4] ^= 1
+        assert not list(scan(changed))
+        controls.append(stride)
+    reordered = b'\xA5'.join(reversed(physical_records))
+    for index, record in enumerate(reversed(physical_records)):
+        assert list(find_all(reordered, record)) == [index * 7]
+    assert not list(scan(reordered))
+
+    images = [('original.trd', DISK)]
+    archives = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    for path in sorted(archives.glob('*.zip')):
+        with ZipFile(path) as archive:
+            images.extend((name, archive.read(name)) for name in archive.namelist()
+                          if name.lower().endswith(('.trd', '.scl')))
+    matches = []
+    record_matches = []
+    packed_streams = 0
+    for name, image in images:
+        for offset, codec, data in [(None, None, image), *iter_packed_streams(image)]:
+            packed_streams += codec is not None
+            for start, stride in scan(data):
+                assert stride == 16 and start >= 10 and data[start - 10:start + 502] == block
+                matches.append(dict(member=name, packed_offset=offset, codec=codec,
+                                    word_sequence_offset=start, stride=stride))
+            for record_offset, record in zip(offsets, physical_records, strict=True):
+                for position in find_all(data, record):
+                    block_start = position - record_offset
+                    record_matches.append(dict(member=name, packed_offset=offset, codec=codec,
+                                               record_offset=record_offset, position=position,
+                                               full_mask_block=block_start >= 0
+                                               and data[block_start:block_start + 512] == block))
+    assert (len(images), packed_streams, len(matches)) == (12, 144, 16)
+    assert record_matches and all(match['full_mask_block'] for match in record_matches)
+    assert len(record_matches) == len(matches) * len(physical_records)
+    report = dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                  mask_sha256=sha256(block).hexdigest(), first_word_offsets=list(offsets),
+                  first_word_values=values, grid_base=0x7390, grid_step=90,
+                  grid_indices=grid_indices, images=len(images), decoded_streams=packed_streams,
+                  searched_strides=[2, 64], positive_and_negative_controls=controls,
+                  matches=matches, match_outside_full_mask_block=False,
+                  three_word_fragments=[
+                      dict(offset=offset, bytes_hex=record.hex(), words=fields)
+                      for offset, record, fields in zip(offsets, physical_records, triples, strict=True)],
+                  following_six_bytes=dict(offset=0xDA, hex=block[0xDA:0xE0].hex()),
+                  full_six_byte_fragment_occurrences=record_matches,
+                  reordered_noncontiguous_fragments_control_passed=True,
+                  complete_fragment_matches_outside_mask_copy=False,
+                  word_semantics_established=False, assembly_executed=False)
+    (ROOT / 'Tools/Disasm/Reports/PreviewExtraMaskWordSequenceInspection.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return report
+
+
+def inspect_extra_mask_word_operands():
+    """Девять слов с общим шагом и их буквальные совпадения в исходном коде."""
+    reports = ROOT / 'Tools/Disasm/Reports'
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entries = {row['slot']: row for row in manifest['entries']}
+    mask_offset = entries[6]['offset']
+    positions = range(0x0A, 0x9A, 0x10)
+    words = [int.from_bytes(disk[mask_offset + offset:mask_offset + offset + 2], 'little')
+             for offset in positions]
+    assert words == [0x7390 + 90 * index for index in (0, 10, 20, 1, 6, 11, 15, 18, 23)]
+
+    flow = json.loads((reports / 'ControlFlow.json').read_bytes())
+    matches = []
+    checked = 0
+    for region in flow:
+        for row in region['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset'] + row['offset']
+            assert disk[offset:offset + len(raw)] == raw
+            checked += 1
+            operands = {int(word, 16) for word in re.findall(r'#([0-9A-Fa-f]{4})\b', row['operation'])}
+            for value in sorted(operands.intersection(words)):
+                matches.append(dict(region=region['name'], PC=row['address'], operand=value,
+                                    instruction=row['operation'], original_disk_offset=offset, hex=raw.hex()))
+
+    assert [(row['region'], row['PC'], row['instruction']) for row in matches] == [
+        ('Station', 0x78A3, 'LD HL,#78D6'), ('Station', 0x79E1, 'JR Z,#79E4')]
+    symbols = json.loads((reports / 'Symbols.json').read_bytes())
+    roles = (
+        ('Station.UpdateVariantPanel.Entry', 'periodic_variant_panel_callback'),
+        ('Station.ConfirmShipModelTrade.SelectCategory', 'ship_trade_category_branch'),
+    )
+    for row, (symbol, role) in zip(matches, roles):
+        assert symbols[symbol] == row['operand']
+        row.update(target=symbol, target_role=role)
+
+    report = dict(passed=True, original_disk_sha256=manifest['sha256'], original_instructions_checked=checked,
+                  mask_offsets=list(positions), words=words, matches=matches,
+                  D3D_immediate_matches=sum(row['region'] == 'D3D' for row in matches),
+                  computed_targets_not_excluded=True,
+                  word_semantics_established=False, assembly_executed=False, native_execution=False)
+    (reports / 'PreviewExtraMaskWordOperandsInspection.json').write_text(
+        json.dumps(report, indent=2) + '\n', encoding='utf-8')
     return report
 
 

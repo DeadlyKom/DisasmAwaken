@@ -8,6 +8,39 @@
     "subtract": 65536
   },
   "first_hit_from_reset_in_uninterrupted_stream": 41862,
+  "exact_registers_flags_SP_and_R": true,
+  "model_m1": [
+    {
+      "entry": 26407,
+      "M1": 3,
+      "cases": 1
+    },
+    {
+      "entry": 26407,
+      "M1": 81,
+      "cases": 255
+    },
+    {
+      "entry": 26434,
+      "M1": 70,
+      "cases": 1020
+    },
+    {
+      "entry": 26434,
+      "M1": 73,
+      "cases": 3
+    },
+    {
+      "entry": 26434,
+      "M1": 80,
+      "cases": 1
+    },
+    {
+      "entry": 26469,
+      "M1": 11,
+      "cases": 65536
+    }
+  ],
   "stopped_at_common_continuation": true,
   "assembly_executed": false,
   "native_execution": false

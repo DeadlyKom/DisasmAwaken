@@ -46,14 +46,16 @@ BeginScene:     CALL Action.ScheduleSpawn.Entry
                 ; проверка двух порогов шкал и списание при установленном признаке близкой записи.
                 LD A, #01
                 LD (#E310), A
-                LD A, (ActionPanelGaugesState.FifthValue)
+                ; проверка предела сближения с планетой.
+                LD A, (ActionPanelGaugesState.PlanetProximity)
                 CP #2E
-                JP NC, Action.ShowNoiseBeforeReload.Entry                       ; переход, если пятая шкала достигла #2E
+                JP NC, Action.ShowNoiseBeforeReload.Entry                       ; переход, если показатель сближения не меньше 46, начать разрушение корабля
 
 
-                LD A, (ActionPanelGaugesState.FourthValue)
+                ; проверка предела температуры у звезды.
+                LD A, (ActionPanelGaugesState.Temperature)
                 CP #2E
-                JP NC, Action.ShowNoiseBeforeReload.Entry                       ; переход, если четвёртая шкала достигла #2E
+                JP NC, Action.ShowNoiseBeforeReload.Entry                       ; переход, если температура не меньше 46, начать разрушение корабля
 
 
                 LD A, (ActionCloseRecordState.InhibitCode)
@@ -78,13 +80,14 @@ StepGaugePhase: LD A, #00
                 JR NC, Action.UpdateFrame.UpdateRecords                         ; переход, если прибавление текущего ThirdGaugeStep не переполнило байт
 
 
+                assert $ + 1 == ActionPanelGaugesState.LaserReserve
                 LD A, #00
                 CP #2E
                 JR NC, Action.UpdateFrame.UpdateRecords                         ; переход, если третья шкала уже достигла #2E
 
 
                 INC A
-                LD (ActionPanelGaugesState.ThirdValue), A
+                LD (ActionPanelGaugesState.LaserReserve), A
                 LD (ActionPanelGaugesState.ThirdRequest), A
 UpdateRecords:  CALL Action.UpdateObjects.Entry
                 ; очистка старшего байта первого компонента особой родительской записи.

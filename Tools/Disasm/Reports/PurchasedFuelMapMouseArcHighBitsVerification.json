@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "fuel_from_LANG": 3,
+  "radius": 9,
+  "low_quadrant": 3,
+  "injected_high_bit_masks": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    252
+  ],
+  "injection_before_call": 49313,
+  "dispatch_calls_per_profile": 1,
+  "original_ISR_entries_per_profile": 56,
+  "complete_mouse_frames": 8,
+  "final_normalized_RAM_sha256": "6797866525560849229336d5139a0bd7a5c9db740c320d649cd388b343e84ec5",
+  "final_CPU_registers_equal": true,
+  "final_RAM_equal_except_QuadrantCode": true,
+  "arc_access_trace_and_mouse_frames_equal": true,
+  "native_execution": false,
+  "assembly_executed": false,
+  "global_high_bit_purpose_proved": false
+}

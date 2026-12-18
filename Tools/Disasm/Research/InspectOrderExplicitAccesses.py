@@ -10,8 +10,41 @@ import re
 
 from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 from CheckMapCharacterTextIdentity import constant_HL_candidates, check_constant_prefix_controls
+from InspectActionRecordByte11Accesses import constant_pair_candidates
+from InspectNewsBodyExplicitAccesses import inspect_index_displacements
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def inspect_indexed_order_sources(flow, functions, code):
+    contexts = {'Station':range(0x98C6,0x9906),'Action':range(0x9C48,0x9C88)}
+    checked = {}
+    for phase,addresses in contexts.items():
+        targets = set(addresses)|{address+0x4000 for address in addresses}
+        bases = {(address-displacement)&0xFFFF for address in targets for displacement in range(-128,128)}
+        prefixes = {pair:constant_HL_candidates(flow,functions,bases,observed_pair=pair)
+                    for pair in ('IX','IY')}
+        assert not prefixes['IY']['candidates']
+        expected = [('Map',0xC0F9,0x997B),('Map',0xC40F,0x9905),('Map',0xC7EA,0x9938)] if phase=='Station' else []
+        assert [(hit['region'],hit['instruction_prefix'][-1]['address'],hit['value'])
+                for hit in prefixes['IX']['candidates']]==expected
+        checked[phase] = dict(base_count=len(bases),constant_prefixes=prefixes)
+
+    # Границы двух штатных поисков уже выводятся из исходников, здесь сверяем их с другим диапазоном.
+    lists = inspect_index_displacements(flow,functions,code)['with_original_list_end_markers']
+    assert all(not set(row['checked_read_addresses']).intersection(contexts['Station']) for row in lists)
+    prefix = {0xC0F9:'LD IX,#997B',0xC109:'LD E,(IX+#00)',0xC10C:'LD D,(IX+#01)',
+              0xC10F:'LD C,(IX+#02)',0xC112:'LD B,(IX+#03)',0xC118:'CALL #C231',
+              0xC11C:'LD BC,#0004',0xC11F:'ADD IX,BC',0xC121:'JP #C100'}
+    assert all(code['Map',pc]['operation']==op for pc,op in prefix.items())
+    # При отрицательном MouseOption цикл заканчивается до чтения ключа с индексом 11.
+    assert code['Map',0xC0FD]['operation']=='LD HL,#99A3' and code['Map',0xC105]['operation']=='JP M,#C124'
+    marker_span = [0x997B,0x997B+11*4-1]
+    assert not set(range(marker_span[0],marker_span[1]+1)).intersection(contexts['Station'])
+    return dict(signed_displacement_limits=[-128,127],phases=checked,
+        original_bounded_list_domains=lists,marker_key_possible_span=marker_span,
+        marker_domain_requires_negative_MouseOption_and_preserved_IX=True,
+        runtime_derived_index_bases_exhausted=False)
 
 
 def inspect():
@@ -91,6 +124,37 @@ def inspect():
         context='Action_fixed_RAM_phase_table_not_station_ORDER_copy',
         original_zero_index_operand_is_self_modifiable=True,
         runtime_phase_table_contents_proved_by_this_inspector=False)
+    # Остальные пары проверяются также на адрес перед интервалом для словных чтений.
+    other_prefixes = {pair: constant_pair_candidates(flow, functions, pointer_targets, pair)
+                      for pair in ('DE', 'BC')}
+    other_prefixes.update({pair: constant_HL_candidates(flow, functions, pointer_targets, observed_pair=pair)
+                           for pair in ('IX', 'IY')})
+    expected_owners = {
+        ('Intro', 0x6CC2): 'InitializeLookupEffect',
+        ('Text', 0xC1FC): 'ReadSecondQuantity',
+        ('Text', 0xC5AC): 'HasSecondActiveNeighbor',
+        ('Text', 0xC5BB): 'ReadSkimmerEquipmentLimit',
+        ('Text', 0xC8CC): 'ComputeWeightedLoad',
+        ('Map', 0xC40F): 'ReadStoredMapVariant',
+    }
+    assert [len(other_prefixes[pair]['candidates']) for pair in ('DE', 'BC', 'IX', 'IY')] == [5, 0, 1, 0]
+    direct_pointers = {(row['region'], row['PC'], row['address']) for row in hits
+                       if row['mode'] == 'immediate_word'}
+    confirmed_owners = {}
+    for pair, analysis in other_prefixes.items():
+        for candidate in analysis['candidates']:
+            region = candidate['region']
+            pc = candidate['instruction_prefix'][-1]['address']
+            value = candidate['value']
+            assert code[region, pc]['operation'] == f'LD {pair},#{value:04X}'
+            assert (region, pc, value) in direct_pointers
+            owner, = [item for item in functions if item['region'] == region
+                      and item['address'] <= pc < item['address'] + item['end_offset'] - item['offset']]
+            confirmed_owners[region, pc] = owner['name']
+            candidate.update(owner=owner['name'], path=owner['path'], known_explicit_pointer=True)
+    assert confirmed_owners == expected_owners
+    assert [code['Map', pc]['operation'] for pc in (0xC413, 0xC41A, 0xC41C)] == [
+        'LD BC,#0005', 'ADD IX,BC', 'LD A,(IX+#00)']
     # Поиск явно загружаемой старшей половины не требует знания младшего байта указателя.
     page_loads = []
     for group in flow:
@@ -121,6 +185,10 @@ def inspect():
         original_instructions_checked=checked,numeric_candidates=hits,counts_by_region=dict(counts),
         functions_sha256=sha256(functions_bytes).hexdigest(),
         constant_HL_prefixes=prefixes,constant_HL_synthetic_CPU_controls=prefix_controls,
+        other_constant_pair_prefixes=other_prefixes,
+        signed_displacement_index_prefixes=inspect_indexed_order_sources(flow,functions,code),
+        new_computed_order_addresses_found_in_other_pair_prefixes=False,
+        constant_pair_adapter_sha256=sha256((Path(__file__).parent/'InspectActionRecordByte11Accesses.py').read_bytes()).hexdigest(),
         prefix_classifier_sha256=sha256((Path(__file__).parent/'CheckMapCharacterTextIdentity.py').read_bytes()).hexdigest(),
         original_Action_immediate_high_byte_loads=page_loads,
         original_Action_high_byte_search_registers=['H','D','B'],

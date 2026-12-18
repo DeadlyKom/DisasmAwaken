@@ -442,61 +442,343 @@
             "3040": 0,
             "3058": 0
           }
+        },
+        "groups_by_sprite_sequence": {
+          "489032": {
+            "header_hex": "0a000000",
+            "BAR_offsets": [
+              72
+            ],
+            "frame_count": 10
+          },
+          "489176": {
+            "header_hex": "09400000",
+            "BAR_offsets": [
+              216
+            ],
+            "frame_count": 9
+          },
+          "489306": {
+            "header_hex": "09400000",
+            "BAR_offsets": [
+              346
+            ],
+            "frame_count": 9
+          },
+          "489436": {
+            "header_hex": "11000000",
+            "BAR_offsets": [
+              476
+            ],
+            "frame_count": 17
+          },
+          "489678": {
+            "header_hex": "01000012",
+            "BAR_offsets": [
+              718,
+              772
+            ],
+            "frame_count": 1
+          },
+          "489732": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              718,
+              772
+            ],
+            "frame_count": 1
+          },
+          "489696": {
+            "header_hex": "01000012",
+            "BAR_offsets": [
+              736,
+              1244
+            ],
+            "frame_count": 1
+          },
+          "490204": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              736,
+              1244
+            ],
+            "frame_count": 1
+          },
+          "489714": {
+            "header_hex": "01400000",
+            "BAR_offsets": [
+              754
+            ],
+            "frame_count": 1
+          },
+          "489750": {
+            "header_hex": "0d000000",
+            "BAR_offsets": [
+              790
+            ],
+            "frame_count": 13
+          },
+          "489936": {
+            "header_hex": "0d000000",
+            "BAR_offsets": [
+              976
+            ],
+            "frame_count": 13
+          },
+          "490122": {
+            "header_hex": "02400100",
+            "BAR_offsets": [
+              1162
+            ],
+            "frame_count": 2
+          },
+          "490154": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              1194
+            ],
+            "frame_count": 1
+          },
+          "490172": {
+            "header_hex": "02400100",
+            "BAR_offsets": [
+              1212
+            ],
+            "frame_count": 2
+          },
+          "490222": {
+            "header_hex": "02000016",
+            "BAR_offsets": [
+              1262
+            ],
+            "frame_count": 2
+          },
+          "490254": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              1294
+            ],
+            "frame_count": 1
+          },
+          "490272": {
+            "header_hex": "02000016",
+            "BAR_offsets": [
+              1312
+            ],
+            "frame_count": 2
+          },
+          "490304": {
+            "header_hex": "05000000",
+            "BAR_offsets": [
+              1344
+            ],
+            "frame_count": 5
+          },
+          "490378": {
+            "header_hex": "05000000",
+            "BAR_offsets": [
+              1418
+            ],
+            "frame_count": 5
+          },
+          "490452": {
+            "header_hex": "03000012",
+            "BAR_offsets": [
+              1492
+            ],
+            "frame_count": 3
+          },
+          "490498": {
+            "header_hex": "03000012",
+            "BAR_offsets": [
+              1538
+            ],
+            "frame_count": 3
+          },
+          "490544": {
+            "header_hex": "03000012",
+            "BAR_offsets": [
+              1584
+            ],
+            "frame_count": 3
+          },
+          "490590": {
+            "header_hex": "04000000",
+            "BAR_offsets": [
+              1630
+            ],
+            "frame_count": 4
+          },
+          "490650": {
+            "header_hex": "04000000",
+            "BAR_offsets": [
+              1690
+            ],
+            "frame_count": 4
+          },
+          "490710": {
+            "header_hex": "03000018",
+            "BAR_offsets": [
+              1750
+            ],
+            "frame_count": 3
+          },
+          "490756": {
+            "header_hex": "03000018",
+            "BAR_offsets": [
+              1796
+            ],
+            "frame_count": 3
+          },
+          "490802": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              1842
+            ],
+            "frame_count": 1
+          },
+          "490820": {
+            "header_hex": "0100000c",
+            "BAR_offsets": [
+              1860,
+              1878
+            ],
+            "frame_count": 1
+          },
+          "490838": {
+            "header_hex": "0100000d",
+            "BAR_offsets": [
+              1860,
+              1878
+            ],
+            "frame_count": 1
+          },
+          "490856": {
+            "header_hex": "10000000",
+            "BAR_offsets": [
+              1896
+            ],
+            "frame_count": 16
+          },
+          "491084": {
+            "header_hex": "0c000000",
+            "BAR_offsets": [
+              2124,
+              2296
+            ],
+            "frame_count": 12
+          },
+          "491256": {
+            "header_hex": "0c000000",
+            "BAR_offsets": [
+              2124,
+              2296
+            ],
+            "frame_count": 12
+          },
+          "491428": {
+            "header_hex": "10000000",
+            "BAR_offsets": [
+              2468
+            ],
+            "frame_count": 16
+          },
+          "491656": {
+            "header_hex": "0c000000",
+            "BAR_offsets": [
+              2696,
+              2868
+            ],
+            "frame_count": 12
+          },
+          "491828": {
+            "header_hex": "0c000000",
+            "BAR_offsets": [
+              2696,
+              2868
+            ],
+            "frame_count": 12
+          },
+          "492000": {
+            "header_hex": "01000023",
+            "BAR_offsets": [
+              3040,
+              3058
+            ],
+            "frame_count": 1
+          },
+          "492018": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              3040,
+              3058
+            ],
+            "frame_count": 1
+          }
         }
       },
       {
         "image": "AWAKEN_D.SCL",
         "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
         "decoded_streams": 24,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "AWAK_SDC.SCL",
         "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
         "decoded_streams": 20,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "awk1.trd",
         "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
         "decoded_streams": 5,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "awk2.trd",
         "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
         "decoded_streams": 3,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "awk3.trd",
         "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
         "decoded_streams": 0,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "awk4.trd",
         "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
         "decoded_streams": 0,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "awk5.trd",
         "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
         "decoded_streams": 19,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "awk6.trd",
         "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
         "decoded_streams": 16,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "SPACE.SCL",
         "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
         "decoded_streams": 0,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       },
       {
         "image": "MKDEMO2.SCL",
@@ -542,16 +824,320 @@
             "3040": 0,
             "3058": 0
           }
+        },
+        "groups_by_sprite_sequence": {
+          "131163": {
+            "header_hex": "0a000000",
+            "BAR_offsets": [
+              72
+            ],
+            "frame_count": 10
+          },
+          "131307": {
+            "header_hex": "09400000",
+            "BAR_offsets": [
+              216
+            ],
+            "frame_count": 9
+          },
+          "131437": {
+            "header_hex": "09400000",
+            "BAR_offsets": [
+              346
+            ],
+            "frame_count": 9
+          },
+          "131567": {
+            "header_hex": "11000000",
+            "BAR_offsets": [
+              476
+            ],
+            "frame_count": 17
+          },
+          "131809": {
+            "header_hex": "01000012",
+            "BAR_offsets": [
+              718,
+              772
+            ],
+            "frame_count": 1
+          },
+          "131863": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              718,
+              772
+            ],
+            "frame_count": 1
+          },
+          "131827": {
+            "header_hex": "01000012",
+            "BAR_offsets": [
+              736,
+              1244
+            ],
+            "frame_count": 1
+          },
+          "132335": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              736,
+              1244
+            ],
+            "frame_count": 1
+          },
+          "131845": {
+            "header_hex": "01400000",
+            "BAR_offsets": [
+              754
+            ],
+            "frame_count": 1
+          },
+          "131881": {
+            "header_hex": "0d000000",
+            "BAR_offsets": [
+              790
+            ],
+            "frame_count": 13
+          },
+          "132067": {
+            "header_hex": "0d000000",
+            "BAR_offsets": [
+              976
+            ],
+            "frame_count": 13
+          },
+          "132253": {
+            "header_hex": "02400100",
+            "BAR_offsets": [
+              1162
+            ],
+            "frame_count": 2
+          },
+          "132285": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              1194
+            ],
+            "frame_count": 1
+          },
+          "132303": {
+            "header_hex": "02400100",
+            "BAR_offsets": [
+              1212
+            ],
+            "frame_count": 2
+          },
+          "132353": {
+            "header_hex": "02000016",
+            "BAR_offsets": [
+              1262
+            ],
+            "frame_count": 2
+          },
+          "132385": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              1294
+            ],
+            "frame_count": 1
+          },
+          "132403": {
+            "header_hex": "02000016",
+            "BAR_offsets": [
+              1312
+            ],
+            "frame_count": 2
+          },
+          "132435": {
+            "header_hex": "05000000",
+            "BAR_offsets": [
+              1344
+            ],
+            "frame_count": 5
+          },
+          "132509": {
+            "header_hex": "05000000",
+            "BAR_offsets": [
+              1418
+            ],
+            "frame_count": 5
+          },
+          "132583": {
+            "header_hex": "03000012",
+            "BAR_offsets": [
+              1492
+            ],
+            "frame_count": 3
+          },
+          "132629": {
+            "header_hex": "03000012",
+            "BAR_offsets": [
+              1538
+            ],
+            "frame_count": 3
+          },
+          "132675": {
+            "header_hex": "03000012",
+            "BAR_offsets": [
+              1584
+            ],
+            "frame_count": 3
+          },
+          "132721": {
+            "header_hex": "04000000",
+            "BAR_offsets": [
+              1630
+            ],
+            "frame_count": 4
+          },
+          "132781": {
+            "header_hex": "04000000",
+            "BAR_offsets": [
+              1690
+            ],
+            "frame_count": 4
+          },
+          "132841": {
+            "header_hex": "03000018",
+            "BAR_offsets": [
+              1750
+            ],
+            "frame_count": 3
+          },
+          "132887": {
+            "header_hex": "03000018",
+            "BAR_offsets": [
+              1796
+            ],
+            "frame_count": 3
+          },
+          "132933": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              1842
+            ],
+            "frame_count": 1
+          },
+          "132951": {
+            "header_hex": "0100000c",
+            "BAR_offsets": [
+              1860,
+              1878
+            ],
+            "frame_count": 1
+          },
+          "132969": {
+            "header_hex": "0100000d",
+            "BAR_offsets": [
+              1860,
+              1878
+            ],
+            "frame_count": 1
+          },
+          "132987": {
+            "header_hex": "10000000",
+            "BAR_offsets": [
+              1896
+            ],
+            "frame_count": 16
+          },
+          "133215": {
+            "header_hex": "0c000000",
+            "BAR_offsets": [
+              2124,
+              2296
+            ],
+            "frame_count": 12
+          },
+          "133387": {
+            "header_hex": "0c000000",
+            "BAR_offsets": [
+              2124,
+              2296
+            ],
+            "frame_count": 12
+          },
+          "133559": {
+            "header_hex": "10000000",
+            "BAR_offsets": [
+              2468
+            ],
+            "frame_count": 16
+          },
+          "133787": {
+            "header_hex": "0c000000",
+            "BAR_offsets": [
+              2696,
+              2868
+            ],
+            "frame_count": 12
+          },
+          "133959": {
+            "header_hex": "0c000000",
+            "BAR_offsets": [
+              2696,
+              2868
+            ],
+            "frame_count": 12
+          },
+          "134131": {
+            "header_hex": "01000023",
+            "BAR_offsets": [
+              3040,
+              3058
+            ],
+            "frame_count": 1
+          },
+          "134149": {
+            "header_hex": "01000000",
+            "BAR_offsets": [
+              3040,
+              3058
+            ],
+            "frame_count": 1
+          }
         }
       },
       {
         "image": "CITY53.SCL",
         "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
         "decoded_streams": 22,
-        "groups_by_file_base": {}
+        "groups_by_file_base": {},
+        "groups_by_sprite_sequence": {}
       }
     ],
-    "changed_pose_bodies_excluded_by_match": true
+    "changed_pose_bodies_excluded_by_match": true,
+    "sprite_sequence_signatures": 31,
+    "shared_sprite_sequences": [
+      [
+        718,
+        772
+      ],
+      [
+        736,
+        1244
+      ],
+      [
+        1860,
+        1878
+      ],
+      [
+        2124,
+        2296
+      ],
+      [
+        2696,
+        2868
+      ],
+      [
+        3040,
+        3058
+      ]
+    ],
+    "sprite_control_with_changed_header_and_motion": 37,
+    "sprite_sequence_search_requires_original_frame_count_and_sprite_descriptors": true,
+    "sprite_sequence_search_ignores_flags_repeat_next_durations_and_coordinates": true
   },
   "assembly_executed": false
 }

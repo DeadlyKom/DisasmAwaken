@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "static_instruction_and_manual_dependency_classification",
-  "source_script_sha256": "813a836f97aff80c34790ad61e5b5321b7bb015d85851adca0a5fc0432dc96cb",
+  "source_script_sha256": "467e392830a81ff14d56db2f06bd3e114a67e85fc873ce2d2f48a8aeeffa935e",
   "source_control0_sha256": "0e9c04176dfd9adfa0e8eb45a4208c25bf37f4e488755d512cb5fe39a79f34f5",
   "mode_address": 53644,
   "separate_direction_address": 53643,
@@ -552,7 +552,7 @@
       "native_execution_proved": false
     },
     "reference_report": "Tools/Disasm/Reports/BodyPrimaryReferencesInspection.json",
-    "reference_report_sha256": "08ab428d2759d69acd7aea074bd368005a9fcec3c9913b75a2a849b2ebf18193",
+    "reference_report_sha256": "255217d4463f87ed2a4133ae45480b314e6eb8e73cd333abb82ace417067083b",
     "current_modified_code_registry_checked": true,
     "both_writes_require_large_radius_return": true,
     "main_JP_skips_alternate_entry": true,
@@ -1309,10 +1309,10 @@
     "whole_raster_mode_independence_proved": false
   },
   "direct_incoming_flag_routes": {
-    "instructions_physically_checked": 50957,
+    "instructions_physically_checked": 50959,
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-    "functions_registry_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "functions_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
     "direct_edges": [
       {
         "region": "Action",
@@ -1901,7 +1901,7 @@
     "primary_mask_real_caller_proved": false
   },
   "absolute_and_logical_domain": {
-    "original_instructions_checked": 50957,
+    "original_instructions_checked": 50959,
     "absolute_loads_in_all_registered_regions": [
       {
         "region": "Controls",

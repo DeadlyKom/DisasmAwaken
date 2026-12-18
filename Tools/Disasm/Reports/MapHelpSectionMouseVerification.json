@@ -1,0 +1,1581 @@
+{
+  "passed": true,
+  "producer_sha256": "fc554400473a7002b8e62bde331209ff6274e3d9cac1c5b593b2845bdf0a1701",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ROM_sha256": {
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+    "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+  },
+  "loader_harness_sha256": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
+  "underlying_result_sha256": "b49e2a0d3fa4baa3186d6bf992fcbafb1de56b7d45574c81d9a3795332d04001",
+  "actual_BASIC_usr_entry": 23873,
+  "frames": [
+    {
+      "phase": "initial_idle",
+      "ports": [
+        16,
+        176,
+        255
+      ],
+      "instructions": 15417,
+      "cell_owner_key_before_frame": 3,
+      "actual_button_samples": [
+        255
+      ],
+      "release_after_button_samples": null,
+      "pointer": [
+        32,
+        160
+      ],
+      "active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "draw_list": [
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        }
+      ]
+    },
+    {
+      "phase": "initial_press_button",
+      "ports": [
+        2,
+        174,
+        253
+      ],
+      "instructions": 43958,
+      "cell_owner_key_before_frame": 9,
+      "actual_button_samples": [
+        253,
+        253,
+        253
+      ],
+      "release_after_button_samples": null,
+      "pointer": [
+        4,
+        164
+      ],
+      "active": 255,
+      "active_key": 9,
+      "callback": 31378,
+      "draw_list": [
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        },
+        {
+          "pointer": 31390,
+          "key": 9
+        }
+      ]
+    },
+    {
+      "phase": "hold_before_release",
+      "ports": [
+        66,
+        218,
+        253
+      ],
+      "instructions": 11297,
+      "cell_owner_key_before_frame": 45,
+      "actual_button_samples": [
+        253
+      ],
+      "release_after_button_samples": null,
+      "pointer": [
+        132,
+        76
+      ],
+      "active": 255,
+      "active_key": 9,
+      "callback": 31378,
+      "draw_list": [
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        },
+        {
+          "pointer": 31390,
+          "key": 9
+        }
+      ]
+    },
+    {
+      "phase": "first_press_chord",
+      "ports": [
+        66,
+        218,
+        252
+      ],
+      "instructions": 101472,
+      "cell_owner_key_before_frame": 45,
+      "actual_button_samples": [
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        255,
+        255
+      ],
+      "release_after_button_samples": 8,
+      "pointer": [
+        132,
+        76
+      ],
+      "active": 0,
+      "active_key": 9,
+      "callback": 39512,
+      "draw_list": [
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 27048,
+          "key": 23
+        },
+        {
+          "pointer": 27227,
+          "key": 22
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        }
+      ]
+    },
+    {
+      "phase": "release_after_first_chord",
+      "ports": [
+        66,
+        218,
+        255
+      ],
+      "instructions": 421285,
+      "cell_owner_key_before_frame": 45,
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "release_after_button_samples": null,
+      "pointer": [
+        132,
+        76
+      ],
+      "active": 0,
+      "active_key": 9,
+      "callback": 39512,
+      "draw_list": [
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 27048,
+          "key": 23
+        },
+        {
+          "pointer": 27227,
+          "key": 22
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        }
+      ]
+    },
+    {
+      "phase": "idle_after_first_chord",
+      "ports": [
+        66,
+        218,
+        255
+      ],
+      "instructions": 15076,
+      "cell_owner_key_before_frame": 45,
+      "actual_button_samples": [
+        255
+      ],
+      "release_after_button_samples": null,
+      "pointer": [
+        132,
+        76
+      ],
+      "active": 0,
+      "active_key": 9,
+      "callback": 39512,
+      "draw_list": [
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 27048,
+          "key": 23
+        },
+        {
+          "pointer": 27227,
+          "key": 22
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        }
+      ]
+    },
+    {
+      "phase": "idle_after_first_chord",
+      "ports": [
+        66,
+        218,
+        255
+      ],
+      "instructions": 15171,
+      "cell_owner_key_before_frame": 45,
+      "actual_button_samples": [
+        255
+      ],
+      "release_after_button_samples": null,
+      "pointer": [
+        132,
+        76
+      ],
+      "active": 0,
+      "active_key": 9,
+      "callback": 39512,
+      "draw_list": [
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 27048,
+          "key": 23
+        },
+        {
+          "pointer": 27227,
+          "key": 22
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        }
+      ]
+    },
+    {
+      "phase": "idle_after_first_chord",
+      "ports": [
+        66,
+        218,
+        255
+      ],
+      "instructions": 15023,
+      "cell_owner_key_before_frame": 45,
+      "actual_button_samples": [
+        255
+      ],
+      "release_after_button_samples": null,
+      "pointer": [
+        132,
+        76
+      ],
+      "active": 0,
+      "active_key": 9,
+      "callback": 39512,
+      "draw_list": [
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 27048,
+          "key": 23
+        },
+        {
+          "pointer": 27227,
+          "key": 22
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        }
+      ]
+    }
+  ],
+  "callbacks": [
+    {
+      "callback_PC": 40586,
+      "callback": 31378,
+      "callback_SP": 24559,
+      "close_caller_return": 52222,
+      "incoming_DE": 45,
+      "saved_HL": 31051,
+      "mouse_input": {
+        "phase": "first_press_chord",
+        "frame": 4,
+        "ports": [
+          66,
+          218,
+          252
+        ],
+        "release_after_button_samples": 8
+      },
+      "MainLoop_close_input": null,
+      "active_key": 9,
+      "list_before_callback": [
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        },
+        {
+          "pointer": 31390,
+          "key": 9
+        }
+      ],
+      "entered_original_callback": true,
+      "close_return_SP": 24565,
+      "list_after_callback": [
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        },
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 27048,
+          "key": 23
+        },
+        {
+          "pointer": 27227,
+          "key": 22
+        }
+      ],
+      "returned_to_RepaintItemCore": true
+    }
+  ],
+  "repaints": [
+    {
+      "selected_key": 45,
+      "incoming_HL": 31051,
+      "mouse_input": {
+        "phase": "first_press_chord",
+        "frame": 4,
+        "ports": [
+          66,
+          218,
+          252
+        ],
+        "release_after_button_samples": 8
+      },
+      "list_before_move": [
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        },
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 27048,
+          "key": 23
+        },
+        {
+          "pointer": 27227,
+          "key": 22
+        }
+      ],
+      "Append": false,
+      "returned_DrawHandler": 31061,
+      "expected_DrawHandler": 31061,
+      "list_after_move": [
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 27048,
+          "key": 23
+        },
+        {
+          "pointer": 27227,
+          "key": 22
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        }
+      ],
+      "move_Z": false
+    }
+  ],
+  "observed_CloseActiveItem_caller_returns": [
+    52222
+  ],
+  "callback_returned_to_RepaintItemCore": true,
+  "prepared_Repaint_callback_chain_reached": null,
+  "input_profile": "first_press_chord",
+  "welcome_target_selected_from_actual_owner_map": {
+    "cell": [
+      16,
+      9
+    ],
+    "pixels": [
+      132,
+      76
+    ],
+    "ports": [
+      66,
+      218
+    ]
+  },
+  "activation_target_selected_from_actual_owner_map": {
+    "key": 9,
+    "ports": [
+      2,
+      174
+    ],
+    "pixels": [
+      4,
+      164
+    ]
+  },
+  "activation_key": 9,
+  "observed_callback_target": 31378,
+  "map_button_visible_cells_before_extra_profile": null,
+  "actual_installer_calls": [
+    {
+      "mouse_input": {
+        "phase": "initial_press_button",
+        "frame": 2,
+        "ports": [
+          2,
+          174,
+          253
+        ],
+        "release_after_button_samples": null
+      },
+      "DE": 9,
+      "HL": 31378
+    }
+  ],
+  "actual_map_installer_calls": null,
+  "map_button_reactivated_in_extra_profile": null,
+  "original_BASIC_intro_station_boot_and_UI_executed": true,
+  "trdos_calls_substituted": false,
+  "UI_phase_only_mouse_ports_changed": true,
+  "UI_SP_callback_list_and_wrapper_indices_not_assigned_by_observer": true,
+  "original_station_ISR_used_for_modelled_interrupts": true,
+  "UI_ISR_entries": 61,
+  "all_mouse_inputs_callbacks_or_IRQ_schedules_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "help_bank_trace": {
+    "loaded_sector_bytes": 6144,
+    "frames": 8,
+    "bank": 7,
+    "help_window_start": 56064,
+    "former_photos_start": 59136,
+    "help_sector_end_exclusive": 62208,
+    "read_count": 12236,
+    "former_photo_range_reads": 1238,
+    "former_photo_range_read_sites": {
+      "48556": 817,
+      "44455": 421
+    },
+    "reads_past_loaded_help": 0,
+    "former_photo_range_writes": 0,
+    "former_photo_range_contents_unchanged": true,
+    "sites": [
+      {
+        "access": "read",
+        "pc": 41880,
+        "first": 58236,
+        "last": 58338,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 44455,
+        "first": 58339,
+        "last": 59556,
+        "unique_addresses": 1218,
+        "count": 1218
+      },
+      {
+        "access": "read",
+        "pc": 44586,
+        "first": 58339,
+        "last": 58627,
+        "unique_addresses": 289,
+        "count": 289
+      },
+      {
+        "access": "read",
+        "pc": 48392,
+        "first": 58237,
+        "last": 58337,
+        "unique_addresses": 101,
+        "count": 101
+      },
+      {
+        "access": "read",
+        "pc": 48556,
+        "first": 58339,
+        "last": 59574,
+        "unique_addresses": 1236,
+        "count": 3418
+      },
+      {
+        "access": "read",
+        "pc": 56064,
+        "first": 56064,
+        "last": 56065,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56066,
+        "first": 56066,
+        "last": 56068,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56069,
+        "first": 56069,
+        "last": 56071,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56072,
+        "first": 56072,
+        "last": 56074,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56075,
+        "first": 56075,
+        "last": 56075,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56076,
+        "first": 56076,
+        "last": 56078,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56079,
+        "first": 56079,
+        "last": 56082,
+        "unique_addresses": 4,
+        "count": 4
+      },
+      {
+        "access": "read",
+        "pc": 56083,
+        "first": 56083,
+        "last": 56085,
+        "unique_addresses": 3,
+        "count": 162
+      },
+      {
+        "access": "read",
+        "pc": 56086,
+        "first": 56086,
+        "last": 56088,
+        "unique_addresses": 3,
+        "count": 162
+      },
+      {
+        "access": "read",
+        "pc": 56089,
+        "first": 56089,
+        "last": 56090,
+        "unique_addresses": 2,
+        "count": 108
+      },
+      {
+        "access": "read",
+        "pc": 56091,
+        "first": 56091,
+        "last": 56092,
+        "unique_addresses": 2,
+        "count": 108
+      },
+      {
+        "access": "read",
+        "pc": 56093,
+        "first": 56093,
+        "last": 56094,
+        "unique_addresses": 2,
+        "count": 108
+      },
+      {
+        "access": "read",
+        "pc": 56095,
+        "first": 56095,
+        "last": 56097,
+        "unique_addresses": 3,
+        "count": 162
+      },
+      {
+        "access": "read",
+        "pc": 56098,
+        "first": 56098,
+        "last": 56098,
+        "unique_addresses": 1,
+        "count": 54
+      },
+      {
+        "access": "read",
+        "pc": 56099,
+        "first": 56098,
+        "last": 56101,
+        "unique_addresses": 4,
+        "count": 163
+      },
+      {
+        "access": "read",
+        "pc": 56102,
+        "first": 56102,
+        "last": 56102,
+        "unique_addresses": 1,
+        "count": 54
+      },
+      {
+        "access": "read",
+        "pc": 56103,
+        "first": 56103,
+        "last": 56103,
+        "unique_addresses": 1,
+        "count": 54
+      },
+      {
+        "access": "read",
+        "pc": 56104,
+        "first": 56104,
+        "last": 56106,
+        "unique_addresses": 3,
+        "count": 160
+      },
+      {
+        "access": "read",
+        "pc": 56107,
+        "first": 56107,
+        "last": 56107,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56108,
+        "first": 56108,
+        "last": 56109,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56110,
+        "first": 56110,
+        "last": 56112,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56113,
+        "first": 56113,
+        "last": 56113,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56114,
+        "first": 56114,
+        "last": 56115,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56116,
+        "first": 56116,
+        "last": 56116,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56117,
+        "first": 56117,
+        "last": 56117,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56118,
+        "first": 56118,
+        "last": 56118,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56119,
+        "first": 56119,
+        "last": 56119,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56120,
+        "first": 56120,
+        "last": 56120,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56121,
+        "first": 56121,
+        "last": 56121,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56122,
+        "first": 56122,
+        "last": 56123,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56124,
+        "first": 56124,
+        "last": 56124,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56125,
+        "first": 56125,
+        "last": 56125,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56126,
+        "first": 56126,
+        "last": 58234,
+        "unique_addresses": 1941,
+        "count": 5817
+      },
+      {
+        "access": "read",
+        "pc": 56128,
+        "first": 56128,
+        "last": 56128,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56129,
+        "first": 56129,
+        "last": 56129,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56130,
+        "first": 56130,
+        "last": 56132,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56133,
+        "first": 56133,
+        "last": 56136,
+        "unique_addresses": 4,
+        "count": 4
+      },
+      {
+        "access": "read",
+        "pc": 56137,
+        "first": 56137,
+        "last": 56137,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56138,
+        "first": 56138,
+        "last": 56140,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56141,
+        "first": 56141,
+        "last": 56141,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56142,
+        "first": 56142,
+        "last": 56188,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56143,
+        "first": 56143,
+        "last": 56143,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56144,
+        "first": 56144,
+        "last": 56189,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56145,
+        "first": 56145,
+        "last": 56145,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56146,
+        "first": 56146,
+        "last": 56146,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56147,
+        "first": 56147,
+        "last": 56147,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56148,
+        "first": 56148,
+        "last": 56150,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56155,
+        "first": 56155,
+        "last": 56155,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56156,
+        "first": 56156,
+        "last": 56158,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56159,
+        "first": 56159,
+        "last": 56161,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56162,
+        "first": 56162,
+        "last": 56164,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56165,
+        "first": 56165,
+        "last": 56165,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56166,
+        "first": 56166,
+        "last": 56168,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56169,
+        "first": 56169,
+        "last": 56171,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56172,
+        "first": 56172,
+        "last": 56173,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56174,
+        "first": 56174,
+        "last": 56175,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56176,
+        "first": 56176,
+        "last": 56177,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56178,
+        "first": 56178,
+        "last": 56179,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56180,
+        "first": 56180,
+        "last": 56180,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56181,
+        "first": 56181,
+        "last": 56181,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "read",
+        "pc": 56182,
+        "first": 56182,
+        "last": 56183,
+        "unique_addresses": 2,
+        "count": 2
+      },
+      {
+        "access": "read",
+        "pc": 56184,
+        "first": 56184,
+        "last": 56186,
+        "unique_addresses": 3,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "pc": 56187,
+        "first": 56187,
+        "last": 56187,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "write",
+        "pc": 56083,
+        "first": 56188,
+        "last": 56294,
+        "unique_addresses": 54,
+        "count": 54
+      },
+      {
+        "access": "write",
+        "pc": 56086,
+        "first": 56189,
+        "last": 56295,
+        "unique_addresses": 54,
+        "count": 54
+      },
+      {
+        "access": "write",
+        "pc": 56122,
+        "first": 56296,
+        "last": 56296,
+        "unique_addresses": 1,
+        "count": 1
+      },
+      {
+        "access": "write",
+        "pc": 56126,
+        "first": 56297,
+        "last": 58235,
+        "unique_addresses": 1939,
+        "count": 1939
+      }
+    ]
+  },
+  "help_map_section": {
+    "pixel": [
+      12,
+      20
+    ],
+    "frames": [
+      {
+        "buttons": 255,
+        "hovered_row": 255,
+        "selector": 0,
+        "selector_writes": [],
+        "caption_reads": 0
+      },
+      {
+        "buttons": 253,
+        "hovered_row": 255,
+        "selector": 0,
+        "selector_writes": [],
+        "caption_reads": 0
+      },
+      {
+        "buttons": 255,
+        "hovered_row": 1,
+        "selector": 0,
+        "selector_writes": [],
+        "caption_reads": 0
+      },
+      {
+        "buttons": 255,
+        "hovered_row": 1,
+        "selector": 0,
+        "selector_writes": [],
+        "caption_reads": 0
+      },
+      {
+        "buttons": 255,
+        "hovered_row": 1,
+        "selector": 0,
+        "selector_writes": [],
+        "caption_reads": 0
+      },
+      {
+        "buttons": 253,
+        "hovered_row": 255,
+        "selector": 1,
+        "selector_writes": [
+          56151
+        ],
+        "caption_reads": 65
+      },
+      {
+        "buttons": 255,
+        "hovered_row": 1,
+        "selector": 1,
+        "selector_writes": [],
+        "caption_reads": 0
+      },
+      {
+        "buttons": 255,
+        "hovered_row": 1,
+        "selector": 1,
+        "selector_writes": [],
+        "caption_reads": 0
+      },
+      {
+        "buttons": 255,
+        "hovered_row": 1,
+        "selector": 1,
+        "selector_writes": [],
+        "caption_reads": 0
+      }
+    ],
+    "caption_address": 59932,
+    "caption_length": 65,
+    "phrase_rendered": true,
+    "additional_disk_reads": false
+  }
+}

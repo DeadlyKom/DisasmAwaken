@@ -23,6 +23,11 @@ REPLACEMENTS = {
     'DrawFinalTextureFrame': {'LD HL, #662C': 'LD HL, @IntroFinalTexturePhases.First',
                              'LD BC, #6632': 'LD BC, @IntroFinalTexturePhases.Second'},
     'BuildAlternatingTexture': {'LD HL, #6663': 'LD HL, @IntroAlternatingLookup.P00'},
+    'BuildTextureLookup': {'LD (#6786), HL': 'LD (@IntroLookupState.ParameterPtr), HL',
+                           'LD (#678E), A': 'LD (@IntroLookupState.IndexOpcode), A',
+                           'LD (#6793), HL': 'LD (@IntroLookupState.CoordStep), HL',
+                           'LD (#6793), DE': 'LD (@IntroLookupState.CoordStep), DE',
+                           'LD (#679E), HL': 'LD (@IntroLookupState.CoordOrigin), HL'},
     'BuildAttributeWriter': {'LD HL, #6993': 'LD HL, @IntroAttributeNibbleSeeds.A0'},
     'InitializeColumnEffect': {'LD HL, #6B73': 'LD HL, @IntroColumnTailSamples.P00',
                                'LD (#6993), A': 'LD (@IntroAttributeNibbleSeeds.A0), A'},
@@ -42,6 +47,8 @@ def render(block, raw):
     lines = ['                module Intro' + module,
              '                ; Документация [параметры вступления](../../../Docs/IntroPhysicalParameters.md)',
              f'                assert $ == #{origin:04X}']
+    if module == 'AlternatingLookup':
+        lines.append('                ; при исходных координатах P00..P3E определяют вторые байты пар готовой текстуры')
     labels = {}
 
     def add(name, instruction, note, index):
@@ -97,10 +104,19 @@ def parse(block, text):
     return bytes(int(value, 16) for value in values)
 
 
+LOOKUP_OPERANDS = {
+    0x6785: ('ParameterPtr', 'операнд LD HL, nn, адрес следующего отсчёта'),
+    0x678D: ('IndexOpcode', 'байт после FD, выбирает присваивание или увеличение IYL'),
+    0x6792: ('CoordStep', 'операнд LD DE, nn, шаг накопления координаты'),
+    0x679D: ('CoordOrigin', 'операнд LD HL, nn, начальная сумма очередной последовательности'),
+}
+
+
 def name_operands(region, function_address, operation):
     if region != 'Intro':
         return operation
     functions = {0x6500: 'InitializeIntro', 0x65B7: 'LoadStation', 0x661E: 'DrawFinalTextureFrame', 0x6638: 'BuildAlternatingTexture',
+                 0x6763: 'BuildTextureLookup',
                  0x692D: 'BuildAttributeWriter', 0x6AC1: 'InitializeColumnEffect',
                  0x6C9C: 'InitializeLookupEffect', 0x6C21: 'AdvanceTextureScale'}
     return REPLACEMENTS.get(functions.get(function_address), {}).get(operation, operation)

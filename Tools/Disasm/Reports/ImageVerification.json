@@ -271,5 +271,19 @@
       "allocated_length": 12288,
       "sha256": "6e5a9a6b502ef74d855523ad69307ae0eef284d301ae52e5522005a7ed30b77b"
     }
-  ]
+  ],
+  "static_packing_plan": {
+    "SAVETRD_units": 45,
+    "active_units": 41,
+    "archived_units": 4,
+    "original_layout_components": 5,
+    "disk_bytes_covered": 655360,
+    "builder_lengths_and_order_checked": true,
+    "layout_component_bytes_match_original": true,
+    "active_file_fragment_bindings_checked": 2498,
+    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+    "archive_driver_includes_checked": 4,
+    "archived_offsets_and_original_sector_hashes_checked": true,
+    "assembly_performed": false
+  }
 }

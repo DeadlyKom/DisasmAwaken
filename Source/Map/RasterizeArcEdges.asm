@@ -43,7 +43,7 @@
                 ; выбор верхней либо нижней границы начальной строки для левого края
 Entry:          LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.CheckLeftLower                     ; переход, если RasterDown ненулевой, проверить нижнюю начальную строку
+                JR NZ, .CheckLeftLower                                          ; переход, если RasterDown ненулевой, проверить нижнюю начальную строку
 
                 PUSH HL
                 LD A, L
@@ -55,12 +55,12 @@ Entry:          LD A, (MapState.RasterDown)
                 SBC HL, DE
                 LD E, A
                 POP HL
-                JR NZ, Map.RasterizeArcEdges.SaveLeftFrame                      ; переход, если строка не равна верхней границе, начать левый проход
+                JR NZ, .SaveLeftFrame                                           ; переход, если строка не равна верхней границе, начать левый проход
 
-                JR Map.RasterizeArcEdges.ReturnLeftAF
+                JR .ReturnLeftAF
 
                 ; проверка адреса начальной строки по исключённой нижней границе
-CheckLeftLower: PUSH HL
+.CheckLeftLower PUSH HL
                 LD A, L
                 AND #E0
                 LD L, A
@@ -70,15 +70,15 @@ CheckLeftLower: PUSH HL
                 SBC HL, DE
                 LD E, A
                 POP HL
-                JR NZ, Map.RasterizeArcEdges.SaveLeftFrame                      ; переход, если строка не равна исключённой нижней границе, начать левый проход
+                JR NZ, .SaveLeftFrame                                           ; переход, если строка не равна исключённой нижней границе, начать левый проход
 
-ReturnLeftAF:   POP AF
+.ReturnLeftAF   POP AF
                 RET
 
                 ; сохранение SP внешнего кадра перед рисованием левого края
-SaveLeftFrame:  LD (MapState.RasterStack), SP
+.SaveLeftFrame  LD (MapState.RasterStack), SP
                 ; инверсия пикселя левого края в вертикальном режиме
-LeftVertical:   LD D, L
+.LeftVertical   LD D, L
                 LD L, E
                 LD A, B
                 XOR (HL)
@@ -86,94 +86,94 @@ LeftVertical:   LD D, L
                 LD L, D
                 LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.StepLeftDown                       ; переход, если RasterDown ненулевой, перейти на строку ниже
+                JR NZ, .StepLeftDown                                            ; переход, если RasterDown ненулевой, перейти на строку ниже
 
                 CALL Map.PreviousRasterRow.Entry
-                JR Map.RasterizeArcEdges.LeftYStep
+                JR .LeftYStep
 
-StepLeftDown:   CALL Map.NextRasterRow.Entry
+.StepLeftDown   CALL Map.NextRasterRow.Entry
                 ; расчёт error+DE'+новое DE' после увеличения только E'
-LeftYStep:      EXX
+.LeftYStep      EXX
                 ADD HL, DE
                 INC E
                 ADD HL, DE
                 BIT 7, H
                 EXX
-                JR NZ, Map.RasterizeArcEdges.LeftVertical                       ; переход, если error отрицателен после шага Y, продолжить левую вертикаль
+                JR NZ, .LeftVertical                                            ; переход, если error отрицателен после шага Y, продолжить левую вертикаль
 
                 RRC B
-                JR C, Map.RasterizeArcEdges.CrossLeftLimit                      ; переход, если левая маска перешла границу байта, увеличить E
+                JR C, .CrossLeftLimit                                           ; переход, если левая маска перешла границу байта, увеличить E
 
                 ; расчёт первого слагаемого шага X и увеличение только C' перед проверкой предела A'
-LeftXStep:      EXX
+.LeftXStep      EXX
                 ADD HL, BC
                 INC C
                 EX AF, AF'
                 CP C
-                JR Z, Map.RasterizeArcEdges.JoinBothVert                        ; переход, если C' равен пределу A', подключить второй край после первого слагаемого X
+                JR Z, .JoinBothVert                                             ; переход, если C' равен пределу A', подключить второй край после первого слагаемого X
 
                 EX AF, AF'
                 ADD HL, BC
                 BIT 7, H
                 EXX
-                JR NZ, Map.RasterizeArcEdges.LeftVertical                       ; переход, если error отрицателен после шага X, продолжить левую вертикаль
+                JR NZ, .LeftVertical                                            ; переход, если error отрицателен после шага X, продолжить левую вертикаль
 
-                JR Map.RasterizeArcEdges.LeftHorizontal
+                JR .LeftHorizontal
 
                 ; перенос левого маски в соседний байт и проверка пересечения фиксированной колонки
-CrossLeftLimit: INC E
+.CrossLeftLimit INC E
                 LD A, L
                 SUB E
-                JR C, Map.RasterizeArcEdges.RestoreLeftAF                       ; переход, если левый байт стал больше фиксированного правого, завершить проход
+                JR C, .RestoreLeftAF                                            ; переход, если левый байт стал больше фиксированного правого, завершить проход
 
-                JR Map.RasterizeArcEdges.LeftXStep
+                JR .LeftXStep
 
                 ; восстановление рабочего AF перед общим завершением вертикального шага X двух краёв
-JoinBothVert:   EX AF, AF'
-                JP Map.RasterizeArcEdges.CompleteXStep
+.JoinBothVert   EX AF, AF'
+                JP Map.RasterizeArcEdges.BothEdges.CompleteXStep
 
                 ; восстановление рабочего AF перед общим завершением горизонтального шага X двух краёв
-JoinBothHorz:   EX AF, AF'
-                JP Map.RasterizeArcEdges.EndHorzXStep
+.JoinBothHorz   EX AF, AF'
+                JP Map.RasterizeArcEdges.BothEdges.EndHorzXStep
 
                 ; возврат к внешнему кадру, при нулевом C' общий набор может оставаться обменённым через EXX
-RestoreLeftAF:  LD SP, (MapState.RasterStack)
+.RestoreLeftAF  LD SP, (MapState.RasterStack)
                 POP AF
                 RET
 
                 ; перенос маски левого края в горизонтальном режиме и проверка выхода за фиксированный байт
-LeftLimitHorz:  INC E
+.LeftLimitHorz  INC E
                 LD A, L
                 SUB E
-                JR C, Map.RasterizeArcEdges.RestoreLeftAF                       ; переход, если левый байт стал больше фиксированного правого, завершить проход
+                JR C, .RestoreLeftAF                                            ; переход, если левый байт стал больше фиксированного правого, завершить проход
 
-                JR Map.RasterizeArcEdges.LeftHorzXStep
+                JR .LeftHorzXStep
 
                 ; инверсия следующего пикселя левого края в той же строке
-LeftHorizontal: LD D, L
+.LeftHorizontal LD D, L
                 LD L, E
                 LD A, B
                 XOR (HL)
                 LD (HL), A
                 LD L, D
                 RRC B
-                JR C, Map.RasterizeArcEdges.LeftLimitHorz                       ; переход, если левая маска перешла границу байта, проверить фиксированную колонку
+                JR C, .LeftLimitHorz                                            ; переход, если левая маска перешла границу байта, проверить фиксированную колонку
 
                 ; расчёт приращения X, нулевой C' завершает проход ещё до восстановления основного набора
-LeftHorzXStep:  EXX
+.LeftHorzXStep  EXX
                 ADD HL, BC
                 INC C
-                JR Z, Map.RasterizeArcEdges.RestoreLeftAF                       ; переход, если C' обернулся в ноль, завершить с обменёнными общими парами
+                JR Z, .RestoreLeftAF                                            ; переход, если C' обернулся в ноль, завершить с обменёнными общими парами
 
                 EX AF, AF'
                 CP C
-                JR Z, Map.RasterizeArcEdges.JoinBothHorz                        ; переход, если C' равен пределу A', подключить второй край в горизонтальном режиме
+                JR Z, .JoinBothHorz                                             ; переход, если C' равен пределу A', подключить второй край в горизонтальном режиме
 
                 EX AF, AF'
                 ADD HL, BC
                 BIT 7, H
                 EXX
-                JR Z, Map.RasterizeArcEdges.LeftHorizontal                      ; переход, если error неотрицателен, продолжить левое сближение в той же строке
+                JR Z, .LeftHorizontal                                           ; переход, если error неотрицателен, продолжить левое сближение в той же строке
 
                 EXX
                 ADD HL, DE
@@ -182,23 +182,23 @@ LeftHorzXStep:  EXX
                 EXX
                 LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.MoveLeftDown                       ; переход, если RasterDown ненулевой, выполнить следующий шаг строки вниз
+                JR NZ, .MoveLeftDown                                            ; переход, если RasterDown ненулевой, выполнить следующий шаг строки вниз
 
                 CALL Map.PreviousRasterRow.Entry
-                JR Map.RasterizeArcEdges.LeftHorizontal
+                JR .LeftHorizontal
 
-MoveLeftDown:   CALL Map.NextRasterRow.Entry
-                JR Map.RasterizeArcEdges.LeftHorizontal
+.MoveLeftDown   CALL Map.NextRasterRow.Entry
+                JR .LeftHorizontal
 
                 ; проверка порядка младших байтов левого E и правого L краёв перед двухкраевым проходом
 BothEdges:      LD A, E
                 SUB L
-                JR NC, Map.RasterizeArcEdges.ReturnSavedAF                      ; переход, если левый байт не раньше правого, вернуть сохранённый AF без рисования
+                JR NC, .ReturnSavedAF                                           ; переход, если левый байт не раньше правого, вернуть сохранённый AF без рисования
 
                 ; выбор границы начальной строки по направлению растрового прохода
                 LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.CheckLower                         ; переход, если RasterDown ненулевой, проверить исключённую нижнюю строку
+                JR NZ, .CheckLower                                              ; переход, если RasterDown ненулевой, проверить исключённую нижнюю строку
 
                 ; проверка верхней строки по адресу без колонки с временным сохранением правого края
                 PUSH HL
@@ -211,12 +211,12 @@ BothEdges:      LD A, E
                 SBC HL, DE
                 LD E, A
                 POP HL
-                JR NZ, Map.RasterizeArcEdges.SaveBothFrame                      ; переход, если начальная строка отличается от верхней границы, начать проход
+                JR NZ, .SaveBothFrame                                           ; переход, если начальная строка отличается от верхней границы, начать проход
 
-                JR Map.RasterizeArcEdges.ReturnSavedAF
+                JR .ReturnSavedAF
 
                 ; проверка нижней строки по адресу без колонки с сохранением младшего адреса левого края
-CheckLower:     PUSH HL
+.CheckLower     PUSH HL
                 LD A, L
                 AND #E0
                 LD L, A
@@ -226,16 +226,16 @@ CheckLower:     PUSH HL
                 SBC HL, DE
                 LD E, A
                 POP HL
-                JR NZ, Map.RasterizeArcEdges.SaveBothFrame                      ; переход, если начальная строка отличается от исключённой нижней, начать проход
+                JR NZ, .SaveBothFrame                                           ; переход, если начальная строка отличается от исключённой нижней, начать проход
 
                 ; восстановление AF внешнего входа, лежащего перед настоящим адресом возврата
-ReturnSavedAF:  POP AF
+.ReturnSavedAF  POP AF
                 RET
 
                 ; сохранение SP кадра для нелокальных выходов строковых помощников и закрывающих масок
-SaveBothFrame:  LD (MapState.RasterStack), SP
+.SaveBothFrame  LD (MapState.RasterStack), SP
                 ; инверсия пикселя правого края в вертикальном режиме рекурсии
-BothVertical:   LD A, C
+.BothVertical   LD A, C
                 XOR (HL)
                 LD (HL), A
                 ; выбор адреса левого края и инверсия его пикселя без потери правого адреса
@@ -248,48 +248,48 @@ BothVertical:   LD A, C
                 ; выбор следующей пиксельной строки по RasterDown
                 LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.StepBothDown                       ; переход, если RasterDown ненулевой, двигать оба края вниз
+                JR NZ, .StepBothDown                                            ; переход, если RasterDown ненулевой, двигать оба края вниз
 
                 CALL Map.PreviousRasterRow.Entry
-                JR Map.RasterizeArcEdges.AddVerticalStep
+                JR .AddVStep
 
-StepBothDown:   CALL Map.NextRasterRow.Entry
+.StepBothDown   CALL Map.NextRasterRow.Entry
                 ; расчёт нового error как error+y+(y+1), увеличение y хранится в E'
-AddVerticalStep:EXX
+.AddVStep       EXX
                 ADD HL, DE
                 INC E
                 ADD HL, DE
                 BIT 7, H
                 EXX
-                JP NZ, Map.RasterizeArcEdges.BothVertical                       ; переход, если обновлённый 16-битный error отрицателен, оставить X и рисовать новую строку
+                JP NZ, .BothVertical                                            ; переход, если обновлённый 16-битный error отрицателен, оставить X и рисовать новую строку
 
                 ; расчёт маски следующего левого пикселя, X увеличивается на один
                 RRC B
-                JR C, Map.RasterizeArcEdges.CrossLeftByte                       ; переход, если левая маска прошла младший бит, увеличить адрес её байта
+                JR C, .CrossLeftByte                                            ; переход, если левая маска прошла младший бит, увеличить адрес её байта
 
                 ; расчёт маски следующего правого пикселя, X уменьшается на один
-RotateRight:    RLC C
-                JR C, Map.RasterizeArcEdges.CrossRightByte                      ; переход, если правая маска прошла старший бит, уменьшить адрес её байта
+.RotateRight    RLC C
+                JR C, .CrossRightByte                                           ; переход, если правая маска прошла старший бит, уменьшить адрес её байта
 
                 ; расчёт нового error как error+x+(x+1), увеличение x хранится в C'
-BeginXStep:     EXX
+.BeginXStep     EXX
                 ADD HL, BC
                 INC C
                 ; завершение приращения error вторым слагаемым после увеличения x
-CompleteXStep:  ADD HL, BC
+.CompleteXStep  ADD HL, BC
                 BIT 7, H
                 EXX
-                JP NZ, Map.RasterizeArcEdges.BothVertical                       ; переход, если error отрицателен после шага X, продолжить вертикальный режим
+                JP NZ, .BothVertical                                            ; переход, если error отрицателен после шага X, продолжить вертикальный режим
 
                 ; переход к сближению краёв в пределах текущей строки при неотрицательном error
-                JP Map.RasterizeArcEdges.BothHorizontal
+                JP .BothHorizontal
 
                 ; увеличение адреса левого байта после переноса одноразрядной маски
-CrossLeftByte:  INC E
+.CrossLeftByte  INC E
                 LD A, L
                 ; проверка встречи байтов после переноса левого края
                 SUB E
-                JP NZ, Map.RasterizeArcEdges.RotateRight                        ; переход, если адреса байтов различаются, обработать правую маску
+                JP NZ, .RotateRight                                             ; переход, если адреса байтов различаются, обработать правую маску
 
                 ; восстановление внешнего кадра при встрече байтов в вертикальном режиме без закрывающей маски
                 LD SP, (MapState.RasterStack)
@@ -297,36 +297,36 @@ CrossLeftByte:  INC E
                 RET
 
                 ; уменьшение адреса правого байта и проверка встречи с левым
-CrossRightByte: DEC L
+.CrossRightByte DEC L
                 LD A, L
                 SUB E
-                JP NZ, Map.RasterizeArcEdges.BeginXStep                         ; переход, если адреса байтов различаются, обновить ошибку шага X
+                JP NZ, .BeginXStep                                              ; переход, если адреса байтов различаются, обновить ошибку шага X
 
                 ; восстановление SP сохранённого внешнего кадра перед POP AF и настоящим RET
-RestoreFrame:   LD SP, (MapState.RasterStack)
+.RestoreFrame   LD SP, (MapState.RasterStack)
                 POP AF
                 RET
 
                 ; увеличение адреса левого байта в горизонтальном режиме и проверка встречи
-CrossLeftHorz:  INC E
+.CrossLeftHorz  INC E
                 LD A, L
                 SUB E
-                JP NZ, Map.RasterizeArcEdges.RotateRightHorz                    ; переход, если байты ещё различаются, продолжить поворот правой маски
+                JP NZ, .RotateRightH                                            ; переход, если байты ещё различаются, продолжить поворот правой маски
 
                 ; закрытие младшего хвоста общего байта при встрече после левого переноса
-                JR Map.RasterizeArcEdges.CloseLowTail
+                JR .CloseLowTail
 
                 ; уменьшение адреса правого байта в горизонтальном режиме и проверка встречи
-CrossRightHorz: DEC L
+.CrossRightHorz DEC L
                 LD A, L
                 SUB E
-                JP NZ, Map.RasterizeArcEdges.BeginHorzXStep                     ; переход, если байты ещё различаются, продолжить приращение ошибки X
+                JP NZ, .BeginHorzXStep                                          ; переход, если байты ещё различаются, продолжить приращение ошибки X
 
                 ; закрытие старшего хвоста общего байта при встрече после правого переноса
-                JR Map.RasterizeArcEdges.CloseHighTail
+                JR .CloseHighTail
 
                 ; инверсия правого пикселя при сближении краёв в одной строке
-BothHorizontal: LD A, C
+.BothHorizontal LD A, C
                 XOR (HL)
                 LD (HL), A
                 ; инверсия левого пикселя и восстановление правого младшего адреса
@@ -338,23 +338,23 @@ BothHorizontal: LD A, C
                 LD L, D
                 ; расчёт следующей левой маски для уменьшения расстояния между краями
                 RRC B
-                JR C, Map.RasterizeArcEdges.CrossLeftHorz                       ; переход, если левая маска перешла границу байта, проверить встречу и младший хвост
+                JR C, .CrossLeftHorz                                            ; переход, если левая маска перешла границу байта, проверить встречу и младший хвост
 
                 ; расчёт следующей правой маски в горизонтальном режиме
-RotateRightHorz:RLC C
-                JR C, Map.RasterizeArcEdges.CrossRightHorz                      ; переход, если правая маска перешла границу байта, проверить встречу и старший хвост
+.RotateRightH   RLC C
+                JR C, .CrossRightHorz                                           ; переход, если правая маска перешла границу байта, проверить встречу и старший хвост
 
                 ; расчёт приращения ошибки X с проверкой оборачивания счётчика C'
-BeginHorzXStep: EXX
+.BeginHorzXStep EXX
                 ADD HL, BC
                 INC C
-                JR Z, Map.RasterizeArcEdges.CloseBothTails                      ; переход, если C' обернулся в ноль, выполнить обе закрывающие маски
+                JR Z, .CloseBothTails                                           ; переход, если C' обернулся в ноль, выполнить обе закрывающие маски
 
                 ; завершение приращения ошибки X и проверка его 16-битного знака
-EndHorzXStep:   ADD HL, BC
+.EndHorzXStep   ADD HL, BC
                 BIT 7, H
                 EXX
-                JR Z, Map.RasterizeArcEdges.BothHorizontal                      ; переход, если error неотрицателен, продолжить сближение в той же строке
+                JR Z, .BothHorizontal                                           ; переход, если error неотрицателен, продолжить сближение в той же строке
 
                 ; расчёт приращения ошибки Y перед переходом к следующей строке горизонтального режима
                 EXX
@@ -365,102 +365,102 @@ EndHorzXStep:   ADD HL, BC
                 ; выбор направления строкового шага после обновления ошибки Y
                 LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.MoveHorzDown                       ; переход, если RasterDown ненулевой, перейти на строку ниже
+                JR NZ, .MoveHorzDown                                            ; переход, если RasterDown ненулевой, перейти на строку ниже
 
                 CALL Map.PreviousRasterRow.Entry
-                JR Map.RasterizeArcEdges.BothHorizontal
+                JR .BothHorizontal
 
-MoveHorzDown:   CALL Map.NextRasterRow.Entry
-                JR Map.RasterizeArcEdges.BothHorizontal
+.MoveHorzDown   CALL Map.NextRasterRow.Entry
+                JR .BothHorizontal
 
                 ; выбор адреса левого байта, условие режима определяет закрытие младшего хвоста единиц или нулей
-CloseLowTail:   LD L, E
+.CloseLowTail   LD L, E
                 LD A, (HL)
                 LD B, #00
                 AND A
-                JR Z, Map.RasterizeArcEdges.ApplyInverseB                       ; переход, если исходный байт равен нулю, общая маска установит все восемь битов
+                JR Z, .ApplyInverseB                                            ; переход, если исходный байт равен нулю, общая маска установит все восемь битов
 
                 LD B, A
                 LD A, #FF
                 ; поиск младшего граничного бита, JR C принимает единицу, JR NC принимает ноль
-ScanLowTail:    SRL B
-                JR C, Map.RasterizeArcEdges.ApplyLowMask                        ; переход, если крайний проверяемый бит равен 1 для JR C или 0 для JR NC, применить подготовленную маску
+.ScanLowTail    SRL B
+                JR C, .ApplyLowMask                                             ; переход, если крайний проверяемый бит равен 1 для JR C или 0 для JR NC, применить подготовленную маску
 
                 ADD A, A
-                JR Map.RasterizeArcEdges.ScanLowTail
+                JR .ScanLowTail
 
                 ; для ненулевого v, JR C даёт v OR(v-1), JR NC даёт v AND(v+1), все значения байтовые
-ApplyLowMask:   CPL
+.ApplyLowMask   CPL
                 XOR (HL)
                 LD (HL), A
-                JR Map.RasterizeArcEdges.CloseAndExit
+                JR .CloseAndExit
 
                 ; проверка байта правого адреса перед закрытием его старшего хвоста согласно режиму
-CloseHighTail:  LD A, (HL)
+.CloseHighTail  LD A, (HL)
                 LD B, #00
                 AND A
-                JR Z, Map.RasterizeArcEdges.ApplyInverseB                       ; переход, если исходный байт равен нулю, общая маска установит все восемь битов
+                JR Z, .ApplyInverseB                                            ; переход, если исходный байт равен нулю, общая маска установит все восемь битов
 
                 DEC B
                 ; поиск старшего граничного бита, каждый пропущенный бит сужает B согласно условию JR
-ScanHighTail:   ADD A, A
-                JR C, Map.RasterizeArcEdges.ApplyInverseB                       ; переход, если крайний проверяемый бит равен 1 для JR C или 0 для JR NC, применить подготовленную маску
+.ScanHighTail   ADD A, A
+                JR C, .ApplyInverseB                                            ; переход, если крайний проверяемый бит равен 1 для JR C или 0 для JR NC, применить подготовленную маску
 
                 SRL B
-                JR Map.RasterizeArcEdges.ScanHighTail
+                JR .ScanHighTail
 
                 ; обновление выбранного байта маской NOT B, JR C устанавливает старшие нули, JR NC очищает старшие единицы
-ApplyInverseB:  LD A, B
+.ApplyInverseB  LD A, B
                 CPL
                 XOR (HL)
                 LD (HL), A
                 ; завершение через сохранённый RasterStack, текущий вложенный стек не используется
-CloseAndExit:   JP Map.RasterizeArcEdges.RestoreFrame
+.CloseAndExit   JP .RestoreFrame
 
                 ; возврат растровых адресов в основной набор после рекуррентного шага с EXX
-CloseBothTails: EXX
+.CloseBothTails EXX
                 LD A, (HL)
                 AND A
-                JR Z, Map.RasterizeArcEdges.WriteRightLow                       ; переход, если правый байт равен нулю, дополнение нулевого A даст восемь единиц
+                JR Z, .WriteRightLow                                            ; переход, если правый байт равен нулю, дополнение нулевого A даст восемь единиц
 
                 LD B, A
                 LD A, #FF
                 ; поиск младшего граничного бита правого байта для режима JR C или JR NC
-ScanRightLow:   SRL B
-                JR C, Map.RasterizeArcEdges.WriteRightLow                       ; переход, если крайний проверяемый бит равен 1 для JR C или 0 для JR NC, записать младшую маску
+.ScanRightLow   SRL B
+                JR C, .WriteRightLow                                            ; переход, если крайний проверяемый бит равен 1 для JR C или 0 для JR NC, записать младшую маску
 
                 ADD A, A
-                JR Map.RasterizeArcEdges.ScanRightLow
+                JR .ScanRightLow
 
                 ; обновление правого байта, затем чтение левого после этой записи, адреса могут совпадать
-WriteRightLow:  CPL
+.WriteRightLow  CPL
                 XOR (HL)
                 LD (HL), A
                 LD L, E
                 LD A, (HL)
                 LD B, #00
                 AND A
-                JR Z, Map.RasterizeArcEdges.WriteLeftHigh                       ; переход, если уже прочитанный левый байт равен нулю, установить все восемь битов
+                JR Z, .WriteLeftHigh                                            ; переход, если уже прочитанный левый байт равен нулю, установить все восемь битов
 
                 DEC B
                 ; поиск старшего граничного бита текущего левого байта согласно режиму JR
-ScanLeftHigh:   ADD A, A
-                JR C, Map.RasterizeArcEdges.WriteLeftHigh                       ; переход, если крайний проверяемый бит равен 1 для JR C или 0 для JR NC, применить старшую маску
+.ScanLeftHigh   ADD A, A
+                JR C, .WriteLeftHigh                                            ; переход, если крайний проверяемый бит равен 1 для JR C или 0 для JR NC, применить старшую маску
 
                 SRL B
-                JR Map.RasterizeArcEdges.ScanLeftHigh
+                JR .ScanLeftHigh
 
                 ; закрытие старшего хвоста, JR C устанавливает нули, JR NC очищает единицы, нулевой вход отдельно даёт FF
-WriteLeftHigh:  LD A, B
+.WriteLeftHigh  LD A, B
                 CPL
                 XOR (HL)
                 LD (HL), A
-                JR Map.RasterizeArcEdges.CloseAndExit
+                JR .CloseAndExit
 
                 ; выбор верхней либо нижней границы начальной строки для правого края
 RightEdge:      LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.CheckRightLower                    ; переход, если RasterDown ненулевой, проверить нижнюю начальную строку
+                JR NZ, .CheckRightLow                                           ; переход, если RasterDown ненулевой, проверить нижнюю начальную строку
 
                 PUSH HL
                 LD A, L
@@ -472,12 +472,12 @@ RightEdge:      LD A, (MapState.RasterDown)
                 SBC HL, DE
                 LD E, A
                 POP HL
-                JR NZ, Map.RasterizeArcEdges.SaveRightFrame                     ; переход, если строка не равна верхней границе, начать правый проход
+                JR NZ, .SaveRightFrame                                          ; переход, если строка не равна верхней границе, начать правый проход
 
-                JR Map.RasterizeArcEdges.ReturnRightAF
+                JR .ReturnRightAF
 
                 ; проверка адреса начальной строки по исключённой нижней границе
-CheckRightLower:PUSH HL
+.CheckRightLow  PUSH HL
                 LD A, L
                 AND #E0
                 LD L, A
@@ -487,106 +487,106 @@ CheckRightLower:PUSH HL
                 SBC HL, DE
                 LD E, A
                 POP HL
-                JR NZ, Map.RasterizeArcEdges.SaveRightFrame                     ; переход, если строка не равна исключённой нижней, начать правый проход
+                JR NZ, .SaveRightFrame                                          ; переход, если строка не равна исключённой нижней, начать правый проход
 
-ReturnRightAF:  POP AF
+.ReturnRightAF  POP AF
                 RET
 
                 ; сохранение SP внешнего кадра перед рисованием правого края
-SaveRightFrame: LD (MapState.RasterStack), SP
+.SaveRightFrame LD (MapState.RasterStack), SP
                 ; инверсия пикселя правого края в вертикальном режиме
-RightVertical:  LD A, C
+.RightVertical  LD A, C
                 XOR (HL)
                 LD (HL), A
                 LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.StepRightDown                      ; переход, если RasterDown ненулевой, двигать правый край вниз
+                JR NZ, .StepRightDown                                           ; переход, если RasterDown ненулевой, двигать правый край вниз
 
                 CALL Map.PreviousRasterRow.Entry
-                JR Map.RasterizeArcEdges.RightYStep
+                JR .RightYStep
 
-StepRightDown:  CALL Map.NextRasterRow.Entry
+.StepRightDown  CALL Map.NextRasterRow.Entry
                 ; расчёт error+DE'+новое DE' после увеличения только E'
-RightYStep:     EXX
+.RightYStep     EXX
                 ADD HL, DE
                 INC E
                 ADD HL, DE
                 BIT 7, H
                 EXX
-                JR NZ, Map.RasterizeArcEdges.RightVertical                      ; переход, если error отрицателен после шага Y, продолжить правую вертикаль
+                JR NZ, .RightVertical                                           ; переход, если error отрицателен после шага Y, продолжить правую вертикаль
 
                 RLC C
-                JR C, Map.RasterizeArcEdges.CrossRightLimit                     ; переход, если правая маска перешла границу байта, уменьшить L
+                JR C, .CrossRightEnd                                            ; переход, если правая маска перешла границу байта, уменьшить L
 
                 ; расчёт первого слагаемого шага X и увеличение только C' перед проверкой предела A'
-RightXStep:     EXX
+.RightXStep     EXX
                 ADD HL, BC
                 INC C
                 EX AF, AF'
                 CP C
-                JR Z, Map.RasterizeArcEdges.JoinRightVert                       ; переход, если C' равен пределу A', подключить левый край после первого слагаемого X
+                JR Z, .JoinRightVert                                            ; переход, если C' равен пределу A', подключить левый край после первого слагаемого X
 
                 EX AF, AF'
                 ADD HL, BC
                 BIT 7, H
                 EXX
-                JR NZ, Map.RasterizeArcEdges.RightVertical                      ; переход, если error отрицателен после шага X, продолжить правую вертикаль
+                JR NZ, .RightVertical                                           ; переход, если error отрицателен после шага X, продолжить правую вертикаль
 
-                JR Map.RasterizeArcEdges.RightHorizontal
+                JR .RightHoriz
 
                 ; перенос правого маски в соседний байт и проверка пересечения фиксированной колонки
-CrossRightLimit:DEC L
+.CrossRightEnd  DEC L
                 LD A, L
                 SUB E
                 INC A
-                JR Z, Map.RasterizeArcEdges.RestoreRightAF                      ; переход, если правый байт стал на единицу меньше фиксированного левого, завершить проход
+                JR Z, .RestoreRightAF                                           ; переход, если правый байт стал на единицу меньше фиксированного левого, завершить проход
 
-                JR Map.RasterizeArcEdges.RightXStep
+                JR .RightXStep
 
                 ; восстановление рабочего AF перед общим завершением вертикального шага X двух краёв
-JoinRightVert:  EX AF, AF'
-                JP Map.RasterizeArcEdges.CompleteXStep
+.JoinRightVert  EX AF, AF'
+                JP Map.RasterizeArcEdges.BothEdges.CompleteXStep
 
                 ; восстановление рабочего AF перед общим завершением горизонтального шага X двух краёв
-JoinRightHorz:  EX AF, AF'
-                JP Map.RasterizeArcEdges.EndHorzXStep
+.JoinRightHorz  EX AF, AF'
+                JP Map.RasterizeArcEdges.BothEdges.EndHorzXStep
 
                 ; возврат к внешнему кадру, при нулевом C' общий набор может оставаться обменённым через EXX
-RestoreRightAF: LD SP, (MapState.RasterStack)
+.RestoreRightAF LD SP, (MapState.RasterStack)
                 POP AF
                 RET
 
                 ; перенос маски правого края в горизонтальном режиме и проверка выхода за фиксированный байт
-RightLimitHorz: DEC L
+.RightLimitHorz DEC L
                 LD A, L
                 SUB E
                 INC A
-                JR Z, Map.RasterizeArcEdges.RestoreRightAF                      ; переход, если правый байт стал на единицу меньше фиксированного левого, завершить проход
+                JR Z, .RestoreRightAF                                           ; переход, если правый байт стал на единицу меньше фиксированного левого, завершить проход
 
-                JR Map.RasterizeArcEdges.RightHorzXStep
+                JR .RightHorzXStep
 
                 ; инверсия следующего пикселя правого края в той же строке
-RightHorizontal:LD A, C
+.RightHoriz     LD A, C
                 XOR (HL)
                 LD (HL), A
                 RLC C
-                JR C, Map.RasterizeArcEdges.RightLimitHorz                      ; переход, если правая маска перешла границу байта, проверить фиксированную колонку
+                JR C, .RightLimitHorz                                           ; переход, если правая маска перешла границу байта, проверить фиксированную колонку
 
                 ; расчёт приращения X, нулевой C' завершает проход ещё до восстановления основного набора
-RightHorzXStep: EXX
+.RightHorzXStep EXX
                 ADD HL, BC
                 INC C
-                JR Z, Map.RasterizeArcEdges.RestoreRightAF                      ; переход, если C' обернулся в ноль, завершить с обменёнными общими парами
+                JR Z, .RestoreRightAF                                           ; переход, если C' обернулся в ноль, завершить с обменёнными общими парами
 
                 EX AF, AF'
                 CP C
-                JR Z, Map.RasterizeArcEdges.JoinRightHorz                       ; переход, если C' равен пределу A', подключить левый край в горизонтальном режиме
+                JR Z, .JoinRightHorz                                            ; переход, если C' равен пределу A', подключить левый край в горизонтальном режиме
 
                 EX AF, AF'
                 ADD HL, BC
                 BIT 7, H
                 EXX
-                JR Z, Map.RasterizeArcEdges.RightHorizontal                     ; переход, если error неотрицателен, продолжить правое сближение в той же строке
+                JR Z, .RightHoriz                                               ; переход, если error неотрицателен, продолжить правое сближение в той же строке
 
                 EXX
                 ADD HL, DE
@@ -595,13 +595,13 @@ RightHorzXStep: EXX
                 EXX
                 LD A, (MapState.RasterDown)
                 AND A
-                JR NZ, Map.RasterizeArcEdges.MoveRightDown                      ; переход, если RasterDown ненулевой, выполнить следующий шаг строки вниз
+                JR NZ, .MoveRightDown                                           ; переход, если RasterDown ненулевой, выполнить следующий шаг строки вниз
 
                 CALL Map.PreviousRasterRow.Entry
-                JR Map.RasterizeArcEdges.RightHorizontal
+                JR .RightHoriz
 
-MoveRightDown:  CALL Map.NextRasterRow.Entry
-                JR Map.RasterizeArcEdges.RightHorizontal
+.MoveRightDown  CALL Map.NextRasterRow.Entry
+                JR .RightHoriz
 
                 endmodule
                 endmodule

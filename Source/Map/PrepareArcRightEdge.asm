@@ -42,6 +42,7 @@ Entry:          CALL Map.LoadArcRasterInputs.Entry
                 ; расчёт изменяемой левой колонки для другого края того же символьного ряда
                 LD A, L
                 AND #E0
+                assert $ + 1 == MapArcPatch.PrepLeftColumn
                 OR #01
                 LD E, A
                 LD B, #80

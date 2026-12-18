@@ -45,10 +45,30 @@ def scan_fighters(data, left, right):
     return matches
 
 
+def scan_relocated_scene_neighbours(data):
+    """Поиск по одному соседнему фрагменту с допуском релокации операнда."""
+    mask = re.compile(rb'(?=\xED\xA0\xED\xA0\xED\xA0\xD1\x15\x01\x00\x00\x09\x3D\x20.\xC9)', re.S)
+    timer = re.compile(rb'(?=\x3A(?P<counter>..)\x3D\xB7\x28.\x32(?P=counter)\xC9\x3E\x32\x32(?P=counter))', re.S)
+    anchors = {}
+    for matches, delta, label in ((mask.finditer(data), 16, 'mask_copy_end'),
+                                  (timer.finditer(data), -SCENE_LAYOUT.size, 'timer_start')):
+        for match in matches:
+            offset = match.start() + delta
+            if not 0 <= offset <= len(data) - SCENE_LAYOUT.size:
+                continue
+            record = data[offset:offset + SCENE_LAYOUT.size]
+            stride, width, max_x, *_ = SCENE_LAYOUT.unpack(record)
+            if 32 <= width <= stride and max_x + 32 == width:
+                anchors.setdefault(offset, []).append(label)
+    return [dict(image_offset=offset, hex=data[offset:offset + SCENE_LAYOUT.size].hex(), matched_anchors=labels)
+            for offset, labels in sorted(anchors.items())]
+
+
 def inspect_image(image, left, right, fighter_anchors):
     streams = list(iter_packed_streams(image))
     packed = []
     packed_fighters = []
+    packed_relocated = []
     for offset, codec, data in streams:
         findings = scan(data, left, right)
         if findings:
@@ -57,9 +77,13 @@ def inspect_image(image, left, right, fighter_anchors):
         fighters = scan_fighters(data, *fighter_anchors)
         if fighters:
             packed_fighters.append(dict(stream_offset=offset, codec=codec, matches=fighters))
+        relocated = scan_relocated_scene_neighbours(data)
+        if relocated:
+            packed_relocated.append(dict(stream_offset=offset, codec=codec, matches=relocated))
     return dict(sha256=sha256(image).hexdigest(), checked_streams=len(streams),
                 direct=scan(image, left, right), packed=packed,
-                fighter_pairs=scan_fighters(image, *fighter_anchors), packed_fighter_pairs=packed_fighters)
+                fighter_pairs=scan_fighters(image, *fighter_anchors), packed_fighter_pairs=packed_fighters,
+                relocated_geometry=scan_relocated_scene_neighbours(image), packed_relocated_geometry=packed_relocated)
 
 
 def inspect():
@@ -78,6 +102,16 @@ def inspect():
     assert len(test) == 1 and test[0]['rows'] == 205 and test[0]['unknown_0B'] == 0xB7
     assert test[0]['geometry_consistent']
     assert not scan(left + sample + right[:-1], left, right)
+    moved_timer = right.replace(bytes.fromhex('8b4c'), bytes.fromhex('c15f'))
+    moved_timer = moved_timer[:6] + b'\x08' + moved_timer[7:]
+    assert not scan(left[:-2] + sample + moved_timer, left, right)
+    assert scan_relocated_scene_neighbours(left[:-2] + sample + moved_timer) == [
+        dict(image_offset=14, hex=sample.hex(), matched_anchors=['timer_start'])]
+    assert scan_relocated_scene_neighbours(left[:-2] + b'\xF0\xC9' + sample) == [
+        dict(image_offset=16, hex=sample.hex(), matched_anchors=['mask_copy_end'])]
+    other_rows = sample[:6] + b'\x00\x00' + sample[8:]
+    assert scan_relocated_scene_neighbours(other_rows + moved_timer) == [
+        dict(image_offset=0, hex=other_rows.hex(), matched_anchors=['timer_start'])]
 
     first = FIGHTERS_START - ORIGIN
     last = first + 2 * FIGHTER_SIZE
@@ -132,6 +166,9 @@ def inspect():
         assert not image['packed']
         assert all(row['hex'] == original_record.hex() for row in image['direct'])
         assert not image['packed_fighter_pairs']
+        assert not image['packed_relocated_geometry']
+        assert [row['image_offset'] for row in image['relocated_geometry']] == [
+            row['image_offset'] for row in image['direct']]
         for match in image['fighter_pairs']:
             assert match['hex'] == original_pair.hex()
             assert [(row['side'], row['bar_base']) for row in match['fighters']] == [(0, 0xC000), (1, 0xD000)]
@@ -140,6 +177,8 @@ def inspect():
                 left_anchor=left.hex(), right_anchor=right.hex(),
                 scene_parameters_wildcard_bytes=SCENE_LAYOUT.size,
                 new_height_and_nonzero_offset_0B_detected=True,
+                independent_one_sided_anchors_with_relocation_controls_passed=True,
+                additional_geometries_from_single_relocatable_anchor=False,
                 fighter_anchors=[value.hex() for value in fighter_anchors],
                 fighter_pair_address=FIGHTERS_START, fighter_pair_wildcard_bytes=2 * FIGHTER_SIZE,
                 control_both_records_accept_altered_unknown_bytes_and_flags=True,

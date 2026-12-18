@@ -11,7 +11,7 @@ RENAMES = {'Action.Unknown'+format(address, '04X')+'.Entry': 'Action.'+name+'.En
 RENAMES.update({'Action.Unknown6AB0.Point'+format(address, '04X'): 'Action.PublishTransformedBody.'+name
                 for address, name in LOCAL.items()})
 CONTRACTS = {('Action', 0x6A6E): (
-    ['ActionTransformWorkVector.Value задаёт три знаковые 24-битные компоненты, B берётся из BC после девяти LDI',
+    ['ActionStarPosition.Value задаёт три знаковые 24-битные компоненты, B берётся из BC после девяти LDI',
      'в окне C000 выбран банк 0 с кодом умножения и коэффициентами AF43, IX сохраняется, настоящий CPU-стек содержит внешний возврат',
      'действуют ограничения ComputePatchedVector и MultiplySignedScaled, повторный вход и вмешательство IRQ исключены'],
     ['девять байтов перенесены в записи проекции, младшие байты очищены, Input0..2 получают исходные старшие слова',
@@ -69,7 +69,7 @@ def name_operands(region, address, operation):
         fields[output] = 'ActionPatchedVectorState.Output'+str(index)
     for literal, field in fields.items():
         operation = operation.replace('(#'+literal+')', '(@'+field+')')
-    return (operation.replace('LD HL, #9B6F', 'LD HL, @ActionTransformWorkVector.Value')
+    return (operation.replace('LD HL, #9B6F', 'LD HL, @ActionStarPosition.Value')
             .replace('LD DE, #9B1E', 'LD DE, @ActionComponentWork.Component0')
             .replace('LD IY, #6AAD', 'LD IY, @Action.RestoreBodyStack.Entry')
             .replace('LD A, #11', 'LD A, @ActionBankPage.Controls').replace('LD A, #10', 'LD A, @ActionBankPage.Runtime')

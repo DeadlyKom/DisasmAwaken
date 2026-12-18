@@ -1,0 +1,1974 @@
+{
+  "passed": true,
+  "producer_sha256": "1fd512f003c406a56825861e05646921545f736ea9324fa8a98ea71eb7ba11b4",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "state": {
+    "before_ship": 255,
+    "before_money": 14000,
+    "before_capacity": 50,
+    "table_before": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600003075aa05007869960400c05d82030050466402",
+    "prepared_purchase_budget": 44000,
+    "row_after_attempted_six": 0,
+    "hover_rows": 5,
+    "panel_height": 10,
+    "preview_base": 1,
+    "final_attempted_pointer": [
+      44,
+      76
+    ],
+    "after_ship": 1,
+    "after_money": 0,
+    "after_capacity": 90,
+    "table_after": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600003075aa05007869960400c05d82030050466402"
+  },
+  "frames": [
+    {
+      "label": "reopen_ships_00",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_01",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_02",
+      "key": 7,
+      "buttons": 253,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_03",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_04",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_05",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_10",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_11",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_12",
+      "key": 7,
+      "buttons": 253,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_13",
+      "key": 7,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "reopen_ships_14",
+      "key": 7,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "reopen_ships_15",
+      "key": 7,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode0",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode1",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode2",
+      "key": 29,
+      "buttons": 253,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode3",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode4",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode5",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list0",
+      "key": 25,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list1",
+      "key": 25,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list2",
+      "key": 25,
+      "buttons": 253,
+      "row": 255,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list3",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list4",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list5",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "hover_ship6_0",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "hover_ship6_1",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "hover_ship6_2",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "hover_ship6_3",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase0",
+      "key": 30,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase1",
+      "key": 30,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase2",
+      "key": 30,
+      "buttons": 253,
+      "row": 0,
+      "ship": 255,
+      "money": 44000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase3",
+      "key": 30,
+      "buttons": 255,
+      "row": 0,
+      "ship": 1,
+      "money": 0,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase4",
+      "key": 30,
+      "buttons": 255,
+      "row": 0,
+      "ship": 1,
+      "money": 0,
+      "owned_mode": 0
+    }
+  ],
+  "observed_accesses": [
+    {
+      "mode": "read",
+      "address": 38919,
+      "PC": 50693,
+      "value": 90,
+      "count": 2
+    },
+    {
+      "mode": "read",
+      "address": 38920,
+      "PC": 50677,
+      "value": 224,
+      "count": 2
+    },
+    {
+      "mode": "read",
+      "address": 38921,
+      "PC": 50679,
+      "value": 171,
+      "count": 2
+    }
+  ],
+  "unknown_speed_and_skimmer_capacity_not_accessed": true,
+  "parent_report_byte_identical": true,
+  "physical_table_and_reader_bytes_checked": true,
+  "successful_purchase_proved": true,
+  "selected_row_before_confirmation": 0,
+  "capacity_indices_at_entry": [
+    1,
+    1
+  ],
+  "preview_mask_accesses": {
+    "reads_by_fill_index": {
+      "1": 789,
+      "2": 1762,
+      "3": 2103
+    },
+    "original_reader_instructions_checked": 7,
+    "reads_by_PC": [
+      {
+        "PC": 53763,
+        "operation": "AND (HL)",
+        "count": 778
+      },
+      {
+        "PC": 53765,
+        "operation": "OR (HL)",
+        "count": 778
+      },
+      {
+        "PC": 53858,
+        "operation": "AND (HL)",
+        "count": 778
+      },
+      {
+        "PC": 53860,
+        "operation": "OR (HL)",
+        "count": 778
+      },
+      {
+        "PC": 53868,
+        "operation": "LD A,(HL)",
+        "count": 514
+      },
+      {
+        "PC": 53872,
+        "operation": "OR (HL)",
+        "count": 514
+      },
+      {
+        "PC": 53876,
+        "operation": "AND (HL)",
+        "count": 514
+      }
+    ],
+    "reads": 4654,
+    "writes": 0,
+    "additional_indices_reads": 0,
+    "full_512_bytes_preserved": true,
+    "original_mask_bytes_checked": true,
+    "scalar_CPU_accesses_only": true,
+    "current_bank_4_required": true,
+    "host_snapshot_reads_excluded": true,
+    "all_other_consumers_or_writers_excluded": false
+  },
+  "only_mouse_inputs_changed": false,
+  "CPU_registers_or_trade_fields_not_assigned": false,
+  "observation_scope": "after_sale_return_through_purchase_UI",
+  "full_game_or_all_other_consumers_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "continuation": {
+    "passed": true,
+    "frames_to_loader": [
+      {
+        "buttons": 255,
+        "PC": 39553,
+        "instructions": 15628
+      },
+      {
+        "buttons": 253,
+        "PC": 39553,
+        "instructions": 15471
+      },
+      {
+        "buttons": 255,
+        "PC": 39553,
+        "instructions": 179977
+      },
+      {
+        "buttons": 255,
+        "PC": 39553,
+        "instructions": 15027
+      },
+      {
+        "buttons": 255,
+        "PC": 39553,
+        "instructions": 15184
+      },
+      {
+        "buttons": 255,
+        "PC": 39553,
+        "instructions": 15326
+      },
+      {
+        "buttons": 255,
+        "PC": 39553,
+        "instructions": 15037
+      },
+      {
+        "buttons": 253,
+        "PC": 16896,
+        "instructions": 47998
+      }
+    ],
+    "launch_button_pixels": [
+      12,
+      180
+    ],
+    "station_transport_addresses_watched": [
+      38917,
+      38922,
+      38927,
+      38932,
+      38937,
+      38942,
+      38947,
+      38949,
+      38952,
+      38954,
+      38957,
+      38959,
+      38962,
+      38964,
+      38967
+    ],
+    "station_transport_accesses": [],
+    "restored_context_sha256": "5b9f794dc4fcba6d2465bff8377f77d5b4afd25234a1bd47ae4550954f3ceffc",
+    "original_restore_operands": [
+      {
+        "kind": "write",
+        "address": 39883,
+        "PC": 16364,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39883,
+        "PC": 16960,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39884,
+        "PC": 16364,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39884,
+        "PC": 16960,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39888,
+        "PC": 16364,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39888,
+        "PC": 16960,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39889,
+        "PC": 16364,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39889,
+        "PC": 16960,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39891,
+        "PC": 16364,
+        "count": 1
+      },
+      {
+        "kind": "write",
+        "address": 39891,
+        "PC": 16960,
+        "count": 1
+      }
+    ],
+    "disk_reads": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        57,
+        12
+      ],
+      [
+        57,
+        13
+      ],
+      [
+        57,
+        14
+      ],
+      [
+        57,
+        15
+      ],
+      [
+        57,
+        16
+      ],
+      [
+        58,
+        1
+      ],
+      [
+        58,
+        2
+      ],
+      [
+        58,
+        3
+      ],
+      [
+        58,
+        4
+      ],
+      [
+        58,
+        5
+      ],
+      [
+        58,
+        6
+      ],
+      [
+        58,
+        7
+      ],
+      [
+        58,
+        8
+      ],
+      [
+        58,
+        9
+      ],
+      [
+        58,
+        10
+      ],
+      [
+        58,
+        11
+      ],
+      [
+        58,
+        12
+      ],
+      [
+        58,
+        13
+      ],
+      [
+        58,
+        14
+      ],
+      [
+        58,
+        15
+      ],
+      [
+        58,
+        16
+      ],
+      [
+        59,
+        1
+      ],
+      [
+        59,
+        2
+      ],
+      [
+        59,
+        3
+      ],
+      [
+        59,
+        4
+      ],
+      [
+        59,
+        5
+      ],
+      [
+        59,
+        6
+      ],
+      [
+        59,
+        7
+      ],
+      [
+        59,
+        8
+      ],
+      [
+        59,
+        9
+      ],
+      [
+        59,
+        10
+      ],
+      [
+        59,
+        11
+      ],
+      [
+        59,
+        12
+      ],
+      [
+        59,
+        13
+      ],
+      [
+        59,
+        14
+      ],
+      [
+        59,
+        15
+      ],
+      [
+        59,
+        16
+      ],
+      [
+        60,
+        1
+      ],
+      [
+        60,
+        2
+      ],
+      [
+        60,
+        3
+      ],
+      [
+        60,
+        4
+      ],
+      [
+        60,
+        5
+      ],
+      [
+        60,
+        6
+      ],
+      [
+        60,
+        7
+      ],
+      [
+        60,
+        8
+      ],
+      [
+        60,
+        9
+      ],
+      [
+        60,
+        10
+      ],
+      [
+        60,
+        11
+      ],
+      [
+        60,
+        12
+      ],
+      [
+        60,
+        13
+      ],
+      [
+        60,
+        14
+      ],
+      [
+        60,
+        15
+      ],
+      [
+        60,
+        16
+      ],
+      [
+        61,
+        1
+      ],
+      [
+        61,
+        2
+      ],
+      [
+        61,
+        3
+      ],
+      [
+        61,
+        4
+      ],
+      [
+        61,
+        5
+      ],
+      [
+        61,
+        6
+      ],
+      [
+        61,
+        7
+      ],
+      [
+        61,
+        8
+      ],
+      [
+        61,
+        9
+      ],
+      [
+        61,
+        10
+      ],
+      [
+        61,
+        11
+      ],
+      [
+        61,
+        12
+      ],
+      [
+        61,
+        13
+      ],
+      [
+        61,
+        14
+      ],
+      [
+        61,
+        15
+      ],
+      [
+        61,
+        16
+      ],
+      [
+        62,
+        1
+      ],
+      [
+        62,
+        2
+      ],
+      [
+        62,
+        3
+      ],
+      [
+        62,
+        4
+      ],
+      [
+        62,
+        5
+      ],
+      [
+        62,
+        6
+      ],
+      [
+        62,
+        7
+      ],
+      [
+        62,
+        8
+      ],
+      [
+        62,
+        9
+      ],
+      [
+        62,
+        10
+      ],
+      [
+        62,
+        11
+      ],
+      [
+        62,
+        12
+      ],
+      [
+        62,
+        13
+      ],
+      [
+        62,
+        14
+      ],
+      [
+        62,
+        15
+      ],
+      [
+        62,
+        16
+      ],
+      [
+        63,
+        1
+      ],
+      [
+        63,
+        2
+      ],
+      [
+        63,
+        3
+      ],
+      [
+        63,
+        4
+      ],
+      [
+        63,
+        5
+      ],
+      [
+        63,
+        6
+      ],
+      [
+        63,
+        7
+      ],
+      [
+        63,
+        8
+      ],
+      [
+        63,
+        9
+      ],
+      [
+        63,
+        10
+      ],
+      [
+        63,
+        11
+      ],
+      [
+        63,
+        12
+      ],
+      [
+        63,
+        13
+      ],
+      [
+        63,
+        14
+      ],
+      [
+        63,
+        15
+      ],
+      [
+        63,
+        16
+      ],
+      [
+        64,
+        1
+      ],
+      [
+        64,
+        2
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        64,
+        4
+      ],
+      [
+        64,
+        5
+      ],
+      [
+        64,
+        6
+      ],
+      [
+        64,
+        7
+      ],
+      [
+        64,
+        8
+      ],
+      [
+        64,
+        9
+      ],
+      [
+        64,
+        10
+      ],
+      [
+        64,
+        11
+      ],
+      [
+        64,
+        12
+      ],
+      [
+        64,
+        13
+      ],
+      [
+        64,
+        14
+      ],
+      [
+        64,
+        15
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        65,
+        1
+      ],
+      [
+        65,
+        2
+      ],
+      [
+        65,
+        3
+      ],
+      [
+        65,
+        4
+      ],
+      [
+        65,
+        5
+      ],
+      [
+        65,
+        6
+      ],
+      [
+        65,
+        7
+      ],
+      [
+        65,
+        8
+      ],
+      [
+        65,
+        9
+      ],
+      [
+        65,
+        10
+      ],
+      [
+        65,
+        11
+      ],
+      [
+        65,
+        12
+      ],
+      [
+        65,
+        13
+      ],
+      [
+        65,
+        14
+      ],
+      [
+        65,
+        15
+      ],
+      [
+        65,
+        16
+      ],
+      [
+        66,
+        1
+      ],
+      [
+        66,
+        2
+      ],
+      [
+        66,
+        3
+      ],
+      [
+        66,
+        4
+      ],
+      [
+        66,
+        5
+      ],
+      [
+        66,
+        6
+      ],
+      [
+        66,
+        7
+      ],
+      [
+        66,
+        8
+      ],
+      [
+        66,
+        9
+      ],
+      [
+        66,
+        10
+      ],
+      [
+        66,
+        11
+      ],
+      [
+        66,
+        12
+      ],
+      [
+        66,
+        13
+      ],
+      [
+        66,
+        14
+      ],
+      [
+        66,
+        15
+      ],
+      [
+        66,
+        16
+      ],
+      [
+        67,
+        1
+      ],
+      [
+        67,
+        2
+      ],
+      [
+        67,
+        3
+      ],
+      [
+        67,
+        4
+      ],
+      [
+        67,
+        5
+      ],
+      [
+        67,
+        6
+      ],
+      [
+        67,
+        7
+      ],
+      [
+        67,
+        8
+      ],
+      [
+        67,
+        9
+      ],
+      [
+        67,
+        10
+      ],
+      [
+        67,
+        11
+      ],
+      [
+        67,
+        12
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        81,
+        4
+      ],
+      [
+        81,
+        5
+      ],
+      [
+        81,
+        6
+      ],
+      [
+        81,
+        7
+      ],
+      [
+        81,
+        8
+      ],
+      [
+        81,
+        9
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        71,
+        10
+      ],
+      [
+        71,
+        11
+      ],
+      [
+        71,
+        12
+      ],
+      [
+        71,
+        13
+      ],
+      [
+        71,
+        14
+      ],
+      [
+        71,
+        15
+      ],
+      [
+        71,
+        16
+      ],
+      [
+        72,
+        1
+      ],
+      [
+        72,
+        2
+      ],
+      [
+        72,
+        3
+      ],
+      [
+        72,
+        4
+      ],
+      [
+        72,
+        5
+      ],
+      [
+        72,
+        6
+      ],
+      [
+        72,
+        7
+      ],
+      [
+        72,
+        8
+      ],
+      [
+        72,
+        9
+      ],
+      [
+        72,
+        10
+      ],
+      [
+        72,
+        11
+      ],
+      [
+        72,
+        12
+      ],
+      [
+        72,
+        13
+      ],
+      [
+        72,
+        14
+      ],
+      [
+        72,
+        15
+      ],
+      [
+        72,
+        16
+      ],
+      [
+        73,
+        1
+      ],
+      [
+        73,
+        2
+      ],
+      [
+        73,
+        3
+      ],
+      [
+        73,
+        4
+      ],
+      [
+        73,
+        5
+      ],
+      [
+        73,
+        6
+      ],
+      [
+        73,
+        7
+      ],
+      [
+        73,
+        8
+      ],
+      [
+        73,
+        9
+      ],
+      [
+        73,
+        10
+      ],
+      [
+        73,
+        11
+      ],
+      [
+        73,
+        12
+      ],
+      [
+        73,
+        13
+      ],
+      [
+        73,
+        14
+      ],
+      [
+        73,
+        15
+      ],
+      [
+        73,
+        16
+      ],
+      [
+        74,
+        1
+      ],
+      [
+        74,
+        2
+      ],
+      [
+        74,
+        3
+      ],
+      [
+        74,
+        4
+      ],
+      [
+        74,
+        5
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        74,
+        6
+      ],
+      [
+        74,
+        7
+      ],
+      [
+        74,
+        8
+      ],
+      [
+        74,
+        9
+      ],
+      [
+        74,
+        10
+      ],
+      [
+        74,
+        11
+      ],
+      [
+        74,
+        12
+      ],
+      [
+        74,
+        13
+      ],
+      [
+        74,
+        14
+      ],
+      [
+        74,
+        15
+      ],
+      [
+        74,
+        16
+      ],
+      [
+        75,
+        1
+      ],
+      [
+        75,
+        2
+      ],
+      [
+        75,
+        3
+      ],
+      [
+        75,
+        4
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        75,
+        5
+      ],
+      [
+        75,
+        6
+      ],
+      [
+        75,
+        7
+      ],
+      [
+        75,
+        8
+      ],
+      [
+        75,
+        9
+      ],
+      [
+        75,
+        10
+      ],
+      [
+        75,
+        11
+      ],
+      [
+        75,
+        12
+      ],
+      [
+        75,
+        13
+      ],
+      [
+        75,
+        14
+      ],
+      [
+        75,
+        15
+      ],
+      [
+        75,
+        16
+      ],
+      [
+        76,
+        1
+      ],
+      [
+        76,
+        2
+      ],
+      [
+        76,
+        3
+      ],
+      [
+        76,
+        4
+      ],
+      [
+        76,
+        5
+      ],
+      [
+        76,
+        6
+      ],
+      [
+        76,
+        7
+      ],
+      [
+        76,
+        8
+      ],
+      [
+        76,
+        9
+      ],
+      [
+        76,
+        10
+      ],
+      [
+        76,
+        11
+      ],
+      [
+        76,
+        12
+      ],
+      [
+        76,
+        13
+      ],
+      [
+        76,
+        14
+      ],
+      [
+        76,
+        15
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        76,
+        16
+      ],
+      [
+        77,
+        1
+      ],
+      [
+        77,
+        2
+      ],
+      [
+        77,
+        3
+      ],
+      [
+        77,
+        4
+      ],
+      [
+        77,
+        5
+      ],
+      [
+        77,
+        6
+      ],
+      [
+        77,
+        7
+      ],
+      [
+        77,
+        8
+      ],
+      [
+        77,
+        9
+      ],
+      [
+        77,
+        10
+      ],
+      [
+        77,
+        11
+      ],
+      [
+        77,
+        12
+      ],
+      [
+        77,
+        13
+      ],
+      [
+        77,
+        14
+      ],
+      [
+        77,
+        15
+      ],
+      [
+        77,
+        16
+      ],
+      [
+        78,
+        1
+      ],
+      [
+        78,
+        2
+      ],
+      [
+        78,
+        3
+      ],
+      [
+        78,
+        4
+      ],
+      [
+        78,
+        5
+      ],
+      [
+        78,
+        6
+      ],
+      [
+        78,
+        7
+      ],
+      [
+        78,
+        8
+      ],
+      [
+        78,
+        9
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        78,
+        10
+      ],
+      [
+        78,
+        11
+      ],
+      [
+        78,
+        12
+      ],
+      [
+        78,
+        13
+      ],
+      [
+        78,
+        14
+      ],
+      [
+        78,
+        15
+      ],
+      [
+        78,
+        16
+      ],
+      [
+        79,
+        1
+      ],
+      [
+        79,
+        2
+      ],
+      [
+        79,
+        3
+      ],
+      [
+        79,
+        4
+      ],
+      [
+        79,
+        5
+      ],
+      [
+        79,
+        6
+      ],
+      [
+        79,
+        7
+      ],
+      [
+        79,
+        8
+      ],
+      [
+        79,
+        9
+      ],
+      [
+        79,
+        10
+      ],
+      [
+        79,
+        11
+      ],
+      [
+        79,
+        12
+      ],
+      [
+        79,
+        13
+      ],
+      [
+        79,
+        14
+      ],
+      [
+        79,
+        15
+      ],
+      [
+        79,
+        16
+      ],
+      [
+        80,
+        1
+      ],
+      [
+        80,
+        2
+      ],
+      [
+        80,
+        3
+      ],
+      [
+        80,
+        4
+      ],
+      [
+        80,
+        5
+      ],
+      [
+        80,
+        6
+      ],
+      [
+        80,
+        7
+      ],
+      [
+        80,
+        8
+      ],
+      [
+        80,
+        9
+      ],
+      [
+        80,
+        10
+      ],
+      [
+        80,
+        11
+      ],
+      [
+        80,
+        12
+      ],
+      [
+        80,
+        13
+      ],
+      [
+        80,
+        14
+      ],
+      [
+        80,
+        15
+      ],
+      [
+        80,
+        16
+      ],
+      [
+        81,
+        1
+      ],
+      [
+        81,
+        2
+      ],
+      [
+        81,
+        3
+      ]
+    ],
+    "selected_ship": 1,
+    "capacity": 90,
+    "credits": 0,
+    "initial_speed": 20,
+    "speed_after_each_frame": [
+      28,
+      36,
+      44,
+      52,
+      60,
+      68,
+      76,
+      84,
+      92,
+      100,
+      108,
+      116,
+      124,
+      132,
+      132,
+      132,
+      132,
+      132,
+      132,
+      132,
+      132,
+      132,
+      132,
+      132
+    ],
+    "speed_limit": 136,
+    "station_launch_via_mouse": true,
+    "speed_key_via_port": true,
+    "PC_and_SP_assigned_by_game": true,
+    "simulated_controller_with_original_ROM": true
+  }
+}

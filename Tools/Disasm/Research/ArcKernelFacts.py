@@ -13,10 +13,10 @@ LABELS={('Map',address):name for address,name in ((0xE22B,'UseLimit'),(0xE23C,'U
  (0xE2EC,'StepLeftDown'),(0xE2EF,'LeftYStep'),(0xE2FC,'LeftXStep'),(0xE30C,'CrossLeftLimit'),
  (0xE313,'JoinBothVert'),(0xE317,'JoinBothHorz'),(0xE31B,'RestoreLeftAF'),(0xE321,'LeftLimitHorz'),
  (0xE328,'LeftHorizontal'),(0xE332,'LeftHorzXStep'),(0xE352,'MoveLeftDown'),
- (0xE46C,'RightEdge'),(0xE485,'CheckRightLower'),(0xE496,'ReturnRightAF'),(0xE498,'SaveRightFrame'),
+ (0xE46C,'RightEdge'),(0xE485,'CheckRightLow'),(0xE496,'ReturnRightAF'),(0xE498,'SaveRightFrame'),
  (0xE49C,'RightVertical'),(0xE4AA,'StepRightDown'),(0xE4AD,'RightYStep'),(0xE4BA,'RightXStep'),
- (0xE4CA,'CrossRightLimit'),(0xE4D2,'JoinRightVert'),(0xE4D6,'JoinRightHorz'),(0xE4DA,'RestoreRightAF'),
- (0xE4E0,'RightLimitHorz'),(0xE4E8,'RightHorizontal'),(0xE4EF,'RightHorzXStep'),(0xE50F,'MoveRightDown'))}
+ (0xE4CA,'CrossRightEnd'),(0xE4D2,'JoinRightVert'),(0xE4D6,'JoinRightHorz'),(0xE4DA,'RestoreRightAF'),
+ (0xE4E0,'RightLimitHorz'),(0xE4E8,'RightHoriz'),(0xE4EF,'RightHorzXStep'),(0xE50F,'MoveRightDown'))}
 CONTRACTS={('Map',0xE2AB):(
  ['Entry начинает с левого края, BothEdges с двух краёв, RightEdge с правого края',
   'HL адресует правый байт, DE - E младший адрес левого байта в той же группе строки, BC - B левая и C правая одноразрядные маски',

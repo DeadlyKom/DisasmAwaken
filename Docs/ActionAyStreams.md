@@ -15,7 +15,7 @@
 | AntimissRow00 | EDC1 | 16 | EE01 | ActivateAntimissileSystem задаёт поток A после сообщения, до поиска цели |
 | CaptureRow00 | EE02 | 6 | EE1A | FollowProjectedTarget задаёт поток A при снятии запроса цели |
 | FullSlotsRow00 | EE1B | 6 | EE33 | FollowProjectedTarget заменяет поток A при трёх занятых целях |
-| PairedAimRow00 | EE34 | 6 | EE4C | RequestPairedAimLines задаёт поток A после фазового допуска и расхода ThirdValue |
+| PairedAimRow00 | EE34 | 6 | EE4C | RequestPairedAimLines задаёт поток A после фазового допуска и расхода LaserReserve |
 | WaitLoopRow00 | EE4D | 53 | EF21 | ShowNoiseBeforeReload задаёт поток B перед ожиданием, общий хвост большого эффекта использует тот же поток |
 | EventBit0Row00 | EF22 | 6 | EF3A | UpdateFrame задаёт поток A при обработке бита 0 состояния A78C |
 | RecordRow00 | EF3B | 5 | EF4F | [ApplyPendingRecordLink](ActionRecordLinkEvent.md) задаёт поток A после обработки ненулевого PendingRecord, игровой источник события ещё не доказан |

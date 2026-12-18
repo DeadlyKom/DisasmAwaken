@@ -8,6 +8,8 @@ import json
 import re
 
 from CheckArchiveEngineSource import ROOT
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+from StationLegacyReturnPublication import inspect_delta
 
 
 def inspect():
@@ -16,7 +18,11 @@ def inspect():
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
     assert sha256(disk).hexdigest() == manifest['sha256']
     entries = {row['slot']: row for row in manifest['entries']}
-    flow = json.loads((reports / 'ControlFlow.json').read_bytes())
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    flow = json.loads(flow_bytes)
+    publication = inspect_delta()
+    assert publication['control_flow_sha256'] == sha256(flow_bytes).hexdigest()
+    assert publication['only_added_two_Station_RET_rows_and_analysis_roots']
     code = {row['address']: row for region in flow if region['name'] == 'Action'
             for row in region['instructions']}
 
@@ -46,6 +52,7 @@ def inspect():
     # Поиск абсолютных записей учитывает слова, перекрывающие каждый байт состояния.
     writers = []
     skipped = {0x8F00 + 14 * node + field for node in range(18) for field in (1, 2)}
+    upper_skipped = {address+0x4000 for address in skipped}
 
     def absolute_queue_accesses(operation):
         if operation.startswith(('IN ', 'OUT ')):
@@ -71,12 +78,14 @@ def inspect():
         actual_overlap = set().union(*(set(row['overlap']) for row in absolute_queue_accesses(operation)))
         assert actual_overlap == expected_overlap
     direct_queue_hits, absolute_operands, checked_instructions = [], 0, 0
+    upper_queue_candidates = []
     page_pointers = []
+    upper_page_constructors = []
     flight_regions = {'Action', 'ActionBoot', 'Controls', 'ThreeD', 'Voxel'}
     flight_instructions = 0
     for region in flow:
         for row in region['instructions']:
-            physical(row)
+            data = physical(row)
             checked_instructions += 1
             if region['name'] in flight_regions:
                 flight_instructions += 1
@@ -87,11 +96,25 @@ def inspect():
                 ):
                     page_pointers.append(dict(region=region['name'], pc=row['address'],
                         operation=operation, slot=row['slot'], offset=row['offset']))
+                if re.fullmatch(r'LD (?:A|H|D|B|IXH|IYH),#CF', operation):
+                    upper_page_constructors.append((region['name'], row['address'], operation))
             accesses = absolute_queue_accesses(row['operation'])
             absolute_operands += len(accesses)
             direct_queue_hits.extend(dict(region=region['name'], pc=row['address'],
                 operation=row['operation'], **access) for access in accesses if access['overlap'])
-            data = bytes.fromhex(row['hex'])
+            if operand := absolute_operand(data):
+                mode,address,width = operand
+                overlap = upper_skipped.intersection((address+n)&0xFFFF for n in range(width or 2))
+                if overlap:
+                    pc = row['address']
+                    candidate = dict(region=region['name'],PC=pc,operation=row['operation'],mode=mode,
+                        target=address,original_opcode=data.hex(),possible_fixed_bytes=sorted(a-0x4000 for a in overlap))
+                    if pc>=0xC000:
+                        bank2_offset=entries[17]['offset']+pc-0xA000
+                        mirror=disk[bank2_offset:bank2_offset+len(data)]
+                        assert mirror!=data
+                        candidate['initial_bank2_opcode_bytes']=mirror.hex()
+                    upper_queue_candidates.append(candidate)
             target, width = None, 2
             if data[0] in (0x22, 0x32):
                 target = int.from_bytes(data[1:3], 'little')
@@ -107,7 +130,19 @@ def inspect():
                 physical(row)
                 writers.append(dict(region=region['name'], pc=row['address'], operation=row['operation']))
     assert {row['pc'] for row in writers if row['region'] == 'Action'} == {0xE0CE, 0xE45C, 0xE488}
-    assert checked_instructions == 50957 and absolute_operands == 4315 and not direct_queue_hits
+    assert checked_instructions == 50959 and absolute_operands == 4315 and not direct_queue_hits
+    assert Counter((row['region'],row['mode']) for row in upper_queue_candidates)=={
+        ('Action','read'):18,('Action','write'):12,('ThreeD','read'):18,('ThreeD','write'):9,
+        ('D3D','read'):3,('D3D','write'):3}
+    fixed_code = [row for row in upper_queue_candidates if row['PC']<0xC000]
+    assert [(row['PC'],row['target']) for row in fixed_code]==[(0xAA05,0xCF47),(0xAA08,0xCF9C),(0xAA0B,0xCFEF)]
+    bank4_bytes = (reports/'ActionBank4DataWrites.json').read_bytes()
+    bank4_by_pc = {row['writer']:row for row in json.loads(bank4_bytes)}
+    for row in fixed_code:
+        store = bank4_by_pc[row['PC']]
+        assert (store['writer_slot'],store['writer_bank'],store['target_slot'],store['target_bank'])==(17,2,24,4)
+        assert store['target']==row['target'] and store['target_offset']==row['target']-0xC000 and store['size']==1
+        row.update(known_target_bank=4,known_target_slot=24,known_target_file_offset=store['target_offset'])
     assert flight_instructions == 25702
     assert [(row['region'], row['pc'], row['operation'], row['slot']) for row in page_pointers] == [
         ('Action', 0xE41E, 'LD IXH,#8F', 17),
@@ -117,6 +152,24 @@ def inspect():
         ('Action', 0xE47C, 'LD H,#8F', 17),
         ('Action', 0xE4AC, 'LD H,#8F', 17),
     ]
+    assert upper_page_constructors == [(region, pc, 'LD H,#CF')
+                                       for region in ('Action', 'ThreeD') for pc in (0xC066, 0xC986)]
+    upper_indexed_paths = []
+    for region, entry, _ in upper_page_constructors:
+        rows = next(group['instructions'] for group in flow if group['name'] == region)
+        region_code = {row['address']: row for row in rows}
+        prefix = [region_code[pc] for pc in (entry - 8, entry - 7, entry - 4, entry - 2, entry - 1,
+                                            entry, entry + 2, entry + 3, entry + 4)]
+        assert [row['operation'] for row in prefix] == [
+            'LD L,A', 'LD A,(#CF1F)', 'AND #0F', 'OR L', 'LD L,A',
+            'LD H,#CF', 'LD E,(HL)', 'INC H', 'LD D,(HL)']
+        data = bytes.fromhex(region_code[entry]['hex'])
+        mirror_start = entries[17]['offset'] + entry - 0xA000
+        mirror = disk[mirror_start:mirror_start + len(data)]
+        assert mirror != data
+        upper_indexed_paths.append(dict(region=region, slot=prefix[0]['slot'], entry=entry,
+            original_sequence=prefix, table_low_page=0xCF, table_high_page=0xD0,
+            initial_bank2_opcode_bytes=mirror.hex(), original_code_and_clip_tables_required=True))
     # Все локальные пути к записям должны проходить успешную проверку FC.
     body = {pc: row for pc, row in code.items() if 0xE40F <= pc < 0xE4A6}
     pending, visited, stores = [(0xE40F, False)], set(), set()
@@ -216,7 +269,12 @@ def inspect():
         guarded_store_sites=sorted(stores), absolute_state_writers=writers,
         main_registered_instructions_physically_checked=checked_instructions,
         main_absolute_memory_operands_checked=absolute_operands,
+        legacy_station_return_publication=publication,
         direct_skipped_byte_accesses=direct_queue_hits,
+        upper_alias_scope=dict(alias_requires_bank=2,numerical_candidates=upper_queue_candidates,
+            explicit_upper_page_byte_constructors=upper_indexed_paths,
+            bank4_writes_report_sha256=sha256(bank4_bytes).hexdigest(),
+            upper_code_bank2_initial_opcode_matches=0,current_runtime_bank2_contents_exhausted=False),
         direct_overlap_control_cases=len(direct_controls),
         direct_search_excludes_ports_and_includes_overlapping_words=True,
         direct_search_exhausts_ROM_archives_generated_or_mutated_operands=False,

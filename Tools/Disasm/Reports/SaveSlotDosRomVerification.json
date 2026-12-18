@@ -64,7 +64,9 @@
           "address": 39177,
           "value": 70
         }
-      ]
+      ],
+      "original_news": "01 00 00 00 00 00 01",
+      "patterned_news_roundtrip": "94 b9 de 03 28 4d 72"
     },
     {
       "row": 1,
@@ -126,7 +128,9 @@
           "address": 39177,
           "value": 81
         }
-      ]
+      ],
+      "original_news": "01 00 00 00 00 00 01",
+      "patterned_news_roundtrip": "9f c4 e9 0e 33 58 7d"
     },
     {
       "row": 2,
@@ -188,7 +192,9 @@
           "address": 39177,
           "value": 92
         }
-      ]
+      ],
+      "original_news": "01 00 00 00 00 00 01",
+      "patterned_news_roundtrip": "aa cf f4 19 3e 63 88"
     },
     {
       "row": 3,
@@ -250,7 +256,9 @@
           "address": 39177,
           "value": 103
         }
-      ]
+      ],
+      "original_news": "01 00 00 00 00 00 01",
+      "patterned_news_roundtrip": "b5 da ff 24 49 6e 93"
     },
     {
       "row": 4,
@@ -312,7 +320,9 @@
           "address": 39177,
           "value": 114
         }
-      ]
+      ],
+      "original_news": "01 00 00 00 00 00 01",
+      "patterned_news_roundtrip": "c0 e5 0a 2f 54 79 9e"
     },
     {
       "row": 5,
@@ -374,7 +384,9 @@
           "address": 39177,
           "value": 125
         }
-      ]
+      ],
+      "original_news": "00 00 00 00 00 00 00",
+      "patterned_news_roundtrip": "cb f0 15 3a 5f 84 a9"
     }
   ],
   "missing_file_profiles": [
@@ -589,6 +601,21 @@
         }
       ]
     }
+  },
+  "news_trace": {
+    "save_offsets": [
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138
+    ],
+    "station_address": 39103,
+    "rom_write_reads_pc": 16337,
+    "rom_load_writes_pc": 16364,
+    "accesses_per_byte_per_transfer": 1
   },
   "reached_route_save_roundtrip": {
     "SAVE_slot": 16,

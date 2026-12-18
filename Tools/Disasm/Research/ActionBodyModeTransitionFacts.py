@@ -8,14 +8,20 @@ RENAMES = {
     'Action.Unknown6727.Point6765': 'Action.TransitionBodyMode.LowerWords',
 }
 CONTRACTS = {('Action', 0x6727): (
-    ['FirstMode, Stream14 и три старших слова вектора доступны, банк 0 выбран',
+    ['FirstMode, Stream14 и три старших слова положения звезды доступны, банк 0 выбран',
      'стек в общей RAM, генератору доступны четыре временных байта, IRQ не вмешиваются'],
-    ['Entry возвращается сразу при режиме 2, иначе устанавливает режим 1 и сбрасывает Stream14 перед CheckRandom',
-     'CheckRandom продвигает Stream14 и только на слове #8746 выставляет режим 2 и три слова #6000, затем передаёт управление на #688A',
-     'LowerWords вычитает #0030 из трёх старших слов и передаёт управление на #679B'],
+    ['Entry при режиме 2 сохраняет HL, DE, BC, возвращает AF=#0242 и увеличивает SP на два',
+     'Entry при ином режиме устанавливает режим 1 и сбрасывает Stream14 перед CheckRandom',
+     'CheckRandom возвращает в HL новое слово потока, сохраняет DE и BC, AF содержит проверенный байт и флаги последнего CP',
+     'при слове #8746 новый режим равен 2, HL=#6000, AF=#0242, три старших слова записаны из HL',
+     "после шага потока HL'=#EBF6, DE' содержит новое слово, BC' младший байт смешанной суммы, AF' сохранён",
+     'LowerWords оставляет в HL старшее слово Y после вычитания #0030, сохраняет DE, BC=#FFD0, A сохранён, F от последнего ADD HL, BC',
+     'альтернативные регистры меняются только при шаге потока, IX и IY сохраняются',
+     'переходы CheckRandom и LowerWords ведут на #688A и #679B с исходным SP',
+     'R учитывает 3, 70, 73, 80 или 11 M1 по достигнутому пути, вход со сбросом прибавляет 11 к шагу потока'],
     ['HL, BC, AF, HL\', DE\', BC\', R, поля режима, SpawnLowLimit, состояние потока, вектор и временные слова по достигнутому пути'],
     ['младшие байты компонент не затрагиваются, старшие слова изменяются по модулю #10000',
-     '66816 сценариев сверяют локальные границы, а оба продолжения описаны отдельно'],
+     '66816 сценариев сверяют регистры, флаги, R и стек на локальных границах'],
 )}
 COMMENTS = {
     0x6727: (['Проверка режима перед начальным сбросом потока.'], None),
@@ -37,7 +43,7 @@ def name_operands(region, address, operation):
                'EBF8': 'ActionRandomStreams.Stream14.FoldByte',
                '7B6B': 'ActionApplyParametersState.SpawnLowLimit'}
     for index in range(3):
-        aliases[f'{0x9B70 + 3 * index:04X}'] = f'ActionTransformWorkVector.Value.Component{index}.LowWord + 1'
+        aliases[f'{0x9B70 + 3 * index:04X}'] = f'ActionStarPosition.Value.Component{index}.LowWord + 1'
     for operand, alias in aliases.items():
         operation = operation.replace(f'(#{operand})', f'(@{alias})')
     return operation

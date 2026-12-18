@@ -18,14 +18,15 @@
                 ;   перенесены 5844 байта растра, в строках индикаторов сохранены боковые столбцы
                 ;   SelectPage получает код 7, CurrentCode=7, MeterGapSource=P+167*92, атрибуты не меняются
                 ;   SP после RET равен входному SP плюс 2, под входным SP остаются слова C000 и 49CC в порядке от нижнего адреса
-                ;   R сохраняет бит 7, при Pentagon младшие семь бит увеличены на 13457+popcount(Y) по модулю 128
+                ;   старший бит R сохраняется, младшие семь бит увеличены по модулю 128 на 13457+popcount(Y) для Pentagon
+                ;   для Scorpion приращение равно 13454+popcount(Y), для ATM-2 равно 13465+popcount(Y)
                 ; Corrupt:
                 ;   HL, DE, BC, AF, AF', R, SP, растр назначения, MeterGapSource, CurrentCode, отображение страницы и временная рамка стека
                 ; Note:
                 ;   v читается по P+176*92+16, возвращаемый HL относится к верхней двухбайтовой вставке между индикаторами
                 ;   общая стоимость равна 13436+popcount(Y)+M1(SelectPage) и 108044+6*popcount(Y)+T(SelectPage) без внешнего CALL
-                ;   при Pentagon это 108181+6*popcount(Y) базовых тактов, аппаратные задержки памяти не учтены
-                ;   708 профилей Pentagon проверили все штатные положения, чтения, записи, регистры, SP, R и базовые такты
+                ;   базовые такты равны 108181+6*popcount(Y) для Pentagon, 108192+6*popcount(Y) для Scorpion, 108290+6*popcount(Y) для ATM-2
+                ;   [все три селектора](../../Docs/Scene1PixelPairs.md#полный-вывод-окна-с-тремя-селекторами) проверены по 708 штатным положениям каждый, аппаратные задержки памяти не учитываются
                 ; -----------------------------------------
                 ; вычисление начала окна из выбранных строки и столбца в фиксированной RAM
 Entry:          LD A, ArchiveEngineConst.ScreenPage
@@ -39,20 +40,20 @@ Entry:          LD A, ArchiveEngineConst.ScreenPage
 
                 ; перенос двадцати групп по восемь строк, счётчик групп хранится в AF'
                 LD A, ArchiveEngineConst.ScreenGroups
-FullGroup:      EX AF, AF'
+.FullGroup      EX AF, AF'
                 LD A, ArchiveEngineConst.MeterHeight
                 CALL ArchiveEngine.CopyViewportRows.Entry
                 LD A, E
                 SUB ArchiveEngineConst.CharRowBytes
                 LD E, A
-                JR C, ArchiveEngine.ShowViewport.CountGroup                     ; переход, если переход в предыдущую треть уже учтён в адресе
+                JR C, .CountGroup                                               ; переход, если переход в предыдущую треть уже учтён в адресе
 
                 LD A, D
                 ADD A, ArchiveEngineConst.MeterHeight
                 LD D, A
-CountGroup:     EX AF, AF'
+.CountGroup     EX AF, AF'
                 DEC A
-                JR NZ, ArchiveEngine.ShowViewport.FullGroup                     ; переход, если остались полные группы строк ниже индикаторов
+                JR NZ, .FullGroup                                               ; переход, если остались полные группы строк ниже индикаторов
 
                 ; перенос последних семи строк снизу и сохранение начала строк индикаторов
                 LD A, ArchiveEngineConst.BelowMeters
@@ -95,7 +96,7 @@ CountGroup:     EX AF, AF'
                 LD DE, ArchiveEngineConst.MeterGapMiddle
                 LD A, ArchiveEngineConst.MeterHeight
                 LD C, #FF
-GapRow:         LDI
+.GapRow         LDI
                 LDI
                 DEC DE
                 DEC DE
@@ -105,7 +106,7 @@ GapRow:         LDI
                 LD BC, (ArchiveEngineScene.View.RowBytes)
                 ADD HL, BC
                 DEC A
-                JR NZ, ArchiveEngine.ShowViewport.GapRow                        ; переход, если остались внутренние строки между полосами
+                JR NZ, .GapRow                                                  ; переход, если остались внутренние строки между полосами
 
                 ; перенос двух байтов верхней строки области индикаторов
                 LD DE, ArchiveEngineConst.MeterGapTop

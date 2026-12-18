@@ -932,7 +932,7 @@
                 ent
                 assert $ == #3B6F
                 disp #9B6F
-                include "../Action/Data/TransformWorkVector24.asm"
+                include "../Action/Data/StarPosition24.asm"
                 ent
                 assert $ == #3B78
                 disp #9B78
@@ -2639,17 +2639,18 @@
                 ; исходный байт #FF7E, ROM увеличивает байт при переполнении FRAMES и смещённом IY
                 incbin "../Action/Resources/InitialNoiseIrqByteFF7E.bin"
                 assert $ == #9F7F
-                ; Unknown, назначение оставшихся байтов не установлено
+                ; неразобранный промежуток #FF7F..#FFDD банка 0 перед временным словом заливки
+                ; собственные PUSH и POP подготовленной заливки обращаются только к #FFDE..#FFDF
+                ; [Пределы временного стека](../../Docs/UnclassifiedRanges.md#промежуток-action-между-шумовым-irq-и-временным-стеком)
                 incbin "../Resources/17_ACTION/Unclassified9F7F_9FDE.bin"
                 assert $ == #9FDE
                 disp #FFDE
                 include "../Action/Data/PolygonScratch.asm"
                 ent
                 assert $ == #9FE0
-                ; неиспользуемое содержимое FFE0..FFFF в проверенных сценариях текущей версии
-                ; В профилях с подставленными StateCode эти 32 байта выбираются как NOP, прежняя пометка на них не распространяется
-                ; [Условная выборка команд хвоста](../../Docs/ActionArchivedFileEnd.md#исполнение-нулевого-хвоста-до-окна-rom)
-                ; SP=FFE0 в заливке задаёт поправку минус 32, временный PUSH использует PolygonScratch по FFDE..FFDF
-                ; [Границы проверки](../../Docs/ActionArchivedFileEnd.md#последние-32-байта-action), отсутствие любых возможных обращений не доказано
+                ; последние 32 исходных байта #FFE0..#FFFF банка 0
+                ; вершина временного стека #FFE0 даёт поправку минус 32, PUSH пишет ниже вершины
+                ; при подстановке StateCode подтверждена выборка этих байтов как NOP
+                ; [Границы использования хвоста](../../Docs/ActionArchivedFileEnd.md#последние-32-байта-action)
                 incbin "../Action/Data/UnusedFinalTail.bin"
                 assert $ == #A000

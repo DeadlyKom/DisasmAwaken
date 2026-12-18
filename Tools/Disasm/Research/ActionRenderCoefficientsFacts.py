@@ -1,7 +1,7 @@
 """Девять раздельных изменяемых операндов, таблицы и байтовые коррекции установлены по ACTION."""
 FUNCTIONS = {0xC99B: ('BuildRenderCoefficients', 'Построение девяти байтовых коэффициентов по трём фазам либо по одной фазе')}
 LOCAL = {0xC9CF: 'ThreePhases', 0xCA55: 'StoreCoeff21', 0xCA9E: 'StoreCoeff22', 0xCAD6: 'StoreCoeff31',
-         0xCB1F: 'StoreCoeff32', 0xCAB3: 'ScaleCoeff31', 0xCAE3: 'ReadCoeff33Base'}
+         0xCB1F: 'StoreCoeff32', 0xCAB3: 'ScaleCoeff31', 0xCAE3: 'ReadCoeff33'}
 OUTPUTS = ((0xCB38, 'Coeff11'), (0xCB3A, 'Coeff21'), (0xCB3C, 'Coeff31'), (0xCC25, 'Coeff12'),
            (0xCC27, 'Coeff22'), (0xCC29, 'Coeff32'), (0xCD22, 'Coeff13'), (0xCD24, 'Coeff23'), (0xCD26, 'Coeff33'))
 CONTRACTS = {('Action', 0xC99B): (

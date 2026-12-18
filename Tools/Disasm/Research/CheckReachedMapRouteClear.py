@@ -73,7 +73,7 @@ def observe_route_clear(cpu, mouse, *, watch=watch_addresses, layout_high_bits=0
         stale_order_bytes_preserved=True, observer_controls=controls)
 
 
-def observe_route_pan(cpu, mouse):
+def observe_route_pan(cpu, mouse, *, seen_high_bits=0, observe_frame=None):
     """Прокручивает заполненную карту через первый опрос кнопок каждого нажатия."""
     memory = cpu.memory
     route = bytes(memory[0x993D:0x997B])
@@ -81,6 +81,9 @@ def observe_route_pan(cpu, mouse):
     assert bytes(memory[0x6300:0x6304]) == bytes.fromhex('A7 1A 38 4B')
     map_bank = memory.banks[1]
     assert tuple(map_bank[address - 0xC000] for address in CLIP_BYTES) == (0, 0, 0)
+    assert 0 <= seen_high_bits <= 0xF0 and seen_high_bits & 0x0F == 0
+    if seen_high_bits:
+        map_bank[0x1E39] = seen_high_bits
     karta = payload(7)
     assert karta[0x148B:0x1490] == bytes.fromhex('3E 01 32 3A DE')
     port_read = mouse.read_port
@@ -170,8 +173,10 @@ def observe_route_pan(cpu, mouse):
                     assert clip_state[2] == 0 and clip_state[1] == int(clipping_started)
                     result = dict(frame=frame, pan_entries=panned, origin_X=expected_x, origin_Y=expected_y,
                                   clip_entries=entries[0xD48B], clip_bytes=clip_state)
+                    if observe_frame is not None:
+                        observe_frame(cpu)
                     if phase == 0:
-                        assert accesses == block_writes and clip_state[0] == 0
+                        assert accesses == block_writes and clip_state[0] == seen_high_bits
                         frames.append(result)
                         continue
                     assert [row for row in accesses if row[:2] == ('write', 0xDE3A)] == block_writes
@@ -197,7 +202,9 @@ def observe_route_pan(cpu, mouse):
                     assert (cpu.registers[PC], cpu.registers[SP], memory.o7ffd) == (0x9A81, 0x5FFF, 0x10)
                     assert bytes(memory[0x993D:0x997B]) == route
                     clip = [map_bank[address - 0xC000] for address in CLIP_BYTES]
-                    assert clip == [8, 1, 0]
+                    assert clip == [seen_high_bits | 8, 1, 0]
+                    if observe_frame is not None:
+                        observe_frame(cpu)
                     panel_cycle.append(dict(action=action, frame=frame, clip_bytes=clip,
                         map_draw_handler_present=map_is_listed(), close_row_entries=entries[0xC85E],
                         drop_draw_entries=entries[0xC873], map_scene_entries=entries[0xC000]))
@@ -212,7 +219,8 @@ def observe_route_pan(cpu, mouse):
     assert Counter(indices[35:]) == {0x20: 26, 0x28: 1, 0x80: 5, 0x82: 2, 0xA0: 8}
     assert karta[0x1870:0x1874] == bytes.fromhex('CB 5E CB DE')
     assert [(row['PC'], row['before'], row['after']) for row in corner_marks] == [
-        (0xD870, 0, 0), (0xD872, 0, 8), (0xD870, 8, 8), (0xD872, 8, 8)]
+        (0xD870, seen_high_bits, seen_high_bits), (0xD872, seen_high_bits, seen_high_bits | 8),
+        (0xD870, seen_high_bits | 8, seen_high_bits | 8), (0xD872, seen_high_bits | 8, seen_high_bits | 8)]
     return dict(frames=frames, mouse_ports=[119, 221], individual_presses=12,
         first_button_sample_PC=presses[0], bank=1, clip_entries=35, clip_writes={0xDE3A: 35},
         original_dispatch_indices=dict(Counter(indices[:35])),
@@ -223,7 +231,7 @@ def observe_route_pan(cpu, mouse):
                           for (op, address, pc), count in sorted(corner_accesses.items())]),
         closed_and_reopened=dict(frames=panel_cycle, top_left_mark_retained=True,
                                  access_to_clip_bytes=0, disk_reads=0),
-        only_input_ports_changed=True, route_bytes_unchanged=True, no_additional_disk_reads=True,
+        only_input_ports_changed=seen_high_bits == 0, route_bytes_unchanged=True, no_additional_disk_reads=True,
         observer_controls=parent.observer_controls(cpu.memory.roms[1], dict.fromkeys(CLIP_BYTES, 1)))
 
 
@@ -248,6 +256,15 @@ def observe_karta_reload(cpu, ports):
     original_bank = before_bank_bytes[1]
     arc_before = [original_bank[address - 0xC000] for address in (QUADRANT, RADIUS)]
     assert 0 <= arc_before[0] <= 3 and arc_before[1] == 0
+    marker_tails = tuple(base + 16 * phase + offset for _, base in RESOURCES
+                         for phase in range(8) for offset in (14, 15))
+    original_file = payload(7)
+    assert len(marker_tails) == len(set(marker_tails)) == 96
+    assert bytes(original_bank[address - 0xC000] for address in marker_tails) == bytes(96)
+    assert bytes(original_file[address - 0xC000] for address in marker_tails) == bytes(96)
+    # контрольные значения находятся только в копии банка перед исходным чтением KARTA
+    for value, address in enumerate(marker_tails, 1):
+        memory.banks[1][address - 0xC000] = value
     start, stop = 0x4070, 0x408F
     bootstrap = payload(4)[0x319:0x5CE]
     put(memory, 0x4000, bootstrap)
@@ -266,16 +283,16 @@ def observe_karta_reload(cpu, ports):
 
     set_rom(basic)
     arc_bytes = (QUADRANT, RADIUS)
-    with watch_addresses(cloned, (*CLIP_BYTES, *arc_bytes), 1) as accesses:
+    watched = (*CLIP_BYTES, *arc_bytes, *marker_tails)
+    with watch_addresses(cloned, watched, 1) as accesses:
         run_with_rom(cloned, basic, dos, set_rom, stop)
-    original_file = payload(7)
     assert len(original_file) == 46 * 256
     assert cloned.registers[SP] == 0x5FFF and memory.o7ffd == 0x11
     assert bytes(memory.banks[1]) == original_file + original_bank[len(original_file):]
     assert [bytes(bank) for bank in before.banks] == before_bank_bytes
     assert tuple(cpu.registers) == original_registers and before.o7ffd == 0x10
     assert len(ports.attempts) == initial_reads
-    assert accesses == [('write', address, 0x3FEC) for address in sorted((*CLIP_BYTES, *arc_bytes))]
+    assert accesses == [('write', address, 0x3FEC) for address in sorted(watched)]
     assert dos[0x3FEC:0x3FEE] == bytes.fromhex('ED A2')
     arc_after = [memory.banks[1][address - 0xC000] for address in arc_bytes]
     assert arc_after == [0x0F, 0x28]
@@ -284,6 +301,7 @@ def observe_karta_reload(cpu, ports):
     reads = controller.attempts[initial_reads:]
     assert reads[-46:] == expected_sectors
     assert all(track == 0 and sector in (1, 2) for track, sector in reads[:-46])
+    tail_sectors = Counter(expected_sectors[(address - 0xC000) // 256] for address in marker_tails)
     return dict(slot=7, source_file='KARTA.C', selected_bank=1, initial_page=0x10, final_page=0x11,
         start_PC=start, stop_PC=stop, catalogue_reads=reads[:-46], data_reads=reads[-46:],
         file_matches_all_11776_bytes=True, rest_of_bank_preserved=True,
@@ -292,6 +310,14 @@ def observe_karta_reload(cpu, ports):
         clip_byte_writes=[dict(address=address, PC=pc) for _, address, pc in accesses if address in CLIP_BYTES],
         arc_workspace=dict(addresses=arc_bytes, before=arc_before, after=arc_after,
                            writes=[dict(address=address, PC=pc) for _, address, pc in accesses if address in arc_bytes]),
+        marker_tails=dict(resources=[dict(name=name, first_CPU_address=address,
+                         first_disk_offset=ENTRIES[7]['offset'] + address - 0xC000) for name, address in RESOURCES],
+                          phases_per_resource=8, phase_size=16, tail_offsets=[14, 15], total_bytes=len(marker_tails),
+                          before_pattern=dict(first=1, last=96, step=1), after_value=0,
+                          writes_from_ROM_PC=0x3FEC, writes_per_address=1, other_accesses=0,
+                          source_sectors=[dict(track=track, sector=sector, tail_bytes=count)
+                                          for (track, sector), count in sorted(tail_sectors.items())],
+                          original_snapshot_unchanged=True, patterned_copy_only=True),
         original_loader_and_rom_executed=True, rest_of_station_startup_executed=False)
 
 

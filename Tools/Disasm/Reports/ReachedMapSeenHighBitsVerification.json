@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "physical_bank": 1,
+  "address": 56889,
+  "route_points": 10,
+  "matched_station_frames": 108,
+  "matched_IRQs": 291,
+  "IRQ_sequence_sha256": "485d02864c5920e6791ee459eecd883c5f982225c69168fbcc7610dec2bfce74",
+  "frame_boundary_sha256": "409a1654542cfb27c2a5280b6245512014d7ac5fe97158c9c66e351d6bce9569",
+  "original_top_left_operations": [
+    {
+      "PC": 55408,
+      "before": 0,
+      "after": 0
+    },
+    {
+      "PC": 55410,
+      "before": 0,
+      "after": 8
+    },
+    {
+      "PC": 55408,
+      "before": 8,
+      "after": 8
+    },
+    {
+      "PC": 55410,
+      "before": 8,
+      "after": 8
+    }
+  ],
+  "compared": [
+    {
+      "mask": 16,
+      "top_left_operations": [
+        {
+          "PC": 55408,
+          "before": 16,
+          "after": 16
+        },
+        {
+          "PC": 55410,
+          "before": 16,
+          "after": 24
+        },
+        {
+          "PC": 55408,
+          "before": 24,
+          "after": 24
+        },
+        {
+          "PC": 55410,
+          "before": 24,
+          "after": 24
+        }
+      ],
+      "flags_after_reopening": 24
+    },
+    {
+      "mask": 240,
+      "top_left_operations": [
+        {
+          "PC": 55408,
+          "before": 240,
+          "after": 240
+        },
+        {
+          "PC": 55410,
+          "before": 240,
+          "after": 248
+        },
+        {
+          "PC": 55408,
+          "before": 248,
+          "after": 248
+        },
+        {
+          "PC": 55410,
+          "before": 248,
+          "after": 248
+        }
+      ],
+      "flags_after_reopening": 248
+    }
+  ],
+  "all_other_RAM_and_registers_equal_at_every_frame_boundary": true,
+  "did_not_reload_KARTA_during_comparison": true,
+  "global_field_purpose_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

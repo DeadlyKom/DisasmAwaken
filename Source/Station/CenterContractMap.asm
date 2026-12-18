@@ -1,6 +1,7 @@
                 module Station
                 module CenterContractMap
                 ; документация [исходная подсказка, абсолютный ROM 0001, сохранение курсора и полный путь к карте](../../Docs/ContractMap.md)
+                ; выбор ключа при [заполненных записях ORDER](../../Docs/StationOrderCompatibleSlots.md#заполненные-записи-при-выборе-контракта-на-карте)
                 ; -----------------------------------------
                 ; выбор четырёхбайтового ключа и центрирование карты контракта с исходными абсолютными чтениями ROM
                 ; исходная запись 4, файловые смещения #1F72..#1FA3
@@ -50,16 +51,16 @@ Entry:          LD A, DecodedMessageConst.AlienSignal
                 ; чтение изменяемого курсора, исходно база кодов MapAuxiliaryCodes.State
                 LD HL, MapAuxiliaryCodes.State
                 ; расчёт следующего адреса курсора, его содержимое не используется в следующем чтении
-AdvanceCursor:  INC HL
+.AdvanceCursor  INC HL
                 ; чтение абсолютного ROM-адреса RomProbe, исходные байты 3A 01 00 сохранены
                 LD A, (ContractMapConst.RomProbe)
                 ; проверка знака и нуля первого абсолютного байта ROM
                 AND A
-                JP P, Station.CenterContractMap.CheckNonzero                    ; переход, если первое чтение неотрицательно, проверить его ноль с увеличенным курсором
+                JP P, .CheckNonzero                                             ; переход, если бит 7 прочитанного байта сброшен, проверить ноль с увеличенным курсором
 
                 ; замена курсора базой кодов при установленном bit7 ROM, профиль AF выбирает именно этот путь
                 LD HL, MapAuxiliaryCodes.State
-CheckNonzero:   JR Z, Station.CenterContractMap.AdvanceCursor                   ; переход, если первое чтение равно нулю, повторить увеличение без сохранения курсора
+.CheckNonzero   JR Z, .AdvanceCursor                                            ; переход, если первое чтение равно нулю, повторить увеличение без сохранения курсора
 
                 ; обновление сохраняемого курсора только после ненулевого первого чтения
                 LD (ContractMapState.Cursor), HL

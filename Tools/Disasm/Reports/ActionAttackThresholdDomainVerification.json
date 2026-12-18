@@ -43,6 +43,28 @@
     241,
     255
   ],
+  "missile_gate_cases": 1540,
+  "missile_gate_counts": {
+    "02": {
+      "high": 95,
+      "missile": 417,
+      "class": 1,
+      "delay": 255,
+      "attack": 1,
+      "low": 1
+    },
+    "10": {
+      "high": 95,
+      "missile": 417,
+      "class": 1,
+      "delay": 255,
+      "attack": 1,
+      "low": 1
+    }
+  },
+  "whole_high_class_delay_domains_varied_one_at_a_time": true,
+  "missile_gate_original_instruction_positions": 17,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "memory_writes_in_executed_prefixes": 0,
   "children_executed": false,
   "random_stream_distribution_proved": false,

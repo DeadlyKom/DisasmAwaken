@@ -70,7 +70,7 @@ def signed_components(memory, addresses, width):
                  for address in addresses)
 
 
-def open_news_after_docking(cpu, ports, *, expected_news=None):
+def open_news_after_docking(cpu, ports, *, expected_news=None, after_panel=None):
     memory = cpu.memory
 
     class NewsMouse(BasicReadPorts):
@@ -172,6 +172,8 @@ def open_news_after_docking(cpu, ports, *, expected_news=None):
         assert panel_screen is not None and drawn_screen is not None
         result['open_panel_screen_banks_sha256'] = panel_screen
         result['drawn_panel_screen_banks_sha256'] = drawn_screen
+    if after_panel is not None:
+        after_panel(cpu, mouse)
     return result
 
 
@@ -417,7 +419,7 @@ def observe_flight(cpu, *, stop_after_navigation=False):
                 terminator_checks=terminator_checks)
 
 
-def dock_from_navigation(cpu, keys, ports, basic, dos, set_rom):
+def dock_from_navigation(cpu, keys, ports, basic, dos, set_rom, *, expected_saved_neighbors=(100, 0, 3, 0)):
     memory, registers = cpu.memory, cpu.registers
     frame = 177
     boundary, dispatches = [], []
@@ -549,7 +551,7 @@ def dock_from_navigation(cpu, keys, ports, basic, dos, set_rom):
             restored_value=memory[station],
             preparation_accesses=[item for item in saving if item[1] in (flight, buffer)],
             restore_accesses=[item for item in restoring if item[1] in (buffer, station)]))
-    assert [row['restored_value'] for row in saved_neighbors] == [100, 0, 3, 0]
+    assert tuple(row['restored_value'] for row in saved_neighbors) == expected_saved_neighbors
     all_controls = observer_controls(basic, save_watch | restore_watch)
     news_order_controls = observer_controls(basic, dict.fromkeys(NEWS_ORDER_FLIGHT, 2) |
         dict.fromkeys(NEWS_ORDER_BUFFER, 5) | dict.fromkeys(NEWS_ORDER_STATION, 2))

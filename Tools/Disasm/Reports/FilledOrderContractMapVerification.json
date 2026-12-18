@@ -1,0 +1,220 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "station_start": 39110,
+  "original_state": "ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ffffffffffffffffffffffffffff50ff",
+  "filled_state": "384bfa44999959232201991023010100384bfa44999959232201991034020200384bfa44999959232201991045030300ffffffffffffffffffffffffffff50ff",
+  "ORDER_CPU_accesses": 0,
+  "equal_map_input_trace_and_normalized_final_state": true,
+  "original_mouse_and_ROM_executed": true,
+  "native_execution": false,
+  "assembly_executed": false,
+  "button_trace": {
+    "frames": [
+      {
+        "ports": [
+          46,
+          166,
+          255
+        ],
+        "button_samples": [
+          255
+        ]
+      },
+      {
+        "ports": [
+          46,
+          166,
+          253
+        ],
+        "button_samples": [
+          253,
+          253,
+          253
+        ]
+      },
+      {
+        "ports": [
+          66,
+          218,
+          253
+        ],
+        "button_samples": [
+          253
+        ]
+      },
+      {
+        "ports": [
+          66,
+          218,
+          252
+        ],
+        "button_samples": [
+          252,
+          252,
+          252,
+          252,
+          252,
+          252,
+          252,
+          252,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "ports": [
+          66,
+          218,
+          255
+        ],
+        "button_samples": [
+          255
+        ]
+      },
+      {
+        "ports": [
+          66,
+          218,
+          255
+        ],
+        "button_samples": [
+          255
+        ]
+      }
+    ],
+    "contract_button_ports": [
+      46,
+      166
+    ],
+    "contract_reads": [
+      [
+        31951,
+        1
+      ],
+      [
+        31966,
+        1
+      ],
+      [
+        31982,
+        39088
+      ],
+      [
+        31984,
+        39089
+      ],
+      [
+        31986,
+        39090
+      ],
+      [
+        31988,
+        39091
+      ]
+    ],
+    "subscriber_accesses": 0,
+    "auxiliary_slot_reads": [
+      {
+        "pc": 49408,
+        "address": 39333,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39334,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39335,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39336,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39337,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39338,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39339,
+        "count": 1
+      },
+      {
+        "pc": 49408,
+        "address": 39340,
+        "count": 1
+      }
+    ]
+  },
+  "matched_state": {
+    "registers": [
+      0,
+      68,
+      1,
+      0,
+      0,
+      5,
+      0,
+      1,
+      243,
+      205,
+      92,
+      58,
+      24575,
+      0,
+      128,
+      41,
+      9,
+      2,
+      0,
+      161,
+      74,
+      240,
+      64,
+      56,
+      39553,
+      56282749,
+      1,
+      2,
+      0,
+      0
+    ],
+    "page": 16,
+    "banks_sha256": [
+      "7a8bf3d9c495c0ef2212fc54844c268e1d19237056cf239c4046d42e1928faee",
+      "7a8bdafd0982e91668f31b63cacd4132e6d7d1002d57dbef572a5a0059578b6f",
+      "b95b473acca0d272ee13a7478f49dcf48566f258c22fcddcd140ab05fc111a98",
+      "314d37d838dd92570079e22df020237165972b5c5c575ae5f1e26730e90cb7d8",
+      "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+      "10f40c6218b419110948fe5bf9173ee8c091e614070d3ef606ec3d9dee212660",
+      "0f2103a032c6bcbd383e83f29f824e4cdd616b708f5342d3c361ce401eaa3458",
+      "7d03aea1d88ec0cbb70fd7f277f25cd55d3651bbd9d709dfbab1a2912508874c"
+    ]
+  }
+}

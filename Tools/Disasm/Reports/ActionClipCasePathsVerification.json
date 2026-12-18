@@ -11,6 +11,638 @@
   "conditions_provenance_explained": true,
   "special_exits_have_no_nested_case_calls": true,
   "maximum_output_points_with_corner_block_1": 2,
+  "seen_flag_pointer_forms": {
+    "original_instructions_checked": 50959,
+    "direct_HL_prefixes": [
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49290,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49316,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49342,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49368,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49688,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49723,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49742,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49792,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49817,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49854,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49884,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49915,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50049,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50065,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50109,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50146,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50178,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50206,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50265,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50278,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49290,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49316,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49342,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49368,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49688,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49723,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49742,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49792,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49817,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49854,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49884,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 49915,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50049,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50065,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50109,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50146,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50178,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50206,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50265,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "ThreeD",
+        "value": 52999,
+        "instruction_prefix": [
+          {
+            "address": 50278,
+            "operation": "LD HL,#CF07"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 57851,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 57877,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 57903,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 57929,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58249,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58284,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58303,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58353,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58378,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58415,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58445,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58476,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58610,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58626,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58670,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58707,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58739,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58767,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58826,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      },
+      {
+        "region": "D3D",
+        "value": 49743,
+        "instruction_prefix": [
+          {
+            "address": 58839,
+            "operation": "LD HL,#C24F"
+          }
+        ]
+      }
+    ],
+    "signed_index_base_count": 512,
+    "matrix_base_candidate": {
+      "region": "D3D",
+      "value": 52986,
+      "instruction_prefix": [
+        {
+          "address": 54604,
+          "operation": "LD H,#C3"
+        },
+        {
+          "address": 54606,
+          "operation": "LD IY,#CEFA"
+        }
+      ]
+    },
+    "matrix_indexed_reads": [
+      54610,
+      54637,
+      54687,
+      54737,
+      54794,
+      54847,
+      54900,
+      54945
+    ],
+    "candidate_touches_working_clipping_bytes": false,
+    "computed_runtime_pointers_exhausted": false
+  },
   "independent_geometry_proof": false,
   "all_final_registers_proved": false,
   "assembly_executed": false,

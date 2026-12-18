@@ -58,7 +58,7 @@ Entry:          LD A, (ActionObjectVerticesState.ModelByteOffset)
                 ; -----------------------------------------
                 ; обход фиксированных групп
                 ; проверка полного первого байта записи, нуль завершает фиксированную часть до вызова генератора.
-NextGroup:      LD A, (HL)
+.NextGroup      LD A, (HL)
                 INC HL
                 AND A
                 RET Z                                                           ; выход, если код группы равен нулю, HL уже указывает за маркером
@@ -77,7 +77,7 @@ NextGroup:      LD A, (HL)
                 CALL ThreeD.PrepareRenderVertexProducts.Entry
                 ; восстановление указателя следующей фиксированной записи после общего RET дочерней цепочки.
                 POP HL
-                JP ThreeD.TransformObjectVertices.NextGroup
+                JP .NextGroup
 
                 ; -----------------------------------------
                 endmodule

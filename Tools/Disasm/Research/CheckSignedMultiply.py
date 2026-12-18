@@ -79,7 +79,7 @@ def refresh_cost(left,right):
  return prefix+selection+core+suffix
 
 
-def step_refresh_witnesses(source,initial):
+def step_refresh_witnesses(source,initial,*,entry=0xDB63):
  # Проверка абсолютного счёта M1, одного совпадения R недостаточно при полном обороте 128.
  fixtures=((0,0),(0,65535),(1,1),(128,3),(255,255),(0,256),(256,0),(1,256),(256,1),
            (256,256),(256,32768),(32768,256),(32768,32767),(65535,32767),
@@ -88,7 +88,7 @@ def step_refresh_witnesses(source,initial):
  for left,right in fixtures:
   memory=bytearray(65536);memory[0xC000:0xC000+len(source)]=source;memory[0x7FFE:0x8000]=bytes([255,63])
   cpu=Simulator(memory);cpu.registers[:]=initial;r=cpu.registers
-  r[PC]=0xDB63;r[15]=0x95;r[H],r[L]=left>>8,left&255;r[D],r[E]=right>>8,right&255;m1=0
+  r[PC]=entry;r[15]=0x95;r[H],r[L]=left>>8,left&255;r[D],r[E]=right>>8,right&255;m1=0
   for _ in range(1000):
    pc=r[PC]
    if pc==0x3FFF:break

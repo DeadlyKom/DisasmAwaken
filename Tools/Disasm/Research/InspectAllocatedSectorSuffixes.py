@@ -75,9 +75,10 @@ def create_BAR_directory_candidate():
     folder=ROOT/'Tools/Disasm/Research/BARDirectoryCandidate'
     folder.mkdir(exist_ok=True)
     active_structs=ROOT/'Includes/Structs/Include.inc'
+    disk_structs=active_structs.with_name('Disk.inc')
     active_file=ROOT/'Source/Files/39_BAR.inc'
-    active_before={p:p.read_bytes() for p in (active_structs,active_file)}
-    text=active_structs.read_text(encoding='utf-8-sig')
+    active_before={p:p.read_bytes() for p in (active_structs,disk_structs,active_file)}
+    text=disk_structs.read_text(encoding='utf-8-sig')
     full=re.search(r'(?m)^                struct FTrDosEntry\n.*?^                assert FTrDosEntry == #10',text,re.S)
     assert full
     full=full[0]

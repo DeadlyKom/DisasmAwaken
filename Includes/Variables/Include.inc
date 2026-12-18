@@ -15,17 +15,6 @@ DrawList        equ #F3DE                                                       
 CellSpanSkip    equ #BF08                                                       ; смещение JR развёрнутой записи прямоугольника владельца
                 endmodule
 
-                ; -----------------------------------------
-                ; изменяемые операнды проигрывателя в его исходном банке, память не выделяется
-                ; -----------------------------------------
-                module MusicState
-SlideCounterC   equ #E29D                                                       ; число тиков до добавления шага к тону C
-SlideReloadC    equ #E2CC                                                       ; перезагрузка счётчика после добавления шага
-SlideStepC      equ #E2A6                                                       ; слово шага, прибавляемое к накопленному смещению
-SlideBranchC    equ #E2AD                                                       ; байт смещения JR после обновления тона C
-GateCounterC    equ #E2D5                                                       ; счётчик чередования включённого и выключенного C
-                endmodule
-
                 module ScriptTables
 ReadAnchor      equ #C980                                                       ; адрес за одной FScriptToken до 36 читателей
 WriteAnchor     equ #CA3A                                                       ; адрес за одной FScriptToken до семи писателей
@@ -363,160 +352,7 @@ Status984B      equ #984B                                                       
                 endmodule
 
 
-                module MapSelection
-FirstWord       equ #9844                                                       ; выбранное первое слово ключа карты
-SecondWord      equ #9846                                                       ; выбранное второе слово ключа карты
-Variant         equ #9848                                                       ; порядковый вариант выбранного ключа, также пятое поле сохранённой точки
-                endmodule
-
-
-                module MapViewState
-OriginLow       equ #6300                                                       ; младшие байты X и Y начала области карты поверх отработавшего bootstrap
-OriginHigh      equ #6302                                                       ; старшие байты X и Y начала области карты
-Width           equ #6304                                                       ; ширина области в координатных единицах карты
-Height          equ #6305                                                       ; высота области в координатных единицах карты
-                endmodule
-
-
-                module MapSectorTables
-Cell00          equ #F200                                                       ; таблица сектора X, Y банка KARTA
-Cell10          equ #F300                                                       ; таблица сектора X+1, Y банка KARTA
-Cell01          equ #F400                                                       ; таблица сектора X, Y+1 банка KARTA
-Cell11          equ #F500                                                       ; таблица сектора X+1, Y+1 банка KARTA
-                endmodule
-
-
-                module MapScreenTables
-RowHigh         equ #EE00                                                       ; старшие адресные байты 256 строк карты банка KARTA
-RowLow          equ #EF00                                                       ; младшие адресные байты строк без горизонтальной колонки
-ColumnByte      equ #F000                                                       ; байтовые горизонтальные колонки для 256 пиксельных X
-PixelMask       equ #F100                                                       ; одноразрядные маски пиксельных X
-                endmodule
-
-
-                module MapVariantState
-Cursor0         equ #C6CA                                                       ; текущий курсор пары координат варианта 0
-Cursor1         equ #C6E7                                                       ; текущий курсор пары координат варианта 1
-Cursor2         equ #C704                                                       ; текущий курсор пары координат варианта 2
-Cursor3         equ #C721                                                       ; текущий курсор пары координат варианта 3
-Cursor4         equ #C73E                                                       ; текущий курсор пары координат варианта 4
-Cursor5         equ #C75B                                                       ; текущий курсор пары координат варианта 5
-Count           equ #C7B6                                                       ; операнд исходного количества вариантов
-Wanted          equ #C817                                                       ; операнд сравнения искомого варианта
-Resource0       equ #C6C1                                                       ; операнд указателя ресурса варианта 0
-Resource1       equ #C6DE                                                       ; операнд указателя ресурса варианта 1
-Resource2       equ #C6FB                                                       ; операнд указателя ресурса варианта 2
-Resource3       equ #C718                                                       ; операнд указателя ресурса варианта 3
-Resource4       equ #C735                                                       ; операнд указателя ресурса варианта 4
-Resource5       equ #C752                                                       ; операнд указателя ресурса варианта 5
-SpriteSource    equ #C845                                                       ; операнд начала восьми трёхстрочных фаз рисуемого варианта
-BlinkMask       equ #C777                                                       ; циклическая временная маска мигания Selected, исходно CC
-                endmodule
-
-
-                module MapVariantResources
-Default         equ #CD03                                                       ; обычный ресурс варианта KARTA, формат потребителя ещё разбирается
-Current         equ #CD33                                                       ; ресурс текущего варианта
-Stored          equ #CD63                                                       ; ресурс варианта второго списка
-Selected        equ #CD93                                                       ; ресурс выбранного варианта
-                endmodule
-
-
-                module SecondaryPointState
-Cursor          equ #6309                                                       ; существующий указатель текущей пятибайтовой записи второго списка
-                endmodule
-
-
-                module MapClipState
-CornerBlock     equ #DE3A                                                       ; ноль разрешает добавлять угол, любое ненулевое значение блокирует его
-Output          equ #F900                                                       ; исходная runtime-страница выходных FClipOutputPoint
-Points          equ #F800                                                       ; исходный рабочий массив FProjectedPoint банка KARTA
-                endmodule
-
-                module MapArcState
-AbsY            equ #DFAB                                                       ; младший байт полного модуля Y до коррекции диспетчера
-AbsX            equ #DFAC                                                       ; младший байт полного модуля X до коррекции диспетчера
-MaxY            equ #DFBE                                                       ; байтовая нижняя координата окна из установщика
-HalfY           equ #DFC0                                                       ; оборачиваемая половина Y с переносом от HalfX-2
-HalfXLimit      equ #DFC1                                                       ; половина X для предела горизонтального счётчика
-HalfXSquare     equ #DFC2                                                       ; половина X для аргументов квадратов и корней
-QuadrantCode    equ #DFAD                                                       ; исходный код относительного положения, копируемый в E
-Radius          equ #DFAE                                                       ; байтовый радиус растровой рекурсии
-OffsetY         equ #DFAF                                                       ; рабочее вертикальное смещение, младший байт загружаемого BC
-OffsetX         equ #DFB0                                                       ; рабочее горизонтальное смещение, старший байт загружаемого BC
-RowY            equ #DFB1                                                       ; исходная строка подготовки табличного края
-CenterX         equ #DFB2                                                       ; центр X симметричной подготовки двух краёв
-StartY          equ #DFB3                                                       ; начальный альтернативный E для усечённой растровой рекурсии
-ReferenceX      equ #DFBF                                                       ; базовый X в формулах двух подготовок края дуги
-                endmodule
-
-                module MapLinePatch
-MaskOffset      equ #D306                                                       ; изменяемый операнд ADD A, n при выборе восьмифазной маски
-LeftXPixel      equ #D338                                                       ; NOP заменяется командой изменения пикселя, X основной шаг влево
-LeftXCross      equ #D33B                                                       ; код условного JR при переходе в левый байт
-LeftYPixel      equ #D377                                                       ; NOP заменяется командой изменения пикселя, Y основной шаг влево
-LeftYCross      equ #D391                                                       ; код условного JR при переходе в левый байт
-RightXPixel     equ #D3B4                                                       ; NOP заменяется командой изменения пикселя, X основной шаг вправо
-RightXCross     equ #D3B7                                                       ; код условного JR при переходе в правый байт
-RightYPixel     equ #D3F3                                                       ; NOP заменяется командой изменения пикселя, Y основной шаг вправо
-RightYCross     equ #D40D                                                       ; код условного JR при переходе в правый байт
-                endmodule
-
-                module MapDistanceState
-Minimum         equ #C668                                                       ; слово минимума в исходном операнде LD DE, nn помощника расстояния
-                endmodule
-
-                module MapVisibleState
-Points          equ #F600                                                       ; циклическая страница принятых относительных пар X, Y
-Pointers        equ #F700                                                       ; параллельная страница адресов исходных секторных слов
-                endmodule
-
-                module MapVisiblePatch
-Minimum         equ #C3D0                                                       ; минимальный квадрат расстояния в операнде LD DE, nn видимого поиска
-SelectedPoint   equ #C3E8                                                       ; выбранный адрес пары F6 в операнде LD HL, nn, не сбрасывается при пустом списке
-SavedStack      equ #C5B6                                                       ; слово исходного SP в операнде заключительного LD SP, nn
-WidthFirst      equ #C52B                                                       ; порог ширины при прямом X в Cell00
-WidthSecond     equ #C590                                                       ; порог ширины при прямом X в Cell01
-InverseWidthA   equ #C55C                                                       ; обратный порог (1-w)&FF для Cell10
-InverseWidthB   equ #C5CA                                                       ; обратный порог (1-w)&FF для Cell11
-HeightPositive  equ #C511                                                       ; прямой порог h в младшем байте LD BC, nn
-HeightNegative  equ #C579                                                       ; обратный порог (1-h)&FF в младшем байте LD BC, nn
-                endmodule
-
-                module MapArcPatch
-ModeControl     equ #DFC4                                                       ; параметр первого LD A, бит 0 выбирает JR C либо JR NC хвостов
-HalfYCompare    equ #E006                                                       ; операнд CP n сравнения AbsY с HalfY, соседний байт является опкодом EX AF
-HalfXEdgeBias   equ #E109                                                       ; операнд ADD A, n правого края, HalfX, соседний байт является опкодом SUB B
-LowTailJump     equ #E426                                                       ; код условия поиска младшего бита одиночного хвоста
-HighTailJump    equ #E438                                                       ; код условия поиска старшего бита одиночного хвоста
-RightLowJump    equ #E44F                                                       ; код условия младшего хвоста правого адреса
-LeftHighJump    equ #E460                                                       ; код условия старшего хвоста левого адреса
-LimitBias       equ #E22A                                                       ; байт SUB в DrawClippedArcPair, получает HalfX-2
-                endmodule
-
-                module MapScenePatch
-SavedStack      equ #C22E                                                       ; исходный SP перед стековым чтением секторных таблиц
-WidthFirst      equ #C18B                                                       ; прямой порог X страницы Cell00
-WidthSecond     equ #C1E4                                                       ; прямой порог X страницы Cell01
-InverseWidthA   equ #C1B6                                                       ; обратный порог X страницы Cell10
-InverseWidthB   equ #C211                                                       ; обратный порог X страницы Cell11
-HeightPositive  equ #C174                                                       ; прямой порог Y первых двух страниц
-HeightNegative  equ #C1D1                                                       ; обратный порог Y последних двух страниц
-                endmodule
-
-                module VariantPanelState
-ItemIndex       equ #788D                                                       ; слово изменяемого индекса в первом LD HL рисователя панели
-RefreshPending  equ #78D7                                                       ; полный код запроса отложенной перерисовки, ноль означает отсутствие запроса
-CadenceMask     equ #78DC                                                       ; циклическая временная маска, исходное 80 разрешает один такт из восьми
-ResumeRequired  equ #7942                                                       ; полный код возобновления указателя, этот путь пишет 0 либо 1
-                endmodule
-
-                module MapPanelState
-ItemIndex       equ #6DA9                                                       ; изменяемый индекс записи основной панели карты
-ScreenRequest   equ #6D75                                                       ; полный запрос построения экранных таблиц, сбрасывается после рисунка
-SectorRequest   equ #6D7B                                                       ; полный запрос построения секторов, хвост рисунка его сохраняет
-ClipRequest     equ #6D90                                                       ; полный запрос настройки локального отсечения, сбрасывается после рисунка
-                endmodule
+                include "Map.inc"
 
                 module SystemTraitsText
 GovernmentList  equ #EB8D                                                       ; LF перед исходными строками пяти кодов строя
@@ -985,231 +821,7 @@ Cursor          equ #7CCC                                                       
                 endmodule
 
 
-                ; изменяемые операнды огибающей MUZ1 и исходный буфер AY, память не выделяется
-                module MusicEnvelopeState
-RowTempo        equ #DF62                                                       ; изменяемый темп строки из заголовка модуля либо команды 09
-AyShape         equ #DC0D                                                       ; однократный буфер формы AY13, ноль пропускает аппаратную запись
-AyNoise         equ #DC06                                                       ; базовый шум в буфере AY6 до добавления вклада сэмплов
-EnvelopeBase    equ #E2F1                                                       ; базовый период огибающей в изменяемом операнде
-Shape           equ #DF48                                                       ; ожидающая форма, ненулевой байт перезапускает период и скольжение
-SlideOffset     equ #E2EE                                                       ; накопленное слово скольжения огибающей
-SlideCounter    equ #E2FA                                                       ; текущий байтовый счётчик задержки скольжения
-Phase           equ #E37D                                                       ; числовая стадия распределённого разбора каналов B и C
-SlideStep       equ #E302                                                       ; слово шага для прибавления к смещению огибающей
-SlideReload     equ #E309                                                       ; задержка перезагрузки после применения шага
-SlideGate       equ #DF6B                                                       ; код команды, 18 пропускает отложенную установку, 06 включает её
-Base            equ #DF50                                                       ; ожидающий базовый период для новой формы огибающей
-Noise           equ #DF67                                                       ; ожидающий базовый шум текущей строки паттерна
-Step            equ #DF6E                                                       ; ожидающий шаг отложенной команды скольжения
-Delay           equ #DF74                                                       ; ожидающая задержка отложенной команды скольжения
-                endmodule
-
-
-                ; исходные изменяемые операнды MusicChannelAState, память не выделяется
-                module MusicChannelAState
-GateCommand     equ #DE90                                                       ; код команды длительностей, 18 пропускает тело, 06 включает его
-EnabledTicks    equ #DE97                                                       ; ожидающая длительность включённого состояния
-DisabledTicks   equ #DE9F                                                       ; ожидающая длительность выключенного состояния
-SampleCommand   equ #DEA3                                                       ; код отложенной установки позиции сэмпла
-SamplePosition  equ #DEA6                                                       ; ожидающая байтовая позиция сэмпла
-OrnamentCommand equ #DEAE                                                       ; код отложенной установки позиции орнамента
-OrnamentPos     equ #DEB1                                                       ; ожидающая байтовая позиция орнамента
-GateEnabled     equ #E0E9                                                       ; длительность после перехода в включённое состояние
-GateDisabled    equ #E0E5                                                       ; длительность после перехода в выключенное состояние
-GateCounter     equ #E0D7                                                       ; текущий счётчик до переключения разрешения канала A
-SampleCursor    equ #DFFA                                                       ; позиция шага сэмпла, используемая синтезом A
-OrnamentCursor  equ #E07C                                                       ; позиция байта орнамента, используемая синтезом A
-                endmodule
-
-
-                ; исходные изменяемые операнды MusicChannelBState, память не выделяется
-                module MusicChannelBState
-GateCommand     equ #DF1E                                                       ; код команды длительностей, 18 пропускает тело, 06 включает его
-EnabledTicks    equ #DF25                                                       ; ожидающая длительность включённого состояния
-DisabledTicks   equ #DF2D                                                       ; ожидающая длительность выключенного состояния
-SampleCommand   equ #DF31                                                       ; код отложенной установки позиции сэмпла
-SamplePosition  equ #DF34                                                       ; ожидающая байтовая позиция сэмпла
-OrnamentCommand equ #DF3C                                                       ; код отложенной установки позиции орнамента
-OrnamentPos     equ #DF3F                                                       ; ожидающая байтовая позиция орнамента
-GateEnabled     equ #E1E9                                                       ; длительность после перехода в включённое состояние
-GateDisabled    equ #E1E5                                                       ; длительность после перехода в выключенное состояние
-GateCounter     equ #E1D7                                                       ; текущий счётчик до переключения разрешения канала B
-SampleCursor    equ #E0F9                                                       ; позиция шага сэмпла, используемая синтезом A
-OrnamentCursor  equ #E17C                                                       ; позиция байта орнамента, используемая синтезом A
-                endmodule
-
-
-                ; исходные изменяемые операнды MusicChannelBRow, память не выделяется
-                module MusicChannelBRow
-ResetOpcode     equ #DEBC                                                       ; 22 сбрасывает SlideOffset, 01 загружает BC адресом без записи
-NoteBlock       equ #DEBF                                                       ; код пропуска сброса ноты, 18 пропускает тело, 06 включает его
-EnableCode      equ #DED6                                                       ; NOP 00 включает канал, CPL 2F задаёт выключенное состояние FF
-PendingNote     equ #DEDB                                                       ; ожидающий индекс ноты канала B
-PendingSample   equ #DEE0                                                       ; ожидающий указатель сэмпла для новой ноты
-VolumeRow       equ #DEEB                                                       ; смещение строки таблицы громкости, копируется без нормализации
-OrnamentBlock   equ #DEEF                                                       ; код пропуска настройки орнамента, сохраняется самим блоком
-PendingOrnament equ #DEF6                                                       ; ожидающий указатель орнамента
-PendingEnvelope equ #DEFC                                                       ; ожидающая маска огибающей для амплитуды канала B
-SlideBlock      equ #DF00                                                       ; код пропуска настройки скольжения, сохраняется самим блоком
-PendingTarget   equ #DF03                                                       ; ожидающая целевая нота для ограниченного скольжения
-PendingDelay    equ #DF08                                                       ; ожидающая задержка шага скольжения
-PendingStep     equ #DF10                                                       ; ожидающий знаковый шаг скольжения
-PendingBranch   equ #DF16                                                       ; ожидаемое смещение JR после прибавления шага
-SlideOffset     equ #E198                                                       ; накопленное слово скольжения, обнуляется только при ResetOpcode=22
-SampleCursor    equ #E0F9                                                       ; позиция сэмпла канала B
-NoiseAccum      equ #E13D                                                       ; накопленный вклад сэмпла B в шум
-EnvelopeAccum   equ #E154                                                       ; накопленный вклад сэмпла B в период огибающей
-OrnamentCursor  equ #E17C                                                       ; позиция орнамента канала B
-SlideCounter    equ #E19F                                                       ; текущий счётчик задержки скольжения B
-GateCounter     equ #E1D7                                                       ; текущий счётчик чередования разрешения B
-ToneAccum       equ #E16C                                                       ; накопленная тональная поправка сэмпла B
-Disabled        equ #E0EE                                                       ; 00 разрешает синтез B, FF пропускает его, это числовое состояние
-CurrentNote     equ #E1BB                                                       ; текущий индекс ноты канала B
-SamplePointer   equ #E0F5                                                       ; указатель сэмпла канала B
-AmplitudeAdjust equ #E110                                                       ; исходное 10 отключает направленное изменение амплитуды
-VolumeOffset    equ #E12C                                                       ; смещение в таблице громкости после вычисления амплитуды
-OrnamentPointer equ #E178                                                       ; указатель орнамента канала B
-EnvelopeMask    equ #E136                                                       ; маска огибающей, добавляемая к амплитуде B
-TargetNote      equ #E1B3                                                       ; индекс ноты для сравнения при ограниченном скольжении
-SlideReload     equ #E1CE                                                       ; перезагрузка счётчика после добавления шага
-SlideStep       equ #E1A8                                                       ; слово шага скольжения B
-SlideBranch     equ #E1AF                                                       ; смещение JR после обновления накопленного тона
-                endmodule
-
-
-                ; исходные операнды счётчиков и байты буфера AY, память не выделяется
-                module MusicGateState
-AmplitudeA      equ #DC08                                                       ; буфер амплитуды AY канала A
-CounterA        equ #E0D7                                                       ; текущий счётчик чередования канала A
-StateA          equ #DFEF                                                       ; полный байт состояния, 00 разрешает синтез, FF пропускает его канала A
-DisabledTicksA  equ #E0E5                                                       ; перезагрузка после получения ненулевого состояния канала A
-EnabledTicksA   equ #E0E9                                                       ; перезагрузка после получения нулевого состояния канала A
-AmplitudeB      equ #DC09                                                       ; буфер амплитуды AY канала B
-CounterB        equ #E1D7                                                       ; текущий счётчик чередования канала B
-StateB          equ #E0EE                                                       ; полный байт состояния, 00 разрешает синтез, FF пропускает его канала B
-DisabledTicksB  equ #E1E5                                                       ; перезагрузка после получения ненулевого состояния канала B
-EnabledTicksB   equ #E1E9                                                       ; перезагрузка после получения нулевого состояния канала B
-AmplitudeC      equ #DC0A                                                       ; буфер амплитуды AY канала C
-CounterC        equ #E2D5                                                       ; текущий счётчик чередования канала C
-StateC          equ #E1EE                                                       ; полный байт состояния, 00 разрешает синтез, FF пропускает его канала C
-DisabledTicksC  equ #E2E3                                                       ; перезагрузка после получения ненулевого состояния канала C
-EnabledTicksC   equ #E2E7                                                       ; перезагрузка после получения нулевого состояния канала C
-                endmodule
-
-
-                ; исходные операнды и буфер аппаратного вывода AY, память не выделяется
-                module MusicAyState
-Registers       equ #DC00                                                       ; начало исходного буфера четырнадцати регистров AY
-EnvelopePeriod  equ #DC0B                                                       ; слово периода огибающей в буфере AY11 и AY12
-SavedSP         equ #E30E                                                       ; изменяемое слово восстановления настоящего стека
-NoiseSeed       equ #DFE9                                                       ; старший байт начального IX для следующего кадра
-                endmodule
-
-
-                ; исходные изменяемые операнды музыкальных команд, память не выделяется
-                module MusicEffectState
-PendingDelayA   equ #DE7A                                                       ; ожидающая задержка тонального скольжения A
-PendingStepA    equ #DE82                                                       ; ожидающее слово шага тонального скольжения A
-PendingBranchA  equ #DE88                                                       ; ожидаемое смещение JR после обновления тона A
-PendingTargetA  equ #DE75                                                       ; ожидающая целевая нота ограниченного скольжения A
-PendingNoteA    equ #DE4D                                                       ; ожидающая нота строки A
-CurrentNoteA    equ #E0BB                                                       ; текущая нота в сравнении ограниченного скольжения A
-TargetNoteC     equ #E2B1                                                       ; целевая нота ограниченного скольжения C
-CurrentNoteC    equ #E2B9                                                       ; текущий индекс ноты C
-PreviousNoteC   equ #E6EC                                                       ; сохранённая декодером прежняя нота C, изменяемый операнд LD (HL), n
-SampleCursorC   equ #E1F9                                                       ; текущая позиция сэмпла C
-OrnamentCursorC equ #E27A                                                       ; текущая позиция орнамента C
-                endmodule
-
-
-                ; исходные операнды синтеза A, память не выделяется
-                module MusicSynthesisA
-SamplePointer   equ #DFF6                                                       ; указатель заголовка и четырёхбайтовых шагов сэмпла
-AmplitudeAdjust equ #E011                                                       ; накопленная поправка базового уровня, нейтральное значение 10
-VolumeOffset    equ #E02D                                                       ; байтовое смещение строки таблицы громкости
-EnvelopeMask    equ #E037                                                       ; маска огибающей, применяемая при нулевом FixedLevelBit
-NoiseAccum      equ #E03E                                                       ; накопленный вклад сэмпла в шум
-EnvelopeAccum   equ #E055                                                       ; накопленный вклад сэмпла в общий период огибающей
-ToneAccum       equ #E06C                                                       ; накопленная тональная поправка сэмпла
-OrnamentPointer equ #E078                                                       ; указатель заголовка и байтов орнамента
-SlideOffset     equ #E098                                                       ; накопленное слово тонального скольжения
-SlideCounter    equ #E09F                                                       ; число тиков до следующего шага скольжения
-SlideStep       equ #E0A8                                                       ; знаковое слово шага тонального скольжения
-SlideReload     equ #E0CE                                                       ; перезагрузка счётчика после добавления шага
-SlideBranch     equ #E0AF                                                       ; смещение JR, 1D пропускает ограничение, 00 выполняет его
-TargetNote      equ #E0B3                                                       ; целевая нота ограниченного скольжения
-                endmodule
-
-                ; исходные операнды синтеза C, память не выделяется
-                module MusicSynthesisC
-SamplePointer   equ #E1F5                                                       ; указатель заголовка и четырёхбайтовых шагов сэмпла
-AmplitudeAdjust equ #E20F                                                       ; накопленная поправка базового уровня, нейтральное значение 10
-VolumeOffset    equ #E22B                                                       ; байтовое смещение строки таблицы громкости
-EnvelopeMask    equ #E235                                                       ; маска огибающей, применяемая при нулевом FixedLevelBit
-NoiseAccum      equ #E23C                                                       ; накопленный вклад сэмпла в шум
-EnvelopeAccum   equ #E253                                                       ; накопленный вклад сэмпла в общий период огибающей
-ToneAccum       equ #E26A                                                       ; накопленная тональная поправка сэмпла
-OrnamentPointer equ #E276                                                       ; указатель заголовка и байтов орнамента
-SlideOffset     equ #E296                                                       ; накопленное слово тонального скольжения
-                endmodule
-
-                module MusicSynthesisState
-EnvelopeSeed    equ #DFE4                                                       ; исходный операнд младшего байта общего вклада огибающей
-                endmodule
-
-                module MusicSynthesisState
-MixerSeed       equ #DFE8                                                       ; исходный младший байт IX, сохраняется при пропуске A
-                endmodule
-
-
-                ; исходные изменяемые операнды MusicChannelARow, память не выделяется
-                module MusicChannelARow
-EntryOpcode     equ #DE1F                                                       ; C3 выбирает JP к синтезу, 01 исполняет LD BC и продолжает подготовку строки
-ResetOpcode     equ #DE2E                                                       ; 22 сбрасывает SlideOffset через LD (nn), HL, 01 сохраняет его через LD BC, nn
-NoteBlock       equ #DE31                                                       ; код пропуска сброса ноты, 18 пропускает тело, 06 включает его
-EnableCode      equ #DE48                                                       ; NOP 00 включает канал, CPL 2F задаёт выключенное состояние FF
-PendingNote     equ #DE4D                                                       ; ожидающий индекс ноты канала A
-PendingSample   equ #DE52                                                       ; ожидающий указатель сэмпла для новой ноты
-VolumeRow       equ #DE5D                                                       ; смещение строки таблицы громкости, копируется без нормализации
-OrnamentBlock   equ #DE61                                                       ; код пропуска настройки орнамента, сохраняется самим блоком
-PendingOrnament equ #DE68                                                       ; ожидающий указатель орнамента
-PendingEnvelope equ #DE6E                                                       ; ожидающая маска огибающей для амплитуды канала A
-SlideBlock      equ #DE72                                                       ; код пропуска настройки скольжения, сохраняется самим блоком
-PendingTarget   equ #DE75                                                       ; ожидающая целевая нота для ограниченного скольжения
-PendingDelay    equ #DE7A                                                       ; ожидающая задержка шага скольжения
-PendingStep     equ #DE82                                                       ; ожидающий знаковый шаг скольжения
-PendingBranch   equ #DE88                                                       ; ожидаемое смещение JR после прибавления шага
-                endmodule
-
-
-                ; существующие счётчики и операнды паттернов, память не выделяется
-                module MusicPatternState
-RowCounterA     equ #DE1E                                                       ; текущий байтовый счётчик длительности строки A
-RowCounterB     equ #DC0E                                                       ; текущий байтовый счётчик длительности строки B
-RowCounterC     equ #DC0F                                                       ; текущий байтовый счётчик длительности строки C
-PatternB        equ #E393                                                       ; изменяемый указатель следующей команды B
-PatternC        equ #E3C4                                                       ; изменяемый указатель следующей команды C
-RowDelayA       equ #DFC9                                                       ; перезагрузка счётчика длительности A, команда B1 копирует байт без нормализации
-RowDelayB       equ #E39F                                                       ; перезагрузка счётчика длительности B
-RowDelayC       equ #E3D0                                                       ; перезагрузка счётчика длительности C
-                endmodule
-
-
-                ; исходные изменяемые операнды MusicAdvanceAState, память не выделяется
-                module MusicAdvanceAState
-PatternA        equ #DF89                                                       ; изменяемый указатель следующей команды A, нулевой командный байт выбирает новую позицию
-PositionCursor  equ #DF98                                                       ; указатель следующего байта списка позиций
-LoopPosition    equ #DF9F                                                       ; указатель позиции возврата при маркере FF
-PatternTable    equ #DFA7                                                       ; база таблицы относительных указателей, к ней дважды прибавляется байт позиции
-ModuleBase      equ #DFAE                                                       ; база модуля, прибавляемая к каждому из трёх относительных указателей
-SavedStack      equ #DFBD                                                       ; исходный SP, сохраняемый перед тремя POP из таблицы и восстанавливаемый перед CALL
-                endmodule
-
-
-                ; существующий изменяемый операнд восстановления SP, память не выделяется
-                module MusicInitializeState
-SavedStack      equ #DB4D                                                       ; слово SP в исходной команде LD SP, nn
-                endmodule
+                include "Music.inc"
 
 
                 ; существующий изменяемый операнд в банке 1, память не выделяется
@@ -1418,11 +1030,11 @@ ThirdRequest    equ #666B                                                       
 FourthRequest   equ #667D                                                       ; операнд четвёртого LD A, n, сбрасывается после вывода
 FifthRequest    equ #668E                                                       ; операнд пятого LD A, n, сбрасывается после вывода
 SixthRequest    equ #669F                                                       ; операнд шестого LD A, n, сбрасывается перед расчётом значения
-FourthValue     equ #6682                                                       ; операнд LD A, n с готовым значением четвёртой шкалы
-FifthValue      equ #6693                                                       ; операнд LD A, n с готовым значением пятой шкалы
+Temperature     equ #6682                                                       ; температура при сближении со звездой, операнд LD A, n четвёртой шкалы
+PlanetProximity equ #6693                                                       ; показатель сближения с планетой, операнд LD A, n пятой шкалы
 FirstValue      equ #A794                                                       ; уровень защиты игрока SHILD, источник первой шкалы
                 assert FirstValue == ActionPanelFirstLevel.Value.Value
-ThirdValue      equ #A8BC                                                       ; операнд LD A, n по A8BB внутри UpdateFrame, источник третьей шкалы
+LaserReserve    equ #A8BC                                                       ; запас команды «Лазер» в делениях третьей шкалы, операнд LD A, n в UpdateFrame
 SpeedWord       equ #A78F                                                       ; знаковая скорость, масштабирует вектор движения и задаёт шестую шкалу
                 assert SpeedWord == ActionPanelSignedWord.Value.Value
                 endmodule
@@ -1808,6 +1420,10 @@ SourceHigh      equ #66ED                                                       
 
 
                 module IntroLookupState
+ParameterPtr    equ #6786                                                       ; операнд LD HL, nn, адрес следующего отсчёта
+IndexOpcode     equ #678E                                                       ; байт после FD, выбирает присваивание или увеличение IYL
+CoordStep       equ #6793                                                       ; операнд LD DE, nn, шаг накопления координаты
+CoordOrigin     equ #679E                                                       ; операнд LD HL, nn, начальная сумма очередной последовательности
 SavedSP         equ #6BBD                                                       ; исходный операнд LD SP, nn в PresentLookupTexture
 PointerRowPhase equ #6D40                                                       ; байт фазы LD A, n, 00 и 80 чередуют уменьшение D, остальные коды исключают уменьшение
                 endmodule
@@ -1900,9 +1516,12 @@ OtherSecond     equ #9BC8                                                       
 
                 ; существующее состояние, память не выделяется
                 module ActionVectorHighMaximumState
-High0           equ #9B71                                                       ; старший байт первой трёхбайтовой рабочей компоненты
-High1           equ #9B74                                                       ; старший байт второй трёхбайтовой рабочей компоненты
-High2           equ #9B77                                                       ; старший байт третьей трёхбайтовой рабочей компоненты
+High0           equ #9B71                                                       ; старший байт первой компоненты положения звезды
+High1           equ #9B74                                                       ; старший байт второй компоненты положения звезды
+High2           equ #9B77                                                       ; старший байт третьей компоненты положения звезды
+                assert High0 == ActionStarPosition.Value.Component0.High
+                assert High1 == ActionStarPosition.Value.Component1.High
+                assert High2 == ActionStarPosition.Value.Component2.High
                 endmodule
 
 
@@ -2166,19 +1785,19 @@ Mode            equ #7318                                                       
                 ; существующий операнд восстановления обычного стека после чтения компонент через SP
                 module ActionTractorCollectState
 SavedSP         equ #73A4                                                       ; обычный SP после PUSH базы, подставляется в LD SP, nn по RestoreStack
-                assert SavedSP == Action.RequestAimOrCollectTarget.RestoreStack + 1
+                assert SavedSP == Action.RequestAimOrCollectTarget.Entry.RestoreStack + 1
                 endmodule
 
                 ; существующие операнды фаз ускорения, новая память не выделяется
                 module ActionBoostState
 FastPhase       equ #750D                                                       ; байтовая фаза, переполнение допускает шаг SlowPhase
-                assert FastPhase == Action.AdvanceBoost.StepFastPhase+1
+                assert FastPhase == Action.AdvanceBoost.Entry.StepFastPhase+1
 SlowPhase       equ #7515                                                       ; медленная фаза, очередное значение ограничивается маской 07
-                assert SlowPhase == Action.AdvanceBoost.StepSlowPhase+1
+                assert SlowPhase == Action.AdvanceBoost.Entry.StepSlowPhase+1
 FirstRotation   equ #752C                                                       ; первое RRCA, старый бит 0 допускает второе вращение
-                assert FirstRotation == Action.AdvanceBoost.RotateFirst+1
+                assert FirstRotation == Action.AdvanceBoost.Entry.RotateFirst+1
 SecondRotation  equ #7534                                                       ; второе RRCA, старый бит 0 допускает создание класса 20
-                assert SecondRotation == Action.AdvanceBoost.RotateSecond+1
+                assert SecondRotation == Action.AdvanceBoost.Entry.RotateSecond+1
                 endmodule
 
                 endif

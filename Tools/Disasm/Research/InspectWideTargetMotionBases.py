@@ -117,7 +117,7 @@ def inspect():
             continuous_execution_from_this_write_to_motion_store_proved_under_prepared_context=True,
             continuation_report_sha256=sha256(continuation_bytes).hexdigest(),
             normal_game_reachability_proved=False, CPU_model_reexecuted_here=False),
-        assumptions=['Entry through MoveWideVectors, original loop instructions and branch targets',
+        assumptions=['Entry through MoveWideList, original loop instructions and branch targets',
                      '688B retains a result of the proven BuildSeededIndices/BuildParameterTables chain',
                      'Accessible stack does not overlap code/state, no IRQ or reentrant AF/AF-prime corruption'],
         later_FindFirstNearWideVector_or_other_memory_stores_covered=False,

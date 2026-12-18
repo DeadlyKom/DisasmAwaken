@@ -177,6 +177,11 @@ CONTROL0 банка 1, а запись по `#D1BA` относится к OBJECT
 
 В комментариях MultiplySigned16, DivideSigned32To16 и BuildRenderCoefficients исправлено имя реально исполнявшегося образа. CheckActionSignedMultiply выполняет 917504 случая из ACTION, CheckActionSignedDivision выполняет 1331200 случаев из ACTION. CheckActionRenderCoefficients также создаёт банки из flat_action и сверяет собственные девять изменяемых операндов. Это проверки ACTION, а не отдельные исполнительные прогоны загрузки 3DPART.
 
+Для MultiplySigned16 дополнительно исполнены 17 локальных входов
+в исходные байты 3DPART с проверкой R после каждой инструкции.
+Абсолютный счёт M1 совпал с ACTION для тех же аргументов.
+[Договор умножителя](ActionSignedMultiply.md#изменение-r).
+
 Договоры соответствующих процедур 3DPART опираются на тождество всех 8224 байтов с ACTION[6000..801F], одинаковые CPU-адреса и явно заданное равенство внешней RAM, текущего банка и входного контекста. Происхождение и ограничения проверки сохранены в заголовках всех трёх процедур. Само сравнение байтов не доказывает одинаковый предшествующий игровой путь или выполнение отдельной дисковой загрузки 3DPART.
 
 [Проверка копии](../Tools/Disasm/Research/CheckThreeDOverlayMirror.py), [умножение ACTION](../Tools/Disasm/Research/CheckActionSignedMultiply.py), [деление ACTION](../Tools/Disasm/Research/CheckActionSignedDivision.py), [коэффициенты ACTION](../Tools/Disasm/Research/CheckActionRenderCoefficients.py). Исполняемые инструкции и числовые договоры не меняются, устраняется неверное приписывание существующим сценариям другого образа.

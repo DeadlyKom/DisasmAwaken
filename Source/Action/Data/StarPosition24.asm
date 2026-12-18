@@ -1,5 +1,5 @@
-                module ActionTransformWorkVector
-                ; документация [рабочий вектор](../../../Docs/ActionPrepareBodyTransform.md)
+                module ActionStarPosition
+                ; документация [физические координаты звезды](../../../Docs/ActionPrepareBodyTransform.md)
                 assert $ == #9B6F
 Value:          FActionWorkVector24 {
                     {                                                           ; Component0, исходная физическая компонента

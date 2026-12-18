@@ -180,6 +180,47 @@ def inspect_absolute_and_constant_accesses(flow, functions, entries, disk, symbo
         global_Unknown11_role_complete=False,CPU_execution=True)
 
 
+def inspect_literal_index_bases(flow, flight, disk_hash, flow_hash):
+    """Сопоставляет прямые базы с фактически закодированными смещениями полётных фаз."""
+    fixed = {0xA111 + 64 * index for index in range(26)}
+    watched = fixed | {address + 0x4000 for address in fixed}
+    encoded_offsets = {register: {row['displacement'] for row in flight['sites'] if row['register'] == register}
+                       for register in ('IX', 'IY')}
+    candidates = []
+    for group in flow:
+        for row in group['instructions']:
+            if match := re.fullmatch(r'LD (IX|IY),#([0-9A-F]{4})', row['operation']):
+                base = int(match[2], 16)
+                offsets = {address - base for address in watched if -128 <= address - base <= 127}
+                if offsets:
+                    candidates.append(dict(region=group['name'], instruction=row, register=match[1], base=base,
+                                           signed_offsets=sorted(offsets),
+                                           encoded_offsets=sorted(offsets & encoded_offsets[match[1]])))
+    assert len(candidates) == 18
+    counts = {base: sum(row['base'] == base for row in candidates)
+              for base in (0xA0C0, 0xA780, 0xA783, 0xE14C)}
+    assert counts == {0xA0C0: 11, 0xA780: 3, 0xA783: 3, 0xE14C: 1}
+    viable, = [candidate for candidate in candidates if candidate['encoded_offsets']]
+    assert (viable['region'], viable['instruction']['address'], viable['register'], viable['encoded_offsets']) == (
+        'Action', 0xE145, 'IY', [5])
+    related = REPORTS / 'MapCharacterTextIdentityVerification.json'
+    related_raw = related.read_bytes()
+    text_inventory = json.loads(related_raw)
+    assert text_inventory['control_flow_sha256'] == flow_hash
+    assert text_inventory['original_disk_sha256'] == disk_hash
+    continuation, = text_inventory['full_current_text_address_inventory']['immediate_signed_index_base_candidates']
+    assert continuation['row'] == viable['instruction']
+    assert continuation['vector_IY_exit']['operation'] == 'JP (IY)'
+    assert continuation['continuation_used_as_code_target'] and not continuation['indexed_text_consumer_on_this_route']
+    viable.update(numeric_upper_alias=0xE151, equivalent_fixed_address=0xA151,
+                  direct_base_used_as_projection_continuation=True)
+    return dict(candidates=candidates, counted_by_base=counts,
+                projection_evidence_path=related.relative_to(ROOT).as_posix(),
+                projection_evidence_sha256=sha256(related_raw).hexdigest(),
+                scope='unchanged_immediate_bases_and_original_flight_index_displacements',
+                subsequent_pointer_arithmetic_or_patch_writers_excluded=False)
+
+
 def inspect():
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -273,6 +314,7 @@ def inspect():
     assert 'FVisualEffect.FrameHeight' in (ROOT / effect_source).read_text('utf-8')
     source_hashes[effect_source] = sha256((ROOT / effect_source).read_bytes()).hexdigest()
     absolute_accesses = inspect_absolute_and_constant_accesses(flow,functions,entries,disk,symbols)
+    literal_index_bases = inspect_literal_index_bases(flow, flight, manifest['sha256'], sha256(flow_bytes).hexdigest())
     kinds = {kind: sum(row['kind'] == kind for row in sites) for _, kind, _ in SITES.values()}
     result = dict(passed=True, method='original_ACTION_index_displacement_11_inventory',
         original_disk_sha256=manifest['sha256'],
@@ -282,6 +324,7 @@ def inspect():
         owner_source_sha256=source_hashes,
         original_ACTION_instructions_checked=len(action['instructions']),
         explicit_index_sites=len(sites), object_record_sites=14,
+        literal_index_base_inspection=literal_index_bases,
         absolute_and_constant_field_address_inspection=absolute_accesses,
         other_structure_sites=1, counts_by_kind=kinds, sites=sites,
         flight_phase_displacement_11=dict(instructions_checked=flight['checked_instructions_by_phase'],
@@ -300,7 +343,7 @@ def inspect():
             domains_for_26_aligned_records=quantity_domains, whole_byte_read_without_mask=True,
             valid_target_record_base_before_73B1_required=True,
             actual_callers_and_target_selection_not_executed=True),
-        structure_source_sha256=sha256((ROOT / 'Includes/Structs/Include.inc').read_bytes()).hexdigest(),
+        structure_source_sha256=sha256((ROOT / 'Includes/Structs/ActionObjectRecord.inc').read_bytes()).hexdigest(),
         object_records_source_sha256=sha256(records_path.read_bytes()).hexdigest(),
         record_pointer_domains_not_proved_by_numeric_displacement=True,
         computed_HL_DE_BC_shifted_index_block_stack_ROM_and_generated_accesses_not_exhausted=True,

@@ -4,7 +4,7 @@ import json,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import get_registers,A,F,B,C,D,E,H,L,PC,SP
+from skoolkit.simutils import get_registers,A,F,B,C,D,E,H,L,PC,SP,R,I,IFF,IM
 from CheckRowHighlight import make_context
 from CheckMapViewCenter import reference as center_reference
 from PackedRefreshTrace import PackedRefreshTrace
@@ -41,11 +41,15 @@ def main():
   'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
  flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
  rows=[row for region in flow if region['name']=='Map' for row in region['instructions'] if 0xC325<=row['address']<0xC368 or 0xC40F<=row['address']<0xC44A]
- for row in rows:
+ presence_rows=[row for region in flow if region['name']=='Map' for row in region['instructions'] if 0xC88F<=row['address']<0xC8C2]
+ assert all(bytes.fromhex(row['hex'])[0] not in (0xCB,0xDD,0xFD) for row in presence_rows)
+ presence_prefixes={row['address']:1+(bytes.fromhex(row['hex'])[0]==0xED) for row in presence_rows}
+ for row in rows+presence_rows:
   code=bytes.fromhex(row['hex']);offset=row['address']-0xC000
   assert bytes(map_source[offset:offset+len(code)])==code
  refresh=PackedRefreshTrace(rows,0);selection_cases=0;seeds=set();full_costs=set();lookup_costs=set()
  cases=0;hits=ends=0;before_points_cases=0
+ presence_cases=0;presence_seeds=set();presence_costs={}
  # Проверка всех первых байтов записи, позиций, значений и несовпадения второго слова.
  for marker in range(256):
   for position in range(9):
@@ -55,30 +59,55 @@ def main():
      table[offset:offset+5]=bytes([marker,0x4B,0xF2 if different_second else 0xF3,0x4A,value])
      table[45:50]=bytes([0x38,0x4B,0xF3,0x4A,0x6B])
      # Независимый поиск по физическому формату, отрицательный не-FF байт завершает таблицу.
-     chosen=None;end_marker=None
-     for index in range(10):
+     chosen=None;end_marker=None;presence_fetches=0;variant_fetches=5
+     for index in range(11):
       record=table[index*5:index*5+5]
-      if record[0]==255:continue
-      if record[0]&128:end_marker=record[0];break
-      if record[:4]==bytes([0x38,0x4B,0xF3,0x4A]):chosen=index;break
+      if record[0]==255:
+       presence_fetches+=9
+       variant_fetches+=8
+       continue
+      if record[0]&128:
+       presence_fetches+=5
+       variant_fetches+=11
+       end_marker=record[0]
+       break
+      first_equal=record[:2]==bytes([0x38,0x4B])
+      second_equal=record[2:4]==bytes([0xF3,0x4A])
+      if not first_equal or not second_equal:
+       presence_fetches+=30 if first_equal else 20
+       variant_fetches+=25 if second_equal else 14
+       continue
+      presence_fetches+=29
+      variant_fetches+=28
+      chosen=index
+      break
      for entry in (0xC40F,0xC894,0xC325,0xC88F):
       memory[0x990A:0x993D]=table;memory[0x993D:0x9970]=table;memory[0x9844:0x9848]=bytes([0x38,0x4B,0xF3,0x4A]);memory[0x9848]=0xA5
       memory[0x7FFE:0x8000]=bytes([255,63]);memory[0x6304:0x6306]=bytes([32,24]);sim.registers[:]=initial;r=sim.registers;r[PC]=entry
+      if entry in (0xC894,0xC88F):
+       seed=(presence_cases//2)&255
+       r[R]=seed;r[I]=seed^0xA5;r[IFF]=seed&1;r[IM]=seed%3
+       presence_seeds.add(seed)
+       observed_fetches=0
       if entry==0xC325:
        r[D],r[E],r[H],r[L]=0x4B,0x38,0x4A,0xF3
-       seed=selection_cases&255;r[15]=seed;r[14]=seed^0xA5;r[26]=seed&1;r[27]=seed%3;before=r.copy();seeds.add(seed)
+      if entry in (0xC40F,0xC325):
+       seed=selection_cases&255;r[R]=seed;r[I]=seed^0xA5;r[IFF]=seed&1;r[IM]=seed%3
+       before=r.copy();seeds.add(seed)
        refresh.initial_r=seed;refresh.m1=refresh.steps=0;refresh.prefix_counts.clear();own=lookup=center=0
       # Проверка обращений перед списком только для трёх входов поиска, без центрирования карты.
       memory.watch_enabled=entry in (0xC40F,0xC894,0xC88F)
       for _ in range(1000):
        if r[PC]==0x3FFF:break
-       if entry==0xC325:
+       if entry in (0xC40F,0xC325):
         pc=r[PC];refresh.before(memory,pc,r[15])
         if pc<0xC333:own+=refresh.increment
         elif pc<0xC368:center+=refresh.increment
         else:lookup+=refresh.increment
+       if entry in (0xC894,0xC88F):
+        observed_fetches+=presence_prefixes[r[PC]]
        sim.opcodes[memory[r[PC]]]()
-       if entry==0xC325:refresh.after(r[15])
+       if entry in (0xC40F,0xC325):refresh.after(r[15])
       else:raise AssertionError(('instruction_limit',entry,marker,position))
       if memory.watch_enabled:
        assert memory.reads==memory.writes==0,(entry,marker,position)
@@ -92,6 +121,9 @@ def main():
        assert r[F]==(0x44 if chosen is None else 0x42)
        assert r[D]*256+r[E]==(0x4AF3 if chosen is None else 0x4B38)
        if chosen is not None:assert r[H]*256+r[L]==0
+       refresh.finish(r[R])
+       assert lookup==variant_fetches and refresh.m1==variant_fetches
+       assert (r[I],r[IFF],r[IM])==(seed^0xA5,seed&1,seed%3)
       elif entry==0xC325:
        expected=0 if chosen is None else table[chosen*5+4];cx,cy,flags=center_reference(0x38F3,0x4B4A,32,24)
        assert memory[0x9848]==expected and bytes(memory[0x9844:0x9848])==bytes([0x38,0x4B,0xF3,0x4A])
@@ -99,7 +131,7 @@ def main():
        assert bytes(memory[0x6300:0x6304])==bytes([cx&255,cy&255,cx>>8,cy>>8])
        assert r[8]*256+r[9]==0x990A+(position if chosen is None else chosen)*5
        # Проверка полного состава регистров и R, поиск и последовательный хвост исполняются без подмены.
-       refresh.finish(r[15]);assert own==8 and center==33 and refresh.m1==41+lookup
+       refresh.finish(r[15]);assert own==8 and center==33 and lookup==variant_fetches and refresh.m1==41+variant_fetches
        wanted=before.copy();wanted[:8]=[cy&255,flags,255,244,cy&255,cx&255,cy>>8,cx>>8]
        ix=0x990A+(position if chosen is None else chosen)*5;wanted[8:10]=[ix>>8,ix&255]
        wanted[12]=0x8000;wanted[24]=0x3FFF;wanted[15]=(seed&128)|((seed+refresh.m1)&127)
@@ -109,6 +141,12 @@ def main():
        assert memory[0x9848]==0xA5 and r[8:10]==initial[8:10]
        if chosen is None:assert r[A]==end_marker and r[F]&0xC2==0x82 and r[D]*256+r[E]==(0x993D if entry==0xC88F else 0x990A)+position*5
        else:assert (r[A],r[F],r[H]*256+r[L],r[D]*256+r[E],r[B]*256+r[C])==(0,0x44,0,(0x993D if entry==0xC88F else 0x990A)+chosen*5+3,0x4AF3)
+       expected_fetches=presence_fetches+(1 if entry==0xC894 else 2)
+       assert observed_fetches==expected_fetches
+       assert r[R]==((seed&128)|((seed+expected_fetches)&127))
+       assert (r[I],r[IFF],r[IM])==(seed^0xA5,seed&1,seed%3)
+       presence_cases+=1
+       presence_costs.setdefault(entry,set()).add(expected_fetches)
       cases+=1;hits+=chosen is not None;ends+=chosen is None
  report=dict(passed=True,cases=cases,found=hits,terminated=ends,
   method='original_two_stored_point_searches_and_complete_selection_centering_all_markers_positions_values',
@@ -119,10 +157,17 @@ def main():
    centering_path_included=False,other_consumers_or_global_unusedness_proved=False),
   calls_stubbed=False,irq_executed=False,native_execution=False,assembly_executed=False)
  assert seeds==set(range(256))
+ assert presence_seeds==set(range(256))
+ report['presence_refresh']=dict(cases=presence_cases,all_initial_R_values=True,
+  M1_by_record=dict(empty=9,terminator=5,first_word_miss=20,second_word_miss=30,hit=29),
+  entry_M1=dict(primary=1,secondary=2),cost_ranges={f'{entry:04X}':[min(costs),max(costs)] for entry,costs in presence_costs.items()},
+  original_instruction_sites_checked=len(presence_rows),R_bit7_and_varied_I_IM_IFF_preserved=True)
  report['selection_refresh']=dict(cases=selection_cases,all_initial_R_values=True,every_instruction_R_and_original_bytes_checked=True,
   all_registers_except_T_checked=True,own_M1=8,center_M1_for_test_coordinates=33,
   full_M1_range=[min(full_costs),max(full_costs)],lookup_M1_range=[min(lookup_costs),max(lookup_costs)],
-  R_bit7_and_varied_I_IM_IFF_preserved=True,independent_whole_lookup_M1_formula=False,
+  R_bit7_and_varied_I_IM_IFF_preserved=True,independent_whole_lookup_M1_formula=True,
+  direct_lookup_cases=selection_cases,lookup_entry_M1=5,
+  lookup_M1_by_record=dict(empty=8,terminator=11,second_word_miss=14,first_word_miss_including_reload=25,hit=28),
   interrupt_delivery_executed=False)
  (ROOT/'Tools/Disasm/Reports/StoredMapPointsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
  print(json.dumps(report,ensure_ascii=False,indent=2))

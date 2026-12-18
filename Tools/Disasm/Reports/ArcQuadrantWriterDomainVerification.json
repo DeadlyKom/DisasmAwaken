@@ -21,6 +21,74 @@
       "operation": "CALL #DFC3"
     }
   ],
+  "incoming_edges_and_direct_writes": {
+    "range_end_exclusive": [
+      49299,
+      49316
+    ],
+    "map_taken_predecessor": 49286,
+    "map_fallthrough_predecessor": 49297,
+    "foreign_direct_numerical_targets": [
+      [
+        "Station",
+        49290,
+        49299
+      ],
+      [
+        "Station",
+        49303,
+        49308
+      ],
+      [
+        "Action",
+        49430,
+        49304
+      ],
+      [
+        "Action",
+        50027,
+        49307
+      ],
+      [
+        "ThreeD",
+        49430,
+        49304
+      ],
+      [
+        "ThreeD",
+        50027,
+        49307
+      ]
+    ],
+    "overlapping_explicit_writes": [
+      {
+        "region": "Station",
+        "PC": 52431,
+        "target": 49301,
+        "size": 2,
+        "physical_slot": 4,
+        "physical_bank": 0
+      },
+      {
+        "region": "Station",
+        "PC": 52447,
+        "target": 49301,
+        "size": 2,
+        "physical_slot": 4,
+        "physical_bank": 0
+      },
+      {
+        "region": "Action",
+        "PC": 43429,
+        "target": 49311,
+        "size": 1,
+        "physical_slot": 24,
+        "physical_bank": 4
+      }
+    ],
+    "valid_clip_dispatch_indices_excluded": 73,
+    "runtime_indirect_root_and_computed_writers_exhausted": false
+  },
   "full_geometry_prefix_not_rerun": true,
   "dispatcher_not_executed": true,
   "original_initial_0F_intent_proved": false,

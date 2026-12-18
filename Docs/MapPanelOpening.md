@@ -7,8 +7,8 @@
 
 | Позиция | Исходный рисователь | Штатный ключ FInterfaceItem |
 |---:|---|---:|
-| 1 | DrawItem21 | 21 |
-| 2 | DrawItem18 | 18 |
+| 1 | DrawFlightButton | 21 |
+| 2 | DrawContractButton | 18 |
 | 3 | DrawSystemInfoPanel | 19 |
 | 4 | DrawStoredPointToggle | 12 |
 | 5 | DrawSecondaryPointToggle | 13 |
@@ -47,6 +47,32 @@
 [Отчёт](../Tools/Disasm/Reports/MapPanelOpeningVerification.json) не утверждает
 выполнение поздней перерисовки, IRQ, сборки или нативного запуска.
 
+## Подписи подключённых кнопок и перечень HELP
+
+Все одиннадцать исходных пар загрузки рисователя и перехода к
+RestoreItemBounds сверены с STATIONF. Восемь зарегистрированных
+рисователей передают управление DrawCenteredItem. Для них исходные
+записи FInterfaceItem задают следующие подписи и обработчики.
+
+| Элемент | TextIndex | Адрес текста | Подпись | Обработчик события |
+| ---: | --- | --- | --- | --- |
+| 21 | #28 | #EA31 | Перелет | [InstallFlightButtonCallback](../Source/Station/InstallFlightButtonCallback.asm) |
+| 18 | #14 | #E958 | Контракт | [InstallContractMapCallback](../Source/Station/InstallContractMapCallback.asm) |
+| 12 | #0E | #E748 | Память | [HandleStoredPointToggle](../Source/Station/HandleStoredPointToggle.asm) |
+| 13 | #0F | #E797 | Маршрут | [HandleSecondaryPointToggle](../Source/Station/HandleSecondaryPointToggle.asm) |
+| 14 | #10 | #E84C | Стереть маршрут | [HandleSecondaryClear](../Source/Station/HandleSecondaryClear.asm) |
+| 15 | #11 | #E87E | Листать звезды | [HandleStoredPointCycle](../Source/Station/HandleStoredPointCycle.asm) |
+| 17 | #13 | #E918 | Центр | [HandleCurrentMapCenter](../Source/Station/HandleCurrentMapCenter.asm) |
+| 16 | #12 | #E8B5 | Позиция | [HandleSecondaryCursor](../Source/Station/HandleSecondaryCursor.asm) |
+
+HELP по файловому смещению #0DFD перечисляет «центр, абонент,
+память, листать маршрут, стереть, позиция». Код регистрации показывает,
+что кнопка «Листать звезды» перебирает звёзды памяти, «Маршрут»
+подключён отдельно, а «Контракт» занимает прямоугольник прежней
+кнопки «Абонент». Остальные три элемента группы имеют отдельные
+рисователи карты и панелей. Связь между названиями из справки
+и нынешними обработчиками подтверждается по данным интерфейса,
+а не по порядку слов в справке. [Исходные байты, адреса и тексты](../Tools/Disasm/Reports/CharacterInterfaceBindingsInspection.json).
 
 ## Изоляция исполнения тестового буфера
 

@@ -1,0 +1,717 @@
+{
+  "passed": true,
+  "physical_tail_bank": 2,
+  "input_ports_only": true,
+  "original_station_and_TRDOS_ROM_executed": true,
+  "assembly_executed": false,
+  "native_execution": false,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ejected_purchase": {
+    "cargo_slots": [
+      11,
+      12
+    ],
+    "input_row": 251,
+    "input_mask": 2,
+    "handler": 30100,
+    "station_credits_carried_to_action": 1878,
+    "ejected_cargo_byte": 39914,
+    "created_cargo_record": {
+      "address": 41280,
+      "ClassCode": 19,
+      "Unknown11": 1,
+      "PickupKind": 22
+    },
+    "cargo_slot_12_preserved": true,
+    "watched_player_accesses": [
+      [
+        "read",
+        42896,
+        25748
+      ],
+      [
+        "read",
+        42895,
+        28279
+      ],
+      [
+        "read",
+        42896,
+        28279
+      ],
+      [
+        "read",
+        42895,
+        28298
+      ],
+      [
+        "read",
+        42896,
+        28298
+      ],
+      [
+        "read",
+        42895,
+        28317
+      ],
+      [
+        "read",
+        42896,
+        28317
+      ],
+      [
+        "read",
+        42892,
+        43243
+      ],
+      [
+        "read",
+        42895,
+        58009
+      ],
+      [
+        "read",
+        42896,
+        58009
+      ]
+    ],
+    "watched_cargo_writes": [
+      [
+        "write",
+        39914,
+        30137
+      ]
+    ],
+    "selected_departure_entry": 32346,
+    "complete_flight_frames_before_press": 64,
+    "tail_accesses_on_ejection": 0,
+    "following_frames": {
+      "observed_frames": 64,
+      "watched_tail_bytes": 650,
+      "record_start": 41280,
+      "initial_coordinates": [
+        200,
+        200,
+        200
+      ],
+      "preserved_fields": {
+        "ClassCode": 19,
+        "Unknown11": 1,
+        "PickupKind": 22,
+        "StateCode": 4
+      },
+      "record_snapshots": [
+        {
+          "frame": 1,
+          "coordinates": [
+            200,
+            200,
+            181
+          ]
+        },
+        {
+          "frame": 2,
+          "coordinates": [
+            200,
+            200,
+            162
+          ]
+        },
+        {
+          "frame": 3,
+          "coordinates": [
+            200,
+            200,
+            143
+          ]
+        },
+        {
+          "frame": 4,
+          "coordinates": [
+            200,
+            200,
+            124
+          ]
+        },
+        {
+          "frame": 5,
+          "coordinates": [
+            200,
+            200,
+            105
+          ]
+        },
+        {
+          "frame": 6,
+          "coordinates": [
+            200,
+            200,
+            86
+          ]
+        },
+        {
+          "frame": 7,
+          "coordinates": [
+            200,
+            200,
+            67
+          ]
+        },
+        {
+          "frame": 8,
+          "coordinates": [
+            200,
+            200,
+            48
+          ]
+        },
+        {
+          "frame": 9,
+          "coordinates": [
+            200,
+            200,
+            29
+          ]
+        },
+        {
+          "frame": 10,
+          "coordinates": [
+            200,
+            200,
+            10
+          ]
+        },
+        {
+          "frame": 11,
+          "coordinates": [
+            200,
+            200,
+            65527
+          ]
+        },
+        {
+          "frame": 12,
+          "coordinates": [
+            200,
+            200,
+            65508
+          ]
+        },
+        {
+          "frame": 13,
+          "coordinates": [
+            200,
+            200,
+            65489
+          ]
+        },
+        {
+          "frame": 14,
+          "coordinates": [
+            200,
+            200,
+            65470
+          ]
+        },
+        {
+          "frame": 15,
+          "coordinates": [
+            200,
+            200,
+            65451
+          ]
+        },
+        {
+          "frame": 16,
+          "coordinates": [
+            200,
+            200,
+            65432
+          ]
+        },
+        {
+          "frame": 17,
+          "coordinates": [
+            200,
+            200,
+            65413
+          ]
+        },
+        {
+          "frame": 18,
+          "coordinates": [
+            200,
+            200,
+            65394
+          ]
+        },
+        {
+          "frame": 19,
+          "coordinates": [
+            200,
+            200,
+            65375
+          ]
+        },
+        {
+          "frame": 20,
+          "coordinates": [
+            200,
+            200,
+            65356
+          ]
+        },
+        {
+          "frame": 21,
+          "coordinates": [
+            200,
+            200,
+            65337
+          ]
+        },
+        {
+          "frame": 22,
+          "coordinates": [
+            200,
+            200,
+            65318
+          ]
+        },
+        {
+          "frame": 23,
+          "coordinates": [
+            200,
+            200,
+            65299
+          ]
+        },
+        {
+          "frame": 24,
+          "coordinates": [
+            200,
+            200,
+            65280
+          ]
+        },
+        {
+          "frame": 25,
+          "coordinates": [
+            200,
+            200,
+            65261
+          ]
+        },
+        {
+          "frame": 26,
+          "coordinates": [
+            200,
+            200,
+            65242
+          ]
+        },
+        {
+          "frame": 27,
+          "coordinates": [
+            200,
+            200,
+            65223
+          ]
+        },
+        {
+          "frame": 28,
+          "coordinates": [
+            200,
+            200,
+            65204
+          ]
+        },
+        {
+          "frame": 29,
+          "coordinates": [
+            200,
+            200,
+            65185
+          ]
+        },
+        {
+          "frame": 30,
+          "coordinates": [
+            200,
+            200,
+            65166
+          ]
+        },
+        {
+          "frame": 31,
+          "coordinates": [
+            200,
+            200,
+            65147
+          ]
+        },
+        {
+          "frame": 32,
+          "coordinates": [
+            200,
+            200,
+            65128
+          ]
+        },
+        {
+          "frame": 33,
+          "coordinates": [
+            200,
+            200,
+            65109
+          ]
+        },
+        {
+          "frame": 34,
+          "coordinates": [
+            200,
+            200,
+            65090
+          ]
+        },
+        {
+          "frame": 35,
+          "coordinates": [
+            200,
+            200,
+            65071
+          ]
+        },
+        {
+          "frame": 36,
+          "coordinates": [
+            200,
+            200,
+            65052
+          ]
+        },
+        {
+          "frame": 37,
+          "coordinates": [
+            200,
+            200,
+            65033
+          ]
+        },
+        {
+          "frame": 38,
+          "coordinates": [
+            200,
+            200,
+            65014
+          ]
+        },
+        {
+          "frame": 39,
+          "coordinates": [
+            200,
+            200,
+            64995
+          ]
+        },
+        {
+          "frame": 40,
+          "coordinates": [
+            200,
+            200,
+            64976
+          ]
+        },
+        {
+          "frame": 41,
+          "coordinates": [
+            200,
+            200,
+            64957
+          ]
+        },
+        {
+          "frame": 42,
+          "coordinates": [
+            200,
+            200,
+            64938
+          ]
+        },
+        {
+          "frame": 43,
+          "coordinates": [
+            200,
+            200,
+            64919
+          ]
+        },
+        {
+          "frame": 44,
+          "coordinates": [
+            200,
+            200,
+            64900
+          ]
+        },
+        {
+          "frame": 45,
+          "coordinates": [
+            200,
+            200,
+            64881
+          ]
+        },
+        {
+          "frame": 46,
+          "coordinates": [
+            200,
+            200,
+            64862
+          ]
+        },
+        {
+          "frame": 47,
+          "coordinates": [
+            200,
+            200,
+            64843
+          ]
+        },
+        {
+          "frame": 48,
+          "coordinates": [
+            200,
+            200,
+            64824
+          ]
+        },
+        {
+          "frame": 49,
+          "coordinates": [
+            200,
+            200,
+            64805
+          ]
+        },
+        {
+          "frame": 50,
+          "coordinates": [
+            200,
+            200,
+            64786
+          ]
+        },
+        {
+          "frame": 51,
+          "coordinates": [
+            200,
+            200,
+            64767
+          ]
+        },
+        {
+          "frame": 52,
+          "coordinates": [
+            200,
+            200,
+            64748
+          ]
+        },
+        {
+          "frame": 53,
+          "coordinates": [
+            200,
+            200,
+            64729
+          ]
+        },
+        {
+          "frame": 54,
+          "coordinates": [
+            200,
+            200,
+            64710
+          ]
+        },
+        {
+          "frame": 55,
+          "coordinates": [
+            200,
+            200,
+            64691
+          ]
+        },
+        {
+          "frame": 56,
+          "coordinates": [
+            200,
+            200,
+            64672
+          ]
+        },
+        {
+          "frame": 57,
+          "coordinates": [
+            200,
+            200,
+            64653
+          ]
+        },
+        {
+          "frame": 58,
+          "coordinates": [
+            200,
+            200,
+            64634
+          ]
+        },
+        {
+          "frame": 59,
+          "coordinates": [
+            200,
+            200,
+            64615
+          ]
+        },
+        {
+          "frame": 60,
+          "coordinates": [
+            200,
+            200,
+            64596
+          ]
+        },
+        {
+          "frame": 61,
+          "coordinates": [
+            200,
+            200,
+            64577
+          ]
+        },
+        {
+          "frame": 62,
+          "coordinates": [
+            200,
+            200,
+            64558
+          ]
+        },
+        {
+          "frame": 63,
+          "coordinates": [
+            200,
+            200,
+            64539
+          ]
+        },
+        {
+          "frame": 64,
+          "coordinates": [
+            200,
+            200,
+            64520
+          ]
+        }
+      ],
+      "observed_field_offsets": {
+        "ClassCode": 18,
+        "Unknown11": 17,
+        "PickupKind": 35,
+        "StateCode": 10
+      },
+      "field_accesses": [
+        {
+          "mode": "read",
+          "address": 41281,
+          "PC": 57583,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41281,
+          "PC": 58556,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41281,
+          "PC": 58808,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41281,
+          "PC": 59091,
+          "count": 199
+        },
+        {
+          "mode": "read",
+          "address": 41281,
+          "PC": 59818,
+          "count": 3
+        },
+        {
+          "mode": "read",
+          "address": 41281,
+          "PC": 63290,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41290,
+          "PC": 63559,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41298,
+          "PC": 58563,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41298,
+          "PC": 58720,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41298,
+          "PC": 58869,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41298,
+          "PC": 59013,
+          "count": 64
+        },
+        {
+          "mode": "read",
+          "address": 41298,
+          "PC": 59216,
+          "count": 6
+        },
+        {
+          "mode": "read",
+          "address": 41298,
+          "PC": 59800,
+          "count": 193
+        },
+        {
+          "mode": "read",
+          "address": 41298,
+          "PC": 63298,
+          "count": 64
+        },
+        {
+          "mode": "write",
+          "address": 41281,
+          "PC": 58829,
+          "count": 64
+        }
+      ]
+    }
+  }
+}

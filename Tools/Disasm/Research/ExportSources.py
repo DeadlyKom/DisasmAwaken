@@ -16,6 +16,13 @@ ROOT = Path(__file__).resolve().parents[3]
 PROJECT_ROOT = ROOT
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from Analyze import BLOCKS
+from ClipIntersectionFacts import CLIP_WINDOW_OPERANDS
+from ActionRecordEffectThresholdFacts import LIMIT_OPERANDS
+from ActionBodyMotionFacts import WIDE_MOTION_OPERANDS
+from ActionPanelGaugesFacts import GAUGE_CODE_OPERANDS
+from ArcDispatcherFacts import ARC_WINDOW_OPERANDS
+from InterfaceStateFacts import initial_flags_comment
+from IntroPhysicalParameters import LOOKUP_OPERANDS
 from PackedResourcePrefixTable import final_lines
 from Knowledge import FUNCTIONS, REGIONS
 from Contracts import CONTRACTS
@@ -29,8 +36,8 @@ from MapNotes import NOTES as MAP_NOTES, COMMENTS as MAP_COMMENTS
 from StationNotes import NOTES as STATION_NOTES, COMMENTS as STATION_COMMENTS
 from BasicNotes import NOTES as BASIC_NOTES, COMMENTS as BASIC_COMMENTS
 from SemanticNames import LABELS, name_operands, name_instruction, documentation_links
-from SourcePresentation import (continuity, format_function, localize_entry_labels, module_symbol_spelling,
-                                repeated_layout_assertions, source_comment_lines)
+from SourcePresentation import (continuity, format_function, localize_scoped_labels, module_symbol_spelling,
+                                repeated_layout_assertions, source_comment_lines, structure_source_lines)
 from TokenTables import render as render_token_tables, PATH as TOKEN_TABLE_PATH
 from CandidateWorkspace import create_candidate, require_candidate
 from PhaseStates import render as render_phase_states, PATH as PHASE_STATE_PATH
@@ -78,7 +85,7 @@ def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix.lower() in {'.asm', '.inc'}:
         text = '\n'.join(module_symbol_spelling(line) for line in
-                         source_comment_lines(text.splitlines(), path.relative_to(ROOT).as_posix()))
+                         source_comment_lines(text.splitlines()))
     path.write_text(text.rstrip() + "\n", encoding="utf-8")
 
 
@@ -166,8 +173,8 @@ def main():
     private_labels = {}
     if published_symbols.exists():
         for symbol in json.loads(published_symbols.read_bytes()):
-            if name := re.fullmatch(r'(\w+\.\w+)\.Entry\.(\w+)', symbol):
-                private_labels.setdefault(name[1], set()).add(name[2])
+            if name := re.fullmatch(r'(\w+\.\w+)\.(\w+)\.(\w+)', symbol):
+                private_labels.setdefault(name[1], {})[name[3]] = name[2]
     # Проверка привязки ручных пояснений к началу реальных инструкций до записи исходников.
     from ValidateNotes import validate_notes
     validate_notes(analysis, REGION_COMMENTS)
@@ -321,6 +328,28 @@ def main():
             operation = name_instruction(name, function["address"], instruction["address"], operation)
             # Локальные метки оставляются только у входов и действительных целей переходов.
             label = "Entry:" if index == 0 else LABELS.get((name, instruction["address"]), f"Point{instruction['address']:04X}") + ":"
+            if name == "Intro" and function["address"] == 0x6763:
+                operand = LOOKUP_OPERANDS.get(instruction["address"])
+                if operand:
+                    lines.append(asm(f"assert $ + 1 == IntroLookupState.{operand[0]}"))
+            if name == "Map" and instruction["address"] in CLIP_WINDOW_OPERANDS:
+                _, field = CLIP_WINDOW_OPERANDS[instruction["address"]]
+                lines.append(asm(f"assert $ + 1 == MapClipState.{field}"))
+            if name == "Map" and instruction["address"] in ARC_WINDOW_OPERANDS:
+                _, field = ARC_WINDOW_OPERANDS[instruction["address"]]
+                lines.append(asm(f"assert $ + 1 == MapArcPatch.{field}"))
+            if name == "Action" and instruction["address"] in LIMIT_OPERANDS:
+                field = LIMIT_OPERANDS[instruction["address"]]
+                lines.append(asm(f"assert $ + 1 == ActionApplyParametersState.{field}"))
+            if name == "Action" and instruction["address"] in WIDE_MOTION_OPERANDS:
+                field = WIDE_MOTION_OPERANDS[instruction["address"]]
+                lines.append(asm(f"assert $ + 1 == {field}"))
+            if name == "Action" and instruction["address"] in GAUGE_CODE_OPERANDS:
+                field = GAUGE_CODE_OPERANDS[instruction["address"]]
+                lines.append(asm(f"assert $ + 1 == ActionPanelGaugesState.{field}"))
+            if name == "Action" and instruction["address"] in LOG_RATIO_OPERANDS:
+                field = LOG_RATIO_OPERANDS[instruction["address"]]
+                lines.append(asm(f"assert $ + 1 == ActionLogRatioState.{field}"))
             lines.append(asm(operation, comment, label))
             if instruction["operation"] in ("RET", "RETI", "RETN") or instruction["operation"].startswith(("JP ", "JR ")):
                 lines.append("")
@@ -338,19 +367,17 @@ def main():
                 if full not in used_symbols:
                     lines[index] = " " * 16 + line[16:]
         namespace = f"{function['region']}.{function['name']}"
-        if names := private_labels.get(namespace):
-            current = {label[1] for line in lines if (label := re.match(r'^([A-Za-z_]\w*):', line))}
-            if current != names | {'Entry'}:
-                raise ValueError(f'изменился состав меток процедуры {namespace}')
-            lines = list(localize_entry_labels(lines, namespace, names))
+        if scopes := private_labels.get(namespace):
+            lines = list(localize_scoped_labels(lines, namespace, scopes))
         write(function["path"], "\n".join(lines))
     symbols = {name:value for name,value in symbols.items() if name.endswith(".Entry") or name in used_symbols
                or name.rsplit(".", 1)[-1] in LABELS.values()}
-    for namespace, names in private_labels.items():
-        for name in sorted(names):
+    for function in functions:
+        namespace = f"{function['region']}.{function['name']}"
+        for name, anchor in sorted(private_labels.get(namespace, {}).items()):
             previous = f'{namespace}.{name}'
             if previous in symbols:
-                symbols[f'{namespace}.Entry.{name}'] = symbols.pop(previous)
+                symbols[f'{namespace}.{anchor}.{name}'] = symbols.pop(previous)
 
     # Создание типизированной исходной таблицы интерфейса без изменения её физических байтов.
     fields = ["X","Y","Width","Height","Flags","TextIndex","EventHandler",
@@ -362,7 +389,8 @@ def main():
         item_lines.append(asm("FInterfaceItem {", label=f"Item{record['index']:02d}:"))
         for index, (field,value) in enumerate(zip(fields,record["values"])):
             expression = "@"+names[("Station",value)] if field in ("EventHandler","DrawHandler") and ("Station",value) in names else f"#{value:04X}" if field in ("EventHandler","DrawHandler","Reserved") else f"#{value:02X}"
-            item_lines.append(asm("    "+expression+("," if index<len(fields)-1 else ""), "FInterfaceItem."+field))
+            comment = initial_flags_comment(value) if field == 'Flags' else 'FInterfaceItem.' + field
+            item_lines.append(asm("    "+expression+("," if index<len(fields)-1 else ""), comment))
         item_lines.append(asm("}"))
     item_lines.extend([asm("DB #80", "ограничитель таблицы элементов", "End:"), asm("endmodule")])
     symbols["InterfaceItems.End"] = 0xF0FD+16*len(interface)
@@ -489,7 +517,8 @@ def main():
         symbols.update(bindings)
         special[23, 0x793] = (0x7B3, RASTER_RETURNS[1], 0xE271)
     # Исходные физические ресурсы маскированных объектных значков.
-    if "struct FObjectGlyphClearPhase" in (ROOT/"Includes/Structs/Include.inc").read_text("utf-8"):
+    if any(line.strip() == 'struct FObjectGlyphClearPhase'
+           for _, line in structure_source_lines(ROOT / 'Includes/Structs/Include.inc')):
         from ControlsObjectGlyphData import TABLES as OBJECT_GLYPH_TABLES, render as render_object_glyph_data
         for table in OBJECT_GLYPH_TABLES:
             text, bindings = render_object_glyph_data(data_by_slot[23],table)
@@ -1893,7 +1922,7 @@ from ActionExponentialTableFacts import COMMENTS as ACTION_EXPONENTIAL_TABLE_COM
 REGION_COMMENTS.setdefault('ActionBoot',{}).update(ACTION_EXPONENTIAL_TABLE_COMMENTS)
 
 
-from ActionLogRatioFacts import COMMENTS as ACTION_LOG_RATIO_COMMENTS
+from ActionLogRatioFacts import COMMENTS as ACTION_LOG_RATIO_COMMENTS, OPERANDS as LOG_RATIO_OPERANDS
 REGION_COMMENTS.setdefault("Action", {}).update(ACTION_LOG_RATIO_COMMENTS)
 
 

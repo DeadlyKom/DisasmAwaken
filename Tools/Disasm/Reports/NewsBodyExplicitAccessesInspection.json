@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "d224169b7b6609464bdbcc1e7e563dac62807117409c71cad3b3603dde6cc2ce",
+  "producer_sha256": "c7de7533ea049709e275682b8d6ca54f561ebb5c15b00fd1da2f3946e9d9ec19",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "decoder_source_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
@@ -199,8 +199,180 @@
       "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
     }
   },
-  "constant_pair_adapter_sha256": "28a8ca78800a48366cc51cf4ebf263e074399c58d799d1910343f4c5c4119ae4",
-  "constant_pair_CPU_control_report_sha256": "a2d50997000bb09f7157c501ac7ae852a1b59f609beb4d4b2040eb9b7774c8e1",
+  "constant_index_prefixes": {
+    "IX": {
+      "candidates": [],
+      "supported_positions": 17090
+    },
+    "IY": {
+      "candidates": [],
+      "supported_positions": 16738
+    }
+  },
+  "signed_displacement_index_prefixes": {
+    "signed_displacement_range": [
+      -128,
+      127
+    ],
+    "candidate_base_count": 1044,
+    "constant_prefix_candidates": {
+      "IX": [
+        {
+          "region": "Map",
+          "value": 39173,
+          "instruction_prefix": [
+            {
+              "address": 50191,
+              "operation": "LD IX,#9905"
+            }
+          ]
+        },
+        {
+          "region": "Map",
+          "value": 39224,
+          "instruction_prefix": [
+            {
+              "address": 51178,
+              "operation": "LD IX,#9938"
+            }
+          ]
+        }
+      ],
+      "IY": []
+    },
+    "with_original_list_end_markers": [
+      {
+        "entry": 50191,
+        "indexed_list_start": 39178,
+        "indexed_list_end": 39228,
+        "checked_read_addresses": [
+          38980,
+          38981,
+          38982,
+          38983,
+          39178,
+          39179,
+          39180,
+          39181,
+          39182,
+          39183,
+          39184,
+          39185,
+          39186,
+          39187,
+          39188,
+          39189,
+          39190,
+          39191,
+          39192,
+          39193,
+          39194,
+          39195,
+          39196,
+          39197,
+          39198,
+          39199,
+          39200,
+          39201,
+          39202,
+          39203,
+          39204,
+          39205,
+          39206,
+          39207,
+          39208,
+          39209,
+          39210,
+          39211,
+          39212,
+          39213,
+          39214,
+          39215,
+          39216,
+          39217,
+          39218,
+          39219,
+          39220,
+          39221,
+          39222,
+          39223,
+          39224,
+          39225,
+          39226,
+          39227,
+          39228
+        ]
+      },
+      {
+        "entry": 51178,
+        "indexed_list_start": 39229,
+        "indexed_list_end": 39279,
+        "checked_read_addresses": [
+          38980,
+          38981,
+          38982,
+          38983,
+          39229,
+          39230,
+          39231,
+          39232,
+          39233,
+          39234,
+          39235,
+          39236,
+          39237,
+          39238,
+          39239,
+          39240,
+          39241,
+          39242,
+          39243,
+          39244,
+          39245,
+          39246,
+          39247,
+          39248,
+          39249,
+          39250,
+          39251,
+          39252,
+          39253,
+          39254,
+          39255,
+          39256,
+          39257,
+          39258,
+          39259,
+          39260,
+          39261,
+          39262,
+          39263,
+          39264,
+          39265,
+          39266,
+          39267,
+          39268,
+          39269,
+          39270,
+          39271,
+          39272,
+          39273,
+          39274,
+          39275,
+          39276,
+          39277,
+          39278,
+          39279
+        ]
+      }
+    ],
+    "original_end_markers_required": true,
+    "external_stack_disjoint_from_list_fields_required": true,
+    "runtime_derived_index_bases_exhausted": false
+  },
+  "known_index_base_plus_memory_displacement_exhausted": false,
+  "constant_pair_adapter_sha256": "f8148dd92b715c6e7bcc9d0b055990c39eaa3e23c4b3e8b445cfcb6b6daf7a79",
+  "constant_pair_CPU_control_report_sha256": "176a9f41515a8d372770891b82a0dcf5c8cb2b6d5b2b9a3c635d9ac739f1e223",
   "constant_pair_CPU_controls_reexecuted_here": false,
   "actual_paging_at_all_D3D_entries_proved": false,
   "indirect_block_stack_computed_and_bytewise_pointer_uses_exhausted": false,

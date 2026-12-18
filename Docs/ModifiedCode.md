@@ -672,6 +672,8 @@ UpdateMotionFromControls с 0 на 1 отвергается проверкой. 
 | Action | #F71D | #6D3D | `LD A,#00` | [StartSmallRecordEffect.asm](../Source/Action/StartSmallRecordEffect.asm) |
 | ActionBoot | #4267 | #5E20 | `LD DE,#0000` | [InitializeFlight.asm](../Source/ActionBoot/InitializeFlight.asm) |
 | ActionBoot | #426A | #5E23 | `LD B,#00` | [InitializeFlight.asm](../Source/ActionBoot/InitializeFlight.asm) |
+| ActionBoot | #434C | #AA9A | `LD A,#00` | [InitializeRandomStates.asm](../Source/ActionBoot/InitializeRandomStates.asm) |
+| ActionBoot | #4351 | #A8BC | `LD A,#00` | [InitializeRandomStates.asm](../Source/ActionBoot/InitializeRandomStates.asm) |
 | Controls | #C882 | #CA8A | `LD SP,#0000` | [CopyScreenRows.asm](../Source/Controls/CopyScreenRows.asm) |
 | Controls | #C886 | #CA84 | `LD A,#00` | [CopyScreenRows.asm](../Source/Controls/CopyScreenRows.asm) |
 | Controls | #CAAD | #CA8F | `LD BC,#0000` | [NextBufferRandom.asm](../Source/Controls/NextBufferRandom.asm) |
@@ -2334,6 +2336,14 @@ UpdateMotionFromControls с 0 на 1 отвергается проверкой. 
 ## Режим отображения целей
 
 [CycleTargetOverlayMode](../Source/Action/CycleTargetOverlayMode.asm) пишет CommandDelay по A85F, Mode по AA9A и CursorA по ECA9. Все три писателя привязаны к физическим инструкциям, операнд Mode принадлежит UpdateFrame. [Цикл, переполнение и договор](ActionOverlayModeCommand.md).
+
+При загрузке ACTION от #6000 инструкции `LD A, n` по #AA99 и #A8BB
+уже лежат в фиксированном банке 2. Перенос ядра в #6000..#7F8E их
+сохраняет. Затем [InitializeFlight](../Source/ActionBoot/InitializeFlight.asm)
+вызывает [InitializeRandomStates](../Source/ActionBoot/InitializeRandomStates.asm)
+из фиксированного банка 5. По #434C процедура устанавливает Mode=#01,
+по #4351 устанавливает LaserReserve=#2E. В реестре записаны обе записи
+загрузчика в операнды [UpdateFrame](../Source/Action/UpdateFrame.asm).
 
 ## Команда силового луча
 

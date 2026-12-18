@@ -15,6 +15,1490 @@
   "all_denominator_words": true,
   "original_zero_and_negative_denominator_behavior_preserved": true,
   "self_modifying_shift_displacements_checked": true,
+  "original_layout": {
+    "instructions": 138,
+    "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "code_sha256": "a39bb8d7dd9be288e3c8365f5a23ba3465f9dcbffef049083c72c0faaf47af03",
+    "callers": {
+      "Action": [
+        44498,
+        44536,
+        44595,
+        58055,
+        58075,
+        58105
+      ],
+      "Voxel": [
+        64006,
+        64040
+      ]
+    },
+    "modified_operands": [
+      {
+        "writer": 44816,
+        "target": 44820,
+        "bank": 2
+      },
+      {
+        "writer": 44843,
+        "target": 44847,
+        "bank": 2
+      }
+    ]
+  },
+  "initial_R_codes_covered": 256,
+  "stepwise_refresh_profiles": [
+    {
+      "numerator": 0,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 39
+    },
+    {
+      "numerator": 511,
+      "denominator": 0,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 46
+    },
+    {
+      "numerator": 1,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 0,
+      "M1": 54
+    },
+    {
+      "numerator": 3,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 1,
+      "M1": 55
+    },
+    {
+      "numerator": 511,
+      "denominator": 3,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 15,
+      "M1": 59
+    },
+    {
+      "numerator": 5,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 2,
+      "M1": 56
+    },
+    {
+      "numerator": 511,
+      "denominator": 5,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 14,
+      "M1": 58
+    },
+    {
+      "numerator": 9,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 3,
+      "M1": 57
+    },
+    {
+      "numerator": 511,
+      "denominator": 9,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 13,
+      "M1": 57
+    },
+    {
+      "numerator": 511,
+      "denominator": 16,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 12,
+      "M1": 56
+    },
+    {
+      "numerator": 17,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 4,
+      "M1": 58
+    },
+    {
+      "numerator": 511,
+      "denominator": 32,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 11,
+      "M1": 55
+    },
+    {
+      "numerator": 33,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 5,
+      "M1": 59
+    },
+    {
+      "numerator": 64,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 6,
+      "M1": 60
+    },
+    {
+      "numerator": 511,
+      "denominator": 64,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 10,
+      "M1": 54
+    },
+    {
+      "numerator": 128,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 7,
+      "M1": 61
+    },
+    {
+      "numerator": 511,
+      "denominator": 128,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 9,
+      "M1": 53
+    },
+    {
+      "numerator": 256,
+      "denominator": 256,
+      "numerator_shifts": 1,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 8,
+      "M1": 58
+    },
+    {
+      "numerator": 512,
+      "denominator": 256,
+      "numerator_shifts": 2,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 9,
+      "M1": 65
+    },
+    {
+      "numerator": 511,
+      "denominator": 512,
+      "numerator_shifts": 1,
+      "denominator_shifts": 2,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 7,
+      "M1": 73
+    },
+    {
+      "numerator": 1024,
+      "denominator": 256,
+      "numerator_shifts": 3,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 10,
+      "M1": 72
+    },
+    {
+      "numerator": 511,
+      "denominator": 1024,
+      "numerator_shifts": 1,
+      "denominator_shifts": 3,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 6,
+      "M1": 78
+    },
+    {
+      "numerator": 2048,
+      "denominator": 256,
+      "numerator_shifts": 4,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 11,
+      "M1": 79
+    },
+    {
+      "numerator": 511,
+      "denominator": 2048,
+      "numerator_shifts": 1,
+      "denominator_shifts": 4,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 5,
+      "M1": 83
+    },
+    {
+      "numerator": 4096,
+      "denominator": 256,
+      "numerator_shifts": 5,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 12,
+      "M1": 86
+    },
+    {
+      "numerator": 511,
+      "denominator": 4096,
+      "numerator_shifts": 1,
+      "denominator_shifts": 5,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 4,
+      "M1": 88
+    },
+    {
+      "numerator": 8192,
+      "denominator": 256,
+      "numerator_shifts": 6,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 13,
+      "M1": 93
+    },
+    {
+      "numerator": 511,
+      "denominator": 8192,
+      "numerator_shifts": 1,
+      "denominator_shifts": 6,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 3,
+      "M1": 93
+    },
+    {
+      "numerator": 16384,
+      "denominator": 256,
+      "numerator_shifts": 7,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 14,
+      "M1": 99
+    },
+    {
+      "numerator": 511,
+      "denominator": 16384,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 2,
+      "M1": 97
+    },
+    {
+      "numerator": 32768,
+      "denominator": 256,
+      "numerator_shifts": 7,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 88
+    },
+    {
+      "numerator": 511,
+      "denominator": 32768,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 87
+    },
+    {
+      "numerator": 32769,
+      "denominator": 256,
+      "numerator_shifts": 7,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 14,
+      "M1": 114
+    },
+    {
+      "numerator": 511,
+      "denominator": 32896,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 9,
+      "M1": 94
+    },
+    {
+      "numerator": 511,
+      "denominator": 33152,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 8,
+      "M1": 93
+    },
+    {
+      "numerator": 511,
+      "denominator": 33408,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 7,
+      "M1": 102
+    },
+    {
+      "numerator": 511,
+      "denominator": 33920,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 6,
+      "M1": 101
+    },
+    {
+      "numerator": 511,
+      "denominator": 34816,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 5,
+      "M1": 100
+    },
+    {
+      "numerator": 511,
+      "denominator": 36864,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 4,
+      "M1": 99
+    },
+    {
+      "numerator": 511,
+      "denominator": 40960,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 3,
+      "M1": 98
+    },
+    {
+      "numerator": 49153,
+      "denominator": 256,
+      "numerator_shifts": 6,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 13,
+      "M1": 108
+    },
+    {
+      "numerator": 57345,
+      "denominator": 256,
+      "numerator_shifts": 5,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 12,
+      "M1": 101
+    },
+    {
+      "numerator": 61441,
+      "denominator": 256,
+      "numerator_shifts": 4,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 11,
+      "M1": 94
+    },
+    {
+      "numerator": 63489,
+      "denominator": 256,
+      "numerator_shifts": 3,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 10,
+      "M1": 87
+    },
+    {
+      "numerator": 64513,
+      "denominator": 256,
+      "numerator_shifts": 2,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 9,
+      "M1": 80
+    },
+    {
+      "numerator": 65025,
+      "denominator": 256,
+      "numerator_shifts": 1,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 8,
+      "M1": 73
+    },
+    {
+      "numerator": 65281,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 7,
+      "M1": 76
+    },
+    {
+      "numerator": 65409,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 6,
+      "M1": 75
+    },
+    {
+      "numerator": 65473,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 5,
+      "M1": 74
+    },
+    {
+      "numerator": 65504,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 4,
+      "M1": 73
+    },
+    {
+      "numerator": 65520,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 3,
+      "M1": 72
+    },
+    {
+      "numerator": 65528,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 2,
+      "M1": 71
+    },
+    {
+      "numerator": 65532,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 1,
+      "M1": 70
+    },
+    {
+      "numerator": 65534,
+      "denominator": 256,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 0,
+      "M1": 69
+    },
+    {
+      "numerator": 0,
+      "denominator": 0,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 8,
+      "M1": 46
+    },
+    {
+      "numerator": 0,
+      "denominator": 1,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 33
+    },
+    {
+      "numerator": 0,
+      "denominator": 512,
+      "numerator_shifts": 0,
+      "denominator_shifts": 2,
+      "negative_numerator": false,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 45
+    },
+    {
+      "numerator": 0,
+      "denominator": 32767,
+      "numerator_shifts": 0,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 74
+    },
+    {
+      "numerator": 0,
+      "denominator": 32768,
+      "numerator_shifts": 0,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 1,
+      "M1": 90
+    },
+    {
+      "numerator": 1,
+      "denominator": 0,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 40
+    },
+    {
+      "numerator": 1,
+      "denominator": 2,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 7,
+      "M1": 55
+    },
+    {
+      "numerator": 1,
+      "denominator": 127,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 1,
+      "M1": 49
+    },
+    {
+      "numerator": 1,
+      "denominator": 255,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 0,
+      "M1": 48
+    },
+    {
+      "numerator": 1,
+      "denominator": 32768,
+      "numerator_shifts": 0,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 81
+    },
+    {
+      "numerator": 127,
+      "denominator": 1,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 14,
+      "M1": 52
+    },
+    {
+      "numerator": 127,
+      "denominator": 255,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 6,
+      "M1": 54
+    },
+    {
+      "numerator": 127,
+      "denominator": 512,
+      "numerator_shifts": 0,
+      "denominator_shifts": 2,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 5,
+      "M1": 65
+    },
+    {
+      "numerator": 128,
+      "denominator": 1,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 15,
+      "M1": 53
+    },
+    {
+      "numerator": 128,
+      "denominator": 512,
+      "numerator_shifts": 0,
+      "denominator_shifts": 2,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 6,
+      "M1": 66
+    },
+    {
+      "numerator": 128,
+      "denominator": 32767,
+      "numerator_shifts": 0,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 0,
+      "M1": 89
+    },
+    {
+      "numerator": 255,
+      "denominator": 127,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 9,
+      "M1": 47
+    },
+    {
+      "numerator": 256,
+      "denominator": 255,
+      "numerator_shifts": 1,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 8,
+      "M1": 52
+    },
+    {
+      "numerator": 256,
+      "denominator": 511,
+      "numerator_shifts": 1,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 7,
+      "M1": 67
+    },
+    {
+      "numerator": 256,
+      "denominator": 32767,
+      "numerator_shifts": 1,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 1,
+      "M1": 96
+    },
+    {
+      "numerator": 512,
+      "denominator": 0,
+      "numerator_shifts": 2,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 52
+    },
+    {
+      "numerator": 512,
+      "denominator": 127,
+      "numerator_shifts": 2,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 10,
+      "M1": 60
+    },
+    {
+      "numerator": 512,
+      "denominator": 255,
+      "numerator_shifts": 2,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 9,
+      "M1": 59
+    },
+    {
+      "numerator": 512,
+      "denominator": 511,
+      "numerator_shifts": 2,
+      "denominator_shifts": 1,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 8,
+      "M1": 64
+    },
+    {
+      "numerator": 512,
+      "denominator": 512,
+      "numerator_shifts": 2,
+      "denominator_shifts": 2,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 8,
+      "M1": 70
+    },
+    {
+      "numerator": 512,
+      "denominator": 32767,
+      "numerator_shifts": 2,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 2,
+      "M1": 103
+    },
+    {
+      "numerator": 512,
+      "denominator": 32768,
+      "numerator_shifts": 2,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 93
+    },
+    {
+      "numerator": 32767,
+      "denominator": 0,
+      "numerator_shifts": 7,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 81
+    },
+    {
+      "numerator": 32767,
+      "denominator": 128,
+      "numerator_shifts": 7,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 15,
+      "M1": 94
+    },
+    {
+      "numerator": 32767,
+      "denominator": 512,
+      "numerator_shifts": 7,
+      "denominator_shifts": 2,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 13,
+      "M1": 104
+    },
+    {
+      "numerator": 32767,
+      "denominator": 32767,
+      "numerator_shifts": 7,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 8,
+      "M1": 128
+    },
+    {
+      "numerator": 32767,
+      "denominator": 32768,
+      "numerator_shifts": 7,
+      "denominator_shifts": 7,
+      "negative_numerator": false,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 122
+    },
+    {
+      "numerator": 32768,
+      "denominator": 0,
+      "numerator_shifts": 7,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 15,
+      "M1": 109
+    },
+    {
+      "numerator": 32768,
+      "denominator": 1,
+      "numerator_shifts": 7,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 82
+    },
+    {
+      "numerator": 32768,
+      "denominator": 512,
+      "numerator_shifts": 7,
+      "denominator_shifts": 2,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 94
+    },
+    {
+      "numerator": 32768,
+      "denominator": 32767,
+      "numerator_shifts": 7,
+      "denominator_shifts": 7,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 123
+    },
+    {
+      "numerator": 32768,
+      "denominator": 32768,
+      "numerator_shifts": 7,
+      "denominator_shifts": 7,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 8,
+      "M1": 143
+    },
+    {
+      "numerator": 32769,
+      "denominator": 0,
+      "numerator_shifts": 7,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 89
+    },
+    {
+      "numerator": 32769,
+      "denominator": 512,
+      "numerator_shifts": 7,
+      "denominator_shifts": 2,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 13,
+      "M1": 119
+    },
+    {
+      "numerator": 32769,
+      "denominator": 32768,
+      "numerator_shifts": 7,
+      "denominator_shifts": 7,
+      "negative_numerator": true,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 130
+    },
+    {
+      "numerator": 65534,
+      "denominator": 0,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 48
+    },
+    {
+      "numerator": 65534,
+      "denominator": 1,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 8,
+      "M1": 61
+    },
+    {
+      "numerator": 65534,
+      "denominator": 127,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 1,
+      "M1": 64
+    },
+    {
+      "numerator": 65534,
+      "denominator": 255,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 0,
+      "M1": 63
+    },
+    {
+      "numerator": 65534,
+      "denominator": 511,
+      "numerator_shifts": 0,
+      "denominator_shifts": 1,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 47
+    },
+    {
+      "numerator": 65534,
+      "denominator": 512,
+      "numerator_shifts": 0,
+      "denominator_shifts": 2,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 53
+    },
+    {
+      "numerator": 65534,
+      "denominator": 32767,
+      "numerator_shifts": 0,
+      "denominator_shifts": 7,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 82
+    },
+    {
+      "numerator": 65534,
+      "denominator": 32768,
+      "numerator_shifts": 0,
+      "denominator_shifts": 7,
+      "negative_numerator": true,
+      "path": "overflow",
+      "exponent": null,
+      "M1": 89
+    },
+    {
+      "numerator": 65535,
+      "denominator": 2,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 7,
+      "M1": 70
+    },
+    {
+      "numerator": 127,
+      "denominator": 4,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 13,
+      "M1": 51
+    },
+    {
+      "numerator": 65535,
+      "denominator": 4,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 6,
+      "M1": 69
+    },
+    {
+      "numerator": 1,
+      "denominator": 8,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 5,
+      "M1": 53
+    },
+    {
+      "numerator": 127,
+      "denominator": 8,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 11,
+      "M1": 49
+    },
+    {
+      "numerator": 128,
+      "denominator": 8,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 12,
+      "M1": 50
+    },
+    {
+      "numerator": 65535,
+      "denominator": 8,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 5,
+      "M1": 68
+    },
+    {
+      "numerator": 1,
+      "denominator": 16,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 4,
+      "M1": 52
+    },
+    {
+      "numerator": 127,
+      "denominator": 16,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 10,
+      "M1": 48
+    },
+    {
+      "numerator": 65535,
+      "denominator": 16,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 4,
+      "M1": 67
+    },
+    {
+      "numerator": 1,
+      "denominator": 32,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 3,
+      "M1": 51
+    },
+    {
+      "numerator": 65535,
+      "denominator": 32,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 3,
+      "M1": 66
+    },
+    {
+      "numerator": 1,
+      "denominator": 64,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 2,
+      "M1": 50
+    },
+    {
+      "numerator": 65535,
+      "denominator": 64,
+      "numerator_shifts": 0,
+      "denominator_shifts": 0,
+      "negative_numerator": true,
+      "path": "negative",
+      "exponent": 2,
+      "M1": 65
+    },
+    {
+      "numerator": 0,
+      "denominator": 1024,
+      "numerator_shifts": 0,
+      "denominator_shifts": 3,
+      "negative_numerator": false,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 51
+    },
+    {
+      "numerator": 127,
+      "denominator": 1024,
+      "numerator_shifts": 0,
+      "denominator_shifts": 3,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 4,
+      "M1": 70
+    },
+    {
+      "numerator": 128,
+      "denominator": 1024,
+      "numerator_shifts": 0,
+      "denominator_shifts": 3,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 5,
+      "M1": 71
+    },
+    {
+      "numerator": 32767,
+      "denominator": 1024,
+      "numerator_shifts": 7,
+      "denominator_shifts": 3,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 12,
+      "M1": 109
+    },
+    {
+      "numerator": 32768,
+      "denominator": 1024,
+      "numerator_shifts": 7,
+      "denominator_shifts": 3,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 100
+    },
+    {
+      "numerator": 65535,
+      "denominator": 1024,
+      "numerator_shifts": 0,
+      "denominator_shifts": 3,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 59
+    },
+    {
+      "numerator": 0,
+      "denominator": 2048,
+      "numerator_shifts": 0,
+      "denominator_shifts": 4,
+      "negative_numerator": false,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 57
+    },
+    {
+      "numerator": 127,
+      "denominator": 2048,
+      "numerator_shifts": 0,
+      "denominator_shifts": 4,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 3,
+      "M1": 75
+    },
+    {
+      "numerator": 128,
+      "denominator": 2048,
+      "numerator_shifts": 0,
+      "denominator_shifts": 4,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 4,
+      "M1": 76
+    },
+    {
+      "numerator": 32767,
+      "denominator": 2048,
+      "numerator_shifts": 7,
+      "denominator_shifts": 4,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 11,
+      "M1": 114
+    },
+    {
+      "numerator": 32768,
+      "denominator": 2048,
+      "numerator_shifts": 7,
+      "denominator_shifts": 4,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 106
+    },
+    {
+      "numerator": 65535,
+      "denominator": 2048,
+      "numerator_shifts": 0,
+      "denominator_shifts": 4,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 65
+    },
+    {
+      "numerator": 0,
+      "denominator": 4096,
+      "numerator_shifts": 0,
+      "denominator_shifts": 5,
+      "negative_numerator": false,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 63
+    },
+    {
+      "numerator": 127,
+      "denominator": 4096,
+      "numerator_shifts": 0,
+      "denominator_shifts": 5,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 2,
+      "M1": 80
+    },
+    {
+      "numerator": 128,
+      "denominator": 4096,
+      "numerator_shifts": 0,
+      "denominator_shifts": 5,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 3,
+      "M1": 81
+    },
+    {
+      "numerator": 32767,
+      "denominator": 4096,
+      "numerator_shifts": 7,
+      "denominator_shifts": 5,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 10,
+      "M1": 119
+    },
+    {
+      "numerator": 32768,
+      "denominator": 4096,
+      "numerator_shifts": 7,
+      "denominator_shifts": 5,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 112
+    },
+    {
+      "numerator": 65535,
+      "denominator": 4096,
+      "numerator_shifts": 0,
+      "denominator_shifts": 5,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 71
+    },
+    {
+      "numerator": 0,
+      "denominator": 8192,
+      "numerator_shifts": 0,
+      "denominator_shifts": 6,
+      "negative_numerator": false,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 69
+    },
+    {
+      "numerator": 127,
+      "denominator": 8192,
+      "numerator_shifts": 0,
+      "denominator_shifts": 6,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 1,
+      "M1": 85
+    },
+    {
+      "numerator": 128,
+      "denominator": 8192,
+      "numerator_shifts": 0,
+      "denominator_shifts": 6,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 2,
+      "M1": 86
+    },
+    {
+      "numerator": 32767,
+      "denominator": 8192,
+      "numerator_shifts": 7,
+      "denominator_shifts": 6,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 9,
+      "M1": 124
+    },
+    {
+      "numerator": 32768,
+      "denominator": 8192,
+      "numerator_shifts": 7,
+      "denominator_shifts": 6,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 118
+    },
+    {
+      "numerator": 65535,
+      "denominator": 8192,
+      "numerator_shifts": 0,
+      "denominator_shifts": 6,
+      "negative_numerator": true,
+      "path": "log_underflow",
+      "exponent": null,
+      "M1": 77
+    },
+    {
+      "numerator": 127,
+      "denominator": 1020,
+      "numerator_shifts": 0,
+      "denominator_shifts": 2,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 4,
+      "M1": 64
+    },
+    {
+      "numerator": 127,
+      "denominator": 2040,
+      "numerator_shifts": 0,
+      "denominator_shifts": 3,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 3,
+      "M1": 69
+    },
+    {
+      "numerator": 127,
+      "denominator": 4080,
+      "numerator_shifts": 0,
+      "denominator_shifts": 4,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 2,
+      "M1": 74
+    },
+    {
+      "numerator": 127,
+      "denominator": 8160,
+      "numerator_shifts": 0,
+      "denominator_shifts": 5,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 1,
+      "M1": 79
+    },
+    {
+      "numerator": 127,
+      "denominator": 16320,
+      "numerator_shifts": 0,
+      "denominator_shifts": 6,
+      "negative_numerator": false,
+      "path": "positive",
+      "exponent": 0,
+      "M1": 84
+    }
+  ],
   "maximum_additional_stack_bytes": 0,
   "all_joint_inputs_exhausted": false,
   "assembly_executed": false,

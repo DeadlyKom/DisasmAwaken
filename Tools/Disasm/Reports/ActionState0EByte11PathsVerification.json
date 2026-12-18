@@ -40,8 +40,14 @@
   "fixed_link_index": 1,
   "fixed_saved_state": 0,
   "all_256_current_byte11_values_in_each_mode": true,
-  "current_record_byte11_only_watched": true,
+  "all_256_linked_byte11_values_in_each_mode": true,
+  "linked_byte11_profile": "(73 * current_byte11 + 91) & 255",
+  "watched_byte11_addresses": [
+    41233,
+    41297
+  ],
   "current_record_byte11_unchanged": true,
+  "linked_record_byte11_unchanged": true,
   "observer_read_and_write_controls_passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "byte11_summary": {
@@ -563,7 +569,8 @@
         "01/FD": 1,
         "01/FE": 1,
         "01/FF": 1
-      }
+      },
+      "linked_values_checked": 256
     },
     "0/16": {
       "cases": 256,
@@ -1083,7 +1090,8 @@
         "01/FD": 1,
         "01/FE": 1,
         "01/FF": 1
-      }
+      },
+      "linked_values_checked": 256
     },
     "1/0": {
       "cases": 256,
@@ -1603,7 +1611,8 @@
         "01/FD": 1,
         "01/FE": 1,
         "01/FF": 1
-      }
+      },
+      "linked_values_checked": 256
     },
     "1/16": {
       "cases": 256,
@@ -2123,7 +2132,8 @@
         "01/FD": 1,
         "01/FE": 1,
         "01/FF": 1
-      }
+      },
+      "linked_values_checked": 256
     },
     "2/0": {
       "cases": 256,
@@ -2643,7 +2653,8 @@
         "01/FD": 1,
         "01/FE": 1,
         "01/FF": 1
-      }
+      },
+      "linked_values_checked": 256
     },
     "2/16": {
       "cases": 256,
@@ -3163,7 +3174,8 @@
         "0E/FD": 1,
         "0E/FE": 1,
         "0E/FF": 1
-      }
+      },
+      "linked_values_checked": 256
     },
     "3/0": {
       "cases": 256,
@@ -3683,7 +3695,8 @@
         "0E/FD": 1,
         "0E/FE": 1,
         "0E/FF": 1
-      }
+      },
+      "linked_values_checked": 256
     },
     "3/16": {
       "cases": 256,
@@ -4203,7 +4216,8 @@
         "0E/FD": 1,
         "0E/FE": 1,
         "0E/FF": 1
-      }
+      },
+      "linked_values_checked": 256
     }
   }
 }

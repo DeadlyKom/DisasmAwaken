@@ -43,13 +43,13 @@ Entry:          LD (MapArcPatch.ModeControl), A
                 ; проверка старшего байта источника радиуса для выбора масштаба
                 LD A, H
                 AND A
-                JR NZ, Map.DrawMapScene.ScaleRadius                             ; переход, если старший байт источника ненулевой, умножить именно его на три
+                JR NZ, .ScaleRadius                                             ; переход, если старший байт источника ненулевой, умножить именно его на три
 
                 ; расчёт целой половины младшего байта, AND A уже сбросил входной перенос
                 LD A, L
                 RRA
                 ; расчёт Radius как утроенного выбранного байта по модулю 256
-ScaleRadius:    LD L, A
+.ScaleRadius    LD L, A
                 ADD A, A
                 ADD A, L
                 LD (MapArcState.Radius), A
@@ -81,7 +81,7 @@ ScaleRadius:    LD L, A
                 ; проверка бита 15 смещения X перед двоичным изменением знака
                 LD A, H
                 AND A
-                JP P, Map.DrawMapScene.AbsXReady                                ; переход, если оборачиваемое смещение X неотрицательно, модуль уже получен
+                JP P, .AbsXReady                                                ; переход, если оборачиваемое смещение X неотрицательно, модуль уже получен
 
                 ; расчёт полного 16-битного модуля отрицательного X, 8000 остаётся 8000
                 LD A, L
@@ -92,7 +92,7 @@ ScaleRadius:    LD L, A
                 LD H, A
                 INC HL
                 ; сохранение только младшего байта полного модуля X до грубой проверки
-AbsXReady:      LD A, L
+.AbsXReady      LD A, L
                 LD (MapArcState.AbsX), A
                 ; выбор байтового Radius как полного слова для грубого отбрасывания по X
                 LD DE, (MapArcState.Radius)
@@ -100,17 +100,17 @@ AbsXReady:      LD A, L
                 ; расчёт absX-Radius после очистки Carry
                 OR A
                 SBC HL, DE
-                JR C, Map.DrawMapScene.PrepareY                                 ; переход, если absX меньше Radius, горизонтальная грубая проверка пройдена
+                JR C, .PrepareY                                                 ; переход, если absX меньше Radius, горизонтальная грубая проверка пройдена
 
                 ; расчёт остатка absX-Radius-HalfX для проверки видимого горизонтального охвата
                 LD DE, (MapArcPatch.HalfXEdgeBias)
                 LD D, #00
                 OR A
                 SBC HL, DE
-                JR NC, Map.DrawMapScene.DrawMarkers                             ; переход, если absX не меньше Radius+HalfX, пропустить дугу и продолжить маркеры
+                JR NC, .DrawMarkers                                             ; переход, если absX не меньше Radius+HalfX, пропустить дугу и продолжить маркеры
 
                 ; сборка полного OriginY перед вычитанием WorldY
-PrepareY:       LD A, (MapViewState.OriginLow + 1)
+.PrepareY       LD A, (MapViewState.OriginLow + 1)
                 LD L, A
                 LD A, (MapViewState.OriginHigh + 1)
                 LD H, A
@@ -125,7 +125,7 @@ PrepareY:       LD A, (MapViewState.OriginLow + 1)
                 LD E, H
                 LD A, H
                 AND A
-                JP P, Map.DrawMapScene.AbsYReady                                ; переход, если оборачиваемая разность Y неотрицательна, модуль уже получен
+                JP P, .AbsYReady                                                ; переход, если оборачиваемая разность Y неотрицательна, модуль уже получен
 
                 ; расчёт полного модуля отрицательной разности Y
                 LD A, L
@@ -136,7 +136,7 @@ PrepareY:       LD A, (MapViewState.OriginLow + 1)
                 LD H, A
                 INC HL
                 ; сохранение младшего байта модуля Y, при раннем отказе по X это поле не обновлялось
-AbsYReady:      LD A, L
+.AbsYReady      LD A, L
                 LD (MapArcState.AbsY), A
                 ; выбор Radius как полного слова для вертикальной грубой проверки
                 LD BC, (MapArcState.Radius)
@@ -144,18 +144,18 @@ AbsYReady:      LD A, L
                 ; расчёт absY-Radius с очищенным Carry
                 OR A
                 SBC HL, BC
-                JR C, Map.DrawMapScene.BuildQuadrant                            ; переход, если absY меньше Radius, подготовить два признака квадранта
+                JR C, .BuildQuadrant                                            ; переход, если absY меньше Radius, подготовить два признака квадранта
 
                 ; расчёт остатка absY-Radius-HalfY перед отказом от дуги
                 LD BC, (MapArcPatch.HalfYCompare)
                 LD B, #00
                 OR A
                 SBC HL, BC
-                JR NC, Map.DrawMapScene.DrawMarkers                             ; переход, если absY не меньше Radius+HalfY, пропустить дугу и продолжить маркеры
+                JR NC, .DrawMarkers                                             ; переход, если absY не меньше Radius+HalfY, пропустить дугу и продолжить маркеры
 
                 ; получение сохранённого знака X и сборка двух признаков неотрицательности разностей
                 ; архивный и текущий префиксы до вызова дуги совпадают, двенадцать выборок M1 и 57 базовых тактов
-BuildQuadrant:  EX AF, AF'
+.BuildQuadrant  EX AF, AF'
                 LD H, A
                 ; обнуление остальных разрядов перед построением QuadrantCode
                 XOR A
@@ -174,7 +174,7 @@ BuildQuadrant:  EX AF, AF'
                 ; первый маркер заменяет A по C231 и F по C243 до условного перехода
                 ; CALL и PUSH его рамки перезаписывают наблюдавшиеся остаточные слоты AF дуги до первого POP
                 ; чтение основного ключа для первого, основного маркера после дуги
-DrawMarkers:    LD DE, (SignatureInput.Entry.FirstWord)
+.DrawMarkers    LD DE, (SignatureInput.Entry.FirstWord)
                 LD BC, (SignatureInput.Entry.SecondWord)
                 LD HL, MapMarkerSprites.Primary.Phase0
                 CALL Map.XorMapPointMarker.Entry
@@ -188,7 +188,7 @@ DrawMarkers:    LD DE, (SignatureInput.Entry.FirstWord)
                 LD E, (HL)
                 ; проверка специального отсутствующего курсора по переполнению FF+1
                 INC E
-                JR Z, Map.DrawMapScene.BeginStored                              ; переход, если первый байт курсора равен FF, пропустить его маркер
+                JR Z, .BeginStored                                              ; переход, если первый байт курсора равен FF, пропустить его маркер
 
                 DEC E
                 INC HL
@@ -200,15 +200,15 @@ DrawMarkers:    LD DE, (SignatureInput.Entry.FirstWord)
                 LD HL, MapMarkerSprites.Cursor.Phase0
                 CALL Map.XorMapPointMarker.Entry
                 ; обход отмеченных звёзд, записи имеют пять байтов
-BeginStored:    LD HL, StoredMapPointsA.Point00
-ReadStored:     LD E, (HL)
+.BeginStored    LD HL, StoredMapPointsA.Point00
+.ReadStored     LD E, (HL)
                 ; проверка пустой записи FF перед проверкой отрицательного ограничителя
                 INC E
-                JR Z, Map.DrawMapScene.SkipStored                               ; переход, если первый байт записи равен FF, пропустить пять байтов
+                JR Z, .SkipStored                                               ; переход, если первый байт записи равен FF, пропустить пять байтов
 
                 ; восстановление первого байта и проверка диапазона завершения 80..FE
                 DEC E
-                JP M, Map.DrawMapScene.BeginAuxiliary                           ; переход, если первый байт записи находится в 80..FE, завершить первый список
+                JP M, .BeginAuxiliary                                           ; переход, если первый байт записи находится в 80..FE, завершить первый список
 
                 INC HL
                 LD D, (HL)
@@ -222,23 +222,23 @@ ReadStored:     LD E, (HL)
                 LD HL, MapMarkerSprites.Stored.Phase0
                 CALL Map.XorMapPointMarker.Entry
                 POP HL
-                JP Map.DrawMapScene.ReadStored
+                JP .ReadStored
 
                 ; расчёт адреса следующей записи после пустого пятибайтового элемента
-SkipStored:     LD BC, FStoredMapPoint
+.SkipStored     LD BC, FStoredMapPoint
                 ADD HL, BC
-                JP Map.DrawMapScene.ReadStored
+                JP .ReadStored
 
                 ; начало параллельного обхода четырёхбайтовых ключей и однобайтовых кодов
-BeginAuxiliary: LD IX, MapAuxiliaryPoints.Key00
+.BeginAuxiliary LD IX, MapAuxiliaryPoints.Key00
                 LD HL, MapAuxiliaryCodes.State
-ReadAuxCode:    LD A, (HL)
+.ReadAuxCode    LD A, (HL)
                 INC HL
                 ; проверка целого управляющего кода на ноль и отрицательный диапазон
                 AND A
-                JR Z, Map.DrawMapScene.NextAuxiliary                            ; переход, если код равен нулю, пропустить рисование и продвинуть ключ
+                JR Z, .NextAuxiliary                                            ; переход, если код равен нулю, пропустить рисование и продвинуть ключ
 
-                JP M, Map.DrawMapScene.BeginSecondary                           ; переход, если код находится в 80..FF, закончить дополнительные маркеры
+                JP M, .BeginSecondary                                           ; переход, если код находится в 80..FF, закончить дополнительные маркеры
 
                 PUSH HL
                 ; чтение двух слов ключа, Variant в этих физических записях отсутствует
@@ -246,20 +246,21 @@ ReadAuxCode:    LD A, (HL)
                 LD D, (IX + FMapCoordinateKey.FirstWord+1)
                 LD C, (IX + FMapCoordinateKey.SecondWord)
                 LD B, (IX + FMapCoordinateKey.SecondWord+1)
+                ; выбор общего рисунка для всех положительных кодов
                 LD HL, MapMarkerSprites.ActiveAux.Phase0
                 CALL Map.XorMapPointMarker.Entry
                 POP HL
                 ; расчёт следующего ключа с шагом четыре без проверки ёмкости таблицы
-NextAuxiliary:  LD BC, FMapCoordinateKey
+.NextAuxiliary  LD BC, FMapCoordinateKey
                 ADD IX, BC
-                JP Map.DrawMapScene.ReadAuxCode
+                JP .ReadAuxCode
 
                 ; обход звёзд маршрута, здесь FF также завершает обход
-BeginSecondary: LD HL, StoredMapPointsB.Point00
-ReadSecondary:  LD A, (HL)
+.BeginSecondary LD HL, StoredMapPointsB.Point00
+.ReadSecondary  LD A, (HL)
                 ; проверка старшего бита первого байта очередного ключа
                 OR A
-                JP M, Map.DrawMapScene.DrawChain                                ; переход, если первый байт находится в 80..FF, закончить второй список
+                JP M, .DrawChain                                                ; переход, если первый байт находится в 80..FF, закончить второй список
 
                 LD E, A
                 INC HL
@@ -274,10 +275,10 @@ ReadSecondary:  LD A, (HL)
                 LD HL, MapMarkerSprites.Secondary.Phase0
                 CALL Map.XorMapPointMarker.Entry
                 POP HL
-                JP Map.DrawMapScene.ReadSecondary
+                JP .ReadSecondary
 
                 ; подготовка списка и порядка для построения линии маршрута
-DrawChain:      LD HL, StoredMapPointsB.Point00
+.DrawChain      LD HL, StoredMapPointsB.Point00
                 LD DE, StoredMapOrder.Entry
                 ; проверка наличия хотя бы первой записи второго списка
                 BIT 7, (HL)
@@ -311,25 +312,25 @@ DrawChain:      LD HL, StoredMapPointsB.Point00
                 LD SP, #F1FE
                 POP HL
                 ; чтение очередной пары X, Y из секторной страницы через POP, всего 128 слов
-Scan00:         POP HL
+.Scan00         POP HL
                 LD A, H
                 ; расчёт Y-Origin с сохранением байтового займа
                 SUB D
-                JP C, Map.DrawMapScene.Next00                                   ; переход, если разность Y дала заём, пропустить точку
+                JP C, .Next00                                                   ; переход, если разность Y дала заём, пропустить точку
 
                 ; проверка прямого порога размера по Y
                 CP C
-                JP NC, Map.DrawMapScene.Next00                                  ; переход, если прямая разность Y не меньше размера, пропустить точку
+                JP NC, .Next00                                                  ; переход, если прямая разность Y не меньше размера, пропустить точку
 
                 EX AF, AF'
                 LD A, L
                 ; расчёт X-Origin с сохранением байтового займа
                 SUB E
-                JP C, Map.DrawMapScene.Next00                                   ; переход, если разность X дала заём, пропустить точку
+                JP C, .Next00                                                   ; переход, если разность X дала заём, пропустить точку
 
                 ; проверка прямого порога размера по X
                 CP #D0
-                JP NC, Map.DrawMapScene.Next00                                  ; переход, если прямая разность X не меньше размера, пропустить точку
+                JP NC, .Next00                                                  ; переход, если прямая разность X не меньше размера, пропустить точку
 
                 EXX
                 LD B, A
@@ -349,29 +350,29 @@ Scan00:         POP HL
                 XOR (HL)
                 LD (DE), A
                 EXX
-Next00:         DJNZ Map.DrawMapScene.Scan00
+.Next00         DJNZ .Scan00
 
                 LD B, #80
                 ; чтение очередной пары X, Y из секторной страницы через POP, всего 128 слов
-Scan10:         POP HL
+.Scan10         POP HL
                 LD A, H
                 ; расчёт Y-Origin с сохранением байтового займа
                 SUB D
-                JP C, Map.DrawMapScene.Next10                                   ; переход, если разность Y дала заём, пропустить точку
+                JP C, .Next10                                                   ; переход, если разность Y дала заём, пропустить точку
 
                 ; проверка прямого порога размера по Y
                 CP C
-                JP NC, Map.DrawMapScene.Next10                                  ; переход, если прямая разность Y не меньше размера, пропустить точку
+                JP NC, .Next10                                                  ; переход, если прямая разность Y не меньше размера, пропустить точку
 
                 EX AF, AF'
                 LD A, E
                 ; расчёт Origin-X с сохранением байтового займа
                 SUB L
-                JP C, Map.DrawMapScene.Next10                                   ; переход, если разность X дала заём, пропустить точку
+                JP C, .Next10                                                   ; переход, если разность X дала заём, пропустить точку
 
                 ; проверка обратного порога (1-размер)&FF по X
                 CP #31
-                JP C, Map.DrawMapScene.Next10                                   ; переход, если обратная разность X меньше порога (1-размер)&FF, пропустить точку
+                JP C, .Next10                                                   ; переход, если обратная разность X меньше порога (1-размер)&FF, пропустить точку
 
                 EXX
                 NEG
@@ -392,29 +393,29 @@ Scan10:         POP HL
                 XOR (HL)
                 LD (DE), A
                 EXX
-Next10:         DJNZ Map.DrawMapScene.Scan10
+.Next10         DJNZ .Scan10
 
                 LD BC, #8091
                 ; чтение очередной пары X, Y из секторной страницы через POP, всего 128 слов
-Scan01:         POP HL
+.Scan01         POP HL
                 LD A, D
                 ; расчёт Origin-Y с сохранением байтового займа
                 SUB H
-                JP C, Map.DrawMapScene.Next01                                   ; переход, если разность Y дала заём, пропустить точку
+                JP C, .Next01                                                   ; переход, если разность Y дала заём, пропустить точку
 
                 ; проверка обратного порога (1-размер)&FF по Y
                 CP C
-                JP C, Map.DrawMapScene.Next01                                   ; переход, если обратная разность Y меньше порога (1-размер)&FF, пропустить точку
+                JP C, .Next01                                                   ; переход, если обратная разность Y меньше порога (1-размер)&FF, пропустить точку
 
                 EX AF, AF'
                 LD A, L
                 ; расчёт X-Origin с сохранением байтового займа
                 SUB E
-                JP C, Map.DrawMapScene.Next01                                   ; переход, если разность X дала заём, пропустить точку
+                JP C, .Next01                                                   ; переход, если разность X дала заём, пропустить точку
 
                 ; проверка прямого порога размера по X
                 CP #D0
-                JP NC, Map.DrawMapScene.Next01                                  ; переход, если прямая разность X не меньше размера, пропустить точку
+                JP NC, .Next01                                                  ; переход, если прямая разность X не меньше размера, пропустить точку
 
                 EXX
                 LD B, A
@@ -435,29 +436,29 @@ Scan01:         POP HL
                 XOR (HL)
                 LD (DE), A
                 EXX
-Next01:         DJNZ Map.DrawMapScene.Scan01
+.Next01         DJNZ .Scan01
 
                 LD B, #80
                 ; чтение очередной пары X, Y из секторной страницы через POP, всего 128 слов
-Scan11:         POP HL
+.Scan11         POP HL
                 LD A, D
                 ; расчёт Origin-Y с сохранением байтового займа
                 SUB H
-                JP C, Map.DrawMapScene.Next11                                   ; переход, если разность Y дала заём, пропустить точку
+                JP C, .Next11                                                   ; переход, если разность Y дала заём, пропустить точку
 
                 ; проверка обратного порога (1-размер)&FF по Y
                 CP C
-                JP C, Map.DrawMapScene.Next11                                   ; переход, если обратная разность Y меньше порога (1-размер)&FF, пропустить точку
+                JP C, .Next11                                                   ; переход, если обратная разность Y меньше порога (1-размер)&FF, пропустить точку
 
                 EX AF, AF'
                 LD A, E
                 ; расчёт Origin-X с сохранением байтового займа
                 SUB L
-                JP C, Map.DrawMapScene.Next11                                   ; переход, если разность X дала заём, пропустить точку
+                JP C, .Next11                                                   ; переход, если разность X дала заём, пропустить точку
 
                 ; проверка обратного порога (1-размер)&FF по X
                 CP #31
-                JP C, Map.DrawMapScene.Next11                                   ; переход, если обратная разность X меньше порога (1-размер)&FF, пропустить точку
+                JP C, .Next11                                                   ; переход, если обратная разность X меньше порога (1-размер)&FF, пропустить точку
 
                 EXX
                 NEG
@@ -479,7 +480,7 @@ Scan11:         POP HL
                 XOR (HL)
                 LD (DE), A
                 EXX
-Next11:         DJNZ Map.DrawMapScene.Scan11
+.Next11         DJNZ .Scan11
 
                 ; восстановление обычного стека без обратного обмена основного и альтернативного набора
                 LD SP, #0000

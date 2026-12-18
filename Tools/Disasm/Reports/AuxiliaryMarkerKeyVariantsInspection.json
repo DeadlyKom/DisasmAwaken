@@ -38,6 +38,16 @@
       "format": "neighbors50",
       "all_keys_and_codes_replaced": true,
       "clipped_first_or_last_anchor_rejected": true
+    },
+    {
+      "format": "variable_span",
+      "changed_immediate_neighbors": true,
+      "spans_detected": [
+        1,
+        73,
+        512
+      ],
+      "span_rejected": 513
     }
   ],
   "original": {
@@ -187,6 +197,71 @@
     ],
     "decoded_streams": 35,
     "packed": [],
+    "variable_span": {
+      "pairs": [
+        {
+          "offset": 100219,
+          "size": 52,
+          "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+        },
+        {
+          "offset": 233536,
+          "size": 52,
+          "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+        },
+        {
+          "offset": 234048,
+          "size": 52,
+          "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+        },
+        {
+          "offset": 234560,
+          "size": 52,
+          "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+        },
+        {
+          "offset": 235072,
+          "size": 52,
+          "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+        },
+        {
+          "offset": 236096,
+          "size": 52,
+          "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+        },
+        {
+          "offset": 251901,
+          "size": 52,
+          "sha256": "91b318ebb8bd9242188d38c1440bfb42a55838eedac376e70a4b7adcf25eed79"
+        },
+        {
+          "offset": 281597,
+          "size": 52,
+          "sha256": "91b318ebb8bd9242188d38c1440bfb42a55838eedac376e70a4b7adcf25eed79"
+        }
+      ],
+      "left_occurrences": [
+        100219,
+        233536,
+        234048,
+        234560,
+        235072,
+        236096,
+        251901,
+        281597
+      ],
+      "right_occurrences": [
+        100271,
+        233588,
+        234100,
+        234612,
+        235124,
+        236148,
+        251953,
+        281649
+      ]
+    },
+    "packed_variable_spans": [],
     "member": "original"
   },
   "members": [
@@ -197,7 +272,13 @@
       "bytes": 195127,
       "direct": [],
       "decoded_streams": 24,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [],
+        "left_occurrences": [],
+        "right_occurrences": []
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveAwakenSDC.zip",
@@ -347,7 +428,72 @@
         }
       ],
       "decoded_streams": 20,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [
+          {
+            "offset": 26636,
+            "size": 52,
+            "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+          },
+          {
+            "offset": 159953,
+            "size": 52,
+            "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+          },
+          {
+            "offset": 160465,
+            "size": 52,
+            "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+          },
+          {
+            "offset": 160977,
+            "size": 52,
+            "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+          },
+          {
+            "offset": 161489,
+            "size": 52,
+            "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+          },
+          {
+            "offset": 162513,
+            "size": 52,
+            "sha256": "1ccb520cbc06655b976cd63290e0ea19f379a1a69dc627fdaf079e54c46b60db"
+          },
+          {
+            "offset": 178318,
+            "size": 52,
+            "sha256": "91b318ebb8bd9242188d38c1440bfb42a55838eedac376e70a4b7adcf25eed79"
+          },
+          {
+            "offset": 208014,
+            "size": 52,
+            "sha256": "91b318ebb8bd9242188d38c1440bfb42a55838eedac376e70a4b7adcf25eed79"
+          }
+        ],
+        "left_occurrences": [
+          26636,
+          159953,
+          160465,
+          160977,
+          161489,
+          162513,
+          178318,
+          208014
+        ],
+        "right_occurrences": [
+          26688,
+          160005,
+          160517,
+          161029,
+          161541,
+          162565,
+          178370,
+          208066
+        ]
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -377,7 +523,23 @@
         }
       ],
       "decoded_streams": 5,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [
+          {
+            "offset": 522747,
+            "size": 252,
+            "sha256": "63c3bc6ff4bccc7a45c931767a43b672e43ac31c42c1aae8a6f6932855396319"
+          }
+        ],
+        "left_occurrences": [
+          522747
+        ],
+        "right_occurrences": [
+          522999
+        ]
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -386,7 +548,13 @@
       "bytes": 655360,
       "direct": [],
       "decoded_streams": 3,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [],
+        "left_occurrences": [],
+        "right_occurrences": []
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -395,7 +563,13 @@
       "bytes": 655360,
       "direct": [],
       "decoded_streams": 0,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [],
+        "left_occurrences": [],
+        "right_occurrences": []
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -404,7 +578,13 @@
       "bytes": 655360,
       "direct": [],
       "decoded_streams": 0,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [],
+        "left_occurrences": [],
+        "right_occurrences": []
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -434,7 +614,23 @@
         }
       ],
       "decoded_streams": 19,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [
+          {
+            "offset": 507641,
+            "size": 252,
+            "sha256": "63c3bc6ff4bccc7a45c931767a43b672e43ac31c42c1aae8a6f6932855396319"
+          }
+        ],
+        "left_occurrences": [
+          507641
+        ],
+        "right_occurrences": [
+          507893
+        ]
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -443,7 +639,13 @@
       "bytes": 655360,
       "direct": [],
       "decoded_streams": 16,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [],
+        "left_occurrences": [],
+        "right_occurrences": []
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveAwakenSpace.zip",
@@ -452,7 +654,13 @@
       "bytes": 67681,
       "direct": [],
       "decoded_streams": 0,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [],
+        "left_occurrences": [],
+        "right_occurrences": []
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveMortalKombatDemo02.zip",
@@ -461,7 +669,13 @@
       "bytes": 249623,
       "direct": [],
       "decoded_streams": 0,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [],
+        "left_occurrences": [],
+        "right_occurrences": []
+      },
+      "packed_variable_spans": []
     },
     {
       "archive": "ArchiveCity53.zip",
@@ -470,7 +684,13 @@
       "bytes": 265569,
       "direct": [],
       "decoded_streams": 22,
-      "packed": []
+      "packed": [],
+      "variable_span": {
+        "pairs": [],
+        "left_occurrences": [],
+        "right_occurrences": []
+      },
+      "packed_variable_spans": []
     }
   ],
   "decoded_streams": 144,
@@ -502,7 +722,17 @@
     "bytes_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
   },
   "changed_first_keys_and_codes_covered_when_both_neighbors_match": true,
-  "changed_size_or_both_neighbors_changed_covered": false,
+  "variable_span_limits": [
+    1,
+    512
+  ],
+  "variable_span_left_anchor": "ffffffffffffffff8022000000000000",
+  "variable_span_right_anchor": "fb01fd01df02df017f017f0400000500",
+  "adjacent_left_and_right_bytes_unconstrained": [
+    4,
+    7
+  ],
+  "changing_both_short_anchors_not_covered": true,
   "current_slot_entity_names_established": false,
   "assembly_executed": false,
   "native_execution": false

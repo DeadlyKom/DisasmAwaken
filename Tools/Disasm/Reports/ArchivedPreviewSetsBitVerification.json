@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "current_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_disk_sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+  "archived_machine": {
+    "member": "awk2.trd",
+    "file": "S3D.C",
+    "file_start": 266240,
+    "origin": 49152,
+    "file_sha256": "7d9371ca937e7867e47663880e1cc2a984cd5d3a7b9865bf012aab5a261d9687",
+    "lower_SETS": 56513,
+    "upper_SETS": 56514
+  },
+  "archived_source": {
+    "member": "awk4.trd",
+    "file": "XR1.C",
+    "source_sha256": "d372e2382c0e8e4459bcb16debc3825ceadaab389347e0d8ea7824c9a9f0932a"
+  },
+  "writer": {
+    "entry": 59704,
+    "profiles": 512,
+    "masks": {
+      "nonnegative": 4,
+      "negative": 251
+    }
+  },
+  "upper_reader": {
+    "entry": 59918,
+    "profiles": 256,
+    "negative_target": 27666,
+    "nonnegative_call": 59925
+  },
+  "lower_reader": {
+    "entry": 59928,
+    "profiles": 256,
+    "set_call": 59935,
+    "clear_call": 59941,
+    "draw_polygon_target": 55216,
+    "mask_target": 55677
+  },
+  "scans": [
+    {
+      "name": "original.trd",
+      "decoded_streams": 35,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "AWAKEN_D.SCL",
+      "decoded_streams": 24,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "AWAK_SDC.SCL",
+      "decoded_streams": 20,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "awk1.trd",
+      "decoded_streams": 5,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "awk2.trd",
+      "decoded_streams": 3,
+      "direct": {
+        "writer": [
+          {
+            "offset": 276792,
+            "bytes": "21c1dcf243e9cb96c345e9cbd6"
+          }
+        ],
+        "reader": [
+          {
+            "offset": 277006,
+            "bytes": "3ac2dcb7fa126ccddcd03ac1dccb572806cdb0d7c33eeacd7dd92814472fe6f0200e"
+          }
+        ]
+      }
+    },
+    {
+      "name": "awk3.trd",
+      "decoded_streams": 0,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "awk4.trd",
+      "decoded_streams": 0,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "awk5.trd",
+      "decoded_streams": 19,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "awk6.trd",
+      "decoded_streams": 16,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "SPACE.SCL",
+      "decoded_streams": 0,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "MKDEMO2.SCL",
+      "decoded_streams": 0,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    },
+    {
+      "name": "CITY53.SCL",
+      "decoded_streams": 22,
+      "direct": {
+        "writer": [],
+        "reader": []
+      }
+    }
+  ],
+  "callee_bodies_or_current_bit_meaning_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

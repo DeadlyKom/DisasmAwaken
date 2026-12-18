@@ -29,36 +29,36 @@
                 ; проверка допуска приближения точки к центру.
 Entry:          LD A, #00
                 AND A
-                JR NZ, Action.RenderSceneFrame.ResetFrame                       ; переход, если CompanionMask ненулевая, сохранить положение
+                JR NZ, .ResetFrame                                              ; переход, если CompanionMask ненулевая, сохранить положение
 
                 ; расчёт шага X к #77 по знаку байтовой разности.
                 LD HL, (ActionAimFollowState.Position)
                 LD A, L
                 SUB #77
                 NEG
-                JR Z, Action.RenderSceneFrame.ApproachY                         ; переход, если X уже равен #77
+                JR Z, .ApproachY                                                ; переход, если X уже равен #77
 
                 INC L
                 OR A
-                JP P, Action.RenderSceneFrame.ApproachY                         ; переход, если разность положительна и шаг X уже выполнен
+                JP P, .ApproachY                                                ; переход, если разность положительна и шаг X уже выполнен
 
                 DEC L
                 DEC L
                 ; расчёт шага Y к #2B по тому же правилу.
-ApproachY:      LD A, H
+.ApproachY      LD A, H
                 SUB #2B
                 NEG
-                JR Z, Action.RenderSceneFrame.SavePosition                      ; переход, если Y уже равен #2B
+                JR Z, .SavePosition                                             ; переход, если Y уже равен #2B
 
                 INC H
                 OR A
-                JP P, Action.RenderSceneFrame.SavePosition                      ; переход, если разность положительна и шаг Y уже выполнен
+                JP P, .SavePosition                                             ; переход, если разность положительна и шаг Y уже выполнен
 
                 DEC H
                 DEC H
-SavePosition:   LD (ActionAimFollowState.Position), HL
+.SavePosition   LD (ActionAimFollowState.Position), HL
                 ; сброс допуска и уровня AY, подготовка углов поворота базиса.
-ResetFrame:     XOR A
+.ResetFrame     XOR A
                 LD (ActionProjectedBoundsState.CompanionMask), A
                 LD (ActionAyEffectsState.ChannelCLevel), A
                 LD HL, (#9B95)
@@ -68,58 +68,58 @@ ResetFrame:     XOR A
                 CALL Action.RotateBankedBasis.Entry
                 LD A, (ActionRenderBasis.C00.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC00                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC00                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC00:       LD (ActionPatchedVectorCoeffs.C00), A
+.StoreC00       LD (ActionPatchedVectorCoeffs.C00), A
                 LD A, (ActionRenderBasis.C10.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC10                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC10                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC10:       LD (ActionPatchedVectorCoeffs.C10), A
+.StoreC10       LD (ActionPatchedVectorCoeffs.C10), A
                 LD A, (ActionRenderBasis.C20.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC20                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC20                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC20:       LD (ActionPatchedVectorCoeffs.C20), A
+.StoreC20       LD (ActionPatchedVectorCoeffs.C20), A
                 LD A, (ActionRenderBasis.C01.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC01                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC01                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC01:       LD (ActionPatchedVectorCoeffs.C01), A
+.StoreC01       LD (ActionPatchedVectorCoeffs.C01), A
                 LD A, (ActionRenderBasis.C11.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC11                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC11                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC11:       LD (ActionPatchedVectorCoeffs.C11), A
+.StoreC11       LD (ActionPatchedVectorCoeffs.C11), A
                 LD A, (ActionRenderBasis.C21.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC21                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC21                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC21:       LD (ActionPatchedVectorCoeffs.C21), A
+.StoreC21       LD (ActionPatchedVectorCoeffs.C21), A
                 LD A, (ActionRenderBasis.C02.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC02                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC02                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC02:       LD (ActionPatchedVectorCoeffs.C02), A
+.StoreC02       LD (ActionPatchedVectorCoeffs.C02), A
                 LD A, (ActionRenderBasis.C12.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC12                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC12                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC12:       LD (ActionPatchedVectorCoeffs.C12), A
+.StoreC12       LD (ActionPatchedVectorCoeffs.C12), A
                 LD A, (ActionRenderBasis.C22.High)
                 CP #80
-                JR NZ, Action.RenderSceneFrame.StoreC22                         ; переход, если коэффициент отличается от #80, сохранить его
+                JR NZ, .StoreC22                                                ; переход, если коэффициент отличается от #80, сохранить его
 
                 INC A
-StoreC22:       LD (ActionPatchedVectorCoeffs.C22), A
+.StoreC22       LD (ActionPatchedVectorCoeffs.C22), A
                 ; проверка режима перед проекцией тела.
                 LD A, (ActionGlyphIndicatorState.Control.FirstMode)
                 CP #01
@@ -131,10 +131,10 @@ StoreC22:       LD (ActionPatchedVectorCoeffs.C22), A
                 LD BC, #0040
                 LD HL, #A100
                 LD (#E4A7), SP
-                JR Action.RenderSceneFrame.ReadRecord
+                JR Action.RenderSceneFrame.AdvanceRecord.ReadRecord
 
                 ; проверка признака конца в младшем байте маркера.
-CheckMarker:    LD A, L
+.CheckMarker    LD A, L
                 AND A
                 JP M, Action.ReadRenderQueue.Entry                              ; переход, если бит 7 младшего байта маркера установлен
 
@@ -143,7 +143,7 @@ CheckMarker:    LD A, L
 AdvanceRecord:  EXX
                 ADD HL, BC
                 ; чтение текущей записи через SP после установки маркера в ViewPosition.X.High.
-ReadRecord:     LD SP, HL
+.ReadRecord     LD SP, HL
                 EX DE, HL
                 LD HL, FActionRecord.ViewPosition.X.High
                 ADD HL, DE
@@ -153,16 +153,16 @@ ReadRecord:     LD SP, HL
                 EXX
                 POP HL
                 CP H
-                JR Z, Action.RenderSceneFrame.CheckMarker                       ; переход, если старший байт первого слова равен #80
+                JR Z, Action.RenderSceneFrame.Entry.CheckMarker                 ; переход, если старший байт первого слова равен #80
 
                 ; сохранение исходного X перед проверкой модуля его старшего байта.
                 LD (ActionRenderInputSnapshot.Value.InputX), HL
                 LD A, H
                 AND A
-                JP P, Action.RenderSceneFrame.CheckX                            ; переход, если старший байт X неотрицателен
+                JP P, .CheckX                                                   ; переход, если старший байт X неотрицателен
 
                 NEG
-CheckX:         CP #70
+.CheckX         CP #70
                 JR NC, Action.RenderSceneFrame.AdvanceRecord                    ; переход, если модуль старшего байта X не меньше #70
 
                 LD (ActionPatchedVectorState.Input0), HL
@@ -171,10 +171,10 @@ CheckX:         CP #70
                 LD (ActionRenderInputSnapshot.Value.InputY), HL
                 LD A, H
                 AND A
-                JP P, Action.RenderSceneFrame.CheckY                            ; переход, если старший байт Y неотрицателен
+                JP P, .CheckY                                                   ; переход, если старший байт Y неотрицателен
 
                 NEG
-CheckY:         CP #70
+.CheckY         CP #70
                 JR NC, Action.RenderSceneFrame.AdvanceRecord                    ; переход, если модуль старшего байта Y не меньше #70
 
                 LD (ActionPatchedVectorState.Input1), HL
@@ -183,10 +183,10 @@ CheckY:         CP #70
                 LD (ActionRenderInputSnapshot.Value.InputDepth), HL
                 LD A, H
                 AND A
-                JP P, Action.RenderSceneFrame.CheckDepth                        ; переход, если старший байт глубины неотрицателен
+                JP P, .CheckDepth                                               ; переход, если старший байт глубины неотрицателен
 
                 NEG
-CheckDepth:     CP #70
+.CheckDepth     CP #70
                 JR NC, Action.RenderSceneFrame.AdvanceRecord                    ; переход, если модуль старшего байта глубины не меньше #70
 
                 LD (ActionPatchedVectorState.Input2), HL
@@ -206,15 +206,15 @@ CheckDepth:     CP #70
                 LD A, (ActionRenderPhases.Value.Phase0)
                 OR B
                 LD A, #01
-                JR Z, Action.RenderSceneFrame.StorePhaseFlag                    ; переход, если первый и третий углы равны нулю
+                JR Z, .StorePhaseFlag                                           ; переход, если первый и третий углы равны нулю
 
                 XOR A
-StorePhaseFlag: LD (ActionRenderHeader.Value.ModeBits), A
-                LD IY, Action.RenderSceneFrame.ResumeTransform
+.StorePhaseFlag LD (ActionRenderHeader.Value.ModeBits), A
+                LD IY, .ResumeXform
                 JP Action.ComputePatchedVector.Entry
 
                 ; проверка результата арифметического преобразования.
-ResumeTransform:JP PE, Action.RenderSceneFrame.AdvanceRecord                    ; переход, если преобразование переполнилось
+.ResumeXform    JP PE, Action.RenderSceneFrame.AdvanceRecord                    ; переход, если преобразование переполнилось
 
                 EXX
                 LD A, L
@@ -237,45 +237,45 @@ ResumeTransform:JP PE, Action.RenderSceneFrame.AdvanceRecord                    
                 PUSH HL
                 LD A, H
                 AND A
-                JP P, Action.RenderSceneFrame.SaveAbsX                          ; переход, если старший байт результата X неотрицателен
+                JP P, .SaveAbsX                                                 ; переход, если старший байт результата X неотрицателен
 
                 NEG
-SaveAbsX:       LD C, A
+.SaveAbsX       LD C, A
                 LD A, D
                 AND A
-                JP P, Action.RenderSceneFrame.SaveAbsDepth                      ; переход, если старший байт результата глубины неотрицателен
+                JP P, .SaveAbsDepth                                             ; переход, если старший байт результата глубины неотрицателен
 
                 NEG
-SaveAbsDepth:   LD E, A
+.SaveAbsDepth   LD E, A
                 LD A, B
                 AND A
-                JP P, Action.RenderSceneFrame.CompareDepth                      ; переход, если старший байт результата Y неотрицателен
+                JP P, .CompareDepth                                             ; переход, если старший байт результата Y неотрицателен
 
                 NEG
-CompareDepth:   CP E
-                JR NC, Action.RenderSceneFrame.CompareX                         ; переход, если модуль Y не меньше модуля глубины
+.CompareDepth   CP E
+                JR NC, .CompareX                                                ; переход, если модуль Y не меньше модуля глубины
 
                 LD A, E
-CompareX:       CP C
-                JR NC, Action.RenderSceneFrame.ScaleLevel                       ; переход, если накопленный максимум не меньше модуля X
+.CompareX       CP C
+                JR NC, .ScaleLevel                                              ; переход, если накопленный максимум не меньше модуля X
 
                 LD A, C
                 ; расчёт уровня из максимального модуля.
-ScaleLevel:     SRL A
+.ScaleLevel     SRL A
                 SUB #0F
-                JR NC, Action.RenderSceneFrame.ClearLevel                       ; переход, если половина максимума не меньше #0F, обнулить кандидат
+                JR NC, .ClearLevel                                              ; переход, если половина максимума не меньше #0F, обнулить кандидат
 
                 NEG
-                JP Action.RenderSceneFrame.CompareLevel
+                JP .CompareLevel
 
-ClearLevel:     XOR A
-CompareLevel:   LD C, A
+.ClearLevel     XOR A
+.CompareLevel   LD C, A
                 LD A, (ActionAyEffectsState.ChannelCLevel)
                 CP C
-                JR NC, Action.RenderSceneFrame.SaveLevel                        ; переход, если прежний уровень не меньше кандидата
+                JR NC, .SaveLevel                                               ; переход, если прежний уровень не меньше кандидата
 
                 LD A, C
-SaveLevel:      LD (ActionAyEffectsState.ChannelCLevel), A
+.SaveLevel      LD (ActionAyEffectsState.ChannelCLevel), A
                 LD A, D
                 AND A
                 JP M, Action.RenderSceneFrame.AdvanceRecord                     ; переход, если глубина отрицательна, пропустить запись
@@ -283,12 +283,12 @@ SaveLevel:      LD (ActionAyEffectsState.ChannelCLevel), A
                 ; выбор указателя по преобразованной глубине, вторая запись пары относится к ближнему варианту.
                 CP ActionObjectCopyConst.NearDepthEnd
                 LD A, (ActionObjectVerticesState.ModelByteOffset)
-                JP P, Action.RenderSceneFrame.ReadModelHeader                   ; переход, если старший байт глубины не меньше порога, сохранить исходное смещение
+                JP P, .ReadModelHead                                            ; переход, если старший байт глубины не меньше порога, сохранить исходное смещение
 
                 ADD A, FObjectDataPointer
                 LD (ActionObjectVerticesState.ModelByteOffset), A
                 ; восстановление настоящего SP перед чтением заголовка модели.
-ReadModelHeader:LD SP, (#E4A7)
+.ReadModelHead  LD SP, (#E4A7)
                 CALL Action.ReadObjectHeaderWord.Entry
                 ; JP Action.PrepareProjectionScale.Entry, продолжение в PrepareProjectionScale.asm
 

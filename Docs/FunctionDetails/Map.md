@@ -712,91 +712,91 @@ XOR-композиция дуги, шести видов маркеров, це�
 
 ## ComputeTopClipProduct
 
-[Исходник](../../Source/Map/ComputeTopClipProduct.asm). Фрагмент исходной группы отсечения, см. [MapClipHandlers](../MapClipHandlers.md).
+[Map.ComputeTopClipProduct](../../Source/Map/ComputeTopClipProduct.asm) сохраняет произведение `(Y1−MinY)×(X1−X2)` для верхней границы. [Арифметика и выходы](../ClipProducts.md).
 
 ## ComputeBottomClipProduct
 
-[Исходник](../../Source/Map/ComputeBottomClipProduct.asm). Фрагмент исходной группы отсечения, см. [MapClipHandlers](../MapClipHandlers.md).
+[Map.ComputeBottomClipProduct](../../Source/Map/ComputeBottomClipProduct.asm) сохраняет произведение `(Y1−MaxY)×(X1−X2)` для нижней границы. [Арифметика и выходы](../ClipProducts.md).
 
 ## ComputeLeftClipProduct
 
-[Исходник](../../Source/Map/ComputeLeftClipProduct.asm). Фрагмент исходной группы отсечения, см. [MapClipHandlers](../MapClipHandlers.md).
+[Map.ComputeLeftClipProduct](../../Source/Map/ComputeLeftClipProduct.asm) сохраняет произведение `(Y1−Y2)×(X1−MinX)` для левой границы. [Арифметика и выходы](../ClipProducts.md).
 
 ## ComputeRightClipProduct
 
-[Исходник](../../Source/Map/ComputeRightClipProduct.asm). Фрагмент исходной группы отсечения, см. [MapClipHandlers](../MapClipHandlers.md).
+[Map.ComputeRightClipProduct](../../Source/Map/ComputeRightClipProduct.asm) сохраняет произведение `(Y1−Y2)×(X1−MaxX)` для правой границы. [Арифметика и выходы](../ClipProducts.md).
 
 ## AppendTopClipIntersection
 
-[Исходник](../../Source/Map/AppendTopClipIntersection.asm). Фрагмент исходной группы отсечения, см. [MapClipHandlers](../MapClipHandlers.md).
+[Map.AppendTopClipIntersection](../../Source/Map/AppendTopClipIntersection.asm) добавляет в выходной список пересечение с верхней границей. [Расчёт координаты X и ограничение диапазона](../ClipIntersections.md).
 
 ## AppendBottomClipIntersection
 
-[Исходник](../../Source/Map/AppendBottomClipIntersection.asm). Фрагмент группы отсечения, [MapClipHandlers](../MapClipHandlers.md).
+[Map.AppendBottomClipIntersection](../../Source/Map/AppendBottomClipIntersection.asm) добавляет в выходной список пересечение с нижней границей. [Расчёт координаты X и ограничение диапазона](../ClipIntersections.md).
 
 ## AppendLeftClipIntersection
 
-[Исходник](../../Source/Map/AppendLeftClipIntersection.asm). Фрагмент группы отсечения, [MapClipHandlers](../MapClipHandlers.md).
+[Map.AppendLeftClipIntersection](../../Source/Map/AppendLeftClipIntersection.asm) добавляет в выходной список пересечение с левой границей. [Расчёт координаты Y и ограничение диапазона](../ClipIntersections.md).
 
 ## AppendRightClipIntersection
 
-[Исходник](../../Source/Map/AppendRightClipIntersection.asm). Фрагмент группы отсечения, [MapClipHandlers](../MapClipHandlers.md).
+[Map.AppendRightClipIntersection](../../Source/Map/AppendRightClipIntersection.asm) добавляет в выходной список пересечение с правой границей. [Расчёт координаты Y и ограничение диапазона](../ClipIntersections.md).
 
 ## AppendTopLeftCorner
 
-[Исходник](../../Source/Map/AppendTopLeftCorner.asm). Фрагмент группы отсечения, [MapClipHandlers](../MapClipHandlers.md).
+[Map.AppendTopLeftCorner](../../Source/Map/AppendTopLeftCorner.asm) добавляет верхний левый угол `(0, 0)`, если байт `CornerBlock` равен нулю. [Условие и общий писатель](../ClipTail.md#добавление-углов).
 
 ## AppendTopRightCorner
 
-[AppendTopRightCorner](../../Source/Map/AppendTopRightCorner.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.AppendTopRightCorner](../../Source/Map/AppendTopRightCorner.asm) добавляет верхний правый угол `(255, 0)`, если байт `CornerBlock` равен нулю. [Условие и общий писатель](../ClipTail.md#добавление-углов).
 
 ## AppendBottomLeftCorner
 
-[AppendBottomLeftCorner](../../Source/Map/AppendBottomLeftCorner.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.AppendBottomLeftCorner](../../Source/Map/AppendBottomLeftCorner.asm) добавляет нижний левый угол `(0, 255)`, если байт `CornerBlock` равен нулю. [Условие и общий писатель](../ClipTail.md#добавление-углов).
 
 ## AppendBottomRightCorner
 
-[AppendBottomRightCorner](../../Source/Map/AppendBottomRightCorner.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.AppendBottomRightCorner](../../Source/Map/AppendBottomRightCorner.asm) добавляет нижний правый угол `(255, 255)`, если байт `CornerBlock` равен нулю. [Условие и общий писатель](../ClipTail.md#добавление-углов).
 
 ## SubtractTopLeftProducts
 
-[SubtractTopLeftProducts](../../Source/Map/SubtractTopLeftProducts.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.SubtractTopLeftProducts](../../Source/Map/SubtractTopLeftProducts.asm) возвращает в HL старшее слово `TopProduct−LeftProduct` с учётом заёма из младшего слова. [Флаги и сохраняемые регистры](../ClipTail.md#вычитания-произведений).
 
 ## SubtractTopRightProducts
 
-[SubtractTopRightProducts](../../Source/Map/SubtractTopRightProducts.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.SubtractTopRightProducts](../../Source/Map/SubtractTopRightProducts.asm) возвращает в HL старшее слово `TopProduct−RightProduct` с учётом заёма из младшего слова. [Флаги и сохраняемые регистры](../ClipTail.md#вычитания-произведений).
 
 ## SubtractBottomLeftProducts
 
-[SubtractBottomLeftProducts](../../Source/Map/SubtractBottomLeftProducts.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.SubtractBottomLeftProducts](../../Source/Map/SubtractBottomLeftProducts.asm) возвращает в HL старшее слово `BottomProduct−LeftProduct` с учётом заёма из младшего слова. [Флаги и сохраняемые регистры](../ClipTail.md#вычитания-произведений).
 
 ## SubtractBottomRightProducts
 
-[SubtractBottomRightProducts](../../Source/Map/SubtractBottomRightProducts.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.SubtractBottomRightProducts](../../Source/Map/SubtractBottomRightProducts.asm) возвращает в HL старшее слово `BottomProduct−RightProduct` с учётом заёма из младшего слова. [Флаги и сохраняемые регистры](../ClipTail.md#вычитания-произведений).
 
 ## SubtractClipPointX
 
-[SubtractClipPointX](../../Source/Map/SubtractClipPointX.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.SubtractClipPointX](../../Source/Map/SubtractClipPointX.asm) возвращает в HL разность `X2−X1` по модулю 65536 и флаги вычитания. [Контракт](../ClipTail.md#вычитания-произведений).
 
 ## SubtractClipPointY
 
-[SubtractClipPointY](../../Source/Map/SubtractClipPointY.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.SubtractClipPointY](../../Source/Map/SubtractClipPointY.asm) возвращает в HL разность `Y2−Y1` по модулю 65536 и флаги вычитания. [Контракт](../ClipTail.md#вычитания-произведений).
 
 ## AppendSecondClipPoint
 
-[AppendSecondClipPoint](../../Source/Map/AppendSecondClipPoint.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.AppendSecondClipPoint](../../Source/Map/AppendSecondClipPoint.asm) добавляет младшие байты X и Y второй точки. Вход `FromDE` добавляет готовую пару из E и D. [Выходной список и оборачивание курсора](../ClipTail.md#общая-запись-двух-байтов).
 
 ## UnwindClipFrame
 
-[UnwindClipFrame](../../Source/Map/UnwindClipFrame.asm) — Unknown, самостоятельный вход общего хвоста отсечения.
+[Map.UnwindClipFrame](../../Source/Map/UnwindClipFrame.asm) снимает три служебных слова и возвращается по четвёртому с установленным Carry. [Структура кадра и возвращаемые регистры](../ClipTail.md#специальное-снятие-кадра).
 
 ## DrawClippedArcPair
 
-[DrawClippedArcPair](../../Source/Map/DrawClippedArcPair.asm) — Unknown, растровый вход после самостоятельной подготовки.
+[Map.DrawClippedArcPair](../../Source/Map/DrawClippedArcPair.asm) запускает проходы вниз и вверх от исходной строки с выбором начального одиночного края. [Порядок подготовки и проходов](../ArcKernel.md#обёртки-и-пара-проходов).
 
 ## RasterizeArcEdges
 
-[RasterizeArcEdges](../../Source/Map/RasterizeArcEdges.asm) — Unknown, растровый вход после самостоятельной подготовки.
+[Map.RasterizeArcEdges](../../Source/Map/RasterizeArcEdges.asm) инвертирует пиксели одного или двух краёв дуги, проверяет границы строк и закрывает крайние байты. [Договор трёх входов и общий кадр возврата](../ArcKernel.md).
 
 ## SumSquares8
 

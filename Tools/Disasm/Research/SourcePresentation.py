@@ -1,5 +1,6 @@
 """Оформление подтверждённой разметки, без изменения инструкций и адресов."""
 
+from pathlib import Path
 import re
 
 
@@ -11,56 +12,64 @@ LAYOUT_ADDRESS_ASSERT = re.compile(r'^\s*assert \$ == #[0-9A-F]+\s*$', re.I)
 COMMENT_INTRO = re.compile(r'^(?:[^"\r\n;]|"(?:[^"\\]|\\.)*")*;[ \t]*')
 GLOBAL_SYMBOL_PREFIX = re.compile(r'@(?=[A-Za-z_])')
 ASSEMBLY_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
-INITIAL_RUSSIAN_WORD = re.compile(r'^[А-ЯЁ][а-яё]+(?![А-Яа-яЁё])')
-GAME_NAMES = frozenset({
-    'Алгол', 'Барос', 'Доминион', 'Карэн', 'Кридан', 'Кридон', 'Мемфис',
-    'Орсан', 'Протос', 'Софист', 'Фервест', 'Фирс',
-})
-TRANSCRIBED_DESCRIPTIONS = frozenset({
-    'Source/D3D/Data/ShipDescriptions.asm', 'Source/D3D/Data/SkimmerDescriptions.asm',
-})
+INITIAL_RUSSIAN_WORD = re.compile(r'^(?:[А-ЯЁ][а-яё]+(?![А-Яа-яЁё])|[АВИКОСУЯ](?=[ \t]+\S))')
+
+
+def structure_source_lines(path, ancestry=()):
+    """Строки объявлений в порядке текстовых включений, с их физическими путями."""
+    path = Path(path).resolve()
+    if path in ancestry:
+        raise ValueError(f'циклическое включение структур: {path.name}')
+    for line in path.read_text(encoding='utf-8-sig').splitlines(keepends=True):
+        yield path, line
+        if include := re.fullmatch(r'\s*include\s+"([^"\r\n]+)"\s*', line.partition(';')[0], re.I):
+            target = Path(include[1])
+            if target.anchor:
+                raise ValueError(f'абсолютное включение структур: {include[1]}')
+            yield from structure_source_lines(path.parent / target, (*ancestry, path))
 
 
 def lower_comment_value(value):
     opening = INITIAL_RUSSIAN_WORD.match(value)
-    if opening and opening[0] not in GAME_NAMES:
+    if opening:
         return value[0].lower() + value[1:]
     return value
 
 
-def source_comment_lines(lines, path):
-    in_flight_messages = False
-    transcribing = False
+def source_comment_lines(lines):
     for line in lines:
-        if path == 'Includes/Const/Include.inc':
-            code = line.strip().lower()
-            if code == 'module controlsflighttext':
-                in_flight_messages = True
-            elif code == 'endmodule':
-                in_flight_messages = False
         intro = COMMENT_INTRO.match(line)
-        if path in TRANSCRIBED_DESCRIPTIONS:
-            if intro and line[intro.end():].startswith('исходная запись '):
-                transcribing = True
-            elif not intro and line.strip():
-                transcribing = False
-        if intro and not in_flight_messages and not transcribing:
+        if intro:
             yield line[:intro.end()] + lower_comment_value(line[intro.end():])
         else:
             yield line
 
 
-def localize_entry_labels(lines, namespace, names):
+def localize_scoped_labels(lines, namespace, scopes):
     references = re.compile(r'(?<![\w.])@?' + re.escape(namespace) + r'\.([A-Za-z_]\w*)(?![\w.])')
+    anchor = None
+    defined = set()
     for line in lines:
         code, separator, comment = line.partition(';')
-        definition = re.match(r'^([A-Za-z_]\w*):', code)
-        if definition and definition[1] in names:
-            code = '.' + definition[1] + code[definition.end():]
-        code = references.sub(lambda match: '.' + match[1] if match[1] in names else match[0], code)
+        if definition := re.match(r'^([A-Za-z_]\w*):[ \t]*', code):
+            name = definition[1]
+            if name in scopes:
+                if scopes[name] != anchor or len(name) + 1 >= 16:
+                    raise ValueError(f'неверная область метки {namespace}.{name}, текущий вход {anchor}')
+                code = ('.' + name).ljust(16) + code[definition.end():]
+                defined.add(name)
+            else:
+                anchor = name
+        for reference in reversed(list(references.finditer(code))):
+            name = reference[1]
+            if name in scopes:
+                spelling = '.' + name if scopes[name] == anchor else f'{namespace}.{scopes[name]}.{name}'
+                code = code[:reference.start()] + spelling + code[reference.end():]
         if separator and code.strip():
             code = code.rstrip().ljust(80)
         yield code + separator + comment
+    if defined != scopes.keys():
+        raise ValueError(f'не найдены метки {namespace}: {sorted(scopes.keys() - defined)}')
 
 
 def module_symbol_spelling(line):

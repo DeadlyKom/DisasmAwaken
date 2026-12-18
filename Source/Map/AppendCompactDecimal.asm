@@ -29,9 +29,9 @@
                 ; подготовка счётчика сотен до первого учитываемого вычитания
 Entry:          LD B, CompactDecimalConst.BeforeFirst
                 ; расчёт числа сотен последовательными вычитаниями 100
-CountHundreds:  INC B
+.CountHundreds  INC B
                 SUB CompactDecimalConst.Hundred
-                JR NC, Map.AppendCompactDecimal.CountHundreds                   ; переход, если очередная сотня ещё помещается в остатке, продолжить подсчёт
+                JR NC, .CountHundreds                                           ; переход, если очередная сотня ещё помещается в остатке, продолжить подсчёт
 
                 ; восстановление остатка после последнего недостаточного вычитания сотни
                 ADD A, CompactDecimalConst.Hundred
@@ -39,19 +39,19 @@ CountHundreds:  INC B
                 ; проверка ненулевого числа сотен для его записи
                 LD A, B
                 OR A
-                JR Z, Map.AppendCompactDecimal.PrepareTens                      ; переход, если сотен нет, не записывать старший нулевой разряд
+                JR Z, .PrepareTens                                              ; переход, если сотен нет, не записывать старший нулевой разряд
 
                 ; расчёт ASCII-кода ненулевой цифры сотен
                 ADD A, NumberConst.DigitZero
                 LD (DE), A
                 INC DE
                 ; выбор остатка после сотен для подсчёта десятков
-PrepareTens:    LD A, C
+.PrepareTens    LD A, C
                 LD B, CompactDecimalConst.BeforeFirst
                 ; расчёт числа десятков последовательными вычитаниями 10
-CountTens:      INC B
+.CountTens      INC B
                 SUB CompactDecimalConst.Ten
-                JR NC, Map.AppendCompactDecimal.CountTens                       ; переход, если очередной десяток ещё помещается в остатке, продолжить подсчёт
+                JR NC, .CountTens                                               ; переход, если очередной десяток ещё помещается в остатке, продолжить подсчёт
 
                 ; восстановление числа единиц после последнего недостаточного вычитания десятка
                 ADD A, CompactDecimalConst.Ten
@@ -59,14 +59,14 @@ CountTens:      INC B
                 ; проверка ненулевого разряда десятков без учёта уже записанных сотен
                 LD A, B
                 OR A
-                JR Z, Map.AppendCompactDecimal.WriteUnits                       ; переход, если десятков нет, пропустить этот разряд даже после сотен
+                JR Z, .WriteUnits                                               ; переход, если десятков нет, пропустить этот разряд даже после сотен
 
                 ; расчёт ASCII-кода ненулевой цифры десятков
                 ADD A, NumberConst.DigitZero
                 LD (DE), A
                 INC DE
                 ; обязательная запись цифры единиц, включая ноль
-WriteUnits:     LD A, C
+.WriteUnits     LD A, C
                 ; расчёт кода единиц, эти флаги остаются окончательным результатом помощника
                 ADD A, NumberConst.DigitZero
                 LD (DE), A

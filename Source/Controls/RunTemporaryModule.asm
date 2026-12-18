@@ -1,10 +1,10 @@
                 module Controls
                 module RunTemporaryModule
                 ; документация [банки и ограничения входа](../../Docs/ControlsTemporaryModule.md)
-                ; [Источники и приёмники шести пересылок](../../Docs/ControlsTemporaryModule.md#шесть-пересылок-в-перенесённой-обёртке)
+                ; источники и приёмники [шести пересылок](../../Docs/ControlsTemporaryModule.md#шесть-пересылок-в-перенесённой-обёртке)
                 ; пары клавиш [проверенная область поиска входа](../../Docs/ControlsTemporaryModule.md#пары-клавиш-в-одном-проходе-сканера)
                 ; документация [работающий предшественник в авторском демо](../../Docs/ControlsAuthorDemoHyperJump.md)
-                ; [Косвенные переходы и возвраты по тем же адресам](../../Docs/ControlsTemporaryModule.md#цели-косвенных-переходов-и-возвраты-рисователя)
+                ; косвенные переходы и [возвраты по тем же адресам](../../Docs/ControlsTemporaryModule.md#цели-косвенных-переходов-и-возвраты-рисователя)
                 ; документация [Controls](../../Docs/FunctionDetails/Controls.md)
                 ; -----------------------------------------
                 ; неиспользуемый блок сохранения памяти, распаковки временного модуля и восстановления полётного кода
@@ -62,57 +62,70 @@
                 ;   условный хвост перед JP 6000 оставляет SP=5FFE и слово 7FFD на вершине, SavedSP по 5E33 не восстанавливается
                 ;   с исходной резервной копией EC56 исполняет байты из 6C56, после 7FFD стек оказывается в ПЗУ, модель достигает второго RST 38
                 ; -----------------------------------------
-                ; сохранение IX и адреса его слова на входном стеке.
+                ; -----------------------------------------
+                ; сохранение входного контекста и выбор страницы резерва
 Entry:          PUSH IX
                 LD (Controls.LoadLegacyPackedBlock.RestoreStack + 1), SP
                 LD A, #16
-                LD BC, #7FFD
-                OUT (C), A
+                LD BC, Hardware.PagingPort
+                OUT (C), A                                                      ; при прямом входе следующая команда читается из страницы PANEL
+                ; -----------------------------------------
+
+                ; -----------------------------------------
+                ; подготовка резервов и входного потока в условной фиксированной копии
                 EXX
                 ; резервирование #3400 байтов рабочей RAM банка 2 верхним окном банка 6.
-                LD HL, #8C00
-                LD DE, #C000
-                LD BC, #3400
+                LD HL, ControlsTemporaryModuleConst.Workspace
+                LD DE, ControlsTemporaryModuleConst.WorkspaceBackup
+                LD BC, ControlsTemporaryModuleConst.WorkspaceBytes
                 LDIR
                 EXX
                 LD A, #11
                 OUT (C), A
                 EXX
                 ; подготовка переноса временного блока из страницы 1, в раннем CONTROL здесь использовался EFF.
-                LD HL, #C600
+                LD HL, ControlsTemporaryModuleConst.PackedSource
 .PackedLength   LD BC, #0000                                                    ; исходный ноль задаёт #10000 пересылок, после первого байта BC равен #FFFF
-                LD DE, #8000
+                LD DE, ControlsTemporaryModuleConst.PackedStaging
                 ; сохранение числа байтов и начала буфера для второй ступени копирования.
                 PUSH BC
                 PUSH DE
                 LDIR
                 ; резервирование ядра #6000..#7FFF из банка 5 в #E000..#FFFF банка 1.
-                LD DE, #E000
-                LD HL, #6000
-                LD BC, #2000
+                LD DE, ControlsTemporaryModuleConst.KernelBackup
+                LD HL, ControlsTemporaryModuleConst.KernelStart
+                LD BC, ControlsTemporaryModuleConst.KernelBytes
                 LDIR
                 ; перенос сохранённого числа байтов из буфера банка 2 на вход распаковщика.
                 POP HL
                 POP BC
-                LD DE, #6400
+                LD DE, ControlsTemporaryModuleConst.UnpackBuffer
                 PUSH DE
                 LDIR
                 POP HL
                 LD D, H
                 LD E, L
+                ; -----------------------------------------
+
+                ; -----------------------------------------
+                ; распаковка и запуск временного кода
                 CALL Action.UnpackResource.Entry
-                LD SP, #6000
+                LD SP, ControlsTemporaryModuleConst.StackTop
                 ; вызов исходного адреса временного модуля, содержимое и обычный RET требуются договором входа.
                 CALL ControlsTemporaryModuleConst.Entry
+                ; -----------------------------------------
+
+                ; -----------------------------------------
+                ; восстановление рабочих областей и передача управления ядру
                 DI
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 LD A, #16
                 OUT (C), A
                 EXX
                 ; после возврата временного кода восстановление #3400 байтов из банка 6 в банк 2.
-                LD HL, #C000
-                LD DE, #8C00
-                LD BC, #3400
+                LD HL, ControlsTemporaryModuleConst.WorkspaceBackup
+                LD DE, ControlsTemporaryModuleConst.Workspace
+                LD BC, ControlsTemporaryModuleConst.WorkspaceBytes
                 LDIR
                 EXX
                 LD A, #10
@@ -125,12 +138,12 @@ Entry:          PUSH IX
                 PUSH BC
                 CALL Controls.CopyViewportToScreen.Entry
                 ; восстановление ядра из сохранённого блока банка 1.
-                LD HL, #E000
-                LD DE, #6000
-                LD BC, #2000
+                LD HL, ControlsTemporaryModuleConst.KernelBackup
+                LD DE, ControlsTemporaryModuleConst.KernelStart
+                LD BC, ControlsTemporaryModuleConst.KernelBytes
                 LDIR
                 JP Action.QueueNumberBank1.Entry
 
-
+                ; -----------------------------------------
                 endmodule
                 endmodule

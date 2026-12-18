@@ -8,6 +8,67 @@ from skoolkit.simutils import I,R,IFF,IM
 from PackedRefreshTrace import PackedRefreshTrace
 
 
+def check_initial_scale_timeline():
+    """Два полных цикла после исходного нарастания, без сброса операндов."""
+    flat = original_memory()
+    table = list(flat[0x6C62:0x6C8A])
+    assert [flat[address] for address in (0x6C22, 0x6C2E, 0x6C3F)] == [161, 0, 0]
+    assert [index for index, value in enumerate(table) if value == 0] == [18, 19, 20]
+    assert [index for index, value in enumerate(table) if value == 15] == [0, 1, 2, 36, 37, 38, 39]
+    assert not any(table[shift:] + table[:shift] == table for shift in range(1, 40))
+    assert max(abs(table[index] - table[index - 1]) for index in range(40)) == 2
+
+    flow = json.loads((ROOT / 'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    rows = [row for region in flow if region['name'] == 'Intro' for row in region['instructions']
+            if 0x6C21 <= row['address'] < 0x6C62]
+    trace = PackedRefreshTrace(rows, 0)
+    memory = list(flat)
+    simulator = Simulator(memory)
+    registers = simulator.registers
+    frames = []
+    stack = 0xBFFE
+    memory[stack:stack + 2] = [255, 63]
+    registers[R] = 0x80
+    for frame in range(1, 240):
+        old_countdown, old_ramp, old_index = (memory[address] for address in (0x6C22, 0x6C2E, 0x6C3F))
+        registers[SP], registers[PC] = stack, 0x6C21
+        trace.initial_r = registers[R]
+        trace.m1 = trace.steps = 0
+        trace.prefix_counts.clear()
+        for pc, value in ((0x6C21, old_countdown), (0x6C2D, old_ramp), (0x6C3E, old_index)):
+            trace.instructions[pc] = bytes((0x3E, value))
+        for _ in range(30):
+            if registers[PC] == 0x3FFF:
+                break
+            trace.before(memory, registers[PC], registers[R])
+            simulator.run()
+            trace.after(registers[R])
+        else:
+            raise AssertionError(('нет возврата', frame))
+        trace.finish(registers[R])
+
+        countdown = max(1, 161 - frame)
+        ramp = min(63, frame)
+        index = max(0, frame - 159) % 40
+        selected = 39 + ramp // 2 if frame < 160 else 56 + table[index]
+        m1 = 26 + int(frame >= 64) if frame < 160 else 27 + int(frame > 160) + int(index == 0)
+        assert [memory[address] for address in (0x6C22, 0x6C2E, 0x6C3F)] == [countdown, ramp, index]
+        assert registers[:2] == [selected, 0x20]
+        assert int.from_bytes(memory[0x6BB2:0x6BB4], 'little') == 0xF000 + 16 * selected
+        assert registers[SP] == stack + 2 and trace.m1 == m1
+        frames.append(dict(call=frame, countdown=countdown, ramp=ramp, cycle_index=index,
+                           selected_row=selected, M1=m1))
+
+    report = dict(passed=True, calls=len(frames), ramp_calls=159, first_cycle_call=160,
+        period=40, completed_cycles=2, first_saturated_row_call=62,
+        maximum_run_of_base_row=3, maximum_run_of_largest_row=7,
+        no_self_modified_operand_resets_between_calls=True, R_and_row_pointer_checked=True,
+        game_frame_caller_executed=False, assembly_executed=False, native_execution=False, sequence=frames)
+    (ROOT / 'Tools/Disasm/Reports/IntroTextureScaleTimelineVerification.json').write_text(
+        json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    return report
+
+
 def main():
     flat=original_memory()
     base=[bytearray([0xA0+i]*0x4000) for i in range(8)]

@@ -30,10 +30,10 @@
                 ; установка запроса позднего обновления панели вариантов до восстановления группы
 Entry:          LD A, #01
                 LD (VariantPanelState.RefreshPending), A
-                ; подготовка сохранённой геометрии DrawItem21, позиция 1 из 11
+                ; восстановление геометрии кнопки «Перелет», позиция 1 из 11
                 LD HL, Station.DrawFlightButton.Entry
                 CALL Station.RestoreItemBounds.Entry
-                ; подготовка сохранённой геометрии DrawItem18, позиция 2 из 11
+                ; восстановление геометрии кнопки «Контракт», позиция 2 из 11
                 LD HL, Station.DrawContractButton.Entry
                 CALL Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawSystemInfoPanel, позиция 3 из 11

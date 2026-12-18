@@ -4,6 +4,7 @@ import json
 import re
 
 from InspectZ80 import ROOT, decoder
+from SourcePresentation import structure_source_lines
 from VerifySources import structure_symbols
 
 
@@ -14,6 +15,7 @@ LOGICAL_SIZE = 0x105B
 DRIVER = ROOT / 'Source/Files/46_ENGINE.inc'
 ARCHIVE = ROOT / 'Tools/Disasm/Extracted/Archived'
 INCBIN = r'incbin "([^"]+)"(?:, #([0-9A-F]+), #([0-9A-F]+))?'
+SYMBOL = r'@?[A-Za-z_]\w*(?:\.\w+)*'
 
 
 def source_lines(path):
@@ -33,7 +35,8 @@ def constants():
                      'Includes/Const/ArchiveRun.inc', 'Includes/Const/ArchiveStart.inc',
                      'Includes/Const/Include.inc', 'Includes/Variables/Include.inc'):
         module = ''
-        for line in source_lines(ROOT / relative):
+        for _, source in structure_source_lines(ROOT / relative):
+            line = source.partition(';')[0].strip()
             if match := re.fullmatch(r'module\s+(\w+)', line):
                 module = match[1]
             elif line == 'endmodule':
@@ -58,7 +61,7 @@ def read_structure(lines, kind, key, address, symbols, memory, deferred):
         elif line in ('}', '},'):
             depth -= 1
         else:
-            value = re.fullmatch(r'(#[0-9A-F]+|@[A-Za-z0-9_.]+|(?:HIGH|LOW)\(@[A-Za-z0-9_.]+\)),?', line)
+            value = re.fullmatch(rf'(#[0-9A-F]+|{SYMBOL}|(?:HIGH|LOW)\({SYMBOL}\)),?', line)
             assert value, line
             values.append(value[1])
     assert len(values) == len(leaves), (key, len(values), len(leaves))
@@ -69,11 +72,11 @@ def read_structure(lines, kind, key, address, symbols, memory, deferred):
         width = end - offset
         if initializer.startswith('#'):
             value = int(initializer[1:], 16)
-        elif part := re.fullmatch(r'(HIGH|LOW)\(@([A-Za-z0-9_.]+)\)', initializer):
+        elif part := re.fullmatch(rf'(HIGH|LOW)\(({SYMBOL})\)', initializer):
             shift = 8 if part[1] == 'HIGH' else 0
-            value = (symbols[part[2].upper()] >> shift) & 255
+            value = (symbols[part[2].lstrip('@').upper()] >> shift) & 255
         else:
-            name = initializer[1:].upper()
+            name = initializer.lstrip('@').upper()
             if name in symbols:
                 value = symbols[name]
             else:
@@ -85,6 +88,7 @@ def read_structure(lines, kind, key, address, symbols, memory, deferred):
 
 def read_module(path, address, end, symbols, instruction_decoder, memory, deferred, macros):
     module = []
+    anchor = None
     instructions = []
     physical_keys = bytearray()
     structured_bytes = 0
@@ -92,16 +96,25 @@ def read_module(path, address, end, symbols, instruction_decoder, memory, deferr
     for line in lines:
         if line.startswith('module '):
             module.append(line.split()[1])
+            anchor = None
             continue
         if line == 'endmodule':
             module.pop()
+            anchor = None
             continue
-        label = re.match(r'(\w+):\s*', line)
+        label = re.match(r'(?:([A-Za-z_]\w*):\s*|(\.[A-Za-z_]\w*):?(?:\s+|$))', line)
         if label:
-            key = '.'.join([*module, label[1]]).upper()
+            if label[1]:
+                anchor = '.'.join([*module, label[1]]).upper()
+                key = anchor
+            else:
+                assert anchor is not None, (path, line)
+                key = anchor + label[2].upper()
             assert key not in symbols
             symbols[key] = address
             line = line[label.end():]
+            if not line:
+                continue
         if record := re.fullmatch(r'FTrDosFileKey\s+\{\s*\{ "(.{8})" \},\s*#([0-9A-F]{2}) \}', line):
             physical_keys.extend(record[1].encode('ascii'))
             physical_keys.append(int(record[2], 16))
@@ -125,11 +138,11 @@ def read_module(path, address, end, symbols, instruction_decoder, memory, deferr
                             for value in re.findall(atom, values))
             physical_keys.extend(data)
             address += len(data)
-        elif word := re.fullmatch(r'dw\s+(#[0-9A-F]{4}|@[A-Za-z0-9_.]+)', line):
+        elif word := re.fullmatch(rf'dw\s+(#[0-9A-F]{{4}}|{SYMBOL})', line):
             if word[1].startswith('#'):
                 value = int(word[1][1:], 16)
             else:
-                name = word[1][1:].upper()
+                name = word[1].lstrip('@').upper()
                 value = int.from_bytes(memory[address:address + 2], 'little')
                 deferred.append((name, value))
             physical_keys.extend(value.to_bytes(2, 'little'))
@@ -146,6 +159,11 @@ def read_module(path, address, end, symbols, instruction_decoder, memory, deferr
                 replacements = dict(zip(parameters, map(str.strip, arguments.split(',')), strict=True))
                 operations = [re.sub(r'\b\w+\b', lambda m: replacements.get(m[0], m[0]), op) for op in body]
             for operation in operations:
+                def qualify(local):
+                    assert anchor is not None, (path, local[0])
+                    return anchor + local[0].upper()
+
+                operation = re.sub(r'(?<![\w.@])\.[A-Za-z_]\w*', qualify, operation)
                 expected, *_ = instruction_decoder.disassemble(address, address + 1, 'h')
                 instructions.append((address, operation, expected.operation))
                 address += len(expected.bytes)
@@ -154,12 +172,18 @@ def read_module(path, address, end, symbols, instruction_decoder, memory, deferr
 
 
 def read_slice(path, span):
-    data = (path.parent / span[1]).read_bytes()
+    data = project_input(path, span[1]).read_bytes()
     if span[2] is None:
         return data
     start, size = int(span[2], 16), int(span[3], 16)
     assert start + size <= len(data)
     return data[start:start + size]
+
+
+def project_input(driver, relative):
+    source = (driver.parent / relative).resolve()
+    assert not re.match(r'^(?:[A-Za-z]:|[/\\])',relative) and source.is_relative_to(ROOT), relative
+    return source
 
 
 def compare_source(raw, driver=DRIVER, origin=ORIGIN, *, macros=None, instructions_out=None, driver_text=None):
@@ -175,33 +199,46 @@ def compare_source(raw, driver=DRIVER, origin=ORIGIN, *, macros=None, instructio
     deferred = []
     covered = 0
     structured_bytes = 0
-    for index, line in enumerate(lines):
+    index = 0
+    assertion = r'assert \$ == #([0-9A-F]+)'
+    while index < len(lines):
+        line = lines[index]
         if span := re.fullmatch(INCBIN, line):
             data = read_slice(driver, span)
-            assert data == raw[covered:covered + len(data)]
+            assert data and data == raw[covered:covered + len(data)]
             covered += len(data)
         elif span := re.fullmatch(r'disp #([0-9A-F]+)', line):
             start = int(span[1], 16)
+            assert index+3 < len(lines), (driver.name,line)
             include = re.fullmatch(r'include "([^"]+)"', lines[index + 1])
-            assert start == origin + covered and include and lines[index + 2] == 'ent'
-            end = origin + int(lines[index + 3].split('#')[1], 16)
-            rows, records, typed = read_module(driver.parent / include[1], start, end, symbols,
+            boundary = re.fullmatch(assertion,lines[index+3])
+            assert start == origin + covered and include and lines[index + 2] == 'ent' and boundary
+            end_offset = int(boundary[1],16)
+            assert covered < end_offset <= len(raw), (driver.name,covered,end_offset)
+            end = origin+end_offset
+            rows, records, typed = read_module(project_input(driver,include[1]), start, end, symbols,
                                               instruction_decoder, memory, deferred, macros or {})
             instructions.extend(rows)
             if records:
                 assert records == raw[covered:end - origin] and not rows
                 structured_bytes += typed
-            covered = end - origin
-        elif line.startswith('assert $ == #'):
-            assert int(line.split('#')[1], 16) == covered
+            covered = end_offset
+            index += 2
+        elif boundary := re.fullmatch(assertion,line):
+            assert int(boundary[1],16) == covered
         else:
-            assert line == 'ent' or line.startswith('include '), line
-    assert covered == len(raw)
+            raise AssertionError((driver.name,line))
+        index += 1
+    assert covered == len(raw) and re.fullmatch(assertion,lines[-1])
     for name, value in deferred:
         assert symbols[name] == value, (name, symbols[name], value)
 
     def normalize(line):
-        line = re.sub(r'@[A-Z_][A-Z0-9_.]*', lambda m: f'#{symbols[m[0][1:]]:X}', line.upper())
+        mnemonic, separator, operands = line.upper().partition(' ')
+        operands = re.sub(rf'(?<![\w#.])({SYMBOL})',
+                          lambda m: f'#{symbols[m[1].lstrip("@")]:X}' if m[1].lstrip('@') in symbols else m[0],
+                          operands)
+        line = mnemonic + separator + operands
         line = re.sub(r'(HIGH|LOW)\(#([0-9A-F]+)\)',
                       lambda m: f'#{(int(m[2], 16) >> (8 if m[1] == "HIGH" else 0)) & 255:X}', line)
         line = re.sub(r'#([0-9A-F]+)\s*\+\s*(#[0-9A-F]+|[0-9]+)',

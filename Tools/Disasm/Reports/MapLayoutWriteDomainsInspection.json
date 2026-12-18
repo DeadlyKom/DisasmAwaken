@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "166af7d736add0b0cd8985c00b65900cef519901e0986364f9056ec96e85a0ff",
+  "producer_sha256": "930bba0e1cb31591cf90a3ee3efff401a74447f556ff0f138ae27f04ff340cfc",
   "store_classifier_sha256": "6f76d8a783d3c0a1a6c0071ea29ec8b8b3def8587fb8f6de7332de7b9ec7deb0",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
@@ -3833,6 +3833,111 @@
   "direct_absolute_overlaps": [
     51764
   ],
+  "registered_address_operands": {
+    "original_instructions_checked": 50959,
+    "station_and_Action_fixed_and_mirror_addresses": [
+      39280,
+      40178,
+      55664,
+      56562
+    ],
+    "direct_operand_candidates": [
+      {
+        "region": "Map",
+        "PC": 49475,
+        "operation": "LD DE,#9970",
+        "mode": "immediate_word",
+        "target": 39280
+      },
+      {
+        "region": "Map",
+        "PC": 51758,
+        "operation": "LD A,(#9970)",
+        "mode": "read",
+        "target": 39280
+      },
+      {
+        "region": "Map",
+        "PC": 51764,
+        "operation": "LD (#9970),A",
+        "mode": "write",
+        "target": 39280
+      }
+    ],
+    "signed_index_displacements": [
+      -128,
+      127
+    ],
+    "constant_index_prefixes": {
+      "IX": [
+        {
+          "region": "Map",
+          "value": 39291,
+          "instruction_prefix": [
+            {
+              "address": 49401,
+              "operation": "LD IX,#997B"
+            }
+          ]
+        },
+        {
+          "region": "Map",
+          "value": 39173,
+          "instruction_prefix": [
+            {
+              "address": 50191,
+              "operation": "LD IX,#9905"
+            }
+          ]
+        },
+        {
+          "region": "Map",
+          "value": 39224,
+          "instruction_prefix": [
+            {
+              "address": 51178,
+              "operation": "LD IX,#9938"
+            }
+          ]
+        },
+        {
+          "region": "Action",
+          "value": 40268,
+          "instruction_prefix": [
+            {
+              "address": 28445,
+              "operation": "LD IX,#9D4C"
+            }
+          ]
+        },
+        {
+          "region": "Controls",
+          "value": 55696,
+          "instruction_prefix": [
+            {
+              "address": 55866,
+              "operation": "LD IX,#D990"
+            }
+          ]
+        }
+      ],
+      "IY": []
+    },
+    "Action_key_table": {
+      "address_interval": [
+        40268,
+        40321
+      ],
+      "original_pair_stride": 2,
+      "requires_restored_IX_and_counter_at_callback_return": true
+    },
+    "Controls_row_masks": {
+      "bank": 1,
+      "first_row": 55696,
+      "read_PC": 55903
+    },
+    "runtime_derived_index_bases_exhausted": false
+  },
   "excluded_indirect_sites": [
     {
       "PC": 51774,

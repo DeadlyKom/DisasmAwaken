@@ -41,29 +41,29 @@ Entry:          CALL Action.BuildRenderCoefficients.Entry
                 CALL Action.ComposeRenderMatrix.Entry
                 CALL Action.TransformObjectVertices.Entry
                 CALL Action.ClassifyProjectedVertices.Entry
-                JR Z, Action.RenderQueuedObject.ReadNodeNext                    ; переход, если классификатор обнаружил маркер отказа перспективы 80xx, пропустить рисование объекта
+                JR Z, .ReadNodeNext                                             ; переход, если классификатор обнаружил маркер отказа перспективы 80xx, пропустить рисование объекта
 
                 ; сохранение общего кода и проверка общей внешней стороны по инверсной старшей тетраде.
                 LD B, A
                 CPL
                 AND ActionVertexCodeConst.InverseMask
-                JR NZ, Action.RenderQueuedObject.ReadNodeNext                   ; переход, если все точки находятся снаружи одной стороны, пропустить рисование объекта
+                JR NZ, .ReadNodeNext                                            ; переход, если все точки находятся снаружи одной стороны, пропустить рисование объекта
 
                 ; проверка наличия внешних точек по младшей тетраде общего кода.
                 LD A, B
                 AND ActionPolygonConst.OutsideMask
-                JR NZ, Action.RenderQueuedObject.DrawClipped                    ; переход, если хотя бы одна точка снаружи, выбрать RenderClippedRecords
+                JR NZ, .DrawClipped                                             ; переход, если хотя бы одна точка снаружи, выбрать RenderClippedRecords
 
                 ; вывод полностью внутреннего объекта без повторного отсечения его записей.
                 CALL Action.RenderInsideRecords.Entry
-                JP Action.RenderQueuedObject.ReadNodeNext
+                JP .ReadNodeNext
 
                 ; вывод объекта с проверками отдельных граней и отсечением открытых сегментов.
-DrawClipped:    CALL Action.RenderClippedRecords.Entry
+.DrawClipped    CALL Action.RenderClippedRecords.Entry
                 ; -----------------------------------------
                 ; восстановление узла и продолжение обхода
                 ; снятие сохранённого указателя FActionRenderNode и чтение его Next перед последовательным E4FF.
-ReadNodeNext:   POP HL
+.ReadNodeNext   POP HL
                 LD A, (HL)
                 ; JP Action.SelectRenderQueueNode.Entry, продолжение в SelectRenderQueueNode.asm
 

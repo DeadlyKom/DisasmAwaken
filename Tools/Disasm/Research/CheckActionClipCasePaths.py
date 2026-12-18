@@ -1,10 +1,57 @@
 """Сверка всех байтов ACTION-случаев с картой и всех абстрактных путей, без геометрической подмены."""
 import inspect,json,re
+from hashlib import sha256
 from ClassifyControlsTextDisplay import ROOT
 from CheckActionParameterActivation import flat_action
 from InspectZ80 import decoder
+from InspectFlightIndexedAccesses import indexed_access
+from CheckMapCharacterTextIdentity import constant_HL_candidates
+from InspectActionRecordByte11Accesses import constant_pair_candidates
 import CheckClipCasePaths as paths
 import DescribeClipDecisions as decisions
+
+
+def inspect_seen_flags_pointer_forms(flow):
+    reports = ROOT/'Tools/Disasm/Reports'
+    functions = json.loads((reports/'Functions.json').read_bytes())
+    disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries = {row['slot']:row for row in manifest['entries']}
+    code = {}
+    for group in flow:
+        for row in group['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            start = entries[row['slot']]['offset']+row['offset']
+            assert disk[start:start+len(raw)] == raw
+            code[group['name'],row['address']] = row
+
+    targets = {0xCF07,0xC24F}
+    exact_targets = targets|{address-1 for address in targets}
+    hl = constant_HL_candidates(flow,functions,exact_targets)['candidates']
+    for region,address in (('Action',0xCF07),('ThreeD',0xCF07),('D3D',0xC24F)):
+        literal_sites = [row['address'] for (phase,_),row in code.items()
+                         if phase==region and row['operation']==f'LD HL,#{address:04X}']
+        assert len(literal_sites)==20
+        assert [hit['instruction_prefix'][-1]['address'] for hit in hl
+                if hit['region']==region and hit['value']==address]==literal_sites
+    assert len(hl)==60
+    assert all(not constant_pair_candidates(flow,functions,exact_targets,pair)['candidates'] for pair in ('DE','BC'))
+    bases = {(address-displacement)&0xFFFF for address in targets for displacement in range(-128,128)}
+    ix = constant_HL_candidates(flow,functions,bases,observed_pair='IX')['candidates']
+    iy = constant_HL_candidates(flow,functions,bases,observed_pair='IY')['candidates']
+    assert not ix and [(hit['region'],hit['value'],hit['instruction_prefix'][-1]['address']) for hit in iy]==[
+        ('D3D',0xCEFA,0xD54E)]
+    # От базы Flags до CF07 нужен сдвиг +13, но матрица читает только IY+0.
+    functions_d3d = next(fn for fn in functions if fn['region']=='D3D' and fn['name']=='ComposePreviewMatrix')
+    matrix = [row for (phase,_),row in code.items() if phase=='D3D' and row['slot']==functions_d3d['slot']
+              and functions_d3d['offset']<=row['offset']<functions_d3d['end_offset'] and 'IY' in row['operation']]
+    assert [row['operation'] for row in matrix]==['LD IY,#CEFA']+['BIT 0,(IY+#00)']*8
+    assert all(indexed_access(bytes.fromhex(row['hex']))==('IY',0,2,'read') for row in matrix[1:])
+    return dict(original_instructions_checked=sum(len(group['instructions']) for group in flow),
+        direct_HL_prefixes=hl, signed_index_base_count=len(bases),
+        matrix_base_candidate=iy[0], matrix_indexed_reads=[row['address'] for row in matrix[1:]],
+        candidate_touches_working_clipping_bytes=False, computed_runtime_pointers_exhausted=False)
 
 
 def translated(address):
@@ -57,6 +104,7 @@ def main():
         physical_pairs=81,distinct_roots=len(roots),semantic_paths=sum(len(c['paths']) for c in cases),
         all_instruction_bytes_compared=True,initialized_products_proved=True,conditions_provenance_explained=True,
         special_exits_have_no_nested_case_calls=True,maximum_output_points_with_corner_block_1=2,
+        seen_flag_pointer_forms=inspect_seen_flags_pointer_forms(flow),
         independent_geometry_proof=False,all_final_registers_proved=False,assembly_executed=False,native_execution=False,roots=roots)
     for name,value in (('ActionClipCasePathsVerification',report),('ActionClipDecisionPaths',dict(cases=cases,independent_geometry_proof=False))):
         (ROOT/('Tools/Disasm/Reports/'+name+'.json')).write_bytes((json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))

@@ -48,7 +48,7 @@ Entry:          LD BC, (ActionPatchedVectorState.Output2)
                 ; проверка пустой цепочки по Head=01.
                 LD A, (ActionRenderQueueInsertState.Head)
                 CP ActionRenderQueueConst.EndLink
-                JR Z, Action.InsertRenderQueue.InsertHead                       ; переход, если Head равен 01, вставить узел перед пустой цепочкой
+                JR Z, .InsertHead                                               ; переход, если Head равен 01, вставить узел перед пустой цепочкой
 
                 ; создание указателя IX на голову очереди в странице 8F, Carry от CP сохраняется.
                 LD IXH, ActionRenderQueueConst.Page
@@ -57,16 +57,16 @@ Entry:          LD BC, (ActionPatchedVectorState.Output2)
                 LD L, (IX+FActionRenderNode.Components.Component2.Low)
                 LD H, (IX+FActionRenderNode.Components.Component2.High)
                 SBC HL, BC
-                JP M, Action.InsertRenderQueue.InsertHead                       ; переход, если бит Sign разности головы установлен, вставить перед головой
+                JP M, .InsertHead                                               ; переход, если бит Sign разности головы установлен, вставить перед головой
 
                 ; подготовка страницы IY для последующих узлов.
                 LD IYH, ActionRenderQueueConst.Page
                 ; -----------------------------------------
                 ; поиск места вставки
                 ; чтение Next предшественника и проверка конца цепочки, CP также задаёт Carry следующего SBC.
-FindNext:       LD A, (IX+FActionRenderNode.Next)
+.FindNext       LD A, (IX+FActionRenderNode.Next)
                 CP ActionRenderQueueConst.EndLink
-                JR Z, Action.InsertRenderQueue.InsertTail                       ; переход, если Next равен 01, вставить после последнего узла
+                JR Z, .InsertTail                                               ; переход, если Next равен 01, вставить после последнего узла
 
                 ; создание указателя IY на следующий узел без изменения Carry.
                 LD IYL, A
@@ -74,17 +74,17 @@ FindNext:       LD A, (IX+FActionRenderNode.Next)
                 LD L, (IY+FActionRenderNode.Components.Component2.Low)
                 LD H, (IY+FActionRenderNode.Components.Component2.High)
                 SBC HL, BC
-                JP M, Action.InsertRenderQueue.InsertMiddle                     ; переход, если бит Sign разности следующего узла установлен, вставить между IX и IY
+                JP M, .InsertMiddle                                             ; переход, если бит Sign разности следующего узла установлен, вставить между IX и IY
 
                 ; обновление предшественника для следующей проверки.
                 LD A, IYL
                 LD IXL, A
-                JP Action.InsertRenderQueue.FindNext
+                JP .FindNext
 
                 ; -----------------------------------------
                 ; вставка перед головой
                 ; проверка свободного смещения на FC, отказ не меняет цепочку и стек.
-InsertHead:     LD A, (ActionRenderQueueInsertState.FreeOffset)
+.InsertHead     LD A, (ActionRenderQueueInsertState.FreeOffset)
                 CP ActionRenderQueueConst.FullOffset
                 JP Z, Action.ReadRenderQueue.Entry                              ; переход, если FreeOffset равен FC, очередь исчерпана
 
@@ -95,12 +95,12 @@ InsertHead:     LD A, (ActionRenderQueueInsertState.FreeOffset)
                 LD (HL), A
                 LD A, L
                 LD (ActionRenderQueueInsertState.Head), A
-                JP Action.InsertRenderQueue.WritePayload
+                JP .WritePayload
 
                 ; -----------------------------------------
                 ; вставка в конец
                 ; проверка свободного смещения перед изменением Next последнего узла.
-InsertTail:     LD A, (ActionRenderQueueInsertState.FreeOffset)
+.InsertTail     LD A, (ActionRenderQueueInsertState.FreeOffset)
                 CP ActionRenderQueueConst.FullOffset
                 JR Z, Action.ReadRenderQueue.Entry                              ; переход, если FreeOffset равен FC, очередь исчерпана
 
@@ -109,12 +109,12 @@ InsertTail:     LD A, (ActionRenderQueueInsertState.FreeOffset)
                 LD L, A
                 LD H, ActionRenderQueueConst.Page
                 LD (HL), ActionRenderQueueConst.EndLink
-                JP Action.InsertRenderQueue.WritePayload
+                JP .WritePayload
 
                 ; -----------------------------------------
                 ; вставка между узлами
                 ; проверка свободного смещения до изменения двух связей.
-InsertMiddle:   LD A, (ActionRenderQueueInsertState.FreeOffset)
+.InsertMiddle   LD A, (ActionRenderQueueInsertState.FreeOffset)
                 CP ActionRenderQueueConst.FullOffset
                 JR Z, Action.ReadRenderQueue.Entry                              ; переход, если FreeOffset равен FC, очередь исчерпана
 
@@ -128,7 +128,7 @@ InsertMiddle:   LD A, (ActionRenderQueueInsertState.FreeOffset)
                 ; -----------------------------------------
                 ; запись снимка через SP
                 ; расчёт следующего свободного смещения с шагом 14, SP ставится за конец нового узла.
-WritePayload:   ADD A, FActionRenderNode
+.WritePayload   ADD A, FActionRenderNode
                 LD (ActionRenderQueueInsertState.FreeOffset), A
                 LD L, A
                 LD SP, HL

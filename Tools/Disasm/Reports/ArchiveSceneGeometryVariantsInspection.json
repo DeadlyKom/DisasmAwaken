@@ -47,7 +47,18 @@
         ]
       }
     ],
-    "packed_fighter_pairs": []
+    "packed_fighter_pairs": [],
+    "relocated_geometry": [
+      {
+        "image_offset": 572235,
+        "hex": "5c005a003a00cb000b00000000a10b0000",
+        "matched_anchors": [
+          "mask_copy_end",
+          "timer_start"
+        ]
+      }
+    ],
+    "packed_relocated_geometry": []
   },
   "members": [
     {
@@ -58,7 +69,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveAwakenSDC.zip",
@@ -68,7 +81,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -78,7 +93,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -88,7 +105,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -98,7 +117,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -108,7 +129,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -118,7 +141,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -128,7 +153,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveAwakenSpace.zip",
@@ -138,7 +165,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     },
     {
       "archive": "ArchiveMortalKombatDemo02.zip",
@@ -190,6 +219,17 @@
         }
       ],
       "packed_fighter_pairs": [],
+      "relocated_geometry": [
+        {
+          "image_offset": 214366,
+          "hex": "5c005a003a00cb000b00000000a10b0000",
+          "matched_anchors": [
+            "mask_copy_end",
+            "timer_start"
+          ]
+        }
+      ],
+      "packed_relocated_geometry": [],
       "fighter_pair_catalogue_owner": {
         "slot": 16,
         "name": "ENGINE.C",
@@ -207,7 +247,9 @@
       "direct": [],
       "packed": [],
       "fighter_pairs": [],
-      "packed_fighter_pairs": []
+      "packed_fighter_pairs": [],
+      "relocated_geometry": [],
+      "packed_relocated_geometry": []
     }
   ],
   "scene_address": 19019,
@@ -215,6 +257,8 @@
   "right_anchor": "3a8b4c3db72804328b4cc93e32328b4c",
   "scene_parameters_wildcard_bytes": 17,
   "new_height_and_nonzero_offset_0B_detected": true,
+  "independent_one_sided_anchors_with_relocation_controls_passed": true,
+  "additional_geometries_from_single_relocatable_anchor": false,
   "fighter_anchors": [
     "32202020202043424433202020202043",
     "3a574a214f4abed03c32574ac93a554a"

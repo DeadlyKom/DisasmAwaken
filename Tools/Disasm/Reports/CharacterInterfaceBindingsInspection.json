@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "producer_sha256": "695e10d9404a3bce6d6057243d5eaeca771394d9da599294f4d0e836195c1a58",
+  "producer_sha256": "b348ca3e130af66cf8a34c3ce9bafabd370867b0fa13f4df89834bf379ce4fbc",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
-  "handler_inspector_sha256": "8972a8db95dcc613670beb5674a2a28b765b829ad7784ae22d679a4edd94b4ae",
+  "handler_inspector_sha256": "a61f2b8df29a9a230a6cec36d9fcb8939984daf645381e0f917d1dfb459bbfa0",
   "caption_resource_sha256": "625f638ed07fc06c8c21c52f223742b6bd9c860da6cd0fd2cd80311cf82d5e1c",
   "caption_base": 58265,
   "caption_selector_reference": [
@@ -1062,7 +1062,149 @@
       }
     ],
     "original_bound_callers_selecting_zero": [],
-    "generic_unbound_callers_possible": true
+    "generic_unbound_callers_possible": true,
+    "generic_route_argument_limits": {
+      "toggle_direct_parents": [
+        40579,
+        52380
+      ],
+      "original_activation_keys": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        21,
+        28,
+        29,
+        30,
+        33,
+        35,
+        36,
+        37
+      ],
+      "original_TextIndex_zero_indices": [
+        0,
+        1,
+        40,
+        43,
+        44
+      ],
+      "loaded_draw_index_words": {
+        "28": 31318,
+        "29": 31363,
+        "36": 31553,
+        "37": 31526
+      },
+      "trade_switch_profiles": [
+        {
+          "event_key": 28,
+          "selected_action": 31268,
+          "tail": 31314,
+          "draw_order": [
+            29,
+            28
+          ],
+          "TextIndex_in_order": [
+            11,
+            10
+          ]
+        },
+        {
+          "event_key": 28,
+          "selected_action": 31268,
+          "tail": 31359,
+          "draw_order": [
+            28,
+            29
+          ],
+          "TextIndex_in_order": [
+            10,
+            11
+          ]
+        },
+        {
+          "event_key": 29,
+          "selected_action": 31332,
+          "tail": 31359,
+          "draw_order": [
+            28,
+            29
+          ],
+          "TextIndex_in_order": [
+            10,
+            11
+          ]
+        },
+        {
+          "event_key": 36,
+          "selected_action": 31540,
+          "tail": 31549,
+          "draw_order": [
+            37,
+            36
+          ],
+          "TextIndex_in_order": [
+            11,
+            10
+          ]
+        },
+        {
+          "event_key": 37,
+          "selected_action": 31514,
+          "tail": 31522,
+          "draw_order": [
+            36,
+            37
+          ],
+          "TextIndex_in_order": [
+            10,
+            11
+          ]
+        }
+      ],
+      "subscriber_paragraph_selected_on_these_paths": false,
+      "unregistered_draw_wrapper": {
+        "entry": 49867,
+        "preceding_Station_RET": 49866,
+        "other_region_numeric_references": [
+          [
+            "Text",
+            49861,
+            "LD HL,#C2CB"
+          ],
+          [
+            "Map",
+            49854,
+            "JP NZ,#C2CB"
+          ],
+          [
+            "Map",
+            49861,
+            "JR C,#C2CB"
+          ]
+        ],
+        "original_event_or_draw_handler": false,
+        "station_direct_call_or_jump": false,
+        "arbitrary_indirect_entry_excluded": false
+      },
+      "limits": [
+        "Исходные таблицы и индексы после StartStation, без последующей подмены.",
+        "Обычные договоры DE, стековой рамки и возврата у вызванных функций.",
+        "Индекс прежнего активного элемента происходит из проверенных путей активации.",
+        "Поздние изменения TextIndex, входы через данные, другие писатели индекса и IRQ открыты."
+      ]
+    }
   },
   "demo_caption_text_scan": {
     "encoding": "CP866",
@@ -1190,6 +1332,113 @@
     "current_help_file_offset": 4443,
     "current_help_disk_offset": 162907,
     "current_help_historic_button_text_hex": "80818e8d858d92202d20afa5e0a5e5aea4a8e220aa20e1aba5a4e3eee9a5a920e1a8e1e2a5aca520e1aba5a4e3eee9a5a3ae20a0a1aeada5ade2a02e"
+  },
+  "full_map_group": {
+    "help_buttons_text": "Кнопки: центр, абонент, память, листать маршрут, стереть, позиция.",
+    "original_help_disk_offset": 162045,
+    "original_map_item_order": [
+      21,
+      18,
+      19,
+      12,
+      13,
+      14,
+      15,
+      17,
+      16,
+      11,
+      20
+    ],
+    "current_centered_buttons": [
+      {
+        "item": 21,
+        "TextIndex": 40,
+        "text_address": 59953,
+        "caption": [
+          "Перелет"
+        ],
+        "draw": "DrawFlightButton",
+        "event": "InstallFlightButtonCallback"
+      },
+      {
+        "item": 18,
+        "TextIndex": 20,
+        "text_address": 59736,
+        "caption": [
+          "Контракт"
+        ],
+        "draw": "DrawContractButton",
+        "event": "InstallContractMapCallback"
+      },
+      {
+        "item": 12,
+        "TextIndex": 14,
+        "text_address": 59208,
+        "caption": [
+          "Память"
+        ],
+        "draw": "DrawStoredPointToggle",
+        "event": "HandleStoredPointToggle"
+      },
+      {
+        "item": 13,
+        "TextIndex": 15,
+        "text_address": 59287,
+        "caption": [
+          "Маршрут"
+        ],
+        "draw": "DrawSecondaryPointToggle",
+        "event": "HandleSecondaryPointToggle"
+      },
+      {
+        "item": 14,
+        "TextIndex": 16,
+        "text_address": 59468,
+        "caption": [
+          "Стереть",
+          "маршрут"
+        ],
+        "draw": "DrawClearRouteButton",
+        "event": "HandleSecondaryClear"
+      },
+      {
+        "item": 15,
+        "TextIndex": 17,
+        "text_address": 59518,
+        "caption": [
+          "Листать",
+          "звезды"
+        ],
+        "draw": "DrawStoredPointCycleButton",
+        "event": "HandleStoredPointCycle"
+      },
+      {
+        "item": 17,
+        "TextIndex": 19,
+        "text_address": 59672,
+        "caption": [
+          "Центр"
+        ],
+        "draw": "DrawCurrentMapCenterButton",
+        "event": "HandleCurrentMapCenter"
+      },
+      {
+        "item": 16,
+        "TextIndex": 18,
+        "text_address": 59573,
+        "caption": [
+          "Позиция"
+        ],
+        "draw": "DrawRoutePositionButton",
+        "event": "HandleSecondaryCursor"
+      }
+    ],
+    "current_three_other_items_have_separate_drawers": [
+      11,
+      19,
+      20
+    ],
+    "help_spelling_proves_current_handler_binding": false
   },
   "caption_index1_original_item": 2,
   "caption_index1_item_original_draw_tail": "210000c3dfc2",

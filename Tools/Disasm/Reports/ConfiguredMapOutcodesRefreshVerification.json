@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "cases": 327680,
+  "setup_profiles": 256,
+  "all_byte_thresholds_each_axis": true,
+  "all_coordinate_words_each_axis_in_profile": [
+    240,
+    15
+  ],
+  "all_headers_per_profile": false,
+  "zero_count_cases": 0,
+  "nonzero_minima_do_not_move_lower_classifier_boundary": true,
+  "maximum_255_wraps_excluded_threshold_to_zero": true,
+  "method": "original_D0C3_then_original_D430_exact_memory_registers_flags",
+  "calls_stubbed": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "all_nonzero_count_headers_per_profile": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "refresh_increment_from_independent_M1_formula": true,
+  "all_initial_R_values": true,
+  "I_IM_IFF_preserved": true,
+  "formula": "14 + sum(20 + axis(X, StopX) + axis(Y, StopY))",
+  "axis_M1": {
+    "nonzero_high_byte": 6,
+    "zero_high_inside": 10,
+    "zero_high_outside": 11
+  }
+}

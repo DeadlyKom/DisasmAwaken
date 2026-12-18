@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "current_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "STAT_C_sha256": "a6ffe1fc46cbb6f43e26f4af4da077e8d726049f25ce6ffa8547ffc34fa4e4cd",
+  "BASIC_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "profiles": 256,
+  "generated_instructions": 55676,
+  "initial_zero_case_offer": "374c22e3220100672201991084092101",
+  "generation_entry": 40823,
+  "acceptance_copy": 40607,
+  "offer_low_byte": 47916,
+  "accepted_low_byte": 47831,
+  "expiry_reader": 33329,
+  "expiry_clock": [
+    290,
+    26496
+  ],
+  "expired_count": 128,
+  "expired_low_range": [
+    0,
+    127
+  ],
+  "all_other_RAM_and_registers_equal_after_generation": true,
+  "original_generator_and_acceptance_code": true,
+  "current_MissionOffer_same_role_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -10,6 +10,8 @@ import json
 from CheckArchiveEngineSource import DISK_OFFSET, PHYSICAL_SIZE, compare_source
 from CheckStationFlightCycle import DISK, ROOT, payload
 from FighterAssetData import decode
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+from skoolkit.traceutils import disassemble
 
 
 ORPHAN = range(0x04DC, 0x04EE)
@@ -39,7 +41,68 @@ def code_context():
         assert tuple(raw[offset + item] for item in (5, 6, 15, 16, 24)) == (0, 0xFF, 0, 0, 0)
         assert int.from_bytes(raw[offset + 13:offset + 15], 'little') == base
         states.append(dict(address=fighter, BarBase=base, initial_request=0, initial_loaded=0xFF, initial_index=0))
-    return raw, states
+    return raw, states, operations
+
+
+def inspect_unindexed_group_pointers(raw,bar,operations,groups,physical_fighters):
+    """Отличает адреса группы BAR от совпадений указателей в других страницах."""
+    windows={base+offset for base in (row['BarBase'] for row in physical_fighters) for offset in ORPHAN}
+    memory=bytes(0x4000)+raw
+    for pc in operations:
+        _,size=disassemble(memory,pc,prefix='#')
+        decoded=absolute_operand(memory[pc:pc+size])
+        if decoded:
+            _,address,width=decoded
+            assert not windows.intersection((address+i)&65535 for i in range(max(width,1)))
+
+    def matching_words(data):
+        addresses=windows|{ORPHAN.start}
+        return [(index,int.from_bytes(data[index:index+2],'little'))
+                for index in range(len(data)-1)
+                if int.from_bytes(data[index:index+2],'little') in addresses]
+
+    assert matching_words(raw)==[]
+    assert matching_words(bar)==[(0x064C,0xC4EC)]
+    group,=[row for row in groups if row['offset']==0x0630]
+    step=group['records'][1]
+    assert step==dict(offset=0x0642,bank=3,address=0xC4EC,width=6,height=105)
+    assert step['offset']+10==0x064C
+    sprite_codes=raw[0x1014:0x1018]
+    assert sprite_codes==bytes.fromhex('08090a0b')
+    source_bytes=bar[step['offset']:step['offset']+14]
+    assert source_bytes[9:]==bytes.fromhex('03ecc40669')
+    size=2*step['width']*step['height']
+    resource_offset=step['address']-0xC000
+    assert resource_offset+size<=len(payload(43))
+
+    reports=ROOT/'Tools/Disasm/Reports'
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    matches=[]
+    checked=0
+    for region in flow:
+        for row in region['instructions']:
+            encoding=bytes.fromhex(row['hex'])
+            at=entries[row['slot']]['offset']+row['offset']
+            assert DISK[at:at+len(encoding)]==encoding
+            checked+=1
+            decoded=absolute_operand(encoding)
+            if decoded:
+                mode,address,width=decoded
+                if windows.intersection((address+i)&65535 for i in range(max(width,1))):
+                    matches.append(dict(region=region['name'],PC=row['address'],slot=row['slot'],
+                                        operation=row['operation'],kind=mode))
+    assert matches==[dict(region='Map',PC=0xD4D6,slot=7,operation='LD DE,#D4DD',kind='immediate_word')]
+    return dict(archive_engine_instructions_checked=len(operations),active_game_instructions_checked=checked,
+                cpu_windows_end_exclusive=[[base+ORPHAN.start,base+ORPHAN.stop]
+                                          for base in (row['BarBase'] for row in physical_fighters)],
+                original_ENGINE_word_matches=0,BAR_word_match=dict(file_offset=0x064C,sprite_step=step,
+                    logical_page=sprite_codes[step['bank']], resource_slot=43,
+                    resource_range_end_exclusive=[resource_offset,resource_offset+size]),
+                active_game_numeric_matches=matches,
+                indirect_stack_and_graphics_stream_accesses_excluded=False)
 
 
 def load_index(previous_action, index, request):
@@ -75,7 +138,7 @@ def closure(groups):
 
 
 def inspect():
-    raw, physical_fighters = code_context()
+    raw, physical_fighters, operations = code_context()
     bar = payload(39)
     pointers, groups, _, _ = decode(bar, [payload(slot) for slot in range(40, 44)])
     group_by_offset = {group['offset']: group for group in groups}
@@ -107,12 +170,14 @@ def inspect():
     preceding = action_groups[11]
     assert preceding['offset'] + 4 + 14 * preceding['count'] == ORPHAN.start
     assert preceding['count'] == 2 and checked[11] == [0, 1]
+    pointer_evidence=inspect_unindexed_group_pointers(raw,bar,operations,groups,physical_fighters)
     return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
                 archive_engine_sha256=sha256(raw).hexdigest(), BAR_sha256=sha256(bar).hexdigest(),
                 physical_fighters=physical_fighters, pairs=len(reached), header_pointer_count=len(pointers),
                 groups=[row | dict(indices=checked[row['action']]) for row in action_groups],
                 out_of_group_read_windows=out_of_group, unindexed_window=[ORPHAN.start, ORPHAN.stop],
                 immediately_preceding_action=11, header_and_step_reads_into_unindexed_window=0,
+                direct_pointer_evidence=pointer_evidence,
                 includes_all_requests_0_to_35=True, intact_BAR_fighter_fields_and_bases_required=True,
                 excludes_all_other_accesses_to_unindexed_window=False, CPU_execution=False,
                 assembly_executed=False, native_execution=False)

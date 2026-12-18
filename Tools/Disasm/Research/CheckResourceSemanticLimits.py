@@ -230,6 +230,19 @@ def basic_buffer_tail_release_provenance(sources,manifest):
 def main():
     reports=ROOT/'Tools/Disasm/Reports';raw=(reports/'SourceMap.json').read_bytes();sm=json.loads(raw);groups=[]
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert len(disk) == manifest['size'] and hashlib.sha256(disk).hexdigest() == manifest['sha256']
+    sectors_per_track = manifest['sectors_per_track']
+    sector_size = manifest['sector_size']
+    allocations = {}
+    for entry in manifest['entries']:
+        slot = entry['slot']
+        header = disk[16 * slot:16 * (slot + 1)]
+        offset = (header[15] * sectors_per_track + header[14]) * sector_size
+        length = header[13] * sector_size
+        assert header[14] < sectors_per_track and (offset, length) == (entry['offset'], entry['allocated_length'])
+        assert slot not in allocations and 0 <= offset < offset + length <= len(disk)
+        allocations[slot] = (offset, length)
     sources={e['slot']:(ROOT/(e['path']+'.sectors.bin')).read_bytes() for e in manifest['entries']}
     archive_members,archive_provenance=archive_release_membership(sources)
     model_names = model_name_provenance(sources)
@@ -242,7 +255,7 @@ def main():
     buffer_tail=basic_run['first_sector_tail']
     assert basic_run['passed'] and buffer_tail['file_offsets']==[0x7C,0x100]
     assert buffer_tail['overwritten_before_usr']==132 and buffer_tail['original_reads_until_usr']==0
-    subscriber_words=subscriber_base_words((ROOT/'Tools/Disasm/Disk/original.trd').read_bytes(),manifest['entries'],sm)
+    subscriber_words=subscriber_base_words(disk,manifest['entries'],sm)
     suffixes={TYPED_SUFFIX_PATHS.get(slot,path) for slot,start,end,path,declared in RANGES}
     definitions=(('bank_screen_strips',lambda r:r['slot'] in range(33,39) and r['kind']=='typed_data' and not r['path'].endswith(('/PartialStripCopy.asm','/ArchiveRouteCopies.asm')),
       'заголовки и растры доказаны, внекаталожный загрузчик и рисователь проверены, вход из активной игры неизвестен','Docs/BankScreenStrips.md'),
@@ -349,15 +362,24 @@ def main():
        'условные чтения второго списка и запись #9904 исходной продажей при индексе 89, самостоятельное авторское назначение открыто','Docs/SavedStateLayout.md'),
       ('action_object_table_alignment',lambda r:r.get('format')=='ACTION_OBJECT_TABLE_ALIGNMENT',
        'выравнивание подтверждено макросом ADRXX00 и тремя машинными версиями, косвенные обращения в игре остаются открытыми','Docs/ActionObjectPointers.md'))
-    covered=set()
+    covered = []
     for name,predicate,limit,doc in definitions:
         rows=[r for r in sm if predicate(r)];assert rows
+        physical_ranges = []
         for r in rows:
-            key=r['slot'],r['offset'];assert key not in covered;covered.add(key)
-            data=sources[r['slot']][r['offset']:r['offset']+r['length']]
+            slot, begin, length = r['slot'], r['offset'], r['length']
+            allocation_offset, allocation_length = allocations[slot]
+            assert r['kind'] != 'unclassified' and 0 <= begin < begin + length <= allocation_length
+            start = allocation_offset + begin
+            end = start + length
+            data = disk[start:end]
+            assert sources[slot][begin:begin + length] == data
             assert len(data)==r['length'] and hashlib.sha256(data).hexdigest()==r['sha256']
             if r['kind']=='binary_resource':assert (ROOT/r['path']).read_bytes()==data
+            covered.append((start, end))
+            physical_ranges.append(dict(slot=slot, file_offset=begin, disk_offset=start, bytes=length, path=r['path']))
         groups.append(dict(name=name,physical_bytes=sum(r['length'] for r in rows),ranges=len(rows),
+            original_disk_ranges=physical_ranges,
             source_paths=[r['path'] for r in rows],limit=limit,document=doc,all_game_consumers_and_writers_proved=False))
         # Привязка группы к совпавшим файлам релиза без объявления её достижимой из Awaken.
         slots=sorted({r['slot'] for r in rows})
@@ -386,11 +408,25 @@ def main():
                 whole_game_unusedness_proved=False,native_execution=False)
             groups[-1]['published_copy_provenance']=basic_buffer_tail_release_provenance(sources,manifest)
     assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,22,14,67]
+    unclassified = [row for row in sm if row['kind'] == 'unclassified']
+    all_ranges = covered.copy()
+    for row in unclassified:
+        allocation_offset, allocation_length = allocations[row['slot']]
+        begin, length = row['offset'], row['length']
+        assert 0 <= begin < begin + length <= allocation_length
+        start = allocation_offset + begin
+        all_ranges.append((start, start + length))
+    all_ranges.sort()
+    assert all(previous_end <= start for (_, previous_end), (start, _) in zip(all_ranges, all_ranges[1:]))
     result=dict(passed=True,method='explicit_separation_of_format_proof_and_game_use_proof',
         source_map_sha256=hashlib.sha256(raw).hexdigest(),groups=groups,
+        original_disk_sha256=manifest['sha256'], original_disjoint_ranges_checked=len(covered),
+        groups_with_unproved_game_use=len(groups),
         archive_release_provenance=archive_provenance,
         classified_format_or_extent_bytes_with_unproved_game_use=sum(g['physical_bytes'] for g in groups),
-        unclassified_bytes=sum(r['length'] for r in sm if r['kind']=='unclassified'),
+        unclassified_ranges=len(unclassified),
+        unclassified_bytes=sum(row['length'] for row in unclassified),
+        classified_and_unclassified_ranges_physically_disjoint=True,
         adjacent_control_header=adjacent_control_header,
         model_name_provenance=model_names,
         subscriber_base_literal_matches=subscriber_words,

@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "original_instructions_physically_checked": 50957,
+  "original_instructions_physically_checked": 50959,
   "resource_address_interval": [
     52675,
     53443
@@ -3403,6 +3403,1792 @@
       "role": "ActionModels.R0DC9_0B.Header"
     }
   ],
+  "station_and_action_raw_marker_tail_words": [
+    {
+      "slot": 4,
+      "logical_bytes": 40960,
+      "counts": {
+        "instruction_bytes": 37,
+        "screen_row_low_byte_table": 2,
+        "screen_column_byte_table": 1,
+        "cell_owner_bytes": 1
+      },
+      "matches": [
+        {
+          "file_offset": 793,
+          "value": 52769,
+          "source": "Source/StationBoot/InitializeStation.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "StationBoot",
+              16384,
+              "LD HL,#65CE"
+            ]
+          ]
+        },
+        {
+          "file_offset": 1284,
+          "value": 53042,
+          "source": "Source/StationBoot/StartStation.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "StationBoot",
+              16875,
+              "LD (#66CF),A"
+            ]
+          ]
+        },
+        {
+          "file_offset": 3130,
+          "value": 53025,
+          "source": "Source/Station/HandleHelpTextAction.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              27022,
+              "LD HL,#69CF"
+            ]
+          ]
+        },
+        {
+          "file_offset": 3451,
+          "value": 52689,
+          "source": "Source/Station/UpdateEquipmentInfo.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              27341,
+              "LD HL,#D1BA"
+            ],
+            [
+              "Station",
+              27344,
+              "CALL #A390"
+            ]
+          ]
+        },
+        {
+          "file_offset": 4016,
+          "value": 52705,
+          "source": "Source/Station/PanMapView.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              27907,
+              "POP IX"
+            ],
+            [
+              "Station",
+              27909,
+              "CALL #9C43"
+            ]
+          ]
+        },
+        {
+          "file_offset": 4566,
+          "value": 52689,
+          "source": "Source/Station/ProcessMissionAction.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              28458,
+              "POP DE"
+            ],
+            [
+              "Station",
+              28459,
+              "CALL #C85E"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5926,
+          "value": 52705,
+          "source": "Source/Station/HandleSaveSlotAction.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              29817,
+              "POP IY"
+            ],
+            [
+              "Station",
+              29819,
+              "CALL #C873"
+            ]
+          ]
+        },
+        {
+          "file_offset": 7140,
+          "value": 52721,
+          "source": "Source/Station/UpdateVariantPanel.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              31032,
+              "POP AF"
+            ],
+            [
+              "Station",
+              31033,
+              "CALL #C677"
+            ]
+          ]
+        },
+        {
+          "file_offset": 7198,
+          "value": 52705,
+          "source": "Source/Station/DrawWelcomePanel.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              31090,
+              "POP HL"
+            ],
+            [
+              "Station",
+              31091,
+              "CALL #BD08"
+            ]
+          ]
+        },
+        {
+          "file_offset": 7250,
+          "value": 52705,
+          "source": "Source/Station/DrawWelcomePanel.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              31142,
+              "POP HL"
+            ],
+            [
+              "Station",
+              31143,
+              "CALL #BD08"
+            ]
+          ]
+        },
+        {
+          "file_offset": 7268,
+          "value": 52705,
+          "source": "Source/Station/DrawWelcomePanel.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              31160,
+              "POP HL"
+            ],
+            [
+              "Station",
+              31161,
+              "CALL #BD08"
+            ]
+          ]
+        },
+        {
+          "file_offset": 8719,
+          "value": 52705,
+          "source": "Source/Station/DrawPlayerStatus.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              32611,
+              "POP HL"
+            ],
+            [
+              "Station",
+              32612,
+              "CALL #BD08"
+            ]
+          ]
+        },
+        {
+          "file_offset": 9104,
+          "value": 53282,
+          "source": "Source/Station/Resources/InitialRowLow.bin",
+          "role": "screen_row_low_byte_table"
+        },
+        {
+          "file_offset": 9176,
+          "value": 53282,
+          "source": "Source/Station/Resources/InitialRowLow.bin",
+          "role": "screen_row_low_byte_table"
+        },
+        {
+          "file_offset": 9300,
+          "value": 52722,
+          "source": "Source/Station/Resources/InitialColumnByte.bin",
+          "role": "screen_column_byte_table"
+        },
+        {
+          "file_offset": 9937,
+          "value": 53025,
+          "source": "Source/Station/Resources/InitialCellOwners.bin",
+          "role": "cell_owner_bytes"
+        },
+        {
+          "file_offset": 15058,
+          "value": 53298,
+          "source": "Source/Station/MainLoop.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              39634,
+              "LD (#9AD0),A"
+            ]
+          ]
+        },
+        {
+          "file_offset": 15286,
+          "value": 52721,
+          "source": "Source/Station/Interrupt.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              39862,
+              "POP AF"
+            ],
+            [
+              "Station",
+              39863,
+              "CALL #639F"
+            ]
+          ]
+        },
+        {
+          "file_offset": 16224,
+          "value": 52834,
+          "source": "Source/Station/UnpackResource.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              40799,
+              "JR Z,#9FC3"
+            ],
+            [
+              "Station",
+              40801,
+              "ADC A,#FF"
+            ]
+          ]
+        },
+        {
+          "file_offset": 16999,
+          "value": 52705,
+          "source": "Source/Station/ScrollWindowRows.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              41575,
+              "POP HL"
+            ],
+            [
+              "Station",
+              41576,
+              "CALL #A499"
+            ]
+          ]
+        },
+        {
+          "file_offset": 17017,
+          "value": 52721,
+          "source": "Source/Station/XorRowIfSelected.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              41593,
+              "POP AF"
+            ],
+            [
+              "Station",
+              41594,
+              "CALL #A2BB"
+            ]
+          ]
+        },
+        {
+          "file_offset": 17206,
+          "value": 52689,
+          "source": "Source/Station/UpdateRowHover.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              41782,
+              "POP DE"
+            ],
+            [
+              "Station",
+              41783,
+              "CALL #A2B4"
+            ]
+          ]
+        },
+        {
+          "file_offset": 17251,
+          "value": 52689,
+          "source": "Source/Station/UpdatePixelHover.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              41827,
+              "POP DE"
+            ],
+            [
+              "Station",
+              41828,
+              "CALL #A2B4"
+            ]
+          ]
+        },
+        {
+          "file_offset": 17286,
+          "value": 52721,
+          "source": "Source/Station/SkipCrRecords.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              41862,
+              "POP AF"
+            ],
+            [
+              "Station",
+              41863,
+              "CALL #A390"
+            ]
+          ]
+        },
+        {
+          "file_offset": 18137,
+          "value": 53281,
+          "source": "Source/Station/CheckItemRect.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              42712,
+              "CP #21"
+            ],
+            [
+              "Station",
+              42714,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 18545,
+          "value": 52721,
+          "source": "Source/Station/QueueTextRowForLang.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              43121,
+              "POP AF"
+            ],
+            [
+              "Station",
+              43122,
+              "CALL #A85F"
+            ]
+          ]
+        },
+        {
+          "file_offset": 24729,
+          "value": 53025,
+          "source": "Source/Station/DrawBandFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              49305,
+              "LD HL,#C1CF"
+            ]
+          ]
+        },
+        {
+          "file_offset": 24753,
+          "value": 53441,
+          "source": "Source/Station/DrawBandFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              49327,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              49330,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 24803,
+          "value": 53441,
+          "source": "Source/Station/FinishBandFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              49377,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              49380,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 24854,
+          "value": 53441,
+          "source": "Source/Station/FinishBandFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              49428,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              49431,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 24890,
+          "value": 53441,
+          "source": "Source/Station/FinishBandFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              49464,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              49467,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 25298,
+          "value": 52705,
+          "source": "Source/Station/DrawCenteredWithoutOwner.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              49874,
+              "POP HL"
+            ],
+            [
+              "Station",
+              49875,
+              "CALL #C2DF"
+            ]
+          ]
+        },
+        {
+          "file_offset": 25528,
+          "value": 53441,
+          "source": "Source/Station/DrawFrameType.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              50102,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              50105,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 25581,
+          "value": 53441,
+          "source": "Source/Station/DrawFrameType.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              50155,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              50158,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 25617,
+          "value": 53441,
+          "source": "Source/Station/DrawFrameType.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              50191,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              50194,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 25670,
+          "value": 53441,
+          "source": "Source/Station/DrawInsetFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              50244,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              50247,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 25720,
+          "value": 53441,
+          "source": "Source/Station/DrawInsetFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              50294,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              50297,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 25756,
+          "value": 53441,
+          "source": "Source/Station/DrawInsetFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              50330,
+              "CALL #C165"
+            ],
+            [
+              "Station",
+              50333,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 26305,
+          "value": 52722,
+          "source": "Source/Station/ClearScrollWindowBody.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              50881,
+              "JP P,#C6CD"
+            ]
+          ]
+        },
+        {
+          "file_offset": 27818,
+          "value": 53009,
+          "source": "Source/Station/SetAllFilledBandMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              52394,
+              "LD DE,#C1CF"
+            ]
+          ]
+        },
+        {
+          "file_offset": 27836,
+          "value": 53009,
+          "source": "Source/Station/SetBandFillMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Station",
+              52412,
+              "LD DE,#C1CF"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 17,
+      "logical_bytes": 40960,
+      "counts": {
+        "instruction_bytes": 64,
+        "sine_sample_bytes": 1,
+        "object3d_model_pointer": 5,
+        "adjacent_clip_target_low_bytes": 1
+      },
+      "matches": [
+        {
+          "file_offset": 136,
+          "value": 53281,
+          "source": "Source/ActionBoot/InitializeFlight.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "ActionBoot",
+              16965,
+              "LD HL,#42D0"
+            ]
+          ]
+        },
+        {
+          "file_offset": 660,
+          "value": 52722,
+          "source": "Source/Action/ShowNoiseBeforeReload.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              24661,
+              "LD DE,#F2A5"
+            ],
+            [
+              "Action",
+              24664,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 766,
+          "value": 52722,
+          "source": "Source/Action/CreateMissileForTarget.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              24767,
+              "LD DE,#F248"
+            ],
+            [
+              "Action",
+              24770,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 1011,
+          "value": 53249,
+          "source": "Source/Action/CreateBoostDebrisRecord.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              25014,
+              "LD BC,#8AD0"
+            ]
+          ]
+        },
+        {
+          "file_offset": 1185,
+          "value": 52705,
+          "source": "Source/Action/CheckLinkedDistanceAndStepCodes.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              25188,
+              "POP HL"
+            ],
+            [
+              "Action",
+              25189,
+              "CALL #AD5A"
+            ]
+          ]
+        },
+        {
+          "file_offset": 2469,
+          "value": 53249,
+          "source": "Source/Action/TransitionBodyMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              26472,
+              "LD BC,#FFD0"
+            ]
+          ]
+        },
+        {
+          "file_offset": 3939,
+          "value": 53026,
+          "source": "Source/Action/ApplyObjectOffsetVector.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              27942,
+              "LD (#E5CF),HL"
+            ]
+          ]
+        },
+        {
+          "file_offset": 4827,
+          "value": 52722,
+          "source": "Source/Action/ReportMissingMissileTarget.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              28828,
+              "LD DE,#F2C5"
+            ],
+            [
+              "Action",
+              28831,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 4860,
+          "value": 52722,
+          "source": "Source/Action/CheckMissileLaunch.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              28861,
+              "LD DE,#F280"
+            ],
+            [
+              "Action",
+              28864,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 4878,
+          "value": 52722,
+          "source": "Source/Action/ConsumeMissileStock.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              28879,
+              "LD DE,#F2E9"
+            ],
+            [
+              "Action",
+              28882,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 4886,
+          "value": 52722,
+          "source": "Source/Action/ConsumeMissileStock.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              28887,
+              "LD DE,#F26D"
+            ],
+            [
+              "Action",
+              28890,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 4890,
+          "value": 52689,
+          "source": "Source/Action/ConsumeMissileStock.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              28893,
+              "POP DE"
+            ],
+            [
+              "Action",
+              28894,
+              "CALL #70ED"
+            ]
+          ]
+        },
+        {
+          "file_offset": 4900,
+          "value": 52722,
+          "source": "Source/Action/ConsumeMissileStock.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              28901,
+              "LD DE,#F277"
+            ],
+            [
+              "Action",
+              28904,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5436,
+          "value": 52721,
+          "source": "Source/Action/ToggleTargetRequest.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29437,
+              "LD DE,#F1F0"
+            ],
+            [
+              "Action",
+              29440,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5446,
+          "value": 52721,
+          "source": "Source/Action/ToggleTargetRequest.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29447,
+              "LD DE,#F1E1"
+            ],
+            [
+              "Action",
+              29450,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5454,
+          "value": 52722,
+          "source": "Source/Action/ToggleTargetRequest.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29455,
+              "LD DE,#F214"
+            ],
+            [
+              "Action",
+              29458,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5513,
+          "value": 52737,
+          "source": "Source/Action/RequestAimOrCollectTarget.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29516,
+              "LD BC,#FFCE"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5543,
+          "value": 52737,
+          "source": "Source/Action/RequestAimOrCollectTarget.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29546,
+              "LD BC,#FFCE"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5573,
+          "value": 52737,
+          "source": "Source/Action/RequestAimOrCollectTarget.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29576,
+              "LD BC,#FFCE"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5795,
+          "value": 52721,
+          "source": "Source/Action/ToggleTractorMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29796,
+              "LD DE,#F1E1"
+            ],
+            [
+              "Action",
+              29799,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5805,
+          "value": 52721,
+          "source": "Source/Action/ToggleTractorMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29806,
+              "LD DE,#F1F0"
+            ],
+            [
+              "Action",
+              29809,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 5813,
+          "value": 52722,
+          "source": "Source/Action/ToggleTractorMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              29814,
+              "LD DE,#F2D9"
+            ],
+            [
+              "Action",
+              29817,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 6066,
+          "value": 52721,
+          "source": "Source/Action/ToggleFreeFlightMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              30067,
+              "LD DE,#F1F0"
+            ],
+            [
+              "Action",
+              30070,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 6078,
+          "value": 52721,
+          "source": "Source/Action/ToggleFreeFlightMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              30079,
+              "LD DE,#F1E1"
+            ],
+            [
+              "Action",
+              30082,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 6091,
+          "value": 52722,
+          "source": "Source/Action/ToggleFreeFlightMode.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              30092,
+              "LD DE,#F200"
+            ],
+            [
+              "Action",
+              30095,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 6290,
+          "value": 52721,
+          "source": "Source/Action/ToggleViewDirection.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              30291,
+              "LD DE,#F1E1"
+            ],
+            [
+              "Action",
+              30294,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 6298,
+          "value": 52722,
+          "source": "Source/Action/ToggleViewDirection.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              30299,
+              "LD DE,#F228"
+            ],
+            [
+              "Action",
+              30302,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 6319,
+          "value": 52721,
+          "source": "Source/Action/ToggleViewDirection.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              30320,
+              "LD DE,#F1E1"
+            ],
+            [
+              "Action",
+              30323,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 6327,
+          "value": 52722,
+          "source": "Source/Action/ToggleViewDirection.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              30328,
+              "LD DE,#F239"
+            ],
+            [
+              "Action",
+              30331,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 7184,
+          "value": 52705,
+          "source": "Source/Action/SpawnAlternate.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              31186,
+              "POP IX"
+            ],
+            [
+              "Action",
+              31188,
+              "CALL #EB9C"
+            ]
+          ]
+        },
+        {
+          "file_offset": 14735,
+          "value": 53202,
+          "source": "Source/Action/Data/SineTable.asm",
+          "role": "sine_sample_bytes"
+        },
+        {
+          "file_offset": 15934,
+          "value": 52866,
+          "source": "Source/Action/Data/ObjectPointers.asm",
+          "role": "object3d_model_pointer",
+          "physical_target_bank": 4,
+          "physical_target_slot": 24,
+          "object_model": "Kd31",
+          "target_file_offset": 3714
+        },
+        {
+          "file_offset": 16010,
+          "value": 53009,
+          "source": "Source/Action/Data/ObjectPointers.asm",
+          "role": "object3d_model_pointer",
+          "physical_target_bank": 4,
+          "physical_target_slot": 24,
+          "object_model": "micKd1",
+          "target_file_offset": 3857
+        },
+        {
+          "file_offset": 16014,
+          "value": 53089,
+          "source": "Source/Action/Data/ObjectPointers.asm",
+          "role": "object3d_model_pointer",
+          "physical_target_bank": 4,
+          "physical_target_slot": 24,
+          "object_model": "micKd2",
+          "target_file_offset": 3937
+        },
+        {
+          "file_offset": 16040,
+          "value": 53154,
+          "source": "Source/Action/Data/ObjectPointers.asm",
+          "role": "object3d_model_pointer",
+          "physical_target_bank": 4,
+          "physical_target_slot": 24,
+          "object_model": "REM_DR",
+          "target_file_offset": 4002
+        },
+        {
+          "file_offset": 16042,
+          "value": 53154,
+          "source": "Source/Action/Data/ObjectPointers.asm",
+          "role": "object3d_model_pointer",
+          "physical_target_bank": 4,
+          "physical_target_slot": 24,
+          "object_model": "REM_DR",
+          "target_file_offset": 4002
+        },
+        {
+          "file_offset": 18516,
+          "value": 52721,
+          "source": "Source/Action/StartFlight.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              43090,
+              "LD DE,#F1AB"
+            ],
+            [
+              "Action",
+              43093,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 18520,
+          "value": 52689,
+          "source": "Source/Action/StartFlight.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              43096,
+              "POP DE"
+            ],
+            [
+              "Action",
+              43097,
+              "CALL #A85E"
+            ]
+          ]
+        },
+        {
+          "file_offset": 18904,
+          "value": 53042,
+          "source": "Source/Action/UpdateFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              43480,
+              "LD (#D3CF),A"
+            ]
+          ]
+        },
+        {
+          "file_offset": 18967,
+          "value": 53298,
+          "source": "Source/Action/UpdateFrame.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              43543,
+              "LD (#D0D0),A"
+            ]
+          ]
+        },
+        {
+          "file_offset": 19332,
+          "value": 52834,
+          "source": "Source/Action/UnpackResource.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              43907,
+              "JR Z,#ABE7"
+            ],
+            [
+              "Action",
+              43909,
+              "ADC A,#FF"
+            ]
+          ]
+        },
+        {
+          "file_offset": 19872,
+          "value": 52705,
+          "source": "Source/Action/EncodeHalfCoordinateDeltas.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              44448,
+              "POP HL"
+            ],
+            [
+              "Action",
+              44449,
+              "CALL #AE24"
+            ]
+          ]
+        },
+        {
+          "file_offset": 25809,
+          "value": 53041,
+          "source": "Source/Action/ComputeLeftClipProduct.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              50384,
+              "LD (#CF31),HL"
+            ]
+          ]
+        },
+        {
+          "file_offset": 26014,
+          "value": 53041,
+          "source": "Source/Action/AppendLeftClipIntersection.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              50589,
+              "LD HL,(#CF31)"
+            ]
+          ]
+        },
+        {
+          "file_offset": 26236,
+          "value": 53041,
+          "source": "Source/Action/CompareTopLeftProducts.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              50810,
+              "LD BC,(#CF31)"
+            ]
+          ]
+        },
+        {
+          "file_offset": 26276,
+          "value": 53041,
+          "source": "Source/Action/CompareBottomLeftProducts.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              50850,
+              "LD BC,(#CF31)"
+            ]
+          ]
+        },
+        {
+          "file_offset": 28154,
+          "value": 52738,
+          "source": "Source/Action/ComposeRenderMatrix.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              52729,
+              "JP PO,#CE02"
+            ]
+          ]
+        },
+        {
+          "file_offset": 28159,
+          "value": 52738,
+          "source": "Source/Action/ComposeRenderMatrix.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              52734,
+              "JP PO,#CE02"
+            ]
+          ]
+        },
+        {
+          "file_offset": 28213,
+          "value": 52914,
+          "source": "Source/Action/ComposeRenderMatrix.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              52788,
+              "JP PO,#CEB2"
+            ]
+          ]
+        },
+        {
+          "file_offset": 28564,
+          "value": 53425,
+          "source": "Source/Action/Data/ClipTargetLowRows4F.asm",
+          "role": "adjacent_clip_target_low_bytes"
+        },
+        {
+          "file_offset": 31173,
+          "value": 53234,
+          "source": "Source/Action/ProjectRenderVertex.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              55749,
+              "JP P,#D9CF"
+            ]
+          ]
+        },
+        {
+          "file_offset": 32756,
+          "value": 52705,
+          "source": "Source/Action/CheckFaceOrientation.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              57332,
+              "POP HL"
+            ],
+            [
+              "Action",
+              57333,
+              "CALL #C6F4"
+            ]
+          ]
+        },
+        {
+          "file_offset": 33779,
+          "value": 52722,
+          "source": "Source/Action/FollowProjectedTarget.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              58353,
+              "LD DE,#F258"
+            ],
+            [
+              "Action",
+              58356,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 34488,
+          "value": 52705,
+          "source": "Source/Action/RecordIXToIndex.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              59064,
+              "POP HL"
+            ],
+            [
+              "Action",
+              59065,
+              "CALL #E6C7"
+            ]
+          ]
+        },
+        {
+          "file_offset": 34497,
+          "value": 52705,
+          "source": "Source/Action/RecordIYToIndex.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              59073,
+              "POP HL"
+            ],
+            [
+              "Action",
+              59074,
+              "CALL #E6C7"
+            ]
+          ]
+        },
+        {
+          "file_offset": 34861,
+          "value": 52705,
+          "source": "Source/Action/CheckAndToggleLinkedOverlay.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              59437,
+              "POP HL"
+            ],
+            [
+              "Action",
+              59438,
+              "CALL #E6C7"
+            ]
+          ]
+        },
+        {
+          "file_offset": 34955,
+          "value": 52705,
+          "source": "Source/Action/SpawnLinkedClass9Records.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              59531,
+              "POP HL"
+            ],
+            [
+              "Action",
+              59532,
+              "CALL #E6C7"
+            ]
+          ]
+        },
+        {
+          "file_offset": 35157,
+          "value": 53250,
+          "source": "Source/Action/CheckObjectPhaseTransition.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              59732,
+              "CP #02"
+            ],
+            [
+              "Action",
+              59734,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 35168,
+          "value": 53250,
+          "source": "Source/Action/CheckObjectPhaseTransition.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              59743,
+              "CP #02"
+            ],
+            [
+              "Action",
+              59745,
+              "RET NC"
+            ]
+          ]
+        },
+        {
+          "file_offset": 35298,
+          "value": 52705,
+          "source": "Source/Action/FindNearestListedRecord.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              59873,
+              "POP IY"
+            ],
+            [
+              "Action",
+              59875,
+              "CALL #EAE9"
+            ]
+          ]
+        },
+        {
+          "file_offset": 36900,
+          "value": 52705,
+          "source": "Source/Action/HandleLinkedRecordProximity.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              61475,
+              "POP IY"
+            ],
+            [
+              "Action",
+              61477,
+              "CALL #EAE9"
+            ]
+          ]
+        },
+        {
+          "file_offset": 37676,
+          "value": 52722,
+          "source": "Source/Action/HandleLinkedPhaseState.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              62250,
+              "JP Z,#F24F"
+            ],
+            [
+              "Action",
+              62253,
+              "CALL #E863"
+            ]
+          ]
+        },
+        {
+          "file_offset": 37865,
+          "value": 52722,
+          "source": "Source/Action/StepTimedLinkedOverlay.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              62439,
+              "JP NC,#F222"
+            ],
+            [
+              "Action",
+              62442,
+              "CALL #E804"
+            ]
+          ]
+        },
+        {
+          "file_offset": 38129,
+          "value": 52705,
+          "source": "Source/Action/SweepClass17AndPrepareSpawn.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              62704,
+              "POP IX"
+            ],
+            [
+              "Action",
+              62706,
+              "CALL #EA29"
+            ]
+          ]
+        },
+        {
+          "file_offset": 38264,
+          "value": 53026,
+          "source": "Source/Action/ResetRecordUpdateBases.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              62840,
+              "LD (#E5CF),HL"
+            ]
+          ]
+        },
+        {
+          "file_offset": 38312,
+          "value": 52722,
+          "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              62886,
+              "LD DE,#F248"
+            ],
+            [
+              "Action",
+              62889,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 38420,
+          "value": 53026,
+          "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              62996,
+              "LD (#E5CF),HL"
+            ]
+          ]
+        },
+        {
+          "file_offset": 38457,
+          "value": 52722,
+          "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              63031,
+              "LD DE,#F293"
+            ],
+            [
+              "Action",
+              63034,
+              "CALL #6040"
+            ]
+          ]
+        },
+        {
+          "file_offset": 38490,
+          "value": 52770,
+          "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              63066,
+              "LD (#9BCE),HL"
+            ]
+          ]
+        },
+        {
+          "file_offset": 38551,
+          "value": 53026,
+          "source": "Source/Action/ResetIdleRecordBases.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              63127,
+              "LD (#E5CF),HL"
+            ]
+          ]
+        },
+        {
+          "file_offset": 39007,
+          "value": 52705,
+          "source": "Source/Action/DispatchObjectState.asm",
+          "role": "instruction_bytes",
+          "instruction_positions": [
+            [
+              "Action",
+              63582,
+              "POP IX"
+            ],
+            [
+              "Action",
+              63584,
+              "CALL #E55C"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "checked_source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
   "fixed_action_qualification_scope": "исходные селекторы, договоры загруженных CONTROL и OBJECT3D, paging не заблокирован",
   "candidate_is_not_proof_of_bank1_marker_access": true,
   "controls_bank1_contains_different_module_image": true,

@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "bfcc41f4192cb00c878b54ed00de740c0529d361d0161f0c0b31f18ea1367d93",
+  "producer_sha256": "45b9480067d22cf83ca8a9ada05fc9838726356b79b45e52b464bc647ad8f5ed",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "target": {
     "cell": [

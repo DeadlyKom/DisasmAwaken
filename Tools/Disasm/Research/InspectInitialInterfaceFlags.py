@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from VerifySources import structure_symbols
+from InterfaceStateFacts import initial_flags_comment
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -29,17 +30,21 @@ def inspect():
     symbol_bytes = (reports / 'Symbols.json').read_bytes()
     named_addresses = json.loads(symbol_bytes)
     assert len(instance_names) == len(set(instance_names)) == 46
-    values = [int(match[1], 16) for line in source.splitlines()
-              if (match := re.fullmatch(r'\s*#([0-9A-F]{2}),\s*; FInterfaceItem.Flags\s*', line))]
-    assert len(values) == 46
+    initializers = [match.groups() for line in source.splitlines()
+                    if (match := re.fullmatch(r'\s*#([0-9A-F]{2}),\s*; (FInterfaceItem\.Flags, флаг, .+)', line))]
+    assert len(initializers) == 46
+    values = [int(value, 16) for value, _ in initializers]
     flag_rows = []
     for index, value in enumerate(values):
+        comment = initializers[index][1]
+        assert comment == initial_flags_comment(value)
         file_offset = 0x90FD + 16 * index + 4
         assert disk[entries[4]['offset'] + file_offset] == value
         instance = 'InterfaceItems.' + instance_names[index]
         assert named_addresses[instance] == 0x6000 + file_offset - symbols['FINTERFACEITEM.FLAGS']
         flag_rows.append(dict(index=index, instance=instance,
-                              CPU_address=0x6000 + file_offset, file_offset=file_offset, value=value))
+                              CPU_address=0x6000 + file_offset, file_offset=file_offset, value=value,
+                              source_comment=comment))
     assert disk[entries[4]['offset'] + 0x93DD] == 0x80
     assert all(value & 8 == 0 for value in values)
 

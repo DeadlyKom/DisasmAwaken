@@ -3,6 +3,7 @@
 Документация: ../../../Docs/AuxiliaryMapPoints.md#поиск-заполненных-вариантов-ключей
 """
 
+from bisect import bisect_left, bisect_right
 from hashlib import sha256
 import json
 import re
@@ -49,8 +50,22 @@ def scan(data, patterns):
     return results
 
 
+def scan_variable_span(data):
+    """Ищет границы при свободной длине блока ключей и кодов от 1 до 512 байтов."""
+    left = NEIGHBOR_BEFORE[4:-4]
+    right = NEIGHBOR_AFTER[7:23]
+    starts = [match.end() + 4 for match in re.finditer(re.escape(left), data)]
+    ends = [match.start() - 7 for match in re.finditer(re.escape(right), data)]
+    pairs = []
+    for start in starts:
+        for end in ends[bisect_left(ends, start + 1):bisect_right(ends, start + 512)]:
+            pairs.append(dict(offset=start, size=end - start, sha256=sha256(data[start:end]).hexdigest()))
+    return dict(pairs=pairs, left_occurrences=starts, right_occurrences=ends)
+
+
 def inspect_image(image, patterns):
     expanded = []
+    expanded_variable = []
     count = 0
     for offset, codec, data in iter_packed_streams(image):
         count += 1
@@ -58,8 +73,12 @@ def inspect_image(image, patterns):
         if matches:
             expanded.append(dict(stream_offset=offset, codec=codec, matches=matches,
                                  expanded_sha256=sha256(data).hexdigest()))
+        variable = scan_variable_span(data)
+        if variable['left_occurrences'] or variable['right_occurrences']:
+            expanded_variable.append(dict(stream_offset=offset, codec=codec, **variable))
     return dict(sha256=sha256(image).hexdigest(), bytes=len(image), direct=scan(image, patterns),
-                decoded_streams=count, packed=expanded)
+                decoded_streams=count, packed=expanded, variable_span=scan_variable_span(image),
+                packed_variable_spans=expanded_variable)
 
 
 def archived_action_and_datas(scl):
@@ -112,6 +131,21 @@ def inspect():
         controls.append(dict(format=kind, all_keys_and_codes_replaced=True,
                              clipped_first_or_last_anchor_rejected=True))
 
+    # Меняем примыкающие байты с двух сторон и размер блока, старый поиск его пропускает.
+    left = NEIGHBOR_BEFORE[:-4] + b'\x11\x22\x33\x44'
+    right = b'\x55' * 7 + NEIGHBOR_AFTER[7:]
+    for size in (1, 73, 512, 513):
+        block = bytes(index % 251 for index in range(size))
+        fixture = left + block + right
+        assert not scan(fixture, patterns)
+        result = scan_variable_span(fixture)
+        assert result['left_occurrences'] == [len(left)]
+        assert result['right_occurrences'] == [len(left) + size]
+        assert result['pairs'] == ([dict(offset=len(left), size=size,
+            sha256=sha256(block).hexdigest())] if size <= 512 else [])
+    controls.append(dict(format='variable_span', changed_immediate_neighbors=True,
+                         spans_detected=[1, 73, 512], span_rejected=513))
+
     station = payload(4)
     assert station[0x397B:0x39A3] == FIRST_KEY + bytes(36)
     original = inspect_image(DISK, patterns)
@@ -156,6 +190,12 @@ def inspect():
             assert match['kind'] == 'neighbors10' and match['codes'] == '010000000000000000008081'
         for match in image['direct']:
             assert match['nonzero_keys'] == {0: FIRST_KEY.hex()}
+        spans = image['variable_span']
+        expected_spans = [(row['offset'], 52 if row['kind']=='neighbors10' else 252) for row in neighbors]
+        assert [(row['offset'], row['size']) for row in spans['pairs']] == expected_spans
+        assert spans['left_occurrences'] == [offset for offset, _ in expected_spans]
+        assert spans['right_occurrences'] == [offset + size for offset, size in expected_spans]
+        assert not image['packed_variable_spans']
     assert DISK[0x3D7FD:0x3D831] == payload(17)[0x3CFD:0x3D31]
     assert DISK[0x44BFD:0x44C31] == payload(18)[0x10FD:0x1131]
     assert sorted(owner['archive_offset'] for owner in sdc_owners.values()) == extras['AWAK_SDC.SCL']
@@ -169,7 +209,10 @@ def inspect():
                 additional_archive_matches_by_scl_file=sdc_owners,
                 save5_catalog_checked_separately=dict(slot=15, file_offset=0x140, bytes_hex=save5_block.hex()),
                 changed_first_keys_and_codes_covered_when_both_neighbors_match=True,
-                changed_size_or_both_neighbors_changed_covered=False,
+                variable_span_limits=[1, 512], variable_span_left_anchor=NEIGHBOR_BEFORE[4:-4].hex(),
+                variable_span_right_anchor=NEIGHBOR_AFTER[7:23].hex(),
+                adjacent_left_and_right_bytes_unconstrained=[4, 7],
+                changing_both_short_anchors_not_covered=True,
                 current_slot_entity_names_established=False, assembly_executed=False, native_execution=False)
 
 

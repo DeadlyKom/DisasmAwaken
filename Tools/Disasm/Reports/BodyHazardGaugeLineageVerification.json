@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "archived_source_sha256": {
+    "SLOWPRO a": "2774e2a56618a523fadd57d6edca3db69e30b77a1521dd5eefcd7432edd933b5",
+    "BODY    a": "c1c5da808b640b6f8e6c832239167543328b2fdba72e9483cdc3ffcd17ce40cc"
+  },
+  "profiles": [
+    {
+      "role": "Temperature",
+      "author_symbol": "TEMPE",
+      "author_request": "FTEMPE",
+      "author_lines": [
+        1154,
+        1156
+      ],
+      "variant": "Awakenv02",
+      "writer_start": 26659,
+      "machine_hex": "7bed44cb3ffe2f38023e2e3282663e01327d66",
+      "inputs": 256,
+      "value_operand": 26242,
+      "request_operand": 26237
+    },
+    {
+      "role": "Temperature",
+      "author_symbol": "TEMPE",
+      "author_request": "FTEMPE",
+      "author_lines": [
+        1154,
+        1156
+      ],
+      "variant": "awk5.trd:SP.C",
+      "writer_start": 26659,
+      "machine_hex": "7bed44cb3ffe2f38023e2e3282663e01327d66",
+      "inputs": 256,
+      "value_operand": 26242,
+      "request_operand": 26237
+    },
+    {
+      "role": "PlanetProximity",
+      "author_symbol": "HIGH",
+      "author_request": "FHIGH",
+      "author_lines": [
+        1283,
+        1285
+      ],
+      "variant": "Awakenv02",
+      "writer_start": 26967,
+      "machine_hex": "7ced44cb3ffe2f38023e2e3293663e01328e66",
+      "inputs": 256,
+      "value_operand": 26259,
+      "request_operand": 26254
+    },
+    {
+      "role": "PlanetProximity",
+      "author_symbol": "HIGH",
+      "author_request": "FHIGH",
+      "author_lines": [
+        1283,
+        1285
+      ],
+      "variant": "awk5.trd:SP.C",
+      "writer_start": 26918,
+      "machine_hex": "7ced44cb3ffe2f38023e2e3293663e01328e66",
+      "inputs": 256,
+      "value_operand": 26259,
+      "request_operand": 26254
+    }
+  ],
+  "writer_cases": 1024,
+  "star_position": {
+    "initial_fields": [
+      {
+        "name": "SNX",
+        "address": 39791,
+        "physical_hex": "000000",
+        "declaration_line": 99,
+        "listing_line": 424
+      },
+      {
+        "name": "SNY",
+        "address": 39794,
+        "physical_hex": "000000",
+        "declaration_line": 100,
+        "listing_line": 430
+      },
+      {
+        "name": "SNZ",
+        "address": 39797,
+        "physical_hex": "0080e0",
+        "declaration_line": 101,
+        "listing_line": 436
+      }
+    ],
+    "initial_bytes": "0000000000000080e0",
+    "archived_definition_sha256": "c27de69ee1534f602284b67c27efe937c3d44e8bf94ca898d8300bc6a9e4d6fd",
+    "archived_listing_sha256": "be18556bbf497e3068fcc0c924a1493e7e0de3739bb90a8d4fe07ba4edcf7cf6",
+    "archived_FARSUN": 26990,
+    "current_FARSUN": 27036,
+    "archived_call_file_offsets": [
+      2610,
+      7196,
+      37045
+    ],
+    "current_calls": [
+      26613,
+      31611,
+      61612
+    ],
+    "projection_copy_pc": 27246,
+    "projection_copy_hex": "216f9b111e9beda0eda0eda0eda0eda0eda0eda0eda0eda0",
+    "reset_pc": 56711,
+    "reset_hex": "3a309c3c01000228020611210000ed43769b22709b22739b"
+  },
+  "current_threshold_address": 43144,
+  "current_threshold_hex": "3a9366fe2ed254603a8266fe2ed25460",
+  "threshold": 46,
+  "threshold_target": 24660,
+  "full_frame_executed": false,
+  "physical_units_inferred": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

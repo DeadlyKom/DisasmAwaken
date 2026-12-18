@@ -1,0 +1,255 @@
+{
+  "passed": true,
+  "frames_per_profile": 572,
+  "instruction_steps_per_profile": 16837398,
+  "matched_profile_outputs": true,
+  "original_values": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "prepared_values": [
+    165,
+    90,
+    150,
+    105
+  ],
+  "tested_input_schedule": [
+    {
+      "frames": 32,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        64510,
+        2
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        2
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        4
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        1
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65278,
+        16
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65278,
+        8
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        8
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        32766,
+        16
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        65022,
+        16
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        61438,
+        8
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        8
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        4
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        16
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        49150,
+        1
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        49150,
+        4
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        2
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        49150,
+        2
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 14,
+      "key": [
+        57342,
+        1
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    }
+  ],
+  "field_probe": {
+    "addresses": [
+      18506,
+      18508,
+      18589,
+      18591
+    ],
+    "CPU_accesses": 0,
+    "path_sha256": "51bac5e1b16ca972085e02a7f5289975ffefb7d414b0416ce2ef2b8f2d625739",
+    "ports_sha256": "53a5f4156840864e9c058fd1ef35c089cd37162a39d77e890405bde03b6dbf5a",
+    "frame_state_except_probed_bytes_sha256": "a4ad37f43d227671c2eff5f46d3bf9858428788deeec25bf015e2d1fb434bdab"
+  },
+  "observed_BAR_actions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    18,
+    22
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ROM_and_controller_model_executed": true,
+  "catalogue_fixture_required": true,
+  "native_execution": false,
+  "assembly_executed": false
+}

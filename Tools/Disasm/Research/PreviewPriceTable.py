@@ -12,9 +12,11 @@ def render(raw):
  for name,russian in RECORDS:
   position=raw.index(russian.encode('cp866'),START,END)-(name!='Heading');starts.append((position,name,russian))
  assert starts[0][0]==START and starts[-1][0]==0xECE and all(a[0]<b[0] for a,b in zip(starts,starts[1:]))
- lines=['                module PreviewPrices','                ; Документация [ценовые списки и временные разделители](../../../Docs/PreviewPrices.md)','                ; исходная кодировка CP866, код 02 задаёт колонку цены, CR и LF сохраняются','                assert $ == #CE40'];symbols={}
+ lines=['                module PreviewPrices','                ; документация [ценовые списки и временные разделители](../../../Docs/PreviewPrices.md)','                ; исходная кодировка CP866, код 02 задаёт колонку цены, CR и LF сохраняются','                assert $ == #CE40'];symbols={}
  for j,(start,name,russian) in enumerate(starts):
-  end=starts[j+1][0] if j+1<len(starts) else END;blob=raw[start:end];symbols['PreviewPrices.'+name]=0xC000+start;lines+=['                ; -----------------------------------------','                ; '+russian+', исходные байты ценового потока']
+  end=starts[j+1][0] if j+1<len(starts) else END;blob=raw[start:end];symbols['PreviewPrices.'+name]=0xC000+start
+  description = f'заголовок «{russian}»' if name == 'Heading' else f'цена модели «{russian}»'
+  lines+=['                ; -----------------------------------------','                ; '+description+', исходные байты ценового потока']
   if name=='Karen':lines+=['                ; начальный LF отделяет Карэна от обычного рыночного списка, для собственного индекса 6 меняется на CR']
   if name=='Kridan':lines+=['                ; исходное имя Кридан сохранено, в описательном потоке исходник использует Кридон']
   if name=='Heading':lines+=['                ; 31 исходный байт FF после CR сохранены, они не заменяются пробелами ASCII']

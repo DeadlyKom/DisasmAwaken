@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "bank": 2,
+  "all_reached_node_stack_windows_have_IFF_zero": true,
+  "machine_states": [
+    {
+      "PC": 57570,
+      "SP": 36611,
+      "IFF": 0,
+      "IM": 1,
+      "count": 275,
+      "address_low": 36609,
+      "address_high": 36610
+    },
+    {
+      "PC": 57570,
+      "SP": 36625,
+      "IFF": 0,
+      "IM": 1,
+      "count": 12,
+      "address_low": 36623,
+      "address_high": 36624
+    },
+    {
+      "PC": 57571,
+      "SP": 36611,
+      "IFF": 0,
+      "IM": 1,
+      "count": 275,
+      "address_low": 36609,
+      "address_high": 36610
+    },
+    {
+      "PC": 57571,
+      "SP": 36625,
+      "IFF": 0,
+      "IM": 1,
+      "count": 12,
+      "address_low": 36623,
+      "address_high": 36624
+    },
+    {
+      "PC": 57572,
+      "SP": 36611,
+      "IFF": 0,
+      "IM": 1,
+      "count": 275,
+      "address_low": 36609,
+      "address_high": 36610
+    },
+    {
+      "PC": 57572,
+      "SP": 36625,
+      "IFF": 0,
+      "IM": 1,
+      "count": 12,
+      "address_low": 36623,
+      "address_high": 36624
+    },
+    {
+      "PC": 58554,
+      "SP": 36611,
+      "IFF": 0,
+      "IM": 1,
+      "count": 275,
+      "address_low": 36609,
+      "address_high": 36610
+    },
+    {
+      "PC": 58554,
+      "SP": 36625,
+      "IFF": 0,
+      "IM": 1,
+      "count": 12,
+      "address_low": 36623,
+      "address_high": 36624
+    }
+  ],
+  "includes_three_partial_frame_replays_two_with_prepared_vectors": true,
+  "no_interrupt_requested_by_observer": true,
+  "NMI_exercised": false,
+  "unknown_byte_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

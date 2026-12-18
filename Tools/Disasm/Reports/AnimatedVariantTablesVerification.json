@@ -1,41 +1,48 @@
 {
   "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "paths": [
     {
       "radius_name": 7,
       "points": 28,
       "squared_distance_min": 41,
-      "squared_distance_max": 53
+      "squared_distance_max": 53,
+      "minimum_half_pixel_boundary_distance_millionths": 27179
     },
     {
       "radius_name": 10,
       "points": 40,
       "squared_distance_min": 98,
-      "squared_distance_max": 109
+      "squared_distance_max": 109,
+      "minimum_half_pixel_boundary_distance_millionths": 10565
     },
     {
       "radius_name": 13,
       "points": 52,
       "squared_distance_min": 169,
-      "squared_distance_max": 181
+      "squared_distance_max": 181,
+      "minimum_half_pixel_boundary_distance_millionths": 10928
     },
     {
       "radius_name": 16,
       "points": 64,
       "squared_distance_min": 242,
-      "squared_distance_max": 265
+      "squared_distance_max": 265,
+      "minimum_half_pixel_boundary_distance_millionths": 42347
     },
     {
       "radius_name": 19,
       "points": 76,
       "squared_distance_min": 349,
-      "squared_distance_max": 370
+      "squared_distance_max": 370,
+      "minimum_half_pixel_boundary_distance_millionths": 69007
     },
     {
       "radius_name": 22,
       "points": 88,
       "squared_distance_min": 466,
-      "squared_distance_max": 512
+      "squared_distance_max": 512,
+      "minimum_half_pixel_boundary_distance_millionths": 2768
     }
   ],
   "path_points": 348,
@@ -46,6 +53,9 @@
   "fourfold_path_symmetry": true,
   "exact_euclidean_radius_claimed": false,
   "all_phase_words_shifted_from_phase_zero": true,
+  "all_circle_samples_match_nearest_integer": true,
+  "angular_step_degrees": "90 / radius",
+  "historical_generation_method_proved": false,
   "method": "original_physical_paths_byte_terminators_and_three_row_phase_words",
   "assembly_executed": false
 }

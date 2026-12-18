@@ -132,6 +132,62 @@ def inspect_resource_references():
     return result
 
 
+def inspect_station_and_action_tail_words(disk, entries, flow, source_map, objects):
+    """Проверяет владельцев слов, совпавших с адресами конечных пар KARTA."""
+    from collections import Counter, defaultdict
+    tails = {base + phase * 16 + end for base in range(0xCDC3, 0xD0C3, 128)
+             for phase in range(8) for end in (14, 15)}
+    by_byte = defaultdict(set)
+    for group in flow:
+        for row in group['instructions']:
+            for byte in range(row['offset'], row['offset'] + len(bytes.fromhex(row['hex']))):
+                by_byte[row['slot'], byte].add((group['name'], row['address'], row['operation']))
+    results = []
+    for slot in (4, 17):
+        entry = entries[slot]
+        data = disk[entry['offset']:entry['offset'] + entry['length']]
+        parts = [row for row in source_map if row['slot'] == slot]
+        matches = []
+        for offset in range(len(data) - 1):
+            word = int.from_bytes(data[offset:offset + 2], 'little')
+            if word not in tails:
+                continue
+            owner, = [row for row in parts if row['offset'] <= offset < row['offset'] + row['length']]
+            if owner['kind'] == 'code':
+                first, second = by_byte[slot, offset], by_byte[slot, offset + 1]
+                assert first and second
+                matches.append(dict(file_offset=offset, value=word, source=owner['path'],
+                                    role='instruction_bytes', instruction_positions=sorted(first | second)))
+                continue
+            assert offset + 2 <= owner['offset'] + owner['length']
+            path = owner['path']
+            role = {
+                'Source/Station/Resources/InitialRowLow.bin': 'screen_row_low_byte_table',
+                'Source/Station/Resources/InitialColumnByte.bin': 'screen_column_byte_table',
+                'Source/Station/Resources/InitialCellOwners.bin': 'cell_owner_bytes',
+                'Source/Action/Data/SineTable.asm': 'sine_sample_bytes',
+                'Source/Action/Data/ObjectPointers.asm': 'object3d_model_pointer',
+                'Source/Action/Data/ClipTargetLowRows4F.asm': 'adjacent_clip_target_low_bytes',
+            }[path]
+            row = dict(file_offset=offset, value=word, source=path, role=role)
+            if role == 'object3d_model_pointer':
+                assert (offset - owner['offset']) % 2 == 0
+                object_slot = entries[24]
+                assert 0xC000 <= word < 0xC000 + object_slot['length']
+                assert word in objects
+                row.update(physical_target_bank=4, physical_target_slot=24, object_model=objects[word],
+                           target_file_offset=word - 0xC000)
+            matches.append(row)
+        expected = ({'instruction_bytes': 37, 'screen_row_low_byte_table': 2,
+                     'screen_column_byte_table': 1, 'cell_owner_bytes': 1} if slot == 4 else
+                    {'instruction_bytes': 64, 'sine_sample_bytes': 1, 'object3d_model_pointer': 5,
+                     'adjacent_clip_target_low_bytes': 1})
+        counts = Counter(match['role'] for match in matches)
+        assert counts == expected
+        results.append(dict(slot=slot, logical_bytes=len(data), counts=dict(counts), matches=matches))
+    return results
+
+
 def inspect_external_resource_literals():
     """Литералы области маркеров вне Map, без объявления всех совпадений потребителями.
 
@@ -191,12 +247,23 @@ def inspect_external_resource_literals():
             fixed_qualified.append(dict(writer=pc,target=write['target'],target_bank=4,
                 target_image='OBJECT3D',role=header_names()[write['target']]))
     assert Counter(row['target_bank'] for row in fixed_qualified)=={1:2,4:10}
+    source_map_raw = (reports/'SourceMap.json').read_bytes()
+    from ActionModelPhysicalData import AUTHORED_PRIMARY_NAMES
+    from ActionObjectPointersData import TABLE, parse
+    pointer_bytes, _ = parse((ROOT / TABLE[1]).read_text('utf-8'))
+    action_offset = entries[17]['offset']
+    assert pointer_bytes == disk[action_offset + TABLE[2]:action_offset + TABLE[3]]
+    object_pointers = {0xC000 + offset: name for offset, name in AUTHORED_PRIMARY_NAMES.items()}
+    tail_words = inspect_station_and_action_tail_words(
+        disk, entries, flow, json.loads(source_map_raw), object_pointers)
     report=dict(passed=True,original_disk_sha256=manifest['sha256'],
         original_instructions_physically_checked=checked,resource_address_interval=[0xCDC3,0xD0C3],
         preceding_word_overlap_address_included=0xCDC2,candidate_count=len(candidates),
         candidates_by_region=dict(counts),candidates=candidates,
         reviewed_fixed_or_nonmodule_context_candidates=special,
         fixed_action_candidates_qualified=fixed_qualified,
+        station_and_action_raw_marker_tail_words=tail_words,
+        checked_source_map_sha256=sha256(source_map_raw).hexdigest(),
         fixed_action_qualification_scope='исходные селекторы, договоры загруженных CONTROL и OBJECT3D, paging не заблокирован',
         candidate_is_not_proof_of_bank1_marker_access=True,
         controls_bank1_contains_different_module_image=True,

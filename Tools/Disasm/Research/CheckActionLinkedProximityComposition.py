@@ -29,22 +29,25 @@ class FullLinkedMachine(LinkedMachine,LargeClassMachine):
 
 
 class Byte11Banks(RecordedBanks):
-    """Наблюдение текущего параметра, без чтений исследовательской обвязки."""
+    """Наблюдение байта двух записей только при исполнении CPU."""
     cpu=None
-    watched=0xA111
+    watched=(0xA111,0xA151)
 
     def __getitem__(self,index):
         value=super().__getitem__(index)
         if self.recording and self.cpu is not None:
-            if isinstance(index,int) and index==self.watched:
-                self.byte11_events.append(('read',self.cpu.registers[24],value))
-            elif isinstance(index,slice) and self.watched in range(*index.indices(65536)):
-                self.byte11_events.append(('read',self.cpu.registers[24],super().__getitem__(self.watched)))
+            if isinstance(index,int) and index in self.watched:
+                self.byte11_events.append(('read',index,self.cpu.registers[24],value))
+            elif isinstance(index,slice):
+                addresses=range(*index.indices(65536))
+                for address in self.watched:
+                    if address in addresses:
+                        self.byte11_events.append(('read',address,self.cpu.registers[24],super().__getitem__(address)))
         return value
 
     def __setitem__(self,index,value):
-        if self.recording and self.cpu is not None and index==self.watched:
-            self.byte11_events.append(('write',self.cpu.registers[24],value))
+        if self.recording and self.cpu is not None and index in self.watched:
+            self.byte11_events.append(('write',index,self.cpu.registers[24],value))
         super().__setitem__(index,value)
 
 
@@ -72,15 +75,17 @@ def main(byte11_only=False):
         read_pc=next(row['address'] for row in instructions if 0xF009<=row['address']<0xF03D and row['operation']=='LD A,(HL)')
         write_pc=next(row['address'] for row in instructions if row['address']>=0xC000 and row['operation']=='LD (HL),A')
         memory.cpu=simulator;memory.byte11_events=[];memory.writes=[]
-        simulator.registers[6],simulator.registers[7]=0xA1,0x11
-        simulator.registers[0]=memory[0xA111]
         # Положительный контроль чтения и записи исходными инструкциями, отдельно от сценариев.
-        memory.recording=True
-        for pc in (read_pc,write_pc):
-            simulator.registers[24]=pc
-            simulator.run()
-        memory.recording=False
-        assert [event[0] for event in memory.byte11_events]==['read','write']
+        for address in memory.watched:
+            simulator.registers[6],simulator.registers[7]=address>>8,address&255
+            simulator.registers[0]=memory[address]
+            memory.recording=True
+            for pc in (read_pc,write_pc):
+                simulator.registers[24]=pc
+                simulator.run()
+            memory.recording=False
+        assert [(kind,address) for kind,address,_,_ in memory.byte11_events]==[
+            (kind,address) for address in memory.watched for kind in ('read','write')]
     for sample in range(256):
         index=1 if byte11_only else sample
         for mode in range(4):
@@ -98,6 +103,8 @@ def main(byte11_only=False):
                     memory[ix+18],memory[ix+11],memory[ix+21],memory[ix+22]=code,index,0 if cases&1 else 255,13 if cases&2 else 12
                     if byte11_only:
                         memory[ix+10],memory[ix+17],memory[ix+22]=14,sample,0
+                        linked_byte11=(73*sample+91)&255
+                        memory[selected+17]=linked_byte11
                     memory[ix+8],memory[ix+9],memory[ix+37]=cases*73&255,cases*109&255,(0,1,2,3,127,128,255)[cases%7]
                     if index<25:
                         for axis,delta in enumerate((0,255,65535) if mode!=3 else (256,1024,0xF000)):
@@ -144,10 +151,14 @@ def main(byte11_only=False):
                     if byte11_only:
                         assert not memory.byte11_events,(cases,mode,bit4,memory.byte11_events)
                         assert memory[ix+17]==sample
+                        assert memory[selected+17]==linked_byte11
                         key=f'{mode}/{bit4}'
-                        summary=byte11_summary.setdefault(key,dict(cases=0,old_values=[],accesses=Counter(),outcomes=Counter()))
+                        summary=byte11_summary.setdefault(key,dict(
+                            cases=0,old_values=[],linked_values=[],accesses=Counter(),outcomes=Counter()))
                         summary['cases']+=1;summary['old_values'].append(sample)
-                        summary['accesses'].update(f'{kind}/{pc:04X}/{value:02X}' for kind,pc,value in memory.byte11_events)
+                        summary['linked_values'].append(linked_byte11)
+                        summary['accesses'].update(f'{kind}/{address:04X}/{pc:04X}/{value:02X}'
+                                                   for kind,address,pc,value in memory.byte11_events)
                         summary['outcomes'].update([f'{memory[ix+10]:02X}/{memory[ix+17]:02X}'])
                     for bank,offset,_ in memory.writes:
                         if bank==2 and stack-20<=offset+0x8000<stack:depth=max(depth,stack-offset-0x8000)
@@ -163,10 +174,17 @@ def main(byte11_only=False):
         assembly_executed=False,irq_executed=False,native_execution=False)
     filename='ActionLinkedProximityCompositionVerification.json'
     if byte11_only:
+        for row in byte11_summary.values():
+            linked_values=row.pop('linked_values')
+            assert sorted(linked_values)==list(range(256))
+            row['linked_values_checked']=len(linked_values)
         result.update(all_256_indices_with_modes_and_class_aliases=False,
                       fixed_class=9,fixed_link_index=1,fixed_saved_state=0,
                       all_256_current_byte11_values_in_each_mode=True,
-                      current_record_byte11_only_watched=True,current_record_byte11_unchanged=True,
+                      all_256_linked_byte11_values_in_each_mode=True,
+                      linked_byte11_profile='(73 * current_byte11 + 91) & 255',
+                      watched_byte11_addresses=list(memory.watched),
+                      current_record_byte11_unchanged=True,linked_record_byte11_unchanged=True,
                       observer_read_and_write_controls_passed=True,
                       original_disk_sha256=manifest['sha256'],byte11_summary=byte11_summary)
         filename='ActionState0EByte11PathsVerification.json'

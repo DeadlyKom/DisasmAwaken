@@ -86,6 +86,39 @@ def compare_spawn_window(demo, action):
                 current_original_zero_purpose_established=False)
 
 
+def compare_unknown_ranges(action, space, demo, space_length, demo_length, known_spans):
+    """Сравнение одинаковых файловых смещений только в пределах логических файлов."""
+    source_map = (ROOT / 'Tools/Disasm/Reports/SourceMap.json').read_bytes()
+    rows = []
+    for item in json.loads(source_map):
+        if item['slot'] != 17 or item['kind'] != 'unclassified':
+            continue
+        start, length = item['offset'], item['length']
+        end = start + length
+        assert action[start:end] == (ROOT / item['path']).read_bytes() == bytes(length)
+        versions = {}
+        for name, old, size in (('space', space, space_length), ('awaken_d', demo, demo_length)):
+            previous = old[start:min(end, size)] if start < size else b''
+            versions[name] = dict(logical_bytes=len(previous), nonzero_bytes=sum(bool(byte) for byte in previous))
+        old_space = space[start:min(end, space_length, demo_length)]
+        old_demo = demo[start:min(end, space_length, demo_length)]
+        assert len(old_space) == len(old_demo)
+        rows.append(dict(path=item['path'], file_offset=start, length=length, **versions,
+                         both_old_logical_bytes=len(old_space), old_bytes_equal=sum(a == b for a, b in zip(old_space, old_demo)),
+                         matched_old_code_spans={name: max(0, min(end, upper - ORIGIN) - max(start, lower - ORIGIN))
+                                                 for name, (lower, upper) in known_spans.items()}))
+    assert len(rows) == 41 and sum(row['length'] for row in rows) == 1871
+    totals = {name: {key: sum(row[name][key] for row in rows) for key in ('logical_bytes', 'nonzero_bytes')}
+              for name in ('space', 'awaken_d')}
+    assert totals['space']['nonzero_bytes'] == 1578
+    return dict(source_map_sha256=sha256(source_map).hexdigest(), ranges=rows, old_file_totals=totals,
+                both_old_logical_bytes=sum(row['both_old_logical_bytes'] for row in rows),
+                old_bytes_equal=sum(row['old_bytes_equal'] for row in rows),
+                matched_old_code_span_bytes={name: sum(row['matched_old_code_spans'][name] for row in rows)
+                                             for name in known_spans},
+                current_original_zero_purpose_established=False)
+
+
 def inspect():
     archives = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
     space, metadata = read_space_file(archives / 'ArchiveAwakenSpace.zip')
@@ -105,14 +138,21 @@ def inspect():
     assert action[ADDRESS - ORIGIN] == 0
     resource = ROOT / 'Source/Resources/17_ACTION/Unclassified9E64_9E65.bin'
     assert resource.read_bytes() == action[ADDRESS - ORIGIN:ADDRESS - ORIGIN + 1]
+    children = compare_children(demo, action)
+    spawn_window = compare_spawn_window(demo, action)
+    demo_length = int.from_bytes(scl[footer + 11:footer + 13], 'little')
+    assert len(demo) == demo_length
+    known_spans = {'awaken_d_children': (children['previous_start'], children['previous_release']),
+                   'awaken_d_spawn_window': spawn_window['archived_span']}
     return dict(passed=True, current_disk_sha256=sha256(DISK).hexdigest(),
                 historical_address=ADDRESS, operand_index=1, current_byte=0,
                 space=dict(scl_sha256=metadata['scl_sha256'], at_historical_address=space_owner,
                            relocated_current=moved_space),
                 awaken_d=dict(scl_sha256=sha256(scl).hexdigest(), main_sha256=sha256(demo).hexdigest(),
                               at_historical_address=demo_owner, relocated_current=moved_demo,
-                              children=compare_children(demo, action),
-                              spawn_window=compare_spawn_window(demo, action)),
+                              children=children, spawn_window=spawn_window),
+                unknown_range_history=compare_unknown_ranges(action, space, demo, metadata['logical_length'],
+                                                              demo_length, known_spans),
                 current_original_zero_purpose_established=False, assembly_executed=False, native_execution=False)
 
 

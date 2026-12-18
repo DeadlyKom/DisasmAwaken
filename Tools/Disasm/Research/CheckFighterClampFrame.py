@@ -123,7 +123,8 @@ def inspect():
         helper_source_sha256=sha256((Path(__file__).parent/'CheckFighterRepeatFlags.py').read_bytes()).hexdigest(),
         source_sha256={name:sha256((ROOT/'Source/ArchiveEngine'/name).read_bytes()).hexdigest()
                       for name in ('ClampAtLeft.asm','ClampAtRight.asm')},
-        structure_source_sha256=sha256((ROOT/'Includes/Structs/Include.inc').read_bytes()).hexdigest(),
+        structure_source='Includes/Structs/ArchiveEngine.inc',
+        structure_source_sha256=sha256((ROOT/'Includes/Structs/ArchiveEngine.inc').read_bytes()).hexdigest(),
         source_comparison=[1325,653],cases=cases,branch_cases=dict(branches),observed_M1=sorted(costs),
         physical_step_offset=offset,physical_step_hex=row.hex(),initial_PositionX=77,initial_PositionY=252,
         full_candidate_opponent_byte_product_ViewColumn=29,all_ViewColumn_values_with_edge_words=list(edges),

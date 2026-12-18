@@ -1,0 +1,919 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_body": "000000000001",
+  "prepared_clock_and_body_after_news_opening": true,
+  "docking_frame": 246,
+  "clock": {
+    "varied_body": "01384bfa4402",
+    "original_run": {
+      "completed_frames": 40,
+      "requested_frames": 80,
+      "stopped_frame": {
+        "reason": "next_flight_disk_service",
+        "frame": 41,
+        "PC": 15635,
+        "SP": 24571,
+        "page": 24,
+        "steps": 25872,
+        "last_RAM_steps": [
+          [
+            16930,
+            24573,
+            24
+          ],
+          [
+            16933,
+            24573,
+            24
+          ],
+          [
+            16936,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16941,
+            24573,
+            24
+          ],
+          [
+            16942,
+            24573,
+            24
+          ],
+          [
+            16945,
+            24573,
+            24
+          ],
+          [
+            16947,
+            24573,
+            24
+          ]
+        ]
+      },
+      "first_ROM_entry": null,
+      "ticks": [
+        {
+          "frame": 41,
+          "before": "99999999",
+          "after": "00000000",
+          "writes": [
+            [
+              38974,
+              39824
+            ],
+            [
+              38973,
+              39841
+            ],
+            [
+              38971,
+              39850
+            ],
+            [
+              38972,
+              39859
+            ],
+            [
+              38973,
+              32416
+            ],
+            [
+              38974,
+              32420
+            ]
+          ]
+        }
+      ],
+      "initial_counter": "99999999",
+      "repaints": [
+        {
+          "frame": 41,
+          "accesses": [
+            {
+              "kind": "read",
+              "PC": 32432,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "body_accesses": [
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39104,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39105,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39106,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39107,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39108,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39109,
+          "value": 1,
+          "count": 1
+        }
+      ],
+      "reached_next_ACTION": {
+        "PC": 43102,
+        "body_hex": "000000000001",
+        "copies_by_4240": 7,
+        "TRDOS_visits": {
+          "15663": 799,
+          "16357": 89088
+        }
+      },
+      "initial_credits": 10,
+      "periodic_and_departure_steps": [
+        {
+          "frame": 41,
+          "PC": 39595,
+          "page": 22,
+          "A": 16,
+          "E": 5,
+          "event": 15,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 39598,
+          "page": 22,
+          "A": 16,
+          "E": 5,
+          "event": 16,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 50737,
+          "page": 22,
+          "A": 4,
+          "E": 12,
+          "event": 16,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 49411,
+          "page": 22,
+          "A": 3,
+          "E": 3,
+          "event": 16,
+          "credits": 0,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 32346,
+          "page": 22,
+          "A": 255,
+          "E": 3,
+          "event": 16,
+          "credits": 0,
+          "transition_code": 255
+        }
+      ],
+      "final_credits_before_loading": null,
+      "additional_disk_attempts": 348
+    },
+    "varied_run": {
+      "completed_frames": 40,
+      "requested_frames": 80,
+      "stopped_frame": {
+        "reason": "next_flight_disk_service",
+        "frame": 41,
+        "PC": 15635,
+        "SP": 24571,
+        "page": 24,
+        "steps": 25872,
+        "last_RAM_steps": [
+          [
+            16930,
+            24573,
+            24
+          ],
+          [
+            16933,
+            24573,
+            24
+          ],
+          [
+            16936,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16941,
+            24573,
+            24
+          ],
+          [
+            16942,
+            24573,
+            24
+          ],
+          [
+            16945,
+            24573,
+            24
+          ],
+          [
+            16947,
+            24573,
+            24
+          ]
+        ]
+      },
+      "first_ROM_entry": null,
+      "ticks": [
+        {
+          "frame": 41,
+          "before": "99999999",
+          "after": "00000000",
+          "writes": [
+            [
+              38974,
+              39824
+            ],
+            [
+              38973,
+              39841
+            ],
+            [
+              38971,
+              39850
+            ],
+            [
+              38972,
+              39859
+            ],
+            [
+              38973,
+              32416
+            ],
+            [
+              38974,
+              32420
+            ]
+          ]
+        }
+      ],
+      "initial_counter": "99999999",
+      "repaints": [
+        {
+          "frame": 41,
+          "accesses": [
+            {
+              "kind": "read",
+              "PC": 32432,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "body_accesses": [
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39104,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39105,
+          "value": 56,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39106,
+          "value": 75,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39107,
+          "value": 250,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39108,
+          "value": 68,
+          "count": 1
+        },
+        {
+          "frame": 41,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39109,
+          "value": 2,
+          "count": 1
+        }
+      ],
+      "reached_next_ACTION": {
+        "PC": 43102,
+        "body_hex": "01384bfa4402",
+        "copies_by_4240": 7,
+        "TRDOS_visits": {
+          "15663": 799,
+          "16357": 89088
+        }
+      },
+      "initial_credits": 10,
+      "periodic_and_departure_steps": [
+        {
+          "frame": 41,
+          "PC": 39595,
+          "page": 22,
+          "A": 16,
+          "E": 5,
+          "event": 15,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 39598,
+          "page": 22,
+          "A": 16,
+          "E": 5,
+          "event": 16,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 50737,
+          "page": 22,
+          "A": 4,
+          "E": 12,
+          "event": 16,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 49411,
+          "page": 22,
+          "A": 3,
+          "E": 3,
+          "event": 16,
+          "credits": 0,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 32346,
+          "page": 22,
+          "A": 255,
+          "E": 3,
+          "event": 16,
+          "credits": 0,
+          "transition_code": 255
+        }
+      ],
+      "final_credits_before_loading": null,
+      "additional_disk_attempts": 348
+    },
+    "delayed_rollover_control": {
+      "completed_frames": 90,
+      "requested_frames": 150,
+      "stopped_frame": {
+        "reason": "next_flight_disk_service",
+        "frame": 91,
+        "PC": 15635,
+        "SP": 24571,
+        "page": 24,
+        "steps": 26038,
+        "last_RAM_steps": [
+          [
+            16930,
+            24573,
+            24
+          ],
+          [
+            16933,
+            24573,
+            24
+          ],
+          [
+            16936,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16939,
+            24573,
+            24
+          ],
+          [
+            16941,
+            24573,
+            24
+          ],
+          [
+            16942,
+            24573,
+            24
+          ],
+          [
+            16945,
+            24573,
+            24
+          ],
+          [
+            16947,
+            24573,
+            24
+          ]
+        ]
+      },
+      "first_ROM_entry": null,
+      "ticks": [
+        {
+          "frame": 41,
+          "before": "99999998",
+          "after": "99999999",
+          "writes": [
+            [
+              38974,
+              39824
+            ],
+            [
+              38973,
+              39841
+            ],
+            [
+              38971,
+              39850
+            ],
+            [
+              38972,
+              39859
+            ]
+          ]
+        },
+        {
+          "frame": 91,
+          "before": "99999999",
+          "after": "00000000",
+          "writes": [
+            [
+              38974,
+              39824
+            ],
+            [
+              38973,
+              39841
+            ],
+            [
+              38971,
+              39850
+            ],
+            [
+              38972,
+              39859
+            ],
+            [
+              38973,
+              32416
+            ],
+            [
+              38974,
+              32420
+            ]
+          ]
+        }
+      ],
+      "initial_counter": "99999998",
+      "repaints": [
+        {
+          "frame": 91,
+          "accesses": [
+            {
+              "kind": "read",
+              "PC": 32432,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "body_accesses": [
+        {
+          "frame": 91,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39104,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 91,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39105,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 91,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39106,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 91,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39107,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 91,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39108,
+          "value": 0,
+          "count": 1
+        },
+        {
+          "frame": 91,
+          "kind": "read",
+          "PC": 32432,
+          "address": 39109,
+          "value": 1,
+          "count": 1
+        }
+      ],
+      "reached_next_ACTION": {
+        "PC": 43102,
+        "body_hex": "000000000001",
+        "copies_by_4240": 7,
+        "TRDOS_visits": {
+          "15663": 799,
+          "16357": 89088
+        }
+      },
+      "initial_credits": 10,
+      "periodic_and_departure_steps": [
+        {
+          "frame": 91,
+          "PC": 39595,
+          "page": 22,
+          "A": 16,
+          "E": 5,
+          "event": 15,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 91,
+          "PC": 39598,
+          "page": 22,
+          "A": 16,
+          "E": 5,
+          "event": 16,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 91,
+          "PC": 50737,
+          "page": 22,
+          "A": 4,
+          "E": 12,
+          "event": 16,
+          "credits": 10,
+          "transition_code": 0
+        },
+        {
+          "frame": 91,
+          "PC": 49411,
+          "page": 22,
+          "A": 3,
+          "E": 3,
+          "event": 16,
+          "credits": 0,
+          "transition_code": 0
+        },
+        {
+          "frame": 91,
+          "PC": 32346,
+          "page": 22,
+          "A": 255,
+          "E": 3,
+          "event": 16,
+          "credits": 0,
+          "transition_code": 255
+        }
+      ],
+      "final_credits_before_loading": null,
+      "additional_disk_attempts": 348
+    },
+    "sufficient_credits_control": {
+      "completed_frames": 80,
+      "requested_frames": 80,
+      "stopped_frame": null,
+      "first_ROM_entry": null,
+      "ticks": [
+        {
+          "frame": 41,
+          "before": "99999999",
+          "after": "00000000",
+          "writes": [
+            [
+              38974,
+              39824
+            ],
+            [
+              38973,
+              39841
+            ],
+            [
+              38971,
+              39850
+            ],
+            [
+              38972,
+              39859
+            ]
+          ]
+        },
+        {
+          "frame": 67,
+          "before": "00000000",
+          "after": "00000001",
+          "writes": [
+            [
+              38974,
+              39824
+            ],
+            [
+              38973,
+              39841
+            ],
+            [
+              38971,
+              39850
+            ],
+            [
+              38972,
+              39859
+            ]
+          ]
+        }
+      ],
+      "initial_counter": "99999999",
+      "repaints": [
+        {
+          "frame": 42,
+          "accesses": [
+            {
+              "kind": "read",
+              "PC": 28278,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "body_accesses": [],
+      "reached_next_ACTION": null,
+      "initial_credits": 1000,
+      "periodic_and_departure_steps": [
+        {
+          "frame": 41,
+          "PC": 39595,
+          "page": 22,
+          "A": 16,
+          "E": 5,
+          "event": 15,
+          "credits": 1000,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 39598,
+          "page": 22,
+          "A": 16,
+          "E": 5,
+          "event": 16,
+          "credits": 1000,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 50737,
+          "page": 22,
+          "A": 4,
+          "E": 12,
+          "event": 16,
+          "credits": 1000,
+          "transition_code": 0
+        },
+        {
+          "frame": 41,
+          "PC": 50737,
+          "page": 22,
+          "A": 4,
+          "E": 12,
+          "event": 16,
+          "credits": 1000,
+          "transition_code": 0
+        }
+      ],
+      "final_credits_before_loading": 940,
+      "additional_disk_attempts": 0
+    },
+    "normalized_state_compared_frames": 41,
+    "differing_frame_states": [
+      41
+    ],
+    "matching_run_lengths": true
+  },
+  "assembly_executed": false,
+  "native_execution": false
+}

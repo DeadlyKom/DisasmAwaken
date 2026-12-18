@@ -10,7 +10,7 @@
                 ;   верхнее окно показывает банк 1, общее ядро ACTION доступно на запись, на CPU-стеке действительный внешний адрес возврата
                 ;   для последовательного продолжения действуют договоры BuildAndActivateParameters и незаблокированный paging, IRQ не вмешиваются
                 ; Out:
-                ;   старшие слова первых двух компонент ActionTransformWorkVector обнулены, третье получает 0200 при HyperDiablo.Value=FF и 1100 иначе
+                ;   старшие слова первых двух компонент ActionStarPosition обнулены, третье получает 0200 при HyperDiablo.Value=FF и 1100 иначе
                 ;   в ActionWideVectors скопирован один из двух исходных шаблонов, FF выбирает DF91, прочие значения DFD9
                 ;   до маркера объектов каждая запись получает Component0=8000 и ReuseByte=FF, до отрицательного маркера эффектов обнуляются State
                 ;   OtherContext и PlanetIndex скопированы в ParameterSeeds, по ScheduleSpawn.OpcodeGate записан XOR четырёх байтов ключа AND 7 либо C9 при нуле
@@ -42,9 +42,9 @@ Entry:          LD A, (ActionShipEquipment.HyperDiablo.Value)
                 LD B, ControlsResetFlightConst.DiabloHigh
                 ; обновление старших слов трёх компонент, младшие байты остаются прежними.
 .StoreVector    LD HL, #0000
-                LD (ActionTransformWorkVector.Value.Component2.LowWord + 1), BC
-                LD (ActionTransformWorkVector.Value.Component0.LowWord + 1), HL
-                LD (ActionTransformWorkVector.Value.Component1.LowWord + 1), HL
+                LD (ActionStarPosition.Value.Component2.LowWord + 1), BC
+                LD (ActionStarPosition.Value.Component0.LowWord + 1), HL
+                LD (ActionStarPosition.Value.Component1.LowWord + 1), HL
                 ; выбор одного из двух исходных шаблонов широких векторов по сохранённому Z.
                 LD HL, ControlsVectorsNoDiablo.Vector00
                 JR Z, .CopyVectors                                              ; переход, если HyperDiablo.Value равен FF, копировать шаблон DF91

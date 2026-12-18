@@ -12,6 +12,9 @@ from CheckMissionOfferArchivePresence import iter_packed_streams
 from CheckStationFlightCycle import payload
 from ArchivedSourceInventory import load_sources
 from CheckMusic import PC, SP, Simulator, get_registers
+from CheckMapCharacterTextIdentity import constant_HL_candidates
+from InspectActionRecordByte11Accesses import constant_pair_candidates
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 
 
 def match_readers(hits, old, current, origin):
@@ -196,6 +199,47 @@ def compare_projection_flag_lineage(disk):
                 current_map_uses_same_runtime_flag_record=False, source_assembly_executed=False)
 
 
+def inspect_current_address_forms(disk):
+    reports = ROOT/'Tools/Disasm/Reports'
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries = {row['slot']:row for row in manifest['entries']}
+    flow_bytes = (reports/'ControlFlow.json').read_bytes()
+    functions_bytes = (reports/'Functions.json').read_bytes()
+    flow,functions = json.loads(flow_bytes),json.loads(functions_bytes)
+    address = 0xDFAD
+    memory_hits = []
+    checked = 0
+    for group in flow:
+        for row in group['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)] == raw
+            checked += 1
+            operand = absolute_operand(raw)
+            if operand is None:
+                continue
+            mode,operand_address,width = operand
+            if address in ((operand_address+i)&0xFFFF for i in range(width or 2)):
+                memory_hits.append(dict(region=group['name'],PC=row['address'],mode=mode,target=operand_address))
+    assert len(memory_hits)==14 and {row['region'] for row in memory_hits}=={'Map'}
+    assert [row['PC'] for row in memory_hits if row['mode']=='write']==[0xC09E]
+    assert sum(row['mode']=='read' for row in memory_hits)==13
+    targets = {address,address-1}
+    prefixes = {pair:constant_HL_candidates(flow,functions,targets,observed_pair=pair)
+                for pair in ('HL','IX','IY')}
+    prefixes.update({pair:constant_pair_candidates(flow,functions,targets,pair) for pair in ('DE','BC')})
+    assert all(not result['candidates'] for result in prefixes.values())
+    bases = {(address-displacement)&0xFFFF for displacement in range(-128,128)}
+    indexed_prefixes = {pair:constant_HL_candidates(flow,functions,bases,observed_pair=pair) for pair in ('IX','IY')}
+    assert all(not result['candidates'] for result in indexed_prefixes.values())
+    return dict(control_flow_sha256=sha256(flow_bytes).hexdigest(),functions_sha256=sha256(functions_bytes).hexdigest(),
+                original_instruction_positions_checked=checked,explicit_memory_accesses=memory_hits,
+                exact_pair_prefixes=prefixes,signed_index_base_count=len(bases),
+                signed_index_base_prefixes=indexed_prefixes,physical_map_window_bank=1,
+                runtime_pointer_paths_or_generated_code_exhausted=False)
+
+
 def main():
     path = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip'
     digest = sha256(path.read_bytes()).hexdigest()
@@ -231,6 +275,7 @@ def main():
                   machine_readers=match_readers(hits, old, current, origin),
                   starhide_quadrant=check_starhide_quadrant(current),
                   projection_flag_lineage=compare_projection_flag_lineage(disk),
+                  current_quadrant_address_forms=inspect_current_address_forms(disk),
                   named_references=hits, high_bit_algorithmic_purpose_proved=False,
                   numeric_alias_and_generated_references_excluded=False,
                   assembly_executed=False, native_execution=False)

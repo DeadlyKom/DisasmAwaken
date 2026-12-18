@@ -433,6 +433,83 @@ def writer_entry_contexts(code, original):
                 all_indirect_writers_exhausted=False)
 
 
+def inspect_archived_circle_entries():
+    """Сравнение двух входов большого контура и кандидатов на прямой вызов."""
+    from math import cos, floor, tau
+    from CheckCity53AwakenVariant import check_scl
+    from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
+    from CheckStationFlightCycle import DISK
+
+    both_entries = re.compile(
+        rb'\xcd(..)\xfe\x09\xd8\xaf\x32(?P<mode>..)\xc3(..)'
+        rb'\xcd(..)\xfe\x09\xd8\x3e\x01\x32(?P=mode)\xcd(..)\xc9', re.S)
+    transfer_opcodes = {0xC3, 0xCD, *range(0xC2, 0x100, 8), *range(0xC4, 0x100, 8)}
+    images = [('original.trd', DISK)]
+    archives = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    for path in sorted(archives.glob('*.zip')):
+        with ZipFile(path) as archive:
+            images.extend((name, archive.read(name)) for name in archive.namelist()
+                          if name.lower().endswith(('.trd', '.scl')))
+    editions = []
+    decoded_streams = 0
+    table = None
+    for name, image in images:
+        for offset, codec, data in [(None, None, image), *iter_packed_streams(image)]:
+            decoded_streams += codec is not None
+            for entry in both_entries.finditer(data):
+                low_helper, mode, tail, high_helper, mask_tail = (
+                    int.from_bytes(raw, 'little') for raw in entry.groups())
+                assert high_helper == low_helper + 1 and mask_tail == tail + 4
+                first_entry, second_entry = tail - 24, tail - 11
+                origin = entry.start()
+                assert len(entry[0]) == 28
+                callers = [at - 1 for at in find_all(data, first_entry.to_bytes(2, 'little'))
+                           if at and data[at - 1] in transfer_opcodes]
+                caller, = callers
+                assert data[caller - 5] == 0xCD
+                assert data[caller - 2:caller] == bytes.fromhex('a7 c8') and data[caller] == 0xCD
+                assert data[caller + 3] == 0xC9
+                candidates = [at - 1 for at in find_all(data, second_entry.to_bytes(2, 'little'))
+                              if at and data[at - 1] in transfer_opcodes]
+                if candidates:
+                    assert name == 'SPACE.SCL' and offset is None and candidates == [0x61AF]
+                    directory, file_start = check_scl(image)
+                    for header in directory:
+                        if header[:9] == b'SPACE   C':
+                            break
+                        file_start += header[13] * 256
+                    else:
+                        raise AssertionError('В каталоге SPACE.SCL нет файла SPACE.C')
+                    assert file_start == 0x255D and int.from_bytes(header[9:11], 'little') == 0x6000
+                    table_start = file_start + 0x3C00
+                    cosine = image[table_start:table_start + 256]
+                    expected = bytes(0 if i in (64, 192) else floor(64 * cos(tau * i / 256)) & 255
+                                     for i in range(256))
+                    assert cosine == expected
+                    assert image[0x61AF:0x61B2] == bytes.fromhex('e4 e3 e1')
+                    table = dict(file='SPACE.C', table_address=0x9C00, source_offset=table_start,
+                                 size=len(cosine), sha256=sha256(cosine).hexdigest(),
+                                 apparent_transfer_offset=0x61AF, table_indices=[82, 83, 84])
+                editions.append(dict(member=name, packed_offset=offset, codec=codec,
+                                     binary_sha256=sha256(data).hexdigest(),
+                                     entry_offset=origin, mode_address=mode,
+                                     normal_entry=first_entry, alternate_entry=second_entry,
+                                     normal_caller_offset=caller, normal_caller_bytes=data[caller - 5:caller + 4].hex(),
+                                     normal_entry_bytes=entry[0][:13].hex(),
+                                     alternate_entry_bytes=entry[0][13:].hex(),
+                                     raw_alternate_transfer_candidates=candidates))
+    assert (len(images), decoded_streams, len(editions)) == (12, 144, 6)
+    assert table is not None
+    report = dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                  images=len(images), decoded_streams=decoded_streams, editions=editions,
+                  cosine_table=table, verified_alternate_callers=0,
+                  numeric_search_limited_to_streams_containing_both_entries=True,
+                  original_graphics_intent_proved=False, assembly_executed=False)
+    (ROOT / 'Tools/Disasm/Reports/CircleArchivedEntriesInspection.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return report
+
+
 def main():
     flow = json.loads((ROOT / 'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
     instructions = next(region['instructions'] for region in flow if region['name'] == 'Controls')

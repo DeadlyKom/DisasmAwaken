@@ -1,12 +1,112 @@
 {
   "passed": true,
   "method": "explicit_separation_of_format_proof_and_game_use_proof",
-  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
   "groups": [
     {
       "name": "bank_screen_strips",
       "physical_bytes": 89046,
       "ranges": 14,
+      "original_disk_ranges": [
+        {
+          "slot": 33,
+          "file_offset": 0,
+          "disk_offset": 390656,
+          "bytes": 7314,
+          "path": "Source/Resources/33_BANK0/StripsPrefix.asm"
+        },
+        {
+          "slot": 33,
+          "file_offset": 7744,
+          "disk_offset": 398400,
+          "bytes": 8640,
+          "path": "Source/Resources/33_BANK0/StripsSuffix.asm"
+        },
+        {
+          "slot": 34,
+          "file_offset": 0,
+          "disk_offset": 407040,
+          "bytes": 7422,
+          "path": "Source/Resources/34_BANK1/StripsPrefix.asm"
+        },
+        {
+          "slot": 34,
+          "file_offset": 9178,
+          "disk_offset": 416218,
+          "bytes": 7206,
+          "path": "Source/Resources/34_BANK1/StripsSuffix.asm"
+        },
+        {
+          "slot": 35,
+          "file_offset": 0,
+          "disk_offset": 423424,
+          "bytes": 7350,
+          "path": "Source/Resources/35_BANK2/StripsPrefix.asm"
+        },
+        {
+          "slot": 35,
+          "file_offset": 9262,
+          "disk_offset": 432686,
+          "bytes": 7122,
+          "path": "Source/Resources/35_BANK2/StripsSuffix.asm"
+        },
+        {
+          "slot": 36,
+          "file_offset": 0,
+          "disk_offset": 439808,
+          "bytes": 7014,
+          "path": "Source/Resources/36_BANK3/StripsPrefix.asm"
+        },
+        {
+          "slot": 36,
+          "file_offset": 8734,
+          "disk_offset": 448542,
+          "bytes": 7650,
+          "path": "Source/Resources/36_BANK3/StripsSuffix.asm"
+        },
+        {
+          "slot": 37,
+          "file_offset": 0,
+          "disk_offset": 456192,
+          "bytes": 6990,
+          "path": "Source/Resources/37_BANK4/StripsPrefix.asm"
+        },
+        {
+          "slot": 37,
+          "file_offset": 8734,
+          "disk_offset": 464926,
+          "bytes": 1086,
+          "path": "Source/Resources/37_BANK4/StripsAdditional.asm"
+        },
+        {
+          "slot": 37,
+          "file_offset": 10144,
+          "disk_offset": 466336,
+          "bytes": 6240,
+          "path": "Source/Resources/37_BANK4/StripsSuffix.asm"
+        },
+        {
+          "slot": 38,
+          "file_offset": 0,
+          "disk_offset": 472576,
+          "bytes": 7446,
+          "path": "Source/Resources/38_BANK5/StripsPrefix.asm"
+        },
+        {
+          "slot": 38,
+          "file_offset": 8734,
+          "disk_offset": 481310,
+          "bytes": 1086,
+          "path": "Source/Resources/38_BANK5/StripsAdditional.asm"
+        },
+        {
+          "slot": 38,
+          "file_offset": 9904,
+          "disk_offset": 482480,
+          "bytes": 6480,
+          "path": "Source/Resources/38_BANK5/StripsSuffix.asm"
+        }
+      ],
       "source_paths": [
         "Source/Resources/33_BANK0/StripsPrefix.asm",
         "Source/Resources/33_BANK0/StripsSuffix.asm",
@@ -77,6 +177,22 @@
       "name": "bank_partial_strip_copies",
       "physical_bytes": 408,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 37,
+          "file_offset": 9820,
+          "disk_offset": 466012,
+          "bytes": 324,
+          "path": "Source/Resources/37_BANK4/PartialStripCopy.asm"
+        },
+        {
+          "slot": 38,
+          "file_offset": 9820,
+          "disk_offset": 482396,
+          "bytes": 84,
+          "path": "Source/Resources/38_BANK5/PartialStripCopy.asm"
+        }
+      ],
       "source_paths": [
         "Source/Resources/37_BANK4/PartialStripCopy.asm",
         "Source/Resources/38_BANK5/PartialStripCopy.asm"
@@ -111,6 +227,36 @@
       "name": "bank_archive_route_copies",
       "physical_bytes": 1200,
       "ranges": 4,
+      "original_disk_ranges": [
+        {
+          "slot": 34,
+          "file_offset": 7698,
+          "disk_offset": 414738,
+          "bytes": 100,
+          "path": "Source/Resources/34_BANK1/ArchiveRouteCopies.asm"
+        },
+        {
+          "slot": 35,
+          "file_offset": 7698,
+          "disk_offset": 431122,
+          "bytes": 200,
+          "path": "Source/Resources/35_BANK2/ArchiveRouteCopies.asm"
+        },
+        {
+          "slot": 37,
+          "file_offset": 7698,
+          "disk_offset": 463890,
+          "bytes": 400,
+          "path": "Source/Resources/37_BANK4/ArchiveRouteCopies.asm"
+        },
+        {
+          "slot": 38,
+          "file_offset": 7698,
+          "disk_offset": 480274,
+          "bytes": 500,
+          "path": "Source/Resources/38_BANK5/ArchiveRouteCopies.asm"
+        }
+      ],
       "source_paths": [
         "Source/Resources/34_BANK1/ArchiveRouteCopies.asm",
         "Source/Resources/35_BANK2/ArchiveRouteCopies.asm",
@@ -159,6 +305,50 @@
       "name": "bank_strip_staging_tails",
       "physical_bytes": 528,
       "ranges": 6,
+      "original_disk_ranges": [
+        {
+          "slot": 33,
+          "file_offset": 7314,
+          "disk_offset": 397970,
+          "bytes": 81,
+          "path": "Source/Resources/33_BANK0/StripStagingTail.bin"
+        },
+        {
+          "slot": 34,
+          "file_offset": 7422,
+          "disk_offset": 414462,
+          "bytes": 75,
+          "path": "Source/Resources/34_BANK1/StripStagingTail.bin"
+        },
+        {
+          "slot": 35,
+          "file_offset": 7350,
+          "disk_offset": 430774,
+          "bytes": 81,
+          "path": "Source/Resources/35_BANK2/StripStagingTail.bin"
+        },
+        {
+          "slot": 36,
+          "file_offset": 7014,
+          "disk_offset": 446822,
+          "bytes": 111,
+          "path": "Source/Resources/36_BANK3/StripStagingTail.bin"
+        },
+        {
+          "slot": 37,
+          "file_offset": 6990,
+          "disk_offset": 463182,
+          "bytes": 105,
+          "path": "Source/Resources/37_BANK4/StripStagingTail.bin"
+        },
+        {
+          "slot": 38,
+          "file_offset": 7446,
+          "disk_offset": 480022,
+          "bytes": 75,
+          "path": "Source/Resources/38_BANK5/StripStagingTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Resources/33_BANK0/StripStagingTail.bin",
         "Source/Resources/34_BANK1/StripStagingTail.bin",
@@ -221,6 +411,43 @@
       "name": "bank_archive_tile_copies",
       "physical_bytes": 1524,
       "ranges": 5,
+      "original_disk_ranges": [
+        {
+          "slot": 33,
+          "file_offset": 7395,
+          "disk_offset": 398051,
+          "bytes": 276,
+          "path": "Source/Resources/33_BANK0/ArchiveTileLayerCopy.bin"
+        },
+        {
+          "slot": 34,
+          "file_offset": 7497,
+          "disk_offset": 414537,
+          "bytes": 201,
+          "path": "Source/Resources/34_BANK1/ArchiveTileLayerCopy.bin"
+        },
+        {
+          "slot": 35,
+          "file_offset": 7431,
+          "disk_offset": 430855,
+          "bytes": 267,
+          "path": "Source/Resources/35_BANK2/ArchiveTileLayerCopy.bin"
+        },
+        {
+          "slot": 37,
+          "file_offset": 7095,
+          "disk_offset": 463287,
+          "bytes": 603,
+          "path": "Source/Resources/37_BANK4/ArchiveTileLayerCopy.bin"
+        },
+        {
+          "slot": 38,
+          "file_offset": 7521,
+          "disk_offset": 480097,
+          "bytes": 177,
+          "path": "Source/Resources/38_BANK5/ArchiveTileLayerCopy.bin"
+        }
+      ],
       "source_paths": [
         "Source/Resources/33_BANK0/ArchiveTileLayerCopy.bin",
         "Source/Resources/34_BANK1/ArchiveTileLayerCopy.bin",
@@ -276,6 +503,15 @@
       "name": "scene1_pixel_planes",
       "physical_bytes": 18676,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 30,
+          "file_offset": 0,
+          "disk_offset": 358144,
+          "bytes": 18676,
+          "path": "Source/Resources/30_scene1po/PixelPairs.bin"
+        }
+      ],
       "source_paths": [
         "Source/Resources/30_scene1po/PixelPairs.bin"
       ],
@@ -303,6 +539,15 @@
       "name": "embedded_author_notes",
       "physical_bytes": 3729,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 20847,
+          "disk_offset": 257135,
+          "bytes": 3729,
+          "path": "Source/Resources/17_ACTION/EmbeddedAuthorNotes.bin"
+        }
+      ],
       "source_paths": [
         "Source/Resources/17_ACTION/EmbeddedAuthorNotes.bin"
       ],
@@ -314,6 +559,120 @@
       "name": "allocated_sector_suffixes",
       "physical_bytes": 2558,
       "ranges": 16,
+      "original_disk_ranges": [
+        {
+          "slot": 5,
+          "file_offset": 3864,
+          "disk_offset": 130328,
+          "bytes": 232,
+          "path": "Source/Resources/05_LANG/AfterMarketScript.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 15978,
+          "disk_offset": 146538,
+          "bytes": 150,
+          "path": "Source/Resources/06_D3D/AfterDescriptionText.bin"
+        },
+        {
+          "slot": 8,
+          "file_offset": 5921,
+          "disk_offset": 164385,
+          "bytes": 223,
+          "path": "Source/Resources/08_HELP/SectorTail.bin"
+        },
+        {
+          "slot": 18,
+          "file_offset": 7213,
+          "disk_offset": 284461,
+          "bytes": 211,
+          "path": "Source/Resources/18_DATAS/SectorTail.bin"
+        },
+        {
+          "slot": 19,
+          "file_offset": 8224,
+          "disk_offset": 292896,
+          "bytes": 224,
+          "path": "Source/Resources/19_3DPART/SectorTail.bin"
+        },
+        {
+          "slot": 21,
+          "file_offset": 3784,
+          "disk_offset": 308168,
+          "bytes": 56,
+          "path": "Source/Resources/21_VOXAL/SectorTail.bin"
+        },
+        {
+          "slot": 22,
+          "file_offset": 6878,
+          "disk_offset": 315102,
+          "bytes": 34,
+          "path": "Source/Resources/22_CONTROL0/SectorTail.bin"
+        },
+        {
+          "slot": 23,
+          "file_offset": 6474,
+          "disk_offset": 321610,
+          "bytes": 182,
+          "path": "Source/Resources/23_CONTROL/SectorTail.bin"
+        },
+        {
+          "slot": 24,
+          "file_offset": 10580,
+          "disk_offset": 332372,
+          "bytes": 172,
+          "path": "Source/Resources/24_OBJECT3D/SectorTail.bin"
+        },
+        {
+          "slot": 29,
+          "file_offset": 19114,
+          "disk_offset": 358058,
+          "bytes": 86,
+          "path": "Source/Resources/29_FINALF/SectorTail.bin"
+        },
+        {
+          "slot": 30,
+          "file_offset": 18676,
+          "disk_offset": 376820,
+          "bytes": 12,
+          "path": "Source/Resources/30_scene1po/SectorTail.bin"
+        },
+        {
+          "slot": 39,
+          "file_offset": 3076,
+          "disk_offset": 492036,
+          "bytes": 252,
+          "path": "Source/Resources/39_BAR/CatalogueTail.asm"
+        },
+        {
+          "slot": 40,
+          "file_offset": 16268,
+          "disk_offset": 508556,
+          "bytes": 116,
+          "path": "Source/Resources/40_BD0/SectorTail.bin"
+        },
+        {
+          "slot": 41,
+          "file_offset": 16152,
+          "disk_offset": 524824,
+          "bytes": 232,
+          "path": "Source/Resources/41_BD1/SectorTail.bin"
+        },
+        {
+          "slot": 42,
+          "file_offset": 16248,
+          "disk_offset": 541304,
+          "bytes": 136,
+          "path": "Source/Resources/42_BD2/SectorTail.bin"
+        },
+        {
+          "slot": 43,
+          "file_offset": 12048,
+          "disk_offset": 553488,
+          "bytes": 240,
+          "path": "Source/Resources/43_BD3/SectorTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Resources/05_LANG/AfterMarketScript.bin",
         "Source/Resources/06_D3D/AfterDescriptionText.bin",
@@ -340,6 +699,22 @@
       "name": "news_and_order_records",
       "physical_bytes": 71,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 15425,
+          "disk_offset": 251713,
+          "bytes": 7,
+          "path": "Source/Action/Data/NewsState.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 15432,
+          "disk_offset": 251720,
+          "bytes": 64,
+          "path": "Source/Action/Data/DeliveryOrders.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/NewsState.asm",
         "Source/Action/Data/DeliveryOrders.asm"
@@ -352,6 +727,57 @@
       "name": "station_news_transfer",
       "physical_bytes": 42,
       "ranges": 7,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 14528,
+          "disk_offset": 100032,
+          "bytes": 6,
+          "path": "Source/Station/Data/NewsTransfer.asm"
+        },
+        {
+          "slot": 11,
+          "file_offset": 133,
+          "disk_offset": 233349,
+          "bytes": 6,
+          "path": "Source/Resources/11_SAVE1/NewsTransfer.asm"
+        },
+        {
+          "slot": 12,
+          "file_offset": 133,
+          "disk_offset": 233861,
+          "bytes": 6,
+          "path": "Source/Resources/12_SAVE2/NewsTransfer.asm"
+        },
+        {
+          "slot": 13,
+          "file_offset": 133,
+          "disk_offset": 234373,
+          "bytes": 6,
+          "path": "Source/Resources/13_SAVE3/NewsTransfer.asm"
+        },
+        {
+          "slot": 14,
+          "file_offset": 133,
+          "disk_offset": 234885,
+          "bytes": 6,
+          "path": "Source/Resources/14_SAVE4/NewsTransfer.asm"
+        },
+        {
+          "slot": 15,
+          "file_offset": 133,
+          "disk_offset": 235397,
+          "bytes": 6,
+          "path": "Source/Resources/15_SAVE5/NewsTransfer.asm"
+        },
+        {
+          "slot": 16,
+          "file_offset": 133,
+          "disk_offset": 235909,
+          "bytes": 6,
+          "path": "Source/Resources/16_SAVE0/NewsTransfer.asm"
+        }
+      ],
       "source_paths": [
         "Source/Station/Data/NewsTransfer.asm",
         "Source/Resources/11_SAVE1/NewsTransfer.asm",
@@ -369,6 +795,22 @@
       "name": "station_detached_text",
       "physical_bytes": 458,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 32996,
+          "disk_offset": 118500,
+          "bytes": 382,
+          "path": "Source/Station/Resources/SubscriberSystemRows.bin"
+        },
+        {
+          "slot": 4,
+          "file_offset": 36966,
+          "disk_offset": 122470,
+          "bytes": 76,
+          "path": "Source/Station/Resources/FuelAndDeliveryLabels.bin"
+        }
+      ],
       "source_paths": [
         "Source/Station/Resources/SubscriberSystemRows.bin",
         "Source/Station/Resources/FuelAndDeliveryLabels.bin"
@@ -381,6 +823,57 @@
       "name": "object3d_tail_packets",
       "physical_bytes": 1259,
       "ranges": 7,
+      "original_disk_ranges": [
+        {
+          "slot": 24,
+          "file_offset": 9321,
+          "disk_offset": 331113,
+          "bytes": 182,
+          "path": "Source/Action/Data/ModelSt16.asm"
+        },
+        {
+          "slot": 24,
+          "file_offset": 9503,
+          "disk_offset": 331295,
+          "bytes": 162,
+          "path": "Source/Action/Data/ModelStPirat.asm"
+        },
+        {
+          "slot": 24,
+          "file_offset": 9665,
+          "disk_offset": 331457,
+          "bytes": 170,
+          "path": "Source/Action/Data/ModelPrison.asm"
+        },
+        {
+          "slot": 24,
+          "file_offset": 9835,
+          "disk_offset": 331627,
+          "bytes": 156,
+          "path": "Source/Action/Data/ModelStU1.asm"
+        },
+        {
+          "slot": 24,
+          "file_offset": 9991,
+          "disk_offset": 331783,
+          "bytes": 164,
+          "path": "Source/Action/Data/ModelStScince.asm"
+        },
+        {
+          "slot": 24,
+          "file_offset": 10155,
+          "disk_offset": 331947,
+          "bytes": 174,
+          "path": "Source/Action/Data/ModelStU2.asm"
+        },
+        {
+          "slot": 24,
+          "file_offset": 10329,
+          "disk_offset": 332121,
+          "bytes": 251,
+          "path": "Source/Action/Data/ModelGipPl.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/ModelSt16.asm",
         "Source/Action/Data/ModelStPirat.asm",
@@ -398,6 +891,15 @@
       "name": "object3d_tail_pointer_pairs",
       "physical_bytes": 28,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 16128,
+          "disk_offset": 252416,
+          "bytes": 28,
+          "path": "Source/Action/Data/TailModelPointers.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/TailModelPointers.asm"
       ],
@@ -409,6 +911,15 @@
       "name": "preview_root_samples",
       "physical_bytes": 256,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 6,
+          "file_offset": 1280,
+          "disk_offset": 131840,
+          "bytes": 256,
+          "path": "Source/D3D/Data/PreviewRootSamples.asm"
+        }
+      ],
       "source_paths": [
         "Source/D3D/Data/PreviewRootSamples.asm"
       ],
@@ -420,6 +931,225 @@
       "name": "action_extra_polygon_pairs",
       "physical_bytes": 175,
       "ranges": 31,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 11274,
+          "disk_offset": 247562,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenLeft0.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11290,
+          "disk_offset": 247578,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenRight0.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11306,
+          "disk_offset": 247594,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenLeft1.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11322,
+          "disk_offset": 247610,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenRight1.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11338,
+          "disk_offset": 247626,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenLeft2.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11354,
+          "disk_offset": 247642,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenRight2.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11370,
+          "disk_offset": 247658,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenLeft3.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11386,
+          "disk_offset": 247674,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenRight3.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11402,
+          "disk_offset": 247690,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenLeft4.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11418,
+          "disk_offset": 247706,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenRight4.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11434,
+          "disk_offset": 247722,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenLeft5.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11450,
+          "disk_offset": 247738,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenRight5.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11466,
+          "disk_offset": 247754,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenLeft6.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11482,
+          "disk_offset": 247770,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenRight6.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11498,
+          "disk_offset": 247786,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenLeft7.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11514,
+          "disk_offset": 247802,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/EvenRight7.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11530,
+          "disk_offset": 247818,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddLeft0.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11546,
+          "disk_offset": 247834,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddRight0.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11566,
+          "disk_offset": 247854,
+          "bytes": 2,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddLeft1.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11611,
+          "disk_offset": 247899,
+          "bytes": 1,
+          "path": "Source/Action/Resources/OddRightPhase2Mode5Or.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11612,
+          "disk_offset": 247900,
+          "bytes": 4,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddRight2.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11626,
+          "disk_offset": 247914,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddLeft3.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11642,
+          "disk_offset": 247930,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddRight3.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11658,
+          "disk_offset": 247946,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddLeft4.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11674,
+          "disk_offset": 247962,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddRight4.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11690,
+          "disk_offset": 247978,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddLeft5.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11706,
+          "disk_offset": 247994,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddRight5.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11722,
+          "disk_offset": 248010,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddLeft6.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11738,
+          "disk_offset": 248026,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddRight6.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11754,
+          "disk_offset": 248042,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddLeft7.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 11770,
+          "disk_offset": 248058,
+          "bytes": 6,
+          "path": "Source/Action/Data/PolygonExtraMasks/OddRight7.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/PolygonExtraMasks/EvenLeft0.asm",
         "Source/Action/Data/PolygonExtraMasks/EvenRight0.asm",
@@ -461,6 +1191,15 @@
       "name": "bd2_mask_pixel_tail",
       "physical_bytes": 720,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 42,
+          "file_offset": 15528,
+          "disk_offset": 540584,
+          "bytes": 720,
+          "path": "Source/Resources/42_BD2/UnindexedMaskPixelPairs.bin"
+        }
+      ],
       "source_paths": [
         "Source/Resources/42_BD2/UnindexedMaskPixelPairs.bin"
       ],
@@ -488,6 +1227,29 @@
       "name": "action_transferred_context",
       "physical_bytes": 252,
       "ranges": 3,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 15499,
+          "disk_offset": 251787,
+          "bytes": 193,
+          "path": "Source/Action/Data/ContextMapAndOptions.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 15746,
+          "disk_offset": 252034,
+          "bytes": 30,
+          "path": "Source/Action/Data/ContextControlPairs.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 15776,
+          "disk_offset": 252064,
+          "bytes": 29,
+          "path": "Source/Action/Resources/InitialTransferredContextTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/ContextMapAndOptions.asm",
         "Source/Action/Data/ContextControlPairs.asm",
@@ -501,6 +1263,22 @@
       "name": "action_transferred_player_fields",
       "physical_bytes": 4,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 15307,
+          "disk_offset": 251595,
+          "bytes": 2,
+          "path": "Source/Action/Data/PlayerIndices.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 15312,
+          "disk_offset": 251600,
+          "bytes": 2,
+          "path": "Source/Action/Data/PlayerMoney.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/PlayerIndices.asm",
         "Source/Action/Data/PlayerMoney.asm"
@@ -513,6 +1291,57 @@
       "name": "station_save_transfer_trailers",
       "physical_bytes": 203,
       "ranges": 7,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 14878,
+          "disk_offset": 100382,
+          "bytes": 29,
+          "path": "Source/Station/Resources/InitialTransferTrailer.bin"
+        },
+        {
+          "slot": 11,
+          "file_offset": 483,
+          "disk_offset": 233699,
+          "bytes": 29,
+          "path": "Source/Resources/11_SAVE1/InitialTransferTrailer.bin"
+        },
+        {
+          "slot": 12,
+          "file_offset": 483,
+          "disk_offset": 234211,
+          "bytes": 29,
+          "path": "Source/Resources/12_SAVE2/InitialTransferTrailer.bin"
+        },
+        {
+          "slot": 13,
+          "file_offset": 483,
+          "disk_offset": 234723,
+          "bytes": 29,
+          "path": "Source/Resources/13_SAVE3/InitialTransferTrailer.bin"
+        },
+        {
+          "slot": 14,
+          "file_offset": 483,
+          "disk_offset": 235235,
+          "bytes": 29,
+          "path": "Source/Resources/14_SAVE4/InitialTransferTrailer.bin"
+        },
+        {
+          "slot": 15,
+          "file_offset": 483,
+          "disk_offset": 235747,
+          "bytes": 29,
+          "path": "Source/Resources/15_SAVE5/InitialTransferTrailer.bin"
+        },
+        {
+          "slot": 16,
+          "file_offset": 483,
+          "disk_offset": 236259,
+          "bytes": 29,
+          "path": "Source/Resources/16_SAVE0/InitialTransferTrailer.bin"
+        }
+      ],
       "source_paths": [
         "Source/Station/Resources/InitialTransferTrailer.bin",
         "Source/Resources/11_SAVE1/InitialTransferTrailer.bin",
@@ -530,6 +1359,57 @@
       "name": "station_order_compatible_slots",
       "physical_bytes": 336,
       "ranges": 7,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 14534,
+          "disk_offset": 100038,
+          "bytes": 48,
+          "path": "Source/Station/Data/OrderCompatibleSlots.asm"
+        },
+        {
+          "slot": 11,
+          "file_offset": 139,
+          "disk_offset": 233355,
+          "bytes": 48,
+          "path": "Source/Resources/11_SAVE1/OrderCompatibleSlots.asm"
+        },
+        {
+          "slot": 12,
+          "file_offset": 139,
+          "disk_offset": 233867,
+          "bytes": 48,
+          "path": "Source/Resources/12_SAVE2/OrderCompatibleSlots.asm"
+        },
+        {
+          "slot": 13,
+          "file_offset": 139,
+          "disk_offset": 234379,
+          "bytes": 48,
+          "path": "Source/Resources/13_SAVE3/OrderCompatibleSlots.asm"
+        },
+        {
+          "slot": 14,
+          "file_offset": 139,
+          "disk_offset": 234891,
+          "bytes": 48,
+          "path": "Source/Resources/14_SAVE4/OrderCompatibleSlots.asm"
+        },
+        {
+          "slot": 15,
+          "file_offset": 139,
+          "disk_offset": 235403,
+          "bytes": 48,
+          "path": "Source/Resources/15_SAVE5/OrderCompatibleSlots.asm"
+        },
+        {
+          "slot": 16,
+          "file_offset": 139,
+          "disk_offset": 235915,
+          "bytes": 48,
+          "path": "Source/Resources/16_SAVE0/OrderCompatibleSlots.asm"
+        }
+      ],
       "source_paths": [
         "Source/Station/Data/OrderCompatibleSlots.asm",
         "Source/Resources/11_SAVE1/OrderCompatibleSlots.asm",
@@ -547,6 +1427,15 @@
       "name": "control_legacy_context_prefix",
       "physical_bytes": 13,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 23,
+          "file_offset": 315,
+          "disk_offset": 315451,
+          "bytes": 13,
+          "path": "Source/Controls/Resources/LegacyContextPrefix.bin"
+        }
+      ],
       "source_paths": [
         "Source/Controls/Resources/LegacyContextPrefix.bin"
       ],
@@ -558,6 +1447,15 @@
       "name": "control_archived_reset_context_tail",
       "physical_bytes": 109,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 23,
+          "file_offset": 336,
+          "disk_offset": 315472,
+          "bytes": 109,
+          "path": "Source/Controls/Resources/LegacyResetContextTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Controls/Resources/LegacyResetContextTail.bin"
       ],
@@ -569,6 +1467,15 @@
       "name": "control_archived_reset_revised_header",
       "physical_bytes": 8,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 23,
+          "file_offset": 328,
+          "disk_offset": 315464,
+          "bytes": 8,
+          "path": "Source/Controls/Resources/LegacyResetRevisedHeader.bin"
+        }
+      ],
       "source_paths": [
         "Source/Controls/Resources/LegacyResetRevisedHeader.bin"
       ],
@@ -580,6 +1487,15 @@
       "name": "voxel_teleport_resource_tail",
       "physical_bytes": 832,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 20,
+          "file_offset": 8640,
+          "disk_offset": 301760,
+          "bytes": 832,
+          "path": "Source/Voxel/Resources/TeleportResourceTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Voxel/Resources/TeleportResourceTail.bin"
       ],
@@ -591,6 +1507,99 @@
       "name": "d3d_authored_reserves",
       "physical_bytes": 305,
       "ranges": 13,
+      "original_disk_ranges": [
+        {
+          "slot": 6,
+          "file_offset": 515,
+          "disk_offset": 131075,
+          "bytes": 9,
+          "path": "Source/D3D/Resources/ScenePageAfterSeed.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 545,
+          "disk_offset": 131105,
+          "bytes": 10,
+          "path": "Source/D3D/Resources/ScenePageAfterAngles.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 561,
+          "disk_offset": 131121,
+          "bytes": 10,
+          "path": "Source/D3D/Resources/ScenePageAfterClipFirst.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 577,
+          "disk_offset": 131137,
+          "bytes": 10,
+          "path": "Source/D3D/Resources/ScenePageAfterClipSecond.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 593,
+          "disk_offset": 131153,
+          "bytes": 10,
+          "path": "Source/D3D/Resources/ScenePageAfterCorners.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 609,
+          "disk_offset": 131169,
+          "bytes": 10,
+          "path": "Source/D3D/Resources/ScenePageAfterLineCoords.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 625,
+          "disk_offset": 131185,
+          "bytes": 10,
+          "path": "Source/D3D/Resources/ScenePageAfterEdgeMode.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 636,
+          "disk_offset": 131196,
+          "bytes": 96,
+          "path": "Source/D3D/Resources/ScenePageBeforeClipProducts.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 736,
+          "disk_offset": 131296,
+          "bytes": 10,
+          "path": "Source/D3D/Resources/ScenePageBetweenTopBottom.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 752,
+          "disk_offset": 131312,
+          "bytes": 10,
+          "path": "Source/D3D/Resources/ScenePageBetweenLeftRight.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 2044,
+          "disk_offset": 132604,
+          "bytes": 4,
+          "path": "Source/D3D/Resources/QueuePageTail.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 3530,
+          "disk_offset": 134090,
+          "bytes": 54,
+          "path": "Source/D3D/Resources/PreviewObjectRecordTail.bin"
+        },
+        {
+          "slot": 6,
+          "file_offset": 3586,
+          "disk_offset": 134146,
+          "bytes": 62,
+          "path": "Source/D3D/Resources/PreviewObjectEndTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/D3D/Resources/ScenePageAfterSeed.bin",
         "Source/D3D/Resources/ScenePageAfterAngles.bin",
@@ -614,6 +1623,15 @@
       "name": "object3d_authored_target_tail",
       "physical_bytes": 4,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 24,
+          "file_offset": 6326,
+          "disk_offset": 328118,
+          "bytes": 4,
+          "path": "Source/Action/Resources/TargetModelTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Action/Resources/TargetModelTail.bin"
       ],
@@ -625,6 +1643,15 @@
       "name": "control0_authored_dot_buffer_tail",
       "physical_bytes": 186,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 22,
+          "file_offset": 1350,
+          "disk_offset": 309574,
+          "bytes": 186,
+          "path": "Source/Controls/Resources/DotBufferPageTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Controls/Resources/DotBufferPageTail.bin"
       ],
@@ -636,6 +1663,22 @@
       "name": "control0_authored_star_workspace",
       "physical_bytes": 24,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 22,
+          "file_offset": 6491,
+          "disk_offset": 314715,
+          "bytes": 4,
+          "path": "Source/Controls/Resources/ArchivedTxtrPair.bin"
+        },
+        {
+          "slot": 22,
+          "file_offset": 6556,
+          "disk_offset": 314780,
+          "bytes": 20,
+          "path": "Source/Controls/Resources/SmallMaskBufferTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Controls/Resources/ArchivedTxtrPair.bin",
         "Source/Controls/Resources/SmallMaskBufferTail.bin"
@@ -648,6 +1691,15 @@
       "name": "action_authored_object_buffer_tail",
       "physical_bytes": 5,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 16407,
+          "disk_offset": 252695,
+          "bytes": 5,
+          "path": "Source/Action/Resources/ObjectStreamBufferTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Action/Resources/ObjectStreamBufferTail.bin"
       ],
@@ -659,6 +1711,22 @@
       "name": "action_authored_render_page_tails",
       "physical_bytes": 60,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 11976,
+          "disk_offset": 248264,
+          "bytes": 56,
+          "path": "Source/Action/Resources/ProjectedPointsPageTail.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 12284,
+          "disk_offset": 248572,
+          "bytes": 4,
+          "path": "Source/Action/Resources/RenderQueuePageTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Action/Resources/ProjectedPointsPageTail.bin",
         "Source/Action/Resources/RenderQueuePageTail.bin"
@@ -671,6 +1739,15 @@
       "name": "action_authored_eye_state",
       "physical_bytes": 9,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 15256,
+          "disk_offset": 251544,
+          "bytes": 9,
+          "path": "Source/Action/Data/ArchivedEyeState.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/ArchivedEyeState.asm"
       ],
@@ -682,6 +1759,15 @@
       "name": "action_authored_spawn_chances",
       "physical_bytes": 10,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 15283,
+          "disk_offset": 251571,
+          "bytes": 10,
+          "path": "Source/Action/Data/ArchivedSpawnChances.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/ArchivedSpawnChances.asm"
       ],
@@ -693,6 +1779,15 @@
       "name": "lang_authored_assignment_buffer_tail",
       "physical_bytes": 10,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 5,
+          "file_offset": 2693,
+          "disk_offset": 129157,
+          "bytes": 10,
+          "path": "Source/Text/Resources/AssignmentBufferTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Text/Resources/AssignmentBufferTail.bin"
       ],
@@ -704,6 +1799,15 @@
       "name": "station_authored_job_list",
       "physical_bytes": 160,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 14178,
+          "disk_offset": 99682,
+          "bytes": 160,
+          "path": "Source/Station/Data/ArchivedJobList.asm"
+        }
+      ],
       "source_paths": [
         "Source/Station/Data/ArchivedJobList.asm"
       ],
@@ -715,6 +1819,22 @@
       "name": "station_authored_market_tables",
       "physical_bytes": 91,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 13532,
+          "disk_offset": 99036,
+          "bytes": 30,
+          "path": "Source/Station/Data/MarketCategories.asm"
+        },
+        {
+          "slot": 4,
+          "file_offset": 13592,
+          "disk_offset": 99096,
+          "bytes": 61,
+          "path": "Source/Station/Data/MarketRules.asm"
+        }
+      ],
       "source_paths": [
         "Source/Station/Data/MarketCategories.asm",
         "Source/Station/Data/MarketRules.asm"
@@ -727,6 +1847,15 @@
       "name": "detached_basic_number",
       "physical_bytes": 12,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 3,
+          "file_offset": 132,
+          "disk_offset": 74116,
+          "bytes": 12,
+          "path": "Source/Basic/Data/DetachedSectorNumber.asm"
+        }
+      ],
       "source_paths": [
         "Source/Basic/Data/DetachedSectorNumber.asm"
       ],
@@ -738,6 +1867,15 @@
       "name": "object_stream_extended_tail",
       "physical_bytes": 13,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 16394,
+          "disk_offset": 252682,
+          "bytes": 13,
+          "path": "Source/Action/Resources/InitialObjectStreamExtendedTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Action/Resources/InitialObjectStreamExtendedTail.bin"
       ],
@@ -749,6 +1887,15 @@
       "name": "detached_spawn_model_pairs",
       "physical_bytes": 16,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 7557,
+          "disk_offset": 243845,
+          "bytes": 16,
+          "path": "Source/Action/Data/DetachedSpawnModelChoices.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/DetachedSpawnModelChoices.asm"
       ],
@@ -760,6 +1907,15 @@
       "name": "station_script_fields",
       "physical_bytes": 29,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 14907,
+          "disk_offset": 100411,
+          "bytes": 29,
+          "path": "Source/Station/Data/ScriptFields.asm"
+        }
+      ],
       "source_paths": [
         "Source/Station/Data/ScriptFields.asm"
       ],
@@ -771,6 +1927,15 @@
       "name": "detached_basic_line_suffix",
       "physical_bytes": 9,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 3,
+          "file_offset": 123,
+          "disk_offset": 74107,
+          "bytes": 9,
+          "path": "Source/Basic/Data/DetachedLineSuffix.asm"
+        }
+      ],
       "source_paths": [
         "Source/Basic/Data/DetachedLineSuffix.asm"
       ],
@@ -782,6 +1947,15 @@
       "name": "basic_first_sector_buffer_tail",
       "physical_bytes": 112,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 3,
+          "file_offset": 144,
+          "disk_offset": 74128,
+          "bytes": 112,
+          "path": "Source/Resources/03_AWAKEN/FirstSectorBufferTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Resources/03_AWAKEN/FirstSectorBufferTail.bin"
       ],
@@ -839,6 +2013,15 @@
       "name": "station_conditional_rebuild_shift_tail",
       "physical_bytes": 34,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 38074,
+          "disk_offset": 123578,
+          "bytes": 34,
+          "path": "Source/Station/Resources/InitialConditionalRebuildShiftTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Station/Resources/InitialConditionalRebuildShiftTail.bin"
       ],
@@ -850,6 +2033,295 @@
       "name": "action_noise_irq_aliases",
       "physical_bytes": 41,
       "ranges": 41,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 39457,
+          "disk_offset": 275745,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFA21.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 39463,
+          "disk_offset": 275751,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFA27.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 39520,
+          "disk_offset": 275808,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFA60.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40193,
+          "disk_offset": 276481,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD01.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40196,
+          "disk_offset": 276484,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD04.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40199,
+          "disk_offset": 276487,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD07.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40202,
+          "disk_offset": 276490,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD0A.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40206,
+          "disk_offset": 276494,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD0E.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40212,
+          "disk_offset": 276500,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD14.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40253,
+          "disk_offset": 276541,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD3D.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40256,
+          "disk_offset": 276544,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD40.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40259,
+          "disk_offset": 276547,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD43.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40269,
+          "disk_offset": 276557,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD4D.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40285,
+          "disk_offset": 276573,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD5D.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40291,
+          "disk_offset": 276579,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD63.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40316,
+          "disk_offset": 276604,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD7C.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40322,
+          "disk_offset": 276610,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD82.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40348,
+          "disk_offset": 276636,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD9C.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40351,
+          "disk_offset": 276639,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFD9F.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40357,
+          "disk_offset": 276645,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFDA5.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40363,
+          "disk_offset": 276651,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFDAB.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40379,
+          "disk_offset": 276667,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFDBB.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40414,
+          "disk_offset": 276702,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFDDE.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40484,
+          "disk_offset": 276772,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFE24.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40490,
+          "disk_offset": 276778,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFE2A.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40543,
+          "disk_offset": 276831,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFE5F.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40547,
+          "disk_offset": 276835,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFE63.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40549,
+          "disk_offset": 276837,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFE65.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40575,
+          "disk_offset": 276863,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFE7F.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40581,
+          "disk_offset": 276869,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFE85.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40606,
+          "disk_offset": 276894,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFE9E.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40638,
+          "disk_offset": 276926,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFEBE.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40660,
+          "disk_offset": 276948,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFED4.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40666,
+          "disk_offset": 276954,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFEDA.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40705,
+          "disk_offset": 276993,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFF01.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40711,
+          "disk_offset": 276999,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFF07.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40723,
+          "disk_offset": 277011,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFF13.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40767,
+          "disk_offset": 277055,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFF3F.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40768,
+          "disk_offset": 277056,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFF40.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40773,
+          "disk_offset": 277061,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFF45.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40830,
+          "disk_offset": 277118,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialNoiseIrqByteFF7E.bin"
+        }
+      ],
       "source_paths": [
         "Source/Action/Resources/InitialNoiseIrqByteFA21.bin",
         "Source/Action/Resources/InitialNoiseIrqByteFA27.bin",
@@ -901,6 +2373,22 @@
       "name": "action_archived_body_and_speed",
       "physical_bytes": 2,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 3002,
+          "disk_offset": 239290,
+          "bytes": 1,
+          "path": "Source/Action/Resources/LegacyBodyIndexLoad.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 15497,
+          "disk_offset": 251785,
+          "bytes": 1,
+          "path": "Source/Action/Resources/InitialArchivedSkimmerSpeed.bin"
+        }
+      ],
       "source_paths": [
         "Source/Action/Resources/LegacyBodyIndexLoad.bin",
         "Source/Action/Resources/InitialArchivedSkimmerSpeed.bin"
@@ -913,6 +2401,22 @@
       "name": "action_archived_player_panel",
       "physical_bytes": 5,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 18317,
+          "disk_offset": 254605,
+          "bytes": 2,
+          "path": "Source/Action/Data/PlayerPanelWord.asm"
+        },
+        {
+          "slot": 17,
+          "file_offset": 18321,
+          "disk_offset": 254609,
+          "bytes": 3,
+          "path": "Source/Action/Data/PlayerPanelType.asm"
+        }
+      ],
       "source_paths": [
         "Source/Action/Data/PlayerPanelWord.asm",
         "Source/Action/Data/PlayerPanelType.asm"
@@ -925,6 +2429,22 @@
       "name": "intro_stack_sample_bytes",
       "physical_bytes": 2,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 3,
+          "file_offset": 691,
+          "disk_offset": 74675,
+          "bytes": 1,
+          "path": "Source/Intro/Data/StackSampleBefore.asm"
+        },
+        {
+          "slot": 3,
+          "file_offset": 694,
+          "disk_offset": 74678,
+          "bytes": 1,
+          "path": "Source/Intro/Data/StackSampleAfter.asm"
+        }
+      ],
       "source_paths": [
         "Source/Intro/Data/StackSampleBefore.asm",
         "Source/Intro/Data/StackSampleAfter.asm"
@@ -937,6 +2457,22 @@
       "name": "station_legacy_mission_return_pair",
       "physical_bytes": 2,
       "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 19074,
+          "disk_offset": 104578,
+          "bytes": 1,
+          "path": "Source/Station/ReturnLegacyMissionAction.asm"
+        },
+        {
+          "slot": 4,
+          "file_offset": 19075,
+          "disk_offset": 104579,
+          "bytes": 1,
+          "path": "Source/Station/ReturnLegacyMissionSelection.asm"
+        }
+      ],
       "source_paths": [
         "Source/Station/ReturnLegacyMissionAction.asm",
         "Source/Station/ReturnLegacyMissionSelection.asm"
@@ -949,6 +2485,15 @@
       "name": "station_conditional_popup_shift_tail",
       "physical_bytes": 2,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 38108,
+          "disk_offset": 123612,
+          "bytes": 2,
+          "path": "Source/Station/Resources/InitialConditionalPopupShiftTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Station/Resources/InitialConditionalPopupShiftTail.bin"
       ],
@@ -960,6 +2505,15 @@
       "name": "station_conditional_long_draw_list_tail",
       "physical_bytes": 22,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 38110,
+          "disk_offset": 123614,
+          "bytes": 22,
+          "path": "Source/Station/Resources/InitialConditionalLongDrawListTail.bin"
+        }
+      ],
       "source_paths": [
         "Source/Station/Resources/InitialConditionalLongDrawListTail.bin"
       ],
@@ -971,6 +2525,57 @@
       "name": "station_saved_quantity_alias_pair",
       "physical_bytes": 14,
       "ranges": 7,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 14596,
+          "disk_offset": 100100,
+          "bytes": 2,
+          "path": "Source/Station/Resources/SavedQuantityAliasPair.bin"
+        },
+        {
+          "slot": 11,
+          "file_offset": 201,
+          "disk_offset": 233417,
+          "bytes": 2,
+          "path": "Source/Resources/11_SAVE1/SavedQuantityAliasPair.bin"
+        },
+        {
+          "slot": 12,
+          "file_offset": 201,
+          "disk_offset": 233929,
+          "bytes": 2,
+          "path": "Source/Resources/12_SAVE2/SavedQuantityAliasPair.bin"
+        },
+        {
+          "slot": 13,
+          "file_offset": 201,
+          "disk_offset": 234441,
+          "bytes": 2,
+          "path": "Source/Resources/13_SAVE3/SavedQuantityAliasPair.bin"
+        },
+        {
+          "slot": 14,
+          "file_offset": 201,
+          "disk_offset": 234953,
+          "bytes": 2,
+          "path": "Source/Resources/14_SAVE4/SavedQuantityAliasPair.bin"
+        },
+        {
+          "slot": 15,
+          "file_offset": 201,
+          "disk_offset": 235465,
+          "bytes": 2,
+          "path": "Source/Resources/15_SAVE5/SavedQuantityAliasPair.bin"
+        },
+        {
+          "slot": 16,
+          "file_offset": 201,
+          "disk_offset": 235977,
+          "bytes": 2,
+          "path": "Source/Resources/16_SAVE0/SavedQuantityAliasPair.bin"
+        }
+      ],
       "source_paths": [
         "Source/Station/Resources/SavedQuantityAliasPair.bin",
         "Source/Resources/11_SAVE1/SavedQuantityAliasPair.bin",
@@ -988,6 +2593,15 @@
       "name": "action_object_table_alignment",
       "physical_bytes": 67,
       "ranges": 1,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 15805,
+          "disk_offset": 252093,
+          "bytes": 67,
+          "path": "Source/Action/Resources/ObjectTablePageAlignment.bin"
+        }
+      ],
       "source_paths": [
         "Source/Action/Resources/ObjectTablePageAlignment.bin"
       ],
@@ -996,6 +2610,9 @@
       "all_game_consumers_and_writers_proved": false
     }
   ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_disjoint_ranges_checked": 216,
+  "groups_with_unproved_game_use": 51,
   "archive_release_provenance": {
     "archive_sha256": "cd51aa138ee47bf7ce4d74351a1e5f56473efa967ef81e533ddb7fd3cc57eb90",
     "scl_member": "MKDEMO2.SCL",
@@ -1020,12 +2637,14 @@
       43
     ],
     "comparison_script": "Tools/Disasm/Research/CheckArchiveFighterRelease.py",
-    "comparison_script_sha256": "b5cd5c32af6ef4b1157e3525e30a17cecea777123ba5c309e8479346befb134c",
+    "comparison_script_sha256": "0981602d9587feed1e166fc4d7cf17fb066007c0b61275ca25d98f6cfdd983a3",
     "active_Awaken_entry_proved": false,
     "native_execution": false
   },
   "classified_format_or_extent_bytes_with_unproved_game_use": 123681,
+  "unclassified_ranges": 56,
   "unclassified_bytes": 4713,
+  "classified_and_unclassified_ranges_physically_disjoint": true,
   "adjacent_control_header": {
     "control_header_offset": 328,
     "station_header_offset": 14409,

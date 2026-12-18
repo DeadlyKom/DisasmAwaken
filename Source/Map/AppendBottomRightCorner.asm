@@ -28,6 +28,7 @@ Entry:          LD A, (MapClipState.CornerBlock)
                 RET NZ                                                          ; выход, если CornerBlock ненулевой, выходной список не менять
 
                 ; подготовка изменяемой пары X, Y этого угла в E, D
+                assert $ + 1 == MapClipState.CornerBottomR
                 LD DE, #FFFF
                 ; продолжение в общем писателе двух байтов без нового адреса возврата
                 JP Map.AppendSecondClipPoint.FromDE

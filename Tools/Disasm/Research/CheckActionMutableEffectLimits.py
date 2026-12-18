@@ -1,15 +1,29 @@
 """Настоящий ApplyParameterSet и выбор изменяемых порогов F798/F79C без исполнения эффекта."""
 from collections import Counter
+from hashlib import sha256
 import json,os,tempfile
 from CheckActionParameterActivation import RecordedBanks,flat_action
 from CheckIntro import ROOT
 from CheckMusic import PC,SP,Simulator,get_registers
 from CheckScreenUpdate import PortTrace
 from PreviewEdgeRasterOracle import arithmetic
+from ActionRecordEffectThresholdFacts import LIMIT_OPERANDS
 
 
 def main():
     flat=flat_action();banks=[bytearray(0x4000) for _ in range(8)]
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    action = next(row for row in manifest['entries'] if row['slot'] == 17)
+    bindings = []
+    for reader, writer in ((0xF797, 0xAC68), (0xF79B, 0xAC61)):
+        operand = reader + 1
+        for pc, expected in ((reader, b'\x0E\x0A'), (writer, b'\x32' + operand.to_bytes(2, 'little'))):
+            offset = action['offset'] + pc - 0x6000
+            assert bytes(flat[pc:pc + len(expected)]) == disk[offset:offset + len(expected)] == expected
+        bindings.append(dict(name=LIMIT_OPERANDS[reader], reader=reader, writer=writer,
+                             operand=operand, disk_offset=action['offset'] + operand - 0x6000))
     for bank,start in ((5,0x4000),(2,0x8000),(0,0xC000)):banks[bank][:]=bytes(flat[start:start+0x4000])
     m=RecordedBanks(banks=banks,out7ffd=16);s=Simulator(m);trace=PortTrace(s);s.set_tracer(trace)
     initial=get_registers({'SP':0xBFFE,'IX':0xA100,'IY':0x5C3A,'HL':0x1357,'DE':0x2468,'BC':0x369C,
@@ -26,6 +40,8 @@ def main():
         s.run(start=0xAC5D,stop=0x3FFF)
         assert s.registers[SP]==0xC000 and len(m.writes)==15
         assert m[0xF798]==other_limit and m[0xF79C]==link_limit
+        limits = [event for event in m.writes if event[0] == 0 and event[1] in (0x3798, 0x379C)]
+        assert limits == [(0, 0x379C, link_limit), (0, 0x3798, other_limit)]
         assert m[0xF7A8]==30 and m[0xF7B0]==60 and m[0xF7B4]==20
         if linked!=26:limit=other_limit
         elif not flags&8:limit=link_limit
@@ -86,6 +102,8 @@ def main():
     result=dict(passed=True,total_cases=counts.total(),profiles=dict(counts),outcomes=dict(outcomes),
         all_limit_value_pairs_for_each_mutable_branch=True,all_link_and_flag_bytes_observed=True,
         actual_apply_parameter_set_executed=True,actual_consumer_gate_executed=True,
+        original_disk_sha256=manifest['sha256'], original_operand_bindings=bindings,
+        both_operands_written_once_in_bank_0_in_field_order=True,
         field_00_operand=0xF79C,field_02_operand=0xF798,ps1_ps2_and_fallback_unchanged=[30,60,20],
         exact_sub_af_selected_c_registers_and_stack_checked=True,consumer_stack_write_addresses_and_values_checked=True,effect_body_executed=False,
         all_joint_inputs_exhausted=False,refresh_and_timing_proved=False,

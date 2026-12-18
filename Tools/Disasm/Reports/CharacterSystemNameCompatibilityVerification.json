@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "producer_sha256": "98813c11f8a5ba0e12c589ebbfb89b8571f2e23f982e7e6cbe87d715ede8beb0",
+  "producer_sha256": "e9f042847bc8b1124ba9f364bfdc819cb73cdde564dc1671ad25139aade08910",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "identity_report_sha256": "48abd9ee4b908f4182de77aecaf32ff7e300c0d2ee16239f7e28ac991cfe86df",
+  "identity_report_sha256": "e018d8088da3bbbca378008d729ef72a249ab03931ff1088edad7fa1fa6dc567",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "executed_instructions_physically_verified": true,
   "full_name_separator_paths": {
@@ -50,6 +50,133 @@
     "decimal_formatter_bytes": 44,
     "archived_prefix_call_target": 42120,
     "current_prefix_call_target": 41872
+  },
+  "archived_prefix_helper": {
+    "calls": [
+      {
+        "member": "KARTA.C",
+        "PC": 59058,
+        "archived": 42120,
+        "current": 41872
+      },
+      {
+        "member": "D3D.C",
+        "PC": 57653,
+        "archived": 42120,
+        "current": 41872
+      },
+      {
+        "member": "D3D.C",
+        "PC": 57702,
+        "archived": 42120,
+        "current": 41872
+      }
+    ],
+    "source_name": "FLIST",
+    "source_file": "awk6.trd:DOPPROC.a",
+    "source_lines": [
+      587,
+      592
+    ],
+    "source_line_hex": [
+      "464c495354",
+      "208f8e88918a2092858a919280208f8e20888d84858a9193",
+      "068c052d20038b2c058a",
+      "068c052f0682037e3a0520037a2c037e3a052003772c234646",
+      "52415a44068805200683037e2c4554",
+      "068c03543a0530037a3a053303932c242d33"
+    ],
+    "helper_shape": "d5c53c5f06ff3e0aedb11dc298a3c1d1c9",
+    "wildcard_internal_branch_bytes": [
+      12,
+      13
+    ],
+    "relocated_positive_control": true,
+    "scans": [
+      {
+        "name": "original.trd",
+        "direct": [
+          {
+            "offset": 102800,
+            "entry": 41872
+          }
+        ],
+        "packed": [],
+        "decoded_streams": 35
+      },
+      {
+        "name": "AWAKEN_D.SCL",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 24
+      },
+      {
+        "name": "AWAK_SDC.SCL",
+        "direct": [
+          {
+            "offset": 29217,
+            "entry": 41872
+          }
+        ],
+        "packed": [],
+        "decoded_streams": 20
+      },
+      {
+        "name": "awk1.trd",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 5
+      },
+      {
+        "name": "awk2.trd",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 3
+      },
+      {
+        "name": "awk3.trd",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "name": "awk4.trd",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "name": "awk5.trd",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 19
+      },
+      {
+        "name": "awk6.trd",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 16
+      },
+      {
+        "name": "SPACE.SCL",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "name": "MKDEMO2.SCL",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 0
+      },
+      {
+        "name": "CITY53.SCL",
+        "direct": [],
+        "packed": [],
+        "decoded_streams": 22
+      }
+    ],
+    "historical_target_body_proved": false
   },
   "packed_character_name_scan": {
     "case_insensitive_CP866_fragments": [
@@ -715,6 +842,192 @@
   "zero_key_name_hex": "80abe4a02d302f302d800a",
   "zero_key_name": "Алфа-0/0-А",
   "CPU_instructions": 123,
+  "initial_marker_and_offer_keys": [
+    {
+      "slot": 4,
+      "path": "Source/Station/Data/MissionOffer.asm",
+      "kind": "MissionOffer",
+      "disk_offset": 100016,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 4,
+      "path": "Source/Station/Data/MapAuxiliaryPoints.asm",
+      "kind": "MapAuxiliaryPoints",
+      "disk_offset": 100219,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 11,
+      "path": "Source/Resources/11_SAVE1/MissionOffer.asm",
+      "kind": "MissionOffer",
+      "disk_offset": 233333,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 11,
+      "path": "Source/Resources/11_SAVE1/MapAuxiliaryPoints.asm",
+      "kind": "MapAuxiliaryPoints",
+      "disk_offset": 233536,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 12,
+      "path": "Source/Resources/12_SAVE2/MissionOffer.asm",
+      "kind": "MissionOffer",
+      "disk_offset": 233845,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 12,
+      "path": "Source/Resources/12_SAVE2/MapAuxiliaryPoints.asm",
+      "kind": "MapAuxiliaryPoints",
+      "disk_offset": 234048,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 13,
+      "path": "Source/Resources/13_SAVE3/MissionOffer.asm",
+      "kind": "MissionOffer",
+      "disk_offset": 234357,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 13,
+      "path": "Source/Resources/13_SAVE3/MapAuxiliaryPoints.asm",
+      "kind": "MapAuxiliaryPoints",
+      "disk_offset": 234560,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 14,
+      "path": "Source/Resources/14_SAVE4/MissionOffer.asm",
+      "kind": "MissionOffer",
+      "disk_offset": 234869,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 14,
+      "path": "Source/Resources/14_SAVE4/MapAuxiliaryPoints.asm",
+      "kind": "MapAuxiliaryPoints",
+      "disk_offset": 235072,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 15,
+      "path": "Source/Resources/15_SAVE5/MissionOffer.asm",
+      "kind": "MissionOffer",
+      "disk_offset": 235381,
+      "key": [
+        0,
+        0
+      ],
+      "name": "Алфа-0/0-А",
+      "name_hex": "80abe4a02d302f302d800a",
+      "CPU_instructions": 123
+    },
+    {
+      "slot": 15,
+      "path": "Source/Resources/15_SAVE5/MapAuxiliaryPoints.asm",
+      "kind": "MapAuxiliaryPoints",
+      "disk_offset": 235584,
+      "key": [
+        0,
+        0
+      ],
+      "name": "Алфа-0/0-А",
+      "name_hex": "80abe4a02d302f302d800a",
+      "CPU_instructions": 123
+    },
+    {
+      "slot": 16,
+      "path": "Source/Resources/16_SAVE0/MissionOffer.asm",
+      "kind": "MissionOffer",
+      "disk_offset": 235893,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    },
+    {
+      "slot": 16,
+      "path": "Source/Resources/16_SAVE0/MapAuxiliaryPoints.asm",
+      "kind": "MapAuxiliaryPoints",
+      "disk_offset": 236096,
+      "key": [
+        19257,
+        6
+      ],
+      "name": "Эта-11/64-А",
+      "name_hex": "9de2a02d31312f36342d800a",
+      "CPU_instructions": 195
+    }
+  ],
+  "distinct_keys_executed": 2,
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
   "name_format_is_not_a_character_slot_binding": true,
   "alternative_naming_contexts_or_future_slot_writers_exhausted": false,
   "gameplay_entities_established": false,

@@ -33,7 +33,7 @@ class ReadBanks(RecordedBanks):
 def check(*, periodic=False, sweep=False):
     assert not (periodic and sweep)
     reports = ROOT / 'Tools/Disasm/Reports'
-    structure_raw = (ROOT / 'Includes/Structs/Include.inc').read_bytes()
+    structure_raw = (ROOT / 'Includes/Structs/ActionObjectRecord.inc').read_bytes()
     structure_text = structure_raw.decode('utf-8')
     assert re.search(r'assert\s+FActionComponents\s*==\s*#06\b', structure_text)
     body = structure_text.split('struct FActionRecord', 1)[1].split('ends', 1)[0]

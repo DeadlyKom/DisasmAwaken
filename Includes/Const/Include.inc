@@ -1619,7 +1619,7 @@ PhaseStep       equ #40                                                         
 
                 ; полные числовые коды и порог исходного состояния 0C
                 module ActionClass18ProximityConst
-ClassCode       equ #12                                                         ; искомый полный код класса, десятичное значение 18
+StationPart     equ #12                                                         ; полный ClassCode части станции, авторское имя T_STATION
 NearLimit       equ #02                                                         ; исключённая граница старшего байта модуля, близость требует модуля меньше 512
                 endmodule
 
@@ -1759,7 +1759,7 @@ ChildState      equ #02                                                         
 
                 ; исходные признаки выбранной записи State0E
                 module ActionLinkedProximityConst
-RequiredClass   equ #13                                                         ; полный класс выбранной записи, 19 десятично
+CargoClass      equ #13                                                         ; полный ClassCode груза, авторское имя T_CARGO
 NearLimit       equ #01                                                         ; исключающий порог старшего байта, ближние модули меньше 256
 EffectBit       equ #04                                                         ; номер бита с маской 10, проверяется до перезаписи ReuseByte
                 endmodule
@@ -1858,7 +1858,7 @@ StateOffset     equ #0A                                                         
                 module ActionPairedAimConst
 DefaultPhase    equ #00                                                         ; исходный аккумулятор фазового допуска
 DefaultStep     equ #32                                                         ; исходный шаг, изменяется полем 04 набора параметров
-Cost            equ #02                                                         ; расход двух делений ThirdValue
+Cost            equ #02                                                         ; расход двух делений LaserReserve
 XorMode         equ #38A9                                                       ; младший байт XOR C, старший JR C
 FirstPoint      equ #5F40                                                       ; Second=64, First=95
 SecondPoint     equ #5FC0                                                       ; Second=192, First=95
@@ -1958,35 +1958,35 @@ CopyLength      equ #0063                                                       
 
                 ; документация [строки текстовой очереди полёта](../../Docs/ControlsFlightMessages.md)
                 module ControlsFlightText
-SystemsReady    equ #F1AB                                                       ; Все системы готовы. /
-SystemsNormal   equ #F1C0                                                       ; Все системы работают / нормально. /
-ModeEnabled     equ #F1E1                                                       ; Включен режим /
-ModeDisabled    equ #F1F0                                                       ; Выключен режим /
-FreeFlight      equ #F200                                                       ; свободного полета. /
-Targeting       equ #F214                                                       ; наведения на цель. /
-ForwardView     equ #F228                                                       ; переднего вида. /
-RearView        equ #F239                                                       ; заднего вида. /
-TargetLost      equ #F248                                                       ; Цель потеряна. /
-TargetsLocked   equ #F258                                                       ; Все цели захвачены. /
-MissilePrefix   equ #F26D                                                       ; Осталось
-MissileSuffix   equ #F277                                                       ;  ракет. /
-NoMissiles      equ #F280                                                       ; Ракеты исчерпаны. /
-TargetDestroyed equ #F293                                                       ; Цель уничтожена. /
-ShipDestroyed   equ #F2A5                                                       ; Корабль уничтожен. / Конец игры. /
-TargetNotLocked equ #F2C5                                                       ; Цель не захвачена. /
-TractorBeam     equ #F2D9                                                       ; силового луча. /
-MissileDeparted equ #F2E9                                                       ; Ракета ушла. /
-SystemDamaged   equ #F2F7                                                       ; Выведена из строя / система /
-SystemsDamaged  equ #F312                                                       ; Выведены из строя / системы /
-AntimissileOn   equ #F32D                                                       ; Противоракетная система / активирована. /
-TargetsForgot   equ #F354                                                       ; Наведенные цели забыты. /
-ObjectCollected equ #F36D                                                       ; Объект подобран. /
-HyperWarmup     equ #F37F                                                       ; Разогрев реактора. / Подготовка к совершению / гипер прыжка. /
-DockApproach    equ #F3B9                                                       ; Корабль в зоне стыковки / со станцией. / Уменьшить скорость. /
-CargoEjected    equ #F3F3                                                       ; Груз сброшен. /
-MineEjected     equ #F402                                                       ; Мина сброшена. /
-NoMines         equ #F412                                                       ; Нет мин. /
-NoCargo         equ #F41C                                                       ; Нет груза. /
+SystemsReady    equ #F1AB                                                       ; текст «Все системы готовы. /»
+SystemsNormal   equ #F1C0                                                       ; текст «Все системы работают / нормально. /»
+ModeEnabled     equ #F1E1                                                       ; текст «Включен режим /»
+ModeDisabled    equ #F1F0                                                       ; текст «Выключен режим /»
+FreeFlight      equ #F200                                                       ; текст «свободного полета. /»
+Targeting       equ #F214                                                       ; текст «наведения на цель. /»
+ForwardView     equ #F228                                                       ; текст «переднего вида. /»
+RearView        equ #F239                                                       ; текст «заднего вида. /»
+TargetLost      equ #F248                                                       ; текст «Цель потеряна. /»
+TargetsLocked   equ #F258                                                       ; текст «Все цели захвачены. /»
+MissilePrefix   equ #F26D                                                       ; текст «Осталось»
+MissileSuffix   equ #F277                                                       ; текст « ракет. /»
+NoMissiles      equ #F280                                                       ; текст «Ракеты исчерпаны. /»
+TargetDestroyed equ #F293                                                       ; текст «Цель уничтожена. /»
+ShipDestroyed   equ #F2A5                                                       ; текст «Корабль уничтожен. / Конец игры. /»
+TargetNotLocked equ #F2C5                                                       ; текст «Цель не захвачена. /»
+TractorBeam     equ #F2D9                                                       ; текст «силового луча. /»
+MissileDeparted equ #F2E9                                                       ; текст «Ракета ушла. /»
+SystemDamaged   equ #F2F7                                                       ; текст «Выведена из строя / система /»
+SystemsDamaged  equ #F312                                                       ; текст «Выведены из строя / системы /»
+AntimissileOn   equ #F32D                                                       ; текст «Противоракетная система / активирована. /»
+TargetsForgot   equ #F354                                                       ; текст «Наведенные цели забыты. /»
+ObjectCollected equ #F36D                                                       ; текст «Объект подобран. /»
+HyperWarmup     equ #F37F                                                       ; текст «Разогрев реактора. / Подготовка к совершению / гипер прыжка. /»
+DockApproach    equ #F3B9                                                       ; текст «Корабль в зоне стыковки / со станцией. / Уменьшить скорость. /»
+CargoEjected    equ #F3F3                                                       ; текст «Груз сброшен. /»
+MineEjected     equ #F402                                                       ; текст «Мина сброшена. /»
+NoMines         equ #F412                                                       ; текст «Нет мин. /»
+NoCargo         equ #F41C                                                       ; текст «Нет груза. /»
                 endmodule
 
                 ; документация [пары знаков 4x6](../../Docs/ControlsTextFont.md)
@@ -2002,6 +2002,16 @@ PrevMaskBack    equ #01                                                         
                 ; документация [условный временный модуль](../../Docs/ControlsTemporaryModule.md)
                 module ControlsTemporaryModuleConst
 Entry           equ #6500                                                       ; исходная цель вызова распакованного потока, содержимое определяется загружаемыми байтами
+Workspace       equ #8C00                                                       ; начало сохраняемой области фиксированного банка 2
+WorkspaceBackup equ #C000                                                       ; начало резервной копии в верхнем окне банка 6
+WorkspaceBytes  equ #3400                                                       ; длина копии рабочей области до конца фиксированного банка 2
+PackedSource    equ #C600                                                       ; исторический источник упакованного модуля в банке 1, в Awakenv02 здесь начинается шрифт
+PackedStaging   equ #8000                                                       ; промежуточный буфер фиксированного банка 2
+UnpackBuffer    equ #6400                                                       ; источник и приёмник распаковщика после второй копии
+KernelStart     equ #6000                                                       ; начало сохраняемого ядра в фиксированном банке 5
+KernelBackup    equ #E000                                                       ; начало резервной копии ядра в верхнем окне банка 1
+KernelBytes     equ #2000                                                       ; длина копии ядра до конца фиксированного банка 5
+StackTop        equ #6000                                                       ; исходный SP перед CALL временного кода, адрес возврата пишется по #5FFE
                 endmodule
 
                 module ControlsResetFlightConst

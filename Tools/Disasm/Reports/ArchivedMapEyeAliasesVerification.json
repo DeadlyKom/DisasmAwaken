@@ -1,0 +1,432 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_map_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "archived_map_sha256": "1c1d8ef6ddb93e7330f009656e25ae5d3fb042680ac74e36a97ff780cba005a3",
+  "definitions": {
+    "AVAR": {
+      "member": "awk6.trd",
+      "slot": 54,
+      "source": "EQUS    a",
+      "line": 58,
+      "identifier": "AVAR",
+      "raw_line_hex": "415641520688056606822336333030",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "",
+        "",
+        "415641520688056606822336333030",
+        "8a8e8e9084888d80929b208e8a8d80208f908e918c8e92908020828e2082918589208a80909285",
+        "4559455806880566068241564152"
+      ],
+      "expression": "#6300"
+    },
+    "EYEX": {
+      "member": "awk6.trd",
+      "slot": 54,
+      "source": "EQUS    a",
+      "line": 60,
+      "identifier": "EYEX",
+      "raw_line_hex": "4559455806880566068241564152",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "415641520688056606822336333030",
+        "8a8e8e9084888d80929b208e8a8d80208f908e918c8e92908020828e2082918589208a80909285",
+        "4559455806880566068241564152",
+        "45594559068805660682455945582b31",
+        "8a8e8e9084888d80929b208f8590828e89208a8090929b208887208d80818e9080"
+      ],
+      "expression": "AVAR"
+    },
+    "EYEY": {
+      "member": "awk6.trd",
+      "slot": 54,
+      "source": "EQUS    a",
+      "line": 61,
+      "identifier": "EYEY",
+      "raw_line_hex": "45594559068805660682455945582b31",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8a8e8e9084888d80929b208e8a8d80208f908e918c8e92908020828e2082918589208a80909285",
+        "4559455806880566068241564152",
+        "45594559068805660682455945582b31",
+        "8a8e8e9084888d80929b208f8590828e89208a8090929b208887208d80818e9080",
+        "9785929b90859520828e2082918589208a80909285"
+      ],
+      "expression": "EYEX+1"
+    },
+    "KCORD": {
+      "member": "awk6.trd",
+      "slot": 54,
+      "source": "EQUS    a",
+      "line": 64,
+      "identifier": "KCORD",
+      "raw_line_hex": "4b434f5244068705660682455945592b31",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8a8e8e9084888d80929b208f8590828e89208a8090929b208887208d80818e9080",
+        "9785929b90859520828e2082918589208a80909285",
+        "4b434f5244068705660682455945592b31",
+        "848b888d8d80208820829b918e9280208e8a8d8020829b828e8480208a8090929b2082208f8a91",
+        "42584b52540687056606824b434f52442b32"
+      ],
+      "expression": "EYEY+1"
+    }
+  },
+  "source_entries": 160,
+  "current_and_historical_accesses": [
+    {
+      "PC": 49181,
+      "operand_address": 25344,
+      "operation": "LD A,(#6300)",
+      "bytes": "3a0063"
+    },
+    {
+      "PC": 49185,
+      "operand_address": 25346,
+      "operation": "LD A,(#6302)",
+      "bytes": "3a0263"
+    },
+    {
+      "PC": 49242,
+      "operand_address": 25345,
+      "operation": "LD A,(#6301)",
+      "bytes": "3a0163"
+    },
+    {
+      "PC": 49246,
+      "operand_address": 25347,
+      "operation": "LD A,(#6303)",
+      "bytes": "3a0363"
+    },
+    {
+      "PC": 49489,
+      "operand_address": 25344,
+      "operation": "LD DE,(#6300)",
+      "bytes": "ed5b0063"
+    },
+    {
+      "PC": 49493,
+      "operand_address": 25348,
+      "operation": "LD A,(#6304)",
+      "bytes": "3a0463"
+    },
+    {
+      "PC": 49511,
+      "operand_address": 25349,
+      "operation": "LD A,(#6305)",
+      "bytes": "3a0563"
+    },
+    {
+      "PC": 49718,
+      "operand_address": 25346,
+      "operation": "LD HL,(#6302)",
+      "bytes": "2a0263"
+    },
+    {
+      "PC": 49721,
+      "operand_address": 25344,
+      "operation": "LD DE,(#6300)",
+      "bytes": "ed5b0063"
+    },
+    {
+      "PC": 49750,
+      "operand_address": 25348,
+      "operation": "LD A,(#6304)",
+      "bytes": "3a0463"
+    },
+    {
+      "PC": 49758,
+      "operand_address": 25349,
+      "operation": "LD A,(#6305)",
+      "bytes": "3a0563"
+    },
+    {
+      "PC": 49974,
+      "operand_address": 25348,
+      "operation": "LD A,(#6304)",
+      "bytes": "3a0463"
+    },
+    {
+      "PC": 49994,
+      "operand_address": 25349,
+      "operation": "LD A,(#6305)",
+      "bytes": "3a0563"
+    },
+    {
+      "PC": 50016,
+      "operand_address": 25346,
+      "operation": "LD (#6302),HL",
+      "bytes": "220263"
+    },
+    {
+      "PC": 50019,
+      "operand_address": 25344,
+      "operation": "LD (#6300),DE",
+      "bytes": "ed530063"
+    },
+    {
+      "PC": 50079,
+      "operand_address": 25349,
+      "operation": "LD A,(#6305)",
+      "bytes": "3a0563"
+    },
+    {
+      "PC": 50089,
+      "operand_address": 25348,
+      "operation": "LD A,(#6304)",
+      "bytes": "3a0463"
+    },
+    {
+      "PC": 50166,
+      "operand_address": 25346,
+      "operation": "LD DE,(#6302)",
+      "bytes": "ed5b0263"
+    },
+    {
+      "PC": 50253,
+      "operand_address": 25346,
+      "operation": "LD DE,(#6302)",
+      "bytes": "ed5b0263"
+    },
+    {
+      "PC": 50414,
+      "operand_address": 25344,
+      "operation": "LD DE,(#6300)",
+      "bytes": "ed5b0063"
+    },
+    {
+      "PC": 50418,
+      "operand_address": 25348,
+      "operation": "LD A,(#6304)",
+      "bytes": "3a0463"
+    },
+    {
+      "PC": 50436,
+      "operand_address": 25349,
+      "operation": "LD A,(#6305)",
+      "bytes": "3a0563"
+    },
+    {
+      "PC": 53690,
+      "operand_address": 25344,
+      "operation": "LD A,(#6300)",
+      "bytes": "3a0063"
+    },
+    {
+      "PC": 53700,
+      "operand_address": 25346,
+      "operation": "LD A,(#6302)",
+      "bytes": "3a0263"
+    },
+    {
+      "PC": 53711,
+      "operand_address": 25345,
+      "operation": "LD A,(#6301)",
+      "bytes": "3a0163"
+    },
+    {
+      "PC": 53721,
+      "operand_address": 25347,
+      "operation": "LD A,(#6303)",
+      "bytes": "3a0363"
+    }
+  ],
+  "distinct_action_eye_definitions": [
+    {
+      "member": "awk1.trd",
+      "slot": 49,
+      "source": "3DTABS  a",
+      "line": 128,
+      "identifier": "EYE_X",
+      "raw_line_hex": "4559455f583a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f423a06860567068330",
+        "4559455f473a06860567068330",
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 49,
+      "source": "3DTABS  a",
+      "line": 129,
+      "identifier": "EYE_Y",
+      "raw_line_hex": "4559455f593a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f473a06860567068330",
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330",
+        "535450413a06870567068330"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 49,
+      "source": "3DTABS  a",
+      "line": 130,
+      "identifier": "EYE_Z",
+      "raw_line_hex": "4559455f5a3a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330",
+        "535450413a06870567068330",
+        "535450423a06870567068330"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 63,
+      "source": "LABELS  a",
+      "line": 90,
+      "identifier": "EYE_X",
+      "raw_line_hex": "4559455f58068a04663339383332",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4b643139068b04663531353039",
+        "6d69634b6431068904663533303039",
+        "4559455f58068a04663339383332",
+        "4b643239068b04663532343936",
+        "6d69634b6432068904663533303839"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 63,
+      "source": "LABELS  a",
+      "line": 94,
+      "identifier": "EYE_Y",
+      "raw_line_hex": "4559455f59068a04663339383334",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "6d69634b6432068904663533303839",
+        "57504c414e4554068804663339383832",
+        "4559455f59068a04663339383334",
+        "55464f31068b04663535393135",
+        "53745f7363696e6365068604663539313433"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 63,
+      "source": "LABELS  a",
+      "line": 97,
+      "identifier": "EYE_Z",
+      "raw_line_hex": "4559455f5a068a04663339383336",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "55464f31068b04663535393135",
+        "53745f7363696e6365068604663539313433",
+        "4559455f5a068a04663339383336",
+        "494e5645525345068804663430343434",
+        "5741594d41534b068804663430313736"
+      ]
+    },
+    {
+      "member": "awk3.trd",
+      "slot": 18,
+      "source": "3DTABS_ a",
+      "line": 100,
+      "identifier": "EYE_X",
+      "raw_line_hex": "4559455f583a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f423a06860567068330",
+        "4559455f473a06860567068330",
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330"
+      ]
+    },
+    {
+      "member": "awk3.trd",
+      "slot": 18,
+      "source": "3DTABS_ a",
+      "line": 101,
+      "identifier": "EYE_Y",
+      "raw_line_hex": "4559455f593a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f473a06860567068330",
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330",
+        "535450413a06870567068330"
+      ]
+    },
+    {
+      "member": "awk3.trd",
+      "slot": 18,
+      "source": "3DTABS_ a",
+      "line": 102,
+      "identifier": "EYE_Z",
+      "raw_line_hex": "4559455f5a3a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330",
+        "535450413a06870567068330",
+        "535450423a06870567068330"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 18,
+      "source": "3DTABS_ a",
+      "line": 100,
+      "identifier": "EYE_X",
+      "raw_line_hex": "4559455f583a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f423a06860567068330",
+        "4559455f473a06860567068330",
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 18,
+      "source": "3DTABS_ a",
+      "line": 101,
+      "identifier": "EYE_Y",
+      "raw_line_hex": "4559455f593a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f473a06860567068330",
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330",
+        "535450413a06870567068330"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 18,
+      "source": "3DTABS_ a",
+      "line": 102,
+      "identifier": "EYE_Z",
+      "raw_line_hex": "4559455f5a3a06860568068330",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "4559455f583a06860568068330",
+        "4559455f593a06860568068330",
+        "4559455f5a3a06860568068330",
+        "535450413a06870567068330",
+        "535450423a06870567068330"
+      ]
+    }
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

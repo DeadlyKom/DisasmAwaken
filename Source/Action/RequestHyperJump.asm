@@ -28,8 +28,11 @@
                 ;   сравнение пятибайтовых контекстов происходит после расхода, совпадение не отменяет списание
                 ;   при переносе станционного контекста по смещению CD Cost получает последний результат MapState.LastDistance
                 ;   изменённый Selector может выбирать маршрут по сравнению с другим байтом, его исходное значение не объявляется вечной константой
-                ;   132864 сценария проверяют все пары запас/стоимость обоих маршрутов, задержки, оборудование и каждый байт контекста
-                ;   сверены регистры кроме R и тактов, все банки RAM и кратность записей, принятые пути остановлены непосредственно перед сообщением по 7176
+                ;   134144 сценария проверяют все пары запас/стоимость, задержки, оборудование и каждый байт контекста на обоих маршрутах
+                ;   сверены регистры кроме T, точный счёт M1 и R, восемь банков RAM и кратность записей
+                ;   при ненулевой задержке 3 M1, при отсутствии гиперследа 6, при нехватке Preferred 25 или Fallback 20
+                ;   до сравнения контекстов и со списанием Preferred выполняется 27 M1, Fallback 21
+                ;   различие первого слова добавляет 13 M1 до границы #7176, второго 20, пятого байта 25, совпадение всех байтов добавляет 20 до RET
                 ;   настоящий подготовитель с выводом сообщения, 256 потребителями и полными задержками проверен отдельно, TR-DOS и нативная игра не исполнялись
                 ; -----------------------------------------
                 ; проверка задержки перед запросом гиперперехода.
@@ -45,7 +48,7 @@ Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 ; выбор маршрута расхода через существующий операнд Selector, исходный байт сравнения равен 00.
                 LD A, (ActionPreferredByteState.Value.Preferred)
                 CP #00
-                JP Z, Action.RequestHyperJump.TryFallback                       ; переход, если Preferred равен Selector, попробовать одинарную стоимость из Fallback
+                JP Z, .TryFallback                                              ; переход, если Preferred равен Selector, попробовать одинарную стоимость из Fallback
 
                 ; расчёт двойной стоимости в слове DE, удвоение не оборачивается по байту.
                 LD A, (ActionHyperJumpCost.Value.Cost)
@@ -60,17 +63,17 @@ Entry:          LD A, (ActionMissileLaunchState.CommandDelay)
                 ; проверка доступного Preferred 16-битным вычитанием с предварительно очищенным Carry.
                 XOR A
                 SBC HL, DE
-                JP NC, Action.RequestHyperJump.SpendPreferred                   ; переход, если Preferred покрывает двойную стоимость, записать остаток
+                JP NC, .SpendPreferred                                          ; переход, если Preferred покрывает двойную стоимость, записать остаток
 
                 RET
 
                 ; списание Preferred до любого сравнения контекстов, последующий ранний выход расход не отменяет.
-SpendPreferred: LD A, L
+.SpendPreferred LD A, L
                 LD (ActionPreferredByteState.Value.Preferred), A
-                JP Action.RequestHyperJump.CompareContexts
+                JP .CompareContext
 
                 ; расчёт одинарной стоимости и проверка Fallback 16-битным вычитанием.
-TryFallback:    LD A, (ActionHyperJumpCost.Value.Cost)
+.TryFallback    LD A, (ActionHyperJumpCost.Value.Cost)
                 LD E, A
                 LD D, #00
                 LD A, (ActionPreferredByteState.Value.Fallback)
@@ -78,38 +81,38 @@ TryFallback:    LD A, (ActionHyperJumpCost.Value.Cost)
                 LD H, #00
                 XOR A
                 SBC HL, DE
-                JP NC, Action.RequestHyperJump.SpendFallback                    ; переход, если Fallback покрывает стоимость, записать остаток
+                JP NC, .SpendFallback                                           ; переход, если Fallback покрывает стоимость, записать остаток
 
                 RET
 
                 ; списание Fallback до сравнения пятибайтовых контекстов.
-SpendFallback:  LD A, L
+.SpendFallback  LD A, L
                 LD (ActionPreferredByteState.Value.Fallback), A
                 ; проверка первого слова соседних пятибайтовых контекстов после уже выполненного расхода.
-CompareContexts:LD HL, (ActionOtherContext.Value.OtherFirst)
+.CompareContext LD HL, (ActionOtherContext.Value.OtherFirst)
                 LD DE, (ActionParameterSeeds.Value.SeedFirst)
                 XOR A
                 SBC HL, DE
-                JP NZ, Action.RequestHyperJump.CopyContext                      ; переход, если первые слова различаются, скопировать новый контекст
+                JP NZ, .CopyContext                                             ; переход, если первые слова различаются, скопировать новый контекст
 
                 ; проверка второго слова контекстов, Carry от равного предыдущего вычитания сброшен.
                 LD HL, (ActionOtherContext.Value.OtherSecond)
                 LD DE, (ActionParameterSeeds.Value.SeedSecond)
                 XOR A
                 SBC HL, DE
-                JP NZ, Action.RequestHyperJump.CopyContext                      ; переход, если вторые слова различаются, скопировать новый контекст
+                JP NZ, .CopyContext                                             ; переход, если вторые слова различаются, скопировать новый контекст
 
                 ; проверка пятого байта при двух совпавших словах.
                 LD A, (ActionParameterSeeds.Value.StepControl)
                 LD B, A
                 LD A, (ActionContextIndex.Value.PlanetIndex)
                 SBC A, B
-                JP NZ, Action.RequestHyperJump.CopyContext                      ; переход, если пятые байты различаются, скопировать новый контекст
+                JP NZ, .CopyContext                                             ; переход, если пятые байты различаются, скопировать новый контекст
 
                 RET
 
                 ; копирование всех пяти байтов второго контекста в первый перед подготовителем перезагрузки.
-CopyContext:    LD HL, (ActionOtherContext.Value.OtherFirst)
+.CopyContext    LD HL, (ActionOtherContext.Value.OtherFirst)
                 LD (ActionParameterSeeds.Value.SeedFirst), HL
                 LD HL, (ActionOtherContext.Value.OtherSecond)
                 LD (ActionParameterSeeds.Value.SeedSecond), HL

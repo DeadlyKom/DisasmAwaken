@@ -1,9 +1,9 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "0e01481d4c5c0c70f1da0a0d357f5a68eb63860a09db094de8f26f93d9952d1d",
-  "literal_inspection_helper_sha256": "73bbe923186b7e7ef51910470aa366343a264d2c9e8afb26573b63fa2a719a6a",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "c0d7e8c11b5695391a4977be98a1a5f8a8dc2554dbe6ff2d2a31d053b90a590f",
+  "literal_inspection_helper_sha256": "8668e008c8f7df4d5c03f15444acbf9186d973c68ba48c3b3471cb53523e7f24",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "slot": 4,
   "disk_offset": 85504,
   "physical_bytes_scanned": 40960,
@@ -36,9 +36,366 @@
     }
   ],
   "matches_outside_registered_instructions": 0,
+  "other_active_logical_files": {
+    "logical_files_scanned": 40,
+    "logical_bytes_scanned": 366121,
+    "counts_by_role": {
+      "bank_strip_pixel_bytes": 22,
+      "opcode_and_low_address_byte": 2,
+      "packed_screen_file_bytes": 3,
+      "scene_pixel_bytes": 2
+    },
+    "raw_word_matches": [
+      {
+        "slot": 7,
+        "file_offset": 4341,
+        "numeric_value": 38962,
+        "path": "Source/Map/SetupMapRasterWindow.asm",
+        "role": "opcode_and_low_address_byte",
+        "instruction": "LD (#DA98),A",
+        "actual_address": 55960,
+        "instruction_PC": 53493
+      },
+      {
+        "slot": 9,
+        "file_offset": 3045,
+        "numeric_value": 38937,
+        "path": "Source/Screens/Station/Include.inc",
+        "role": "packed_screen_file_bytes"
+      },
+      {
+        "slot": 17,
+        "file_offset": 19560,
+        "numeric_value": 38962,
+        "path": "Source/Action/ApplyParameterSet.asm",
+        "role": "opcode_and_low_address_byte",
+        "instruction": "LD (#F798),A",
+        "actual_address": 63384,
+        "instruction_PC": 44136
+      },
+      {
+        "slot": 26,
+        "file_offset": 695,
+        "numeric_value": 38947,
+        "path": "Source/Screens/Panel26/Include.inc",
+        "role": "packed_screen_file_bytes"
+      },
+      {
+        "slot": 27,
+        "file_offset": 695,
+        "numeric_value": 38947,
+        "path": "Source/Screens/Panel27/Include.inc",
+        "role": "packed_screen_file_bytes"
+      },
+      {
+        "slot": 30,
+        "file_offset": 10738,
+        "numeric_value": 38922,
+        "path": "Source/Resources/30_scene1po/PixelPairs.bin",
+        "role": "scene_pixel_bytes"
+      },
+      {
+        "slot": 30,
+        "file_offset": 10839,
+        "numeric_value": 38922,
+        "path": "Source/Resources/30_scene1po/PixelPairs.bin",
+        "role": "scene_pixel_bytes"
+      },
+      {
+        "slot": 33,
+        "file_offset": 8214,
+        "numeric_value": 38942,
+        "path": "Source/Resources/33_BANK0/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 14,
+        "pixel_offset": 467
+      },
+      {
+        "slot": 33,
+        "file_offset": 9306,
+        "numeric_value": 38942,
+        "path": "Source/Resources/33_BANK0/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 16,
+        "pixel_offset": 461
+      },
+      {
+        "slot": 33,
+        "file_offset": 10386,
+        "numeric_value": 38942,
+        "path": "Source/Resources/33_BANK0/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 18,
+        "pixel_offset": 455
+      },
+      {
+        "slot": 33,
+        "file_offset": 11454,
+        "numeric_value": 38942,
+        "path": "Source/Resources/33_BANK0/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 20,
+        "pixel_offset": 449
+      },
+      {
+        "slot": 33,
+        "file_offset": 12516,
+        "numeric_value": 38942,
+        "path": "Source/Resources/33_BANK0/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 22,
+        "pixel_offset": 449
+      },
+      {
+        "slot": 33,
+        "file_offset": 13584,
+        "numeric_value": 38942,
+        "path": "Source/Resources/33_BANK0/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 24,
+        "pixel_offset": 455
+      },
+      {
+        "slot": 33,
+        "file_offset": 14664,
+        "numeric_value": 38942,
+        "path": "Source/Resources/33_BANK0/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 26,
+        "pixel_offset": 461
+      },
+      {
+        "slot": 36,
+        "file_offset": 9198,
+        "numeric_value": 38942,
+        "path": "Source/Resources/36_BANK3/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 14,
+        "pixel_offset": 461
+      },
+      {
+        "slot": 36,
+        "file_offset": 10284,
+        "numeric_value": 38942,
+        "path": "Source/Resources/36_BANK3/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 16,
+        "pixel_offset": 461
+      },
+      {
+        "slot": 36,
+        "file_offset": 11370,
+        "numeric_value": 38942,
+        "path": "Source/Resources/36_BANK3/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 18,
+        "pixel_offset": 461
+      },
+      {
+        "slot": 36,
+        "file_offset": 12456,
+        "numeric_value": 38942,
+        "path": "Source/Resources/36_BANK3/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 20,
+        "pixel_offset": 461
+      },
+      {
+        "slot": 36,
+        "file_offset": 13548,
+        "numeric_value": 38942,
+        "path": "Source/Resources/36_BANK3/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 22,
+        "pixel_offset": 467
+      },
+      {
+        "slot": 36,
+        "file_offset": 14652,
+        "numeric_value": 38942,
+        "path": "Source/Resources/36_BANK3/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 24,
+        "pixel_offset": 473
+      },
+      {
+        "slot": 36,
+        "file_offset": 15756,
+        "numeric_value": 38942,
+        "path": "Source/Resources/36_BANK3/StripsSuffix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 26,
+        "pixel_offset": 467
+      },
+      {
+        "slot": 37,
+        "file_offset": 410,
+        "numeric_value": 38942,
+        "path": "Source/Resources/37_BANK4/StripsPrefix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 0,
+        "pixel_offset": 407
+      },
+      {
+        "slot": 37,
+        "file_offset": 1394,
+        "numeric_value": 38942,
+        "path": "Source/Resources/37_BANK4/StripsPrefix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 2,
+        "pixel_offset": 413
+      },
+      {
+        "slot": 37,
+        "file_offset": 2390,
+        "numeric_value": 38942,
+        "path": "Source/Resources/37_BANK4/StripsPrefix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 4,
+        "pixel_offset": 419
+      },
+      {
+        "slot": 37,
+        "file_offset": 9198,
+        "numeric_value": 38942,
+        "path": "Source/Resources/37_BANK4/StripsAdditional.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 26,
+        "pixel_offset": 461
+      },
+      {
+        "slot": 38,
+        "file_offset": 2582,
+        "numeric_value": 38942,
+        "path": "Source/Resources/38_BANK5/StripsPrefix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 4,
+        "pixel_offset": 455
+      },
+      {
+        "slot": 38,
+        "file_offset": 5597,
+        "numeric_value": 38917,
+        "path": "Source/Resources/38_BANK5/StripsPrefix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 10,
+        "pixel_offset": 260
+      },
+      {
+        "slot": 38,
+        "file_offset": 6128,
+        "numeric_value": 38917,
+        "path": "Source/Resources/38_BANK5/StripsPrefix.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 11,
+        "pixel_offset": 260
+      },
+      {
+        "slot": 38,
+        "file_offset": 9198,
+        "numeric_value": 38942,
+        "path": "Source/Resources/38_BANK5/StripsAdditional.asm",
+        "role": "bank_strip_pixel_bytes",
+        "strip": 26,
+        "pixel_offset": 461
+      }
+    ],
+    "complete_LE_word_speed_pointers_found": false
+  },
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+  "bank2_window_alias": {
+    "instructions_verified": 50959,
+    "fixed_range_end_exclusive": [
+      38914,
+      38969
+    ],
+    "upper_alias_range_end_exclusive": [
+      55298,
+      55353
+    ],
+    "physical_transport_bank": 2,
+    "direct_memory_accesses_to_transport": 0,
+    "upper_window_numeric_matches": [
+      {
+        "region": "Action",
+        "PC": 43420,
+        "operation": "write",
+        "CPU_address": 55341,
+        "same_offset_in_bank2": 38957,
+        "physical_target_bank": 4,
+        "physical_target_slot": 24,
+        "physical_target_disk_offset": 327981,
+        "original_target_hex": "24",
+        "source": "Source/Action/UpdateFrame.asm"
+      },
+      {
+        "region": "Controls",
+        "PC": 55298,
+        "operation": "write",
+        "CPU_address": 55310,
+        "same_offset_in_bank2": 38926,
+        "physical_target_bank": 1,
+        "physical_target_slot": 22,
+        "physical_target_disk_offset": 314382,
+        "original_target_hex": "fe",
+        "source": "Source/Controls/LeftClippedCircleCore.asm"
+      }
+    ],
+    "literal_index_loads_checked": 95,
+    "signed_index_base_candidates": [],
+    "other_bank_screen_attribute_prefixes": [
+      {
+        "function": "PrepareFlightTransition",
+        "prefix": 32356,
+        "expected_bank": 7,
+        "mode": "write",
+        "screen_access_PC": 32373,
+        "upper_screen_address_domain": [
+          55296,
+          56064
+        ],
+        "numeric_overlap_range_end_exclusive": [
+          55298,
+          55353
+        ]
+      },
+      {
+        "function": "RestoreBackground",
+        "prefix": 40229,
+        "expected_bank": 3,
+        "mode": "read_on_background_tile",
+        "screen_access_PC": 40312,
+        "upper_screen_address_domain": [
+          55296,
+          56064
+        ],
+        "numeric_overlap_range_end_exclusive": [
+          55298,
+          55353
+        ]
+      },
+      {
+        "function": "ScrollWindowRows",
+        "prefix": 41436,
+        "expected_bank": 7,
+        "mode": "write",
+        "screen_access_PC": 41450,
+        "upper_screen_address_domain": [
+          55296,
+          56064
+        ],
+        "numeric_overlap_range_end_exclusive": [
+          55298,
+          55353
+        ]
+      }
+    ],
+    "normal_bank_selection_and_original_code_required": true,
+    "computed_addresses_stack_block_and_ROM_proved": false
+  },
   "complete_LE_word_speed_pointers_found": false,
   "registered_literal_inventory": {
-    "original_instructions_checked": 50957,
+    "original_instructions_checked": 50959,
     "literal_references": [
       {
         "region": "Station",

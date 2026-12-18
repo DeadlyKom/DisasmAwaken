@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "fields": [
+    42893,
+    42894,
+    42897,
+    42899
+  ],
+  "physical_bank": 2,
+  "original_at_frame_177": "00000000",
+  "prepared_at_frame_177": "7fa54281",
+  "after_station_reload": "0125dd00",
+  "docking_frame": 246,
+  "reads": 0,
+  "writes": 4,
+  "accesses": [
+    {
+      "kind": "write",
+      "PC": 16364,
+      "address": 42893,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "kind": "write",
+      "PC": 16364,
+      "address": 42894,
+      "value": 37,
+      "count": 1
+    },
+    {
+      "kind": "write",
+      "PC": 16364,
+      "address": 42897,
+      "value": 221,
+      "count": 1
+    },
+    {
+      "kind": "write",
+      "PC": 16364,
+      "address": 42899,
+      "value": 0,
+      "count": 1
+    }
+  ],
+  "final_RAM_sha256": "dbd35d51ef8f28ce9eff84e917936951ccac5504b635f13c0933e339d99fd748",
+  "final_page": 16,
+  "exact_final_registers_and_access_traces_match": true,
+  "scope_starts_after_navigation_and_ends_after_station_news": true,
+  "global_player_field_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

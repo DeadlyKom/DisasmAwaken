@@ -10,6 +10,7 @@ import re
 
 from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 from InspectZ80 import decoder
+from CheckMapCharacterTextIdentity import constant_HL_candidates
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -138,6 +139,7 @@ def inspect():
     assert len(node_flags) == 18
     node_absolute_references = []
     node_literal_pointers = []
+    page_loads = []
     for group in flow:
         for row in group['instructions']:
             raw = bytes.fromhex(row['hex'])
@@ -145,6 +147,8 @@ def inspect():
             # Сначала сверяется физический источник каждой декодированной инструкции.
             assert disk[offset:offset + len(raw)] == raw
             checked[group['name']] += 1
+            if re.fullmatch(r'LD (?:H|D|B|IXH|IYH),#(?:C7|CE)',row['operation']):
+                page_loads.append(dict(region=group['name'],PC=row['address'],operation=row['operation']))
             operand = absolute_operand(raw)
             if operand is None:
                 continue
@@ -170,6 +174,18 @@ def inspect():
     assert all(row['region'] == 'D3D' and row['slot'] == 6 for row in references)
     assert sum(checked.values()) == 50959
     assert not node_absolute_references and not node_literal_pointers
+    assert [(row['region'],row['PC'],row['operation']) for row in page_loads] == [
+        ('D3D',0xEE33,'LD IXH,#C7'),('D3D',0xEE5A,'LD IYH,#C7'),('D3D',0xEE9C,'LD H,#C7'),
+        ('D3D',0xEEB4,'LD H,#C7'),('D3D',0xEEC3,'LD H,#C7'),('D3D',0xEEF4,'LD H,#C7')]
+    signed_prefixes = {}
+    for label,addresses in (('working_flags',{0xCEFA}),('node_flags',node_flags)):
+        bases = {(address-displacement)&0xFFFF for address in addresses for displacement in range(-128,128)}
+        prefixes = {pair:constant_HL_candidates(flow,functions,bases,observed_pair=pair) for pair in ('IX','IY')}
+        expected = [('D3D',0xCEFA,0xD54E)] if label=='working_flags' else []
+        assert not prefixes['IX']['candidates']
+        assert [(hit['region'],hit['value'],hit['instruction_prefix'][-1]['address'])
+                for hit in prefixes['IY']['candidates']]==expected
+        signed_prefixes[label] = dict(possible_base_count=len(bases),constant_prefixes=prefixes)
     # Словное чтение с базы узла захватывает Flags вторым байтом.
     assert absolute_operand(bytes.fromhex('2A00C7')) == ('read', 0xC700, 2)
     assert node_flags.intersection(range(0xC700, 0xC702)) == {0xC701}
@@ -261,6 +277,8 @@ def inspect():
                       absolute_references=node_absolute_references, immediate_pointers=node_literal_pointers,
                       overlapping_word_read_control_passed=True,
                       runtime_use_through_indexed_and_stack_operands_unchanged=True),
+                  explicit_queue_and_workspace_page_loads=page_loads,
+                  signed_index_displacement_candidates=signed_prefixes,
                   reader_writer_prefixes=paths, compose_indexed_tests=indexed_tests,
                   matrix_indirect_pointer_domains=matrix_domains,
                   D3D_literal_word_matches=word_matches,

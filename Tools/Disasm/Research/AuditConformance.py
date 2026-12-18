@@ -61,11 +61,13 @@ def project_build_path(base, operand):
     return target
 
 
-def build_paths(findings):
+def build_paths(findings, config=None):
     tasks_path = '.vscode/tasks.json'
-    config = json.loads((ROOT / tasks_path).read_text('utf-8'))
-    task, = [item for item in config['tasks']
-             if item.get('group') == {'kind': 'build', 'isDefault': True}]
+    if config is None:
+        config = json.loads((ROOT / tasks_path).read_text('utf-8'))
+    defaults = [item for item in config['tasks']
+                if isinstance(group := item.get('group'), dict)
+                and group.get('kind') == 'build' and group.get('isDefault') is True]
     builder = 'Builder/Main.asm'
     packer = 'Tools/pack.lua'
     layout = 'Tools/Disasm/Disk/Layout.lua'
@@ -90,21 +92,44 @@ def build_paths(findings):
             elif argument.partition('=')[0] in ('--lst', '--sym', '--sld'):
                 check(tasks_path, argument.partition('=')[2], outputs, output=True)
 
-    command_paths(task['command'], task['args'])
-    windows = task['windows']
-    if task['options']['cwd'] != '${workspaceFolder}' or windows['command'] != 'cmd.exe' or windows['args'][:3] != ['/d', '/s', '/c']:
-        findings.append(dict(path=tasks_path, issue='build_working_directory_or_shell'))
+    if len(defaults) != 1:
+        findings.append(dict(path=tasks_path, issue='default_build_task_count', actual=len(defaults)))
     else:
-        prefix, separator, invocation = windows['args'][3].partition(' && ')
-        words = invocation.split()
-        if prefix == 'chcp 65001 >nul' and separator and words:
-            command, *args = words
-            command_paths(command, args)
-            if (command.replace('\\', '/').removeprefix('./') != task['command'].removeprefix('./')
-                    or args != task['args']):
-                findings.append(dict(path=tasks_path, issue='windows_build_inputs_differ'))
+        task, = defaults
+        command = task.get('command', '')
+        args = task.get('args', [])
+        command_paths(command, args)
+        expected_outputs = {f'--{suffix}=Tmp/Awaken.{suffix}' for suffix in ('lst', 'sym', 'sld')}
+        output_args = [arg for arg in args if arg.partition('=')[0] in ('--lst', '--sym', '--sld')]
+        diagnostic_args = [arg for arg in args if arg.partition('=')[0] == '--fullpath']
+        if (task.get('type') != 'process'
+                or inputs != ['Tools/Sjasmplus/sjasmplus.exe', builder]
+                or len(output_args) != len(expected_outputs)
+                or {arg.replace('\\', '/') for arg in output_args} != expected_outputs
+                or diagnostic_args != ['--fullpath=rel']):
+            findings.append(dict(path=tasks_path, issue='build_task_command_contract'))
+        matcher = task.get('problemMatcher')
+        if not isinstance(matcher, dict) or matcher.get('fileLocation') != ['relative', '${workspaceFolder}']:
+            findings.append(dict(path=tasks_path, issue='build_problem_matcher_path_base'))
+
+        windows = task.get('windows', {})
+        windows_args = windows.get('args', [])
+        if (task.get('options', {}).get('cwd') != '${workspaceFolder}'
+                or windows.get('options', {}).get('cwd', '${workspaceFolder}') != '${workspaceFolder}'
+                or windows.get('command') != 'cmd.exe'
+                or len(windows_args) != 4 or windows_args[:3] != ['/d', '/s', '/c']):
+            findings.append(dict(path=tasks_path, issue='build_working_directory_or_shell'))
         else:
-            findings.append(dict(path=tasks_path, issue='unrecognized_windows_build_invocation'))
+            prefix, separator, invocation = windows_args[3].partition(' && ')
+            words = invocation.split()
+            if prefix == 'chcp 65001 >nul' and separator and words:
+                windows_command, *windows_build_args = words
+                command_paths(windows_command, windows_build_args)
+                if (windows_command.replace('\\', '/').removeprefix('./') != command.replace('\\', '/').removeprefix('./')
+                        or windows_build_args != args):
+                    findings.append(dict(path=tasks_path, issue='windows_build_inputs_differ'))
+            else:
+                findings.append(dict(path=tasks_path, issue='unrecognized_windows_build_invocation'))
 
     for owner in (builder, packer):
         text = (ROOT / owner).read_text('utf-8')
@@ -194,6 +219,16 @@ def documentation_link_targets(paths):
                 markdown_anchor_links_checked=anchor_links,non_markdown_anchor_links_skipped=other_anchors,
                 anchor_scope='project_ATX_headings_with_duplicate_suffixes_and_explicit_HTML_ids_names',
                 scope='included_asm_inc_and_all_Docs_markdown_simple_inline_links')
+
+
+def function_detail_placeholders(text, document, described_paths):
+    """Находит устаревшие пометки Unknown у уже описанных процедур в справочнике."""
+    placeholder = re.compile(r'^\[[^]]+\]\((\.\./\.\./Source/[^)]+\.asm)\)\s+—\s+Unknown\b')
+    for number, line in enumerate(text.splitlines(), 1):
+        match = placeholder.match(line)
+        if match and match[1].removeprefix('../../') in described_paths:
+            yield dict(path=document, line=number, issue='described_function_marked_unknown',
+                       function_path=match[1].removeprefix('../../'))
 
 
 def numeric_control_contexts(functions, flow, modified, findings):
@@ -388,7 +423,7 @@ def audit():
     for path in sorted(files):
         relative = path.relative_to(ROOT).as_posix()
         lines = path.read_text('utf-8').splitlines()
-        for line_number, (line, styled) in enumerate(zip(lines, source_comment_lines(lines, relative)), 1):
+        for line_number, (line, styled) in enumerate(zip(lines, source_comment_lines(lines)), 1):
             if ASM_COMMENT_START.match(line):
                 comment_case_checked += 1
             if line != styled:
@@ -612,9 +647,15 @@ def audit():
     from IndexedCursorContexts import audit as audit_indexed_cursor_contexts
     indexed_contexts = audit_indexed_cursor_contexts(numeric_indices,functions,flow)
     documentation_targets = documentation_link_targets(files)
+    described_paths = {row['path'] for row in functions if row['semantic_status']=='described'}
+    function_details = sorted((ROOT/'Docs/FunctionDetails').glob('*.md'))
+    for path in function_details:
+        findings.extend(function_detail_placeholders(
+            path.read_text(encoding='utf-8-sig'),path.relative_to(ROOT).as_posix(),described_paths))
     return {
         "method": "static_source_audit_without_assembly",
         "documentation_link_targets": documentation_targets,
+        "function_detail_files_checked_for_stale_unknown": len(function_details),
         "relative_build_paths": dict(include_operands=include_operands, **build_path_inventory),
         "modified_code_path_errors": modified_paths["errors"],
         "modified_code_physical_target_ranges": modified_paths["physical_target_ranges_checked"],

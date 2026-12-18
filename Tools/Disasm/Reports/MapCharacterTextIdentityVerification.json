@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "ec4b5a3b62afe3335b61c6fb38c009f260903a3ec0eb7fb6d37fc7b2e0f3cf59",
+  "producer_sha256": "2a2766d181cf4480d440ae7cb74dac1f54bf127e357d0f9a63bec275e72618a9",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "author_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "archived_source": "awk6.trd:DATAT.a",
@@ -594,7 +594,7 @@
   "current_NABONS_bytes": 358,
   "current_first_name_start": 57597,
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "constant_HL_prefix_inspection": {
     "method": "constant_only_straight_line_HL_prefixes",
@@ -4101,6 +4101,52 @@
         ]
       }
     ],
+    "immediate_signed_index_base_candidates": [
+      {
+        "region": "Action",
+        "row": {
+          "address": 57669,
+          "operation": "LD IY,#E14C",
+          "hex": "fd214ce1",
+          "slot": 17,
+          "offset": 33093
+        },
+        "register": "IY",
+        "base": 57676,
+        "projection_entry": {
+          "address": 57673,
+          "operation": "JP #AF43",
+          "hex": "c343af",
+          "slot": 17,
+          "offset": 33097
+        },
+        "projection_continuation": {
+          "address": 57676,
+          "operation": "JP PE,#E0E2",
+          "hex": "eae2e0",
+          "slot": 17,
+          "offset": 33100
+        },
+        "vector_IY_exit": {
+          "address": 45043,
+          "operation": "JP (IY)",
+          "hex": "fde9",
+          "slot": 17,
+          "offset": 20467
+        },
+        "multiply_IX_exit": {
+          "address": 53650,
+          "operation": "JP (IX)",
+          "hex": "dde9",
+          "slot": 17,
+          "offset": 29074
+        },
+        "vector_instructions_checked": 60,
+        "multiply_instructions_checked": 77,
+        "continuation_used_as_code_target": true,
+        "indexed_text_consumer_on_this_route": false
+      }
+    ],
     "constant_HL_prefix_inference": {
       "method": "constant_only_straight_line_HL_prefixes",
       "candidates": [
@@ -4775,7 +4821,7 @@
       }
     ],
     "context_preserving_interrupts_required": true,
-    "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+    "modified_code_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
     "music_loader_original_instructions": [
       {
         "address": 16527,

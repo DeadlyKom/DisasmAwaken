@@ -205,7 +205,7 @@ def main():
     for index,label in enumerate(pointer_names):
         number = int(label[2:-1])
         address = positions[label]
-        assert labels['Template'+format(index,'02')] == address-base
+        assert labels[label] == address-base
         assert labels['End'+format(index,'02')] == address-base+8
         offset = model_offsets['IST'+str(number)]
         pointer = memory[0x9E00+offset] | memory[0x9E01+offset] << 8
@@ -222,7 +222,7 @@ def main():
         near_pointer = memory[0x9E00+offset+2] | memory[0x9E00+offset+3] << 8
         near_model = next(m for m in models.values() if m['address'] == near_pointer)
         rows.append(dict(index=index,archived_label=label,current_address=address,
-            source_template='Template'+format(index,'02'),source_end='End'+format(index,'02'),
+            source_template=label,source_end='End'+format(index,'02'),
             authored_model_name=authored['name'],authored_model_bank4_address=authored['address'],
             current_selector_matches_authored_name=model['name'] == authored['name'],
             model_offset=offset,model_name=model['name'],model_bank4_address=pointer,model_source=model['source_path'],
@@ -259,6 +259,9 @@ def main():
     data = (json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode()
     if path.exists():
         previous = json.loads(path.read_bytes())
+        for row in previous['rows']:
+            if row['source_template'] == f"Template{row['index']:02d}":
+                row['source_template'] = row['archived_label']
         old_fields = previous.pop('archived_sp_relocated_templates', {})
         assert all(result['archived_sp_relocated_templates'][key] == value for key, value in old_fields.items())
         assert all(result[key] == value for key, value in previous.items() if key != 'execution_model_run')

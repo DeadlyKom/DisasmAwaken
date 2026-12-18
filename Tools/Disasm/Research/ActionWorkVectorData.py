@@ -3,8 +3,8 @@ import re
 MODULE='ActionWorkVector'
 PATH='Source/Action/Data/WorkVector24.asm'
 START,END=0x3B78,0x3B81
-TRANSFORM_PATH = 'Source/Action/Data/TransformWorkVector24.asm'
-TRANSFORM_MODULE = 'ActionTransformWorkVector'
+TRANSFORM_PATH = 'Source/Action/Data/StarPosition24.asm'
+TRANSFORM_MODULE = 'ActionStarPosition'
 STRUCT_BLOCK='''
                 ; Знаковая 24-битная компонента в дополнительном коде, не формат модуля проекции
                 struct FActionWorkComponent24
@@ -26,12 +26,19 @@ Component2      FActionWorkComponent24                                          
 
 def render(source, origin=0x9B78, module=MODULE, document='ActionSubtractWorkVector'):
     start = origin - 0x6000
-    lines=['                module '+module,'                ; Документация [рабочий вектор](../../../Docs/'+document+'.md)',
+    axis_names = ('X', 'Y', 'Z')
+    if module == MODULE:
+        title = 'координаты станции и вычитание'
+        descriptions = [f'координата {axis} станции, авторская SS{axis}' for axis in axis_names]
+    else:
+        title = 'физические координаты звезды'
+        descriptions = ['исходная физическая компонента'] * 3
+    lines=['                module '+module,'                ; документация ['+title+'](../../../Docs/'+document+'.md)',
         '                assert $ == #'+format(origin,'04X'),'Value:          FActionWorkVector24 {'];symbols={module+'.Value':origin}
     for index in range(3):
         offset=start+3*index;address=origin+3*index;name='Component'+str(index)
         word=source[offset]|source[offset+1]<<8;high=source[offset+2]
-        lines+=['                    {'.ljust(80)+'; '+name+', исходная физическая компонента',
+        lines+=['                    {'.ljust(80)+'; '+name+', '+descriptions[index],
             ('                        #'+format(word,'04X')+',').ljust(80)+'; LowWord, исходные разряды 15..0',
             ('                        #'+format(high,'02X')).ljust(80)+'; High, исходные разряды 23..16 со знаком в бите 7',
             '                    }'+(',' if index<2 else '')]

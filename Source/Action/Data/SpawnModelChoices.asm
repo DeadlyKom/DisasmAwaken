@@ -3,39 +3,39 @@
                 assert $ == #7AC6
                 ; класс 0, восемь пар от C7AD8_0.
 Class00:        FSpawnDataPointer {
-                    #7AD8                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7AD8_0                                                     ; исходный адрес #7AD8
                 }
                 ; класс 1, восемь пар от C7AE8_0.
 Class01:        FSpawnDataPointer {
-                    #7AE8                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7AE8_0                                                     ; исходный адрес #7AE8
                 }
                 ; класс 2, восемь пар от C7AF8_0.
 Class02:        FSpawnDataPointer {
-                    #7AF8                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7AF8_0                                                     ; исходный адрес #7AF8
                 }
                 ; класс 3, восемь пар от C7B08_0.
 Class03:        FSpawnDataPointer {
-                    #7B08                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7B08_0                                                     ; исходный адрес #7B08
                 }
                 ; класс 4, восемь пар от C7B18_0.
 Class04:        FSpawnDataPointer {
-                    #7B18                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7B18_0                                                     ; исходный адрес #7B18
                 }
                 ; класс 5, восемь пар от C7AD8_0.
 Class05:        FSpawnDataPointer {
-                    #7AD8                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7AD8_0                                                     ; исходный адрес #7AD8
                 }
                 ; класс 6, восемь пар от C7B28_0.
 Class06:        FSpawnDataPointer {
-                    #7B28                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7B28_0                                                     ; исходный адрес #7B28
                 }
                 ; класс 7, восемь пар от C7B28_0.
 Class07:        FSpawnDataPointer {
-                    #7B28                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7B28_0                                                     ; исходный адрес #7B28
                 }
                 ; класс 8, восемь пар от C7B38_0.
 Class08:        FSpawnDataPointer {
-                    #7B38                                                       ; FSpawnDataPointer.Address, исходное значение
+                    C7B38_0                                                     ; исходный адрес #7B38
                 }
                 ; вариант 0, выбирается младшими тремя битами R.
 C7AD8_0:        FSpawnModelPair {

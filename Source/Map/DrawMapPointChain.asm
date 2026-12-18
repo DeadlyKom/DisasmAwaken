@@ -34,6 +34,9 @@
                 ;   IX=F800|последний индекс, IY сохранён, I и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IX, R, точные различия ранних выходов перечислены выше
+                ;   при N>=2 заполняются N записей FProjectedPoint, при входе в обход рёбер записываются режим линии и MapChainWork
+                ;   по достигнутым ветвям меняются MapClipWork, выходные точки отсечения, координаты MapLineWork и пиксели экрана
+                ;   временные слова CPU-стека остаются в RAM после возврата
                 ; Note:
                 ;   G есть OR всех полных ClipCodes, K есть AND их младших кодов, проверка K выполняется через дополненную старшую тетраду G
                 ;   Layout содержит код режима в битах 5..4, 00 Clear, 01 Set, 10 и 11 Xor, при разборе заголовка биты 7..6 игнорируются
@@ -42,7 +45,7 @@
                 ;   полный контекст вертикальных и угловых путей проверен в трёх настроенных окнах при N<=10, произвольные окна требуют дальнейшего разбора
                 ;   имя описывает открытый обход индексов, полный геометрический разбор всех табличных случаев остаётся отдельной задачей
                 ;   при N=0 выполняются 3 M1, при N=1 выполняются 5 M1, остальные пути включают реальные классификатор, отсечение и рисователь
-                ;   bit7 R сохранён, младшие 7 бит увеличены на полное число M1 по модулю 128
+                ;   старший бит R сохраняется, младшие семь бит увеличиваются на полное число M1 по модулю 128
                 ; -----------------------------------------
                 ; проверка количества точек по младшей тетраде заголовка до чтения индексов
 Entry:          LD A, (DE)
@@ -58,7 +61,7 @@ Entry:          LD A, (DE)
                 PUSH DE
                 LD DE, MapClipState.Points
                 ; расчёт относительного X, младший байт источника смещён на 2, старший находится в начале записи
-ConvertPoint:   EX AF, AF'
+.ConvertPoint   EX AF, AF'
                 INC HL
                 INC HL
                 LD A, (MapViewState.OriginLow)
@@ -101,7 +104,7 @@ ConvertPoint:   EX AF, AF'
                 INC HL
                 EX AF, AF'
                 DEC A
-                JP NZ, Map.DrawMapPointChain.ConvertPoint                       ; переход, если остаются непреобразованные точки, следующая исходная запись имеет размер 5
+                JP NZ, .ConvertPoint                                            ; переход, если остаются непреобразованные точки, следующая исходная запись имеет размер 5
 
                 ; возврат заголовка и передача его через альтернативный HL классификатору
                 POP HL
@@ -125,26 +128,26 @@ ConvertPoint:   EX AF, AF'
                 LD A, (HL)
                 INC HL
                 AND MapChainConst.StyleMask
-                JR Z, Map.DrawMapPointChain.SelectClear                         ; переход, если код режима Layout в битах 5..4 равен 00, выбрать Clear
+                JR Z, .SelectClear                                              ; переход, если код режима Layout в битах 5..4 равен 00, выбрать Clear
 
                 CP MapChainConst.SetStyle
-                JR Z, Map.DrawMapPointChain.SelectSet                           ; переход, если код режима Layout в битах 5..4 равен 01, выбрать Set
+                JR Z, .SelectSet                                                ; переход, если код режима Layout в битах 5..4 равен 01, выбрать Set
 
                 ; выбор Xor для кодов режима 10 и 11, используется одноразрядная фазовая маска
                 LD DE, MapLineConst.XorMode
                 LD A, MapLineConst.SetMaskLow
-                JP Map.DrawMapPointChain.StoreMode
+                JP .StoreMode
 
                 ; выбор AND C и JR NC для инверсной фазовой маски очистки
-SelectClear:    LD DE, MapLineConst.ClearMode
+.SelectClear    LD DE, MapLineConst.ClearMode
                 LD A, MapLineConst.ClearMaskLow
-                JP Map.DrawMapPointChain.StoreMode
+                JP .StoreMode
 
                 ; выбор OR C и JR C для одноразрядной фазовой маски установки
-SelectSet:      LD DE, MapLineConst.SetMode
+.SelectSet      LD DE, MapLineConst.SetMode
                 LD A, MapLineConst.SetMaskLow
                 ; сохранение кодов режима и смещения таблицы, затем выбор первой индексированной точки
-StoreMode:      LD (MapLineWork.Mode.PixelOpcode), DE
+.StoreMode      LD (MapLineWork.Mode.PixelOpcode), DE
                 LD (MapLinePatch.MaskOffset), A
                 LD IXH, MapChainConst.PointPage
                 LD A, (HL)
@@ -159,7 +162,7 @@ StoreMode:      LD (MapLineWork.Mode.PixelOpcode), DE
                 LD A, (IX + FProjectedPoint.ClipCodes)
                 LD (MapChainWork.CurrentPoint.ClipCodes), A
                 ; поиск следующего индекса цепочки, текущая точка становится предыдущей независимо от результата рисования
-NextEdge:       LD A, (HL)
+.NextEdge       LD A, (HL)
                 LD IXL, A
                 INC HL
                 PUSH BC
@@ -180,21 +183,21 @@ NextEdge:       LD A, (HL)
                 AND A
                 LD A, (IX + FProjectedPoint.ClipCodes)
                 LD (MapChainWork.CurrentPoint.ClipCodes), A
-                JR Z, Map.DrawMapPointChain.FinishEdge                          ; переход, если прежний ClipCodes равен нулю, пропустить ребро как отключённое
+                JR Z, .FinishEdge                                               ; переход, если прежний ClipCodes равен нулю, пропустить ребро как отключённое
 
                 AND A
-                JR Z, Map.DrawMapPointChain.FinishEdge                          ; переход, если новый ClipCodes равен нулю, пропустить ребро как отключённое
+                JR Z, .FinishEdge                                               ; переход, если новый ClipCodes равен нулю, пропустить ребро как отключённое
 
                 ; проверка общей внешней стороны только двух концов текущего ребра
                 OR B
                 LD B, A
                 CPL
                 AND MapClipConst.Complement
-                JR NZ, Map.DrawMapPointChain.FinishEdge                         ; переход, если оба конца лежат по одну внешнюю сторону, ребро не рисовать
+                JR NZ, .FinishEdge                                              ; переход, если оба конца лежат по одну внешнюю сторону, ребро не рисовать
 
                 LD A, B
                 AND MapClipConst.CountMask
-                JR NZ, Map.DrawMapPointChain.ClipEdge                           ; переход, если хотя бы один конец имеет внешние биты, передать ребро в отсечение
+                JR NZ, .ClipEdge                                                ; переход, если хотя бы один конец имеет внешние биты, передать ребро в отсечение
 
                 ; копирование младших X, Y двух внутренних концов прямо в аргументы рисователя
                 LD A, (MapChainWork.PreviousPoint.X)
@@ -206,16 +209,16 @@ NextEdge:       LD A, (HL)
                 LD A, (MapChainWork.CurrentPoint.Y)
                 LD (MapLineWork.Finish.Y), A
                 ; рисование принятой пары с исходным исключением последнего пикселя
-DrawEdge:       CALL Map.RasterizeMapLine.Entry
+.DrawEdge       CALL Map.RasterizeMapLine.Entry
                 ; восстановление следующего индекса и внешнего счётчика, новая итерация продолжает открытую цепочку
-FinishEdge:     POP HL
+.FinishEdge     POP HL
                 POP BC
-                DJNZ Map.DrawMapPointChain.NextEdge
+                DJNZ .NextEdge
 
                 RET
 
                 ; подготовка полных знаковых концов и их ClipCodes для разнесённой таблицы отсечения
-ClipEdge:       LD HL, (MapChainWork.PreviousPoint.X)
+.ClipEdge       LD HL, (MapChainWork.PreviousPoint.X)
                 LD (MapClipWork.FirstPoint.X), HL
                 LD HL, (MapChainWork.PreviousPoint.Y)
                 LD (MapClipWork.FirstPoint.Y), HL
@@ -231,7 +234,7 @@ ClipEdge:       LD HL, (MapChainWork.PreviousPoint.X)
                 ; вызов отсечения на его собственном тройном кадре, IX текущего индекса защищён внешним PUSH
                 CALL Map.DispatchMapClipEdge.Entry
                 POP IX
-                JR NZ, Map.DrawMapPointChain.FinishEdge                         ; переход, если отсечение не вернуло ровно четыре выходных байта, пропустить рисование ребра
+                JR NZ, .FinishEdge                                              ; переход, если отсечение не вернуло ровно четыре выходных байта, пропустить рисование ребра
 
                 ; чтение двух принятых выходных точек из страницы F9 для общего рисователя
                 LD HL, MapClipState.Output
@@ -246,7 +249,7 @@ ClipEdge:       LD HL, (MapChainWork.PreviousPoint.X)
                 LD (MapLineWork.Finish.X), A
                 LD A, (HL)
                 LD (MapLineWork.Finish.Y), A
-                JP Map.DrawMapPointChain.DrawEdge
+                JP .DrawEdge
 
                 endmodule
                 endmodule

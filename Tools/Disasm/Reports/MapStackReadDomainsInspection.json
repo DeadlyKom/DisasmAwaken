@@ -40737,10 +40737,10 @@
   "lower_Station_instructions_physically_checked_and_redecoded": 9531,
   "no_OUT_in_successful_combined_profiles": true,
   "callee_contract_source_sha256": {
-    "Source/Map/BuildVisibleMapPoints.asm": "4ee519b9f4d1d2122224aa0dbd972e3a3bf5ac1eec5a40623777db708ca093f3",
-    "Source/Station/DrawGlyph.asm": "61b2540d58c4b8b70786158bd0021143a83372024bd967cb7707633104a7d248",
-    "Source/Station/StepSignatureKey.asm": "f84a290234fc5777ecda967176cb16c91456839bdc34fc4eab26ed21dca49dce",
-    "Source/Station/PrintWord.asm": "a65f6e5ffa8e9d66cf68d6c0886c126961cb35eaafa71459232ede5529455e05"
+    "Source/Map/BuildVisibleMapPoints.asm": "fa72571e5c26fb32a75b818633e1469b29e96eca08f765c699f2318d91e2598b",
+    "Source/Station/DrawGlyph.asm": "06ea3497d86a418c9b90d7b0895f85b45a64dedf4716448858bfbe8528a417ba",
+    "Source/Station/StepSignatureKey.asm": "052a6f8a6177bfb9d28fe81fdb1e50f1d4d7ab9fb128ee8c9c3ededa9c705ac5",
+    "Source/Station/PrintWord.asm": "87730efaf5f0c33f4fc9fe31a0f532dc364f24a0524e0ca22c25e3ac8ee1a5d1"
   },
   "summary_profiles_do_not_execute_callees_or_establish_their_stack_write_depths": true,
   "all_Map_stack_store_positions": [

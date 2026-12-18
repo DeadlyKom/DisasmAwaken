@@ -1,0 +1,456 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "prepared_bank": 2,
+  "prepared_addresses": [
+    39092,
+    39093,
+    39094,
+    39095,
+    39096,
+    39097,
+    39098,
+    39099
+  ],
+  "prepared_bytes": "3581e2496cb7da04",
+  "frames": [
+    {
+      "frame": 1,
+      "button": 255,
+      "ports": [
+        36,
+        204
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 15743,
+      "path_sha256": "ba395498766f8ce04fde0567b950a3bd72bbe89df208408ac8da39ab4edd46b6",
+      "io_sha256": "c0727030615451e93b92b9298a77beb84c9bbc6bc80390770beaf4cf29a78d8b"
+    },
+    {
+      "frame": 2,
+      "button": 254,
+      "ports": [
+        36,
+        204
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 59728,
+      "path_sha256": "0fb8c698409b26f5a3ffec3d96fc582f74500e7275c8f8e78dd926da4a7c5054",
+      "io_sha256": "82d98ac5bb3ce53e9fbc611fd9dcf4e147d0289b143aa65004d518de06f306a7"
+    },
+    {
+      "frame": 3,
+      "button": 255,
+      "ports": [
+        36,
+        204
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 68046,
+      "path_sha256": "19c13477975623c66759be03e7801517d7224d90eed2f60deaf1a551466aa713",
+      "io_sha256": "48b7da1146960883df0a87fbd603fbb0058ae732ec7a614fb865ee6516519db0"
+    },
+    {
+      "frame": 4,
+      "button": 255,
+      "ports": [
+        36,
+        204
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 82965,
+      "path_sha256": "c3f73d27fded170516936eb7b1f8fe23385986b2a47c89a96bd2f72d65d6a95c",
+      "io_sha256": "10b8a769787b0ba3e4c4f5ef60621996f14a747b6dac0f455a9199116be54c7f"
+    },
+    {
+      "frame": 5,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 99853,
+      "path_sha256": "3853eabaa6a0e6333a9f9e970bb3259b5424916c756381f550034fcf93b876e2",
+      "io_sha256": "946eaa6a5db5f3bc8f1e967c51a43b9e82fda5ff1e15df99c0a3d11ee73365d4"
+    },
+    {
+      "frame": 6,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 111572,
+      "path_sha256": "f624f337f16962f712149d603ba20ecd73068ce171570702593161f6b3000801",
+      "io_sha256": "0fcc7e7ca78af19913d4d2d8e07b8744285bb3920dddd5ff6c5611856974e838"
+    },
+    {
+      "frame": 7,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 126742,
+      "path_sha256": "2d07641660af40c062d2dfe9c3efba86b248ebebd6d4fbde155065c1260988f4",
+      "io_sha256": "5eb18ce2ffe6cd97ffa6258009d76fd97e42293a52f2e87377c5446435288c27"
+    },
+    {
+      "frame": 8,
+      "button": 253,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 229513,
+      "path_sha256": "31ad722f6610b4631bcb2d0479a34cee1cac7d564916a7545e0b7448db313a3a",
+      "io_sha256": "61558b7be4e262a0b515db26f73387f5a3fd4daa827548bc332dc19777182b83"
+    },
+    {
+      "frame": 9,
+      "button": 253,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 236329,
+      "path_sha256": "84c7a844da20e614e449043b8081dd23150c1264499b9567eefcbf0a23b0b60a",
+      "io_sha256": "c64ffa2b92b78c02586679726a50bd5870233610185392fda5bb868c607e60b7"
+    },
+    {
+      "frame": 10,
+      "button": 252,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 249026,
+      "path_sha256": "962193e47ec61a6c2bc203c7b8627fe2cb332652e01714f2f3edfafaa8dd7f11",
+      "io_sha256": "a55757423c9d3d7716aeab7370b50c27c3d6ca8fac4ef08027a3a3f70cdda29f"
+    },
+    {
+      "frame": 11,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 261661,
+      "path_sha256": "ed9d2a9360d75f5e7b2aa624f0dadb6e6bc9f20b289cfa2897ec2e165a87846a",
+      "io_sha256": "9258d019561d213c69ea48a3f0d83cda617b862bac48e900a5e56d725a9c5cde"
+    },
+    {
+      "frame": 12,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 276668,
+      "path_sha256": "0f36ae28185e2302b854b4e9f78d1dc6346bc880747e133c561a99b1f14efe62",
+      "io_sha256": "7960ce7c503bb35b5b1fa68d23a7b8860081388bea9b520637bf45e9e0764fe3"
+    },
+    {
+      "frame": 13,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 291763,
+      "path_sha256": "d31321d3a386523c169a3d13ee0de67fd5c6dae54cb693d2054b41bad8ef4927",
+      "io_sha256": "08d5bb6293b37bfb08b5eb5104a6d1ce1e9186c0ab91e56c7d4b0ae1548b4028"
+    },
+    {
+      "frame": 14,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 306934,
+      "path_sha256": "23d71ae9d4550250d3ddaa1d2e60cf993b11155a9ca22ab594c2a596f6cf045d",
+      "io_sha256": "0eb3f4e211cd92f8ee94f259836bbf136aeed4f1717690034d900cb4bd2bef9f"
+    },
+    {
+      "frame": 15,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 321957,
+      "path_sha256": "1a18f8d9d4bd2cd0e0483b66f67a1077f23446bcb4ce4aa91756cfbe1a5ac9db",
+      "io_sha256": "4f933749529197e7bdd7508c18334e00c2a9938b15fc304b1ead636f52cc38b0"
+    },
+    {
+      "frame": 16,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15,
+      "instructions": 337053,
+      "path_sha256": "0282c91f989d1847ada6be025b4dfe4669a05a673cc2d6540946b7bb59b5098c",
+      "io_sha256": "5471fb1f69ca9e972b312eb2475eee2c729da8de6c073cba7f9fb51128e47036"
+    },
+    {
+      "frame": 17,
+      "button": 253,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 461432,
+      "path_sha256": "9046df924e80e6d7486ae08bc15981e822309b0865626a1102c6565ed0353f85",
+      "io_sha256": "e1172ecd7612ff3885439ced560de7a72097391fcde493dd5c1f6f7dc720ceea"
+    },
+    {
+      "frame": 18,
+      "button": 253,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 478694,
+      "path_sha256": "b67a7da8f2f1c8d7c1312da409145a19ffbe75fa87cc1dc00ecf45c803a3c22e",
+      "io_sha256": "e72b1122f6af14aa9399d8e45f1f9d358720c5b4892446c6a9c70a9695e6c2ac"
+    },
+    {
+      "frame": 19,
+      "button": 252,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 491319,
+      "path_sha256": "88dd4614937be0f56edfed181391337c7809475a015e9047f775268b6b903922",
+      "io_sha256": "577d350be3efde41e61b10788e85868beb9a9272ff766c61bd64771fd88d1823"
+    },
+    {
+      "frame": 20,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 503880,
+      "path_sha256": "d95b491aeddeeac9cf0e36f14b4ea71dd1ab01bdc182f4d2938b2176a7cafc88",
+      "io_sha256": "20ac13e4f18b8d8af80d7d8b34608575a275ad31ca05a646f111d0f66f3112db"
+    },
+    {
+      "frame": 21,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 519033,
+      "path_sha256": "540883872e2a982510ca1f17444af3fe6ad64452167f7b49ea31d98be1ab13ba",
+      "io_sha256": "10daf8419518a24deb3a1ed6681745305df2bba469564fd552c9e5570db0d67b"
+    },
+    {
+      "frame": 22,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0,
+      "instructions": 534057,
+      "path_sha256": "cec82618b2c74e96bdc8f8b9c307fe2b81f7255dd97515c5e90a6a5ed0b42235",
+      "io_sha256": "e29954ce1615dd7a4a264801d66af0f5898489bb236ceacc420962f749518cdd"
+    }
+  ],
+  "cancellation_offer_writes": [
+    {
+      "frame": 17,
+      "kind": "write",
+      "address": 39088,
+      "PC": 44055,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "write",
+      "address": 39089,
+      "PC": 44055,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "write",
+      "address": 39090,
+      "PC": 44069,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "write",
+      "address": 39091,
+      "PC": 44069,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "write",
+      "address": 39100,
+      "PC": 44135,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "write",
+      "address": 39101,
+      "PC": 44135,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "write",
+      "address": 39102,
+      "PC": 44089,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "write",
+      "address": 39103,
+      "PC": 44073,
+      "count": 1
+    }
+  ],
+  "intermediate_cpu_accesses": 0,
+  "equal_cpu_state_paths_ports_and_remaining_RAM": true,
+  "original_ROM_executed": true,
+  "input_ports_only_after_preparation": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -423,5 +423,232 @@
     "I_IM_IFF_preserved": true,
     "every_instruction_R_checked_only_in_witnesses": true,
     "independent_R_boundary_product_proved": false
+  },
+  "right_minimum_y_path": {
+    "cases": 176,
+    "writer": 53493,
+    "operand": 55960,
+    "consumer": 55959,
+    "clamp_path_entry": 55950,
+    "output_addresses": [
+      63744,
+      63745
+    ],
+    "entered_after_negative_Y_decision": true,
+    "full_intersection_executed": false
+  },
+  "vertical_clamp_y_paths": {
+    "LeftMaxY": {
+      "cases": 176,
+      "writer": 53470,
+      "operand": 55849,
+      "consumer": 55848,
+      "clamp_path_entry": 55839,
+      "output_addresses": [
+        63744,
+        63745
+      ],
+      "entered_after_negative_Y_decision": false,
+      "full_intersection_executed": false
+    },
+    "LeftMinY": {
+      "cases": 176,
+      "writer": 53490,
+      "operand": 55866,
+      "consumer": 55865,
+      "clamp_path_entry": 55856,
+      "output_addresses": [
+        63744,
+        63745
+      ],
+      "entered_after_negative_Y_decision": true,
+      "full_intersection_executed": false
+    },
+    "RightMaxY": {
+      "cases": 176,
+      "writer": 53473,
+      "operand": 55943,
+      "consumer": 55942,
+      "clamp_path_entry": 55933,
+      "output_addresses": [
+        63744,
+        63745
+      ],
+      "entered_after_negative_Y_decision": false,
+      "full_intersection_executed": false
+    },
+    "RightMinY": {
+      "cases": 176,
+      "writer": 53493,
+      "operand": 55960,
+      "consumer": 55959,
+      "clamp_path_entry": 55950,
+      "output_addresses": [
+        63744,
+        63745
+      ],
+      "entered_after_negative_Y_decision": true,
+      "full_intersection_executed": false
+    }
+  },
+  "vertical_fixed_x_paths": {
+    "LeftXAtMaxY": {
+      "cases": 240,
+      "writer": 53529,
+      "operand": 55846,
+      "consumer": 55845,
+      "path_entry": 55839,
+      "expected_y": 175,
+      "output_addresses": [
+        63744,
+        63745
+      ]
+    },
+    "LeftXAtMinY": {
+      "cases": 240,
+      "writer": 53532,
+      "operand": 55863,
+      "consumer": 55862,
+      "path_entry": 55856,
+      "expected_y": 7,
+      "output_addresses": [
+        63744,
+        63745
+      ]
+    },
+    "LeftXWithY": {
+      "cases": 240,
+      "writer": 53535,
+      "operand": 55881,
+      "consumer": 55880,
+      "path_entry": 55873,
+      "expected_y": 57,
+      "output_addresses": [
+        63744,
+        63745
+      ]
+    },
+    "RightXAtMaxY": {
+      "cases": 240,
+      "writer": 53506,
+      "operand": 55940,
+      "consumer": 55939,
+      "path_entry": 55933,
+      "expected_y": 175,
+      "output_addresses": [
+        63744,
+        63745
+      ]
+    },
+    "RightXAtMinY": {
+      "cases": 240,
+      "writer": 53509,
+      "operand": 55957,
+      "consumer": 55956,
+      "path_entry": 55950,
+      "expected_y": 7,
+      "output_addresses": [
+        63744,
+        63745
+      ]
+    },
+    "RightXWithY": {
+      "cases": 240,
+      "writer": 53512,
+      "operand": 55975,
+      "consumer": 55974,
+      "path_entry": 55967,
+      "expected_y": 57,
+      "output_addresses": [
+        63744,
+        63745
+      ]
+    }
+  },
+  "horizontal_output_paths": {
+    "cases": 1440,
+    "paths": [
+      {
+        "entry": 55685,
+        "top": true,
+        "mode": "minimum"
+      },
+      {
+        "entry": 55702,
+        "top": true,
+        "mode": "maximum"
+      },
+      {
+        "entry": 55704,
+        "top": true,
+        "mode": "low_byte"
+      },
+      {
+        "entry": 55760,
+        "top": false,
+        "mode": "minimum"
+      },
+      {
+        "entry": 55777,
+        "top": false,
+        "mode": "maximum"
+      },
+      {
+        "entry": 55779,
+        "top": false,
+        "mode": "low_byte"
+      }
+    ],
+    "source_bindings": [
+      {
+        "name": "TopMinX",
+        "writer": 53523,
+        "consumer": 55691,
+        "operand": 55692
+      },
+      {
+        "name": "TopYWithMinX",
+        "writer": 53484,
+        "consumer": 55694,
+        "operand": 55695
+      },
+      {
+        "name": "TopMaxX",
+        "writer": 53500,
+        "consumer": 55702,
+        "operand": 55703
+      },
+      {
+        "name": "TopYWithX",
+        "writer": 53487,
+        "consumer": 55713,
+        "operand": 55714
+      },
+      {
+        "name": "BottomMinX",
+        "writer": 53526,
+        "consumer": 55766,
+        "operand": 55767
+      },
+      {
+        "name": "BottomYWithMinX",
+        "writer": 53464,
+        "consumer": 55769,
+        "operand": 55770
+      },
+      {
+        "name": "BottomMaxX",
+        "writer": 53503,
+        "consumer": 55777,
+        "operand": 55778
+      },
+      {
+        "name": "BottomYWithX",
+        "writer": 53467,
+        "consumer": 55788,
+        "operand": 55789
+      }
+    ],
+    "maximum_x_and_y_value_domains_exhausted_separately": true
   }
 }

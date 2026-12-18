@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
 from CheckControlsAuthorDemoHyperJump import unpack
-from CheckMissionOfferArchivePresence import iter_packed_streams
+from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
 from skoolkit.simulator import Simulator
 from skoolkit.simutils import D, E, H, L, PC, SP, get_registers
 
@@ -18,7 +18,20 @@ ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / 'Tools/Disasm/Reports'
 
 
-def inspect_machine_signatures(original):
+def subscriber_text_matches(data, queries, lowercase):
+    normalized = data.translate(lowercase)
+    hits = []
+    for index, surname, system in queries:
+        for offset in find_all(normalized, surname):
+            name_end = offset + len(surname)
+            system_offset = normalized.find(system, name_end, name_end + 32)
+            hits.append(dict(row=index, surname_offset=offset,
+                             system_offset=system_offset if system_offset >= 0 else None,
+                             separator_hex=data[name_end:system_offset].hex() if system_offset >= 0 else None))
+    return sorted(hits, key=lambda hit: hit['surname_offset'])
+
+
+def inspect_machine_signatures(original, associations):
     # В BNABO сохраняем форму выбора ключа, оба адреса могут отличаться.
     selector_pattern = re.compile(
         rb'\x11(..)\xED\x52\x29\x29\x11(..)\x19\x5E\x23\x56\x23\x7E\x23\x66\x6F',
@@ -44,6 +57,9 @@ def inspect_machine_signatures(original):
     demo_news_pattern = re.compile(
         rb'\x3A(..)\x21(..)\x01\x00\x00\x3E\x40\xED\xB1\x1D\x20.\xCD(..)'
         rb'\xCD(..)\xCD(..)\x20.\xC3(..)', re.S)
+    # Младший бит H переносится в A, адрес базы оставляем свободным.
+    # Последовательность может быть концом более длинного масштабирования, поэтому сохраняем число сдвигов.
+    photo_stride_pattern = re.compile(rb'\xAF((?:\xCB\x3C\x1F)+)\x6F\x11(..)\x19', re.S)
 
     def scan(data):
         hits = {}
@@ -55,6 +71,10 @@ def inspect_machine_signatures(original):
             hits[name] = [dict(offset=match.start(), raw=match[0].hex(),
                                words=[int.from_bytes(word, 'little') for word in match.groups()])
                           for match in pattern.finditer(data)]
+        hits['photo_stride'] = [dict(offset=match.start(),raw=match[0].hex(),
+            shifts=len(match[1])//3,base=int.from_bytes(match[2],'little'),
+            next_bytes=data[match.end():match.end()+6].hex())
+            for match in photo_stride_pattern.finditer(data)]
         return hits
 
     # Положительные контроли проверяют, что свободные адреса не требуют нынешних баз.
@@ -62,6 +82,22 @@ def inspect_machine_signatures(original):
     renderer = bytes.fromhex('11 41 9A 0E FF 0C 1A 13 B7 F2 00 80 28 00 79 21 FC E0 CD 00 85')
     assert scan(selector)['key_selector'][0]['words'] == [0x9A41, 0x9979]
     assert scan(renderer)['name_renderer'][0]['words'] == [0x9A41, 0xE0FC, 0x8500]
+    photograph_tail = bytes.fromhex('AF CB3C 1F 6F 11 00E7 19')
+    assert scan(photograph_tail)['photo_stride'] == [dict(offset=0,raw=photograph_tail.hex(),
+        shifts=1,base=0xE700,next_bytes='')]
+    assert not scan(photograph_tail[1:])['photo_stride']
+    chars = bytes(range(256)).decode('cp866')
+    lowercase = chars.lower().encode('cp866')
+    queries = [(row['archived_NABONS_text_row'],
+                row['archived_name'].split()[-1].rstrip('\x60').lower().encode('cp866'),
+                row['archived_system'].lower().encode('cp866')) for row in associations]
+    assert len(queries) == 16 and len({surname for _, surname, _ in queries}) == 16
+    _, surname, system = queries[2]
+    example = surname.decode('cp866').upper().encode('cp866') + b'\x02' + system
+    assert subscriber_text_matches(example, queries, lowercase) == [
+        dict(row=2, surname_offset=0, system_offset=len(surname) + 1, separator_hex='02')]
+    assert subscriber_text_matches(example[:-len(system)], queries, lowercase) == [
+        dict(row=2, surname_offset=0, system_offset=None, separator_hex=None)]
 
     images = [('original.trd', original)]
     for path in sorted(ARCHIVE.parent.glob('*.zip')):
@@ -69,12 +105,18 @@ def inspect_machine_signatures(original):
             images.extend((member, archive.read(member)) for member in archive.namelist()
                           if member.lower().endswith(('.scl', '.trd')))
     rows = []
+    text_copies = []
     for member, data in images:
         streams = list(iter_packed_streams(data))
         packed = [dict(offset=offset, codec=codec, matches=hits)
                   for offset, codec, expanded in streams if any((hits := scan(expanded)).values())]
         rows.append(dict(member=member, sha256=sha256(data).hexdigest(),
                          direct=scan(data), packed=packed, decoded_streams=len(streams)))
+        for offset, codec, candidate in [(None, None, data), *streams]:
+            hits = subscriber_text_matches(candidate, queries, lowercase)
+            if hits:
+                text_copies.append(dict(member=member, packed_offset=offset, codec=codec,
+                                        data_sha256=sha256(candidate).hexdigest(), hits=hits))
     assert len(rows) == 12
     assert [(row['member'], hit['offset'], hit['words']) for row in rows
             for hit in row['direct']['key_selector']] == [
@@ -96,9 +138,31 @@ def inspect_machine_signatures(original):
         assert [(row['member'], stream['offset'], hit['offset'])
                 for row in rows for stream in row['packed'] for hit in stream['matches'][kind]] == [
                     ('AWAKEN_D.SCL', 0x1C836, expected_offset)]
-    return dict(images=rows, synthetic_controls=2,
+    all_names = list(range(16))
+    assert [(copy['member'], copy['packed_offset'], [hit['row'] for hit in copy['hits']])
+            for copy in text_copies] == [
+                ('original.trd', None, all_names),
+                ('AWAKEN_D.SCL', 0x1C836, all_names),
+                ('AWAK_SDC.SCL', None, all_names),
+                ('awk2.trd', None, [2, 3, 4]),
+                ('awk6.trd', None, all_names)]
+    assert all(hit['system_offset'] is not None for copy in text_copies for hit in copy['hits'])
+    assert [(row['member'],hit['offset'],hit['shifts'],hit['base'],hit['next_bytes']) for row in rows
+            for hit in row['direct']['photo_stride']] == [('SPACE.SCL',0x27E0,3,0xA100,'237efe80200d')]
+    assert [(row['member'],stream['offset'],hit['offset'],hit['shifts'],hit['base'],hit['next_bytes']) for row in rows
+            for stream in row['packed'] for hit in stream['matches']['photo_stride']] == [
+                ('awk1.trd',0x74903,0x584,2,0,'78fec0d0e5cd')]
+    return dict(images=rows, synthetic_controls=4,
                 known_current_selector_copies=2, decoded_demo_variant_hits=2,
                 earlier_communications_menu_signatures=menu_signatures,
+                archived_photo_stride_signature=dict(expected_shifts=1,bytes_per_portrait=128,
+                    authored_base=0xE700,address_operand_wildcard=True,one_shift_machine_hits=0,
+                    repeated_shift_numeric_matches=2,equivalent_machine_forms_exhausted=False),
+                paired_subscriber_text_search=dict(system_search_bytes_after_surname=32,
+                    decoded_streams=sum(row['decoded_streams'] for row in rows),
+                    checked_rows=len(queries), copies=text_copies, casefolded_cp866=True,
+                    matches_without_system_retained=True,
+                    text_order_alone_proves_current_marker_identities=False),
                 equivalent_machine_forms_not_exhausted=True)
 
 
@@ -432,7 +496,7 @@ def inspect():
         historical_index_role='raw ABONS position, not ordinal among visible rows',
         historical_defined_text_rows=associations,
         current_selector_comparison=selector,
-        machine_signature_search=inspect_machine_signatures(disk),
+        machine_signature_search=inspect_machine_signatures(disk, associations),
         demo_machine_subscriber_index=inspect_demo_subscribers(associations),
         s3d_machine_subscriber_fragment=inspect_s3d_subscriber_fragment(disk, associations),
         historical_selected_pointer_within_ABONS_and_defined_NABONS_rows_required=True,

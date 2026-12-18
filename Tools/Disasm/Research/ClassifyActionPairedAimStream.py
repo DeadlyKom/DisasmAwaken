@@ -44,7 +44,7 @@ def main():
     intro='Четыре файла [AyStreamsFirst.asm](../Source/Action/Data/AyStreamsFirst.asm), [AyCaptureStreams.asm](../Source/Action/Data/AyCaptureStreams.asm), [AyPairedAimStream.asm](../Source/Action/Data/AyPairedAimStream.asm) и [AyStreamsLater.asm](../Source/Action/Data/AyStreamsLater.asm) содержат 94 физических экземпляра FActionAyFrame и восемь отдельных нулевых маркеров, всего 384 исходных байта ACTION банка 0. Читатель [UpdateAyEffects](../Source/Action/UpdateAyEffects.asm) описан [отдельно](ActionAyEffects.md).'
     current=current[:begin]+intro+current[end:]
     needle='| WaitLoopRow00';at=current.index(needle)
-    row='| PairedAimRow00 | EE34 | 6 | EE4C | RequestPairedAimLines задаёт поток A после фазового допуска и расхода ThirdValue |\n'
+    row='| PairedAimRow00 | EE34 | 6 | EE4C | RequestPairedAimLines задаёт поток A после фазового допуска и расхода LaserReserve |\n'
     current=current[:at]+row+current[at:]
     begin=current.index('Первый файл занимает');end=current.index('\n\n',begin)
     current=current[:begin]+'Физические интервалы потоков занимают ED8F..EDC0, EE02..EE33, EE34..EE4C и EE4D..EF4F. Промежуток EDC1..EE01 сохранён как Unknown, его внешнее сходство с потоком не доказывает потребителя. С EF50 начинается отдельная типизированная таблица состояний и последующий код, они не относятся к звуковым строкам.'+current[end:]

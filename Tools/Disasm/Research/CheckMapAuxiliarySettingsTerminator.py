@@ -9,9 +9,47 @@ from pathlib import Path
 
 from CheckRowHighlight import make_context
 from CheckMusic import Simulator, get_registers, PC, SP
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
 from skoolkit.pagingtracer import SliceableMemory
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def inspect_boundary_operands(flow, disk, entries, symbols, patches):
+    code = symbols['MapAuxiliaryCodes.State.Unknown10']
+    mouse = symbols['InterfaceChoices.MouseOption']
+    assert (code,mouse)==(0x99AD,0x99AE)
+    context_displacement = 0x9BBD-0x983B
+    fixed_targets = {code,mouse,code+context_displacement,mouse+context_displacement}
+    targets = fixed_targets|{address+0x4000 for address in fixed_targets}
+    candidates = []
+    checked = 0
+    for group in flow:
+        for row in group['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)] == raw
+            checked += 1
+            operand = absolute_operand(raw)
+            if operand is None:
+                continue
+            mode,address,width = operand
+            matched = sorted(targets.intersection((address+i)&0xFFFF for i in range(width or 2)))
+            if matched:
+                candidates.append(dict(region=group['name'],PC=row['address'],slot=row['slot'],offset=row['offset'],
+                    operation=row['operation'],mode=mode,target=address,matched_addresses=matched))
+    assert [(row['region'],row['PC'],row['operation']) for row in candidates] == [
+        ('StationBoot',0x4234,'LD A,(#99AE)'),('StationBoot',0x4245,'LD DE,#99AE'),
+        ('Station',0x6AFC,'LD DE,#99AE'),('D3D',0xD928,'LD (#D9AE),HL'),('D3D',0xD9A7,'LD HL,#D9AD')]
+    context = ('startup_mouse_poll_gate', 'format_interface_settings_label', 'parse_edited_interface_settings_label',
+               'preview_bank4_packed_vertex_word_patch', 'preview_bank4_vertex1_resume_address')
+    for row,use in zip(candidates,context,strict=True):
+        row['context']=use
+    patch = next(row for row in patches if row['region']=='D3D' and row['writer']==0xD928)
+    assert (patch['target'],patch['size'],patch['target_bank'],patch['target_instruction'])==(0xD9AE,2,4,0xD9AD)
+    assert patch['target_operation']=='LD DE,#0000'
+    return dict(original_instructions_checked=checked, fixed_and_upper_alias_addresses_checked=sorted(targets),
+        candidates=candidates, direct_fixed_mouse_option_writes=0, computed_writes_exhausted=False)
 
 
 def check(*, saved_contexts=False):
@@ -25,6 +63,8 @@ def check(*, saved_contexts=False):
     disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
     assert sha256(disk).hexdigest() == manifest['sha256']
     entries = {e['slot']:e for e in manifest['entries']}
+    patches_bytes = (reports/'ModifiedCode.json').read_bytes()
+    boundary = inspect_boundary_operands(flow,disk,entries,symbols,json.loads(patches_bytes))
     names = {'FormatSettingsLabel','ParseSettingsLabel','HandleEnvironmentAction'}
     checked = 0
     for group in flow:
@@ -102,6 +142,7 @@ def check(*, saved_contexts=False):
     return dict(passed=True,producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
         symbols_sha256=sha256(symbols_bytes).hexdigest(),original_instruction_positions_checked=checked,
+        modified_code_sha256=sha256(patches_bytes).hexdigest(),boundary_absolute_operands=boundary,
         cases=cases,full_environment_record_roundtrip_compared=True,
         segmented_entries_stack_and_first_selected_row_prepared=True,
         redraw_full_callback_input_or_ROM_boot_executed=False,

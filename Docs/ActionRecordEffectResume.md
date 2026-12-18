@@ -2,6 +2,12 @@
 
 [CheckRecordEffectThreshold](../Source/Action/CheckRecordEffectThreshold.asm) выбирает порог сравнения EffectReserve. При LinkedIndex, отличном от 1A, используется изменяемый OtherLinkLimit по F798. При LinkedIndex=1A и сброшенном бите 3 LinkFlags используется изменяемый Link1ABaseLimit по F79C. Оба исходных байта равны 0A, но [ApplyParameterSet](ActionApplyParameters.md) заменяет их полями 02 и 00 соответственно.
 
+Проверки размещения привязывают эти имена к байтам после `LD C, n`
+по #F797 и #F79B. В модели подтверждено, что каждый вызов установщика
+один раз записывает поле 00 по #F79C и затем один раз поле 02 по #F798
+в банк 0. Исходные команды двух писателей и двух потребителей сверены
+с физическими байтами TRD. [Порядок записей и привязки](../Tools/Disasm/Reports/ActionMutableEffectLimitsVerification.json).
+
 При LinkedIndex=1A и установленном бите 3 изменяемые базовые пороги обходятся. Любое значение AntiMissilePs1, отличное от FF, выбирает 1E. Иначе наличие AntiMissilePs2 выбирает 3C, при отсутствии обоих используется 14. PS1 имеет приоритет. При EffectReserve не меньше выбранного порога управление передаётся в StoreRemainder по F7E6 с точными AF от SUB. При меньшем значении вызывается большой эффект. Нулевой изменяемый порог не допускает вызов ни для одного байта EffectReserve, FF допускает 00..FE.
 
 [ResumeAfterRecordEffect](../Source/Action/ResumeAfterRecordEffect.asm)

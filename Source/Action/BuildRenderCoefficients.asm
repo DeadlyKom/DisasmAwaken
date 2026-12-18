@@ -38,7 +38,7 @@
                 ; S=1 выбирает одну фазу, нулевой байт выбирает общий расчёт, остальные биты неизвестны.
 Entry:          LD HL, ActionRenderQueueInsertState.HeaderWord0
                 BIT ActionRenderCoefficientsConst.OneAxisBit, (HL)
-                JR Z, Action.BuildRenderCoefficients.ThreePhases                ; переход, если бит одной фазы сброшен, использовать три исходные фазы
+                JR Z, .ThreePhases                                              ; переход, если бит одной фазы сброшен, использовать три исходные фазы
 
                 ; чтение Phase1 для короткого режима, Phase0 и Phase2 не используются.
                 LD A, (ActionRenderPhases.Value.Phase1)
@@ -71,7 +71,7 @@ Entry:          LD HL, ActionRenderQueueInsertState.HeaderWord0
                 ; -----------------------------------------
                 ; подготовка трёх фаз
                 ; чтение синуса и четверть-периодной выборки Phase0 в B и C.
-ThreePhases:    LD A, (ActionRenderPhases.Value.Phase0)
+.ThreePhases    LD A, (ActionRenderPhases.Value.Phase0)
                 LD H, BufferPointMotionConst.SinePage
                 LD L, A
                 LD B, (HL)
@@ -173,15 +173,15 @@ ThreePhases:    LD A, (ActionRenderPhases.Value.Phase0)
                 SUB E
                 ; расчёт суммы двух табличных членов Coeff21 и проверка знакового переполнения.
                 ADD A, IXH
-                JP PO, Action.BuildRenderCoefficients.StoreCoeff21              ; переход, если сумма Coeff21 не переполнила signed8, сохранить её напрямую
+                JP PO, .StoreCoeff21                                            ; переход, если сумма Coeff21 не переполнила signed8, сохранить её напрямую
 
                 ; отражение обёрнутой суммы Coeff21 через NEG, результат 80 требует отдельного DEC.
                 NEG
-                JP PO, Action.BuildRenderCoefficients.StoreCoeff21              ; переход, если NEG суммы Coeff21 не переполнился, дополнительный DEC не нужен
+                JP PO, .StoreCoeff21                                            ; переход, если NEG суммы Coeff21 не переполнился, дополнительный DEC не нужен
 
                 ; коррекция единственного повторного Overflow, байт 80 превращается в 7F.
                 DEC A
-StoreCoeff21:   LD (ActionRenderCoefficientsState.Coeff21), A
+.StoreCoeff21   LD (ActionRenderCoefficientsState.Coeff21), A
                 ; расчёт P(cos Phase2, cos Phase0) для Coeff23.
                 LD A, IYH
                 SRA A
@@ -233,15 +233,15 @@ StoreCoeff21:   LD (ActionRenderCoefficientsState.Coeff21), A
                 SUB E
                 ; расчёт разности двух членов Coeff22 и проверка Overflow.
                 SUB IXH
-                JP PO, Action.BuildRenderCoefficients.StoreCoeff22              ; переход, если разность Coeff22 не переполнила signed8, сохранить её напрямую
+                JP PO, .StoreCoeff22                                            ; переход, если разность Coeff22 не переполнила signed8, сохранить её напрямую
 
                 ; отражение обёрнутой разности Coeff22 через NEG.
                 NEG
-                JP PO, Action.BuildRenderCoefficients.StoreCoeff22              ; переход, если NEG разности Coeff22 не переполнился, DEC пропустить
+                JP PO, .StoreCoeff22                                            ; переход, если NEG разности Coeff22 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff22, байт 80 превращается в 7F.
                 DEC A
-StoreCoeff22:   LD (ActionRenderCoefficientsState.Coeff22), A
+.StoreCoeff22   LD (ActionRenderCoefficientsState.Coeff22), A
                 ; расчёт P(sin Phase1, cos Phase0), временное значение для Coeff31 сохраняется в IXH.
                 LD A, IXL
                 SRA A
@@ -257,7 +257,7 @@ StoreCoeff22:   LD (ActionRenderCoefficientsState.Coeff22), A
                 LD IXH, A
                 ; расчёт P(cos Phase1, sin Phase0) перед внешним произведением с sin Phase2.
                 LD A, IYL
-ScaleCoeff31:   SRA A
+.ScaleCoeff31   SRA A
                 LD L, B
                 SRA L
                 SUB L
@@ -280,15 +280,15 @@ ScaleCoeff31:   SRA A
                 SUB E
                 ; расчёт разности двух членов Coeff31 и проверка Overflow.
                 SUB IXH
-                JP PO, Action.BuildRenderCoefficients.StoreCoeff31              ; переход, если разность Coeff31 не переполнила signed8, сохранить её напрямую
+                JP PO, .StoreCoeff31                                            ; переход, если разность Coeff31 не переполнила signed8, сохранить её напрямую
 
                 ; отражение обёрнутой разности Coeff31 через NEG.
                 NEG
-                JP PO, Action.BuildRenderCoefficients.StoreCoeff31              ; переход, если NEG разности Coeff31 не переполнился, DEC пропустить
+                JP PO, .StoreCoeff31                                            ; переход, если NEG разности Coeff31 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff31, байт 80 превращается в 7F.
                 DEC A
-StoreCoeff31:   LD (ActionRenderCoefficientsState.Coeff31), A
+.StoreCoeff31   LD (ActionRenderCoefficientsState.Coeff31), A
                 ; расчёт P(cos Phase2, sin Phase0) для Coeff33.
                 LD A, IYH
                 SRA A
@@ -297,7 +297,7 @@ StoreCoeff31:   LD (ActionRenderCoefficientsState.Coeff31), A
                 SUB L
                 LD L, A
                 ADD A, B
-ReadCoeff33Base:LD E, (HL)
+.ReadCoeff33    LD E, (HL)
                 LD L, A
                 LD A, (HL)
                 SUB E
@@ -340,15 +340,15 @@ ReadCoeff33Base:LD E, (HL)
                 SUB E
                 ; расчёт суммы двух членов Coeff32, её флаги либо флаги коррекции остаются на выходе процедуры.
                 ADD A, IXH
-                JP PO, Action.BuildRenderCoefficients.StoreCoeff32              ; переход, если сумма Coeff32 не переполнила signed8, сохранить её напрямую
+                JP PO, .StoreCoeff32                                            ; переход, если сумма Coeff32 не переполнила signed8, сохранить её напрямую
 
                 ; отражение обёрнутой суммы Coeff32 через NEG.
                 NEG
-                JP PO, Action.BuildRenderCoefficients.StoreCoeff32              ; переход, если NEG суммы Coeff32 не переполнился, DEC пропустить
+                JP PO, .StoreCoeff32                                            ; переход, если NEG суммы Coeff32 не переполнился, DEC пропустить
 
                 ; коррекция повторного Overflow Coeff32, байт 80 превращается в 7F.
                 DEC A
-StoreCoeff32:   LD (ActionRenderCoefficientsState.Coeff32), A
+.StoreCoeff32   LD (ActionRenderCoefficientsState.Coeff32), A
                 RET
 
                 ; -----------------------------------------

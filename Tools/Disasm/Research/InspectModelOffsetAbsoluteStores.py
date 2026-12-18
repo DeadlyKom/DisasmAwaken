@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from SourcePresentation import structure_source_lines
+
 ROOT = Path(__file__).resolve().parents[3]
 WIDTHS = dict(A=1, HL=2, DE=2, BC=2, IX=2, IY=2, SP=2)
 
@@ -87,7 +89,7 @@ def inspect():
     targets[0xA786] = 'ActionSpecialRecord.Value.ModelOffset'
     assert set(targets) == {0xA106 + 64 * index for index in range(27)}
     targets[0x9B8E] = 'ActionRenderHeader.Value.ModelByteOffset'
-    struct = (ROOT / 'Includes/Structs/Include.inc').read_text(encoding='utf-8')
+    struct = ''.join(line for _, line in structure_source_lines(ROOT / 'Includes/Structs/Include.inc'))
     record_prefix = struct.split('struct FActionRecord\n', 1)[1].split('ends', 1)[0]
     declarations = [line.split(';', 1)[0].strip() for line in record_prefix.splitlines()
                     if line.split(';', 1)[0].strip()]

@@ -72,10 +72,12 @@ UseProduct:     LD A, (MapClipWork.RightProduct.LowWord)
                 LD L, A
                 LD H, MapClipConst.OutputPage
                 ; выбор изменяемой границы MaxX, исходное значение операнда сохранено
+                assert $ + 1 == MapClipState.RightXAtMaxY
                 LD (HL), MapClipConst.ExcludedEnd
                 ; продвижение к байту Y той же выходной точки
                 INC L
                 ; выбор изменяемой границы MaxY, исходное значение операнда сохранено
+                assert $ + 1 == MapClipState.RightMaxY
                 LD (HL), MapClipConst.ExcludedEnd
                 ; расчёт следующего байтового размера с оборачиванием внутри страницы F9
                 INC L
@@ -89,10 +91,12 @@ ClampYBelow:    LD A, (MapClipWork.OutputSize)
                 LD L, A
                 LD H, MapClipConst.OutputPage
                 ; выбор изменяемой границы MaxX, исходное значение операнда сохранено
+                assert $ + 1 == MapClipState.RightXAtMinY
                 LD (HL), MapClipConst.ExcludedEnd
                 ; продвижение к байту Y той же выходной точки
                 INC L
-                ; выбор изменяемой границы MinY, исходное значение операнда сохранено
+                ; запись верхней границы окна вместо отрицательного Y, исходный операнд равен нулю
+                assert $ + 1 == MapClipState.RightMinY
                 LD (HL), MapClipConst.MinCoordinate
                 ; расчёт следующего байтового размера с оборачиванием внутри страницы F9
                 INC L
@@ -108,6 +112,7 @@ StoreY:         LD D, L
                 LD L, A
                 LD H, MapClipConst.OutputPage
                 ; выбор изменяемой границы MaxX, исходное значение операнда сохранено
+                assert $ + 1 == MapClipState.RightXWithY
                 LD (HL), MapClipConst.ExcludedEnd
                 ; продвижение к байту Y той же выходной точки
                 INC L

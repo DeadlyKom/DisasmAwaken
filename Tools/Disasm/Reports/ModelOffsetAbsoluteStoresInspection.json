@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "checked_registered_instructions": 50957,
+  "checked_registered_instructions": 50959,
   "targets": [
     {
       "address": 39822,
@@ -421,10 +421,10 @@
     "arbitrary_runtime_bank_contexts_exhausted": false
   },
   "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "script_sha256": "8c7f4505e6ceb8f3ff89640794492f5970a4bd5f5b3453bcfcf51e227c84ff2f",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "symbols_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
-  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "script_sha256": "a84a166a21a470b0c51f93d37ce032616fb40bdd93c643d90c8770f9613a494e",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "symbols_sha256": "d70ecda6bcd8e2b4fb74538802032b047ff2bd5e2216843bf7ff0169d064bfb9",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
   "station_target_roles": [
     {
       "writer": 39889,

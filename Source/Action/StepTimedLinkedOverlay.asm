@@ -5,7 +5,7 @@
                 ; уменьшение таймера, восстановление состояния и обновление связанного сегмента либо создание класса 17
                 ; исходная запись 17, адреса F3C8..F3EF
                 ; In:
-                ;   HL, DE, BC и AF числовых аргументов не задают, входной Carry учитывается DEC таймера
+                ;   HL, DE, BC и AF числовых аргументов не задают, DEC сохраняет Carry, истечение определяется по Z
                 ;   IX указывает FActionRecord с PhaseMoveTimer, TimedResumeCode, Unknown11, LinkedIndex и входами общих помощников
                 ;   действуют договоры PrepareLinkedRecordContext, NextRandomWord0, CheckAndToggleLinkedOverlay и CheckMissileSpawnWindow
                 ;   ACTION банка 0, перенесённый код банка 5, таблицы и экранные буферы доступны, CPU-стек допускает рамки детей, IRQ исключены

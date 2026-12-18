@@ -10,6 +10,7 @@ import re
 
 from AuditConformance import unresolved_structure_annotations
 from VerifySources import structure_symbols
+from SourcePresentation import structure_source_lines
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -37,7 +38,9 @@ def modules_and_lines(text):
 
 def inspect():
     structure_path = ROOT / 'Includes/Structs/Include.inc'
-    fields = unresolved_structure_annotations([structure_path])
+    declarations = list(structure_source_lines(structure_path))
+    structure_files = set(path for path, _ in declarations)
+    fields = unresolved_structure_annotations(sorted(structure_files))
     paths = sorted(path for directory in ('Source', 'Includes')
                    for path in (ROOT / directory).rglob('*')
                    if path.is_file() and path.suffix.lower() in ('.asm', '.inc'))
@@ -50,7 +53,7 @@ def inspect():
     # Поиск вложенных типов, неизвестное поле остаётся тем же полем при включении в другую структуру.
     parents = defaultdict(list)
     current = None
-    for line in structure_path.read_text(encoding='utf-8').splitlines():
+    for _, line in declarations:
         code = line.partition(';')[0].strip()
         if match := re.fullmatch(r'struct\s+(\w+)', code, re.I):
             current = match[1]
@@ -151,10 +154,10 @@ def inspect():
     # Разделение операндов Z80, прочего исходного текста и комментариев, без адресной интерпретации.
     for path, text in texts.items():
         relative = path.relative_to(ROOT).as_posix()
-        if path == structure_path:
+        if path in structure_files:
             continue
         for number, code, comment, modules in modules_and_lines(text):
-            instruction = re.sub(r'^\s*[\w.@]+:\s*', '', code).strip()
+            instruction = re.sub(r'^\s*(?:[\w.@]+:\s*|\.[A-Za-z_]\w*\s+)', '', code).strip()
             mnemonic = instruction.split(None, 1)[0].upper() if instruction else ''
             category = 'instruction_references' if mnemonic in MNEMONICS else 'other_code_references'
             for index in referenced(code, modules):
@@ -179,6 +182,8 @@ def inspect():
             semantic_closure_proved=False))
     return dict(method='lexical_named_field_reference_inventory', open_fields=len(rows),
         scanned_files=len(paths), structure_source_sha256=sha256(structure_path.read_bytes()).hexdigest(),
+        structure_include_sources={path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()).hexdigest()
+                                   for path in sorted(structure_files)},
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         source_set_sha256=sha256(b''.join(path.relative_to(ROOT).as_posix().encode('utf-8')+b'\0'+
             sha256(path.read_bytes()).digest() for path in paths)).hexdigest(),

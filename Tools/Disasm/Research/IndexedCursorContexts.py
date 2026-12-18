@@ -15,7 +15,7 @@ CONTEXTS={
     'Source/ActionBoot/BuildExponentialTable.asm':('927252e1cd613ed9d8941ca39324e530288ede0635c85f035c02acc9e2fa1979',1,'текущий выходной байт ActionExponentialTable.Values'),
     'Source/Controls/DrawSmallBody.asm':('c47675d14c64e0f5548bb5c8fd7434797d4a23fd28bd501e60ef5751c8527d6e',1,'текущая строковая маска ControlsSmallMaskRows'),
     'Source/Controls/BuildParameterTables.asm':('27372bf1db9609cb1d77445c3621ead83f81dee4612f1945fb0d26d2e8cabd82',1,'текущий выходной байт Parameters'),
-    'Source/Intro/BuildTextureLookup.asm':('0b8a20c5c584dcd14ddd6333827f7ce080a0ff552e8781a6c366a9b0558346aa',1,'текущая координата с курсором на 64 байта впереди BC'),
+    'Source/Intro/BuildTextureLookup.asm':('bb1d1776727311cfcec7d789285e083af49826beea576bd12d55ee0d11a1c92b',1,'текущая координата с курсором на 64 байта впереди BC'),
     'Source/Intro/InitializeColumnEffect.asm':('2fa71e5c8ee73026822fb77da40774b675fb2147c9da3b704f5a2fa4f5806df2',1,'текущий элемент создаваемой страницы столбцов'),
     'Source/IntroUnpack/ScanAttributeCountTail.asm':('2f5cefddf5ff1cbe8b147224892da4d21436df844fa9958b0cd0c73cf77e5418',1,'первый счётчик по входному HL условного хвоста'),
     'Source/Station/UnpackResource.asm':('e629fecc94cf60c5e86429671a1475b4ce9ee9b47c0b18217249ffa22f9e4cb2',5,'текущий байт общего упакованного потока'),

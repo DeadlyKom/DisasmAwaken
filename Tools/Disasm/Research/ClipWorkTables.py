@@ -29,10 +29,12 @@ def render(source):
  symbols['MapClipWork.OutputSize']=0xDE3B
  if source[0x1E39:0x1E3B]!=bytes(2):raise ValueError('Изменено исходное состояние углов отсечения')
  outputs[CORNERS]='\n'.join(['                module MapClipWork',
-  '; Документация [состояние углов](../../../Docs/ClipCases.md)',
+  '                ; документация [состояние углов](../../../Docs/ClipCases.md)',
   '                assert $ == #DE39',
   '                ; исходные SeenFlags=0, BlockCode=0, это дисковый снимок до вызовов',
+  '                ; закрытие и повторный показ панели в проверенном сценарии сохраняют оба байта загруженной KARTA',
   'Corners:'.ljust(16)+'FClipCornerState { #00, #00 }',
+  '                assert MapClipState.CornerBlock == Corners.BlockCode',
   '                assert $ == #DE3B','                endmodule'])+'\n'
  symbols.update({'MapClipWork.Corners':0xDE39,'MapClipWork.Corners.SeenFlags':0xDE39,'MapClipWork.Corners.BlockCode':0xDE3A})
  return outputs,symbols

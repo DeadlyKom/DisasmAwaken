@@ -17,7 +17,7 @@ FLAGS = tuple(range(0x3101, 0x33E1, 16))
 CACHE = 0x0A20
 
 
-def observe(cpu, mouse, activation, basic, follow, mask):
+def observe(cpu, mouse, activation, basic, follow, mask, *, frame_count=21):
     assert len(FLAGS) == 46 and cpu.memory.o7ffd == 0x10
     table = cpu.memory.banks[0]
     assert all(not table[offset] & 8 for offset in FLAGS)
@@ -79,7 +79,7 @@ def observe(cpu, mouse, activation, basic, follow, mask):
             result = follow(cpu, mouse, activation, basic)
     finally:
         cpu.opcodes[:] = initial_ops
-    assert len(snapshots) == len(result['frames']) == 21 and steps and inputs and outputs
+    assert len(snapshots) == len(result['frames']) == frame_count and steps and inputs and outputs
     return result, snapshots
 
 

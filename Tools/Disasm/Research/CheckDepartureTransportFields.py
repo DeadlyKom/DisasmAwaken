@@ -2,7 +2,9 @@
 
 Документация: ../../../Docs/StationTransportTradeTables.md#сравнение-вылета-с-изменёнными-полями-таблицы
 """
+import argparse
 from collections import Counter
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 from unittest.mock import patch
@@ -17,6 +19,7 @@ from skoolkit.simutils import PC
 FIELDS = tuple(sorted({0x9805 + 5 * row for row in range(11)} |
                       {0x9825 + 5 * row for row in range(4)}))
 FRAMES = 32
+BOOST_SITES = (0x74A3, 0x74F8, 0x7504, 0x753F, 0x6F68)
 
 
 def capture(cpu, phase, exclude_table_fields):
@@ -30,7 +33,8 @@ def capture(cpu, phase, exclude_table_fields):
                 banks_sha256=[sha256(bank).hexdigest() for bank in banks])
 
 
-def execute(mask, *, hold_speed_increase=False, selected_ship=None, frame_count=FRAMES):
+def execute(mask, *, hold_speed_increase=False, hold_boost_frames=(), selected_ship=None,
+            frame_count=FRAMES, prepared_fuel=None):
     transition = departure.check_intro_transition
     expected = bytes(payload(4)[address - 0x6000] for address in FIELDS)
     checkpoints, touches, speed_trace = [], [], []
@@ -42,30 +46,63 @@ def execute(mask, *, hold_speed_increase=False, selected_ship=None, frame_count=
                 # Изолированно меняется допустимый индекс, сценарий покупки здесь не исполняется.
                 assert selected_ship in range(7)
                 cpu.memory[0x9849] = selected_ship
+            if prepared_fuel is not None:
+                assert 1 <= prepared_fuel <= 128
+                cpu.memory[0x988E] = prepared_fuel
             if mask:
                 for address, value in zip(FIELDS, expected):
                     cpu.memory[address] = value ^ mask
             checkpoints.append(capture(cpu, 'station_before_mouse', True))
             run = cpu.run
             speed_poll_count = 0
+            watched = dict.fromkeys(FIELDS, 2)
+            if hold_boost_frames:
+                watched.update({0x7693: 5, 0xA78F: 2})
+                watched.update(dict.fromkeys(BOOST_SITES, 5))
+
+            @contextmanager
+            def watch_loader_resource(machine, addresses, bank):
+                # Вложенный наблюдатель загрузчика проверяет другой диапазон.
+                inner = frozenset(addresses)
+                assert machine is cpu and inner.isdisjoint(watched)
+                memory = cpu.memory
+                assert memory.watched_addresses == frozenset(watched)
+                start = len(events)
+                inner_events = []
+                memory.watched_addresses |= inner
+                memory.watched_upper_bank = watched | dict.fromkeys(inner, bank)
+                try:
+                    yield inner_events
+                finally:
+                    inner_events.extend(row for row in events[start:] if row[1] in inner)
+                    events[start:] = [row for row in events[start:] if row[1] not in inner]
+                    memory.watched_addresses = frozenset(watched)
+                    memory.watched_upper_bank = watched
 
             def watched_run(*run_args, **run_kwargs):
                 nonlocal speed_poll_count
                 if run_args == (0xA85E, 0xA85E) and run_kwargs.get('interrupts'):
                     if len(checkpoints) == 1:
                         checkpoints.append(capture(cpu, 'first_flight_frame_entry', False))
+                        if prepared_fuel is not None:
+                            assert cpu.memory[0x9C10] == prepared_fuel
                     if selected_ship is not None:
                         assert cpu.memory.banks[2][0x1BCB] == selected_ship
-                    if hold_speed_increase:
+                    if hold_speed_increase or hold_boost_frames:
                         tracer = cpu.tracer
                         read_port = tracer.read_port
+                        frame = len(speed_trace) + 1
+                        first_access = len(events)
 
                         def read_with_speed_key(registers, port, offset=0):
                             nonlocal speed_poll_count
                             value = read_port(registers, port, offset)
-                            if port == 0x7FFE:
+                            if hold_speed_increase and port == 0x7FFE:
                                 speed_poll_count += 1
                                 return value & 0xFE
+                            if frame in hold_boost_frames and port == 0xBFFE and registers[PC] == 0x6F34:
+                                speed_poll_count += 1
+                                return value & 0xF7
                             return value
 
                         with patch.object(tracer, 'read_port', read_with_speed_key):
@@ -75,14 +112,21 @@ def execute(mask, *, hold_speed_increase=False, selected_ship=None, frame_count=
                         fixed = cpu.memory.banks
                         speed_trace.append(dict(speed=int.from_bytes(bytes(fixed[2][0x278F:0x2791]), 'little'),
                             limit=int.from_bytes(bytes(fixed[5][0x3693:0x3695]), 'little'), polls=speed_poll_count))
+                        if hold_boost_frames:
+                            speed_trace[-1]['entry_points'] = [pc for mode, address, pc in events[first_access:]
+                                if mode == 'read' and address == pc and pc in BOOST_SITES]
+                            speed_trace[-1]['writes'] = [dict(address=address, PC=pc)
+                                for mode, address, pc in events[first_access:]
+                                if mode == 'write' and address in (0x7693, 0xA78F)]
                     else:
                         result = run(*run_args, **run_kwargs)
                     checkpoints.append(capture(cpu, 'flight_frame_return', False))
                     return result
                 return run(*run_args, **run_kwargs)
 
-            with patch.object(cpu, 'run', watched_run):
-                with watch_addresses(cpu, FIELDS, dict.fromkeys(FIELDS, 2)) as events:
+            with (patch.object(cpu, 'run', watched_run),
+                  patch.object(departure, 'watch_addresses', watch_loader_resource)):
+                with watch_addresses(cpu, watched, watched) as events:
                     result = flight_check(cpu, *flight_args, **flight_kwargs)
             touches.extend(events)
             return result
@@ -93,6 +137,34 @@ def execute(mask, *, hold_speed_increase=False, selected_ship=None, frame_count=
         trace = departure.inspect(frames=frame_count)
     assert len(checkpoints) == frame_count + 2 and trace['radar_entries'] == frame_count
     return checkpoints, touches, trace, speed_trace
+
+
+def inspect_boost():
+    pressed = range(4, 9)
+    frames = 14
+    settings = dict(hold_boost_frames=pressed, frame_count=frames, prepared_fuel=7)
+    original, reads, original_route, speed = execute(0, **settings)
+    inverted, variant_reads, variant_route, variant_speed = execute(0xFF, **settings)
+    before = bytes.fromhex(original[0]['table_field_bytes'])
+    assert dict(original[0], table_field_bytes=bytes(v ^ 0xFF for v in before).hex()) == inverted[0]
+    assert original[1:] == inverted[1:] and original_route == variant_route
+    assert reads == variant_reads and speed == variant_speed
+    table_events = [event for event in reads if event[1] in FIELDS]
+    assert table_events == [('write', address, 0x3FEC) for address in FIELDS]
+    assert [row['speed'] for row in speed] == [20] * 3 + [148, 276, 404, 532, 532] + [136] * 6
+    assert [row['limit'] for row in speed] == [136] * 3 + [4096] * 5 + [136] * 6
+    for row in speed[3:7]:
+        assert row['entry_points'] == [0x74A3, 0x7504, 0x753F], row
+        assert row['writes'] == [dict(address=0x7693, PC=0x753F)] + [dict(address=0xA78F, PC=0x769A)] * 16
+    assert speed[7]['entry_points'] == [0x74A3, 0x74F8] and not speed[7]['writes'], speed[7]
+    assert speed[8]['entry_points'] == [0x6F68] and speed[8]['writes'] == [
+        dict(address=0x7693, PC=0x6F68), dict(address=0xA78F, PC=0x6F6E)], speed[8]
+    return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                changed_station_fields=FIELDS, key_port=0xBFFE, key_bit=3, held_frames=list(pressed),
+                station_fuel_address=0x988E, action_fuel_address=0x9C10, prepared_fuel=settings['prepared_fuel'],
+                frames=[dict(frame=frame, **row) for frame, row in enumerate(speed, 1)],
+                equal_loaded_state_and_all_frame_boundaries=True,
+                original_mouse_and_ROM_executed=True, assembly_executed=False, native_execution=False)
 
 
 def inspect_ship_indices(reference_speeds):
@@ -157,7 +229,11 @@ def inspect():
 
 
 if __name__ == '__main__':
-    report = ROOT / 'Tools/Disasm/Reports/DepartureTransportFieldsVerification.json'
-    result = inspect()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--boost', action='store_true')
+    args = parser.parse_args()
+    filename = 'DepartureTransportBoostVerification.json' if args.boost else 'DepartureTransportFieldsVerification.json'
+    report = ROOT / 'Tools/Disasm/Reports' / filename
+    result = inspect_boost() if args.boost else inspect()
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print(f'Две пары вылетов по {FRAMES} кадров, в каждой паре совпали CPU и все восемь банков')
+    print('Проверено совпадение исходного и изменённого варианта таблиц после вылета')

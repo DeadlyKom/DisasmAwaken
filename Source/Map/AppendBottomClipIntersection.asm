@@ -69,10 +69,12 @@ UseProduct:     LD A, (MapClipWork.BottomProduct.LowWord)
                 LD L, A
                 LD H, MapClipConst.OutputPage
                 ; выбор изменяемой границы MinX, исходное значение операнда сохранено
+                assert $ + 1 == MapClipState.BottomMinX
                 LD (HL), MapClipConst.MinCoordinate
                 ; продвижение к байту Y той же выходной точки
                 INC L
                 ; выбор изменяемой границы MaxY, исходное значение операнда сохранено
+                assert $ + 1 == MapClipState.BottomYWithMinX
                 LD (HL), MapClipConst.ExcludedEnd
                 ; расчёт следующего байтового размера с оборачиванием внутри страницы F9
                 INC L
@@ -82,6 +84,7 @@ UseProduct:     LD A, (MapClipWork.BottomProduct.LowWord)
                 RET
 
                 ; выбор изменяемой границы MaxX, исходное значение операнда сохранено
+                assert $ + 1 == MapClipState.BottomMaxX
 ClampHighX:     LD L, MapClipConst.ExcludedEnd
                 ; сохранение выходного X после нормированного ограничения
 StoreX:         LD E, L
@@ -94,6 +97,7 @@ StoreX:         LD E, L
                 ; продвижение к байту Y той же выходной точки
                 INC L
                 ; выбор изменяемой границы MaxY, исходное значение операнда сохранено
+                assert $ + 1 == MapClipState.BottomYWithX
                 LD (HL), MapClipConst.ExcludedEnd
                 ; расчёт следующего байтового размера с оборачиванием внутри страницы F9
                 INC L

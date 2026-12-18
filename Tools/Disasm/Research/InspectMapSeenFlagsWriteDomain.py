@@ -10,10 +10,47 @@ import re
 
 from InspectMapLayoutWriteDomains import inspect as prove_layout_domains
 from InspectInterfaceFlagAccessors import memory_store_kind
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+from CheckMapCharacterTextIdentity import constant_HL_candidates
+from InspectActionRecordByte11Accesses import constant_pair_candidates
 
 ROOT = Path(__file__).resolve().parents[3]
 TARGET = 0xDE39
 TARGET_HIGH = 0xDF39
+
+
+def inspect_explicit_target_addresses(flow, functions, disk, entries, known_writers):
+    watched = {TARGET,TARGET_HIGH}
+    exact_targets = watched|{address-1 for address in watched}
+    immediate_sites = []
+    checked = 0
+    for group in flow:
+        for row in group['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)] == raw
+            checked += 1
+            operand = absolute_operand(raw)
+            if operand is None:
+                continue
+            mode,address,width = operand
+            if mode=='immediate_word' and address in exact_targets:
+                immediate_sites.append((group['name'],row['address'],address))
+            else:
+                assert not watched.intersection((address+i)&0xFFFF for i in range(width))
+    expected = sorted(('Map',writer['prefix'][0]['address'],TARGET) for writer in known_writers)
+    assert sorted(immediate_sites)==expected
+    prefixes = {'HL':constant_HL_candidates(flow,functions,exact_targets)}
+    prefixes.update({pair:constant_pair_candidates(flow,functions,exact_targets,pair) for pair in ('DE','BC')})
+    bases = {(address-displacement)&0xFFFF for address in watched for displacement in range(-128,128)}
+    prefixes.update({pair:constant_HL_candidates(flow,functions,bases,observed_pair=pair) for pair in ('IX','IY')})
+    assert sorted((hit['region'],hit['instruction_prefix'][-1]['address'],hit['value'])
+                  for hit in prefixes['HL']['candidates'])==expected
+    assert all(not prefixes[pair]['candidates'] for pair in ('DE','BC','IX','IY'))
+    return dict(original_instruction_positions_checked=checked,explicit_memory_accesses=[],
+                literal_HL_loads=[dict(region=region,PC=pc,target=address) for region,pc,address in expected],
+                signed_index_base_count=len(bases),constant_prefixes=prefixes,
+                table_address_calculation_and_runtime_pointers_exhausted=False)
 
 
 def inspect():
@@ -118,6 +155,8 @@ def inspect():
         paired_high_byte_indirect_block_writers_conditionally_excluded=len(indirect),
         indirect_block_sites=len(indirect), other_indirect_block_sites_excluded=excluded,
         conditional_SET_writers=selected, closure_cases=closure_cases,
+        original_absolute_and_prefix_scope=inspect_explicit_target_addresses(
+            json.loads(flow_bytes),json.loads(functions_bytes),disk,entries,selected),
         conditional_nonstack_effect='SeenFlags_after=SeenFlags_before OR subset_of_0F',
         conditional_initial_zero_upper_nibble_remains_zero=True,
         conditional_index_39_ROM_target_upper_bound=[0, 15],

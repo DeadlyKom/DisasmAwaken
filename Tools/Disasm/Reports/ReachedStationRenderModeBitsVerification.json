@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "complete_frame": 177,
+  "station_model": "ST16k",
+  "original_mode": 1,
+  "model_byte_offset": 0,
+  "high_bit_masks": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    254
+  ],
+  "final_banks_equal_except_two_mode_bytes": true,
+  "final_all_registers_and_ports_equal": true,
+  "upper_bits_reach_real_renderer": true,
+  "current_global_upper_bit_roles_proved": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "normalized_final_RAM_sha256": "ff6baca5217179666fd03018800919fa980aea016b06550f6c93951f40076a00",
+  "render_stages": [
+    58554,
+    58587,
+    58622
+  ],
+  "paging_writes": [
+    {
+      "pc": 43807,
+      "value": 17,
+      "bank": 1
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 19,
+      "bank": 3
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 17,
+      "bank": 1
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 17,
+      "bank": 1
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 20,
+      "bank": 4
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 20,
+      "bank": 4
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 20,
+      "bank": 4
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 17,
+      "bank": 1
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 20,
+      "bank": 4
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 17,
+      "bank": 1
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    },
+    {
+      "pc": 43807,
+      "value": 17,
+      "bank": 1
+    },
+    {
+      "pc": 43807,
+      "value": 16,
+      "bank": 0
+    }
+  ],
+  "queue_header_address": 36611
+}

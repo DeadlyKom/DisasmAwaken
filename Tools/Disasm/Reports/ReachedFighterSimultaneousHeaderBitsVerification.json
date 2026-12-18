@@ -1,0 +1,763 @@
+{
+  "frames": 216,
+  "instruction_steps": 6595590,
+  "input_schedule": [
+    {
+      "frames": 32,
+      "key": null
+    },
+    {
+      "frames": 64,
+      "key": [
+        [
+          57342,
+          16
+        ],
+        [
+          65022,
+          4
+        ]
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 32,
+      "key": [
+        [
+          49150,
+          4
+        ],
+        [
+          65278,
+          8
+        ]
+      ]
+    },
+    {
+      "frames": 16,
+      "key": null
+    },
+    {
+      "frames": 32,
+      "key": [
+        [
+          57342,
+          1
+        ],
+        [
+          65022,
+          16
+        ]
+      ]
+    },
+    {
+      "frames": 24,
+      "key": null
+    }
+  ],
+  "pressed_key_reads": [
+    {
+      "phase": 1,
+      "PC": 17491,
+      "port": 57342,
+      "value": 239,
+      "count": 192
+    },
+    {
+      "phase": 1,
+      "PC": 17491,
+      "port": 65022,
+      "value": 251,
+      "count": 192
+    },
+    {
+      "phase": 1,
+      "PC": 17527,
+      "port": 57342,
+      "value": 239,
+      "count": 128
+    },
+    {
+      "phase": 1,
+      "PC": 17527,
+      "port": 65022,
+      "value": 251,
+      "count": 128
+    },
+    {
+      "phase": 3,
+      "PC": 17491,
+      "port": 49150,
+      "value": 251,
+      "count": 32
+    },
+    {
+      "phase": 3,
+      "PC": 17491,
+      "port": 65278,
+      "value": 247,
+      "count": 32
+    },
+    {
+      "phase": 3,
+      "PC": 17527,
+      "port": 49150,
+      "value": 251,
+      "count": 64
+    },
+    {
+      "phase": 3,
+      "PC": 17527,
+      "port": 65278,
+      "value": 247,
+      "count": 32
+    },
+    {
+      "phase": 5,
+      "PC": 17491,
+      "port": 57342,
+      "value": 254,
+      "count": 96
+    },
+    {
+      "phase": 5,
+      "PC": 17491,
+      "port": 65022,
+      "value": 239,
+      "count": 96
+    },
+    {
+      "phase": 5,
+      "PC": 17527,
+      "port": 57342,
+      "value": 254,
+      "count": 64
+    },
+    {
+      "phase": 5,
+      "PC": 17527,
+      "port": 65022,
+      "value": 239,
+      "count": 64
+    }
+  ],
+  "BAR_headers_by_input_phase": [
+    {
+      "phase": 1,
+      "IX": 18498,
+      "action": 1,
+      "count": 1
+    },
+    {
+      "phase": 1,
+      "IX": 18581,
+      "action": 1,
+      "count": 1
+    },
+    {
+      "phase": 2,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 2,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 3,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 3,
+      "IX": 18498,
+      "action": 12,
+      "count": 1
+    },
+    {
+      "phase": 3,
+      "IX": 18498,
+      "action": 22,
+      "count": 1
+    },
+    {
+      "phase": 3,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 3,
+      "IX": 18581,
+      "action": 12,
+      "count": 1
+    },
+    {
+      "phase": 3,
+      "IX": 18581,
+      "action": 22,
+      "count": 1
+    },
+    {
+      "phase": 5,
+      "IX": 18498,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 5,
+      "IX": 18498,
+      "action": 15,
+      "count": 1
+    },
+    {
+      "phase": 5,
+      "IX": 18581,
+      "action": 0,
+      "count": 1
+    },
+    {
+      "phase": 5,
+      "IX": 18581,
+      "action": 15,
+      "count": 1
+    }
+  ],
+  "ActionFlags_accesses": [
+    {
+      "operation": "read",
+      "PC": 16920,
+      "address": 18527,
+      "value": 0,
+      "count": 15
+    },
+    {
+      "operation": "read",
+      "PC": 16920,
+      "address": 18527,
+      "value": 64,
+      "count": 7
+    },
+    {
+      "operation": "read",
+      "PC": 16920,
+      "address": 18610,
+      "value": 0,
+      "count": 15
+    },
+    {
+      "operation": "read",
+      "PC": 16920,
+      "address": 18610,
+      "value": 64,
+      "count": 7
+    },
+    {
+      "operation": "write",
+      "PC": 17122,
+      "address": 18527,
+      "value": 0,
+      "count": 6
+    },
+    {
+      "operation": "write",
+      "PC": 17122,
+      "address": 18527,
+      "value": 64,
+      "count": 1
+    },
+    {
+      "operation": "write",
+      "PC": 17122,
+      "address": 18610,
+      "value": 0,
+      "count": 6
+    },
+    {
+      "operation": "write",
+      "PC": 17122,
+      "address": 18610,
+      "value": 64,
+      "count": 1
+    }
+  ],
+  "BAR_headers": [
+    {
+      "IX": 18498,
+      "action": 0,
+      "flags": 0,
+      "count": 3
+    },
+    {
+      "IX": 18498,
+      "action": 1,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 12,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 15,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 22,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 0,
+      "flags": 0,
+      "count": 3
+    },
+    {
+      "IX": 18581,
+      "action": 1,
+      "flags": 64,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 12,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 15,
+      "flags": 0,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 22,
+      "flags": 0,
+      "count": 1
+    }
+  ],
+  "completed_groups": [
+    {
+      "IX": 18498,
+      "action": 0,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 12
+    },
+    {
+      "IX": 18498,
+      "action": 1,
+      "flags": 64,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16926,
+      "count": 7
+    },
+    {
+      "IX": 18498,
+      "action": 12,
+      "flags": 0,
+      "repeat_step_or_next_action": 22,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 15,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "action": 22,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 0,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 12
+    },
+    {
+      "IX": 18581,
+      "action": 1,
+      "flags": 64,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16926,
+      "count": 7
+    },
+    {
+      "IX": 18581,
+      "action": 12,
+      "flags": 0,
+      "repeat_step_or_next_action": 22,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 15,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "action": 22,
+      "flags": 0,
+      "repeat_step_or_next_action": 0,
+      "next_PC": 16933,
+      "count": 1
+    }
+  ],
+  "completed_group_stores": [
+    {
+      "IX": 18498,
+      "PC": 16929,
+      "address": 18513,
+      "value": 0,
+      "count": 7
+    },
+    {
+      "IX": 18498,
+      "PC": 16936,
+      "address": 18503,
+      "value": 0,
+      "count": 14
+    },
+    {
+      "IX": 18498,
+      "PC": 16936,
+      "address": 18503,
+      "value": 22,
+      "count": 1
+    },
+    {
+      "IX": 18498,
+      "PC": 16940,
+      "address": 18513,
+      "value": 0,
+      "count": 15
+    },
+    {
+      "IX": 18581,
+      "PC": 16929,
+      "address": 18596,
+      "value": 0,
+      "count": 7
+    },
+    {
+      "IX": 18581,
+      "PC": 16936,
+      "address": 18586,
+      "value": 0,
+      "count": 14
+    },
+    {
+      "IX": 18581,
+      "PC": 16936,
+      "address": 18586,
+      "value": 22,
+      "count": 1
+    },
+    {
+      "IX": 18581,
+      "PC": 16940,
+      "address": 18596,
+      "value": 0,
+      "count": 15
+    }
+  ],
+  "header_probe": {
+    "physical_offsets": [
+      73,
+      217,
+      347,
+      477,
+      719,
+      737,
+      755,
+      773,
+      791,
+      977,
+      1163,
+      1195,
+      1213,
+      1245,
+      1263,
+      1295,
+      1313,
+      1345,
+      1419,
+      1493,
+      1539,
+      1585,
+      1631,
+      1691,
+      1751,
+      1797,
+      1843,
+      1861,
+      1879,
+      1897,
+      2125,
+      2297,
+      2469,
+      2697,
+      2869,
+      3041,
+      3059,
+      4169,
+      4313,
+      4443,
+      4573,
+      4815,
+      4833,
+      4851,
+      4869,
+      4887,
+      5073,
+      5259,
+      5291,
+      5309,
+      5341,
+      5359,
+      5391,
+      5409,
+      5441,
+      5515,
+      5589,
+      5635,
+      5681,
+      5727,
+      5787,
+      5847,
+      5893,
+      5939,
+      5957,
+      5975,
+      5993,
+      6221,
+      6393,
+      6565,
+      6793,
+      6965,
+      7137,
+      7155
+    ],
+    "path_sha256": "93ac48f96b8d6dee8770e190929b21b43644912f48b79a6012146f3e9df7d9aa",
+    "ports_sha256": "642e1a87128d6f61a59deab64113d5dca991f3ebde2809df7727c971a8153806",
+    "normalized_frame_state_sha256": "a7b0bbb1b2a34c2d5769951bc75d1974792e05ec946c906ade290207aa84ca3a",
+    "reads_before_first_load": [
+      {
+        "address": 18527,
+        "value": 0,
+        "count": 3
+      },
+      {
+        "address": 18610,
+        "value": 0,
+        "count": 3
+      }
+    ],
+    "xor_mask": 191,
+    "compared_runtime_addresses": [
+      18527,
+      18610
+    ],
+    "equal_normalized_frames_and_paths": true
+  },
+  "position_by_input_phase": [
+    {
+      "initial": [
+        [
+          37,
+          12
+        ],
+        [
+          52,
+          12
+        ]
+      ],
+      "final": [
+        [
+          37,
+          12
+        ],
+        [
+          52,
+          12
+        ]
+      ],
+      "minimum_horizontal_distance": 15
+    },
+    {
+      "initial": [
+        [
+          37,
+          12
+        ],
+        [
+          52,
+          12
+        ]
+      ],
+      "final": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "minimum_horizontal_distance": 5
+    },
+    {
+      "initial": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "final": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "minimum_horizontal_distance": 5
+    },
+    {
+      "initial": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "final": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "minimum_horizontal_distance": 5
+    },
+    {
+      "initial": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "final": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "minimum_horizontal_distance": 5
+    },
+    {
+      "initial": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "final": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "minimum_horizontal_distance": 5
+    },
+    {
+      "initial": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "final": [
+        [
+          42,
+          12
+        ],
+        [
+          47,
+          12
+        ]
+      ],
+      "minimum_horizontal_distance": 5
+    }
+  ],
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ROM_and_controller_model_executed": true,
+  "catalogue_fixture_required": true,
+  "fighter_fields_not_assigned": true,
+  "unknown_flag_roles_established": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

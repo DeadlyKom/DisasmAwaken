@@ -1,6 +1,6 @@
                 module ActionDetachedSpawnModels
                 ; документация [физические таблицы создания](../../../Docs/ActionSpawnPhysicalRows.md)
-                ; В авторском OBJGENER.a эти восемь пар объявлены как KREYSERS, варианты моделей крейсеров.
+                ; в авторском OBJGENER.a эти восемь пар объявлены как KREYSERS, варианты моделей крейсеров.
                 assert $ == #7B48
                 ; физическая пара 0, штатный выбор через таблицу не установлен.
 Pair0:          FSpawnModelPair {

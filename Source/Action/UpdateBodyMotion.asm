@@ -14,11 +14,13 @@
                 ;   чётная фаза пропускает обработку тела, нечётная выбирает обработку по FirstMode
                 ;   последовательное вычитание может частично изменить вектор до перехода на TransitionBodyMode
                 ;   после оценки вектора изменяются запросы панели и порог либо счётчик, по достигнутому пути
-                ;   MoveWideVectors смещает широкие записи и обновляет вторую пару операндов индикатора
+                ;   MoveWideList смещает широкие записи и обновляет вторую пару операндов индикатора
                 ; Corrupt:
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IY, R, фазовые операнды, векторы и 12*N байтов от ActionWideVectors.Vector00 при N=SeedIndex>0, панель, состояние потока и временные слова стека
                 ; Note:
                 ;   формулы и граничные проверки всех участков приведены в документации
+                ;   от MoveWideList до #6950 при N>0 выполняется 46+Z+N*(85+S) выборок M1, Z число нулевых частных до замены, S число отрицательных шагов
+                ;   при N=0 MoveWideList возвращает AF=#0044 за три M1, остальные общие регистры сохраняются, SP увеличивается на два
                 ;   сквозной вход проверен при нулевом широком списке, хвост широкого списка отдельно при длине от нуля до шести
                 ;   широкий цикл не ограничивает N шестью, при счётчике 128 в подготовленном станционном контексте ShipIndex меняется 06 на 05, SkimmerIndex сохраняет FF
                 ;   проверка [исходные индексы и широкий счётчик](../../Docs/ActionTransferredPlayerFields.md#счётчик-128-с-подготовленным-станционным-контекстом)
@@ -30,7 +32,7 @@ Entry:          LD HL, #8000
                 SRL H
                 RR L
                 LD (ActionBodyMotionState.PhaseWord), HL
-                JP NC, Action.UpdateBodyMotion.MoveWideVectors                  ; переход, если исходная фаза чётная, обработать только широкий список
+                JP NC, Action.UpdateBodyMotion.MoveWideList                     ; переход, если исходная фаза чётная, обработать только широкий список
 
                 RR H
                 LD (ActionBodyMotionState.PhaseWord), HL
@@ -42,98 +44,98 @@ Entry:          LD HL, #8000
                 JR Z, Action.TransitionBodyMode.LowerWords                      ; переход, если режим 2 требует предварительного уменьшения старших слов
 
                 ; вычитание знакового смещения из первой 24-битной компоненты.
-SubtractMotion: LD HL, (ActionTransformWorkVector.Value.Component0.LowWord)
-                LD A, (ActionTransformWorkVector.Value.Component0.High)
-                LD DE, (#E5B3)
+SubtractMotion: LD HL, (ActionStarPosition.Value.Component0.LowWord)
+                LD A, (ActionStarPosition.Value.Component0.High)
+                LD DE, (ActionScaledVectorState.Component0)
                 BIT 7, D
                 LD C, #00
-                JR Z, Action.UpdateBodyMotion.SubtractX                         ; переход, если смещение X неотрицательно и его знаковое расширение равно нулю
+                JR Z, .SubtractX                                                ; переход, если смещение X неотрицательно и его знаковое расширение равно нулю
 
                 DEC C
-SubtractX:      OR A
+.SubtractX      OR A
                 SBC HL, DE
-                LD (ActionTransformWorkVector.Value.Component0.LowWord), HL
+                LD (ActionStarPosition.Value.Component0.LowWord), HL
                 SBC A, C
                 JP PE, Action.TransitionBodyMode.Entry                          ; переход, если первая компонента переполнилась после записи младшего слова
 
-                LD (ActionTransformWorkVector.Value.Component0.High), A
+                LD (ActionStarPosition.Value.Component0.High), A
                 ; вычитание смещения из второй компоненты.
-                LD HL, (ActionTransformWorkVector.Value.Component1.LowWord)
-                LD A, (ActionTransformWorkVector.Value.Component1.High)
-                LD DE, (#E5D2)
+                LD HL, (ActionStarPosition.Value.Component1.LowWord)
+                LD A, (ActionStarPosition.Value.Component1.High)
+                LD DE, (ActionScaledVectorState.Component1)
                 BIT 7, D
                 LD C, #00
-                JR Z, Action.UpdateBodyMotion.SubtractY                         ; переход, если смещение Y неотрицательно и его знаковое расширение равно нулю
+                JR Z, .SubtractY                                                ; переход, если смещение Y неотрицательно и его знаковое расширение равно нулю
 
                 DEC C
-SubtractY:      OR A
+.SubtractY      OR A
                 SBC HL, DE
-                LD (ActionTransformWorkVector.Value.Component1.LowWord), HL
+                LD (ActionStarPosition.Value.Component1.LowWord), HL
                 SBC A, C
                 JP PE, Action.TransitionBodyMode.Entry                          ; переход, если вторая компонента переполнилась после записи младшего слова
 
-                LD (ActionTransformWorkVector.Value.Component1.High), A
+                LD (ActionStarPosition.Value.Component1.High), A
                 ; вычитание смещения из третьей компоненты.
-                LD HL, (ActionTransformWorkVector.Value.Component2.LowWord)
-                LD DE, (#E5ED)
-                LD A, (ActionTransformWorkVector.Value.Component2.High)
+                LD HL, (ActionStarPosition.Value.Component2.LowWord)
+                LD DE, (ActionScaledVectorState.Component2)
+                LD A, (ActionStarPosition.Value.Component2.High)
                 BIT 7, D
                 LD C, #00
-                JR Z, Action.UpdateBodyMotion.SubtractDepth                     ; переход, если смещение глубины неотрицательно и его знаковое расширение равно нулю
+                JR Z, .SubtractDepth                                            ; переход, если смещение глубины неотрицательно и его знаковое расширение равно нулю
 
                 DEC C
-SubtractDepth:  OR A
+.SubtractDepth  OR A
                 SBC HL, DE
-                LD (ActionTransformWorkVector.Value.Component2.LowWord), HL
+                LD (ActionStarPosition.Value.Component2.LowWord), HL
                 SBC A, C
                 JP PE, Action.TransitionBodyMode.Entry                          ; переход, если третья компонента переполнилась после записи младшего слова
 
-                LD (ActionTransformWorkVector.Value.Component2.High), A
+                LD (ActionStarPosition.Value.Component2.High), A
                 ; оценка свёрнутых старших байтов для выбора ветки панели.
                 CALL Action.MaxFoldedVectorHigh.Entry
                 LD A, L
                 AND A
-                JR NZ, Action.UpdateBodyMotion.ClearGauge                       ; переход, если максимум свёрнутых старших байтов ненулевой
+                JR NZ, .ClearGauge                                              ; переход, если максимум свёрнутых старших байтов ненулевой
 
                 ; расчёт трёх модулей средних байтов и их максимума.
-                LD HL, (ActionTransformWorkVector.Value.Component0.LowWord + 1)
+                LD HL, (ActionStarPosition.Value.Component0.LowWord + 1)
                 BIT 7, H
                 LD A, L
-                JR Z, Action.UpdateBodyMotion.SaveMidX                          ; переход, если первая компонента неотрицательна
+                JR Z, .SaveMidX                                                 ; переход, если первая компонента неотрицательна
 
                 NEG
-SaveMidX:       LD E, A
-                LD HL, (ActionTransformWorkVector.Value.Component1.LowWord + 1)
+.SaveMidX       LD E, A
+                LD HL, (ActionStarPosition.Value.Component1.LowWord + 1)
                 BIT 7, H
                 LD A, L
-                JR Z, Action.UpdateBodyMotion.CompareMidY                       ; переход, если вторая компонента неотрицательна
+                JR Z, .CompareMidY                                              ; переход, если вторая компонента неотрицательна
 
                 NEG
-CompareMidY:    CP E
-                JR C, Action.UpdateBodyMotion.ReadMidDepth                      ; переход, если модуль среднего байта Y меньше текущего максимума
+.CompareMidY    CP E
+                JR C, .ReadMidDepth                                             ; переход, если модуль среднего байта Y меньше текущего максимума
 
                 LD E, A
-ReadMidDepth:   LD HL, (ActionTransformWorkVector.Value.Component2.LowWord + 1)
+.ReadMidDepth   LD HL, (ActionStarPosition.Value.Component2.LowWord + 1)
                 BIT 7, H
                 LD A, L
-                JR Z, Action.UpdateBodyMotion.CompareMidDepth                   ; переход, если третья компонента неотрицательна
+                JR Z, .CompareDepth                                             ; переход, если третья компонента неотрицательна
 
                 NEG
-CompareMidDepth:CP E
-                JR C, Action.UpdateBodyMotion.ScaleGauge                        ; переход, если модуль среднего байта глубины меньше текущего максимума
+.CompareDepth   CP E
+                JR C, .ScaleGauge                                               ; переход, если модуль среднего байта глубины меньше текущего максимума
 
                 LD E, A
-                ; преобразование максимума в значение четвёртой шкалы.
-ScaleGauge:     LD A, E
+                ; расчёт температуры по максимальной средней компоненте вектора звезды.
+.ScaleGauge     LD A, E
                 NEG
                 SRL A
                 CP #2F
-                JR C, Action.UpdateBodyMotion.SaveGauge                         ; переход, если значение шкалы меньше #2F
+                JR C, .SaveGauge                                                ; переход, если значение шкалы меньше #2F
 
                 LD A, #2E
-SaveGauge:      LD (#6682), A
+.SaveGauge      LD (ActionPanelGaugesState.Temperature), A
                 LD A, #01
-                LD (#667D), A
+                LD (ActionPanelGaugesState.FourthRequest), A
                 ; проверка блокировки пополнения счётчика.
                 LD A, (ActionShipEquipment.RefuelSystem.Value)
                 INC A
@@ -143,7 +145,7 @@ SaveGauge:      LD (#6682), A
                 LD A, #80
                 RRCA
                 LD (#683C), A
-                JP NC, Action.UpdateBodyMotion.MoveWideVectors                  ; переход, если прежний младший бит фазы пополнения равен нулю
+                JP NC, Action.UpdateBodyMotion.MoveWideList                     ; переход, если прежний младший бит фазы пополнения равен нулю
 
                 ; выбор байта и проверка кандидата счётчика относительно лимита.
                 CALL Action.SelectFuelStock.Entry
@@ -153,98 +155,100 @@ SaveGauge:      LD (#6682), A
                 INC E
                 LD A, D
                 CP E
-                JR C, Action.UpdateBodyMotion.RequestGauge                      ; переход, если кандидат счётчика превышает лимит
+                JR C, .RequestGauge                                             ; переход, если кандидат счётчика превышает лимит
 
                 LD (ActionFlightTonnage.Value.Used), DE
                 LD (HL), C
-RequestGauge:   LD A, #01
+.RequestGauge   LD A, #01
                 LD (#665C), A
-                JP Action.UpdateBodyMotion.MoveWideVectors
+                JP Action.UpdateBodyMotion.MoveWideList
 
-                ; сброс значения четвёртой шкалы с запросом перерисовки.
-ClearGauge:     LD A, (#6682)
+                ; сброс температуры с запросом перерисовки.
+.ClearGauge     LD A, (ActionPanelGaugesState.Temperature)
                 AND A
-                JR Z, Action.UpdateBodyMotion.CheckBias                         ; переход, если прежнее значение четвёртой шкалы равно нулю
+                JR Z, .CheckBias                                                ; переход, если прежнее значение четвёртой шкалы равно нулю
 
-                LD (#667D), A
+                LD (ActionPanelGaugesState.FourthRequest), A
                 XOR A
-                LD (#6682), A
+                LD (ActionPanelGaugesState.Temperature), A
                 ; проверка порога пересчёта SpawnLowLimit.
-CheckBias:      LD A, L
+.CheckBias      LD A, L
                 CP #1C
-                JR C, Action.UpdateBodyMotion.CheckMode                         ; переход, если максимум ниже #1C и пересчитывать порог не нужно
+                JR C, .CheckMode                                                ; переход, если максимум ниже #1C и пересчитывать порог не нужно
 
                 SUB #1B
                 ; расчёт нового SpawnLowLimit с изменяемой базой SpawnBiasBase и насыщением FF.
                 ADD A, #00
-                JR NC, Action.UpdateBodyMotion.SaveBias                         ; переход, если сумма порога с поправкой помещается в байт
+                JR NC, .SaveBias                                                ; переход, если сумма порога с поправкой помещается в байт
 
                 LD A, #FF
-SaveBias:       LD (ActionApplyParametersState.SpawnLowLimit), A
+.SaveBias       LD (ActionApplyParametersState.SpawnLowLimit), A
                 ; проверка необходимости смены режима тела.
-CheckMode:      LD A, L
+.CheckMode      LD A, L
                 CP #40
-                JP C, Action.UpdateBodyMotion.MoveWideVectors                   ; переход, если максимум ниже #40
+                JP C, Action.UpdateBodyMotion.MoveWideList                      ; переход, если максимум ниже #40
 
                 LD A, (ActionGlyphIndicatorState.Control.FirstMode)
                 CP #02
                 JP NZ, Action.TransitionBodyMode.Entry                          ; переход, если режим отличается от 2 и максимум требует перехода
 
                 ; проверка длины списка широких векторов.
-MoveWideVectors:LD A, #00
+                assert $ + 1 == ControlsParameterTablesState.SeedIndex
+MoveWideList:   LD A, #00
                 OR A
                 RET Z                                                           ; выход, если широкий список пуст
 
                 PUSH AF
                 ; расчёт шага X как знаковой четверти с заменой нуля единицей.
-                LD HL, (#E5B3)
+                LD HL, (ActionScaledVectorState.Component0)
                 SRA H
                 RR L
                 SRA H
                 RR L
                 LD A, H
                 OR L
-                JR NZ, Action.UpdateBodyMotion.StoreStepX                       ; переход, если первый шаг уже ненулевой
+                JR NZ, .StoreStepX                                              ; переход, если первый шаг уже ненулевой
 
                 INC L
-StoreStepX:     LD (ActionBodyMotionState.WideStepX), HL
+.StoreStepX     LD (ActionBodyMotionState.WideStepX), HL
                 ; расчёт шага Y по тому же правилу.
-                LD HL, (#E5D2)
+                LD HL, (ActionScaledVectorState.Component1)
                 SRA H
                 RR L
                 SRA H
                 RR L
                 LD A, H
                 OR L
-                JR NZ, Action.UpdateBodyMotion.StoreStepY                       ; переход, если второй шаг уже ненулевой
+                JR NZ, .StoreStepY                                              ; переход, если второй шаг уже ненулевой
 
                 INC L
-StoreStepY:     LD (ActionBodyMotionState.WideStepY), HL
+.StoreStepY     LD (ActionBodyMotionState.WideStepY), HL
                 ; расчёт шага глубины по тому же правилу.
-                LD HL, (#E5ED)
+                LD HL, (ActionScaledVectorState.Component2)
                 SRA H
                 RR L
                 SRA H
                 RR L
                 LD A, H
                 OR L
-                JR NZ, Action.UpdateBodyMotion.StoreStepDepth                   ; переход, если третий шаг уже ненулевой
+                JR NZ, .StoreStepDepth                                          ; переход, если третий шаг уже ненулевой
 
                 INC L
-StoreStepDepth: LD (ActionBodyMotionState.WideStepDepth), HL
+.StoreStepDepth LD (ActionBodyMotionState.WideStepDepth), HL
                 POP AF
                 LD IY, ActionWideVectors.Vector00
                 ; смещение всех трёх знаковых 32-битных компонент записи.
-MoveWideRecord: EX AF, AF'
+.MoveWideRecord EX AF, AF'
                 LD L, (IY + FActionWideVector.Component0.Byte0)
                 LD H, (IY + FActionWideVector.Component0.Byte1)
+                assert $ + 1 == ActionBodyMotionState.WideStepX
                 LD DE, #0000
                 BIT 7, D
                 LD BC, #0000
-                JR Z, Action.UpdateBodyMotion.MoveWideX                         ; переход, если шаг X неотрицателен
+                JR Z, .MoveWideX                                                ; переход, если шаг X неотрицателен
 
                 DEC BC
-MoveWideX:      OR A
+.MoveWideX      OR A
                 SBC HL, DE
                 LD (IY + FActionWideVector.Component0.Byte0), L
                 LD (IY + FActionWideVector.Component0.Byte1), H
@@ -255,13 +259,14 @@ MoveWideX:      OR A
                 LD (IY + FActionWideVector.Component0.Byte3), H
                 LD L, (IY + FActionWideVector.Component1.Byte0)
                 LD H, (IY + FActionWideVector.Component1.Byte1)
+                assert $ + 1 == ActionBodyMotionState.WideStepY
                 LD DE, #0000
                 BIT 7, D
                 LD BC, #0000
-                JR Z, Action.UpdateBodyMotion.MoveWideY                         ; переход, если шаг Y неотрицателен
+                JR Z, .MoveWideY                                                ; переход, если шаг Y неотрицателен
 
                 DEC BC
-MoveWideY:      OR A
+.MoveWideY      OR A
                 SBC HL, DE
                 LD (IY + FActionWideVector.Component1.Byte0), L
                 LD (IY + FActionWideVector.Component1.Byte1), H
@@ -272,13 +277,14 @@ MoveWideY:      OR A
                 LD (IY + FActionWideVector.Component1.Byte3), H
                 LD L, (IY + FActionWideVector.Component2.Byte0)
                 LD H, (IY + FActionWideVector.Component2.Byte1)
+                assert $ + 1 == ActionBodyMotionState.WideStepDepth
                 LD DE, #0000
                 BIT 7, D
                 LD BC, #0000
-                JR Z, Action.UpdateBodyMotion.MoveWideDepth                     ; переход, если шаг глубины неотрицателен
+                JR Z, .MoveWideDepth                                            ; переход, если шаг глубины неотрицателен
 
                 DEC BC
-MoveWideDepth:  OR A
+.MoveWideDepth  OR A
                 SBC HL, DE
                 LD (IY + FActionWideVector.Component2.Byte0), L
                 LD (IY + FActionWideVector.Component2.Byte1), H
@@ -291,34 +297,36 @@ MoveWideDepth:  OR A
                 ADD IY, BC
                 EX AF, AF'
                 DEC A
-                JP NZ, Action.UpdateBodyMotion.MoveWideRecord                   ; переход, если остались записи для смещения
+                JP NZ, .MoveWideRecord                                          ; переход, если остались записи для смещения
 
                 ; поиск близкого вектора после смещения списка.
                 CALL Action.FindFirstNearWideVector.Entry
+                ; проверка, что все три компоненты первой допущенной записи лежат от -65536 до 65535
                 LD A, L
                 AND A
-                JR NZ, Action.UpdateBodyMotion.ClearWideGauge                   ; переход, если поиск вернул ненулевой байт L
+                JR NZ, .ClearWideGauge                                          ; переход, если поиск вернул ненулевой байт L
 
+                ; расчёт уровня из младшего байта свёрнутого среднего слова третьей компоненты, все старшие байты равны нулю
                 LD A, H
                 NEG
                 SRL A
                 CP #2F
-                JR C, Action.UpdateBodyMotion.SaveWideGauge                     ; переход, если значение индикатора меньше #2F
+                JR C, .SaveWideGauge                                            ; переход, если значение индикатора меньше #2F
 
                 LD A, #2E
-SaveWideGauge:  LD (#6693), A
+.SaveWideGauge  LD (ActionPanelGaugesState.PlanetProximity), A
                 LD A, #01
-                LD (#668E), A
+                LD (ActionPanelGaugesState.FifthRequest), A
                 RET
 
-ClearWideGauge: LD A, (#6693)
+.ClearWideGauge LD A, (ActionPanelGaugesState.PlanetProximity)
                 AND A
-                JR Z, Action.UpdateBodyMotion.CompareIndex                      ; переход, если прежнее значение индикатора равно нулю
+                JR Z, .CompareIndex                                             ; переход, если прежнее значение индикатора равно нулю
 
-                LD (#668E), A
+                LD (ActionPanelGaugesState.FifthRequest), A
                 XOR A
-                LD (#6693), A
-CompareIndex:   LD A, (#9BC5)
+                LD (ActionPanelGaugesState.PlanetProximity), A
+.CompareIndex   LD A, (#9BC5)
                 CP E
                 RET
 

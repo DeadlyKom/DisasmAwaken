@@ -138,6 +138,405 @@
       }
     ]
   },
+  "current_header_address_scope": {
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "original_instructions_checked": 50959,
+    "upper_alias_physical_bank": 2,
+    "upper_alias_explicit_candidates": [],
+    "constant_prefix_targets": [
+      39820,
+      39821,
+      39822,
+      56204,
+      56205,
+      56206
+    ],
+    "exact_constant_prefixes": {
+      "HL": {
+        "method": "constant_only_straight_line_HL_prefixes",
+        "candidates": [
+          {
+            "region": "Action",
+            "value": 39821,
+            "instruction_prefix": [
+              {
+                "address": 51611,
+                "operation": "LD HL,#9B8D"
+              }
+            ]
+          },
+          {
+            "region": "ThreeD",
+            "value": 39821,
+            "instruction_prefix": [
+              {
+                "address": 51611,
+                "operation": "LD HL,#9B8D"
+              }
+            ]
+          }
+        ],
+        "supported_instruction_positions": 16588,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": true,
+        "EX_DE_HL": true,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false
+      },
+      "IX": {
+        "method": "constant_only_straight_line_HL_prefixes",
+        "candidates": [],
+        "supported_instruction_positions": 17090,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": true,
+        "EX_DE_HL": true,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false
+      },
+      "IY": {
+        "method": "constant_only_straight_line_HL_prefixes",
+        "candidates": [
+          {
+            "region": "Action",
+            "value": 39821,
+            "instruction_prefix": [
+              {
+                "address": 52003,
+                "operation": "LD H,#98"
+              },
+              {
+                "address": 52005,
+                "operation": "LD IY,#9B8D"
+              }
+            ]
+          },
+          {
+            "region": "ThreeD",
+            "value": 39821,
+            "instruction_prefix": [
+              {
+                "address": 52003,
+                "operation": "LD H,#98"
+              },
+              {
+                "address": 52005,
+                "operation": "LD IY,#9B8D"
+              }
+            ]
+          }
+        ],
+        "supported_instruction_positions": 16738,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": true,
+        "EX_DE_HL": true,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false
+      },
+      "DE": {
+        "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+        "candidates": [],
+        "supported_instruction_positions": 15111,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": false,
+        "EX_DE_HL": false,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false,
+        "observed_original_pair": "DE",
+        "permutation": {
+          "H": "D",
+          "L": "E",
+          "D": "H",
+          "E": "L",
+          "HL": "DE",
+          "DE": "HL"
+        },
+        "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+        "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+        "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+        "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+      },
+      "BC": {
+        "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+        "candidates": [],
+        "supported_instruction_positions": 15111,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": false,
+        "EX_DE_HL": false,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false,
+        "observed_original_pair": "BC",
+        "permutation": {
+          "H": "B",
+          "L": "C",
+          "B": "H",
+          "C": "L",
+          "HL": "BC",
+          "BC": "HL"
+        },
+        "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+        "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+        "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+        "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+      }
+    },
+    "indexed_displacement_domain": {
+      "signed_displacement_limits": [
+        -128,
+        127
+      ],
+      "candidate_base_count": 514,
+      "constant_index_base_candidates": [
+        {
+          "region": "Help",
+          "PC": 56079,
+          "pair": "IX",
+          "base": 56188,
+          "owner": "IndexTextLines",
+          "path": "Source/Help/IndexTextLines.asm",
+          "required_displacements": [
+            17,
+            18
+          ]
+        },
+        {
+          "region": "Controls",
+          "PC": 55654,
+          "pair": "IX",
+          "base": 39716,
+          "owner": "ProjectAndCheckComponents",
+          "path": "Source/Controls/ProjectAndCheckComponents.asm",
+          "required_displacements": [
+            105,
+            106
+          ]
+        },
+        {
+          "region": "Controls",
+          "PC": 56889,
+          "pair": "IX",
+          "base": 39844,
+          "owner": "BuildParameterTables",
+          "path": "Source/Controls/BuildParameterTables.asm",
+          "required_displacements": [
+            -23,
+            -22
+          ]
+        },
+        {
+          "region": "Action",
+          "PC": 26825,
+          "pair": "IY",
+          "base": 39719,
+          "owner": "UpdateBodyMotion",
+          "path": "Source/Action/UpdateBodyMotion.asm",
+          "required_displacements": [
+            102,
+            103
+          ]
+        },
+        {
+          "region": "Action",
+          "PC": 27080,
+          "pair": "IY",
+          "base": 39719,
+          "owner": "FindFirstNearWideVector",
+          "path": "Source/Action/FindFirstNearWideVector.asm",
+          "required_displacements": [
+            102,
+            103
+          ]
+        },
+        {
+          "region": "Action",
+          "PC": 27445,
+          "pair": "IY",
+          "base": 39719,
+          "owner": "ProjectWideVectors",
+          "path": "Source/Action/ProjectWideVectors.asm",
+          "required_displacements": [
+            102,
+            103
+          ]
+        },
+        {
+          "region": "Action",
+          "PC": 32196,
+          "pair": "IY",
+          "base": 39707,
+          "owner": "ScheduleSpawn",
+          "path": "Source/Action/ScheduleSpawn.asm",
+          "required_displacements": [
+            114,
+            115
+          ]
+        },
+        {
+          "region": "Action",
+          "PC": 32413,
+          "pair": "IY",
+          "base": 39719,
+          "owner": "SelectWideTargetAndStep",
+          "path": "Source/Action/SelectWideTargetAndStep.asm",
+          "required_displacements": [
+            102,
+            103
+          ]
+        },
+        {
+          "region": "Action",
+          "PC": 32435,
+          "pair": "IY",
+          "base": 39719,
+          "owner": "SelectWideTargetAndStep",
+          "path": "Source/Action/SelectWideTargetAndStep.asm",
+          "required_displacements": [
+            102,
+            103
+          ]
+        },
+        {
+          "region": "Action",
+          "PC": 52005,
+          "pair": "IY",
+          "base": 39821,
+          "owner": "ComposeRenderMatrix",
+          "path": "Source/Action/ComposeRenderMatrix.asm",
+          "required_displacements": [
+            0,
+            1
+          ]
+        },
+        {
+          "region": "Action",
+          "PC": 61634,
+          "pair": "IY",
+          "base": 39707,
+          "owner": "StepSelectedWideVector",
+          "path": "Source/Action/StepSelectedWideVector.asm",
+          "required_displacements": [
+            114,
+            115
+          ]
+        },
+        {
+          "region": "ThreeD",
+          "PC": 52005,
+          "pair": "IY",
+          "base": 39821,
+          "owner": "ComposeRenderMatrix",
+          "path": "Source/ThreeD/ComposeRenderMatrix.asm",
+          "required_displacements": [
+            0,
+            1
+          ]
+        },
+        {
+          "region": "Controls",
+          "PC": 55660,
+          "pair": "IY",
+          "base": 39707,
+          "owner": "ProjectAndCheckComponents",
+          "path": "Source/Controls/ProjectAndCheckComponents.asm",
+          "required_displacements": [
+            114,
+            115
+          ]
+        }
+      ],
+      "wide_predicate_overlap": {
+        "calls": [
+          27087,
+          27452,
+          32426
+        ],
+        "row_index": 8,
+        "vector_base": 39815,
+        "reads": [
+          {
+            "PC": 27200,
+            "displacement": 7,
+            "address": 39822
+          },
+          {
+            "PC": 27203,
+            "displacement": 6,
+            "address": 39821
+          }
+        ],
+        "requires_the_iteration_and_acceptance_of_first_component": true,
+        "global_gameplay_reach_proved": false
+      },
+      "help_cache_overlap": {
+        "original_bank": 7,
+        "line_indices": [
+          8,
+          9
+        ],
+        "writes": [
+          56083,
+          56086
+        ]
+      },
+      "runtime_derived_index_bases_exhausted": false
+    },
+    "index_displacements_and_runtime_pointers_exhausted": false
+  },
   "ordinary_phase_producer_shared": true,
   "early_flag_from_model_header": true,
   "current_upper_bits_global_semantics_proved": false,

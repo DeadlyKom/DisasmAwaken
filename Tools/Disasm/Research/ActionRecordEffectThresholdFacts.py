@@ -1,4 +1,5 @@
 """Выбор порога и развилка между эффектом и диспетчером записи."""
+LIMIT_OPERANDS = {0xF797: 'OtherLinkLimit', 0xF79B: 'Link1ABaseLimit'}
 FUNCTIONS = {0xF792: ('CheckRecordEffectThreshold', 'Выбор порога запуска большого эффекта для текущей записи')}
 LOCAL = {0xF7B5: 'CompareValue'}
 LABELS = {('Action', 0xF7B5): 'CompareValue'}

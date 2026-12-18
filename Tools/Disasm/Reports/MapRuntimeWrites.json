@@ -20,7 +20,9 @@
           "byte_offset": 2
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.CornerBottomR"
+      ]
     },
     {
       "phase": "window_setup",
@@ -40,7 +42,9 @@
           "byte_offset": 2
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.CornerTopLeft"
+      ]
     },
     {
       "phase": "window_setup",
@@ -60,7 +64,9 @@
           "byte_offset": 2
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.CornerBottomL"
+      ]
     },
     {
       "phase": "window_setup",
@@ -80,7 +86,9 @@
           "byte_offset": 2
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.CornerTopRight"
+      ]
     },
     {
       "phase": "window_setup",
@@ -95,7 +103,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.ProductBottomY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -110,7 +120,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.BottomYWithMinX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -125,7 +137,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.BottomYWithX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -140,7 +154,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.LeftMaxY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -155,7 +171,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.RightMaxY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -170,7 +188,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.StopY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -185,7 +205,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.ProductTopY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -200,7 +222,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.TopYWithMinX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -215,7 +239,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.TopYWithX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -230,7 +256,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.LeftMinY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -245,7 +273,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.RightMinY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -260,7 +290,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.ProductRightX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -275,7 +307,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.TopMaxX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -290,7 +324,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.BottomMaxX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -305,7 +341,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.RightXAtMaxY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -320,7 +358,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.RightXAtMinY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -335,7 +375,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.RightXWithY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -350,7 +392,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.StopX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -365,7 +409,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.ProductLeftX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -380,7 +426,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.TopMinX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -395,7 +443,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.BottomMinX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -410,7 +460,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.LeftXAtMaxY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -425,7 +477,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.LeftXAtMinY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -440,7 +494,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapClipState.LeftXWithY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -451,7 +507,9 @@
       "instruction_owners": [
         null
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcWork.State.MaxY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -466,7 +524,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.LeftStartMaxY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -481,7 +541,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.RightStartMaxY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -496,7 +558,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.OutsideWidth"
+      ]
     },
     {
       "phase": "window_setup",
@@ -511,7 +575,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.FarCornerWidth"
+      ]
     },
     {
       "phase": "window_setup",
@@ -526,7 +592,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.HalfXEdgeBias"
+      ]
     },
     {
       "phase": "window_setup",
@@ -538,7 +606,8 @@
         null
       ],
       "existing_symbols": [
-        "MapArcState.ReferenceX"
+        "MapArcState.ReferenceX",
+        "MapArcWork.State.ReferenceX"
       ]
     },
     {
@@ -554,7 +623,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.CenterHalfX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -569,7 +640,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.NearHalfX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -584,7 +657,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.FarHalfX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -599,7 +674,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.OutsideHalfX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -614,7 +691,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.CornerHalfX"
+      ]
     },
     {
       "phase": "window_setup",
@@ -629,7 +708,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.HalfXWideBack"
+      ]
     },
     {
       "phase": "window_setup",
@@ -644,7 +725,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.HalfXFarBack"
+      ]
     },
     {
       "phase": "window_setup",
@@ -659,7 +742,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.HalfXRestore"
+      ]
     },
     {
       "phase": "window_setup",
@@ -674,7 +759,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.HalfXNearBack"
+      ]
     },
     {
       "phase": "window_setup",
@@ -685,7 +772,9 @@
       "instruction_owners": [
         null
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcWork.State.HalfXSquare"
+      ]
     },
     {
       "phase": "window_setup",
@@ -696,7 +785,9 @@
       "instruction_owners": [
         null
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcWork.State.HalfXLimit"
+      ]
     },
     {
       "phase": "window_setup",
@@ -711,7 +802,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.HalfXLeftStart"
+      ]
     },
     {
       "phase": "window_setup",
@@ -726,7 +819,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.FarEdgeBias"
+      ]
     },
     {
       "phase": "window_setup",
@@ -741,7 +836,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.LimitBias"
+      ]
     },
     {
       "phase": "window_setup",
@@ -756,7 +853,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.OneEdgeBias"
+      ]
     },
     {
       "phase": "window_setup",
@@ -767,7 +866,9 @@
       "instruction_owners": [
         null
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcWork.State.HalfY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -782,7 +883,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.HalfYCompare"
+      ]
     },
     {
       "phase": "window_setup",
@@ -797,7 +900,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.OutsideHalfY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -812,7 +917,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.CornerHalfY"
+      ]
     },
     {
       "phase": "window_setup",
@@ -824,7 +931,9 @@
         null,
         null
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcWork.State.LowerRow"
+      ]
     },
     {
       "phase": "window_setup",
@@ -836,7 +945,9 @@
         null,
         null
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcWork.State.UpperRow"
+      ]
     },
     {
       "phase": "window_setup",
@@ -851,7 +962,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.ArcLeftColumn"
+      ]
     },
     {
       "phase": "window_setup",
@@ -866,7 +979,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.PrepLeftColumn"
+      ]
     },
     {
       "phase": "window_setup",
@@ -881,7 +996,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.SpanLeftColumn"
+      ]
     },
     {
       "phase": "window_setup",
@@ -896,7 +1013,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.ArcRightColumn"
+      ]
     },
     {
       "phase": "window_setup",
@@ -911,7 +1030,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.PrepRightColumn"
+      ]
     },
     {
       "phase": "window_setup",
@@ -926,7 +1047,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.SeekUpColumn"
+      ]
     },
     {
       "phase": "window_setup",
@@ -941,7 +1064,9 @@
           "byte_offset": 1
         }
       ],
-      "existing_symbols": []
+      "existing_symbols": [
+        "MapArcPatch.SeekDownColumn"
+      ]
     },
     {
       "phase": "arc_tail_mode",
@@ -1006,6 +1131,14 @@
   ],
   "write_instructions": 67,
   "distinct_target_bytes": 73,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_KARTA_instruction_positions": 4636,
+  "named_clip_operands_checked": 28,
+  "named_raster_column_operands_checked": 7,
+  "named_arc_half_operands_checked": 17,
+  "named_arc_limit_operands_checked": 4,
+  "all_window_setup_writes_named": true,
+  "window_setup_write_instructions": 63,
   "setup_execution_proved": false,
   "all_game_writers_proved": false,
   "assembly_executed": false

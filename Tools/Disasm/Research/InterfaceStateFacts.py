@@ -1,4 +1,20 @@
 """Доказанные побайтовые операции над объединённым кодом ввода и битом контура."""
+
+
+def initial_flags_comment(value):
+    parts = ['FInterfaceItem.Flags', 'флаг', f'код группы #{value & 0xE0:02X}',
+             'внутренний контур' if value & 1 else 'обычный контур']
+    if value & 0xC0:
+        parts.append('обычная форма указателя')
+    if value & 0x10:
+        parts.append('запрещено переключение контура')
+    if value & 4:
+        parts.append('запрет верхней формы и перемещения по флагу')
+    if value & 2:
+        parts.append('запрет нижней формы и изменения размеров по флагу')
+    return ', '.join(parts)
+
+
 FUNCTIONS = {
     0x9C43: ("MergeActionInputs", "Объединение четырёх входных байтов с удвоением первой пары по модулю 256"),
     0x9E97: ("GetItemFrameBit", "Чтение бита 0 Flags элемента по индексу в DE с сохранением контекста"),

@@ -2,6 +2,7 @@
 
 Документация: ../../../Docs/MapPanelOpening.md#callback-карты-после-rom-загрузки-и-ввода-мыши
 Документация: ../../../Docs/HelpNewsOpening.md#callback-справки-внутри-repaint-после-rom-загрузки
+Документация: ../../../Docs/AuxiliaryMapPoints.md#выбор-раздела-карты-мышью-после-rom-загрузки
 Документация: ../../../Docs/HelpNewsOpening.md#callback-новостей-внутри-repaint-после-rom-загрузки
 Документация: ../../../Docs/MarketPanelHelpers.md#callback-контрактов-внутри-repaint-после-rom-загрузки
 Документация: ../../../Docs/MissionOffer.md#новая-миссия-через-исходный-интерфейс
@@ -131,12 +132,69 @@ def follow_new_mission_button(cpu, mouse, owner_key, basic_rom):
                 observer_controls=controls)
 
 
+def follow_help_map_section(cpu, mouse, owner_key):
+    """Выбирает второй заголовок, затем прослеживает печать оригинальной фразы."""
+    memory = cpu.memory
+    phrase = 'маркеры систем пребывания абонентов записной книжки инфосферсвязи'.encode('cp866')
+    start = 0xEA1C
+    assert bytes(memory.banks[7][start - 0xC000:start - 0xC000 + len(phrase)]) == phrase
+    assert memory[0x6A15] == 0 and memory[0x6A4D] >= 2
+    left, top = memory[0xF0FD + 16 * 22:0xF0FF + 16 * 22]
+    x, y = 8 * left + 12, 8 * top + memory[0x6A4C] + 10
+    y &= ~1
+    assert owner_key(memory, x // 8, y // 8) == 22, (x, y, left, top)
+    dispatch = tuple(cpu.opcodes)
+    glyphs = bytearray()
+    frames = []
+    steps = 0
+    before_attempts = tuple(mouse.attempts)
+
+    def trace(operation):
+        def execute():
+            nonlocal steps
+            steps += 1
+            assert steps < 1000000, hex(cpu.registers[PC])
+            if cpu.registers[PC] == 0xAE8D and memory.o7ffd & 7 == 7:
+                glyphs.append(cpu.registers[0])
+            return operation()
+        return execute
+
+    cpu.opcodes[:] = [trace(operation) for operation in dispatch]
+    try:
+        for buttons in (255, 253, 255, 255, 255, 253, 255, 255, 255):
+            mouse.x, mouse.y, mouse.buttons = x // 2, (-y // 2) & 255, buttons
+            mouse.release_after_samples = None
+            mouse.button_samples = []
+            steps = 0
+            with watch_addresses(cpu, (0xDB01, *range(start, start + len(phrase))), 7) as events:
+                cpu.run(0x9A81, 0x9A81, interrupts=True)
+            assert (cpu.registers[PC], cpu.registers[SP], memory.o7ffd) == (0x9A81, 0x5FFF, 0x10)
+            frames.append(dict(buttons=buttons, hovered_row=memory[0x6A52],
+                               selector=memory.banks[7][0x1B01],
+                               selector_writes=[pc for op, address, pc in events
+                                                if op == 'write' and address == 0xDB01],
+                               caption_reads=len({address for op, address, _ in events
+                                                  if op == 'read' and address >= start})))
+    finally:
+        cpu.opcodes[:] = dispatch
+    assert tuple(mouse.attempts) == before_attempts
+    assert frames[4]['hovered_row'] == 1
+    assert [(index, frame['selector_writes']) for index, frame in enumerate(frames, 1)
+            if frame['selector_writes']] == [(6, [0xDB57])]
+    assert [frame['selector'] for frame in frames] == [0] * 5 + [1] * 4
+    assert frames[5]['caption_reads'] == len(phrase)
+    assert phrase.replace(b' ', b'') in glyphs.replace(b' ', b'')
+    return dict(pixel=[x, y], frames=frames, caption_address=start, caption_length=len(phrase),
+                phrase_rendered=True, additional_disk_reads=False)
+
+
 def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
-          then_center_contract=False, then_generate_mission=False):
+          then_center_contract=False, then_generate_mission=False, then_select_map_help=False):
     assert not (hold_and_chord and first_press_chord)
     assert activation_key in (2, 3, 4, 5, 6, 7, 9) and (activation_key == 3 or first_press_chord)
     assert not then_center_contract or activation_key == 3 and first_press_chord
     assert not then_generate_mission or activation_key == 4 and first_press_chord
+    assert not then_select_map_help or activation_key == 9 and first_press_chord
     installer_PC, callback_target, group_keys = {
         3: (0x7AC0, 0x7AC4, [21, 18, 19, 12, 13, 14, 15, 17, 16, 11, 20]),
         9: (0x7A8E, 0x7A92, [23, 22]),
@@ -162,6 +220,7 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
     welcome_target = {}
     activation_target = {}
     help_bank_audit = {}
+    help_map_section = {}
     news_text_audit = {}
     contract_button_audit = {}
     new_mission_audit = {}
@@ -419,6 +478,8 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
             contract_button_audit.update(follow_contract_button(cpu, mouse, owner_key))
         if then_generate_mission:
             new_mission_audit.update(follow_new_mission_button(cpu, mouse, owner_key, basic_rom))
+        if then_select_map_help:
+            help_map_section.update(follow_help_map_section(cpu, mouse, owner_key))
         return dict(PC=cpu.registers[PC], SP=cpu.registers[SP], page=memory.o7ffd,
                     mouse_frames=len(frames), observed_callback_returns=len(callbacks))
 
@@ -479,13 +540,16 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
         assembly_executed=False, native_execution=False)
     if help_bank_audit:
         result['help_bank_trace'] = help_bank_audit
+    if help_map_section:
+        result['help_map_section'] = help_map_section
     if news_text_audit:
         result['news_text_trace'] = news_text_audit
     if contract_button_audit:
         result['contract_button_trace'] = contract_button_audit
     if new_mission_audit:
         result['new_mission_trace'] = new_mission_audit
-    report_name = ('NewMissionButtonMouseVerification.json' if then_generate_mission else
+    report_name = ('MapHelpSectionMouseVerification.json' if then_select_map_help else
+                   'NewMissionButtonMouseVerification.json' if then_generate_mission else
                    'ContractMapButtonMouseVerification.json' if then_center_contract else
                    'TradeCallbackFirstPressChordVerification.json' if activation_key == 5 else
                    'EquipmentCallbackFirstPressChordVerification.json' if activation_key == 6 else

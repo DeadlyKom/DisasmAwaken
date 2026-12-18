@@ -6,9 +6,45 @@ from collections import Counter, deque
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 
 from CheckArchiveEngineSource import DISK_OFFSET, PHYSICAL_SIZE, compare_source
 from FighterAssetData import ROOT, original, decode
+from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+
+
+def inspect_flag_addresses(memory, instructions):
+    """Сверяет обращения к рабочему байту флагов в исходном коде ENGINE."""
+    fixed = {0x485F, 0x48B2}
+    aliases = fixed | {address + 0x8000 for address in fixed}
+    base_sites, fixed_accesses, indexed_flag_sites = [], [], []
+    cross_record_offsets = {-0x36, 0x70}
+    for pc, operation in instructions:
+        operand = absolute_operand(memory[pc:pc + 4])
+        if operand is not None and operand[0] in ('read', 'write'):
+            mode, address, width = operand
+            if any((address + offset) & 0xFFFF in aliases for offset in range(width)):
+                fixed_accesses.append(dict(PC=pc, operation=operation, mode=mode))
+        if match := re.fullmatch(r'LD(I[XY]),#([0-9A-F]{4})', operation):
+            base = int(match[2], 16)
+            targets = [address for address in sorted(aliases) if -128 <= address - base <= 127]
+            if targets:
+                base_sites.append(dict(PC=pc, register=match[1], base=base, offsets=[a - base for a in targets]))
+        for match in re.finditer(r'\(I([XY])([+-])#([0-9A-F]{2})\)', operation):
+            offset = int(match[3], 16) * (-1 if match[2] == '-' else 1)
+            offset = ((offset + 128) & 0xFF) - 128
+            assert offset not in cross_record_offsets
+            if offset == 0x1D:
+                indexed_flag_sites.append(dict(PC=pc, operation=operation))
+    assert not fixed_accesses
+    assert len(base_sites) == 18 and all(row['register'] == 'IX' for row in base_sites)
+    assert {row['base'] for row in base_sites} == {0x4842, 0x4895}
+    assert indexed_flag_sites == [
+        dict(PC=0x4218, operation='BIT#6,(IX+#1D)'), dict(PC=0x42E2, operation='LD(IX+#1D),A')]
+    return dict(instructions_checked=len(instructions), fixed_addresses=sorted(fixed),
+                upper_numeric_aliases=sorted(aliases - fixed), absolute_accesses=fixed_accesses,
+                literal_index_bases=base_sites, cross_record_offsets_absent=sorted(cross_record_offsets),
+                indexed_flag_sites=indexed_flag_sites, computed_graphics_or_other_indirect_accesses_excluded=False)
 
 
 def inspect():
@@ -27,6 +63,13 @@ def inspect():
     assert len(pointers) == 36
     by_offset = {group['offset']: group for group in groups}
     memory = bytes(0x4000) + raw
+    flag_addresses = inspect_flag_addresses(memory, instructions)
+    original_flags = {group['offset']: bar[group['offset'] + 1] for group in groups}
+    assert Counter(original_flags.values()) == {0: 32, 0x40: 5}
+    assert set(original_flags) - set(pointers) == {0x04DC}
+    assert original_flags[0x04DC] == 0
+    repeat_offsets = [offset for offset, flags in original_flags.items() if flags & 0x40]
+    assert repeat_offsets == [0x00D8, 0x015A, 0x02F2, 0x048A, 0x04BC]
     word = lambda address: int.from_bytes(memory[address:address + 2], 'little')
     edges, block_counts, groups_out = [], {}, []
     keyboard_edges = set()
@@ -98,6 +141,10 @@ def inspect():
         keyboard_and_all_byte_graphs_equal=keyboard_adjacency == adjacency,
         outside_overapproximation=sorted(set(range(36)) - reached),
         loaded_flags_values=sorted({row['flags'] for row in groups_out}),
+        flag_address_inventory=flag_addresses,
+        physical_BAR_flag_counts=dict(sorted(Counter(original_flags.values()).items())),
+        physical_BAR_repeat_group_offsets=repeat_offsets,
+        BAR_group_without_table_pointer=dict(offset=0x04DC, flags=original_flags[0x04DC]),
         closure_requires_original_rules_BAR_and_valid_bases=True,
         arbitrary_extra_has_a_previous_extra_witness=True,
         edge_witnesses_are_local_not_whole_game_paths=True,

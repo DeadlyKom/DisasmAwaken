@@ -50,7 +50,7 @@ Entry:          LD A, #00
                 INC L
                 LD A, (HL)
                 CP ActionTractorCollectConst.InactiveHigh
-                JR Z, Action.RequestAimOrCollectTarget.DropTarget               ; переход, если старший байт равен 80, снять Target0
+                JR Z, .DropTarget                                               ; переход, если старший байт равен 80, снять Target0
 
                 ; расчёт адреса StateCode от старшего байта первой компоненты и проверка состояния 04.
                 LD A, L
@@ -58,15 +58,15 @@ Entry:          LD A, #00
                 LD L, A
                 LD A, (HL)
                 CP ActionTractorCollectConst.RequiredState
-                JR Z, Action.RequestAimOrCollectTarget.PullTarget               ; переход, если StateCode равен 04, подготовить притягивание
+                JR Z, .PullTarget                                               ; переход, если StateCode равен 04, подготовить притягивание
 
                 ; снятие недоступного либо неподходящего захвата, саму запись не изменять.
-DropTarget:     LD A, ActionTractorCollectConst.NoTarget
+.DropTarget     LD A, ActionTractorCollectConst.NoTarget
                 LD (ActionMissileTargets.Value.Target0), A
                 RET
 
                 ; обнуление OffsetScaleLow до обработки трёх компонент.
-PullTarget:     LD A, L
+.PullTarget     LD A, L
                 ADD A, ActionTractorCollectConst.StateToValue
                 LD L, A
                 LD (HL), #00
@@ -84,27 +84,27 @@ PullTarget:     LD A, L
                 LD BC, ActionTractorCollectConst.NegativeStep
                 LD A, H
                 OR A
-                JP P, Action.RequestAimOrCollectTarget.CheckFirst               ; переход, если первая компонента неотрицательная, проверить её старший байт без инверсии
+                JP P, .CheckFirst                                               ; переход, если первая компонента неотрицательная, проверить её старший байт без инверсии
 
                 CPL
                 ; проверка свёрнутого старшего байта, нуль соответствует исходному 00 либо FF.
-CheckFirst:     AND A
-                JR NZ, Action.RequestAimOrCollectTarget.StepFirst               ; переход, если первая компонента вне близкого диапазона, оставить шаг минус 50
+.CheckFirst     AND A
+                JR NZ, .StepFirst                                               ; переход, если первая компонента вне близкого диапазона, оставить шаг минус 50
 
                 ; учёт близкой первой оси без изменения её слова.
                 LD BC, #0000
                 INC E
-StepFirst:      BIT 7, H
-                JR NZ, Action.RequestAimOrCollectTarget.AddFirst                ; переход, если первая компонента отрицательная, вычесть отрицательный шаг
+.StepFirst      BIT 7, H
+                JR NZ, .AddFirst                                                ; переход, если первая компонента отрицательная, вычесть отрицательный шаг
 
                 ; уменьшение положительной первой компоненты на 50, при близком слове шаг равен нулю.
                 ADD HL, BC
-                JP Action.RequestAimOrCollectTarget.StoreFirst
+                JP .StoreFirst
 
                 ; увеличение отрицательной первой компоненты на 50, при близком слове шаг равен нулю.
-AddFirst:       SBC HL, BC
+.AddFirst       SBC HL, BC
                 ; обновление первой компоненты через PUSH и продвижение стека к следующему слову.
-StoreFirst:     PUSH HL
+.StoreFirst     PUSH HL
                 INC SP
                 INC SP
                 POP HL
@@ -112,27 +112,27 @@ StoreFirst:     PUSH HL
                 LD BC, ActionTractorCollectConst.NegativeStep
                 LD A, H
                 OR A
-                JP P, Action.RequestAimOrCollectTarget.CheckSecond              ; переход, если вторая компонента неотрицательная, проверить старший байт без инверсии
+                JP P, .CheckSecond                                              ; переход, если вторая компонента неотрицательная, проверить старший байт без инверсии
 
                 CPL
                 ; проверка близкого диапазона второй компоненты.
-CheckSecond:    AND A
-                JR NZ, Action.RequestAimOrCollectTarget.StepSecond              ; переход, если вторая компонента вне близкого диапазона, оставить шаг минус 50
+.CheckSecond    AND A
+                JR NZ, .StepSecond                                              ; переход, если вторая компонента вне близкого диапазона, оставить шаг минус 50
 
                 ; учёт близкой второй оси с нулевым шагом.
                 LD BC, #0000
                 INC E
-StepSecond:     BIT 7, H
-                JR NZ, Action.RequestAimOrCollectTarget.AddSecond               ; переход, если вторая компонента отрицательная, вычесть отрицательный шаг
+.StepSecond     BIT 7, H
+                JR NZ, .AddSecond                                               ; переход, если вторая компонента отрицательная, вычесть отрицательный шаг
 
                 ; уменьшение положительной второй компоненты на 50 либо сохранение близкой.
                 ADD HL, BC
-                JP Action.RequestAimOrCollectTarget.StoreSecond
+                JP .StoreSecond
 
                 ; увеличение отрицательной второй компоненты на 50 либо сохранение близкой.
-AddSecond:      SBC HL, BC
+.AddSecond      SBC HL, BC
                 ; обновление второй компоненты и продвижение стека к третьему слову.
-StoreSecond:    PUSH HL
+.StoreSecond    PUSH HL
                 INC SP
                 INC SP
                 POP HL
@@ -140,29 +140,29 @@ StoreSecond:    PUSH HL
                 LD BC, ActionTractorCollectConst.NegativeStep
                 LD A, H
                 OR A
-                JP P, Action.RequestAimOrCollectTarget.CheckThird               ; переход, если третья компонента неотрицательная, проверить старший байт без инверсии
+                JP P, .CheckThird                                               ; переход, если третья компонента неотрицательная, проверить старший байт без инверсии
 
                 CPL
                 ; проверка близкого диапазона третьей компоненты.
-CheckThird:     AND A
-                JR NZ, Action.RequestAimOrCollectTarget.StepThird               ; переход, если третья компонента вне близкого диапазона, оставить шаг минус 50
+.CheckThird     AND A
+                JR NZ, .StepThird                                               ; переход, если третья компонента вне близкого диапазона, оставить шаг минус 50
 
                 ; учёт близкой третьей оси с нулевым шагом.
                 LD BC, #0000
                 INC E
-StepThird:      BIT 7, H
-                JR NZ, Action.RequestAimOrCollectTarget.AddThird                ; переход, если третья компонента отрицательная, вычесть отрицательный шаг
+.StepThird      BIT 7, H
+                JR NZ, .AddThird                                                ; переход, если третья компонента отрицательная, вычесть отрицательный шаг
 
                 ; уменьшение положительной третьей компоненты на 50 либо сохранение близкой.
                 ADD HL, BC
-                JP Action.RequestAimOrCollectTarget.StoreThird
+                JP .StoreThird
 
                 ; увеличение отрицательной третьей компоненты на 50 либо сохранение близкой.
-AddThird:       SBC HL, BC
+.AddThird       SBC HL, BC
                 ; обновление третьей компоненты перед восстановлением обычного CPU-стека.
-StoreThird:     PUSH HL
+.StoreThird     PUSH HL
                 ; восстановление SP из операнда SavedSP, записанного до установки стека данных.
-RestoreStack:   LD SP, #0000
+.RestoreStack   LD SP, #0000
                 POP HL
                 ; проверка числа близких осей после обновления всех трёх слов.
                 LD A, E
@@ -179,22 +179,22 @@ RestoreStack:   LD SP, #0000
                 LD L, A
                 LD A, (HL)
                 CP ActionTractorCollectConst.PayloadClass
-                JR Z, Action.RequestAimOrCollectTarget.ReadPayload              ; переход, если ClassCode равен 13, прочитать полный байт вида и количества из записи
+                JR Z, .ReadPayload                                              ; переход, если ClassCode равен 13, прочитать полный байт вида и количества из записи
 
                 ; проверка класса 10, он выбирает вид 0F, остальные классы вид 1B.
                 CP ActionTractorCollectConst.AlternateClass
                 LD E, ActionTractorCollectConst.AlternateKind
-                JR Z, Action.RequestAimOrCollectTarget.RandomAmount             ; переход, если ClassCode равен 10, сохранить уже выбранный вид 0F
+                JR Z, .RandomAmount                                             ; переход, если ClassCode равен 10, сохранить уже выбранный вид 0F
 
                 LD E, ActionTractorCollectConst.DefaultKind
                 ; расчёт количества 1..8 из фактического R после исходных M1, программный генератор не вызывается.
-RandomAmount:   LD A, R
+.RandomAmount   LD A, R
                 AND ActionTractorCollectConst.RandomMask
                 INC A
-                JR Action.RequestAimOrCollectTarget.ApplyRule
+                JR .ApplyRule
 
                 ; чтение полного PickupKind как вида и Unknown11 как количества, ограничения диапазона нет.
-ReadPayload:    LD A, L
+.ReadPayload    LD A, L
                 ADD A, ActionTractorCollectConst.ClassToKind
                 LD L, A
                 LD E, (HL)
@@ -202,7 +202,7 @@ ReadPayload:    LD A, L
                 LD L, A
                 LD A, (HL)
                 ; расчёт адреса правила 741D+вид, после 28 самостоятельных байтов чтение продолжается в код.
-ApplyRule:      LD D, #00
+.ApplyRule      LD D, #00
                 LD HL, ActionTractorCargoRules.Kind00.Control
                 ADD HL, DE
                 LD C, A
@@ -212,7 +212,7 @@ ApplyRule:      LD D, #00
                 LD A, (HL)
                 POP HL
                 AND ActionTractorCollectConst.AccountingMask
-                JR NZ, Action.RequestAimOrCollectTarget.CheckByte               ; переход, если поле учёта C0 ненулевое, сохранить Used без проверки его кандидата
+                JR NZ, .CheckByte                                               ; переход, если поле учёта C0 ненулевое, сохранить Used без проверки его кандидата
 
                 ; расчёт кандидата Used по модулю 256, перенос суммы не используется для отказа.
                 LD A, B
@@ -224,7 +224,7 @@ ApplyRule:      LD D, #00
                 RET C                                                           ; выход, если Capacity меньше кандидата, Target0 уже снят, объект остаётся активным
 
                 ; расчёт байтового адреса Row00+вид, размер двухбайтовой записи здесь не учитывается.
-CheckByte:      PUSH HL
+.CheckByte      PUSH HL
                 LD HL, ActionOwnedCargoRows.Row00.QuantityAndMark
                 ADD HL, DE
                 EX DE, HL
@@ -248,13 +248,13 @@ CheckByte:      PUSH HL
                 ADD A, ActionTractorCollectConst.HighToReuse
                 LD L, A
                 BIT 4, (HL)
-                JR Z, Action.RequestAimOrCollectTarget.QueuePickup              ; переход, если бит 4 ReuseByte сброшен, не устанавливать бит 2 события
+                JR Z, .QueuePickup                                              ; переход, если бит 4 ReuseByte сброшен, не устанавливать бит 2 события
 
                 ; установка бита 2 существующего поля событий при помеченной записи.
                 LD HL, ActionPanelEvents.Value.Flags
                 SET ActionPanelEventConst.FixedCostBit, (HL)
                 ; выбор звукового потока и сообщения о подборе после необратимого изменения состояния.
-QueuePickup:    LD HL, ActionTractorCollectConst.Sound
+.QueuePickup    LD HL, ActionTractorCollectConst.Sound
                 LD (ActionAyEffectState.CursorA), HL
                 PUSH DE
                 LD DE, ControlsFlightText.ObjectCollected

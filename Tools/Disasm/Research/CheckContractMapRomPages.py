@@ -446,24 +446,33 @@ def check_complete_contract_close(banks, rom, *, release_frame=False):
         native_execution=False, assembly_executed=False)
 
 
-def check():
-    reports = ROOT / 'Tools/Disasm/Reports'
-    rom_path = ROOT / 'Tools/Disasm/Research/Runtime/Unreal/rom/128.rom'
-    rom = rom_path.read_bytes()
-    assert len(rom) == 32768
-    assert sha256(rom).hexdigest() == 'c1ff621d7910105d4ee45c31e9fd8fd0d79a545c78b66c69a562ee1ffbae8d72'
-    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
-    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
-    assert sha256(disk).hexdigest() == manifest['sha256']
-    entry = next(r for r in manifest['entries'] if r['slot'] == 4)
-    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
-    flow = json.loads(flow_bytes)
-    rows = [r for g in flow if g['name'] == 'Station' for r in g['instructions']
-            if 0x7CC6 <= r['address'] < 0x7CF8]
-    assert len(rows) == 28
-    _, _, banks = make_context()
+def check_zero_probe(memory, cpu, port_value):
+    # Наблюдение фиксированного числа оборотов исходной петли при неизменном нулевом пробнике.
+    before_banks = [bytearray(bank) for bank in memory.banks]
+    rom_before = tuple(bytes(rom) for rom in memory.roms)
+    cpu.registers[:] = get_registers({'PC': 0x7CC6, 'SP': 0x7FFE}, None, False)
+    memory.rom_probes, memory.key_reads, memory.writes = [], [], []
+    memory.recording = True
+    for _ in range(3 + 5 * 64):
+        cpu.run()
+    memory.recording = False
+    assert memory.rom_probes == [0] * 64 and not memory.key_reads
+    assert memory.writes == [(0x98BF, 1)]
+    before_banks[2][0x18BF] = 1
+    assert [bytes(bank) for bank in before_banks] == [bytes(bank) for bank in memory.banks]
+    assert tuple(bytes(rom) for rom in memory.roms) == rom_before
+    assert cpu.registers[PC] == 0x7CCE and cpu.registers[SP] == 0x7FFE
+    assert cpu.registers[6] * 256 + cpu.registers[7] == 0x99A3 + 64
+    assert memory.o7ffd == port_value
+    return dict(prepared_7ffd=port_value, actual_probe=0, iterations=64,
+                key_reads=0, final_pc=0x7CCE, saved_cursor=0x99A3, working_cursor=0x99A3 + 64,
+                exact_write_sequence_checked=True, all_eight_RAM_banks_compared=True,
+                full_ROM_image_unchanged=True, stopped_by_observer=True)
+
+
+def check_local_rom_keys(banks, rom, probe_pages, rows, disk, entry):
     profiles = []
-    for port_value, probe in ((0x10, 0xAF), (0x00, 0x01)):
+    for port_value, probe in probe_pages:
         memory = ReadMemory(banks=[bank.copy() for bank in banks], out7ffd=port_value)
         # Подготовка двух полных ROM, байт пробника не подменяется отдельно.
         memory.roms = (list(rom[:16384]), list(rom[16384:]))
@@ -476,6 +485,9 @@ def check():
         assert memory[1] == probe
         assert memory[0x7CCC:0x7CCE] == [0xA3, 0x99]
         cpu = Simulator(memory)
+        if probe == 0:
+            profiles.append(check_zero_probe(memory, cpu, port_value))
+            continue
         for invocation in (1, 2):
             previous_cursor = int.from_bytes(bytes(memory[0x7CCC:0x7CCE]), 'little')
             cursor = 0x99A3 if probe & 128 else (previous_cursor + 1) & 65535
@@ -510,10 +522,40 @@ def check():
                 key_start=key, key_bytes=expected_key.hex(), instructions=steps,
                 exact_ROM_and_key_read_sequence_checked=True, exact_write_sequence_checked=True,
                 all_eight_RAM_banks_compared=True, full_ROM_image_unchanged=True))
+    return profiles
+
+
+def check():
+    reports = ROOT / 'Tools/Disasm/Reports'
+    rom_path = ROOT / 'Tools/Disasm/Research/Runtime/Unreal/rom/128.rom'
+    rom = rom_path.read_bytes()
+    assert len(rom) == 32768
+    assert sha256(rom).hexdigest() == 'c1ff621d7910105d4ee45c31e9fd8fd0d79a545c78b66c69a562ee1ffbae8d72'
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entry = next(r for r in manifest['entries'] if r['slot'] == 4)
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    flow = json.loads(flow_bytes)
+    rows = [r for g in flow if g['name'] == 'Station' for r in g['instructions']
+            if 0x7CC6 <= r['address'] < 0x7CF8]
+    assert len(rows) == 28
+    _, _, banks = make_context()
+    profiles = check_local_rom_keys(banks, rom, ((0x10, 0xAF), (0x00, 0x01)), rows, disk, entry)
+    alternate_path = rom_path.with_name('plus2a.rom')
+    alternate = alternate_path.read_bytes()
+    assert len(alternate) == 65536
+    alternate_sha256 = sha256(alternate).hexdigest()
+    assert alternate_sha256 == 'ee8218fa43ecb672ed45370114294228213a82318c6d1b007ec86bee3293d1f2'
+    alternate_profiles = check_local_rom_keys(
+        banks, alternate[0x4000:0xC000], ((0x00, 0x79), (0x10, 0x00)), rows, disk, entry)
     report = dict(passed=True, original_disk_sha256=manifest['sha256'],
         control_flow_sha256=sha256(flow_bytes).hexdigest(), original_local_instructions_checked=len(rows),
         ROM_path=rom_path.relative_to(ROOT).as_posix(), ROM_sha256=sha256(rom).hexdigest(),
         ROM_page_size=16384, ROM_probe_offsets=[1, 16385], profiles=profiles,
+        alternate_ROM_pages=dict(path=alternate_path.relative_to(ROOT).as_posix(), sha256=alternate_sha256,
+            physical_page_offsets=[0x4000, 0x8000], profiles=alternate_profiles,
+            assigned_to_two_page_model_without_machine_boot=True),
         full_ROM_pages_used_without_probe_patch=True, cursor_and_memory_retained_between_two_calls=True,
         page_selection_is_prepared_fixture=True, native_game_page_selection_at_callback_proved=False,
         local_ROM_probe_profiles_stop_before_common_centering_tail=0x7D14,

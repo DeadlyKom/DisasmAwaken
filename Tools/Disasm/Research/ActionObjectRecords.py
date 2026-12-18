@@ -5,6 +5,10 @@ PATH='Source/Action/Data/ObjectRecords.asm'
 START,END=0x4100,0x4780
 NAMES=tuple('Record'+format(i,'02X') for i in range(25))+('EndMarker',)
 INSTANCE_NOTES = {
+    'ActionObjectRecords.Record04.Unknown35': 'младший байт по #A235, станционный ScrollState.EndLimit перекрывается исходным нулём при загрузке ACTION, полётная роль неизвестна',
+    'ActionObjectRecords.Record04.Unknown36': 'старший байт по #A236, станционный ScrollState.EndLimit перекрывается исходным нулём при загрузке ACTION, полётная роль неизвестна',
+    'ActionObjectRecords.Record0C.Unknown37': 'байт по #A437, станционный SavedXLow перекрывается исходным нулём при загрузке ACTION, полётная роль неизвестна',
+    'ActionObjectRecords.Record0C.Unknown3C': 'байт по #A43C, станционный SavedYLow перекрывается исходным нулём при загрузке ACTION, полётная роль неизвестна',
     'ActionObjectRecords.Record18.Unknown2C': 'при IY=A72B ROM читает клавиатурные флаги и ставит бит 5, исходное назначение поля неизвестно',
     'ActionObjectRecords.Record18.Unknown32': 'при IY=A72B ROM читает режим клавиатуры, исходное назначение поля неизвестно',
     'ActionObjectRecords.EndMarker.Unknown2B': 'при IY=A72B и переполнении FRAMES ROM увеличивает байт, исходное назначение поля неизвестно',

@@ -13,6 +13,89 @@ from ReferenceActionFoldedRandom import step
 from ReferenceControlsPointRespawn import refresh
 
 
+def check_station_distance():
+    """Проверка трёх координат станции до входа в любой из генераторов."""
+    from hashlib import sha256
+    from CheckMusicGateTicks import Memory
+    from skoolkit.simutils import R
+
+    reports = ROOT / 'Tools/Disasm/Reports'
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    action = next(row for row in manifest['entries'] if row['slot'] == 17)
+    flow = json.loads((reports / 'ControlFlow.json').read_bytes())
+    instructions = next(row['instructions'] for row in flow if row['name'] == 'Action')
+    entry, template_entry, random_entry = 0x794B, 0x7859, 0x7995
+    addresses = (0x9B79, 0x9B7C, 0x9B7F)
+    operand = 0x799C
+    memory = Memory(flat_action())
+    rows = [row for row in instructions if entry <= row['address'] < random_entry]
+    for row in rows:
+        raw = bytes.fromhex(row['hex'])
+        offset = action['offset'] + row['offset']
+        address = row['address']
+        assert row['slot'] == 17 and bytes(memory[address:address + len(raw)]) == raw == disk[offset:offset + len(raw)]
+
+    cpu = Simulator(memory)
+    registers = get_registers({'PC': entry, 'SP': 0xBFFE, 'IX': 0xA140, 'IY': 0xA180}, None, False)
+    outcomes = Counter()
+    boundaries = (0, 111, 112, 256, 0x7FFF, 0x8000, 0xFF00, 0xFF90, 0xFF91)
+
+    def check(words, case):
+        memory.recording = False
+        for address, word in zip(addresses, words):
+            memory[address:address + 2] = [word & 255, word >> 8]
+        saved = (case * 109 + 73) & 65535
+        cpu.registers[:] = registers
+        cpu.registers[6], cpu.registers[7] = saved >> 8, saved & 255
+        cpu.registers[R] = case & 255
+        memory.writes = []
+        memory.recording = True
+        for steps in range(52):
+            if cpu.registers[PC] in (template_entry, random_entry):
+                break
+            cpu.run()
+        else:
+            raise AssertionError((words, cpu.registers[PC]))
+        memory.recording = False
+        signed = tuple(word - 65536 if word & 0x8000 else word for word in words)
+        magnitudes = tuple(map(abs, signed))
+        near = max(magnitudes) < 112
+        assert cpu.registers[PC] == (template_entry if near else random_entry), words
+        assert cpu.registers[SP] == registers[SP]
+        assert memory.writes == [(operand, saved & 255), (operand + 1, saved >> 8)]
+        expected = 20 + 7 * sum(value < 0 for value in signed)
+        if max(magnitudes) < 256:
+            for magnitude in reversed(magnitudes):
+                expected += 3
+                if magnitude >= 112:
+                    break
+        expected += near
+        assert steps == expected and cpu.registers[R] == ((case & 128) | ((case + expected) & 127)), words
+        outcomes['template' if near else 'random'] += 1
+
+    case = 0
+    for axis, word in product(range(3), range(65536)):
+        words = [111, 0xFF91, 111]
+        words[axis] = word
+        check(words, case)
+        case += 1
+    for words in product(boundaries, repeat=3):
+        check(words, case)
+        case += 1
+    assert outcomes['template'] == 3 * 223 + 27
+    report = dict(passed=True, original_disk_sha256=manifest['sha256'], cases=case, outcomes=dict(outcomes),
+        original_instruction_sites_checked=len(rows), phase_entry=entry, stops=[template_entry, random_entry],
+        coordinate_addresses=addresses, each_signed_word_varied_over_65536_values=True,
+        joint_boundary_word_values=boundaries, exact_gate_original_word_store_SP_R_and_M1=True,
+        full_joint_domain_executed=False, generation_entered=False, assembly_executed=False, native_execution=False)
+    (reports / 'ActionSpawnStationDistanceVerification.json').write_text(
+        json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(report, indent=2))
+    return report
+
+
 def inspect_model_index_parity():
     """Конечная область свёртки HL при двух штатных прибавках модели."""
     from hashlib import sha256

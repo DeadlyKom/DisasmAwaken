@@ -234,6 +234,134 @@ def check_station_tail_contexts(flow, source_map, disk, entries):
     print('Хвост станции: 13 контекстов сверены, два адреса памяти принадлежат данным D3D банка 4.')
 
 
+def action_bootstrap_copy_intervals(code, read_original):
+    """Восстанавливает пятёрку LDIR с #6000 и указатель HL при входе в #4200."""
+    cursor, active = 0x6000, 0
+    registers = [{}, {}]
+    transfers = []
+    unchanged_pairs = {'XOR A','OUT (#FE),A','LD A,#17','LD A,#18','OUT (C),A',
+                       'LD (HL),L','LD (HL),#38','LD (HL),#07','PUSH DE','RET'}
+    while cursor < 0x6043:
+        row = code['ActionBoot',cursor]
+        raw = read_original(row)
+        assert row['slot']==17 and row['offset']==cursor-0x6000
+        operation = row['operation']
+        state = registers[active]
+        if operation=='EXX':
+            assert raw==b'\xD9'
+            active ^= 1
+        elif match := re.fullmatch(r'LD (HL|DE|BC),#([0-9A-F]{4})',operation):
+            assert len(raw)==3 and raw[0]=={'HL':0x21,'DE':0x11,'BC':0x01}[match[1]]
+            state[match[1]] = int.from_bytes(raw[1:],'little')
+            assert state[match[1]]==int(match[2],16)
+        elif operation=='LDIR':
+            assert raw==b'\xED\xB0'
+            start, destination, length = (state[name] for name in ('HL','DE','BC'))
+            source_end, destination_end = start+length, destination+length
+            assert length>0 and max(source_end,destination_end)<=0x10000
+            transfers.append(dict(PC=cursor,active_register_set=active,
+                                  source_range_end_exclusive=[start,source_end],
+                                  range_end_exclusive=[destination,destination_end]))
+            state.update(HL=source_end,DE=destination_end,BC=0)
+        else:
+            assert operation in unchanged_pairs
+        cursor += len(raw)
+    assert cursor==0x6043 and len(transfers)==5 and active==0
+    # В последней группе PUSH DE кладёт адрес #4200, LDIR продвигает DE, RET читает сохранённое слово.
+    assert transfers[-1]['range_end_exclusive'][0]==0x4200
+    assert read_original(code['ActionBoot',0x603C])==b'\xD5'
+    assert read_original(code['ActionBoot',0x6042])==b'\xC9'
+    return transfers,registers[active]['HL']
+
+
+def action_tail_contiguous_copy_destinations(flow, disk, entries, ranges, certificate_bytes):
+    """Проверяет адреса LDIR с константами либо доказанными входными указателями."""
+    inventory = json.loads(certificate_bytes)
+    assert inventory['passed'] and inventory['original_disk_sha256'] == hashlib.sha256(disk).hexdigest()
+    code = {(group['name'], row['address']): row for group in flow for row in group['instructions']}
+    watched = {0x6000+offset for row in ranges if row['slot']==17 and row['kind']=='unclassified'
+               for offset in range(row['offset'],row['offset']+row['length'])}
+
+    def read_original(row):
+        raw = bytes.fromhex(row['hex'])
+        at = entries[row['slot']]['offset']+row['offset']
+        assert disk[at:at+len(raw)]==raw
+        return raw
+
+    bootstrap, initialize_hl = action_bootstrap_copy_intervals(code,read_original)
+    neutral = {'LD A,R','LD L,A','LD (HL),L','PUSH DE'}
+    sites = []
+    for site in inventory['sites']:
+        certificate = site['ordinary_entry_destination_certificate'] or {}
+        prefix = certificate.get('original_contiguous_prefix')
+        if not prefix:
+            continue
+        region, terminal = site['region'], site['PC']
+        loaded = {}
+        sequence = [*prefix,(terminal,'LDIR')]
+        for index,(pc,operation) in enumerate(sequence):
+            row = code[region,pc]
+            raw = read_original(row)
+            assert row['operation']==operation
+            if pc==terminal:
+                assert raw==bytes.fromhex('edb0') and site['original_hex']==row['hex']
+                assert site['slot']==row['slot'] and site['file_offset']==row['offset']
+                continue
+            assert pc+len(raw)==sequence[index+1][0]
+            if match := re.fullmatch(r'LD (DE|BC),#([0-9A-F]{4})',operation):
+                opcode = 0x11 if match[1]=='DE' else 0x01
+                assert raw[0]==opcode and len(raw)==3
+                loaded[match[1]] = int.from_bytes(raw[1:],'little')
+                assert loaded[match[1]]==int(match[2],16)
+            else:
+                assert operation in neutral or re.fullmatch(r'LD (?:HL|H),#[0-9A-F]{2,4}',operation)
+        start, count = loaded['DE'], loaded['BC']
+        end = start+count
+        assert count>0 and end<=0x10000 and [start,end]==certificate['range_end_exclusive']
+        assert not watched.intersection(range(start,end))
+        source_ranges = []
+        for pc,operation in prefix:
+            if match := re.fullmatch(r'LD HL,#([0-9A-F]{4})',operation):
+                raw = read_original(code[region,pc])
+                address = int.from_bytes(raw[1:],'little')
+                assert raw[0]==0x21 and len(raw)==3 and address==int(match[1],16)
+                source_ranges = [[address,address+count]]
+        if (region,terminal)==('ActionBoot',0x420A):
+            assert initialize_hl==0x623D and read_original(code[region,0x4200])==bytes.fromhex('3100c0')
+            assert read_original(code[region,0x4203])==b'\xE5' and prefix[0][0]==0x4204
+            source_ranges = [[initialize_hl,initialize_hl+count]]
+        elif (region,terminal)==('ActionBoot',0x42B1):
+            assert {pc for (name,pc),row in code.items()
+                    if name==region and row['operation']=='CALL #42AB'}=={0x4264,0x4273}
+            for pc,address in ((0x4261,0x42EB),(0x4270,0x42E2)):
+                assert read_original(code[region,pc])==b'\x21'+address.to_bytes(2,'little')
+                assert read_original(code[region,pc+3])==bytes.fromhex('cdab42')
+                source_ranges.append([address,address+count])
+        elif (region,terminal)==('Action',0x6078):
+            assert [item[1] for item in prefix]==['LD DE,#8000','LD A,R','LD L,A','LD H,#05','LD BC,#0C00']
+            source_ranges = [[0x0500,0x05FF+count]]
+        elif (region,terminal)==('Controls',0xDDAD):
+            assert [read_original(code[region,pc]).hex() for pc in (0xDD9F,0xDDA2,0xDDA4)]==[
+                '2191df','2803','21d9df']
+            source_ranges = [[address,address+count] for address in (0xDF91,0xDFD9)]
+        assert source_ranges and all(0<=first<last<=0x10000 for first,last in source_ranges)
+        assert not any(watched.intersection(range(first,last)) for first,last in source_ranges)
+        sites.append(dict(region=region,PC=terminal,slot=site['slot'],file_offset=site['file_offset'],
+                          range_end_exclusive=[start,end],source_ranges_end_exclusive=source_ranges,prefix=prefix))
+    assert len(sites)==21 and len(watched)==1871
+    for transfer in bootstrap:
+        for key in ('range_end_exclusive','source_range_end_exclusive'):
+            assert not watched.intersection(range(*transfer[key]))
+    return dict(sites_checked=len(sites), action_tail_bytes=len(watched), sites=sites,
+                bootstrap_sites=bootstrap, initialize_flight_initial_HL=initialize_hl,
+                unique_instruction_positions_checked=len(sites)+len(bootstrap),
+                highest_destination=max(site['range_end_exclusive'][1]-1 for site in sites),
+                original_certificate_report_sha256=hashlib.sha256(certificate_bytes).hexdigest(),
+                original_contiguous_prefix_entry_required=True,
+                preserved_code_and_no_external_interference_required=True,
+                stack_and_other_accesses_checked=False)
+
+
 def main():
     parser=argparse.ArgumentParser()
     mode=parser.add_mutually_exclusive_group()
@@ -325,6 +453,8 @@ def main():
         zero_fill_does_not_prove_unused=True,semantic_classification_changed=False)
     result['object_table_alignment_classified'] = any(
         row.get('format') == 'ACTION_OBJECT_TABLE_ALIGNMENT' for row in source_map)
+    result['action_tail_contiguous_copy_destinations'] = action_tail_contiguous_copy_destinations(
+        flow,original,disk_entries,ranges,(reports/'FlightBlockWritesInspection.json').read_bytes())
     add_literal_contexts(result)
     if args.inspect_json:
         print(json.dumps(result,ensure_ascii=False,indent=2))

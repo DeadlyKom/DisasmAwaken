@@ -2,8 +2,8 @@
   "passed": true,
   "producer_sha256": "72f36fac50b51a73e6e28f108c2ad9fc2e72ef2f3efe5c9bce601d34333026af",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "origin_report_sha256": "8965ab70dc1c4160dde37ec68a9dac198006af8bed0942539729830769d61a87",
-  "domain_report_sha256": "c737040265a3f2c9d6c3fd47d68bb40cadbceb4d4ab618c3890100d8447d61d4",
+  "origin_report_sha256": "69cd9b0a6aa4f82ad72cef127b0d695861f05f0d2c6218aec751e462d1144bda",
+  "domain_report_sha256": "883ebbc868fbf2ec2917ca147ca382c8ace761b0539823a744e40657277a0d24",
   "inventory_report_sha256": "df165b8f81151f1bc19d750ff552934da987c2179bebf2037155d9c2c198312a",
   "observed_entry": {
     "stage": 4,

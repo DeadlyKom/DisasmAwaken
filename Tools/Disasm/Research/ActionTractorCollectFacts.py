@@ -154,7 +154,7 @@ def prepare(pending,symbols,root):
     assert found==1;text='\n'.join(lines)+'\n';assert text.count('                endif')==1
     addition='                ; Существующий операнд восстановления обычного стека после чтения компонент через SP\n                module ActionTractorCollectState\n'
     addition+='SavedSP         equ #73A4'.ljust(80)+'; обычный SP после PUSH базы, подставляется в LD SP,nn по RestoreStack\n'
-    addition+='                assert SavedSP == @Action.RequestAimOrCollectTarget.RestoreStack + 1\n                endmodule\n\n'
+    addition+='                assert SavedSP == @Action.RequestAimOrCollectTarget.Entry.RestoreStack + 1\n                endmodule\n\n'
     pending[path]=text.replace('                endif',addition+'                endif').encode('utf-8')
     path=root/'Includes/Const/Include.inc';text=path.read_text('utf-8');assert text.count('                endif')==1
     addition='                ; Исходные параметры притягивания и байтового сбора, новые области не выделяются\n                module ActionTractorCollectConst\n'

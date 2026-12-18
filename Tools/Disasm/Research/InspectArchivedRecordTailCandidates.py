@@ -7,6 +7,7 @@ import json
 import re
 from zipfile import ZipFile
 
+from CheckActionArchivedFileEnd import read_space_file
 from CheckMissionOfferArchivePresence import iter_packed_streams
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckControlsAuthorDemoHyperJump import MAIN, unpack
@@ -91,13 +92,40 @@ def inspect_physical_record_copies(archives):
                 demo_main_bytes=len(demo), current_runtime_accesses_resolved=False)
 
 
+def inspect_space_candidates(space, origin):
+    memory = bytes(origin) + space
+    candidates = tail_candidates(memory, origin)
+    call_sites = (0x6BEE, 0x6BFC, 0x6C0A, 0x6DE2, 0x6DF0, 0x6DFE)
+    read_sites = {0xDE87: (0xDD9B, 0x68), 0xDE9E: (0xDDB1, 0x69), 0xDEBA: (0xDDCC, 0x6A),
+                  0xDED7: (0xDDE8, 0x68), 0xDEEE: (0xDDFE, 0x69), 0xDF84: (0xDD9B, 0x68),
+                  0xDF95: (0xDDB1, 0x69), 0xDFB1: (0xDDCC, 0x6A), 0xDFCE: (0xDDE8, 0x68),
+                  0xDFDF: (0xDDFE, 0x69)}
+    assert set(candidates) == {pc + 2 for pc in (*call_sites, *read_sites)}
+    for pc in call_sites:
+        assert memory[pc:pc + 7] == bytes.fromhex('cd45fd cb2c cb1d')
+        assert disassemble(memory, pc, prefix='#') == ('CALL #FD45', 3)
+        assert disassemble(memory, pc + 3, prefix='#') == ('SRA H', 2)
+        assert disassemble(memory, pc + 5, prefix='#') == ('RR L', 2)
+        candidates[pc + 2].update(actual_opcode_pc=pc, call_target=0xFD45,
+                                  context=memory[pc:pc + 7].hex())
+    for pc, (address, register_opcode) in read_sites.items():
+        assert memory[pc:pc + 8] == (bytes((0x3A,)) + address.to_bytes(2, 'little')
+                                      + bytes((0xCB, 0x2F, register_opcode, 0xCB, 0x2D)))
+        assert disassemble(memory, pc, prefix='#') == (f'LD A,(#{address:04X})', 3)
+        assert disassemble(memory, pc + 3, prefix='#') == ('SRA A', 2)
+        candidates[pc + 2].update(actual_opcode_pc=pc, absolute_address=address,
+                                  context=memory[pc:pc + 8].hex())
+    return candidates
+
+
 def inspect():
     archives = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
     with ZipFile(archives / 'ArchiveAwakenSources.zip') as archive:
         origin, sp_data, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
     with ZipFile(archives / 'ArchiveAwakenAuthor.zip') as archive:
         demo_data = unpack(archive.read('AWAKEN_D.SCL'), MAIN)
-    assert origin == 0x6000
+    space_data, space_metadata = read_space_file(archives / 'ArchiveAwakenSpace.zip')
+    assert origin == space_metadata['origin'] == 0x6000
     assert list(tail_candidates(bytes.fromhex('DD7E27 FDCB3F46'), 0)) == [0, 3]
     assert list(tail_candidates(bytes.fromhex('DD7E26 FD773F'), 0)) == [3]
     sp, demo = (bytes(origin) + data for data in (sp_data, demo_data))
@@ -125,7 +153,8 @@ def inspect():
     return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
                 copies=[dict(copy=name, origin=origin, size=len(data), sha256=sha256(data).hexdigest(),
                              candidates=candidates) for name, data, candidates in
-                        (('awk5.trd:SP.C', sp_data, sp_candidates),
+                        (('SPACE.SCL:SPACE.C', space_data, inspect_space_candidates(space_data, origin)),
+                         ('awk5.trd:SP.C', sp_data, sp_candidates),
                          ('AWAKEN_D.SCL:SPACE.C', demo_data, demo_candidates))],
                 physical_record_copies=inspect_physical_record_copies(archives),
                 complete_consumer_graph_proved=False, assembly_executed=False)
@@ -135,4 +164,4 @@ if __name__ == '__main__':
     report = ROOT / 'Tools/Disasm/Reports/ArchivedRecordTailCandidatesInspection.json'
     result = inspect()
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print('Проверено 11 ложных кандидатов на индексные обращения к хвосту записи')
+    print('Проверено 27 ложных кандидатов на индексные обращения к хвосту записи')

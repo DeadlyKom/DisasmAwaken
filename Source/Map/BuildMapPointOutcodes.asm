@@ -21,7 +21,7 @@
                 ;   HL=F800+((5*N+1) AND FF), DE сохранён, B=5*N, C младший код последней обработанной точки
                 ;   AF содержит OR всех записанных ClipCodes и логические флаги этого OR
                 ;   HL', DE', BC' сохранены, AF' содержит A'=5*N и F' от CP A', B при равных значениях
-                ;   IX, IY, I и IFF сохранены, SP обычного возврата равен входному SP+2
+                ;   IX, IY, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2
                 ;   при N=0 обработаны 256 циклических записей, итоговые N в формулах указателя и B остаются нулевыми
                 ; Corrupt:
                 ;   HL, BC, AF, AF', R, ClipCodes обработанных MapClipState.Points при N=1..15
@@ -34,6 +34,8 @@
                 ;   нулевой ClipCodes не формируется для обычной координаты, нейтральное DB 00 структуры не означает готовую классификацию
                 ;   при N=0 шаг по L равен пяти, обход посещает все 256 позиций страницы и меняет координаты будущих циклических записей
                 ;   известный прямой вызов из D1AC предварительно возвращается при количестве 0 и 1, другие возможные входы этим не исключаются
+                ;   при N=1..15 счёт равен 14 + сумме (20+Kx+Ky) по точкам, для каждой оси K=6 при ненулевом старшем байте, иначе K=10 внутри или K=11 снаружи
+                ;   в 327680 сценариях проверено приращение младших семи битов R по этой формуле, старший бит сохраняется
                 ;   это классификация рабочих координат, полный алгоритм последующего отсечения и проекции ещё разбирается
                 ; -----------------------------------------
                 ; выбор старшего байта X первой рабочей записи FProjectedPoint
@@ -53,56 +55,58 @@ Entry:          LD HL, MapClipState.Points + FProjectedPoint.X + 1
                 ADD A, B
                 LD B, A
                 ; сброс четырёх признаков текущей точки перед проверкой координат
-NextPoint:      LD C, #00
+.NextPoint      LD C, #00
                 ; проверка старшего байта X для отрицательного либо положительного выхода
                 LD A, (HL)
                 AND A
-                JP M, Map.BuildMapPointOutcodes.SetLeft                         ; переход, если X отрицателен, установить признак левой стороны
+                JP M, .SetLeft                                                  ; переход, если X отрицателен, установить признак левой стороны
 
-                JP NZ, Map.BuildMapPointOutcodes.SetRight                       ; переход, если положительный старший байт X ненулевой, установить правую сторону
+                JP NZ, .SetRight                                                ; переход, если положительный старший байт X ненулевой, установить правую сторону
 
                 ; проверка младшего X относительно изменяемого исключённого порога StopX при нулевом старшем байте
                 DEC L
                 LD A, (HL)
                 INC L
+                assert $ + 1 == MapClipState.StopX
                 CP MapClipConst.ExcludedEnd
-                JR NC, Map.BuildMapPointOutcodes.SetRight                       ; переход, если младший X не меньше StopX, установить признак правой стороны
+                JR NC, .SetRight                                                ; переход, если младший X не меньше StopX, установить признак правой стороны
 
-                JP Map.BuildMapPointOutcodes.TestY
+                JP .TestY
 
                 ; установка признака X<0 в младшем коде текущей точки
-SetLeft:        SET MapClipBit.Left, C
-                JP Map.BuildMapPointOutcodes.TestY
+.SetLeft        SET MapClipBit.Left, C
+                JP .TestY
 
                 ; установка признака X>=StopX в младшем коде текущей точки
-SetRight:       SET MapClipBit.Right, C
+.SetRight       SET MapClipBit.Right, C
                 ; переход от старшего X к старшему Y той же пятибайтовой записи
-TestY:          INC L
+.TestY          INC L
                 INC L
                 ; проверка старшего байта Y для верхнего либо нижнего выхода
                 LD A, (HL)
                 AND A
-                JP M, Map.BuildMapPointOutcodes.SetTop                          ; переход, если Y отрицателен, установить признак верхней стороны
+                JP M, .SetTop                                                   ; переход, если Y отрицателен, установить признак верхней стороны
 
-                JP NZ, Map.BuildMapPointOutcodes.SetBottom                      ; переход, если положительный старший байт Y ненулевой, установить нижнюю сторону
+                JP NZ, .SetBottom                                               ; переход, если положительный старший байт Y ненулевой, установить нижнюю сторону
 
                 ; проверка младшего Y относительно изменяемого исключённого порога StopY при нулевом старшем байте
                 DEC L
                 LD A, (HL)
                 INC L
+                assert $ + 1 == MapClipState.StopY
                 CP MapClipConst.ExcludedEnd
-                JR NC, Map.BuildMapPointOutcodes.SetBottom                      ; переход, если младший Y не меньше StopY, установить признак нижней стороны
+                JR NC, .SetBottom                                               ; переход, если младший Y не меньше StopY, установить признак нижней стороны
 
-                JP Map.BuildMapPointOutcodes.StoreBounds
+                JP .StoreBounds
 
                 ; установка признака Y<0 в младшем коде текущей точки
-SetTop:         SET MapClipBit.Top, C
-                JP Map.BuildMapPointOutcodes.StoreBounds
+.SetTop         SET MapClipBit.Top, C
+                JP .StoreBounds
 
                 ; установка признака Y>=StopY в младшем коде текущей точки
-SetBottom:      SET MapClipBit.Bottom, C
+.SetBottom      SET MapClipBit.Bottom, C
                 ; расчёт ClipCodes, младшая тетрада содержит код C, старшая его четырёхбитное дополнение
-StoreBounds:    INC L
+.StoreBounds    INC L
                 LD A, C
                 RLCA
                 RLCA
@@ -120,7 +124,7 @@ StoreBounds:    INC L
                 LD A, L
                 INC L
                 CP B
-                JP NZ, Map.BuildMapPointOutcodes.NextPoint                      ; переход, если конечное смещение ещё не достигнуто, обработать следующую циклическую запись
+                JP NZ, .NextPoint                                               ; переход, если конечное смещение ещё не достигнуто, обработать следующую циклическую запись
 
                 ; возврат общего OR кодов в основном AF, альтернативный AF получает последнее сравнение конца
                 EX AF, AF'

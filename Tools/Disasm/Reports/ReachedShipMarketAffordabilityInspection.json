@@ -1,9 +1,9 @@
 {
   "passed": true,
   "producer_sha256": "11306b2a256fb98638cb750ea773006789e5377198417213169ecad434af351d",
-  "parent_report_sha256": "62405dcdee8fdb49558992bf6c4a04ba7e392e65b5671eb5f0f0302e14ba4613",
+  "parent_report_sha256": "2f8da23ef64e74463e2cc316c63ecbca3a5f73d9acf99440faa0e9f6f564e2d1",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "price_source_sha256": "860c60fd9638f61ccdd61ae9be54479198551b1926ae42908aac0b6f7a30b85d",
+  "price_source_sha256": "f0fc5b7eccb5178695d0e6a3dd64d9778a2d50fd2c0f3c8fb444d16efd34a869",
   "original_text_and_trade_table_bytes_checked": true,
   "observed_money": 14000,
   "observed_base": 1,

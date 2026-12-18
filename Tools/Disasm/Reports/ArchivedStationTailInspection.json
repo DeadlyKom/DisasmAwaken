@@ -329,6 +329,7 @@
       "member": "AWAKEN_D.SCL",
       "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 24
     },
@@ -405,6 +406,60 @@
           ]
         }
       ],
+      "geometry_matches": [
+        {
+          "first_record": 49038,
+          "last_record": 49758,
+          "matched_current_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
       "packed_matches": [],
       "decoded_streams": 20,
       "catalogue_station": {
@@ -419,6 +474,7 @@
       "member": "awk1.trd",
       "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 5
     },
@@ -427,6 +483,7 @@
       "member": "awk2.trd",
       "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 3
     },
@@ -435,6 +492,7 @@
       "member": "awk3.trd",
       "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 0
     },
@@ -443,6 +501,7 @@
       "member": "awk4.trd",
       "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 0
     },
@@ -451,6 +510,7 @@
       "member": "awk5.trd",
       "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 19
     },
@@ -459,6 +519,7 @@
       "member": "awk6.trd",
       "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 16
     },
@@ -467,6 +528,7 @@
       "member": "SPACE.SCL",
       "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 0
     },
@@ -475,6 +537,7 @@
       "member": "MKDEMO2.SCL",
       "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 0
     },
@@ -483,10 +546,86 @@
       "member": "CITY53.SCL",
       "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
       "raw_matches": [],
+      "geometry_matches": [],
       "packed_matches": [],
       "decoded_streams": 22
     }
   ],
+  "order_independent_item_geometry": {
+    "current_table_file_offset": 37117,
+    "window_records": 55,
+    "required_unique_geometries": 8,
+    "positive_control": [
+      {
+        "first_record": 7,
+        "last_record": 135,
+        "matched_current_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "original_matches": [
+      {
+        "first_record": 122621,
+        "last_record": 123341,
+        "matched_current_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ]
+      }
+    ]
+  },
   "source_fill_decision_proved": false,
   "global_usage_proved": false,
   "assembly_executed": false

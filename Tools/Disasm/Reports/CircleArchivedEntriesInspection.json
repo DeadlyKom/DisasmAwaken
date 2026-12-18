@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "images": 12,
+  "decoded_streams": 144,
+  "editions": [
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "binary_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "entry_offset": 312858,
+      "mode_address": 53644,
+      "normal_entry": 53786,
+      "alternate_entry": 53799,
+      "normal_caller_offset": 312071,
+      "normal_caller_bytes": "cd5fd9a7c8cd1ad2c9",
+      "normal_entry_bytes": "cdded9fe09d8af328cd1c332d2",
+      "alternate_entry_bytes": "cddfd9fe09d83e01328cd1cd36d2c9",
+      "raw_alternate_transfer_candidates": []
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 169267,
+      "codec": "HR",
+      "binary_sha256": "09e701fadb43abe98e393d42f5b183b36b0ef32e5e06571e0939feb41d037f9d",
+      "entry_offset": 8382,
+      "mode_address": 57392,
+      "normal_entry": 57534,
+      "alternate_entry": 57547,
+      "normal_caller_offset": 7595,
+      "normal_caller_bytes": "cdfde7a7c8cdbee0c9",
+      "normal_entry_bytes": "cd7ce8fe09d8af3230e0c3d6e0",
+      "alternate_entry_bytes": "cd7de8fe09d83e013230e0cddae0c9",
+      "raw_alternate_transfer_candidates": []
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "binary_sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+      "entry_offset": 239275,
+      "mode_address": 53644,
+      "normal_entry": 53786,
+      "alternate_entry": 53799,
+      "normal_caller_offset": 238488,
+      "normal_caller_bytes": "cd5fd9a7c8cd1ad2c9",
+      "normal_entry_bytes": "cdded9fe09d8af328cd1c332d2",
+      "alternate_entry_bytes": "cddfd9fe09d83e01328cd1cd36d2c9",
+      "raw_alternate_transfer_candidates": []
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "binary_sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "entry_offset": 555599,
+      "mode_address": 54977,
+      "normal_entry": 55119,
+      "alternate_entry": 55132,
+      "normal_caller_offset": 554812,
+      "normal_caller_bytes": "cd94dea7c8cd4fd7c9",
+      "normal_entry_bytes": "cd13dffe09d8af32c1d6c367d7",
+      "alternate_entry_bytes": "cd14dffe09d83e0132c1d6cd6bd7c9",
+      "raw_alternate_transfer_candidates": []
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "binary_sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+      "entry_offset": 59187,
+      "mode_address": 57648,
+      "normal_entry": 57814,
+      "alternate_entry": 57827,
+      "normal_caller_offset": 58376,
+      "normal_caller_bytes": "cdf2eba7c8cdd6e1c9",
+      "normal_entry_bytes": "cd71ecfe09d8af3230e1c3eee1",
+      "alternate_entry_bytes": "cd72ecfe09d83e013230e1cdf2e1c9",
+      "raw_alternate_transfer_candidates": [
+        25007
+      ]
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 239598,
+      "codec": "HR",
+      "binary_sha256": "09e701fadb43abe98e393d42f5b183b36b0ef32e5e06571e0939feb41d037f9d",
+      "entry_offset": 8382,
+      "mode_address": 57392,
+      "normal_entry": 57534,
+      "alternate_entry": 57547,
+      "normal_caller_offset": 7595,
+      "normal_caller_bytes": "cdfde7a7c8cdbee0c9",
+      "normal_entry_bytes": "cd7ce8fe09d8af3230e0c3d6e0",
+      "alternate_entry_bytes": "cd7de8fe09d83e013230e0cddae0c9",
+      "raw_alternate_transfer_candidates": []
+    }
+  ],
+  "cosine_table": {
+    "file": "SPACE.C",
+    "table_address": 39936,
+    "source_offset": 24925,
+    "size": 256,
+    "sha256": "94508f3f81c90aee685a0f91f06f7b87bc39de8d9cba3eea48f59a7dcc9af036",
+    "apparent_transfer_offset": 25007,
+    "table_indices": [
+      82,
+      83,
+      84
+    ]
+  },
+  "verified_alternate_callers": 0,
+  "numeric_search_limited_to_streams_containing_both_entries": true,
+  "original_graphics_intent_proved": false,
+  "assembly_executed": false
+}

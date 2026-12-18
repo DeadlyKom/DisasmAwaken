@@ -1,9 +1,55 @@
 """Четыре положения центра относительно окна, исходные заёмы корней и подготовка растровых входов."""
+RASTER_COLUMN_OPERANDS = {
+    0xE0F4: (0xD19F, 'ArcRightColumn'),
+    0xE119: (0xD194, 'ArcLeftColumn'),
+    0xE25A: (0xD1A2, 'PrepRightColumn'),
+    0xE272: (0xD197, 'PrepLeftColumn'),
+    0xE5DB: (0xD19A, 'SpanLeftColumn'),
+    0xE5ED: (0xD1A5, 'SeekUpColumn'),
+    0xE62B: (0xD1A8, 'SeekDownColumn'),
+}
+ARC_HALF_OPERANDS = {
+    0xE005: (0xD172, 'HalfYCompare'),
+    0xE009: (0xD13E, 'CenterHalfX'),
+    0xE016: (0xD141, 'NearHalfX'),
+    0xE020: (0xD144, 'FarHalfX'),
+    0xE070: (0xD147, 'OutsideHalfX'),
+    0xE07D: (0xD153, 'HalfXRestore'),
+    0xE088: (0xD14D, 'HalfXWideBack'),
+    0xE093: (0xD175, 'OutsideHalfY'),
+    0xE0C2: (0xD16A, 'OneEdgeBias'),
+    0xE0E3: (0xD15F, 'HalfXLeftStart'),
+    0xE108: (0xD138, 'HalfXEdgeBias'),
+    0xE172: (0xD164, 'FarEdgeBias'),
+    0xE1B9: (0xD14A, 'CornerHalfX'),
+    0xE1BD: (0xD178, 'CornerHalfY'),
+    0xE1E7: (0xD156, 'HalfXNearBack'),
+    0xE1F2: (0xD150, 'HalfXFarBack'),
+    0xE229: (0xD167, 'LimitBias'),
+}
+ARC_LIMIT_OPERANDS = {
+    0xE0EC: (0xD128, 'LeftStartMaxY'),
+    0xE111: (0xD12B, 'RightStartMaxY'),
+    0xE077: (0xD130, 'OutsideWidth'),
+    0xE1DA: (0xD133, 'FarCornerWidth'),
+}
+ARC_WINDOW_OPERANDS = {**RASTER_COLUMN_OPERANDS, **ARC_HALF_OPERANDS, **ARC_LIMIT_OPERANDS}
+ARC_WINDOW_WRITERS = {writer: (reader + 1, name)
+                      for reader, (writer, name) in ARC_WINDOW_OPERANDS.items()}
+ARC_WINDOW_STATE_WRITERS = {
+    0xD125: (0xDFBE, 'MapArcState.MaxY'),
+    0xD13B: (0xDFBF, 'MapArcState.ReferenceX'),
+    0xD159: (0xDFC2, 'MapArcState.HalfXSquare'),
+    0xD15C: (0xDFC1, 'MapArcState.HalfXLimit'),
+    0xD16F: (0xDFC0, 'MapArcState.HalfY'),
+    0xD182: (0xDFBC, 'MapState.LowerRow'),
+    0xD18F: (0xDFBA, 'MapState.UpperRow'),
+}
 FUNCTIONS={0xDFC3:('DrawClippedMapArc','Выбор отсечённых проходов дуги по положению центра и пересечениям границ окна')}
 DOCUMENTS={('Map',0xDFC3):('ArcDispatcher','четыре положения центра, квадраты, заём корня и проверка всего bitmap')}
 LABELS={('Map',address):name for address,name in ((0xDFF3,'FinishCenterY'),(0xE000,'FinishCenterX'),(0xE01B,'TestFarX'),
  (0xE02C,'ClipBothX'),(0xE06B,'OutsideX'),(0xE087,'RestoreWideX'),(0xE092,'OutsideY'),
- (0xE0C5,'StartYOneEdge'),(0xE0EE,'PrepareClipLeft'),(0xE105,'RightAtYEdge'),(0xE113,'PrepClipRight'),
+ (0xE0C5,'StartYOneEdge'),(0xE0EE,'PrepClipLeft'),(0xE105,'RightAtYEdge'),(0xE113,'PrepClipRight'),
  (0xE12A,'BothAtYEdge'),(0xE147,'SetYBoundary'),(0xE171,'FarAtYEdge'),(0xE175,'StartYFarEdge'),
  (0xE1A0,'FromBottomEdge'),(0xE1B8,'OutsideXY'),(0xE1E6,'RestoreNearX'),(0xE1F1,'RestoreFarX'),(0xE1FC,'FullSpanPair'))}
 CONTRACTS={('Map',0xDFC3):(

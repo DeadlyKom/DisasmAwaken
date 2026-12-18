@@ -19,7 +19,7 @@ class FlightModeExit(Exception):
     pass
 
 
-def check(*, steer_negative_xy=False, on_mode_exit=None):
+def check(*, steer_negative_xy=False, on_mode_exit=None, observe_laser_reserve=False):
     original_ports = parent.BasicReadPorts
     original_transition = parent.check_intro_transition
     original_run_with_rom = parent.run_with_rom
@@ -37,6 +37,7 @@ def check(*, steer_negative_xy=False, on_mode_exit=None):
     captures, gate_writes, consumer_results = [], [], []
     pending_capture = active_consumer = None
     frame = 0
+    reserve_updates, reserve_draws = [], []
     key_values = {0xFDFE:0xFC, 0xBFFE:0xFB} if steer_negative_xy else {0xFDFE:0xFE}
     flow_bytes = (ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()
     noise_branches = {r['address']:r for g in json.loads(flow_bytes) if g['name']=='Action'
@@ -162,6 +163,17 @@ def check(*, steer_negative_xy=False, on_mode_exit=None):
                         pc = cpu.registers[PC]
                         if pc == 0xA85E:
                             frame += 1
+                        if observe_laser_reserve and pc in (0x63C6, 0xA8C2, 0x6639):
+                            memory, registers = cpu.memory, cpu.registers
+                            value = memory.banks[2][0x28BC]
+                            if pc == 0x6639:
+                                if (registers[6] << 8 | registers[7]) == 0x5121:
+                                    assert registers[0] == value
+                                    reserve_draws.append(dict(frame=frame, value=value))
+                            else:
+                                required = value - 2 if pc == 0x63C6 else value + 1
+                                assert registers[0] == required
+                                reserve_updates.append(dict(frame=frame, PC=pc, before=value, after=required))
                         if pc == 0x638C:
                             ix = cpu.registers[8] << 8 | cpu.registers[9]
                             status_adjust_entries.append(dict(frame=frame,C=cpu.registers[3],
@@ -298,6 +310,28 @@ def check(*, steer_negative_xy=False, on_mode_exit=None):
             Y_within_limit=distance_y <= limit, X_within_limit=distance_x <= limit,
             both_with_open_Gate=gate == 0 and distance_y <= limit and distance_x <= limit))
     assert sum(r['count'] for r in inputs if r['both_with_open_Gate']) == len(captures)
+    if observe_laser_reserve:
+        assert not steer_negative_xy and mode_exit is None and frame == 256
+        spends = [row['frame'] for row in reserve_updates if row['PC'] == 0x63C6]
+        assert spends == [row['frame'] for row in gate_writes]
+        recharges = sum(row['PC'] == 0xA8C2 for row in reserve_updates)
+        assert recharges
+        current = 46
+        for update in reserve_updates:
+            assert current == update['before'], update
+            current = update['after']
+            assert 0 <= current <= 46
+        final_updates = {row['frame']: row['after'] for row in reserve_updates}
+        assert len(reserve_draws) == len({row['frame'] for row in reserve_draws})
+        actual_draws = {row['frame']: row['value'] for row in reserve_draws}
+        assert actual_draws == final_updates
+        return dict(passed=True, original_disk_sha256=sha256((ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()).hexdigest(),
+                    completed_frames=frame, initial_reserve=46, final_reserve=current,
+                    shots=len(spends), recharges=recharges, panel_draws=len(reserve_draws),
+                    reserve_updates=reserve_updates, reserve_draws=reserve_draws,
+                    reserve_address=0xA8BC, panel_target=0x5121, laser_key_port=0xFDFE,
+                    gate_opened_on_every_spend=True, frame_draw_received_last_updated_value=True,
+                    hardware_input_only=True, assembly_executed=False, native_execution=False)
     return dict(passed=True, producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         parent_producer_sha256=sha256(Path(parent.__file__).read_bytes()).hexdigest(),
         input_changed_only_after_reached_flight=True,
@@ -337,12 +371,18 @@ def check(*, steer_negative_xy=False, on_mode_exit=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--steer-negative-xy', action='store_true')
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--steer-negative-xy', action='store_true')
+    options.add_argument('--laser-reserve', action='store_true')
     args = parser.parse_args()
-    result = check(steer_negative_xy=args.steer_negative_xy)
-    filename = ('ReachedFlightAimNegativeXYVerification.json' if args.steer_negative_xy
-                else 'ReachedFlightAimKeyVerification.json')
+    result = check(steer_negative_xy=args.steer_negative_xy, observe_laser_reserve=args.laser_reserve)
+    if args.laser_reserve:
+        filename = 'ReachedFlightLaserReserveVerification.json'
+        summary = {key: result[key] for key in ('passed', 'completed_frames', 'shots', 'recharges', 'panel_draws')}
+    else:
+        filename = ('ReachedFlightAimNegativeXYVerification.json' if args.steer_negative_xy
+                    else 'ReachedFlightAimKeyVerification.json')
+        summary = dict(passed=True, entries=result['observed_entries'], captured_bases=result['captured_bases'])
     (ROOT/'Tools/Disasm/Reports'/filename).write_text(
         json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print(json.dumps(dict(passed=True, entries=result['observed_entries'],
-                         captured_bases=result['captured_bases'])))
+    print(json.dumps(summary))

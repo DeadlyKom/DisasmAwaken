@@ -21,6 +21,13 @@ def original_absolute_accesses(disk, manifest, mapping):
                if row['slot'] == 17 and row['kind'] == 'unclassified' and row['offset'] >= 0x9866
                for offset in range(row['offset'], row['offset'] + row['length'])}
     hits = []
+    index_loads = 0
+    index_hits = []
+    valid_index_bases = {(address - displacement) & 0xFFFF
+                         for address in watched for displacement in range(-128, 128)}
+    assert 0xFDE5 in valid_index_bases and 0xFEE4 in valid_index_bases
+    assert all((0xFE64 - displacement) & 0xFFFF in valid_index_bases
+               for displacement in range(-128, 128))
     checked = absolute = 0
     regions = {}
     # Проверка исходных машинных байтов всех фаз, слово учитывается обоими байтами с оборачиванием адреса.
@@ -31,6 +38,15 @@ def original_absolute_accesses(disk, manifest, mapping):
             position = entries[row['slot']]['offset'] + row['offset']
             assert disk[position:position + len(raw)] == raw
             checked += 1
+            if len(raw) == 4 and raw[0] in (0xDD, 0xFD) and raw[1] == 0x21:
+                base = int.from_bytes(raw[2:], 'little')
+                register = 'IX' if raw[0] == 0xDD else 'IY'
+                assert row['operation'] == f'LD {register},#{base:04X}'
+                index_loads += 1
+                if base in valid_index_bases:
+                    offsets = [d for d in range(-128, 128) if (base + d) & 0xFFFF in watched]
+                    index_hits.append(dict(region=group['name'], instruction=row, base=base,
+                                           possible_signed_offsets=offsets))
             operand = absolute_operand(raw)
             if operand is None or operand[0] not in ('read', 'write'):
                 continue
@@ -41,6 +57,14 @@ def original_absolute_accesses(disk, manifest, mapping):
                 hits.append(dict(region=group['name'], instruction=row, mode=mode,
                                  touched_addresses=touched))
     assert checked == 50959 and absolute == 4315
+    assert index_loads == 95
+    assert [(hit['region'], hit['instruction']['address']) for hit in index_hits] == [
+        ('Station', 0x9A8B), ('Map', 0xDB8A), ('Music', 0xDFE6), ('Action', 0xAFEF),
+        ('Action', 0xC71B), ('Action', 0xE794), ('ThreeD', 0xC71B), ('Controls', 0xD23E),
+        ('D3D', 0xE890)]
+    assert all(hit['base'] == 0 and hit['possible_signed_offsets'] == list(range(-128, -34))
+               for hit in index_hits)
+    assert all(not -128 <= 0xFE64 - hit['base'] <= 127 for hit in index_hits)
     owners = {
         0xEDD3: 'VoxelSpriteState.SavedSP', 0xEDD7: 'VoxelSpriteState.SourceStride',
         0xEE13: 'VoxelSpriteState.RowStepHigh', 0xEE27: 'VoxelSpriteState.RightMaskFull',
@@ -106,6 +130,8 @@ def original_absolute_accesses(disk, manifest, mapping):
                 control_flow_sha256=sha256(flow_bytes).hexdigest(),
                 numeric_overlaps=[hit for hit in hits if hit['instruction']['address'] >= 0xFA4A],
                 all_unclassified_ACTION_bytes_checked=len(watched), all_ACTION_tail_numeric_overlaps=hits,
+                immediate_index_loads_checked=index_loads, numeric_signed_index_base_candidates=index_hits,
+                signed_index_base_domain_count=len(valid_index_bases),
                 voxel_phase_physical_instruction_count=len(voxel), fixed_divider_instruction_count=len(divider),
                 external_VOXAL_control_targets=external, verified_in_bank_row_entry_targets=row_entries['dynamic_targets'],
                 original_bank_selecting_caller=caller, original_selector=selector,

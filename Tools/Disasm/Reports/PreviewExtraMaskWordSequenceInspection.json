@@ -1,0 +1,1968 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "mask_sha256": "7ae89428b4648b74f67375ce064ada4981eca2e9a4c5bcdba3f40c337490d733",
+  "first_word_offsets": [
+    10,
+    26,
+    42,
+    58,
+    74,
+    90,
+    106,
+    122,
+    138,
+    154,
+    170,
+    186,
+    202
+  ],
+  "first_word_values": [
+    29584,
+    30484,
+    31384,
+    29674,
+    30124,
+    30574,
+    30934,
+    31204,
+    31654,
+    31267,
+    29323,
+    32536,
+    31249
+  ],
+  "grid_base": 29584,
+  "grid_step": 90,
+  "grid_indices": [
+    0,
+    10,
+    20,
+    1,
+    6,
+    11,
+    15,
+    18,
+    23
+  ],
+  "images": 12,
+  "decoded_streams": 144,
+  "searched_strides": [
+    2,
+    64
+  ],
+  "positive_and_negative_controls": [
+    2,
+    6,
+    16,
+    64
+  ],
+  "matches": [
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 130570,
+      "stride": 16
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 247562,
+      "stride": 16
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 277258,
+      "stride": 16
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "word_sequence_offset": 8714,
+      "stride": 16
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "word_sequence_offset": 14346,
+      "stride": 16
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 56987,
+      "stride": 16
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 173979,
+      "stride": 16
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 203675,
+      "stride": 16
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 74762,
+      "stride": 16
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 518410,
+      "stride": 16
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "word_sequence_offset": 12298,
+      "stride": 16
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 503306,
+      "stride": 16
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 89866,
+      "stride": 16
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 502282,
+      "stride": 16
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "word_sequence_offset": 20839,
+      "stride": 16
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "word_sequence_offset": 14346,
+      "stride": 16
+    }
+  ],
+  "match_outside_full_mask_block": false,
+  "three_word_fragments": [
+    {
+      "offset": 10,
+      "bytes_hex": "90730040a850",
+      "words": [
+        29584,
+        16384,
+        20648
+      ]
+    },
+    {
+      "offset": 26,
+      "bytes_hex": "14770040b064",
+      "words": [
+        30484,
+        16384,
+        25776
+      ]
+    },
+    {
+      "offset": 42,
+      "bytes_hex": "987a0040b464",
+      "words": [
+        31384,
+        16384,
+        25780
+      ]
+    },
+    {
+      "offset": 58,
+      "bytes_hex": "ea7300c0a89c",
+      "words": [
+        29674,
+        49152,
+        40104
+      ]
+    },
+    {
+      "offset": 74,
+      "bytes_hex": "ac7500c0ac9c",
+      "words": [
+        30124,
+        49152,
+        40108
+      ]
+    },
+    {
+      "offset": 90,
+      "bytes_hex": "6e7700c0b49c",
+      "words": [
+        30574,
+        49152,
+        40116
+      ]
+    },
+    {
+      "offset": 106,
+      "bytes_hex": "d67800c0a89c",
+      "words": [
+        30934,
+        49152,
+        40104
+      ]
+    },
+    {
+      "offset": 122,
+      "bytes_hex": "e47900c0ac9c",
+      "words": [
+        31204,
+        49152,
+        40108
+      ]
+    },
+    {
+      "offset": 138,
+      "bytes_hex": "a67b00c0b49c",
+      "words": [
+        31654,
+        49152,
+        40116
+      ]
+    },
+    {
+      "offset": 154,
+      "bytes_hex": "237a0040bcc4",
+      "words": [
+        31267,
+        16384,
+        50364
+      ]
+    },
+    {
+      "offset": 170,
+      "bytes_hex": "8b720040b83c",
+      "words": [
+        29323,
+        16384,
+        15544
+      ]
+    },
+    {
+      "offset": 186,
+      "bytes_hex": "187f0040bcc4",
+      "words": [
+        32536,
+        16384,
+        50364
+      ]
+    },
+    {
+      "offset": 202,
+      "bytes_hex": "117a0040b8c4",
+      "words": [
+        31249,
+        16384,
+        50360
+      ]
+    }
+  ],
+  "following_six_bytes": {
+    "offset": 218,
+    "hex": "ffff00000000"
+  },
+  "full_six_byte_fragment_occurrences": [
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 130570,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 247562,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 277258,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 130586,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 247578,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 277274,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 130602,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 247594,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 277290,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 130618,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 247610,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 277306,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 130634,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 247626,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 277322,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 130650,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 247642,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 277338,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 130666,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 247658,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 277354,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 130682,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 247674,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 277370,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 130698,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 247690,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 277386,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 130714,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 247706,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 277402,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 130730,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 247722,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 277418,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 130746,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 247738,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 277434,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 130762,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 247754,
+      "full_mask_block": true
+    },
+    {
+      "member": "original.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 277450,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 10,
+      "position": 8714,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 26,
+      "position": 8730,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 42,
+      "position": 8746,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 58,
+      "position": 8762,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 74,
+      "position": 8778,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 90,
+      "position": 8794,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 106,
+      "position": 8810,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 122,
+      "position": 8826,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 138,
+      "position": 8842,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 154,
+      "position": 8858,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 170,
+      "position": 8874,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 186,
+      "position": 8890,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 116790,
+      "codec": "HR",
+      "record_offset": 202,
+      "position": 8906,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 10,
+      "position": 14346,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 26,
+      "position": 14362,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 42,
+      "position": 14378,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 58,
+      "position": 14394,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 74,
+      "position": 14410,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 90,
+      "position": 14426,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 106,
+      "position": 14442,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 122,
+      "position": 14458,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 138,
+      "position": 14474,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 154,
+      "position": 14490,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 170,
+      "position": 14506,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 186,
+      "position": 14522,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "packed_offset": 149046,
+      "codec": "HR",
+      "record_offset": 202,
+      "position": 14538,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 56987,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 173979,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 203675,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 57003,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 173995,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 203691,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 57019,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 174011,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 203707,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 57035,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 174027,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 203723,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 57051,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 174043,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 203739,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 57067,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 174059,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 203755,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 57083,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 174075,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 203771,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 57099,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 174091,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 203787,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 57115,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 174107,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 203803,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 57131,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 174123,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 203819,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 57147,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 174139,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 203835,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 57163,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 174155,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 203851,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 57179,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 174171,
+      "full_mask_block": true
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 203867,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 74762,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 518410,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 74778,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 518426,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 74794,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 518442,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 74810,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 518458,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 74826,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 518474,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 74842,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 518490,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 74858,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 518506,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 74874,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 518522,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 74890,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 518538,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 74906,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 518554,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 74922,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 518570,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 74938,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 518586,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 74954,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 518602,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 10,
+      "position": 12298,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 26,
+      "position": 12314,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 42,
+      "position": 12330,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 58,
+      "position": 12346,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 74,
+      "position": 12362,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 90,
+      "position": 12378,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 106,
+      "position": 12394,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 122,
+      "position": 12410,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 138,
+      "position": 12426,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 154,
+      "position": 12442,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 170,
+      "position": 12458,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 186,
+      "position": 12474,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk1.trd",
+      "packed_offset": 477443,
+      "codec": "HR",
+      "record_offset": 202,
+      "position": 12490,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 503306,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 503322,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 503338,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 503354,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 503370,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 503386,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 503402,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 503418,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 503434,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 503450,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 503466,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 503482,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk5.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 503498,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 89866,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 502282,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 89882,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 502298,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 89898,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 502314,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 89914,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 502330,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 89930,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 502346,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 89946,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 502362,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 89962,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 502378,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 89978,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 502394,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 89994,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 502410,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 90010,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 502426,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 90026,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 502442,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 90042,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 502458,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 90058,
+      "full_mask_block": true
+    },
+    {
+      "member": "awk6.trd",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 502474,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 10,
+      "position": 20839,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 26,
+      "position": 20855,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 42,
+      "position": 20871,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 58,
+      "position": 20887,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 74,
+      "position": 20903,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 90,
+      "position": 20919,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 106,
+      "position": 20935,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 122,
+      "position": 20951,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 138,
+      "position": 20967,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 154,
+      "position": 20983,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 170,
+      "position": 20999,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 186,
+      "position": 21015,
+      "full_mask_block": true
+    },
+    {
+      "member": "SPACE.SCL",
+      "packed_offset": null,
+      "codec": null,
+      "record_offset": 202,
+      "position": 21031,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 10,
+      "position": 14346,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 26,
+      "position": 14362,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 42,
+      "position": 14378,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 58,
+      "position": 14394,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 74,
+      "position": 14410,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 90,
+      "position": 14426,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 106,
+      "position": 14442,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 122,
+      "position": 14458,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 138,
+      "position": 14474,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 154,
+      "position": 14490,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 170,
+      "position": 14506,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 186,
+      "position": 14522,
+      "full_mask_block": true
+    },
+    {
+      "member": "CITY53.SCL",
+      "packed_offset": 219377,
+      "codec": "HR",
+      "record_offset": 202,
+      "position": 14538,
+      "full_mask_block": true
+    }
+  ],
+  "reordered_noncontiguous_fragments_control_passed": true,
+  "complete_fragment_matches_outside_mask_copy": false,
+  "word_semantics_established": false,
+  "assembly_executed": false
+}

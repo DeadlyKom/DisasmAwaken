@@ -22,6 +22,18 @@
         16
       ],
       "untouched_bitmap_and_attributes_compared": true,
+      "source_read_coverage": {
+        "multiplicity_by_independent_interval_formula": true,
+        "visible_bytes_each_row": 90,
+        "rows": 203,
+        "total_reads": 4137552,
+        "reads_per_byte": [
+          1,
+          384
+        ],
+        "first_row_reads": 1888,
+        "last_row_reads": 1888
+      },
       "contract": {
         "passed": true,
         "own_original_bytes_checked": 140,
@@ -91,6 +103,18 @@
         16
       ],
       "untouched_bitmap_and_attributes_compared": true,
+      "source_read_coverage": {
+        "multiplicity_by_independent_interval_formula": true,
+        "visible_bytes_each_row": 90,
+        "rows": 203,
+        "total_reads": 4137552,
+        "reads_per_byte": [
+          1,
+          384
+        ],
+        "first_row_reads": 1888,
+        "last_row_reads": 1888
+      },
       "contract": {
         "passed": true,
         "own_original_bytes_checked": 140,
@@ -164,6 +188,18 @@
         16
       ],
       "untouched_bitmap_and_attributes_compared": true,
+      "source_read_coverage": {
+        "multiplicity_by_independent_interval_formula": true,
+        "visible_bytes_each_row": 90,
+        "rows": 203,
+        "total_reads": 4137552,
+        "reads_per_byte": [
+          1,
+          384
+        ],
+        "first_row_reads": 1888,
+        "last_row_reads": 1888
+      },
       "contract": {
         "passed": true,
         "own_original_bytes_checked": 140,
@@ -229,7 +265,7 @@
   "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
   "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
   "checker_sha256": "e27da85297449187fbafc50677f0652378e9a26b081b48307c253c7412228d08",
-  "viewport_checker_sha256": "f21edd6cc7c66275d3de3e925e4ce941e6d5098402b8c238bdc9ac847042edd5",
+  "viewport_checker_sha256": "abd9ba2964063c254be9b766442d9461337117e5085aba4a5d453fe5a9d2856a",
   "scope": "Все 708 штатных окон для каждого из трёх селекторов. Исходные CPU-инструкции, включая четыре инструкции ROM ATM-2, выполняются без подмены вызовов внутри ShowViewport. Загрузка ресурса, стек и два изменяемых операнда подготовлены. IRQ/NMI и задержки памяти не подаются. Физическая разводка расширенных страниц Scorpion/ATM-2 и вход из активного Awaken не доказаны.",
   "physical_extended_paging_proved": false,
   "natural_entry_proved": false,

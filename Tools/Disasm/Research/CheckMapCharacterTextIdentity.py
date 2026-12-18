@@ -13,11 +13,22 @@ from ArchivedSourceInventory import ARCHIVE_SHA256, load_sources
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def constant_HL_candidates(flow, functions, targets):
-    """Точные константы HL в коротких прямолинейных префиксах, неизвестные операции обрывают вывод."""
+def constant_HL_candidates(flow, functions, targets, *, observed_pair='HL'):
+    """Точные константы выбранной пары в коротких прямолинейных префиксах."""
     hits = []
     supported = 0
     pairs = {'HL': 'HL', 'DE': 'DE', 'BC': 'BC'}
+    if observed_pair in ('IX', 'IY'):
+        pairs[observed_pair] = (observed_pair + 'H', observed_pair + 'L')
+    assert observed_pair in pairs
+    words = '|'.join(pairs)
+    bytes_ = '[ABCDEHL]' if observed_pair == 'HL' else f'{observed_pair}[HL]|[ABCDEHL]'
+    word_load = re.compile(rf'LD ({words}),#([0-9A-F]{{4}})')
+    byte_load = re.compile(rf'LD ({bytes_}),#([0-9A-F]{{2}})')
+    byte_copy = re.compile(rf'LD ({bytes_}),({bytes_})')
+    word_step = re.compile(rf'(INC|DEC) ({words})')
+    inc_dec_byte = re.compile(rf'(INC|DEC) ({bytes_})')
+    add_pair = re.compile(rf'ADD (HL|{observed_pair}),({words}|SP)')
     for region in flow:
         rows = region['instructions']
         leaders = {row['address'] for row in functions if row['region'] == region['name']}
@@ -49,14 +60,14 @@ def constant_HL_candidates(flow, functions, targets):
             if pc != end or pc in leaders:
                 registers.clear()
                 trace = []
-            old_HL = pair('HL')
+            old_value = pair(observed_pair)
             recognized = True
-            word = re.fullmatch(r'LD (HL|DE|BC),#([0-9A-F]{4})', operation)
-            byte = re.fullmatch(r'LD ([ABCDEHL]),#([0-9A-F]{2})', operation)
-            copy = re.fullmatch(r'LD ([ABCDEHL]),([ABCDEHL])', operation)
-            step = re.fullmatch(r'(INC|DEC) (HL|DE|BC)', operation)
-            add = re.fullmatch(r'ADD HL,(HL|DE|BC)', operation)
-            byte_step = re.fullmatch(r'(INC|DEC) ([ABCDEHL])', operation)
+            word = word_load.fullmatch(operation)
+            byte = byte_load.fullmatch(operation)
+            copy = byte_copy.fullmatch(operation)
+            step = word_step.fullmatch(operation)
+            add = add_pair.fullmatch(operation)
+            byte_step = inc_dec_byte.fullmatch(operation)
             immediate_alu = re.fullmatch(r'(ADD A,|SUB |AND |OR |XOR )#([0-9A-F]{2})', operation)
             if word:
                 store(word[1], int(word[2], 16))
@@ -70,9 +81,9 @@ def constant_HL_candidates(flow, functions, targets):
             elif step:
                 value = pair(step[2])
                 store(step[2], None if value is None else (value + (1 if step[1] == 'INC' else -1)) & 65535)
-            elif add:
-                left, right = pair('HL'), pair(add[1])
-                store('HL', None if left is None or right is None else (left + right) & 65535)
+            elif add and add[2] in pairs and (add[2] in ('DE', 'BC') or add[1] == add[2]):
+                left, right = pair(add[1]), pair(add[2])
+                store(add[1], None if left is None or right is None else (left + right) & 65535)
             elif operation == 'EX DE,HL':
                 left, right = pair('HL'), pair('DE')
                 store('HL', right)
@@ -106,8 +117,8 @@ def constant_HL_candidates(flow, functions, targets):
             if recognized:
                 supported += 1
                 trace.append(dict(address=pc, operation=operation))
-                value = pair('HL')
-                if value in targets and value != old_HL:
+                value = pair(observed_pair)
+                if value in targets and value != old_value:
                     hits.append(dict(region=region['name'], value=value, instruction_prefix=list(trace)))
             end = pc + len(bytes.fromhex(row['hex']))
     return dict(method='constant_only_straight_line_HL_prefixes', candidates=hits,
@@ -195,7 +206,7 @@ def full_text_address_inventory(flow, functions, manifest, disk):
     entries = {row['slot']: row for row in manifest['entries']}
     low, end = 0xE0E4, 0xE262
     codes = {region['name']: {row['address']: row for row in region['instructions']} for region in flow}
-    literals, checked = [], 0
+    literals, index_candidates, checked = [], [], 0
     for region in flow:
         for row in region['instructions']:
             raw = bytes.fromhex(row['hex'])
@@ -206,6 +217,39 @@ def full_text_address_inventory(flow, functions, manifest, disk):
                              if low <= int(value, 16) < end})
             if values:
                 literals.append(dict(region=region['name'], instruction=row, numeric_values=values))
+            if match := re.fullmatch(r'LD (IX|IY),#([0-9A-F]{4})', row['operation']):
+                base = int(match[2], 16)
+                if low - 127 <= base < end + 128:
+                    index_candidates.append(dict(region=region['name'], row=row, register=match[1], base=base))
+    assert [(item['region'], item['row']['address'], item['register'], item['base'])
+            for item in index_candidates] == [('Action', 0xE145, 'IY', 0xE14C)]
+    action = codes['Action']
+    candidate, = index_candidates
+    assert [action[pc]['operation'] for pc in (0xE145, 0xE149, 0xE14C)] == [
+        'LD IY,#E14C', 'JP #AF43', 'JP PE,#E0E2']
+    paths = {}
+    for name in ('ComputePatchedVector', 'MultiplySignedScaled'):
+        owner, = [item for item in functions if item['region'] == 'Action' and item['name'] == name]
+        paths[name] = {pc: row for pc, row in action.items() if row['slot'] == owner['slot']
+                       and owner['offset'] <= row['offset'] < owner['end_offset']}
+    vector, multiply = paths['ComputePatchedVector'], paths['MultiplySignedScaled']
+    assert [(pc, row['operation']) for pc, row in vector.items() if 'IY' in row['operation']] == [
+        (0xAFF3, 'JP (IY)')]
+    assert all('IY' not in row['operation'] for row in multiply.values())
+    assert all(not row['operation'].startswith(('CALL ', 'RET', 'RST ', 'OUT', 'EI'))
+               for path in paths.values() for row in path.values())
+    multiplier_jumps = [pc for pc, row in vector.items() if row['operation'] == 'JP #D12C']
+    assert len(multiplier_jumps) == 9
+    assert all(vector[pc - 4]['operation'] == f'LD IX,#{pc + 3:04X}' for pc in multiplier_jumps)
+    assert multiply[0xD192]['operation'] == 'JP (IX)'
+    assert all(int(match[1], 16) in multiply for row in multiply.values()
+               if (match := re.fullmatch(r'(?:JP|JR) (?:[A-Z]+,)?#([0-9A-F]{4})', row['operation'])))
+    assert all(int(match[1], 16) in vector or int(match[1], 16) == 0xD12C for row in vector.values()
+               if (match := re.fullmatch(r'(?:JP|JR) (?:[A-Z]+,)?#([0-9A-F]{4})', row['operation'])))
+    candidate.update(projection_entry=action[0xE149], projection_continuation=action[0xE14C],
+                     vector_IY_exit=vector[0xAFF3], multiply_IX_exit=multiply[0xD192],
+                     vector_instructions_checked=len(vector), multiply_instructions_checked=len(multiply),
+                     continuation_used_as_code_target=True, indexed_text_consumer_on_this_route=False)
     prefix_inference = constant_HL_candidates(flow, functions, set(range(low, end)))
     assert [(row['region'], row['value']) for row in prefix_inference['candidates']] == [
         ('Music', 0xE0EE), ('Music', 0xE1EE)]
@@ -255,6 +299,7 @@ def full_text_address_inventory(flow, functions, manifest, disk):
                     normal_loader_origin=0xDB00, current_bank0_text_pointer_proved=False)
     return dict(first_address=low, end_address_exclusive=end, resource_bytes=end - low,
         original_instructions_physically_checked=checked, literal_sites=literals,
+        immediate_signed_index_base_candidates=index_candidates,
         constant_HL_prefix_inference=prefix_inference, station_sites=own,
         all_ten_station_literals_qualified_as_bank4=True,
         selector_original_instructions=selector, context_preserving_interrupts_required=True,

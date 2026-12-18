@@ -7,7 +7,7 @@ FActionComponents задаёт физический порядок трёх litt
 | FActionRecord | Components | #00, #02, #04 | Координатные слова записи, смещения совпадают с авторскими XW, YW и ZW |
 | FActionRenderNode | Components | #08, #0A, #0C | Снимки Output0, Output1 и Output2 вычислителя, последнее слово используется как глубина |
 
-[Определения типа](../Includes/Structs/Include.inc), [физические объекты](../Source/Action/Data/ObjectRecords.asm), [создание узла очереди](../Source/Action/InsertRenderQueue.asm).
+[Определения типа](../Includes/Structs/ActionObjectRecord.inc), [физические объекты](../Source/Action/Data/ObjectRecords.asm), [создание узла очереди](../Source/Action/InsertRenderQueue.asm).
 
 ## Внутренние единицы
 

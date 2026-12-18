@@ -18,7 +18,7 @@
                 ;   при N>0 первые N байтов Order00.. получают 0, 5, 10, ..., 5*(N-1), оставшийся хвост сохраняется
                 ;   HL=9971+N, DE=5, BC=00FB, A=5*N, F от последнего ADD A, 5 для N>0
                 ;   при N=0 таблица смещений не меняется, HL у записи сразу после ограничителя, DE=5, BC=00FB, AF=0054
-                ;   все альтернативные и индексные регистры, I и IFF сохранены, SP обычного возврата равен входному SP+2
+                ;   все альтернативные и индексные регистры, I, IM и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
                 ;   HL, DE, BC, AF, R, SecondaryPointState.Cursor, StoredMapOrder.Entry.Layout
                 ;   первые N байтов от StoredMapOrder.Entry.Order00 при N>0
@@ -28,58 +28,58 @@
                 ;   при исходных пустых списках поиск от #993D читает счётчик StationTransitionCounter.Value.Count
                 ;   верхней границы курсора нет, при достижимом положительном байте выше списка он сохраняется без верхнего отсечения
                 ;   смещения плотные по количеству, реальные позиции непустых записей при наличии дыр не копируются
-                ;   биты 5..4 Layout сохраняют код Clear/Set/Xor, биты 7..6 также сохраняются и остаются Unknown
+                ;   при N<16 сохраняются биты режима 5..4 и биты 7..6, при N>=16 полное B участвует в OR и может установить эти биты
                 ;   исходный служебный байт равен 22 при пустых записях и нулевой таблице смещений, начальное состояние не нормализуется
                 ;   обратный пропуск FF занимает 5 M1, пропуск 7F..FE занимает 6 M1, прямой пропуск FF занимает 5 M1
                 ;   подсчёт каждой непустой записи занимает 7 M1, при N>0 заполнение смещений добавляет 3 + 4*N M1
-                ;   bit7 R сохранён, младшие 7 бит увеличены на полное число M1 по модулю 128
+                ;   старший бит R сохраняется, младшие семь бит увеличиваются на полное число M1 по модулю 128
                 ; -----------------------------------------
                 ; чтение текущего указателя второго списка и подготовка шага назад размером одной записи
 Entry:          LD HL, (SecondaryPointState.Cursor)
                 LD BC, #FFFB
                 ; поиск назад первого байта 00..7E, INC исключает также исходный 7F
-FindPrevious:   LD A, (HL)
+.FindPrevious   LD A, (HL)
                 INC A
-                JR Z, Map.RefreshSecondaryPointOrder.PreviousSlot               ; переход, если исходный первый байт равнялся FF, проверить предыдущую запись
+                JR Z, .PreviousSlot                                             ; переход, если исходный первый байт равнялся FF, проверить предыдущую запись
 
-                JP P, Map.RefreshSecondaryPointOrder.ClampCursor                ; переход, если исходный первый байт находится в диапазоне 00..7E, ограничить указатель снизу
+                JP P, .ClampCursor                                              ; переход, если исходный первый байт находится в диапазоне 00..7E, ограничить указатель снизу
 
                 ; переход к предыдущей физической записи без проверки нижней границы чтения
-PreviousSlot:   ADD HL, BC
-                JP Map.RefreshSecondaryPointOrder.FindPrevious
+.PreviousSlot   ADD HL, BC
+                JP .FindPrevious
 
                 ; сравнение найденного адреса с началом второго списка после завершения обратного поиска
-ClampCursor:    LD DE, StoredMapPointsB.Point00
+.ClampCursor    LD DE, StoredMapPointsB.Point00
                 OR A
                 SBC HL, DE
-                JR NC, Map.RefreshSecondaryPointOrder.RestoreCursor             ; переход, если найденный адрес не ниже начала списка, восстановить его из разности
+                JR NC, .RestoreCursor                                           ; переход, если найденный адрес не ниже начала списка, восстановить его из разности
 
                 ; замена адреса ниже списка его исходной нижней границей
                 EX DE, HL
-                JR Map.RefreshSecondaryPointOrder.StoreCursor
+                JR .StoreCursor
 
                 ; восстановление найденного адреса из неотрицательной разности
-RestoreCursor:  ADD HL, DE
+.RestoreCursor  ADD HL, DE
                 ; сохранение ограниченного указателя до пересчёта количества
-StoreCursor:    LD (SecondaryPointState.Cursor), HL
+.StoreCursor    LD (SecondaryPointState.Cursor), HL
                 ; поиск количества записей второго списка с шагом 5 и начальным B=0
                 LD HL, StoredMapPointsB.Point00
                 LD DE, FStoredMapPoint
                 LD B, #00
                 ; чтение первого байта и продвижение адреса до следующей записи перед проверкой конца
-CountNext:      LD A, (HL)
+.CountNext      LD A, (HL)
                 ADD HL, DE
                 INC A
-                JP M, Map.RefreshSecondaryPointOrder.StoreCount                 ; переход, если исходный первый байт равен 7F..FE, завершить подсчёт
+                JP M, .StoreCount                                               ; переход, если исходный первый байт равен 7F..FE, завершить подсчёт
 
-                JR Z, Map.RefreshSecondaryPointOrder.CountNext                  ; переход, если исходный первый байт равнялся FF, не увеличивать количество
+                JR Z, .CountNext                                                ; переход, если исходный первый байт равнялся FF, не увеличивать количество
 
                 ; увеличение количества только для исходных первых байтов 00..7E
                 INC B
-                JR Map.RefreshSecondaryPointOrder.CountNext
+                JR .CountNext
 
-                ; сохранение старшей тетрады служебного байта и включение нового количества через OR
-StoreCount:     LD A, (StoredMapOrder.Entry.Layout)
+                ; объединение старшей тетрады прежнего Layout с полным счётчиком B
+.StoreCount     LD A, (StoredMapOrder.Entry.Layout)
                 AND #F0
                 OR B
                 LD (StoredMapOrder.Entry.Layout), A
@@ -92,10 +92,10 @@ StoreCount:     LD A, (StoredMapOrder.Entry.Layout)
                 LD HL, StoredMapOrder.Entry.Order00
                 XOR A
                 ; запись очередного плотного смещения и расчёт следующего прибавлением физического шага 5
-StoreOffset:    LD (HL), A
+.StoreOffset    LD (HL), A
                 INC HL
                 ADD A, #05
-                DJNZ Map.RefreshSecondaryPointOrder.StoreOffset
+                DJNZ .StoreOffset
 
                 RET
 

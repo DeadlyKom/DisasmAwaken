@@ -26,11 +26,11 @@ def main():
     sm[sm.index(old):sm.index(old)+1]=pieces
     inventory['ranges_by_kind']=dict(Counter(r['kind'] for r in sm));inventory['physical_bytes_by_kind']={k:sum(r['length'] for r in sm if r['kind']==k) for k in inventory['ranges_by_kind']}
     for name,value in (('SourceMap',sm),('Inventory',inventory)):pending[reports/(name+'.json')]=encode(value)
-    block='                ; Документация [строки текстовой очереди полёта](../../Docs/ControlsFlightMessages.md)\n                module ControlsFlightText\n'
+    block='                ; документация [строки текстовой очереди полёта](../../Docs/ControlsFlightMessages.md)\n                module ControlsFlightText\n'
     for row in rows:
         assert len(row['name'])<=15;key='ControlsFlightText.'+row['name'];assert key not in symbols;symbols[key]=row['address']
-        meaning=row['raw'].decode('cp866').replace('\r',' / ').replace('\n','')
-        block+=(row['name'].ljust(16)+'equ #'+format(row['address'],'04X')).ljust(80)+'; '+meaning+'\n'
+        meaning=row['raw'].decode('cp866').replace('\r',' / ').replace('\n','').rstrip()
+        block+=(row['name'].ljust(16)+'equ #'+format(row['address'],'04X')).ljust(80)+'; текст «'+meaning+'»\n'
     block+='                endmodule\n\n'
     path=ROOT/'Includes/Const/Include.inc';text=path.read_text('utf-8');assert text.count('                endif')==1
     pending[path]=text.replace('                endif',block+'                endif').encode('utf-8');pending[reports/'Symbols.json']=encode(symbols)

@@ -56,26 +56,26 @@ Entry:          PUSH HL
                 ; расчёт числа вершин из байтовой длины и начальных пределов FF/00.
                 SRL B
                 LD HL, ActionPolygonPreparationState.Vertices+1
-                LD DE, #FF00
+                LD DE, #FF00                                                    ; начальные D=#FF для минимума и E=#00 для максимума
                 ; -----------------------------------------
                 ; минимальная и максимальная строка
                 ; проверка очередной First относительно ранее найденного минимума.
-ScanRows:       LD A, (HL)
+.ScanRows       LD A, (HL)
                 CP D
-                JP NC, Action.PreparePolygonFill.CheckMaximum                   ; переход, если First не меньше минимума, сохранить первый минимальный индекс
+                JP NC, .CheckMaximum                                            ; переход, если First не меньше минимума, сохранить первый минимальный индекс
 
                 ; обновление строгого минимума и его нечётного индекса.
                 LD D, A
                 LD C, L
                 ; проверка очередной First относительно максимальной строки.
-CheckMaximum:   CP E
-                JP C, Action.PreparePolygonFill.NextVertex                      ; переход, если First меньше максимума, сохранить прежний максимум
+.CheckMaximum   CP E
+                JP C, .NextVertex                                               ; переход, если First меньше максимума, сохранить прежний максимум
 
                 LD E, A
                 ; продвижение к First следующей пары без переноса в старший байт адреса.
-NextVertex:     INC L
+.NextVertex     INC L
                 INC L
-                DJNZ Action.PreparePolygonFill.ScanRows
+                DJNZ .ScanRows
 
                 ; проверка нулевой высоты всего контура.
                 LD A, E
@@ -93,37 +93,37 @@ NextVertex:     INC L
                 ; -----------------------------------------
                 ; левый конец верхней горизонтали
                 ; поиск предыдущей верхней вершины с сохранением последнего подходящего индекса.
-ScanLeftTop:    LD E, L
+.ScanLeftTop    LD E, L
                 DEC L
                 JR Z, Action.WrapPolygonLeftTop.Entry                           ; переход, если достигнут нулевой байт страницы, продолжить обратный обход с конца списка
 
 ReadLeftTop:    DEC L
                 ; проверка First предыдущей вершины относительно верхней горизонтали.
                 CP (HL)
-                JR Z, Action.PreparePolygonFill.ScanLeftTop                     ; переход, если предыдущая вершина имеет минимальную First, продолжить обратный обход
+                JR Z, Action.PreparePolygonFill.Entry.ScanLeftTop               ; переход, если предыдущая вершина имеет минимальную First, продолжить обратный обход
 
                 ; обновление левого курсора выбранным верхним строковым байтом.
-KeepLeftTop:    LD L, E
+.KeepLeftTop    LD L, E
                 LD (ActionPolygonPreparationState.LeftCursor), HL
                 ; -----------------------------------------
                 ; правый конец верхней горизонтали
                 ; поиск следующей верхней вершины, последний индекс берётся из альтернативного A.
                 LD L, C
-ScanRightTop:   LD E, L
+.ScanRightTop   LD E, L
                 EX AF, AF'
                 ; проверка достижения последнего нечётного индекса перед продвижением.
                 CP L
                 JR Z, Action.WrapPolygonRightTop.Entry                          ; переход, если достигнут конец списка, продолжить прямой обход с первого строкового байта
 
-NextRightTop:   INC L
+.NextRightTop   INC L
                 INC L
 ReadRightTop:   EX AF, AF'
                 ; проверка First следующей вершины относительно верхней горизонтали.
                 CP (HL)
-                JR Z, Action.PreparePolygonFill.ScanRightTop                    ; переход, если следующая вершина имеет минимальную First, продолжить прямой обход
+                JR Z, Action.PreparePolygonFill.ReadLeftTop.ScanRightTop        ; переход, если следующая вершина имеет минимальную First, продолжить прямой обход
 
                 ; обновление правого курсора выбранным верхним строковым байтом.
-KeepRightTop:   LD L, E
+.KeepRightTop   LD L, E
                 LD (ActionPolygonPreparationState.RightCursor), HL
                 ; -----------------------------------------
                 ; шаблон и XOR соседних строк

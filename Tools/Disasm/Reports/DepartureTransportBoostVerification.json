@@ -1,0 +1,457 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "changed_station_fields": [
+    38917,
+    38922,
+    38927,
+    38932,
+    38937,
+    38942,
+    38947,
+    38949,
+    38952,
+    38954,
+    38957,
+    38959,
+    38962,
+    38964,
+    38967
+  ],
+  "key_port": 49150,
+  "key_bit": 3,
+  "held_frames": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "station_fuel_address": 39054,
+  "action_fuel_address": 39952,
+  "prepared_fuel": 7,
+  "frames": [
+    {
+      "frame": 1,
+      "speed": 20,
+      "limit": 136,
+      "polls": 0,
+      "entry_points": [],
+      "writes": []
+    },
+    {
+      "frame": 2,
+      "speed": 20,
+      "limit": 136,
+      "polls": 0,
+      "entry_points": [],
+      "writes": []
+    },
+    {
+      "frame": 3,
+      "speed": 20,
+      "limit": 136,
+      "polls": 0,
+      "entry_points": [],
+      "writes": []
+    },
+    {
+      "frame": 4,
+      "speed": 148,
+      "limit": 4096,
+      "polls": 4,
+      "entry_points": [
+        29859,
+        29956,
+        30015
+      ],
+      "writes": [
+        {
+          "address": 30355,
+          "PC": 30015
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "speed": 276,
+      "limit": 4096,
+      "polls": 8,
+      "entry_points": [
+        29859,
+        29956,
+        30015
+      ],
+      "writes": [
+        {
+          "address": 30355,
+          "PC": 30015
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "speed": 404,
+      "limit": 4096,
+      "polls": 12,
+      "entry_points": [
+        29859,
+        29956,
+        30015
+      ],
+      "writes": [
+        {
+          "address": 30355,
+          "PC": 30015
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "speed": 532,
+      "limit": 4096,
+      "polls": 16,
+      "entry_points": [
+        29859,
+        29956,
+        30015
+      ],
+      "writes": [
+        {
+          "address": 30355,
+          "PC": 30015
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        },
+        {
+          "address": 42895,
+          "PC": 30362
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "speed": 532,
+      "limit": 4096,
+      "polls": 20,
+      "entry_points": [
+        29859,
+        29944
+      ],
+      "writes": []
+    },
+    {
+      "frame": 9,
+      "speed": 136,
+      "limit": 136,
+      "polls": 20,
+      "entry_points": [
+        28520
+      ],
+      "writes": [
+        {
+          "address": 30355,
+          "PC": 28520
+        },
+        {
+          "address": 42895,
+          "PC": 28526
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "speed": 136,
+      "limit": 136,
+      "polls": 20,
+      "entry_points": [],
+      "writes": []
+    },
+    {
+      "frame": 11,
+      "speed": 136,
+      "limit": 136,
+      "polls": 20,
+      "entry_points": [],
+      "writes": []
+    },
+    {
+      "frame": 12,
+      "speed": 136,
+      "limit": 136,
+      "polls": 20,
+      "entry_points": [],
+      "writes": []
+    },
+    {
+      "frame": 13,
+      "speed": 136,
+      "limit": 136,
+      "polls": 20,
+      "entry_points": [],
+      "writes": []
+    },
+    {
+      "frame": 14,
+      "speed": 136,
+      "limit": 136,
+      "polls": 20,
+      "entry_points": [],
+      "writes": []
+    }
+  ],
+  "equal_loaded_state_and_all_frame_boundaries": true,
+  "original_mouse_and_ROM_executed": true,
+  "assembly_executed": false,
+  "native_execution": false
+}
