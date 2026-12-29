@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "ca5d30e9eb646a7a8a8fe3c8cafc7e4dae27c34670263e85ccbbd6d05d874002",
+  "producer_sha256": "02735d41ccdc4f09d033e7f9a6c9eb273a88a59cc26d3e9bc7cbf157797ee0f3",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "original_instruction_positions_checked": 50959,
@@ -81,11 +81,139 @@
       "recenter_inputs": 31
     }
   ],
+  "marker_from_original_center": {
+    "axes": [
+      {
+        "center": 119,
+        "follow_cases": 961,
+        "recenter_cases": 31,
+        "intervals_by_step": [
+          [
+            119,
+            119
+          ],
+          [
+            111,
+            126
+          ],
+          [
+            107,
+            130
+          ],
+          [
+            105,
+            132
+          ],
+          [
+            105,
+            133
+          ]
+        ],
+        "closed_interval": [
+          105,
+          133
+        ]
+      },
+      {
+        "center": 43,
+        "follow_cases": 961,
+        "recenter_cases": 31,
+        "intervals_by_step": [
+          [
+            43,
+            43
+          ],
+          [
+            35,
+            50
+          ],
+          [
+            31,
+            54
+          ],
+          [
+            29,
+            56
+          ],
+          [
+            29,
+            57
+          ]
+        ],
+        "closed_interval": [
+          29,
+          57
+        ]
+      }
+    ],
+    "positions": 841,
+    "marker_stores": 9251,
+    "bank": 1,
+    "distinct_store_addresses": 214,
+    "distinct_nonzero_targets": 214,
+    "address_interval": [
+      33710,
+      34929
+    ],
+    "rows": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "columns": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "no_aim_point_or_station_flight_context_writes": true,
+    "independent_signed_axes_required": true,
+    "full_game_target_reachability_proved": false,
+    "CPU_execution_scope": "recenter_follow_prefixes_and_marker_separately_no_IRQ"
+  },
   "initial_position_must_equal_original_center": true,
   "only_original_recenter_and_follow_writers_and_valid_operands_required": true,
   "indirect_block_stack_generated_and_modified_writers_excluded": false,
   "all_game_lifetimes_or_absolute_writer_reachability_proved": false,
-  "CPU_execution": false,
+  "CPU_execution": true,
   "assembly_executed": false,
   "native_execution": false
 }

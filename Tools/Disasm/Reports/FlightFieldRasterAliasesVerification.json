@@ -1,0 +1,298 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "f0d450fbcfff659a23dd6b77a1a99e742d8f7e48f02e4aeb3ff7217ea4f8f3de",
+  "bytes_by_structure": {
+    "FMapMarkerCodes": 9,
+    "FArchivedEyeState": 9,
+    "FActionNewsState": 6,
+    "FActionOrderRecord": 60,
+    "FRenderHeaderState": 1,
+    "FStoredMapOrder": 1,
+    "FActionRenderNode": 36
+  },
+  "watched": 122,
+  "addresses_by_name": {
+    "FActionNewsState.EndHour": [
+      40002
+    ],
+    "FActionNewsState.PlanetIndex": [
+      40007
+    ],
+    "FActionNewsState.SystemWord0": [
+      40003,
+      40004
+    ],
+    "FActionNewsState.SystemWord1": [
+      40005,
+      40006
+    ],
+    "FActionOrderRecord.Byte01": [
+      40009,
+      40025,
+      40041,
+      40057
+    ],
+    "FActionOrderRecord.Byte02": [
+      40010,
+      40026,
+      40042,
+      40058
+    ],
+    "FActionOrderRecord.Byte03": [
+      40011,
+      40027,
+      40043,
+      40059
+    ],
+    "FActionOrderRecord.Byte04": [
+      40012,
+      40028,
+      40044,
+      40060
+    ],
+    "FActionOrderRecord.Byte05": [
+      40013,
+      40029,
+      40045,
+      40061
+    ],
+    "FActionOrderRecord.Byte06": [
+      40014,
+      40030,
+      40046,
+      40062
+    ],
+    "FActionOrderRecord.Byte07": [
+      40015,
+      40031,
+      40047,
+      40063
+    ],
+    "FActionOrderRecord.Byte08": [
+      40016,
+      40032,
+      40048,
+      40064
+    ],
+    "FActionOrderRecord.Byte09": [
+      40017,
+      40033,
+      40049,
+      40065
+    ],
+    "FActionOrderRecord.Byte10": [
+      40018,
+      40034,
+      40050,
+      40066
+    ],
+    "FActionOrderRecord.Byte11": [
+      40019,
+      40035,
+      40051,
+      40067
+    ],
+    "FActionOrderRecord.Byte12": [
+      40020,
+      40036,
+      40052,
+      40068
+    ],
+    "FActionOrderRecord.Byte13": [
+      40021,
+      40037,
+      40053,
+      40069
+    ],
+    "FActionOrderRecord.Byte14": [
+      40022,
+      40038,
+      40054,
+      40070
+    ],
+    "FActionOrderRecord.Byte15": [
+      40023,
+      40039,
+      40055,
+      40071
+    ],
+    "FActionRenderNode.GapAfterNext": [
+      36609,
+      36623,
+      36637,
+      36651,
+      36665,
+      36679,
+      36693,
+      36707,
+      36721,
+      36735,
+      36749,
+      36763,
+      36777,
+      36791,
+      36805,
+      36819,
+      36833,
+      36847
+    ],
+    "FActionRenderNode.GapBeforeMode": [
+      36610,
+      36624,
+      36638,
+      36652,
+      36666,
+      36680,
+      36694,
+      36708,
+      36722,
+      36736,
+      36750,
+      36764,
+      36778,
+      36792,
+      36806,
+      36820,
+      36834,
+      36848
+    ],
+    "FArchivedEyeState.EyeX": [
+      39832,
+      39833
+    ],
+    "FArchivedEyeState.EyeY": [
+      39834,
+      39835
+    ],
+    "FArchivedEyeState.EyeZ": [
+      39836,
+      39837
+    ],
+    "FArchivedEyeState.StpA": [
+      39838
+    ],
+    "FArchivedEyeState.StpB": [
+      39839
+    ],
+    "FArchivedEyeState.StpG": [
+      39840
+    ],
+    "FMapMarkerCodes.Unknown02": [
+      40231
+    ],
+    "FMapMarkerCodes.Unknown03": [
+      40232
+    ],
+    "FMapMarkerCodes.Unknown04": [
+      40233
+    ],
+    "FMapMarkerCodes.Unknown05": [
+      40234
+    ],
+    "FMapMarkerCodes.Unknown06": [
+      40235
+    ],
+    "FMapMarkerCodes.Unknown07": [
+      40236
+    ],
+    "FMapMarkerCodes.Unknown08": [
+      40237
+    ],
+    "FMapMarkerCodes.Unknown09": [
+      40238
+    ],
+    "FMapMarkerCodes.Unknown10": [
+      40239
+    ],
+    "FRenderHeaderState.ModeBits": [
+      39821
+    ],
+    "FStoredMapOrder.Layout": [
+      40178
+    ]
+  },
+  "line": {
+    "CPU_cases": 2928,
+    "changed_by_mode": {
+      "and": 976,
+      "or": 976,
+      "xor": 976
+    },
+    "bytes_per_row": {
+      "120": 6,
+      "121": 4,
+      "122": 4,
+      "123": 5,
+      "124": 5,
+      "125": 4,
+      "126": 4,
+      "127": 4,
+      "220": 9,
+      "221": 1,
+      "226": 28,
+      "227": 30,
+      "228": 8,
+      "231": 1,
+      "233": 9
+    },
+    "target_reads": [
+      56894,
+      56994
+    ],
+    "target_writes": [
+      56907,
+      57007,
+      57011
+    ],
+    "original_slots": [
+      17,
+      19
+    ],
+    "slot_19_identical_code_and_masks": true,
+    "executed_slot": 17
+  },
+  "marker": {
+    "surveyed": 65536,
+    "CPU_positions": 6312,
+    "field_stores": 10736,
+    "changed_stores": 10004,
+    "all_eight_bits_per_byte": true,
+    "mode_stores": 88,
+    "mode_changes": 82,
+    "mode_position_bounds": [
+      53856,
+      56423
+    ],
+    "mode_example_by_mask": {
+      "128": 53856,
+      "64": 53857,
+      "32": 53858,
+      "16": 53859,
+      "8": 53860,
+      "4": 53861,
+      "2": 53862,
+      "1": 53863,
+      "0": 55128,
+      "192": 55132,
+      "224": 55133,
+      "240": 55134,
+      "120": 55135,
+      "60": 55136,
+      "30": 55137,
+      "143": 55138,
+      "199": 55139,
+      "227": 55140,
+      "241": 55141,
+      "15": 55145,
+      "7": 55146,
+      "3": 55147
+    }
+  },
+  "all_eight_banks_and_write_multiplicity_verified": true,
+  "artificial_coordinates": true,
+  "regular_game_paths_to_aliases_proved": false,
+  "interrupts": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

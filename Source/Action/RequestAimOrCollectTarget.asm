@@ -30,6 +30,7 @@
                 ; Note:
                 ;   не исправлены оборачивание сумм, снятие Target0 до отказа, байтовая индексация пар груза и чтение двух правил из байтов следующей инструкции
                 ;   для класса 13 количество и вид читаются из Unknown11 и PickupKind, для класса 10 выбран вид 0F, иначе 1B, количество 1..8 получено из R
+                ;   при штатном подборе купленного и выброшенного груза Unknown11 пополняет ту же строку, из которой команда выброса сняла это количество
                 ;   264679 сценариев исполняют обработчик до внешнего RET, четыре прицельных сценария действительно рисуют обе линии
                 ;   сверены регистры кроме полного итогового R и тактов, RAM и кратность записей вне восемнадцати обычных временных байтов стека
                 ;   M1 до чтения R учтены отдельно, аппаратные IRQ и нативная игра не выполнялись
@@ -181,12 +182,13 @@ Entry:          LD A, #00
                 CP ActionTractorCollectConst.PayloadClass
                 JR Z, .ReadPayload                                              ; переход, если ClassCode равен 13, прочитать полный байт вида и количества из записи
 
-                ; проверка класса 10, он выбирает вид 0F, остальные классы вид 1B.
-                CP ActionTractorCollectConst.AlternateClass
-                LD E, ActionTractorCollectConst.AlternateKind
-                JR Z, .RandomAmount                                             ; переход, если ClassCode равен 10, сохранить уже выбранный вид 0F
+                ; выбор авторского вида чёрного металла для осколка.
+                CP ActionTractorCollectConst.FragmentClass
+                LD E, ActionTractorCollectConst.FragmentKind
+                JR Z, .RandomAmount                                             ; переход, если ClassCode задаёт осколок, сохранить вид чёрного металла
 
-                LD E, ActionTractorCollectConst.DefaultKind
+                ; выбор авторского вида артефакта для прочих классов.
+                LD E, ActionTractorCollectConst.ArtifactKind
                 ; расчёт количества 1..8 из фактического R после исходных M1, программный генератор не вызывается.
 .RandomAmount   LD A, R
                 AND ActionTractorCollectConst.RandomMask
@@ -203,10 +205,10 @@ Entry:          LD A, #00
                 LD A, (HL)
                 ; расчёт адреса правила 741D+вид, после 28 самостоятельных байтов чтение продолжается в код.
 .ApplyRule      LD D, #00
-                LD HL, ActionTractorCargoRules.Kind00.Control
+                LD HL, ActionTractorCargoRules.Kind00.UnitCode
                 ADD HL, DE
                 LD C, A
-                ; чтение Used и поля учёта из двух старших битов правила.
+                ; чтение Used и проверка авторской единицы TNN по двум старшим битам.
                 LD A, (ActionFlightTonnage.Value.Used)
                 LD B, A
                 LD A, (HL)

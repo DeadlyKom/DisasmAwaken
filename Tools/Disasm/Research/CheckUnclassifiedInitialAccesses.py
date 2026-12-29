@@ -57,7 +57,7 @@ class RangeMemory(Memory):
         super().__setitem__(address, value)
 
 
-def main(*, report_name='UnclassifiedInitialAccesses.json'):
+def main(*, report_name='UnclassifiedInitialAccessesCurrent.json'):
     reports = ROOT / 'Tools/Disasm/Reports'
     assert Path(report_name).name == report_name
     source_map = (reports / 'SourceMap.json').read_bytes()
@@ -90,7 +90,9 @@ def main(*, report_name='UnclassifiedInitialAccesses.json'):
         assert source == disk[entry_record['offset']:entry_record['offset'] + entry_record['length']]
         assert hashlib.sha256(source).hexdigest() == entry_record['payload_sha256']
         ranges = [row for row in source_ranges if row['slot'] == slot and row['kind'] == 'unclassified']
-        memory = RangeMemory(source, ranges)
+        # Масштабы товара уже размечены. Их чтение по #C88F служит отдельным контролем наблюдателя.
+        scale = [dict(offset=0x34FA, length=30)] if slot == 4 else []
+        memory = RangeMemory(source, ranges + scale)
         for address, value in enumerate(source, 0x6000):
             memory[address] = value
         cpu = WatchedCPU(memory, {'PC': entry, 'SP': 0x5FFF, 'IY': 0x5C3A},
@@ -99,6 +101,16 @@ def main(*, report_name='UnclassifiedInitialAccesses.json'):
         result = trace(['--region', profile, '--frames', str(frames)], boot_simulator=cpu,
                        save_reports=False)
         assert result['reason'] == 'requested_frame_entries' and result['frame_entries'] == frames
+        if scale:
+            accesses = memory.visits.pop(len(ranges))
+            actual = memory.first.pop(len(ranges))
+            assert accesses == Counter({('read', 0xC88F, 6): 30}), accesses
+            assert set(actual) == set(range(0x94FA, 0x9518))
+            for a, event in actual.items():
+                value = source[a-0x6000]
+                assert event == ('read', 0xC88F, value, value)
+            scale_control = dict(slot=slot, first_address=0x94FA, code_bank=6, pc=0xC88F, reads=len(actual),
+                                 initial_codes=source[0x34FA:0x3518].hex())
         touched = []
         for index, by_address in sorted(memory.first.items()):
             row = ranges[index]
@@ -116,6 +128,7 @@ def main(*, report_name='UnclassifiedInitialAccesses.json'):
                  producer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                  original_disk_sha256=manifest['sha256'],
                  source_map_sha256=hashlib.sha256(source_map).hexdigest(), profiles=profiles,
+                 cargo_scale_control=scale_control,
                  original_logical_payloads_checked_against_disk=True,
                  trace_harness_sha256=hashlib.sha256((Path(__file__).parent / 'TraceFlight.py').read_bytes()).hexdigest(),
                  CPU_observer_sha256=hashlib.sha256((Path(__file__).parent / 'CheckInitialZeroTailAccesses.py').read_bytes()).hexdigest(),

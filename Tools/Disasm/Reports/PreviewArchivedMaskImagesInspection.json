@@ -67,6 +67,289 @@
     "raw_line_hex": "068c056d2244393030302e64617422",
     "source_sha256": "c27de69ee1534f602284b67c27efe937c3d44e8bf94ca898d8300bc6a9e4d6fd"
   },
+  "archived_page_bindings": {
+    "editions": [
+      {
+        "member": "AWAKEN_D.SCL",
+        "page_offset": 135734,
+        "main_offset": 149046,
+        "page_sha256": "788e39e25ebd16214695a62c4bf863ec6b7ec7568ddb7930f9a2bde1f1f78e9c",
+        "main_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c"
+      },
+      {
+        "member": "CITY53.SCL",
+        "page_offset": 206065,
+        "main_offset": 219377,
+        "page_sha256": "788e39e25ebd16214695a62c4bf863ec6b7ec7568ddb7930f9a2bde1f1f78e9c",
+        "main_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c"
+      }
+    ],
+    "first_page_setup": [
+      {
+        "region": "PAGE.C",
+        "pc": 55923,
+        "mask_base": 35840,
+        "next_pc": 55083
+      },
+      {
+        "region": "MAIN",
+        "pc": 56435,
+        "mask_base": 38912,
+        "next_pc": 55595
+      },
+      {
+        "region": "D3D",
+        "pc": 54480,
+        "mask_base": 49152,
+        "next_pc": 53818
+      }
+    ],
+    "main_at_8C00_zero_bytes": 512,
+    "main_full_masks_address": 38912,
+    "separate_SPACE_SCL_full_masks_address": 35840,
+    "full_mask_block_in_PAGE": false,
+    "main_fixed_window_writers": {
+      "generated_window": {
+        "entry": 25235,
+        "formula_profiles": [
+          {
+            "input_B": 0,
+            "table_sha256": "98a304e00ee2e27f45f1cda215108bada6f9fdea9eccd45f257868fee7e6c1d4",
+            "different_bytes_from_mask_table": 503
+          },
+          {
+            "input_B": 1,
+            "table_sha256": "98a304e00ee2e27f45f1cda215108bada6f9fdea9eccd45f257868fee7e6c1d4",
+            "different_bytes_from_mask_table": 503
+          },
+          {
+            "input_B": 128,
+            "table_sha256": "98a304e00ee2e27f45f1cda215108bada6f9fdea9eccd45f257868fee7e6c1d4",
+            "different_bytes_from_mask_table": 503
+          },
+          {
+            "input_B": 255,
+            "table_sha256": "98a304e00ee2e27f45f1cda215108bada6f9fdea9eccd45f257868fee7e6c1d4",
+            "different_bytes_from_mask_table": 503
+          }
+        ],
+        "bytes": 512
+      },
+      "bank7_copy": {
+        "page_value": 31,
+        "saved_fixed_start": 35840,
+        "saved_bank_window_start": 64256,
+        "bytes": 1280,
+        "restore_LDIR": 40904,
+        "save_LDIR": 41097
+      },
+      "bank7_saved_contents_or_runtime_path_to_page_proved": false
+    },
+    "log_table_consumers": [
+      {
+        "region": "MAIN",
+        "log_pc": 25235,
+        "exp_pc": 25177,
+        "divider_pc": 54569,
+        "log_low": 35840,
+        "log_high": 36096,
+        "exponential": 37120,
+        "generated_bytes_compared": 768,
+        "divider_cases": [
+          {
+            "numerator": 1,
+            "denominator": 1,
+            "result": 256,
+            "path": "positive"
+          },
+          {
+            "numerator": 1,
+            "denominator": 511,
+            "result": 0,
+            "path": "log_underflow"
+          },
+          {
+            "numerator": 3,
+            "denominator": 2,
+            "result": 385,
+            "path": "positive"
+          },
+          {
+            "numerator": 255,
+            "denominator": 128,
+            "result": 509,
+            "path": "positive"
+          },
+          {
+            "numerator": 256,
+            "denominator": 7,
+            "result": 9408,
+            "path": "positive"
+          },
+          {
+            "numerator": 65535,
+            "denominator": 2,
+            "result": 65407,
+            "path": "negative"
+          },
+          {
+            "numerator": 65281,
+            "denominator": 100,
+            "result": 64882,
+            "path": "negative"
+          },
+          {
+            "numerator": 32767,
+            "denominator": 1,
+            "result": 509,
+            "path": "overflow"
+          }
+        ],
+        "native_execution": false,
+        "log_code_bytes": 64,
+        "exponential_code_bytes": 58,
+        "divider_code_bytes": 208,
+        "inline_projection": {
+          "entry": 58034,
+          "prepared_depth_profiles": 8,
+          "axes": [
+            -128,
+            -1,
+            0,
+            1,
+            3,
+            20,
+            127
+          ],
+          "skip_offsets": [
+            12,
+            39,
+            280
+          ],
+          "first_inline_entry": 58086,
+          "second_inline_entry": 58326,
+          "paths": {
+            "both_axes": 295,
+            "first_overflow": 42,
+            "second_overflow": 6,
+            "negative_depth": 49
+          },
+          "cases": 392,
+          "original_projector_caller_executed": false
+        }
+      },
+      {
+        "region": "PAGE.C",
+        "log_pc": 59292,
+        "exp_pc": 59234,
+        "divider_pc": 53920,
+        "log_low": 38400,
+        "log_high": 38656,
+        "exponential": 38144,
+        "generated_bytes_compared": 768,
+        "divider_cases": [
+          {
+            "numerator": 1,
+            "denominator": 1,
+            "result": 256,
+            "path": "positive"
+          },
+          {
+            "numerator": 1,
+            "denominator": 511,
+            "result": 0,
+            "path": "log_underflow"
+          },
+          {
+            "numerator": 3,
+            "denominator": 2,
+            "result": 385,
+            "path": "positive"
+          },
+          {
+            "numerator": 255,
+            "denominator": 128,
+            "result": 509,
+            "path": "positive"
+          },
+          {
+            "numerator": 256,
+            "denominator": 7,
+            "result": 9408,
+            "path": "positive"
+          },
+          {
+            "numerator": 65535,
+            "denominator": 2,
+            "result": 65407,
+            "path": "negative"
+          },
+          {
+            "numerator": 65281,
+            "denominator": 100,
+            "result": 64882,
+            "path": "negative"
+          },
+          {
+            "numerator": 32767,
+            "denominator": 1,
+            "result": 509,
+            "path": "overflow"
+          }
+        ],
+        "native_execution": false,
+        "log_code_bytes": 64,
+        "exponential_code_bytes": 58,
+        "divider_code_bytes": 208,
+        "inline_projection": {
+          "entry": 57522,
+          "prepared_depth_profiles": 8,
+          "axes": [
+            -128,
+            -1,
+            0,
+            1,
+            3,
+            20,
+            127
+          ],
+          "skip_offsets": [
+            12,
+            39,
+            280
+          ],
+          "first_inline_entry": 57574,
+          "second_inline_entry": 57814,
+          "paths": {
+            "both_axes": 295,
+            "first_overflow": 42,
+            "second_overflow": 6,
+            "negative_depth": 49
+          },
+          "cases": 392,
+          "original_projector_caller_executed": false
+        }
+      }
+    ],
+    "observed_runtime_RAM_binding": false
+  },
+  "archived_S3D_mask_pages": {
+    "file": "awk2.trd:S3D.C",
+    "origin": 49152,
+    "sha256": "7d9371ca937e7867e47663880e1cc2a984cd5d3a7b9865bf012aab5a261d9687",
+    "mask_pages_sha256": "96a9bac8c9e145059f645aa4c7a2df88ce25662c85acef996da786cc19bf5d19",
+    "regular_pairs": 160,
+    "follows_geometrical_storage_formula": true,
+    "extra_pairs": 96,
+    "extra_pair_hex": "00ff",
+    "extra_pair_data_difference_bytes": 127,
+    "regular_difference_bytes": 150,
+    "page_setup": 53421,
+    "separate_left_cases": 12288,
+    "shared_cases": 98304,
+    "original_indices_5_6_7_reachable_in_archive_game_proved": false,
+    "current_authored_choice_of_extra_indices_proved": false
+  },
   "plus_variant_preserves_all_regular_bytes": true,
   "plus_variant_has_all_extra_bytes_zero": true,
   "plus_variant_applied_to_current_project": false,

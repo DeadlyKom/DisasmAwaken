@@ -27,7 +27,553 @@
         "differing_rows": []
       }
     ],
-    "decoded": []
+    "decoded": [],
+    "relaxed_direct": {
+      "partial_windows": [
+        {
+          "offset": 242944,
+          "selectors": [
+            200,
+            204,
+            208,
+            212,
+            216,
+            220
+          ],
+          "low_bytes": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "offset": 242954,
+          "selectors": [
+            204,
+            208,
+            212,
+            216,
+            220,
+            224
+          ],
+          "low_bytes": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "offset": 242964,
+          "selectors": [
+            208,
+            212,
+            216,
+            220,
+            224,
+            228
+          ],
+          "low_bytes": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "offset": 242974,
+          "selectors": [
+            212,
+            216,
+            220,
+            224,
+            228,
+            232
+          ],
+          "low_bytes": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "offset": 242984,
+          "selectors": [
+            216,
+            220,
+            224,
+            228,
+            232,
+            236
+          ],
+          "low_bytes": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "offset": 242994,
+          "selectors": [
+            220,
+            224,
+            228,
+            232,
+            236,
+            240
+          ],
+          "low_bytes": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "offset": 243004,
+          "selectors": [
+            224,
+            228,
+            232,
+            236,
+            240,
+            244
+          ],
+          "low_bytes": [
+            255,
+            255,
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "loop_tails": [
+        {
+          "offset": 243314,
+          "row_step": 8,
+          "next_entry": 30881
+        }
+      ]
+    },
+    "relaxed_decoded": []
+  },
+  "author_tail": {
+    "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+    "recognized_text_sources": 129,
+    "member": "awk1.trd",
+    "slot": 32,
+    "source_sha256": "aa6ac99c21cbca0e089c579da7b9080b7919e182c94dfb61a31ed806dd787d7f",
+    "marker_lines": [
+      49,
+      55,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100,
+      104,
+      108,
+      112
+    ],
+    "tail_lines": [
+      221,
+      228
+    ],
+    "tail_record_hex": [
+      "068c05200683038a2c38",
+      "068c05250682038d2c058a",
+      "068c05200683037e2c03832b3129",
+      "068c052c0683233830",
+      "4e4e4e32",
+      "068c052e0682038a2c038b2c058c",
+      "068c05aa",
+      "068c0533068347533939"
+    ],
+    "current_tail": "010800dd09dd7e01fe80c1d1e1c8c3a178",
+    "separate_low_byte_meaning_established": false
+  },
+  "selector_table_changes": {
+    "archived_file_sha256": "906e6d09858ad6a18d4e2b1afddafc0493e7b933daabd93e0544da91b0e66b04",
+    "mappings": [
+      {
+        "index": 0,
+        "archived": {
+          "address": 30338,
+          "rows": [
+            "000000000000e000"
+          ],
+          "end": "ff80",
+          "end_address": 30346
+        },
+        "current": {
+          "address": 30729,
+          "rows": [
+            "000000000000e400"
+          ],
+          "end": "ff80",
+          "end_address": 30737
+        },
+        "current_body_found_at_archived_indices": [
+          2,
+          3
+        ]
+      },
+      {
+        "index": 1,
+        "archived": {
+          "address": 30338,
+          "rows": [
+            "000000000000e000"
+          ],
+          "end": "ff80",
+          "end_address": 30346
+        },
+        "current": {
+          "address": 30779,
+          "rows": [
+            "000000000000f800"
+          ],
+          "end": "ff80",
+          "end_address": 30787
+        },
+        "current_body_found_at_archived_indices": []
+      },
+      {
+        "index": 2,
+        "archived": {
+          "address": 30348,
+          "rows": [
+            "000000000000e400"
+          ],
+          "end": "ff80",
+          "end_address": 30356
+        },
+        "current": {
+          "address": 30769,
+          "rows": [
+            "000000000000f400"
+          ],
+          "end": "ff80",
+          "end_address": 30777
+        },
+        "current_body_found_at_archived_indices": [
+          4
+        ]
+      },
+      {
+        "index": 3,
+        "archived": {
+          "address": 30348,
+          "rows": [
+            "000000000000e400"
+          ],
+          "end": "ff80",
+          "end_address": 30356
+        },
+        "current": {
+          "address": 30679,
+          "rows": [
+            "000000000000d000"
+          ],
+          "end": "ff80",
+          "end_address": 30687
+        },
+        "current_body_found_at_archived_indices": [
+          10
+        ]
+      },
+      {
+        "index": 4,
+        "archived": {
+          "address": 30388,
+          "rows": [
+            "000000000000f400"
+          ],
+          "end": "ff80",
+          "end_address": 30396
+        },
+        "current": {
+          "address": 30659,
+          "rows": [
+            "000000000000c800"
+          ],
+          "end": "ff80",
+          "end_address": 30667
+        },
+        "current_body_found_at_archived_indices": [
+          15
+        ]
+      },
+      {
+        "index": 5,
+        "archived": {
+          "address": 30378,
+          "rows": [
+            "000000000000f000"
+          ],
+          "end": "ff80",
+          "end_address": 30386
+        },
+        "current": {
+          "address": 30649,
+          "rows": [
+            "000000000000c400"
+          ],
+          "end": "ff80",
+          "end_address": 30657
+        },
+        "current_body_found_at_archived_indices": []
+      },
+      {
+        "index": 6,
+        "archived": {
+          "address": 30288,
+          "rows": [
+            "000000000000cc00"
+          ],
+          "end": "ff80",
+          "end_address": 30296
+        },
+        "current": {
+          "address": 30699,
+          "rows": [
+            "000000000000d800"
+          ],
+          "end": "ff80",
+          "end_address": 30707
+        },
+        "current_body_found_at_archived_indices": [
+          12
+        ]
+      },
+      {
+        "index": 7,
+        "archived": {
+          "address": 30260,
+          "rows": [
+            "000070020000c000",
+            "0000c4fc0000c42a"
+          ],
+          "end": "ff80",
+          "end_address": 30276
+        },
+        "current": {
+          "address": 30689,
+          "rows": [
+            "000000000000d400"
+          ],
+          "end": "ff80",
+          "end_address": 30697
+        },
+        "current_body_found_at_archived_indices": [
+          9
+        ]
+      },
+      {
+        "index": 8,
+        "archived": {
+          "address": 30250,
+          "rows": [
+            "000000000000bc00"
+          ],
+          "end": "ff80",
+          "end_address": 30258
+        },
+        "current": {
+          "address": 30749,
+          "rows": [
+            "000000000000ec00"
+          ],
+          "end": "ff80",
+          "end_address": 30757
+        },
+        "current_body_found_at_archived_indices": [
+          14
+        ]
+      },
+      {
+        "index": 9,
+        "archived": {
+          "address": 30308,
+          "rows": [
+            "000000000000d400"
+          ],
+          "end": "ff80",
+          "end_address": 30316
+        },
+        "current": {
+          "address": 30709,
+          "rows": [
+            "000000000000dc00"
+          ],
+          "end": "ff80",
+          "end_address": 30717
+        },
+        "current_body_found_at_archived_indices": [
+          13
+        ]
+      },
+      {
+        "index": 10,
+        "archived": {
+          "address": 30298,
+          "rows": [
+            "000000000000d000"
+          ],
+          "end": "ff80",
+          "end_address": 30306
+        },
+        "current": {
+          "address": 30719,
+          "rows": [
+            "000000000000e000"
+          ],
+          "end": "ff80",
+          "end_address": 30727
+        },
+        "current_body_found_at_archived_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "index": 11,
+        "archived": {
+          "address": 30358,
+          "rows": [
+            "000000000000e800"
+          ],
+          "end": "ff80",
+          "end_address": 30366
+        },
+        "current": {
+          "address": 30799,
+          "rows": [
+            "0000000000000000"
+          ],
+          "end": "ff80",
+          "end_address": 30807
+        },
+        "current_body_found_at_archived_indices": []
+      },
+      {
+        "index": 12,
+        "archived": {
+          "address": 30318,
+          "rows": [
+            "000000000000d800"
+          ],
+          "end": "ff80",
+          "end_address": 30326
+        },
+        "current": {
+          "address": 30759,
+          "rows": [
+            "000000000000f000"
+          ],
+          "end": "ff80",
+          "end_address": 30767
+        },
+        "current_body_found_at_archived_indices": [
+          5
+        ]
+      },
+      {
+        "index": 13,
+        "archived": {
+          "address": 30328,
+          "rows": [
+            "000000000000dc00"
+          ],
+          "end": "ff80",
+          "end_address": 30336
+        },
+        "current": {
+          "address": 30669,
+          "rows": [
+            "000000000000cc00"
+          ],
+          "end": "ff80",
+          "end_address": 30677
+        },
+        "current_body_found_at_archived_indices": [
+          6
+        ]
+      },
+      {
+        "index": 14,
+        "archived": {
+          "address": 30368,
+          "rows": [
+            "000000000000ec00"
+          ],
+          "end": "ff80",
+          "end_address": 30376
+        },
+        "current": {
+          "address": 30789,
+          "rows": [
+            "000000000000fc00"
+          ],
+          "end": "ff80",
+          "end_address": 30797
+        },
+        "current_body_found_at_archived_indices": []
+      },
+      {
+        "index": 15,
+        "archived": {
+          "address": 30278,
+          "rows": [
+            "000000000000c800"
+          ],
+          "end": "ff80",
+          "end_address": 30286
+        },
+        "current": {
+          "address": 30739,
+          "rows": [
+            "000000000000e800"
+          ],
+          "end": "ff80",
+          "end_address": 30747
+        },
+        "current_body_found_at_archived_indices": [
+          11
+        ]
+      }
+    ],
+    "same_index_matches": [],
+    "unmatched_current_indices": [
+      1,
+      5,
+      11,
+      14
+    ],
+    "matched_current_bodies": 12
   },
   "members": [
     {
@@ -36,7 +582,12 @@
       "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
       "checked_streams": 24,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveAwakenSDC.zip",
@@ -66,7 +617,152 @@
           "differing_rows": []
         }
       ],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [
+          {
+            "offset": 169361,
+            "selectors": [
+              200,
+              204,
+              208,
+              212,
+              216,
+              220
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 169371,
+            "selectors": [
+              204,
+              208,
+              212,
+              216,
+              220,
+              224
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 169381,
+            "selectors": [
+              208,
+              212,
+              216,
+              220,
+              224,
+              228
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 169391,
+            "selectors": [
+              212,
+              216,
+              220,
+              224,
+              228,
+              232
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 169401,
+            "selectors": [
+              216,
+              220,
+              224,
+              228,
+              232,
+              236
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 169411,
+            "selectors": [
+              220,
+              224,
+              228,
+              232,
+              236,
+              240
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 169421,
+            "selectors": [
+              224,
+              228,
+              232,
+              236,
+              240,
+              244
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          }
+        ],
+        "loop_tails": [
+          {
+            "offset": 169731,
+            "row_step": 8,
+            "next_entry": 30881
+          }
+        ]
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -74,7 +770,12 @@
       "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
       "checked_streams": 5,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -82,7 +783,12 @@
       "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
       "checked_streams": 3,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -90,7 +796,12 @@
       "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
       "checked_streams": 0,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -98,7 +809,12 @@
       "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
       "checked_streams": 0,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -128,7 +844,152 @@
           "differing_rows": []
         }
       ],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [
+          {
+            "offset": 498307,
+            "selectors": [
+              200,
+              204,
+              208,
+              212,
+              216,
+              220
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 498317,
+            "selectors": [
+              204,
+              208,
+              212,
+              216,
+              220,
+              224
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 498327,
+            "selectors": [
+              208,
+              212,
+              216,
+              220,
+              224,
+              228
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 498337,
+            "selectors": [
+              212,
+              216,
+              220,
+              224,
+              228,
+              232
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 498347,
+            "selectors": [
+              216,
+              220,
+              224,
+              228,
+              232,
+              236
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 498357,
+            "selectors": [
+              220,
+              224,
+              228,
+              232,
+              236,
+              240
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "offset": 498367,
+            "selectors": [
+              224,
+              228,
+              232,
+              236,
+              240,
+              244
+            ],
+            "low_bytes": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          }
+        ],
+        "loop_tails": [
+          {
+            "offset": 498646,
+            "row_step": 8,
+            "next_entry": 30469
+          }
+        ]
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -136,7 +997,12 @@
       "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
       "checked_streams": 16,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveAwakenSpace.zip",
@@ -144,7 +1010,12 @@
       "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
       "checked_streams": 0,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveMortalKombatDemo02.zip",
@@ -152,7 +1023,12 @@
       "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
       "checked_streams": 0,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     },
     {
       "archive": "ArchiveCity53.zip",
@@ -160,7 +1036,12 @@
       "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
       "checked_streams": 22,
       "direct": [],
-      "decoded": []
+      "decoded": [],
+      "relaxed_direct": {
+        "partial_windows": [],
+        "loop_tails": []
+      },
+      "relaxed_decoded": []
     }
   ],
   "models": [
@@ -181,6 +1062,9 @@
   "compared_layout": "six delta bytes, model selector, parameter, low byte, end 80",
   "positive_control_changed_deltas_parameters_and_low_bytes": true,
   "negative_control_changed_high_end_code_rejected": true,
+  "unordered_distinct_selectors_in_partial_window": 6,
+  "positive_control_reordered_partial_window_and_relocated_tail": true,
+  "negative_control_repeated_selector_rejected": true,
   "modified_layouts_excluded": false,
   "assembly_executed": false,
   "native_execution": false

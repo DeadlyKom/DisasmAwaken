@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "file_offset": 123,
+  "sector_buffer_address": 23968,
+  "staged_address": 24247,
+  "final_basic_relative_address": 23990,
+  "value_at_usr": 0,
+  "accesses": [
+    {
+      "operation": "write",
+      "PC": 16364,
+      "address": 23968,
+      "value": 0
+    },
+    {
+      "operation": "write",
+      "PC": 16364,
+      "address": 23990,
+      "value": 0
+    },
+    {
+      "operation": "write",
+      "PC": 16364,
+      "address": 23968,
+      "value": 0
+    },
+    {
+      "operation": "write",
+      "PC": 16364,
+      "address": 23990,
+      "value": 116
+    },
+    {
+      "operation": "write",
+      "PC": 16364,
+      "address": 23968,
+      "value": 0
+    },
+    {
+      "operation": "write",
+      "PC": 16364,
+      "address": 23990,
+      "value": 116
+    },
+    {
+      "operation": "write",
+      "PC": 5729,
+      "address": 24247,
+      "value": 65
+    },
+    {
+      "operation": "write",
+      "PC": 16364,
+      "address": 23968,
+      "value": 117
+    },
+    {
+      "operation": "write",
+      "PC": 16364,
+      "address": 23990,
+      "value": 202
+    },
+    {
+      "operation": "read",
+      "PC": 12272,
+      "address": 23968,
+      "value": 117
+    },
+    {
+      "operation": "write",
+      "PC": 12272,
+      "address": 24247,
+      "value": 117
+    },
+    {
+      "operation": "write",
+      "PC": 6647,
+      "address": 23968,
+      "value": 0
+    },
+    {
+      "operation": "read",
+      "PC": 6647,
+      "address": 24247,
+      "value": 117
+    },
+    {
+      "operation": "write",
+      "PC": 6647,
+      "address": 23990,
+      "value": 117
+    },
+    {
+      "operation": "write",
+      "PC": 6647,
+      "address": 24247,
+      "value": 0
+    },
+    {
+      "operation": "read",
+      "PC": 6528,
+      "address": 23968,
+      "value": 0
+    },
+    {
+      "operation": "read",
+      "PC": 7107,
+      "address": 23968,
+      "value": 0
+    },
+    {
+      "operation": "write",
+      "PC": 13251,
+      "address": 23990,
+      "value": 0
+    },
+    {
+      "operation": "read",
+      "PC": 11648,
+      "address": 23990,
+      "value": 0
+    }
+  ],
+  "reached_original_usr": 23873,
+  "assembly_executed": false,
+  "native_execution": false
+}

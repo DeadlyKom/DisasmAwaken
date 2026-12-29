@@ -3271,10 +3271,11 @@
     "slot": 4,
     "offset": 14599,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/04_STATIONF/Unclassified3907_3908.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Station/Resources/ConditionalEquipment121.bin",
+    "origin": 39175,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 4,
@@ -3289,10 +3290,11 @@
     "slot": 4,
     "offset": 14601,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/04_STATIONF/Unclassified3909_390A.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Station/Resources/ConditionalEquipment123.bin",
+    "origin": 39177,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 4,
@@ -5614,19 +5616,19 @@
   {
     "slot": 4,
     "offset": 38110,
-    "length": 22,
+    "length": 1402,
     "path": "Source/Station/Resources/InitialConditionalLongDrawListTail.bin",
-    "sha256": "6a4875ddaceaa91fb3369f0f6d962f77442daf1b1d97733457d12bcabdf79441",
+    "sha256": "77237783af0722de8e51ce36355ab6968c54bef172c1c4b6f4fb530861021183",
     "kind": "binary_resource",
     "origin": 62686,
     "format": "INITIAL_STATION_CONDITIONAL_LONG_DRAW_LIST_TAIL"
   },
   {
     "slot": 4,
-    "offset": 38132,
-    "length": 2828,
-    "path": "Source/Resources/04_STATIONF/Unclassified94F4_A000.bin",
-    "sha256": "f1aa62389348c6f25dd117b86e2767bfae481c4c78d575deeca6bbc625375575",
+    "offset": 39512,
+    "length": 1448,
+    "path": "Source/Resources/04_STATIONF/Unclassified9A58_A000.bin",
+    "sha256": "95438055654ed142a4bfe12fe65ff5fa5bdcb318fe4ae29bc1ec2a58366fedc6",
     "kind": "unclassified",
     "origin": null
   },
@@ -10848,10 +10850,11 @@
     "slot": 11,
     "offset": 204,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/11_SAVE1/Unclassified00CC_00CD.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/11_SAVE1/ConditionalEquipment121.bin",
+    "origin": 204,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 11,
@@ -10866,10 +10869,11 @@
     "slot": 11,
     "offset": 206,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/11_SAVE1/Unclassified00CE_00CF.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/11_SAVE1/ConditionalEquipment123.bin",
+    "origin": 206,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 11,
@@ -11075,10 +11079,11 @@
     "slot": 12,
     "offset": 204,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/12_SAVE2/Unclassified00CC_00CD.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/12_SAVE2/ConditionalEquipment121.bin",
+    "origin": 204,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 12,
@@ -11093,10 +11098,11 @@
     "slot": 12,
     "offset": 206,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/12_SAVE2/Unclassified00CE_00CF.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/12_SAVE2/ConditionalEquipment123.bin",
+    "origin": 206,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 12,
@@ -11302,10 +11308,11 @@
     "slot": 13,
     "offset": 204,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/13_SAVE3/Unclassified00CC_00CD.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/13_SAVE3/ConditionalEquipment121.bin",
+    "origin": 204,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 13,
@@ -11320,10 +11327,11 @@
     "slot": 13,
     "offset": 206,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/13_SAVE3/Unclassified00CE_00CF.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/13_SAVE3/ConditionalEquipment123.bin",
+    "origin": 206,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 13,
@@ -11529,10 +11537,11 @@
     "slot": 14,
     "offset": 204,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/14_SAVE4/Unclassified00CC_00CD.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/14_SAVE4/ConditionalEquipment121.bin",
+    "origin": 204,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 14,
@@ -11547,10 +11556,11 @@
     "slot": 14,
     "offset": 206,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/14_SAVE4/Unclassified00CE_00CF.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/14_SAVE4/ConditionalEquipment123.bin",
+    "origin": 206,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 14,
@@ -11756,10 +11766,11 @@
     "slot": 15,
     "offset": 204,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/15_SAVE5/Unclassified00CC_00CD.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/15_SAVE5/ConditionalEquipment121.bin",
+    "origin": 204,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 15,
@@ -11774,10 +11785,11 @@
     "slot": 15,
     "offset": 206,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/15_SAVE5/Unclassified00CE_00CF.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/15_SAVE5/ConditionalEquipment123.bin",
+    "origin": 206,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 15,
@@ -11983,10 +11995,11 @@
     "slot": 16,
     "offset": 204,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/16_SAVE0/Unclassified00CC_00CD.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/16_SAVE0/ConditionalEquipment121.bin",
+    "origin": 204,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 16,
@@ -12001,10 +12014,11 @@
     "slot": 16,
     "offset": 206,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/16_SAVE0/Unclassified00CE_00CF.bin",
-    "origin": null,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    "kind": "binary_resource",
+    "path": "Source/Resources/16_SAVE0/ConditionalEquipment123.bin",
+    "origin": 206,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "format": "STATION_CONDITIONAL_EQUIPMENT_QUANTITY"
   },
   {
     "slot": 16,

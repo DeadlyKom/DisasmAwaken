@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "inputs_sha256": {
+    "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "MapWorkspaceReadsInspection": "a1253eecedc87f9f079cecaa73175545c4faf8f3e7355ac2a68721fb419a6ef4",
+    "MapLayoutWriteDomainsInspection": "1717709d30745d9f2d3e85d3e5fd690927d3b32b8d1f183f7c6be6f38838c5fe",
+    "MapArcQuadrantFlowInspection": "65ab9442e873cab8547eada50ab178be08a953ada8e3bf3813592218792c7519",
+    "MapSeenFlagsWriteDomainInspection": "fe95a0d949f3cb8cd420a047a55c1b8135d10601b668a6b32d89182f1aff6b76",
+    "MapStackReadDomainsInspection": "883ebbc868fbf2ec2917ca147ca382c8ace761b0539823a744e40657277a0d24",
+    "MapLowerHelperWriteDomainInspection": "58825f646a5b5a8a8fe0b7045b90bf503282218a0257435cc5cec1661294b47f"
+  },
+  "producer_sha256": "fd27ce1f990fb61f2c506fa70c8f6f02f6200a3d050025f2c42f964e292f2896",
+  "helper_sha256": {
+    "CheckTradeMapOrderAlias": "c7a1cee9a4b8749a358ade64e95e6b24410afe91d7d94c954b5be306d951cad3",
+    "CheckOriginalTradeScript": "a89f32731aa76fe58c5f5c4dbd5b3360ec110fcd92e2dea4d8a71c68278eb6a9",
+    "CheckRowHighlight": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "CheckScreenUpdate": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a",
+    "CheckExpressionControl": "b105eab977df898e68f3238f3e620b37241bd29c03bc54e30e7a209c1cb0d25e",
+    "InspectInterfaceFlagAccessors": "e710ae8f8a29444f2877257266bc0d20b60f8109fca255a77aa2b51c4bf26001",
+    "InspectRenderHeaderAbsoluteAccesses": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970"
+  },
+  "conditional_writers": {
+    "direct_writers": {
+      "49217": 57260,
+      "49274": 57259,
+      "49310": 57261
+    },
+    "byte_reads_DFAD": [
+      57412,
+      57439,
+      57593,
+      57630,
+      57701,
+      57748,
+      57772
+    ],
+    "word_reads_DFAD": [
+      57318,
+      57542,
+      57642,
+      57718,
+      57868,
+      57980
+    ],
+    "indirect_and_block": 162,
+    "implicit_stack": 390,
+    "own_stack_relative_offsets": [
+      -24,
+      -1
+    ],
+    "conditional_AD_values": [
+      0,
+      1,
+      2,
+      3,
+      15
+    ],
+    "conditional_AD_targets": [
+      0,
+      256,
+      512,
+      768,
+      3840
+    ],
+    "reload_from_KARTA_or_rejection_or_full_replacement": true,
+    "ordinary_entries_preserved_tables_and_bounded_screen_required": true,
+    "lower_helpers_and_profile_stacks_in_fixed_RAM_required": true,
+    "external_writes_IRQ_or_damaged_code_excluded_by_assumption": true
+  },
+  "scene_pairs": 518,
+  "displaced_Y_and_X_cases_each": 256,
+  "conditional_marker_targets": [
+    {
+      "index": 171,
+      "dx": 1,
+      "dy": 206,
+      "target": 52736,
+      "unchanged_order": 55161
+    },
+    {
+      "index": 171,
+      "dx": 1,
+      "dy": 207,
+      "target": 52992,
+      "unchanged_order": 55161
+    },
+    {
+      "index": 171,
+      "dx": 1,
+      "dy": 208,
+      "target": 53248,
+      "unchanged_order": 55161
+    },
+    {
+      "index": 172,
+      "dx": 206,
+      "dy": 1,
+      "target": 52736,
+      "unchanged_order": 55161
+    },
+    {
+      "index": 172,
+      "dx": 207,
+      "dy": 1,
+      "target": 52992,
+      "unchanged_order": 55161
+    },
+    {
+      "index": 172,
+      "dx": 208,
+      "dy": 1,
+      "target": 53248,
+      "unchanged_order": 55161
+    }
+  ],
+  "observed_AD_targets": [
+    0,
+    256,
+    512,
+    768,
+    3840
+  ],
+  "unmodified_control_target": 55161,
+  "initial_key": [
+    14579,
+    19274
+  ],
+  "origin_and_points_prepared": true,
+  "prepared_sale_row": 144,
+  "market_script_entry": 49152,
+  "sale_writer": 50868,
+  "bank_switch_and_between_call_frames_by_harness": true,
+  "KARTA_setup": [
+    50331,
+    53443
+  ],
+  "KARTA_scene": 49152,
+  "stop_before_jump": 54492,
+  "marker_execution_tested": false,
+  "normal_ui_reachability_proved": false,
+  "CPU_execution": true,
+  "IRQ_execution": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

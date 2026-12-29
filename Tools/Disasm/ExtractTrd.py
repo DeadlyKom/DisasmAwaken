@@ -127,8 +127,14 @@ def verify_existing(image_path=None, include_archived=False):
         require(registration['passed'] and registration['original_disk_sha256'] == manifest['sha256'],
                 'Реестр архивных записей относится к другому носителю')
         archive_rows = registration['disabled_catalogue_entries']
-        require(len(archive_rows) == 4 and {row['slot'] for row in archive_rows} == {44, 45, 46, 47},
+        zero_name_headers = {
+            slot for slot in range(CATALOG_SLOTS) if slot not in present
+            and any(image[16 * slot + 1:16 * (slot + 1)])
+        }
+        require(len(archive_rows) == 4 and {row['slot'] for row in archive_rows} == zero_name_headers,
                 'Состав распознанных архивных записей не совпадает')
+        free_components = [row for row in manifest['components']
+                           if row['path'].startswith('Tools/Disasm/Disk/Unallocated/') and 'offset' in row]
         archived = []
         archive_covered = bytearray(len(image))
         for row in archive_rows:
@@ -145,6 +151,11 @@ def verify_existing(image_path=None, include_archived=False):
             require(header[14] < TRACK_SECTORS and SYSTEM_SIZE <= offset < offset + allocated <= len(image)
                     and length <= allocated, 'Архивная запись выходит за границы')
             require(not any(archive_covered[offset:offset + allocated]), 'Архивные выделенные области пересекаются')
+            enclosing = [component for component in free_components
+                         if component['offset'] <= offset
+                         and offset + allocated <= component['offset'] + component['size']]
+            require(len(enclosing) == 1, 'Архивное выделение выходит за исходную свободную область')
+            component, = enclosing
             archive_covered[offset:offset + allocated] = b'\x01' * allocated
             values = dict(header=header, logical=image[offset:offset + length],
                           sectors=image[offset:offset + allocated], tail=image[offset + length:offset + allocated])
@@ -157,9 +168,13 @@ def verify_existing(image_path=None, include_archived=False):
                         'Архивный файл не совпадает: ' + artifact['path'])
             archived.append(dict(slot=slot, header_first_byte=0, logical_bytes=length,
                                  allocated_bytes=allocated, disk_offset=offset,
+                                 physical_component=component['path'],
+                                 offset_in_physical_component=offset - component['offset'],
                                  sector_sha256=sha256(values['sectors'])))
         report.update(method='verify_existing_and_archived_extraction_without_export',
                       archived_zero_header_entries_checked=len(archived), archived_entries=archived,
+                      zero_name_slots_with_nonzero_header_bytes=sorted(zero_name_headers),
+                      remaining_zero_name_slots_are_all_zero=True,
                       archive_registration_sha256=sha256(registration_raw),
                       archived_ranges_counted_again_in_physical_coverage=False,
                       distinct_artifact_paths_checked=len(checked_paths))

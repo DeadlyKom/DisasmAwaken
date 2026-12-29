@@ -9,7 +9,9 @@ import re
 from zipfile import ZipFile
 
 from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
+from ArchivedStormSources import OperandReader, instruction_head, load_storm_sources, storm_reference_blocks
 from ArchivedXasSources import xas_sources_from_disk
+from CheckControlsArchivedHyperEffect import read_entry
 from CheckIntro import ROOT
 from VerifySources import structure_symbols
 
@@ -216,6 +218,151 @@ def inspect_other_assembly_sources(sources, encoded_hits):
                 current_interface_bit3_role_established=False)
 
 
+def inspect_storm_literals():
+    """Операции со старшим битом младшей тетрады в токенизированных исходниках STORM."""
+    program = storm_reference_blocks()[1]['data']
+    names = program[0xB5CD - 0x6F19:0xB7B9 - 0x6F19]
+    mnemonics = [names[i:i + 4].decode('ascii').strip() for i in range(0, len(names), 4)]
+    tokens = program[0x71A8 - 0x6F19:0x71D6 - 0x6F19]
+    operators = [tokens[i:i + 2].decode('ascii').rstrip() for i in range(0, len(tokens), 2)]
+    assert mnemonics[0x5F - 9:0x62 - 9] == ['BIT', 'RES', 'SET']
+
+    bit_ops = {'BIT', 'RES', 'SET'}
+    mask_ops = {'AND', 'OR', 'XOR'}
+    checked_ops = bit_ops | mask_ops
+    expected = {
+        'BLK1    C': [215, 231, 245, 255, 259, 274, 426, 552, 566, 568],
+        'BLK7    C': [31], 'LAND    C': [1934], 'SERV    C': [120], 'S3D     C': [490],
+        'XCLP    C': [111, 113, 397, 398, 407, 408, 428, 429, 433, 435],
+        'XR2     C': [739, 1835], 'xR2     C': [652, 1617],
+    }
+    found = {name: [] for name in expected}
+    sources = load_storm_sources()
+    hits = []
+    operation_count = 0
+    for source in sources:
+        for index, row in enumerate(source['records']):
+            data = row['data']
+            head = instruction_head(data, mnemonics)
+            if not head or head['mnemonic'] not in checked_ops:
+                continue
+            name = head['mnemonic']
+            operation_count += 1
+            position = head['token_offset'] + 1
+            token = data[position]
+            reader = OperandReader(data, operators)
+            reader.walk()
+            if name in bit_ops:
+                assert 0xDD <= token <= 0xE4
+                value = token - 0xDD
+                if value != 3:
+                    continue
+            else:
+                leaf = reader.operands[0]['text'] if len(reader.operands) == 1 else ''
+                literal = re.fullmatch(r'(#[0-9A-F]+|%[01]+|[0-9]+)', leaf)
+                value = token - 0xDD if 0xDD <= token <= 0xE6 else None
+                if literal:
+                    value = int(leaf[1:], 16 if leaf[0] == '#' else 2) if leaf[0] in '#%' else int(leaf)
+                if value != 8 and not (name == 'AND' and value == 0xF7):
+                    continue
+            assert row['line'] == index + 1
+            found[source['name']].append(row['line'])
+            context = source['records'][max(0, index - 2):index + 3]
+            hits.append(dict(member=source['member'], file=source['name'], slot=source['slot'],
+                             line=row['line'], raw_hex=data.hex(), mnemonic=name, value=value,
+                             operands=reader.operands, symbols=reader.names, comments=reader.comments,
+                             context=[dict(line=r['line'], raw_hex=r['data'].hex()) for r in context]))
+    assert found == expected and len(sources) == 31 and len(hits) == 28
+    return dict(sources=len(sources), records=sum(len(s['records']) for s in sources),
+                candidate_instructions_decoded=operation_count, hits=hits,
+                literal_mask_hits=sum(row['mnemonic'] in mask_ops for row in hits),
+                computed_operands_exhausted=False, current_flag_role_proved=False)
+
+
+def inspect_combined_masks(sources):
+    numbers = rb'#[0-9A-F]+|%[01]+|[0-9]+'
+    pattern = re.compile(rb'\x05([\x29-\x2B])(?:\x06[\x80-\x8F])?(' + numbers
+                         + rb')(?![a-z0-9_+\-*/])', re.I)
+    operations = {0x29: 'AND', 0x2A: 'XOR', 0x2B: 'OR'}
+
+    def decode(line):
+        if line.startswith(b'\xFE'):
+            return
+        for match in pattern.finditer(line.partition(b';')[0]):
+            opcode, literal = match.groups()
+            value = (int(literal[1:], 16 if literal[0] == 0x23 else 2)
+                     if literal[:1] in (b'#', b'%') else int(literal))
+            yield operations[opcode[0]], value
+
+    assert list(decode(bytes.fromhex('052a0682') + b'#0A;\x05+#1E')) == [('XOR', 10)]
+    assert not list(decode(b'\xFE\x05)#C0')) and not list(decode(b'\x05)#08+2'))
+    subset = {row['name']: row for row in sources if row['member'] == 'awk6.trd' and row['name'].endswith('a')}
+    assert len(subset) == 27
+    hits = []
+    for name, source in subset.items():
+        lines = source['content'].split(b'\r')
+        for line, raw in enumerate(lines, 1):
+            for operation, value in decode(raw):
+                if not 0 <= value <= 255 or bool(value & 8) == (operation == 'AND'):
+                    continue
+                hits.append(dict(file=name, slot=source['slot'], line=line, operation=operation,
+                                 value=value, raw_hex=raw.hex()))
+
+    # В TOOBJ4 старый код адресует четвёртый байт интерфейсной записи.
+    interface = {
+        ('BODYOCURa', 396): ('068c05200683037e2c037d3a0529253131303030303030', 'pointer_group'),
+        ('BODYOCURa', 409): ('068c0529068234', 'pointer_top_block'),
+        ('BODYOCURa', 414): ('068c0529068232', 'pointer_bottom_block'),
+        ('BODYOCURa', 438): ('068c05290682234330', 'pointer_callback_group'),
+        ('DOPPROC a', 860): ('068c05200683037e2c037d3a0529253131303030303030', 'close_group'),
+        ('DOPPROC a', 864): ('068c05200683037e2c037d3a034c3a0529253031313030303030', 'close_inverted_pair'),
+    }
+    for name, preceding in (('BODYOCURa', 394), ('DOPPROC a', 859)):
+        assert subset[name]['content'].split(b'\r')[preceding - 1] == bytes.fromhex('068c053420544f4f424a34')
+    pointer_lines = subset['BODYOCURa']['content'].split(b'\r')
+    assert pointer_lines[436] == bytes.fromhex('068c05200683037e2c03832b3429')
+    assert pointer_lines[398] == pointer_lines[407] == pointer_lines[412] == bytes.fromhex('068c05a9')
+    for hit in hits:
+        match = interface.get((hit['file'], hit['line']))
+        if match:
+            assert hit['raw_hex'] == match[0] and hit['operation'] == 'AND'
+            hit['known_context'] = match[1]
+    assert sum('known_context' in hit for hit in hits) == len(interface)
+
+    setters = [(row['file'], row['line'], row['value']) for row in hits if row['operation'] != 'AND']
+    assert setters == [('CIRCMATHa', 263, 0x1E), ('CIRCMATHa', 483, 0x1E), ('KARTA   a', 586, 0x0A)]
+    with ZipFile(ARCHIVE) as archive:
+        origin, old_map, _ = read_entry(archive.read('awk6.trd'), b'KARTA   C')
+    assert origin == 0xC000
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    karta = next(row for row in manifest['entries'] if row['slot'] == 7)
+    source_map = json.loads((ROOT / 'Tools/Disasm/Reports/SourceMap.json').read_bytes())
+    signatures = (
+        (0xE0F4, 0xE0F2, 'e6e0f61e6f0e013aaddf', 'DrawClippedMapArc.asm'),
+        (0xE25A, 0xE258, 'e6e0f61e6f0e01c9', 'PrepareArcLeftEdge.asm'),
+        (0xC482, 0xC480, '197cee0a67', 'BuildMapSectorTable.asm'),
+    )
+    for (name, line, _), (pc, start, raw, expected_file) in zip(setters, signatures):
+        code = bytes.fromhex(raw)
+        offset = start - origin
+        assert old_map[offset:offset + len(code)] == code
+        physical = karta['offset'] + offset
+        assert disk[physical:physical + len(code)] == code
+        owner, = [row for row in source_map if row['slot'] == 7 and row['offset'] <= offset
+                  and offset + len(code) <= row['offset'] + row['length']]
+        assert owner['path'].endswith('/' + expected_file)
+        hit = next(row for row in hits if (row['file'], row['line']) == (name, line))
+        hit.update(current_PC=pc, current_source=owner['path'], matched_code_hex=raw,
+                   checked_original_disk_offset=physical)
+    return dict(archive_member='awk6.trd', sources_checked=len(subset), hits=hits,
+                cleared_by_AND=sum(row['operation'] == 'AND' for row in hits),
+                known_interface_masks=len(interface), OR_XOR_setting_or_inverting_position3=len(setters),
+                all_OR_XOR_matches_are_map_arithmetic=True, includes_computed_masks=False,
+                source_to_machine_match_required_for_OR_XOR=True)
+
+
 def inspect():
     sources, _, _ = load_sources()
     source = next(row for row in sources
@@ -280,6 +427,8 @@ def inspect():
         archived_binary_status_literal_bit3_set_count=0,
         literal_operations_on_single_bit=literal_operations,
         literal_operations_in_other_assembly_sources=inspect_other_assembly_sources(sources,literal_operations['hits']),
+        literal_operations_in_storm_sources=inspect_storm_literals(),
+        combined_literal_masks_in_awk6=inspect_combined_masks(sources),
         current_bit3_purpose_proved=False, current_bit3_unused_proved=False,
         archived_legend_is_current_binary_specification=False,
         game_instructions_or_resources_modified=False,

@@ -15,7 +15,7 @@ STATIONF 21 код равен 0, три равны 1 и шесть равны 2.
 Три предшествующих байта 94F7..94F9 завершают [таблицу специализации товаров](MarketGeneration.md).
 [Физическая таблица](../Source/Station/Data/CargoLoadScale.asm),
 [сверка](../Tools/Disasm/Reports/CargoLoadScaleClassification.json),
-[трасса чтений](../Tools/Disasm/Reports/UnclassifiedInitialAccesses.json).
+[контроль 30 чтений](../Tools/Disasm/Reports/UnclassifiedInitialAccessesCurrent.json).
 
 Следующие 30 вкладов используют множители с шагом два от 95F1 и коды количества с шагом один от 988E. Последние 14 вкладов берут множители от 9633, а количества от 98F6. Количество декодируется по биту 7. При снятом бите используется исходный байт, при установленном он инвертируется. FF даёт 0, а 80 даёт 127. Произведение вычисляется повторным ADD и DJNZ. Нулевой множитель выполняет 256 сложений и даёт ноль по модулю 256. [Коды количества](WeightFields.md), [второй список](StationTransportTradeTables.md).
 

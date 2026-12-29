@@ -1,4 +1,4 @@
-"""Источник числа скорости в исполняемом выводе одиннадцати описаний D3D.
+"""Источник скорости, тоннажа и веса в исполняемом выводе описаний D3D.
 
 Документация: ../../../Docs/StationTransportTradeTables.md#источник-скорости-при-печати-каталога
 """
@@ -17,6 +17,8 @@ from skoolkit.simutils import PC, SP, get_registers
 TABLE = range(0x9802, 0x9839)
 SPEED_FIELDS = range(0x9805, 0x9839, 5)
 SPEED_LINE = re.compile(b'\r' + 'Скорость '.encode('cp866') + rb'(\d+)(?:\s*\r|\s*\n)')
+OTHER_NUMBERS = {kind: re.compile(b'\r' + title.encode('cp866') + rb' (\d+)(?:\s*\r|\s*\n)')
+                 for kind, title in (('tonnage', 'Тоннаж'), ('weight', 'Вес'))}
 
 
 class PrintMemory(bytearray):
@@ -32,13 +34,14 @@ class PrintMemory(bytearray):
         super().__setitem__(address, value)
 
 
-def print_description(template, selector, index, digits, *, table_mask=0, change_digit=False):
+def print_description(template, selector, index, digits, *, table_mask=0, masked_fields=SPEED_FIELDS,
+                      change_digit=False):
     memory = PrintMemory(template)
     memory.active = False
     memory.events = Counter()
     memory.digits = digits
     memory[0xE146], memory[0xE148] = index, 0
-    for address in SPEED_FIELDS:
+    for address in masked_fields:
         memory[address] ^= table_mask
     if change_digit:
         memory[digits.start] = ord('9') if memory[digits.start] != ord('9') else ord('8')
@@ -56,8 +59,8 @@ def print_description(template, selector, index, digits, *, table_mask=0, change
     assert {address for _, _, address, _ in memory.events} == set(digits)
     screen = bytes(memory[0x4000:0x5B00])
     assert screen != output_before
-    # В сравнении нормализуются только одиннадцать явно изменяемых входных байтов.
-    for address in SPEED_FIELDS:
+    # В сравнении нормализуются только подставленные входные байты.
+    for address in masked_fields:
         memory[address] ^= table_mask
     return dict(registers=list(cpu.registers), ram=bytes(memory), screen=screen,
                 literal=input_digits, accesses=memory.events)
@@ -77,6 +80,7 @@ def inspect():
         template[address] = value
     template[0x7FFE:0x8000] = bytes.fromhex('FF3F')
     rows = []
+    additional_numbers = []
     for selector, count in ((0, 7), (1, 4)):
         for index in range(count):
             start = selected(template, selector, index)
@@ -95,8 +99,31 @@ def inspect():
                              changed_screen_sha256=sha256(modified['screen']).hexdigest(),
                              reads=[dict(PC=pc, address=address, value=value, count=count)
                                     for (_, pc, address, value), count in sorted(original['accesses'].items())]))
+            for kind, pattern in OTHER_NUMBERS.items():
+                matches = list(pattern.finditer(template, start, end))
+                if selector and kind == 'tonnage':
+                    assert not matches
+                    continue
+                quantity, = matches
+                number_digits = range(*quantity.span(1))
+                reference = print_description(template, selector, index, number_digits)
+                assert reference['screen'] == original['screen']
+                assert print_description(template, selector, index, number_digits, table_mask=255,
+                                         masked_fields=TABLE) == reference
+                altered = print_description(template, selector, index, number_digits, change_digit=True)
+                assert altered['screen'] != reference['screen']
+                additional_numbers.append(dict(selector=selector, index=index, kind=kind,
+                    literal=int(reference['literal']), digit_addresses=list(number_digits),
+                    modified_literal=int(altered['literal']),
+                    reads=[dict(PC=pc, address=address, value=value, count=count)
+                           for (_, pc, address, value), count in sorted(reference['accesses'].items())],
+                    changed_screen_sha256=sha256(altered['screen']).hexdigest()))
+    assert len(additional_numbers) == 18
     return dict(passed=True, disk_sha256=sha256(DISK).hexdigest(),
                 d3d_sha256=sha256(raw).hexdigest(), models=rows, print_calls=3 * len(rows),
+                printed_tonnage_and_weight=additional_numbers,
+                additional_print_calls=3 * len(additional_numbers),
+                tonnage_and_weight_unchanged_with_all_55_table_bytes_inverted=True,
                 station_table_byte_addresses_watched=list(TABLE),
                 full_registers_and_RAM_equal_with_inverted_table_speeds=True,
                 every_speed_digit_observed=True, viewport_and_selection_prepared=True,
@@ -107,4 +134,4 @@ if __name__ == '__main__':
     result = inspect()
     report = ROOT / 'Tools/Disasm/Reports/PrintedTransportSpeedVerification.json'
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print(f"{result['print_calls']} печати, все цифры скорости прочитаны из D3D")
+    print(f"{result['print_calls']} печати скорости и {result['additional_print_calls']} печати тоннажа и веса из D3D")

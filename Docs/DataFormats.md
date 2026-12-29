@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | FActionAyFrame | #04 | 110 физических строк девяти потоков и 9 терминаторов, см. [ActionAyStreams](ActionAyStreams.md) |
 | FActionAimPoint | #02 | Физические байты X и Y, см. [сопровождение](ActionAimFollow.md) |
-| FActionRenderNode | #0E | Создаваемый runtime-узел с неизвестными байтами 01 и 02, см. [очередь](ActionRenderQueueInsert.md) |
+| FActionRenderNode | #0E | Узел очереди с пропусками GapAfterNext и GapBeforeMode, см. [сдвиг узла после изменения Next](ActionRenderQueueInsert.md#сдвиг-узла-после-изменения-next) |
 | FRenderPhases | #03 | Три физических фазы и вложенный снимок узла, см. [коэффициенты](ActionRenderCoefficients.md) |
 | FObjectDataPointer | #02 | 128 физических указателей банка 4, см. [OBJECT3D](ActionObjectPointers.md) |
 | FClipProduct | #04 | Четыре физических произведения ACTION внутри разнесённой таблицы, см. [числители](ActionClipProducts.md) |

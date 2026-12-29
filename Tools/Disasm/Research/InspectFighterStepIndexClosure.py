@@ -24,14 +24,21 @@ def code_context():
     assert compare_source(raw, instructions_out=instructions) == (1325, 653)
     operations = dict(instructions)
     for pc, encoding in (
+        (0x4030, 'CD1644 CDE941 CDD240 CD3642 CD5D41'),
+        (0x40D2, 'C9'),
+        (0x4178, '3A5748 47 3AAA48 B8 C2D340'),
+        (0x41F8, 'DD7E05 DDBE06 2030'),
         (0x4211, 'DD770F DD BE 18 D8 DD CB 1D 76'),
         (0x4221, 'DD770F C9 DD7E4F DD7705 AF DD770F C9'),
+        (0x424A, 'DD460F C9'),
         (0x4283, '0600 FE01 CC5842 FE02 CC4E42'),
         (0x428F, 'FE1C CC4A42 FE1D CC4A42 FE1E CC4A42 FE1F CC4A42 FE20 CC4A42 FE21 CC4A42'),
         (0x42D4, '1919 5E23 56E1 19'),
         (0x42DD, 'DD7718 7E23 DD771D 7E23 DD7748 7E23 DD774F'),
         (0x42F1, 'DD7319 DD721A DD700F'),
         (0x4309, 'DD5E0F 1600 CB23 CB12 62 6B 292929 B7 ED52 DD5E19 DD561A 19'),
+        (0x4321, '7E23 DD7710 4E23 4623 E5 DD7150 DD7051'),
+        (0x435E, 'E1 4E23 4623 E5 DD7E14 6F 2600 CD0B44 7D'),
     ):
         opcode = bytes.fromhex(encoding)
         assert pc in operations and raw[pc - 0x4000:pc - 0x4000 + len(opcode)] == opcode
@@ -137,6 +144,94 @@ def closure(groups):
     return reached
 
 
+def inspect_rule_indices(raw, bar, groups, all_pairs, physical_headers):
+    """Индексы с исходными запросами, включая раздельные Request и LoadedAction после поворота."""
+    from InspectFighterActionClosure import inspect as inspect_actions
+    graph = inspect_actions()
+    assert graph['ENGINE_sha256'] == sha256(raw).hexdigest() and graph['BAR_sha256'] == sha256(bar).hexdigest()
+    assert graph['keyboard_and_all_byte_graphs_equal']
+    choices, turns = defaultdict(set), set()
+    for edge in graph['edges']:
+        if edge['kind'] in ('first_matching_rule', 'no_match'):
+            choices[edge['source']].add(edge['target'])
+        elif edge['kind'] == 'immediate_turn_request':
+            assert edge['target'] == 0x22
+            turns.add(edge['source'])
+    assert turns == {0, 1, 2, 4, 9, 11} and choices[0x22] == {0x22}
+    incoming = {(a, b) for a in choices for b in choices[a] if a != b and b in KEEP_INDEX}
+    assert incoming == {(3, 28), (3, 31), (7, 29), (7, 32), (8, 30), (8, 33)}
+    assert all(g['next_action'] not in KEEP_INDEX for g in groups)
+    # Перед опросом первой пары бойцов уже применена нулевая группа.
+    pending = deque([(0, 0, 0)])
+    visited, applied = set(), set()
+    while pending:
+        request, loaded, index = state = pending.popleft()
+        if state in visited:
+            continue
+        visited.add(state)
+        assert request == loaded or request == 0x22 and loaded in turns
+        group = groups[loaded]
+        for selected in choices[request]:
+            if selected != loaded:
+                # При смене заявки AdvanceFighterStep пропускает продвижение прежнего шага.
+                action, step = selected, load_index(loaded, index, selected)
+            elif index + 1 < group['count']:
+                action, step = loaded, index + 1
+            elif group['flags'] & 64:
+                action, step = loaded, group['repeat']
+            else:
+                action, step = group['next_action'], 0
+            # Ожидание задержки оставляет ту же пару и не добавляет индексов.
+            applied.add((action, step))
+            pending.append((action, action, step))
+            if action in turns:
+                pending.append((0x22, action, step))
+    assert len(applied) == 209 and applied < all_pairs
+    assert all_pairs - applied == {(a, n) for a in (29, 30, 32, 33) for n in range(13, 17)}
+    # Сопоставляем все 14 читаемых позиций с реальными вторыми байтами 37 заголовков.
+    flags = {p + 1 for p in physical_headers}
+    assert len(flags) == 37
+    overlaps = []
+    for action, index in sorted(all_pairs):
+        first = groups[action]['offset'] + 4 + 14 * index
+        for pos in sorted(flags.intersection(range(first, first + 14))):
+            assert pos - first in (1, 5) and bar[pos] == 0 and bar[pos+1] == 0
+            owner, = [g['action'] for g in groups if g['offset'] + 1 == pos]
+            overlaps.append(dict(action=action, index=index, step_start=first, header_action=owner,
+                                 flags_offset=pos, original_word=int.from_bytes(bar[pos:pos+2], 'little'),
+                                 step_field='MoveX' if pos == first+1 else 'DrawX',
+                                 read_PC=0x4326 if pos == first+1 else 0x435F,
+                                 allowed_by_rule_graph=(action, index) in applied))
+    active = {(r['action'], r['index']): r for r in overlaps if r['allowed_by_rule_graph']}
+    assert set(active) == {(a, groups[a]['count']) for a in KEEP_INDEX}
+    assert all(r['step_field'] == 'MoveX' and r['header_action'] == r['action']+1 for r in active.values())
+    assert len(overlaps) == 7 and overlaps[-1]['flags_offset'] == 0x0BF3
+    assert not overlaps[-1]['allowed_by_rule_graph'] and overlaps[-1]['step_field'] == 'DrawX'
+    # Проверяем, какие локальные сочетания подтверждены уже записанным опросом портов.
+    evidence = (ROOT / 'Tools/Disasm/Reports/ArchivePreservedFrameKeyboardBoundaryVerification.json').read_bytes()
+    previous = json.loads(evidence)
+    assert previous['passed'] and previous['keyboard_port_scan_executed']
+    assert previous['original_engine_sha256'] == graph['ENGINE_sha256']
+    assert previous['original_BAR_sha256'] == graph['BAR_sha256']
+    source = ROOT / 'Tools/Disasm/Research/InspectArchiveFighterUnknownFields.py'
+    assert sha256(source.read_bytes()).hexdigest() == previous['source_script_sha256']
+    matches = defaultdict(int)
+    for row in previous['boundary_cases']:
+        pair = row['target_action'], row['preserved_index']
+        assert (row['source_action'], pair[0]) in incoming
+        start = active[pair]['step_start']
+        assert row['BAR_read_offset'] == start and row['reads_following_group_header']
+        assert bytes.fromhex(row['bytes_interpreted_as_step']) == bar[start:start+14]
+        matches[pair, row['record']] += 1
+    assert matches == {(pair, base): 2 for pair in active for base in (0x4842, 0x4895)}
+    return dict(request_loaded_index_states=len(visited), applied_pairs=len(applied),
+                active_transitions=sorted(incoming), pairs_excluded_by_rules=sorted(all_pairs-applied),
+                header_flag_aliases=overlaps, original_request_pairs=graph['input_pairs'],
+                keyboard_evidence_sha256=sha256(evidence).hexdigest(), matched_keyboard_cases=sum(matches.values()),
+                keyboard_evidence_reexecuted=False, all_keyboard_sequences_proven_realizable=False,
+                intact_rules_and_frame_order_required=True, raster_or_external_writes_covered=False)
+
+
 def inspect():
     raw, physical_fighters, operations = code_context()
     bar = payload(39)
@@ -171,7 +266,9 @@ def inspect():
     assert preceding['offset'] + 4 + 14 * preceding['count'] == ORPHAN.start
     assert preceding['count'] == 2 and checked[11] == [0, 1]
     pointer_evidence=inspect_unindexed_group_pointers(raw,bar,operations,groups,physical_fighters)
+    rule_indices = inspect_rule_indices(raw, bar, action_groups, reached, group_by_offset)
     return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                original_rule_indices=rule_indices,
                 archive_engine_sha256=sha256(raw).hexdigest(), BAR_sha256=sha256(bar).hexdigest(),
                 physical_fighters=physical_fighters, pairs=len(reached), header_pointer_count=len(pointers),
                 groups=[row | dict(indices=checked[row['action']]) for row in action_groups],
@@ -187,4 +284,4 @@ if __name__ == '__main__':
     result = inspect()
     report = ROOT / 'Tools/Disasm/Reports/FighterStepIndexClosureInspection.json'
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print('Проверены 225 пар действия и шага, окно группы #04DC счётчиком не выбирается')
+    print('Проверены 225 пар действия и шага, 209 допускаются правилами, 6 читают RepeatFlags как часть MoveX')

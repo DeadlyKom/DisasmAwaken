@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from PreviewModelGroups import records
+
 ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / 'Tools/Disasm/Reports'
 
@@ -60,6 +62,32 @@ def walk(code):
         pack_states=sorted(packed), seed_predecessors=sorted(incoming[0xED07]))
 
 
+def catalog_flag_domain(code, d3d):
+    """Обе ветви выбора для каждой физической пары каталога."""
+    first, end = 0xD000, 0xD02C
+    assert [(pc, code[pc]['operation']) for pc in code if 0xED2B <= pc <= 0xED41] == [
+        (0xED2B, 'CP #1F'), (0xED2D, 'LD A,(#CEFB)'), (0xED30, 'JP P,#ED38'),
+        (0xED33, 'ADD A,#02'), (0xED35, 'LD (#CEFB),A'), (0xED38, 'LD H,#D0'),
+        (0xED3A, 'LD A,(#CEFB)'), (0xED3D, 'LD L,A'), (0xED3E, 'LD SP,HL'),
+        (0xED3F, 'POP HL'), (0xED40, 'LD SP,HL'), (0xED41, 'POP BC')]
+    pairs = []
+    values = set()
+    for offset in range(0, end - first, 4):
+        choices = []
+        for high_range, delta in (([0, 30], 2), ([31, 127], 0)):
+            selected = offset + delta
+            model = records(d3d, selected)
+            flags = [one_axis | (model['scale_flags'] & 0x80) for one_axis in (0, 1)]
+            values.update(flags)
+            choices.append(dict(third_result_high_range=high_range, pointer_address=first + selected,
+                model_address=model['pointer'], raw_header=[model['size'], model['scale_flags']],
+                flags_by_one_axis=flags))
+        assert choices[0]['model_address'] == choices[1]['model_address']
+        pairs.append(dict(pair_offset=offset, choices=choices))
+    return dict(pairs=pairs, flags=sorted(values),
+                unique_headers=len({choice['model_address'] for pair in pairs for choice in pair['choices']}))
+
+
 def inspect():
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -84,6 +112,15 @@ def inspect():
         assert evidence['original_disk_sha256'] == manifest['sha256']
         dependencies[name] = sha256(raw).hexdigest()
     proof = walk(code)
+    d3d = disk[entry['offset']:entry['offset'] + entry['length']]
+    catalog = catalog_flag_domain(code, d3d)
+    assert catalog['flags'] == [0, 1] and catalog['unique_headers'] == 10
+    changed_d3d = bytearray(d3d)
+    first_header = catalog['pairs'][0]['choices'][0]['model_address']
+    changed_d3d[first_header - 0xC000 + 1] |= 0x80
+    control = catalog_flag_domain(code, changed_d3d)
+    assert control['flags'] == [0, 1, 128, 129]
+    assert all(choice['flags_by_one_axis'] == [128, 129] for choice in control['pairs'][0]['choices'])
     rejected = 0
     for pc in (0xED04, 0xED45):
         changed = dict(code)
@@ -97,6 +134,7 @@ def inspect():
     return dict(passed=True, producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'], control_flow_sha256=sha256(flow_raw).hexdigest(),
         dependency_report_sha256=dependencies, proof=proof, permitted_built_Flags=[0, 1, 128, 129],
+        original_catalog=catalog, catalog_header_bit7_control_detected=True,
         every_reached_new_node_pack_requires_seed_then_header_join=True,
         TransformPreviewCoords_returns_to_saved_IY_and_preserves_Flags_required=True,
         original_code_saved_SP_nonoverlap_and_local_write_domain_preconditions_required=True,

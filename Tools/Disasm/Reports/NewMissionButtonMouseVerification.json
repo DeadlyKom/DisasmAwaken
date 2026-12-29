@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "eab85be088ce2158ed98c905d54f941dd4b309366a7962920eb67e11b9e93dda",
+  "producer_sha256": "58a2fad0b2e4741c739d4ea48867af14ed936d628ae239c5363812db6eeab216",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "ROM_sha256": {
     "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
@@ -1020,6 +1020,31 @@
         "predicted_required_tonnage": 9,
         "predicted_distance": 57,
         "generated_offer_matches_formula": true,
+        "distance_context": {
+          "addresses": [
+            39175,
+            39176,
+            39177
+          ],
+          "before": [
+            0,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            57,
+            0
+          ],
+          "events": [
+            [
+              4,
+              "write",
+              39176,
+              59440
+            ]
+          ]
+        },
         "events": [
           {
             "stage": 4,
@@ -1263,6 +1288,31 @@
         "predicted_required_tonnage": 8,
         "predicted_distance": 55,
         "generated_offer_matches_formula": true,
+        "distance_context": {
+          "addresses": [
+            39175,
+            39176,
+            39177
+          ],
+          "before": [
+            0,
+            57,
+            0
+          ],
+          "after": [
+            0,
+            55,
+            0
+          ],
+          "events": [
+            [
+              4,
+              "write",
+              39176,
+              59440
+            ]
+          ]
+        },
         "events": [
           {
             "stage": 4,
@@ -1417,21 +1467,21 @@
       "profiles": [
         {
           "upper_bank": 0,
-          "isolated_CPU_operations": 32,
-          "observed_reads": 16,
-          "observed_writes": 16
+          "isolated_CPU_operations": 38,
+          "observed_reads": 19,
+          "observed_writes": 19
         },
         {
           "upper_bank": 1,
-          "isolated_CPU_operations": 32,
-          "observed_reads": 16,
-          "observed_writes": 16
+          "isolated_CPU_operations": 38,
+          "observed_reads": 19,
+          "observed_writes": 19
         },
         {
           "upper_bank": 2,
-          "isolated_CPU_operations": 32,
-          "observed_reads": 16,
-          "observed_writes": 16
+          "isolated_CPU_operations": 38,
+          "observed_reads": 19,
+          "observed_writes": 19
         }
       ]
     }

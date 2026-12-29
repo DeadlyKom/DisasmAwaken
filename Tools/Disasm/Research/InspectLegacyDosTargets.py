@@ -47,7 +47,7 @@ def inspect():
             assert previous['offset'] + len(bytes.fromhex(previous['hex'])) == row['offset']
             calls.append(dict(phase=group['name'], PC=row['address'], setter_PC=previous['address'],
                               target=int(setter[1], 16), operation=row['operation']))
-    assert checked == 50957
+    assert checked == 50959
     assert [(row['PC'], row['target']) for row in calls] == [
         (0x5E59, 0x2F55), (0x5E91, 0x3FE5), (0x5EA3, 0x2740), (0x5EC9, 0x2F59)]
     control = next(group for group in flow if group['name'] == 'Controls')

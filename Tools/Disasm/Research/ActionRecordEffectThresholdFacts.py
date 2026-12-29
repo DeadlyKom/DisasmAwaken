@@ -30,6 +30,7 @@ CONTRACTS = {('Action',0xF792): (
     ],
     [
         'при LinkedIndex, отличном от 1A, выбирается OtherLinkLimit, поле 02 ApplyParameterSet записывает операнд F798',
+        'после Q у достигнутой ракеты Phase2OrTarget=1A и LinkedIndex=0, [применение порога OtherLinkLimit](../../Docs/ActionAntimissileCommand.md#клавиша-q-против-ракеты-персонажа)',
         'при LinkedIndex=1A и сброшенном бите 3 выбирается Link1ABaseLimit, поле 00 пишет операнд F79C',
         'при LinkedIndex=1A и установленном бите 3 наличие PS1 выбирает 1E, иначе наличие PS2 выбирает 3C, иначе 14',
         'любой байт оборудования, отличный от FF, считается наличием, PS1 имеет приоритет над PS2',

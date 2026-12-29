@@ -1,51 +1,29 @@
 {
   "passed": true,
   "method": "physical_range_integrity_and_registered_region_and_fixed_window_literal_candidates",
-  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
-  "ranges": 56,
-  "unclassified_bytes": 4713,
+  "source_map_sha256": "1fc6783f975a5b59d9e3f7f33f8b82e1cb6a0c8de117a73eade65b974448a7bd",
+  "ranges": 42,
+  "unclassified_bytes": 3319,
   "entries": [
     {
       "slot": 4,
-      "offset": 38132,
-      "length": 2828,
-      "path": "Source/Resources/04_STATIONF/Unclassified94F4_A000.bin",
-      "sha256": "f1aa62389348c6f25dd117b86e2767bfae481c4c78d575deeca6bbc625375575",
+      "offset": 39512,
+      "length": 1448,
+      "path": "Source/Resources/04_STATIONF/Unclassified9A58_A000.bin",
+      "sha256": "95438055654ed142a4bfe12fe65ff5fa5bdcb318fe4ae29bc1ec2a58366fedc6",
       "kind": "unclassified",
       "origin": null,
       "runtime_contexts": [
         {
           "region": "Station",
-          "file_offset": 38132,
-          "length": 2828,
-          "start_address": 62708,
+          "file_offset": 39512,
+          "length": 1448,
+          "start_address": 64088,
           "end_exclusive": 65536,
           "bank_context_not_added_by_this_check": true
         }
       ],
       "candidate_literal_references": [
-        {
-          "address": 25475,
-          "slot": 4,
-          "offset": 1583,
-          "operation": "LD (#F544),A",
-          "function_path": "Source/Station/TogglePreviewFaceFill.asm",
-          "region": "Station",
-          "literal": 62788,
-          "candidate_target_offset": 38212,
-          "use_context": "d3d_bank4"
-        },
-        {
-          "address": 25478,
-          "slot": 4,
-          "offset": 1586,
-          "operation": "LD (#F548),A",
-          "function_path": "Source/Station/TogglePreviewFaceFill.asm",
-          "region": "Station",
-          "literal": 62792,
-          "candidate_target_offset": 38216,
-          "use_context": "d3d_bank4"
-        },
         {
           "address": 26049,
           "slot": 4,
@@ -168,10 +146,51 @@
           "use_context": "numeric_value"
         }
       ],
-      "candidate_reference_count": 13,
+      "candidate_reference_count": 11,
       "semantic_purpose_proved": false,
-      "original_disk_offset": 123636,
+      "original_disk_offset": 125016,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 1448,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 30,
+          "sector": 9,
+          "byte_offset": 88,
+          "length": 168
+        },
+        {
+          "track": 30,
+          "sector": 10,
+          "byte_offset": 0,
+          "length": 256
+        },
+        {
+          "track": 30,
+          "sector": 11,
+          "byte_offset": 0,
+          "length": 256
+        },
+        {
+          "track": 30,
+          "sector": 12,
+          "byte_offset": 0,
+          "length": 256
+        },
+        {
+          "track": 30,
+          "sector": 13,
+          "byte_offset": 0,
+          "length": 256
+        },
+        {
+          "track": 30,
+          "sector": 14,
+          "byte_offset": 0,
+          "length": 256
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -266,6 +285,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 277119,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 95,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 11,
+          "byte_offset": 127,
+          "length": 95
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -305,6 +335,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 275752,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 56,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 6,
+          "byte_offset": 40,
+          "length": 56
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -344,6 +385,23 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276955,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 38,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 219,
+          "length": 37
+        },
+        {
+          "track": 67,
+          "sector": 11,
+          "byte_offset": 0,
+          "length": 1
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -371,6 +429,35 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 275809,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 672,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 6,
+          "byte_offset": 97,
+          "length": 159
+        },
+        {
+          "track": 67,
+          "sector": 7,
+          "byte_offset": 0,
+          "length": 256
+        },
+        {
+          "track": 67,
+          "sector": 8,
+          "byte_offset": 0,
+          "length": 256
+        },
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 0,
+          "length": 1
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -398,6 +485,29 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 275302,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 443,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 4,
+          "byte_offset": 102,
+          "length": 154
+        },
+        {
+          "track": 67,
+          "sector": 5,
+          "byte_offset": 0,
+          "length": 256
+        },
+        {
+          "track": 67,
+          "sector": 6,
+          "byte_offset": 0,
+          "length": 33
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -425,6 +535,23 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276703,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 69,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 223,
+          "length": 33
+        },
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 0,
+          "length": 36
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -452,6 +579,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 277062,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 56,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 11,
+          "byte_offset": 70,
+          "length": 56
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -479,6 +617,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276779,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 52,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 43,
+          "length": 52
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -506,6 +655,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 277012,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 43,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 11,
+          "byte_offset": 20,
+          "length": 43
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -533,6 +693,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276501,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 40,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 21,
+          "length": 40
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -560,6 +731,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276668,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 34,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 188,
+          "length": 34
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -587,6 +769,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276895,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 31,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 159,
+          "length": 31
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -614,6 +807,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276611,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 25,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 131,
+          "length": 25
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -641,6 +845,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276838,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 25,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 102,
+          "length": 25
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -668,6 +883,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276580,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 24,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 100,
+          "length": 24
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -695,6 +921,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276870,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 24,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 134,
+          "length": 24
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -722,6 +959,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276927,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 21,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 191,
+          "length": 21
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -749,6 +997,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276558,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 15,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 78,
+          "length": 15
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -776,6 +1035,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276652,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 15,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 172,
+          "length": 15
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -803,6 +1073,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 277000,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 11,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 11,
+          "byte_offset": 8,
+          "length": 11
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -830,6 +1111,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276548,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 9,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 68,
+          "length": 9
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -857,6 +1149,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 275746,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 6,
+          "byte_offset": 34,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -884,6 +1187,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276495,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 15,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -911,6 +1225,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276574,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 94,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -938,6 +1263,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276605,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 125,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -965,6 +1301,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276640,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 160,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -992,6 +1339,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276646,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 166,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1019,6 +1377,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276773,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 37,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1046,6 +1415,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276864,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 128,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1073,6 +1453,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276949,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 213,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1100,6 +1491,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276994,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 5,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 11,
+          "byte_offset": 2,
+          "length": 5
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1127,6 +1529,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 277057,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 4,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 11,
+          "byte_offset": 65,
+          "length": 4
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1154,6 +1567,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276491,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 3,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 11,
+          "length": 3
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1181,6 +1605,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276832,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 3,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 96,
+          "length": 3
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1208,6 +1643,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276482,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 2,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 2,
+          "length": 2
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1235,6 +1681,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276485,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 2,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 5,
+          "length": 2
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1262,6 +1719,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276488,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 2,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 8,
+          "length": 2
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1289,6 +1757,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276542,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 2,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 62,
+          "length": 2
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1316,6 +1795,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276545,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 2,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 65,
+          "length": 2
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1343,276 +1833,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276637,
       "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 4,
-      "offset": 14599,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/04_STATIONF/Unclassified3907_3908.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 2,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
         {
-          "region": "Station",
-          "file_offset": 14599,
-          "length": 1,
-          "start_address": 39175,
-          "end_exclusive": 39176,
-          "bank_context_not_added_by_this_check": true
+          "track": 67,
+          "sector": 9,
+          "byte_offset": 157,
+          "length": 2
         }
       ],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 100103,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 4,
-      "offset": 14601,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/04_STATIONF/Unclassified3909_390A.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [
-        {
-          "region": "Station",
-          "file_offset": 14601,
-          "length": 1,
-          "start_address": 39177,
-          "end_exclusive": 39178,
-          "bank_context_not_added_by_this_check": true
-        }
-      ],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 100105,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 11,
-      "offset": 204,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/11_SAVE1/Unclassified00CC_00CD.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 233420,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 11,
-      "offset": 206,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/11_SAVE1/Unclassified00CE_00CF.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 233422,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 12,
-      "offset": 204,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/12_SAVE2/Unclassified00CC_00CD.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 233932,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 12,
-      "offset": 206,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/12_SAVE2/Unclassified00CE_00CF.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 233934,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 13,
-      "offset": 204,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/13_SAVE3/Unclassified00CC_00CD.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 234444,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 13,
-      "offset": 206,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/13_SAVE3/Unclassified00CE_00CF.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 234446,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 14,
-      "offset": 204,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/14_SAVE4/Unclassified00CC_00CD.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 234956,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 14,
-      "offset": 206,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/14_SAVE4/Unclassified00CE_00CF.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 234958,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 15,
-      "offset": 204,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/15_SAVE5/Unclassified00CC_00CD.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 235468,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 15,
-      "offset": 206,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/15_SAVE5/Unclassified00CE_00CF.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 235470,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 16,
-      "offset": 204,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/16_SAVE0/Unclassified00CC_00CD.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 235980,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 16,
-      "offset": 206,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/16_SAVE0/Unclassified00CE_00CF.bin",
-      "origin": null,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 235982,
-      "original_disk_bytes_matched": true,
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1640,6 +1871,17 @@
       "semantic_purpose_proved": false,
       "original_disk_offset": 276836,
       "original_disk_bytes_matched": true,
+      "catalogue_logical_length": 40960,
+      "logical_file_bytes": 1,
+      "allocated_suffix_bytes": 0,
+      "original_sector_slices": [
+        {
+          "track": 67,
+          "sector": 10,
+          "byte_offset": 100,
+          "length": 1
+        }
+      ],
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
@@ -1653,8 +1895,8 @@
   "assembly_executed": false,
   "native_execution": false,
   "byte_contents": {
-    "all_zero_ranges": 56,
-    "all_zero_range_bytes": 4713,
+    "all_zero_ranges": 42,
+    "all_zero_range_bytes": 3319,
     "ranges_containing_nonzero_bytes": 0,
     "mixed_or_nonzero_range_bytes": 0,
     "nonzero_bytes": 0,
@@ -1665,6 +1907,12 @@
     "semantic_classification_changed": false
   },
   "object_table_alignment_classified": true,
+  "catalogue_storage": {
+    "logical_file_bytes": 3319,
+    "allocated_suffix_bytes": 0,
+    "distinct_sectors": 14,
+    "reported_sector_numbers_one_based": true
+  },
   "action_tail_contiguous_copy_destinations": {
     "sites_checked": 21,
     "action_tail_bytes": 1871,
@@ -2386,8 +2634,112 @@
     "preserved_code_and_no_external_interference_required": true,
     "stack_and_other_accesses_checked": false
   },
+  "classified_equipment_copies": {
+    "records": [
+      {
+        "save_offset": 204,
+        "station_address": 39175,
+        "original_byte": 0,
+        "copies": [
+          {
+            "slot": 4,
+            "file": "STATIONF",
+            "file_offset": 14599,
+            "disk_offset": 100103
+          },
+          {
+            "slot": 11,
+            "file": "SAVE1",
+            "file_offset": 204,
+            "disk_offset": 233420
+          },
+          {
+            "slot": 12,
+            "file": "SAVE2",
+            "file_offset": 204,
+            "disk_offset": 233932
+          },
+          {
+            "slot": 13,
+            "file": "SAVE3",
+            "file_offset": 204,
+            "disk_offset": 234444
+          },
+          {
+            "slot": 14,
+            "file": "SAVE4",
+            "file_offset": 204,
+            "disk_offset": 234956
+          },
+          {
+            "slot": 15,
+            "file": "SAVE5",
+            "file_offset": 204,
+            "disk_offset": 235468
+          },
+          {
+            "slot": 16,
+            "file": "SAVE0",
+            "file_offset": 204,
+            "disk_offset": 235980
+          }
+        ]
+      },
+      {
+        "save_offset": 206,
+        "station_address": 39177,
+        "original_byte": 0,
+        "copies": [
+          {
+            "slot": 4,
+            "file": "STATIONF",
+            "file_offset": 14601,
+            "disk_offset": 100105
+          },
+          {
+            "slot": 11,
+            "file": "SAVE1",
+            "file_offset": 206,
+            "disk_offset": 233422
+          },
+          {
+            "slot": 12,
+            "file": "SAVE2",
+            "file_offset": 206,
+            "disk_offset": 233934
+          },
+          {
+            "slot": 13,
+            "file": "SAVE3",
+            "file_offset": 206,
+            "disk_offset": 234446
+          },
+          {
+            "slot": 14,
+            "file": "SAVE4",
+            "file_offset": 206,
+            "disk_offset": 234958
+          },
+          {
+            "slot": 15,
+            "file": "SAVE5",
+            "file_offset": 206,
+            "disk_offset": 235470
+          },
+          {
+            "slot": 16,
+            "file": "SAVE0",
+            "file_offset": 206,
+            "disk_offset": 235982
+          }
+        ]
+      }
+    ],
+    "physical_ranges": 14,
+    "station_save_layout_offset": 14395,
+    "original_field_consumers_proved": false
+  },
   "literal_use_contexts": {
-    "d3d_bank4": 2,
     "io_port": 4,
     "numeric_value": 14,
     "voxel_bank3": 1

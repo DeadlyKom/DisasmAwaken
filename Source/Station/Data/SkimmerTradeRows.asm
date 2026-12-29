@@ -8,7 +8,7 @@
                 ; коды 0..3 выбирают LoadAddend, FF пропускает добавку, прочие вычисленные потребители ListedSpeed не исключены.
                 assert $ == #9825
                 ; -----------------------------------------
-                ; исходная физическая запись Skimmer0
+                ; строка каталога 0, Фервест
 Skimmer0:       FStationSkimmerTradeRow {
                     #00,                                                        ; TableTonnage, тоннаж из CNSK, Entry читателя Capacity при индексах 7..10 читает это поле, штатная роль не установлена
                     #7530,                                                      ; PriceField, слово свойства c второго набора, сценарий покупки отсутствует
@@ -16,7 +16,7 @@ Skimmer0:       FStationSkimmerTradeRow {
                     #05                                                         ; LoadAddend, свойство v и добавка в ComputeWeightedLoad
                 }
                 ; -----------------------------------------
-                ; исходная физическая запись Skimmer1
+                ; строка каталога 1, Кридон
 Skimmer1:       FStationSkimmerTradeRow {
                     #00,                                                        ; TableTonnage, тоннаж из CNSK, Entry читателя Capacity при индексах 7..10 читает это поле, штатная роль не установлена
                     #6978,                                                      ; PriceField, слово свойства c второго набора, сценарий покупки отсутствует
@@ -24,7 +24,7 @@ Skimmer1:       FStationSkimmerTradeRow {
                     #04                                                         ; LoadAddend, свойство v и добавка в ComputeWeightedLoad
                 }
                 ; -----------------------------------------
-                ; исходная физическая запись Skimmer2
+                ; строка каталога 2, Протос
 Skimmer2:       FStationSkimmerTradeRow {
                     #00,                                                        ; TableTonnage, тоннаж из CNSK, Entry читателя Capacity при индексах 7..10 читает это поле, штатная роль не установлена
                     #5DC0,                                                      ; PriceField, слово свойства c второго набора, сценарий покупки отсутствует
@@ -32,7 +32,7 @@ Skimmer2:       FStationSkimmerTradeRow {
                     #03                                                         ; LoadAddend, свойство v и добавка в ComputeWeightedLoad
                 }
                 ; -----------------------------------------
-                ; исходная физическая запись Skimmer3
+                ; строка каталога 3, Алгол
 Skimmer3:       FStationSkimmerTradeRow {
                     #00,                                                        ; TableTonnage, тоннаж из CNSK, Entry читателя Capacity при индексах 7..10 читает это поле, штатная роль не установлена
                     #4650,                                                      ; PriceField, слово свойства c второго набора, сценарий покупки отсутствует

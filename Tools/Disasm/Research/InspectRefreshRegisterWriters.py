@@ -192,7 +192,7 @@ def main():
                 writers.append(dict(region=region['name'], address=row['address'],
                                     slot=row['slot'], file_offset=row['offset']))
             checked += 1
-    assert not writers and checked == 50957
+    assert not writers and checked == 50959
     roms = []
     # Поиск во всех байтах выбранных ROM, совпадение в общем случае ещё не является точкой исполнения.
     for path in (Path(ROM48), *(Path(value) for value in ROM128),
@@ -238,7 +238,7 @@ def main():
         native_execution=False, assembly_executed=False)
     (reports / 'RefreshRegisterWritersInspection.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('50957 original instructions, no registered LD R,A, 256 R restores, 512 C=0E dispatch cases passed')
+    print(f'{checked} original instructions, no registered LD R,A, 256 R restores, 512 C=0E dispatch cases passed')
 
 
 if __name__ == '__main__':

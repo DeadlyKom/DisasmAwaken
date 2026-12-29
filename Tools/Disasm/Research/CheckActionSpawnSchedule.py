@@ -43,7 +43,7 @@ def inspect_target_index_direct_writers(flow, disk, entries, flat):
             overlaps=[dict(address=(address+byte)&65535,record_index=fields[(address+byte)&65535])
                 for byte in range(width) if ((address+byte)&65535) in fields]
             if overlaps:absolute.append(dict(region=phase['name'],instruction=row,overlaps=overlaps))
-    assert checked==50957 and stores==2514
+    assert checked==50959 and stores==2514
     assert {(row['region'],row['instruction']['address']) for row in indexed}=={
         ('Action',0x7DC1),('Action',0xF0BE)}
     assert {row['instruction']['address'] for row in absolute}=={

@@ -1,0 +1,791 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "shared_stores": {
+    "slots": [
+      17,
+      19
+    ],
+    "instruction_count_per_copy": 4319,
+    "store_sites_per_copy": {
+      "absolute_data": 211,
+      "implicit_stack": 256,
+      "indirect_data": 93,
+      "stack_exchange": 1
+    },
+    "domains_report_sha256": "db5461f4051f28c12475363a2ae44bcf4fe5290eadb2a448aa53447056645c20",
+    "direct_writers": {
+      "52995": [
+        49153,
+        51523
+      ],
+      "52999": [
+        49159
+      ]
+    },
+    "SET_sites": {
+      "49298": 0,
+      "49324": 1,
+      "49350": 2,
+      "49376": 3,
+      "49693": 0,
+      "49728": 0,
+      "49750": 0,
+      "49797": 0,
+      "49822": 1,
+      "49862": 1,
+      "49889": 1,
+      "49920": 1,
+      "50054": 2,
+      "50073": 2,
+      "50114": 2,
+      "50151": 2,
+      "50183": 3,
+      "50211": 3,
+      "50270": 3,
+      "50286": 3
+    },
+    "disjoint_indirect_under_original_contracts": {
+      "9000..90FF": 22,
+      "8000..96FF": 33,
+      "explicit_90xx": 4,
+      "8000..9FFF": 8,
+      "8E00..8EFF": 5
+    },
+    "separate_internal_entry_without_pointer_bound": [
+      53696
+    ],
+    "stack": {
+      "clear_range_inclusive": [
+        32768,
+        35839
+      ],
+      "polygon_scratch": {
+        "entry": 53801,
+        "initial_SP": 65504,
+        "stop_before_restore": 53859,
+        "visited_PC_SP_states": 557,
+        "SP_values": [
+          65502,
+          65504
+        ],
+        "PUSH_sites": [
+          53875,
+          54190
+        ],
+        "POP_sites": [
+          54006,
+          54035,
+          54052,
+          54147,
+          54178,
+          54325,
+          54353,
+          54369,
+          54463,
+          54526
+        ],
+        "implicit_stack_write_addresses": [
+          65502,
+          65503
+        ],
+        "implicit_stack_read_addresses": [
+          65502,
+          65503
+        ],
+        "all_restore_entries_have_SP": 65504,
+        "RowBranch_values": [
+          54,
+          59,
+          69
+        ],
+        "RowBranch_targets": [
+          53859,
+          53864,
+          53874
+        ],
+        "span_targets": [
+          53698,
+          53700,
+          53702,
+          53704,
+          53706,
+          53708,
+          53710,
+          53712,
+          53714,
+          53716,
+          53718,
+          53720,
+          53722,
+          53724,
+          53726,
+          53728,
+          53730,
+          53732,
+          53734,
+          53736,
+          53738,
+          53740,
+          53742,
+          53744,
+          53746,
+          53748,
+          53750,
+          53752,
+          53754,
+          53756,
+          53758
+        ],
+        "scope": "original_registered_instructions_with_valid_SMC_targets_and_no_IRQ",
+        "all_data_pointer_accesses_or_runtime_opcodes_proved": false
+      },
+      "projection_range_inclusive": [
+        36348,
+        36641
+      ],
+      "work_PUSH_sites": [
+        53526,
+        53527,
+        53528,
+        53529,
+        53530,
+        53531,
+        53532,
+        53533,
+        53534,
+        53535,
+        53536,
+        53537,
+        53538,
+        53539,
+        53540,
+        53541,
+        53875,
+        54190,
+        55722,
+        56215,
+        56224,
+        56232,
+        56235,
+        56245
+      ],
+      "ordinary_stack_sites": 233,
+      "separate_caller_stack_required": true,
+      "projection_two_push_contract_required": true
+    },
+    "CornerBlock_domain": [
+      0,
+      1
+    ],
+    "SeenFlags_upper_bound_set": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "all_combinations_observed": false,
+    "normal_entry_and_no_IRQ_required": true,
+    "unrelated_writers_and_other_phases_excluded": false
+  },
+  "outer_stores": {
+    "outer_instruction_count": 7981,
+    "store_sites": {
+      "indirect_data": 58,
+      "block_data": 54,
+      "implicit_stack": 615,
+      "absolute_data": 558,
+      "indexed": 377
+    },
+    "input_sha256": {
+      "ActionIndexedStoreInventory": "2478e82d05521753fab0fef10f57610dd19332107e5887d29715d38ca5971a4c",
+      "ActionPointerStores": "fd5f5843277c62add3891a61e2d49020b6fed47b331dfe6ee704d1bed9362bf5",
+      "FlightBlockWrites": "2035614676720c655eeea63e1a92b75aa79575b0a0055d829f4ff44ec25469e6"
+    },
+    "numeric_overlap_before_bank_check": [
+      [
+        "Action",
+        43836
+      ],
+      [
+        "Action",
+        43871
+      ],
+      [
+        "Action",
+        43968
+      ],
+      [
+        "Action",
+        43993
+      ],
+      [
+        "Action",
+        44000
+      ],
+      [
+        "Action",
+        44043
+      ],
+      [
+        "Action",
+        44045
+      ],
+      [
+        "Action",
+        44082
+      ],
+      [
+        "ActionBoot",
+        24597
+      ]
+    ],
+    "unlocked_boot_clear_bank": 7,
+    "panel": {
+      "packed_bytes": 1463,
+      "reads": 9,
+      "TRDOS_writes": [],
+      "unpack_writes": [
+        [
+          43968,
+          6,
+          52995,
+          255
+        ],
+        [
+          43968,
+          6,
+          52999,
+          255
+        ]
+      ],
+      "addresses": [
+        52995,
+        52999
+      ],
+      "panel_values": [
+        255,
+        255
+      ],
+      "bank0_sha256_before_and_after": "2cff93d5df170bff3e4d354808d736722fc086a4ac0f143775a626418a71d12b",
+      "bank6_SCREEN_matches_decoder": true,
+      "start": 16908,
+      "stop": 16946,
+      "original_DOS_executed": true,
+      "FDC_modelled": true,
+      "IRQ_delivered": false
+    },
+    "indexed_record_formula": {
+      "CF03": {
+        "offset": 3,
+        "sites": 13,
+        "numerical_index": 184,
+        "actual_index_observed": false
+      },
+      "CF07": {
+        "offset": 7,
+        "sites": 14,
+        "numerical_index": 184,
+        "actual_index_observed": false
+      }
+    },
+    "record_base_and_index_provenance_required": true,
+    "other_resources_proved": false,
+    "stack_or_interrupt_writes_proved": false,
+    "no_other_memory_writers_proved": false
+  },
+  "model_sha256": {
+    "skoolkit.simulator": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+    "skoolkit.simtables": "efa0854ba2f5cf4b90b18141686f4d6fb7e6c6e9703f52218f25448840c1fc3c"
+  },
+  "total_BIT_cases": 40960,
+  "layouts": [
+    {
+      "slot": 17,
+      "phase": "Action",
+      "replacement_controls": {
+        "distinct_sites": 17,
+        "executions": 69632,
+        "masks": [
+          0,
+          8,
+          32,
+          40
+        ],
+        "other_flags": [
+          0,
+          1,
+          214,
+          215
+        ]
+      },
+      "seen_address": 52999,
+      "original_sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+      "sites": [
+        49293,
+        49319,
+        49345,
+        49371,
+        49691,
+        49726,
+        49745,
+        49795,
+        49820,
+        49857,
+        49887,
+        49918,
+        50052,
+        50068,
+        50112,
+        50149,
+        50181,
+        50209,
+        50268,
+        50281
+      ],
+      "instructions_checked": 520,
+      "model_BIT_cases": 10240,
+      "paths": [
+        {
+          "tail": 51603,
+          "indices": 73,
+          "unique_roots": 63,
+          "direct_helpers": [
+            50899,
+            50922
+          ],
+          "BIT_contexts": 28,
+          "states": 720,
+          "longest_path_after_BIT": 69,
+          "exchanges": [
+            50425,
+            50499,
+            50574,
+            50666,
+            51362,
+            51441
+          ],
+          "replacements": {
+            "C08D": "BIT 0,(HL)",
+            "C0A7": "BIT 1,(HL)",
+            "C0C1": "BIT 2,(HL)",
+            "C0DB": "BIT 3,(HL)",
+            "C47E": "OR A",
+            "C49D": "OR A",
+            "C4BB": "OR A",
+            "C4DA": "OR A",
+            "C644": "AND A",
+            "C64F": "AND A",
+            "C65A": "AND A",
+            "C665": "AND A",
+            "C8A3": "CPL",
+            "C8F2": "RLA",
+            "C998": "CP #04"
+          }
+        },
+        {
+          "tail": 49265,
+          "indices": 81,
+          "unique_roots": 71,
+          "direct_helpers": [
+            50419,
+            50493,
+            50568,
+            50660,
+            50899,
+            50922
+          ],
+          "BIT_contexts": 28,
+          "states": 736,
+          "longest_path_after_BIT": 69,
+          "exchanges": [
+            50425,
+            50499,
+            50574,
+            50666,
+            51362,
+            51441
+          ],
+          "replacements": {
+            "C045": "INC L",
+            "C078": "CP #06",
+            "C08D": "BIT 0,(HL)",
+            "C0A7": "BIT 1,(HL)",
+            "C0C1": "BIT 2,(HL)",
+            "C0DB": "BIT 3,(HL)",
+            "C47E": "OR A",
+            "C49D": "OR A",
+            "C4BB": "OR A",
+            "C4DA": "OR A",
+            "C644": "AND A",
+            "C64F": "AND A",
+            "C65A": "AND A",
+            "C665": "AND A",
+            "C8A3": "CPL",
+            "C8F2": "RLA"
+          }
+        }
+      ]
+    },
+    {
+      "slot": 19,
+      "phase": "ThreeD",
+      "replacement_controls": {
+        "distinct_sites": 17,
+        "executions": 69632,
+        "masks": [
+          0,
+          8,
+          32,
+          40
+        ],
+        "other_flags": [
+          0,
+          1,
+          214,
+          215
+        ]
+      },
+      "seen_address": 52999,
+      "original_sha256": "43f2c3e1cfb9d7b233a36680dc5ce9120cf4ee1d2bf6a04f850b88db9b649d0a",
+      "sites": [
+        49293,
+        49319,
+        49345,
+        49371,
+        49691,
+        49726,
+        49745,
+        49795,
+        49820,
+        49857,
+        49887,
+        49918,
+        50052,
+        50068,
+        50112,
+        50149,
+        50181,
+        50209,
+        50268,
+        50281
+      ],
+      "instructions_checked": 520,
+      "model_BIT_cases": 10240,
+      "paths": [
+        {
+          "tail": 51603,
+          "indices": 73,
+          "unique_roots": 63,
+          "direct_helpers": [
+            50899,
+            50922
+          ],
+          "BIT_contexts": 28,
+          "states": 720,
+          "longest_path_after_BIT": 69,
+          "exchanges": [
+            50425,
+            50499,
+            50574,
+            50666,
+            51362,
+            51441
+          ],
+          "replacements": {
+            "C08D": "BIT 0,(HL)",
+            "C0A7": "BIT 1,(HL)",
+            "C0C1": "BIT 2,(HL)",
+            "C0DB": "BIT 3,(HL)",
+            "C47E": "OR A",
+            "C49D": "OR A",
+            "C4BB": "OR A",
+            "C4DA": "OR A",
+            "C644": "AND A",
+            "C64F": "AND A",
+            "C65A": "AND A",
+            "C665": "AND A",
+            "C8A3": "CPL",
+            "C8F2": "RLA",
+            "C998": "CP #04"
+          }
+        },
+        {
+          "tail": 49265,
+          "indices": 81,
+          "unique_roots": 71,
+          "direct_helpers": [
+            50419,
+            50493,
+            50568,
+            50660,
+            50899,
+            50922
+          ],
+          "BIT_contexts": 28,
+          "states": 736,
+          "longest_path_after_BIT": 69,
+          "exchanges": [
+            50425,
+            50499,
+            50574,
+            50666,
+            51362,
+            51441
+          ],
+          "replacements": {
+            "C045": "INC L",
+            "C078": "CP #06",
+            "C08D": "BIT 0,(HL)",
+            "C0A7": "BIT 1,(HL)",
+            "C0C1": "BIT 2,(HL)",
+            "C0DB": "BIT 3,(HL)",
+            "C47E": "OR A",
+            "C49D": "OR A",
+            "C4BB": "OR A",
+            "C4DA": "OR A",
+            "C644": "AND A",
+            "C64F": "AND A",
+            "C65A": "AND A",
+            "C665": "AND A",
+            "C8A3": "CPL",
+            "C8F2": "RLA"
+          }
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "phase": "Map",
+      "replacement_controls": {
+        "distinct_sites": 15,
+        "executions": 61440,
+        "masks": [
+          0,
+          8,
+          32,
+          40
+        ],
+        "other_flags": [
+          0,
+          1,
+          214,
+          215
+        ]
+      },
+      "seen_address": 56889,
+      "original_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+      "sites": [
+        54520,
+        54546,
+        54572,
+        54598,
+        54918,
+        54953,
+        54972,
+        55022,
+        55047,
+        55084,
+        55114,
+        55145,
+        55279,
+        55295,
+        55339,
+        55376,
+        55408,
+        55436,
+        55495,
+        55508
+      ],
+      "instructions_checked": 493,
+      "model_BIT_cases": 10240,
+      "paths": [
+        {
+          "tail": 54493,
+          "indices": 73,
+          "unique_roots": 63,
+          "direct_helpers": [
+            56130,
+            56153
+          ],
+          "BIT_contexts": 28,
+          "states": 720,
+          "longest_path_after_BIT": 69,
+          "exchanges": [
+            55652,
+            55727,
+            55802,
+            55896,
+            56593,
+            56672
+          ],
+          "replacements": {
+            "D4E2": "CP #04",
+            "D4F8": "BIT 0,(HL)",
+            "D512": "BIT 1,(HL)",
+            "D52C": "BIT 2,(HL)",
+            "D546": "BIT 3,(HL)",
+            "D8E9": "OR A",
+            "D908": "OR A",
+            "D926": "OR A",
+            "D945": "OR A",
+            "DAB3": "AND A",
+            "DABE": "AND A",
+            "DAC9": "AND A",
+            "DAD4": "AND A",
+            "DD12": "CPL",
+            "DD61": "RLA"
+          }
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "phase": "D3D",
+      "replacement_controls": {
+        "distinct_sites": 17,
+        "executions": 69632,
+        "masks": [
+          0,
+          8,
+          32,
+          40
+        ],
+        "other_flags": [
+          0,
+          1,
+          214,
+          215
+        ]
+      },
+      "seen_address": 49743,
+      "original_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+      "sites": [
+        57854,
+        57880,
+        57906,
+        57932,
+        58252,
+        58287,
+        58306,
+        58356,
+        58381,
+        58418,
+        58448,
+        58479,
+        58613,
+        58629,
+        58673,
+        58710,
+        58742,
+        58770,
+        58829,
+        58842
+      ],
+      "instructions_checked": 520,
+      "model_BIT_cases": 10240,
+      "paths": [
+        {
+          "tail": 60168,
+          "indices": 73,
+          "unique_roots": 63,
+          "direct_helpers": [
+            59462,
+            59485
+          ],
+          "BIT_contexts": 28,
+          "states": 720,
+          "longest_path_after_BIT": 69,
+          "exchanges": [
+            58986,
+            59061,
+            59136,
+            59229,
+            59927,
+            60006
+          ],
+          "replacements": {
+            "E1FE": "BIT 0,(HL)",
+            "E218": "BIT 1,(HL)",
+            "E232": "BIT 2,(HL)",
+            "E24C": "BIT 3,(HL)",
+            "E5EF": "OR A",
+            "E60E": "OR A",
+            "E62C": "OR A",
+            "E64B": "OR A",
+            "E7B7": "AND A",
+            "E7C2": "AND A",
+            "E7CD": "AND A",
+            "E7D8": "AND A",
+            "EA18": "CPL",
+            "EA67": "RLA",
+            "EB0D": "CP #04"
+          }
+        },
+        {
+          "tail": 57826,
+          "indices": 81,
+          "unique_roots": 71,
+          "direct_helpers": [
+            58980,
+            59055,
+            59130,
+            59223,
+            59462,
+            59485
+          ],
+          "BIT_contexts": 28,
+          "states": 736,
+          "longest_path_after_BIT": 69,
+          "exchanges": [
+            58986,
+            59061,
+            59136,
+            59229,
+            59927,
+            60006
+          ],
+          "replacements": {
+            "E1B6": "INC L",
+            "E1E9": "CP #06",
+            "E1FE": "BIT 0,(HL)",
+            "E218": "BIT 1,(HL)",
+            "E232": "BIT 2,(HL)",
+            "E24C": "BIT 3,(HL)",
+            "E5EF": "OR A",
+            "E60E": "OR A",
+            "E62C": "OR A",
+            "E64B": "OR A",
+            "E7B7": "AND A",
+            "E7C2": "AND A",
+            "E7CD": "AND A",
+            "E7D8": "AND A",
+            "EA18": "CPL",
+            "EA67": "RLA"
+          }
+        }
+      ]
+    }
+  ],
+  "total_replacement_cases": 270336,
+  "isolated_flag_checks": true,
+  "normal_stack_required": true,
+  "normal_dispatch_with_original_code_required": true,
+  "other_memory_aliases_excluded": false,
+  "arbitrary_entry_points_covered": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

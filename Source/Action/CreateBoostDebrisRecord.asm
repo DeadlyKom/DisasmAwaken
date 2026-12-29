@@ -95,7 +95,8 @@ Entry:          CALL Action.FindReusableRecord.Entry
                 LD (IY + FActionRecord.ClassCode), ActionClass20SpawnConst.Class
                 LD (IY + FActionRecord.EffectReserve), ActionClass20SpawnConst.Parameter
                 LD (IY + FActionRecord.StateCode), ActionClass20SpawnConst.State
-                ; обновление флагов доступности, связи и неизвестного поля 24, остальные поля слота сохраняются.
+                ; обнуление ReuseByte, флагов связи и старшего байта масштаба смещения.
+                ; Unknown11 остаётся от прежнего объекта, [повторное выделение слота в полёте](../../Docs/ActionStationTransfer.md#стыковка-с-st16k-после-гиперперехода).
                 XOR A
                 LD (IY + FActionRecord.ReuseByte), A
                 LD (IY + FActionRecord.LinkFlags), A

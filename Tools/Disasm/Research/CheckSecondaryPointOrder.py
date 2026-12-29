@@ -156,11 +156,20 @@ def inspect_layout_bit_origins():
                         file_offset=row['offset'],operation=row['operation']))
  assert [(x['region'],x['PC']) for x in writers]==[('Map',0xCA34)]
  initial=[]
- for slot in (4,11,12,13,14,15,16,17):
-  offset=0x3970 if slot==4 else 0x3CF2 if slot==17 else 0x135
-  value=disk[entries[slot]['offset']+offset]
-  assert value==(0 if slot==15 else 0x22)
-  initial.append(dict(slot=slot,file_offset=offset,Layout=value,high_bits=value&0xC0))
+ snapshot_offsets = {4: 0x383B, **dict.fromkeys(range(11, 17), 0), 17: 0x3BBD, 18: 0x0FBD}
+ for slot, snapshot_offset in snapshot_offsets.items():
+  offset = snapshot_offset + 0x135
+  physical_offset = entries[slot]['offset'] + offset
+  order = disk[physical_offset:physical_offset + 11]
+  value = 0 if slot == 15 else 0x22
+  assert order == bytes([value]) + bytes(10)
+  initial.append(dict(slot=slot,file_offset=offset,disk_offset=physical_offset,Layout=value,
+                      high_bits=value&0xC0,initial_order=order[1:].hex()))
+ flight_blocks = {}
+ for slot in (17, 18):
+  start = entries[slot]['offset'] + snapshot_offsets[slot]
+  flight_blocks[slot] = disk[start:start + 512]
+ assert len(flight_blocks[17]) == 512 and flight_blocks[17] == flight_blocks[18]
  code=[row for group in json.loads(flow_bytes) if group['name']=='Map'
        for row in group['instructions'] if 0xCA2E<=row['address']<0xCA37]
  assert [row['operation'] for row in code]==['LD A,(#9970)','AND #F0','OR B','LD (#9970),A']
@@ -197,12 +206,15 @@ def inspect_layout_bit_origins():
   for count in range(256):
    result=(layout&0xF0)|count
    assert (result&0xF0)==((layout&0xF0)|(count&0xF0))
+   assert (result & 0xC0) == ((layout | count) & 0xC0)
    if count<16:assert result&0xF0==layout&0xF0
    elif layout==0:assert result&0xF0!=0
  result=dict(passed=True,method='Layout_original_absolute_stores_initial_copies_and_OR_counter_boundary',
   source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
   original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
   original_instructions_checked=checked,absolute_store_writers=writers,initial_values=initial,
+  identical_flight_state_blocks=dict(slots=[17,18], file_offsets=[snapshot_offsets[17],snapshot_offsets[18]],
+                                     bytes=512, sha256=sha256(flight_blocks[17]).hexdigest()),
   initial_bits_7_6_are_zero=True,CPU_cases=cases,tested_counts=list(counts),zero_Layout_examples=examples,
   all_Layout_and_count_arithmetic_pairs=65536,original_store_instructions=len(code),
   exact_single_RAM_write_and_registers_except_T_checked=True,

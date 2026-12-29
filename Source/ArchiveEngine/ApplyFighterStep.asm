@@ -50,6 +50,8 @@ Entry:          LD E, (IX + FArchiveEngineFighter.StepIndex)
                 ADD HL, DE
 
                 ; чтение задержки и горизонтального смещения, сохранение адреса MoveY
+                ; на [последнем шаге прыжка](../../Docs/FighterAssets.md#перенос-индекса-прыжка-в-удар) при смене на удар вместо Ticks читается соседний FrameCount
+                ; в [шести переходах](../../Docs/FighterAssets.md#шесть-переходов-после-загрузки-engine) RepeatFlags и RepeatIndex соседней группы образуют нулевое слово MoveX
                 LD A, (HL)
                 INC HL
                 LD (IX + FArchiveEngineFighter.StepTicks), A
@@ -80,6 +82,8 @@ Entry:          LD E, (IX + FArchiveEngineFighter.StepIndex)
                 LD (IX + FArchiveEngineFighter.PositionX), A
 
                 ; чтение вертикального перемещения и обновление базового Y
+                ; при переходе JumpBack в AirKickBack с индексом 12 младший байт MoveY берётся из TurnBegin.NextAction
+                ; прибавка #23 переводит Y из 12 в 47, старший байт слова в расчёт координаты не входит
 ReadOffsets:    POP HL
                 LD C, (HL)
                 INC HL

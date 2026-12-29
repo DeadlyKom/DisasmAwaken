@@ -561,7 +561,17 @@
         "a2e872e63174de3a35e1b798a56f8aa9179c4e0789ab748a579dcaca10faba18",
         "8fab9f229367a44a28ef3812ccf1235b22898eb2a5bc9bb3aa5076ac79639a4f",
         "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
-      ]
+      ],
+      "independent_expanded_copy_control": {
+        "views": 118,
+        "physical_pages_changed": [
+          13,
+          14
+        ],
+        "bytes_changed": 18768,
+        "fixed_RAM_preserved": true,
+        "full_screen_and_final_row_reads_identical": true
+      }
     },
     {
       "source_rows": 0,

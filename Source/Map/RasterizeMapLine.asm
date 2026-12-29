@@ -1,6 +1,6 @@
                 module Map
                 module RasterizeMapLine
-                ; [Домены изменяемых opcode линии](../../Docs/ModifiedOpcodeDomains.md#четыре-рисователя-линий)
+                ; [домены изменяемых opcode линии](../../Docs/ModifiedOpcodeDomains.md#четыре-рисователя-линий)
                 ; документация [Map](../../Docs/FunctionDetails/Map.md)
                 ; подробный разбор [четыре ядра, фазовые маски, изменяемые команды и исключение последнего конца](../../Docs/MapLine.md)
                 ; -----------------------------------------

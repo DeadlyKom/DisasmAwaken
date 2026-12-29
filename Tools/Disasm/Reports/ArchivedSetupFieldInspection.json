@@ -1,0 +1,677 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "text_mentions": [
+    {
+      "member": "awk1.trd",
+      "slot": 32,
+      "source": "OBJGENERa",
+      "line": 216,
+      "identifier": "SETUP",
+      "raw_line_hex": "535345545506870520068303842b5345545550292c233130",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c0520068303842b4f4d4f4445292c057e",
+        "068c0520068303842b504f574f52292c057e",
+        "535345545506870520068303842b5345545550292c233130",
+        "068c052006832853534554552b33292c057e",
+        ""
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 32,
+      "source": "OBJGENERa",
+      "line": 414,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303832b5345545550292c0577",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05290682233046",
+        "068c0520068303772c057e",
+        "068c0520068303832b5345545550292c0577",
+        "068c05330683544f4e45574f5244",
+        ""
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 32,
+      "source": "OBJGENERa",
+      "line": 955,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303832b5345545550292c0578",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05410682322c0578",
+        "",
+        "068c0520068303832b5345545550292c0578",
+        "068c0520068303832b504f574f52292c30",
+        "068c0520068303832b425355424a292c234646"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 33,
+      "source": "EQUS    a",
+      "line": 380,
+      "identifier": "SETUP",
+      "raw_line_hex": "53455455500687056606823234",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8887208f908e919290808d91928280208a8e918c8e91802c208f8e918b85208e8d",
+        "8f859085939192808d8e828892919f20822030",
+        "53455455500687056606823234",
+        "",
+        "87808f8e8c888d808592208f9085849b849399888920908586888c209080818e929b"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 42,
+      "source": "BRAINDOPa",
+      "line": 474,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c053f0682322c03832b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "82209085832e20057e",
+        "464c4f54535441525432",
+        "068c053f0682322c03832b534554555029",
+        "85918b8820829b8f93918a20948b8e92802093868520819b8b",
+        "068c05ab"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 42,
+      "source": "BRAINDOPa",
+      "line": 483,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c05410682322c03832b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8f8e208285908e9f928d8e91928820829b8f93918a80929c208d85208d80848e",
+        "068c05ad",
+        "068c05410682322c03832b534554555029",
+        "829b8f93918a20948b8e9280",
+        "068c05200683037e2c0588"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 42,
+      "source": "BRAINDOPa",
+      "line": 657,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c05200683037e2c03842b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c052c0683233830",
+        "068c05aa",
+        "068c05200683037e2c03842b534554555029",
+        "068c0520068303842b5345545550292c30",
+        "068c052f0682057e"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 42,
+      "source": "BRAINDOPa",
+      "line": 658,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303842b5345545550292c30",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05aa",
+        "068c05200683037e2c03842b534554555029",
+        "068c0520068303842b5345545550292c30",
+        "068c052f0682057e",
+        "068c05c2068248484833"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 43,
+      "source": "SETHJRETa",
+      "line": 623,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303842b5345545550292c234646",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c052006830384292c30",
+        "068c0520068303842b31292c233830",
+        "068c0520068303842b5345545550292c234646",
+        "068c05350683474a31",
+        "474a33"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 44,
+      "source": "SETCONTRa",
+      "line": 760,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c05250682037e2c53455455502d31",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05200683037d2c233830",
+        "068c05200683037e2c057c",
+        "068c05250682037e2c53455455502d31",
+        "068c05200683037c2c057e",
+        "068c053f0682342c057d"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 45,
+      "source": "3D-I    a",
+      "line": 702,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c053f0682342c03832b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05c32043525348",
+        "8e8f908584858b858d88852091929b8a8e828a8820918e209192808d96888589",
+        "068c053f0682342c03832b534554555029",
+        "068c05c2068243525348",
+        "91929b8a8e828e978d9b8920818b8e8a"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 153,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c053f0682342c03842b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05b520544f544845414c4c",
+        "82879f8b88",
+        "068c053f0682342c03842b534554555029",
+        "068c053420444541544859",
+        "068c05b206824e4f434152474f"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 162,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303842b5345545550292c234646",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c0520068303842b31292c233830",
+        "068c0520068303842b30292c30",
+        "068c0520068303842b5345545550292c234646",
+        "068c0324",
+        ""
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 179,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c05400682322c03842b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c052c06834c41554e4748464152",
+        "068c05c520242b39",
+        "068c05400682322c03842b534554555029",
+        "068c05330683444541544858",
+        "068c053420544f544845414c4c5f"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 356,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c053f0682322c03832b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c052c0683545f4845524d4954",
+        "068c05c32044464e313032",
+        "068c053f0682322c03832b534554555029",
+        "068c05c32046475439",
+        "44464e313032"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 460,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c053f0682332c03832b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c053420474554494e4458",
+        "068c0520068303772c057e",
+        "068c053f0682332c03832b534554555029",
+        "068c05200683037e2c4d494e52454e",
+        "068c05c20682242b343a0520037e2c4d415852454e"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 538,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c053f0682322c03832b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c052c0683545f4845524d4954",
+        "068c05c32044464e313031",
+        "068c053f0682322c03832b534554555029",
+        "068c05c32044464e31",
+        "44464e313031"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 613,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303832b5345545550292c234646",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c0520068303832b31292c233830",
+        "068c0520068303832b30292c30",
+        "068c0520068303832b5345545550292c234646",
+        "068c0524",
+        ""
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 287,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303842b5345545550292c057e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c0520068303842b4d4f4445292c435f464c5946524545",
+        "068c052a0682057e",
+        "068c0520068303842b5345545550292c057e",
+        "068c0520068303842b4143544e292c057e",
+        "068c0520068303842b464f52534147292c057e"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 627,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c05200683037e2c05832b534554555029",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "44524f50434152474f",
+        "81908e9188929c2083909387",
+        "068c05200683037e2c05832b534554555029",
+        "068c0520068303782c057e",
+        "068c0529068233"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 636,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303832b5345545550292c057e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05290682253131313131313030",
+        "068c052b06830577",
+        "068c0520068303832b5345545550292c057e",
+        "",
+        "068c05200683037e2c0588"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 705,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c0520068303842b5345545550292c057e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05200683037e2c233130",
+        "068c05c320242b333a052a057e",
+        "068c0520068303842b5345545550292c057e",
+        "068c05400682372c0577",
+        "068c0520068303842b544f5752292c0577"
+      ]
+    },
+    {
+      "member": "awk3.trd",
+      "slot": 14,
+      "source": "EQUS_   a",
+      "line": 350,
+      "identifier": "SETUP",
+      "raw_line_hex": "53455455500687056606823234",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8887208f908e919290808d91928280208a8e918c8e91802c208f8e918b85208e8d",
+        "8f859085939192808d8e828892919f20822030",
+        "53455455500687056606823234",
+        "",
+        "87808f8e8c888d808592208f9085849b849399888920908586888c209080818e929b"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 14,
+      "source": "EQUS_   a",
+      "line": 350,
+      "identifier": "SETUP",
+      "raw_line_hex": "53455455500687056606823234",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8887208f908e919290808d91928280208a8e918c8e91802c208f8e918b85208e8d",
+        "8f859085939192808d8e828892919f20822030",
+        "53455455500687056606823234",
+        "",
+        "87808f8e8c888d808592208f9085849b849399888920908586888c209080818e929b"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 32,
+      "source": "EQUS    C",
+      "line": 72,
+      "identifier": "Setup",
+      "raw_line_hex": "536574757020202045515520233138",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "3b2d2d2d2d2d2d2d2d45438b882023464620544f204f819a454b5420544f8b9c4b4f2043818854",
+        "3b2c208f4f544f4d204f482081938445542030",
+        "536574757020202045515520233138",
+        "3b50415354204d4f44452c2033418f4f4d8848414554208f5045842e20504586884d",
+        "506d6f646520202045515520233139"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 34,
+      "source": "S3D     C",
+      "line": 759,
+      "identifier": "Setup",
+      "raw_line_hex": "20202020202020204c44202849582b5365747570292c234646",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "20202020202020204c44202849582b30292c30",
+        "20202020202020204c44202849582b31292c233830",
+        "20202020202020204c44202849582b5365747570292c234646",
+        "20202020202020204c442053502c2853746b312b3129",
+        "2020202020202020524554"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 46,
+      "source": "LAND2   C",
+      "line": 691,
+      "identifier": "Setup",
+      "raw_line_hex": "202020202020202041444420412c5365747570",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "2020202020202020524554205a",
+        "20202020202020204c4420412c4c",
+        "202020202020202041444420412c5365747570",
+        "20202020202020204c44204c2c41",
+        "20202020202020204c4420412c28484c29"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 46,
+      "source": "LAND2   C",
+      "line": 698,
+      "identifier": "Setup",
+      "raw_line_hex": "20202020202020205355422053657475702d31",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "202020202020202045582041462c4146",
+        "20202020202020204c4420412c4c",
+        "20202020202020205355422053657475702d31",
+        "20202020202020204c44204c2c41",
+        "202020202020202045582041462c4146"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 59,
+      "source": "S3D     a",
+      "line": 759,
+      "identifier": "Setup",
+      "raw_line_hex": "0688052003832b5365747570292c234646",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "0688052003832b30292c30",
+        "0688052003832b31292c233830",
+        "0688052003832b5365747570292c234646",
+        "06880520038f2c2853746b312b3129",
+        "06880524"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 61,
+      "source": "LAND    a",
+      "line": 1653,
+      "identifier": "Setup",
+      "raw_line_hex": "068c05250682037e2c5365747570",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c052406820594",
+        "068c05200683037e2c057c",
+        "068c05250682037e2c5365747570",
+        "068c05200683037c2c057e",
+        "068c05200683037e2c057d"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 61,
+      "source": "LAND    a",
+      "line": 1660,
+      "identifier": "Setup",
+      "raw_line_hex": "068c0527068253657475702d31",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05a9",
+        "068c05200683037e2c057c",
+        "068c0527068253657475702d31",
+        "068c05200683037c2c057e",
+        "068c05a9"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 63,
+      "source": "EQUS    a",
+      "line": 73,
+      "identifier": "Setup",
+      "raw_line_hex": "5365747570068705660682233138",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "fe2d2d2d2d2d2d2d2d45438b882023464620544f204f819a454b5420544f8b9c4b4f200378818854",
+        "fe2c208f4f544f4d204f482081938445542030",
+        "5365747570068705660682233138",
+        "fe50415354204d4f44452c2033418f4f4d8848414554208f0398842e2003988688059a",
+        "506d6f6465068705660682233139"
+      ]
+    },
+    {
+      "member": "awk6.trd",
+      "slot": 44,
+      "source": "BODY    a",
+      "line": 533,
+      "identifier": "SETUP",
+      "raw_line_hex": "068c05200683037e2c037d3b53455455502042595445",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c052d20038c3a052e058d",
+        "068c494e435f484c2034",
+        "068c05200683037e2c037d3b53455455502042595445",
+        "068c05200683285350425954452b31292c057e",
+        "068c052f0682038c2c058c"
+      ]
+    }
+  ],
+  "storm_mentions": [
+    {
+      "member": "awk2.trd",
+      "slot": 26,
+      "source": "BLK7    C",
+      "line": 222,
+      "file_offset": 1111,
+      "original_record_hex": "5537d22a393ab5",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Setup"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 26,
+      "source": "BLK7    C",
+      "line": 229,
+      "file_offset": 1137,
+      "original_record_hex": "5783d22a393ab51a01",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Setup"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 26,
+      "source": "BLK7    C",
+      "line": 343,
+      "file_offset": 1655,
+      "original_record_hex": "b3d22a393ab589ff2f45438b8801544f8b9c4b4f00",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "Setup"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 49,
+      "source": "EQUS    C",
+      "line": 72,
+      "file_offset": 1069,
+      "original_record_hex": "d26a393ab50a8918",
+      "kind": "definition",
+      "byte_offset": 0,
+      "name": "Setup"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 64,
+      "source": "LAND    C",
+      "line": 1654,
+      "file_offset": 9346,
+      "original_record_hex": "5537d22a393ab5",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Setup"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 64,
+      "source": "LAND    C",
+      "line": 1661,
+      "file_offset": 9372,
+      "original_record_hex": "5783d22a393ab51a01",
+      "kind": "operand_symbol",
+      "byte_offset": 2,
+      "name": "Setup"
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 67,
+      "source": "S3D     C",
+      "line": 759,
+      "file_offset": 4985,
+      "original_record_hex": "b3d22a393ab589ff",
+      "kind": "operand_symbol",
+      "byte_offset": 1,
+      "name": "Setup"
+    }
+  ],
+  "profiles": [
+    {
+      "version": "AWAKEN_D",
+      "constructor": "ordinary",
+      "file_offset": 7485,
+      "runtime_entry": 31338,
+      "original_bytes": "ed5fe60f3ce60f47dd7018",
+      "constructor_profiles": 512,
+      "linked_creation_profiles": {}
+    },
+    {
+      "version": "AWAKEN_D",
+      "constructor": "hermit_bit2",
+      "file_offset": 8717,
+      "runtime_entry": 32570,
+      "original_bytes": "ed5fe60f3ce60f4fdd7e12fe082008ed5fe6402802cbd1dd7118",
+      "constructor_profiles": 512,
+      "linked_creation_profiles": {}
+    },
+    {
+      "version": "SP.C",
+      "constructor": "ordinary",
+      "file_offset": 7001,
+      "runtime_entry": 31004,
+      "original_bytes": "ed5fe60f3ce60f47dd7018",
+      "constructor_profiles": 512,
+      "linked_creation_profiles": {}
+    },
+    {
+      "version": "SP.C",
+      "constructor": "hermit_bit2",
+      "file_offset": 7940,
+      "runtime_entry": 31943,
+      "original_bytes": "ed5fe60f3ce60f4fdd7e12fe082008ed5fe6402802cbd1dd7118",
+      "constructor_profiles": 512,
+      "linked_creation_profiles": {}
+    },
+    {
+      "version": "ACTION",
+      "constructor": "ordinary",
+      "file_offset": 7413,
+      "runtime_entry": 31416,
+      "original_bytes": "ed5fe60f3ce60f47dd7018",
+      "constructor_profiles": 512,
+      "linked_creation_profiles": {}
+    },
+    {
+      "version": "ACTION",
+      "constructor": "hermit_bit2",
+      "file_offset": 8352,
+      "runtime_entry": 32355,
+      "original_bytes": "ed5fe60f3ce60f4fdd7e12fe082008ed5fe6402802cbd1dd7118",
+      "constructor_profiles": 512,
+      "linked_creation_profiles": {
+        "creator_admitted": 64,
+        "initial_bit_already_set": 192
+      }
+    }
+  ],
+  "complete_spawn_before_SETUP_executed": false,
+  "parent_and_allocation_pool_prepared": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

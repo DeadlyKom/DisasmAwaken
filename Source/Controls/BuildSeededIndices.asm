@@ -11,7 +11,7 @@
                 ;   на стеке внешний возврат, ещё шесть байтов нужны для сохранения BC и настоящих вложенных вызовов, IRQ не вмешиваются
                 ; Out:
                 ;   при T=(HIGH X XOR LOW X XOR HIGH Y XOR LOW Y) AND 7 и V=NOT выходного байта последнего StepWordRandom
-                ;   H=4 при исходном ClassifyCoordinateRegion(X)=OutsideCode, иначе H=V DIV 64, L=((V DIV 4) AND 15)+1
+                ;   H=4 при исходном ClassifyCoordinateRegion(X)=FreeLands, иначе H=V DIV 64, L=((V DIV 4) AND 15)+1
                 ;   D=HIGH Second после последнего шага, E=V AND 3, BC сохраняется
                 ;   A=MAX(T-1, 0), F=44 при T=0, F=42 при T=1, F=02 при T>=2
                 ;   HL', DE', BC' сохраняются, A'=V AND 3, F' соответствует AND этого A' с установленным H и сброшенными N, C
@@ -54,12 +54,12 @@ Entry:          PUSH BC
                 LD B, A
                 ; определение числового типа области по исходному первому слову зерна
                 CALL Action.ClassifyCoordinateRegion.Entry
-                ; проверка OutsideCode перед выбором особого старшего индекса
+                ; проверка FreeLands перед выбором особого старшего индекса
                 LD C, A
                 LD A, C
-                CP ActionRegionTypeConst.OutsideCode
+                CP ActionRegionTypeConst.FreeLands
                 LD C, #00
-                JR NZ, .StepLoop                                                ; переход, если тип области не равен OutsideCode, оставить C=0
+                JR NZ, .StepLoop                                                ; переход, если тип области не равен FreeLands, оставить C=0
 
                 ; выбор C=1 вне трёх координатных областей
                 INC C

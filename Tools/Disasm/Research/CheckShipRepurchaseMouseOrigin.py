@@ -17,8 +17,13 @@ from skoolkit.simutils import PC, SP
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def check(*, purchase_budget=None, after_purchase=None):
-    assert purchase_budget in (None,43999,44000)
+def check(*, purchase_budget=None, after_purchase=None, model_row=0):
+    prices = (44000, 40000, 35000, 34000, 27000)
+    capacities = (90, 60, 70, 72, 80)
+    assert 0 <= model_row < len(prices)
+    price, capacity = prices[model_row], capacities[model_row]
+    assert purchase_budget in (None, price - 1, price)
+    ship = model_row + 1
     reports = ROOT/'Tools/Disasm/Reports'
     parent_path = reports/'ShipSaleMouseOriginVerification.json'
     previous = parent_path.read_bytes()
@@ -138,6 +143,12 @@ def check(*, purchase_budget=None, after_purchase=None):
                 preview_base=memory.banks[4][0x2148],
                 final_attempted_pointer=list(memory[0x6307:0x6309]))
             assert (state['row_after_attempted_six'],state['hover_rows'],state['preview_base'])==(0,5,1),state
+            if model_row:
+                for attempt in range(4):
+                    frame(25, 255, 'hover_purchase_row_' + str(attempt), model_row, attempt & 1)
+                    if memory[0x67D7] == model_row:
+                        break
+                assert memory[0x67D7] == model_row, frames
             click(30,'confirm_purchase')
             state.update(after_ship=memory[0x9849],after_money=word(memory,0x984E),
                          after_capacity=memory[0x9851],table_after=bytes(memory[0x9802:0x9839]).hex())
@@ -157,16 +168,17 @@ def check(*, purchase_budget=None, after_purchase=None):
     finally:
         sale.opening.check_intro_transition = original_loader
         parent_path.write_bytes(previous)
-    successful = purchase_budget == 44000
-    expected_state=(1,0,90) if successful else (255,14000 if purchase_budget is None else purchase_budget,50)
+    successful = purchase_budget == price
+    expected_state=(ship,0,capacity) if successful else (255,14000 if purchase_budget is None else purchase_budget,50)
     assert (state['after_ship'],state['after_money'],state['after_capacity'])==expected_state,(state,events)
     assert state['table_before']==state['table_after']
     assert events and not any(row[0]=='write' for row in events)
-    price_reads=[('read',0x9808,0xC5F5,0xE0),('read',0x9809,0xC5F7,0xAB)]
-    capacity_read=('read',0x9807,0xC605,90)
+    record = 0x9802 + 5 * ship
+    price_reads=[('read',record + 1,0xC5F5,price & 255),('read',record + 2,0xC5F7,price >> 8)]
+    capacity_read=('read',record,0xC605,capacity)
     expected_reads=price_reads+[capacity_read]+price_reads+[capacity_read] if successful else price_reads
     assert events==expected_reads, events
-    assert capacity_indices==([1,1] if successful else [])
+    assert capacity_indices==([ship,ship] if successful else [])
     unresolved = {0x9805+5*i for i in range(11)}|{0x9825+5*i for i in range(4)}
     assert not any(row[1] in unresolved for row in events)
     # Проверка физических таблиц и достигнутых читателей по исходному TRD.
@@ -208,7 +220,8 @@ def check(*, purchase_budget=None, after_purchase=None):
         original_mask_bytes_checked=True,scalar_CPU_accesses_only=True,
         current_bank_4_required=True,host_snapshot_reads_excluded=True,
         all_other_consumers_or_writers_excluded=False)
-    assert mask_reads==Counter({1:789,2:1762,3:2103})
+    if model_row == 0:
+        assert mask_reads==Counter({1:789,2:1762,3:2103})
     assert mask_result['writes']==0 and mask_result['full_512_bytes_preserved']
     return dict(passed=True,producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=parent['original_disk_sha256'],state=state,frames=frames,
@@ -216,7 +229,7 @@ def check(*, purchase_budget=None, after_purchase=None):
             for (m,a,p,v),n in sorted(Counter(events).items())],
         unknown_speed_and_skimmer_capacity_not_accessed=True,
         parent_report_byte_identical=True,physical_table_and_reader_bytes_checked=True,
-        successful_purchase_proved=successful,selected_row_before_confirmation=0,capacity_indices_at_entry=capacity_indices,
+        successful_purchase_proved=successful,selected_row_before_confirmation=model_row,capacity_indices_at_entry=capacity_indices,
         preview_mask_accesses=mask_result,
         only_mouse_inputs_changed=purchase_budget is None,CPU_registers_or_trade_fields_not_assigned=purchase_budget is None,
         observation_scope='after_sale_return_through_purchase_UI',

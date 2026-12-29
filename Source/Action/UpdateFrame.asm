@@ -34,6 +34,8 @@ Entry:          LD A, #00
 
                 LD (#A85F), A
 BeginScene:     CALL Action.ScheduleSpawn.Entry
+                ; при потере #FE поиск кандидатов может записать #FF по #A86B, тогда этот CALL ведёт в #D1FF.
+                ; [изменение адреса после отрисовки St11](../../Docs/ActionCandidateList.md#возврат-в-изменённый-код)
                 CALL Action.ClearWorkBuffer.Entry
                 LD A, #11
                 CALL Action.SelectMemoryPage.Entry
@@ -58,9 +60,10 @@ BeginScene:     CALL Action.ScheduleSpawn.Entry
                 JP NC, Action.ShowNoiseBeforeReload.Entry                       ; переход, если температура не меньше 46, начать разрушение корабля
 
 
+                ; проверка запрета после обработки близких объектов, общий хвост ReverseCloseRecordState уменьшает этот байт.
                 LD A, (ActionCloseRecordState.InhibitCode)
                 AND A
-                JR Z, Action.UpdateFrame.StepGaugePhase                         ; переход, если признак близкой записи сброшен
+                JR Z, Action.UpdateFrame.StepGaugePhase                         ; переход, если InhibitCode равен нулю, пропустить сброс запрета и списание 40
 
 
                 XOR A
@@ -199,7 +202,7 @@ StepRegenPhase: LD A, #00
                 LD (ActionPanelGaugesState.FirstRequest), A
 BeginEffects:   CALL Action.UpdateAyEffects.Entry
                 ; выбор банка 4 для трёх групп заголовков граней OBJECT3D.
-                ; [Физические поля и проверка банков](../../Docs/ActionBank4Writes.md)
+                ; [физические поля и проверка банков](../../Docs/ActionBank4Writes.md)
                 LD A, #14
                 CALL Action.SelectMemoryPage.Entry
                 ; переключение материала одной восьмиугольной грани.
@@ -215,6 +218,7 @@ BeginEffects:   CALL Action.UpdateAyEffects.Entry
                 LD (ActionModels.R17DF_0D.Header), A
                 LD (ActionModels.R1A1E_0D.Header), A
                 LD (ActionModels.R1A6B_09.Header), A
+                ; смена материала грани Kd1 для следующего кадра, [вывод при сближении со станцией](../../Docs/ActionModelTail.md#переключение-модели-при-сближении-со-станцией).
                 LD (ActionModels.R0040_10.Header), A
                 LD (ActionModels.R00CC_11.Header), A
                 LD (ActionModels.R1103_07.Header), A

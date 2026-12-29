@@ -1,0 +1,377 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "docking_frame": 246,
+  "original_slots": "ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000",
+  "prepared_slots": "384bfa44999959232201991023010100384bfa44999959232201991034020200384bfa44999959232201991045030300",
+  "ORDER_accesses_during_reward": 0,
+  "verified_transport_instructions": [
+    32432,
+    16960,
+    16926,
+    16958,
+    56585,
+    16937
+  ],
+  "mission": {
+    "prepared_body": "9901220233034404",
+    "credit_before": 10,
+    "paid_reward": 1000,
+    "credit_after": 1010,
+    "active": 0,
+    "completed": 1,
+    "tonnage_after": 15,
+    "sector_reads_while_opening": 0,
+    "body_accesses": 0,
+    "events": [
+      {
+        "operation": "read",
+        "address": 38990,
+        "PC": 32615,
+        "count": 3
+      },
+      {
+        "operation": "read",
+        "address": 38990,
+        "PC": 43783,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 38991,
+        "PC": 32615,
+        "count": 3
+      },
+      {
+        "operation": "read",
+        "address": 38991,
+        "PC": 43783,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 38992,
+        "PC": 32626,
+        "count": 3
+      },
+      {
+        "operation": "read",
+        "address": 38994,
+        "PC": 32640,
+        "count": 3
+      },
+      {
+        "operation": "read",
+        "address": 38994,
+        "PC": 43776,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 38994,
+        "PC": 43798,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 38994,
+        "PC": 51327,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39088,
+        "PC": 28628,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39088,
+        "PC": 43707,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39088,
+        "PC": 43742,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39088,
+        "PC": 44106,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39089,
+        "PC": 28628,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39089,
+        "PC": 43707,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39089,
+        "PC": 43742,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39089,
+        "PC": 44106,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39090,
+        "PC": 28631,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39090,
+        "PC": 43710,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39090,
+        "PC": 43755,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39090,
+        "PC": 44110,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39091,
+        "PC": 28631,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39091,
+        "PC": 43710,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39091,
+        "PC": 43755,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39091,
+        "PC": 44110,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39100,
+        "PC": 43680,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39100,
+        "PC": 43786,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39101,
+        "PC": 43680,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39101,
+        "PC": 43786,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39102,
+        "PC": 43665,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39102,
+        "PC": 43773,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39102,
+        "PC": 43804,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39102,
+        "PC": 44128,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39103,
+        "PC": 43773,
+        "count": 1
+      },
+      {
+        "operation": "read",
+        "address": 39331,
+        "PC": 43693,
+        "count": 2
+      },
+      {
+        "operation": "read",
+        "address": 39332,
+        "PC": 43765,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 38990,
+        "PC": 43795,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 38991,
+        "PC": 43795,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 38992,
+        "PC": 49377,
+        "count": 2
+      },
+      {
+        "operation": "write",
+        "address": 38994,
+        "PC": 43805,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39088,
+        "PC": 44055,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39089,
+        "PC": 44055,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39090,
+        "PC": 44069,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39091,
+        "PC": 44069,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39100,
+        "PC": 44135,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39101,
+        "PC": 44135,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39102,
+        "PC": 44089,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39103,
+        "PC": 44073,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39331,
+        "PC": 43844,
+        "count": 1
+      },
+      {
+        "operation": "write",
+        "address": 39332,
+        "PC": 43840,
+        "count": 1
+      }
+    ]
+  },
+  "matched_state": {
+    "banks_sha256": [
+      "bceeb597635e5726662f70faa0bc018e033d2271fc503f26a22ec99be37678c2",
+      "2d2b926ca4b43c558e049495a3bbae76ce5e33b0a0b0bb6ee9913f5ff19f7d5e",
+      "08eda235dc8453e6cf2c95986ab9b08bcc56a153377b4477f55d07da1a1a7577",
+      "f22de1aa736650cd00ba747a304001a818be0dc659c5ab2b8d6752c1062b743f",
+      "d77a1ebc737eb9f91279a69818afd36ac563a83a477ab98f598a1c501905a9fc",
+      "51619d8ca970d2d6de99d9bc0ac4ab98472f8aee5bce0b7f448c2e3c75018817",
+      "11554202f3f0dcb60a92c9ebbbc988a724538f84fcbf0bc909368bef3ed38507",
+      "30c5c9cd2ab27c8862edd77b0935add598e155f2da53ba22ec8f7a6aef566dbd"
+    ],
+    "registers": [
+      0,
+      68,
+      1,
+      0,
+      0,
+      5,
+      0,
+      1,
+      243,
+      205,
+      92,
+      58,
+      24575,
+      0,
+      128,
+      48,
+      9,
+      2,
+      133,
+      56,
+      219,
+      0,
+      91,
+      0,
+      39553,
+      288520419,
+      1,
+      2,
+      0,
+      0
+    ],
+    "page": 16
+  },
+  "original_ROM_executed": true,
+  "native_execution": false,
+  "assembly_executed": false
+}

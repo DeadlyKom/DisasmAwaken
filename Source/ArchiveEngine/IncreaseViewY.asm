@@ -6,12 +6,12 @@
                 ; увеличение номера исходной строки начала окна до предельного смещения
                 ; In:
                 ;   VerticalOffset доступен для чтения и записи, младший MaxVertical задаёт байтовый предел в строках
-                ;   слово внешнего возврата доступно на CPU-стеке и не пересекается с VerticalOffset, соседний Unknown0B не читается этим входом
+                ;   слово внешнего возврата доступно на CPU-стеке и не пересекается с VerticalOffset, соседний VerticalGap не читается этим входом
                 ; Out:
                 ;   HL равен адресу MaxVertical, DE и BC сохранены, A содержит итоговый VerticalOffset
                 ;   при исходном смещении не ниже младшего предела RAM не записывается, F от CP, Carry=0
                 ;   иначе VerticalOffset увеличен на один, F от INC с Carry=1 от предшествующего сравнения
-                ;   Unknown0B, оба байта MaxVertical, ViewColumn и SpriteYBias сохранены
+                ;   VerticalGap, оба байта MaxVertical, ViewColumn и SpriteYBias сохранены
                 ;   HL', DE', BC', AF', IX, IY, I, IM, IFF и выбранные страницы сохранены
                 ;   SP после RET равен входному+2, своих записей CPU-стека и портов нет
                 ; Corrupt:

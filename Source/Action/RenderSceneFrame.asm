@@ -197,7 +197,8 @@ AdvanceRecord:  EXX
                 LD (ActionRenderPhases.Value.Phase0), A
                 POP HL
                 LD (ActionRenderPhases.Value.Phase1), HL
-                ; формирование режима из первой и третьей фаз, Phase1 не ограничивается.
+                ; формирование режима из первой и третьей фаз, Phase1 не ограничивается
+                ; [фаза вместо индекса модели](../../Docs/ActionObjectStreamStorage.md#фаза-поворота-вместо-индекса-модели)
                 ; ModeBits целиком заменяется на 1 при двух нулевых фазах либо на 0, прежние биты не сохраняются.
                 ; на границе записи A содержит режим, F=#44, B содержит Phase2.
                 ; проверка [производитель ModeBits](../../Docs/ActionRenderHeaderPhysicalData.md#производитель-modebits)
@@ -269,7 +270,9 @@ AdvanceRecord:  EXX
                 JP .CompareLevel
 
 .ClearLevel     XOR A
+                ; сохранение [уровня объекта](../../Docs/ActionProjectionClip.md#уровень-объекта-и-допуски-обеих-осей) для обеих осей отсечения
 .CompareLevel   LD C, A
+                ; проверка накопленного максимума канала C, в регистре C остаётся уровень только текущего объекта
                 LD A, (ActionAyEffectsState.ChannelCLevel)
                 CP C
                 JR NC, .SaveLevel                                               ; переход, если прежний уровень не меньше кандидата

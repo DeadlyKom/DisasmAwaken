@@ -20,11 +20,12 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_draw_tail_write=False,
-          trace_draw_tail_read=False, trace_draw_stack_boundary=False):
+          trace_draw_tail_read=False, trace_draw_stack_boundary=False, draw_observer=None):
     assert not (departure_after_sale and held_confirm_to_models)
     assert not trace_draw_tail_write or held_confirm_to_models
     assert not trace_draw_tail_read or trace_draw_tail_write
     assert not trace_draw_stack_boundary or trace_draw_tail_read
+    assert draw_observer is None or trace_draw_stack_boundary
     original_loader = opening.check_intro_transition
     reports = ROOT / 'Tools/Disasm/Reports'
     shared_report = reports / 'ShipCallbackFirstPressChordVerification.json'
@@ -89,6 +90,10 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
             for opcode, original in enumerate(tuple(cpu.opcodes)):
                 def execute(original=original):
                     nonlocal steps, IRQs, pending_setter, pending_launch_close, latest_launch_dispatch, held_move
+                    if active and draw_observer is not None and 'screen_stack_boundary' in held_witness:
+                        draw_observer(cpu, held_witness)
+                        original()
+                        return
                     if active:
                         memory, r = cpu.memory, cpu.registers
                         pc = r[PC]
@@ -109,6 +114,11 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
                                     completed_appends=len(held_witness['completed_appends']),
                                     list_count=held_witness['completed_appends'][-1]['count'],
                                     stopped_before_frame_PUSH_and_screen_copy=True)
+                                if draw_observer is not None:
+                                    # Продолжение в том же цикле CPU до границы отдельного наблюдателя.
+                                    draw_observer(cpu, held_witness)
+                                    original()
+                                    return
                                 raise StopHeldMove()
                             if trace_draw_tail_read and held_witness.get('first_tail_write') and not held_witness.get('first_tail_read'):
                                 # Остановка после первого фактического чтения хвоста инструкцией игры.
@@ -371,13 +381,13 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
                     # Связь достигнутого CPU-адреса с неизменённым физическим ресурсом оригинального TRD.
                     source_map_bytes = (reports / 'SourceMap.json').read_bytes()
                     span = next(item for item in json.loads(source_map_bytes) if item['slot'] == 4 and item['offset'] == 0x94DE)
-                    assert span['kind'] == 'binary_resource' and span['length'] == 4
+                    assert span['kind'] == 'binary_resource' and span['length'] >= 4
                     resource = (ROOT / span['path']).read_bytes()
                     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
                     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
                     source_entry = next(item for item in manifest['entries'] if item['slot'] == 4)
                     start = source_entry['offset'] + span['offset']
-                    assert resource == bytes(4) == disk[start:start + len(resource)]
+                    assert resource == bytes(span['length']) == disk[start:start + len(resource)]
                     assert sha256(disk).hexdigest() == manifest['sha256']
                     held_witness['first_tail_write'].update(original_slot=4, original_file_offset=0x94DE,
                         source_resource=span['path'], source_resource_sha256=sha256(resource).hexdigest(),

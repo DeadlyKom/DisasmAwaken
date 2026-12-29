@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "source_member": "awk1.trd",
+  "source_name": "SETCONTRa",
+  "source_sha256": "35040cf406447f496aaa8d6a663aeabf3d26cd9320f830d8ebc31129bf1af35e",
+  "table_sha256": "0d1c04bc0bc8e0d7eb9e7f2f63fdb0ed1a98e5fd4fcf552308e783db061d77fa",
+  "archived_file": "awk5.trd:SP.C",
+  "archived_file_offset": 5310,
+  "archived_runtime_table": 29313,
+  "current_file_offset": 5722,
+  "current_runtime_table": 29725,
+  "current_runtime_reader": 29650,
+  "file_to_relocated_delta": 573,
+  "compared_reader_bytes": 75,
+  "changed_operands": [
+    [
+      3,
+      "8172",
+      "1d74"
+    ],
+    [
+      8,
+      "ce9b",
+      "d29b"
+    ],
+    [
+      21,
+      "cf9b",
+      "d39b"
+    ],
+    [
+      27,
+      "d09b",
+      "d49b"
+    ],
+    [
+      40,
+      "ce9b",
+      "d29b"
+    ],
+    [
+      57,
+      "a8",
+      "a7"
+    ],
+    [
+      61,
+      "2c",
+      "1b"
+    ],
+    [
+      64,
+      "ba",
+      "a9"
+    ],
+    [
+      68,
+      "d4fa",
+      "6df3"
+    ]
+  ],
+  "records": [
+    {
+      "index": 0,
+      "source_line": 787,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 1,
+      "source_line": 788,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 2,
+      "source_line": 789,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 3,
+      "source_line": 790,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 4,
+      "source_line": 791,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 5,
+      "source_line": 792,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 6,
+      "source_line": 793,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 7,
+      "source_line": 794,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 8,
+      "source_line": 795,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 9,
+      "source_line": 796,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 10,
+      "source_line": 797,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 11,
+      "source_line": 798,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 12,
+      "source_line": 799,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 13,
+      "source_line": 800,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 14,
+      "source_line": 801,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 15,
+      "source_line": 802,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 16,
+      "source_line": 803,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 17,
+      "source_line": 804,
+      "code": 128,
+      "source_unit": "KG"
+    },
+    {
+      "index": 18,
+      "source_line": 805,
+      "code": 128,
+      "source_unit": "G"
+    },
+    {
+      "index": 19,
+      "source_line": 806,
+      "code": 128,
+      "source_unit": "KG"
+    },
+    {
+      "index": 20,
+      "source_line": 807,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 21,
+      "source_line": 808,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 22,
+      "source_line": 809,
+      "code": 0,
+      "source_unit": "TN"
+    },
+    {
+      "index": 23,
+      "source_line": 810,
+      "code": 64,
+      "source_unit": "CHEL"
+    },
+    {
+      "index": 24,
+      "source_line": 811,
+      "code": 64,
+      "source_unit": "CHEL"
+    },
+    {
+      "index": 25,
+      "source_line": 812,
+      "code": 64,
+      "source_unit": "CHEL"
+    },
+    {
+      "index": 26,
+      "source_line": 813,
+      "code": 128,
+      "source_unit": "KG"
+    },
+    {
+      "index": 27,
+      "source_line": 814,
+      "code": 0,
+      "source_unit": "TN"
+    }
+  ],
+  "opcode_aliases_outside_TNN": [
+    58,
+    95
+  ],
+  "kind_selection_bytes": 37,
+  "fallback_destinations": [
+    {
+      "source_label": "black_metal_fragment",
+      "index": 15,
+      "row": 7,
+      "field": "Price",
+      "row_author_name": "Пиво",
+      "archive_address": 39903,
+      "current_address": 39907
+    },
+    {
+      "source_label": "artifact",
+      "index": 27,
+      "row": 13,
+      "field": "Price",
+      "row_author_name": "Энергоностители",
+      "archive_address": 39915,
+      "current_address": 39919
+    }
+  ],
+  "assembly_executed": false
+}

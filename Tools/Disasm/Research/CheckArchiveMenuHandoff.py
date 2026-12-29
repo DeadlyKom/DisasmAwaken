@@ -290,7 +290,7 @@ def inspect_registered_catalogue_indices():
                 catalogue.append(dict(**item,index_source='C returned by immediately preceding command 0A',
                     search_call_pc=sequence[1]['address'],copy_index_pc=sequence[2]['address'],
                     missing_file_FF_not_checked_before_command08=True))
-    assert checked==50957 and len(sites)==28
+    assert checked==50959 and len(sites)==28
     assert {(row['region'],row['pc']) for row in catalogue}=={
         ('Intro',0x6600),('StationBoot',0x4139),('Station',0x745F),
         ('Station',0x74E8),('ActionBoot',0x42BB)}

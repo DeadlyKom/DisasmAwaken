@@ -19,6 +19,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 90,
+            "2": 108,
+            "3": 79
+          },
+          "mask_reads_by_PC": {
+            "53763": 52,
+            "53765": 52,
+            "53858": 52,
+            "53860": 52,
+            "53868": 23,
+            "53872": 23,
+            "53876": 23
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -42,6 +67,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 76,
+            "2": 113,
+            "3": 85
+          },
+          "mask_reads_by_PC": {
+            "53763": 55,
+            "53765": 55,
+            "53858": 55,
+            "53860": 55,
+            "53868": 18,
+            "53872": 18,
+            "53876": 18
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -65,6 +115,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 69,
+            "2": 125,
+            "3": 94
+          },
+          "mask_reads_by_PC": {
+            "53763": 57,
+            "53765": 57,
+            "53858": 57,
+            "53860": 57,
+            "53868": 20,
+            "53872": 20,
+            "53876": 20
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -88,6 +163,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 91,
+            "2": 128,
+            "3": 126
+          },
+          "mask_reads_by_PC": {
+            "53763": 63,
+            "53765": 63,
+            "53858": 63,
+            "53860": 63,
+            "53868": 31,
+            "53872": 31,
+            "53876": 31
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -123,6 +223,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 90,
+            "2": 108,
+            "3": 79
+          },
+          "mask_reads_by_PC": {
+            "53763": 52,
+            "53765": 52,
+            "53858": 52,
+            "53860": 52,
+            "53868": 23,
+            "53872": 23,
+            "53876": 23
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -146,6 +271,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 76,
+            "2": 113,
+            "3": 85
+          },
+          "mask_reads_by_PC": {
+            "53763": 55,
+            "53765": 55,
+            "53858": 55,
+            "53860": 55,
+            "53868": 18,
+            "53872": 18,
+            "53876": 18
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -169,6 +319,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 69,
+            "2": 125,
+            "3": 94
+          },
+          "mask_reads_by_PC": {
+            "53763": 57,
+            "53765": 57,
+            "53858": 57,
+            "53860": 57,
+            "53868": 20,
+            "53872": 20,
+            "53876": 20
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -192,6 +367,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 91,
+            "2": 128,
+            "3": 126
+          },
+          "mask_reads_by_PC": {
+            "53763": 63,
+            "53765": 63,
+            "53858": 63,
+            "53860": 63,
+            "53868": 31,
+            "53872": 31,
+            "53876": 31
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -244,6 +444,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 202,
+            "2": 293,
+            "3": 177
+          },
+          "mask_reads_by_PC": {
+            "53763": 120,
+            "53765": 120,
+            "53858": 120,
+            "53860": 120,
+            "53868": 64,
+            "53872": 64,
+            "53876": 64
+          },
           "model_pointer": 62144,
           "size": 109,
           "scale": 2,
@@ -267,6 +492,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 209,
+            "2": 293,
+            "3": 135
+          },
+          "mask_reads_by_PC": {
+            "53763": 127,
+            "53765": 127,
+            "53858": 127,
+            "53860": 127,
+            "53868": 43,
+            "53872": 43,
+            "53876": 43
+          },
           "model_pointer": 62144,
           "size": 109,
           "scale": 2,
@@ -290,6 +540,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 204,
+            "2": 294,
+            "3": 138
+          },
+          "mask_reads_by_PC": {
+            "53763": 129,
+            "53765": 129,
+            "53858": 129,
+            "53860": 129,
+            "53868": 40,
+            "53872": 40,
+            "53876": 40
+          },
           "model_pointer": 62144,
           "size": 109,
           "scale": 2,
@@ -313,6 +588,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 201,
+            "2": 281,
+            "3": 145
+          },
+          "mask_reads_by_PC": {
+            "53763": 120,
+            "53765": 120,
+            "53858": 120,
+            "53860": 120,
+            "53868": 49,
+            "53872": 49,
+            "53876": 49
+          },
           "model_pointer": 62144,
           "size": 109,
           "scale": 2,
@@ -348,6 +648,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 202,
+            "2": 293,
+            "3": 177
+          },
+          "mask_reads_by_PC": {
+            "53763": 120,
+            "53765": 120,
+            "53858": 120,
+            "53860": 120,
+            "53868": 64,
+            "53872": 64,
+            "53876": 64
+          },
           "model_pointer": 62144,
           "size": 109,
           "scale": 2,
@@ -371,6 +696,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 209,
+            "2": 293,
+            "3": 135
+          },
+          "mask_reads_by_PC": {
+            "53763": 127,
+            "53765": 127,
+            "53858": 127,
+            "53860": 127,
+            "53868": 43,
+            "53872": 43,
+            "53876": 43
+          },
           "model_pointer": 62144,
           "size": 109,
           "scale": 2,
@@ -394,6 +744,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 204,
+            "2": 294,
+            "3": 138
+          },
+          "mask_reads_by_PC": {
+            "53763": 129,
+            "53765": 129,
+            "53858": 129,
+            "53860": 129,
+            "53868": 40,
+            "53872": 40,
+            "53876": 40
+          },
           "model_pointer": 62144,
           "size": 109,
           "scale": 2,
@@ -417,6 +792,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 201,
+            "2": 281,
+            "3": 145
+          },
+          "mask_reads_by_PC": {
+            "53763": 120,
+            "53765": 120,
+            "53858": 120,
+            "53860": 120,
+            "53868": 49,
+            "53872": 49,
+            "53876": 49
+          },
           "model_pointer": 62144,
           "size": 109,
           "scale": 2,
@@ -469,6 +869,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 42,
+            "2": 52,
+            "3": 54
+          },
+          "mask_reads_by_PC": {
+            "53763": 19,
+            "53765": 19,
+            "53858": 19,
+            "53860": 19,
+            "53868": 24,
+            "53872": 24,
+            "53876": 24
+          },
           "model_pointer": 61686,
           "size": 96,
           "scale": 2,
@@ -492,6 +917,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 21,
+            "2": 34,
+            "3": 65
+          },
+          "mask_reads_by_PC": {
+            "53763": 21,
+            "53765": 21,
+            "53858": 21,
+            "53860": 21,
+            "53868": 12,
+            "53872": 12,
+            "53876": 12
+          },
           "model_pointer": 61686,
           "size": 96,
           "scale": 2,
@@ -515,6 +965,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 34,
+            "2": 86,
+            "3": 78
+          },
+          "mask_reads_by_PC": {
+            "53763": 30,
+            "53765": 30,
+            "53858": 30,
+            "53860": 30,
+            "53868": 26,
+            "53872": 26,
+            "53876": 26
+          },
           "model_pointer": 61686,
           "size": 96,
           "scale": 2,
@@ -538,6 +1013,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 25,
+            "2": 97,
+            "3": 93
+          },
+          "mask_reads_by_PC": {
+            "53763": 32,
+            "53765": 32,
+            "53858": 32,
+            "53860": 32,
+            "53868": 29,
+            "53872": 29,
+            "53876": 29
+          },
           "model_pointer": 61686,
           "size": 96,
           "scale": 2,
@@ -573,6 +1073,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 42,
+            "2": 52,
+            "3": 54
+          },
+          "mask_reads_by_PC": {
+            "53763": 19,
+            "53765": 19,
+            "53858": 19,
+            "53860": 19,
+            "53868": 24,
+            "53872": 24,
+            "53876": 24
+          },
           "model_pointer": 61686,
           "size": 96,
           "scale": 2,
@@ -596,6 +1121,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 21,
+            "2": 34,
+            "3": 65
+          },
+          "mask_reads_by_PC": {
+            "53763": 21,
+            "53765": 21,
+            "53858": 21,
+            "53860": 21,
+            "53868": 12,
+            "53872": 12,
+            "53876": 12
+          },
           "model_pointer": 61686,
           "size": 96,
           "scale": 2,
@@ -619,6 +1169,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 34,
+            "2": 86,
+            "3": 78
+          },
+          "mask_reads_by_PC": {
+            "53763": 30,
+            "53765": 30,
+            "53858": 30,
+            "53860": 30,
+            "53868": 26,
+            "53872": 26,
+            "53876": 26
+          },
           "model_pointer": 61686,
           "size": 96,
           "scale": 2,
@@ -642,6 +1217,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 25,
+            "2": 97,
+            "3": 93
+          },
+          "mask_reads_by_PC": {
+            "53763": 32,
+            "53765": 32,
+            "53858": 32,
+            "53860": 32,
+            "53868": 29,
+            "53872": 29,
+            "53876": 29
+          },
           "model_pointer": 61686,
           "size": 96,
           "scale": 2,
@@ -694,6 +1294,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 102,
+            "2": 23,
+            "3": 179
+          },
+          "mask_reads_by_PC": {
+            "53763": 64,
+            "53765": 64,
+            "53858": 64,
+            "53860": 64,
+            "53868": 16,
+            "53872": 16,
+            "53876": 16
+          },
           "model_pointer": 62065,
           "size": 109,
           "scale": 2,
@@ -717,6 +1342,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 106,
+            "2": 27,
+            "3": 180
+          },
+          "mask_reads_by_PC": {
+            "53763": 61,
+            "53765": 61,
+            "53858": 61,
+            "53860": 61,
+            "53868": 23,
+            "53872": 23,
+            "53876": 23
+          },
           "model_pointer": 62065,
           "size": 109,
           "scale": 2,
@@ -740,6 +1390,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 93,
+            "2": 34,
+            "3": 195
+          },
+          "mask_reads_by_PC": {
+            "53763": 61,
+            "53765": 61,
+            "53858": 61,
+            "53860": 61,
+            "53868": 26,
+            "53872": 26,
+            "53876": 26
+          },
           "model_pointer": 62065,
           "size": 109,
           "scale": 2,
@@ -763,6 +1438,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 87,
+            "2": 44,
+            "3": 195
+          },
+          "mask_reads_by_PC": {
+            "53763": 62,
+            "53765": 62,
+            "53858": 62,
+            "53860": 62,
+            "53868": 26,
+            "53872": 26,
+            "53876": 26
+          },
           "model_pointer": 62065,
           "size": 109,
           "scale": 2,
@@ -798,6 +1498,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 102,
+            "2": 23,
+            "3": 179
+          },
+          "mask_reads_by_PC": {
+            "53763": 64,
+            "53765": 64,
+            "53858": 64,
+            "53860": 64,
+            "53868": 16,
+            "53872": 16,
+            "53876": 16
+          },
           "model_pointer": 62065,
           "size": 109,
           "scale": 2,
@@ -821,6 +1546,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 106,
+            "2": 27,
+            "3": 180
+          },
+          "mask_reads_by_PC": {
+            "53763": 61,
+            "53765": 61,
+            "53858": 61,
+            "53860": 61,
+            "53868": 23,
+            "53872": 23,
+            "53876": 23
+          },
           "model_pointer": 62065,
           "size": 109,
           "scale": 2,
@@ -844,6 +1594,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 93,
+            "2": 34,
+            "3": 195
+          },
+          "mask_reads_by_PC": {
+            "53763": 61,
+            "53765": 61,
+            "53858": 61,
+            "53860": 61,
+            "53868": 26,
+            "53872": 26,
+            "53876": 26
+          },
           "model_pointer": 62065,
           "size": 109,
           "scale": 2,
@@ -867,6 +1642,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 87,
+            "2": 44,
+            "3": 195
+          },
+          "mask_reads_by_PC": {
+            "53763": 62,
+            "53765": 62,
+            "53858": 62,
+            "53860": 62,
+            "53868": 26,
+            "53872": 26,
+            "53876": 26
+          },
           "model_pointer": 62065,
           "size": 109,
           "scale": 2,
@@ -919,6 +1719,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 145,
+            "2": 121,
+            "3": 82,
+            "4": 20
+          },
+          "mask_reads_by_PC": {
+            "53763": 77,
+            "53765": 77,
+            "53858": 77,
+            "53860": 77,
+            "53868": 20,
+            "53872": 20,
+            "53876": 20
+          },
           "model_pointer": 61526,
           "size": 120,
           "scale": 2,
@@ -942,6 +1768,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 161,
+            "2": 125,
+            "3": 93,
+            "4": 15
+          },
+          "mask_reads_by_PC": {
+            "53763": 79,
+            "53765": 79,
+            "53858": 79,
+            "53860": 79,
+            "53868": 26,
+            "53872": 26,
+            "53876": 26
+          },
           "model_pointer": 61526,
           "size": 120,
           "scale": 2,
@@ -965,6 +1817,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 153,
+            "2": 115,
+            "3": 114,
+            "4": 22
+          },
+          "mask_reads_by_PC": {
+            "53763": 80,
+            "53765": 80,
+            "53858": 80,
+            "53860": 80,
+            "53868": 28,
+            "53872": 28,
+            "53876": 28
+          },
           "model_pointer": 61526,
           "size": 120,
           "scale": 2,
@@ -988,6 +1866,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 156,
+            "2": 170,
+            "3": 62,
+            "4": 23
+          },
+          "mask_reads_by_PC": {
+            "53763": 78,
+            "53765": 78,
+            "53858": 78,
+            "53860": 78,
+            "53868": 33,
+            "53872": 33,
+            "53876": 33
+          },
           "model_pointer": 61526,
           "size": 120,
           "scale": 2,
@@ -1023,6 +1927,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 145,
+            "2": 121,
+            "3": 82,
+            "4": 20
+          },
+          "mask_reads_by_PC": {
+            "53763": 77,
+            "53765": 77,
+            "53858": 77,
+            "53860": 77,
+            "53868": 20,
+            "53872": 20,
+            "53876": 20
+          },
           "model_pointer": 61526,
           "size": 120,
           "scale": 2,
@@ -1046,6 +1976,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 161,
+            "2": 125,
+            "3": 93,
+            "4": 15
+          },
+          "mask_reads_by_PC": {
+            "53763": 79,
+            "53765": 79,
+            "53858": 79,
+            "53860": 79,
+            "53868": 26,
+            "53872": 26,
+            "53876": 26
+          },
           "model_pointer": 61526,
           "size": 120,
           "scale": 2,
@@ -1069,6 +2025,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 153,
+            "2": 115,
+            "3": 114,
+            "4": 22
+          },
+          "mask_reads_by_PC": {
+            "53763": 80,
+            "53765": 80,
+            "53858": 80,
+            "53860": 80,
+            "53868": 28,
+            "53872": 28,
+            "53876": 28
+          },
           "model_pointer": 61526,
           "size": 120,
           "scale": 2,
@@ -1092,6 +2074,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 156,
+            "2": 170,
+            "3": 62,
+            "4": 23
+          },
+          "mask_reads_by_PC": {
+            "53763": 78,
+            "53765": 78,
+            "53858": 78,
+            "53860": 78,
+            "53868": 33,
+            "53872": 33,
+            "53876": 33
+          },
           "model_pointer": 61526,
           "size": 120,
           "scale": 2,
@@ -1144,6 +2152,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 300,
+            "2": 56,
+            "3": 239,
+            "4": 111
+          },
+          "mask_reads_by_PC": {
+            "53763": 112,
+            "53765": 112,
+            "53858": 112,
+            "53860": 112,
+            "53868": 86,
+            "53872": 86,
+            "53876": 86
+          },
           "model_pointer": 61942,
           "size": 109,
           "scale": 2,
@@ -1167,6 +2201,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 301,
+            "2": 63,
+            "3": 222,
+            "4": 108
+          },
+          "mask_reads_by_PC": {
+            "53763": 103,
+            "53765": 103,
+            "53858": 103,
+            "53860": 103,
+            "53868": 94,
+            "53872": 94,
+            "53876": 94
+          },
           "model_pointer": 61942,
           "size": 109,
           "scale": 2,
@@ -1190,6 +2250,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 320,
+            "2": 66,
+            "3": 225,
+            "4": 112
+          },
+          "mask_reads_by_PC": {
+            "53763": 117,
+            "53765": 117,
+            "53858": 117,
+            "53860": 117,
+            "53868": 85,
+            "53872": 85,
+            "53876": 85
+          },
           "model_pointer": 61942,
           "size": 109,
           "scale": 2,
@@ -1213,6 +2299,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 330,
+            "2": 63,
+            "3": 228,
+            "4": 109
+          },
+          "mask_reads_by_PC": {
+            "53763": 121,
+            "53765": 121,
+            "53858": 121,
+            "53860": 121,
+            "53868": 82,
+            "53872": 82,
+            "53876": 82
+          },
           "model_pointer": 61942,
           "size": 109,
           "scale": 2,
@@ -1248,6 +2360,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 300,
+            "2": 56,
+            "3": 239,
+            "4": 111
+          },
+          "mask_reads_by_PC": {
+            "53763": 112,
+            "53765": 112,
+            "53858": 112,
+            "53860": 112,
+            "53868": 86,
+            "53872": 86,
+            "53876": 86
+          },
           "model_pointer": 61942,
           "size": 109,
           "scale": 2,
@@ -1271,6 +2409,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 301,
+            "2": 63,
+            "3": 222,
+            "4": 108
+          },
+          "mask_reads_by_PC": {
+            "53763": 103,
+            "53765": 103,
+            "53858": 103,
+            "53860": 103,
+            "53868": 94,
+            "53872": 94,
+            "53876": 94
+          },
           "model_pointer": 61942,
           "size": 109,
           "scale": 2,
@@ -1294,6 +2458,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 320,
+            "2": 66,
+            "3": 225,
+            "4": 112
+          },
+          "mask_reads_by_PC": {
+            "53763": 117,
+            "53765": 117,
+            "53858": 117,
+            "53860": 117,
+            "53868": 85,
+            "53872": 85,
+            "53876": 85
+          },
           "model_pointer": 61942,
           "size": 109,
           "scale": 2,
@@ -1317,6 +2507,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 330,
+            "2": 63,
+            "3": 228,
+            "4": 109
+          },
+          "mask_reads_by_PC": {
+            "53763": 121,
+            "53765": 121,
+            "53858": 121,
+            "53860": 121,
+            "53868": 82,
+            "53872": 82,
+            "53876": 82
+          },
           "model_pointer": 61942,
           "size": 109,
           "scale": 2,
@@ -1369,6 +2585,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 90,
+            "2": 108,
+            "3": 79
+          },
+          "mask_reads_by_PC": {
+            "53763": 52,
+            "53765": 52,
+            "53858": 52,
+            "53860": 52,
+            "53868": 23,
+            "53872": 23,
+            "53876": 23
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -1392,6 +2633,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 76,
+            "2": 113,
+            "3": 85
+          },
+          "mask_reads_by_PC": {
+            "53763": 55,
+            "53765": 55,
+            "53858": 55,
+            "53860": 55,
+            "53868": 18,
+            "53872": 18,
+            "53876": 18
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -1415,6 +2681,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 69,
+            "2": 125,
+            "3": 94
+          },
+          "mask_reads_by_PC": {
+            "53763": 57,
+            "53765": 57,
+            "53858": 57,
+            "53860": 57,
+            "53868": 20,
+            "53872": 20,
+            "53876": 20
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -1438,6 +2729,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 91,
+            "2": 128,
+            "3": 126
+          },
+          "mask_reads_by_PC": {
+            "53763": 63,
+            "53765": 63,
+            "53858": 63,
+            "53860": 63,
+            "53868": 31,
+            "53872": 31,
+            "53876": 31
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -1473,6 +2789,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            1,
+            2,
+            3
+          ],
+          "mask_reads_by_index": {
+            "1": 90,
+            "2": 108,
+            "3": 79
+          },
+          "mask_reads_by_PC": {
+            "53763": 52,
+            "53765": 52,
+            "53858": 52,
+            "53860": 52,
+            "53868": 23,
+            "53872": 23,
+            "53876": 23
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -1496,6 +2837,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            1,
+            2,
+            3
+          ],
+          "angles_after": [
+            2,
+            4,
+            6
+          ],
+          "mask_reads_by_index": {
+            "1": 76,
+            "2": 113,
+            "3": 85
+          },
+          "mask_reads_by_PC": {
+            "53763": 55,
+            "53765": 55,
+            "53858": 55,
+            "53860": 55,
+            "53868": 18,
+            "53872": 18,
+            "53876": 18
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -1519,6 +2885,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            2,
+            4,
+            6
+          ],
+          "angles_after": [
+            3,
+            6,
+            9
+          ],
+          "mask_reads_by_index": {
+            "1": 69,
+            "2": 125,
+            "3": 94
+          },
+          "mask_reads_by_PC": {
+            "53763": 57,
+            "53765": 57,
+            "53858": 57,
+            "53860": 57,
+            "53868": 20,
+            "53872": 20,
+            "53876": 20
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -1542,6 +2933,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 0,
+          "angles_before": [
+            3,
+            6,
+            9
+          ],
+          "angles_after": [
+            4,
+            8,
+            12
+          ],
+          "mask_reads_by_index": {
+            "1": 91,
+            "2": 128,
+            "3": 126
+          },
+          "mask_reads_by_PC": {
+            "53763": 63,
+            "53765": 63,
+            "53858": 63,
+            "53860": 63,
+            "53868": 31,
+            "53872": 31,
+            "53876": 31
+          },
           "model_pointer": 61795,
           "size": 109,
           "scale": 2,
@@ -1594,6 +3010,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            8,
+            2,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 113,
+            "1": 328,
+            "2": 99,
+            "3": 127
+          },
+          "mask_reads_by_PC": {
+            "53763": 109,
+            "53765": 109,
+            "53858": 109,
+            "53860": 109,
+            "53868": 77,
+            "53872": 77,
+            "53876": 77
+          },
           "model_pointer": 62673,
           "size": 109,
           "scale": 2,
@@ -1617,6 +3059,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            2,
+            0
+          ],
+          "angles_after": [
+            8,
+            4,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 111,
+            "1": 321,
+            "2": 117,
+            "3": 127
+          },
+          "mask_reads_by_PC": {
+            "53763": 100,
+            "53765": 100,
+            "53858": 100,
+            "53860": 100,
+            "53868": 92,
+            "53872": 92,
+            "53876": 92
+          },
           "model_pointer": 62673,
           "size": 109,
           "scale": 2,
@@ -1640,6 +3108,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            4,
+            0
+          ],
+          "angles_after": [
+            8,
+            6,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 110,
+            "1": 319,
+            "2": 122,
+            "3": 127
+          },
+          "mask_reads_by_PC": {
+            "53763": 102,
+            "53765": 102,
+            "53858": 102,
+            "53860": 102,
+            "53868": 90,
+            "53872": 90,
+            "53876": 90
+          },
           "model_pointer": 62673,
           "size": 109,
           "scale": 2,
@@ -1663,6 +3157,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            6,
+            0
+          ],
+          "angles_after": [
+            8,
+            8,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 109,
+            "1": 325,
+            "2": 108,
+            "3": 129
+          },
+          "mask_reads_by_PC": {
+            "53763": 104,
+            "53765": 104,
+            "53858": 104,
+            "53860": 104,
+            "53868": 85,
+            "53872": 85,
+            "53876": 85
+          },
           "model_pointer": 62673,
           "size": 109,
           "scale": 2,
@@ -1698,6 +3218,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            8,
+            2,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 113,
+            "1": 328,
+            "2": 99,
+            "3": 127
+          },
+          "mask_reads_by_PC": {
+            "53763": 109,
+            "53765": 109,
+            "53858": 109,
+            "53860": 109,
+            "53868": 77,
+            "53872": 77,
+            "53876": 77
+          },
           "model_pointer": 62673,
           "size": 109,
           "scale": 2,
@@ -1721,6 +3267,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            2,
+            0
+          ],
+          "angles_after": [
+            8,
+            4,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 111,
+            "1": 321,
+            "2": 117,
+            "3": 127
+          },
+          "mask_reads_by_PC": {
+            "53763": 100,
+            "53765": 100,
+            "53858": 100,
+            "53860": 100,
+            "53868": 92,
+            "53872": 92,
+            "53876": 92
+          },
           "model_pointer": 62673,
           "size": 109,
           "scale": 2,
@@ -1744,6 +3316,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            4,
+            0
+          ],
+          "angles_after": [
+            8,
+            6,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 110,
+            "1": 319,
+            "2": 122,
+            "3": 127
+          },
+          "mask_reads_by_PC": {
+            "53763": 102,
+            "53765": 102,
+            "53858": 102,
+            "53860": 102,
+            "53868": 90,
+            "53872": 90,
+            "53876": 90
+          },
           "model_pointer": 62673,
           "size": 109,
           "scale": 2,
@@ -1767,6 +3365,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            6,
+            0
+          ],
+          "angles_after": [
+            8,
+            8,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 109,
+            "1": 325,
+            "2": 108,
+            "3": 129
+          },
+          "mask_reads_by_PC": {
+            "53763": 104,
+            "53765": 104,
+            "53858": 104,
+            "53860": 104,
+            "53868": 85,
+            "53872": 85,
+            "53876": 85
+          },
           "model_pointer": 62673,
           "size": 109,
           "scale": 2,
@@ -1819,6 +3443,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            8,
+            2,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 27,
+            "1": 129,
+            "2": 32,
+            "3": 170
+          },
+          "mask_reads_by_PC": {
+            "53763": 61,
+            "53765": 61,
+            "53858": 61,
+            "53860": 61,
+            "53868": 38,
+            "53872": 38,
+            "53876": 38
+          },
           "model_pointer": 62271,
           "size": 109,
           "scale": 2,
@@ -1842,6 +3492,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            2,
+            0
+          ],
+          "angles_after": [
+            8,
+            4,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 27,
+            "1": 128,
+            "2": 32,
+            "3": 167
+          },
+          "mask_reads_by_PC": {
+            "53763": 57,
+            "53765": 57,
+            "53858": 57,
+            "53860": 57,
+            "53868": 42,
+            "53872": 42,
+            "53876": 42
+          },
           "model_pointer": 62271,
           "size": 109,
           "scale": 2,
@@ -1865,6 +3541,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            4,
+            0
+          ],
+          "angles_after": [
+            8,
+            6,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 27,
+            "1": 127,
+            "2": 32,
+            "3": 169
+          },
+          "mask_reads_by_PC": {
+            "53763": 58,
+            "53765": 58,
+            "53858": 58,
+            "53860": 58,
+            "53868": 41,
+            "53872": 41,
+            "53876": 41
+          },
           "model_pointer": 62271,
           "size": 109,
           "scale": 2,
@@ -1888,6 +3590,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            6,
+            0
+          ],
+          "angles_after": [
+            8,
+            8,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 27,
+            "1": 129,
+            "2": 32,
+            "3": 171
+          },
+          "mask_reads_by_PC": {
+            "53763": 62,
+            "53765": 62,
+            "53858": 62,
+            "53860": 62,
+            "53868": 37,
+            "53872": 37,
+            "53876": 37
+          },
           "model_pointer": 62271,
           "size": 109,
           "scale": 2,
@@ -1923,6 +3651,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            8,
+            2,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 27,
+            "1": 129,
+            "2": 32,
+            "3": 170
+          },
+          "mask_reads_by_PC": {
+            "53763": 61,
+            "53765": 61,
+            "53858": 61,
+            "53860": 61,
+            "53868": 38,
+            "53872": 38,
+            "53876": 38
+          },
           "model_pointer": 62271,
           "size": 109,
           "scale": 2,
@@ -1946,6 +3700,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            2,
+            0
+          ],
+          "angles_after": [
+            8,
+            4,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 27,
+            "1": 128,
+            "2": 32,
+            "3": 167
+          },
+          "mask_reads_by_PC": {
+            "53763": 57,
+            "53765": 57,
+            "53858": 57,
+            "53860": 57,
+            "53868": 42,
+            "53872": 42,
+            "53876": 42
+          },
           "model_pointer": 62271,
           "size": 109,
           "scale": 2,
@@ -1969,6 +3749,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            4,
+            0
+          ],
+          "angles_after": [
+            8,
+            6,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 27,
+            "1": 127,
+            "2": 32,
+            "3": 169
+          },
+          "mask_reads_by_PC": {
+            "53763": 58,
+            "53765": 58,
+            "53858": 58,
+            "53860": 58,
+            "53868": 41,
+            "53872": 41,
+            "53876": 41
+          },
           "model_pointer": 62271,
           "size": 109,
           "scale": 2,
@@ -1992,6 +3798,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            6,
+            0
+          ],
+          "angles_after": [
+            8,
+            8,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 27,
+            "1": 129,
+            "2": 32,
+            "3": 171
+          },
+          "mask_reads_by_PC": {
+            "53763": 62,
+            "53765": 62,
+            "53858": 62,
+            "53860": 62,
+            "53868": 37,
+            "53872": 37,
+            "53876": 37
+          },
           "model_pointer": 62271,
           "size": 109,
           "scale": 2,
@@ -2044,6 +3876,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            8,
+            2,
+            0
+          ],
+          "mask_reads_by_index": {
+            "1": 183,
+            "2": 117,
+            "3": 161
+          },
+          "mask_reads_by_PC": {
+            "53763": 80,
+            "53765": 80,
+            "53858": 80,
+            "53860": 80,
+            "53868": 47,
+            "53872": 47,
+            "53876": 47
+          },
           "model_pointer": 62567,
           "size": 109,
           "scale": 2,
@@ -2067,6 +3924,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            2,
+            0
+          ],
+          "angles_after": [
+            8,
+            4,
+            0
+          ],
+          "mask_reads_by_index": {
+            "1": 182,
+            "2": 118,
+            "3": 157
+          },
+          "mask_reads_by_PC": {
+            "53763": 76,
+            "53765": 76,
+            "53858": 76,
+            "53860": 76,
+            "53868": 51,
+            "53872": 51,
+            "53876": 51
+          },
           "model_pointer": 62567,
           "size": 109,
           "scale": 2,
@@ -2090,6 +3972,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            4,
+            0
+          ],
+          "angles_after": [
+            8,
+            6,
+            0
+          ],
+          "mask_reads_by_index": {
+            "1": 180,
+            "2": 119,
+            "3": 158
+          },
+          "mask_reads_by_PC": {
+            "53763": 73,
+            "53765": 73,
+            "53858": 73,
+            "53860": 73,
+            "53868": 55,
+            "53872": 55,
+            "53876": 55
+          },
           "model_pointer": 62567,
           "size": 109,
           "scale": 2,
@@ -2113,6 +4020,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            6,
+            0
+          ],
+          "angles_after": [
+            8,
+            8,
+            0
+          ],
+          "mask_reads_by_index": {
+            "1": 182,
+            "2": 99,
+            "3": 158
+          },
+          "mask_reads_by_PC": {
+            "53763": 82,
+            "53765": 82,
+            "53858": 82,
+            "53860": 82,
+            "53868": 37,
+            "53872": 37,
+            "53876": 37
+          },
           "model_pointer": 62567,
           "size": 109,
           "scale": 2,
@@ -2148,6 +4080,31 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            8,
+            2,
+            0
+          ],
+          "mask_reads_by_index": {
+            "1": 183,
+            "2": 117,
+            "3": 161
+          },
+          "mask_reads_by_PC": {
+            "53763": 80,
+            "53765": 80,
+            "53858": 80,
+            "53860": 80,
+            "53868": 47,
+            "53872": 47,
+            "53876": 47
+          },
           "model_pointer": 62567,
           "size": 109,
           "scale": 2,
@@ -2171,6 +4128,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            2,
+            0
+          ],
+          "angles_after": [
+            8,
+            4,
+            0
+          ],
+          "mask_reads_by_index": {
+            "1": 182,
+            "2": 118,
+            "3": 157
+          },
+          "mask_reads_by_PC": {
+            "53763": 76,
+            "53765": 76,
+            "53858": 76,
+            "53860": 76,
+            "53868": 51,
+            "53872": 51,
+            "53876": 51
+          },
           "model_pointer": 62567,
           "size": 109,
           "scale": 2,
@@ -2194,6 +4176,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            4,
+            0
+          ],
+          "angles_after": [
+            8,
+            6,
+            0
+          ],
+          "mask_reads_by_index": {
+            "1": 180,
+            "2": 119,
+            "3": 158
+          },
+          "mask_reads_by_PC": {
+            "53763": 73,
+            "53765": 73,
+            "53858": 73,
+            "53860": 73,
+            "53868": 55,
+            "53872": 55,
+            "53876": 55
+          },
           "model_pointer": 62567,
           "size": 109,
           "scale": 2,
@@ -2217,6 +4224,31 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            6,
+            0
+          ],
+          "angles_after": [
+            8,
+            8,
+            0
+          ],
+          "mask_reads_by_index": {
+            "1": 182,
+            "2": 99,
+            "3": 158
+          },
+          "mask_reads_by_PC": {
+            "53763": 82,
+            "53765": 82,
+            "53858": 82,
+            "53860": 82,
+            "53868": 37,
+            "53872": 37,
+            "53876": 37
+          },
           "model_pointer": 62567,
           "size": 109,
           "scale": 2,
@@ -2269,6 +4301,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            8,
+            2,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 165,
+            "1": 180,
+            "2": 317,
+            "3": 90
+          },
+          "mask_reads_by_PC": {
+            "53763": 128,
+            "53765": 128,
+            "53858": 128,
+            "53860": 128,
+            "53868": 80,
+            "53872": 80,
+            "53876": 80
+          },
           "model_pointer": 62379,
           "size": 109,
           "scale": 3,
@@ -2292,6 +4350,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            2,
+            0
+          ],
+          "angles_after": [
+            8,
+            4,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 190,
+            "1": 180,
+            "2": 306,
+            "3": 189
+          },
+          "mask_reads_by_PC": {
+            "53763": 142,
+            "53765": 142,
+            "53858": 142,
+            "53860": 142,
+            "53868": 99,
+            "53872": 99,
+            "53876": 99
+          },
           "model_pointer": 62379,
           "size": 109,
           "scale": 3,
@@ -2315,6 +4399,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            4,
+            0
+          ],
+          "angles_after": [
+            8,
+            6,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 166,
+            "1": 202,
+            "2": 294,
+            "3": 90
+          },
+          "mask_reads_by_PC": {
+            "53763": 122,
+            "53765": 122,
+            "53858": 122,
+            "53860": 122,
+            "53868": 88,
+            "53872": 88,
+            "53876": 88
+          },
           "model_pointer": 62379,
           "size": 109,
           "scale": 3,
@@ -2338,6 +4448,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            6,
+            0
+          ],
+          "angles_after": [
+            8,
+            8,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 160,
+            "1": 203,
+            "2": 195,
+            "3": 192
+          },
+          "mask_reads_by_PC": {
+            "53763": 126,
+            "53765": 126,
+            "53858": 126,
+            "53860": 126,
+            "53868": 82,
+            "53872": 82,
+            "53876": 82
+          },
           "model_pointer": 62379,
           "size": 109,
           "scale": 3,
@@ -2373,6 +4509,32 @@
           "frame": true,
           "IRQs": 2,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            0,
+            0,
+            0
+          ],
+          "angles_after": [
+            8,
+            2,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 165,
+            "1": 180,
+            "2": 317,
+            "3": 90
+          },
+          "mask_reads_by_PC": {
+            "53763": 128,
+            "53765": 128,
+            "53858": 128,
+            "53860": 128,
+            "53868": 80,
+            "53872": 80,
+            "53876": 80
+          },
           "model_pointer": 62379,
           "size": 109,
           "scale": 3,
@@ -2396,6 +4558,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            2,
+            0
+          ],
+          "angles_after": [
+            8,
+            4,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 190,
+            "1": 180,
+            "2": 306,
+            "3": 189
+          },
+          "mask_reads_by_PC": {
+            "53763": 142,
+            "53765": 142,
+            "53858": 142,
+            "53860": 142,
+            "53868": 99,
+            "53872": 99,
+            "53876": 99
+          },
           "model_pointer": 62379,
           "size": 109,
           "scale": 3,
@@ -2419,6 +4607,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            4,
+            0
+          ],
+          "angles_after": [
+            8,
+            6,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 166,
+            "1": 202,
+            "2": 294,
+            "3": 90
+          },
+          "mask_reads_by_PC": {
+            "53763": 122,
+            "53765": 122,
+            "53858": 122,
+            "53860": 122,
+            "53868": 88,
+            "53872": 88,
+            "53876": 88
+          },
           "model_pointer": 62379,
           "size": 109,
           "scale": 3,
@@ -2442,6 +4656,32 @@
           "frame": true,
           "IRQs": 1,
           "flags": 0,
+          "selector": 1,
+          "angles_before": [
+            8,
+            6,
+            0
+          ],
+          "angles_after": [
+            8,
+            8,
+            0
+          ],
+          "mask_reads_by_index": {
+            "0": 176,
+            "1": 203,
+            "2": 288,
+            "3": 192
+          },
+          "mask_reads_by_PC": {
+            "53763": 145,
+            "53765": 145,
+            "53858": 145,
+            "53860": 145,
+            "53868": 93,
+            "53872": 93,
+            "53876": 93
+          },
           "model_pointer": 62379,
           "size": 109,
           "scale": 3,
@@ -2484,6 +4724,572 @@
     "0": 88
   },
   "fixture_selected_catalog_rows": true,
+  "angle_cycles": [
+    {
+      "selector": 0,
+      "model": 0,
+      "model_pointer": 61795,
+      "start_angles": [
+        1,
+        2,
+        3
+      ],
+      "end_angles": [
+        1,
+        2,
+        3
+      ],
+      "frames": 256,
+      "flags": {
+        "0": 255,
+        "1": 1
+      },
+      "mask_reads_by_index": {
+        "1": 52181,
+        "2": 47079,
+        "3": 49851,
+        "4": 7594
+      },
+      "mask_reads_by_PC": {
+        "53763": 24699,
+        "53765": 24699,
+        "53858": 24699,
+        "53860": 24699,
+        "53868": 19303,
+        "53872": 19303,
+        "53876": 19303
+      },
+      "reads_by_PC": {
+        "54610": 256,
+        "54637": 255,
+        "54687": 255,
+        "54737": 255,
+        "54794": 255,
+        "54847": 255,
+        "54900": 255,
+        "54945": 255,
+        "60744": 256,
+        "61159": 256,
+        "61179": 256,
+        "61281": 256
+      }
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "model_pointer": 62144,
+      "start_angles": [
+        1,
+        2,
+        3
+      ],
+      "end_angles": [
+        1,
+        2,
+        3
+      ],
+      "frames": 256,
+      "flags": {
+        "0": 255,
+        "1": 1
+      },
+      "mask_reads_by_index": {
+        "1": 30594,
+        "2": 79686,
+        "3": 78992,
+        "4": 4279
+      },
+      "mask_reads_by_PC": {
+        "53763": 34386,
+        "53765": 34386,
+        "53858": 34386,
+        "53860": 34386,
+        "53868": 18669,
+        "53872": 18669,
+        "53876": 18669
+      },
+      "reads_by_PC": {
+        "54610": 256,
+        "54637": 255,
+        "54687": 255,
+        "54737": 255,
+        "54794": 255,
+        "54847": 255,
+        "54900": 255,
+        "54945": 255,
+        "60744": 256,
+        "61159": 256,
+        "61179": 256,
+        "61281": 256
+      }
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "model_pointer": 61686,
+      "start_angles": [
+        1,
+        2,
+        3
+      ],
+      "end_angles": [
+        1,
+        2,
+        3
+      ],
+      "frames": 256,
+      "flags": {
+        "0": 255,
+        "1": 1
+      },
+      "mask_reads_by_index": {
+        "0": 12791,
+        "1": 22007,
+        "2": 42143,
+        "3": 29690,
+        "4": 924
+      },
+      "mask_reads_by_PC": {
+        "53763": 15086,
+        "53765": 15086,
+        "53858": 15086,
+        "53860": 15086,
+        "53868": 15737,
+        "53872": 15737,
+        "53876": 15737
+      },
+      "reads_by_PC": {
+        "54610": 256,
+        "54637": 255,
+        "54687": 255,
+        "54737": 255,
+        "54794": 255,
+        "54847": 255,
+        "54900": 255,
+        "54945": 255,
+        "60744": 256,
+        "61159": 256,
+        "61179": 256,
+        "61281": 256
+      }
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "model_pointer": 62065,
+      "start_angles": [
+        1,
+        2,
+        3
+      ],
+      "end_angles": [
+        1,
+        2,
+        3
+      ],
+      "frames": 256,
+      "flags": {
+        "0": 255,
+        "1": 1
+      },
+      "mask_reads_by_index": {
+        "1": 52967,
+        "2": 38714,
+        "3": 48746,
+        "4": 8591
+      },
+      "mask_reads_by_PC": {
+        "53763": 27869,
+        "53765": 27869,
+        "53858": 27869,
+        "53860": 27869,
+        "53868": 12514,
+        "53872": 12514,
+        "53876": 12514
+      },
+      "reads_by_PC": {
+        "54610": 256,
+        "54637": 255,
+        "54687": 255,
+        "54737": 255,
+        "54794": 255,
+        "54847": 255,
+        "54900": 255,
+        "54945": 255,
+        "60744": 256,
+        "61159": 256,
+        "61179": 256,
+        "61281": 256
+      }
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "model_pointer": 61526,
+      "start_angles": [
+        1,
+        2,
+        3
+      ],
+      "end_angles": [
+        1,
+        2,
+        3
+      ],
+      "frames": 256,
+      "flags": {
+        "0": 255,
+        "1": 1
+      },
+      "mask_reads_by_index": {
+        "0": 9753,
+        "1": 34424,
+        "2": 85355,
+        "3": 61342,
+        "4": 5003
+      },
+      "mask_reads_by_PC": {
+        "53763": 33190,
+        "53765": 33190,
+        "53858": 33190,
+        "53860": 33190,
+        "53868": 21039,
+        "53872": 21039,
+        "53876": 21039
+      },
+      "reads_by_PC": {
+        "54610": 256,
+        "54637": 255,
+        "54687": 255,
+        "54737": 255,
+        "54794": 255,
+        "54847": 255,
+        "54900": 255,
+        "54945": 255,
+        "60744": 256,
+        "61159": 256,
+        "61179": 256,
+        "61281": 256
+      }
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "model_pointer": 61942,
+      "start_angles": [
+        1,
+        2,
+        3
+      ],
+      "end_angles": [
+        1,
+        2,
+        3
+      ],
+      "frames": 256,
+      "flags": {
+        "0": 255,
+        "1": 1
+      },
+      "mask_reads_by_index": {
+        "1": 72737,
+        "2": 65042,
+        "3": 46271,
+        "4": 11777
+      },
+      "mask_reads_by_PC": {
+        "53763": 35741,
+        "53765": 35741,
+        "53858": 35741,
+        "53860": 35741,
+        "53868": 17621,
+        "53872": 17621,
+        "53876": 17621
+      },
+      "reads_by_PC": {
+        "54610": 256,
+        "54637": 255,
+        "54687": 255,
+        "54737": 255,
+        "54794": 255,
+        "54847": 255,
+        "54900": 255,
+        "54945": 255,
+        "60744": 256,
+        "61159": 256,
+        "61179": 256,
+        "61281": 256
+      }
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "model_pointer": 61795,
+      "start_angles": [
+        1,
+        2,
+        3
+      ],
+      "end_angles": [
+        1,
+        2,
+        3
+      ],
+      "frames": 256,
+      "flags": {
+        "0": 255,
+        "1": 1
+      },
+      "mask_reads_by_index": {
+        "1": 52181,
+        "2": 47079,
+        "3": 49851,
+        "4": 7594
+      },
+      "mask_reads_by_PC": {
+        "53763": 24699,
+        "53765": 24699,
+        "53858": 24699,
+        "53860": 24699,
+        "53868": 19303,
+        "53872": 19303,
+        "53876": 19303
+      },
+      "reads_by_PC": {
+        "54610": 256,
+        "54637": 255,
+        "54687": 255,
+        "54737": 255,
+        "54794": 255,
+        "54847": 255,
+        "54900": 255,
+        "54945": 255,
+        "60744": 256,
+        "61159": 256,
+        "61179": 256,
+        "61281": 256
+      }
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "model_pointer": 62673,
+      "start_angles": [
+        8,
+        2,
+        0
+      ],
+      "end_angles": [
+        8,
+        2,
+        0
+      ],
+      "frames": 128,
+      "flags": {
+        "0": 128
+      },
+      "mask_reads_by_index": {
+        "0": 5839,
+        "1": 21294,
+        "2": 19919,
+        "3": 23341,
+        "4": 1715
+      },
+      "mask_reads_by_PC": {
+        "53763": 11616,
+        "53765": 11616,
+        "53858": 11616,
+        "53860": 11616,
+        "53868": 8548,
+        "53872": 8548,
+        "53876": 8548
+      },
+      "reads_by_PC": {
+        "54610": 128,
+        "54637": 128,
+        "54687": 128,
+        "54737": 128,
+        "54794": 128,
+        "54847": 128,
+        "54900": 128,
+        "54945": 128,
+        "60744": 128,
+        "61159": 128,
+        "61179": 128,
+        "61281": 128
+      }
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "model_pointer": 62271,
+      "start_angles": [
+        8,
+        2,
+        0
+      ],
+      "end_angles": [
+        8,
+        2,
+        0
+      ],
+      "frames": 128,
+      "flags": {
+        "0": 128
+      },
+      "mask_reads_by_index": {
+        "0": 6401,
+        "1": 12858,
+        "2": 12206,
+        "3": 9292,
+        "4": 917
+      },
+      "mask_reads_by_PC": {
+        "53763": 7747,
+        "53765": 7747,
+        "53858": 7747,
+        "53860": 7747,
+        "53868": 3562,
+        "53872": 3562,
+        "53876": 3562
+      },
+      "reads_by_PC": {
+        "54610": 128,
+        "54637": 128,
+        "54687": 128,
+        "54737": 128,
+        "54794": 128,
+        "54847": 128,
+        "54900": 128,
+        "54945": 128,
+        "60744": 128,
+        "61159": 128,
+        "61179": 128,
+        "61281": 128
+      }
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "model_pointer": 62567,
+      "start_angles": [
+        8,
+        2,
+        0
+      ],
+      "end_angles": [
+        8,
+        2,
+        0
+      ],
+      "frames": 128,
+      "flags": {
+        "0": 128
+      },
+      "mask_reads_by_index": {
+        "0": 4979,
+        "1": 18499,
+        "2": 9677,
+        "3": 14012,
+        "4": 547
+      },
+      "mask_reads_by_PC": {
+        "53763": 9623,
+        "53765": 9623,
+        "53858": 9623,
+        "53860": 9623,
+        "53868": 3074,
+        "53872": 3074,
+        "53876": 3074
+      },
+      "reads_by_PC": {
+        "54610": 128,
+        "54637": 128,
+        "54687": 128,
+        "54737": 128,
+        "54794": 128,
+        "54847": 128,
+        "54900": 128,
+        "54945": 128,
+        "60744": 128,
+        "61159": 128,
+        "61179": 128,
+        "61281": 128
+      }
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "model_pointer": 62379,
+      "start_angles": [
+        8,
+        2,
+        0
+      ],
+      "end_angles": [
+        8,
+        2,
+        0
+      ],
+      "frames": 128,
+      "flags": {
+        "0": 128
+      },
+      "mask_reads_by_index": {
+        "0": 20413,
+        "1": 36149,
+        "2": 17018,
+        "3": 23456,
+        "4": 1503
+      },
+      "mask_reads_by_PC": {
+        "53763": 20692,
+        "53765": 20692,
+        "53858": 20692,
+        "53860": 20692,
+        "53868": 5257,
+        "53872": 5257,
+        "53876": 5257
+      },
+      "reads_by_PC": {
+        "54610": 128,
+        "54637": 128,
+        "54687": 128,
+        "54737": 128,
+        "54794": 128,
+        "54847": 128,
+        "54900": 128,
+        "54945": 128,
+        "60744": 128,
+        "61159": 128,
+        "61179": 128,
+        "61281": 128
+      }
+    }
+  ],
+  "mask_cycle_reads_by_index": {
+    "0": 60176,
+    "1": 405891,
+    "2": 463918,
+    "3": 434844,
+    "4": 50444
+  },
+  "mask_observer_controls": [
+    {
+      "bank": 4,
+      "instructions": 1024,
+      "accesses": 1024
+    },
+    {
+      "bank": 0,
+      "instructions": 1024,
+      "accesses": 0
+    }
+  ],
+  "scene_matrix_initialized_by_original_StationBoot": [
+    16608,
+    16647
+  ],
   "IRQ_only_at_explicit_HALT": true,
   "native_execution": false,
   "assembly_executed": false

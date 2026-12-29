@@ -1,0 +1,665 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+  "historical_versions": [
+    {
+      "archive": "SPACE.SCL:SPACE.C",
+      "folded": 64963,
+      "pair": 65039,
+      "projected_page": 146,
+      "folded_changes": [
+        {
+          "previous_PC": 65016,
+          "current_PC": 60477,
+          "old": "a7",
+          "new": "b7"
+        },
+        {
+          "previous_PC": 65022,
+          "current_PC": 60483,
+          "old": "a7",
+          "new": "b7"
+        }
+      ],
+      "pair_changes": [
+        {
+          "previous_PC": 65039,
+          "current_PC": 60500,
+          "old": "210192",
+          "new": "21018e"
+        },
+        {
+          "previous_PC": 65058,
+          "current_PC": 60519,
+          "old": "c22dfe",
+          "new": "c272ec"
+        },
+        {
+          "previous_PC": 65061,
+          "current_PC": 60522,
+          "old": "c32ffe",
+          "new": "c374ec"
+        },
+        {
+          "previous_PC": 65066,
+          "current_PC": 60527,
+          "old": "c32ffe",
+          "new": "c374ec"
+        },
+        {
+          "previous_PC": 65073,
+          "current_PC": 60534,
+          "old": "fa41fe",
+          "new": "fa86ec"
+        },
+        {
+          "previous_PC": 65076,
+          "current_PC": 60537,
+          "old": "c246fe",
+          "new": "c28bec"
+        },
+        {
+          "previous_PC": 65086,
+          "current_PC": 60547,
+          "old": "c348fe",
+          "new": "c38dec"
+        },
+        {
+          "previous_PC": 65091,
+          "current_PC": 60552,
+          "old": "c348fe",
+          "new": "c38dec"
+        },
+        {
+          "previous_PC": 65113,
+          "current_PC": 60574,
+          "old": "c216fe",
+          "new": "c25bec"
+        },
+        {
+          "previous_PC": 65120,
+          "current_PC": 60581,
+          "old": "c355fe",
+          "new": "c39aec"
+        }
+      ],
+      "current_unclassified_intersections": [
+        [
+          64963,
+          64990
+        ],
+        [
+          64991,
+          65060
+        ],
+        [
+          65061,
+          65066
+        ],
+        [
+          65067,
+          65119
+        ],
+        [
+          65120,
+          65123
+        ]
+      ],
+      "current_unclassified_bytes": 156
+    },
+    {
+      "archive": "AWAKEN_D.SCL:SPACE.C",
+      "folded": 64566,
+      "pair": 64642,
+      "projected_page": 142,
+      "folded_changes": [
+        {
+          "previous_PC": 64619,
+          "current_PC": 60477,
+          "old": "a7",
+          "new": "b7"
+        },
+        {
+          "previous_PC": 64625,
+          "current_PC": 60483,
+          "old": "a7",
+          "new": "b7"
+        }
+      ],
+      "pair_changes": [
+        {
+          "previous_PC": 64661,
+          "current_PC": 60519,
+          "old": "c2a0fc",
+          "new": "c272ec"
+        },
+        {
+          "previous_PC": 64664,
+          "current_PC": 60522,
+          "old": "c3a2fc",
+          "new": "c374ec"
+        },
+        {
+          "previous_PC": 64669,
+          "current_PC": 60527,
+          "old": "c3a2fc",
+          "new": "c374ec"
+        },
+        {
+          "previous_PC": 64676,
+          "current_PC": 60534,
+          "old": "fab4fc",
+          "new": "fa86ec"
+        },
+        {
+          "previous_PC": 64679,
+          "current_PC": 60537,
+          "old": "c2b9fc",
+          "new": "c28bec"
+        },
+        {
+          "previous_PC": 64689,
+          "current_PC": 60547,
+          "old": "c3bbfc",
+          "new": "c38dec"
+        },
+        {
+          "previous_PC": 64694,
+          "current_PC": 60552,
+          "old": "c3bbfc",
+          "new": "c38dec"
+        },
+        {
+          "previous_PC": 64716,
+          "current_PC": 60574,
+          "old": "c289fc",
+          "new": "c25bec"
+        },
+        {
+          "previous_PC": 64723,
+          "current_PC": 60581,
+          "old": "c3c8fc",
+          "new": "c39aec"
+        }
+      ],
+      "current_unclassified_intersections": [
+        [
+          64566,
+          64726
+        ]
+      ],
+      "current_unclassified_bytes": 160
+    }
+  ],
+  "phase_step": {
+    "archive_entry": 65280,
+    "current_entry": 62315,
+    "exact_coordinate_setup_bytes": 38,
+    "archived_call": 24885,
+    "archived_return_jump": 63237,
+    "current_tail_jump": 25189,
+    "archived_apply_entry": 24888,
+    "current_apply_entry": 25192,
+    "boundary_cases": 256,
+    "fixed_step_cases": 65536,
+    "divergence_step_5_targets_3": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "current_unclassified_intersections": [
+      [
+        65280,
+        65281
+      ],
+      [
+        65282,
+        65287
+      ],
+      [
+        65288,
+        65299
+      ],
+      [
+        65300,
+        65324
+      ]
+    ],
+    "current_unclassified_bytes": 41
+  },
+  "object_offset_coefficients": {
+    "current_entry": 45124,
+    "body_bytes": 165,
+    "identical_table_bytes": 512,
+    "historical_versions": [
+      {
+        "archive": "SPACE.SCL",
+        "previous_entry": 65123,
+        "replacements": [
+          {
+            "previous_address": 65126,
+            "current_address": 45127,
+            "previous": 144,
+            "current": 153,
+            "width": 1
+          },
+          {
+            "previous_address": 65157,
+            "current_address": 45158,
+            "previous": 143,
+            "current": 152,
+            "width": 1
+          },
+          {
+            "previous_address": 65173,
+            "current_address": 45174,
+            "previous": 30871,
+            "current": 27918,
+            "width": 2
+          },
+          {
+            "previous_address": 65220,
+            "current_address": 45221,
+            "previous": 65228,
+            "current": 45229,
+            "width": 2
+          },
+          {
+            "previous_address": 65225,
+            "current_address": 45226,
+            "previous": 65228,
+            "current": 45229,
+            "width": 2
+          },
+          {
+            "previous_address": 65229,
+            "current_address": 45230,
+            "previous": 30885,
+            "current": 27932,
+            "width": 2
+          },
+          {
+            "previous_address": 65276,
+            "current_address": 45277,
+            "previous": 65284,
+            "current": 45285,
+            "width": 2
+          },
+          {
+            "previous_address": 65281,
+            "current_address": 45282,
+            "previous": 65284,
+            "current": 45285,
+            "width": 2
+          },
+          {
+            "previous_address": 65285,
+            "current_address": 45286,
+            "previous": 30899,
+            "current": 27946,
+            "width": 2
+          }
+        ],
+        "coefficient_addresses": [
+          30871,
+          30885,
+          30899
+        ],
+        "current_unclassified_intersections": [
+          [
+            65124,
+            65125
+          ],
+          [
+            65126,
+            65151
+          ],
+          [
+            65152,
+            65157
+          ],
+          [
+            65158,
+            65182
+          ],
+          [
+            65183,
+            65214
+          ],
+          [
+            65215,
+            65236
+          ],
+          [
+            65237,
+            65242
+          ],
+          [
+            65243,
+            65281
+          ],
+          [
+            65282,
+            65287
+          ]
+        ],
+        "current_unclassified_bytes": 155
+      },
+      {
+        "archive": "AWAKEN_D.SCL",
+        "previous_entry": 64726,
+        "replacements": [
+          {
+            "previous_address": 64729,
+            "current_address": 45127,
+            "previous": 155,
+            "current": 153,
+            "width": 1
+          },
+          {
+            "previous_address": 64760,
+            "current_address": 45158,
+            "previous": 154,
+            "current": 152,
+            "width": 1
+          },
+          {
+            "previous_address": 64776,
+            "current_address": 45174,
+            "previous": 41328,
+            "current": 27918,
+            "width": 2
+          },
+          {
+            "previous_address": 64823,
+            "current_address": 45221,
+            "previous": 64831,
+            "current": 45229,
+            "width": 2
+          },
+          {
+            "previous_address": 64828,
+            "current_address": 45226,
+            "previous": 64831,
+            "current": 45229,
+            "width": 2
+          },
+          {
+            "previous_address": 64832,
+            "current_address": 45230,
+            "previous": 41342,
+            "current": 27932,
+            "width": 2
+          },
+          {
+            "previous_address": 64879,
+            "current_address": 45277,
+            "previous": 64887,
+            "current": 45285,
+            "width": 2
+          },
+          {
+            "previous_address": 64884,
+            "current_address": 45282,
+            "previous": 64887,
+            "current": 45285,
+            "width": 2
+          },
+          {
+            "previous_address": 64888,
+            "current_address": 45286,
+            "previous": 41356,
+            "current": 27946,
+            "width": 2
+          }
+        ],
+        "coefficient_addresses": [
+          41328,
+          41342,
+          41356
+        ],
+        "current_unclassified_intersections": [
+          [
+            64726,
+            64769
+          ],
+          [
+            64770,
+            64772
+          ],
+          [
+            64773,
+            64775
+          ],
+          [
+            64776,
+            64778
+          ],
+          [
+            64779,
+            64782
+          ],
+          [
+            64783,
+            64788
+          ],
+          [
+            64789,
+            64829
+          ],
+          [
+            64830,
+            64832
+          ],
+          [
+            64833,
+            64835
+          ],
+          [
+            64836,
+            64845
+          ],
+          [
+            64846,
+            64861
+          ],
+          [
+            64862,
+            64867
+          ],
+          [
+            64868,
+            64891
+          ]
+        ],
+        "current_unclassified_bytes": 153
+      }
+    ],
+    "selected_phase_triples": 1000,
+    "output_registers_and_coefficients_match": true,
+    "no_other_final_ram_changes": true
+  },
+  "linked_missile_prefix": {
+    "shared_source_prefix_bytes": 26,
+    "versions": [
+      {
+        "image": "SPACE.SCL",
+        "entry": 64527,
+        "stop_before_creator": 25267,
+        "record_base": 41216,
+        "record_stride": 32,
+        "cases": 6400,
+        "reuse_bit3_selects_reserve": false,
+        "current_unclassified_intersections": [
+          [
+            64527,
+            64575
+          ]
+        ],
+        "current_unclassified_bytes": 48
+      },
+      {
+        "image": "AWAKEN_D.SCL",
+        "entry": 64117,
+        "stop_before_creator": 41975,
+        "record_base": 43008,
+        "record_stride": 64,
+        "cases": 6400,
+        "reuse_bit3_selects_reserve": true,
+        "current_unclassified_intersections": [
+          [
+            64117,
+            64166
+          ]
+        ],
+        "current_unclassified_bytes": 49
+      },
+      {
+        "image": "Awakenv02",
+        "entry": 62037,
+        "stop_before_creator": 24808,
+        "record_base": 41216,
+        "record_stride": 64,
+        "cases": 6400,
+        "reuse_bit3_selects_reserve": true,
+        "current_unclassified_intersections": [],
+        "current_unclassified_bytes": 0
+      }
+    ]
+  },
+  "linked_overlay": {
+    "archive": "AWAKEN_D.SCL:SPACE.C",
+    "previous_loader": 63481,
+    "current_loader": 59284,
+    "loader_length": 112,
+    "loader_relocations": [
+      {
+        "offset": 16,
+        "archive": 58311,
+        "current": 55734
+      },
+      {
+        "offset": 20,
+        "archive": 52145,
+        "current": 44872
+      },
+      {
+        "offset": 24,
+        "archive": 52254,
+        "current": 44886
+      },
+      {
+        "offset": 28,
+        "archive": 52368,
+        "current": 44905
+      },
+      {
+        "offset": 34,
+        "archive": 58070,
+        "current": 55236
+      },
+      {
+        "offset": 41,
+        "archive": 58036,
+        "current": 55202
+      },
+      {
+        "offset": 45,
+        "archive": 44672,
+        "current": 42880
+      },
+      {
+        "offset": 64,
+        "archive": 52145,
+        "current": 44872
+      },
+      {
+        "offset": 73,
+        "archive": 52254,
+        "current": 44886
+      },
+      {
+        "offset": 82,
+        "archive": 52368,
+        "current": 44905
+      },
+      {
+        "offset": 90,
+        "archive": 58311,
+        "current": 55734
+      },
+      {
+        "offset": 99,
+        "archive": 58070,
+        "current": 55236
+      },
+      {
+        "offset": 109,
+        "archive": 58036,
+        "current": 55202
+      }
+    ],
+    "loader_CPU_profiles": 1280,
+    "previous_check": 63593,
+    "current_check": 59396,
+    "check_length": 95,
+    "check_relocations": [
+      {
+        "offset": 25,
+        "archive": 63481,
+        "current": 59284
+      },
+      {
+        "offset": 43,
+        "archive": 25596,
+        "current": 59079
+      },
+      {
+        "offset": 55,
+        "archive": 58311,
+        "current": 55734
+      },
+      {
+        "offset": 65,
+        "archive": 58036,
+        "current": 55202
+      },
+      {
+        "offset": 77,
+        "archive": 58070,
+        "current": 55236
+      },
+      {
+        "offset": 89,
+        "archive": 41271,
+        "current": 60225
+      }
+    ],
+    "and_to_or_offsets": [
+      57,
+      67,
+      79
+    ],
+    "check_executed": false,
+    "current_unclassified_intersections": [
+      [
+        63590,
+        63688
+      ]
+    ],
+    "current_unclassified_bytes": 98
+  },
+  "folded_profiles": 2816,
+  "pair_profiles": 6561,
+  "machine_versions": 3,
+  "folded_output_registers_state_and_stack_equal": true,
+  "projected_pair_output_and_registers_equal_after_normalizing_HL": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

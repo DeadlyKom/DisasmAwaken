@@ -2,21 +2,342 @@
 
 Документация: ../../../Docs/ActionRenderHeaderPhysicalData.md#формирование-режима-и-бит-7-в-машинных-редакциях
 """
+from collections import Counter
 from hashlib import sha256
 from itertools import product
 import json
+import re
 from zipfile import ZipFile
 
+from ArchivedSourceInventory import load_sources
 from CheckActionArchivedFileEnd import read_space_file
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckControlsAuthorDemoHyperJump import MAIN, unpack
+from CheckMissionOfferArchivePresence import iter_packed_streams
 from CheckMusic import PC, SP, Simulator, get_registers
 from CheckStationFlightCycle import DISK, ROOT, payload
 from CheckMapCharacterTextIdentity import constant_HL_candidates
 from InspectActionRecordByte11Accesses import constant_pair_candidates
 from InspectFlightIndexedAccesses import indexed_access
 from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+from PreviewModelGroups import records
+from PreviewSceneTables import MODEL_NAMES
 from skoolkit.simutils import A, B, F
+
+
+def inspect_page_model_table(page):
+    from CheckActionObjectCopy import packet
+
+    origin = 0xC000
+    table = 0xF500
+    selector = bytes.fromhex('FE1F 3A29F5 F2DFD0 C602 3229F5 26F5 3A29F5 6F F9 E1 F9 C1')
+    assert page[0xD0D2 - origin:0xD0E9 - origin] == selector
+    assert page[0xD082 - origin:0xD085 - origin] == bytes.fromhex('3229F5')
+
+    preview = payload(6)
+    preview_prefixes = {}
+    for index, name in enumerate(MODEL_NAMES):
+        model = records(preview, 4 * index)
+        assert records(preview, 4 * index + 2) == model
+        prefix = preview[model['pointer'] - origin:model['terminator'] - origin + 1]
+        row = preview_prefixes.setdefault(prefix, dict(pointer=model['pointer'], names=[]))
+        assert row['pointer'] == model['pointer']
+        row['names'].append(name)
+
+    rows = []
+    seen = set()
+    for index in range(10):
+        offset = table - origin + 4 * index
+        near = int.from_bytes(page[offset:offset + 2], 'little')
+        far = int.from_bytes(page[offset + 2:offset + 4], 'little')
+        assert near == far and origin <= near < table
+        start = near - origin
+        end = start + 2
+        # Маски групп занимают первый байт каждой четвёрки, нуль завершает группы.
+        while end < table - origin and page[end]:
+            end += 4
+        assert end < table - origin
+        prefix = page[start:end + 1]
+        assert prefix in preview_prefixes and prefix not in seen
+        size, scale = prefix[:2]
+        assert scale in (2, 3)
+        current = preview_prefixes[prefix]
+        current_start = current['pointer'] - origin
+        previous_packet, groups, primitives = packet(page, start)
+        current_packet, current_groups, current_primitives = packet(preview, current_start)
+        assert (previous_packet, groups, primitives) == (current_packet, current_groups, current_primitives)
+        assert current_start - start == 0x124
+        seen.add(prefix)
+        rows.append(dict(index=4 * index, pointer=near, size=size, scale_flags=scale,
+                         vertex_group_prefix_bytes=len(prefix), current_preview_names=current['names'],
+                         current_pointer=current['pointer'], packet_bytes=len(previous_packet),
+                         groups=groups, primitives=len(primitives)))
+    assert seen == preview_prefixes.keys()
+    assert sum(row['packet_bytes'] for row in rows) == 1323
+    assert sum(row['primitives'] for row in rows) == 223
+    assert page[0x2F32:0x345D] == preview[0x3056:0x3581]
+    return dict(pointer_table=table, selector_start=0xD0D2, model_byte_offset_store=0xD082,
+                pointer_pairs=rows, bit7_set_in_original_paired_headers=0,
+                current_preview_vertex_group_prefixes_all_matched=True,
+                archive_model_faces_compared=True, contiguous_packet_bytes=1323,
+                archive_packet_file_range=[0x2F32, 0x345D],
+                current_packet_file_range=[0x3056, 0x3581],
+                runtime_table_writers_exhausted=False)
+
+
+def check_s3d_coordinate_update(cpu, memory, initial, model_rows):
+    """Проверяет арифметику Precord с настоящими показателями четырёх моделей."""
+    updates = (0xED4C, 0xED70, 0xED96)
+    anchors = (0xED5E, 0xED84, 0xEDAA)
+    counts = Counter()
+    checked_reject_sites = set()
+    reject_sum_overflow = (0xED52, 0xED78, 0xED9E)
+    reject_sum_bound = (0xED5B, 0xED81, 0xEDA7)
+    reject_delta_overflow = (0xED63, 0xED89, 0xEDAF)
+    reject_delta_bound = (0xED6C, 0xED92, 0xEDB8)
+    record_address = 0x8000
+    for row in model_rows:
+        exponent = row['header'][1]
+        bound = (0x60 - ((100 << (exponent - 1)) >> 8)) << 8
+        samples = ((27, 2, 3), (bound - 1, 1, 1), (-bound, 0, 0), (-bound, -1, 0),
+                   (1, 32767, 0), (-2, -32767, 0), (1, 0, -32768),
+                   (1, 0, 1 - bound), (0, 0, bound + 1))
+        for changed, sample in product(range(3), samples):
+            components = [(20 + n, 4 + n, 3) for n in range(3)]
+            components[changed] = sample
+            record = bytearray([0x93] * 64)
+            record[6] = row['pointer_offset']
+            for axis, (before, step, anchor) in enumerate(components):
+                record[2 * axis:2 * axis + 2] = before.to_bytes(2, 'little', signed=True)
+                for address, value in ((updates[axis], step), (anchors[axis], anchor)):
+                    memory[address:address + 2] = value.to_bytes(2, 'little', signed=True)
+            memory[record_address:record_address + len(record)] = record
+            cpu.registers[:] = initial
+            cpu.registers[PC] = 0xED1C
+            taken_reject_site = None
+            for _ in range(128):
+                pc = cpu.registers[PC]
+                if pc == 0x3FFF:
+                    break
+                cpu.run()
+                if cpu.registers[PC] == 0xEDBF:
+                    taken_reject_site = pc
+            assert cpu.registers[PC] == 0x3FFF and cpu.registers[SP] == 0xC000
+            outcome = 'accepted'
+            expected_reject_site = None
+            for axis, (before, step, anchor) in enumerate(components):
+                summed = before + step
+                result = summed - anchor
+                if not -32768 <= summed <= 32767:
+                    outcome = 'overflow'
+                    expected_reject_site = reject_sum_overflow[axis]
+                    break
+                if not -bound <= summed < bound:
+                    outcome = 'out_of_bounds'
+                    expected_reject_site = reject_sum_bound[axis]
+                    break
+                if not -32768 <= result <= 32767:
+                    outcome = 'overflow'
+                    expected_reject_site = reject_delta_overflow[axis]
+                    break
+                if not -bound <= result < bound:
+                    outcome = 'out_of_bounds'
+                    expected_reject_site = reject_delta_bound[axis]
+                    break
+                record[2 * axis:2 * axis + 2] = result.to_bytes(2, 'little', signed=True)
+            if outcome != 'accepted':
+                record[:2] = b'\x00\x80'
+                record[0x18] = 0xFF
+                checked_reject_sites.add(taken_reject_site)
+            assert taken_reject_site == expected_reject_site
+            assert bytes(memory[record_address:record_address + len(record)]) == record
+            counts[outcome] += 1
+    assert counts == {'accepted': 24, 'overflow': 36, 'out_of_bounds': 48}
+    assert checked_reject_sites == set(reject_sum_overflow + reject_sum_bound + reject_delta_overflow + reject_delta_bound)
+    return dict(cases=sum(counts.values()), outcomes=dict(counts), exact_record_bytes_checked=True,
+                checked_reject_sites=sorted(checked_reject_sites))
+
+
+def inspect_s3d_models(older, current):
+    from CheckActionObjectCopy import packet
+
+    origin = 0xC000
+    table = 0xEF74
+    initializer = bytes.fromhex('2174EF11006D010001EDB0C9')
+    resolver = bytes.fromhex('ED73BCEDDD6E06266DF9E12346CB78C2BBED')
+    assert older[0x0C2D:0x0C2D + len(initializer)] == initializer
+    assert older[0x2D1C:0x2D1C + len(resolver)] == resolver
+    assert older[0x2D2E:0x2D39] == bytes.fromhex('CBB83E0690216400323AED')
+    assert older[0x2DBB:0x2DBF] == bytes.fromhex('310000C9')
+
+    memory = [0] * 65536
+    memory[origin:origin + len(older)] = older
+    stack = 0xBFFE
+    memory[stack:stack + 2] = [0xFF, 0x3F]
+    initial = get_registers(dict(SP=stack, IX=0x8000), None, False)
+    cpu = Simulator(memory)
+    cpu.registers[:] = initial
+    cpu.run(start=0xCC2D, stop=0x3FFF)
+    assert bytes(memory[0x6D00:0x6E00]) == older[table - origin:table - origin + 0x100]
+
+    rows = []
+    for index, preview_index in enumerate((8, 7, 9, 10)):
+        name = MODEL_NAMES[preview_index]
+        offset = 4 * index
+        near, far = (int.from_bytes(bytes(memory[start:start + 2]), 'little')
+                     for start in (0x6D00 + offset, 0x6D02 + offset))
+        assert near == far
+        source_packet = packet(older, near - origin)
+        target = records(current, preview_index * 4)['pointer']
+        assert target - near == 0x333 and source_packet == packet(current, target - origin)
+        model, groups, primitives = source_packet
+        assert model[1] in (2, 3)
+        rows.append(dict(name=name, pointer_offset=offset, older=near, current=target,
+                         header=list(model[:2]), bytes=len(model), groups=groups, primitives=len(primitives)))
+        for pointer_offset, second_header in product((offset, offset + 2), range(256)):
+            memory[0x8006], memory[near + 1] = pointer_offset, second_header
+            cpu.registers[:] = initial
+            stop = 0x3FFF if second_header & 0x80 else 0xED2E
+            cpu.run(start=0xED1C, stop=stop)
+            assert cpu.registers[PC] == stop and cpu.registers[B] == second_header
+            assert cpu.registers[SP] == (0xC000 if second_header & 0x80 else 0x6D02 + pointer_offset)
+            assert memory[0xEDBC:0xEDBE] == [0xFE, 0xBF]
+        memory[near + 1] = model[1]
+    assert older[0x300C:0x324E] == current[0x333F:0x3581]
+    update = check_s3d_coordinate_update(cpu, memory, initial, rows)
+    sources, _, _ = load_sources()
+    source = next(row for row in sources if row['member'] == 'awk4.trd' and row['name'] == 'S3D     C')
+    lines = source['content'].split(b'\r')
+    assert lines[680] == b'Precord' and lines[687].strip() == b'LD B,(HL):BIT 7,B:JP NZ,Stk1'
+    assert lines[703].split() == [b'Stpx_', b'LD', b'HL,0']
+    assert lines[718].split() == [b'Stpy_', b'LD', b'HL,0']
+    assert lines[735].split() == [b'Stpz_', b'LD', b'HL,0']
+    assert lines[754] == b'Exes'
+    return dict(file='awk2.trd:S3D.C', sha256=sha256(older).hexdigest(),
+                table_source=table, copied_to=0x6D00, copied_bytes=256,
+                exact_model_packets=rows, common_packet_bytes=sum(row['bytes'] for row in rows),
+                common_primitives=sum(row['primitives'] for row in rows),
+                header_consumer=0xED1C, tested_header_bit=7, gate_cases=len(rows) * 2 * 256,
+                bit7_returns_before_scaling=True, clear_bit_stops_before_scaling=True,
+                synthetic_header_bits_tested=True, original_selected_headers_have_bit7_clear=True,
+                source_coordinate_update=dict(file='awk4.trd:S3D.C', symbol='Precord', line=681,
+                                              sha256=source['sha256'], **update),
+                alternate_paths_and_authored_bit7_meaning_exhausted=False)
+
+
+def inspect_archived_d3d(archives):
+    path = archives / 'ArchiveAwakenSources.zip'
+    with ZipFile(path) as archive:
+        origin, previous, _ = read_entry(archive.read('awk6.trd'), b'D3D     C')
+        s3d_origin, s3d, _ = read_entry(archive.read('awk2.trd'), b'S3D.C   C')
+    current = payload(6)
+    assert origin == 0xC000 and len(previous) == len(current) == 0x3E6A
+    assert s3d_origin == 0xC000 and len(s3d) == 0x3F17
+    calls = []
+    for address, before, after in ((0xE0D5, 0xBAFE, 0xBD08), (0xE0FC, 0xA478, 0xA380),
+                                   (0xE109, 0xA466, 0xA36E), (0xE114, 0xA466, 0xA36E),
+                                   (0xE135, 0xA488, 0xA390), (0xE138, 0xA925, 0xA82D),
+                                   (0xE166, 0xA488, 0xA390), (0xE16D, 0xA93B, 0xA843)):
+        offset = address - origin
+        assert previous[offset:offset + 3] == b'\xCD' + before.to_bytes(2, 'little')
+        assert current[offset:offset + 3] == b'\xCD' + after.to_bytes(2, 'little')
+        calls.append(dict(PC=address, previous_target=before, current_target=after))
+    differences = [index for index, pair in enumerate(zip(previous, current, strict=True)) if pair[0] != pair[1]]
+    assert differences == [row['PC'] - origin + byte for row in calls for byte in (1, 2)]
+    return dict(archive=path.name, member='awk6.trd', logical_size=len(current),
+                different_bytes=len(differences), changed_calls=calls,
+                earlier_S3D=inspect_s3d_models(s3d, current),
+                model_packets_identical=True)
+
+
+def inspect_current_model_exponents():
+    reports = ROOT / 'Tools/Disasm/Reports'
+    primary = json.loads((reports / 'ActionModelPacketsVerification.json').read_bytes())['packets']
+    tail = json.loads((reports / 'ActionModelTailVerification.json').read_bytes())['packets']
+    source = payload(24)
+    action = payload(17)
+    origin = 0x6000
+    table = action[0x9E00 - origin:0x9F00 - origin]
+    offsets = [int.from_bytes(table[index:index + 2], 'little') - 0xC000 for index in range(0, 256, 2)]
+    assert set(offsets) == {packet['offset'] for packet in primary}
+    assert all(source[packet['offset'] + 1] == packet['scale_exponent'] for packet in primary)
+    assert len(tail) == 7 and not set(offsets).intersection(packet['offset'] for packet in tail)
+    counts = Counter(source[packet['offset'] + 1] for packet in (*primary, *tail))
+    assert counts == {1: 12, 2: 46, 3: 15, 4: 7, 5: 22}
+
+    # По #AADA весь второй байт заголовка загружается в H.
+    reader = bytes.fromhex('6F 269E 7E 2C 66 6F 3E14 CD1BAB 7E 23 66 6F 3E10 CD1BAB C9')
+    assert action[0xAACC - origin:0xAAE2 - origin] == reader
+    consumers = {
+        0x79E8: ('SpawnAlternate', '7C F5 CD80EB'),
+        0x7C22: ('ScheduleSpawn', '7C F5 CD80EB'),
+        0x7E8C: ('FinishSpawnRecord', '7C FE04 3E02 2001 3D DD7725'),
+        0xE1B6: ('RenderSceneFrame', '3E06 94 32C8E1 3232E2 326BE2'),
+        0xE591: ('PrepareRecordScale', '3E06 94 21C800 329EE5'),
+        0xEA3A: ('PrepareLargeEffect', '7C 08 DD6E00'),
+        0xF6EF: ('StartSmallRecordEffect', '7C 08 DD6E00'),
+    }
+    flow = json.loads((reports / 'ControlFlow.json').read_bytes())
+    instructions = next(group['instructions'] for group in flow if group['name'] == 'Action')
+    entry_calls = {row['address']: row['offset'] for row in instructions if row['operation'] == 'CALL #AACC'}
+    assert entry_calls.keys() == consumers.keys()
+    for pc, (_, instructions_after_call) in consumers.items():
+        expected = bytes.fromhex('CDCCAA ' + instructions_after_call)
+        # Нижние участки ACTION перенесены при загрузке, нужен дисковый offset.
+        start = entry_calls[pc]
+        assert action[start:start + len(expected)] == expected
+    return dict(model_payload_sha256=sha256(source).hexdigest(), pointers=len(offsets),
+                primary_models=len(primary), additional_models=len(tail),
+                exponent_counts=dict(sorted(counts.items())), bit7_set_in_physical_exponents=0,
+                header_read_into_H=0xAADA, direct_consumers=consumers,
+                consumer_disk_payload_offsets=entry_calls,
+                computed_callers_and_runtime_writers_exhausted=False)
+
+
+def inspect_page_producer(archives):
+    images = []
+    for bundle, member, stream_offset in (
+        ('ArchiveAwakenAuthor.zip', 'AWAKEN_D.SCL', 0x21236),
+        ('ArchiveCity53.zip', 'CITY53.SCL', 0x324F1),
+    ):
+        with ZipFile(archives / bundle) as archive:
+            image = archive.read(member)
+        _, codec, page = next(stream for stream in iter_packed_streams(image)
+                              if stream[0] == stream_offset)
+        packed_length = int.from_bytes(image[stream_offset + 4:stream_offset + 6], 'little')
+        directory = stream_offset + packed_length
+        assert codec == 'HR' and image[directory:directory + 13] == b'PAGE    C\x00\xC0\x3A\x35'
+        assert len(page) == 0x353A
+        images.append((member, stream_offset, page))
+    assert images[0][2] == images[1][2]
+    page = images[0][2]
+    origin = 0xC000
+    producer = re.compile(rb'\x3A(..)\x47\x3A(..)\xB0\x3E\x01\x28\x01\xAF\x32(..)', re.S)
+    matches = list(producer.finditer(page))
+    assert len(matches) == 1
+    match = matches[0]
+    operands = [int.from_bytes(raw, 'little') for raw in match.groups()]
+    assert match.start() + origin == 0xD08D and operands == [0x8E20, 0x8E1E, 0xF528]
+    code = {
+        0xD0E8: 'C1 78 E680 2128F5 B6 77 CBB8',
+        0xD1DF: '3A28F5 DDB601 FAF6D1 DD6E0A DD660B ED42',
+        0xD20D: '3A28F5 FDB601 FA28D2 FD6E0A FD660B ED42',
+        0xD28E: '2A28F5 E5 C33AD0',
+        0xD376: 'ED5328F5',
+        0xD3A7: '2128F5 CDD5D3',
+        0xD3D5: '2128F5 CB46 282D',
+        0xDA84: 'FD2128F5 FDCB0046 2808',
+    }
+    for pc, encoded in code.items():
+        expected = bytes.fromhex(encoded)
+        assert page[pc - origin:pc - origin + len(expected)] == expected, hex(pc)
+    return dict(members=[dict(file=name, packed_offset=offset) for name, offset, _ in images],
+                expanded_sha256=sha256(page).hexdigest(), bytes_compared=len(page), origin=origin,
+                phase_producer=match.start() + origin, phase_addresses=operands[:2][::-1],
+                header=operands[2], bit7_writer=0xD0E9, queue_readers=[0xD1DF, 0xD20D],
+                node_header_save=0xD28E, node_header_restore=0xD376, bit0_tests=[0xD3D8, 0xDA88],
+                verified_bytes=code, model_table=inspect_page_model_table(page),
+                current_upper_bits_global_semantics_proved=False)
 
 
 def inspect_index_displacements(flow, functions, fixed_header, upper_header):
@@ -204,7 +525,9 @@ def inspect():
         if result is not preview_result:
             result['early_bit7_writer'] = writer
     return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(), editions=results,
-                current_D3D_queue=preview_result,
+                current_D3D_queue=preview_result, archived_PAGE=inspect_page_producer(archives),
+                archived_D3D=inspect_archived_d3d(archives),
+                current_ACTION_model_exponents=inspect_current_model_exponents(),
                 current_header_address_scope=inspect_current_header_addresses(),
                 ordinary_phase_producer_shared=True, early_flag_from_model_header=True,
                 current_upper_bits_global_semantics_proved=False, native_execution=False, assembly_executed=False)
@@ -214,4 +537,4 @@ if __name__ == '__main__':
     result = inspect()
     report = ROOT / 'Tools/Disasm/Reports/ArchivedRenderHeaderModeVerification.json'
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print('Проверены четыре производителя ModeBits и раннее использование бита 7 в очереди')
+    print('Проверены четыре производителя ModeBits, архивный PAGE и раннее использование бита 7')

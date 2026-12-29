@@ -23,7 +23,8 @@
                 ;   все альтернативные и индексные регистры, I и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
                 ;   HL, DE, BC, AF, SP, R, SignatureState.WorkKey и TextWindow.CursorX
-                ;   bitmap, GlyphState.DispatchTarget и временные слова CPU-стека
+                ;   bitmap, GlyphState.DispatchTarget и [стек подписи](../../Docs/VariantLabel.md#глубина-стека-подписи) под входным SP
+                ;   для одного дефиса нужны 16 байтов, при выводе числа через PrintWord до 28 байтов
                 ; Note:
                 ;   обёртка из двух LD не создаёт нового адреса возврата
                 ;   собственные две команды обёртки добавляют 3 M1 к полному счёту PrintVariantLabel

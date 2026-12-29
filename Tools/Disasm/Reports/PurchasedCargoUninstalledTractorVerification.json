@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "physical_tail_bank": 2,
+  "input_ports_only": true,
+  "original_station_and_TRDOS_ROM_executed": true,
+  "assembly_executed": false,
+  "native_execution": false,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ejected_purchase": {
+    "cargo_slots": [
+      11,
+      12
+    ],
+    "input_row": 251,
+    "input_mask": 2,
+    "handler": 30100,
+    "station_credits_carried_to_action": 1878,
+    "ejected_cargo_byte": 39914,
+    "created_cargo_record": {
+      "address": 41280,
+      "ClassCode": 19,
+      "Unknown11": 1,
+      "PickupKind": 22
+    },
+    "cargo_slot_12_preserved": true,
+    "watched_player_accesses": [
+      [
+        "read",
+        42896,
+        25748
+      ],
+      [
+        "read",
+        42895,
+        28279
+      ],
+      [
+        "read",
+        42896,
+        28279
+      ],
+      [
+        "read",
+        42895,
+        28298
+      ],
+      [
+        "read",
+        42896,
+        28298
+      ],
+      [
+        "read",
+        42895,
+        28317
+      ],
+      [
+        "read",
+        42896,
+        28317
+      ],
+      [
+        "read",
+        42892,
+        43243
+      ],
+      [
+        "read",
+        42895,
+        58009
+      ],
+      [
+        "read",
+        42896,
+        58009
+      ]
+    ],
+    "watched_cargo_writes": [
+      [
+        "write",
+        39914,
+        30137
+      ]
+    ],
+    "selected_departure_entry": 32346,
+    "complete_flight_frames_before_press": 64,
+    "uninstalled_tractor": {
+      "record_start": 41280,
+      "equipment": 255,
+      "input_row": 127,
+      "input_mask": 16,
+      "handler": 29753,
+      "observed_frames": 21,
+      "presses": [
+        {
+          "frame": 1,
+          "delay_before": 20,
+          "delay_after": 19,
+          "equipment_reads": [],
+          "mode": 0,
+          "request": 0,
+          "targets": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "frame": 21,
+          "delay_before": 0,
+          "delay_after": 10,
+          "equipment_reads": [
+            [
+              "read",
+              39972,
+              29763
+            ]
+          ],
+          "mode": 0,
+          "request": 0,
+          "targets": [
+            255,
+            255,
+            255
+          ]
+        }
+      ]
+    }
+  }
+}

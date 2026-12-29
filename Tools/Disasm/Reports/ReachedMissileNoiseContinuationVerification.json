@@ -3,7 +3,7 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "producer_sha256": "381be9a5d16bec53cc221d1647ada11f7bcc132af29d61bf76ad2b166154ff09",
-  "reached_flight_producer_sha256": "c4bd39194dbb8ccd74cb0eef9a4c3eba1f88ac7173af282b93792164d1b5e140",
+  "reached_flight_producer_sha256": "f766193b628eda505aaa3756e1989544137e101d1c96811307a7467932aaf3b2",
   "noise_helper_sha256": "e18f9915b3bb507845f198303a0d18e494f2139e3073560bed423133ea1fb222",
   "reached_exit": {
     "frame": 106,

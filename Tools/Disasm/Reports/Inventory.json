@@ -1,22 +1,22 @@
 {
-  "fragments": 1440,
-  "described": 1440,
+  "fragments": 1442,
+  "described": 1442,
   "unknown": 0,
-  "instructions": 50957,
+  "instructions": 50959,
   "physical_bytes_by_kind": {
     "typed_data": 150329,
     "code": 89434,
-    "binary_resource": 161498,
+    "binary_resource": 162892,
     "resource": 73728,
-    "unclassified": 4713,
+    "unclassified": 3319,
     "typed": 42
   },
   "ranges_by_kind": {
     "typed_data": 724,
     "code": 1442,
-    "binary_resource": 264,
+    "binary_resource": 278,
     "resource": 6,
-    "unclassified": 56,
+    "unclassified": 42,
     "typed": 6
   },
   "full_semantic_analysis_complete": false

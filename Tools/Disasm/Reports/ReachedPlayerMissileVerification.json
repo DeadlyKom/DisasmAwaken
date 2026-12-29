@@ -1,0 +1,2824 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "initial": {
+    "stock": [
+      5,
+      0
+    ],
+    "targets": [
+      255,
+      255,
+      255
+    ],
+    "request": 0,
+    "ship": 6
+  },
+  "terminal": {
+    "component0": 32768,
+    "reuse": 255,
+    "class_code": 17,
+    "value11": 1,
+    "stock": [
+      4,
+      0
+    ]
+  },
+  "producer_sha256": "e7c35d4a3168c7e0da9232a96d965c4f9601b97f6361fc50dff61a20d84740a3",
+  "departure_model_sha256": "77557c756578b673d3317600989b9d25bc85f053eeaa4884c7f08d0277671233",
+  "stop": "child_released",
+  "frame": 42,
+  "child": 41280,
+  "events": [
+    {
+      "frame": 1,
+      "PC": 29410,
+      "IX": 40290,
+      "IY": 39731,
+      "A": 0,
+      "B": 191,
+      "C": 254,
+      "F": 84,
+      "DE": 28494,
+      "previous_PC": 28493,
+      "HL": 29410,
+      "value11": 16,
+      "class_code": 251,
+      "state_code": 253,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        5,
+        0
+      ],
+      "next_PC": 29413,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        5,
+        0
+      ]
+    },
+    {
+      "frame": 39,
+      "PC": 58382,
+      "IX": 42763,
+      "IY": 57676,
+      "A": 0,
+      "B": 95,
+      "C": 0,
+      "F": 68,
+      "DE": 39707,
+      "previous_PC": 58381,
+      "HL": 0,
+      "value11": 0,
+      "class_code": 0,
+      "state_code": 0,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        5,
+        0
+      ],
+      "next_PC": 58383,
+      "targets_after": [
+        0,
+        255,
+        255
+      ],
+      "stock_after": [
+        5,
+        0
+      ]
+    },
+    {
+      "frame": 39,
+      "PC": 28748,
+      "IX": 40294,
+      "IY": 39731,
+      "A": 0,
+      "B": 247,
+      "C": 254,
+      "F": 84,
+      "DE": 28494,
+      "previous_PC": 28493,
+      "HL": 28748,
+      "value11": 2,
+      "class_code": 251,
+      "state_code": 251,
+      "targets_before": [
+        0,
+        255,
+        255
+      ],
+      "stock_before": [
+        5,
+        0
+      ],
+      "next_PC": 28749,
+      "targets_after": [
+        0,
+        255,
+        255
+      ],
+      "stock_after": [
+        5,
+        0
+      ]
+    },
+    {
+      "frame": 39,
+      "PC": 24750,
+      "IX": 40294,
+      "IY": 39731,
+      "A": 255,
+      "B": 247,
+      "C": 0,
+      "F": 20,
+      "DE": 28494,
+      "previous_PC": 28771,
+      "HL": 60840,
+      "value11": 2,
+      "class_code": 251,
+      "state_code": 251,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        5,
+        0
+      ],
+      "next_PC": 24751,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        5,
+        0
+      ]
+    },
+    {
+      "frame": 39,
+      "PC": 24868,
+      "IX": 40294,
+      "IY": 41280,
+      "A": 1,
+      "B": 26,
+      "C": 0,
+      "F": 168,
+      "DE": 64,
+      "previous_PC": 24867,
+      "HL": 39954,
+      "value11": 2,
+      "class_code": 251,
+      "state_code": 251,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        5,
+        0
+      ],
+      "next_PC": 24871,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        5,
+        0
+      ],
+      "child_value11_after": 1
+    },
+    {
+      "frame": 39,
+      "PC": 24900,
+      "IX": 40294,
+      "IY": 41280,
+      "A": 1,
+      "B": 26,
+      "C": 0,
+      "F": 69,
+      "DE": 41227,
+      "previous_PC": 24899,
+      "HL": 64,
+      "value11": 2,
+      "class_code": 251,
+      "state_code": 251,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        5,
+        0
+      ],
+      "next_PC": 28774,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        5,
+        0
+      ]
+    },
+    {
+      "frame": 39,
+      "PC": 28870,
+      "IX": 40294,
+      "IY": 41280,
+      "A": 5,
+      "B": 18,
+      "C": 0,
+      "F": 84,
+      "DE": 41227,
+      "previous_PC": 28786,
+      "HL": 39954,
+      "value11": 2,
+      "class_code": 251,
+      "state_code": 251,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        5,
+        0
+      ],
+      "next_PC": 28871,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        4,
+        0
+      ]
+    },
+    {
+      "frame": 40,
+      "PC": 62847,
+      "IX": 41280,
+      "IY": 41216,
+      "A": 127,
+      "B": 8,
+      "C": 0,
+      "F": 40,
+      "DE": 63582,
+      "previous_PC": 63581,
+      "HL": 62847,
+      "value11": 1,
+      "class_code": 17,
+      "state_code": 8,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        4,
+        0
+      ],
+      "next_PC": 62850,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        4,
+        0
+      ]
+    },
+    {
+      "frame": 41,
+      "PC": 62700,
+      "IX": 41216,
+      "IY": 64054,
+      "A": 18,
+      "B": 0,
+      "C": 17,
+      "F": 66,
+      "DE": 64,
+      "previous_PC": 62699,
+      "HL": 41281,
+      "value11": 0,
+      "class_code": 18,
+      "state_code": 10,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        4,
+        0
+      ],
+      "next_PC": 62702,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        4,
+        0
+      ]
+    },
+    {
+      "frame": 41,
+      "PC": 62706,
+      "IX": 41280,
+      "IY": 64054,
+      "A": 18,
+      "B": 0,
+      "C": 17,
+      "F": 2,
+      "DE": 64,
+      "previous_PC": 62704,
+      "HL": 41280,
+      "value11": 1,
+      "class_code": 17,
+      "state_code": 8,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        4,
+        0
+      ],
+      "next_PC": 59945,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        4,
+        0
+      ]
+    },
+    {
+      "frame": 41,
+      "PC": 62356,
+      "IX": 41280,
+      "IY": 42901,
+      "A": 17,
+      "B": 0,
+      "C": 18,
+      "F": 2,
+      "DE": 640,
+      "previous_PC": 60134,
+      "HL": 61005,
+      "value11": 1,
+      "class_code": 17,
+      "state_code": 8,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        4,
+        0
+      ],
+      "stack_return": 62709,
+      "next_PC": 62360,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        4,
+        0
+      ]
+    },
+    {
+      "frame": 41,
+      "PC": 62709,
+      "IX": 41280,
+      "IY": 42901,
+      "A": 17,
+      "B": 0,
+      "C": 18,
+      "F": 2,
+      "DE": 640,
+      "previous_PC": 62368,
+      "HL": 61005,
+      "value11": 1,
+      "class_code": 17,
+      "state_code": 8,
+      "targets_before": [
+        255,
+        255,
+        255
+      ],
+      "stock_before": [
+        4,
+        0
+      ],
+      "next_PC": 62711,
+      "targets_after": [
+        255,
+        255,
+        255
+      ],
+      "stock_after": [
+        4,
+        0
+      ]
+    }
+  ],
+  "key_reads": [
+    {
+      "frame": 1,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 1,
+      "port": 49150,
+      "value": 235
+    },
+    {
+      "frame": 1,
+      "port": 49150,
+      "value": 235
+    },
+    {
+      "frame": 1,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 1,
+      "port": 49150,
+      "value": 235
+    },
+    {
+      "frame": 1,
+      "port": 49150,
+      "value": 235
+    },
+    {
+      "frame": 1,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 1,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 1,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 1,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 2,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 2,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 2,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 2,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 3,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 3,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 3,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 3,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 3,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 3,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 3,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 3,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 3,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 3,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 4,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 4,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 4,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 4,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 4,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 4,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 4,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 4,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 4,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 4,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 5,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 5,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 5,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 5,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 5,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 5,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 5,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 5,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 5,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 5,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 6,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 6,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 6,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 6,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 6,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 6,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 6,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 6,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 6,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 6,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 7,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 7,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 7,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 7,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 7,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 7,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 7,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 7,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 7,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 7,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 8,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 8,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 8,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 8,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 8,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 8,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 8,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 8,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 8,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 8,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 9,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 9,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 9,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 9,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 9,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 9,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 9,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 9,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 9,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 9,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 10,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 10,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 10,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 10,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 10,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 10,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 10,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 10,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 10,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 10,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 11,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 11,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 11,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 11,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 11,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 11,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 11,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 11,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 11,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 11,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 12,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 12,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 12,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 12,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 12,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 12,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 12,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 12,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 12,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 12,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 13,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 13,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 13,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 13,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 13,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 13,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 13,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 13,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 13,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 13,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 14,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 14,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 14,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 14,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 14,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 14,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 14,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 14,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 14,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 14,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 15,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 15,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 15,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 15,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 15,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 15,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 15,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 15,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 15,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 15,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 16,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 16,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 16,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 16,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 16,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 16,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 16,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 16,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 16,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 16,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 17,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 17,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 17,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 17,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 17,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 17,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 17,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 17,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 17,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 17,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 18,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 18,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 18,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 18,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 18,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 18,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 18,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 18,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 18,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 18,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 19,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 19,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 19,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 19,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 19,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 19,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 19,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 19,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 19,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 19,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 20,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 20,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 20,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 20,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 20,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 20,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 20,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 20,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 20,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 20,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 21,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 21,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 21,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 21,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 21,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 21,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 21,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 21,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 21,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 21,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 22,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 22,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 22,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 22,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 23,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 23,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 23,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 23,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 23,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 23,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 23,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 23,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 23,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 23,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 24,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 24,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 24,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 24,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 24,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 24,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 24,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 24,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 24,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 24,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 25,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 25,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 25,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 25,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 25,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 25,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 25,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 25,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 25,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 25,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 26,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 26,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 26,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 26,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 26,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 26,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 26,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 26,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 26,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 26,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 27,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 27,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 27,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 27,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 27,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 27,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 27,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 27,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 27,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 27,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 28,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 28,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 28,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 28,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 28,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 28,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 28,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 28,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 28,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 28,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 29,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 29,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 29,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 29,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 29,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 29,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 29,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 29,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 29,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 29,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 30,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 30,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 30,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 30,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 30,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 30,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 30,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 30,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 30,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 30,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 31,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 31,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 31,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 31,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 31,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 31,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 31,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 31,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 31,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 31,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 32,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 32,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 32,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 32,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 32,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 32,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 32,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 32,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 32,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 32,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 33,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 33,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 33,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 33,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 33,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 33,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 33,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 33,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 33,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 33,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 34,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 34,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 34,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 34,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 34,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 34,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 34,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 34,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 34,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 34,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 35,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 35,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 35,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 35,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 35,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 35,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 35,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 35,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 35,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 35,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 36,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 36,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 36,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 36,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 36,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 36,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 36,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 36,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 36,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 36,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 37,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 37,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 37,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 37,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 37,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 37,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 37,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 37,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 37,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 37,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 38,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 38,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 38,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 38,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 38,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 38,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 38,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 38,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 38,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 38,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 39,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 39,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 39,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 39,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 39,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 39,
+      "port": 63486,
+      "value": 254
+    },
+    {
+      "frame": 39,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 39,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 39,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 39,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 39,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 40,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 40,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 40,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 40,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 40,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 40,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 40,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 40,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 40,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 40,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 41,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 41,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 41,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 41,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 41,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 41,
+      "port": 49150,
+      "value": 251
+    },
+    {
+      "frame": 41,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 41,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 41,
+      "port": 65022,
+      "value": 252
+    },
+    {
+      "frame": 41,
+      "port": 65022,
+      "value": 252
+    }
+  ],
+  "child_writes": [
+    {
+      "frame": 39,
+      "PC": 24871,
+      "page": 16,
+      "offset": 18,
+      "before": 0,
+      "after": 17
+    },
+    {
+      "frame": 40,
+      "PC": 62914,
+      "page": 16,
+      "offset": 0,
+      "before": 25,
+      "after": 53
+    },
+    {
+      "frame": 40,
+      "PC": 62917,
+      "page": 16,
+      "offset": 1,
+      "before": 0,
+      "after": 0
+    },
+    {
+      "frame": 40,
+      "PC": 58829,
+      "page": 16,
+      "offset": 0,
+      "before": 53,
+      "after": 52
+    },
+    {
+      "frame": 40,
+      "PC": 58829,
+      "page": 16,
+      "offset": 1,
+      "before": 0,
+      "after": 0
+    },
+    {
+      "frame": 41,
+      "PC": 62356,
+      "page": 16,
+      "offset": 1,
+      "before": 0,
+      "after": 128
+    },
+    {
+      "frame": 41,
+      "PC": 62360,
+      "page": 16,
+      "offset": 0,
+      "before": 52,
+      "after": 0
+    },
+    {
+      "frame": 41,
+      "PC": 62364,
+      "page": 16,
+      "offset": 24,
+      "before": 0,
+      "after": 255
+    }
+  ],
+  "input_changes_only_on_original_keyboard_read": true,
+  "unclassified_tail": {
+    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+    "bank": 0,
+    "ranges": [
+      [
+        63590,
+        64033
+      ],
+      [
+        64034,
+        64039
+      ],
+      [
+        64040,
+        64096
+      ],
+      [
+        64097,
+        64769
+      ],
+      [
+        64770,
+        64772
+      ],
+      [
+        64773,
+        64775
+      ],
+      [
+        64776,
+        64778
+      ],
+      [
+        64779,
+        64782
+      ],
+      [
+        64783,
+        64788
+      ],
+      [
+        64789,
+        64829
+      ],
+      [
+        64830,
+        64832
+      ],
+      [
+        64833,
+        64835
+      ],
+      [
+        64836,
+        64845
+      ],
+      [
+        64846,
+        64861
+      ],
+      [
+        64862,
+        64867
+      ],
+      [
+        64868,
+        64892
+      ],
+      [
+        64893,
+        64898
+      ],
+      [
+        64899,
+        64924
+      ],
+      [
+        64925,
+        64927
+      ],
+      [
+        64928,
+        64933
+      ],
+      [
+        64934,
+        64939
+      ],
+      [
+        64940,
+        64955
+      ],
+      [
+        64956,
+        64990
+      ],
+      [
+        64991,
+        65060
+      ],
+      [
+        65061,
+        65066
+      ],
+      [
+        65067,
+        65119
+      ],
+      [
+        65120,
+        65123
+      ],
+      [
+        65124,
+        65125
+      ],
+      [
+        65126,
+        65151
+      ],
+      [
+        65152,
+        65157
+      ],
+      [
+        65158,
+        65182
+      ],
+      [
+        65183,
+        65214
+      ],
+      [
+        65215,
+        65236
+      ],
+      [
+        65237,
+        65242
+      ],
+      [
+        65243,
+        65281
+      ],
+      [
+        65282,
+        65287
+      ],
+      [
+        65288,
+        65299
+      ],
+      [
+        65300,
+        65343
+      ],
+      [
+        65345,
+        65349
+      ],
+      [
+        65350,
+        65406
+      ],
+      [
+        65407,
+        65502
+      ]
+    ],
+    "bytes": 1871,
+    "completed_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "access_events": [],
+    "all_original_bytes_preserved_at_frame_boundaries": true,
+    "observer_controls": {
+      "separate_memory": true,
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "all_RAM_preserved": true,
+      "profiles": [
+        {
+          "upper_bank": 0,
+          "isolated_CPU_operations": 3742,
+          "observed_reads": 1871,
+          "observed_writes": 1871
+        },
+        {
+          "upper_bank": 1,
+          "isolated_CPU_operations": 3742,
+          "observed_reads": 0,
+          "observed_writes": 0
+        },
+        {
+          "upper_bank": 2,
+          "isolated_CPU_operations": 3742,
+          "observed_reads": 0,
+          "observed_writes": 0
+        }
+      ]
+    }
+  },
+  "assembly_executed": false,
+  "native_execution": false
+}

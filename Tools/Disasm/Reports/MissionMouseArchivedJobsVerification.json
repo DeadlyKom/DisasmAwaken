@@ -1,0 +1,636 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "physical_bank": 2,
+  "jlist_range": [
+    38754,
+    38914
+  ],
+  "alternate_window_offset": 16384,
+  "original_jlist_sha256": "b393978842a0fa3d3e1470196f098f473f9678e72463cb65ec4ab5581856c2e4",
+  "frames": [
+    {
+      "frame": 1,
+      "button": 255,
+      "ports": [
+        36,
+        204
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 2,
+      "button": 254,
+      "ports": [
+        36,
+        204
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 3,
+      "button": 255,
+      "ports": [
+        36,
+        204
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 4,
+      "button": 255,
+      "ports": [
+        36,
+        204
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 5,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 6,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 7,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 8,
+      "button": 253,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 255,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 9,
+      "button": 253,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 10,
+      "button": 252,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 11,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 12,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 13,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 14,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 15,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 16,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 1,
+      "completed": 0,
+      "row": 1,
+      "credits": 2000,
+      "used": 28,
+      "goods": 15
+    },
+    {
+      "frame": 17,
+      "button": 253,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 255,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 18,
+      "button": 253,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 19,
+      "button": 252,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 20,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 21,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0
+    },
+    {
+      "frame": 22,
+      "button": 255,
+      "ports": [
+        36,
+        210
+      ],
+      "active": 0,
+      "completed": 0,
+      "row": 1,
+      "credits": 1000,
+      "used": 13,
+      "goods": 0
+    }
+  ],
+  "original_offer_reads": [
+    {
+      "frame": 2,
+      "kind": "read",
+      "address": 39088,
+      "PC": 28628,
+      "count": 1
+    },
+    {
+      "frame": 2,
+      "kind": "read",
+      "address": 39089,
+      "PC": 28628,
+      "count": 1
+    },
+    {
+      "frame": 2,
+      "kind": "read",
+      "address": 39090,
+      "PC": 28631,
+      "count": 1
+    },
+    {
+      "frame": 2,
+      "kind": "read",
+      "address": 39091,
+      "PC": 28631,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39088,
+      "PC": 28348,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39088,
+      "PC": 28628,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39088,
+      "PC": 43707,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39088,
+      "PC": 43742,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39089,
+      "PC": 28348,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39089,
+      "PC": 28628,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39089,
+      "PC": 43707,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39089,
+      "PC": 43742,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39090,
+      "PC": 28631,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39090,
+      "PC": 43710,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39091,
+      "PC": 28631,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39091,
+      "PC": 43710,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39100,
+      "PC": 43680,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39101,
+      "PC": 43680,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39102,
+      "PC": 28385,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39102,
+      "PC": 28410,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39102,
+      "PC": 28422,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39102,
+      "PC": 43665,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39103,
+      "PC": 28385,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39103,
+      "PC": 28410,
+      "count": 1
+    },
+    {
+      "frame": 8,
+      "kind": "read",
+      "address": 39103,
+      "PC": 28422,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39088,
+      "PC": 28348,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39088,
+      "PC": 28628,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39088,
+      "PC": 44106,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39089,
+      "PC": 28348,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39089,
+      "PC": 28628,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39089,
+      "PC": 44106,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39090,
+      "PC": 28631,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39090,
+      "PC": 44110,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39091,
+      "PC": 28631,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39091,
+      "PC": 44110,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39100,
+      "PC": 43680,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39101,
+      "PC": 43680,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39102,
+      "PC": 28517,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39102,
+      "PC": 43665,
+      "count": 1
+    },
+    {
+      "frame": 17,
+      "kind": "read",
+      "address": 39102,
+      "PC": 44128,
+      "count": 1
+    }
+  ],
+  "observer_controls": {
+    "separate_memory": true,
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "all_RAM_preserved": true,
+    "profiles": [
+      {
+        "upper_bank": 0,
+        "isolated_CPU_operations": 688,
+        "observed_reads": 184,
+        "observed_writes": 184
+      },
+      {
+        "upper_bank": 1,
+        "isolated_CPU_operations": 688,
+        "observed_reads": 184,
+        "observed_writes": 184
+      },
+      {
+        "upper_bank": 2,
+        "isolated_CPU_operations": 688,
+        "observed_reads": 344,
+        "observed_writes": 344
+      }
+    ]
+  },
+  "jlist_reads": 0,
+  "jlist_writes": 0,
+  "other_paths_excluded": false,
+  "input_ports_only": true,
+  "original_ROM_executed": true,
+  "native_execution": false,
+  "assembly_executed": false
+}

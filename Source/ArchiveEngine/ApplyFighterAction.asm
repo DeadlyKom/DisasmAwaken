@@ -98,7 +98,7 @@ ReadGroup:      EX AF, AF'
                 INC HL
                 LD (IX + FArchiveEngineFighter.StepCount), A
                 ; загрузка полного RepeatFlags из BAR в рабочий ActionFlags перед чтением индекса повтора.
-                ; [Первые чтения после загрузки BAR](../../Docs/ArchiveEngineAnimation.md#загрузка-флагов-двух-копий-bar)
+                ; [первые чтения после загрузки BAR](../../Docs/ArchiveEngineAnimation.md#загрузка-флагов-двух-копий-bar)
                 LD A, (HL)
                 INC HL
                 LD (IX + FArchiveEngineFighter.ActionFlags), A

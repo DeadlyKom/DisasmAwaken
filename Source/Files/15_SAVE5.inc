@@ -27,9 +27,7 @@
                 ; неизвестные поля сохранены, нули не считаются свободным местом.
                 assert $ == #0085
                 ; документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/StationTransportTradeTables.md)
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/StationOrderCompatibleSlots.md)
                 ; документация [перенос тела NEWS](../../Docs/StationNewsTransfer.md)
                 disp #0085
@@ -51,15 +49,15 @@
                 include "../Resources/15_SAVE5/TransitionCounter.asm"
                 ent
                 assert $ == #00CC
-                ; Unknown, соседние байты не объявляются свободными
-                incbin "../Resources/15_SAVE5/Unclassified00CC_00CD.bin"
+                ; копия #9907, после загрузки продажа может прочитать количество с индексом 121 за границей списка
+                incbin "../Resources/15_SAVE5/ConditionalEquipment121.bin"
                 assert $ == #00CD
                 disp #00CD
                 include "../Resources/15_SAVE5/MeasuredDistance.asm"
                 ent
                 assert $ == #00CE
-                ; Unknown, соседние байты не объявляются свободными
-                incbin "../Resources/15_SAVE5/Unclassified00CE_00CF.bin"
+                ; копия #9909, после загрузки продажа может прочитать количество с индексом 123 за границей списка
+                incbin "../Resources/15_SAVE5/ConditionalEquipment123.bin"
                 assert $ == #00CF
                 include "../Resources/15_SAVE5/StoredMapPoints.asm"
                 assert $ == #0135

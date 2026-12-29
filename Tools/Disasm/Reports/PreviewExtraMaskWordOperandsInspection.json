@@ -32,6 +32,9 @@
       "instruction": "LD HL,#78D6",
       "original_disk_offset": 92495,
       "hex": "21d678",
+      "mask_word_offsets": [
+        106
+      ],
       "target": "Station.UpdateVariantPanel.Entry",
       "target_role": "periodic_variant_panel_callback"
     },
@@ -42,10 +45,362 @@
       "instruction": "JR Z,#79E4",
       "original_disk_offset": 92813,
       "hex": "2801",
+      "mask_word_offsets": [
+        122
+      ],
       "target": "Station.ConfirmShipModelTrade.SelectCategory",
       "target_role": "ship_trade_category_branch"
     }
   ],
+  "fixed_address_code_positions": {
+    "Station": [
+      {
+        "word": 29584,
+        "instruction_address": 29584,
+        "offset_in_instruction": 0,
+        "operation": "ADD A,L",
+        "slot": 4,
+        "file_offset": 5692,
+        "instruction_hex": "85"
+      },
+      {
+        "word": 30484,
+        "instruction_address": 30482,
+        "offset_in_instruction": 2,
+        "operation": "CALL #A37A",
+        "slot": 4,
+        "file_offset": 6590,
+        "instruction_hex": "cd7aa3"
+      },
+      {
+        "word": 31384,
+        "instruction_address": 31384,
+        "offset_in_instruction": 0,
+        "operation": "LD HL,#6A5B",
+        "slot": 4,
+        "file_offset": 7492,
+        "instruction_hex": "215b6a"
+      },
+      {
+        "word": 29674,
+        "instruction_address": 29673,
+        "offset_in_instruction": 1,
+        "operation": "LD (#73D8),A",
+        "slot": 4,
+        "file_offset": 5781,
+        "instruction_hex": "32d873"
+      },
+      {
+        "word": 30124,
+        "instruction_address": 30124,
+        "offset_in_instruction": 0,
+        "operation": "LD DE,#99C8",
+        "slot": 4,
+        "file_offset": 6232,
+        "instruction_hex": "11c899"
+      },
+      {
+        "word": 30574,
+        "instruction_address": 30572,
+        "offset_in_instruction": 2,
+        "operation": "CALL #6396",
+        "slot": 4,
+        "file_offset": 6680,
+        "instruction_hex": "cd9663"
+      },
+      {
+        "word": 30934,
+        "instruction_address": 30934,
+        "offset_in_instruction": 0,
+        "operation": "LD A,#00",
+        "slot": 4,
+        "file_offset": 7042,
+        "instruction_hex": "3e00"
+      },
+      {
+        "word": 31204,
+        "instruction_address": 31204,
+        "offset_in_instruction": 0,
+        "operation": "LD A,(#6906)",
+        "slot": 4,
+        "file_offset": 7312,
+        "instruction_hex": "3a0669"
+      },
+      {
+        "word": 31654,
+        "instruction_address": 31652,
+        "offset_in_instruction": 2,
+        "operation": "CALL #A496",
+        "slot": 4,
+        "file_offset": 7760,
+        "instruction_hex": "cd96a4"
+      }
+    ],
+    "Action": [
+      {
+        "word": 29584,
+        "instruction_address": 29584,
+        "offset_in_instruction": 0,
+        "operation": "CPL",
+        "slot": 17,
+        "file_offset": 5581,
+        "instruction_hex": "2f"
+      },
+      {
+        "word": 30484,
+        "instruction_address": 30484,
+        "offset_in_instruction": 0,
+        "operation": "ADD A,#46",
+        "slot": 17,
+        "file_offset": 6481,
+        "instruction_hex": "c646"
+      },
+      {
+        "word": 31384,
+        "instruction_address": 31382,
+        "offset_in_instruction": 2,
+        "operation": "LD (IX+#13),A",
+        "slot": 17,
+        "file_offset": 7379,
+        "instruction_hex": "dd7713"
+      },
+      {
+        "word": 29674,
+        "instruction_address": 29674,
+        "offset_in_instruction": 0,
+        "operation": "RET C",
+        "slot": 17,
+        "file_offset": 5671,
+        "instruction_hex": "d8"
+      },
+      {
+        "word": 30124,
+        "instruction_address": 30124,
+        "offset_in_instruction": 0,
+        "operation": "JR NZ,#75B9",
+        "slot": 17,
+        "file_offset": 6121,
+        "instruction_hex": "200b"
+      },
+      {
+        "word": 30574,
+        "instruction_address": 30573,
+        "offset_in_instruction": 1,
+        "operation": "LD A,#FF",
+        "slot": 17,
+        "file_offset": 6570,
+        "instruction_hex": "3eff"
+      },
+      {
+        "word": 30934,
+        "instruction_address": 30934,
+        "offset_in_instruction": 0,
+        "operation": "LD B,(IX+#05)",
+        "slot": 17,
+        "file_offset": 6931,
+        "instruction_hex": "dd4605"
+      },
+      {
+        "word": 31204,
+        "instruction_address": 31203,
+        "offset_in_instruction": 1,
+        "operation": "LD (IX+#0F),#64",
+        "slot": 17,
+        "file_offset": 7200,
+        "instruction_hex": "dd360f64"
+      },
+      {
+        "word": 31654,
+        "instruction_address": 31654,
+        "offset_in_instruction": 0,
+        "operation": "JR C,#7BCE",
+        "slot": 17,
+        "file_offset": 7651,
+        "instruction_hex": "3826"
+      }
+    ]
+  },
+  "full_additional_word_scope": {
+    "excluded_values": [
+      0,
+      16384,
+      49152,
+      65535
+    ],
+    "word_positions": {
+      "29584": [
+        10
+      ],
+      "20648": [
+        14
+      ],
+      "30484": [
+        26
+      ],
+      "25776": [
+        30
+      ],
+      "31384": [
+        42
+      ],
+      "25780": [
+        46
+      ],
+      "29674": [
+        58
+      ],
+      "40104": [
+        62,
+        110
+      ],
+      "30124": [
+        74
+      ],
+      "40108": [
+        78,
+        126
+      ],
+      "30574": [
+        90
+      ],
+      "40116": [
+        94,
+        142
+      ],
+      "30934": [
+        106
+      ],
+      "31204": [
+        122
+      ],
+      "31654": [
+        138
+      ],
+      "31267": [
+        154
+      ],
+      "50364": [
+        158,
+        190
+      ],
+      "29323": [
+        170
+      ],
+      "15544": [
+        174
+      ],
+      "32536": [
+        186
+      ],
+      "31249": [
+        202
+      ],
+      "50360": [
+        206
+      ],
+      "55536": [
+        362
+      ],
+      "61672": [
+        364
+      ],
+      "62194": [
+        366
+      ],
+      "25855": [
+        426
+      ],
+      "12800": [
+        428
+      ],
+      "51456": [
+        446
+      ],
+      "60156": [
+        460
+      ]
+    },
+    "matches": [
+      {
+        "region": "Station",
+        "PC": 25402,
+        "operand": 51456,
+        "instruction": "LD HL,#C900",
+        "original_disk_offset": 87014,
+        "hex": "2100c9",
+        "mask_word_offsets": [
+          446
+        ],
+        "target": "PreviewLineTable.RowHigh",
+        "target_role": "screen_row_address_table"
+      },
+      {
+        "region": "Station",
+        "PC": 30883,
+        "operand": 30934,
+        "instruction": "LD HL,#78D6",
+        "original_disk_offset": 92495,
+        "hex": "21d678",
+        "mask_word_offsets": [
+          106
+        ],
+        "target": "Station.UpdateVariantPanel.Entry",
+        "target_role": "periodic_variant_panel_callback"
+      },
+      {
+        "region": "Station",
+        "PC": 31201,
+        "operand": 31204,
+        "instruction": "JR Z,#79E4",
+        "original_disk_offset": 92813,
+        "hex": "2801",
+        "mask_word_offsets": [
+          122
+        ],
+        "target": "Station.ConfirmShipModelTrade.SelectCategory",
+        "target_role": "ship_trade_category_branch"
+      },
+      {
+        "region": "Text",
+        "PC": 49615,
+        "operand": 51456,
+        "instruction": "CALL #C900",
+        "original_disk_offset": 126927,
+        "hex": "cd00c9",
+        "mask_word_offsets": [
+          446
+        ],
+        "target": "Text.GetEquipIndex.Entry",
+        "target_role": "equipment_index_reader"
+      },
+      {
+        "region": "Text",
+        "PC": 49814,
+        "operand": 51456,
+        "instruction": "CALL #C900",
+        "original_disk_offset": 127126,
+        "hex": "cd00c9",
+        "mask_word_offsets": [
+          446
+        ],
+        "target": "Text.GetEquipIndex.Entry",
+        "target_role": "equipment_index_reader"
+      },
+      {
+        "region": "Controls",
+        "PC": 55525,
+        "operand": 55536,
+        "instruction": "JR NC,#D8F0",
+        "original_disk_offset": 314597,
+        "hex": "3009",
+        "mask_word_offsets": [
+          362
+        ],
+        "target": "Controls.RightClippedCircleCore.Entry.PushSpan",
+        "target_role": "circle_byte_span"
+      }
+    ]
+  },
   "D3D_immediate_matches": 0,
   "computed_targets_not_excluded": true,
   "word_semantics_established": false,

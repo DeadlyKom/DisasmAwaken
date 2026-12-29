@@ -1,0 +1,1551 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "BAR_sha256": "5dc5677db4e6bfc55a554ae0d7ae8944a336a5ce5207190d35e1fe778b3df388",
+  "initial_bank_sha256": [
+    "bda5b03d3a554020267f7bbf0aee8ecfb79c0286657f7869cd08dfc6a13ea06a",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "07e6edfbf4724cdcc55791cac0b7f7220a9fc40fd0b8c5d025e9290f69224323",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "f01c86e59273162787ead574d6719652ad8a0dd49eaa73fd7432a67327b5bf9a",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "b3838d2f0cbeacc180f428e9e44432f029c3a5c759f5d8610f749396d3362e9d",
+    "bc507349ecd5dfc9cbc36ea65d76661e193512e095bb40a33b8552b50242942e",
+    "0dac62a9238486ee7c653f3719324f23e6d1d79fb28aba880e9a7a5a528cb668",
+    "fb76d71168d8464acc5c8697f7166c3444e52d8534673a167829007225262b84",
+    "d996d3d0e2f9a1867102c7a330e3ec874ce304dcc0321aa8ec5f51a0586f0e1f",
+    "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3",
+    "facd053d84f984eee7c5f9352ca251cd72ddaec7f8c68bc334b8ff58b5738462",
+    "b058cf6df4fa4eb343db55c37232b3864e37a92e20ba3bd9fc77cb6b7d5896d4",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  ],
+  "source_sha256": "ad8cdbc71cf5f48719ab6a00344ba348e2ed15269f693c5be6fffbfa9a3bc612",
+  "boot_producer_sha256": "56c46c7dd9bb80c963ab4fe5044d37da50393de20555e27d730e47e86b802375",
+  "BASIC_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "DOS_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "restored_catalogue_fixture_sha256": "0f6a2a32a5a46438687499d0652ae4f4cf1b1225c2c319cdcb101754d7b5a8b3",
+  "previous_report_rewritten": false,
+  "restored_catalogue_required": true,
+  "prepared_fighter_fields_or_stack_in_original_paths": false,
+  "interrupts_at_frame_start_only": true,
+  "original_paths": 24,
+  "final_PC": 16444,
+  "final_SP": 24576,
+  "final_raster_executed": false,
+  "diagnostic_changes_at_PC": 17190,
+  "diagnostic_cases": 3072,
+  "native_execution": false,
+  "assembly_executed": false,
+  "cases": [
+    {
+      "jump": 3,
+      "primary": 1,
+      "frames": 17,
+      "fighter": 18498,
+      "action": 28,
+      "index": 16,
+      "extra": 1,
+      "ports": [
+        [
+          65278,
+          8
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51049,
+          0
+        ],
+        [
+          17185,
+          51276,
+          12
+        ],
+        [
+          17190,
+          51277,
+          0
+        ],
+        [
+          17192,
+          51278,
+          0
+        ]
+      ],
+      "adjacent_offset": 2124,
+      "step": "0c0000000101003500faff000000",
+      "candidate_checks": {
+        "input_X": 37,
+        "input_Y": 12,
+        "side": 0,
+        "opponent": 52,
+        "view": 29,
+        "cases": 256,
+        "distinct_X": 26,
+        "branch_counts": {
+          "inside": 24,
+          "right_limit": 18,
+          "right_keep": 181,
+          "left_keep": 29,
+          "left_limit": 4
+        },
+        "result_sha256": "a381b56c6d43369068aaf8a56b429d0e0bc71adac7f4dd586e63e5058c5d7e3d",
+        "single_bit_X": [
+          38,
+          39,
+          41,
+          45,
+          53,
+          57,
+          37,
+          37
+        ],
+        "original_result": [
+          37,
+          37,
+          29,
+          38,
+          12,
+          65,
+          37494,
+          "inside"
+        ]
+      },
+      "X": 37,
+      "Y": 12,
+      "DrawX": 38,
+      "DrawY": 65,
+      "FrameDest": 37494
+    },
+    {
+      "jump": 3,
+      "primary": 1,
+      "frames": 17,
+      "fighter": 18498,
+      "action": 28,
+      "index": 16,
+      "extra": 2,
+      "ports": [
+        [
+          65022,
+          8
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51049,
+          0
+        ],
+        [
+          17185,
+          51276,
+          12
+        ],
+        [
+          17190,
+          51277,
+          0
+        ],
+        [
+          17192,
+          51278,
+          0
+        ]
+      ],
+      "adjacent_offset": 2124,
+      "step": "0c0000000101003500faff000000",
+      "candidate_checks": null,
+      "X": 37,
+      "Y": 12,
+      "DrawX": 38,
+      "DrawY": 65,
+      "FrameDest": 37494
+    },
+    {
+      "jump": 3,
+      "primary": 1,
+      "frames": 17,
+      "fighter": 18498,
+      "action": 31,
+      "index": 16,
+      "extra": 4,
+      "ports": [
+        [
+          32766,
+          16
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51621,
+          0
+        ],
+        [
+          17185,
+          51848,
+          12
+        ],
+        [
+          17190,
+          51849,
+          0
+        ],
+        [
+          17192,
+          51850,
+          0
+        ]
+      ],
+      "adjacent_offset": 2696,
+      "step": "0c0000000101003500fdff000001",
+      "candidate_checks": {
+        "input_X": 37,
+        "input_Y": 12,
+        "side": 0,
+        "opponent": 52,
+        "view": 29,
+        "cases": 256,
+        "distinct_X": 26,
+        "branch_counts": {
+          "inside": 24,
+          "right_limit": 18,
+          "right_keep": 181,
+          "left_keep": 29,
+          "left_limit": 4
+        },
+        "result_sha256": "a381b56c6d43369068aaf8a56b429d0e0bc71adac7f4dd586e63e5058c5d7e3d",
+        "single_bit_X": [
+          38,
+          39,
+          41,
+          45,
+          53,
+          57,
+          37,
+          37
+        ],
+        "original_result": [
+          37,
+          37,
+          29,
+          38,
+          12,
+          65,
+          37494,
+          "inside"
+        ]
+      },
+      "X": 37,
+      "Y": 12,
+      "DrawX": 38,
+      "DrawY": 65,
+      "FrameDest": 37494
+    },
+    {
+      "jump": 3,
+      "primary": 1,
+      "frames": 17,
+      "fighter": 18498,
+      "action": 31,
+      "index": 16,
+      "extra": 8,
+      "ports": [
+        [
+          65022,
+          16
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51621,
+          0
+        ],
+        [
+          17185,
+          51848,
+          12
+        ],
+        [
+          17190,
+          51849,
+          0
+        ],
+        [
+          17192,
+          51850,
+          0
+        ]
+      ],
+      "adjacent_offset": 2696,
+      "step": "0c0000000101003500fdff000001",
+      "candidate_checks": null,
+      "X": 37,
+      "Y": 12,
+      "DrawX": 38,
+      "DrawY": 65,
+      "FrameDest": 37494
+    },
+    {
+      "jump": 7,
+      "primary": 5,
+      "frames": 13,
+      "fighter": 18498,
+      "action": 29,
+      "index": 12,
+      "extra": 1,
+      "ports": [
+        [
+          65278,
+          8
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51277,
+          0
+        ],
+        [
+          17185,
+          51448,
+          12
+        ],
+        [
+          17190,
+          51449,
+          0
+        ],
+        [
+          17192,
+          51450,
+          0
+        ]
+      ],
+      "adjacent_offset": 2296,
+      "step": "0c00000001ffff3500faff000000",
+      "candidate_checks": {
+        "input_X": 49,
+        "input_Y": 12,
+        "side": 0,
+        "opponent": 52,
+        "view": 29,
+        "cases": 256,
+        "distinct_X": 26,
+        "branch_counts": {
+          "inside": 24,
+          "right_limit": 18,
+          "right_keep": 181,
+          "left_keep": 29,
+          "left_limit": 4
+        },
+        "result_sha256": "57846488466067bda7d37369e3c7a0aba9f7e9f499331d4b957265f5c289acce",
+        "single_bit_X": [
+          50,
+          51,
+          53,
+          57,
+          57,
+          49,
+          49,
+          49
+        ],
+        "original_result": [
+          49,
+          49,
+          29,
+          48,
+          12,
+          65,
+          37504,
+          "inside"
+        ]
+      },
+      "X": 49,
+      "Y": 12,
+      "DrawX": 48,
+      "DrawY": 65,
+      "FrameDest": 37504
+    },
+    {
+      "jump": 7,
+      "primary": 5,
+      "frames": 13,
+      "fighter": 18498,
+      "action": 29,
+      "index": 12,
+      "extra": 2,
+      "ports": [
+        [
+          65022,
+          8
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51277,
+          0
+        ],
+        [
+          17185,
+          51448,
+          12
+        ],
+        [
+          17190,
+          51449,
+          0
+        ],
+        [
+          17192,
+          51450,
+          0
+        ]
+      ],
+      "adjacent_offset": 2296,
+      "step": "0c00000001ffff3500faff000000",
+      "candidate_checks": null,
+      "X": 49,
+      "Y": 12,
+      "DrawX": 48,
+      "DrawY": 65,
+      "FrameDest": 37504
+    },
+    {
+      "jump": 7,
+      "primary": 5,
+      "frames": 13,
+      "fighter": 18498,
+      "action": 32,
+      "index": 12,
+      "extra": 4,
+      "ports": [
+        [
+          32766,
+          16
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51849,
+          0
+        ],
+        [
+          17185,
+          52020,
+          12
+        ],
+        [
+          17190,
+          52021,
+          0
+        ],
+        [
+          17192,
+          52022,
+          0
+        ]
+      ],
+      "adjacent_offset": 2868,
+      "step": "0c00000001ffff3500fdff000001",
+      "candidate_checks": {
+        "input_X": 49,
+        "input_Y": 12,
+        "side": 0,
+        "opponent": 52,
+        "view": 29,
+        "cases": 256,
+        "distinct_X": 26,
+        "branch_counts": {
+          "inside": 24,
+          "right_limit": 18,
+          "right_keep": 181,
+          "left_keep": 29,
+          "left_limit": 4
+        },
+        "result_sha256": "57846488466067bda7d37369e3c7a0aba9f7e9f499331d4b957265f5c289acce",
+        "single_bit_X": [
+          50,
+          51,
+          53,
+          57,
+          57,
+          49,
+          49,
+          49
+        ],
+        "original_result": [
+          49,
+          49,
+          29,
+          48,
+          12,
+          65,
+          37504,
+          "inside"
+        ]
+      },
+      "X": 49,
+      "Y": 12,
+      "DrawX": 48,
+      "DrawY": 65,
+      "FrameDest": 37504
+    },
+    {
+      "jump": 7,
+      "primary": 5,
+      "frames": 13,
+      "fighter": 18498,
+      "action": 32,
+      "index": 12,
+      "extra": 8,
+      "ports": [
+        [
+          65022,
+          16
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51849,
+          0
+        ],
+        [
+          17185,
+          52020,
+          12
+        ],
+        [
+          17190,
+          52021,
+          0
+        ],
+        [
+          17192,
+          52022,
+          0
+        ]
+      ],
+      "adjacent_offset": 2868,
+      "step": "0c00000001ffff3500fdff000001",
+      "candidate_checks": null,
+      "X": 49,
+      "Y": 12,
+      "DrawX": 48,
+      "DrawY": 65,
+      "FrameDest": 37504
+    },
+    {
+      "jump": 8,
+      "primary": 9,
+      "frames": 13,
+      "fighter": 18498,
+      "action": 30,
+      "index": 12,
+      "extra": 1,
+      "ports": [
+        [
+          65278,
+          8
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51449,
+          0
+        ],
+        [
+          17185,
+          51620,
+          16
+        ],
+        [
+          17190,
+          51621,
+          0
+        ],
+        [
+          17192,
+          51622,
+          0
+        ]
+      ],
+      "adjacent_offset": 2468,
+      "step": "100000000100000800fdff000000",
+      "candidate_checks": {
+        "input_X": 29,
+        "input_Y": 12,
+        "side": 0,
+        "opponent": 52,
+        "view": 25,
+        "cases": 256,
+        "distinct_X": 25,
+        "branch_counts": {
+          "inside": 24,
+          "right_limit": 22,
+          "right_keep": 181,
+          "left_keep": 29
+        },
+        "result_sha256": "e01ab4a440a97f982583b289c062a39c2d0df5a1e13981bb884b5551c27edfbe",
+        "single_bit_X": [
+          30,
+          31,
+          33,
+          37,
+          45,
+          53,
+          29,
+          29
+        ],
+        "original_result": [
+          29,
+          29,
+          25,
+          29,
+          12,
+          20,
+          33345,
+          "inside"
+        ]
+      },
+      "X": 29,
+      "Y": 12,
+      "DrawX": 29,
+      "DrawY": 20,
+      "FrameDest": 33345
+    },
+    {
+      "jump": 8,
+      "primary": 9,
+      "frames": 13,
+      "fighter": 18498,
+      "action": 30,
+      "index": 12,
+      "extra": 2,
+      "ports": [
+        [
+          65022,
+          8
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          51449,
+          0
+        ],
+        [
+          17185,
+          51620,
+          16
+        ],
+        [
+          17190,
+          51621,
+          0
+        ],
+        [
+          17192,
+          51622,
+          0
+        ]
+      ],
+      "adjacent_offset": 2468,
+      "step": "100000000100000800fdff000000",
+      "candidate_checks": null,
+      "X": 29,
+      "Y": 12,
+      "DrawX": 29,
+      "DrawY": 20,
+      "FrameDest": 33345
+    },
+    {
+      "jump": 8,
+      "primary": 9,
+      "frames": 13,
+      "fighter": 18498,
+      "action": 33,
+      "index": 12,
+      "extra": 4,
+      "ports": [
+        [
+          32766,
+          16
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          52021,
+          0
+        ],
+        [
+          17185,
+          52192,
+          1
+        ],
+        [
+          17190,
+          52193,
+          0
+        ],
+        [
+          17192,
+          52194,
+          0
+        ]
+      ],
+      "adjacent_offset": 3040,
+      "step": "010000230100000000feff000002",
+      "candidate_checks": {
+        "input_X": 29,
+        "input_Y": 12,
+        "side": 0,
+        "opponent": 52,
+        "view": 25,
+        "cases": 256,
+        "distinct_X": 25,
+        "branch_counts": {
+          "inside": 24,
+          "right_limit": 22,
+          "right_keep": 181,
+          "left_keep": 29
+        },
+        "result_sha256": "502042ce9f8a79fca53ec4f19d3d681411f2bf221e9032d37741531a34ec168f",
+        "single_bit_X": [
+          30,
+          31,
+          33,
+          37,
+          45,
+          53,
+          29,
+          29
+        ],
+        "original_result": [
+          29,
+          29,
+          25,
+          29,
+          47,
+          47,
+          35829,
+          "inside"
+        ]
+      },
+      "X": 29,
+      "Y": 47,
+      "DrawX": 29,
+      "DrawY": 47,
+      "FrameDest": 35829
+    },
+    {
+      "jump": 8,
+      "primary": 9,
+      "frames": 13,
+      "fighter": 18498,
+      "action": 33,
+      "index": 12,
+      "extra": 8,
+      "ports": [
+        [
+          65022,
+          16
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          52021,
+          0
+        ],
+        [
+          17185,
+          52192,
+          1
+        ],
+        [
+          17190,
+          52193,
+          0
+        ],
+        [
+          17192,
+          52194,
+          0
+        ]
+      ],
+      "adjacent_offset": 3040,
+      "step": "010000230100000000feff000002",
+      "candidate_checks": null,
+      "X": 29,
+      "Y": 47,
+      "DrawX": 29,
+      "DrawY": 47,
+      "FrameDest": 35829
+    },
+    {
+      "jump": 3,
+      "primary": 1,
+      "frames": 17,
+      "fighter": 18581,
+      "action": 28,
+      "index": 16,
+      "extra": 1,
+      "ports": [
+        [
+          49150,
+          4
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55145,
+          0
+        ],
+        [
+          17185,
+          55372,
+          12
+        ],
+        [
+          17190,
+          55373,
+          0
+        ],
+        [
+          17192,
+          55374,
+          0
+        ]
+      ],
+      "adjacent_offset": 2124,
+      "step": "0c0000000101003500faff000000",
+      "candidate_checks": {
+        "input_X": 52,
+        "input_Y": 12,
+        "side": 1,
+        "opponent": 37,
+        "view": 29,
+        "cases": 256,
+        "distinct_X": 26,
+        "branch_counts": {
+          "inside": 24,
+          "left_limit": 19,
+          "left_keep": 14,
+          "right_keep": 196,
+          "right_limit": 3
+        },
+        "result_sha256": "d8189e1b6b77cbed28eb6e34d585ca6fffba64eef1484885b83931c7c6370438",
+        "single_bit_X": [
+          51,
+          50,
+          48,
+          44,
+          36,
+          32,
+          52,
+          52
+        ],
+        "original_result": [
+          52,
+          52,
+          29,
+          51,
+          12,
+          65,
+          37507,
+          "inside"
+        ]
+      },
+      "X": 52,
+      "Y": 12,
+      "DrawX": 51,
+      "DrawY": 65,
+      "FrameDest": 37507
+    },
+    {
+      "jump": 3,
+      "primary": 1,
+      "frames": 17,
+      "fighter": 18581,
+      "action": 28,
+      "index": 16,
+      "extra": 2,
+      "ports": [
+        [
+          57342,
+          2
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55145,
+          0
+        ],
+        [
+          17185,
+          55372,
+          12
+        ],
+        [
+          17190,
+          55373,
+          0
+        ],
+        [
+          17192,
+          55374,
+          0
+        ]
+      ],
+      "adjacent_offset": 2124,
+      "step": "0c0000000101003500faff000000",
+      "candidate_checks": null,
+      "X": 52,
+      "Y": 12,
+      "DrawX": 51,
+      "DrawY": 65,
+      "FrameDest": 37507
+    },
+    {
+      "jump": 3,
+      "primary": 1,
+      "frames": 17,
+      "fighter": 18581,
+      "action": 31,
+      "index": 16,
+      "extra": 4,
+      "ports": [
+        [
+          49150,
+          2
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55717,
+          0
+        ],
+        [
+          17185,
+          55944,
+          12
+        ],
+        [
+          17190,
+          55945,
+          0
+        ],
+        [
+          17192,
+          55946,
+          0
+        ]
+      ],
+      "adjacent_offset": 2696,
+      "step": "0c0000000101003500fdff000001",
+      "candidate_checks": {
+        "input_X": 52,
+        "input_Y": 12,
+        "side": 1,
+        "opponent": 37,
+        "view": 29,
+        "cases": 256,
+        "distinct_X": 26,
+        "branch_counts": {
+          "inside": 24,
+          "left_limit": 19,
+          "left_keep": 14,
+          "right_keep": 196,
+          "right_limit": 3
+        },
+        "result_sha256": "d8189e1b6b77cbed28eb6e34d585ca6fffba64eef1484885b83931c7c6370438",
+        "single_bit_X": [
+          51,
+          50,
+          48,
+          44,
+          36,
+          32,
+          52,
+          52
+        ],
+        "original_result": [
+          52,
+          52,
+          29,
+          51,
+          12,
+          65,
+          37507,
+          "inside"
+        ]
+      },
+      "X": 52,
+      "Y": 12,
+      "DrawX": 51,
+      "DrawY": 65,
+      "FrameDest": 37507
+    },
+    {
+      "jump": 3,
+      "primary": 1,
+      "frames": 17,
+      "fighter": 18581,
+      "action": 31,
+      "index": 16,
+      "extra": 8,
+      "ports": [
+        [
+          57342,
+          1
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55717,
+          0
+        ],
+        [
+          17185,
+          55944,
+          12
+        ],
+        [
+          17190,
+          55945,
+          0
+        ],
+        [
+          17192,
+          55946,
+          0
+        ]
+      ],
+      "adjacent_offset": 2696,
+      "step": "0c0000000101003500fdff000001",
+      "candidate_checks": null,
+      "X": 52,
+      "Y": 12,
+      "DrawX": 51,
+      "DrawY": 65,
+      "FrameDest": 37507
+    },
+    {
+      "jump": 7,
+      "primary": 5,
+      "frames": 13,
+      "fighter": 18581,
+      "action": 29,
+      "index": 12,
+      "extra": 1,
+      "ports": [
+        [
+          49150,
+          4
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55373,
+          0
+        ],
+        [
+          17185,
+          55544,
+          12
+        ],
+        [
+          17190,
+          55545,
+          0
+        ],
+        [
+          17192,
+          55546,
+          0
+        ]
+      ],
+      "adjacent_offset": 2296,
+      "step": "0c00000001ffff3500faff000000",
+      "candidate_checks": {
+        "input_X": 40,
+        "input_Y": 12,
+        "side": 1,
+        "opponent": 37,
+        "view": 29,
+        "cases": 256,
+        "distinct_X": 26,
+        "branch_counts": {
+          "inside": 24,
+          "left_limit": 19,
+          "left_keep": 14,
+          "right_keep": 196,
+          "right_limit": 3
+        },
+        "result_sha256": "501ce81877f0ff941e3ae4ab12482429cae09481652bb6eea49659c57730cde9",
+        "single_bit_X": [
+          39,
+          38,
+          36,
+          32,
+          32,
+          40,
+          40,
+          40
+        ],
+        "original_result": [
+          40,
+          40,
+          29,
+          41,
+          12,
+          65,
+          37497,
+          "inside"
+        ]
+      },
+      "X": 40,
+      "Y": 12,
+      "DrawX": 41,
+      "DrawY": 65,
+      "FrameDest": 37497
+    },
+    {
+      "jump": 7,
+      "primary": 5,
+      "frames": 13,
+      "fighter": 18581,
+      "action": 29,
+      "index": 12,
+      "extra": 2,
+      "ports": [
+        [
+          57342,
+          2
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55373,
+          0
+        ],
+        [
+          17185,
+          55544,
+          12
+        ],
+        [
+          17190,
+          55545,
+          0
+        ],
+        [
+          17192,
+          55546,
+          0
+        ]
+      ],
+      "adjacent_offset": 2296,
+      "step": "0c00000001ffff3500faff000000",
+      "candidate_checks": null,
+      "X": 40,
+      "Y": 12,
+      "DrawX": 41,
+      "DrawY": 65,
+      "FrameDest": 37497
+    },
+    {
+      "jump": 7,
+      "primary": 5,
+      "frames": 13,
+      "fighter": 18581,
+      "action": 32,
+      "index": 12,
+      "extra": 4,
+      "ports": [
+        [
+          49150,
+          2
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55945,
+          0
+        ],
+        [
+          17185,
+          56116,
+          12
+        ],
+        [
+          17190,
+          56117,
+          0
+        ],
+        [
+          17192,
+          56118,
+          0
+        ]
+      ],
+      "adjacent_offset": 2868,
+      "step": "0c00000001ffff3500fdff000001",
+      "candidate_checks": {
+        "input_X": 40,
+        "input_Y": 12,
+        "side": 1,
+        "opponent": 37,
+        "view": 29,
+        "cases": 256,
+        "distinct_X": 26,
+        "branch_counts": {
+          "inside": 24,
+          "left_limit": 19,
+          "left_keep": 14,
+          "right_keep": 196,
+          "right_limit": 3
+        },
+        "result_sha256": "501ce81877f0ff941e3ae4ab12482429cae09481652bb6eea49659c57730cde9",
+        "single_bit_X": [
+          39,
+          38,
+          36,
+          32,
+          32,
+          40,
+          40,
+          40
+        ],
+        "original_result": [
+          40,
+          40,
+          29,
+          41,
+          12,
+          65,
+          37497,
+          "inside"
+        ]
+      },
+      "X": 40,
+      "Y": 12,
+      "DrawX": 41,
+      "DrawY": 65,
+      "FrameDest": 37497
+    },
+    {
+      "jump": 7,
+      "primary": 5,
+      "frames": 13,
+      "fighter": 18581,
+      "action": 32,
+      "index": 12,
+      "extra": 8,
+      "ports": [
+        [
+          57342,
+          1
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55945,
+          0
+        ],
+        [
+          17185,
+          56116,
+          12
+        ],
+        [
+          17190,
+          56117,
+          0
+        ],
+        [
+          17192,
+          56118,
+          0
+        ]
+      ],
+      "adjacent_offset": 2868,
+      "step": "0c00000001ffff3500fdff000001",
+      "candidate_checks": null,
+      "X": 40,
+      "Y": 12,
+      "DrawX": 41,
+      "DrawY": 65,
+      "FrameDest": 37497
+    },
+    {
+      "jump": 8,
+      "primary": 9,
+      "frames": 13,
+      "fighter": 18581,
+      "action": 30,
+      "index": 12,
+      "extra": 1,
+      "ports": [
+        [
+          49150,
+          4
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55545,
+          0
+        ],
+        [
+          17185,
+          55716,
+          16
+        ],
+        [
+          17190,
+          55717,
+          0
+        ],
+        [
+          17192,
+          55718,
+          0
+        ]
+      ],
+      "adjacent_offset": 2468,
+      "step": "100000000100000800fdff000000",
+      "candidate_checks": {
+        "input_X": 59,
+        "input_Y": 12,
+        "side": 1,
+        "opponent": 37,
+        "view": 32,
+        "cases": 256,
+        "distinct_X": 25,
+        "branch_counts": {
+          "inside": 24,
+          "left_limit": 22,
+          "left_keep": 14,
+          "right_keep": 196
+        },
+        "result_sha256": "6fe14d084cb5374bfbcb121239c48a4394c18b891c18e0b1d9abbb35be5bcc6b",
+        "single_bit_X": [
+          58,
+          57,
+          55,
+          51,
+          43,
+          35,
+          59,
+          59
+        ],
+        "original_result": [
+          59,
+          59,
+          32,
+          59,
+          12,
+          20,
+          33375,
+          "inside"
+        ]
+      },
+      "X": 59,
+      "Y": 12,
+      "DrawX": 59,
+      "DrawY": 20,
+      "FrameDest": 33375
+    },
+    {
+      "jump": 8,
+      "primary": 9,
+      "frames": 13,
+      "fighter": 18581,
+      "action": 30,
+      "index": 12,
+      "extra": 2,
+      "ports": [
+        [
+          57342,
+          2
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          55545,
+          0
+        ],
+        [
+          17185,
+          55716,
+          16
+        ],
+        [
+          17190,
+          55717,
+          0
+        ],
+        [
+          17192,
+          55718,
+          0
+        ]
+      ],
+      "adjacent_offset": 2468,
+      "step": "100000000100000800fdff000000",
+      "candidate_checks": null,
+      "X": 59,
+      "Y": 12,
+      "DrawX": 59,
+      "DrawY": 20,
+      "FrameDest": 33375
+    },
+    {
+      "jump": 8,
+      "primary": 9,
+      "frames": 13,
+      "fighter": 18581,
+      "action": 33,
+      "index": 12,
+      "extra": 4,
+      "ports": [
+        [
+          49150,
+          2
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          56117,
+          0
+        ],
+        [
+          17185,
+          56288,
+          1
+        ],
+        [
+          17190,
+          56289,
+          0
+        ],
+        [
+          17192,
+          56290,
+          0
+        ]
+      ],
+      "adjacent_offset": 3040,
+      "step": "010000230100000000feff000002",
+      "candidate_checks": {
+        "input_X": 59,
+        "input_Y": 12,
+        "side": 1,
+        "opponent": 37,
+        "view": 32,
+        "cases": 256,
+        "distinct_X": 25,
+        "branch_counts": {
+          "inside": 24,
+          "left_limit": 22,
+          "left_keep": 14,
+          "right_keep": 196
+        },
+        "result_sha256": "de533f7156780989e8b8417c9f12e5826c0242c4f6e9410cb26bdb6b2f74e000",
+        "single_bit_X": [
+          58,
+          57,
+          55,
+          51,
+          43,
+          35,
+          59,
+          59
+        ],
+        "original_result": [
+          59,
+          59,
+          32,
+          59,
+          47,
+          47,
+          35859,
+          "inside"
+        ]
+      },
+      "X": 59,
+      "Y": 47,
+      "DrawX": 59,
+      "DrawY": 47,
+      "FrameDest": 35859
+    },
+    {
+      "jump": 8,
+      "primary": 9,
+      "frames": 13,
+      "fighter": 18581,
+      "action": 33,
+      "index": 12,
+      "extra": 8,
+      "ports": [
+        [
+          57342,
+          1
+        ]
+      ],
+      "bar_reads": [
+        [
+          17120,
+          56117,
+          0
+        ],
+        [
+          17185,
+          56288,
+          1
+        ],
+        [
+          17190,
+          56289,
+          0
+        ],
+        [
+          17192,
+          56290,
+          0
+        ]
+      ],
+      "adjacent_offset": 3040,
+      "step": "010000230100000000feff000002",
+      "candidate_checks": null,
+      "X": 59,
+      "Y": 47,
+      "DrawX": 59,
+      "DrawY": 47,
+      "FrameDest": 35859
+    }
+  ]
+}

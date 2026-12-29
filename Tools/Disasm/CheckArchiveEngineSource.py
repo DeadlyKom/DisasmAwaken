@@ -186,7 +186,8 @@ def project_input(driver, relative):
     return source
 
 
-def compare_source(raw, driver=DRIVER, origin=ORIGIN, *, macros=None, instructions_out=None, driver_text=None):
+def compare_source(raw, driver=DRIVER, origin=ORIGIN, *, macros=None, instructions_out=None,
+                   symbols_out=None, driver_text=None):
     memory = bytearray(0x10000)
     memory[origin:origin + len(raw)] = raw
     instruction_decoder = decoder(memory)
@@ -253,6 +254,8 @@ def compare_source(raw, driver=DRIVER, origin=ORIGIN, *, macros=None, instructio
         assert normalize(actual) == normalize(expected), (f'{address:04X}', actual, expected)
     if instructions_out is not None:
         instructions_out.extend((address, normalize(actual)) for address, actual, _ in instructions)
+    if symbols_out is not None:
+        symbols_out.update(symbols)
     return len(instructions), structured_bytes
 
 

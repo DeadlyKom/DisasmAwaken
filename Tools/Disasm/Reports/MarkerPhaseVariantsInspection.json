@@ -111,7 +111,115 @@
       }
     ],
     "packed": [],
-    "stream_count": 35
+    "stream_count": 35,
+    "partial_direct": [
+      {
+        "name": "Selected",
+        "offset": 150211,
+        "stride": 16,
+        "phases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "Secondary",
+        "offset": 150339,
+        "stride": 16,
+        "phases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "ActiveAux",
+        "offset": 150467,
+        "stride": 16,
+        "phases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "ActiveAux",
+        "offset": 319408,
+        "stride": 16,
+        "phases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "Cursor",
+        "offset": 150595,
+        "stride": 16,
+        "phases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "Primary",
+        "offset": 150723,
+        "stride": 16,
+        "phases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "Stored",
+        "offset": 150851,
+        "stride": 16,
+        "phases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "partial_packed": []
   },
   "members": [
     {
@@ -218,7 +326,103 @@
           ]
         }
       ],
-      "stream_count": 24
+      "stream_count": 24,
+      "partial_direct": [],
+      "partial_packed": [
+        {
+          "offset": 116790,
+          "codec": "HR",
+          "matches": [
+            {
+              "name": "Selected",
+              "offset": 1442,
+              "stride": 16,
+              "phases": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "name": "Primary",
+              "offset": 1570,
+              "stride": 16,
+              "phases": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 149046,
+          "codec": "HR",
+          "matches": [
+            {
+              "name": "ActiveAux",
+              "offset": 36904,
+              "stride": 16,
+              "phases": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 181811,
+          "codec": "HR",
+          "matches": [
+            {
+              "name": "Selected",
+              "offset": 2218,
+              "stride": 16,
+              "phases": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "name": "Primary",
+              "offset": 2346,
+              "stride": 16,
+              "phases": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "archive": "ArchiveAwakenSDC.zip",
@@ -333,7 +537,115 @@
         }
       ],
       "packed": [],
-      "stream_count": 20
+      "stream_count": 20,
+      "partial_direct": [
+        {
+          "name": "Selected",
+          "offset": 76628,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Secondary",
+          "offset": 76756,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "ActiveAux",
+          "offset": 76884,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "ActiveAux",
+          "offset": 245825,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Cursor",
+          "offset": 77012,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Primary",
+          "offset": 77140,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Stored",
+          "offset": 77268,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "partial_packed": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -358,7 +670,25 @@
         }
       ],
       "packed": [],
-      "stream_count": 5
+      "stream_count": 5,
+      "partial_direct": [
+        {
+          "name": "ActiveAux",
+          "offset": 562546,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "partial_packed": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -367,7 +697,9 @@
       "bytes": 655360,
       "direct": [],
       "packed": [],
-      "stream_count": 3
+      "stream_count": 3,
+      "partial_direct": [],
+      "partial_packed": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -376,7 +708,9 @@
       "bytes": 655360,
       "direct": [],
       "packed": [],
-      "stream_count": 0
+      "stream_count": 0,
+      "partial_direct": [],
+      "partial_packed": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -385,7 +719,9 @@
       "bytes": 655360,
       "direct": [],
       "packed": [],
-      "stream_count": 0
+      "stream_count": 0,
+      "partial_direct": [],
+      "partial_packed": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -394,7 +730,9 @@
       "bytes": 655360,
       "direct": [],
       "packed": [],
-      "stream_count": 19
+      "stream_count": 19,
+      "partial_direct": [],
+      "partial_packed": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -494,7 +832,100 @@
         }
       ],
       "packed": [],
-      "stream_count": 16
+      "stream_count": 16,
+      "partial_direct": [
+        {
+          "name": "Selected",
+          "offset": 521923,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Secondary",
+          "offset": 522051,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "ActiveAux",
+          "offset": 522179,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Cursor",
+          "offset": 522307,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Primary",
+          "offset": 522435,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Stored",
+          "offset": 522563,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "partial_packed": []
     },
     {
       "archive": "ArchiveAwakenSpace.zip",
@@ -519,7 +950,25 @@
         }
       ],
       "packed": [],
-      "stream_count": 0
+      "stream_count": 0,
+      "partial_direct": [
+        {
+          "name": "ActiveAux",
+          "offset": 47907,
+          "stride": 16,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "partial_packed": []
     },
     {
       "archive": "ArchiveCity53.zip",
@@ -588,7 +1037,67 @@
           ]
         }
       ],
-      "stream_count": 22
+      "stream_count": 22,
+      "partial_direct": [],
+      "partial_packed": [
+        {
+          "offset": 219377,
+          "codec": "HR",
+          "matches": [
+            {
+              "name": "ActiveAux",
+              "offset": 36904,
+              "stride": 16,
+              "phases": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 252142,
+          "codec": "HR",
+          "matches": [
+            {
+              "name": "Selected",
+              "offset": 2218,
+              "stride": 16,
+              "phases": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "name": "Primary",
+              "offset": 2346,
+              "stride": 16,
+              "phases": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "archive": "ArchiveMortalKombatDemo02.zip",
@@ -597,12 +1106,267 @@
       "bytes": 249623,
       "direct": [],
       "packed": [],
-      "stream_count": 0
+      "stream_count": 0,
+      "partial_direct": [],
+      "partial_packed": []
     }
   ],
   "phase_matches": 30,
   "compact_matches": 0,
   "nonzero_tail_matches": 0,
+  "partial_search_stride_range": [
+    14,
+    32
+  ],
+  "partial_search_minimum_phases": 5,
+  "partial_search_accepts_changed_phase_zero": true,
+  "partial_search_additional_matches": 0,
+  "one_byte_rows_search": {
+    "patterns": 18,
+    "hits": 7,
+    "all_hits_have_glyph_neighbors": true,
+    "images": {
+      "original.trd": {
+        "matches": [],
+        "streams_by_depth": [
+          35,
+          1,
+          2
+        ],
+        "nested_phase_matches": []
+      },
+      "AWAKEN_D.SCL": {
+        "matches": [
+          {
+            "name": "Cursor",
+            "shift": 0,
+            "offset": 625,
+            "path": [
+              {
+                "offset": 116790,
+                "codec": "HR"
+              },
+              {
+                "offset": 0,
+                "codec": "HR"
+              }
+            ],
+            "rows": "00384444443800",
+            "context_offset": 600,
+            "context_hex": "00001c24242444000000446c54444400000044447c444400000038444444380000007c4444444400",
+            "upper_case_candidate": "001c24242424440000446c54444444000044447c444444000038444444443800",
+            "aligned_glyph_index": 78,
+            "font_alignment_offset": 0,
+            "upper_case_glyph_index": 46,
+            "upper_case_glyph_offset": 368
+          },
+          {
+            "name": "Cursor",
+            "shift": 0,
+            "offset": 625,
+            "path": [
+              {
+                "offset": 189854,
+                "codec": "HR"
+              },
+              {
+                "offset": 3889,
+                "codec": "HR"
+              }
+            ],
+            "rows": "00384444443800",
+            "context_offset": 600,
+            "context_hex": "00001c24242444000000446c54444400000044447c444400000038444444380000007c4444444400",
+            "upper_case_candidate": "001c24242424440000446c54444444000044447c444444000038444444443800",
+            "aligned_glyph_index": 78,
+            "font_alignment_offset": 0,
+            "upper_case_glyph_index": 46,
+            "upper_case_glyph_offset": 368
+          }
+        ],
+        "streams_by_depth": [
+          24,
+          13,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "AWAK_SDC.SCL": {
+        "matches": [],
+        "streams_by_depth": [
+          20,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "awk1.trd": {
+        "matches": [
+          {
+            "name": "Cursor",
+            "shift": 0,
+            "offset": 19869,
+            "path": [],
+            "rows": "00384444443800",
+            "context_offset": 19844,
+            "context_hex": "00001c24242444000000446c54444400000044447c44440000003844444438000000586444444400",
+            "upper_case_candidate": "001c24242424440000446c54444444000044447c444444000038444444443800",
+            "aligned_glyph_index": 78,
+            "font_alignment_offset": 19244,
+            "upper_case_glyph_index": 46,
+            "upper_case_glyph_offset": 19612
+          }
+        ],
+        "streams_by_depth": [
+          5,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "awk2.trd": {
+        "matches": [],
+        "streams_by_depth": [
+          3,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "awk3.trd": {
+        "matches": [
+          {
+            "name": "Cursor",
+            "shift": 0,
+            "offset": 19869,
+            "path": [],
+            "rows": "00384444443800",
+            "context_offset": 19844,
+            "context_hex": "00001c24242444000000446c54444400000044447c44440000003844444438000000586444444400",
+            "upper_case_candidate": "001c24242424440000446c54444444000044447c444444000038444444443800",
+            "aligned_glyph_index": 78,
+            "font_alignment_offset": 19244,
+            "upper_case_glyph_index": 46,
+            "upper_case_glyph_offset": 19612
+          }
+        ],
+        "streams_by_depth": [
+          0,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "awk4.trd": {
+        "matches": [
+          {
+            "name": "Cursor",
+            "shift": 0,
+            "offset": 19869,
+            "path": [],
+            "rows": "00384444443800",
+            "context_offset": 19844,
+            "context_hex": "00001c24242444000000446c54444400000044447c44440000003844444438000000586444444400",
+            "upper_case_candidate": "001c24242424440000446c54444444000044447c444444000038444444443800",
+            "aligned_glyph_index": 78,
+            "font_alignment_offset": 19244,
+            "upper_case_glyph_index": 46,
+            "upper_case_glyph_offset": 19612
+          }
+        ],
+        "streams_by_depth": [
+          0,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "awk5.trd": {
+        "matches": [],
+        "streams_by_depth": [
+          19,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "awk6.trd": {
+        "matches": [
+          {
+            "name": "Cursor",
+            "shift": 0,
+            "offset": 19869,
+            "path": [],
+            "rows": "00384444443800",
+            "context_offset": 19844,
+            "context_hex": "00001c24242444000000446c54444400000044447c44440000003844444438000000586444444400",
+            "upper_case_candidate": "001c24242424440000446c54444444000044447c444444000038444444443800",
+            "aligned_glyph_index": 78,
+            "font_alignment_offset": 19244,
+            "upper_case_glyph_index": 46,
+            "upper_case_glyph_offset": 19612
+          }
+        ],
+        "streams_by_depth": [
+          16,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "SPACE.SCL": {
+        "matches": [],
+        "streams_by_depth": [
+          0,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "CITY53.SCL": {
+        "matches": [
+          {
+            "name": "Cursor",
+            "shift": 0,
+            "offset": 625,
+            "path": [
+              {
+                "offset": 260185,
+                "codec": "HR"
+              },
+              {
+                "offset": 3889,
+                "codec": "HR"
+              }
+            ],
+            "rows": "00384444443800",
+            "context_offset": 600,
+            "context_hex": "00001c24242444000000446c54444400000044447c444400000038444444380000007c4444444400",
+            "upper_case_candidate": "001c24242424440000446c54444444000044447c444444000038444444443800",
+            "aligned_glyph_index": 78,
+            "font_alignment_offset": 0,
+            "upper_case_glyph_index": 46,
+            "upper_case_glyph_offset": 368
+          }
+        ],
+        "streams_by_depth": [
+          22,
+          9,
+          0
+        ],
+        "nested_phase_matches": []
+      },
+      "MKDEMO2.SCL": {
+        "matches": [],
+        "streams_by_depth": [
+          0,
+          0,
+          0
+        ],
+        "nested_phase_matches": []
+      }
+    }
+  },
   "changed_tail_and_compact_controls": 12,
   "assembly_executed": false
 }

@@ -4,7 +4,8 @@
   "input_report_sha256": {
     "ActionFoldedRandomGraphInspection": "a0e0d0e67778e848b35cd9fb9dcaa144d02e4eb81365e8ea542df55296c757b1",
     "ActionFoldedRandomGraphCyclesVerification": "8fc1eb38c1c02b534bb3e50096800ef4f9263ead1da60a2995ee6e1e89a8b828",
-    "ActionBootRandomCycleBindingInspection": "b17fcb01952c1396a75762932c90a34ed5f98d909564b2f5f3049dc31cf4c038"
+    "ActionBootRandomCycleBindingInspection": "b17fcb01952c1396a75762932c90a34ed5f98d909564b2f5f3049dc31cf4c038",
+    "ActionBootRandomCycleSeedsVerification": "3a79ba34613714f6fd99249f9afd26273e41f2f8ecb2c2f1cc96f72094c889e6"
   },
   "cycle_count": 5,
   "numeric_states_recomputed": 26639,
@@ -275,7 +276,31 @@
         6433
       ],
       "below_0x28": 1034,
-      "below_0x46": 1809
+      "below_0x46": 1809,
+      "missile_word_spacing": {
+        "qualifying_words": 16,
+        "shortest_gap": 14,
+        "longest_gap": 1695,
+        "linked_threshold_upper_bound": 240,
+        "gaps_in_cycle_order": [
+          402,
+          249,
+          567,
+          527,
+          209,
+          384,
+          474,
+          182,
+          14,
+          157,
+          515,
+          204,
+          797,
+          30,
+          27,
+          1695
+        ]
+      }
     },
     {
       "cycle_id": 2,
@@ -542,7 +567,18 @@
         1752
       ],
       "below_0x28": 298,
-      "below_0x46": 499
+      "below_0x46": 499,
+      "missile_word_spacing": {
+        "qualifying_words": 3,
+        "shortest_gap": 2,
+        "longest_gap": 1396,
+        "linked_threshold_upper_bound": 240,
+        "gaps_in_cycle_order": [
+          2,
+          1396,
+          354
+        ]
+      }
     },
     {
       "cycle_id": 3,
@@ -809,7 +845,59 @@
         15593
       ],
       "below_0x28": 2453,
-      "below_0x46": 4166
+      "below_0x46": 4166,
+      "missile_word_spacing": {
+        "qualifying_words": 44,
+        "shortest_gap": 4,
+        "longest_gap": 1867,
+        "linked_threshold_upper_bound": 240,
+        "gaps_in_cycle_order": [
+          45,
+          73,
+          4,
+          258,
+          237,
+          782,
+          89,
+          378,
+          625,
+          317,
+          557,
+          300,
+          335,
+          432,
+          1559,
+          323,
+          14,
+          327,
+          194,
+          8,
+          108,
+          622,
+          358,
+          394,
+          464,
+          315,
+          12,
+          102,
+          187,
+          1867,
+          85,
+          83,
+          211,
+          702,
+          164,
+          721,
+          25,
+          305,
+          458,
+          91,
+          248,
+          146,
+          691,
+          377
+        ]
+      }
     },
     {
       "cycle_id": 4,
@@ -1076,7 +1164,16 @@
         1370
       ],
       "below_0x28": 227,
-      "below_0x46": 378
+      "below_0x46": 378,
+      "missile_word_spacing": {
+        "qualifying_words": 1,
+        "shortest_gap": 1370,
+        "longest_gap": 1370,
+        "linked_threshold_upper_bound": 240,
+        "gaps_in_cycle_order": [
+          1370
+        ]
+      }
     },
     {
       "cycle_id": 5,
@@ -1343,12 +1440,4673 @@
         1491
       ],
       "below_0x28": 240,
-      "below_0x46": 393
+      "below_0x46": 393,
+      "missile_word_spacing": {
+        "qualifying_words": 5,
+        "shortest_gap": 51,
+        "longest_gap": 784,
+        "linked_threshold_upper_bound": 240,
+        "gaps_in_cycle_order": [
+          344,
+          167,
+          145,
+          51,
+          784
+        ]
+      }
     }
   ],
   "previous_original_Z80_cycle_evidence_cross_checked": true,
-  "new_Z80_execution": false,
-  "transient_states_counted": false,
+  "new_Z80_execution": true,
+  "transient_states_counted": true,
+  "post_init_stream0_draws": {
+    "profiles": [
+      {
+        "initial_R": 0,
+        "seed": 2629390,
+        "cycle_id": 5,
+        "first_cycle_draw": 3237,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 3236,
+        "transient_missile_words": 4,
+        "transient_linked_words": {
+          "28": 519,
+          "44": 871,
+          "46": 889
+        },
+        "first_missile_draw": 1283,
+        "first_missile_state": 10316272,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 1,
+        "seed": 2990776,
+        "cycle_id": 3,
+        "first_cycle_draw": 192,
+        "first_cycle_state": 8636339,
+        "transient_outputs": 191,
+        "transient_missile_words": 0,
+        "transient_linked_words": {
+          "28": 32,
+          "44": 51,
+          "46": 53
+        },
+        "first_missile_draw": 934,
+        "first_missile_state": 11504368,
+        "first_missile_in_transient": false
+      },
+      {
+        "initial_R": 2,
+        "seed": 3035559,
+        "cycle_id": 1,
+        "first_cycle_draw": 21283,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 21282,
+        "transient_missile_words": 49,
+        "transient_linked_words": {
+          "28": 3351,
+          "44": 5643,
+          "46": 5815
+        },
+        "first_missile_draw": 452,
+        "first_missile_state": 1161456,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 3,
+        "seed": 4033626,
+        "cycle_id": 3,
+        "first_cycle_draw": 946,
+        "first_cycle_state": 16657248,
+        "transient_outputs": 945,
+        "transient_missile_words": 4,
+        "transient_linked_words": {
+          "28": 144,
+          "44": 257,
+          "46": 261
+        },
+        "first_missile_draw": 273,
+        "first_missile_state": 644848,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 4,
+        "seed": 2783503,
+        "cycle_id": 1,
+        "first_cycle_draw": 12271,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 12270,
+        "transient_missile_words": 25,
+        "transient_linked_words": {
+          "28": 1952,
+          "44": 3275,
+          "46": 3359
+        },
+        "first_missile_draw": 1286,
+        "first_missile_state": 11507184,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 5,
+        "seed": 2887743,
+        "cycle_id": 1,
+        "first_cycle_draw": 60406,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 60405,
+        "transient_missile_words": 162,
+        "transient_linked_words": {
+          "28": 9531,
+          "44": 16016,
+          "46": 16463
+        },
+        "first_missile_draw": 29,
+        "first_missile_state": 10590704,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 6,
+        "seed": 3586672,
+        "cycle_id": 1,
+        "first_cycle_draw": 61693,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 61692,
+        "transient_missile_words": 161,
+        "transient_linked_words": {
+          "28": 9716,
+          "44": 16336,
+          "46": 16807
+        },
+        "first_missile_draw": 135,
+        "first_missile_state": 8973040,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 7,
+        "seed": 3985919,
+        "cycle_id": 1,
+        "first_cycle_draw": 12686,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 12685,
+        "transient_missile_words": 25,
+        "transient_linked_words": {
+          "28": 2024,
+          "44": 3331,
+          "46": 3446
+        },
+        "first_missile_draw": 5,
+        "first_missile_state": 5340144,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 8,
+        "seed": 2665848,
+        "cycle_id": 1,
+        "first_cycle_draw": 47024,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 47023,
+        "transient_missile_words": 120,
+        "transient_linked_words": {
+          "28": 7420,
+          "44": 12456,
+          "46": 12810
+        },
+        "first_missile_draw": 136,
+        "first_missile_state": 9093360,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 9,
+        "seed": 3322926,
+        "cycle_id": 1,
+        "first_cycle_draw": 65815,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 65814,
+        "transient_missile_words": 167,
+        "transient_linked_words": {
+          "28": 10383,
+          "44": 17470,
+          "46": 17958
+        },
+        "first_missile_draw": 62,
+        "first_missile_state": 4444400,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 10,
+        "seed": 3519819,
+        "cycle_id": 1,
+        "first_cycle_draw": 55275,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 55274,
+        "transient_missile_words": 142,
+        "transient_linked_words": {
+          "28": 8745,
+          "44": 14645,
+          "46": 15056
+        },
+        "first_missile_draw": 64,
+        "first_missile_state": 5796080,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 11,
+        "seed": 3504272,
+        "cycle_id": 1,
+        "first_cycle_draw": 6240,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 6239,
+        "transient_missile_words": 16,
+        "transient_linked_words": {
+          "28": 906,
+          "44": 1538,
+          "46": 1580
+        },
+        "first_missile_draw": 815,
+        "first_missile_state": 10074608,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 12,
+        "seed": 2564754,
+        "cycle_id": 2,
+        "first_cycle_draw": 4817,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 4816,
+        "transient_missile_words": 9,
+        "transient_linked_words": {
+          "28": 753,
+          "44": 1270,
+          "46": 1317
+        },
+        "first_missile_draw": 142,
+        "first_missile_state": 10331120,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 13,
+        "seed": 2614885,
+        "cycle_id": 1,
+        "first_cycle_draw": 50274,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 50273,
+        "transient_missile_words": 124,
+        "transient_linked_words": {
+          "28": 7881,
+          "44": 13286,
+          "46": 13675
+        },
+        "first_missile_draw": 270,
+        "first_missile_state": 193520,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 14,
+        "seed": 3586566,
+        "cycle_id": 1,
+        "first_cycle_draw": 48743,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 48742,
+        "transient_missile_words": 122,
+        "transient_linked_words": {
+          "28": 7661,
+          "44": 12899,
+          "46": 13269
+        },
+        "first_missile_draw": 171,
+        "first_missile_state": 5669616,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 15,
+        "seed": 3627101,
+        "cycle_id": 1,
+        "first_cycle_draw": 21777,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 21776,
+        "transient_missile_words": 39,
+        "transient_linked_words": {
+          "28": 3415,
+          "44": 5779,
+          "46": 5949
+        },
+        "first_missile_draw": 701,
+        "first_missile_state": 8119536,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 16,
+        "seed": 2374241,
+        "cycle_id": 1,
+        "first_cycle_draw": 4017,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 4016,
+        "transient_missile_words": 12,
+        "transient_linked_words": {
+          "28": 576,
+          "44": 1005,
+          "46": 1032
+        },
+        "first_missile_draw": 797,
+        "first_missile_state": 14870000,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 17,
+        "seed": 3251533,
+        "cycle_id": 2,
+        "first_cycle_draw": 17618,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 17617,
+        "transient_missile_words": 38,
+        "transient_linked_words": {
+          "28": 2793,
+          "44": 4651,
+          "46": 4792
+        },
+        "first_missile_draw": 52,
+        "first_missile_state": 1768944,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 18,
+        "seed": 3516077,
+        "cycle_id": 4,
+        "first_cycle_draw": 4919,
+        "first_cycle_state": 16660628,
+        "transient_outputs": 4918,
+        "transient_missile_words": 17,
+        "transient_linked_words": {
+          "28": 768,
+          "44": 1273,
+          "46": 1319
+        },
+        "first_missile_draw": 223,
+        "first_missile_state": 15055600,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 19,
+        "seed": 3732116,
+        "cycle_id": 1,
+        "first_cycle_draw": 7460,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 7459,
+        "transient_missile_words": 17,
+        "transient_linked_words": {
+          "28": 1232,
+          "44": 2028,
+          "46": 2086
+        },
+        "first_missile_draw": 760,
+        "first_missile_state": 8494320,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 20,
+        "seed": 3244428,
+        "cycle_id": 2,
+        "first_cycle_draw": 9440,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 9439,
+        "transient_missile_words": 28,
+        "transient_linked_words": {
+          "28": 1451,
+          "44": 2449,
+          "46": 2543
+        },
+        "first_missile_draw": 790,
+        "first_missile_state": 4233968,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 21,
+        "seed": 3414983,
+        "cycle_id": 1,
+        "first_cycle_draw": 71330,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 71329,
+        "transient_missile_words": 180,
+        "transient_linked_words": {
+          "28": 11185,
+          "44": 18835,
+          "46": 19361
+        },
+        "first_missile_draw": 255,
+        "first_missile_state": 10186992,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 22,
+        "seed": 3545097,
+        "cycle_id": 5,
+        "first_cycle_draw": 4034,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 4033,
+        "transient_missile_words": 6,
+        "transient_linked_words": {
+          "28": 650,
+          "44": 1085,
+          "46": 1113
+        },
+        "first_missile_draw": 306,
+        "first_missile_state": 10060016,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 23,
+        "seed": 3664840,
+        "cycle_id": 1,
+        "first_cycle_draw": 21444,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 21443,
+        "transient_missile_words": 38,
+        "transient_linked_words": {
+          "28": 3361,
+          "44": 5707,
+          "46": 5881
+        },
+        "first_missile_draw": 1339,
+        "first_missile_state": 7584752,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 24,
+        "seed": 2722281,
+        "cycle_id": 1,
+        "first_cycle_draw": 10684,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 10683,
+        "transient_missile_words": 25,
+        "transient_linked_words": {
+          "28": 1710,
+          "44": 2819,
+          "46": 2902
+        },
+        "first_missile_draw": 98,
+        "first_missile_state": 16705264,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 25,
+        "seed": 3089446,
+        "cycle_id": 1,
+        "first_cycle_draw": 3186,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 3185,
+        "transient_missile_words": 6,
+        "transient_linked_words": {
+          "28": 487,
+          "44": 814,
+          "46": 834
+        },
+        "first_missile_draw": 572,
+        "first_missile_state": 1341936,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 26,
+        "seed": 3129762,
+        "cycle_id": 1,
+        "first_cycle_draw": 58515,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 58514,
+        "transient_missile_words": 144,
+        "transient_linked_words": {
+          "28": 9218,
+          "44": 15477,
+          "46": 15915
+        },
+        "first_missile_draw": 1150,
+        "first_missile_state": 2727664,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 27,
+        "seed": 3981097,
+        "cycle_id": 2,
+        "first_cycle_draw": 29988,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 29987,
+        "transient_missile_words": 54,
+        "transient_linked_words": {
+          "28": 4762,
+          "44": 7942,
+          "46": 8152
+        },
+        "first_missile_draw": 20,
+        "first_missile_state": 10611696,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 28,
+        "seed": 2440873,
+        "cycle_id": 1,
+        "first_cycle_draw": 37184,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 37183,
+        "transient_missile_words": 87,
+        "transient_linked_words": {
+          "28": 5847,
+          "44": 9842,
+          "46": 10130
+        },
+        "first_missile_draw": 1455,
+        "first_missile_state": 16176880,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 29,
+        "seed": 3121562,
+        "cycle_id": 1,
+        "first_cycle_draw": 18476,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 18475,
+        "transient_missile_words": 40,
+        "transient_linked_words": {
+          "28": 2935,
+          "44": 4935,
+          "46": 5067
+        },
+        "first_missile_draw": 163,
+        "first_missile_state": 15834096,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 30,
+        "seed": 3863094,
+        "cycle_id": 1,
+        "first_cycle_draw": 18280,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 18279,
+        "transient_missile_words": 37,
+        "transient_linked_words": {
+          "28": 2863,
+          "44": 4879,
+          "46": 5022
+        },
+        "first_missile_draw": 60,
+        "first_missile_state": 3653360,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 31,
+        "seed": 3891022,
+        "cycle_id": 2,
+        "first_cycle_draw": 28379,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 28378,
+        "transient_missile_words": 65,
+        "transient_linked_words": {
+          "28": 4407,
+          "44": 7437,
+          "46": 7672
+        },
+        "first_missile_draw": 384,
+        "first_missile_state": 15771120,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 32,
+        "seed": 2296347,
+        "cycle_id": 2,
+        "first_cycle_draw": 41068,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 41067,
+        "transient_missile_words": 99,
+        "transient_linked_words": {
+          "28": 6420,
+          "44": 10816,
+          "46": 11138
+        },
+        "first_missile_draw": 119,
+        "first_missile_state": 3255536,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 33,
+        "seed": 3257874,
+        "cycle_id": 1,
+        "first_cycle_draw": 55433,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 55432,
+        "transient_missile_words": 139,
+        "transient_linked_words": {
+          "28": 8755,
+          "44": 14688,
+          "46": 15103
+        },
+        "first_missile_draw": 356,
+        "first_missile_state": 8165616,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 34,
+        "seed": 3283938,
+        "cycle_id": 1,
+        "first_cycle_draw": 58212,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 58211,
+        "transient_missile_words": 148,
+        "transient_linked_words": {
+          "28": 9185,
+          "44": 15388,
+          "46": 15820
+        },
+        "first_missile_draw": 331,
+        "first_missile_state": 14056688,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 35,
+        "seed": 3931866,
+        "cycle_id": 1,
+        "first_cycle_draw": 59239,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 59238,
+        "transient_missile_words": 148,
+        "transient_linked_words": {
+          "28": 9354,
+          "44": 15672,
+          "46": 16112
+        },
+        "first_missile_draw": 240,
+        "first_missile_state": 8372464,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 36,
+        "seed": 3280523,
+        "cycle_id": 1,
+        "first_cycle_draw": 51639,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 51638,
+        "transient_missile_words": 130,
+        "transient_linked_words": {
+          "28": 8113,
+          "44": 13663,
+          "46": 14069
+        },
+        "first_missile_draw": 157,
+        "first_missile_state": 15181552,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 37,
+        "seed": 3076168,
+        "cycle_id": 1,
+        "first_cycle_draw": 13190,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 13189,
+        "transient_missile_words": 28,
+        "transient_linked_words": {
+          "28": 2106,
+          "44": 3480,
+          "46": 3576
+        },
+        "first_missile_draw": 873,
+        "first_missile_state": 6279408,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 38,
+        "seed": 2849725,
+        "cycle_id": 1,
+        "first_cycle_draw": 18417,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 18416,
+        "transient_missile_words": 48,
+        "transient_linked_words": {
+          "28": 2873,
+          "44": 4846,
+          "46": 4990
+        },
+        "first_missile_draw": 1050,
+        "first_missile_state": 5091568,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 39,
+        "seed": 3738805,
+        "cycle_id": 1,
+        "first_cycle_draw": 61706,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 61705,
+        "transient_missile_words": 152,
+        "transient_linked_words": {
+          "28": 9691,
+          "44": 16309,
+          "46": 16777
+        },
+        "first_missile_draw": 506,
+        "first_missile_state": 2068208,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 40,
+        "seed": 2625092,
+        "cycle_id": 1,
+        "first_cycle_draw": 13389,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 13388,
+        "transient_missile_words": 33,
+        "transient_linked_words": {
+          "28": 2160,
+          "44": 3565,
+          "46": 3653
+        },
+        "first_missile_draw": 80,
+        "first_missile_state": 8379120,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 41,
+        "seed": 3013311,
+        "cycle_id": 1,
+        "first_cycle_draw": 68986,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 68985,
+        "transient_missile_words": 177,
+        "transient_linked_words": {
+          "28": 10857,
+          "44": 18280,
+          "46": 18788
+        },
+        "first_missile_draw": 91,
+        "first_missile_state": 14346736,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 42,
+        "seed": 3382210,
+        "cycle_id": 1,
+        "first_cycle_draw": 5555,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 5554,
+        "transient_missile_words": 15,
+        "transient_linked_words": {
+          "28": 909,
+          "44": 1490,
+          "46": 1529
+        },
+        "first_missile_draw": 247,
+        "first_missile_state": 11326960,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 43,
+        "seed": 3942641,
+        "cycle_id": 1,
+        "first_cycle_draw": 8620,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 8619,
+        "transient_missile_words": 20,
+        "transient_linked_words": {
+          "28": 1391,
+          "44": 2304,
+          "46": 2369
+        },
+        "first_missile_draw": 194,
+        "first_missile_state": 9799920,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 44,
+        "seed": 2923107,
+        "cycle_id": 1,
+        "first_cycle_draw": 58223,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 58222,
+        "transient_missile_words": 147,
+        "transient_linked_words": {
+          "28": 9184,
+          "44": 15391,
+          "46": 15825
+        },
+        "first_missile_draw": 570,
+        "first_missile_state": 14127344,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 45,
+        "seed": 3661921,
+        "cycle_id": 1,
+        "first_cycle_draw": 38981,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 38980,
+        "transient_missile_words": 87,
+        "transient_linked_words": {
+          "28": 6159,
+          "44": 10351,
+          "46": 10648
+        },
+        "first_missile_draw": 220,
+        "first_missile_state": 2479088,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 46,
+        "seed": 3745026,
+        "cycle_id": 2,
+        "first_cycle_draw": 26424,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 26423,
+        "transient_missile_words": 58,
+        "transient_linked_words": {
+          "28": 4132,
+          "44": 6971,
+          "46": 7176
+        },
+        "first_missile_draw": 311,
+        "first_missile_state": 13745648,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 47,
+        "seed": 3567926,
+        "cycle_id": 1,
+        "first_cycle_draw": 11030,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 11029,
+        "transient_missile_words": 25,
+        "transient_linked_words": {
+          "28": 1778,
+          "44": 2917,
+          "46": 3003
+        },
+        "first_missile_draw": 444,
+        "first_missile_state": 16705264,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 48,
+        "seed": 2789981,
+        "cycle_id": 1,
+        "first_cycle_draw": 34509,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 34508,
+        "transient_missile_words": 79,
+        "transient_linked_words": {
+          "28": 5394,
+          "44": 9124,
+          "46": 9396
+        },
+        "first_missile_draw": 789,
+        "first_missile_state": 3241456,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 49,
+        "seed": 3247145,
+        "cycle_id": 1,
+        "first_cycle_draw": 19588,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 19587,
+        "transient_missile_words": 54,
+        "transient_linked_words": {
+          "28": 3075,
+          "44": 5180,
+          "46": 5326
+        },
+        "first_missile_draw": 58,
+        "first_missile_state": 2423792,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 50,
+        "seed": 3822669,
+        "cycle_id": 1,
+        "first_cycle_draw": 42962,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 42961,
+        "transient_missile_words": 106,
+        "transient_linked_words": {
+          "28": 6734,
+          "44": 11327,
+          "46": 11650
+        },
+        "first_missile_draw": 310,
+        "first_missile_state": 9887216,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 51,
+        "seed": 3907482,
+        "cycle_id": 1,
+        "first_cycle_draw": 41072,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 41071,
+        "transient_missile_words": 105,
+        "transient_linked_words": {
+          "28": 6498,
+          "44": 10920,
+          "46": 11246
+        },
+        "first_missile_draw": 216,
+        "first_missile_state": 15899376,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 52,
+        "seed": 2728004,
+        "cycle_id": 1,
+        "first_cycle_draw": 27499,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 27498,
+        "transient_missile_words": 71,
+        "transient_linked_words": {
+          "28": 4315,
+          "44": 7253,
+          "46": 7466
+        },
+        "first_missile_draw": 156,
+        "first_missile_state": 14529008,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 53,
+        "seed": 2952513,
+        "cycle_id": 1,
+        "first_cycle_draw": 52339,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 52338,
+        "transient_missile_words": 132,
+        "transient_linked_words": {
+          "28": 8247,
+          "44": 13845,
+          "46": 14242
+        },
+        "first_missile_draw": 169,
+        "first_missile_state": 166896,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 54,
+        "seed": 3659661,
+        "cycle_id": 1,
+        "first_cycle_draw": 38928,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 38927,
+        "transient_missile_words": 89,
+        "transient_linked_words": {
+          "28": 6164,
+          "44": 10345,
+          "46": 10642
+        },
+        "first_missile_draw": 68,
+        "first_missile_state": 7194096,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 55,
+        "seed": 4553347,
+        "cycle_id": 2,
+        "first_cycle_draw": 14675,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 14674,
+        "transient_missile_words": 31,
+        "transient_linked_words": {
+          "28": 2219,
+          "44": 3817,
+          "46": 3926
+        },
+        "first_missile_draw": 135,
+        "first_missile_state": 11461616,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 56,
+        "seed": 2930442,
+        "cycle_id": 1,
+        "first_cycle_draw": 22587,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 22586,
+        "transient_missile_words": 51,
+        "transient_linked_words": {
+          "28": 3515,
+          "44": 5948,
+          "46": 6129
+        },
+        "first_missile_draw": 87,
+        "first_missile_state": 10510320,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 57,
+        "seed": 2637563,
+        "cycle_id": 1,
+        "first_cycle_draw": 13972,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 13971,
+        "transient_missile_words": 27,
+        "transient_linked_words": {
+          "28": 2250,
+          "44": 3742,
+          "46": 3850
+        },
+        "first_missile_draw": 823,
+        "first_missile_state": 4755184,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 58,
+        "seed": 3115189,
+        "cycle_id": 1,
+        "first_cycle_draw": 41690,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 41689,
+        "transient_missile_words": 102,
+        "transient_linked_words": {
+          "28": 6561,
+          "44": 11017,
+          "46": 11328
+        },
+        "first_missile_draw": 370,
+        "first_missile_state": 7977200,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 59,
+        "seed": 3831665,
+        "cycle_id": 1,
+        "first_cycle_draw": 41409,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 41408,
+        "transient_missile_words": 106,
+        "transient_linked_words": {
+          "28": 6544,
+          "44": 11014,
+          "46": 11343
+        },
+        "first_missile_draw": 136,
+        "first_missile_state": 11004400,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 60,
+        "seed": 3213105,
+        "cycle_id": 1,
+        "first_cycle_draw": 58829,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 58828,
+        "transient_missile_words": 152,
+        "transient_linked_words": {
+          "28": 9262,
+          "44": 15585,
+          "46": 16025
+        },
+        "first_missile_draw": 70,
+        "first_missile_state": 6071280,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 61,
+        "seed": 2858858,
+        "cycle_id": 1,
+        "first_cycle_draw": 68633,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 68632,
+        "transient_missile_words": 178,
+        "transient_linked_words": {
+          "28": 10816,
+          "44": 18156,
+          "46": 18690
+        },
+        "first_missile_draw": 136,
+        "first_missile_state": 11564784,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 62,
+        "seed": 3950558,
+        "cycle_id": 1,
+        "first_cycle_draw": 63745,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 63744,
+        "transient_missile_words": 164,
+        "transient_linked_words": {
+          "28": 10060,
+          "44": 16874,
+          "46": 17340
+        },
+        "first_missile_draw": 563,
+        "first_missile_state": 2804720,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 63,
+        "seed": 3308078,
+        "cycle_id": 2,
+        "first_cycle_draw": 22830,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 22829,
+        "transient_missile_words": 36,
+        "transient_linked_words": {
+          "28": 3624,
+          "44": 6047,
+          "46": 6213
+        },
+        "first_missile_draw": 88,
+        "first_missile_state": 13018352,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 64,
+        "seed": 3224599,
+        "cycle_id": 1,
+        "first_cycle_draw": 64821,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 64820,
+        "transient_missile_words": 170,
+        "transient_linked_words": {
+          "28": 10235,
+          "44": 17162,
+          "46": 17638
+        },
+        "first_missile_draw": 281,
+        "first_missile_state": 1294832,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 65,
+        "seed": 3622231,
+        "cycle_id": 1,
+        "first_cycle_draw": 44821,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 44820,
+        "transient_missile_words": 110,
+        "transient_linked_words": {
+          "28": 7031,
+          "44": 11968,
+          "46": 12305
+        },
+        "first_missile_draw": 1165,
+        "first_missile_state": 11364592,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 66,
+        "seed": 3543407,
+        "cycle_id": 2,
+        "first_cycle_draw": 10192,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 10191,
+        "transient_missile_words": 18,
+        "transient_linked_words": {
+          "28": 1573,
+          "44": 2679,
+          "46": 2755
+        },
+        "first_missile_draw": 68,
+        "first_missile_state": 4897520,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 67,
+        "seed": 3675409,
+        "cycle_id": 1,
+        "first_cycle_draw": 57768,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 57767,
+        "transient_missile_words": 143,
+        "transient_linked_words": {
+          "28": 9045,
+          "44": 15266,
+          "46": 15695
+        },
+        "first_missile_draw": 234,
+        "first_missile_state": 7111664,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 68,
+        "seed": 2603434,
+        "cycle_id": 2,
+        "first_cycle_draw": 35263,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 35262,
+        "transient_missile_words": 85,
+        "transient_linked_words": {
+          "28": 5476,
+          "44": 9248,
+          "46": 9527
+        },
+        "first_missile_draw": 323,
+        "first_missile_state": 14659056,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 69,
+        "seed": 3167374,
+        "cycle_id": 1,
+        "first_cycle_draw": 37541,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 37540,
+        "transient_missile_words": 109,
+        "transient_linked_words": {
+          "28": 5967,
+          "44": 9980,
+          "46": 10267
+        },
+        "first_missile_draw": 12,
+        "first_missile_state": 7248624,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 70,
+        "seed": 3243573,
+        "cycle_id": 2,
+        "first_cycle_draw": 8589,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 8588,
+        "transient_missile_words": 22,
+        "transient_linked_words": {
+          "28": 1332,
+          "44": 2243,
+          "46": 2332
+        },
+        "first_missile_draw": 1086,
+        "first_missile_state": 14907376,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 71,
+        "seed": 4137720,
+        "cycle_id": 1,
+        "first_cycle_draw": 18991,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 18990,
+        "transient_missile_words": 37,
+        "transient_linked_words": {
+          "28": 3018,
+          "44": 5097,
+          "46": 5241
+        },
+        "first_missile_draw": 300,
+        "first_missile_state": 8426224,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 72,
+        "seed": 2719068,
+        "cycle_id": 1,
+        "first_cycle_draw": 49646,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 49645,
+        "transient_missile_words": 123,
+        "transient_linked_words": {
+          "28": 7794,
+          "44": 13141,
+          "46": 13523
+        },
+        "first_missile_draw": 620,
+        "first_missile_state": 5924848,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 73,
+        "seed": 2977096,
+        "cycle_id": 1,
+        "first_cycle_draw": 31662,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 31661,
+        "transient_missile_words": 75,
+        "transient_linked_words": {
+          "28": 4981,
+          "44": 8368,
+          "46": 8610
+        },
+        "first_missile_draw": 325,
+        "first_missile_state": 14845680,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 74,
+        "seed": 3680066,
+        "cycle_id": 1,
+        "first_cycle_draw": 19185,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 19184,
+        "transient_missile_words": 44,
+        "transient_linked_words": {
+          "28": 3018,
+          "44": 5087,
+          "46": 5240
+        },
+        "first_missile_draw": 383,
+        "first_missile_state": 2730480,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 75,
+        "seed": 3337783,
+        "cycle_id": 1,
+        "first_cycle_draw": 52683,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 52682,
+        "transient_missile_words": 137,
+        "transient_linked_words": {
+          "28": 8284,
+          "44": 14041,
+          "46": 14442
+        },
+        "first_missile_draw": 1,
+        "first_missile_state": 3837936,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 76,
+        "seed": 3003198,
+        "cycle_id": 1,
+        "first_cycle_draw": 19036,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 19035,
+        "transient_missile_words": 53,
+        "transient_linked_words": {
+          "28": 2985,
+          "44": 5008,
+          "46": 5156
+        },
+        "first_missile_draw": 679,
+        "first_missile_state": 2517744,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 77,
+        "seed": 2981533,
+        "cycle_id": 1,
+        "first_cycle_draw": 52500,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 52499,
+        "transient_missile_words": 137,
+        "transient_linked_words": {
+          "28": 8273,
+          "44": 13898,
+          "46": 14296
+        },
+        "first_missile_draw": 145,
+        "first_missile_state": 13926384,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 78,
+        "seed": 3500130,
+        "cycle_id": 1,
+        "first_cycle_draw": 15653,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 15652,
+        "transient_missile_words": 30,
+        "transient_linked_words": {
+          "28": 2499,
+          "44": 4120,
+          "46": 4247
+        },
+        "first_missile_draw": 158,
+        "first_missile_state": 15575536,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 79,
+        "seed": 3484403,
+        "cycle_id": 1,
+        "first_cycle_draw": 20411,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 20410,
+        "transient_missile_words": 52,
+        "transient_linked_words": {
+          "28": 3222,
+          "44": 5424,
+          "46": 5577
+        },
+        "first_missile_draw": 40,
+        "first_missile_state": 14597360,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 80,
+        "seed": 2810596,
+        "cycle_id": 1,
+        "first_cycle_draw": 20543,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 20542,
+        "transient_missile_words": 49,
+        "transient_linked_words": {
+          "28": 3242,
+          "44": 5434,
+          "46": 5606
+        },
+        "first_missile_draw": 629,
+        "first_missile_state": 2401520,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 81,
+        "seed": 3420866,
+        "cycle_id": 1,
+        "first_cycle_draw": 15726,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 15725,
+        "transient_missile_words": 34,
+        "transient_linked_words": {
+          "28": 2532,
+          "44": 4218,
+          "46": 4333
+        },
+        "first_missile_draw": 506,
+        "first_missile_state": 185840,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 82,
+        "seed": 3003364,
+        "cycle_id": 1,
+        "first_cycle_draw": 21496,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 21495,
+        "transient_missile_words": 53,
+        "transient_linked_words": {
+          "28": 3382,
+          "44": 5694,
+          "46": 5869
+        },
+        "first_missile_draw": 409,
+        "first_missile_state": 5306608,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 83,
+        "seed": 3918389,
+        "cycle_id": 1,
+        "first_cycle_draw": 19524,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 19523,
+        "transient_missile_words": 48,
+        "transient_linked_words": {
+          "28": 3071,
+          "44": 5174,
+          "46": 5333
+        },
+        "first_missile_draw": 261,
+        "first_missile_state": 12886768,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 84,
+        "seed": 2804676,
+        "cycle_id": 1,
+        "first_cycle_draw": 32403,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 32402,
+        "transient_missile_words": 91,
+        "transient_linked_words": {
+          "28": 5115,
+          "44": 8638,
+          "46": 8881
+        },
+        "first_missile_draw": 121,
+        "first_missile_state": 4700912,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 85,
+        "seed": 3952574,
+        "cycle_id": 1,
+        "first_cycle_draw": 36729,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 36728,
+        "transient_missile_words": 87,
+        "transient_linked_words": {
+          "28": 5777,
+          "44": 9714,
+          "46": 10004
+        },
+        "first_missile_draw": 491,
+        "first_missile_state": 16156144,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 86,
+        "seed": 3881261,
+        "cycle_id": 1,
+        "first_cycle_draw": 37781,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 37780,
+        "transient_missile_words": 94,
+        "transient_linked_words": {
+          "28": 5930,
+          "44": 10009,
+          "46": 10299
+        },
+        "first_missile_draw": 128,
+        "first_missile_state": 6588656,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 87,
+        "seed": 3131625,
+        "cycle_id": 1,
+        "first_cycle_draw": 8319,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 8318,
+        "transient_missile_words": 18,
+        "transient_linked_words": {
+          "28": 1372,
+          "44": 2246,
+          "46": 2304
+        },
+        "first_missile_draw": 85,
+        "first_missile_state": 12291056,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 88,
+        "seed": 3107532,
+        "cycle_id": 2,
+        "first_cycle_draw": 14966,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 14965,
+        "transient_missile_words": 24,
+        "transient_linked_words": {
+          "28": 2325,
+          "44": 3928,
+          "46": 4034
+        },
+        "first_missile_draw": 42,
+        "first_missile_state": 15003632,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 89,
+        "seed": 2964751,
+        "cycle_id": 1,
+        "first_cycle_draw": 71572,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 71571,
+        "transient_missile_words": 181,
+        "transient_linked_words": {
+          "28": 11283,
+          "44": 18967,
+          "46": 19520
+        },
+        "first_missile_draw": 149,
+        "first_missile_state": 9764848,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 90,
+        "seed": 3437555,
+        "cycle_id": 2,
+        "first_cycle_draw": 32716,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 32715,
+        "transient_missile_words": 72,
+        "transient_linked_words": {
+          "28": 5119,
+          "44": 8588,
+          "46": 8849
+        },
+        "first_missile_draw": 185,
+        "first_missile_state": 5688048,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 91,
+        "seed": 4247042,
+        "cycle_id": 1,
+        "first_cycle_draw": 32923,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 32922,
+        "transient_missile_words": 75,
+        "transient_linked_words": {
+          "28": 5193,
+          "44": 8692,
+          "46": 8948
+        },
+        "first_missile_draw": 73,
+        "first_missile_state": 8368112,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 92,
+        "seed": 2681645,
+        "cycle_id": 1,
+        "first_cycle_draw": 47005,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 47004,
+        "transient_missile_words": 116,
+        "transient_linked_words": {
+          "28": 7400,
+          "44": 12414,
+          "46": 12780
+        },
+        "first_missile_draw": 223,
+        "first_missile_state": 484592,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 93,
+        "seed": 3499157,
+        "cycle_id": 1,
+        "first_cycle_draw": 44286,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 44285,
+        "transient_missile_words": 109,
+        "transient_linked_words": {
+          "28": 6943,
+          "44": 11683,
+          "46": 12015
+        },
+        "first_missile_draw": 844,
+        "first_missile_state": 12825328,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 94,
+        "seed": 3725000,
+        "cycle_id": 1,
+        "first_cycle_draw": 38625,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 38624,
+        "transient_missile_words": 107,
+        "transient_linked_words": {
+          "28": 6041,
+          "44": 10297,
+          "46": 10595
+        },
+        "first_missile_draw": 457,
+        "first_missile_state": 5559024,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 95,
+        "seed": 3207524,
+        "cycle_id": 1,
+        "first_cycle_draw": 59005,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 59004,
+        "transient_missile_words": 151,
+        "transient_linked_words": {
+          "28": 9283,
+          "44": 15630,
+          "46": 16081
+        },
+        "first_missile_draw": 1792,
+        "first_missile_state": 8758768,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 96,
+        "seed": 2688593,
+        "cycle_id": 1,
+        "first_cycle_draw": 65306,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 65305,
+        "transient_missile_words": 179,
+        "transient_linked_words": {
+          "28": 10263,
+          "44": 17281,
+          "46": 17751
+        },
+        "first_missile_draw": 91,
+        "first_missile_state": 13665776,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 97,
+        "seed": 3480479,
+        "cycle_id": 5,
+        "first_cycle_draw": 7288,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 7287,
+        "transient_missile_words": 12,
+        "transient_linked_words": {
+          "28": 1116,
+          "44": 1899,
+          "46": 1949
+        },
+        "first_missile_draw": 750,
+        "first_missile_state": 5953520,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 98,
+        "seed": 3688501,
+        "cycle_id": 1,
+        "first_cycle_draw": 18015,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 18014,
+        "transient_missile_words": 42,
+        "transient_linked_words": {
+          "28": 2899,
+          "44": 4798,
+          "46": 4917
+        },
+        "first_missile_draw": 36,
+        "first_missile_state": 14733040,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 99,
+        "seed": 3535725,
+        "cycle_id": 1,
+        "first_cycle_draw": 45578,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 45577,
+        "transient_missile_words": 112,
+        "transient_linked_words": {
+          "28": 7165,
+          "44": 12151,
+          "46": 12499
+        },
+        "first_missile_draw": 1276,
+        "first_missile_state": 4900592,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 100,
+        "seed": 3162099,
+        "cycle_id": 1,
+        "first_cycle_draw": 11113,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 11112,
+        "transient_missile_words": 23,
+        "transient_linked_words": {
+          "28": 1825,
+          "44": 2953,
+          "46": 3028
+        },
+        "first_missile_draw": 1196,
+        "first_missile_state": 5094896,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 101,
+        "seed": 3155719,
+        "cycle_id": 1,
+        "first_cycle_draw": 31729,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 31728,
+        "transient_missile_words": 75,
+        "transient_linked_words": {
+          "28": 4998,
+          "44": 8389,
+          "46": 8632
+        },
+        "first_missile_draw": 184,
+        "first_missile_state": 5623024,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 102,
+        "seed": 3804762,
+        "cycle_id": 2,
+        "first_cycle_draw": 28387,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 28386,
+        "transient_missile_words": 67,
+        "transient_linked_words": {
+          "28": 4375,
+          "44": 7446,
+          "46": 7677
+        },
+        "first_missile_draw": 242,
+        "first_missile_state": 7647984,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 103,
+        "seed": 3677168,
+        "cycle_id": 1,
+        "first_cycle_draw": 48694,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 48693,
+        "transient_missile_words": 121,
+        "transient_linked_words": {
+          "28": 7665,
+          "44": 12876,
+          "46": 13253
+        },
+        "first_missile_draw": 1,
+        "first_missile_state": 3928816,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 104,
+        "seed": 3339758,
+        "cycle_id": 1,
+        "first_cycle_draw": 6248,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 6247,
+        "transient_missile_words": 18,
+        "transient_linked_words": {
+          "28": 959,
+          "44": 1658,
+          "46": 1698
+        },
+        "first_missile_draw": 233,
+        "first_missile_state": 2022384,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 105,
+        "seed": 2948529,
+        "cycle_id": 1,
+        "first_cycle_draw": 3751,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 3750,
+        "transient_missile_words": 9,
+        "transient_linked_words": {
+          "28": 602,
+          "44": 1020,
+          "46": 1048
+        },
+        "first_missile_draw": 1645,
+        "first_missile_state": 16568560,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 106,
+        "seed": 3252568,
+        "cycle_id": 1,
+        "first_cycle_draw": 3268,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 3267,
+        "transient_missile_words": 7,
+        "transient_linked_words": {
+          "28": 503,
+          "44": 835,
+          "46": 863
+        },
+        "first_missile_draw": 1500,
+        "first_missile_state": 8372976,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 107,
+        "seed": 4239936,
+        "cycle_id": 1,
+        "first_cycle_draw": 46541,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 46540,
+        "transient_missile_words": 123,
+        "transient_linked_words": {
+          "28": 7281,
+          "44": 12253,
+          "46": 12601
+        },
+        "first_missile_draw": 63,
+        "first_missile_state": 5691376,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 108,
+        "seed": 2412606,
+        "cycle_id": 1,
+        "first_cycle_draw": 6173,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 6172,
+        "transient_missile_words": 14,
+        "transient_linked_words": {
+          "28": 980,
+          "44": 1620,
+          "46": 1655
+        },
+        "first_missile_draw": 160,
+        "first_missile_state": 16287984,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 109,
+        "seed": 3453081,
+        "cycle_id": 2,
+        "first_cycle_draw": 11362,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 11361,
+        "transient_missile_words": 20,
+        "transient_linked_words": {
+          "28": 1769,
+          "44": 3027,
+          "46": 3134
+        },
+        "first_missile_draw": 356,
+        "first_missile_state": 5242096,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 110,
+        "seed": 4023338,
+        "cycle_id": 2,
+        "first_cycle_draw": 19391,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 19390,
+        "transient_missile_words": 35,
+        "transient_linked_words": {
+          "28": 3087,
+          "44": 5197,
+          "46": 5347
+        },
+        "first_missile_draw": 619,
+        "first_missile_state": 14810864,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 111,
+        "seed": 3762505,
+        "cycle_id": 1,
+        "first_cycle_draw": 60687,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 60686,
+        "transient_missile_words": 150,
+        "transient_linked_words": {
+          "28": 9565,
+          "44": 16042,
+          "46": 16508
+        },
+        "first_missile_draw": 1780,
+        "first_missile_state": 7564272,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 112,
+        "seed": 3167320,
+        "cycle_id": 1,
+        "first_cycle_draw": 60410,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 60409,
+        "transient_missile_words": 152,
+        "transient_linked_words": {
+          "28": 9529,
+          "44": 15981,
+          "46": 16445
+        },
+        "first_missile_draw": 84,
+        "first_missile_state": 12293616,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 113,
+        "seed": 4034635,
+        "cycle_id": 2,
+        "first_cycle_draw": 28148,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 28147,
+        "transient_missile_words": 64,
+        "transient_linked_words": {
+          "28": 4350,
+          "44": 7377,
+          "46": 7608
+        },
+        "first_missile_draw": 319,
+        "first_missile_state": 13467376,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 114,
+        "seed": 3523860,
+        "cycle_id": 1,
+        "first_cycle_draw": 47942,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 47941,
+        "transient_missile_words": 118,
+        "transient_linked_words": {
+          "28": 7585,
+          "44": 12727,
+          "46": 13087
+        },
+        "first_missile_draw": 133,
+        "first_missile_state": 7984368,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 115,
+        "seed": 3378702,
+        "cycle_id": 1,
+        "first_cycle_draw": 46787,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 46786,
+        "transient_missile_words": 121,
+        "transient_linked_words": {
+          "28": 7340,
+          "44": 12438,
+          "46": 12790
+        },
+        "first_missile_draw": 506,
+        "first_missile_state": 2388208,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 116,
+        "seed": 2346040,
+        "cycle_id": 2,
+        "first_cycle_draw": 25324,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 25323,
+        "transient_missile_words": 59,
+        "transient_linked_words": {
+          "28": 3931,
+          "44": 6648,
+          "46": 6850
+        },
+        "first_missile_draw": 271,
+        "first_missile_state": 1765104,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 117,
+        "seed": 2464731,
+        "cycle_id": 1,
+        "first_cycle_draw": 35665,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 35664,
+        "transient_missile_words": 85,
+        "transient_linked_words": {
+          "28": 5619,
+          "44": 9444,
+          "46": 9725
+        },
+        "first_missile_draw": 49,
+        "first_missile_state": 15952112,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 118,
+        "seed": 3084650,
+        "cycle_id": 2,
+        "first_cycle_draw": 18463,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 18462,
+        "transient_missile_words": 35,
+        "transient_linked_words": {
+          "28": 2930,
+          "44": 4935,
+          "46": 5074
+        },
+        "first_missile_draw": 17,
+        "first_missile_state": 9300720,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 119,
+        "seed": 3393654,
+        "cycle_id": 1,
+        "first_cycle_draw": 61575,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 61574,
+        "transient_missile_words": 157,
+        "transient_linked_words": {
+          "28": 9711,
+          "44": 16327,
+          "46": 16794
+        },
+        "first_missile_draw": 202,
+        "first_missile_state": 14452208,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 120,
+        "seed": 2605578,
+        "cycle_id": 2,
+        "first_cycle_draw": 21881,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 21880,
+        "transient_missile_words": 48,
+        "transient_linked_words": {
+          "28": 3429,
+          "44": 5776,
+          "46": 5947
+        },
+        "first_missile_draw": 391,
+        "first_missile_state": 1535216,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 121,
+        "seed": 3057291,
+        "cycle_id": 2,
+        "first_cycle_draw": 18455,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 18454,
+        "transient_missile_words": 40,
+        "transient_linked_words": {
+          "28": 2923,
+          "44": 4866,
+          "46": 5011
+        },
+        "first_missile_draw": 81,
+        "first_missile_state": 9220080,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 122,
+        "seed": 3324486,
+        "cycle_id": 2,
+        "first_cycle_draw": 34109,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 34108,
+        "transient_missile_words": 84,
+        "transient_linked_words": {
+          "28": 5269,
+          "44": 8887,
+          "46": 9153
+        },
+        "first_missile_draw": 441,
+        "first_missile_state": 2270704,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 123,
+        "seed": 3363396,
+        "cycle_id": 1,
+        "first_cycle_draw": 10038,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 10037,
+        "transient_missile_words": 23,
+        "transient_linked_words": {
+          "28": 1650,
+          "44": 2658,
+          "46": 2727
+        },
+        "first_missile_draw": 409,
+        "first_missile_state": 4841456,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 124,
+        "seed": 3223491,
+        "cycle_id": 1,
+        "first_cycle_draw": 50000,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 49999,
+        "transient_missile_words": 126,
+        "transient_linked_words": {
+          "28": 7865,
+          "44": 13217,
+          "46": 13590
+        },
+        "first_missile_draw": 681,
+        "first_missile_state": 1173232,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 125,
+        "seed": 3425115,
+        "cycle_id": 2,
+        "first_cycle_draw": 35070,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 35069,
+        "transient_missile_words": 75,
+        "transient_linked_words": {
+          "28": 5520,
+          "44": 9283,
+          "46": 9555
+        },
+        "first_missile_draw": 440,
+        "first_missile_state": 13236208,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 126,
+        "seed": 3844250,
+        "cycle_id": 1,
+        "first_cycle_draw": 8276,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 8275,
+        "transient_missile_words": 19,
+        "transient_linked_words": {
+          "28": 1371,
+          "44": 2248,
+          "46": 2305
+        },
+        "first_missile_draw": 228,
+        "first_missile_state": 1238768,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 127,
+        "seed": 4021584,
+        "cycle_id": 1,
+        "first_cycle_draw": 14463,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 14462,
+        "transient_missile_words": 30,
+        "transient_linked_words": {
+          "28": 2348,
+          "44": 3833,
+          "46": 3929
+        },
+        "first_missile_draw": 710,
+        "first_missile_state": 9629680,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 128,
+        "seed": 2119470,
+        "cycle_id": 1,
+        "first_cycle_draw": 32959,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 32958,
+        "transient_missile_words": 94,
+        "transient_linked_words": {
+          "28": 5238,
+          "44": 8776,
+          "46": 9017
+        },
+        "first_missile_draw": 1396,
+        "first_missile_state": 3185392,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 129,
+        "seed": 2110612,
+        "cycle_id": 2,
+        "first_cycle_draw": 27389,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 27388,
+        "transient_missile_words": 60,
+        "transient_linked_words": {
+          "28": 4291,
+          "44": 7235,
+          "46": 7451
+        },
+        "first_missile_draw": 291,
+        "first_missile_state": 6222064,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 130,
+        "seed": 3057358,
+        "cycle_id": 1,
+        "first_cycle_draw": 19104,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 19103,
+        "transient_missile_words": 56,
+        "transient_linked_words": {
+          "28": 2979,
+          "44": 5048,
+          "46": 5191
+        },
+        "first_missile_draw": 113,
+        "first_missile_state": 3470320,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 131,
+        "seed": 3619505,
+        "cycle_id": 2,
+        "first_cycle_draw": 41714,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 41713,
+        "transient_missile_words": 97,
+        "transient_linked_words": {
+          "28": 6484,
+          "44": 10946,
+          "46": 11273
+        },
+        "first_missile_draw": 289,
+        "first_missile_state": 5793520,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 132,
+        "seed": 2646470,
+        "cycle_id": 5,
+        "first_cycle_draw": 7782,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 7781,
+        "transient_missile_words": 19,
+        "transient_linked_words": {
+          "28": 1224,
+          "44": 2076,
+          "46": 2135
+        },
+        "first_missile_draw": 528,
+        "first_missile_state": 4969200,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 133,
+        "seed": 2564027,
+        "cycle_id": 1,
+        "first_cycle_draw": 9372,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 9371,
+        "transient_missile_words": 23,
+        "transient_linked_words": {
+          "28": 1488,
+          "44": 2479,
+          "46": 2543
+        },
+        "first_missile_draw": 52,
+        "first_missile_state": 1025008,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 134,
+        "seed": 2283260,
+        "cycle_id": 1,
+        "first_cycle_draw": 27454,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 27453,
+        "transient_missile_words": 71,
+        "transient_linked_words": {
+          "28": 4304,
+          "44": 7228,
+          "46": 7440
+        },
+        "first_missile_draw": 14,
+        "first_missile_state": 6735088,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 135,
+        "seed": 2575182,
+        "cycle_id": 1,
+        "first_cycle_draw": 67272,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 67271,
+        "transient_missile_words": 184,
+        "transient_linked_words": {
+          "28": 10561,
+          "44": 17821,
+          "46": 18299
+        },
+        "first_missile_draw": 837,
+        "first_missile_state": 12738800,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 136,
+        "seed": 2897052,
+        "cycle_id": 2,
+        "first_cycle_draw": 23149,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 23148,
+        "transient_missile_words": 54,
+        "transient_linked_words": {
+          "28": 3609,
+          "44": 6098,
+          "46": 6279
+        },
+        "first_missile_draw": 385,
+        "first_missile_state": 962544,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 137,
+        "seed": 2917634,
+        "cycle_id": 4,
+        "first_cycle_draw": 5551,
+        "first_cycle_state": 16660628,
+        "transient_outputs": 5550,
+        "transient_missile_words": 19,
+        "transient_linked_words": {
+          "28": 880,
+          "44": 1454,
+          "46": 1504
+        },
+        "first_missile_draw": 393,
+        "first_missile_state": 1952496,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 138,
+        "seed": 3211203,
+        "cycle_id": 1,
+        "first_cycle_draw": 10596,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 10595,
+        "transient_missile_words": 23,
+        "transient_linked_words": {
+          "28": 1653,
+          "44": 2783,
+          "46": 2855
+        },
+        "first_missile_draw": 582,
+        "first_missile_state": 5213680,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 139,
+        "seed": 3623586,
+        "cycle_id": 1,
+        "first_cycle_draw": 16157,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 16156,
+        "transient_missile_words": 33,
+        "transient_linked_words": {
+          "28": 2576,
+          "44": 4311,
+          "46": 4442
+        },
+        "first_missile_draw": 109,
+        "first_missile_state": 179952,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 140,
+        "seed": 2340412,
+        "cycle_id": 1,
+        "first_cycle_draw": 66578,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 66577,
+        "transient_missile_words": 171,
+        "transient_linked_words": {
+          "28": 10494,
+          "44": 17611,
+          "46": 18124
+        },
+        "first_missile_draw": 59,
+        "first_missile_state": 2154992,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 141,
+        "seed": 2203226,
+        "cycle_id": 1,
+        "first_cycle_draw": 27796,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 27795,
+        "transient_missile_words": 80,
+        "transient_linked_words": {
+          "28": 4398,
+          "44": 7388,
+          "46": 7600
+        },
+        "first_missile_draw": 197,
+        "first_missile_state": 14540528,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 142,
+        "seed": 3571046,
+        "cycle_id": 1,
+        "first_cycle_draw": 16408,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 16407,
+        "transient_missile_words": 31,
+        "transient_linked_words": {
+          "28": 2577,
+          "44": 4359,
+          "46": 4488
+        },
+        "first_missile_draw": 1092,
+        "first_missile_state": 703472,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 143,
+        "seed": 3502975,
+        "cycle_id": 1,
+        "first_cycle_draw": 48795,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 48794,
+        "transient_missile_words": 124,
+        "transient_linked_words": {
+          "28": 7679,
+          "44": 12928,
+          "46": 13302
+        },
+        "first_missile_draw": 29,
+        "first_missile_state": 12050928,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 144,
+        "seed": 2219923,
+        "cycle_id": 1,
+        "first_cycle_draw": 67120,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 67119,
+        "transient_missile_words": 169,
+        "transient_linked_words": {
+          "28": 10574,
+          "44": 17754,
+          "46": 18257
+        },
+        "first_missile_draw": 338,
+        "first_missile_state": 127984,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 145,
+        "seed": 2953964,
+        "cycle_id": 2,
+        "first_cycle_draw": 25518,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 25517,
+        "transient_missile_words": 42,
+        "transient_linked_words": {
+          "28": 4050,
+          "44": 6753,
+          "46": 6932
+        },
+        "first_missile_draw": 35,
+        "first_missile_state": 13035760,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 146,
+        "seed": 2870431,
+        "cycle_id": 3,
+        "first_cycle_draw": 3241,
+        "first_cycle_state": 16681528,
+        "transient_outputs": 3240,
+        "transient_missile_words": 9,
+        "transient_linked_words": {
+          "28": 494,
+          "44": 872,
+          "46": 898
+        },
+        "first_missile_draw": 26,
+        "first_missile_state": 11179760,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 147,
+        "seed": 4039943,
+        "cycle_id": 1,
+        "first_cycle_draw": 70573,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 70572,
+        "transient_missile_words": 189,
+        "transient_linked_words": {
+          "28": 11113,
+          "44": 18705,
+          "46": 19217
+        },
+        "first_missile_draw": 429,
+        "first_missile_state": 15069424,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 148,
+        "seed": 1997003,
+        "cycle_id": 5,
+        "first_cycle_draw": 4673,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 4672,
+        "transient_missile_words": 9,
+        "transient_linked_words": {
+          "28": 733,
+          "44": 1219,
+          "46": 1255
+        },
+        "first_missile_draw": 213,
+        "first_missile_state": 14116080,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 149,
+        "seed": 2737004,
+        "cycle_id": 1,
+        "first_cycle_draw": 12010,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 12009,
+        "transient_missile_words": 28,
+        "transient_linked_words": {
+          "28": 1914,
+          "44": 3170,
+          "46": 3260
+        },
+        "first_missile_draw": 274,
+        "first_missile_state": 15459568,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 150,
+        "seed": 2637138,
+        "cycle_id": 2,
+        "first_cycle_draw": 18062,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 18061,
+        "transient_missile_words": 30,
+        "transient_linked_words": {
+          "28": 2798,
+          "44": 4708,
+          "46": 4843
+        },
+        "first_missile_draw": 771,
+        "first_missile_state": 14245872,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 151,
+        "seed": 3656223,
+        "cycle_id": 1,
+        "first_cycle_draw": 22860,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 22859,
+        "transient_missile_words": 58,
+        "transient_linked_words": {
+          "28": 3583,
+          "44": 6011,
+          "46": 6185
+        },
+        "first_missile_draw": 54,
+        "first_missile_state": 3122672,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 152,
+        "seed": 2045035,
+        "cycle_id": 1,
+        "first_cycle_draw": 11900,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 11899,
+        "transient_missile_words": 24,
+        "transient_linked_words": {
+          "28": 1881,
+          "44": 3130,
+          "46": 3224
+        },
+        "first_missile_draw": 54,
+        "first_missile_state": 2089456,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 153,
+        "seed": 2336710,
+        "cycle_id": 1,
+        "first_cycle_draw": 57483,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 57482,
+        "transient_missile_words": 139,
+        "transient_linked_words": {
+          "28": 9001,
+          "44": 15203,
+          "46": 15622
+        },
+        "first_missile_draw": 124,
+        "first_missile_state": 8099312,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 154,
+        "seed": 3507664,
+        "cycle_id": 2,
+        "first_cycle_draw": 14310,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 14309,
+        "transient_missile_words": 28,
+        "transient_linked_words": {
+          "28": 2260,
+          "44": 3806,
+          "46": 3918
+        },
+        "first_missile_draw": 45,
+        "first_missile_state": 16162288,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 155,
+        "seed": 3491485,
+        "cycle_id": 1,
+        "first_cycle_draw": 23135,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 23134,
+        "transient_missile_words": 53,
+        "transient_linked_words": {
+          "28": 3626,
+          "44": 6126,
+          "46": 6315
+        },
+        "first_missile_draw": 181,
+        "first_missile_state": 8153328,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 156,
+        "seed": 2007018,
+        "cycle_id": 1,
+        "first_cycle_draw": 1475,
+        "first_cycle_state": 16701719,
+        "transient_outputs": 1474,
+        "transient_missile_words": 3,
+        "transient_linked_words": {
+          "28": 237,
+          "44": 396,
+          "46": 413
+        },
+        "first_missile_draw": 105,
+        "first_missile_state": 1958640,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 157,
+        "seed": 2763343,
+        "cycle_id": 1,
+        "first_cycle_draw": 62811,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 62810,
+        "transient_missile_words": 156,
+        "transient_linked_words": {
+          "28": 9866,
+          "44": 16636,
+          "46": 17115
+        },
+        "first_missile_draw": 43,
+        "first_missile_state": 126960,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 158,
+        "seed": 3917781,
+        "cycle_id": 2,
+        "first_cycle_draw": 12549,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 12548,
+        "transient_missile_words": 23,
+        "transient_linked_words": {
+          "28": 1946,
+          "44": 3345,
+          "46": 3459
+        },
+        "first_missile_draw": 173,
+        "first_missile_state": 3595760,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 159,
+        "seed": 2774555,
+        "cycle_id": 1,
+        "first_cycle_draw": 63145,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 63144,
+        "transient_missile_words": 166,
+        "transient_linked_words": {
+          "28": 9948,
+          "44": 16714,
+          "46": 17179
+        },
+        "first_missile_draw": 310,
+        "first_missile_state": 6781936,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 160,
+        "seed": 2219725,
+        "cycle_id": 1,
+        "first_cycle_draw": 39706,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 39705,
+        "transient_missile_words": 106,
+        "transient_linked_words": {
+          "28": 6181,
+          "44": 10527,
+          "46": 10825
+        },
+        "first_missile_draw": 257,
+        "first_missile_state": 13212656,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 161,
+        "seed": 3047405,
+        "cycle_id": 1,
+        "first_cycle_draw": 18103,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 18102,
+        "transient_missile_words": 45,
+        "transient_linked_words": {
+          "28": 2853,
+          "44": 4798,
+          "46": 4940
+        },
+        "first_missile_draw": 140,
+        "first_missile_state": 8116976,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 162,
+        "seed": 3457252,
+        "cycle_id": 1,
+        "first_cycle_draw": 39472,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 39471,
+        "transient_missile_words": 97,
+        "transient_linked_words": {
+          "28": 6207,
+          "44": 10431,
+          "46": 10726
+        },
+        "first_missile_draw": 201,
+        "first_missile_state": 12841712,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 163,
+        "seed": 3381518,
+        "cycle_id": 2,
+        "first_cycle_draw": 16046,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 16045,
+        "transient_missile_words": 28,
+        "transient_linked_words": {
+          "28": 2520,
+          "44": 4226,
+          "46": 4345
+        },
+        "first_missile_draw": 761,
+        "first_missile_state": 6851824,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 164,
+        "seed": 2833498,
+        "cycle_id": 1,
+        "first_cycle_draw": 32801,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 32800,
+        "transient_missile_words": 76,
+        "transient_linked_words": {
+          "28": 5164,
+          "44": 8674,
+          "46": 8928
+        },
+        "first_missile_draw": 42,
+        "first_missile_state": 15181296,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 165,
+        "seed": 2969700,
+        "cycle_id": 1,
+        "first_cycle_draw": 50164,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 50163,
+        "transient_missile_words": 123,
+        "transient_linked_words": {
+          "28": 7877,
+          "44": 13274,
+          "46": 13658
+        },
+        "first_missile_draw": 1138,
+        "first_missile_state": 5924848,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 166,
+        "seed": 3281014,
+        "cycle_id": 1,
+        "first_cycle_draw": 37355,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 37354,
+        "transient_missile_words": 99,
+        "transient_linked_words": {
+          "28": 5815,
+          "44": 9937,
+          "46": 10216
+        },
+        "first_missile_draw": 134,
+        "first_missile_state": 8825840,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 167,
+        "seed": 3380103,
+        "cycle_id": 2,
+        "first_cycle_draw": 26404,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 26403,
+        "transient_missile_words": 64,
+        "transient_linked_words": {
+          "28": 4116,
+          "44": 6943,
+          "46": 7148
+        },
+        "first_missile_draw": 238,
+        "first_missile_state": 7247088,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 168,
+        "seed": 2346956,
+        "cycle_id": 5,
+        "first_cycle_draw": 6935,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 6934,
+        "transient_missile_words": 14,
+        "transient_linked_words": {
+          "28": 1071,
+          "44": 1808,
+          "46": 1856
+        },
+        "first_missile_draw": 77,
+        "first_missile_state": 8562416,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 169,
+        "seed": 2834984,
+        "cycle_id": 1,
+        "first_cycle_draw": 45241,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 45240,
+        "transient_missile_words": 113,
+        "transient_linked_words": {
+          "28": 7090,
+          "44": 12051,
+          "46": 12383
+        },
+        "first_missile_draw": 98,
+        "first_missile_state": 15254512,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 170,
+        "seed": 3492855,
+        "cycle_id": 1,
+        "first_cycle_draw": 1503,
+        "first_cycle_state": 7010204,
+        "transient_outputs": 1502,
+        "transient_missile_words": 4,
+        "transient_linked_words": {
+          "28": 232,
+          "44": 390,
+          "46": 401
+        },
+        "first_missile_draw": 286,
+        "first_missile_state": 15003120,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 171,
+        "seed": 2934081,
+        "cycle_id": 5,
+        "first_cycle_draw": 6978,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 6977,
+        "transient_missile_words": 10,
+        "transient_linked_words": {
+          "28": 1109,
+          "44": 1875,
+          "46": 1932
+        },
+        "first_missile_draw": 555,
+        "first_missile_state": 168176,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 172,
+        "seed": 2796631,
+        "cycle_id": 1,
+        "first_cycle_draw": 48824,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 48823,
+        "transient_missile_words": 124,
+        "transient_linked_words": {
+          "28": 7672,
+          "44": 12901,
+          "46": 13271
+        },
+        "first_missile_draw": 44,
+        "first_missile_state": 14512368,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 173,
+        "seed": 3050069,
+        "cycle_id": 2,
+        "first_cycle_draw": 16258,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 16257,
+        "transient_missile_words": 27,
+        "transient_linked_words": {
+          "28": 2524,
+          "44": 4254,
+          "46": 4371
+        },
+        "first_missile_draw": 560,
+        "first_missile_state": 16150256,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 174,
+        "seed": 2929380,
+        "cycle_id": 2,
+        "first_cycle_draw": 27144,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 27143,
+        "transient_missile_words": 61,
+        "transient_linked_words": {
+          "28": 4184,
+          "44": 7115,
+          "46": 7341
+        },
+        "first_missile_draw": 430,
+        "first_missile_state": 11922416,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 175,
+        "seed": 2963015,
+        "cycle_id": 1,
+        "first_cycle_draw": 34993,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 34992,
+        "transient_missile_words": 97,
+        "transient_linked_words": {
+          "28": 5554,
+          "44": 9318,
+          "46": 9569
+        },
+        "first_missile_draw": 708,
+        "first_missile_state": 9081072,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 176,
+        "seed": 2098643,
+        "cycle_id": 2,
+        "first_cycle_draw": 41216,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 41215,
+        "transient_missile_words": 95,
+        "transient_linked_words": {
+          "28": 6421,
+          "44": 10832,
+          "46": 11151
+        },
+        "first_missile_draw": 344,
+        "first_missile_state": 300528,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 177,
+        "seed": 2194243,
+        "cycle_id": 2,
+        "first_cycle_draw": 34693,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 34692,
+        "transient_missile_words": 84,
+        "transient_linked_words": {
+          "28": 5355,
+          "44": 9031,
+          "46": 9301
+        },
+        "first_missile_draw": 1025,
+        "first_missile_state": 2270704,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 178,
+        "seed": 3045677,
+        "cycle_id": 1,
+        "first_cycle_draw": 36564,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 36563,
+        "transient_missile_words": 83,
+        "transient_linked_words": {
+          "28": 5755,
+          "44": 9679,
+          "46": 9967
+        },
+        "first_missile_draw": 430,
+        "first_missile_state": 10542576,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 179,
+        "seed": 3921683,
+        "cycle_id": 5,
+        "first_cycle_draw": 3674,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 3673,
+        "transient_missile_words": 12,
+        "transient_linked_words": {
+          "28": 570,
+          "44": 952,
+          "46": 974
+        },
+        "first_missile_draw": 182,
+        "first_missile_state": 6189552,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 180,
+        "seed": 2297843,
+        "cycle_id": 1,
+        "first_cycle_draw": 20363,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 20362,
+        "transient_missile_words": 41,
+        "transient_linked_words": {
+          "28": 3253,
+          "44": 5402,
+          "46": 5552
+        },
+        "first_missile_draw": 312,
+        "first_missile_state": 7372272,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 181,
+        "seed": 2813850,
+        "cycle_id": 1,
+        "first_cycle_draw": 42095,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 42094,
+        "transient_missile_words": 105,
+        "transient_linked_words": {
+          "28": 6612,
+          "44": 11137,
+          "46": 11455
+        },
+        "first_missile_draw": 112,
+        "first_missile_state": 3171056,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 182,
+        "seed": 3439907,
+        "cycle_id": 1,
+        "first_cycle_draw": 30428,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 30427,
+        "transient_missile_words": 89,
+        "transient_linked_words": {
+          "28": 4795,
+          "44": 8094,
+          "46": 8325
+        },
+        "first_missile_draw": 204,
+        "first_missile_state": 11954160,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 183,
+        "seed": 3811436,
+        "cycle_id": 2,
+        "first_cycle_draw": 17251,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 17250,
+        "transient_missile_words": 37,
+        "transient_linked_words": {
+          "28": 2716,
+          "44": 4520,
+          "46": 4656
+        },
+        "first_missile_draw": 1,
+        "first_missile_state": 3971824,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 184,
+        "seed": 2937451,
+        "cycle_id": 2,
+        "first_cycle_draw": 16829,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 16828,
+        "transient_missile_words": 26,
+        "transient_linked_words": {
+          "28": 2602,
+          "44": 4399,
+          "46": 4524
+        },
+        "first_missile_draw": 384,
+        "first_missile_state": 12880112,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 185,
+        "seed": 2506300,
+        "cycle_id": 2,
+        "first_cycle_draw": 33696,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 33695,
+        "transient_missile_words": 73,
+        "transient_linked_words": {
+          "28": 5246,
+          "44": 8849,
+          "46": 9104
+        },
+        "first_missile_draw": 740,
+        "first_missile_state": 2945008,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 186,
+        "seed": 3143058,
+        "cycle_id": 2,
+        "first_cycle_draw": 28092,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 28091,
+        "transient_missile_words": 45,
+        "transient_linked_words": {
+          "28": 4454,
+          "44": 7435,
+          "46": 7632
+        },
+        "first_missile_draw": 389,
+        "first_missile_state": 553456,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 187,
+        "seed": 2882375,
+        "cycle_id": 2,
+        "first_cycle_draw": 30409,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 30408,
+        "transient_missile_words": 75,
+        "transient_linked_words": {
+          "28": 4713,
+          "44": 7941,
+          "46": 8185
+        },
+        "first_missile_draw": 408,
+        "first_missile_state": 16705520,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 188,
+        "seed": 2259761,
+        "cycle_id": 2,
+        "first_cycle_draw": 17980,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 17979,
+        "transient_missile_words": 34,
+        "transient_linked_words": {
+          "28": 2839,
+          "44": 4759,
+          "46": 4899
+        },
+        "first_missile_draw": 315,
+        "first_missile_state": 9730544,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 189,
+        "seed": 2504670,
+        "cycle_id": 1,
+        "first_cycle_draw": 1629,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 1628,
+        "transient_missile_words": 5,
+        "transient_linked_words": {
+          "28": 236,
+          "44": 392,
+          "46": 405
+        },
+        "first_missile_draw": 170,
+        "first_missile_state": 1435376,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 190,
+        "seed": 3572990,
+        "cycle_id": 2,
+        "first_cycle_draw": 10877,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 10876,
+        "transient_missile_words": 31,
+        "transient_linked_words": {
+          "28": 1634,
+          "44": 2799,
+          "46": 2910
+        },
+        "first_missile_draw": 132,
+        "first_missile_state": 10975984,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 191,
+        "seed": 3624035,
+        "cycle_id": 1,
+        "first_cycle_draw": 57884,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 57883,
+        "transient_missile_words": 144,
+        "transient_linked_words": {
+          "28": 9126,
+          "44": 15327,
+          "46": 15759
+        },
+        "first_missile_draw": 519,
+        "first_missile_state": 2727664,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 192,
+        "seed": 2332680,
+        "cycle_id": 1,
+        "first_cycle_draw": 60759,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 60758,
+        "transient_missile_words": 152,
+        "transient_linked_words": {
+          "28": 9578,
+          "44": 16061,
+          "46": 16532
+        },
+        "first_missile_draw": 433,
+        "first_missile_state": 12293616,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 193,
+        "seed": 2953441,
+        "cycle_id": 1,
+        "first_cycle_draw": 9171,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 9170,
+        "transient_missile_words": 23,
+        "transient_linked_words": {
+          "28": 1504,
+          "44": 2417,
+          "46": 2480
+        },
+        "first_missile_draw": 467,
+        "first_missile_state": 6145264,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 194,
+        "seed": 3284633,
+        "cycle_id": 1,
+        "first_cycle_draw": 61295,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 61294,
+        "transient_missile_words": 158,
+        "transient_linked_words": {
+          "28": 9661,
+          "44": 16226,
+          "46": 16694
+        },
+        "first_missile_draw": 26,
+        "first_missile_state": 10793456,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 195,
+        "seed": 3487139,
+        "cycle_id": 1,
+        "first_cycle_draw": 31388,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 31387,
+        "transient_missile_words": 74,
+        "transient_linked_words": {
+          "28": 4951,
+          "44": 8295,
+          "46": 8539
+        },
+        "first_missile_draw": 967,
+        "first_missile_state": 13351920,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 196,
+        "seed": 2583928,
+        "cycle_id": 1,
+        "first_cycle_draw": 15268,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 15267,
+        "transient_missile_words": 26,
+        "transient_linked_words": {
+          "28": 2428,
+          "44": 4033,
+          "46": 4142
+        },
+        "first_missile_draw": 949,
+        "first_missile_state": 12553456,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 197,
+        "seed": 1851431,
+        "cycle_id": 2,
+        "first_cycle_draw": 6204,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 6203,
+        "transient_missile_words": 14,
+        "transient_linked_words": {
+          "28": 937,
+          "44": 1602,
+          "46": 1663
+        },
+        "first_missile_draw": 206,
+        "first_missile_state": 15170544,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 198,
+        "seed": 2379992,
+        "cycle_id": 2,
+        "first_cycle_draw": 34482,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 34481,
+        "transient_missile_words": 85,
+        "transient_linked_words": {
+          "28": 5321,
+          "44": 8994,
+          "46": 9263
+        },
+        "first_missile_draw": 373,
+        "first_missile_state": 3309040,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 199,
+        "seed": 3414167,
+        "cycle_id": 1,
+        "first_cycle_draw": 11864,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 11863,
+        "transient_missile_words": 22,
+        "transient_linked_words": {
+          "28": 1788,
+          "44": 3068,
+          "46": 3166
+        },
+        "first_missile_draw": 138,
+        "first_missile_state": 9529584,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 200,
+        "seed": 1954317,
+        "cycle_id": 1,
+        "first_cycle_draw": 52915,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 52914,
+        "transient_missile_words": 144,
+        "transient_linked_words": {
+          "28": 8346,
+          "44": 14094,
+          "46": 14490
+        },
+        "first_missile_draw": 329,
+        "first_missile_state": 320752,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 201,
+        "seed": 3168586,
+        "cycle_id": 1,
+        "first_cycle_draw": 13697,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 13696,
+        "transient_missile_words": 34,
+        "transient_linked_words": {
+          "28": 2202,
+          "44": 3632,
+          "46": 3733
+        },
+        "first_missile_draw": 236,
+        "first_missile_state": 3204592,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 202,
+        "seed": 2858714,
+        "cycle_id": 2,
+        "first_cycle_draw": 18428,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 18427,
+        "transient_missile_words": 39,
+        "transient_linked_words": {
+          "28": 2893,
+          "44": 4836,
+          "46": 4985
+        },
+        "first_missile_draw": 259,
+        "first_missile_state": 15073264,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 203,
+        "seed": 3415510,
+        "cycle_id": 2,
+        "first_cycle_draw": 28522,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 28521,
+        "transient_missile_words": 63,
+        "transient_linked_words": {
+          "28": 4382,
+          "44": 7465,
+          "46": 7703
+        },
+        "first_missile_draw": 520,
+        "first_missile_state": 2977520,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 204,
+        "seed": 3258711,
+        "cycle_id": 4,
+        "first_cycle_draw": 5126,
+        "first_cycle_state": 16660628,
+        "transient_outputs": 5125,
+        "transient_missile_words": 14,
+        "transient_linked_words": {
+          "28": 820,
+          "44": 1366,
+          "46": 1409
+        },
+        "first_missile_draw": 608,
+        "first_missile_state": 1940720,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 205,
+        "seed": 2734655,
+        "cycle_id": 1,
+        "first_cycle_draw": 37802,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 37801,
+        "transient_missile_words": 87,
+        "transient_linked_words": {
+          "28": 5942,
+          "44": 10002,
+          "46": 10288
+        },
+        "first_missile_draw": 1036,
+        "first_missile_state": 9540336,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 206,
+        "seed": 3349186,
+        "cycle_id": 1,
+        "first_cycle_draw": 7577,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 7576,
+        "transient_missile_words": 20,
+        "transient_linked_words": {
+          "28": 1245,
+          "44": 2037,
+          "46": 2092
+        },
+        "first_missile_draw": 795,
+        "first_missile_state": 1204720,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 207,
+        "seed": 3830135,
+        "cycle_id": 1,
+        "first_cycle_draw": 57256,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 57255,
+        "transient_missile_words": 146,
+        "transient_linked_words": {
+          "28": 9035,
+          "44": 15160,
+          "46": 15591
+        },
+        "first_missile_draw": 471,
+        "first_missile_state": 7061488,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 208,
+        "seed": 2508696,
+        "cycle_id": 2,
+        "first_cycle_draw": 19529,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 19528,
+        "transient_missile_words": 40,
+        "transient_linked_words": {
+          "28": 3045,
+          "44": 5120,
+          "46": 5280
+        },
+        "first_missile_draw": 24,
+        "first_missile_state": 9995248,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 209,
+        "seed": 3118542,
+        "cycle_id": 1,
+        "first_cycle_draw": 10937,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 10936,
+        "transient_missile_words": 23,
+        "transient_linked_words": {
+          "28": 1762,
+          "44": 2900,
+          "46": 2979
+        },
+        "first_missile_draw": 452,
+        "first_missile_state": 2524144,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 210,
+        "seed": 3676390,
+        "cycle_id": 1,
+        "first_cycle_draw": 42782,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 42781,
+        "transient_missile_words": 109,
+        "transient_linked_words": {
+          "28": 6699,
+          "44": 11401,
+          "46": 11727
+        },
+        "first_missile_draw": 108,
+        "first_missile_state": 2981872,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 211,
+        "seed": 3519746,
+        "cycle_id": 1,
+        "first_cycle_draw": 26369,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 26368,
+        "transient_missile_words": 67,
+        "transient_linked_words": {
+          "28": 4146,
+          "44": 6951,
+          "46": 7157
+        },
+        "first_missile_draw": 43,
+        "first_missile_state": 16542704,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 212,
+        "seed": 2623596,
+        "cycle_id": 2,
+        "first_cycle_draw": 26521,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 26520,
+        "transient_missile_words": 63,
+        "transient_linked_words": {
+          "28": 4112,
+          "44": 6929,
+          "46": 7134
+        },
+        "first_missile_draw": 158,
+        "first_missile_state": 12626672,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 213,
+        "seed": 2437302,
+        "cycle_id": 2,
+        "first_cycle_draw": 16963,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 16962,
+        "transient_missile_words": 42,
+        "transient_linked_words": {
+          "28": 2598,
+          "44": 4408,
+          "46": 4523
+        },
+        "first_missile_draw": 43,
+        "first_missile_state": 15311088,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 214,
+        "seed": 3413622,
+        "cycle_id": 2,
+        "first_cycle_draw": 376,
+        "first_cycle_state": 11825624,
+        "transient_outputs": 375,
+        "transient_missile_words": 1,
+        "transient_linked_words": {
+          "28": 55,
+          "44": 96,
+          "46": 98
+        },
+        "first_missile_draw": 227,
+        "first_missile_state": 1636848,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 215,
+        "seed": 3527886,
+        "cycle_id": 1,
+        "first_cycle_draw": 11200,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 11199,
+        "transient_missile_words": 22,
+        "transient_linked_words": {
+          "28": 1788,
+          "44": 2968,
+          "46": 3052
+        },
+        "first_missile_draw": 1134,
+        "first_missile_state": 16357360,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 216,
+        "seed": 2025684,
+        "cycle_id": 1,
+        "first_cycle_draw": 74294,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 74293,
+        "transient_missile_words": 198,
+        "transient_linked_words": {
+          "28": 11676,
+          "44": 19666,
+          "46": 20209
+        },
+        "first_missile_draw": 146,
+        "first_missile_state": 11909616,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 217,
+        "seed": 3068384,
+        "cycle_id": 2,
+        "first_cycle_draw": 30221,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 30220,
+        "transient_missile_words": 73,
+        "transient_linked_words": {
+          "28": 4704,
+          "44": 7917,
+          "46": 8153
+        },
+        "first_missile_draw": 473,
+        "first_missile_state": 5627632,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 218,
+        "seed": 3644111,
+        "cycle_id": 2,
+        "first_cycle_draw": 7227,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 7226,
+        "transient_missile_words": 10,
+        "transient_linked_words": {
+          "28": 1115,
+          "44": 1871,
+          "46": 1925
+        },
+        "first_missile_draw": 668,
+        "first_missile_state": 9070576,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 219,
+        "seed": 3294251,
+        "cycle_id": 1,
+        "first_cycle_draw": 16539,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 16538,
+        "transient_missile_words": 42,
+        "transient_linked_words": {
+          "28": 2653,
+          "44": 4429,
+          "46": 4547
+        },
+        "first_missile_draw": 67,
+        "first_missile_state": 3394800,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 220,
+        "seed": 2738904,
+        "cycle_id": 1,
+        "first_cycle_draw": 24552,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 24551,
+        "transient_missile_words": 71,
+        "transient_linked_words": {
+          "28": 3883,
+          "44": 6520,
+          "46": 6705
+        },
+        "first_missile_draw": 38,
+        "first_missile_state": 13629168,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 221,
+        "seed": 3133896,
+        "cycle_id": 5,
+        "first_cycle_draw": 1574,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 1573,
+        "transient_missile_words": 1,
+        "transient_linked_words": {
+          "28": 242,
+          "44": 404,
+          "46": 414
+        },
+        "first_missile_draw": 1125,
+        "first_missile_state": 14729712,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 222,
+        "seed": 3097457,
+        "cycle_id": 1,
+        "first_cycle_draw": 17142,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 17141,
+        "transient_missile_words": 35,
+        "transient_linked_words": {
+          "28": 2708,
+          "44": 4570,
+          "46": 4703
+        },
+        "first_missile_draw": 7,
+        "first_missile_state": 5091312,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 223,
+        "seed": 3741785,
+        "cycle_id": 1,
+        "first_cycle_draw": 50223,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 50222,
+        "transient_missile_words": 133,
+        "transient_linked_words": {
+          "28": 7883,
+          "44": 13363,
+          "46": 13739
+        },
+        "first_missile_draw": 973,
+        "first_missile_state": 2726896,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 224,
+        "seed": 2576045,
+        "cycle_id": 5,
+        "first_cycle_draw": 6249,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 6248,
+        "transient_missile_words": 10,
+        "transient_linked_words": {
+          "28": 953,
+          "44": 1631,
+          "46": 1671
+        },
+        "first_missile_draw": 1140,
+        "first_missile_state": 1681392,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 225,
+        "seed": 2524024,
+        "cycle_id": 2,
+        "first_cycle_draw": 24683,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 24682,
+        "transient_missile_words": 49,
+        "transient_linked_words": {
+          "28": 3830,
+          "44": 6502,
+          "46": 6697
+        },
+        "first_missile_draw": 163,
+        "first_missile_state": 15566576,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 226,
+        "seed": 2761819,
+        "cycle_id": 1,
+        "first_cycle_draw": 49282,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 49281,
+        "transient_missile_words": 125,
+        "transient_linked_words": {
+          "28": 7723,
+          "44": 13022,
+          "46": 13393
+        },
+        "first_missile_draw": 132,
+        "first_missile_state": 6907120,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 227,
+        "seed": 3131528,
+        "cycle_id": 4,
+        "first_cycle_draw": 9646,
+        "first_cycle_state": 16660628,
+        "transient_outputs": 9645,
+        "transient_missile_words": 31,
+        "transient_linked_words": {
+          "28": 1463,
+          "44": 2478,
+          "46": 2557
+        },
+        "first_missile_draw": 427,
+        "first_missile_state": 10461168,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 228,
+        "seed": 2361377,
+        "cycle_id": 1,
+        "first_cycle_draw": 21847,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 21846,
+        "transient_missile_words": 51,
+        "transient_linked_words": {
+          "28": 3459,
+          "44": 5762,
+          "46": 5932
+        },
+        "first_missile_draw": 263,
+        "first_missile_state": 11006960,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 229,
+        "seed": 2677457,
+        "cycle_id": 1,
+        "first_cycle_draw": 13952,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 13951,
+        "transient_missile_words": 30,
+        "transient_linked_words": {
+          "28": 2232,
+          "44": 3712,
+          "46": 3821
+        },
+        "first_missile_draw": 250,
+        "first_missile_state": 11057648,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 230,
+        "seed": 2908666,
+        "cycle_id": 1,
+        "first_cycle_draw": 45391,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 45390,
+        "transient_missile_words": 114,
+        "transient_linked_words": {
+          "28": 7075,
+          "44": 12066,
+          "46": 12409
+        },
+        "first_missile_draw": 263,
+        "first_missile_state": 15494640,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 231,
+        "seed": 3169019,
+        "cycle_id": 5,
+        "first_cycle_draw": 7796,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 7795,
+        "transient_missile_words": 10,
+        "transient_linked_words": {
+          "28": 1182,
+          "44": 2034,
+          "46": 2099
+        },
+        "first_missile_draw": 1369,
+        "first_missile_state": 4420080,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 232,
+        "seed": 2803524,
+        "cycle_id": 1,
+        "first_cycle_draw": 59480,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 59479,
+        "transient_missile_words": 156,
+        "transient_linked_words": {
+          "28": 9337,
+          "44": 15706,
+          "46": 16154
+        },
+        "first_missile_draw": 1124,
+        "first_missile_state": 13463280,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 233,
+        "seed": 3248313,
+        "cycle_id": 2,
+        "first_cycle_draw": 25292,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 25291,
+        "transient_missile_words": 40,
+        "transient_linked_words": {
+          "28": 4001,
+          "44": 6694,
+          "46": 6871
+        },
+        "first_missile_draw": 371,
+        "first_missile_state": 10334192,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 234,
+        "seed": 2589760,
+        "cycle_id": 1,
+        "first_cycle_draw": 32306,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 32305,
+        "transient_missile_words": 94,
+        "transient_linked_words": {
+          "28": 5118,
+          "44": 8587,
+          "46": 8832
+        },
+        "first_missile_draw": 97,
+        "first_missile_state": 15527920,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 235,
+        "seed": 3453950,
+        "cycle_id": 1,
+        "first_cycle_draw": 13784,
+        "first_cycle_state": 16648687,
+        "transient_outputs": 13783,
+        "transient_missile_words": 27,
+        "transient_linked_words": {
+          "28": 2193,
+          "44": 3647,
+          "46": 3746
+        },
+        "first_missile_draw": 81,
+        "first_missile_state": 11255280,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 236,
+        "seed": 2718456,
+        "cycle_id": 2,
+        "first_cycle_draw": 13713,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 13712,
+        "transient_missile_words": 24,
+        "transient_linked_words": {
+          "28": 2077,
+          "44": 3567,
+          "46": 3673
+        },
+        "first_missile_draw": 1365,
+        "first_missile_state": 16674288,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 237,
+        "seed": 2834448,
+        "cycle_id": 1,
+        "first_cycle_draw": 17524,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 17523,
+        "transient_missile_words": 42,
+        "transient_linked_words": {
+          "28": 2763,
+          "44": 4643,
+          "46": 4781
+        },
+        "first_missile_draw": 11,
+        "first_missile_state": 6266352,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 238,
+        "seed": 3215799,
+        "cycle_id": 4,
+        "first_cycle_draw": 4536,
+        "first_cycle_state": 16660628,
+        "transient_outputs": 4535,
+        "transient_missile_words": 11,
+        "transient_linked_words": {
+          "28": 693,
+          "44": 1150,
+          "46": 1191
+        },
+        "first_missile_draw": 257,
+        "first_missile_state": 10841328,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 239,
+        "seed": 3332557,
+        "cycle_id": 1,
+        "first_cycle_draw": 72755,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 72754,
+        "transient_missile_words": 180,
+        "transient_linked_words": {
+          "28": 11469,
+          "44": 19281,
+          "46": 19845
+        },
+        "first_missile_draw": 553,
+        "first_missile_state": 14865392,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 240,
+        "seed": 2548377,
+        "cycle_id": 4,
+        "first_cycle_draw": 7106,
+        "first_cycle_state": 16660628,
+        "transient_outputs": 7105,
+        "transient_missile_words": 26,
+        "transient_linked_words": {
+          "28": 1105,
+          "44": 1845,
+          "46": 1907
+        },
+        "first_missile_draw": 215,
+        "first_missile_state": 14338544,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 241,
+        "seed": 3445156,
+        "cycle_id": 2,
+        "first_cycle_draw": 35372,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 35371,
+        "transient_missile_words": 86,
+        "transient_linked_words": {
+          "28": 5457,
+          "44": 9207,
+          "46": 9484
+        },
+        "first_missile_draw": 121,
+        "first_missile_state": 6581232,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 242,
+        "seed": 3367460,
+        "cycle_id": 1,
+        "first_cycle_draw": 39015,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 39014,
+        "transient_missile_words": 106,
+        "transient_linked_words": {
+          "28": 6083,
+          "44": 10377,
+          "46": 10678
+        },
+        "first_missile_draw": 360,
+        "first_missile_state": 9086704,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 243,
+        "seed": 3608894,
+        "cycle_id": 3,
+        "first_cycle_draw": 1430,
+        "first_cycle_state": 16668825,
+        "transient_outputs": 1429,
+        "transient_missile_words": 3,
+        "transient_linked_words": {
+          "28": 218,
+          "44": 387,
+          "46": 396
+        },
+        "first_missile_draw": 639,
+        "first_missile_state": 6781168,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 244,
+        "seed": 3004100,
+        "cycle_id": 1,
+        "first_cycle_draw": 18948,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 18947,
+        "transient_missile_words": 41,
+        "transient_linked_words": {
+          "28": 2996,
+          "44": 5026,
+          "46": 5178
+        },
+        "first_missile_draw": 85,
+        "first_missile_state": 13300208,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 245,
+        "seed": 2958728,
+        "cycle_id": 2,
+        "first_cycle_draw": 15805,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 15804,
+        "transient_missile_words": 28,
+        "transient_linked_words": {
+          "28": 2507,
+          "44": 4183,
+          "46": 4304
+        },
+        "first_missile_draw": 164,
+        "first_missile_state": 16346608,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 246,
+        "seed": 3005774,
+        "cycle_id": 1,
+        "first_cycle_draw": 50201,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 50200,
+        "transient_missile_words": 134,
+        "transient_linked_words": {
+          "28": 7892,
+          "44": 13385,
+          "46": 13768
+        },
+        "first_missile_draw": 72,
+        "first_missile_state": 8169712,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 247,
+        "seed": 3307085,
+        "cycle_id": 1,
+        "first_cycle_draw": 45818,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 45817,
+        "transient_missile_words": 114,
+        "transient_linked_words": {
+          "28": 7218,
+          "44": 12144,
+          "46": 12492
+        },
+        "first_missile_draw": 75,
+        "first_missile_state": 7758320,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 248,
+        "seed": 2946199,
+        "cycle_id": 2,
+        "first_cycle_draw": 17119,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 17118,
+        "transient_missile_words": 30,
+        "transient_linked_words": {
+          "28": 2654,
+          "44": 4471,
+          "46": 4597
+        },
+        "first_missile_draw": 61,
+        "first_missile_state": 2654704,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 249,
+        "seed": 2428581,
+        "cycle_id": 2,
+        "first_cycle_draw": 12407,
+        "first_cycle_state": 16694728,
+        "transient_outputs": 12406,
+        "transient_missile_words": 24,
+        "transient_linked_words": {
+          "28": 1901,
+          "44": 3248,
+          "46": 3340
+        },
+        "first_missile_draw": 20,
+        "first_missile_state": 9090288,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 250,
+        "seed": 3548767,
+        "cycle_id": 1,
+        "first_cycle_draw": 52481,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 52480,
+        "transient_missile_words": 141,
+        "transient_linked_words": {
+          "28": 8285,
+          "44": 14003,
+          "46": 14401
+        },
+        "first_missile_draw": 609,
+        "first_missile_state": 11781360,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 251,
+        "seed": 4196952,
+        "cycle_id": 5,
+        "first_cycle_draw": 10291,
+        "first_cycle_state": 12589604,
+        "transient_outputs": 10290,
+        "transient_missile_words": 17,
+        "transient_linked_words": {
+          "28": 1623,
+          "44": 2779,
+          "46": 2858
+        },
+        "first_missile_draw": 17,
+        "first_missile_state": 9359600,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 252,
+        "seed": 2529719,
+        "cycle_id": 1,
+        "first_cycle_draw": 62079,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 62078,
+        "transient_missile_words": 160,
+        "transient_linked_words": {
+          "28": 9813,
+          "44": 16448,
+          "46": 16900
+        },
+        "first_missile_draw": 1272,
+        "first_missile_state": 5010928,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 253,
+        "seed": 2843433,
+        "cycle_id": 1,
+        "first_cycle_draw": 46751,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 46750,
+        "transient_missile_words": 117,
+        "transient_linked_words": {
+          "28": 7353,
+          "44": 12369,
+          "46": 12731
+        },
+        "first_missile_draw": 6,
+        "first_missile_state": 5144048,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 254,
+        "seed": 3171408,
+        "cycle_id": 1,
+        "first_cycle_draw": 22175,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 22174,
+        "transient_missile_words": 54,
+        "transient_linked_words": {
+          "28": 3504,
+          "44": 5857,
+          "46": 6030
+        },
+        "first_missile_draw": 83,
+        "first_missile_state": 10987504,
+        "first_missile_in_transient": true
+      },
+      {
+        "initial_R": 255,
+        "seed": 3781829,
+        "cycle_id": 1,
+        "first_cycle_draw": 67955,
+        "first_cycle_state": 6677939,
+        "transient_outputs": 67954,
+        "transient_missile_words": 186,
+        "transient_linked_words": {
+          "28": 10668,
+          "44": 17991,
+          "46": 18476
+        },
+        "first_missile_draw": 222,
+        "first_missile_state": 2990064,
+        "first_missile_in_transient": true
+      }
+    ],
+    "earliest_first_missile": 1,
+    "latest_first_missile": 1792,
+    "transient_outputs_across_profiles": 7557214,
+    "first_missile_in_transient_inputs": 255,
+    "initial_state_not_counted_as_draw": true,
+    "CPU_boundary_checks": [
+      {
+        "initial_R": 1,
+        "advanced_draws": 934,
+        "first_word": 35568,
+        "branches": [
+          {
+            "entry": 61969,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 241,
+            "next_PC": 61975
+          },
+          {
+            "entry": 62435,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 241,
+            "next_PC": 62442
+          }
+        ]
+      },
+      {
+        "initial_R": 75,
+        "advanced_draws": 1,
+        "first_word": 36848,
+        "branches": [
+          {
+            "entry": 61969,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 241,
+            "next_PC": 61975
+          },
+          {
+            "entry": 62435,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 241,
+            "next_PC": 62442
+          }
+        ]
+      },
+      {
+        "initial_R": 95,
+        "advanced_draws": 1792,
+        "first_word": 42480,
+        "branches": [
+          {
+            "entry": 61969,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 241,
+            "next_PC": 61975
+          },
+          {
+            "entry": 62435,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 241,
+            "next_PC": 62442
+          }
+        ]
+      },
+      {
+        "initial_R": 103,
+        "advanced_draws": 1,
+        "first_word": 62192,
+        "branches": [
+          {
+            "entry": 61969,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 241,
+            "next_PC": 61975
+          },
+          {
+            "entry": 62435,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 241,
+            "next_PC": 62442
+          }
+        ]
+      },
+      {
+        "initial_R": 183,
+        "advanced_draws": 1,
+        "first_word": 39664,
+        "branches": [
+          {
+            "entry": 61969,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 61969,
+            "threshold": 241,
+            "next_PC": 61975
+          },
+          {
+            "entry": 62435,
+            "threshold": 40,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 68,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 70,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 240,
+            "next_PC": 62012
+          },
+          {
+            "entry": 62435,
+            "threshold": 241,
+            "next_PC": 62442
+          }
+        ]
+      }
+    ]
+  },
   "initial_R_distribution_proved": false,
   "game_branch_frequency_proved": false,
   "field_global_role_resolved": false,

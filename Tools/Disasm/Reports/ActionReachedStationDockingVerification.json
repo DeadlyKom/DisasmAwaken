@@ -31,7 +31,64 @@
     "reload_data_sectors": 321,
     "complete_frames_after_reload": 0,
     "fixed_legacy_accesses_before_dos": 0,
-    "old_control_code_fetches_before_dos": 0
+    "old_control_code_fetches_before_dos": 0,
+    "context_and_physical_disk_tail_boundary": {
+      "last_context_address": 40349,
+      "last_buffer_address": 16864,
+      "snapshot_saved": 16,
+      "next_context_address": 40350,
+      "next_context_after_rom": 0,
+      "original_disk_tail_offset": 40349,
+      "disk_tail_bank": 0,
+      "disk_tail_addresses": [
+        64925,
+        64926
+      ],
+      "warmup": [
+        {
+          "operation": "read",
+          "address": 40349,
+          "pc": 16926
+        },
+        {
+          "operation": "write",
+          "address": 16864,
+          "pc": 16926
+        }
+      ],
+      "reload": [
+        {
+          "operation": "write",
+          "address": 40349,
+          "pc": 16364
+        },
+        {
+          "operation": "write",
+          "address": 40350,
+          "pc": 16364
+        },
+        {
+          "operation": "write",
+          "address": 64925,
+          "pc": 16364
+        },
+        {
+          "operation": "write",
+          "address": 64926,
+          "pc": 16364
+        },
+        {
+          "operation": "read",
+          "address": 16864,
+          "pc": 16958
+        },
+        {
+          "operation": "write",
+          "address": 40349,
+          "pc": 16958
+        }
+      ]
+    }
   },
   "docking": {
     "station_record": 41216,
@@ -146,6 +203,6328 @@
         "boost": false
       }
     ],
+    "station_render": [
+      {
+        "frame": 178,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 1
+      },
+      {
+        "frame": 179,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 180,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 6
+      },
+      {
+        "frame": 181,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 182,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 183,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 184,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 185,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 6
+      },
+      {
+        "frame": 186,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 5
+      },
+      {
+        "frame": 187,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 188,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 189,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 190,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 191,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 192,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 193,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 194,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 195,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 196,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 197,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 198,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 199,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 200,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 201,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 202,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 203,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 204,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 6
+      },
+      {
+        "frame": 205,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 5
+      },
+      {
+        "frame": 206,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 207,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 208,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 209,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 210,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 211,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 212,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 213,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 1
+      },
+      {
+        "frame": 214,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 215,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 216,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 217,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 218,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 219,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 220,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 221,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 222,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 223,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 224,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 225,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 2
+      },
+      {
+        "frame": 226,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 227,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 228,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 229,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 230,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 231,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 232,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 4
+      },
+      {
+        "frame": 233,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 234,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 3
+      },
+      {
+        "frame": 235,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 6
+      },
+      {
+        "frame": 236,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 9
+      },
+      {
+        "frame": 237,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 10
+      },
+      {
+        "frame": 238,
+        "node": 36608,
+        "pointer": 40448,
+        "source": 49152,
+        "draw_call": 58612,
+        "model": "KN01pol1",
+        "copied_bytes": 64,
+        "differences_from_disk": [],
+        "changed_bytes": 11
+      },
+      {
+        "frame": 239,
+        "node": 36608,
+        "pointer": 40450,
+        "source": 49216,
+        "draw_call": 58612,
+        "model": "Kd1",
+        "copied_bytes": 101,
+        "differences_from_disk": [],
+        "changed_bytes": 23
+      },
+      {
+        "frame": 240,
+        "node": 36608,
+        "pointer": 40450,
+        "source": 49216,
+        "draw_call": 58612,
+        "model": "Kd1",
+        "copied_bytes": 101,
+        "differences_from_disk": [
+          {
+            "address": 49311,
+            "disk": 36,
+            "bank": 68
+          }
+        ],
+        "changed_bytes": 30
+      },
+      {
+        "frame": 241,
+        "node": 36608,
+        "pointer": 40450,
+        "source": 49216,
+        "draw_call": 58612,
+        "model": "Kd1",
+        "copied_bytes": 101,
+        "differences_from_disk": [],
+        "changed_bytes": 40
+      },
+      {
+        "frame": 242,
+        "node": 36608,
+        "pointer": 40450,
+        "source": 49216,
+        "draw_call": 58612,
+        "model": "Kd1",
+        "copied_bytes": 101,
+        "differences_from_disk": [
+          {
+            "address": 49311,
+            "disk": 36,
+            "bank": 68
+          }
+        ],
+        "changed_bytes": 84
+      },
+      {
+        "frame": 243,
+        "node": 36608,
+        "pointer": 40450,
+        "source": 49216,
+        "draw_call": 58612,
+        "model": "Kd1",
+        "copied_bytes": 101,
+        "differences_from_disk": [],
+        "changed_bytes": 225
+      },
+      {
+        "frame": 244,
+        "node": 36608,
+        "pointer": 40450,
+        "source": 49216,
+        "draw_call": 58618,
+        "model": "Kd1",
+        "copied_bytes": 101,
+        "differences_from_disk": [
+          {
+            "address": 49311,
+            "disk": 36,
+            "bank": 68
+          }
+        ],
+        "changed_bytes": 2951
+      },
+      {
+        "frame": 245,
+        "node": 36608,
+        "pointer": 40450,
+        "source": 49216,
+        "draw_call": 58618,
+        "model": "Kd1",
+        "copied_bytes": 101,
+        "differences_from_disk": [],
+        "changed_bytes": 3040
+      }
+    ],
+    "model_pointer_table_preserved": true,
+    "station_record_origin": {
+      "LinkFlags": {
+        "frame": 168,
+        "pc": 30979,
+        "address": 41228,
+        "previous": 0,
+        "value": 0
+      },
+      "Unknown11": {
+        "frame": 168,
+        "pc": 30991,
+        "address": 41233,
+        "previous": 66,
+        "value": 0
+      },
+      "ClassCode": {
+        "frame": 168,
+        "pc": 30997,
+        "address": 41234,
+        "previous": 20,
+        "value": 18
+      },
+      "ReuseByte": {
+        "frame": 168,
+        "pc": 31019,
+        "address": 41240,
+        "previous": 0,
+        "value": 16
+      }
+    },
+    "station_slot_history": [
+      {
+        "frame": 0,
+        "component0": 32768,
+        "state": 0,
+        "auxiliary": 0,
+        "class_code": 0,
+        "reuse": 0
+      },
+      {
+        "frame": 8,
+        "component0": 64515,
+        "state": 1,
+        "auxiliary": 66,
+        "class_code": 1,
+        "reuse": 8
+      },
+      {
+        "frame": 9,
+        "component0": 64517,
+        "state": 1,
+        "auxiliary": 66,
+        "class_code": 1,
+        "reuse": 8
+      },
+      {
+        "frame": 10,
+        "component0": 64520,
+        "state": 1,
+        "auxiliary": 66,
+        "class_code": 1,
+        "reuse": 8
+      },
+      {
+        "frame": 11,
+        "component0": 64523,
+        "state": 1,
+        "auxiliary": 66,
+        "class_code": 1,
+        "reuse": 8
+      },
+      {
+        "frame": 12,
+        "component0": 64527,
+        "state": 1,
+        "auxiliary": 66,
+        "class_code": 1,
+        "reuse": 8
+      },
+      {
+        "frame": 13,
+        "component0": 32768,
+        "state": 1,
+        "auxiliary": 66,
+        "class_code": 1,
+        "reuse": 255
+      },
+      {
+        "frame": 16,
+        "component0": 32768,
+        "state": 1,
+        "auxiliary": 66,
+        "class_code": 1,
+        "reuse": 0
+      },
+      {
+        "frame": 71,
+        "component0": 28341,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 72,
+        "component0": 27533,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 73,
+        "component0": 26664,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 74,
+        "component0": 25733,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 75,
+        "component0": 24741,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 76,
+        "component0": 23687,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 77,
+        "component0": 22572,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 78,
+        "component0": 21395,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 79,
+        "component0": 20157,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 80,
+        "component0": 18857,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 81,
+        "component0": 17496,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 82,
+        "component0": 16073,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 83,
+        "component0": 14589,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 84,
+        "component0": 13043,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 85,
+        "component0": 11436,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 86,
+        "component0": 9767,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 87,
+        "component0": 8037,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 88,
+        "component0": 6245,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 89,
+        "component0": 4392,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 90,
+        "component0": 2477,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 91,
+        "component0": 512,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 92,
+        "component0": 64083,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 93,
+        "component0": 62118,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 94,
+        "component0": 60153,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 95,
+        "component0": 58188,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 96,
+        "component0": 56223,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 97,
+        "component0": 54258,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 98,
+        "component0": 52293,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 99,
+        "component0": 50328,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 100,
+        "component0": 48363,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 101,
+        "component0": 46398,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 102,
+        "component0": 44433,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 103,
+        "component0": 42468,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 104,
+        "component0": 40503,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 105,
+        "component0": 38538,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 106,
+        "component0": 36573,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 107,
+        "component0": 34608,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 108,
+        "component0": 32768,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 255
+      },
+      {
+        "frame": 119,
+        "component0": 32768,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 135,
+        "component0": 28958,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 136,
+        "component0": 26993,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 137,
+        "component0": 25028,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 138,
+        "component0": 23063,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 139,
+        "component0": 21098,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 140,
+        "component0": 19133,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 141,
+        "component0": 17168,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 142,
+        "component0": 15203,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 143,
+        "component0": 13238,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 144,
+        "component0": 11273,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 145,
+        "component0": 9308,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 146,
+        "component0": 7343,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 147,
+        "component0": 5378,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 148,
+        "component0": 3413,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 149,
+        "component0": 1448,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 150,
+        "component0": 65019,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 151,
+        "component0": 63054,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 152,
+        "component0": 61089,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 153,
+        "component0": 59124,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 154,
+        "component0": 57159,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 155,
+        "component0": 55194,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 156,
+        "component0": 53229,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 157,
+        "component0": 51264,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 158,
+        "component0": 49299,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 159,
+        "component0": 47334,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 160,
+        "component0": 45369,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 161,
+        "component0": 43404,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 162,
+        "component0": 41439,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 163,
+        "component0": 39474,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 164,
+        "component0": 37509,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 165,
+        "component0": 35544,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 166,
+        "component0": 33579,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 167,
+        "component0": 32768,
+        "state": 4,
+        "auxiliary": 66,
+        "class_code": 20,
+        "reuse": 0
+      },
+      {
+        "frame": 168,
+        "component0": 23845,
+        "state": 9,
+        "auxiliary": 0,
+        "class_code": 18,
+        "reuse": 16
+      }
+    ],
+    "earlier_slot_parameter_writes": [
+      {
+        "frame": 8,
+        "pc": 32229,
+        "parameter_address": 32228,
+        "value": 66
+      }
+    ],
+    "station_slot_field_events": [
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41240,
+        "pc": 59831
+      },
+      {
+        "frame": 8,
+        "operation": "write",
+        "address": 41240,
+        "pc": 59834
+      },
+      {
+        "frame": 8,
+        "operation": "write",
+        "address": 41234,
+        "pc": 31707
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 31745
+      },
+      {
+        "frame": 8,
+        "operation": "write",
+        "address": 41233,
+        "pc": 32229
+      },
+      {
+        "frame": 8,
+        "operation": "write",
+        "address": 41228,
+        "pc": 32232
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 32289
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 32322
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 32363
+      },
+      {
+        "frame": 8,
+        "operation": "write",
+        "address": 41240,
+        "pc": 32378
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 25823
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 8,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 61728
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 8,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 9,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 9,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 9,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 9,
+        "operation": "read",
+        "address": 41234,
+        "pc": 61728
+      },
+      {
+        "frame": 9,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 9,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 9,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 10,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 10,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 10,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 10,
+        "operation": "read",
+        "address": 41234,
+        "pc": 61728
+      },
+      {
+        "frame": 10,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 10,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 10,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 11,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 11,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 11,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 11,
+        "operation": "read",
+        "address": 41234,
+        "pc": 61728
+      },
+      {
+        "frame": 11,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 11,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 11,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 12,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 12,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 12,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 12,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59904
+      },
+      {
+        "frame": 12,
+        "operation": "read",
+        "address": 41234,
+        "pc": 61728
+      },
+      {
+        "frame": 12,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 12,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 12,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 13,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 13,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 13,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 13,
+        "operation": "read",
+        "address": 41234,
+        "pc": 61728
+      },
+      {
+        "frame": 13,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 13,
+        "operation": "write",
+        "address": 41240,
+        "pc": 62364
+      },
+      {
+        "frame": 13,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58975
+      },
+      {
+        "frame": 13,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 16,
+        "operation": "read",
+        "address": 41240,
+        "pc": 59831
+      },
+      {
+        "frame": 16,
+        "operation": "write",
+        "address": 41240,
+        "pc": 59834
+      },
+      {
+        "frame": 71,
+        "operation": "read",
+        "address": 41240,
+        "pc": 59831
+      },
+      {
+        "frame": 71,
+        "operation": "write",
+        "address": 41240,
+        "pc": 59834
+      },
+      {
+        "frame": 71,
+        "operation": "write",
+        "address": 41234,
+        "pc": 25054
+      },
+      {
+        "frame": 71,
+        "operation": "write",
+        "address": 41240,
+        "pc": 25067
+      },
+      {
+        "frame": 71,
+        "operation": "write",
+        "address": 41228,
+        "pc": 25070
+      },
+      {
+        "frame": 71,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 72,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 72,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 72,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 72,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 72,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 72,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 72,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 73,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 73,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 73,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 73,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 73,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 73,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 73,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 74,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 74,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 74,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 74,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 74,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 74,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 74,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 75,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 75,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 75,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 75,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 75,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 75,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 75,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 76,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 76,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 76,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 76,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 76,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 76,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 76,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 77,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 77,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 77,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 77,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 77,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 77,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 77,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 78,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 78,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 78,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 78,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 78,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 78,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 78,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 79,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 79,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 79,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 79,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 79,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 79,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 79,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 80,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 80,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 80,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 80,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 80,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 80,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 80,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 81,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 81,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 81,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 81,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 81,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 81,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 81,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 82,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 82,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 82,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 82,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 82,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 82,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 82,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 83,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 83,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 83,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 83,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 83,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 83,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 83,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 84,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 84,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 84,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 84,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 84,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 84,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 84,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 85,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 85,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 85,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 85,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 85,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 85,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 85,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 86,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 86,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 86,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 86,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 86,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 86,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 86,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 87,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 87,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 87,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 87,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 87,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 87,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 87,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 88,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 88,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 88,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 88,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 88,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 88,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 88,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 89,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 89,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 89,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 89,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 89,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 89,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 89,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 90,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 90,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 90,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 90,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 90,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 90,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 90,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 91,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 91,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 91,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 91,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 91,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 91,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 91,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 92,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 92,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 92,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 92,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 92,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 92,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 92,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 93,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 93,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 93,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 93,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 93,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 93,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 93,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 94,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 94,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 94,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 94,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 94,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 94,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 94,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 95,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 95,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 95,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 95,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 95,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 95,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 95,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 96,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 96,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 96,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 96,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 96,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 96,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 96,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 97,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 97,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 97,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 97,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 97,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 97,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 97,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 98,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 98,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 98,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 98,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 98,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 98,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 98,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 99,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 99,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 99,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 99,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 99,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 99,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 99,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 100,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 100,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 100,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 100,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 100,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 100,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 100,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 101,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 101,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 101,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 101,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 101,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 101,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 101,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 102,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 102,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 102,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 102,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 102,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 102,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 102,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 103,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 103,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 103,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 103,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 103,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 103,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 103,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 104,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 104,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 104,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 104,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 104,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 104,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 104,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 105,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 105,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 105,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 105,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 105,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 105,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 105,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 106,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 106,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 106,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 106,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 106,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 106,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 106,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 107,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 107,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 107,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 107,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 107,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 107,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 107,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 108,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 108,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 108,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 108,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 108,
+        "operation": "write",
+        "address": 41240,
+        "pc": 62364
+      },
+      {
+        "frame": 108,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58975
+      },
+      {
+        "frame": 108,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 119,
+        "operation": "read",
+        "address": 41240,
+        "pc": 59831
+      },
+      {
+        "frame": 119,
+        "operation": "write",
+        "address": 41240,
+        "pc": 59834
+      },
+      {
+        "frame": 135,
+        "operation": "read",
+        "address": 41240,
+        "pc": 59831
+      },
+      {
+        "frame": 135,
+        "operation": "write",
+        "address": 41240,
+        "pc": 59834
+      },
+      {
+        "frame": 135,
+        "operation": "write",
+        "address": 41234,
+        "pc": 25054
+      },
+      {
+        "frame": 135,
+        "operation": "write",
+        "address": 41240,
+        "pc": 25067
+      },
+      {
+        "frame": 135,
+        "operation": "write",
+        "address": 41228,
+        "pc": 25070
+      },
+      {
+        "frame": 135,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 136,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 136,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 136,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 136,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 136,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 136,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 136,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 137,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 137,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 137,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 137,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 137,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 137,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 137,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 138,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 138,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 138,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 138,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 138,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 138,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 138,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 139,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 139,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 139,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 139,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 139,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 139,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 139,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 140,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 140,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 140,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 140,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 140,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 140,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 140,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 141,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 141,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 141,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 141,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 141,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 141,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 141,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 142,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 142,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 142,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 142,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 142,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 142,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 142,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 143,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 143,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 143,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 143,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 143,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 143,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 143,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 144,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 144,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 144,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 144,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 144,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 144,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 144,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 145,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 145,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 145,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 145,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 145,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 145,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 145,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 146,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 146,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 146,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 146,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 146,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 146,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 146,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 147,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 147,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 147,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 147,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 147,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 147,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 147,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 148,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 148,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 148,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 148,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 148,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 148,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 148,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 149,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 149,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 149,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 149,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 149,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 149,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 149,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 150,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 150,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 150,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 150,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 150,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 150,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 150,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 151,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 151,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 151,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 151,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 151,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 151,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 151,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 152,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 152,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 152,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 152,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 152,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 152,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 152,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 153,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 153,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 153,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 153,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 153,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 153,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 153,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 154,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 154,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 154,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 154,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 154,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 154,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 154,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 155,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 155,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 155,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 155,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 155,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 155,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 155,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 156,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 156,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 156,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 156,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 156,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 156,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 156,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 157,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 157,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 157,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 157,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 157,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 157,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 157,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 158,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 158,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 158,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 158,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 158,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 158,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 158,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 159,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 159,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 159,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 159,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 159,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 159,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 159,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 160,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 160,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 160,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 160,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 160,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 160,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 160,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 161,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 161,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 161,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 161,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 161,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 161,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 161,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 162,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 162,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 162,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 162,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 162,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 162,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 162,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 163,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 163,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 163,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 163,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 163,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 163,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 163,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 164,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 164,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 164,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 164,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 164,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 164,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 164,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 165,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 165,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 165,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 165,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 165,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 165,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 165,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 166,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 166,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 166,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 166,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 166,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 166,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 166,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      },
+      {
+        "frame": 167,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 167,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 167,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 167,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 167,
+        "operation": "write",
+        "address": 41240,
+        "pc": 62364
+      },
+      {
+        "frame": 167,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58975
+      },
+      {
+        "frame": 167,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 167,
+        "operation": "read",
+        "address": 41240,
+        "pc": 59831
+      },
+      {
+        "frame": 167,
+        "operation": "write",
+        "address": 41240,
+        "pc": 59834
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41240,
+        "pc": 59831
+      },
+      {
+        "frame": 168,
+        "operation": "write",
+        "address": 41240,
+        "pc": 59834
+      },
+      {
+        "frame": 168,
+        "operation": "write",
+        "address": 41228,
+        "pc": 30979
+      },
+      {
+        "frame": 168,
+        "operation": "write",
+        "address": 41233,
+        "pc": 30991
+      },
+      {
+        "frame": 168,
+        "operation": "write",
+        "address": 41234,
+        "pc": 30997
+      },
+      {
+        "frame": 168,
+        "operation": "write",
+        "address": 41240,
+        "pc": 31019
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 63298
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41228,
+        "pc": 63321
+      },
+      {
+        "frame": 168,
+        "operation": "write",
+        "address": 41228,
+        "pc": 63555
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59800
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59800
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59800
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58720
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59800
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59013
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59800
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 59800
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 29901
+      },
+      {
+        "frame": 168,
+        "operation": "read",
+        "address": 41234,
+        "pc": 58563
+      }
+    ],
+    "close_record_inhibit": {
+      "address": 58631,
+      "bank": 0,
+      "value": 0,
+      "accesses": [
+        {
+          "operation": "read",
+          "pc": 43160,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "pc": 58630,
+          "count": 1
+        }
+      ]
+    },
+    "fixed_bank_field_coverage": {
+      "bank": 2,
+      "first_frame": 178,
+      "last_frame": 246,
+      "interrupted_at_transfer": true,
+      "upper_mirror_monitored": true,
+      "upper_mirror_on_bank0_watch": [
+        52995,
+        52999
+      ],
+      "queue_accesses": [
+        {
+          "operation": "read",
+          "address": 36608,
+          "pc": 58622,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36611,
+          "pc": 58554,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36612,
+          "pc": 58554,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36613,
+          "pc": 58558,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36614,
+          "pc": 58558,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36614,
+          "pc": 58563,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36615,
+          "pc": 58563,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36616,
+          "pc": 58567,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36617,
+          "pc": 58567,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36618,
+          "pc": 58571,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36619,
+          "pc": 58571,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36620,
+          "pc": 58576,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 36621,
+          "pc": 58576,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36608,
+          "pc": 58458,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36611,
+          "pc": 58530,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36612,
+          "pc": 58530,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36613,
+          "pc": 58526,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36614,
+          "pc": 58521,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36614,
+          "pc": 58526,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36615,
+          "pc": 58521,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36616,
+          "pc": 58517,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36617,
+          "pc": 58517,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36618,
+          "pc": 58513,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36619,
+          "pc": 58513,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36620,
+          "pc": 58509,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 36621,
+          "pc": 58509,
+          "count": 68
+        }
+      ],
+      "skipped_queue_addresses": [
+        36609,
+        36610,
+        36623,
+        36624,
+        36637,
+        36638,
+        36651,
+        36652,
+        36665,
+        36666,
+        36679,
+        36680,
+        36693,
+        36694,
+        36707,
+        36708,
+        36721,
+        36722,
+        36735,
+        36736,
+        36749,
+        36750,
+        36763,
+        36764,
+        36777,
+        36778,
+        36791,
+        36792,
+        36805,
+        36806,
+        36819,
+        36820,
+        36833,
+        36834,
+        36847,
+        36848
+      ],
+      "action_record_accesses": {
+        "LinkFlags": [
+          {
+            "operation": "read",
+            "address": 41228,
+            "pc": 63321,
+            "count": 68
+          },
+          {
+            "operation": "write",
+            "address": 41228,
+            "pc": 63555,
+            "count": 68
+          }
+        ],
+        "Unknown11": [],
+        "ReuseByte": []
+      },
+      "station_record_accesses": {
+        "LinkFlags": [
+          {
+            "operation": "read",
+            "address": 41228,
+            "pc": 63321,
+            "count": 68
+          },
+          {
+            "operation": "write",
+            "address": 41228,
+            "pc": 63555,
+            "count": 68
+          }
+        ],
+        "Unknown11": [],
+        "ReuseByte": []
+      },
+      "record_tail_bytes_unchanged": 650,
+      "eye_state_bytes_unchanged": 9,
+      "render_header_accesses": [
+        {
+          "operation": "read",
+          "address": 39821,
+          "pc": 51614,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 39821,
+          "pc": 52009,
+          "count": 68
+        },
+        {
+          "operation": "read",
+          "address": 39821,
+          "pc": 58527,
+          "count": 68
+        },
+        {
+          "operation": "write",
+          "address": 39821,
+          "pc": 57666,
+          "count": 69
+        },
+        {
+          "operation": "write",
+          "address": 39821,
+          "pc": 58555,
+          "count": 68
+        }
+      ],
+      "observer_controls": {
+        "separate_memory": true,
+        "unchanged_value_writes_detected": true,
+        "wrong_upper_banks_excluded": true,
+        "all_RAM_preserved": true,
+        "profiles": [
+          {
+            "upper_bank": 0,
+            "isolated_CPU_operations": 3956,
+            "observed_reads": 990,
+            "observed_writes": 990
+          },
+          {
+            "upper_bank": 1,
+            "isolated_CPU_operations": 3956,
+            "observed_reads": 990,
+            "observed_writes": 990
+          },
+          {
+            "upper_bank": 2,
+            "isolated_CPU_operations": 3956,
+            "observed_reads": 1978,
+            "observed_writes": 1978
+          }
+        ]
+      }
+    },
+    "clip_working_fields": {
+      "bank": 0,
+      "frame_boundaries": [
+        {
+          "frame": 178,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 179,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 180,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 181,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 182,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 183,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 184,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 185,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 186,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 187,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 188,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 189,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 190,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 191,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 192,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 193,
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 194,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 195,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 196,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 197,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 198,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 199,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 200,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 201,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 202,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 203,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 204,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 205,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 206,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 207,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 208,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 209,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 210,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 211,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 212,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 213,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 214,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 215,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 216,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 217,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 218,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 219,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 220,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 221,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 222,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 223,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 224,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 225,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 226,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 227,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 228,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 229,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 230,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 231,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 232,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 233,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 234,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 235,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 236,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 237,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 238,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 239,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 240,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 241,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 242,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 243,
+          "values": [
+            0,
+            8
+          ]
+        },
+        {
+          "frame": 244,
+          "values": [
+            0,
+            2
+          ]
+        },
+        {
+          "frame": 245,
+          "values": [
+            0,
+            0
+          ]
+        }
+      ],
+      "accesses": [
+        {
+          "operation": "read",
+          "address": 52995,
+          "pc": 50753,
+          "count": 8
+        },
+        {
+          "operation": "read",
+          "address": 52995,
+          "pc": 50764,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52995,
+          "pc": 50775,
+          "count": 2
+        },
+        {
+          "operation": "read",
+          "address": 52995,
+          "pc": 50786,
+          "count": 2
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49293,
+          "count": 2
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49298,
+          "count": 2
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49319,
+          "count": 2
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49324,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49345,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49350,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49371,
+          "count": 8
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49376,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49745,
+          "count": 2
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49820,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49822,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49857,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49862,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49887,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 49889,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 52999,
+          "pc": 50068,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 52995,
+          "pc": 49153,
+          "count": 7
+        },
+        {
+          "operation": "write",
+          "address": 52999,
+          "pc": 49159,
+          "count": 7
+        },
+        {
+          "operation": "write",
+          "address": 52999,
+          "pc": 49298,
+          "count": 2
+        },
+        {
+          "operation": "write",
+          "address": 52999,
+          "pc": 49324,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 52999,
+          "pc": 49350,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 52999,
+          "pc": 49376,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 52999,
+          "pc": 49822,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 52999,
+          "pc": 49862,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 52999,
+          "pc": 49889,
+          "count": 1
+        }
+      ],
+      "observer_controls": {
+        "separate_memory": true,
+        "unchanged_value_writes_detected": true,
+        "wrong_upper_banks_excluded": true,
+        "all_RAM_preserved": true,
+        "profiles": [
+          {
+            "upper_bank": 0,
+            "isolated_CPU_operations": 4,
+            "observed_reads": 2,
+            "observed_writes": 2
+          },
+          {
+            "upper_bank": 1,
+            "isolated_CPU_operations": 4,
+            "observed_reads": 0,
+            "observed_writes": 0
+          },
+          {
+            "upper_bank": 2,
+            "isolated_CPU_operations": 4,
+            "observed_reads": 0,
+            "observed_writes": 0
+          }
+        ]
+      }
+    },
+    "kd1_material": {
+      "write_pc": 43429,
+      "bank": 4,
+      "address": 49311,
+      "copied_header": 40827,
+      "writes": [
+        {
+          "frame": 178,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 179,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 180,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 181,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 182,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 183,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 184,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 185,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 186,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 187,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 188,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 189,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 190,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 191,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 192,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 193,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 194,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 195,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 196,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 197,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 198,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 199,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 200,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 201,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 202,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 203,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 204,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 205,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 206,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 207,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 208,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 209,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 210,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 211,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 212,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 213,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 214,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 215,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 216,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 217,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 218,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 219,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 220,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 221,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 222,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 223,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 224,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 225,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 226,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 227,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 228,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 229,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 230,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 231,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 232,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 233,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 234,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 235,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 236,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 237,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 238,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 239,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 240,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 241,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 242,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 243,
+          "previous": 36,
+          "value": 68
+        },
+        {
+          "frame": 244,
+          "previous": 68,
+          "value": 36
+        },
+        {
+          "frame": 245,
+          "previous": 36,
+          "value": 68
+        }
+      ],
+      "renderer_reads": [
+        {
+          "frame": 239,
+          "pc": 56611,
+          "header": 36,
+          "writer_frame": 238,
+          "mode": 2,
+          "mode_writer": 56638,
+          "fill_entry": 54609
+        },
+        {
+          "frame": 240,
+          "pc": 56611,
+          "header": 68,
+          "writer_frame": 239,
+          "mode": 4,
+          "mode_writer": 56638,
+          "fill_entry": 54609
+        },
+        {
+          "frame": 241,
+          "pc": 56611,
+          "header": 36,
+          "writer_frame": 240,
+          "mode": 2,
+          "mode_writer": 56638,
+          "fill_entry": 54609
+        },
+        {
+          "frame": 242,
+          "pc": 56611,
+          "header": 68,
+          "writer_frame": 241,
+          "mode": 4,
+          "mode_writer": 56638,
+          "fill_entry": 54609
+        },
+        {
+          "frame": 243,
+          "pc": 56611,
+          "header": 36,
+          "writer_frame": 242,
+          "mode": 2,
+          "mode_writer": 56638,
+          "fill_entry": 54609
+        },
+        {
+          "frame": 244,
+          "pc": 56253,
+          "header": 68,
+          "writer_frame": 243,
+          "mode": 4,
+          "mode_writer": 56290,
+          "fill_entry": 54609
+        },
+        {
+          "frame": 245,
+          "pc": 56253,
+          "header": 36,
+          "writer_frame": 244
+        }
+      ]
+    },
     "last_bounds": [
       {
         "frame": 243,
@@ -1622,7 +8001,33 @@
     },
     "ports_only_after_frame_177": true,
     "assembly_executed": false,
-    "native_execution": false
+    "native_execution": false,
+    "station_slot_observer_controls": {
+      "separate_memory": true,
+      "unchanged_value_writes_detected": true,
+      "wrong_upper_banks_excluded": true,
+      "all_RAM_preserved": true,
+      "profiles": [
+        {
+          "upper_bank": 0,
+          "isolated_CPU_operations": 16,
+          "observed_reads": 4,
+          "observed_writes": 4
+        },
+        {
+          "upper_bank": 1,
+          "isolated_CPU_operations": 16,
+          "observed_reads": 4,
+          "observed_writes": 4
+        },
+        {
+          "upper_bank": 2,
+          "isolated_CPU_operations": 16,
+          "observed_reads": 8,
+          "observed_writes": 8
+        }
+      ]
+    }
   },
   "trdos_substituted": false
 }

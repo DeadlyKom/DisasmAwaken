@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "inputs": {
+    "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "ActionModelPacketsVerification": "79d49b510420eeb5274094dd4af9c379d511af9f16c7b70a8b3faf3dc82ad5ae",
+    "St11DepthDomainVerification": "0d9630491aa37c875536ce28314dc30753e99c029f06a489b381b2f865b65efd",
+    "ActionClipDecisionPaths": "589f2baf68a739e36a847140756274c4d2d780eb89572352d8cd32e3a99ee4f1"
+  },
+  "source_sha256": "78988d946c869fdc416221b4b23ecf55e26ef3d2ab7337ee3d012a0ca1a1e74e",
+  "original_instructions": 1728,
+  "original_groups": 6,
+  "model": 8530,
+  "case_entries": 81,
+  "case_proof": {
+    "normal": 213,
+    "inside_second": 17,
+    "Right": 56,
+    "endpoints": 72,
+    "Left": 56,
+    "Bottom": 56,
+    "Top": 56,
+    "same_side": 138,
+    "special": 28,
+    "monotone": 14
+  },
+  "projection": {
+    "vertices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "ordered_edges": [
+      [
+        5,
+        13
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        3,
+        17
+      ],
+      [
+        17,
+        16
+      ]
+    ],
+    "required_vertex": 7,
+    "possible_depth_bases_before_axis_checks": [
+      465,
+      32303
+    ],
+    "depth_count": 31839,
+    "centres": [
+      48,
+      128
+    ],
+    "bounds": {
+      "First": {
+        "radius": 12484,
+        "depth": 704,
+        "vertex": 16
+      },
+      "Second": {
+        "radius": 12301,
+        "depth": 714,
+        "vertex": 16
+      }
+    },
+    "max_abs_product_difference": 618639536,
+    "vertical_division_quotient_bound": 24968,
+    "horizontal_division_quotient_bound": 24602
+  },
+  "raster": {
+    "steep": 4560,
+    "shallow": 20015,
+    "mask_steps": 8160,
+    "byte_changes": 992
+  },
+  "ordered_First_bounds": [
+    0,
+    95
+  ],
+  "linear_pixel_address_range": [
+    32768,
+    35839
+  ],
+  "assumptions": [
+    "fixed matrix and scale of St11DepthDomainVerification",
+    "all vertices admitted with a common three-word base and valid region codes",
+    "original clip dispatch, arithmetic and branch at C94B, BlockCode=1",
+    "original line entry DDF0 and matching AND, OR or XOR mask profile"
+  ],
+  "all_base_words_conditionally_covered": true,
+  "other_orientations": false,
+  "polygon_fill_covered": false,
+  "live_queue_reachability_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

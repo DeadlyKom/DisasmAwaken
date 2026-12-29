@@ -67,6 +67,37 @@ def inspect_indexed_value_closure():
                 arbitrary_order_of_listed_rules_covered=True, game_reachability_of_each_value_proved=False)
 
 
+def inspect_indexed_read_decisions(sites, action):
+    """Различает условие ветвления, перенос разрядов и возвращаемое значение."""
+    bit_tests = {0xE51F: 4, 0xE86B: 2, 0xF02D: 4, 0xF1B5: 2, 0xF273: 3, 0xF2FC: 2}
+    bit_opcodes = {0xDD, 0xFD}
+    indexed_reads = {row['PC']: row for row in sites if row['mode'] == 'read'}
+    assert all(row['region'] == 'Action' for row in indexed_reads.values())
+    assert set(indexed_reads) == set(bit_tests) | {0x6417, 0xE9B7}
+    for pc, bit in bit_tests.items():
+        prefix, cb, displacement, opcode = bytes.fromhex(indexed_reads[pc]['hex'])
+        assert prefix in bit_opcodes and cb == 0xCB and displacement == 0x18
+        assert opcode == 0x46 + (bit << 3)
+    assert [action[pc] for pc in (0xE9B7, 0xE9BA, 0xE9BE, 0xE9BF, 0xE9C1)] == [
+        'LD A,(IY+#18)', 'LD (IY+#18),#00', 'INC A', 'JR Z,#E9A8', 'RET',
+    ]
+    values = [[low + (high << 5) for high in range(8)] for low in range(32)]
+    for group in values:
+        for bit in bit_tests.values():
+            assert len({(value >> bit) & 1 for value in group}) == 1
+        assert len({bool(value & 3) for value in group}) == 1
+    skip_groups = [group for group in values if any((value + 1) & 0xFF == 0 for value in group)]
+    assert skip_groups == [values[31]]
+    accepted_a = [(value + 1) & 0xFF for value in values[31] if value != 0xFF]
+    assert len(set(accepted_a)) == 7
+    return dict(bit_test_sites=[dict(PC=pc, bit=bit) for pc, bit in bit_tests.items()],
+                two_bit_counter_site=0x6417, unchanged_upper_bits_written_back=True,
+                full_byte_skip_site=0xE9B7, values_checked=sum(map(len, values)),
+                group_affected_by_upper_bits_for_skip=values[31],
+                A_on_accept_in_that_group=accepted_a, independent_upper_bit_test_sites=[],
+                computed_readers_exhausted=False, all_argument_bases_proved=False)
+
+
 def inspect():
     inventory=flight_accesses()
     all_sites=[s for s in inventory['sites'] if s['displacement']==24]
@@ -443,6 +474,7 @@ def inspect():
         writers=writers,InitialReuse_registered_writers=patches,
         canonical_fixed_field_addresses=fields,separate_PLAYER_numeric_address=player,
         indexed_writer_value_closure=inspect_indexed_value_closure(),
+        indexed_reader_decisions=inspect_indexed_read_decisions(all_sites, action),
         PLAYER_field_type_not_inferred_from_pool_structure=True,
         upper_bank2_numeric_alias_addresses=sorted(upper),
         absolute_and_immediate_word_candidates=literals,

@@ -6,13 +6,512 @@
   "docking_frame": 246,
   "initial_station_bytes": "394b0600000000000000000000000000000000000000000000000000000000000000000000000000000001010101010101010081",
   "disk_ACTION_initial_bytes": "394b0600000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000008081",
+  "flight_marker_code_reads": {
+    "address_range": [
+      40229,
+      40241
+    ],
+    "disk_action_codes": "010000000000000000008081",
+    "restored_station_codes": "000001010101010101010081",
+    "transfer_read_PCs": [
+      16926,
+      56585
+    ],
+    "station_overlay_operand_reads": [
+      {
+        "pc": 40229,
+        "station_file_offset": 15653,
+        "encoding": "3E13",
+        "reads_per_operand_byte": 3
+      },
+      {
+        "pc": 40231,
+        "station_file_offset": 15655,
+        "encoding": "CD9663",
+        "reads_per_operand_byte": 3
+      },
+      {
+        "pc": 40234,
+        "station_file_offset": 15658,
+        "encoding": "210058",
+        "reads_per_operand_byte": 3
+      },
+      {
+        "pc": 40237,
+        "station_file_offset": 15661,
+        "encoding": "1100D8",
+        "reads_per_operand_byte": 3
+      }
+    ]
+  },
   "returned_station_bytes": "394b0600000000000000000000000000000000000000000000000000000000000000000000000000000001010101010101010081",
+  "map_reopened_after_docking": {
+    "mouse_ports": [
+      10,
+      174
+    ],
+    "frames": [
+      {
+        "frame": 1,
+        "buttons": 255,
+        "auxiliary_visits": [],
+        "accesses": [],
+        "distance_accesses": []
+      },
+      {
+        "frame": 2,
+        "buttons": 253,
+        "auxiliary_visits": [],
+        "accesses": [],
+        "distance_accesses": []
+      },
+      {
+        "frame": 3,
+        "buttons": 255,
+        "auxiliary_visits": [],
+        "accesses": [],
+        "distance_accesses": []
+      },
+      {
+        "frame": 4,
+        "buttons": 255,
+        "auxiliary_visits": [
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ],
+          [
+            49408,
+            25
+          ]
+        ],
+        "accesses": [
+          [
+            "read",
+            39331,
+            49408
+          ],
+          [
+            "read",
+            39332,
+            49408
+          ],
+          [
+            "read",
+            39333,
+            49408
+          ],
+          [
+            "read",
+            39299,
+            49417
+          ],
+          [
+            "read",
+            39300,
+            49420
+          ],
+          [
+            "read",
+            39301,
+            49423
+          ],
+          [
+            "read",
+            39302,
+            49426
+          ],
+          [
+            "read",
+            39334,
+            49408
+          ],
+          [
+            "read",
+            39303,
+            49417
+          ],
+          [
+            "read",
+            39304,
+            49420
+          ],
+          [
+            "read",
+            39305,
+            49423
+          ],
+          [
+            "read",
+            39306,
+            49426
+          ],
+          [
+            "read",
+            39335,
+            49408
+          ],
+          [
+            "read",
+            39307,
+            49417
+          ],
+          [
+            "read",
+            39308,
+            49420
+          ],
+          [
+            "read",
+            39309,
+            49423
+          ],
+          [
+            "read",
+            39310,
+            49426
+          ],
+          [
+            "read",
+            39336,
+            49408
+          ],
+          [
+            "read",
+            39311,
+            49417
+          ],
+          [
+            "read",
+            39312,
+            49420
+          ],
+          [
+            "read",
+            39313,
+            49423
+          ],
+          [
+            "read",
+            39314,
+            49426
+          ],
+          [
+            "read",
+            39337,
+            49408
+          ],
+          [
+            "read",
+            39315,
+            49417
+          ],
+          [
+            "read",
+            39316,
+            49420
+          ],
+          [
+            "read",
+            39317,
+            49423
+          ],
+          [
+            "read",
+            39318,
+            49426
+          ],
+          [
+            "read",
+            39338,
+            49408
+          ],
+          [
+            "read",
+            39319,
+            49417
+          ],
+          [
+            "read",
+            39320,
+            49420
+          ],
+          [
+            "read",
+            39321,
+            49423
+          ],
+          [
+            "read",
+            39322,
+            49426
+          ],
+          [
+            "read",
+            39339,
+            49408
+          ],
+          [
+            "read",
+            39323,
+            49417
+          ],
+          [
+            "read",
+            39324,
+            49420
+          ],
+          [
+            "read",
+            39325,
+            49423
+          ],
+          [
+            "read",
+            39326,
+            49426
+          ],
+          [
+            "read",
+            39340,
+            49408
+          ],
+          [
+            "read",
+            39327,
+            49417
+          ],
+          [
+            "read",
+            39328,
+            49420
+          ],
+          [
+            "read",
+            39329,
+            49423
+          ],
+          [
+            "read",
+            39330,
+            49426
+          ],
+          [
+            "read",
+            39341,
+            49408
+          ],
+          [
+            "read",
+            39342,
+            49408
+          ]
+        ],
+        "distance_accesses": [
+          [
+            "write",
+            39176,
+            59440
+          ]
+        ]
+      },
+      {
+        "frame": 5,
+        "buttons": 255,
+        "auxiliary_visits": [],
+        "accesses": [],
+        "distance_accesses": []
+      },
+      {
+        "frame": 6,
+        "buttons": 255,
+        "auxiliary_visits": [],
+        "accesses": [],
+        "distance_accesses": []
+      }
+    ],
+    "record_unchanged": true,
+    "additional_sector_reads": 0,
+    "distance_before": "000300",
+    "distance_after": "000000"
+  },
+  "selected_point_distance_after_docking": {
+    "mouse_ports": [
+      60,
+      236
+    ],
+    "operands": {
+      "frame": 2,
+      "selected": [
+        14530,
+        19242
+      ],
+      "current": [
+        14586,
+        19268
+      ]
+    },
+    "result": {
+      "frame": 2,
+      "pc": 59440,
+      "value": 20
+    },
+    "initial_bytes": "000000",
+    "final_bytes": "001400",
+    "frames": [
+      {
+        "frame": 1,
+        "buttons": 255,
+        "accesses": []
+      },
+      {
+        "frame": 2,
+        "buttons": 253,
+        "accesses": [
+          [
+            "write",
+            39176,
+            59440
+          ]
+        ]
+      },
+      {
+        "frame": 3,
+        "buttons": 255,
+        "accesses": []
+      },
+      {
+        "frame": 4,
+        "buttons": 255,
+        "accesses": []
+      },
+      {
+        "frame": 5,
+        "buttons": 255,
+        "accesses": []
+      },
+      {
+        "frame": 6,
+        "buttons": 255,
+        "accesses": []
+      }
+    ],
+    "additional_sector_reads": 0
+  },
+  "station_distance_numeric_writes_before_reopening": [
+    {
+      "pc": 16364,
+      "address": 39175,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "pc": 16364,
+      "address": 39175,
+      "value": 22,
+      "count": 2
+    },
+    {
+      "pc": 16364,
+      "address": 39176,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "pc": 16364,
+      "address": 39176,
+      "value": 25,
+      "count": 2
+    },
+    {
+      "pc": 16364,
+      "address": 39177,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "pc": 16364,
+      "address": 39177,
+      "value": 28,
+      "count": 2
+    },
+    {
+      "pc": 16937,
+      "address": 39175,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "pc": 16937,
+      "address": 39176,
+      "value": 3,
+      "count": 1
+    },
+    {
+      "pc": 16937,
+      "address": 39177,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "pc": 59440,
+      "address": 39176,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "pc": 59440,
+      "address": 39176,
+      "value": 3,
+      "count": 1
+    }
+  ],
   "station_draw_after_docking": {
     "observed_from_LDIR": 16937,
     "upper_bank": 0,
-    "unknown_tail_start": 62708,
-    "unknown_tail_bytes": 2828,
-    "unknown_tail_sha256": "f1aa62389348c6f25dd117b86e2767bfae481c4c78d575deeca6bbc625375575",
+    "unknown_tail_start": 64088,
+    "unknown_tail_bytes": 1448,
+    "unknown_tail_sha256": "95438055654ed142a4bfe12fe65ff5fa5bdcb318fe4ae29bc1ec2a58366fedc6",
     "unknown_tail_accesses": 0,
     "last_draw_list_address": 62577,
     "access_sites": [
@@ -1313,6 +1812,15 @@
     },
     {
       "access": "read",
+      "pc": 31622,
+      "group": "station_distance",
+      "count": 8,
+      "addresses": [
+        39175
+      ]
+    },
+    {
+      "access": "read",
       "pc": 32432,
       "group": "order_station",
       "count": 11,
@@ -1388,6 +1896,17 @@
         39340,
         39341,
         39342
+      ]
+    },
+    {
+      "access": "read",
+      "pc": 32432,
+      "group": "station_distance",
+      "count": 3,
+      "addresses": [
+        39175,
+        39176,
+        39177
       ]
     },
     {
@@ -2191,6 +2710,15 @@
     },
     {
       "access": "read",
+      "pc": 45137,
+      "group": "station_distance",
+      "count": 1,
+      "addresses": [
+        39176
+      ]
+    },
+    {
+      "access": "read",
       "pc": 45144,
       "group": "order_station",
       "count": 24,
@@ -2264,6 +2792,24 @@
         39338,
         39340,
         39342
+      ]
+    },
+    {
+      "access": "read",
+      "pc": 45150,
+      "group": "station_distance",
+      "count": 3,
+      "addresses": [
+        39176
+      ]
+    },
+    {
+      "access": "read",
+      "pc": 45156,
+      "group": "station_distance",
+      "count": 3,
+      "addresses": [
+        39176
       ]
     },
     {
@@ -2827,6 +3373,17 @@
     },
     {
       "access": "write",
+      "pc": 16364,
+      "group": "station_distance",
+      "count": 9,
+      "addresses": [
+        39175,
+        39176,
+        39177
+      ]
+    },
+    {
+      "access": "write",
       "pc": 16926,
       "group": "buffer",
       "count": 52,
@@ -2981,6 +3538,17 @@
         39340,
         39341,
         39342
+      ]
+    },
+    {
+      "access": "write",
+      "pc": 16937,
+      "group": "station_distance",
+      "count": 3,
+      "addresses": [
+        39175,
+        39176,
+        39177
       ]
     },
     {
@@ -4377,6 +4945,15 @@
         16701,
         16702,
         16703
+      ]
+    },
+    {
+      "access": "write",
+      "pc": 59440,
+      "group": "station_distance",
+      "count": 2,
+      "addresses": [
+        39176
       ]
     }
   ],

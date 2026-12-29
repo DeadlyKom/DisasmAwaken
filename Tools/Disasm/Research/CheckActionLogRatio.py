@@ -11,6 +11,135 @@ from ReferenceActionLogRatio import LOG,EXP,evaluate,normalize
 from CheckStationFlightCycle import DISK,ENTRIES
 
 
+def compare_archived_inline_projection(memory, entry):
+    """Проверяет две оси архивного проектора с собственными таблицами деления."""
+    baseline = bytes(memory)
+    skip_offsets = (0x0C, 0x27, 0x118)
+    assert all(baseline[entry + offset - 1:entry + offset + 1] == b'\x18\xFE' for offset in skip_offsets)
+    assert baseline[entry:entry + 4] == b'\xD9\x11\x00\x00'
+    assert baseline[entry + 0x23:entry + 0x26] == baseline[entry + 0x114:entry + 0x117] == b'\x01\x00\x00'
+    stack = 0x5E00
+    profiles = ((0, 16, 1), (0, 3000, 2), (10, 90, 2), (-1, 3000, 3),
+                (127, 200, 4), (0, 1, 1), (0, 0, 1), (-128, 1, 6))
+    axes = (-128, -1, 0, 1, 3, 20, 127)
+    paths = Counter()
+    for local_depth, base_depth, exponent in profiles:
+        scale = 1 << (exponent - 1)
+        depth = (base_depth + local_depth * scale) & 0xFFFF
+        for first in axes:
+            for second in axes:
+                ram = bytearray(baseline)
+                ram[entry + 2:entry + 4] = base_depth.to_bytes(2, 'little')
+                for offset in skip_offsets:
+                    ram[entry + offset] = 6 - exponent
+                ram[stack - 6:stack + 1] = bytes.fromhex('A1 B2 C3 D4 E5 F6 87')
+                simulator = Simulator(ram)
+                simulator.registers[:] = get_registers(
+                    {'HL': 0x3FFF, 'DE': (second & 255) << 8 | (first & 255),
+                     'AF': (local_depth & 255) << 8, 'SP': stack, 'PC': entry}, None, False)
+                simulator.run(entry, 0x3FFF)
+                assert simulator.registers[SP] == stack + 5
+                if depth & 0x8000:
+                    first_word, second_word = base_depth, 0x8000 | (base_depth & 255)
+                    path = 'negative_depth'
+                else:
+                    coord1 = evaluate((first * scale) & 0xFFFF, depth)
+                    coord2 = evaluate((second * scale) & 0xFFFF, depth)
+                    if coord1['path'] == 'overflow':
+                        first_word, second_word = coord1['de'], 0x8000 | (coord1['de'] & 255)
+                        path = 'first_overflow'
+                    else:
+                        first_word = (coord1['hl'] + 48) & 0xFFFF
+                        if coord2['path'] == 'overflow':
+                            second_word = 0x8000 | (coord2['de'] & 255)
+                            path = 'second_overflow'
+                        else:
+                            second_word = (coord2['hl'] + 128) & 0xFFFF
+                            path = 'both_axes'
+                assert ram[stack - 4:stack] == second_word.to_bytes(2, 'little') + first_word.to_bytes(2, 'little')
+                assert ram[stack - 6:stack - 4] == b'\xA1\xB2' and ram[stack] == 0x87
+                paths[path] += 1
+    assert set(paths) == {'negative_depth', 'first_overflow', 'second_overflow', 'both_axes'}
+    return dict(entry=entry, prepared_depth_profiles=len(profiles), axes=axes, skip_offsets=skip_offsets,
+                first_inline_entry=entry + 0x34, second_inline_entry=entry + 0x124,
+                paths=dict(paths), cases=paths.total(), original_projector_caller_executed=False)
+
+
+def exercise_generated_table_consumption(memory, log_pc, exp_pc, divider_pc, log_page, exp_page):
+    memory[0x5FFE:0x6000] = b'\xFF\x3F'
+    simulator = Simulator(memory, {'SP': 0x5FFE})
+    for pc in (log_pc, exp_pc):
+        simulator.registers[SP] = 0x5FFE
+        simulator.run(pc, 0x3FFF)
+    log = log_page * 256
+    exponential = exp_page * 256
+    assert memory[log:log + 256] == bytes(value & 255 for value in LOG)
+    assert memory[log + 256:log + 512] == bytes(value >> 8 for value in LOG)
+    assert memory[exponential:exponential + 256] == bytes(EXP)
+    delta = divider_pc - 0xAE73
+    cases = []
+    for numerator, denominator in ((1, 1), (1, 511), (3, 2), (255, 128), (256, 7),
+                                   (0xFFFF, 2), (0xFF01, 100), (0x7FFF, 1)):
+        reference = evaluate(numerator, denominator)
+        start = get_registers({'HL': numerator, 'DE': denominator, 'SP': 0x5FFE, 'PC': divider_pc}, None, False)
+        simulator.registers[:] = start
+        simulator.run(divider_pc, 0x3FFF)
+        end = simulator.registers
+        pairs = {key: (end[position] << 8) | end[position + 1] for key, position in (('hl', 6), ('de', 4), ('bc', 2))}
+        assert all(value == reference[key] for key, value in pairs.items())
+        assert tuple(end[:2]) == reference['af'] and tuple(end[16:18]) == reference['alternate_af']
+        assert end[SP] == 0x6000 and end[15] == refresh(start[15], reference['refresh_m1'])
+        assert all(memory[address + delta] == value for address, value in reference['writes'])
+        cases.append(dict(numerator=numerator, denominator=denominator, result=pairs['hl'], path=reference['path']))
+    return dict(log_pc=log_pc, exp_pc=exp_pc, divider_pc=divider_pc, log_low=log, log_high=log + 256,
+                exponential=exponential, generated_bytes_compared=768, divider_cases=cases, native_execution=False)
+
+
+def compare_archive_table_path(program, origin, log_pc, exp_pc, divider_pc, log_page, exp_page):
+    """Проверяет перенос генераторов и полного делителя без перестановки страниц."""
+    from CheckStationFlightCycle import payload
+
+    action = payload(17)
+    for pc, current, operand, original_page, archived_page in (
+        (log_pc, action[0x1D2:0x212], 2, 0x91, log_page),
+        (exp_pc, action[0x198:0x1D2], 3, 0x93, exp_page),
+    ):
+        assert current[operand] == original_page
+        expected = bytearray(current)
+        expected[operand] = archived_page
+        assert program[pc - origin:pc - origin + len(expected)] == expected
+
+    original = action[0x4E73:0x4F43]
+    expected = bytearray(original)
+    expected[56] = expected[131] = log_page
+    expected[146] = exp_page
+    delta = divider_pc - 0xAE73
+    for offset in (141, 158, 173, 185):
+        address = int.from_bytes(original[offset:offset + 2], 'little')
+        expected[offset:offset + 2] = (address + delta).to_bytes(2, 'little')
+    assert program[divider_pc - origin:divider_pc - origin + len(expected)] == expected
+
+    memory = bytearray(65536)
+    memory[origin:origin + len(program)] = program
+    result = exercise_generated_table_consumption(memory, log_pc, exp_pc, divider_pc, log_page, exp_page)
+    projection = compare_archived_inline_projection(memory, 0xE2B2 if origin == 0x6000 else 0xE0B2)
+    return dict(**result, log_code_bytes=64, exponential_code_bytes=58, divider_code_bytes=208,
+                inline_projection=projection)
+
+
+def inspect_current_generated_table_path():
+    from CheckStationFlightCycle import payload
+
+    original = payload(17)
+    memory = bytearray(flat_action())
+    assert memory[0xAE73:0xAF43] == original[0x4E73:0x4F43]
+    memory[0x4355:0x43CF] = original[0x198:0x212]
+    memory[0x9100:0x9400] = bytes((index * 37 + 0x5A) & 255 for index in range(768))
+    result = exercise_generated_table_consumption(memory, 0x438F, 0x4355, 0xAE73, 0x91, 0x93)
+    assert {row['path'] for row in result['divider_cases']} == {'positive', 'negative', 'log_underflow', 'overflow'}
+    return result
+
+
 def original_layout(memory):
     reports=ROOT/'Tools/Disasm/Reports'
     flow=json.loads((reports/'ControlFlow.json').read_bytes())
@@ -125,6 +254,7 @@ def main():
         actual_tables_from_verified_integer_generator_formulas=True,all_numerator_words=True,all_denominator_words=True,
         original_zero_and_negative_denominator_behavior_preserved=True,self_modifying_shift_displacements_checked=True,
         original_layout=layout,initial_R_codes_covered=len(initial_refresh),
+        current_generated_tables_composition=inspect_current_generated_table_path(),
         stepwise_refresh_profiles=list(refresh_profiles.values()),
         maximum_additional_stack_bytes=0,all_joint_inputs_exhausted=False,
         assembly_executed=False,irq_executed=False,native_execution=False)

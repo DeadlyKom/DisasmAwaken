@@ -71,7 +71,7 @@ def chord_schedule():
 
 
 def observe(snapshot, schedule=WALK_SCHEDULE, *, field_probe=None, observe_positions=False,
-            header_mask=None):
+            header_mask=None, observe_unindexed_group=False):
     states = (0x4842, 0x4895)
     addresses = {address + 0x1D for address in states}
     flag_accesses, headers, ends, end_stores = Counter(), Counter(), Counter(), Counter()
@@ -87,11 +87,20 @@ def observe(snapshot, schedule=WALK_SCHEDULE, *, field_probe=None, observe_posit
     prepared_headers = set()
     unprepared_flag_reads = Counter()
     loaded_flags = set()
+    bar_accesses, unindexed_accesses = Counter(), Counter()
+    bar_windows = (0xC000, 0xD000)
 
     class Memory(ExtendedMemory):
         def watch(self, operation, address, value):
             if not active or not isinstance(address, int):
                 return
+            if observe_unindexed_group and address >= 0xC000 and self.memory[3] is self.banks[0]:
+                bar_base = address & 0xF000
+                if bar_base in bar_windows and address - bar_base < len(bar):
+                    offset = address - bar_base
+                    bar_accesses[operation, bar_base, offset] += 1
+                    if 0x04DC <= offset < 0x04EE:
+                        unindexed_accesses[operation, address, cpu.registers[PC]] += 1
             canonical = address
             if address >= 0xC000 and self.memory[3] is self.banks[5]:
                 canonical -= 0x8000
@@ -119,6 +128,11 @@ def observe(snapshot, schedule=WALK_SCHEDULE, *, field_probe=None, observe_posit
         bank[:] = data
     memory.roms = tuple(bytearray(image) for image in snapshot['roms'])
     memory.out7ffd(snapshot['page'])
+    if observe_unindexed_group:
+        assert header_mask is None
+        for base in bar_windows:
+            start = base - 0xC000
+            assert memory.banks[0][start:start + len(bar)] == bar
     if header_mask is not None:
         assert header_mask & ~0xBF == 0
         _, groups, _, _ = decode(bar, sprites)
@@ -220,7 +234,7 @@ def observe(snapshot, schedule=WALK_SCHEDULE, *, field_probe=None, observe_posit
             registers = cpu.registers
             assert registers[PC]==0x4030 and registers[IFF]
             registers[T] = (registers[T]//cpu.frame_duration+1)*cpu.frame_duration
-            active = compare_frames
+            active = compare_frames or observe_unindexed_group
             try:
                 assert cpu.accept_interrupt(registers,memory,0x4048)
             finally:
@@ -297,6 +311,25 @@ def observe(snapshot, schedule=WALK_SCHEDULE, *, field_probe=None, observe_posit
                                      for (address, value), count in sorted(unprepared_flag_reads.items())])
     if observe_positions:
         result['position_by_input_phase'] = phase_positions
+    if observe_unindexed_group:
+        bar_evidence = []
+        for base in bar_windows:
+            start = base - 0xC000
+            assert memory.banks[0][start:start + len(bar)] == bar
+            read_counts = {offset: count for (operation, window, offset), count in bar_accesses.items()
+                           if operation == 'read' and window == base}
+            assert any(offset < 72 for offset in read_counts)
+            assert any(offset >= 72 for offset in read_counts)
+            bar_evidence.append(dict(base=base, physical_bank=0, bytes=len(bar),
+                                     total_reads=sum(read_counts.values()), unique_bytes_read=len(read_counts),
+                                     unindexed_range=[base + 0x04DC, base + 0x04ED]))
+        assert not any(operation == 'write' for operation, _, _ in bar_accesses)
+        result['unindexed_group_observation'] = dict(
+            BAR_windows=bar_evidence, unindexed_group_accesses=sum(unindexed_accesses.values()),
+            unindexed_group_events=[dict(operation=op, address=address, PC=pc, count=count)
+                                    for (op, address, pc), count in sorted(unindexed_accesses.items())],
+            BAR_CPU_writes=0,
+            complete_BAR_payloads_verified_before_and_after=True, keyboard_and_frame_IRQ_path_only=True)
     return result
 
 
@@ -436,7 +469,7 @@ if __name__ == '__main__':
 
     def capture(snapshot):
         assert not result
-        result.update(observe(snapshot, schedule))
+        result.update(observe(snapshot, schedule, observe_unindexed_group=True))
 
     if args.combat_chords:
         # Родительский отчёт о загрузке сохраняет прежнюю опубликованную трассу.

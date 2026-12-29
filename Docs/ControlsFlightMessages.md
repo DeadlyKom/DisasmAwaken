@@ -68,7 +68,7 @@ IRQ, сборка и нативный запуск не выполнялись.
 ## Источники строк из ACTION
 
 Статическая [проверка источников указателей](../Tools/Disasm/Research/InspectUnclassifiedRangeReferences.py)
-inspect_control_message_pointer_sources сверяет все 50 957 исходных
+inspect_control_message_pointer_sources сверяет все 50 959 исходных
 инструкций с TRD и выбирает прямые CALL/JP/JR на #6040 в ACTION,
 ActionBoot, Controls, Voxel и ThreeD. Найдены 36 вызовов, все в ACTION.
 Каждый является CALL с непосредственно предшествующим LD DE,nn.

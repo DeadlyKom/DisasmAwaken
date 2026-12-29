@@ -1,11 +1,14 @@
 """Покупка X артефакта, финальная панель и загрузка FINALF с оригинальным ПЗУ."""
 import argparse
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
 
 from CheckAwakenBasicRun import BasicReadPorts, model_rom_context
+from CheckAuxiliaryMarkerDockingRoundTrip import install
 from CheckControlsLegacySectorRead import run_with_rom
+from CheckFinal import screen_offset
 from CheckFinalCycle import InputPorts
 from CheckFinalExit import KeyboardTrace
 from CheckStationFlightCycle import DISK, ENTRIES, payload, run_to
@@ -19,6 +22,7 @@ from skoolkit.simutils import H, I, IFF, IM, L, PC, SP
 INDEX = 18
 FIRST, SECOND = 0x4B37, 0x4E25
 PRICE = 25000
+MARKER_FIELDS = (*range(0x9983, 0x99A3), *range(0x99A5, 0x99AD))
 
 
 class FinalSectorMemory(SliceableMemory):
@@ -103,7 +107,7 @@ def check_sale(fixture):
     assert int.from_bytes(memory[0x984E:0x9850], 'little') == 0x7000
 
 
-def play_final(fixture, basic, dos):
+def play_final(fixture, basic, dos, *, marker_checkpoint=None):
     memory, cpu = fixture.memory, fixture.sim
     memory.out7ffd(0x10)
     memory[0x6306] = 0x10
@@ -122,6 +126,8 @@ def play_final(fixture, basic, dos):
     assert not keyboard.values and memory.o7ffd == 0x1F
     assert bytes(memory[0x5CDD:0x5CE6]) == b'FINALF  C'
     assert (registers[SP], registers[IFF]) == (0x5FFD, 0)
+    if marker_checkpoint is not None:
+        marker_checkpoint('before_final_file')
 
     # Префикс последнего сектора должен затереть метку AAA9, хвост должен сохранить заполнение.
     tail_canary = bytes(range(0x57))
@@ -159,6 +165,8 @@ def play_final(fixture, basic, dos):
     (writer,) = writers
     assert dos[writer:writer + 2] == b'\xED\xB0'
     assert not memory.final_sector_tail_reads
+    if marker_checkpoint is not None:
+        marker_checkpoint('after_final_file')
 
     # Подтверждение обоих растров и исходной ветви Space после реальной дисковой загрузки.
     final_ports = InputPorts(cpu, None, True)
@@ -176,6 +184,8 @@ def play_final(fixture, basic, dos):
     assert registers[SP] == 0x5FFF and registers[IM] == 0 and not registers[IFF]
     assert bytes(memory.banks[7][0x1800:0x1B00]) == bytes(768)
     assert tuple(memory.final_sector_writes) == writes and not memory.final_sector_tail_reads
+    if marker_checkpoint is not None:
+        marker_checkpoint('after_final_frames')
     return dict(catalogue_reads=[sector for sector in ports.attempts if not sector[0]],
                 data_sectors=len(data_reads), last_sector=data_reads[-1],
                 last_sector_copy=dict(disk_offset=last_disk_offset, writer=writer,
@@ -187,9 +197,77 @@ def play_final(fixture, basic, dos):
                 rendered_bitmaps=[sha256(bitmap).hexdigest() for bitmap in bitmaps[1:]])
 
 
+def inspect_map_markers(banks, basic, dos, sysvars):
+    station = payload(4)
+    final = payload(29)
+    station_fields = bytes(station[address - 0x6000] for address in MARKER_FIELDS)
+    final_fields = bytes(final[address - 0x6000] for address in MARKER_FIELDS)
+    assert station_fields == bytes(32) + b'\x01' * 8
+    assert dos[0x3FEC:0x3FEE] == b'\xED\xA2'
+    dos_writes = Counter({('write', 0x3FEC, address, value): 1
+                          for address, value in zip(MARKER_FIELDS, final_fields, strict=True)})
+    # Наблюдаемые адреса попадают в последний пиксельный шаблон и начало
+    # атрибутного шаблона ряда 14, нумерация рядов начинается с нуля.
+    row = 14
+    row_start = 0x8004 + 439 * row + 4
+    bitmap = bytearray(final[0x247:0x27B])
+    attributes = bytearray(final[0x27D:0x294])
+    offset = screen_offset(row * 8 + 7)
+    for field, address in ((1, 0xC000), (14, 0x4010), (27, 0xC010), (40, 0x4020)):
+        bitmap[field:field + 2] = (address + offset).to_bytes(2, 'little')
+    attributes[5:7] = (0x5820 + 32 * row).to_bytes(2, 'little')
+    bitmap_start = row_start + 7 * 52
+    emitted = bitmap + attributes
+    assert all(bitmap_start <= address < bitmap_start + len(emitted) for address in MARKER_FIELDS)
+    expected_fields = {address: emitted[address - bitmap_start] for address in MARKER_FIELDS}
+    expected_writes = Counter({('write', 0x6214 if address - bitmap_start < 52 else 0x623A, address, value): 1
+                               for address, value in expected_fields.items()})
+    assert all(final[pc - 0x6000:pc - 0x6000 + 2] == b'\xED\xB0' for pc in (0x6058, 0x6214, 0x623A))
+    profiles = []
+    for variant in (0, 5):
+        fixture = Fixture(banks, memory_type=FinalSectorMemory, cpu_type=FinalCPU)
+        events = Counter()
+        install(fixture.sim, events, set(MARKER_FIELDS))
+        stages = {}
+
+        def checkpoint(name):
+            bank = fixture.memory.banks[2]
+            values = bytes(bank[address - 0x8000] for address in MARKER_FIELDS)
+            stages[name] = dict(values=values.hex(), accesses=[
+                dict(operation=operation, PC=pc, address=address, value=value, count=count)
+                for (operation, pc, address, value), count in sorted(events.items())])
+            if name == 'after_final_file':
+                assert values == final_fields
+                assert events == dos_writes
+            elif name == 'after_final_frames':
+                assert values == bytes(expected_fields.values())
+                assert Counter({key: count for key, count in events.items() if key[0] == 'write'}) == expected_writes
+                assert all((value == final[address - 0x6000] if pc == 0x6058 else
+                            pc in expected_fields and value == expected_fields[address])
+                           for mode, pc, address, value in events if mode == 'read')
+                assert all(events['read', 0x6058, address, value] == 1
+                           for address, value in zip(MARKER_FIELDS, final_fields, strict=True))
+                assert any(mode == 'read' and pc in expected_fields for mode, pc, _, _ in events)
+            else:
+                assert values == station_fields and not events
+            events.clear()
+
+        checkpoint('before_purchase')
+        prepare_purchase(fixture, sysvars, variant)
+        checkpoint('after_purchase')
+        outcome = play_final(fixture, basic, dos, marker_checkpoint=checkpoint)
+        profiles.append(dict(variant=variant, final_entry=outcome['returned_entry'], stages=stages))
+    return dict(passed=True, disk_sha256=sha256(DISK).hexdigest(), dos_rom_sha256=sha256(dos).hexdigest(),
+                fixed_bank=2, field_addresses=MARKER_FIELDS, profiles=profiles,
+                generated_display_row_zero_based=row,
+                prepared_purchase_context=True, original_dos_executed=True,
+                assembly_executed=False, native_execution=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dos_rom', type=Path)
+    parser.add_argument('--map-markers', action='store_true')
     args = parser.parse_args()
     check_sources()
     basic, dos, sysvars = model_rom_context(args.dos_rom)
@@ -197,6 +275,12 @@ def main():
     lang, music = payload(5), payload(10)
     banks[6][:len(lang)] = lang
     banks[3][0x1B00:0x1B00 + len(music)] = music
+    if args.map_markers:
+        report = inspect_map_markers(banks, basic, dos, sysvars)
+        path = ROOT / 'Tools/Disasm/Reports/MapMarkersArtifactFinalInspection.json'
+        path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+        print('Проверены восемь ключей и кодов до покупки, запуска и загрузки финала')
+        return
     profiles = []
     for variant in (0, 5):
         fixture = Fixture(banks, memory_type=FinalSectorMemory, cpu_type=FinalCPU)

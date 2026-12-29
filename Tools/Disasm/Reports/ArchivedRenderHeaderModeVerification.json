@@ -138,6 +138,412 @@
       }
     ]
   },
+  "archived_PAGE": {
+    "members": [
+      {
+        "file": "AWAKEN_D.SCL",
+        "packed_offset": 135734
+      },
+      {
+        "file": "CITY53.SCL",
+        "packed_offset": 206065
+      }
+    ],
+    "expanded_sha256": "788e39e25ebd16214695a62c4bf863ec6b7ec7568ddb7930f9a2bde1f1f78e9c",
+    "bytes_compared": 13626,
+    "origin": 49152,
+    "phase_producer": 53389,
+    "phase_addresses": [
+      36382,
+      36384
+    ],
+    "header": 62760,
+    "bit7_writer": 53481,
+    "queue_readers": [
+      53727,
+      53773
+    ],
+    "node_header_save": 53902,
+    "node_header_restore": 54134,
+    "bit0_tests": [
+      54232,
+      55944
+    ],
+    "verified_bytes": {
+      "53480": "C1 78 E680 2128F5 B6 77 CBB8",
+      "53727": "3A28F5 DDB601 FAF6D1 DD6E0A DD660B ED42",
+      "53773": "3A28F5 FDB601 FA28D2 FD6E0A FD660B ED42",
+      "53902": "2A28F5 E5 C33AD0",
+      "54134": "ED5328F5",
+      "54183": "2128F5 CDD5D3",
+      "54229": "2128F5 CB46 282D",
+      "55940": "FD2128F5 FDCB0046 2808"
+    },
+    "model_table": {
+      "pointer_table": 62720,
+      "selector_start": 53458,
+      "model_byte_offset_store": 53378,
+      "pointer_pairs": [
+        {
+          "index": 0,
+          "pointer": 61503,
+          "size": 109,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 47,
+          "current_preview_names": [
+            "Dominion",
+            "Karen"
+          ],
+          "current_pointer": 61795,
+          "packet_bytes": 147,
+          "groups": 11,
+          "primitives": 21
+        },
+        {
+          "index": 4,
+          "pointer": 61234,
+          "size": 120,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 23,
+          "current_preview_names": [
+            "Orsan"
+          ],
+          "current_pointer": 61526,
+          "packet_bytes": 160,
+          "groups": 5,
+          "primitives": 28
+        },
+        {
+          "index": 8,
+          "pointer": 61394,
+          "size": 96,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 19,
+          "current_preview_names": [
+            "Memfis"
+          ],
+          "current_pointer": 61686,
+          "packet_bytes": 109,
+          "groups": 4,
+          "primitives": 19
+        },
+        {
+          "index": 12,
+          "pointer": 61650,
+          "size": 109,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 23,
+          "current_preview_names": [
+            "Baros"
+          ],
+          "current_pointer": 61942,
+          "packet_bytes": 123,
+          "groups": 5,
+          "primitives": 21
+        },
+        {
+          "index": 16,
+          "pointer": 61773,
+          "size": 109,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 27,
+          "current_preview_names": [
+            "Firs"
+          ],
+          "current_pointer": 62065,
+          "packet_bytes": 79,
+          "groups": 6,
+          "primitives": 11
+        },
+        {
+          "index": 20,
+          "pointer": 61852,
+          "size": 109,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 35,
+          "current_preview_names": [
+            "Sofist"
+          ],
+          "current_pointer": 62144,
+          "packet_bytes": 127,
+          "groups": 8,
+          "primitives": 21
+        },
+        {
+          "index": 24,
+          "pointer": 62275,
+          "size": 109,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 19,
+          "current_preview_names": [
+            "Protos"
+          ],
+          "current_pointer": 62567,
+          "packet_bytes": 106,
+          "groups": 4,
+          "primitives": 18
+        },
+        {
+          "index": 28,
+          "pointer": 62087,
+          "size": 109,
+          "scale_flags": 3,
+          "vertex_group_prefix_bytes": 31,
+          "current_preview_names": [
+            "Algol"
+          ],
+          "current_pointer": 62379,
+          "packet_bytes": 188,
+          "groups": 7,
+          "primitives": 32
+        },
+        {
+          "index": 32,
+          "pointer": 61979,
+          "size": 109,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 23,
+          "current_preview_names": [
+            "Kridon"
+          ],
+          "current_pointer": 62271,
+          "packet_bytes": 108,
+          "groups": 5,
+          "primitives": 18
+        },
+        {
+          "index": 36,
+          "pointer": 62381,
+          "size": 109,
+          "scale_flags": 2,
+          "vertex_group_prefix_bytes": 31,
+          "current_preview_names": [
+            "Fervest"
+          ],
+          "current_pointer": 62673,
+          "packet_bytes": 176,
+          "groups": 7,
+          "primitives": 34
+        }
+      ],
+      "bit7_set_in_original_paired_headers": 0,
+      "current_preview_vertex_group_prefixes_all_matched": true,
+      "archive_model_faces_compared": true,
+      "contiguous_packet_bytes": 1323,
+      "archive_packet_file_range": [
+        12082,
+        13405
+      ],
+      "current_packet_file_range": [
+        12374,
+        13697
+      ],
+      "runtime_table_writers_exhausted": false
+    },
+    "current_upper_bits_global_semantics_proved": false
+  },
+  "archived_D3D": {
+    "archive": "ArchiveAwakenSources.zip",
+    "member": "awk6.trd",
+    "logical_size": 15978,
+    "different_bytes": 16,
+    "changed_calls": [
+      {
+        "PC": 57557,
+        "previous_target": 47870,
+        "current_target": 48392
+      },
+      {
+        "PC": 57596,
+        "previous_target": 42104,
+        "current_target": 41856
+      },
+      {
+        "PC": 57609,
+        "previous_target": 42086,
+        "current_target": 41838
+      },
+      {
+        "PC": 57620,
+        "previous_target": 42086,
+        "current_target": 41838
+      },
+      {
+        "PC": 57653,
+        "previous_target": 42120,
+        "current_target": 41872
+      },
+      {
+        "PC": 57656,
+        "previous_target": 43301,
+        "current_target": 43053
+      },
+      {
+        "PC": 57702,
+        "previous_target": 42120,
+        "current_target": 41872
+      },
+      {
+        "PC": 57709,
+        "previous_target": 43323,
+        "current_target": 43075
+      }
+    ],
+    "earlier_S3D": {
+      "file": "awk2.trd:S3D.C",
+      "sha256": "7d9371ca937e7867e47663880e1cc2a984cd5d3a7b9865bf012aab5a261d9687",
+      "table_source": 61300,
+      "copied_to": 27904,
+      "copied_bytes": 256,
+      "exact_model_packets": [
+        {
+          "name": "Kridon",
+          "pointer_offset": 0,
+          "older": 61452,
+          "current": 62271,
+          "header": [
+            109,
+            2
+          ],
+          "bytes": 108,
+          "groups": 5,
+          "primitives": 18
+        },
+        {
+          "name": "Fervest",
+          "pointer_offset": 4,
+          "older": 61854,
+          "current": 62673,
+          "header": [
+            109,
+            2
+          ],
+          "bytes": 176,
+          "groups": 7,
+          "primitives": 34
+        },
+        {
+          "name": "Protos",
+          "pointer_offset": 8,
+          "older": 61748,
+          "current": 62567,
+          "header": [
+            109,
+            2
+          ],
+          "bytes": 106,
+          "groups": 4,
+          "primitives": 18
+        },
+        {
+          "name": "Algol",
+          "pointer_offset": 12,
+          "older": 61560,
+          "current": 62379,
+          "header": [
+            109,
+            3
+          ],
+          "bytes": 188,
+          "groups": 7,
+          "primitives": 32
+        }
+      ],
+      "common_packet_bytes": 578,
+      "common_primitives": 102,
+      "header_consumer": 60700,
+      "tested_header_bit": 7,
+      "gate_cases": 2048,
+      "bit7_returns_before_scaling": true,
+      "clear_bit_stops_before_scaling": true,
+      "synthetic_header_bits_tested": true,
+      "original_selected_headers_have_bit7_clear": true,
+      "source_coordinate_update": {
+        "file": "awk4.trd:S3D.C",
+        "symbol": "Precord",
+        "line": 681,
+        "sha256": "4ebad3763d98f6412a7ba834ca0f72cf478157ad74bf03f8f8c60b2470bf3c1e",
+        "cases": 108,
+        "outcomes": {
+          "accepted": 24,
+          "out_of_bounds": 48,
+          "overflow": 36
+        },
+        "exact_record_bytes_checked": true,
+        "checked_reject_sites": [
+          60754,
+          60763,
+          60771,
+          60780,
+          60792,
+          60801,
+          60809,
+          60818,
+          60830,
+          60839,
+          60847,
+          60856
+        ]
+      },
+      "alternate_paths_and_authored_bit7_meaning_exhausted": false
+    },
+    "model_packets_identical": true
+  },
+  "current_ACTION_model_exponents": {
+    "model_payload_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+    "pointers": 128,
+    "primary_models": 95,
+    "additional_models": 7,
+    "exponent_counts": {
+      "1": 12,
+      "2": 46,
+      "3": 15,
+      "4": 7,
+      "5": 22
+    },
+    "bit7_set_in_physical_exponents": 0,
+    "header_read_into_H": 43738,
+    "direct_consumers": {
+      "31208": [
+        "SpawnAlternate",
+        "7C F5 CD80EB"
+      ],
+      "31778": [
+        "ScheduleSpawn",
+        "7C F5 CD80EB"
+      ],
+      "32396": [
+        "FinishSpawnRecord",
+        "7C FE04 3E02 2001 3D DD7725"
+      ],
+      "57782": [
+        "RenderSceneFrame",
+        "3E06 94 32C8E1 3232E2 326BE2"
+      ],
+      "58769": [
+        "PrepareRecordScale",
+        "3E06 94 21C800 329EE5"
+      ],
+      "59962": [
+        "PrepareLargeEffect",
+        "7C 08 DD6E00"
+      ],
+      "63215": [
+        "StartSmallRecordEffect",
+        "7C 08 DD6E00"
+      ]
+    },
+    "consumer_disk_payload_offsets": {
+      "31208": 7205,
+      "31778": 7775,
+      "32396": 8393,
+      "57782": 33206,
+      "58769": 34193,
+      "59962": 35386,
+      "63215": 38639
+    },
+    "computed_callers_and_runtime_writers_exhausted": false
+  },
   "current_header_address_scope": {
     "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
     "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",

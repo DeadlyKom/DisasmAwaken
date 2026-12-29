@@ -1,9 +1,9 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "a54e1cb4c6df22a49d0745976c00cfa066505ac73e88c0d9650fcab553232c59",
-  "sector_domain_helper_sha256": "ab64bdf0d18971762db752743a392f515d357a033bb634c4c3ef9334eb58596a",
-  "previous_catalogue_report_sha256": "ae288c42952e6be7b51622da71e83ee006fdca29ac48e24e8f6c554f8de81bd5",
+  "source_script_sha256": "d4a0851f05c30580cb6d3c917485a1f8dfdfbb27166f713a104e6ed745e4c114",
+  "sector_domain_helper_sha256": "8981cbabed5667752c8eb2b1f6ea1406379d90dc075db8145f9cb7f0ed9188a7",
+  "previous_catalogue_report_sha256": "7f0452d0e38b907d94bfe6ef98dec159974f62e2e3fd083dacdefd28e3433d56",
   "original_catalogue_and_preparatory_sequences_rechecked": true,
   "prepared_basic_system_word": 4610,
   "ROM_context_reexecuted": false,

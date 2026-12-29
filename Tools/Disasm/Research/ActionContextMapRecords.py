@@ -24,7 +24,8 @@ def render(action, station):
     lines = ['                module ' + MODULE,
              '                ; документация [средняя часть переносимого состояния](../../../Docs/ActionContextTail.md)',
              f'                assert $ == #{ORIGIN + START:04X}',
-             f'BeforeMap:      db #{action[START]:02X}'.ljust(80) + '; старший байт архивного DALNO, современный читатель неизвестен']
+             '                ; [перенос через #40CE](../../../Docs/SavedStateLayout.md#ненулевые-байты-при-гиперпереходе-и-стыковке), стоимость прыжка берётся из соседнего #9C8A',
+             f'BeforeMap:      db #{action[START]:02X}'.ljust(80) + '; старший байт архивного DALNO, при вылете получает байт станции #9909, самостоятельная роль неизвестна']
     differences = {}
     for name, begin, end, prefix in GROUPS:
         # Проверка общей схемы по соответствующим полям исходного STATIONF.
@@ -34,8 +35,12 @@ def render(action, station):
         position = begin
         compared = bytearray()
         lines.extend(('                ; -----------------------------------------',
-                      '                ; переносимая группа ' + name,
-                      f'                assert $ == #{ORIGIN + begin:04X}'))
+                      '                ; переносимая группа ' + name))
+        if name == 'MapAuxiliaryCodes':
+            lines.append('                ; [исходные коды и восстановление]'
+                         '(../../../Docs/AuxiliaryMapPoints.md#дисковые-коды-action-и-чтения-по-тем-же-адресам), '
+                         'в проверенном полёте сюда возвращаются коды станции')
+        lines.append(f'                assert $ == #{ORIGIN + begin:04X}')
         for index, (station_label, kind, arguments) in enumerate(records(station_source)):
             if position == end:
                 break

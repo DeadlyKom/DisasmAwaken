@@ -17,7 +17,7 @@ SITES = {
     0x6DF4: ('ResumeVisualEffect', 'other_structure_read', 'FrameHeight записи FVisualEffect'),
     0x790F: ('SpawnAlternate', 'write', 'нулевая инициализация шаблонного родителя класса 12'),
     0x7A61: ('SpawnAlternate', 'write', 'подстановка SpawnField11 без случайной добавки на этой ветви'),
-    0x7DE5: ('FinishSpawnRecord', 'write', 'параметр создаваемой записи из случайных масок и SpawnField11'),
+    0x7DE5: ('FinishSpawnRecord', 'write', 'значение SpawnField11, маски исключают вклад результата потока 12'),
     0x7E55: ('FinishSpawnRecord', 'write_in_locally_unreachable_block', 'константа 6E после несовместимых проверок классов 6 и 7'),
     0xE8EA: ('SpawnLinkedClass9Records', 'write', 'начальный параметр 28 создаваемой связанной записи'),
     0xF212: ('HandleLinkedTargetState', 'read', 'порог сравнения для выбора связанной атаки'),
@@ -255,6 +255,15 @@ def inspect():
             entry_and_index_pointer_contract_required=True))
     assert {row['pc'] for row in sites} == set(SITES)
     code = {row['address']: row for row in action['instructions']}
+    spawn_parameter_store = [code[pc] for pc in (
+        0x7DD8, 0x7DDB, 0x7DDC, 0x7DDE, 0x7DDF, 0x7DE0, 0x7DE2, 0x7DE3, 0x7DE5
+    )]
+    assert bytes.fromhex(' '.join(row['hex'] for row in spawn_parameter_store)) == bytes.fromhex(
+        'CD C6 EB 7D E6 55 6F 7C E6 2A A5 F6 20 DD 77 11'
+    )
+    low_mask = int(code[0x7DDC]['hex'][2:], 16)
+    high_mask = int(code[0x7DE0]['hex'][2:], 16)
+    assert low_mask & high_mask == 0
     guard = [code[pc] for pc in (0x7E42, 0x7E45, 0x7E47, 0x7E49, 0x7E4B)]
     # Проверка несовместимых последовательных условий без изменения A между сравнениями.
     assert [row['operation'] for row in guard] == [
@@ -337,6 +346,9 @@ def inspect():
                 original_state_terminator=255, object_quantity_addresses_disjoint=True,
                 normal_wrapper_entry_and_negative_terminator_preserved_required=True,
                 other_IY_inputs_corrupted_terminator_and_mid_entries_not_excluded=True)),
+        finish_spawn_parameter_store=dict(instructions=spawn_parameter_store,
+            low_mask=low_mask, high_mask=high_mask, mask_intersection=low_mask & high_mask,
+            original_parameter=0x20, parameter_operand=0x7DE4, random_result_affects_stored_byte=False),
         local_dead_store_guard=guard, local_dead_store_requires_same_A_equal_6_and_7=True,
         computed_cargo_quantity_read=dict(class_prefix=amount_prefix, amount_body=amount_body,
             kind_read_pc=0x73CD, quantity_read_pc=0x73D1, required_class=0x13,

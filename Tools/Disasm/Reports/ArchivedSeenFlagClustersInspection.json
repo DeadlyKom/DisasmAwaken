@@ -98,6 +98,38 @@
                     "profiles": 256
                   }
                 ]
+              },
+              "corner_write_gates": {
+                "block": 36432,
+                "entries": [
+                  {
+                    "offset": 1632,
+                    "x": 0,
+                    "y": 0,
+                    "code": "3a508ea7c0110000c3fac6"
+                  },
+                  {
+                    "offset": 1643,
+                    "x": 255,
+                    "y": 0,
+                    "code": "3a508ea7c011ff00c3fac6"
+                  },
+                  {
+                    "offset": 1654,
+                    "x": 0,
+                    "y": 95,
+                    "code": "3a508ea7c011005fc3fac6"
+                  },
+                  {
+                    "offset": 1665,
+                    "x": 255,
+                    "y": 95,
+                    "code": "3a508ea7c011ff5fc3fac6"
+                  }
+                ],
+                "shared_writer": 50938,
+                "profiles": 1024,
+                "shared_writer_executed": false
               }
             }
           ],
@@ -138,6 +170,38 @@
                     "profiles": 256
                   }
                 ]
+              },
+              "corner_write_gates": {
+                "block": 39215,
+                "entries": [
+                  {
+                    "offset": 26225,
+                    "x": 0,
+                    "y": 0,
+                    "code": "3a2f99a7c0110000c30bc7"
+                  },
+                  {
+                    "offset": 26236,
+                    "x": 255,
+                    "y": 0,
+                    "code": "3a2f99a7c011ff00c30bc7"
+                  },
+                  {
+                    "offset": 26247,
+                    "x": 0,
+                    "y": 95,
+                    "code": "3a2f99a7c011005fc30bc7"
+                  },
+                  {
+                    "offset": 26258,
+                    "x": 255,
+                    "y": 95,
+                    "code": "3a2f99a7c011ff5fc30bc7"
+                  }
+                ],
+                "shared_writer": 50955,
+                "profiles": 1024,
+                "shared_writer_executed": false
               }
             }
           ],
@@ -257,6 +321,38 @@
                     "profiles": 256
                   }
                 ]
+              },
+              "corner_write_gates": {
+                "block": 37167,
+                "entries": [
+                  {
+                    "offset": 34705,
+                    "x": 0,
+                    "y": 0,
+                    "code": "3a2f91a7c0110000c32be8"
+                  },
+                  {
+                    "offset": 34716,
+                    "x": 255,
+                    "y": 0,
+                    "code": "3a2f91a7c011ff00c32be8"
+                  },
+                  {
+                    "offset": 34727,
+                    "x": 0,
+                    "y": 95,
+                    "code": "3a2f91a7c011005fc32be8"
+                  },
+                  {
+                    "offset": 34738,
+                    "x": 255,
+                    "y": 95,
+                    "code": "3a2f91a7c011ff5fc32be8"
+                  }
+                ],
+                "shared_writer": 59435,
+                "profiles": 1024,
+                "shared_writer_executed": false
               }
             }
           ],
@@ -426,6 +522,38 @@
                     "profiles": 256
                   }
                 ]
+              },
+              "corner_write_gates": {
+                "block": 36432,
+                "entries": [
+                  {
+                    "offset": 1632,
+                    "x": 0,
+                    "y": 0,
+                    "code": "3a508ea7c0110000c3fac6"
+                  },
+                  {
+                    "offset": 1643,
+                    "x": 255,
+                    "y": 0,
+                    "code": "3a508ea7c011ff00c3fac6"
+                  },
+                  {
+                    "offset": 1654,
+                    "x": 0,
+                    "y": 95,
+                    "code": "3a508ea7c011005fc3fac6"
+                  },
+                  {
+                    "offset": 1665,
+                    "x": 255,
+                    "y": 95,
+                    "code": "3a508ea7c011ff5fc3fac6"
+                  }
+                ],
+                "shared_writer": 50938,
+                "profiles": 1024,
+                "shared_writer_executed": false
               }
             }
           ],
@@ -466,6 +594,38 @@
                     "profiles": 256
                   }
                 ]
+              },
+              "corner_write_gates": {
+                "block": 39215,
+                "entries": [
+                  {
+                    "offset": 26225,
+                    "x": 0,
+                    "y": 0,
+                    "code": "3a2f99a7c0110000c30bc7"
+                  },
+                  {
+                    "offset": 26236,
+                    "x": 255,
+                    "y": 0,
+                    "code": "3a2f99a7c011ff00c30bc7"
+                  },
+                  {
+                    "offset": 26247,
+                    "x": 0,
+                    "y": 95,
+                    "code": "3a2f99a7c011005fc30bc7"
+                  },
+                  {
+                    "offset": 26258,
+                    "x": 255,
+                    "y": 95,
+                    "code": "3a2f99a7c011ff5fc30bc7"
+                  }
+                ],
+                "shared_writer": 50955,
+                "profiles": 1024,
+                "shared_writer_executed": false
               }
             }
           ],
@@ -576,6 +736,806 @@
       3
     ]
   ],
+  "direct_corner_write_gates": [
+    {
+      "file": "awk5.trd:SP.C",
+      "sha256": "906e6d09858ad6a18d4e2b1afddafc0493e7b933daabd93e0544da91b0e66b04",
+      "block": 36143,
+      "entries": [
+        {
+          "offset": 26177,
+          "x": 0,
+          "y": 0,
+          "code": "3a2f8da7c0110000c3dbc6"
+        },
+        {
+          "offset": 26188,
+          "x": 255,
+          "y": 0,
+          "code": "3a2f8da7c011ff00c3dbc6"
+        },
+        {
+          "offset": 26199,
+          "x": 0,
+          "y": 95,
+          "code": "3a2f8da7c011005fc3dbc6"
+        },
+        {
+          "offset": 26210,
+          "x": 255,
+          "y": 95,
+          "code": "3a2f8da7c011ff5fc3dbc6"
+        }
+      ],
+      "shared_writer": 50907,
+      "profiles": 1024,
+      "shared_writer_executed": false
+    },
+    {
+      "file": "ACTION",
+      "sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+      "block": 52995,
+      "entries": [
+        {
+          "offset": 26177,
+          "x": 0,
+          "y": 0,
+          "code": "3a03cfa7c0110000c3dbc6"
+        },
+        {
+          "offset": 26188,
+          "x": 255,
+          "y": 0,
+          "code": "3a03cfa7c011ff00c3dbc6"
+        },
+        {
+          "offset": 26199,
+          "x": 0,
+          "y": 95,
+          "code": "3a03cfa7c011005fc3dbc6"
+        },
+        {
+          "offset": 26210,
+          "x": 255,
+          "y": 95,
+          "code": "3a03cfa7c011ff5fc3dbc6"
+        }
+      ],
+      "shared_writer": 50907,
+      "profiles": 1024,
+      "shared_writer_executed": false
+    },
+    {
+      "file": "3DPART",
+      "sha256": "43f2c3e1cfb9d7b233a36680dc5ce9120cf4ee1d2bf6a04f850b88db9b649d0a",
+      "block": 52995,
+      "entries": [
+        {
+          "offset": 1601,
+          "x": 0,
+          "y": 0,
+          "code": "3a03cfa7c0110000c3dbc6"
+        },
+        {
+          "offset": 1612,
+          "x": 255,
+          "y": 0,
+          "code": "3a03cfa7c011ff00c3dbc6"
+        },
+        {
+          "offset": 1623,
+          "x": 0,
+          "y": 95,
+          "code": "3a03cfa7c011005fc3dbc6"
+        },
+        {
+          "offset": 1634,
+          "x": 255,
+          "y": 95,
+          "code": "3a03cfa7c011ff5fc3dbc6"
+        }
+      ],
+      "shared_writer": 50907,
+      "profiles": 1024,
+      "shared_writer_executed": false
+    }
+  ],
+  "current_corner_requests": [
+    {
+      "slot": 6,
+      "seen": 49743,
+      "block_code": 49744,
+      "requests": [
+        {
+          "bit": 0,
+          "bit_pc": 57854,
+          "branch_pc": 57856,
+          "destination": 59349,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 57880,
+          "branch_pc": 57882,
+          "destination": 59338,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 57906,
+          "branch_pc": 57908,
+          "destination": 59327,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 57932,
+          "branch_pc": 57934,
+          "destination": 59316,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 58252,
+          "branch_pc": 58256,
+          "destination": 59349,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 58287,
+          "branch_pc": 58291,
+          "destination": 59349,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 58306,
+          "branch_pc": 58308,
+          "destination": 59349,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 58356,
+          "branch_pc": 58360,
+          "destination": 59349,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 58381,
+          "branch_pc": 58385,
+          "destination": 59338,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 58418,
+          "branch_pc": 58420,
+          "destination": 59338,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 58448,
+          "branch_pc": 58452,
+          "destination": 59338,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 58479,
+          "branch_pc": 58483,
+          "destination": 59338,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 58613,
+          "branch_pc": 58617,
+          "destination": 59327,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 58629,
+          "branch_pc": 58631,
+          "destination": 59327,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 58673,
+          "branch_pc": 58677,
+          "destination": 59327,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 58710,
+          "branch_pc": 58714,
+          "destination": 59327,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 58742,
+          "branch_pc": 58746,
+          "destination": 59316,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 58770,
+          "branch_pc": 58774,
+          "destination": 59316,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 58829,
+          "branch_pc": 58833,
+          "destination": 59316,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 58842,
+          "branch_pc": 58844,
+          "destination": 59316,
+          "operation": "JP NZ"
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "seen": 56889,
+      "block_code": 56890,
+      "requests": [
+        {
+          "bit": 0,
+          "bit_pc": 54520,
+          "branch_pc": 54522,
+          "destination": 56017,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 54546,
+          "branch_pc": 54548,
+          "destination": 56006,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 54572,
+          "branch_pc": 54574,
+          "destination": 55995,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 54598,
+          "branch_pc": 54600,
+          "destination": 55984,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 54918,
+          "branch_pc": 54922,
+          "destination": 56017,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 54953,
+          "branch_pc": 54957,
+          "destination": 56017,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 54972,
+          "branch_pc": 54974,
+          "destination": 56017,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 55022,
+          "branch_pc": 55026,
+          "destination": 56017,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 55047,
+          "branch_pc": 55051,
+          "destination": 56006,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 55084,
+          "branch_pc": 55086,
+          "destination": 56006,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 55114,
+          "branch_pc": 55118,
+          "destination": 56006,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 55145,
+          "branch_pc": 55149,
+          "destination": 56006,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 55279,
+          "branch_pc": 55283,
+          "destination": 55995,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 55295,
+          "branch_pc": 55297,
+          "destination": 55995,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 55339,
+          "branch_pc": 55343,
+          "destination": 55995,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 55376,
+          "branch_pc": 55380,
+          "destination": 55995,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 55408,
+          "branch_pc": 55412,
+          "destination": 55984,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 55436,
+          "branch_pc": 55440,
+          "destination": 55984,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 55495,
+          "branch_pc": 55499,
+          "destination": 55984,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 55508,
+          "branch_pc": 55510,
+          "destination": 55984,
+          "operation": "JP NZ"
+        }
+      ]
+    },
+    {
+      "slot": 17,
+      "seen": 52999,
+      "block_code": 52995,
+      "requests": [
+        {
+          "bit": 0,
+          "bit_pc": 49293,
+          "branch_pc": 49295,
+          "destination": 50786,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49319,
+          "branch_pc": 49321,
+          "destination": 50775,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 49345,
+          "branch_pc": 49347,
+          "destination": 50764,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 49371,
+          "branch_pc": 49373,
+          "destination": 50753,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 49691,
+          "branch_pc": 49695,
+          "destination": 50786,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 49726,
+          "branch_pc": 49730,
+          "destination": 50786,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 49745,
+          "branch_pc": 49747,
+          "destination": 50786,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 49795,
+          "branch_pc": 49799,
+          "destination": 50786,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49820,
+          "branch_pc": 49824,
+          "destination": 50775,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49857,
+          "branch_pc": 49859,
+          "destination": 50775,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49887,
+          "branch_pc": 49891,
+          "destination": 50775,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49918,
+          "branch_pc": 49922,
+          "destination": 50775,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 50052,
+          "branch_pc": 50056,
+          "destination": 50764,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 50068,
+          "branch_pc": 50070,
+          "destination": 50764,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 50112,
+          "branch_pc": 50116,
+          "destination": 50764,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 50149,
+          "branch_pc": 50153,
+          "destination": 50764,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 50181,
+          "branch_pc": 50185,
+          "destination": 50753,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 50209,
+          "branch_pc": 50213,
+          "destination": 50753,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 50268,
+          "branch_pc": 50272,
+          "destination": 50753,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 50281,
+          "branch_pc": 50283,
+          "destination": 50753,
+          "operation": "JP NZ"
+        }
+      ]
+    },
+    {
+      "slot": 19,
+      "seen": 52999,
+      "block_code": 52995,
+      "requests": [
+        {
+          "bit": 0,
+          "bit_pc": 49293,
+          "branch_pc": 49295,
+          "destination": 50786,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49319,
+          "branch_pc": 49321,
+          "destination": 50775,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 49345,
+          "branch_pc": 49347,
+          "destination": 50764,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 49371,
+          "branch_pc": 49373,
+          "destination": 50753,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 49691,
+          "branch_pc": 49695,
+          "destination": 50786,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 49726,
+          "branch_pc": 49730,
+          "destination": 50786,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 49745,
+          "branch_pc": 49747,
+          "destination": 50786,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 0,
+          "bit_pc": 49795,
+          "branch_pc": 49799,
+          "destination": 50786,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49820,
+          "branch_pc": 49824,
+          "destination": 50775,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49857,
+          "branch_pc": 49859,
+          "destination": 50775,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49887,
+          "branch_pc": 49891,
+          "destination": 50775,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 1,
+          "bit_pc": 49918,
+          "branch_pc": 49922,
+          "destination": 50775,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 50052,
+          "branch_pc": 50056,
+          "destination": 50764,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 50068,
+          "branch_pc": 50070,
+          "destination": 50764,
+          "operation": "JP NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 50112,
+          "branch_pc": 50116,
+          "destination": 50764,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 2,
+          "bit_pc": 50149,
+          "branch_pc": 50153,
+          "destination": 50764,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 50181,
+          "branch_pc": 50185,
+          "destination": 50753,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 50209,
+          "branch_pc": 50213,
+          "destination": 50753,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 50268,
+          "branch_pc": 50272,
+          "destination": 50753,
+          "operation": "CALL NZ"
+        },
+        {
+          "bit": 3,
+          "bit_pc": 50281,
+          "branch_pc": 50283,
+          "destination": 50753,
+          "operation": "JP NZ"
+        }
+      ]
+    }
+  ],
+  "direct_s3d_comparison": {
+    "entries": [
+      {
+        "file": "awk2.trd:S3D.C",
+        "original_sha256": "7d9371ca937e7867e47663880e1cc2a984cd5d3a7b9865bf012aab5a261d9687",
+        "seen": 49743,
+        "BIT_SET_addresses": [
+          56663,
+          56689,
+          56715,
+          56741,
+          57061,
+          57096,
+          57115,
+          57165,
+          57190,
+          57227,
+          57257,
+          57288,
+          57422,
+          57438,
+          57482,
+          57519,
+          57551,
+          57579,
+          57638,
+          57651
+        ],
+        "literal_byte_clear": 56532,
+        "entry_initialization": {
+          "block": 49744,
+          "size": 49707,
+          "first_code": 49712,
+          "entries": [
+            {
+              "kind": "polygon",
+              "offset": 7373,
+              "bytes": "af3250c2322bc2324fc2",
+              "following": "e5783d85",
+              "profiles": 256
+            },
+            {
+              "kind": "single_edge",
+              "offset": 9744,
+              "bytes": "3e013250c2",
+              "following": "3a30c2fef0",
+              "profiles": 256
+            }
+          ]
+        }
+      },
+      {
+        "file": "Awakenv02:D3D",
+        "original_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+        "seen": 49743,
+        "BIT_SET_addresses": [
+          57851,
+          57877,
+          57903,
+          57929,
+          58249,
+          58284,
+          58303,
+          58353,
+          58378,
+          58415,
+          58445,
+          58476,
+          58610,
+          58626,
+          58670,
+          58707,
+          58739,
+          58767,
+          58826,
+          58839
+        ],
+        "literal_byte_clear": 57720,
+        "entry_initialization": {
+          "block": 49744,
+          "size": 49707,
+          "first_code": 49712,
+          "entries": [
+            {
+              "kind": "polygon",
+              "offset": 8561,
+              "bytes": "af3250c2322bc2324fc2",
+              "following": "e5783d85",
+              "profiles": 256
+            },
+            {
+              "kind": "single_edge",
+              "offset": 10934,
+              "bytes": "3e013250c2",
+              "following": "3a30c2fef0",
+              "profiles": 256
+            }
+          ]
+        }
+      }
+    ],
+    "matched_BIT_SET_pairs": 20,
+    "relocation_delta": 1188,
+    "both_direct_prefixes_checked_for_all_initial_values": true,
+    "independent_high_nibble_use_proved": false
+  },
   "current_signatures": [
     {
       "slot": 6,

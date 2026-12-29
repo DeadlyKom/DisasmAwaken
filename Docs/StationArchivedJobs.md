@@ -75,6 +75,26 @@
 [Писатель вступления](../Source/Intro/InitializeLookupEffect.asm) ·
 [Проверка загрузки STATIONF](../Tools/Disasm/Reports/BootBankFileReadsVerification.json)
 
+## Принятие и расторжение в Awakenv02
+
+В модели после исходной загрузки через ROM мышь принимает задание
+на кадре 8 и расторгает его на кадре 17. На обоих кадрах
+[ProcessMissionAction](../Source/Station/ProcessMissionAction.asm)
+читает ключ отдельного предложения по `#98B0` командой по `#6EBC`.
+При принятии команда по `#6EE1` читает пару с требуемым тоннажем
+из `#98BE`. При расторжении байт тоннажа читает команда по `#6F65`,
+а [GenerateMissionOffer](../Source/Station/GenerateMissionOffer.asm)
+читает ключ по `#98B0/#98B2` и требуемый тоннаж по `#98BE`.
+
+За все 22 наблюдаемых кадра у десяти записей JLIST нет чтений
+или записей ни через `#9762..#9801`, ни через соответствующее
+верхнее окно банка 2 `#D762..#D801`. Все 160 байтов до и после
+цикла совпали с исходным STATIONF. Это устанавливает, какое
+предложение обслуживает проверенная последовательность действий.
+Иные способы обращения к JLIST этим сценарием не исключены.
+[Сценарий, режим `--archived-jobs`](../Tools/Disasm/Research/CheckMissionMouseCycle.py) ·
+[Отчёт](../Tools/Disasm/Reports/MissionMouseArchivedJobsVerification.json)
+
 ## Младший байт второго слова срока в STAT.C
 
 [Модель](../Tools/Disasm/Research/CheckArchivedJobDeadlineByte.py)

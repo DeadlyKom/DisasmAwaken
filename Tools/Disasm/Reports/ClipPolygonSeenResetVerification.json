@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "entry": 49152,
+  "first_seen_write": 49159,
+  "first_edge_jump": 49264,
+  "original_bytes_loaded_from_slots": [
+    17,
+    19
+  ],
+  "overlay_sha256": "43f2c3e1cfb9d7b233a36680dc5ce9120cf4ee1d2bf6a04f850b88db9b649d0a",
+  "shape_count": 8,
+  "comparisons": {
+    "ACTION": 2048,
+    "3DPART": 2048
+  },
+  "initial_seen_values": 256,
+  "outputs_by_final_seen_flags": {
+    "0": 3,
+    "8": 1,
+    "4": 1,
+    "2": 1,
+    "1": 1,
+    "15": 1
+  },
+  "entire_paths_registers_RAM_and_write_order_equal": true,
+  "overlay_loader_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false
+}

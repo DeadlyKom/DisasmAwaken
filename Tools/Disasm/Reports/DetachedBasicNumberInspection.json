@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "physical_images": 12,
+  "number_matches": [
+    {
+      "image": "Awakenv02.trd",
+      "offset": 74116,
+      "slot": 3,
+      "name": " AWAKEN B",
+      "file_offset": 132,
+      "logical_length": 119,
+      "previous_byte": 128,
+      "following_byte": 128,
+      "context_hex": "aa140075636b22ca32300d8031353631360e0000003d000d80ca"
+    },
+    {
+      "image": "Awakenv02.trd",
+      "offset": 553764,
+      "slot": 44,
+      "name": "MK-II.d2B",
+      "file_offset": 36,
+      "logical_length": 28,
+      "previous_byte": 128,
+      "following_byte": 128,
+      "context_hex": "4e22af0d80aa00006b220d8031353631360e0000003d000d800d"
+    },
+    {
+      "image": "AWAK_SDC.SCL",
+      "offset": 533,
+      "slot": 0,
+      "name": "_awaken_B",
+      "file_offset": 132,
+      "logical_length": 119,
+      "previous_byte": 128,
+      "following_byte": 128,
+      "context_hex": "aa140075636b22ca32300d8031353631360e0000003d000d80ca"
+    },
+    {
+      "image": "awk2.trd",
+      "offset": 78748,
+      "slot": 7,
+      "name": "HC_v2_61B",
+      "file_offset": 156,
+      "logical_length": 142,
+      "previous_byte": 128,
+      "following_byte": 128,
+      "context_hex": "00004152444655434b220d8031353631360e0000003d000d800d"
+    },
+    {
+      "image": "SPACE.SCL",
+      "offset": 171,
+      "slot": 0,
+      "name": "SPACE   B",
+      "file_offset": 78,
+      "logical_length": 57,
+      "previous_byte": 128,
+      "following_byte": 13,
+      "context_hex": "0d80b0223135363136220d8031353631360e0000003d000d0d78"
+    },
+    {
+      "image": "MKDEMO2.SCL",
+      "offset": 195895,
+      "slot": 14,
+      "name": "MK-II.d2B",
+      "file_offset": 36,
+      "logical_length": 28,
+      "previous_byte": 128,
+      "following_byte": 128,
+      "context_hex": "4e22af0d80aa00006b220d8031353631360e0000003d000d800d"
+    }
+  ],
+  "line_suffix_matches": [
+    {
+      "image": "Awakenv02.trd",
+      "offset": 74107,
+      "slot": 3,
+      "name": " AWAKEN B",
+      "file_offset": 123,
+      "logical_length": 119,
+      "previous_byte": 0,
+      "following_byte": 128,
+      "context_hex": "330e0000415d000d80aa140075636b22ca32300d8031"
+    },
+    {
+      "image": "AWAK_SDC.SCL",
+      "offset": 524,
+      "slot": 0,
+      "name": "_awaken_B",
+      "file_offset": 123,
+      "logical_length": 119,
+      "previous_byte": 0,
+      "following_byte": 128,
+      "context_hex": "330e0000415d000d80aa140075636b22ca32300d8031"
+    }
+  ],
+  "matching_MK2_sector_sha256": "db12e96a418d88c9f93a99b5a0bc6b49725b128d3765370e8123b9a00284e591",
+  "original_line_and_command_established": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

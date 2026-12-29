@@ -12,6 +12,1913 @@
   "tail_bytes": 4,
   "following_label": "TRASH",
   "following_start": 55482,
+  "original_pointer_reader_trace": {
+    "physical_bank": 4,
+    "original_even_pointer_count": 128,
+    "CPU_calls": 256,
+    "read_ranges": [
+      {
+        "index": 0,
+        "pointer": 49152,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 0,
+        "pointer": 49152,
+        "routine": "copy",
+        "read_bytes": 64,
+        "read_operations": 80
+      },
+      {
+        "index": 2,
+        "pointer": 49216,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 2,
+        "pointer": 49216,
+        "routine": "copy",
+        "read_bytes": 101,
+        "read_operations": 125
+      },
+      {
+        "index": 4,
+        "pointer": 49745,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 4,
+        "pointer": 49745,
+        "routine": "copy",
+        "read_bytes": 32,
+        "read_operations": 41
+      },
+      {
+        "index": 6,
+        "pointer": 49777,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 6,
+        "pointer": 49777,
+        "routine": "copy",
+        "read_bytes": 77,
+        "read_operations": 96
+      },
+      {
+        "index": 8,
+        "pointer": 52459,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 8,
+        "pointer": 52459,
+        "routine": "copy",
+        "read_bytes": 37,
+        "read_operations": 47
+      },
+      {
+        "index": 10,
+        "pointer": 52496,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 10,
+        "pointer": 52496,
+        "routine": "copy",
+        "read_bytes": 123,
+        "read_operations": 153
+      },
+      {
+        "index": 12,
+        "pointer": 52204,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 12,
+        "pointer": 52204,
+        "routine": "copy",
+        "read_bytes": 37,
+        "read_operations": 47
+      },
+      {
+        "index": 14,
+        "pointer": 52241,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 14,
+        "pointer": 52241,
+        "routine": "copy",
+        "read_bytes": 108,
+        "read_operations": 135
+      },
+      {
+        "index": 16,
+        "pointer": 51671,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 16,
+        "pointer": 51671,
+        "routine": "copy",
+        "read_bytes": 32,
+        "read_operations": 41
+      },
+      {
+        "index": 18,
+        "pointer": 51703,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 18,
+        "pointer": 51703,
+        "routine": "copy",
+        "read_bytes": 73,
+        "read_operations": 92
+      },
+      {
+        "index": 20,
+        "pointer": 51950,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 20,
+        "pointer": 51950,
+        "routine": "copy",
+        "read_bytes": 37,
+        "read_operations": 47
+      },
+      {
+        "index": 22,
+        "pointer": 51987,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 22,
+        "pointer": 51987,
+        "routine": "copy",
+        "read_bytes": 63,
+        "read_operations": 80
+      },
+      {
+        "index": 24,
+        "pointer": 52349,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 24,
+        "pointer": 52349,
+        "routine": "copy",
+        "read_bytes": 40,
+        "read_operations": 51
+      },
+      {
+        "index": 26,
+        "pointer": 52389,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 26,
+        "pointer": 52389,
+        "routine": "copy",
+        "read_bytes": 70,
+        "read_operations": 87
+      },
+      {
+        "index": 28,
+        "pointer": 49317,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 28,
+        "pointer": 49317,
+        "routine": "copy",
+        "read_bytes": 39,
+        "read_operations": 49
+      },
+      {
+        "index": 30,
+        "pointer": 49356,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 30,
+        "pointer": 49356,
+        "routine": "copy",
+        "read_bytes": 116,
+        "read_operations": 143
+      },
+      {
+        "index": 32,
+        "pointer": 50260,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 32,
+        "pointer": 50260,
+        "routine": "copy",
+        "read_bytes": 94,
+        "read_operations": 116
+      },
+      {
+        "index": 34,
+        "pointer": 50354,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 34,
+        "pointer": 50354,
+        "routine": "copy",
+        "read_bytes": 157,
+        "read_operations": 192
+      },
+      {
+        "index": 36,
+        "pointer": 51269,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 36,
+        "pointer": 51269,
+        "routine": "copy",
+        "read_bytes": 91,
+        "read_operations": 113
+      },
+      {
+        "index": 38,
+        "pointer": 51360,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 38,
+        "pointer": 51360,
+        "routine": "copy",
+        "read_bytes": 149,
+        "read_operations": 184
+      },
+      {
+        "index": 40,
+        "pointer": 52050,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 40,
+        "pointer": 52050,
+        "routine": "copy",
+        "read_bytes": 40,
+        "read_operations": 51
+      },
+      {
+        "index": 42,
+        "pointer": 52090,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 42,
+        "pointer": 52090,
+        "routine": "copy",
+        "read_bytes": 114,
+        "read_operations": 143
+      },
+      {
+        "index": 44,
+        "pointer": 53507,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 44,
+        "pointer": 53507,
+        "routine": "copy",
+        "read_bytes": 77,
+        "read_operations": 94
+      },
+      {
+        "index": 46,
+        "pointer": 53584,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 46,
+        "pointer": 53584,
+        "routine": "copy",
+        "read_bytes": 112,
+        "read_operations": 137
+      },
+      {
+        "index": 48,
+        "pointer": 50094,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 48,
+        "pointer": 50094,
+        "routine": "copy",
+        "read_bytes": 67,
+        "read_operations": 84
+      },
+      {
+        "index": 50,
+        "pointer": 50161,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 50,
+        "pointer": 50161,
+        "routine": "copy",
+        "read_bytes": 99,
+        "read_operations": 124
+      },
+      {
+        "index": 52,
+        "pointer": 50690,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 52,
+        "pointer": 50690,
+        "routine": "copy",
+        "read_bytes": 77,
+        "read_operations": 96
+      },
+      {
+        "index": 54,
+        "pointer": 50767,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 54,
+        "pointer": 50767,
+        "routine": "copy",
+        "read_bytes": 155,
+        "read_operations": 190
+      },
+      {
+        "index": 56,
+        "pointer": 52619,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 56,
+        "pointer": 52619,
+        "routine": "copy",
+        "read_bytes": 62,
+        "read_operations": 78
+      },
+      {
+        "index": 58,
+        "pointer": 52681,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 58,
+        "pointer": 52681,
+        "routine": "copy",
+        "read_bytes": 109,
+        "read_operations": 136
+      },
+      {
+        "index": 60,
+        "pointer": 52790,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 60,
+        "pointer": 52790,
+        "routine": "copy",
+        "read_bytes": 76,
+        "read_operations": 94
+      },
+      {
+        "index": 62,
+        "pointer": 52866,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 62,
+        "pointer": 52866,
+        "routine": "copy",
+        "read_bytes": 115,
+        "read_operations": 144
+      },
+      {
+        "index": 64,
+        "pointer": 49472,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 64,
+        "pointer": 49472,
+        "routine": "copy",
+        "read_bytes": 39,
+        "read_operations": 49
+      },
+      {
+        "index": 66,
+        "pointer": 49511,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 66,
+        "pointer": 49511,
+        "routine": "copy",
+        "read_bytes": 123,
+        "read_operations": 151
+      },
+      {
+        "index": 68,
+        "pointer": 49634,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 68,
+        "pointer": 49634,
+        "routine": "copy",
+        "read_bytes": 32,
+        "read_operations": 41
+      },
+      {
+        "index": 70,
+        "pointer": 49666,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 70,
+        "pointer": 49666,
+        "routine": "copy",
+        "read_bytes": 79,
+        "read_operations": 98
+      },
+      {
+        "index": 72,
+        "pointer": 50511,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 72,
+        "pointer": 50511,
+        "routine": "copy",
+        "read_bytes": 32,
+        "read_operations": 41
+      },
+      {
+        "index": 74,
+        "pointer": 50543,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 74,
+        "pointer": 50543,
+        "routine": "copy",
+        "read_bytes": 147,
+        "read_operations": 181
+      },
+      {
+        "index": 76,
+        "pointer": 51085,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 76,
+        "pointer": 51085,
+        "routine": "copy",
+        "read_bytes": 57,
+        "read_operations": 70
+      },
+      {
+        "index": 78,
+        "pointer": 51142,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 78,
+        "pointer": 51142,
+        "routine": "copy",
+        "read_bytes": 127,
+        "read_operations": 158
+      },
+      {
+        "index": 80,
+        "pointer": 54915,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 80,
+        "pointer": 54915,
+        "routine": "copy",
+        "read_bytes": 93,
+        "read_operations": 114
+      },
+      {
+        "index": 82,
+        "pointer": 55008,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 82,
+        "pointer": 55008,
+        "routine": "copy",
+        "read_bytes": 160,
+        "read_operations": 195
+      },
+      {
+        "index": 84,
+        "pointer": 55168,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 84,
+        "pointer": 55168,
+        "routine": "copy",
+        "read_bytes": 95,
+        "read_operations": 116
+      },
+      {
+        "index": 86,
+        "pointer": 55263,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 86,
+        "pointer": 55263,
+        "routine": "copy",
+        "read_bytes": 109,
+        "read_operations": 134
+      },
+      {
+        "index": 88,
+        "pointer": 53696,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 88,
+        "pointer": 53696,
+        "routine": "copy",
+        "read_bytes": 57,
+        "read_operations": 72
+      },
+      {
+        "index": 90,
+        "pointer": 53753,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 90,
+        "pointer": 53753,
+        "routine": "copy",
+        "read_bytes": 91,
+        "read_operations": 113
+      },
+      {
+        "index": 92,
+        "pointer": 53844,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 92,
+        "pointer": 53844,
+        "routine": "copy",
+        "read_bytes": 54,
+        "read_operations": 67
+      },
+      {
+        "index": 94,
+        "pointer": 53898,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 94,
+        "pointer": 53898,
+        "routine": "copy",
+        "read_bytes": 126,
+        "read_operations": 156
+      },
+      {
+        "index": 96,
+        "pointer": 54168,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 96,
+        "pointer": 54168,
+        "routine": "copy",
+        "read_bytes": 61,
+        "read_operations": 76
+      },
+      {
+        "index": 98,
+        "pointer": 54229,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 98,
+        "pointer": 54229,
+        "routine": "copy",
+        "read_bytes": 164,
+        "read_operations": 201
+      },
+      {
+        "index": 100,
+        "pointer": 54393,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 100,
+        "pointer": 54393,
+        "routine": "copy",
+        "read_bytes": 69,
+        "read_operations": 86
+      },
+      {
+        "index": 102,
+        "pointer": 54462,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 102,
+        "pointer": 54462,
+        "routine": "copy",
+        "read_bytes": 140,
+        "read_operations": 172
+      },
+      {
+        "index": 104,
+        "pointer": 54754,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 104,
+        "pointer": 54754,
+        "routine": "copy",
+        "read_bytes": 64,
+        "read_operations": 81
+      },
+      {
+        "index": 106,
+        "pointer": 54818,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 106,
+        "pointer": 54818,
+        "routine": "copy",
+        "read_bytes": 97,
+        "read_operations": 122
+      },
+      {
+        "index": 108,
+        "pointer": 54602,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 108,
+        "pointer": 54602,
+        "routine": "copy",
+        "read_bytes": 52,
+        "read_operations": 66
+      },
+      {
+        "index": 110,
+        "pointer": 54654,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 110,
+        "pointer": 54654,
+        "routine": "copy",
+        "read_bytes": 100,
+        "read_operations": 126
+      },
+      {
+        "index": 112,
+        "pointer": 55838,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 112,
+        "pointer": 55838,
+        "routine": "copy",
+        "read_bytes": 77,
+        "read_operations": 97
+      },
+      {
+        "index": 114,
+        "pointer": 55915,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 114,
+        "pointer": 55915,
+        "routine": "copy",
+        "read_bytes": 63,
+        "read_operations": 79
+      },
+      {
+        "index": 116,
+        "pointer": 54024,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 116,
+        "pointer": 54024,
+        "routine": "copy",
+        "read_bytes": 144,
+        "read_operations": 178
+      },
+      {
+        "index": 118,
+        "pointer": 54024,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 118,
+        "pointer": 54024,
+        "routine": "copy",
+        "read_bytes": 144,
+        "read_operations": 178
+      },
+      {
+        "index": 120,
+        "pointer": 49854,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 120,
+        "pointer": 49854,
+        "routine": "copy",
+        "read_bytes": 107,
+        "read_operations": 133
+      },
+      {
+        "index": 122,
+        "pointer": 49961,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 122,
+        "pointer": 49961,
+        "routine": "copy",
+        "read_bytes": 133,
+        "read_operations": 166
+      },
+      {
+        "index": 124,
+        "pointer": 50922,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 124,
+        "pointer": 50922,
+        "routine": "copy",
+        "read_bytes": 163,
+        "read_operations": 202
+      },
+      {
+        "index": 126,
+        "pointer": 50922,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 126,
+        "pointer": 50922,
+        "routine": "copy",
+        "read_bytes": 163,
+        "read_operations": 202
+      },
+      {
+        "index": 128,
+        "pointer": 51509,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 128,
+        "pointer": 51509,
+        "routine": "copy",
+        "read_bytes": 162,
+        "read_operations": 200
+      },
+      {
+        "index": 130,
+        "pointer": 51509,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 130,
+        "pointer": 51509,
+        "routine": "copy",
+        "read_bytes": 162,
+        "read_operations": 200
+      },
+      {
+        "index": 132,
+        "pointer": 51776,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 132,
+        "pointer": 51776,
+        "routine": "copy",
+        "read_bytes": 174,
+        "read_operations": 214
+      },
+      {
+        "index": 134,
+        "pointer": 51776,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 134,
+        "pointer": 51776,
+        "routine": "copy",
+        "read_bytes": 174,
+        "read_operations": 214
+      },
+      {
+        "index": 136,
+        "pointer": 52981,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 136,
+        "pointer": 52981,
+        "routine": "copy",
+        "read_bytes": 28,
+        "read_operations": 35
+      },
+      {
+        "index": 138,
+        "pointer": 53009,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 138,
+        "pointer": 53009,
+        "routine": "copy",
+        "read_bytes": 80,
+        "read_operations": 99
+      },
+      {
+        "index": 140,
+        "pointer": 52981,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 140,
+        "pointer": 52981,
+        "routine": "copy",
+        "read_bytes": 28,
+        "read_operations": 35
+      },
+      {
+        "index": 142,
+        "pointer": 53089,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 142,
+        "pointer": 53089,
+        "routine": "copy",
+        "read_bytes": 65,
+        "read_operations": 79
+      },
+      {
+        "index": 144,
+        "pointer": 55396,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 144,
+        "pointer": 55396,
+        "routine": "copy",
+        "read_bytes": 78,
+        "read_operations": 97
+      },
+      {
+        "index": 146,
+        "pointer": 55396,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 146,
+        "pointer": 55396,
+        "routine": "copy",
+        "read_bytes": 78,
+        "read_operations": 97
+      },
+      {
+        "index": 148,
+        "pointer": 53385,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 148,
+        "pointer": 53385,
+        "routine": "copy",
+        "read_bytes": 82,
+        "read_operations": 100
+      },
+      {
+        "index": 150,
+        "pointer": 53385,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 150,
+        "pointer": 53385,
+        "routine": "copy",
+        "read_bytes": 82,
+        "read_operations": 100
+      },
+      {
+        "index": 152,
+        "pointer": 55506,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 152,
+        "pointer": 55506,
+        "routine": "copy",
+        "read_bytes": 94,
+        "read_operations": 113
+      },
+      {
+        "index": 154,
+        "pointer": 55506,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 154,
+        "pointer": 55506,
+        "routine": "copy",
+        "read_bytes": 94,
+        "read_operations": 113
+      },
+      {
+        "index": 156,
+        "pointer": 53237,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 156,
+        "pointer": 53237,
+        "routine": "copy",
+        "read_bytes": 82,
+        "read_operations": 100
+      },
+      {
+        "index": 158,
+        "pointer": 53237,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 158,
+        "pointer": 53237,
+        "routine": "copy",
+        "read_bytes": 82,
+        "read_operations": 100
+      },
+      {
+        "index": 160,
+        "pointer": 53467,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 160,
+        "pointer": 53467,
+        "routine": "copy",
+        "read_bytes": 40,
+        "read_operations": 51
+      },
+      {
+        "index": 162,
+        "pointer": 53467,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 162,
+        "pointer": 53467,
+        "routine": "copy",
+        "read_bytes": 40,
+        "read_operations": 51
+      },
+      {
+        "index": 164,
+        "pointer": 53319,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 164,
+        "pointer": 53319,
+        "routine": "copy",
+        "read_bytes": 66,
+        "read_operations": 83
+      },
+      {
+        "index": 166,
+        "pointer": 53319,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 166,
+        "pointer": 53319,
+        "routine": "copy",
+        "read_bytes": 66,
+        "read_operations": 83
+      },
+      {
+        "index": 168,
+        "pointer": 53154,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 168,
+        "pointer": 53154,
+        "routine": "copy",
+        "read_bytes": 83,
+        "read_operations": 105
+      },
+      {
+        "index": 170,
+        "pointer": 53154,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 170,
+        "pointer": 53154,
+        "routine": "copy",
+        "read_bytes": 83,
+        "read_operations": 105
+      },
+      {
+        "index": 172,
+        "pointer": 55600,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 172,
+        "pointer": 55600,
+        "routine": "copy",
+        "read_bytes": 120,
+        "read_operations": 151
+      },
+      {
+        "index": 174,
+        "pointer": 55600,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 174,
+        "pointer": 55600,
+        "routine": "copy",
+        "read_bytes": 120,
+        "read_operations": 151
+      },
+      {
+        "index": 176,
+        "pointer": 55720,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 176,
+        "pointer": 55720,
+        "routine": "copy",
+        "read_bytes": 64,
+        "read_operations": 81
+      },
+      {
+        "index": 178,
+        "pointer": 55720,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 178,
+        "pointer": 55720,
+        "routine": "copy",
+        "read_bytes": 64,
+        "read_operations": 81
+      },
+      {
+        "index": 180,
+        "pointer": 55784,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 180,
+        "pointer": 55784,
+        "routine": "copy",
+        "read_bytes": 54,
+        "read_operations": 68
+      },
+      {
+        "index": 182,
+        "pointer": 55784,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 182,
+        "pointer": 55784,
+        "routine": "copy",
+        "read_bytes": 54,
+        "read_operations": 68
+      },
+      {
+        "index": 184,
+        "pointer": 55372,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 184,
+        "pointer": 55372,
+        "routine": "copy",
+        "read_bytes": 24,
+        "read_operations": 31
+      },
+      {
+        "index": 186,
+        "pointer": 55372,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 186,
+        "pointer": 55372,
+        "routine": "copy",
+        "read_bytes": 24,
+        "read_operations": 31
+      },
+      {
+        "index": 188,
+        "pointer": 55474,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 188,
+        "pointer": 55474,
+        "routine": "copy",
+        "read_bytes": 4,
+        "read_operations": 6
+      },
+      {
+        "index": 190,
+        "pointer": 55474,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 190,
+        "pointer": 55474,
+        "routine": "copy",
+        "read_bytes": 4,
+        "read_operations": 6
+      },
+      {
+        "index": 192,
+        "pointer": 55482,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 192,
+        "pointer": 55482,
+        "routine": "copy",
+        "read_bytes": 24,
+        "read_operations": 31
+      },
+      {
+        "index": 194,
+        "pointer": 55482,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 194,
+        "pointer": 55482,
+        "routine": "copy",
+        "read_bytes": 24,
+        "read_operations": 31
+      },
+      {
+        "index": 196,
+        "pointer": 55978,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 196,
+        "pointer": 55978,
+        "routine": "copy",
+        "read_bytes": 214,
+        "read_operations": 259
+      },
+      {
+        "index": 198,
+        "pointer": 55978,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 198,
+        "pointer": 55978,
+        "routine": "copy",
+        "read_bytes": 214,
+        "read_operations": 259
+      },
+      {
+        "index": 200,
+        "pointer": 56192,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 200,
+        "pointer": 56192,
+        "routine": "copy",
+        "read_bytes": 186,
+        "read_operations": 229
+      },
+      {
+        "index": 202,
+        "pointer": 56192,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 202,
+        "pointer": 56192,
+        "routine": "copy",
+        "read_bytes": 186,
+        "read_operations": 229
+      },
+      {
+        "index": 204,
+        "pointer": 56378,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 204,
+        "pointer": 56378,
+        "routine": "copy",
+        "read_bytes": 178,
+        "read_operations": 216
+      },
+      {
+        "index": 206,
+        "pointer": 56378,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 206,
+        "pointer": 56378,
+        "routine": "copy",
+        "read_bytes": 178,
+        "read_operations": 216
+      },
+      {
+        "index": 208,
+        "pointer": 56556,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 208,
+        "pointer": 56556,
+        "routine": "copy",
+        "read_bytes": 150,
+        "read_operations": 182
+      },
+      {
+        "index": 210,
+        "pointer": 56556,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 210,
+        "pointer": 56556,
+        "routine": "copy",
+        "read_bytes": 150,
+        "read_operations": 182
+      },
+      {
+        "index": 212,
+        "pointer": 56706,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 212,
+        "pointer": 56706,
+        "routine": "copy",
+        "read_bytes": 144,
+        "read_operations": 178
+      },
+      {
+        "index": 214,
+        "pointer": 56706,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 214,
+        "pointer": 56706,
+        "routine": "copy",
+        "read_bytes": 144,
+        "read_operations": 178
+      },
+      {
+        "index": 216,
+        "pointer": 56850,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 216,
+        "pointer": 56850,
+        "routine": "copy",
+        "read_bytes": 154,
+        "read_operations": 189
+      },
+      {
+        "index": 218,
+        "pointer": 56850,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 218,
+        "pointer": 56850,
+        "routine": "copy",
+        "read_bytes": 154,
+        "read_operations": 189
+      },
+      {
+        "index": 220,
+        "pointer": 57004,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 220,
+        "pointer": 57004,
+        "routine": "copy",
+        "read_bytes": 202,
+        "read_operations": 249
+      },
+      {
+        "index": 222,
+        "pointer": 57004,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 222,
+        "pointer": 57004,
+        "routine": "copy",
+        "read_bytes": 202,
+        "read_operations": 249
+      },
+      {
+        "index": 224,
+        "pointer": 57206,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 224,
+        "pointer": 57206,
+        "routine": "copy",
+        "read_bytes": 206,
+        "read_operations": 251
+      },
+      {
+        "index": 226,
+        "pointer": 57206,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 226,
+        "pointer": 57206,
+        "routine": "copy",
+        "read_bytes": 206,
+        "read_operations": 251
+      },
+      {
+        "index": 228,
+        "pointer": 57412,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 228,
+        "pointer": 57412,
+        "routine": "copy",
+        "read_bytes": 108,
+        "read_operations": 136
+      },
+      {
+        "index": 230,
+        "pointer": 57412,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 230,
+        "pointer": 57412,
+        "routine": "copy",
+        "read_bytes": 108,
+        "read_operations": 136
+      },
+      {
+        "index": 232,
+        "pointer": 57520,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 232,
+        "pointer": 57520,
+        "routine": "copy",
+        "read_bytes": 162,
+        "read_operations": 203
+      },
+      {
+        "index": 234,
+        "pointer": 57520,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 234,
+        "pointer": 57520,
+        "routine": "copy",
+        "read_bytes": 162,
+        "read_operations": 203
+      },
+      {
+        "index": 236,
+        "pointer": 57682,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 236,
+        "pointer": 57682,
+        "routine": "copy",
+        "read_bytes": 121,
+        "read_operations": 150
+      },
+      {
+        "index": 238,
+        "pointer": 57682,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 238,
+        "pointer": 57682,
+        "routine": "copy",
+        "read_bytes": 121,
+        "read_operations": 150
+      },
+      {
+        "index": 240,
+        "pointer": 57803,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 240,
+        "pointer": 57803,
+        "routine": "copy",
+        "read_bytes": 238,
+        "read_operations": 291
+      },
+      {
+        "index": 242,
+        "pointer": 57803,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 242,
+        "pointer": 57803,
+        "routine": "copy",
+        "read_bytes": 238,
+        "read_operations": 291
+      },
+      {
+        "index": 244,
+        "pointer": 58041,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 244,
+        "pointer": 58041,
+        "routine": "copy",
+        "read_bytes": 116,
+        "read_operations": 143
+      },
+      {
+        "index": 246,
+        "pointer": 58041,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 246,
+        "pointer": 58041,
+        "routine": "copy",
+        "read_bytes": 116,
+        "read_operations": 143
+      },
+      {
+        "index": 248,
+        "pointer": 58157,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 248,
+        "pointer": 58157,
+        "routine": "copy",
+        "read_bytes": 166,
+        "read_operations": 204
+      },
+      {
+        "index": 250,
+        "pointer": 58157,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 250,
+        "pointer": 58157,
+        "routine": "copy",
+        "read_bytes": 166,
+        "read_operations": 204
+      },
+      {
+        "index": 252,
+        "pointer": 58323,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 252,
+        "pointer": 58323,
+        "routine": "copy",
+        "read_bytes": 150,
+        "read_operations": 187
+      },
+      {
+        "index": 254,
+        "pointer": 58323,
+        "routine": "header",
+        "read_bytes": 2,
+        "read_operations": 2
+      },
+      {
+        "index": 254,
+        "pointer": 58323,
+        "routine": "copy",
+        "read_bytes": 150,
+        "read_operations": 187
+      }
+    ],
+    "TARGET_reads": [
+      {
+        "index": 188,
+        "routine": "header",
+        "reads": [
+          {
+            "PC": 43736,
+            "address": 55474,
+            "value": 1
+          },
+          {
+            "PC": 43738,
+            "address": 55475,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "index": 188,
+        "routine": "copy",
+        "reads": [
+          {
+            "PC": 43760,
+            "address": 55474,
+            "value": 1
+          },
+          {
+            "PC": 43762,
+            "address": 55475,
+            "value": 1
+          },
+          {
+            "PC": 43764,
+            "address": 55476,
+            "value": 0
+          },
+          {
+            "PC": 43779,
+            "address": 55476,
+            "value": 0
+          },
+          {
+            "PC": 43781,
+            "address": 55477,
+            "value": 0
+          },
+          {
+            "PC": 43795,
+            "address": 55477,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "index": 190,
+        "routine": "header",
+        "reads": [
+          {
+            "PC": 43736,
+            "address": 55474,
+            "value": 1
+          },
+          {
+            "PC": 43738,
+            "address": 55475,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "index": 190,
+        "routine": "copy",
+        "reads": [
+          {
+            "PC": 43760,
+            "address": 55474,
+            "value": 1
+          },
+          {
+            "PC": 43762,
+            "address": 55475,
+            "value": 1
+          },
+          {
+            "PC": 43764,
+            "address": 55476,
+            "value": 0
+          },
+          {
+            "PC": 43779,
+            "address": 55476,
+            "value": 0
+          },
+          {
+            "PC": 43781,
+            "address": 55477,
+            "value": 0
+          },
+          {
+            "PC": 43795,
+            "address": 55477,
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "tail_reads": 0,
+    "pointer_modifications_and_other_readers_excluded": false
+  },
   "tail_game_reader_proved": false,
   "assembly_executed": false,
   "native_execution": false

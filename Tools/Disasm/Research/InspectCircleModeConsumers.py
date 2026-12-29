@@ -1,4 +1,5 @@
 """Статический разбор прямых чтений D18C, отдельно от Direction по D18B."""
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -500,14 +501,75 @@ def inspect_archived_circle_entries():
                                      raw_alternate_transfer_candidates=candidates))
     assert (len(images), decoded_streams, len(editions)) == (12, 144, 6)
     assert table is not None
+    addresses = sorted({row['alternate_entry'] for row in editions})
+    extended = inspect_cross_file_circle_transfers(images, addresses, cosine, transfer_opcodes)
     report = dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
                   images=len(images), decoded_streams=decoded_streams, editions=editions,
                   cosine_table=table, verified_alternate_callers=0,
-                  numeric_search_limited_to_streams_containing_both_entries=True,
+                  cross_file_alternate_transfers=extended,
                   original_graphics_intent_proved=False, assembly_executed=False)
     (ROOT / 'Tools/Disasm/Reports/CircleArchivedEntriesInspection.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return report
+
+
+def inspect_cross_file_circle_transfers(images, addresses, cosine, opcodes):
+    from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
+
+    candidates = []
+    streams_by_depth = [0, 0, 0]
+    status_suffix = 'татус'.encode('cp866')
+    cosine_entry = 0xE1E3
+    cosine_index = 82
+    assert cosine[cosine_index:cosine_index + 3] == bytes.fromhex('e4e3e1')
+
+    def visit(member, data, path):
+        children = list(iter_packed_streams(data)) if len(path) < len(streams_by_depth) else []
+        packed_bodies = []
+        for offset, codec, _ in children:
+            field = offset + len(codec) + 2
+            packed = int.from_bytes(data[field:field + 2], 'little')
+            packed_bodies.append((offset, offset + packed + (8 if codec == 'hr21' else 0), codec))
+        for entry in addresses:
+            for operand in find_all(data, entry.to_bytes(2, 'little')):
+                offset = operand - 1
+                if offset < 0 or data[offset] not in opcodes:
+                    continue
+                start = offset - cosine_index
+                encoded = [item for item in packed_bodies if item[0] + 8 <= offset and offset + 3 <= item[1]]
+                if entry == cosine_entry and start >= 0 and data[start:start + len(cosine)] == cosine:
+                    classification = 'cosine_table'
+                elif offset >= 2 and data[offset - 2:offset + 3] == status_suffix:
+                    classification = 'status_text_suffix'
+                else:
+                    classification = 'encoded_stream' if encoded else 'unresolved_numeric_match'
+                candidates.append(dict(member=member, path=path, offset=offset, entry=entry,
+                    bytes=data[offset:offset + 3].hex(), classification=classification,
+                    enclosing_encoded_ranges=encoded, context_hex=data[max(0, offset - 5):offset + 8].hex()))
+        for offset, codec, expanded in children:
+            streams_by_depth[len(path)] += 1
+            visit(member, expanded, [*path, dict(offset=offset, codec=codec)])
+
+    for member, data in images:
+        visit(member, data, [])
+    assert streams_by_depth[0] == 144 and sum(streams_by_depth[1:]) == 25
+    counts = Counter(row['classification'] for row in candidates)
+    assert candidates and not any(row['entry'] == 0xD227 for row in candidates)
+    unresolved = [row for row in candidates if row['classification'] == 'unresolved_numeric_match']
+    awk5 = dict(images)['awk5.trd']
+    catalog_slot = 20
+    header = awk5[catalog_slot * 16:(catalog_slot + 1) * 16]
+    assert header[:9] == b'EFECT2  C'
+    start = (header[15] * 16 + header[14]) * 256
+    logical_length = int.from_bytes(header[11:13], 'little')
+    assert [(row['member'], row['offset'] - start) for row in unresolved] == [
+        ('awk5.trd', 0x2E32), ('awk5.trd', 0x3459)]
+    for row in unresolved:
+        assert not row['path'] and start <= row['offset'] < start + logical_length
+        row['trd_owner'] = dict(slot=catalog_slot, name='EFECT2.C', file_offset=row['offset'] - start)
+    return dict(addresses=addresses, streams_by_depth=streams_by_depth, counts=counts,
+        candidates=candidates, searches_other_files_and_streams=True,
+        numeric_candidates_only=True, indirect_transfers_included=False)
 
 
 def main():

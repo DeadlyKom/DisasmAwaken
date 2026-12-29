@@ -26,7 +26,8 @@ NOTES=['код буквы относится к исходной CP866, диап
  'дополнительно учитываются фактически исполненные StepSignatureKey, DrawGlyph и хвост PrintWord',
  'bit7 R сохранён, младшие 7 бит увеличены на полный счёт M1 по модулю 128']
 CORRUPT=['HL, DE, BC, AF, SP, R, SignatureState.WorkKey и TextWindow.CursorX',
- 'bitmap, GlyphState.DispatchTarget и временные слова CPU-стека']
+ 'bitmap, GlyphState.DispatchTarget и [стек подписи](../../Docs/VariantLabel.md#глубина-стека-подписи) под входным SP',
+ 'для одного дефиса нужны 16 байтов, при выводе числа через PrintWord до 28 байтов']
 CONTRACTS={('Map',0xC8C9):(INPUTS,OUTPUTS,CORRUPT,NOTES),
  ('Map',0xC8C2):(
  ['MapSelection.FirstWord и SecondWord задают ключ, AF - A порядковый байт варианта',*INPUTS[1:]],

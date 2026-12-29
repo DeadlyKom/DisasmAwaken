@@ -6,11 +6,11 @@
                 ; уменьшение номера исходной строки начала окна до нуля
                 ; In:
                 ;   VerticalOffset доступен для чтения и записи, слово внешнего возврата доступно на CPU-стеке и не пересекается с ним
-                ;   соседний Unknown0B не читается этим входом
+                ;   соседний VerticalGap не читается этим входом
                 ; Out:
                 ;   HL, DE, BC сохранены, при исходном нуле AF=#0044 и записей RAM нет
                 ;   при ненулевом VerticalOffset он уменьшен на один, A содержит новый байт, F от DEC с Carry=0
-                ;   Unknown0B, оба байта MaxVertical, ViewColumn и SpriteYBias сохранены
+                ;   VerticalGap, оба байта MaxVertical, ViewColumn и SpriteYBias сохранены
                 ;   HL', DE', BC', AF', IX, IY, I, IM, IFF и выбранные страницы сохранены
                 ;   SP после RET равен входному+2, своих записей CPU-стека и портов нет
                 ; Corrupt:

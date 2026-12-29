@@ -80,7 +80,7 @@
                 ; документация [загрузка байта и границы проверенных обращений](../../Docs/FinalCycle.md)
                 incbin "../Final/Data/UnusedBitmapTail.bin"
                 assert $ == #4AAA
-                ; физический суффикс выделенных секторов, неиспользуемость не установлена
-                ; документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
+                ; 86 байтов #A3 продолжают цепочку от последнего логического байта FINALF до конца сектора.
+                ; документация [границы и архивная копия](../../Docs/AllocatedSectorSuffixes.md#суффикс-finalf)
                 incbin "../Resources/29_FINALF/SectorTail.bin"
                 assert $ == #4B00

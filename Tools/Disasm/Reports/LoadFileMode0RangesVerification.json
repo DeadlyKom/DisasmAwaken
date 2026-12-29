@@ -2,8 +2,8 @@
   "passed": true,
   "producer_sha256": "a858908b43b0188476e2aaa4d2cb4a07e66fc94ffe0775a1c7b0c9f56355b61c",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "inventory_sha256": "1e51b4957cb689b3ddfab9a64d7d934876adfe1492c5df44dab7fc5b4eeede6e",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "inventory_sha256": "b37765575f4ec9759312cf38e3893c31a96cf9ffdf47bff86a173399b138c682",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "imported_harness_sha256": {
     "CheckBasicIntroDiskRead.py": "53d84032a7482634ee3510a670001b353591a6adb91c1152d2d6eca714c40031",
     "CheckControlsLegacySectorRead.py": "25d37b4be49f52f267f0351994c1aa2f3a5ae696558caf304e3021f800b3cca8",

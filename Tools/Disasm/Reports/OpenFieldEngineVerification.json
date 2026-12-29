@@ -1,0 +1,401 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "b488ea3907f53009d6398c90a9b9acd735d9d93ae10017787fbb20add1085a13",
+  "original_ENGINE_offset": 569600,
+  "original_bytes": 0,
+  "physical_RAM_bytes": 0,
+  "loads": [
+    {
+      "slot": 40,
+      "key": "BD0     C",
+      "address": 49152,
+      "port_value": 88,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          124,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 41,
+      "key": "BD1     C",
+      "address": 49152,
+      "port_value": 89,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          128,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 42,
+      "key": "BD2     C",
+      "address": 49152,
+      "port_value": 90,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          132,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 43,
+      "key": "BD3     C",
+      "address": 49152,
+      "port_value": 91,
+      "physical_sectors": 48,
+      "final_sector_read": [
+        [
+          135,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 30,
+      "key": "scene1pos",
+      "address": 30464,
+      "port_value": 91,
+      "physical_sectors": 73,
+      "final_sector_read": [
+        [
+          91,
+          16
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 39,
+      "key": "BAR     C",
+      "address": 49152,
+      "port_value": 24,
+      "physical_sectors": 13,
+      "final_sector_read": [
+        [
+          120,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 39,
+      "key": "BAR     C",
+      "address": 53248,
+      "port_value": 24,
+      "physical_sectors": 13,
+      "final_sector_read": [
+        [
+          120,
+          3
+        ],
+        23845
+      ]
+    }
+  ],
+  "boot": {
+    "fields": [],
+    "read_fields": 0,
+    "written_fields": 0,
+    "untouched_fields": 0
+  },
+  "frame_cycle": {
+    "fields": [],
+    "read_fields": 0,
+    "written_fields": 0,
+    "untouched_fields": 0
+  },
+  "geometry_controls": {
+    "original_bytes": 7,
+    "physical_RAM_bytes": 7,
+    "boot": {
+      "fields": [
+        {
+          "name": "FArchiveEngineFighter.HeightGap",
+          "bytes": 2,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        },
+        {
+          "name": "FArchiveEngineFighter.WidthGap",
+          "bytes": 2,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        },
+        {
+          "name": "FArchiveEngineScene.SourceRows",
+          "bytes": 2,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        },
+        {
+          "name": "FArchiveEngineScene.VerticalGap",
+          "bytes": 1,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        }
+      ],
+      "read_fields": 0,
+      "written_fields": 0,
+      "untouched_fields": 4
+    },
+    "frame_cycle": {
+      "fields": [
+        {
+          "name": "FArchiveEngineFighter.HeightGap",
+          "bytes": 2,
+          "different_at_start": 0,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        },
+        {
+          "name": "FArchiveEngineFighter.WidthGap",
+          "bytes": 2,
+          "different_at_start": 0,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        },
+        {
+          "name": "FArchiveEngineScene.SourceRows",
+          "bytes": 2,
+          "different_at_start": 0,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        },
+        {
+          "name": "FArchiveEngineScene.VerticalGap",
+          "bytes": 1,
+          "different_at_start": 0,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        }
+      ],
+      "read_fields": 0,
+      "written_fields": 0,
+      "untouched_fields": 4
+    }
+  },
+  "repeat_controls": {
+    "original_bytes": 39,
+    "physical_RAM_bytes": 76,
+    "boot": {
+      "fields": [
+        {
+          "name": "FArchiveEngineFighter.ActionFlags",
+          "bytes": 2,
+          "read": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          },
+          "write": {
+            "count": 2,
+            "sites": [
+              {
+                "bank": "5",
+                "pc": 17122,
+                "via_upper_alias": false,
+                "count": 2
+              }
+            ],
+            "distinct_bytes": 2
+          }
+        },
+        {
+          "name": "FFighterPoseHeader.RepeatFlags",
+          "bytes": 74,
+          "read": {
+            "count": 2,
+            "sites": [
+              {
+                "bank": "5",
+                "pc": 17120,
+                "via_upper_alias": false,
+                "count": 2
+              }
+            ],
+            "distinct_bytes": 2
+          },
+          "write": {
+            "count": 74,
+            "sites": [
+              {
+                "bank": "ROM",
+                "pc": 16364,
+                "via_upper_alias": false,
+                "count": 74
+              }
+            ],
+            "distinct_bytes": 74
+          }
+        }
+      ],
+      "read_fields": 1,
+      "written_fields": 2,
+      "untouched_fields": 0
+    },
+    "frame_cycle": {
+      "fields": [
+        {
+          "name": "FArchiveEngineFighter.ActionFlags",
+          "bytes": 2,
+          "different_at_start": 0,
+          "read": {
+            "count": 12,
+            "sites": [
+              {
+                "bank": "5",
+                "pc": 16920,
+                "via_upper_alias": false,
+                "count": 12
+              }
+            ],
+            "distinct_bytes": 2
+          },
+          "write": {
+            "count": 4,
+            "sites": [
+              {
+                "bank": "5",
+                "pc": 17122,
+                "via_upper_alias": false,
+                "count": 4
+              }
+            ],
+            "distinct_bytes": 2
+          }
+        },
+        {
+          "name": "FFighterPoseHeader.RepeatFlags",
+          "bytes": 74,
+          "different_at_start": 0,
+          "read": {
+            "count": 4,
+            "sites": [
+              {
+                "bank": "5",
+                "pc": 17120,
+                "via_upper_alias": false,
+                "count": 4
+              }
+            ],
+            "distinct_bytes": 4
+          },
+          "write": {
+            "count": 0,
+            "sites": [],
+            "distinct_bytes": 0
+          }
+        }
+      ],
+      "read_fields": 2,
+      "written_fields": 1,
+      "untouched_fields": 0
+    }
+  },
+  "wrong_pages_including_controls": {
+    "7": 4764,
+    "13": 273,
+    "8": 1642,
+    "9": 15
+  },
+  "distinct_images": 68,
+  "end_of_group_by_address": {
+    "18527": 6,
+    "18610": 6
+  },
+  "isolated_flag_pairs": 1536,
+  "repeat_branch": 16926,
+  "next_action_branch": 16933,
+  "frame_pairs": 68,
+  "idle": 64,
+  "key_press_release_pairs": 2,
+  "XOR_mask_after_load": 191,
+  "normalized_in_comparison_only": true,
+  "registers_and_page_writes_and_all_16_banks_compared": true,
+  "interrupts_at_frame_boundaries": true,
+  "TRDOS_ROM_executed": true,
+  "DOS_controller_modelled": true,
+  "separate_ENGINE_entry": true,
+  "reached_from_Awaken": false,
+  "unobserved_proves_unused": false,
+  "all_fields_in_inventory": 80,
+  "native_execution": false,
+  "assembly_executed": false
+}

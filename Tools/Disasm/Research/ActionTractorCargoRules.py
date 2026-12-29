@@ -1,6 +1,10 @@
 """28 самостоятельных байтов правил и два последующих байта, одновременно являющиеся кодом."""
+import re
+
 from PreviewSceneTables import render as render_records,parse as parse_records
-FIELDS=(('Control',1,'биты 7..6, 00 прибавляет Current, ненулевой код сохраняет Current, смысл битов 5..0 не установлен'),)
+
+FIELDS=(('UnitCode',1,'авторская единица TNN'),)
+UNITS = ('TN',) * 17 + ('KG', 'G', 'KG') + ('TN',) * 3 + ('CHEL',) * 3 + ('KG', 'TN')
 TABLES=((17,0x5DC3,('ActionTractorCargoRules','Source/Action/Data/TractorCargoRules.asm',0x165A,0x1676,
     'FTractorCargoRule',FIELDS,tuple('Kind'+format(i,'02d') for i in range(28)))),)
 BINDINGS=()
@@ -22,6 +26,15 @@ def validate_sources(sources):
 
 def render(source,origin,table):
     text,labels=render_records(source,table,origin)
+    units = iter(UNITS)
+
+    def describe_unit(match):
+        unit = next(units)
+        accounting = 'прибавить количество к Used' if unit == 'TN' else 'сохранить Used'
+        return f'{match[0]}, {unit}, {accounting}'
+
+    text, count = re.subn(r'; UnitCode, авторская единица TNN', describe_unit, text)
+    assert count == len(UNITS)
     return text.replace('[подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)',
         '[сбор объекта и перекрытие правил с кодом](../../../Docs/'+DOCUMENT+'.md)'),labels
 
@@ -30,7 +43,7 @@ def parse(text,origin,table):return parse_records(text,table,origin)
 
 
 def structures():
-    return ('                ; Исходный байт правила счётчика при сборе, младшие шесть битов не переименовываются в придуманные флаги\n'
+    return ('                ; авторская единица TNN, тонны, килограммы или G, люди\n'
         '                struct FTractorCargoRule\n'+
-        'Control         db #00'.ljust(80)+'; поле 7..6, нуль учитывает количество в Current, ненулевое значение исключает\n'+
-        '                ends\n                assert FTractorCargoRule == 1\n                assert FTractorCargoRule.Control == 0\n\n')
+        'UnitCode        db #00'.ljust(80)+'; поле 7..6, 00 учитывает количество в Used, остальные коды пропускают этот учёт\n'+
+        '                ends\n                assert FTractorCargoRule == 1\n                assert FTractorCargoRule.UnitCode == 0\n\n')

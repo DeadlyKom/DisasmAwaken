@@ -3,6 +3,278 @@ import hashlib,json
 from CheckIntro import ROOT
 
 
+def inspect_datas_source_suffix(image, entry, tail):
+    """Сопоставляет обе части секторного хвоста DATAS с BRAINPRO."""
+    from zipfile import ZipFile
+
+    archive_path = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip'
+    with ZipFile(archive_path) as archive:
+        archived_disk = archive.read('awk1.trd')
+    slot = 46
+    header = archived_disk[slot * 16:(slot + 1) * 16]
+    assert header[:9] == b'BRAINPROa'
+    base = (header[15] * 16 + header[14]) * 256
+    logical_length = int.from_bytes(header[11:13], 'little')
+    assert logical_length == 0x42FD and header[13] * 256 == 0x4300
+    source = archived_disk[base:base + logical_length]
+    assert entry['name'] == 'DATAS' and entry['length'] == 0x1C2D
+    assert entry['allocated_length'] == 0x1D00 and len(tail) == 211
+    suffix_offset = entry['offset'] + entry['length']
+    assert image[suffix_offset:suffix_offset + len(tail)] == tail
+
+    first = 0x4260
+    second = 0x4285
+    split = logical_length - first
+    assert split == 157 and tail[:split] == source[first:]
+    assert tail[split] == archived_disk[base + logical_length] == 0
+    assert tail[split + 1:] == source[second:second + 53] == tail[37:90]
+    assert archived_disk[base + first:base + first + len(tail)] != tail
+    return dict(archive=archive_path.relative_to(ROOT).as_posix(), member='awk1.trd',
+                source='BRAINPRO', source_slot=slot, source_disk_offset=base,
+                source_logical_length=logical_length, datas_suffix_disk_offset=suffix_offset,
+                fragments=[dict(tail_offset=0, source_offset=first, bytes=157),
+                           dict(tail_offset=158, source_offset=second, bytes=53)],
+                zero_at_tail_offset=split, zero_in_archived_sector_padding=True,
+                last_fragment_repeats_tail_offset=37, copy_history_proved=False)
+
+
+def inspect_threed_zero_suffix(image, entry, current):
+    """Сравнивает всё выделение 3DPART с машинным файлом из awk1.trd."""
+    from zipfile import ZipFile
+
+    archive_path = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip'
+    with ZipFile(archive_path) as archive:
+        archived_disk = archive.read('awk1.trd')
+    slot = 57
+    header = archived_disk[slot * 16:(slot + 1) * 16]
+    assert header[:9] == b'3DPART  C'
+    assert int.from_bytes(header[9:11], 'little') == entry['parameter'] == 0xC000
+    length = int.from_bytes(header[11:13], 'little')
+    allocated = header[13] * 256
+    assert length == entry['length'] == 0x2020 and allocated == entry['allocated_length'] == 0x2100
+    base = (header[15] * 16 + header[14]) * 256
+    archived = archived_disk[base:base + allocated]
+    assert len(current) == allocated and image[entry['offset']:entry['offset'] + allocated] == current
+    assert current[length:] == archived[length:] == bytes(224)
+    assert current[length - 1] == archived[length - 1] == 0xFE
+    assert image[entry['offset'] + allocated] != 0 and archived_disk[base + allocated] != 0
+    differences = [offset for offset, pair in enumerate(zip(archived, current, strict=True))
+                   if pair[0] != pair[1]]
+    assert differences == [0x15CE, 0x15CF, 0x15D2]
+    operands = []
+    for offset, opcode, before, after in ((0x15CD, 0xCD, 0xABC9, 0xAAE2),
+                                          (0x15D0, 0x21, 0xA01D, 0x9F1D)):
+        assert archived[offset] == current[offset] == opcode
+        assert int.from_bytes(archived[offset + 1:offset + 3], 'little') == before
+        assert int.from_bytes(current[offset + 1:offset + 3], 'little') == after
+        operands.append(dict(file_instruction_offset=offset, opcode=opcode,
+                             archived_word=before, current_word=after))
+    return dict(archive=archive_path.relative_to(ROOT).as_posix(), member='awk1.trd', slot=slot,
+                archive_disk_offset=base, original_disk_offset=entry['offset'],
+                zero_suffix_offset=length, zero_suffix_bytes=allocated - length,
+                complete_last_sector_identical=True, allocation_differences=differences,
+                changed_operands=operands, zero_padding_origin_proved=False)
+
+
+def inspect_threed_copy_ancestor(image, action_entry):
+    """Различает текст awk1, машинный SP из awk5 и текущий копировщик."""
+    from zipfile import ZipFile
+    from CheckControlsArchivedHyperEffect import read_entry
+
+    archive_path = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip'
+    with ZipFile(archive_path) as archive:
+        awk1 = archive.read('awk1.trd')
+        awk5 = archive.read('awk5.trd')
+    overlay_origin, overlay, _ = read_entry(awk1, b'3DPART  C')
+    old_origin, old, _ = read_entry(awk5, b'SP      C')
+    assert overlay_origin == 0xC000 and old_origin == action_entry['parameter'] == 0x6000
+    base = action_entry['offset']
+    current = image[base:base + action_entry['length']]
+    old_code = old[0x4BC6:0x4BFF]
+    new_code = current[0x4AE2:0x4B1B]
+    assert len(old_code) == len(new_code) == 57
+    changed = [offset for offset, pair in enumerate(zip(old_code, new_code, strict=True))
+               if pair[0] != pair[1]]
+    assert changed == [1, 9, 12, 13, 31, 32, 47, 54]
+    assert old_code[:2] == b'\x26\x9F' and new_code[:2] == b'\x26\x9E'
+    operands = []
+    for offset, opcode, before, after in ((8, 0xCD, 0xABFF, 0xAB1B),
+                                          (11, 0x11, 0xA000, 0x9F1C),
+                                          (30, 0xC3, 0xABD8, 0xAAF4),
+                                          (46, 0xC3, 0xABE9, 0xAB05),
+                                          (53, 0xCD, 0xABFF, 0xAB1B)):
+        assert old_code[offset] == new_code[offset] == opcode
+        assert int.from_bytes(old_code[offset + 1:offset + 3], 'little') == before
+        assert int.from_bytes(new_code[offset + 1:offset + 3], 'little') == after
+        operands.append(dict(offset=offset, opcode=opcode, old_word=before, current_word=after))
+    selector = bytes.fromhex('C5 01 FD 7F ED 79 C1 C9')
+    assert old[0x4BFF:0x4C07] == current[0x4B1B:0x4B23] == selector
+    assert old[0x75CB:0x75D5] == bytes.fromhex('3A 8D 9B 6F CD C6 AB 21 01 A0')
+    assert overlay[0x15C9:0x15D3] == bytes.fromhex('3A 8E 9B 6F CD C9 AB 21 1D A0')
+    assert current[0x75C9:0x75D3] == bytes.fromhex('3A 8E 9B 6F CD E2 AA 21 1D 9F')
+
+    _, render, _ = read_entry(awk1, b'3D-II   a')
+    _, body, _ = read_entry(awk1, b'BODY    a')
+    _, labels, _ = read_entry(awk1, b'LABELS  a')
+    _, tables, _ = read_entry(awk1, b'3DTABS  a')
+    assert render.split(b'\r')[627:629] == [b'\x06\x8c\x054 REMOVEOBJ',
+                                            b'\x06\x8c\x05 \x06\x83\x03\x8c,OBJBUF+1']
+    assert body.split(b'\r')[380] == b'REMOVEOBJ'
+    assert body.split(b'\r')[386] == b'\x06\x8c\x05 \x06\x83\x03\x8b,OBJBUF'
+    assert tables.split(b'\r')[739] == b'OBJBUF:\x06\x85\x05i\x06\x83#100'
+    label = labels.split(b'\r')[165]
+    assert label.startswith(b'OBJBUF\x06\x89\x04f') and int(label.split(b'f')[-1]) == 0xA01C
+    return dict(archive=archive_path.relative_to(ROOT).as_posix(),
+                awk1_overlay_call=0xABC9, awk1_overlay_buffer=0xA01C,
+                awk1_renderer_source_lines=[628,629], awk1_body_source_lines=[381,387],
+                awk1_buffer_source_line=740, awk1_buffer_label_line=166,
+                awk5_copy_entry=0xABC6, current_copy_entry=0xAAE2,
+                copy_bytes=57, changed_byte_offsets=changed, changed_word_operands=operands,
+                old_pointer_page=0x9F, current_pointer_page=0x9E, selector_bytes=selector.hex(),
+                awk1_copy_machine_body_verified=False)
+
+
+def inspect_final_fill_suffix(image, entry, current):
+    """Сверяет границу FINALF и самостоятельные повторы байта A3."""
+    import re
+    from zipfile import ZipFile
+    from CheckMissionOfferArchivePresence import iter_packed_streams
+
+    logical = entry['length']
+    allocated = entry['allocated_length']
+    base = entry['offset']
+    assert entry['name'] == 'FINALF' and (logical, allocated) == (0x4AAA, 0x4B00)
+    assert current == image[base:base + allocated]
+    run_start = logical - 1
+    assert current[run_start:] == b'\xA3' * 87 and current[run_start - 1] != 0xA3
+    assert image[base + allocated] != 0xA3
+
+    def runs(data):
+        return [(match.start(), len(match[0])) for match in re.finditer(rb'\xA3{86,}', data)]
+
+    assert runs(image) == [(base + run_start, 87)]
+    matches = [dict(member='original.trd', run_offset=base + run_start, run_bytes=87)]
+    images = 1
+    decoded = 0
+    for _, _, stream in iter_packed_streams(image):
+        assert not runs(stream)
+        decoded += 1
+    archive_dir = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    for path in sorted(archive_dir.glob('*.zip')):
+        with ZipFile(path) as archive:
+            for member in archive.namelist():
+                if not member.lower().endswith(('.trd', '.scl')):
+                    continue
+                images += 1
+                data = archive.read(member)
+                for _, _, stream in iter_packed_streams(data):
+                    assert not runs(stream)
+                    decoded += 1
+                found = runs(data)
+                if member != 'AWAK_SDC.SCL':
+                    assert not found
+                    continue
+                assert data[:8] == b'SINCLAIR'
+                assert int.from_bytes(data[-4:], 'little') == sum(data[:-4])
+                cursor = 9 + data[8] * 14
+                for slot in range(data[8]):
+                    header = data[9 + slot * 14:23 + slot * 14]
+                    sector_bytes = header[13] * 256
+                    if header[:9] == b'FINALF  C':
+                        assert int.from_bytes(header[11:13], 'little') == logical
+                        assert sector_bytes == allocated and data[cursor:cursor + sector_bytes] == current
+                        assert found == [(cursor + run_start, 87)]
+                        matches.append(dict(archive=path.name, member=member, slot=slot,
+                                            run_offset=cursor + run_start, run_bytes=87))
+                    cursor += sector_bytes
+                assert cursor == len(data) - 4
+    assert len(matches) == 2 and (images, decoded) == (12, 144)
+    return dict(images=images, decoded_streams=decoded, run_file_offset=run_start,
+                logical_run_bytes=1, suffix_run_bytes=86, matches=matches,
+                original_purpose_proved=False)
+
+
+def inspect_shared_catalogue_suffixes(image, entries, tail):
+    """Связывает остатки одного каталога с секторами пяти файлов и ENGINE."""
+    from zipfile import ZipFile
+    from CheckArchiveEngineSource import DISK_OFFSET, PHYSICAL_SIZE
+    from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
+
+    keys = [tail[offset:offset + 9].lower() for offset in range(12, 252, 16)]
+
+    def scan(data):
+        data = data.lower()
+        hits = {}
+        for index, key in enumerate(keys[:-2]):
+            for offset in find_all(data, key):
+                for stride in (14, 16):
+                    if all(data[offset + jump * stride:offset + jump * stride + 9] == keys[index + jump]
+                           for jump in (1, 2)):
+                        base = offset - (index + 1) * stride
+                        hits.setdefault((base, stride), []).append(index)
+        return hits
+
+    sectors = []
+    for slot in (39, 40, 41, 42, 43):
+        entry = entries[slot]
+        file_offset = entry['allocated_length'] - 256
+        sectors.append((entry['name'], entry['offset'] + file_offset, entry['length'] - file_offset))
+    sectors.append(('ENGINE', DISK_OFFSET + PHYSICAL_SIZE - 256, 0x5B))
+    assert [position for _, _, position in sectors] == [4, 0x8C, 0x18, 0x78, 0x10, 0x5B]
+    records = []
+    for name, base, first in sectors:
+        assert image[base + first:base + 256] == tail[first - 4:]
+        last_difference = max((index for index in range(4, first)
+                               if image[base + index] != tail[index - 4]), default=3)
+        records.append(dict(file=name, original_sector_offset=base, catalogue_suffix_offset=first,
+                            equal_suffix_starts_at=last_difference + 1, shared_catalogue_bytes=256 - first))
+    direct = scan(image)
+    assert set(direct) == {(base, 16) for _, base, _ in sectors}
+
+    images = 0
+    original_streams = list(iter_packed_streams(image))
+    assert all(not scan(stream) for _, _, stream in original_streams)
+    decoded = len(original_streams)
+    archive_dir = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    for path in sorted(archive_dir.glob('*.zip')):
+        with ZipFile(path) as archive:
+            for member in archive.namelist():
+                if not member.lower().endswith(('.trd', '.scl')):
+                    continue
+                images += 1
+                data = archive.read(member)
+                hits = scan(data)
+                for _, _, stream in iter_packed_streams(data):
+                    assert not scan(stream)
+                    decoded += 1
+                if member != 'MKDEMO2.SCL':
+                    assert not hits, member
+                    continue
+                assert data[:8] == b'SINCLAIR' and len(hits) == len(sectors)
+                assert int.from_bytes(data[-4:], 'little') == sum(data[:-4])
+                cursor = 9 + 14 * data[8]
+                for slot in range(data[8]):
+                    header = data[9 + slot * 14:23 + slot * 14]
+                    first = int.from_bytes(header[11:13], 'little')
+                    size = header[13] * 256
+                    final = cursor + size - 256
+                    cursor += size
+                    if (final, 16) not in hits:
+                        continue
+                    name = header[:8].decode('ascii').rstrip()
+                    row = next(row for row in records if row['file'] == name)
+                    assert first - size + 256 == row['catalogue_suffix_offset']
+                    base = row['original_sector_offset']
+                    assert data[final:final + 256] == image[base:base + 256]
+                    assert hits[final, 16] == direct[base, 16]
+                    row.update(published_slot=slot, published_sector_offset=final)
+                assert cursor == len(data) - 4
+    assert (images, decoded) == (11, 144) and all('published_slot' in row for row in records)
+    return dict(images=images + 1, decoded_streams=decoded, sectors=records,
+                allocated_bytes=sum(row['shared_catalogue_bytes'] for row in records[:5]),
+                directory_disk_identified=False)
+
+
 def inspect_BAR_directory_fragment():
     """Записи каталога в секторном остатке BAR, без назначения им адресов RAM.
 
@@ -56,6 +328,8 @@ def inspect_BAR_directory_fragment():
         partial_first_record=partial,complete_records=rows,complete_record_count=15,
         all_complete_record_lengths_match_sector_counts=True,all_allocations_contiguous=True,
         allocation_chain_first_LBA=16,allocation_chain_end_exclusive=219,
+        shared_catalogue_suffixes=inspect_shared_catalogue_suffixes(
+            image, {row['slot']:row for row in manifest['entries']}, tail),
         exact_reserialization=True,fragment_not_present_in_current_disk_directory=True,
         original_catalogue_sector_and_disk_identified=False,missing_name_prefix_reconstructed=False,
         reason_fragment_is_in_BAR_tail_proved=False,current_game_consumer_proved=False,

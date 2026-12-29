@@ -562,6 +562,681 @@
     }
   ],
   "print_calls": 33,
+  "printed_tonnage_and_weight": [
+    {
+      "selector": 0,
+      "index": 0,
+      "kind": "tonnage",
+      "literal": 100,
+      "digit_addresses": [
+        63033,
+        63034,
+        63035
+      ],
+      "modified_literal": 900,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63033,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63034,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63035,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63033,
+          "value": 49,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63034,
+          "value": 48,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63035,
+          "value": 48,
+          "count": 4
+        }
+      ],
+      "changed_screen_sha256": "0957d8924205702878601614e12e2320b3875ba76692815eb0fa467e2917a181"
+    },
+    {
+      "selector": 0,
+      "index": 0,
+      "kind": "weight",
+      "literal": 28,
+      "digit_addresses": [
+        63041,
+        63042
+      ],
+      "modified_literal": 98,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63041,
+          "value": 50,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63042,
+          "value": 56,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63041,
+          "value": 50,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 63042,
+          "value": 56,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "9a4fb573382d3606921a7d50d422db97f257025476aaed3879ddcfe3346d23de"
+    },
+    {
+      "selector": 0,
+      "index": 1,
+      "kind": "tonnage",
+      "literal": 120,
+      "digit_addresses": [
+        63258,
+        63259,
+        63260
+      ],
+      "modified_literal": 920,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63258,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63259,
+          "value": 50,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63260,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63258,
+          "value": 49,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 63259,
+          "value": 50,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 63260,
+          "value": 48,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "c65e73e343a73c70544cec1f6578ababc0d2f25b8ecab3200278213d90c5ecd1"
+    },
+    {
+      "selector": 0,
+      "index": 1,
+      "kind": "weight",
+      "literal": 29,
+      "digit_addresses": [
+        63266,
+        63267
+      ],
+      "modified_literal": 99,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63266,
+          "value": 50,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63267,
+          "value": 57,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63266,
+          "value": 50,
+          "count": 6
+        },
+        {
+          "PC": 48556,
+          "address": 63267,
+          "value": 57,
+          "count": 6
+        }
+      ],
+      "changed_screen_sha256": "d9aaf07fd5538deb4952a70c227a44d6d0728f6e61f2f06e9ca55882fd23c9d5"
+    },
+    {
+      "selector": 0,
+      "index": 2,
+      "kind": "tonnage",
+      "literal": 60,
+      "digit_addresses": [
+        63499,
+        63500
+      ],
+      "modified_literal": 90,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63499,
+          "value": 54,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63500,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63499,
+          "value": 54,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63500,
+          "value": 48,
+          "count": 4
+        }
+      ],
+      "changed_screen_sha256": "8dbdb8f078682e5cf054b7bdbc29659412a4b893c19794b071a1843a39a6ddd4"
+    },
+    {
+      "selector": 0,
+      "index": 2,
+      "kind": "weight",
+      "literal": 20,
+      "digit_addresses": [
+        63506,
+        63507
+      ],
+      "modified_literal": 90,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63506,
+          "value": 50,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63507,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63506,
+          "value": 50,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 63507,
+          "value": 48,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "8f6015e6e6ad209e49f7605c7706de504712843184032cc3eb201ec40d5f4787"
+    },
+    {
+      "selector": 0,
+      "index": 3,
+      "kind": "tonnage",
+      "literal": 75,
+      "digit_addresses": [
+        63778,
+        63779
+      ],
+      "modified_literal": 95,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63778,
+          "value": 55,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63779,
+          "value": 53,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63778,
+          "value": 55,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 63779,
+          "value": 53,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "de7f68c6b4105855f2342d3901a58de0f7164c1365c5197283d8dc12f808a96c"
+    },
+    {
+      "selector": 0,
+      "index": 3,
+      "kind": "weight",
+      "literal": 25,
+      "digit_addresses": [
+        63785,
+        63786
+      ],
+      "modified_literal": 95,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63785,
+          "value": 50,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63786,
+          "value": 53,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63785,
+          "value": 50,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 63786,
+          "value": 53,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "5615a4bf54fd57c7b92c3c5e3d6ef09a75c7ec4f28bacfe275bed08a2fd2c79a"
+    },
+    {
+      "selector": 0,
+      "index": 4,
+      "kind": "tonnage",
+      "literal": 90,
+      "digit_addresses": [
+        63976,
+        63977
+      ],
+      "modified_literal": 80,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63976,
+          "value": 57,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63977,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63976,
+          "value": 57,
+          "count": 4
+        },
+        {
+          "PC": 48556,
+          "address": 63977,
+          "value": 48,
+          "count": 4
+        }
+      ],
+      "changed_screen_sha256": "6090efe0ac20adf9c953d6deb6672f0e190317649d9610304107f5774ea157e2"
+    },
+    {
+      "selector": 0,
+      "index": 4,
+      "kind": "weight",
+      "literal": 32,
+      "digit_addresses": [
+        63983,
+        63984
+      ],
+      "modified_literal": 92,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 63983,
+          "value": 51,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 63984,
+          "value": 50,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 63983,
+          "value": 51,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 63984,
+          "value": 50,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "3aadffdf3a15afba12ebe2fe4a89be69cd4d018a54025da0481a8c5ac1c59780"
+    },
+    {
+      "selector": 0,
+      "index": 5,
+      "kind": "tonnage",
+      "literal": 110,
+      "digit_addresses": [
+        64202,
+        64203,
+        64204
+      ],
+      "modified_literal": 910,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64202,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64203,
+          "value": 49,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64204,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64202,
+          "value": 49,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 64203,
+          "value": 49,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 64204,
+          "value": 48,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "bd1efe46ec0fbd874ed73e07aa2b0f207636c7123b83c2c2eff1bc25e5aa0f3a"
+    },
+    {
+      "selector": 0,
+      "index": 5,
+      "kind": "weight",
+      "literal": 30,
+      "digit_addresses": [
+        64210,
+        64211
+      ],
+      "modified_literal": 90,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64210,
+          "value": 51,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64211,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64210,
+          "value": 51,
+          "count": 6
+        },
+        {
+          "PC": 48556,
+          "address": 64211,
+          "value": 48,
+          "count": 6
+        }
+      ],
+      "changed_screen_sha256": "7a2f98a7e8263246982e825e0efa704f4327b28fd8469f44385c01e9aa8f4585"
+    },
+    {
+      "selector": 0,
+      "index": 6,
+      "kind": "tonnage",
+      "literal": 50,
+      "digit_addresses": [
+        64462,
+        64463
+      ],
+      "modified_literal": 90,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64462,
+          "value": 53,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64463,
+          "value": 48,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64462,
+          "value": 53,
+          "count": 5
+        },
+        {
+          "PC": 48556,
+          "address": 64463,
+          "value": 48,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "d86ee9793e146b2bebc0db8ab8817c98d36d306c56b3eff468c5db6c4b1800a2"
+    },
+    {
+      "selector": 0,
+      "index": 6,
+      "kind": "weight",
+      "literal": 33,
+      "digit_addresses": [
+        64469,
+        64470
+      ],
+      "modified_literal": 93,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64469,
+          "value": 51,
+          "count": 1
+        },
+        {
+          "PC": 44586,
+          "address": 64470,
+          "value": 51,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64469,
+          "value": 51,
+          "count": 6
+        },
+        {
+          "PC": 48556,
+          "address": 64470,
+          "value": 51,
+          "count": 6
+        }
+      ],
+      "changed_screen_sha256": "a8776e31a00580ee7c08a278ad90b1a5148f1fb9543c49fd213500573e622906"
+    },
+    {
+      "selector": 1,
+      "index": 0,
+      "kind": "weight",
+      "literal": 5,
+      "digit_addresses": [
+        64645
+      ],
+      "modified_literal": 9,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64645,
+          "value": 53,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64645,
+          "value": 53,
+          "count": 4
+        }
+      ],
+      "changed_screen_sha256": "7f2509d82121cb86337e48a490fb395a182ca347050c268fc80c618e0a86b479"
+    },
+    {
+      "selector": 1,
+      "index": 1,
+      "kind": "weight",
+      "literal": 4,
+      "digit_addresses": [
+        64813
+      ],
+      "modified_literal": 9,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64813,
+          "value": 52,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64813,
+          "value": 52,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "a7ba4a37056805f569253856111d4e2fd2180bb5b92261c1c2aaa9763a604ab0"
+    },
+    {
+      "selector": 1,
+      "index": 2,
+      "kind": "weight",
+      "literal": 3,
+      "digit_addresses": [
+        64979
+      ],
+      "modified_literal": 9,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 64979,
+          "value": 51,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 64979,
+          "value": 51,
+          "count": 5
+        }
+      ],
+      "changed_screen_sha256": "a4f9c433a075374ab5f67292ef974570b0faeccb03a6936ec70287b38e46f090"
+    },
+    {
+      "selector": 1,
+      "index": 3,
+      "kind": "weight",
+      "literal": 2,
+      "digit_addresses": [
+        65127
+      ],
+      "modified_literal": 9,
+      "reads": [
+        {
+          "PC": 44586,
+          "address": 65127,
+          "value": 50,
+          "count": 1
+        },
+        {
+          "PC": 48556,
+          "address": 65127,
+          "value": 50,
+          "count": 4
+        }
+      ],
+      "changed_screen_sha256": "56f60cc4942b9ad47e9ee24ba3a51f645d8fdd7955f8e9d5873b20002f9cdc0d"
+    }
+  ],
+  "additional_print_calls": 54,
+  "tonnage_and_weight_unchanged_with_all_55_table_bytes_inverted": true,
   "station_table_byte_addresses_watched": [
     38914,
     38915,

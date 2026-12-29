@@ -58,7 +58,35 @@
         ]
       }
     ],
-    "packed_relocated_geometry": []
+    "packed_relocated_geometry": [],
+    "geometry_consumers": [
+      {
+        "scene_base": 19019,
+        "sites": [
+          {
+            "role": "horizontal_limit",
+            "file_offset": 571880,
+            "bytes": "3a574a214f4abed03c32574ac9"
+          },
+          {
+            "role": "vertical_limit",
+            "file_offset": 571893,
+            "bytes": "3a554a21534abed03c32554ac9"
+          },
+          {
+            "role": "prepare_pages",
+            "file_offset": 571949,
+            "bytes": "2a4b4a11e0ff1922444a2a4b4a112000192a4d4a11e0ff19cb3ccb1d1100771922574a"
+          },
+          {
+            "role": "show_viewport",
+            "file_offset": 572020,
+            "bytes": "3e07cdb14f3a554aed5b4b4acd2d50ed5b574a1911e0d7"
+          }
+        ]
+      }
+    ],
+    "packed_geometry_consumers": []
   },
   "members": [
     {
@@ -71,7 +99,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveAwakenSDC.zip",
@@ -83,7 +113,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -95,7 +127,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -107,7 +141,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -119,7 +155,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -131,7 +169,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -143,7 +183,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -155,7 +197,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveAwakenSpace.zip",
@@ -167,7 +211,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     },
     {
       "archive": "ArchiveMortalKombatDemo02.zip",
@@ -230,6 +276,34 @@
         }
       ],
       "packed_relocated_geometry": [],
+      "geometry_consumers": [
+        {
+          "scene_base": 19019,
+          "sites": [
+            {
+              "role": "horizontal_limit",
+              "file_offset": 214011,
+              "bytes": "3a574a214f4abed03c32574ac9"
+            },
+            {
+              "role": "vertical_limit",
+              "file_offset": 214024,
+              "bytes": "3a554a21534abed03c32554ac9"
+            },
+            {
+              "role": "prepare_pages",
+              "file_offset": 214080,
+              "bytes": "2a4b4a11e0ff1922444a2a4b4a112000192a4d4a11e0ff19cb3ccb1d1100771922574a"
+            },
+            {
+              "role": "show_viewport",
+              "file_offset": 214151,
+              "bytes": "3e07cdb14f3a554aed5b4b4acd2d50ed5b574a1911e0d7"
+            }
+          ]
+        }
+      ],
+      "packed_geometry_consumers": [],
       "fighter_pair_catalogue_owner": {
         "slot": 16,
         "name": "ENGINE.C",
@@ -249,7 +323,9 @@
       "fighter_pairs": [],
       "packed_fighter_pairs": [],
       "relocated_geometry": [],
-      "packed_relocated_geometry": []
+      "packed_relocated_geometry": [],
+      "geometry_consumers": [],
+      "packed_geometry_consumers": []
     }
   ],
   "scene_address": 19019,
@@ -258,6 +334,7 @@
   "scene_parameters_wildcard_bytes": 17,
   "new_height_and_nonzero_offset_0B_detected": true,
   "independent_one_sided_anchors_with_relocation_controls_passed": true,
+  "independent_consumer_signatures_with_relocation_and_permutation_passed": true,
   "additional_geometries_from_single_relocatable_anchor": false,
   "fighter_anchors": [
     "32202020202043424433202020202043",
@@ -267,6 +344,172 @@
   "fighter_pair_wildcard_bytes": 166,
   "control_both_records_accept_altered_unknown_bytes_and_flags": true,
   "initial_scene_raster_bytes": 18676,
+  "scene_raster_variants": {
+    "anchor_bytes": 24,
+    "selected_anchors": 106,
+    "matching_rows_required": 8,
+    "searched_absolute_strides": [
+      90,
+      100
+    ],
+    "scanned_streams_by_depth": [
+      144,
+      23,
+      2
+    ],
+    "control": {
+      "row_stride": -94,
+      "first_row_offset": 19001,
+      "rows": [
+        14,
+        21,
+        28,
+        35,
+        42,
+        49,
+        56,
+        63,
+        70,
+        77,
+        84,
+        91,
+        98,
+        105,
+        112,
+        119,
+        126,
+        133,
+        140,
+        147,
+        154,
+        161,
+        168,
+        175,
+        182,
+        189,
+        196
+      ]
+    },
+    "matches": [
+      {
+        "member": "original.trd",
+        "stream_offsets": [],
+        "matches": [
+          {
+            "row_stride": 92,
+            "first_row_offset": 358144,
+            "rows": [
+              14,
+              21,
+              28,
+              35,
+              42,
+              49,
+              56,
+              63,
+              70,
+              77,
+              84,
+              91,
+              98,
+              105,
+              112,
+              119,
+              126,
+              133,
+              140,
+              147,
+              154,
+              161,
+              168,
+              175,
+              182,
+              189,
+              196
+            ]
+          }
+        ]
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "stream_offsets": [],
+        "matches": [
+          {
+            "row_stride": 92,
+            "first_row_offset": 284561,
+            "rows": [
+              14,
+              21,
+              28,
+              35,
+              42,
+              49,
+              56,
+              63,
+              70,
+              77,
+              84,
+              91,
+              98,
+              105,
+              112,
+              119,
+              126,
+              133,
+              140,
+              147,
+              154,
+              161,
+              168,
+              175,
+              182,
+              189,
+              196
+            ]
+          }
+        ]
+      },
+      {
+        "member": "MKDEMO2.SCL",
+        "stream_offsets": [],
+        "matches": [
+          {
+            "row_stride": 92,
+            "first_row_offset": 275,
+            "rows": [
+              14,
+              21,
+              28,
+              35,
+              42,
+              49,
+              56,
+              63,
+              70,
+              77,
+              84,
+              91,
+              98,
+              105,
+              112,
+              119,
+              126,
+              133,
+              140,
+              147,
+              154,
+              161,
+              168,
+              175,
+              182,
+              189,
+              196
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "all_possible_formats_covered": false,
   "native_execution": false,
   "assembly_executed": false

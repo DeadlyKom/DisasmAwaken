@@ -24,6 +24,9 @@ POLYGON_STACK_ENTER, POLYGON_STACK_LEAVE = 0xD5C3, 0xD263
 WIDE_PROJECT, WIDE_VISIT, WIDE_PUBLISH, WIDE_RETURN = 0x6B16, 0x6B3C, 0x6B52, 0x6B6A
 CLIP_CORNER_FIELDS = (0xCF03, 0xCF07)
 RADAR_MASKS = range(0xE68D, 0xE6BD)
+EYE_STATE = range(0x9B98, 0x9BA1)
+EYE_ALIASES = range(0xDB98, 0xDBA1)
+WIDE_COUNT = 0x688B
 LOCAL_PHASE_ENTRY, LOCAL_PHASE_JUMP = 0xF6CD, 0xF6E9
 SEGMENTS = (('idle', 256), ('straight_boost', 64), ('navigation', 177))
 
@@ -52,8 +55,11 @@ def inspect():
         assert 0xC000 <= 0x6000 + offset < 0x6000 + offset + length <= 0x10000
         tail_ranges.append((0x6000 + offset, 0x6000 + offset + length, raw))
     tail_banks = dict.fromkeys((address for start, end, _ in tail_ranges for address in range(start, end)), 0)
-    watched = dict.fromkeys((MODE, MODEL, *queue_addresses), 2) | clip_banks | radar_banks | tail_banks
-    controls = observer_controls(basic, dict.fromkeys({MODE, MODEL} | queue_skipped, 2) | clip_banks | radar_banks | tail_banks)
+    eye_banks = dict.fromkeys((*EYE_STATE, *EYE_ALIASES), 2)
+    count_bank = {WIDE_COUNT: 5}
+    extra_banks = clip_banks | radar_banks | tail_banks | eye_banks | count_bank
+    watched = dict.fromkeys((MODE, MODEL, *queue_addresses), 2) | extra_banks
+    controls = observer_controls(basic, dict.fromkeys({MODE, MODEL} | queue_skipped, 2) | extra_banks)
 
     def trace(cpu, ports, basic_rom, dos_rom, set_rom, *, mark_context):
         boot = check_flight(cpu, ports, basic_rom, dos_rom, set_rom, mark_context=mark_context,
@@ -63,6 +69,7 @@ def inspect():
         bank = memory.banks[2]
         frame = 0
         accesses_by_frame = []
+        wide_counts_on_entry = Counter()
         stores = []
         header_snapshots = {}
         header_round_trips = []
@@ -79,14 +86,19 @@ def inspect():
         local_phase_visits = Counter()
         local_phase_input = None
         original_run = cpu.run
+        eye_disk_bytes = action[EYE_STATE.start - 0x6000:EYE_STATE.stop - 0x6000]
+        eye_slice = slice(EYE_STATE.start - 0x8000, EYE_STATE.stop - 0x8000)
 
         def capture_frame(*args, **kwargs):
             nonlocal frame
             assert args == (FRAME, FRAME) and kwargs == {'interrupts': True}
             frame += 1
+            assert bytes(bank[eye_slice]) == eye_disk_bytes
+            wide_counts_on_entry[memory[WIDE_COUNT]] += 1
             assert all(bytes(memory.banks[0][start - 0xC000:end - 0xC000]) == raw for start, end, raw in tail_ranges)
             with watch_addresses(cpu, watched, watched) as accesses:
                 original_run(*args, **kwargs)
+            assert bytes(bank[eye_slice]) == eye_disk_bytes
             assert all(bytes(memory.banks[0][start - 0xC000:end - 0xC000]) == raw for start, end, raw in tail_ranges)
             assert not stack_active and wide_projection is None and local_phase_input is None
             assert not header_snapshots
@@ -202,7 +214,7 @@ def inspect():
                     assert wide_projection is None
                     seed = bytes(memory[0x9BC1:0x9BC5])
                     chosen = bytes(memory[0x9BC6:0x9BCA])
-                    count, selected = memory[0x688B], memory[0x9BCA]
+                    count, selected = memory.banks[5][WIDE_COUNT - 0x4000], memory[0x9BCA]
                     assert count == max(((seed[0] ^ seed[1] ^ seed[2] ^ seed[3]) & 7) - 1, 0)
                     wide_projection = (seed.hex(), chosen.hex(), count, selected, [], [])
                 elif pc in (WIDE_VISIT, WIDE_PUBLISH):
@@ -279,6 +291,7 @@ def inspect():
         clip_accesses = Counter()
         radar_accesses = Counter()
         tail_accesses = []
+        wide_count_accesses = Counter()
         for number, counts in enumerate(accesses_by_frame, 1):
             for (operation, address, pc), count in counts.items():
                 if operation == 'read' and address == MODE:
@@ -289,6 +302,9 @@ def inspect():
                     radar_accesses[operation, address, pc] += count
                 if address in tail_banks:
                     tail_accesses.append(dict(frame=number, access=operation, address=address, PC=pc, count=count))
+                assert address not in eye_banks, (number, operation, address, pc)
+                if address == WIDE_COUNT:
+                    wide_count_accesses[operation, pc] += count
                 if address in queue_addresses:
                     offset = ((address & 0xBFFF) - QUEUE_START) % QUEUE_ROW_BYTES
                     queue_offsets[operation, offset] += count
@@ -296,6 +312,10 @@ def inspect():
                         queue_events.append(dict(mode=operation, address=address, PC=pc, count=count))
         assert queue_offsets['write', 0] and queue_offsets['read', 0]
         assert not queue_events
+        assert wide_counts_on_entry == {4: frame}
+        assert wide_count_accesses == {('read', 0x688A): frame, ('read', 0x69BE): frame,
+                                      ('read', 0x6A21): frame, ('read', 0x6B21): frame,
+                                      ('read', 0x7DB2): 3, ('read', 0x7EA1): 5}
         assert Counter((event['address'], event['pc']) for event in clip_writes) == {
             (address, pc): count for (operation, address, pc), count in clip_accesses.items() if operation == 'write'}
         assert any(event['pc'] == 0xC0E0 for event in clip_writes)
@@ -326,6 +346,11 @@ def inspect():
                     unclassified_ACTION_tail=dict(bank=0, source_map_sha256=sha256(source_map).hexdigest(),
                         ranges=[dict(start=start, end_exclusive=end) for start, end, _ in tail_ranges],
                         bytes=len(tail_banks), frame_boundary_values_match_disk=True, accesses=tail_accesses),
+                    archived_eye_state=dict(bank=2, addresses=list(EYE_STATE), upper_aliases=list(EYE_ALIASES),
+                        original_bytes=eye_disk_bytes.hex(), accesses=[], count_address=WIDE_COUNT,
+                        wide_counts_on_frame_entry=dict(sorted(wide_counts_on_entry.items())),
+                        wide_count_accesses=[dict(access=mode, PC=pc, count=count)
+                                             for (mode, pc), count in sorted(wide_count_accesses.items())]),
                     radar_clear_masks=dict(bank=1, initial_bytes=original_masks.hex(),
                         usages=[dict(phase=phase, left_reads=radar_pairs[phase, 0], right_reads=radar_pairs[phase, 1])
                                 for phase in range(8)], tail_reads=0, writes=0),

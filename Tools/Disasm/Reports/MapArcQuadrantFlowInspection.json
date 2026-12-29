@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "producer_sha256": "948d18183b3f296f6a41b3d9c570cd8165e81891802a9a3da7680b209cbd4e8a",
+  "modified_code_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+  "evidence_sha256": {
+    "MapLayoutWriteDomainsInspection": "1717709d30745d9f2d3e85d3e5fd690927d3b32b8d1f183f7c6be6f38838c5fe",
+    "FirstMapStackCertificateInspection": "23d5ce5bc2226e0a8fb1f2209002f843b204cdaf1b6c07111d4fdf4e67909903",
+    "ArcQuadrantWriterDomainVerification": "db6a8809f1aeb333243ccf41e370db0c608245177d85158b4f0f055108e54975"
+  },
+  "instructions": 4636,
+  "store_classes": {
+    "absolute_data": 210,
+    "implicit_stack": 390,
+    "indirect_data": 161,
+    "block_data": 1
+  },
+  "prefix_states": 96,
+  "writer": 49310,
+  "direct_call": 49313,
+  "original_value": 15,
+  "values_after_writer": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "direct_read_PCs": [
+    57318,
+    57412,
+    57439,
+    57542,
+    57593,
+    57630,
+    57642,
+    57701,
+    57718,
+    57748,
+    57772,
+    57868,
+    57980
+  ],
+  "dispatcher_instructions": 1027,
+  "dispatcher_states": 10590,
+  "dispatcher_stores": {
+    "absolute_data": 25,
+    "implicit_stack": 105,
+    "indirect_data": 12
+  },
+  "call_prefix_states": 10684,
+  "first_entry_SP": 24567,
+  "first_prefix_stack_interval": [
+    24551,
+    24566
+  ],
+  "conditional_JR_sites": [
+    58406,
+    58424,
+    58447,
+    58464
+  ],
+  "indirect_and_block_domains_checked": 162,
+  "raster_contract": [
+    "Six checked roots use their documented raster EXX context, CloseBothTails receives it in the alternate set",
+    "Initial edge addresses are bitmap, both edge columns stay in the same normalized raster row",
+    "UpperRow and LowerRow encode valid top/bottom rows with 0<=top<bottom<=192",
+    "Horizontal clipping keeps both edges in their row, previous step exits before leaving top, next exits on bottom",
+    "Closing JR opcodes are 30 or 38, all other code and helper EXX contracts remain intact",
+    "Special return frame, RasterStack and ordinary PUSH/POP pairs remain valid, no IRQ or external corruption",
+    "Call-return edges conservatively include normal helper return, nonlocal exits produce no later raster stores here"
+  ],
+  "clip_pairs": 81,
+  "valid_clip_indices": 73,
+  "dispatcher_indirect_reads": {
+    "bitmap_XOR": [
+      58078,
+      58155,
+      58252,
+      58257,
+      58346,
+      58351,
+      58412,
+      58432,
+      58453,
+      58472,
+      58525,
+      58601
+    ],
+    "closing_reads_to_XOR": {
+      "58395": [
+        58412,
+        58432
+      ],
+      "58416": [
+        58432
+      ],
+      "58438": [
+        58453
+      ],
+      "58456": [
+        58472
+      ]
+    },
+    "table_read_high_byte": {
+      "58648": 238,
+      "58650": 239,
+      "58653": 240,
+      "58680": 238,
+      "58682": 239,
+      "58685": 240,
+      "58858": 238,
+      "58860": 239,
+      "58920": 238,
+      "58922": 239,
+      "58977": 233,
+      "58979": 234
+    },
+    "count": 28
+  },
+  "rejection_PCs": [
+    49240,
+    49297
+  ],
+  "both_rejection_paths_skip_writer_and_dispatch": true,
+  "prior_value_used_by_direct_arc_reads": false,
+  "normal_bitmap_and_stack_required": true,
+  "other_contexts_exhausted": false,
+  "CPU_execution": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

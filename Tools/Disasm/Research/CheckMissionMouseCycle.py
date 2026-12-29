@@ -201,6 +201,44 @@ def inspect_interface_bit3():
                 input_ports_only_after_flag_preparation=True, assembly_executed=False, native_execution=False)
 
 
+def inspect_archived_jobs():
+    from CheckStationFlightCycle import payload
+    from StationArchivedJobs import END, ORIGIN, START
+
+    jobs = range(ORIGIN, ORIGIN + END - START)
+    watched = dict.fromkeys(jobs, 2) | dict.fromkeys((address + 0x4000 for address in jobs), 2)
+    original_jobs = payload(4)[START:END]
+    assert original_jobs == bytes(160)
+
+    def cycle(cpu, mouse, basic):
+        def current_jobs():
+            return bytes(cpu.memory.banks[2][jobs.start - 0x8000:jobs.stop - 0x8000])
+
+        assert current_jobs() == original_jobs
+        result = follow(cpu, mouse, basic, interface_watch=watched)
+        assert current_jobs() == original_jobs
+        return result
+
+    baseline = json.loads((opening.ROOT / 'Tools/Disasm/Reports/MissionMouseCycleVerification.json').read_bytes())
+    result = inspect(cycle)
+    assert result['disk_sha256'] == baseline['disk_sha256']
+    assert result['frames'] == baseline['frames']
+    accesses = result['accesses']
+    assert not any(row['address'] in watched for row in accesses)
+    original_offer_reads = [row for row in accesses if row['kind'] == 'read' and row['address'] in OFFER]
+    readers = {(row['frame'], row['PC'], row['address']) for row in original_offer_reads}
+    assert readers >= {(8, 0x6EBC, 0x98B0), (8, 0x6EE1, 0x98BE), (17, 0x6F65, 0x98BE),
+                       (17, 0xAC4A, 0x98B0), (17, 0xAC4E, 0x98B2), (17, 0xAC60, 0x98BE)}
+    return dict(passed=True, original_disk_sha256=result['disk_sha256'], physical_bank=2,
+                jlist_range=[jobs.start, jobs.stop], alternate_window_offset=0x4000,
+                original_jlist_sha256=sha256(original_jobs).hexdigest(),
+                frames=result['frames'], original_offer_reads=original_offer_reads,
+                observer_controls=result['observer_controls'],
+                jlist_reads=0, jlist_writes=0, other_paths_excluded=False,
+                input_ports_only=True, original_ROM_executed=True, native_execution=False,
+                assembly_executed=False)
+
+
 def inspect_preserved_words():
     from CheckInterfaceBit3Purchases import observe
 
@@ -255,6 +293,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--interface-bit3', action='store_true')
     mode.add_argument('--preserved-words', action='store_true')
+    mode.add_argument('--archived-jobs', action='store_true')
     args = parser.parse_args()
     if args.interface_bit3:
         evidence = inspect_interface_bit3()
@@ -262,6 +301,9 @@ if __name__ == '__main__':
     elif args.preserved_words:
         evidence = inspect_preserved_words()
         filename = 'MissionMousePreservedWordsVerification.json'
+    elif args.archived_jobs:
+        evidence = inspect_archived_jobs()
+        filename = 'MissionMouseArchivedJobsVerification.json'
     else:
         evidence = inspect()
         filename = 'MissionMouseCycleVerification.json'

@@ -37,8 +37,34 @@ def find_variants(data, patterns):
             for offset, anchors in sorted(found.items())]
 
 
+def find_generator_stages(data):
+    """Ищет независимые части генератора со свободными абсолютными адресами."""
+    prepare = re.compile(
+        rb'\x2A(?P<key1>..)\x22(?P<destination1>..)\xED\x5B(?P<key2>..)\xED\x53..\xCD..'
+        rb'\x22(?P<destination2>..)\xAF\x32(?P<message>..)\xD9\x0A\xCB\x3F\xCB\x3F\xCB\x3F'
+        rb'\xFE\x00\xCA..\x32(?P<tonnage>..)', re.S)
+    reward = re.compile(
+        rb'\xED\x5B(?P<key1>..)\xED\x4B(?P<key2>..)\xD9'
+        rb'\xED\x5B(?P<destination1>..)\xED\x4B(?P<destination2>..)\xCD..'
+        rb'\x26\x00\x6F\x11\x14\x00\xCD(?P<multiply>..)\x26\x00'
+        rb'\x3A(?P<tonnage>..)\x6F\xCD(?P=multiply)\xED\x53(?P<reward>..)', re.S)
+    found = []
+    for name, pattern, fields in (('tonnage_and_key', prepare, {'message': 15, 'tonnage': 14}),
+                                  ('reward', reward, {'reward': 12, 'tonnage': 14})):
+        for match in pattern.finditer(data):
+            operands = {field: int.from_bytes(value, 'little') for field, value in match.groupdict().items()}
+            base = operands['destination1']
+            if operands['key2'] - operands['key1'] != 2 or operands['destination2'] - base != 2:
+                continue
+            if any(operands[field] - base != shift for field, shift in fields.items()):
+                continue
+            found.append(dict(stage=name, offset=match.start(), record_address=base, operands=operands))
+    return sorted(found, key=lambda row: row['offset'])
+
+
 def inspect_image(image, patterns):
     packed = []
+    packed_generator_stages = []
     stream_count = 0
     for offset, codec, data in iter_packed_streams(image):
         stream_count += 1
@@ -46,8 +72,11 @@ def inspect_image(image, patterns):
         if matches:
             packed.append(dict(stream_offset=offset, codec=codec, sha256=sha256(data).hexdigest(),
                                matches=matches))
+        if stages := find_generator_stages(data):
+            packed_generator_stages.append(dict(stream_offset=offset, codec=codec, stages=stages))
     return dict(sha256=sha256(image).hexdigest(), direct=find_variants(image, patterns),
-                decoded_streams=stream_count, packed=packed)
+                decoded_streams=stream_count, packed=packed, generator_stages=find_generator_stages(image),
+                packed_generator_stages=packed_generator_stages)
 
 
 def inspect():
@@ -65,6 +94,18 @@ def inspect():
     assert find_variants(first_change, patterns) == [
         dict(offset=0, record=first_change.hex(), matched_anchors=['inner'])]
     assert not find_variants(left + other_offer + right[:-1], patterns)
+    generator = station[0x4C14:0x4C74]
+    fixture = bytearray(generator)
+    for shift in (0, 2, 12, 14, 15):
+        fixture = fixture.replace((0x98B0 + shift).to_bytes(2, 'little'),
+                                  (0xA500 + shift).to_bytes(2, 'little'))
+    stages = find_generator_stages(fixture)
+    assert [(row['stage'], row['offset'], row['record_address']) for row in stages] == [
+        ('tonnage_and_key', 0, 0xA500), ('reward', 0x2D, 0xA500)]
+    unrelated_operand = bytearray(fixture)
+    message = unrelated_operand.index(bytes.fromhex('32 0F A5'))
+    unrelated_operand[message + 1] = 0x0B
+    assert [row['stage'] for row in find_generator_stages(unrelated_operand)] == ['reward']
 
     original = inspect_image(DISK, patterns)
     original_slots = []
@@ -101,11 +142,21 @@ def inspect():
     assert len(has_variant[0]['direct']) == 6 and not has_variant[0]['packed']
     for row in [*original['direct'], *has_variant[0]['direct']]:
         assert row['record'] == offer.hex() and row['matched_anchors'] == ['inner', 'outer']
+    assert all(not row['packed_generator_stages'] for row in (original, *members))
+    assert [(row['stage'], row['offset'], row['record_address']) for row in original['generator_stages']] == [
+        ('tonnage_and_key', ENTRIES[4]['offset'] + 0x4C14, 0x98B0),
+        ('reward', ENTRIES[4]['offset'] + 0x4C41, 0x98B0),
+    ]
+    assert [row['member'] for row in members if row['generator_stages']] == ['AWAK_SDC.SCL']
+    assert [(row['stage'], row['record_address'], row['operands'])
+            for row in has_variant[0]['generator_stages']] == [
+        (row['stage'], row['record_address'], row['operands']) for row in original['generator_stages']]
     return dict(passed=True, field_span=[4, 12], exact_record=offer.hex(),
                 patterns={name: dict(left=left.hex(), gap=gap, right=right.hex(), record_shift=shift)
                           for name, (left, gap, right, shift) in patterns.items()},
                 controls=dict(nonzero_middle=first_change.hex(), different_outer_record=other_offer.hex(),
-                              record_without_context=True, truncated_context_rejected=True),
+                              record_without_context=True, truncated_context_rejected=True,
+                              relocated_generator_detected=True, unrelated_destination_rejected=True),
                 original_slots=original_slots, original=original, members=members,
                 decoded_streams=sum(row['decoded_streams'] for row in (original, *members)),
                 both_contexts_changed_not_covered=True, assembly_executed=False, native_execution=False)

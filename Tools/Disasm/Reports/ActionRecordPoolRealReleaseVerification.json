@@ -9767,6 +9767,17 @@
   "memory_not_reset_between_calls": true,
   "CPU_write_watch_positive_control": true,
   "physical_structure_offsets_checked": true,
+  "record_tail_watch": {
+    "addresses": 650,
+    "offsets": [
+      39,
+      63
+    ],
+    "positive_control_reads": 650,
+    "read_accesses": 0,
+    "write_accesses": 0,
+    "retained_patterned_values_in_every_profile": true
+  },
   "marker_all_64_bytes_preserved": true,
   "marker_written_by_CPU": false,
   "stock_unchanged": true,

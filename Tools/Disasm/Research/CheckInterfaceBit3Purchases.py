@@ -79,7 +79,8 @@ def observe(cpu, mouse, activation, basic, follow, mask, *, frame_count=21):
             result = follow(cpu, mouse, activation, basic)
     finally:
         cpu.opcodes[:] = initial_ops
-    assert len(snapshots) == len(result['frames']) == frame_count and steps and inputs and outputs
+    observed_frames = len(result['frames']) if 'frames' in result else result['mouse_frames']
+    assert len(snapshots) == observed_frames == frame_count and steps and inputs and outputs
     return result, snapshots
 
 

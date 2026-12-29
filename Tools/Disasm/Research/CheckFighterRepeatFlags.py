@@ -29,6 +29,56 @@ def cp_flags(a, b):
         (4 if (a ^ b) & (a ^ result) & 128 else 0) | int(a < b)
 
 
+def check_original_repeat_periods(cpu, memory, baseline, bar, pointers, groups):
+    repeats = {group['offset']: group for group in groups if bar[group['offset'] + 1] == 0x40}
+    profiles = []
+    for action, offset in enumerate(pointers):
+        if offset not in repeats:
+            continue
+        group = repeats[offset]
+        repeat_index = bar[offset + 2]
+        delays = [bar[record['offset']] or 256 for record in group['records']]
+        count = len(delays)
+        first_boundary = sum(delays)
+        repeat_period = sum(delays[repeat_index:])
+        for state in (0x4842, 0x4895):
+            memory[:] = baseline
+            memory[state + 5], memory[state + 6] = action, 255
+            memory[state + 15], memory[state + 0x4E] = 0, 0
+            initial = get_registers(dict(SP=0x7FFE, IX=state, IY=0x5C3A), None, False)
+
+            def invoke(address):
+                cpu.registers[:] = initial
+                cpu.run(start=address, stop=0x3FFF)
+                assert cpu.registers[SP] == 0x8000
+
+            invoke(0x427B)
+            assert memory[state + 6] == action and memory[state + 29] == 0x40
+            assert memory[state + 15] == 0 and memory[state + 16] == delays[0] & 255
+            index, remaining = 0, delays[0]
+            boundaries = []
+            for tick in range(1, first_boundary + 2 * repeat_period + 1):
+                remaining -= 1
+                pending = remaining == 0
+                if pending:
+                    index += 1
+                    if index == count:
+                        index = repeat_index
+                        boundaries.append(tick)
+                    remaining = delays[index]
+                invoke(0x41F8)
+                assert memory[state + 0x4D] == pending and memory[state + 15] == index
+                assert memory[state + 5] == action and memory[state + 29] == 0x40
+                invoke(0x427B)
+                assert memory[state + 0x4D] == 0 and memory[state + 16] == remaining & 255
+            assert boundaries == [first_boundary + period * repeat_period for period in range(3)]
+            profiles.append(dict(action=action, fighter_state=state, source_header=offset,
+                physical_delays=delays, repeat_index=repeat_index, first_boundary=first_boundary,
+                periodic_calls=repeat_period, reached_boundaries=boundaries))
+    assert len(profiles) == 2 * len(repeats) == 10
+    return profiles
+
+
 def inspect():
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -231,6 +281,7 @@ def inspect():
         whole_action_CPU_write_address_union=sorted(whole_write_addresses),
         whole_action_writes_only_current_record_ViewColumn_and_four_stack_bytes=True,
         whole_action_unknown_bits_only_in_input_and_copied_flags=True,
+        original_repeat_period_profiles=check_original_repeat_periods(cpu, memory, baseline, bar, pointers, groups),
         whole_action_initial_LoadedAction=255, whole_action_initial_StepIndex=0,
         same_action_all_FramePending_values_cases=pending_cases,
         same_action_pending_zero_RAM_and_all_registers_except_T_checked=True,

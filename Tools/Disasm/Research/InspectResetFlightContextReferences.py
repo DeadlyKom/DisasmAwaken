@@ -51,7 +51,7 @@ def inspect():
             if direct_activation:
                 activation.append(item)
     categories = Counter(row['category'] for row in references)
-    assert checked == 50957 and categories == dict(other_region_numeric_overlap=42,
+    assert checked == 50959 and categories == dict(other_region_numeric_overlap=42,
         prefix_internal_reference=8, legacy_loader_external_reference=1)
     external = [row for row in references if row['category'] == 'legacy_loader_external_reference']
     assert external[0]['PC'] == 0x5E39 and external[0]['operation'] == 'CALL #DD87'

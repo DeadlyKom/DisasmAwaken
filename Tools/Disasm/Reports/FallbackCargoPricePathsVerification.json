@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "class_code": 16,
+      "pickup_kind": 15,
+      "row": 7,
+      "action_price": 39907,
+      "station_price": 39009,
+      "amounts_ejected": [
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4
+      ],
+      "amount_carried": 5,
+      "station_load": {
+        "slot": 4,
+        "name": "STATIONFC",
+        "destination": 24576,
+        "size": 40960,
+        "return_address": 16927
+      }
+    },
+    {
+      "class_code": 20,
+      "pickup_kind": 27,
+      "row": 13,
+      "action_price": 39919,
+      "station_price": 39021,
+      "amounts_ejected": [
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "amount_carried": 6,
+      "station_load": {
+        "slot": 4,
+        "name": "STATIONFC",
+        "destination": 24576,
+        "size": 40960,
+        "return_address": 16927
+      }
+    }
+  ],
+  "prepared_close_objects": true,
+  "prepared_target_and_tractor_mode": true,
+  "ejection_handler_called_directly": true,
+  "return_uses_keyboard_scanner": true,
+  "return_equipment_prepared": true,
+  "trdos_file_service_substituted": true,
+  "cpu_irq_executed": false,
+  "assembly_executed": false
+}

@@ -49,6 +49,7 @@ Entry:          LD A, #00
                 JR NZ, Action.ReverseCloseRecordState.Entry                     ; переход, если ClassCode не равен TransferClass 12, выполнить ReverseCloseRecordState
 
                 ; передача через TransferToStationLoader без дополнительного адреса возврата, в E51F прохода нет.
+                ; исходный путь класса 12 подтверждён при [стыковке со станцией](../../Docs/ActionStationTransfer.md#стыковка-с-st16k-после-гиперперехода).
                 JP Action.TransferToStationLoader.Entry
 
                 endmodule

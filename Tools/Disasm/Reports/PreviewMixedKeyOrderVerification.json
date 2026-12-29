@@ -1,0 +1,320 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "insertion_bytes_sha256": "07ac475e2d32d34f59f6a37203acac04482758e236de4cdad2b3c741a44148d0",
+  "keys_ThirdResult_SecondInput": {
+    "0": [
+      3,
+      1
+    ],
+    "4": [
+      2,
+      3
+    ],
+    "8": [
+      1,
+      2
+    ]
+  },
+  "profiles": [
+    {
+      "flags_by_model": {
+        "0": 0,
+        "4": 0,
+        "8": 0
+      },
+      "final_orders": [
+        [
+          0,
+          4,
+          8
+        ]
+      ],
+      "cases": [
+        {
+          "inserted": [
+            0,
+            4,
+            8
+          ],
+          "after_each_insert": [
+            [
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            0,
+            8,
+            4
+          ],
+          "after_each_insert": [
+            [
+              0
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            4,
+            0,
+            8
+          ],
+          "after_each_insert": [
+            [
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            4,
+            8,
+            0
+          ],
+          "after_each_insert": [
+            [
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            8,
+            0,
+            4
+          ],
+          "after_each_insert": [
+            [
+              8
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            8,
+            4,
+            0
+          ],
+          "after_each_insert": [
+            [
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "flags_by_model": {
+        "0": 0,
+        "4": 0,
+        "8": 128
+      },
+      "final_orders": [
+        [
+          0,
+          4,
+          8
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          8,
+          0,
+          4
+        ]
+      ],
+      "cases": [
+        {
+          "inserted": [
+            0,
+            4,
+            8
+          ],
+          "after_each_insert": [
+            [
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              8,
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            0,
+            8,
+            4
+          ],
+          "after_each_insert": [
+            [
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              4,
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            4,
+            0,
+            8
+          ],
+          "after_each_insert": [
+            [
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              8,
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            4,
+            8,
+            0
+          ],
+          "after_each_insert": [
+            [
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            8,
+            0,
+            4
+          ],
+          "after_each_insert": [
+            [
+              8
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              4,
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "inserted": [
+            8,
+            4,
+            0
+          ],
+          "after_each_insert": [
+            [
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "original_insertions": 36,
+  "fixture_keys_and_flags": true,
+  "rendering_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

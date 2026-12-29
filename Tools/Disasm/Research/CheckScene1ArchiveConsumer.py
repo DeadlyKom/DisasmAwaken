@@ -423,7 +423,24 @@ def check_scene_length_sources(rom_profile, *, verify_rendered_boundary=False):
                              banks_normalized_sha256=[hashlib.sha256(bank).hexdigest() for bank in snapshots]))
         if verify_rendered_boundary:
             state = tuple(cpu.registers), ports.pages.copy()
-            scenes.append(observe_last_source_row(cpu, expected, last_row_address))
+            rendered = observe_last_source_row(cpu, expected, last_row_address)
+            scenes.append(rendered)
+            if source_rows == HEIGHT and logical_length == len(raw):
+                # Подмена только подготовленных расширенных копий, исходный растр остаётся в фиксированной RAM.
+                copied = ((13, 0, 178 * ROW_BYTES), (14, 0x54, 0x54 + 26 * ROW_BYTES))
+                for bank, start, end in copied:
+                    assert bytes(memory.banks[bank][start:end]) == bytes(snapshots[bank][start:end])
+                    memory.banks[bank][start:end] = [byte ^ 255 for byte in snapshots[bank][start:end]]
+                assert bytes(memory[INPUT:INPUT + len(raw)]) == expected
+                alternative = observe_last_source_row(cpu, expected, last_row_address)
+                assert rendered == alternative
+                for bank, start, end in copied:
+                    assert bytes(memory.banks[bank][start:end]) == bytes(byte ^ 255 for byte in snapshots[bank][start:end])
+                    memory.banks[bank][start:end] = snapshots[bank][start:end]
+                profiles[-1]['independent_expanded_copy_control'] = dict(views=len(alternative),
+                    physical_pages_changed=[bank for bank, _, _ in copied],
+                    bytes_changed=sum(end - start for _, start, end in copied),
+                    fixed_RAM_preserved=True, full_screen_and_final_row_reads_identical=True)
             return state
         return tuple(cpu.registers), ports.pages
 

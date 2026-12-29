@@ -1,12 +1,12 @@
 {
   "passed": true,
-  "producer_sha256": "bcbe50b28dc6809c1ff96ce7ead808d82ee3d1574234ba6a14fb6753edd86e06",
+  "producer_sha256": "52e5772b314a27562642d111bdece6024a2e20bb61e85ed67d705218e39c44a0",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "source_sha256": {
-    "Source/Station/MoveItemToTail.asm": "f6173ef9b072f80b988d65c43a25a0c973dd0df7e412c7122150da96b0526b55",
-    "Source/Station/RemoveItemDraw.asm": "42365ef07c603f26461baa01331381d57f0302ac4b8de94c52b62b8af126547a"
+    "Source/Station/MoveItemToTail.asm": "60714e0faf817aabfe9e4789fb10afbf3e0dbfa397e855cf378182cf996145af",
+    "Source/Station/RemoveItemDraw.asm": "12d8195466f0e648d8345173aaf4a2a61965be8c06f367f36e84ac56803e6474"
   },
   "original_unknown_tail_sha256": "12d7defbd58807134cb2e31923b59e598ed8ea7db415cd21e8a9d17c3faa9bff",
   "profiles": [
@@ -642,7 +642,8 @@
     ],
     "physical_bank": 0,
     "events": 152,
-    "first_unclassified": 62708,
+    "first_not_written_in_this_trace": 62708,
+    "first_unclassified": 64088,
     "original_opcodes": {
       "0xbe3e": "4E",
       "0xbe40": "46",

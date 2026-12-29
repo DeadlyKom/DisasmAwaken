@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "explicit_separation_of_format_proof_and_game_use_proof",
-  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+  "source_map_sha256": "1fc6783f975a5b59d9e3f7f33f8b82e1cb6a0c8de117a73eade65b974448a7bd",
   "groups": [
     {
       "name": "bank_screen_strips",
@@ -693,7 +693,328 @@
       ],
       "limit": "физические границы доказаны, загрузка HELP, D3D и LANG проверена, дальнейшие обращения к суффиксам остаются открытыми",
       "document": "Docs/AllocatedSectorSuffixes.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "same_file_sector_boundaries": {
+        "aligned_sectors_checked": 2560,
+        "tail_bytes": 1061,
+        "matches": [
+          {
+            "slot": 5,
+            "file": "LANG",
+            "earlier_file_sector": 3328,
+            "last_file_sector": 3840,
+            "disk_sector_hits": [
+              129792,
+              130304
+            ],
+            "equal_suffix_starts_at": 24,
+            "logical_end_phase": 24,
+            "matching_bytes_inside_logical_end": 0,
+            "tail_bytes": 232
+          },
+          {
+            "slot": 6,
+            "file": "D3D",
+            "earlier_file_sector": 15360,
+            "last_file_sector": 15872,
+            "disk_sector_hits": [
+              145920,
+              146432
+            ],
+            "equal_suffix_starts_at": 106,
+            "logical_end_phase": 106,
+            "matching_bytes_inside_logical_end": 0,
+            "tail_bytes": 150
+          },
+          {
+            "slot": 8,
+            "file": "HELP",
+            "earlier_file_sector": 5376,
+            "last_file_sector": 5888,
+            "disk_sector_hits": [
+              163840,
+              164352
+            ],
+            "equal_suffix_starts_at": 33,
+            "logical_end_phase": 33,
+            "matching_bytes_inside_logical_end": 0,
+            "tail_bytes": 223
+          },
+          {
+            "slot": 21,
+            "file": "VOXAL",
+            "earlier_file_sector": 3072,
+            "last_file_sector": 3584,
+            "disk_sector_hits": [
+              307456,
+              307968
+            ],
+            "equal_suffix_starts_at": 200,
+            "logical_end_phase": 200,
+            "matching_bytes_inside_logical_end": 0,
+            "tail_bytes": 56
+          },
+          {
+            "slot": 22,
+            "file": "CONTROL0",
+            "earlier_file_sector": 6144,
+            "last_file_sector": 6656,
+            "disk_sector_hits": [
+              314368,
+              314880
+            ],
+            "equal_suffix_starts_at": 222,
+            "logical_end_phase": 222,
+            "matching_bytes_inside_logical_end": 0,
+            "tail_bytes": 34
+          },
+          {
+            "slot": 23,
+            "file": "CONTROL",
+            "earlier_file_sector": 5888,
+            "last_file_sector": 6400,
+            "disk_sector_hits": [
+              321024,
+              321536
+            ],
+            "equal_suffix_starts_at": 71,
+            "logical_end_phase": 74,
+            "matching_bytes_inside_logical_end": 3,
+            "tail_bytes": 182
+          },
+          {
+            "slot": 24,
+            "file": "OBJECT3D",
+            "earlier_file_sector": 9984,
+            "last_file_sector": 10496,
+            "disk_sector_hits": [
+              331776,
+              332288
+            ],
+            "equal_suffix_starts_at": 84,
+            "logical_end_phase": 84,
+            "matching_bytes_inside_logical_end": 0,
+            "tail_bytes": 172
+          },
+          {
+            "slot": 30,
+            "file": "scene1po",
+            "earlier_file_sector": 18176,
+            "last_file_sector": 18432,
+            "disk_sector_hits": [
+              376320,
+              376576
+            ],
+            "equal_suffix_starts_at": 244,
+            "logical_end_phase": 244,
+            "matching_bytes_inside_logical_end": 0,
+            "tail_bytes": 12
+          }
+        ]
+      },
+      "datas_source_suffix": {
+        "archive": "Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip",
+        "member": "awk1.trd",
+        "source": "BRAINPRO",
+        "source_slot": 46,
+        "source_disk_offset": 364800,
+        "source_logical_length": 17149,
+        "datas_suffix_disk_offset": 284461,
+        "fragments": [
+          {
+            "tail_offset": 0,
+            "source_offset": 16992,
+            "bytes": 157
+          },
+          {
+            "tail_offset": 158,
+            "source_offset": 17029,
+            "bytes": 53
+          }
+        ],
+        "zero_at_tail_offset": 157,
+        "zero_in_archived_sector_padding": true,
+        "last_fragment_repeats_tail_offset": 37,
+        "copy_history_proved": false
+      },
+      "threed_zero_suffix": {
+        "archive": "Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip",
+        "member": "awk1.trd",
+        "slot": 57,
+        "archive_disk_offset": 526080,
+        "original_disk_offset": 284672,
+        "zero_suffix_offset": 8224,
+        "zero_suffix_bytes": 224,
+        "complete_last_sector_identical": true,
+        "allocation_differences": [
+          5582,
+          5583,
+          5586
+        ],
+        "changed_operands": [
+          {
+            "file_instruction_offset": 5581,
+            "opcode": 205,
+            "archived_word": 43977,
+            "current_word": 43746
+          },
+          {
+            "file_instruction_offset": 5584,
+            "opcode": 33,
+            "archived_word": 40989,
+            "current_word": 40733
+          }
+        ],
+        "zero_padding_origin_proved": false,
+        "copy_ancestor": {
+          "archive": "Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip",
+          "awk1_overlay_call": 43977,
+          "awk1_overlay_buffer": 40988,
+          "awk1_renderer_source_lines": [
+            628,
+            629
+          ],
+          "awk1_body_source_lines": [
+            381,
+            387
+          ],
+          "awk1_buffer_source_line": 740,
+          "awk1_buffer_label_line": 166,
+          "awk5_copy_entry": 43974,
+          "current_copy_entry": 43746,
+          "copy_bytes": 57,
+          "changed_byte_offsets": [
+            1,
+            9,
+            12,
+            13,
+            31,
+            32,
+            47,
+            54
+          ],
+          "changed_word_operands": [
+            {
+              "offset": 8,
+              "opcode": 205,
+              "old_word": 44031,
+              "current_word": 43803
+            },
+            {
+              "offset": 11,
+              "opcode": 17,
+              "old_word": 40960,
+              "current_word": 40732
+            },
+            {
+              "offset": 30,
+              "opcode": 195,
+              "old_word": 43992,
+              "current_word": 43764
+            },
+            {
+              "offset": 46,
+              "opcode": 195,
+              "old_word": 44009,
+              "current_word": 43781
+            },
+            {
+              "offset": 53,
+              "opcode": 205,
+              "old_word": 44031,
+              "current_word": 43803
+            }
+          ],
+          "old_pointer_page": 159,
+          "current_pointer_page": 158,
+          "selector_bytes": "c501fd7fed79c1c9",
+          "awk1_copy_machine_body_verified": false
+        }
+      },
+      "final_fill_suffix": {
+        "images": 12,
+        "decoded_streams": 144,
+        "run_file_offset": 19113,
+        "logical_run_bytes": 1,
+        "suffix_run_bytes": 86,
+        "matches": [
+          {
+            "member": "original.trd",
+            "run_offset": 358057,
+            "run_bytes": 87
+          },
+          {
+            "archive": "ArchiveAwakenSDC.zip",
+            "member": "AWAK_SDC.SCL",
+            "slot": 26,
+            "run_offset": 284474,
+            "run_bytes": 87
+          }
+        ],
+        "original_purpose_proved": false
+      },
+      "shared_catalogue_suffixes": {
+        "images": 12,
+        "decoded_streams": 144,
+        "sectors": [
+          {
+            "file": "BAR",
+            "original_sector_offset": 492032,
+            "catalogue_suffix_offset": 4,
+            "equal_suffix_starts_at": 4,
+            "shared_catalogue_bytes": 252,
+            "published_slot": 9,
+            "published_sector_offset": 134163
+          },
+          {
+            "file": "BD0",
+            "original_sector_offset": 508416,
+            "catalogue_suffix_offset": 140,
+            "equal_suffix_starts_at": 139,
+            "shared_catalogue_bytes": 116,
+            "published_slot": 10,
+            "published_sector_offset": 150547
+          },
+          {
+            "file": "BD1",
+            "original_sector_offset": 524800,
+            "catalogue_suffix_offset": 24,
+            "equal_suffix_starts_at": 24,
+            "shared_catalogue_bytes": 232,
+            "published_slot": 11,
+            "published_sector_offset": 166931
+          },
+          {
+            "file": "BD2",
+            "original_sector_offset": 541184,
+            "catalogue_suffix_offset": 120,
+            "equal_suffix_starts_at": 120,
+            "shared_catalogue_bytes": 136,
+            "published_slot": 12,
+            "published_sector_offset": 183315
+          },
+          {
+            "file": "BD3",
+            "original_sector_offset": 553472,
+            "catalogue_suffix_offset": 16,
+            "equal_suffix_starts_at": 16,
+            "shared_catalogue_bytes": 240,
+            "published_slot": 13,
+            "published_sector_offset": 195603
+          },
+          {
+            "file": "ENGINE",
+            "original_sector_offset": 573696,
+            "catalogue_suffix_offset": 91,
+            "equal_suffix_starts_at": 91,
+            "shared_catalogue_bytes": 165,
+            "published_slot": 16,
+            "published_sector_offset": 215827
+          }
+        ],
+        "allocated_bytes": 976,
+        "directory_disk_identified": false
+      }
     },
     {
       "name": "news_and_order_records",
@@ -1635,9 +1956,17 @@
       "source_paths": [
         "Source/Action/Resources/TargetModelTail.bin"
       ],
-      "limit": "хвост исходного TARGET после двух ограничителей, отдельное чтение не установлено",
+      "limit": "хвост после двух ограничителей, читатель заголовка и копировщик не обращаются к нему по исходным указателям",
       "document": "Docs/ActionModelPackets.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "original_pointer_reader_scope": {
+        "report": "Tools/Disasm/Reports/Object3DArchivedTargetVerification.json",
+        "report_sha256": "f33635c6afd3102c08894d5f4bb0fb1db4701bf2401af9c7efb3fc55f08b7c23",
+        "original_even_pointers": 128,
+        "CPU_calls": 256,
+        "tail_reads": 0,
+        "other_readers_excluded": false
+      }
     },
     {
       "name": "control0_authored_dot_buffer_tail",
@@ -1771,9 +2100,17 @@
       "source_paths": [
         "Source/Action/Data/ArchivedSpawnChances.asm"
       ],
-      "limit": "хвост PLANDICTAT и поля WERPO доказаны по исходному 3DTABS, потребители не установлены",
+      "limit": "хвост PLANDICTAT и поля WERPO подтверждены архивом, при наблюдении полёта обнаружены только дисковые записи и чтения операндов STATIONF",
       "document": "Docs/ActionQueueParameterPhysicalData.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "observed_flight_usage": {
+        "report": "Tools/Disasm/Reports/ArchivedSpawnChanceFlightInspection.json",
+        "report_sha256": "4f778ecf2e91e67e0024cabc38ac15b76f8f45e13b51228aca7df09fb40c37d6",
+        "docking_frame": 246,
+        "trdos_writes": 30,
+        "station_operand_reads": 452,
+        "other_paths_excluded": false
+      }
     },
     {
       "name": "lang_authored_assignment_buffer_tail",
@@ -1811,9 +2148,18 @@
       "source_paths": [
         "Source/Station/Data/ArchivedJobList.asm"
       ],
-      "limit": "десять записей JLIST с полями из DATA_M и BLOCK2, отдельный потребитель в Awakenv02 не установлен",
+      "limit": "формат десяти записей JLIST установлен, принятие и расторжение мышью читают отдельное предложение без доступа к списку",
       "document": "Docs/StationArchivedJobs.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "mission_mouse_usage": {
+        "report": "Tools/Disasm/Reports/MissionMouseArchivedJobsVerification.json",
+        "report_sha256": "19c16c674db3c2adf97bdf61c7be47ecda04ca69afc210f74029497aafb9f64b",
+        "mouse_frames": 22,
+        "separate_offer_reads": 40,
+        "jlist_reads": 0,
+        "jlist_writes": 0,
+        "other_paths_excluded": false
+      }
     },
     {
       "name": "station_authored_market_tables",
@@ -1839,9 +2185,31 @@
         "Source/Station/Data/MarketCategories.asm",
         "Source/Station/Data/MarketRules.asm"
       ],
-      "limit": "исходные категории и правила совпадают с DATA_M, генератор пропускает три последние категории и отдельный нулевой байт",
+      "limit": "три фиксированные цены дошли до покупки и продажи мышью, потребители семи пропускаемых байтов остаются открытыми",
       "document": "Docs/MarketGeneration.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "special_price_usage": {
+        "report": "Tools/Disasm/Reports/SpecialMarketMouseVerification.json",
+        "report_sha256": "37af52bea16c7fb9223cac44bb79c9b896834799145ec08487e3e83eaa745f9f",
+        "mouse_frames": 155,
+        "prices": [
+          230,
+          240,
+          250
+        ],
+        "successful_purchases": 3,
+        "successful_sales": 3,
+        "observed_untouched_rule_addresses": [
+          38135,
+          38136,
+          38137,
+          38223,
+          38225,
+          38227,
+          38228
+        ],
+        "other_paths_excluded": false
+      }
     },
     {
       "name": "detached_basic_number",
@@ -1859,9 +2227,93 @@
       "source_paths": [
         "Source/Basic/Data/DetachedSectorNumber.asm"
       ],
-      "limit": "равенство печатного и двоичного целого доказано, исходная команда и потребитель неизвестны",
+      "limit": "число 15616 встречается за логическим BASIC у четырёх загрузчиков, RUN его не переносит, исходная команда неизвестна",
       "document": "Docs/BasicProgram.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "literal_match_scope": {
+        "report": "Tools/Disasm/Reports/DetachedBasicNumberInspection.json",
+        "report_sha256": "a90107aeff16f74c793deb942a303371b1c57af9b15461554c0f2a90da8f6680",
+        "physical_images": 12,
+        "pattern_bytes": 12,
+        "matches": [
+          {
+            "image": "Awakenv02.trd",
+            "offset": 74116,
+            "slot": 3,
+            "name": " AWAKEN B",
+            "file_offset": 132,
+            "logical_length": 119,
+            "previous_byte": 128,
+            "following_byte": 128,
+            "context_hex": "aa140075636b22ca32300d8031353631360e0000003d000d80ca"
+          },
+          {
+            "image": "Awakenv02.trd",
+            "offset": 553764,
+            "slot": 44,
+            "name": "MK-II.d2B",
+            "file_offset": 36,
+            "logical_length": 28,
+            "previous_byte": 128,
+            "following_byte": 128,
+            "context_hex": "4e22af0d80aa00006b220d8031353631360e0000003d000d800d"
+          },
+          {
+            "image": "AWAK_SDC.SCL",
+            "offset": 533,
+            "slot": 0,
+            "name": "_awaken_B",
+            "file_offset": 132,
+            "logical_length": 119,
+            "previous_byte": 128,
+            "following_byte": 128,
+            "context_hex": "aa140075636b22ca32300d8031353631360e0000003d000d80ca"
+          },
+          {
+            "image": "awk2.trd",
+            "offset": 78748,
+            "slot": 7,
+            "name": "HC_v2_61B",
+            "file_offset": 156,
+            "logical_length": 142,
+            "previous_byte": 128,
+            "following_byte": 128,
+            "context_hex": "00004152444655434b220d8031353631360e0000003d000d800d"
+          },
+          {
+            "image": "SPACE.SCL",
+            "offset": 171,
+            "slot": 0,
+            "name": "SPACE   B",
+            "file_offset": 78,
+            "logical_length": 57,
+            "previous_byte": 128,
+            "following_byte": 13,
+            "context_hex": "0d80b0223135363136220d8031353631360e0000003d000d0d78"
+          },
+          {
+            "image": "MKDEMO2.SCL",
+            "offset": 195895,
+            "slot": 14,
+            "name": "MK-II.d2B",
+            "file_offset": 36,
+            "logical_length": 28,
+            "previous_byte": 128,
+            "following_byte": 128,
+            "context_hex": "4e22af0d80aa00006b220d8031353631360e0000003d000d800d"
+          }
+        ],
+        "original_line_and_command_established": false
+      },
+      "bootstrap_scope": {
+        "file_range_overwritten_before_USR": [
+          132,
+          144
+        ],
+        "original_values_read_before_overwrite": false,
+        "original_USR_entry": 23873,
+        "later_consumers_excluded": false
+      }
     },
     {
       "name": "object_stream_extended_tail",
@@ -1939,9 +2391,57 @@
       "source_paths": [
         "Source/Basic/Data/DetachedLineSuffix.asm"
       ],
-      "limit": "токен LINE и цифры 20 подтверждены, начало команды и назначение соседнего байта неизвестны",
+      "limit": "токен LINE и цифры 20 подтверждены, RUN копирует и затирает первый байт, исходная команда неизвестна",
       "document": "Docs/BasicProgram.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "literal_match_scope": {
+        "report": "Tools/Disasm/Reports/DetachedBasicNumberInspection.json",
+        "report_sha256": "a90107aeff16f74c793deb942a303371b1c57af9b15461554c0f2a90da8f6680",
+        "physical_images": 12,
+        "pattern_bytes": 8,
+        "matches": [
+          {
+            "image": "Awakenv02.trd",
+            "offset": 74107,
+            "slot": 3,
+            "name": " AWAKEN B",
+            "file_offset": 123,
+            "logical_length": 119,
+            "previous_byte": 0,
+            "following_byte": 128,
+            "context_hex": "330e0000415d000d80aa140075636b22ca32300d8031"
+          },
+          {
+            "image": "AWAK_SDC.SCL",
+            "offset": 524,
+            "slot": 0,
+            "name": "_awaken_B",
+            "file_offset": 123,
+            "logical_length": 119,
+            "previous_byte": 0,
+            "following_byte": 128,
+            "context_hex": "330e0000415d000d80aa140075636b22ca32300d8031"
+          }
+        ],
+        "original_line_and_command_established": false
+      },
+      "bootstrap_scope": {
+        "file_range_overwritten_before_USR": [
+          124,
+          132
+        ],
+        "original_values_read_before_overwrite": false,
+        "original_USR_entry": 23873,
+        "later_consumers_excluded": false,
+        "copied_first_byte": {
+          "file_offset": 123,
+          "staged_address": 24247,
+          "relocated_address": 23990,
+          "value_at_usr": 0,
+          "report": "Tools/Disasm/Reports/AwakenBasicDetachedByteInspection.json",
+          "report_sha256": "b87e80a4a099189f7e67fdb30d0f10524d33101c28a4fdf13ccf179a8db4a01d"
+        }
+      }
     },
     {
       "name": "basic_first_sector_buffer_tail",
@@ -2007,6 +2507,44 @@
         "individual_byte_purpose_proved": false,
         "later_game_consumers_excluded": false,
         "assembly_executed": false
+      },
+      "independent_fragment_search": {
+        "images": 12,
+        "decoded_streams": 144,
+        "matches": [
+          {
+            "member": "original.trd",
+            "packed_offset": null,
+            "hits": {
+              "repeated_word": [
+                74128
+              ],
+              "middle_bytes": [
+                74154
+              ],
+              "short_instruction_shape": [
+                74188
+              ]
+            }
+          },
+          {
+            "member": "AWAK_SDC.SCL",
+            "packed_offset": null,
+            "hits": {
+              "repeated_word": [
+                545
+              ],
+              "middle_bytes": [
+                571
+              ],
+              "short_instruction_shape": [
+                605
+              ]
+            }
+          }
+        ],
+        "repeated_word_relocation_control_passed": true,
+        "instruction_boundaries_proved": false
       }
     },
     {
@@ -2503,23 +3041,24 @@
     },
     {
       "name": "station_conditional_long_draw_list_tail",
-      "physical_bytes": 22,
+      "physical_bytes": 1402,
       "ranges": 1,
       "original_disk_ranges": [
         {
           "slot": 4,
           "file_offset": 38110,
           "disk_offset": 123614,
-          "bytes": 22,
+          "bytes": 1402,
           "path": "Source/Station/Resources/InitialConditionalLongDrawListTail.bin"
         }
       ],
       "source_paths": [
         "Source/Station/Resources/InitialConditionalLongDrawListTail.bin"
       ],
-      "limit": "22 байта условного продолжения списка, исходные команды в сохранённой трассе записали все 22 и прочитали первые 20",
+      "limit": "1402 байта продолжения списка из 828 указателей, исходные команды записали весь диапазон и прочитали первые 1400 байтов",
       "document": "Docs/UnclassifiedRanges.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "observed_list_count": 828
     },
     {
       "name": "station_saved_quantity_alias_pair",
@@ -2590,6 +3129,131 @@
       "all_game_consumers_and_writers_proved": false
     },
     {
+      "name": "station_conditional_equipment_quantity",
+      "physical_bytes": 14,
+      "ranges": 14,
+      "original_disk_ranges": [
+        {
+          "slot": 4,
+          "file_offset": 14599,
+          "disk_offset": 100103,
+          "bytes": 1,
+          "path": "Source/Station/Resources/ConditionalEquipment121.bin"
+        },
+        {
+          "slot": 4,
+          "file_offset": 14601,
+          "disk_offset": 100105,
+          "bytes": 1,
+          "path": "Source/Station/Resources/ConditionalEquipment123.bin"
+        },
+        {
+          "slot": 11,
+          "file_offset": 204,
+          "disk_offset": 233420,
+          "bytes": 1,
+          "path": "Source/Resources/11_SAVE1/ConditionalEquipment121.bin"
+        },
+        {
+          "slot": 11,
+          "file_offset": 206,
+          "disk_offset": 233422,
+          "bytes": 1,
+          "path": "Source/Resources/11_SAVE1/ConditionalEquipment123.bin"
+        },
+        {
+          "slot": 12,
+          "file_offset": 204,
+          "disk_offset": 233932,
+          "bytes": 1,
+          "path": "Source/Resources/12_SAVE2/ConditionalEquipment121.bin"
+        },
+        {
+          "slot": 12,
+          "file_offset": 206,
+          "disk_offset": 233934,
+          "bytes": 1,
+          "path": "Source/Resources/12_SAVE2/ConditionalEquipment123.bin"
+        },
+        {
+          "slot": 13,
+          "file_offset": 204,
+          "disk_offset": 234444,
+          "bytes": 1,
+          "path": "Source/Resources/13_SAVE3/ConditionalEquipment121.bin"
+        },
+        {
+          "slot": 13,
+          "file_offset": 206,
+          "disk_offset": 234446,
+          "bytes": 1,
+          "path": "Source/Resources/13_SAVE3/ConditionalEquipment123.bin"
+        },
+        {
+          "slot": 14,
+          "file_offset": 204,
+          "disk_offset": 234956,
+          "bytes": 1,
+          "path": "Source/Resources/14_SAVE4/ConditionalEquipment121.bin"
+        },
+        {
+          "slot": 14,
+          "file_offset": 206,
+          "disk_offset": 234958,
+          "bytes": 1,
+          "path": "Source/Resources/14_SAVE4/ConditionalEquipment123.bin"
+        },
+        {
+          "slot": 15,
+          "file_offset": 204,
+          "disk_offset": 235468,
+          "bytes": 1,
+          "path": "Source/Resources/15_SAVE5/ConditionalEquipment121.bin"
+        },
+        {
+          "slot": 15,
+          "file_offset": 206,
+          "disk_offset": 235470,
+          "bytes": 1,
+          "path": "Source/Resources/15_SAVE5/ConditionalEquipment123.bin"
+        },
+        {
+          "slot": 16,
+          "file_offset": 204,
+          "disk_offset": 235980,
+          "bytes": 1,
+          "path": "Source/Resources/16_SAVE0/ConditionalEquipment121.bin"
+        },
+        {
+          "slot": 16,
+          "file_offset": 206,
+          "disk_offset": 235982,
+          "bytes": 1,
+          "path": "Source/Resources/16_SAVE0/ConditionalEquipment123.bin"
+        }
+      ],
+      "source_paths": [
+        "Source/Station/Resources/ConditionalEquipment121.bin",
+        "Source/Station/Resources/ConditionalEquipment123.bin",
+        "Source/Resources/11_SAVE1/ConditionalEquipment121.bin",
+        "Source/Resources/11_SAVE1/ConditionalEquipment123.bin",
+        "Source/Resources/12_SAVE2/ConditionalEquipment121.bin",
+        "Source/Resources/12_SAVE2/ConditionalEquipment123.bin",
+        "Source/Resources/13_SAVE3/ConditionalEquipment121.bin",
+        "Source/Resources/13_SAVE3/ConditionalEquipment123.bin",
+        "Source/Resources/14_SAVE4/ConditionalEquipment121.bin",
+        "Source/Resources/14_SAVE4/ConditionalEquipment123.bin",
+        "Source/Resources/15_SAVE5/ConditionalEquipment121.bin",
+        "Source/Resources/15_SAVE5/ConditionalEquipment123.bin",
+        "Source/Resources/16_SAVE0/ConditionalEquipment121.bin",
+        "Source/Resources/16_SAVE0/ConditionalEquipment123.bin"
+      ],
+      "limit": "продажа читает #9907 и #9909 при индексах 121 и 123, момент прерывания подготовлен, обычная роль полей открыта",
+      "document": "Docs/EquipmentTrade.md",
+      "all_game_consumers_and_writers_proved": false,
+      "equipment_proof_sha256": "338c3612807692602c0355c7a113f02a9d5bdcc51d08e297e48aefe16217a57e"
+    },
+    {
       "name": "action_object_table_alignment",
       "physical_bytes": 67,
       "ranges": 1,
@@ -2611,8 +3275,8 @@
     }
   ],
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "original_disjoint_ranges_checked": 216,
-  "groups_with_unproved_game_use": 51,
+  "original_disjoint_ranges_checked": 230,
+  "groups_with_unproved_game_use": 52,
   "archive_release_provenance": {
     "archive_sha256": "cd51aa138ee47bf7ce4d74351a1e5f56473efa967ef81e533ddb7fd3cc57eb90",
     "scl_member": "MKDEMO2.SCL",
@@ -2637,13 +3301,13 @@
       43
     ],
     "comparison_script": "Tools/Disasm/Research/CheckArchiveFighterRelease.py",
-    "comparison_script_sha256": "0981602d9587feed1e166fc4d7cf17fb066007c0b61275ca25d98f6cfdd983a3",
+    "comparison_script_sha256": "eaf3b3daf89af571518984f8fce7ff3fe9fe02e77d8af95c52eb8915032173c9",
     "active_Awaken_entry_proved": false,
     "native_execution": false
   },
-  "classified_format_or_extent_bytes_with_unproved_game_use": 123681,
-  "unclassified_ranges": 56,
-  "unclassified_bytes": 4713,
+  "classified_format_or_extent_bytes_with_unproved_game_use": 125075,
+  "unclassified_ranges": 42,
+  "unclassified_bytes": 3319,
   "classified_and_unclassified_ranges_physically_disjoint": true,
   "adjacent_control_header": {
     "control_header_offset": 328,

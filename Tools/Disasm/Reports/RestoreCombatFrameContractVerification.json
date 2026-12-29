@@ -3,11 +3,11 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "ENGINE_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
   "scene_sha256": "5d89ca0706ba3ebe55ac062b4816fd9b08f40c7ce2b905190d1adec7a2655446",
-  "producer_sha256": "220895c6b2291756e3b33579fbbafcd6e1485846caa02f21b564cf8c00abe005",
+  "producer_sha256": "bc0976d9766ff47eda16a019bd6400074c8fe6553cc67190d13291ee33c8ff7a",
   "source_sha256": {
-    "Source/ArchiveEngine/RestoreCombatFrame.asm": "8e6ac68caf1dd61f78814d2bc6c8063ffc6b338f2b62003aa259c5a68d0d3848",
-    "Source/ArchiveEngine/RestoreFighterBackground.asm": "6954aaf464bf9d9ffd7d47d9cf7d45f7f83faa2ed2ce92be4dcb8c4cc4f8966c",
-    "Source/ArchiveEngine/RestoreTimerBackground.asm": "b037d2846814f9ab3f33665230369185e42dadf9c584dd82557a352162fe67b5"
+    "Source/ArchiveEngine/RestoreCombatFrame.asm": "a9a4d88d8729187c918e5a2be564a988ec12e6c60018e634a9762844124256f5",
+    "Source/ArchiveEngine/RestoreFighterBackground.asm": "12aa0812eea0c1a4ce71e0c26c42473a0e4585acdc63f82036ae4ad7d8052cdd",
+    "Source/ArchiveEngine/RestoreTimerBackground.asm": "a0c2d63f44b976794cfc2e13bb398e192b594b95e5449be8138c4a23d8855dc5"
   },
   "helper_sha256": {
     "CheckFighterArchiveConsumer.py": "cdf5faef00fcd0b4322d63c88afe3bde541b3c6c425f439ecc17795e311e0b5d",
@@ -64,6 +64,60 @@
   "switch_base_T": 217,
   "all_registers_except_independent_T_checked": true,
   "exact_pixel_write_and_source_read_sequences": true,
+  "dimension_field_reads": [
+    {
+      "PC": 18175,
+      "address": 18505,
+      "reads": 896
+    },
+    {
+      "PC": 18175,
+      "address": 18588,
+      "reads": 896
+    },
+    {
+      "PC": 18201,
+      "address": 18507,
+      "reads": 1792
+    },
+    {
+      "PC": 18201,
+      "address": 18590,
+      "reads": 1792
+    },
+    {
+      "PC": 18215,
+      "address": 18505,
+      "reads": 132160
+    },
+    {
+      "PC": 18215,
+      "address": 18588,
+      "reads": 132160
+    },
+    {
+      "PC": 18227,
+      "address": 18505,
+      "reads": 132160
+    },
+    {
+      "PC": 18227,
+      "address": 18588,
+      "reads": 132160
+    }
+  ],
+  "dimension_neighbours": {
+    "addresses": [
+      18506,
+      18508,
+      18589,
+      18591
+    ],
+    "initial_values_per_address": 256,
+    "fixed_and_paged_observer_controls": 16,
+    "reads": 0,
+    "writes": 0
+  },
   "all_physical_RAM_except_eight_temporary_stack_bytes_checked": true,
   "selector": "Pentagon",
   "IRQ_enabled": false,

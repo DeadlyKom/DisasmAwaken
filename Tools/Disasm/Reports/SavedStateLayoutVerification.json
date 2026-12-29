@@ -3,6 +3,8 @@
   "total_cases": 6,
   "transfer_start": 38971,
   "transfer_size": 512,
+  "source_map_sha256": "1fc6783f975a5b59d9e3f7f33f8b82e1cb6a0c8de117a73eade65b974448a7bd",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "typed_spans_per_slot": 21,
   "slots": [
     {
@@ -10,6 +12,7 @@
       "name": "SAVE1",
       "typed_bytes": 479,
       "transfer_trailer_bytes": 29,
+      "quantity_alias_bytes": 4,
       "all_zero": false,
       "differences_from_station": [
         3
@@ -22,6 +25,7 @@
       "name": "SAVE2",
       "typed_bytes": 479,
       "transfer_trailer_bytes": 29,
+      "quantity_alias_bytes": 4,
       "all_zero": false,
       "differences_from_station": [
         3
@@ -34,6 +38,7 @@
       "name": "SAVE3",
       "typed_bytes": 479,
       "transfer_trailer_bytes": 29,
+      "quantity_alias_bytes": 4,
       "all_zero": false,
       "differences_from_station": [
         3
@@ -46,6 +51,7 @@
       "name": "SAVE4",
       "typed_bytes": 479,
       "transfer_trailer_bytes": 29,
+      "quantity_alias_bytes": 4,
       "all_zero": false,
       "differences_from_station": [
         3
@@ -58,6 +64,7 @@
       "name": "SAVE5",
       "typed_bytes": 479,
       "transfer_trailer_bytes": 29,
+      "quantity_alias_bytes": 4,
       "all_zero": true,
       "differences_from_station": [
         0,
@@ -359,6 +366,7 @@
       "name": "SAVE0",
       "typed_bytes": 479,
       "transfer_trailer_bytes": 29,
+      "quantity_alias_bytes": 4,
       "all_zero": false,
       "differences_from_station": [
         3
@@ -367,6 +375,7 @@
       "semantic_validity_proved": false
     }
   ],
-  "unknown_bytes_per_slot": 4,
+  "unclassified_bytes_per_slot": 0,
+  "compared_published_sources": true,
   "assembly_executed": false
 }

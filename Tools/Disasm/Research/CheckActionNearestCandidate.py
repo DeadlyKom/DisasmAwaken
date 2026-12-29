@@ -26,9 +26,11 @@ class NearestMachine(Machine):
         self.pair(6,mag[2]);self.pair(4,mag[0]);self.r[0:2]=[max(a,b,c),cp_flags(max(b,c),a)]
         return self.finish(45+7*sum(bool(v&32768) for v in delta)+int(c<b)+2*int(a>max(b,c)))
 
-    def nearest(self):
+    def nearest(self, limit=1024):
         cursor=0xA01C;self.put(0xE9E7,255);self.m1(3)
-        for _ in range(1024):
+        # Обычные профили короче 1024 ячеек. После копии #17 до первого FE доходит 2160 чтений.
+        assert 0 < limit <= 0x10000-0xA01C
+        for _ in range(limit):
             value=self.read(cursor);self.pair(6,cursor);self.r[0:2]=[value,cp_flags(value,254)];self.m1(4)
             if value==254:
                 self.r[0]=self.read(0xE9FE);self.path.append('end');return self.finish(2)

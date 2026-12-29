@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "cases": 8064,
+  "orders_per_case": 2,
+  "glyph_calls_per_order": 2,
+  "cases_by_horizontal_displacement": {
+    "-3": 1152,
+    "-2": 1152,
+    "-1": 1152,
+    "0": 1152,
+    "1": 1152,
+    "2": 1152,
+    "3": 1152
+  },
+  "raster_differs_when_reversed": {
+    "-3": 0,
+    "-2": 856,
+    "-1": 1088,
+    "0": 1056,
+    "1": 1088,
+    "2": 856,
+    "3": 0
+  },
+  "original_raster_code_sha256": "27587b42ae7f429dfde6b93979d94d233b7071894b99be90455d6b2e00e25122",
+  "original_resource_sha256": "b61ba9350bb6b2b08841cb88acdd796473842944aebab6b7e9d4a253d408fa19",
+  "accepted_physical_form_count": 12,
+  "y": 111,
+  "background_checked_after_each_glyph": true,
+  "independent_pixel_replacement_model": true,
+  "full_radar_loop_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

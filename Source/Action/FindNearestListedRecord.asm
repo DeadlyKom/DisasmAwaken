@@ -40,6 +40,8 @@ Entry:          LD A, #FF
                 LD (ActionNearestCandidateState.ClosestHigh), A
                 ; подготовка курсора перед первым байтом исходного списка кандидатов.
                 LD HL, ActionCandidateListData.Slot00.Code - 1
+                ; при потере #FE по #A026 поиск продолжается в соседних данных и коде, ограничения десятью ячейками нет.
+                ; [кадр с чтением до #A88B и записями DropStale](../../Docs/ActionCandidateList.md#поиск-после-потери-маркера)
                 ; поиск следующей ячейки списка и проверка маркера завершения FE.
 .NextItem       INC HL
                 LD A, (HL)

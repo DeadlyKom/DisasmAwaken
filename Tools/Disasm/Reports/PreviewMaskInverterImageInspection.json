@@ -23,10 +23,80 @@
       "INCB \"D9000+\""
     ]
   },
+  "tokenized_inverter_copies": {
+    "storm_member": "awk2.trd",
+    "storm_slot": 32,
+    "storm_sha256": "59ff4a634a1d57bcef2e10ec3f2bd9f1ae96b05ce2af5c84bddbf2ca74690a7b",
+    "storm_record_bodies": [
+      "098d0080",
+      "3e8d0090",
+      "308980",
+      "ccc1",
+      "37362a112a31372a4b35",
+      "37362a112a59312a3637",
+      "4c352a4b34",
+      "37362a112a31372a4b35",
+      "37362a112a59312a3637",
+      "4b352a4c34",
+      "4fcc81",
+      "52",
+      "098d0090",
+      "4901dc44393030302b00"
+    ],
+    "storm_literal_references": [
+      {
+        "member": "awk2.trd",
+        "slot": 32,
+        "source": "INVTAB3DC",
+        "line": 14,
+        "file_offset": 84,
+        "original_record_hex": "4901dc44393030302b00",
+        "kind": "string_literal",
+        "byte_offset": 2,
+        "name": "D9000",
+        "text": "D9000+"
+      },
+      {
+        "member": "awk2.trd",
+        "slot": 67,
+        "source": "S3D     C",
+        "line": 18,
+        "file_offset": 251,
+        "original_record_hex": "4901dc443930303000",
+        "kind": "string_literal",
+        "byte_offset": 2,
+        "name": "D9000",
+        "text": "D9000"
+      }
+    ],
+    "zasm_member": "awk4.trd",
+    "zasm_slot": 48,
+    "zasm_sha256": "9829d9c93c277099c8f50f079c33a6803a37004532b8aa9916cf8c0d2d6198f5",
+    "zasm_record_bodies": [
+      "068805652338303030",
+      "06880520038c2c2339303030",
+      "0688052003772c233830",
+      "4d31",
+      "06880520037e2c037d3a034c3a052003782c037e3a052f057c",
+      "06880520037e2c037d3a034c3a052903783a0520037d2c057e",
+      "06880530037c3a052f057b",
+      "06880520037e2c037d3a034c3a052003782c037e3a052f057c",
+      "06880520037e2c037d3a034c3a052903783a0520037d2c057e",
+      "0688052f037c3a0530057b",
+      "068805364d31",
+      "06880524",
+      "068805652339303030",
+      "0688056d2244393030302b2e4322"
+    ],
+    "input_with_storm_copy_sha256": "c75bbf593a33566184ac132f79ea9011019f0feeed6693a43fd7b07ba563103b",
+    "output_on_both_disks_sha256": "96a9bac8c9e145059f645aa4c7a2df88ce25662c85acef996da786cc19bf5d19",
+    "input_catalogue_entry_present_on_awk4": false,
+    "complete_transform_matches_both_archived_outputs": true
+  },
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "current_masks_sha256": "7ae89428b4648b74f67375ce064ada4981eca2e9a4c5bcdba3f40c337490d733",
   "source_path": "Source/D3D/Data/PreviewEdgeMasks.asm",
-  "source_sha256": "bc48fe1f87f1df276da1e7d10a22ddcc5364bf21128ba5b15c3a6caf08d3644e",
+  "source_sha256": "4d77435b1044b9e1f0cb435ac3b85ccaf3383380f7f3ecdc55e16e05890566a8",
   "input_pairs_enumerated": 65536,
   "output_pairs_classified": 65536,
   "transform": "(K, O) -> (K, (O XOR FF) AND (K XOR FF))",
@@ -199,6 +269,2218 @@
   "outside_change_scope": "literal single-byte AND/OR operation, not a complete polygon CPU execution",
   "additional_pairs_compatible": 65,
   "additional_pairs_incompatible": 31,
+  "single_pattern_phase_groups": [
+    {
+      "page": 0,
+      "fill_mode": 0,
+      "sides": {
+        "Left": {
+          "patterns": [
+            255
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49152,
+              "effective_keep": 0,
+              "required_one": 255,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49184,
+              "effective_keep": 128,
+              "required_one": 127,
+              "required_zero": 0
+            },
+            {
+              "phase": 2,
+              "address": 49216,
+              "effective_keep": 192,
+              "required_one": 63,
+              "required_zero": 0
+            },
+            {
+              "phase": 3,
+              "address": 49248,
+              "effective_keep": 224,
+              "required_one": 31,
+              "required_zero": 0
+            },
+            {
+              "phase": 4,
+              "address": 49280,
+              "effective_keep": 240,
+              "required_one": 15,
+              "required_zero": 0
+            },
+            {
+              "phase": 5,
+              "address": 49312,
+              "effective_keep": 248,
+              "required_one": 7,
+              "required_zero": 0
+            },
+            {
+              "phase": 6,
+              "address": 49344,
+              "effective_keep": 252,
+              "required_one": 3,
+              "required_zero": 0
+            },
+            {
+              "phase": 7,
+              "address": 49376,
+              "effective_keep": 254,
+              "required_one": 1,
+              "required_zero": 0
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            254,
+            255
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49168,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49200,
+              "effective_keep": 127,
+              "required_one": 128,
+              "required_zero": 0
+            },
+            {
+              "phase": 2,
+              "address": 49232,
+              "effective_keep": 63,
+              "required_one": 192,
+              "required_zero": 0
+            },
+            {
+              "phase": 3,
+              "address": 49264,
+              "effective_keep": 31,
+              "required_one": 224,
+              "required_zero": 0
+            },
+            {
+              "phase": 4,
+              "address": 49296,
+              "effective_keep": 15,
+              "required_one": 240,
+              "required_zero": 0
+            },
+            {
+              "phase": 5,
+              "address": 49328,
+              "effective_keep": 7,
+              "required_one": 248,
+              "required_zero": 0
+            },
+            {
+              "phase": 6,
+              "address": 49360,
+              "effective_keep": 3,
+              "required_one": 252,
+              "required_zero": 0
+            },
+            {
+              "phase": 7,
+              "address": 49392,
+              "effective_keep": 1,
+              "required_one": 254,
+              "required_zero": 0
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        255
+      ]
+    },
+    {
+      "page": 0,
+      "fill_mode": 1,
+      "sides": {
+        "Left": {
+          "patterns": [
+            119
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49154,
+              "effective_keep": 0,
+              "required_one": 119,
+              "required_zero": 136
+            },
+            {
+              "phase": 1,
+              "address": 49186,
+              "effective_keep": 128,
+              "required_one": 119,
+              "required_zero": 8
+            },
+            {
+              "phase": 2,
+              "address": 49218,
+              "effective_keep": 192,
+              "required_one": 55,
+              "required_zero": 8
+            },
+            {
+              "phase": 3,
+              "address": 49250,
+              "effective_keep": 224,
+              "required_one": 23,
+              "required_zero": 8
+            },
+            {
+              "phase": 4,
+              "address": 49282,
+              "effective_keep": 240,
+              "required_one": 7,
+              "required_zero": 8
+            },
+            {
+              "phase": 5,
+              "address": 49314,
+              "effective_keep": 248,
+              "required_one": 7,
+              "required_zero": 0
+            },
+            {
+              "phase": 6,
+              "address": 49346,
+              "effective_keep": 252,
+              "required_one": 3,
+              "required_zero": 0
+            },
+            {
+              "phase": 7,
+              "address": 49378,
+              "effective_keep": 254,
+              "required_one": 1,
+              "required_zero": 0
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            118,
+            119
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49170,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49202,
+              "effective_keep": 127,
+              "required_one": 0,
+              "required_zero": 128
+            },
+            {
+              "phase": 2,
+              "address": 49234,
+              "effective_keep": 63,
+              "required_one": 64,
+              "required_zero": 128
+            },
+            {
+              "phase": 3,
+              "address": 49266,
+              "effective_keep": 31,
+              "required_one": 96,
+              "required_zero": 128
+            },
+            {
+              "phase": 4,
+              "address": 49298,
+              "effective_keep": 15,
+              "required_one": 112,
+              "required_zero": 128
+            },
+            {
+              "phase": 5,
+              "address": 49330,
+              "effective_keep": 7,
+              "required_one": 112,
+              "required_zero": 136
+            },
+            {
+              "phase": 6,
+              "address": 49362,
+              "effective_keep": 3,
+              "required_one": 116,
+              "required_zero": 136
+            },
+            {
+              "phase": 7,
+              "address": 49394,
+              "effective_keep": 1,
+              "required_one": 118,
+              "required_zero": 136
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        119
+      ]
+    },
+    {
+      "page": 0,
+      "fill_mode": 2,
+      "sides": {
+        "Left": {
+          "patterns": [
+            85
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49156,
+              "effective_keep": 0,
+              "required_one": 85,
+              "required_zero": 170
+            },
+            {
+              "phase": 1,
+              "address": 49188,
+              "effective_keep": 128,
+              "required_one": 85,
+              "required_zero": 42
+            },
+            {
+              "phase": 2,
+              "address": 49220,
+              "effective_keep": 192,
+              "required_one": 21,
+              "required_zero": 42
+            },
+            {
+              "phase": 3,
+              "address": 49252,
+              "effective_keep": 224,
+              "required_one": 21,
+              "required_zero": 10
+            },
+            {
+              "phase": 4,
+              "address": 49284,
+              "effective_keep": 240,
+              "required_one": 5,
+              "required_zero": 10
+            },
+            {
+              "phase": 5,
+              "address": 49316,
+              "effective_keep": 248,
+              "required_one": 5,
+              "required_zero": 2
+            },
+            {
+              "phase": 6,
+              "address": 49348,
+              "effective_keep": 252,
+              "required_one": 1,
+              "required_zero": 2
+            },
+            {
+              "phase": 7,
+              "address": 49380,
+              "effective_keep": 254,
+              "required_one": 1,
+              "required_zero": 0
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            84,
+            85
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49172,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49204,
+              "effective_keep": 127,
+              "required_one": 0,
+              "required_zero": 128
+            },
+            {
+              "phase": 2,
+              "address": 49236,
+              "effective_keep": 63,
+              "required_one": 64,
+              "required_zero": 128
+            },
+            {
+              "phase": 3,
+              "address": 49268,
+              "effective_keep": 31,
+              "required_one": 64,
+              "required_zero": 160
+            },
+            {
+              "phase": 4,
+              "address": 49300,
+              "effective_keep": 15,
+              "required_one": 80,
+              "required_zero": 160
+            },
+            {
+              "phase": 5,
+              "address": 49332,
+              "effective_keep": 7,
+              "required_one": 80,
+              "required_zero": 168
+            },
+            {
+              "phase": 6,
+              "address": 49364,
+              "effective_keep": 3,
+              "required_one": 84,
+              "required_zero": 168
+            },
+            {
+              "phase": 7,
+              "address": 49396,
+              "effective_keep": 1,
+              "required_one": 84,
+              "required_zero": 170
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        85
+      ]
+    },
+    {
+      "page": 0,
+      "fill_mode": 3,
+      "sides": {
+        "Left": {
+          "patterns": [
+            17
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49158,
+              "effective_keep": 0,
+              "required_one": 17,
+              "required_zero": 238
+            },
+            {
+              "phase": 1,
+              "address": 49190,
+              "effective_keep": 128,
+              "required_one": 17,
+              "required_zero": 110
+            },
+            {
+              "phase": 2,
+              "address": 49222,
+              "effective_keep": 192,
+              "required_one": 17,
+              "required_zero": 46
+            },
+            {
+              "phase": 3,
+              "address": 49254,
+              "effective_keep": 224,
+              "required_one": 17,
+              "required_zero": 14
+            },
+            {
+              "phase": 4,
+              "address": 49286,
+              "effective_keep": 240,
+              "required_one": 1,
+              "required_zero": 14
+            },
+            {
+              "phase": 5,
+              "address": 49318,
+              "effective_keep": 248,
+              "required_one": 1,
+              "required_zero": 6
+            },
+            {
+              "phase": 6,
+              "address": 49350,
+              "effective_keep": 252,
+              "required_one": 1,
+              "required_zero": 2
+            },
+            {
+              "phase": 7,
+              "address": 49382,
+              "effective_keep": 254,
+              "required_one": 1,
+              "required_zero": 0
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            16,
+            17
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49174,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49206,
+              "effective_keep": 127,
+              "required_one": 0,
+              "required_zero": 128
+            },
+            {
+              "phase": 2,
+              "address": 49238,
+              "effective_keep": 63,
+              "required_one": 0,
+              "required_zero": 192
+            },
+            {
+              "phase": 3,
+              "address": 49270,
+              "effective_keep": 31,
+              "required_one": 0,
+              "required_zero": 224
+            },
+            {
+              "phase": 4,
+              "address": 49302,
+              "effective_keep": 15,
+              "required_one": 16,
+              "required_zero": 224
+            },
+            {
+              "phase": 5,
+              "address": 49334,
+              "effective_keep": 7,
+              "required_one": 16,
+              "required_zero": 232
+            },
+            {
+              "phase": 6,
+              "address": 49366,
+              "effective_keep": 3,
+              "required_one": 16,
+              "required_zero": 236
+            },
+            {
+              "phase": 7,
+              "address": 49398,
+              "effective_keep": 1,
+              "required_one": 16,
+              "required_zero": 238
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        17
+      ]
+    },
+    {
+      "page": 0,
+      "fill_mode": 4,
+      "sides": {
+        "Left": {
+          "patterns": [
+            0
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49160,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 1,
+              "address": 49192,
+              "effective_keep": 128,
+              "required_one": 0,
+              "required_zero": 127
+            },
+            {
+              "phase": 2,
+              "address": 49224,
+              "effective_keep": 192,
+              "required_one": 0,
+              "required_zero": 63
+            },
+            {
+              "phase": 3,
+              "address": 49256,
+              "effective_keep": 224,
+              "required_one": 0,
+              "required_zero": 31
+            },
+            {
+              "phase": 4,
+              "address": 49288,
+              "effective_keep": 240,
+              "required_one": 0,
+              "required_zero": 15
+            },
+            {
+              "phase": 5,
+              "address": 49320,
+              "effective_keep": 248,
+              "required_one": 0,
+              "required_zero": 7
+            },
+            {
+              "phase": 6,
+              "address": 49352,
+              "effective_keep": 252,
+              "required_one": 0,
+              "required_zero": 3
+            },
+            {
+              "phase": 7,
+              "address": 49384,
+              "effective_keep": 254,
+              "required_one": 0,
+              "required_zero": 1
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            0,
+            1
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49176,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49208,
+              "effective_keep": 127,
+              "required_one": 0,
+              "required_zero": 128
+            },
+            {
+              "phase": 2,
+              "address": 49240,
+              "effective_keep": 63,
+              "required_one": 0,
+              "required_zero": 192
+            },
+            {
+              "phase": 3,
+              "address": 49272,
+              "effective_keep": 31,
+              "required_one": 0,
+              "required_zero": 224
+            },
+            {
+              "phase": 4,
+              "address": 49304,
+              "effective_keep": 15,
+              "required_one": 0,
+              "required_zero": 240
+            },
+            {
+              "phase": 5,
+              "address": 49336,
+              "effective_keep": 7,
+              "required_one": 0,
+              "required_zero": 248
+            },
+            {
+              "phase": 6,
+              "address": 49368,
+              "effective_keep": 3,
+              "required_one": 0,
+              "required_zero": 252
+            },
+            {
+              "phase": 7,
+              "address": 49400,
+              "effective_keep": 1,
+              "required_one": 0,
+              "required_zero": 254
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        0
+      ]
+    },
+    {
+      "page": 0,
+      "fill_mode": 5,
+      "sides": {
+        "Left": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 0,
+            "clear_phase": 1,
+            "bits": 1
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49162,
+              "effective_keep": 128,
+              "required_one": 115,
+              "required_zero": 12
+            },
+            {
+              "phase": 1,
+              "address": 49194,
+              "effective_keep": 128,
+              "required_one": 122,
+              "required_zero": 5
+            },
+            {
+              "phase": 2,
+              "address": 49226,
+              "effective_keep": 136,
+              "required_one": 117,
+              "required_zero": 2
+            },
+            {
+              "phase": 3,
+              "address": 49258,
+              "effective_keep": 134,
+              "required_one": 120,
+              "required_zero": 1
+            },
+            {
+              "phase": 4,
+              "address": 49290,
+              "effective_keep": 132,
+              "required_one": 123,
+              "required_zero": 0
+            },
+            {
+              "phase": 5,
+              "address": 49322,
+              "effective_keep": 137,
+              "required_one": 114,
+              "required_zero": 4
+            },
+            {
+              "phase": 6,
+              "address": 49354,
+              "effective_keep": 1,
+              "required_one": 122,
+              "required_zero": 132
+            },
+            {
+              "phase": 7,
+              "address": 49386,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 0,
+            "clear_phase": 1,
+            "bits": 4
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49178,
+              "effective_keep": 0,
+              "required_one": 119,
+              "required_zero": 136
+            },
+            {
+              "phase": 1,
+              "address": 49210,
+              "effective_keep": 136,
+              "required_one": 115,
+              "required_zero": 4
+            },
+            {
+              "phase": 2,
+              "address": 49242,
+              "effective_keep": 8,
+              "required_one": 119,
+              "required_zero": 128
+            },
+            {
+              "phase": 3,
+              "address": 49274,
+              "effective_keep": 132,
+              "required_one": 121,
+              "required_zero": 2
+            },
+            {
+              "phase": 4,
+              "address": 49306,
+              "effective_keep": 1,
+              "required_one": 122,
+              "required_zero": 132
+            },
+            {
+              "phase": 5,
+              "address": 49338,
+              "effective_keep": 0,
+              "required_one": 127,
+              "required_zero": 128
+            },
+            {
+              "phase": 6,
+              "address": 49370,
+              "effective_keep": 0,
+              "required_one": 255,
+              "required_zero": 0
+            },
+            {
+              "phase": 7,
+              "address": 49402,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        }
+      },
+      "shared_patterns": []
+    },
+    {
+      "page": 0,
+      "fill_mode": 6,
+      "sides": {
+        "Left": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 0,
+            "clear_phase": 7,
+            "bits": 64
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49164,
+              "effective_keep": 0,
+              "required_one": 64,
+              "required_zero": 191
+            },
+            {
+              "phase": 1,
+              "address": 49196,
+              "effective_keep": 0,
+              "required_one": 64,
+              "required_zero": 191
+            },
+            {
+              "phase": 2,
+              "address": 49228,
+              "effective_keep": 0,
+              "required_one": 192,
+              "required_zero": 63
+            },
+            {
+              "phase": 3,
+              "address": 49260,
+              "effective_keep": 0,
+              "required_one": 192,
+              "required_zero": 63
+            },
+            {
+              "phase": 4,
+              "address": 49292,
+              "effective_keep": 0,
+              "required_one": 192,
+              "required_zero": 63
+            },
+            {
+              "phase": 5,
+              "address": 49324,
+              "effective_keep": 0,
+              "required_one": 64,
+              "required_zero": 191
+            },
+            {
+              "phase": 6,
+              "address": 49356,
+              "effective_keep": 0,
+              "required_one": 64,
+              "required_zero": 191
+            },
+            {
+              "phase": 7,
+              "address": 49388,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 0,
+            "clear_phase": 6,
+            "bits": 64
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49180,
+              "effective_keep": 0,
+              "required_one": 64,
+              "required_zero": 191
+            },
+            {
+              "phase": 1,
+              "address": 49212,
+              "effective_keep": 0,
+              "required_one": 192,
+              "required_zero": 63
+            },
+            {
+              "phase": 2,
+              "address": 49244,
+              "effective_keep": 0,
+              "required_one": 192,
+              "required_zero": 63
+            },
+            {
+              "phase": 3,
+              "address": 49276,
+              "effective_keep": 0,
+              "required_one": 192,
+              "required_zero": 63
+            },
+            {
+              "phase": 4,
+              "address": 49308,
+              "effective_keep": 0,
+              "required_one": 64,
+              "required_zero": 191
+            },
+            {
+              "phase": 5,
+              "address": 49340,
+              "effective_keep": 0,
+              "required_one": 64,
+              "required_zero": 191
+            },
+            {
+              "phase": 6,
+              "address": 49372,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 7,
+              "address": 49404,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        }
+      },
+      "shared_patterns": []
+    },
+    {
+      "page": 0,
+      "fill_mode": 7,
+      "sides": {
+        "Left": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 0,
+            "clear_phase": 2,
+            "bits": 64
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49166,
+              "effective_keep": 168,
+              "required_one": 80,
+              "required_zero": 7
+            },
+            {
+              "phase": 1,
+              "address": 49198,
+              "effective_keep": 144,
+              "required_one": 100,
+              "required_zero": 11
+            },
+            {
+              "phase": 2,
+              "address": 49230,
+              "effective_keep": 32,
+              "required_one": 156,
+              "required_zero": 67
+            },
+            {
+              "phase": 3,
+              "address": 49262,
+              "effective_keep": 32,
+              "required_one": 156,
+              "required_zero": 67
+            },
+            {
+              "phase": 4,
+              "address": 49294,
+              "effective_keep": 32,
+              "required_one": 156,
+              "required_zero": 67
+            },
+            {
+              "phase": 5,
+              "address": 49326,
+              "effective_keep": 128,
+              "required_one": 60,
+              "required_zero": 67
+            },
+            {
+              "phase": 6,
+              "address": 49358,
+              "effective_keep": 56,
+              "required_one": 196,
+              "required_zero": 3
+            },
+            {
+              "phase": 7,
+              "address": 49390,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 0,
+            "clear_phase": 1,
+            "bits": 64
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49182,
+              "effective_keep": 144,
+              "required_one": 100,
+              "required_zero": 11
+            },
+            {
+              "phase": 1,
+              "address": 49214,
+              "effective_keep": 32,
+              "required_one": 156,
+              "required_zero": 67
+            },
+            {
+              "phase": 2,
+              "address": 49246,
+              "effective_keep": 32,
+              "required_one": 156,
+              "required_zero": 67
+            },
+            {
+              "phase": 3,
+              "address": 49278,
+              "effective_keep": 32,
+              "required_one": 156,
+              "required_zero": 67
+            },
+            {
+              "phase": 4,
+              "address": 49310,
+              "effective_keep": 56,
+              "required_one": 196,
+              "required_zero": 3
+            },
+            {
+              "phase": 5,
+              "address": 49342,
+              "effective_keep": 56,
+              "required_one": 196,
+              "required_zero": 3
+            },
+            {
+              "phase": 6,
+              "address": 49374,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 7,
+              "address": 49406,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        }
+      },
+      "shared_patterns": []
+    },
+    {
+      "page": 1,
+      "fill_mode": 0,
+      "sides": {
+        "Left": {
+          "patterns": [
+            255
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49408,
+              "effective_keep": 0,
+              "required_one": 255,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49440,
+              "effective_keep": 128,
+              "required_one": 127,
+              "required_zero": 0
+            },
+            {
+              "phase": 2,
+              "address": 49472,
+              "effective_keep": 192,
+              "required_one": 63,
+              "required_zero": 0
+            },
+            {
+              "phase": 3,
+              "address": 49504,
+              "effective_keep": 224,
+              "required_one": 31,
+              "required_zero": 0
+            },
+            {
+              "phase": 4,
+              "address": 49536,
+              "effective_keep": 240,
+              "required_one": 15,
+              "required_zero": 0
+            },
+            {
+              "phase": 5,
+              "address": 49568,
+              "effective_keep": 248,
+              "required_one": 7,
+              "required_zero": 0
+            },
+            {
+              "phase": 6,
+              "address": 49600,
+              "effective_keep": 252,
+              "required_one": 3,
+              "required_zero": 0
+            },
+            {
+              "phase": 7,
+              "address": 49632,
+              "effective_keep": 254,
+              "required_one": 1,
+              "required_zero": 0
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            254,
+            255
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49424,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49456,
+              "effective_keep": 127,
+              "required_one": 128,
+              "required_zero": 0
+            },
+            {
+              "phase": 2,
+              "address": 49488,
+              "effective_keep": 63,
+              "required_one": 192,
+              "required_zero": 0
+            },
+            {
+              "phase": 3,
+              "address": 49520,
+              "effective_keep": 31,
+              "required_one": 224,
+              "required_zero": 0
+            },
+            {
+              "phase": 4,
+              "address": 49552,
+              "effective_keep": 15,
+              "required_one": 240,
+              "required_zero": 0
+            },
+            {
+              "phase": 5,
+              "address": 49584,
+              "effective_keep": 7,
+              "required_one": 248,
+              "required_zero": 0
+            },
+            {
+              "phase": 6,
+              "address": 49616,
+              "effective_keep": 3,
+              "required_one": 252,
+              "required_zero": 0
+            },
+            {
+              "phase": 7,
+              "address": 49648,
+              "effective_keep": 1,
+              "required_one": 254,
+              "required_zero": 0
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        255
+      ]
+    },
+    {
+      "page": 1,
+      "fill_mode": 1,
+      "sides": {
+        "Left": {
+          "patterns": [
+            221
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49410,
+              "effective_keep": 0,
+              "required_one": 221,
+              "required_zero": 34
+            },
+            {
+              "phase": 1,
+              "address": 49442,
+              "effective_keep": 128,
+              "required_one": 93,
+              "required_zero": 34
+            },
+            {
+              "phase": 2,
+              "address": 49474,
+              "effective_keep": 192,
+              "required_one": 29,
+              "required_zero": 34
+            },
+            {
+              "phase": 3,
+              "address": 49506,
+              "effective_keep": 224,
+              "required_one": 29,
+              "required_zero": 2
+            },
+            {
+              "phase": 4,
+              "address": 49538,
+              "effective_keep": 240,
+              "required_one": 13,
+              "required_zero": 2
+            },
+            {
+              "phase": 5,
+              "address": 49570,
+              "effective_keep": 248,
+              "required_one": 5,
+              "required_zero": 2
+            },
+            {
+              "phase": 6,
+              "address": 49602,
+              "effective_keep": 252,
+              "required_one": 1,
+              "required_zero": 2
+            },
+            {
+              "phase": 7,
+              "address": 49634,
+              "effective_keep": 254,
+              "required_one": 1,
+              "required_zero": 0
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            220,
+            221
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49426,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49458,
+              "effective_keep": 127,
+              "required_one": 128,
+              "required_zero": 0
+            },
+            {
+              "phase": 2,
+              "address": 49490,
+              "effective_keep": 63,
+              "required_one": 192,
+              "required_zero": 0
+            },
+            {
+              "phase": 3,
+              "address": 49522,
+              "effective_keep": 31,
+              "required_one": 192,
+              "required_zero": 32
+            },
+            {
+              "phase": 4,
+              "address": 49554,
+              "effective_keep": 15,
+              "required_one": 208,
+              "required_zero": 32
+            },
+            {
+              "phase": 5,
+              "address": 49586,
+              "effective_keep": 7,
+              "required_one": 216,
+              "required_zero": 32
+            },
+            {
+              "phase": 6,
+              "address": 49618,
+              "effective_keep": 3,
+              "required_one": 220,
+              "required_zero": 32
+            },
+            {
+              "phase": 7,
+              "address": 49650,
+              "effective_keep": 1,
+              "required_one": 220,
+              "required_zero": 34
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        221
+      ]
+    },
+    {
+      "page": 1,
+      "fill_mode": 2,
+      "sides": {
+        "Left": {
+          "patterns": [
+            170
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49412,
+              "effective_keep": 0,
+              "required_one": 170,
+              "required_zero": 85
+            },
+            {
+              "phase": 1,
+              "address": 49444,
+              "effective_keep": 128,
+              "required_one": 42,
+              "required_zero": 85
+            },
+            {
+              "phase": 2,
+              "address": 49476,
+              "effective_keep": 192,
+              "required_one": 42,
+              "required_zero": 21
+            },
+            {
+              "phase": 3,
+              "address": 49508,
+              "effective_keep": 224,
+              "required_one": 10,
+              "required_zero": 21
+            },
+            {
+              "phase": 4,
+              "address": 49540,
+              "effective_keep": 240,
+              "required_one": 10,
+              "required_zero": 5
+            },
+            {
+              "phase": 5,
+              "address": 49572,
+              "effective_keep": 248,
+              "required_one": 2,
+              "required_zero": 5
+            },
+            {
+              "phase": 6,
+              "address": 49604,
+              "effective_keep": 252,
+              "required_one": 2,
+              "required_zero": 1
+            },
+            {
+              "phase": 7,
+              "address": 49636,
+              "effective_keep": 254,
+              "required_one": 0,
+              "required_zero": 1
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            170,
+            171
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49428,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49460,
+              "effective_keep": 127,
+              "required_one": 128,
+              "required_zero": 0
+            },
+            {
+              "phase": 2,
+              "address": 49492,
+              "effective_keep": 63,
+              "required_one": 128,
+              "required_zero": 64
+            },
+            {
+              "phase": 3,
+              "address": 49524,
+              "effective_keep": 31,
+              "required_one": 160,
+              "required_zero": 64
+            },
+            {
+              "phase": 4,
+              "address": 49556,
+              "effective_keep": 15,
+              "required_one": 160,
+              "required_zero": 80
+            },
+            {
+              "phase": 5,
+              "address": 49588,
+              "effective_keep": 7,
+              "required_one": 168,
+              "required_zero": 80
+            },
+            {
+              "phase": 6,
+              "address": 49620,
+              "effective_keep": 3,
+              "required_one": 168,
+              "required_zero": 84
+            },
+            {
+              "phase": 7,
+              "address": 49652,
+              "effective_keep": 1,
+              "required_one": 170,
+              "required_zero": 84
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        170
+      ]
+    },
+    {
+      "page": 1,
+      "fill_mode": 3,
+      "sides": {
+        "Left": {
+          "patterns": [
+            68
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49414,
+              "effective_keep": 0,
+              "required_one": 68,
+              "required_zero": 187
+            },
+            {
+              "phase": 1,
+              "address": 49446,
+              "effective_keep": 128,
+              "required_one": 68,
+              "required_zero": 59
+            },
+            {
+              "phase": 2,
+              "address": 49478,
+              "effective_keep": 192,
+              "required_one": 4,
+              "required_zero": 59
+            },
+            {
+              "phase": 3,
+              "address": 49510,
+              "effective_keep": 224,
+              "required_one": 4,
+              "required_zero": 27
+            },
+            {
+              "phase": 4,
+              "address": 49542,
+              "effective_keep": 240,
+              "required_one": 4,
+              "required_zero": 11
+            },
+            {
+              "phase": 5,
+              "address": 49574,
+              "effective_keep": 248,
+              "required_one": 4,
+              "required_zero": 3
+            },
+            {
+              "phase": 6,
+              "address": 49606,
+              "effective_keep": 252,
+              "required_one": 0,
+              "required_zero": 3
+            },
+            {
+              "phase": 7,
+              "address": 49638,
+              "effective_keep": 254,
+              "required_one": 0,
+              "required_zero": 1
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            68,
+            69
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49430,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49462,
+              "effective_keep": 127,
+              "required_one": 0,
+              "required_zero": 128
+            },
+            {
+              "phase": 2,
+              "address": 49494,
+              "effective_keep": 63,
+              "required_one": 64,
+              "required_zero": 128
+            },
+            {
+              "phase": 3,
+              "address": 49526,
+              "effective_keep": 31,
+              "required_one": 64,
+              "required_zero": 160
+            },
+            {
+              "phase": 4,
+              "address": 49558,
+              "effective_keep": 15,
+              "required_one": 64,
+              "required_zero": 176
+            },
+            {
+              "phase": 5,
+              "address": 49590,
+              "effective_keep": 7,
+              "required_one": 64,
+              "required_zero": 184
+            },
+            {
+              "phase": 6,
+              "address": 49622,
+              "effective_keep": 3,
+              "required_one": 68,
+              "required_zero": 184
+            },
+            {
+              "phase": 7,
+              "address": 49654,
+              "effective_keep": 1,
+              "required_one": 68,
+              "required_zero": 186
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        68
+      ]
+    },
+    {
+      "page": 1,
+      "fill_mode": 4,
+      "sides": {
+        "Left": {
+          "patterns": [
+            0
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49416,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 1,
+              "address": 49448,
+              "effective_keep": 128,
+              "required_one": 0,
+              "required_zero": 127
+            },
+            {
+              "phase": 2,
+              "address": 49480,
+              "effective_keep": 192,
+              "required_one": 0,
+              "required_zero": 63
+            },
+            {
+              "phase": 3,
+              "address": 49512,
+              "effective_keep": 224,
+              "required_one": 0,
+              "required_zero": 31
+            },
+            {
+              "phase": 4,
+              "address": 49544,
+              "effective_keep": 240,
+              "required_one": 0,
+              "required_zero": 15
+            },
+            {
+              "phase": 5,
+              "address": 49576,
+              "effective_keep": 248,
+              "required_one": 0,
+              "required_zero": 7
+            },
+            {
+              "phase": 6,
+              "address": 49608,
+              "effective_keep": 252,
+              "required_one": 0,
+              "required_zero": 3
+            },
+            {
+              "phase": 7,
+              "address": 49640,
+              "effective_keep": 254,
+              "required_one": 0,
+              "required_zero": 1
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            0,
+            1
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49432,
+              "effective_keep": 255,
+              "required_one": 0,
+              "required_zero": 0
+            },
+            {
+              "phase": 1,
+              "address": 49464,
+              "effective_keep": 127,
+              "required_one": 0,
+              "required_zero": 128
+            },
+            {
+              "phase": 2,
+              "address": 49496,
+              "effective_keep": 63,
+              "required_one": 0,
+              "required_zero": 192
+            },
+            {
+              "phase": 3,
+              "address": 49528,
+              "effective_keep": 31,
+              "required_one": 0,
+              "required_zero": 224
+            },
+            {
+              "phase": 4,
+              "address": 49560,
+              "effective_keep": 15,
+              "required_one": 0,
+              "required_zero": 240
+            },
+            {
+              "phase": 5,
+              "address": 49592,
+              "effective_keep": 7,
+              "required_one": 0,
+              "required_zero": 248
+            },
+            {
+              "phase": 6,
+              "address": 49624,
+              "effective_keep": 3,
+              "required_one": 0,
+              "required_zero": 252
+            },
+            {
+              "phase": 7,
+              "address": 49656,
+              "effective_keep": 1,
+              "required_one": 0,
+              "required_zero": 254
+            }
+          ]
+        }
+      },
+      "shared_patterns": [
+        0
+      ]
+    },
+    {
+      "page": 1,
+      "fill_mode": 5,
+      "sides": {
+        "Left": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 3,
+            "clear_phase": 0,
+            "bits": 216
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49418,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 1,
+              "address": 49450,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 2,
+              "address": 49482,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 3,
+              "address": 49514,
+              "effective_keep": 32,
+              "required_one": 216,
+              "required_zero": 7
+            },
+            {
+              "phase": 4,
+              "address": 49546,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 5,
+              "address": 49578,
+              "effective_keep": 155,
+              "required_one": 100,
+              "required_zero": 0
+            },
+            {
+              "phase": 6,
+              "address": 49610,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 7,
+              "address": 49642,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            0
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49434,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 1,
+              "address": 49466,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 2,
+              "address": 49498,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 3,
+              "address": 49530,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 4,
+              "address": 49562,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 5,
+              "address": 49594,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 6,
+              "address": 49626,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 7,
+              "address": 49658,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        }
+      },
+      "shared_patterns": []
+    },
+    {
+      "page": 1,
+      "fill_mode": 6,
+      "sides": {
+        "Left": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 3,
+            "clear_phase": 0,
+            "bits": 240
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49420,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 1,
+              "address": 49452,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 2,
+              "address": 49484,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 3,
+              "address": 49516,
+              "effective_keep": 8,
+              "required_one": 240,
+              "required_zero": 7
+            },
+            {
+              "phase": 4,
+              "address": 49548,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 5,
+              "address": 49580,
+              "effective_keep": 0,
+              "required_one": 50,
+              "required_zero": 205
+            },
+            {
+              "phase": 6,
+              "address": 49612,
+              "effective_keep": 20,
+              "required_one": 234,
+              "required_zero": 1
+            },
+            {
+              "phase": 7,
+              "address": 49644,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [
+            0
+          ],
+          "conflict": null,
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49436,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 1,
+              "address": 49468,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 2,
+              "address": 49500,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 3,
+              "address": 49532,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 4,
+              "address": 49564,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 5,
+              "address": 49596,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 6,
+              "address": 49628,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 7,
+              "address": 49660,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        }
+      },
+      "shared_patterns": []
+    },
+    {
+      "page": 1,
+      "fill_mode": 7,
+      "sides": {
+        "Left": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 3,
+            "clear_phase": 0,
+            "bits": 242
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49422,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 1,
+              "address": 49454,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 2,
+              "address": 49486,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 3,
+              "address": 49518,
+              "effective_keep": 0,
+              "required_one": 242,
+              "required_zero": 13
+            },
+            {
+              "phase": 4,
+              "address": 49550,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 5,
+              "address": 49582,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 6,
+              "address": 49614,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 7,
+              "address": 49646,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        },
+        "Right": {
+          "patterns": [],
+          "conflict": {
+            "set_phase": 5,
+            "clear_phase": 0,
+            "bits": 201
+          },
+          "phase_constraints": [
+            {
+              "phase": 0,
+              "address": 49438,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 1,
+              "address": 49470,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 2,
+              "address": 49502,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 3,
+              "address": 49534,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 4,
+              "address": 49566,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 5,
+              "address": 49598,
+              "effective_keep": 0,
+              "required_one": 201,
+              "required_zero": 54
+            },
+            {
+              "phase": 6,
+              "address": 49630,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            },
+            {
+              "phase": 7,
+              "address": 49662,
+              "effective_keep": 0,
+              "required_one": 0,
+              "required_zero": 255
+            }
+          ]
+        }
+      },
+      "shared_patterns": []
+    }
+  ],
   "incompatible_pairs": [
     {
       "offset": 10,

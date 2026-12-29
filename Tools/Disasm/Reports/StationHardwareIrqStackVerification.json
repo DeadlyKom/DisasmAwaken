@@ -5,7 +5,7 @@
   "BASIC_loader_sha256": "46419e95e9c63793b1728d4dec8c2855e6dd980a06ab8d6e3d0141234db51ff8",
   "CPU_model_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "reference_input_profile_report_sha256": "ba0c1e6bd10965f5c90e11ebc2a407b94e462cc010b92e6ab3cfe04f207762cf",
+  "reference_input_profile_report_sha256": "ef16d90fb681b8eb32e31477d122fae155029a2503d084742a6499ae34f2358f",
   "historical_profile_used_only_for_mouse_port_sequence": true,
   "old_local_price_stack_proofs_not_modified_or_used_as_current_proofs": true,
   "BASIC_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",

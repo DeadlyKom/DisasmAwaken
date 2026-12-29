@@ -2,6 +2,9 @@
 
 [ClassifyProjectedPair](../Source/Action/ClassifyProjectedPair.asm) занимает EC54..ECA7 ACTION банка 0. Обрабатываются ровно две существующие пятибайтовые `FRenderProjectedPoint` по 8E00 и 8E05. Это отдельный алгоритм от [ClassifyProjectedVertices](../Source/Action/ClassifyProjectedVertices.asm), хотя формат кодов совпадает.
 
+Два прежних адреса процедуры и смена рабочей страницы с `#92`
+на `#8E` подтверждены [сравнением машинных редакций](ActionArchivedFileEnd.md#два-соседних-ядра-свёртки-и-отсечения).
+
 ## Формат кода
 
 Младшая тетрада содержит внешние стороны, старшая является её побитовым отрицанием. Схема битов 7..0:

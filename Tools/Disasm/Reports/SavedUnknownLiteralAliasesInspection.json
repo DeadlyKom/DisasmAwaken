@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "2ac5e8472cc6fca592fb08892cba42d6f7437c9e38a18c16723a0026de7ec06c",
+  "producer_sha256": "8790509797eff79a25bf82ce74f8aee828c7205650cd01205281b8aa2fda8a43",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "legacy_return_publication": {
@@ -52,6 +52,910 @@
     56457,
     56459
   ],
+  "flight_writes": {
+    "indirect_data": {
+      "total": 703,
+      "conditional_disjoint": 650,
+      "candidates": [
+        {
+          "phase": "Action",
+          "PC": 24898,
+          "source": "Source/Action/CreateLinkedMissileRecord.asm",
+          "numeric_addresses": [
+            56459
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 25449,
+          "source": "Source/Action/ApplyPendingRecordLink.asm",
+          "numeric_addresses": [
+            40075,
+            56459
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 29687,
+          "source": "Source/Action/RequestAimOrCollectTarget.asm",
+          "numeric_addresses": [
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 43871,
+          "source": "Source/Action/UnpackResource.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 44000,
+          "source": "Source/Action/UnpackResource.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 44043,
+          "source": "Source/Action/UnpackResource.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 44045,
+          "source": "Source/Action/UnpackResource.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 44082,
+          "source": "Source/Action/UnpackResource.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 56907,
+          "source": "Source/Action/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 56911,
+          "source": "Source/Action/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 56919,
+          "source": "Source/Action/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 56947,
+          "source": "Source/Action/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 57007,
+          "source": "Source/Action/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 57011,
+          "source": "Source/Action/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 57019,
+          "source": "Source/Action/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 57047,
+          "source": "Source/Action/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 56907,
+          "source": "Source/ThreeD/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 56911,
+          "source": "Source/ThreeD/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 56919,
+          "source": "Source/ThreeD/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 56947,
+          "source": "Source/ThreeD/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 57007,
+          "source": "Source/ThreeD/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 57011,
+          "source": "Source/ThreeD/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 57019,
+          "source": "Source/ThreeD/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 57047,
+          "source": "Source/ThreeD/DrawLinearLine.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59671,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59673,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59675,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59677,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59679,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59681,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59704,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59706,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59708,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59710,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59712,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59714,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59745,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59747,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59749,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59751,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59753,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 59755,
+          "source": "Source/Controls/DrawSixRowGauge.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61625,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61629,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61633,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61637,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61644,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61649,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61654,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61663,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 61667,
+          "source": "Source/Controls/XorBufferMarker.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177,
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        }
+      ],
+      "no_domain": [
+        {
+          "phase": "Action",
+          "PC": 53696,
+          "source": "Source/Action/PolygonFillRows.asm"
+        },
+        {
+          "phase": "ThreeD",
+          "PC": 53696,
+          "source": "Source/ThreeD/PolygonFillRows.asm"
+        }
+      ]
+    },
+    "block_data": {
+      "total": 68,
+      "conditional_disjoint": 56,
+      "candidates": [
+        {
+          "phase": "ActionBoot",
+          "PC": 24597,
+          "source": "Source/ActionBoot/RelocateBootstrap.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 16958,
+          "source": "Source/Action/ReloadActionAfterHyperJump.asm",
+          "numeric_addresses": [
+            40070,
+            40071,
+            40073,
+            40075
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 43836,
+          "source": "Source/Action/UnpackResource.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 43968,
+          "source": "Source/Action/UnpackResource.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Action",
+          "PC": 43993,
+          "source": "Source/Action/UnpackResource.asm",
+          "numeric_addresses": [
+            55556,
+            55557,
+            55559,
+            55561
+          ]
+        },
+        {
+          "phase": "Controls",
+          "PC": 16937,
+          "source": "Source/Controls/LoadStationStateRelay.asm",
+          "numeric_addresses": [
+            39172,
+            39173,
+            39175,
+            39177
+          ]
+        }
+      ],
+      "no_domain": [
+        {
+          "phase": "Controls",
+          "PC": 56053,
+          "source": "Source/Controls/RunTemporaryModule.asm"
+        },
+        {
+          "phase": "Controls",
+          "PC": 56072,
+          "source": "Source/Controls/RunTemporaryModule.asm"
+        },
+        {
+          "phase": "Controls",
+          "PC": 56083,
+          "source": "Source/Controls/RunTemporaryModule.asm"
+        },
+        {
+          "phase": "Controls",
+          "PC": 56091,
+          "source": "Source/Controls/RunTemporaryModule.asm"
+        },
+        {
+          "phase": "Controls",
+          "PC": 56123,
+          "source": "Source/Controls/RunTemporaryModule.asm"
+        },
+        {
+          "phase": "Controls",
+          "PC": 56152,
+          "source": "Source/Controls/RunTemporaryModule.asm"
+        }
+      ]
+    },
+    "input_sha256": {
+      "ActionPointerStoresInspection": "fd5f5843277c62add3891a61e2d49020b6fed47b331dfe6ee704d1bed9362bf5",
+      "ReuseByteIndexedWritersInspection": "db5461f4051f28c12475363a2ae44bcf4fe5290eadb2a448aa53447056645c20",
+      "FlightBlockWritesInspection": "2035614676720c655eeea63e1a92b75aa79575b0a0055d829f4ff44ec25469e6"
+    },
+    "restored_offsets": {
+      "Action": [
+        201,
+        202,
+        204,
+        206
+      ],
+      "Controls": [
+        201,
+        202,
+        204,
+        206
+      ]
+    },
+    "gauge_calls": {
+      "26196": 18849,
+      "26215": 18913,
+      "26229": 20769,
+      "26246": 20865,
+      "26263": 20929,
+      "26318": 18873
+    },
+    "gauge_pages": [
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "intact_created_PickupKind_range": [
+      0,
+      127
+    ],
+    "original_record_index_profile": [
+      0,
+      26
+    ],
+    "conditions_proved_for_every_caller": false,
+    "indexed_stack_and_generated_stores_covered": false,
+    "all_other_aliases_excluded": false
+  },
   "absolute_memory_sites": [],
   "immediate_pointer_sites": [
     {

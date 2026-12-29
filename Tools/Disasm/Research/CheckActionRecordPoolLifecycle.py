@@ -11,6 +11,24 @@ from CheckActionMissileCreation import ROOT, flat_action, Simulator, get_registe
 from VerifySources import structure_symbols
 
 
+TAILS = tuple(
+    0xA100 + record * 0x40 + field
+    for record in range(26) for field in range(0x27, 0x40)
+)
+TAIL_ADDRESSES = frozenset(TAILS)
+
+
+class TailWatchMemory(Memory):
+    def __init__(self, source):
+        super().__init__(source)
+        self.tail_reads = []
+
+    def __getitem__(self, address):
+        if self.recording and isinstance(address, int) and address in TAIL_ADDRESSES:
+            self.tail_reads.append(address)
+        return super().__getitem__(address)
+
+
 def main(game_release=False):
     fields = structure_symbols()
     assert fields['FACTIONRECORD.EFFECTRESERVE'] == 19
@@ -27,7 +45,10 @@ def main(game_release=False):
     assert all(bytes(baseline[0xA100+64*i:0xA102+64*i]) == b'\x00\x80' for i in range(25))
     assert bytes(baseline[0xA740:0xA742]) == b'\x80\x80'
     # Проверка наблюдателя настоящей записью CPU в отдельной памяти.
-    probe = Memory([0]*65536)
+    assert fields['FACTIONRECORD.UNKNOWN27'] == 0x27
+    assert fields['FACTIONRECORD.UNKNOWN3F'] == 0x3F
+    assert len(TAILS) == 650 and all(baseline[address] == 0 for address in TAILS)
+    probe = TailWatchMemory([0]*65536)
     probe[0x4000:0x4003] = [0x32, 0, 0x70]
     probe_cpu = Simulator(probe)
     probe_cpu.registers[24] = 0x4000
@@ -35,7 +56,14 @@ def main(game_release=False):
     probe.recording = True
     probe_cpu.run()
     assert probe.writes == [(0x7000, 0)]
-    memory = Memory(baseline)
+    for address in TAILS:
+        probe.recording = False
+        probe[0x4000:0x4003] = [0x3A, address & 255, address >> 8]
+        probe_cpu.registers[24] = 0x4000
+        probe.recording = True
+        probe_cpu.run()
+    assert probe.tail_reads == list(TAILS)
+    memory = TailWatchMemory(baseline)
     cpu = Simulator(memory)
     identity = ((127, 0, 0), (0, 127, 0), (0, 0, 127))
     profiles = []
@@ -44,6 +72,10 @@ def main(game_release=False):
         for preferred in (0, 1):
             memory.recording = False
             memory[:] = baseline
+            tail_values = bytes(((index * 37 + target * 11 + preferred) % 255) + 1
+                                for index in range(len(TAILS)))
+            for address, value in zip(TAILS, tail_values, strict=True):
+                memory[address] = value
             # Создание одной активной цели и подготовка геометрической фикстуры.
             target_address = 0xA100+64*target
             memory[target_address:target_address+2] = [0, 0]
@@ -73,6 +105,8 @@ def main(game_release=False):
                 assert bytes(memory[0xBFFE:0xC000]) == b'\xFF\x3F'
                 assert bytes(memory[0xA740:0xA780]) == marker
                 assert not any(0xA740 <= address < 0xA780 for address, _ in memory.writes)
+                assert not memory.tail_reads
+                assert not any(address in TAIL_ADDRESSES for address, _ in memory.writes)
                 assert bytes(memory[0x9C12:0x9C14]) == bytes((7, preferred))
                 if expected_slot is None:
                     assert (r[0], r[1], 256*r[10]+r[11]) == (128, 0x42, 0xA740)
@@ -133,6 +167,7 @@ def main(game_release=False):
                     memory.recording = False
                     # Проверка всей RAM, порядка трёх записей и всех регистров кроме T.
                     assert memory.writes == changes and list(memory) == expected_memory
+                    assert not memory.tail_reads
                     assert all(cpu.registers[i] == wanted[i] for i in range(len(wanted)) if i!=25)
                     releases.append(dict(entry=release_entry,slot=slot,exact_RAM_and_registers_checked=True))
                     release_calls += 1
@@ -141,6 +176,7 @@ def main(game_release=False):
                     memory[address+24] = 255
                 invoke(None, deferred_slot=slot)
                 invoke(slot)
+            assert bytes(memory[address] for address in TAILS) == tail_values
             profiles.append(dict(target=target, preferred=preferred,
                 allocation_order=allocation_order, calls=trace, releases=releases, marker_preserved=True))
     result = dict(passed=True, method='stateful_original_missile_creator_pool_fill_and_deferred_reuse',
@@ -150,6 +186,9 @@ def main(game_release=False):
         original_disk_sha256=manifest['sha256'], all_25_initial_target_slots=True,
         calls_execute_without_child_stubs=True, memory_not_reset_between_calls=True,
         CPU_write_watch_positive_control=True, physical_structure_offsets_checked=True,
+        record_tail_watch=dict(addresses=len(TAILS), offsets=[0x27, 0x3F],
+                               positive_control_reads=len(probe.tail_reads), read_accesses=0, write_accesses=0,
+                               retained_patterned_values_in_every_profile=True),
         marker_all_64_bytes_preserved=True, marker_written_by_CPU=False,
         stock_unchanged=True, pool_unchanged_on_ordinary_full_failure=True,
         freeing_is_fixture_action_not_game_freeing_proof=not game_release,

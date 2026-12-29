@@ -10,14 +10,14 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_sha256": {
     "Source/D3D/BuildPreviewModelMatrix.asm": "686c34ea1bf8620bc1039149ee26e1ee46a03ead66912d4da29d4b0fb7899dd4",
-    "Source/D3D/BuildPreviewQueue.asm": "35a19983d955d54204ed6c411967509bcc18872e3c89ae9aa64feb1ab2d0376b",
+    "Source/D3D/BuildPreviewQueue.asm": "5a60ea862472d7ae30d1ca38c85db12ef6445ac402f6eaabcd97081f64b69b6e",
     "Source/D3D/ComposePreviewMatrix.asm": "575823633b3062b202c7bc6b7c07edc2b9d8cec196a12130bf6ca14a1321c185",
-    "Source/D3D/InsertPreviewQueue.asm": "0bbbdaedf4f852a4e60744d7c9c17e1e1dcc7ba811f1b15f448ae55b6daf74f7",
+    "Source/D3D/InsertPreviewQueue.asm": "65577681a9c1873bd506a209cdd410a709166ca2450fed3b7e5465cb5ffdc7ff",
     "Source/D3D/LookupPreviewProductB.asm": "7d7945b0e39f5eb62b3582f19a48c6f2d5717f4fee22d0cdcab76c7311d98925",
     "Source/D3D/LookupPreviewProductC.asm": "da46ab07e321a1afbdd59f0b9ff4bc3ffcb0de4eb8b64c98bd81946b91dc54f9",
     "Source/D3D/LookupPreviewProductD.asm": "d5cfb493c92a7265188ca8c5df61f712eacf38140ff188585a274533b60df8eb",
     "Source/D3D/LookupPreviewProductE.asm": "85a17e42021834a250837d1381f0a9f828cd34f32dac048c36c6df0aa7238d08",
-    "Source/D3D/RenderPreviewQueue.asm": "b5a5d516e16c8df3a4dca4ca68297d9233f3eae94feda7ed83f1ec785e693c5a"
+    "Source/D3D/RenderPreviewQueue.asm": "2f250a199728189d88184499d093f31395f1d3a3974a522e53f104c9c75a014d"
   },
   "physically_checked_instructions": 50959,
   "checked_by_region": {

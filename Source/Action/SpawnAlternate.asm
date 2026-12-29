@@ -159,6 +159,7 @@ CheckOverflow:  OR A
                 ; разбор [Unknown11 класса 12 и границы проверки](../../Docs/ActionObjectRecords.md#unknown11-у-класса-12-в-state09)
                 ; проверка [происхождение нуля](../../Docs/ActionObjectRecords.md#источник-нулевого-unknown11-шаблонного-класса-12)
                 ; проверка [полный обход списка](../../Docs/ActionObjectRecords.md#полный-обход-updateobjects-в-той-же-цепочке)
+                ; при штатном появлении ST16k ноль заменяет прежний SpawnField11 из повторно выделенного слота, [трасса стыковки](../../Docs/ActionStationTransfer.md#стыковка-с-st16k-после-гиперперехода).
                 LD (IY + FActionRecord.Unknown11), A
                 ; повтор исходной записи OffsetScaleLow сохраняется, алгоритм не сокращается
                 LD (IY + FActionRecord.OffsetScaleLow), A
@@ -320,7 +321,7 @@ BuildRandom:    CALL Action.FindReusableRecord.Entry
                 LD (IX + FActionRecord.ModelOffset), A
                 LD L, A
                 LD (IX + FActionRecord.Phase2OrTarget), #64
-                ; чтение режима выбранной модели, его старший байт сохранён для малого эффекта
+                ; чтение ScaleExponent выбранной модели, сохранить H для поля Mode малого эффекта
                 LD A, L
                 CALL Action.ReadObjectHeaderWord.Entry
                 LD A, H
@@ -345,7 +346,7 @@ BuildRandom:    CALL Action.FindReusableRecord.Entry
                 RR L
                 LD (IX + FActionRecord.Components.Component0.Low), L
                 LD (IX + FActionRecord.Components.Component0.High), H
-                ; восстановление координат эффекта в HL, DE, BC и режима модели в альтернативный AF
+                ; восстановление координат эффекта в HL, DE, BC и показателя масштаба в альтернативном A
                 POP DE
                 POP BC
                 POP AF

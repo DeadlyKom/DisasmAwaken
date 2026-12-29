@@ -262,7 +262,29 @@
       ]
     },
     "packed_variable_spans": [],
-    "member": "original"
+    "packed_literal_keys": [],
+    "nested_streams_checked": 3,
+    "member": "original",
+    "literal_key_offsets": {
+      "marker_tables": [
+        100219,
+        233536,
+        234048,
+        234560,
+        235072,
+        236096,
+        251901,
+        281597
+      ],
+      "mission_offers": [
+        100016,
+        233333,
+        233845,
+        234357,
+        234869,
+        235893
+      ]
+    }
   },
   "members": [
     {
@@ -278,7 +300,13 @@
         "left_occurrences": [],
         "right_occurrences": []
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 13,
+      "literal_key_offsets": {
+        "marker_tables": [],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveAwakenSDC.zip",
@@ -493,7 +521,29 @@
           208066
         ]
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [
+          26636,
+          159953,
+          160465,
+          160977,
+          161489,
+          162513,
+          178318,
+          208014
+        ],
+        "mission_offers": [
+          26433,
+          159750,
+          160262,
+          160774,
+          161286,
+          162310
+        ]
+      }
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -539,7 +589,15 @@
           522999
         ]
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [
+          522747
+        ],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -554,7 +612,13 @@
         "left_occurrences": [],
         "right_occurrences": []
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -569,7 +633,13 @@
         "left_occurrences": [],
         "right_occurrences": []
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -584,7 +654,13 @@
         "left_occurrences": [],
         "right_occurrences": []
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -630,7 +706,15 @@
           507893
         ]
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [
+          507641
+        ],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -645,7 +729,13 @@
         "left_occurrences": [],
         "right_occurrences": []
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveAwakenSpace.zip",
@@ -660,7 +750,13 @@
         "left_occurrences": [],
         "right_occurrences": []
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveMortalKombatDemo02.zip",
@@ -675,7 +771,13 @@
         "left_occurrences": [],
         "right_occurrences": []
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 0,
+      "literal_key_offsets": {
+        "marker_tables": [],
+        "mission_offers": []
+      }
     },
     {
       "archive": "ArchiveCity53.zip",
@@ -690,7 +792,13 @@
         "left_occurrences": [],
         "right_occurrences": []
       },
-      "packed_variable_spans": []
+      "packed_variable_spans": [],
+      "packed_literal_keys": [],
+      "nested_streams_checked": 9,
+      "literal_key_offsets": {
+        "marker_tables": [],
+        "mission_offers": []
+      }
     }
   ],
   "decoded_streams": 144,
@@ -721,6 +829,306 @@
     "file_offset": 320,
     "bytes_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
   },
+  "observed_slot_signature_groups": [
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  ],
+  "slot_signature_copies": [
+    {
+      "member": "original",
+      "offset": 100219,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "original",
+      "offset": 233536,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "original",
+      "offset": 234048,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "original",
+      "offset": 234560,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "original",
+      "offset": 235072,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "original",
+      "offset": 236096,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "original",
+      "offset": 251901,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0000000000000000"
+    },
+    {
+      "member": "original",
+      "offset": 281597,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0000000000000000"
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "offset": 26636,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "offset": 159953,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "offset": 160465,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "offset": 160977,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "offset": 161489,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "offset": 162513,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0101010101010101"
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "offset": 178318,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0000000000000000"
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "offset": 208014,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0000000000000000"
+    },
+    {
+      "member": "awk1.trd",
+      "offset": 522747,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0000000000000000"
+    },
+    {
+      "member": "awk5.trd",
+      "offset": 507641,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0000000000000000"
+    },
+    {
+      "member": "original:SAVE5",
+      "offset": 235584,
+      "keys_02_to_09": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "codes_02_to_09": "0000000000000000"
+    }
+  ],
+  "signature_controls_distinguish_changed_key_and_changed_code": true,
   "changed_first_keys_and_codes_covered_when_both_neighbors_match": true,
   "variable_span_limits": [
     1,
@@ -733,6 +1141,8 @@
     7
   ],
   "changing_both_short_anchors_not_covered": true,
+  "literal_key_requires_neighbor_or_code_pattern": false,
+  "maximum_decoding_depth": 3,
   "current_slot_entity_names_established": false,
   "assembly_executed": false,
   "native_execution": false

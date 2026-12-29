@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "dd58be1a5e4283e327ea6e43cec205f00b54fef3b37c8758e105315c4aab52d8",
+  "helper_sha256": {
+    "CheckMapScene.py": "207b995fc8d147d4c5cf5138d974bc9f28755dc15d6e7907bada6c349de16f05",
+    "CheckMapSectorTables.py": "e46b5bb080c280c619c0c764429771d8cecbcf7925021b8c6fcd049f4c42eb35",
+    "CheckInsetFrame.py": "bc7713d43ac9c286e709b5e7998f92e338657580fc0d9c8e75c2982091a6bb63",
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f"
+  },
+  "map_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+  "station_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "sector": [
+    0,
+    0
+  ],
+  "sector_indices": [
+    30,
+    33,
+    20,
+    97,
+    3,
+    8,
+    65,
+    9
+  ],
+  "points": [
+    [
+      8,
+      61
+    ],
+    [
+      49,
+      70
+    ],
+    [
+      58,
+      71
+    ],
+    [
+      83,
+      2
+    ],
+    [
+      20,
+      24
+    ],
+    [
+      101,
+      7
+    ],
+    [
+      38,
+      34
+    ],
+    [
+      7,
+      52
+    ]
+  ],
+  "synthetic_key_assignments": true,
+  "viewport": [
+    128,
+    96
+  ],
+  "origin": [
+    65533,
+    65533
+  ],
+  "codes_with_boundary_hex": "000001010101010101010081",
+  "slots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "permutations": 40320,
+  "single_disabled_controls": 64,
+  "marker_calls": 323008,
+  "full_bitmap_attributes_sha256": "b6abbc14e42125b09b3b1ea945816fc78920f46e8e0965b8716c37cb92dd7651",
+  "without_point_sha256": [
+    "f35da2fc176d13509e96214162db38b5497495c7e08d42bed988d912297f33e7",
+    "75a825a55d2d36c2c40e99181ce7237191346f269a756584f01d728f313810d5",
+    "a38b85f5fa44386b2b7e0876fb06d7c60773ed23f361291ac4e0a1e6fcc30043",
+    "812b520327fd4d72c892527e2af8301899c0e73a526da6c8cbf5aae436115678",
+    "d129f24c3e7b8a787625ced6b59fa1e231811799334f3a407aaf8e383d67d8ed",
+    "62ba6aa5bf2f23b1870be5d74db8097cfaa9aebd6861505b29bd543ba4055587",
+    "ffd95da794661dcb5150b4178337264ece9f6ca4427d2a389e8cfa662b0e456f",
+    "2fafd728701161560641825b63fe45ac27fee7d7552ebe146e31e327451dbfc4"
+  ],
+  "distinct_DE_at_C124": [
+    16492,
+    16614,
+    17774,
+    18084,
+    18978,
+    19267,
+    19560,
+    19817
+  ],
+  "other_register_states_at_C124": 1,
+  "register_states_before_C14B": 1,
+  "model_cycles_to_C14B": 9862,
+  "residual_last_Y_low_address": 32758,
+  "full_RAM_checked": true,
+  "gameplay_assignments_proved": false,
+  "character_identity_proved": false,
+  "interrupts_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

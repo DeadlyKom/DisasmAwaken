@@ -1,5 +1,5 @@
                 module MarketRules
-                ; документация [генерация рынка](../../../Docs/MarketGeneration.md)
+                ; документация [генерация рынка](../../../Docs/MarketGeneration.md) и [сделки по фиксированным ценам](../../../Docs/MarketGeneration.md#сделки-по-трём-фиксированным-ценам)
                 assert $ == #9518
 Rule00:         FMarketRule { #13, #01 }                                        ; BasePrice, StockRule
 Rule01:         FMarketRule { #14, #01 }                                        ; BasePrice, StockRule
@@ -28,9 +28,9 @@ Rule23:         FMarketRule { #8C, #03 }                                        
 Rule24:         FMarketRule { #82, #03 }                                        ; BasePrice, StockRule
 Rule25:         FMarketRule { #78, #03 }                                        ; BasePrice, StockRule
 Rule26:         FMarketRule { #AA, #03 }                                        ; BasePrice, StockRule
-Rule27:         FMarketRule { #E6, #03 }                                        ; BasePrice, StockRule, для этой строки читается только BasePrice
-Rule28:         FMarketRule { #F0, #00 }                                        ; BasePrice, StockRule, для этой строки читается только BasePrice
-Rule29:         FMarketRule { #FA, #00 }                                        ; BasePrice, StockRule, для этой строки читается только BasePrice
+Rule27:         FMarketRule { #E6, #03 }                                        ; уникумы, BasePrice задаёт цену 230, генератор пропускает StockRule
+Rule28:         FMarketRule { #F0, #00 }                                        ; технологии, BasePrice задаёт цену 240, генератор пропускает StockRule
+Rule29:         FMarketRule { #FA, #00 }                                        ; артефакты, BasePrice задаёт цену 250, генератор пропускает StockRule
 TrailingZero:   db #00                                                          ; отдельный байт после правил, генератор рынка не читает
                 assert $ == #9555
                 endmodule

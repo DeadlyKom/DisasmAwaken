@@ -188,6 +188,7 @@ Entry:          LD A, (HL)
 .StoreLineMode  LD (PreviewEdgeMode.Value.PixelOpcode), DE
                 LD (PreviewEdgeRasterState.MaskOffset), A
                 ; выбор страницы записей FPreviewProjectedVertex и первого индекса полилинии
+                ; у [четырёх исходных отрезков](../../Docs/PreviewQueue.md#кто-читает-и-записывает-флаги-узла) индекс не выше #69, последний байт вершины лежит до начала очереди
                 LD IXH, PreviewFaceMathConst.VertexPage
                 LD A, (HL)
                 LD IXL, A

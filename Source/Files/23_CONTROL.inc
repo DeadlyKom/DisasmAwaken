@@ -38,13 +38,13 @@
                 include "../Controls/RelocateStationReload.asm"
                 ent
                 assert $ == #01CB
-                ; Unknown, соседние исходные байты перед подготовкой станции
+                ; загрузчик для прямого возврата на станцию, начало копии по #4000
                 disp #4000
                 include "../Controls/LoadStationDirectRelay.asm"
                 ent
                 assert $ == #01FC
-                ; Unknown, соседний диапазон сохраняется без классификации
-                ; документация [таблицы и сохранённые промежутки](../../Docs/ControlsDirectStationRelay.md)
+                ; ключ прямой загрузки STATIONF, в перенесённой копии начинается по #4031
+                ; документация [прямой возврат на станцию](../../Docs/ControlsDirectStationRelay.md)
                 disp #4031
                 include "../Controls/Data/DirectStationKey.asm"
                 ent
@@ -53,13 +53,13 @@
                 include "../Controls/PrepareStationReload.asm"
                 ent
                 assert $ == #0245
-                ; Unknown, переносимый загрузочный блок после подготовки станции
+                ; загрузчик для возврата с сохранённым полётным состоянием, начало копии по #4200
                 disp #4200
                 include "../Controls/LoadStationStateRelay.asm"
                 ent
                 assert $ == #0276
-                ; Unknown, соседний диапазон сохраняется без классификации
-                ; документация [таблицы и сохранённые промежутки](../../Docs/ControlsDirectStationRelay.md)
+                ; ключ загрузки STATIONF с восстановлением состояния, в перенесённой копии начинается по #4231
+                ; документация [возврат с сохранённым состоянием](../../Docs/ControlsStateStationRelay.md)
                 disp #4231
                 include "../Controls/Data/StateStationKey.asm"
                 ent
@@ -105,7 +105,6 @@
                 include "../Controls/Data/ParameterCoefficients.asm"
                 ent
                 assert $ == #04B3
-                ; Unknown, исходные байты после правил параметров
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ControlsResetFlightContext.md)
                 disp #DF91
                 include "../Controls/Data/VectorsNoDiablo.asm"

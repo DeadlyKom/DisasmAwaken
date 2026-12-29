@@ -12,11 +12,11 @@
     "only_added_two_Station_RET_rows_and_analysis_roots": true,
     "previous_D3D_region_unchanged": true,
     "source_sha256": {
-      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
-      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+      "Source/Station/ReturnLegacyMissionAction.asm": "60a642c37a28ccf28b40d8a2e73f7f00ff5457d8d44530b10ec06868598f6398",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "e74192db7c30787e4dd799de52bf9b3c73453f31cc8ab2999b3bf9aa98253ea7"
     },
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
     "original_pair_hex": "c9c9",
     "normal_game_entry_proved": false,
     "assembly_executed": false
@@ -3315,8 +3315,8 @@
     49150
   ],
   "negative_controls_rejected": 2,
-  "parent_coverage_report_sha256": "26f16efb4f5c7b0a75570aeb4079d7ef9257e3b715b487ce0a3bf3090b2608a0",
-  "initial_inventory_sha256": "98d238eec0ad85a4f94fc3d4a3702a753d98592751caadb8d4438513539d05e6",
+  "parent_coverage_report_sha256": "53d0c1122a51877aaf7140ddceb04722bb65d6d81e8be18ce6baffe211ccef9a",
+  "initial_inventory_sha256": "0524a8199e3b56c36492ea137bd117e7f6c368f854afda842ce41131f4600d4b",
   "newly_covered_stack_sites": [
     57541,
     57542,

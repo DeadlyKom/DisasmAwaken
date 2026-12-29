@@ -2,8 +2,8 @@
   "method": "active_source_map_and_archived_original_bytes_include_order_offsets_and_origins",
   "passed": true,
   "files": 45,
-  "ranges_checked": 2698,
-  "physical_assertions_checked": 3144,
+  "ranges_checked": 2700,
+  "physical_assertions_checked": 2733,
   "archives": [
     {
       "slot": 44,

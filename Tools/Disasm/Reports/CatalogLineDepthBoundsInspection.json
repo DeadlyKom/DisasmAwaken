@@ -1,0 +1,310 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "b8d1fc0bf18faeb914e6208d9a642e4eed243e5cc89a0c57dacf1fdf4a1f1c52",
+  "inputs": {
+    "ProjectionLevelGateVerification": "5316b97c8d164522a069cc5ab9894f169670e1f70c2750030c8821bdbab40eb9",
+    "St11OccupiedNodeRasterVerification": "91125f787ca3810e8e7922a7bd1f4efb0ba26b28de3fcacead46eb97c8d89801",
+    "St11LineBoundsInspection": "e513ca916c22bc2b2af2b107670ee37b6bcdce3b489d7a06dec8fb0128a25bf2",
+    "ActionModelPacketsVerification": "79d49b510420eeb5274094dd4af9c379d511af9f16c7b70a8b3faf3dc82ad5ae"
+  },
+  "limits": [
+    {
+      "scale": 1,
+      "both_endpoint_depth_at_least": 4,
+      "radii_at_depth": [
+        13632,
+        11392
+      ],
+      "common_base_at_least": 132,
+      "radii_for_base": [
+        13632,
+        11392
+      ],
+      "signed_product_difference_limit": 625408000
+    },
+    {
+      "scale": 2,
+      "both_endpoint_depth_at_least": 7,
+      "radii_at_depth": [
+        15525,
+        12974
+      ],
+      "common_base_at_least": 263,
+      "radii_for_base": [
+        15507,
+        12947
+      ],
+      "signed_product_difference_limit": 810497144
+    },
+    {
+      "scale": 16,
+      "both_endpoint_depth_at_least": 53,
+      "radii_at_depth": [
+        16363,
+        13671
+      ],
+      "common_base_at_least": 2100,
+      "radii_for_base": [
+        16202,
+        13460
+      ],
+      "signed_product_difference_limit": 899864916
+    }
+  ],
+  "packets": [
+    {
+      "name": "Kd2",
+      "offset": 204,
+      "indices": [
+        30
+      ],
+      "scale": 2,
+      "lines": 2,
+      "edges": 2
+    },
+    {
+      "name": "Kd10",
+      "offset": 1391,
+      "indices": [
+        74
+      ],
+      "scale": 2,
+      "lines": 2,
+      "edges": 2
+    },
+    {
+      "name": "Kd16",
+      "offset": 1990,
+      "indices": [
+        78
+      ],
+      "scale": 2,
+      "lines": 2,
+      "edges": 2
+    },
+    {
+      "name": "Kd21",
+      "offset": 2551,
+      "indices": [
+        18
+      ],
+      "scale": 2,
+      "lines": 4,
+      "edges": 4
+    },
+    {
+      "name": "Kd25",
+      "offset": 2835,
+      "indices": [
+        22
+      ],
+      "scale": 2,
+      "lines": 2,
+      "edges": 2
+    },
+    {
+      "name": "Kd26",
+      "offset": 2938,
+      "indices": [
+        42
+      ],
+      "scale": 2,
+      "lines": 2,
+      "edges": 2
+    },
+    {
+      "name": "Kd27",
+      "offset": 3089,
+      "indices": [
+        14
+      ],
+      "scale": 2,
+      "lines": 2,
+      "edges": 2
+    },
+    {
+      "name": "Kd29",
+      "offset": 3344,
+      "indices": [
+        10
+      ],
+      "scale": 2,
+      "lines": 2,
+      "edges": 2
+    },
+    {
+      "name": "micKd1",
+      "offset": 3857,
+      "indices": [
+        138
+      ],
+      "scale": 1,
+      "lines": 2,
+      "edges": 7
+    },
+    {
+      "name": "micKd2",
+      "offset": 3937,
+      "indices": [
+        142
+      ],
+      "scale": 1,
+      "lines": 2,
+      "edges": 12
+    },
+    {
+      "name": "REM_DR",
+      "offset": 4002,
+      "indices": [
+        168,
+        170
+      ],
+      "scale": 2,
+      "lines": 4,
+      "edges": 6
+    },
+    {
+      "name": "St6",
+      "offset": 7698,
+      "indices": [
+        216,
+        218
+      ],
+      "scale": 16,
+      "lines": 6,
+      "edges": 12
+    },
+    {
+      "name": "St8",
+      "offset": 8054,
+      "indices": [
+        224,
+        226
+      ],
+      "scale": 16,
+      "lines": 3,
+      "edges": 6
+    },
+    {
+      "name": "St11",
+      "offset": 8530,
+      "indices": [
+        236,
+        238
+      ],
+      "scale": 16,
+      "lines": 6,
+      "edges": 12
+    },
+    {
+      "name": "St12",
+      "offset": 8651,
+      "indices": [
+        240,
+        242
+      ],
+      "scale": 16,
+      "lines": 8,
+      "edges": 8
+    },
+    {
+      "name": "St13",
+      "offset": 8889,
+      "indices": [
+        244,
+        246
+      ],
+      "scale": 16,
+      "lines": 4,
+      "edges": 8
+    },
+    {
+      "name": "St14",
+      "offset": 9005,
+      "indices": [
+        248,
+        250
+      ],
+      "scale": 16,
+      "lines": 6,
+      "edges": 8
+    },
+    {
+      "name": "St15",
+      "offset": 9171,
+      "indices": [
+        252,
+        254
+      ],
+      "scale": 16,
+      "lines": 4,
+      "edges": 4
+    }
+  ],
+  "edges_by_scale": {
+    "2": 24,
+    "1": 19,
+    "16": 58
+  },
+  "close_edge": {
+    "accepted": 18,
+    "order": [
+      "depth",
+      "first",
+      "second"
+    ],
+    "edge": [
+      {
+        "local": [
+          -109,
+          -1,
+          -1
+        ],
+        "before": [
+          3,
+          49,
+          380
+        ],
+        "first": 4229,
+        "second": 32554
+      },
+      {
+        "local": [
+          -55,
+          0,
+          -97
+        ],
+        "before": [
+          867,
+          65,
+          -1156
+        ],
+        "first": 68,
+        "second": 65322
+      }
+    ],
+    "dx": 32768
+  },
+  "original_projection_gate_required": true,
+  "same_base_and_scale_required": true,
+  "accepted_endpoints_required": true,
+  "clip_paths": {
+    "normal": 213,
+    "inside_second": 17,
+    "Right": 56,
+    "endpoints": 72,
+    "Left": 56,
+    "Bottom": 56,
+    "Top": 56,
+    "same_side": 138,
+    "special": 28,
+    "monotone": 14
+  },
+  "block_code": 1,
+  "original_line_masks_required": true,
+  "other_paths_and_polygon_fill_covered": false,
+  "native_execution": false,
+  "CPU_executed": false,
+  "assembly_executed": false
+}

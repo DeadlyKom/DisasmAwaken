@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_slot": 4,
+  "script_sha256": "c8623b18ed835bbd6c4a8df61fff235e4322552ec9f148f93b7d2d27b3981e3a",
+  "scenario_sha256": "b46fce28a6a48043f51891013fcd727a5750f1bfc288918983024b4c3c0c05b1",
+  "reference_sha256": "c6e37d4be2efc46bccb23707f13491a8d0b8f827527861942fca9c2ff6b7e19c",
+  "after_last_append": {
+    "steps": 8466,
+    "interrupts": 2,
+    "lowest_SP": 16381,
+    "trace": [
+      [
+        42680,
+        16395
+      ],
+      [
+        25539,
+        16393
+      ],
+      [
+        25544,
+        16385
+      ],
+      [
+        25545,
+        16383
+      ],
+      [
+        25550,
+        16383
+      ],
+      [
+        25927,
+        16381
+      ],
+      [
+        17049,
+        16383
+      ]
+    ],
+    "BC": 0,
+    "rom_tail": "99423c",
+    "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+    "return_intended": 25553,
+    "return_on_stack": 17049,
+    "ret_PC": 25930,
+    "ret_opcode": 192,
+    "new_list_accesses": 0,
+    "additional_pointer": false,
+    "stop_before_screen_byte": true
+  },
+  "checkpoints": {
+    "pc": 42143,
+    "sp": 23301,
+    "ticks": 78064096,
+    "prefix_events": 152,
+    "end_ticks": 187538187,
+    "end_pc": 42143,
+    "end_sp": 16401,
+    "remaining_zero_bytes": 1448
+  },
+  "initial_list_count": 138,
+  "final_list_count": 828,
+  "following_appends": 690,
+  "following_instructions": 9672687,
+  "following_ISR_entries": 1567,
+  "minimum_SP": 16391,
+  "same_simulator_and_interrupt_schedule": true,
+  "original_mouse_scenario": true,
+  "physical_bank": 0,
+  "observed_from": 62686,
+  "events": 493502,
+  "by_site": {
+    "read_BE3E": 245350,
+    "read_BE40": 245350,
+    "write_BE80": 700,
+    "write_BE82": 700,
+    "write_BE85": 701,
+    "write_BE88": 701
+  },
+  "pointer": 26484,
+  "read_extent": [
+    62686,
+    64086
+  ],
+  "written_extent": [
+    62686,
+    64088
+  ],
+  "marker": 64086,
+  "written_bytes": 1402,
+  "new_bytes": 1380,
+  "original_bytes_sha256": "77237783af0722de8e51ce36355ab6968c54bef172c1c4b6f4fb530861021183",
+  "first_remaining_file_offset": 39512,
+  "maximum_list_length_proved": false,
+  "screen_integrity_assumed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -206,7 +206,7 @@
     "script_origin": 51855,
     "script_length": 1161,
     "script_bytes_sha256": "12386209f646b5820adfa3ba8b2eed9c7c4c32d0d810f774ada616309b53569f",
-    "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
     "unary_p_literal_candidates": [],
     "literal_p_dispatch_from_original_MarketScript_excluded": true,
     "command_path_proof": {
@@ -538,7 +538,7 @@
       ],
       "source_sha256": {
         "Source/Station/GetItemField.asm": "fb941c0db2e6b9f0d1ac0f952b91a87f73ab867b8211b7e0a488c9df54d73126",
-        "Source/Station/MoveItemToTail.asm": "eeb0fab8373eb9b8d72d835d387285d73a21498fabdb92d7215cd468e6385047",
+        "Source/Station/MoveItemToTail.asm": "60714e0faf817aabfe9e4789fb10afbf3e0dbfa397e855cf378182cf996145af",
         "Source/Station/QueueTextRow.asm": "c6b33d4e836010288acf85d7bde386c204f6340addd5d2521cc44dcf6e19be24",
         "Source/Station/QueueTextRowForLang.asm": "547b80501bfa47c80ca7a6261b49d4fee87b9fcfdd0da99258537259e7129ba9",
         "Source/Station/RestoreItemBounds.asm": "2c18eadba90d8e8b620dd43ec2903b27f35e763965c7ba974ecd81a690192a2d",
@@ -563,7 +563,7 @@
         "Source/Text/QueueTextCommand.asm": "f94594b8dc88820a46ce1176173f0956ad02b0a8daca0e09d079dada1561cb0d",
         "Source/Text/ReadDecimal5.asm": "282264e6f51b1ea60b48842fbf2525876bce853e78c8e3fdb742f56dd8be7f5b",
         "Source/Text/RecomputeTonnage.asm": "10d2dc84700d994766c6740554a6536d2c3b7681de7b0dc8ca009146598b229a",
-        "Source/Text/RequestFlightTransition.asm": "73b9d9c2320ffcdb7899f0cd4d83622853f2548a5fbe6e8c6d7ea115c8245a42",
+        "Source/Text/RequestFlightTransition.asm": "7f4bb6eae4007c474191575e74027f195a241397132e840e22aa8c7faf3613e2",
         "Source/Text/RunMarketScript.asm": "41bf60b9d806bcf6e2ff1af50a73facb93222c6b30e3f189898a054d8ffb1d7c",
         "Source/Text/SetPrimarySelection.asm": "5b77b13b0d06943eafe6ea9bb88ee2e786bf424eda74e367862df42da086e0cb",
         "Source/Text/SkipLine.asm": "12f20dc29f2de4760d718c54e1fb58f0ca6fb1c1e56b0785906780bdecd69c71"
@@ -1206,7 +1206,7 @@
       "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
       "all_computed_pointers_excluded": false
     },
-    "prefix_classifier_sha256": "22cf0d6aa91c47fb26caaed7cf770435623aaadefdead7af2bb57e2a431525eb",
+    "prefix_classifier_sha256": "2a2766d181cf4480d440ae7cb74dac1f54bf127e357d0f9a63bec275e72618a9",
     "screens_registry_sha256": "f5ff6d2e83819d3329ba455516410e945bf687c92c9c0d3591ac21e4ade0fb5c",
     "decoded_screens_registry_sha256": "333b8d7649fcda51a993d6158db6dc8c50244ad5c91b4b2d4b7ad2d255a8b706",
     "explicit_original_machine_operands_C177": [],
@@ -1277,7 +1277,7 @@
     "method": "constant_DE_BC_prefixes_with_original_context_qualification",
     "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
     "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
-    "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
     "results": {
       "marker_keys_and_codes": {
         "DE": {
@@ -1633,8 +1633,8 @@
         "station_character_text_reference": false
       }
     ],
-    "adapter_sha256": "f8148dd92b715c6e7bcc9d0b055990c39eaa3e23c4b3e8b445cfcb6b6daf7a79",
-    "CPU_controls_report_sha256": "176a9f41515a8d372770891b82a0dcf5c8cb2b6d5b2b9a3c635d9ac739f1e223",
+    "adapter_sha256": "cfffaef17c78f2a26a488a2e738599cdf032cb55168ffc4ac401ecd66ffbe3fe",
+    "CPU_controls_report_sha256": "d4ebfbe7d96b73e399d02f916901acc180423b2ac2c96125150b2aa07ad7a570",
     "CPU_controls_reexecuted_here": false,
     "marker_identity_link_found": false,
     "all_computed_or_runtime_modified_pointers_exhausted": false,

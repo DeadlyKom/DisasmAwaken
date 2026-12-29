@@ -1,6 +1,8 @@
 """Маскированные значки E5E5, все позиции разрешённого окна и двенадцать исходных форм."""
 from collections import Counter
+from hashlib import sha256
 import json
+import sys
 from ClassifyControlsTextDisplay import ROOT
 from CheckControlsTextQueue import base_memory
 from CheckMusic import Simulator, get_registers, PC, SP
@@ -103,6 +105,77 @@ def phase_index_evidence(original):
             address += len(raw)
     return dict(phase_multiplier=6, index_shared_by_shape_and_clear_mask=True,
                 instructions_checked_against_original=checked)
+
+
+def check_ordered_glyph_pairs():
+    """Два последовательных штатных выбора формы в одном участке bitmap."""
+    original = base_memory()
+    classes = {}
+    for kind in range(20):
+        offset = 0xE65D + 2 * kind
+        pointer = original[offset] | original[offset + 1] << 8
+        classes.setdefault((pointer - 0xE6BD) // 48, kind)
+    assert set(classes) == set(range(len(SHAPES)))
+    phase_index_evidence(original)
+    memory = Memory(original)
+    cpu = Simulator(memory)
+    y = 111
+    counts = Counter()
+    disagreements = Counter()
+
+    def render(sequence, background):
+        memory.recording = False
+        for address, value in background.items():
+            memory[address] = value
+        expected = background.copy()
+        for x, shape in sequence:
+            memory[0xA112], memory[0x9C2B] = classes[shape], 0
+            cpu.registers[:] = get_registers({'PC': 0xE5E5, 'SP': 0xBFFE, 'IX': 0xA100,
+                'DE': pixel_address(x, y), '^DE': x}, None, False)
+            memory.writes = []
+            memory.recording = True
+            cpu.run(stop=0xE4B7)
+            memory.recording = False
+            assert cpu.registers[PC] == 0xE4B7 and cpu.registers[SP] == 0xBFFE
+            raster_writes = [address for address, _ in memory.writes if address not in (0xBFFC, 0xBFFD)]
+            assert raster_writes == [pixel_address(x, y + row) + half for row in range(3) for half in (0, 1)]
+            for row, pattern in enumerate(SHAPES[shape]):
+                for bit in range(3):
+                    column = x + bit
+                    address = pixel_address(column, y + row)
+                    mask = 0x80 >> (column & 7)
+                    if pattern & (4 >> bit):
+                        expected[address] |= mask
+                    else:
+                        expected[address] &= 0xFF ^ mask
+            assert all(memory[address] == value for address, value in expected.items())
+        return expected
+
+    for phase in range(8):
+        x = 80 + phase
+        for dx in (-3, -2, -1, 0, 1, 2, 3):
+            addresses = {pixel_address(column, y + row) + half
+                         for column in (x, x + dx) for row in range(3) for half in (0, 1)}
+            background = {address: (address * 53 + phase * 17 + dx) & 255 for address in addresses}
+            for first in classes:
+                for second in classes:
+                    pair = ((x, first), (x + dx, second))
+                    forward = render(pair, background)
+                    reverse = render(pair[::-1], background)
+                    counts[dx] += 1
+                    disagreements[dx] += forward != reverse
+    assert not disagreements[-3] and not disagreements[3] and all(disagreements[dx] for dx in range(-2, 3))
+    report = dict(passed=True, cases=sum(counts.values()), orders_per_case=2, glyph_calls_per_order=2,
+        cases_by_horizontal_displacement=dict(sorted(counts.items())),
+        raster_differs_when_reversed=dict(sorted(disagreements.items())),
+        original_raster_code_sha256=sha256(bytes(original[0xE5E5:0xE65D])).hexdigest(),
+        original_resource_sha256=sha256(bytes(original[0xE65D:0xE8FD])).hexdigest(),
+        accepted_physical_form_count=len(classes), y=y, background_checked_after_each_glyph=True,
+        independent_pixel_replacement_model=True, full_radar_loop_executed=False,
+        assembly_executed=False, native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ObjectGlyphOverlapVerification.json').write_text(
+        json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(report))
 
 
 def main(poison_clear_tails=False, boundary_only=False, report_name='ControlsObjectGlyphsVerification.json'):
@@ -219,4 +292,7 @@ def main(poison_clear_tails=False, boundary_only=False, report_name='ControlsObj
 
 
 if __name__ == '__main__':
-    main()
+    if '--overlap' in sys.argv:
+        check_ordered_glyph_pairs()
+    else:
+        main()

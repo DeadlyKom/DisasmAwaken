@@ -45,6 +45,20 @@
   ],
   "both_valid_selectors_copied_at_each_transfer": true,
   "selector_zero_prepared_in_station_RAM": true,
+  "original_save_records": {
+    "11": "01000000000001",
+    "12": "01000000000001",
+    "13": "01000000000001",
+    "14": "01000000000001",
+    "15": "00000000000000",
+    "16": "01000000000001"
+  },
+  "save5_news_only_replay": {
+    "slot": 15,
+    "byte_offset": 132,
+    "outcome_matches_other_selector_zero_cases": true,
+    "entire_save_loaded": false
+  },
   "open_panel_screen_matches_between_selectors": true,
   "drawn_visible_screen_differs_between_selectors": true,
   "selector_zero_panel": {

@@ -28,6 +28,7 @@
         165,
         0
       ],
+      "replaced_zero_accesses": 12,
       "changed_RAM_bytes": [
         {
           "bank": 2,
@@ -127,6 +128,7 @@
         0,
         129
       ],
+      "replaced_zero_accesses": 12,
       "changed_RAM_bytes": [
         {
           "bank": 2,
@@ -222,6 +224,195 @@
       ]
     }
   ],
+  "combined_model_RAM_input": {
+    "input": [
+      165,
+      129
+    ],
+    "replaced_zero_accesses": 24,
+    "changed_RAM_bytes": [
+      {
+        "bank": 2,
+        "offset": 6407,
+        "value": 165
+      },
+      {
+        "bank": 2,
+        "offset": 6409,
+        "value": 129
+      }
+    ],
+    "added_accesses": [
+      {
+        "mode": "read",
+        "PC": 16926,
+        "address": 40073,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 16926,
+        "address": 40075,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 16937,
+        "address": 16588,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 16937,
+        "address": 16590,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 16958,
+        "address": 16588,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 16958,
+        "address": 16590,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 16960,
+        "address": 16588,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 16960,
+        "address": 16590,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 32432,
+        "address": 39175,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 32432,
+        "address": 39177,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 56585,
+        "address": 40073,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "read",
+        "PC": 56585,
+        "address": 40075,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 16926,
+        "address": 16588,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 16926,
+        "address": 16590,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 16937,
+        "address": 39175,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 16937,
+        "address": 39177,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 16958,
+        "address": 40073,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 16958,
+        "address": 40075,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 16960,
+        "address": 40073,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 16960,
+        "address": 40075,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 32432,
+        "address": 16588,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 32432,
+        "address": 16590,
+        "value": 129,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 56585,
+        "address": 16588,
+        "value": 165,
+        "count": 1
+      },
+      {
+        "mode": "write",
+        "PC": 56585,
+        "address": 16590,
+        "value": 129,
+        "count": 1
+      }
+    ]
+  },
   "observer_controls": {
     "separate_memory": true,
     "unchanged_value_writes_detected": true,

@@ -1,6 +1,191 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_rule_indices": {
+    "request_loaded_index_states": 242,
+    "applied_pairs": 209,
+    "active_transitions": [
+      [
+        3,
+        28
+      ],
+      [
+        3,
+        31
+      ],
+      [
+        7,
+        29
+      ],
+      [
+        7,
+        32
+      ],
+      [
+        8,
+        30
+      ],
+      [
+        8,
+        33
+      ]
+    ],
+    "pairs_excluded_by_rules": [
+      [
+        29,
+        13
+      ],
+      [
+        29,
+        14
+      ],
+      [
+        29,
+        15
+      ],
+      [
+        29,
+        16
+      ],
+      [
+        30,
+        13
+      ],
+      [
+        30,
+        14
+      ],
+      [
+        30,
+        15
+      ],
+      [
+        30,
+        16
+      ],
+      [
+        32,
+        13
+      ],
+      [
+        32,
+        14
+      ],
+      [
+        32,
+        15
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        33,
+        13
+      ],
+      [
+        33,
+        14
+      ],
+      [
+        33,
+        15
+      ],
+      [
+        33,
+        16
+      ]
+    ],
+    "header_flag_aliases": [
+      {
+        "action": 28,
+        "index": 16,
+        "step_start": 2124,
+        "header_action": 29,
+        "flags_offset": 2125,
+        "original_word": 0,
+        "step_field": "MoveX",
+        "read_PC": 17190,
+        "allowed_by_rule_graph": true
+      },
+      {
+        "action": 29,
+        "index": 12,
+        "step_start": 2296,
+        "header_action": 30,
+        "flags_offset": 2297,
+        "original_word": 0,
+        "step_field": "MoveX",
+        "read_PC": 17190,
+        "allowed_by_rule_graph": true
+      },
+      {
+        "action": 30,
+        "index": 12,
+        "step_start": 2468,
+        "header_action": 31,
+        "flags_offset": 2469,
+        "original_word": 0,
+        "step_field": "MoveX",
+        "read_PC": 17190,
+        "allowed_by_rule_graph": true
+      },
+      {
+        "action": 31,
+        "index": 16,
+        "step_start": 2696,
+        "header_action": 32,
+        "flags_offset": 2697,
+        "original_word": 0,
+        "step_field": "MoveX",
+        "read_PC": 17190,
+        "allowed_by_rule_graph": true
+      },
+      {
+        "action": 32,
+        "index": 12,
+        "step_start": 2868,
+        "header_action": 33,
+        "flags_offset": 2869,
+        "original_word": 0,
+        "step_field": "MoveX",
+        "read_PC": 17190,
+        "allowed_by_rule_graph": true
+      },
+      {
+        "action": 33,
+        "index": 12,
+        "step_start": 3040,
+        "header_action": 34,
+        "flags_offset": 3041,
+        "original_word": 0,
+        "step_field": "MoveX",
+        "read_PC": 17190,
+        "allowed_by_rule_graph": true
+      },
+      {
+        "action": 33,
+        "index": 13,
+        "step_start": 3054,
+        "header_action": 35,
+        "flags_offset": 3059,
+        "original_word": 0,
+        "step_field": "DrawX",
+        "read_PC": 17247,
+        "allowed_by_rule_graph": false
+      }
+    ],
+    "original_request_pairs": {
+      "all_byte_pairs": 2359296,
+      "keyboard_bit_pairs": 18432
+    },
+    "keyboard_evidence_sha256": "f29e05b35e3cbb23e51a2e43df9429f4dff249a8aed4362a5fea02c896b67f2b",
+    "matched_keyboard_cases": 24,
+    "keyboard_evidence_reexecuted": false,
+    "all_keyboard_sequences_proven_realizable": false,
+    "intact_rules_and_frame_order_required": true,
+    "raster_or_external_writes_covered": false
+  },
   "archive_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
   "BAR_sha256": "5dc5677db4e6bfc55a554ae0d7ae8944a336a5ce5207190d35e1fe778b3df388",
   "physical_fighters": [

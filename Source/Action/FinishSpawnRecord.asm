@@ -126,10 +126,10 @@ InitParameters: CALL Action.NextRandomWord12.Entry
                 LD (IX + FActionRecord.PhaseMoveTimer), #00
                 LD (IX + FActionRecord.ProximityIndex), #FF
                 LD (IX + FActionRecord.ProximityClass), #FF
-                ; чтение заголовка модели для выбора записываемого масштаба.
+                ; чтение ScaleExponent модели для выбора шага TargetCodeStep
 ReadHeader:     LD A, (IX + FActionRecord.ModelOffset)
                 CALL Action.ReadObjectHeaderWord.Entry
-                ; проверка показателя модели, не количества полигонов и не младшего BoundMantissa
+                ; проверка ScaleExponent, при #04 шаг TargetCodeStep уменьшается до единицы
                 LD A, H
                 CP #04
                 LD A, #02

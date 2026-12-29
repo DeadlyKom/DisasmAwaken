@@ -63,27 +63,31 @@ def inspect():
 
     base_route, base_registers, base_banks, base_events = profile(original)
     rows = []
-    for values in ((0xA5, 0), (0, 0x81)):
+    for values in ((0xA5, 0), (0, 0x81), (0xA5, 0x81)):
         route, registers, banks, events = profile(values)
         assert stable_route(route) == stable_route(base_route) and registers == base_registers
         differences = [(bank, offset, old, new) for bank, (before, after) in enumerate(zip(base_banks, banks, strict=True))
                        if before != after for offset, (old, new) in enumerate(zip(before, after, strict=True)) if old != new]
-        index = 0 if values[0] else 1
-        allowed = {(2, STATION[index] - 0x8000), (5, BUFFER[index] - 0x4000)}
-        assert (2, STATION[index] - 0x8000, 0, values[index]) in differences
-        assert all((bank, offset) in allowed and (old, new) == (0, values[index])
-                   for bank, offset, old, new in differences), differences
+        changed = [i for i, value in enumerate(values) if value != original[i]]
+        assert differences == [(2, STATION[i] - 0x8000, original[i], values[i]) for i in changed], differences
+        # Сравниваем обе стороны замены, чтобы обнаружить и исчезнувшие обращения к исходным нулям.
+        def transfers_for(record):
+            return Counter((mode, pc, addresses[i], record[i])
+                           for pc, source, target in TRANSFERS
+                           for mode, addresses in (('read', source), ('write', target))
+                           for i in changed)
+
         access_delta = events - base_events
-        expected = Counter({(mode, pc, addresses[index], values[index]): 1
-                            for pc, source, target in TRANSFERS for mode, addresses in (('read', source), ('write', target))})
-        assert access_delta == expected, (access_delta - expected, expected - access_delta)
-        rows.append(dict(input=list(values), changed_RAM_bytes=[dict(bank=bank, offset=offset, value=new)
+        assert access_delta == transfers_for(values)
+        assert base_events - events == transfers_for(original)
+        rows.append(dict(input=list(values), replaced_zero_accesses=sum((base_events - events).values()),
+                         changed_RAM_bytes=[dict(bank=bank, offset=offset, value=new)
                                                                for bank, offset, _, new in differences],
                          added_accesses=[dict(mode=mode, PC=pc, address=address, value=value, count=count)
                                          for (mode, pc, address, value), count in sorted(access_delta.items())]))
     return dict(passed=True, disk_sha256=sha256(DISK).hexdigest(), TRDOS_ROM_sha256=sha256(dos).hexdigest(),
                 offsets=OFFSETS, station=STATION, action=FLIGHT, transfer_buffer=BUFFER,
-                original_values=original, separate_model_RAM_inputs=rows,
+                original_values=original, separate_model_RAM_inputs=rows[:2], combined_model_RAM_input=rows[2],
                 observer_controls=observer_controls(basic, WATCHED), docking_frame=246,
                 flight_and_docking_route_equal=True, final_registers_equal=True,
                 independent_regular_consumer_proved=False, assembly_executed=False, native_execution=False)

@@ -989,6 +989,188 @@
         }
       ],
       "subscriber_accesses": [],
+      "contract_button": {
+        "selected_key": "394b0600",
+        "button_pixels": [
+          92,
+          180
+        ],
+        "frames": [
+          {
+            "frame": 1,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 2,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 3,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 4,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 5,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 6,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 7,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 8,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 9,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 10,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 11,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 12,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          }
+        ],
+        "subscriber_accesses": [],
+        "marker_inputs_preserved": true,
+        "new_disk_attempts": 0
+      },
       "input_ports_only": true,
       "original_ROM_executed": true,
       "native_execution": false,
@@ -1969,6 +2151,188 @@
         }
       ],
       "subscriber_accesses": [],
+      "contract_button": {
+        "selected_key": "394b0600",
+        "button_pixels": [
+          92,
+          180
+        ],
+        "frames": [
+          {
+            "frame": 1,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 2,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 3,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 4,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 5,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 6,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 7,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 8,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 9,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 10,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 11,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 12,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          }
+        ],
+        "subscriber_accesses": [],
+        "marker_inputs_preserved": true,
+        "new_disk_attempts": 0
+      },
       "input_ports_only": true,
       "original_ROM_executed": true,
       "native_execution": false,
@@ -2949,6 +3313,188 @@
         }
       ],
       "subscriber_accesses": [],
+      "contract_button": {
+        "selected_key": "394b0600",
+        "button_pixels": [
+          92,
+          180
+        ],
+        "frames": [
+          {
+            "frame": 1,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 2,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 3,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 4,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 5,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 6,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 7,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 8,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 9,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 10,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 11,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 12,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          }
+        ],
+        "subscriber_accesses": [],
+        "marker_inputs_preserved": true,
+        "new_disk_attempts": 0
+      },
       "input_ports_only": true,
       "original_ROM_executed": true,
       "native_execution": false,
@@ -3929,6 +4475,188 @@
         }
       ],
       "subscriber_accesses": [],
+      "contract_button": {
+        "selected_key": "394b0600",
+        "button_pixels": [
+          92,
+          180
+        ],
+        "frames": [
+          {
+            "frame": 1,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 2,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 3,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 4,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 5,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 6,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 7,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 8,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 9,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 10,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 11,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 12,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          }
+        ],
+        "subscriber_accesses": [],
+        "marker_inputs_preserved": true,
+        "new_disk_attempts": 0
+      },
       "input_ports_only": true,
       "original_ROM_executed": true,
       "native_execution": false,
@@ -4909,6 +5637,188 @@
         }
       ],
       "subscriber_accesses": [],
+      "contract_button": {
+        "selected_key": "394b0600",
+        "button_pixels": [
+          92,
+          180
+        ],
+        "frames": [
+          {
+            "frame": 1,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 2,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 3,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 4,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 5,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 6,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 7,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 8,
+            "buttons": 253,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 9,
+            "buttons": 255,
+            "contract_accesses": [
+              [
+                "write",
+                39103,
+                31944
+              ],
+              [
+                "read",
+                1,
+                31951
+              ],
+              [
+                "read",
+                1,
+                31966
+              ],
+              [
+                "read",
+                39088,
+                31982
+              ],
+              [
+                "read",
+                39089,
+                31984
+              ],
+              [
+                "read",
+                39090,
+                31986
+              ],
+              [
+                "read",
+                39091,
+                31988
+              ]
+            ],
+            "marker_code_reads": [
+              39331,
+              39332,
+              39333,
+              39334,
+              39335,
+              39336,
+              39337,
+              39338,
+              39339,
+              39340,
+              39341,
+              39342
+            ]
+          },
+          {
+            "frame": 10,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 11,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          },
+          {
+            "frame": 12,
+            "buttons": 255,
+            "contract_accesses": [],
+            "marker_code_reads": []
+          }
+        ],
+        "subscriber_accesses": [],
+        "marker_inputs_preserved": true,
+        "new_disk_attempts": 0
+      },
       "input_ports_only": true,
       "original_ROM_executed": true,
       "native_execution": false,

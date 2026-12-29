@@ -15,6 +15,9 @@ from CheckMusic import get_registers
 from skoolkit.simutils import A, F, B, C, D, E, H, L, PC, SP, R, T, xA, xF
 
 ROOT = model.ROOT
+DIMENSIONS = {base + offset for base in (0x4842, 0x4895) for offset in (7, 9)}
+NEIGHBOURS = {address + 1 for address in DIMENSIONS}
+WATCHED = DIMENSIONS | NEIGHBOURS
 
 
 def restored_values(rectangle):
@@ -47,6 +50,17 @@ def inspect():
 
     class RecordedMemory(model.FighterBootMemory):
         events = None
+        dimension_reads = None
+
+        def __getitem__(self, address):
+            value = super().__getitem__(address)
+            if self.dimension_reads is not None and isinstance(address, int):
+                physical = address
+                if address >= 0xC000 and (self.o7ffd & 0x47) == 5:
+                    physical -= 0x8000
+                if physical in WATCHED:
+                    self.dimension_reads[self.cpu.registers[PC], physical] += 1
+            return value
 
         def __setitem__(self,address,value):
             super().__setitem__(address,value)
@@ -61,6 +75,23 @@ def inspect():
     memory.cpu = cpu
     ports = model.ArchivePorts(memory)
     cpu.set_tracer(ports)
+    # Контроль того же наблюдателя через фиксированное и верхнее окна банка 5.
+    assert memory[0x4791] == 0x7E
+    controls = 0
+    for page in (5, 13):
+        memory.out7ffd((page & 7) | (0x40 if page >= 8 else 0))
+        for address in sorted(NEIGHBOURS):
+            memory[address] = 0xA5
+            for cpu_address in (address, address + 0x8000):
+                cpu.registers[:] = get_registers(dict(PC=0x4791, HL=cpu_address), None, False)
+                memory.dimension_reads = Counter()
+                cpu.run()
+                expected = Counter({(0x4791, address): 1}) if cpu_address == address or page == 5 else Counter()
+                assert memory.dimension_reads == expected
+                memory.dimension_reads = None
+                controls += 1
+            memory[address] = 0
+    memory.out7ffd(0x10)
     # Подготовка двух фоновых страниц исходным PrepareScenePages.
     model.start_call(cpu,0x492D)
     model.run_to(cpu,model.RETURN_SENTINEL)
@@ -69,6 +100,8 @@ def inspect():
     cases, max_depth, timer_overlaps, leaf_returns, leaf_max_depth = 0, 0, 0, 0, 0
     switch_returns,switch_max_depth = 0,0
     page_paths = Counter()
+    dimension_totals = Counter()
+    neighbour_values = {address: set() for address in NEIGHBOURS}
     for index,first in enumerate(sprites):
         second = sprites[(index+17)%len(sprites)]
         for high_first,high_second,mirror_first,mirror_second,column_side in product((0,1),repeat=5):
@@ -83,6 +116,7 @@ def inspect():
             timer = 0x7700+189*92+15
             model.put(memory,0x4C88,timer.to_bytes(2,'little'))
             expected_pixels, expected_reads, rectangles = [], Counter(), []
+            expected_dimensions = Counter()
             for row in range(16):
                 expected_pixels += [(timer-92*row,saved[2*row]),(timer-92*row+1,saved[2*row+1])]
             timer_targets = {address for address,_ in expected_pixels}
@@ -96,6 +130,15 @@ def inspect():
                 left = 0x7700+92*top+column
                 for offset,value in ((7,width),(9,height),(19,mirror),(22,(top-11)&255)):
                     memory[state+offset] = value
+                for offset in (8, 10):
+                    value = (cases * 73 + state + offset * 19) & 255
+                    memory[state+offset] = value
+                    neighbour_values[state+offset].add(value)
+                expected_dimensions[0x4719, state+9] += 1
+                for pc in (0x4727, 0x4733):
+                    expected_dimensions[pc, state+7] += height
+                if mirror:
+                    expected_dimensions[0x46FF, state+7] += 1
                 model.put(memory,state+11,(left+mirror*(width-1)).to_bytes(2,'little'))
                 rectangles.append((top,column,width,height))
                 for row in range(top,top+height):
@@ -118,6 +161,7 @@ def inspect():
             cpu.registers[:] = initial
             memory.scene_copy_reads.clear()
             memory.events = []
+            memory.dimension_reads = Counter()
             m1,bottom,leaf,switch = 0,initial[SP],None,None
             for _ in range(100000):
                 pc = cpu.registers[PC]
@@ -188,6 +232,9 @@ def inspect():
             else:
                 raise AssertionError('Восстановление кадра не вернулось')
             events,memory.events = memory.events,None
+            assert memory.dimension_reads == expected_dimensions
+            dimension_totals.update(memory.dimension_reads)
+            memory.dimension_reads = None
             wanted[R] = (initial[R]&128)|((initial[R]+m1)&127)
             assert all(value==wanted[i] for i,value in enumerate(cpu.registers) if i!=T), (index,rectangles,column_side)
             pixel_events = [(address,value) for address,value in events if 0x7700<=address<0xBFF4]
@@ -212,6 +259,7 @@ def inspect():
     assert cases==1792 and max_depth==8 and timer_overlaps>0, (cases,max_depth,timer_overlaps)
     assert leaf_returns==3584 and leaf_max_depth==6
     assert switch_returns==1792 and switch_max_depth==4
+    assert all(values == set(range(256)) for values in neighbour_values.values())
     paths = ['Source/ArchiveEngine/RestoreCombatFrame.asm','Source/ArchiveEngine/RestoreFighterBackground.asm','Source/ArchiveEngine/RestoreTimerBackground.asm']
     return dict(passed=True,original_disk_sha256=sha256(disk).hexdigest(),ENGINE_sha256=sha256(engine).hexdigest(),
         scene_sha256=sha256(scene).hexdigest(),producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -226,6 +274,10 @@ def inspect():
         switch_returns_checked=switch_returns,switch_maximum_depth=switch_max_depth,
         switch_exact_AF_AFprime_R_T_checked=True,switch_M1=30,switch_base_T=217,
         all_registers_except_independent_T_checked=True,exact_pixel_write_and_source_read_sequences=True,
+        dimension_field_reads=[dict(PC=pc,address=address,reads=count)
+                               for (pc,address),count in sorted(dimension_totals.items())],
+        dimension_neighbours=dict(addresses=sorted(NEIGHBOURS), initial_values_per_address=256,
+                                  fixed_and_paged_observer_controls=controls, reads=0, writes=0),
         all_physical_RAM_except_eight_temporary_stack_bytes_checked=True,selector='Pentagon',
         IRQ_enabled=False,assembly_executed=False,native_execution=False)
 

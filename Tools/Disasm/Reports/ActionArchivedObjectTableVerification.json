@@ -35,6 +35,3253 @@
   ],
   "current_alignment_bytes_inside_state_transfer": 29,
   "current_alignment_bytes_after_state_transfer": 67,
+  "sp_pointer_layout": {
+    "same_selector_words": 86,
+    "changed_words": [
+      {
+        "byte_selector": 112,
+        "old_address": 55720,
+        "current_address": 55838,
+        "current_pair": "IUFO7",
+        "old_address_found_at_current_offsets": [
+          176,
+          178
+        ]
+      },
+      {
+        "byte_selector": 114,
+        "old_address": 55797,
+        "current_address": 55915,
+        "current_pair": "IUFO7",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 176,
+        "old_address": 55372,
+        "current_address": 55720,
+        "current_pair": "IASTER2",
+        "old_address_found_at_current_offsets": [
+          184,
+          186
+        ]
+      },
+      {
+        "byte_selector": 178,
+        "old_address": 55372,
+        "current_address": 55720,
+        "current_pair": "IASTER2",
+        "old_address_found_at_current_offsets": [
+          184,
+          186
+        ]
+      },
+      {
+        "byte_selector": 180,
+        "old_address": 55474,
+        "current_address": 55784,
+        "current_pair": "IASTER3",
+        "old_address_found_at_current_offsets": [
+          188,
+          190
+        ]
+      },
+      {
+        "byte_selector": 182,
+        "old_address": 55474,
+        "current_address": 55784,
+        "current_pair": "IASTER3",
+        "old_address_found_at_current_offsets": [
+          188,
+          190
+        ]
+      },
+      {
+        "byte_selector": 184,
+        "old_address": 55482,
+        "current_address": 55372,
+        "current_pair": "IOSKOL",
+        "old_address_found_at_current_offsets": [
+          192,
+          194
+        ]
+      },
+      {
+        "byte_selector": 186,
+        "old_address": 55482,
+        "current_address": 55372,
+        "current_pair": "IOSKOL",
+        "old_address_found_at_current_offsets": [
+          192,
+          194
+        ]
+      },
+      {
+        "byte_selector": 188,
+        "old_address": 55860,
+        "current_address": 55474,
+        "current_pair": "ITARGET",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 190,
+        "old_address": 55860,
+        "current_address": 55474,
+        "current_pair": "ITARGET",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 192,
+        "old_address": 56074,
+        "current_address": 55482,
+        "current_pair": "ITRASH",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 194,
+        "old_address": 56074,
+        "current_address": 55482,
+        "current_pair": "ITRASH",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 196,
+        "old_address": 56171,
+        "current_address": 55978,
+        "current_pair": "IST1",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 198,
+        "old_address": 56171,
+        "current_address": 55978,
+        "current_pair": "IST1",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 200,
+        "old_address": 56268,
+        "current_address": 56192,
+        "current_pair": "IST2",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 202,
+        "old_address": 56268,
+        "current_address": 56192,
+        "current_pair": "IST2",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 204,
+        "old_address": 56446,
+        "current_address": 56378,
+        "current_pair": "IST3",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 206,
+        "old_address": 56446,
+        "current_address": 56378,
+        "current_pair": "IST3",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 208,
+        "old_address": 56596,
+        "current_address": 56556,
+        "current_pair": "IST4",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 210,
+        "old_address": 56596,
+        "current_address": 56556,
+        "current_pair": "IST4",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 212,
+        "old_address": 56740,
+        "current_address": 56706,
+        "current_pair": "IST5",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 214,
+        "old_address": 56740,
+        "current_address": 56706,
+        "current_pair": "IST5",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 216,
+        "old_address": 56894,
+        "current_address": 56850,
+        "current_pair": "IST6",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 218,
+        "old_address": 56894,
+        "current_address": 56850,
+        "current_pair": "IST6",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 220,
+        "old_address": 57096,
+        "current_address": 57004,
+        "current_pair": "IST7",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 222,
+        "old_address": 57096,
+        "current_address": 57004,
+        "current_pair": "IST7",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 224,
+        "old_address": 57302,
+        "current_address": 57206,
+        "current_pair": "IST8",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 226,
+        "old_address": 57302,
+        "current_address": 57206,
+        "current_pair": "IST8",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 228,
+        "old_address": 57410,
+        "current_address": 57412,
+        "current_pair": "IST9",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 230,
+        "old_address": 57410,
+        "current_address": 57412,
+        "current_pair": "IST9",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 232,
+        "old_address": 57554,
+        "current_address": 57520,
+        "current_pair": "IST10",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 234,
+        "old_address": 57554,
+        "current_address": 57520,
+        "current_pair": "IST10",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 236,
+        "old_address": 57675,
+        "current_address": 57682,
+        "current_pair": "IST11",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 238,
+        "old_address": 57675,
+        "current_address": 57682,
+        "current_pair": "IST11",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 240,
+        "old_address": 57913,
+        "current_address": 57803,
+        "current_pair": "IST12",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 242,
+        "old_address": 57913,
+        "current_address": 57803,
+        "current_pair": "IST12",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 244,
+        "old_address": 58029,
+        "current_address": 58041,
+        "current_pair": "IST13",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 246,
+        "old_address": 58029,
+        "current_address": 58041,
+        "current_pair": "IST13",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 248,
+        "old_address": 58195,
+        "current_address": 58157,
+        "current_pair": "IST14",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 250,
+        "old_address": 58195,
+        "current_address": 58157,
+        "current_pair": "IST14",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 252,
+        "old_address": 58359,
+        "current_address": 58323,
+        "current_pair": "IST15",
+        "old_address_found_at_current_offsets": []
+      },
+      {
+        "byte_selector": 254,
+        "old_address": 58359,
+        "current_address": 58323,
+        "current_pair": "IST15",
+        "old_address_found_at_current_offsets": []
+      }
+    ],
+    "sp_distinct_addresses": 95,
+    "sp_words_with_address_present_in_current_table": 93,
+    "sp_addresses_absent_from_current_pointer_table": [
+      55797,
+      55860,
+      56074,
+      56171,
+      56268,
+      56446,
+      56596,
+      56740,
+      56894,
+      57096,
+      57302,
+      57410,
+      57554,
+      57675,
+      57913,
+      58029,
+      58195,
+      58359
+    ],
+    "layout": [
+      {
+        "file": "awk5.trd:SP.C",
+        "pointer_table": 40704,
+        "extra_words_before_buffer": 0,
+        "buffer": 40960,
+        "zero_buffer_bytes": 256,
+        "following_list": 41216,
+        "following_list_hex": "fffffffffffffffffffffe"
+      },
+      {
+        "file": "awk1.trd:DATAS.C",
+        "pointer_table": 40704,
+        "extra_words_before_buffer": 14,
+        "buffer": 40988,
+        "zero_buffer_bytes": 256,
+        "following_list": 41244,
+        "following_list_hex": "fffffffffffffffffffffe"
+      },
+      {
+        "file": "Awakenv02.trd:ACTION",
+        "pointer_table": 40448,
+        "extra_words_before_buffer": 14,
+        "buffer": 40732,
+        "zero_buffer_bytes": 256,
+        "following_list": 40988,
+        "following_list_hex": "fffffffffffffffffffffe"
+      }
+    ],
+    "sp_assets_restored_from_current_addresses": false
+  },
+  "archived_model_packets": {
+    "images": 12,
+    "streams_by_depth": [
+      144,
+      23,
+      2
+    ],
+    "excluded_short_packet": 6322,
+    "current_d3d_copies": [
+      {
+        "object_offset": 5856,
+        "d3d_offset": 12374,
+        "preview": "Orsan",
+        "bytes": 160,
+        "source_header": [
+          120,
+          2
+        ],
+        "modified_primitive_offset": 12528,
+        "primitive_count": 4,
+        "modified_object_offset": 6010,
+        "header_values": [
+          36,
+          68,
+          36
+        ],
+        "different_d3d_offsets": [
+          [],
+          [
+            12528
+          ],
+          []
+        ]
+      },
+      {
+        "object_offset": 6111,
+        "d3d_offset": 12534,
+        "preview": "Memfis",
+        "bytes": 109,
+        "source_header": [
+          96,
+          2
+        ],
+        "modified_primitive_offset": 12612,
+        "primitive_count": 4,
+        "modified_object_offset": 6189,
+        "header_values": [
+          36,
+          68,
+          36
+        ],
+        "different_d3d_offsets": [
+          [],
+          [
+            12612
+          ],
+          []
+        ]
+      }
+    ],
+    "matches": [
+      {
+        "member": "original.trd",
+        "stream_offsets": [],
+        "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+        "packets": [
+          {
+            "object_offset": 0,
+            "symbol": "KN01pol1",
+            "bytes": 64,
+            "occurrences": [
+              321792
+            ]
+          },
+          {
+            "object_offset": 64,
+            "symbol": "Kd1",
+            "bytes": 101,
+            "occurrences": [
+              321856
+            ]
+          },
+          {
+            "object_offset": 165,
+            "symbol": "KN02mlt1",
+            "bytes": 39,
+            "occurrences": [
+              321957
+            ]
+          },
+          {
+            "object_offset": 204,
+            "symbol": "Kd2",
+            "bytes": 116,
+            "occurrences": [
+              321996
+            ]
+          },
+          {
+            "object_offset": 320,
+            "symbol": "KN04trg1",
+            "bytes": 39,
+            "occurrences": [
+              322112
+            ]
+          },
+          {
+            "object_offset": 359,
+            "symbol": "Kd4",
+            "bytes": 123,
+            "occurrences": [
+              322151
+            ]
+          },
+          {
+            "object_offset": 482,
+            "symbol": "KN05trg2",
+            "bytes": 32,
+            "occurrences": [
+              322274
+            ]
+          },
+          {
+            "object_offset": 514,
+            "symbol": "Kd5",
+            "bytes": 79,
+            "occurrences": [
+              322306
+            ]
+          },
+          {
+            "object_offset": 593,
+            "symbol": "KN06pol2",
+            "bytes": 32,
+            "occurrences": [
+              322385
+            ]
+          },
+          {
+            "object_offset": 625,
+            "symbol": "Kd6",
+            "bytes": 77,
+            "occurrences": [
+              322417
+            ]
+          },
+          {
+            "object_offset": 702,
+            "symbol": "KN07krs1",
+            "bytes": 107,
+            "occurrences": [
+              322494
+            ]
+          },
+          {
+            "object_offset": 809,
+            "symbol": "Kd7",
+            "bytes": 133,
+            "occurrences": [
+              322601
+            ]
+          },
+          {
+            "object_offset": 942,
+            "symbol": "KN08grz2",
+            "bytes": 67,
+            "occurrences": [
+              322734
+            ]
+          },
+          {
+            "object_offset": 1009,
+            "symbol": "Kd8",
+            "bytes": 99,
+            "occurrences": [
+              322801
+            ]
+          },
+          {
+            "object_offset": 1108,
+            "symbol": "KN09mlt2",
+            "bytes": 94,
+            "occurrences": [
+              322900
+            ]
+          },
+          {
+            "object_offset": 1202,
+            "symbol": "Kd9",
+            "bytes": 157,
+            "occurrences": [
+              322994
+            ]
+          },
+          {
+            "object_offset": 1359,
+            "symbol": "KN10trg3",
+            "bytes": 32,
+            "occurrences": [
+              323151
+            ]
+          },
+          {
+            "object_offset": 1391,
+            "symbol": "Kd10",
+            "bytes": 147,
+            "occurrences": [
+              323183
+            ]
+          },
+          {
+            "object_offset": 1538,
+            "symbol": "KN11grz3",
+            "bytes": 77,
+            "occurrences": [
+              323330
+            ]
+          },
+          {
+            "object_offset": 1615,
+            "symbol": "Kd11",
+            "bytes": 155,
+            "occurrences": [
+              323407
+            ]
+          },
+          {
+            "object_offset": 1770,
+            "symbol": "Kd15",
+            "bytes": 163,
+            "occurrences": [
+              323562
+            ]
+          },
+          {
+            "object_offset": 1933,
+            "symbol": "KN16trg4",
+            "bytes": 57,
+            "occurrences": [
+              323725
+            ]
+          },
+          {
+            "object_offset": 1990,
+            "symbol": "Kd16",
+            "bytes": 127,
+            "occurrences": [
+              323782
+            ]
+          },
+          {
+            "object_offset": 2117,
+            "symbol": "KN17mlt3",
+            "bytes": 91,
+            "occurrences": [
+              323909
+            ]
+          },
+          {
+            "object_offset": 2208,
+            "symbol": "Kd17",
+            "bytes": 149,
+            "occurrences": [
+              324000
+            ]
+          },
+          {
+            "object_offset": 2357,
+            "symbol": "Kd19",
+            "bytes": 162,
+            "occurrences": [
+              324149
+            ]
+          },
+          {
+            "object_offset": 2519,
+            "symbol": "KN21plS3",
+            "bytes": 32,
+            "occurrences": [
+              324311
+            ]
+          },
+          {
+            "object_offset": 2551,
+            "symbol": "Kd21",
+            "bytes": 73,
+            "occurrences": [
+              324343
+            ]
+          },
+          {
+            "object_offset": 2624,
+            "symbol": "Kd22",
+            "bytes": 174,
+            "occurrences": [
+              324416
+            ]
+          },
+          {
+            "object_offset": 2798,
+            "symbol": "KN25plS4",
+            "bytes": 37,
+            "occurrences": [
+              324590
+            ]
+          },
+          {
+            "object_offset": 2835,
+            "symbol": "Kd25",
+            "bytes": 63,
+            "occurrences": [
+              324627
+            ]
+          },
+          {
+            "object_offset": 2898,
+            "symbol": "KN26mlt4",
+            "bytes": 40,
+            "occurrences": [
+              324690
+            ]
+          },
+          {
+            "object_offset": 2938,
+            "symbol": "Kd26",
+            "bytes": 114,
+            "occurrences": [
+              324730
+            ]
+          },
+          {
+            "object_offset": 3052,
+            "symbol": "KN27pol7",
+            "bytes": 37,
+            "occurrences": [
+              324844
+            ]
+          },
+          {
+            "object_offset": 3089,
+            "symbol": "Kd27",
+            "bytes": 108,
+            "occurrences": [
+              324881
+            ]
+          },
+          {
+            "object_offset": 3197,
+            "symbol": "KN28plS5",
+            "bytes": 40,
+            "occurrences": [
+              324989
+            ]
+          },
+          {
+            "object_offset": 3237,
+            "symbol": "Kd28",
+            "bytes": 70,
+            "occurrences": [
+              325029
+            ]
+          },
+          {
+            "object_offset": 3307,
+            "symbol": "KN29pol6",
+            "bytes": 37,
+            "occurrences": [
+              325099
+            ]
+          },
+          {
+            "object_offset": 3344,
+            "symbol": "Kd29",
+            "bytes": 123,
+            "occurrences": [
+              325136
+            ]
+          },
+          {
+            "object_offset": 3467,
+            "symbol": "KN30grz4",
+            "bytes": 62,
+            "occurrences": [
+              325259
+            ]
+          },
+          {
+            "object_offset": 3529,
+            "symbol": "Kd30",
+            "bytes": 109,
+            "occurrences": [
+              325321
+            ]
+          },
+          {
+            "object_offset": 3638,
+            "symbol": "KN31grz5",
+            "bytes": 76,
+            "occurrences": [
+              325430
+            ]
+          },
+          {
+            "object_offset": 3714,
+            "symbol": "Kd31",
+            "bytes": 115,
+            "occurrences": [
+              325506
+            ]
+          },
+          {
+            "object_offset": 3829,
+            "symbol": "micKN",
+            "bytes": 28,
+            "occurrences": [
+              325621
+            ]
+          },
+          {
+            "object_offset": 3857,
+            "symbol": "micKd1",
+            "bytes": 80,
+            "occurrences": [
+              325649
+            ]
+          },
+          {
+            "object_offset": 3937,
+            "symbol": "micKd2",
+            "bytes": 65,
+            "occurrences": [
+              325729
+            ]
+          },
+          {
+            "object_offset": 4002,
+            "symbol": "REM_DR",
+            "bytes": 83,
+            "occurrences": [
+              325794
+            ]
+          },
+          {
+            "object_offset": 4085,
+            "symbol": "KontUFO",
+            "bytes": 82,
+            "occurrences": [
+              325877
+            ]
+          },
+          {
+            "object_offset": 4167,
+            "symbol": "ufo_K",
+            "bytes": 66,
+            "occurrences": [
+              325959
+            ]
+          },
+          {
+            "object_offset": 4233,
+            "symbol": "UfoRD",
+            "bytes": 82,
+            "occurrences": [
+              326025
+            ]
+          },
+          {
+            "object_offset": 4315,
+            "symbol": "Kib_K",
+            "bytes": 40,
+            "occurrences": [
+              326107
+            ]
+          },
+          {
+            "object_offset": 4355,
+            "symbol": "KN03grz1",
+            "bytes": 77,
+            "occurrences": [
+              326147
+            ]
+          },
+          {
+            "object_offset": 4432,
+            "symbol": "Kd3",
+            "bytes": 112,
+            "occurrences": [
+              326224
+            ]
+          },
+          {
+            "object_offset": 4544,
+            "symbol": "KN13ufo2",
+            "bytes": 57,
+            "occurrences": [
+              326336
+            ]
+          },
+          {
+            "object_offset": 4601,
+            "symbol": "Kd13",
+            "bytes": 91,
+            "occurrences": [
+              326393
+            ]
+          },
+          {
+            "object_offset": 4692,
+            "symbol": "KN14ufo3",
+            "bytes": 54,
+            "occurrences": [
+              326484
+            ]
+          },
+          {
+            "object_offset": 4746,
+            "symbol": "Kd14",
+            "bytes": 126,
+            "occurrences": [
+              326538
+            ]
+          },
+          {
+            "object_offset": 4872,
+            "symbol": "Kd12",
+            "bytes": 144,
+            "occurrences": [
+              326664
+            ]
+          },
+          {
+            "object_offset": 5016,
+            "symbol": "KN18UFo4",
+            "bytes": 61,
+            "occurrences": [
+              326808
+            ]
+          },
+          {
+            "object_offset": 5077,
+            "symbol": "Kd18",
+            "bytes": 164,
+            "occurrences": [
+              326869
+            ]
+          },
+          {
+            "object_offset": 5241,
+            "symbol": "KN20ufo5",
+            "bytes": 69,
+            "occurrences": [
+              327033
+            ]
+          },
+          {
+            "object_offset": 5310,
+            "symbol": "Kd20",
+            "bytes": 140,
+            "occurrences": [
+              327102
+            ]
+          },
+          {
+            "object_offset": 5450,
+            "symbol": "KN24ufo7",
+            "bytes": 52,
+            "occurrences": [
+              327242
+            ]
+          },
+          {
+            "object_offset": 5502,
+            "symbol": "Kd24",
+            "bytes": 100,
+            "occurrences": [
+              327294
+            ]
+          },
+          {
+            "object_offset": 5602,
+            "symbol": "KN23ufo6",
+            "bytes": 64,
+            "occurrences": [
+              327394
+            ]
+          },
+          {
+            "object_offset": 5666,
+            "symbol": "Kd23",
+            "bytes": 97,
+            "occurrences": [
+              327458
+            ]
+          },
+          {
+            "object_offset": 5763,
+            "symbol": "KOBRA",
+            "bytes": 93,
+            "occurrences": [
+              327555
+            ]
+          },
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              142934,
+              327648
+            ]
+          },
+          {
+            "object_offset": 6016,
+            "symbol": "KRYL",
+            "bytes": 95,
+            "occurrences": [
+              327808
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              143094,
+              327903
+            ]
+          },
+          {
+            "object_offset": 6220,
+            "symbol": "OSKOL",
+            "bytes": 24,
+            "occurrences": [
+              328012
+            ]
+          },
+          {
+            "object_offset": 6244,
+            "symbol": "ROKET",
+            "bytes": 78,
+            "occurrences": [
+              328036
+            ]
+          },
+          {
+            "object_offset": 6330,
+            "symbol": "TRASH",
+            "bytes": 24,
+            "occurrences": [
+              328122
+            ]
+          },
+          {
+            "object_offset": 6354,
+            "symbol": "CRG1",
+            "bytes": 94,
+            "occurrences": [
+              328146
+            ]
+          },
+          {
+            "object_offset": 6448,
+            "symbol": "ASTER1",
+            "bytes": 120,
+            "occurrences": [
+              328240
+            ]
+          },
+          {
+            "object_offset": 6568,
+            "symbol": "ASTER2",
+            "bytes": 64,
+            "occurrences": [
+              328360
+            ]
+          },
+          {
+            "object_offset": 6632,
+            "symbol": "ASTER3",
+            "bytes": 54,
+            "occurrences": [
+              328424
+            ]
+          },
+          {
+            "object_offset": 6686,
+            "symbol": "UFO1D",
+            "bytes": 77,
+            "occurrences": [
+              328478
+            ]
+          },
+          {
+            "object_offset": 6763,
+            "symbol": "UFO1",
+            "bytes": 63,
+            "occurrences": [
+              328555
+            ]
+          },
+          {
+            "object_offset": 6826,
+            "symbol": "St1",
+            "bytes": 214,
+            "occurrences": [
+              328618
+            ]
+          },
+          {
+            "object_offset": 7040,
+            "symbol": "St2",
+            "bytes": 186,
+            "occurrences": [
+              328832
+            ]
+          },
+          {
+            "object_offset": 7226,
+            "symbol": "St3",
+            "bytes": 178,
+            "occurrences": [
+              329018
+            ]
+          },
+          {
+            "object_offset": 7404,
+            "symbol": "St4",
+            "bytes": 150,
+            "occurrences": [
+              329196
+            ]
+          },
+          {
+            "object_offset": 7554,
+            "symbol": "St5",
+            "bytes": 144,
+            "occurrences": [
+              329346
+            ]
+          },
+          {
+            "object_offset": 7698,
+            "symbol": "St6",
+            "bytes": 154,
+            "occurrences": [
+              329490
+            ]
+          },
+          {
+            "object_offset": 7852,
+            "symbol": "St7",
+            "bytes": 202,
+            "occurrences": [
+              329644
+            ]
+          },
+          {
+            "object_offset": 8054,
+            "symbol": "St8",
+            "bytes": 206,
+            "occurrences": [
+              329846
+            ]
+          },
+          {
+            "object_offset": 8260,
+            "symbol": "St9",
+            "bytes": 108,
+            "occurrences": [
+              330052
+            ]
+          },
+          {
+            "object_offset": 8368,
+            "symbol": "St10",
+            "bytes": 162,
+            "occurrences": [
+              330160
+            ]
+          },
+          {
+            "object_offset": 8530,
+            "symbol": "St11",
+            "bytes": 121,
+            "occurrences": [
+              330322
+            ]
+          },
+          {
+            "object_offset": 8651,
+            "symbol": "St12",
+            "bytes": 238,
+            "occurrences": [
+              330443
+            ]
+          },
+          {
+            "object_offset": 8889,
+            "symbol": "St13",
+            "bytes": 116,
+            "occurrences": [
+              330681
+            ]
+          },
+          {
+            "object_offset": 9005,
+            "symbol": "St14",
+            "bytes": 166,
+            "occurrences": [
+              330797
+            ]
+          },
+          {
+            "object_offset": 9171,
+            "symbol": "St15",
+            "bytes": 150,
+            "occurrences": [
+              330963
+            ]
+          },
+          {
+            "object_offset": 9321,
+            "symbol": "St16",
+            "bytes": 182,
+            "occurrences": [
+              331113
+            ]
+          },
+          {
+            "object_offset": 9503,
+            "symbol": "St_pirat",
+            "bytes": 162,
+            "occurrences": [
+              331295
+            ]
+          },
+          {
+            "object_offset": 9665,
+            "symbol": "Prison",
+            "bytes": 170,
+            "occurrences": [
+              331457
+            ]
+          },
+          {
+            "object_offset": 9835,
+            "symbol": "St_u1",
+            "bytes": 156,
+            "occurrences": [
+              331627
+            ]
+          },
+          {
+            "object_offset": 9991,
+            "symbol": "St_scince",
+            "bytes": 164,
+            "occurrences": [
+              331783
+            ]
+          },
+          {
+            "object_offset": 10155,
+            "symbol": "St_u2",
+            "bytes": 174,
+            "occurrences": [
+              331947
+            ]
+          },
+          {
+            "object_offset": 10329,
+            "symbol": "Gip_pl",
+            "bytes": 251,
+            "occurrences": [
+              332121
+            ]
+          }
+        ]
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "stream_offsets": [
+          135734
+        ],
+        "sha256": "788e39e25ebd16214695a62c4bf863ec6b7ec7568ddb7930f9a2bde1f1f78e9c",
+        "packets": [
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              12082
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              12242
+            ]
+          }
+        ]
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "stream_offsets": [
+          149046
+        ],
+        "sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+        "packets": [
+          {
+            "object_offset": 165,
+            "symbol": "KN02mlt1",
+            "bytes": 39,
+            "occurrences": [
+              20763
+            ]
+          },
+          {
+            "object_offset": 204,
+            "symbol": "Kd2",
+            "bytes": 116,
+            "occurrences": [
+              20802
+            ]
+          },
+          {
+            "object_offset": 320,
+            "symbol": "KN04trg1",
+            "bytes": 39,
+            "occurrences": [
+              21102
+            ]
+          },
+          {
+            "object_offset": 482,
+            "symbol": "KN05trg2",
+            "bytes": 32,
+            "occurrences": [
+              21264
+            ]
+          },
+          {
+            "object_offset": 593,
+            "symbol": "KN06pol2",
+            "bytes": 32,
+            "occurrences": [
+              21375
+            ]
+          },
+          {
+            "object_offset": 625,
+            "symbol": "Kd6",
+            "bytes": 77,
+            "occurrences": [
+              21407
+            ]
+          },
+          {
+            "object_offset": 5763,
+            "symbol": "KOBRA",
+            "bytes": 93,
+            "occurrences": [
+              20117
+            ]
+          },
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              20210
+            ]
+          },
+          {
+            "object_offset": 6016,
+            "symbol": "KRYL",
+            "bytes": 95,
+            "occurrences": [
+              20370
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              20465
+            ]
+          },
+          {
+            "object_offset": 6448,
+            "symbol": "ASTER1",
+            "bytes": 120,
+            "occurrences": [
+              22172
+            ]
+          },
+          {
+            "object_offset": 6686,
+            "symbol": "UFO1D",
+            "bytes": 77,
+            "occurrences": [
+              22292
+            ]
+          }
+        ]
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "stream_offsets": [],
+        "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+        "packets": [
+          {
+            "object_offset": 0,
+            "symbol": "KN01pol1",
+            "bytes": 64,
+            "occurrences": [
+              248209
+            ]
+          },
+          {
+            "object_offset": 64,
+            "symbol": "Kd1",
+            "bytes": 101,
+            "occurrences": [
+              248273
+            ]
+          },
+          {
+            "object_offset": 165,
+            "symbol": "KN02mlt1",
+            "bytes": 39,
+            "occurrences": [
+              248374
+            ]
+          },
+          {
+            "object_offset": 204,
+            "symbol": "Kd2",
+            "bytes": 116,
+            "occurrences": [
+              248413
+            ]
+          },
+          {
+            "object_offset": 320,
+            "symbol": "KN04trg1",
+            "bytes": 39,
+            "occurrences": [
+              248529
+            ]
+          },
+          {
+            "object_offset": 359,
+            "symbol": "Kd4",
+            "bytes": 123,
+            "occurrences": [
+              248568
+            ]
+          },
+          {
+            "object_offset": 482,
+            "symbol": "KN05trg2",
+            "bytes": 32,
+            "occurrences": [
+              248691
+            ]
+          },
+          {
+            "object_offset": 514,
+            "symbol": "Kd5",
+            "bytes": 79,
+            "occurrences": [
+              248723
+            ]
+          },
+          {
+            "object_offset": 593,
+            "symbol": "KN06pol2",
+            "bytes": 32,
+            "occurrences": [
+              248802
+            ]
+          },
+          {
+            "object_offset": 625,
+            "symbol": "Kd6",
+            "bytes": 77,
+            "occurrences": [
+              248834
+            ]
+          },
+          {
+            "object_offset": 702,
+            "symbol": "KN07krs1",
+            "bytes": 107,
+            "occurrences": [
+              248911
+            ]
+          },
+          {
+            "object_offset": 809,
+            "symbol": "Kd7",
+            "bytes": 133,
+            "occurrences": [
+              249018
+            ]
+          },
+          {
+            "object_offset": 942,
+            "symbol": "KN08grz2",
+            "bytes": 67,
+            "occurrences": [
+              249151
+            ]
+          },
+          {
+            "object_offset": 1009,
+            "symbol": "Kd8",
+            "bytes": 99,
+            "occurrences": [
+              249218
+            ]
+          },
+          {
+            "object_offset": 1108,
+            "symbol": "KN09mlt2",
+            "bytes": 94,
+            "occurrences": [
+              249317
+            ]
+          },
+          {
+            "object_offset": 1202,
+            "symbol": "Kd9",
+            "bytes": 157,
+            "occurrences": [
+              249411
+            ]
+          },
+          {
+            "object_offset": 1359,
+            "symbol": "KN10trg3",
+            "bytes": 32,
+            "occurrences": [
+              249568
+            ]
+          },
+          {
+            "object_offset": 1391,
+            "symbol": "Kd10",
+            "bytes": 147,
+            "occurrences": [
+              249600
+            ]
+          },
+          {
+            "object_offset": 1538,
+            "symbol": "KN11grz3",
+            "bytes": 77,
+            "occurrences": [
+              249747
+            ]
+          },
+          {
+            "object_offset": 1615,
+            "symbol": "Kd11",
+            "bytes": 155,
+            "occurrences": [
+              249824
+            ]
+          },
+          {
+            "object_offset": 1770,
+            "symbol": "Kd15",
+            "bytes": 163,
+            "occurrences": [
+              249979
+            ]
+          },
+          {
+            "object_offset": 1933,
+            "symbol": "KN16trg4",
+            "bytes": 57,
+            "occurrences": [
+              250142
+            ]
+          },
+          {
+            "object_offset": 1990,
+            "symbol": "Kd16",
+            "bytes": 127,
+            "occurrences": [
+              250199
+            ]
+          },
+          {
+            "object_offset": 2117,
+            "symbol": "KN17mlt3",
+            "bytes": 91,
+            "occurrences": [
+              250326
+            ]
+          },
+          {
+            "object_offset": 2208,
+            "symbol": "Kd17",
+            "bytes": 149,
+            "occurrences": [
+              250417
+            ]
+          },
+          {
+            "object_offset": 2357,
+            "symbol": "Kd19",
+            "bytes": 162,
+            "occurrences": [
+              250566
+            ]
+          },
+          {
+            "object_offset": 2519,
+            "symbol": "KN21plS3",
+            "bytes": 32,
+            "occurrences": [
+              250728
+            ]
+          },
+          {
+            "object_offset": 2551,
+            "symbol": "Kd21",
+            "bytes": 73,
+            "occurrences": [
+              250760
+            ]
+          },
+          {
+            "object_offset": 2624,
+            "symbol": "Kd22",
+            "bytes": 174,
+            "occurrences": [
+              250833
+            ]
+          },
+          {
+            "object_offset": 2798,
+            "symbol": "KN25plS4",
+            "bytes": 37,
+            "occurrences": [
+              251007
+            ]
+          },
+          {
+            "object_offset": 2835,
+            "symbol": "Kd25",
+            "bytes": 63,
+            "occurrences": [
+              251044
+            ]
+          },
+          {
+            "object_offset": 2898,
+            "symbol": "KN26mlt4",
+            "bytes": 40,
+            "occurrences": [
+              251107
+            ]
+          },
+          {
+            "object_offset": 2938,
+            "symbol": "Kd26",
+            "bytes": 114,
+            "occurrences": [
+              251147
+            ]
+          },
+          {
+            "object_offset": 3052,
+            "symbol": "KN27pol7",
+            "bytes": 37,
+            "occurrences": [
+              251261
+            ]
+          },
+          {
+            "object_offset": 3089,
+            "symbol": "Kd27",
+            "bytes": 108,
+            "occurrences": [
+              251298
+            ]
+          },
+          {
+            "object_offset": 3197,
+            "symbol": "KN28plS5",
+            "bytes": 40,
+            "occurrences": [
+              251406
+            ]
+          },
+          {
+            "object_offset": 3237,
+            "symbol": "Kd28",
+            "bytes": 70,
+            "occurrences": [
+              251446
+            ]
+          },
+          {
+            "object_offset": 3307,
+            "symbol": "KN29pol6",
+            "bytes": 37,
+            "occurrences": [
+              251516
+            ]
+          },
+          {
+            "object_offset": 3344,
+            "symbol": "Kd29",
+            "bytes": 123,
+            "occurrences": [
+              251553
+            ]
+          },
+          {
+            "object_offset": 3467,
+            "symbol": "KN30grz4",
+            "bytes": 62,
+            "occurrences": [
+              251676
+            ]
+          },
+          {
+            "object_offset": 3529,
+            "symbol": "Kd30",
+            "bytes": 109,
+            "occurrences": [
+              251738
+            ]
+          },
+          {
+            "object_offset": 3638,
+            "symbol": "KN31grz5",
+            "bytes": 76,
+            "occurrences": [
+              251847
+            ]
+          },
+          {
+            "object_offset": 3714,
+            "symbol": "Kd31",
+            "bytes": 115,
+            "occurrences": [
+              251923
+            ]
+          },
+          {
+            "object_offset": 3829,
+            "symbol": "micKN",
+            "bytes": 28,
+            "occurrences": [
+              252038
+            ]
+          },
+          {
+            "object_offset": 3857,
+            "symbol": "micKd1",
+            "bytes": 80,
+            "occurrences": [
+              252066
+            ]
+          },
+          {
+            "object_offset": 3937,
+            "symbol": "micKd2",
+            "bytes": 65,
+            "occurrences": [
+              252146
+            ]
+          },
+          {
+            "object_offset": 4002,
+            "symbol": "REM_DR",
+            "bytes": 83,
+            "occurrences": [
+              252211
+            ]
+          },
+          {
+            "object_offset": 4085,
+            "symbol": "KontUFO",
+            "bytes": 82,
+            "occurrences": [
+              252294
+            ]
+          },
+          {
+            "object_offset": 4167,
+            "symbol": "ufo_K",
+            "bytes": 66,
+            "occurrences": [
+              252376
+            ]
+          },
+          {
+            "object_offset": 4233,
+            "symbol": "UfoRD",
+            "bytes": 82,
+            "occurrences": [
+              252442
+            ]
+          },
+          {
+            "object_offset": 4315,
+            "symbol": "Kib_K",
+            "bytes": 40,
+            "occurrences": [
+              252524
+            ]
+          },
+          {
+            "object_offset": 4355,
+            "symbol": "KN03grz1",
+            "bytes": 77,
+            "occurrences": [
+              252564
+            ]
+          },
+          {
+            "object_offset": 4432,
+            "symbol": "Kd3",
+            "bytes": 112,
+            "occurrences": [
+              252641
+            ]
+          },
+          {
+            "object_offset": 4544,
+            "symbol": "KN13ufo2",
+            "bytes": 57,
+            "occurrences": [
+              252753
+            ]
+          },
+          {
+            "object_offset": 4601,
+            "symbol": "Kd13",
+            "bytes": 91,
+            "occurrences": [
+              252810
+            ]
+          },
+          {
+            "object_offset": 4692,
+            "symbol": "KN14ufo3",
+            "bytes": 54,
+            "occurrences": [
+              252901
+            ]
+          },
+          {
+            "object_offset": 4746,
+            "symbol": "Kd14",
+            "bytes": 126,
+            "occurrences": [
+              252955
+            ]
+          },
+          {
+            "object_offset": 4872,
+            "symbol": "Kd12",
+            "bytes": 144,
+            "occurrences": [
+              253081
+            ]
+          },
+          {
+            "object_offset": 5016,
+            "symbol": "KN18UFo4",
+            "bytes": 61,
+            "occurrences": [
+              253225
+            ]
+          },
+          {
+            "object_offset": 5077,
+            "symbol": "Kd18",
+            "bytes": 164,
+            "occurrences": [
+              253286
+            ]
+          },
+          {
+            "object_offset": 5241,
+            "symbol": "KN20ufo5",
+            "bytes": 69,
+            "occurrences": [
+              253450
+            ]
+          },
+          {
+            "object_offset": 5310,
+            "symbol": "Kd20",
+            "bytes": 140,
+            "occurrences": [
+              253519
+            ]
+          },
+          {
+            "object_offset": 5450,
+            "symbol": "KN24ufo7",
+            "bytes": 52,
+            "occurrences": [
+              253659
+            ]
+          },
+          {
+            "object_offset": 5502,
+            "symbol": "Kd24",
+            "bytes": 100,
+            "occurrences": [
+              253711
+            ]
+          },
+          {
+            "object_offset": 5602,
+            "symbol": "KN23ufo6",
+            "bytes": 64,
+            "occurrences": [
+              253811
+            ]
+          },
+          {
+            "object_offset": 5666,
+            "symbol": "Kd23",
+            "bytes": 97,
+            "occurrences": [
+              253875
+            ]
+          },
+          {
+            "object_offset": 5763,
+            "symbol": "KOBRA",
+            "bytes": 93,
+            "occurrences": [
+              253972
+            ]
+          },
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              69351,
+              254065
+            ]
+          },
+          {
+            "object_offset": 6016,
+            "symbol": "KRYL",
+            "bytes": 95,
+            "occurrences": [
+              254225
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              69511,
+              254320
+            ]
+          },
+          {
+            "object_offset": 6220,
+            "symbol": "OSKOL",
+            "bytes": 24,
+            "occurrences": [
+              254429
+            ]
+          },
+          {
+            "object_offset": 6244,
+            "symbol": "ROKET",
+            "bytes": 78,
+            "occurrences": [
+              254453
+            ]
+          },
+          {
+            "object_offset": 6330,
+            "symbol": "TRASH",
+            "bytes": 24,
+            "occurrences": [
+              254539
+            ]
+          },
+          {
+            "object_offset": 6354,
+            "symbol": "CRG1",
+            "bytes": 94,
+            "occurrences": [
+              254563
+            ]
+          },
+          {
+            "object_offset": 6448,
+            "symbol": "ASTER1",
+            "bytes": 120,
+            "occurrences": [
+              254657
+            ]
+          },
+          {
+            "object_offset": 6568,
+            "symbol": "ASTER2",
+            "bytes": 64,
+            "occurrences": [
+              254777
+            ]
+          },
+          {
+            "object_offset": 6632,
+            "symbol": "ASTER3",
+            "bytes": 54,
+            "occurrences": [
+              254841
+            ]
+          },
+          {
+            "object_offset": 6686,
+            "symbol": "UFO1D",
+            "bytes": 77,
+            "occurrences": [
+              254895
+            ]
+          },
+          {
+            "object_offset": 6763,
+            "symbol": "UFO1",
+            "bytes": 63,
+            "occurrences": [
+              254972
+            ]
+          },
+          {
+            "object_offset": 6826,
+            "symbol": "St1",
+            "bytes": 214,
+            "occurrences": [
+              255035
+            ]
+          },
+          {
+            "object_offset": 7040,
+            "symbol": "St2",
+            "bytes": 186,
+            "occurrences": [
+              255249
+            ]
+          },
+          {
+            "object_offset": 7226,
+            "symbol": "St3",
+            "bytes": 178,
+            "occurrences": [
+              255435
+            ]
+          },
+          {
+            "object_offset": 7404,
+            "symbol": "St4",
+            "bytes": 150,
+            "occurrences": [
+              255613
+            ]
+          },
+          {
+            "object_offset": 7554,
+            "symbol": "St5",
+            "bytes": 144,
+            "occurrences": [
+              255763
+            ]
+          },
+          {
+            "object_offset": 7698,
+            "symbol": "St6",
+            "bytes": 154,
+            "occurrences": [
+              255907
+            ]
+          },
+          {
+            "object_offset": 7852,
+            "symbol": "St7",
+            "bytes": 202,
+            "occurrences": [
+              256061
+            ]
+          },
+          {
+            "object_offset": 8054,
+            "symbol": "St8",
+            "bytes": 206,
+            "occurrences": [
+              256263
+            ]
+          },
+          {
+            "object_offset": 8260,
+            "symbol": "St9",
+            "bytes": 108,
+            "occurrences": [
+              256469
+            ]
+          },
+          {
+            "object_offset": 8368,
+            "symbol": "St10",
+            "bytes": 162,
+            "occurrences": [
+              256577
+            ]
+          },
+          {
+            "object_offset": 8530,
+            "symbol": "St11",
+            "bytes": 121,
+            "occurrences": [
+              256739
+            ]
+          },
+          {
+            "object_offset": 8651,
+            "symbol": "St12",
+            "bytes": 238,
+            "occurrences": [
+              256860
+            ]
+          },
+          {
+            "object_offset": 8889,
+            "symbol": "St13",
+            "bytes": 116,
+            "occurrences": [
+              257098
+            ]
+          },
+          {
+            "object_offset": 9005,
+            "symbol": "St14",
+            "bytes": 166,
+            "occurrences": [
+              257214
+            ]
+          },
+          {
+            "object_offset": 9171,
+            "symbol": "St15",
+            "bytes": 150,
+            "occurrences": [
+              257380
+            ]
+          },
+          {
+            "object_offset": 9321,
+            "symbol": "St16",
+            "bytes": 182,
+            "occurrences": [
+              257530
+            ]
+          },
+          {
+            "object_offset": 9503,
+            "symbol": "St_pirat",
+            "bytes": 162,
+            "occurrences": [
+              257712
+            ]
+          },
+          {
+            "object_offset": 9665,
+            "symbol": "Prison",
+            "bytes": 170,
+            "occurrences": [
+              257874
+            ]
+          },
+          {
+            "object_offset": 9835,
+            "symbol": "St_u1",
+            "bytes": 156,
+            "occurrences": [
+              258044
+            ]
+          },
+          {
+            "object_offset": 9991,
+            "symbol": "St_scince",
+            "bytes": 164,
+            "occurrences": [
+              258200
+            ]
+          },
+          {
+            "object_offset": 10155,
+            "symbol": "St_u2",
+            "bytes": 174,
+            "occurrences": [
+              258364
+            ]
+          },
+          {
+            "object_offset": 10329,
+            "symbol": "Gip_pl",
+            "bytes": 251,
+            "occurrences": [
+              258538
+            ]
+          }
+        ]
+      },
+      {
+        "member": "awk1.trd",
+        "stream_offsets": [],
+        "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+        "packets": [
+          {
+            "object_offset": 0,
+            "symbol": "KN01pol1",
+            "bytes": 64,
+            "occurrences": [
+              564992
+            ]
+          },
+          {
+            "object_offset": 64,
+            "symbol": "Kd1",
+            "bytes": 101,
+            "occurrences": [
+              565056
+            ]
+          },
+          {
+            "object_offset": 165,
+            "symbol": "KN02mlt1",
+            "bytes": 39,
+            "occurrences": [
+              565157
+            ]
+          },
+          {
+            "object_offset": 204,
+            "symbol": "Kd2",
+            "bytes": 116,
+            "occurrences": [
+              565196
+            ]
+          },
+          {
+            "object_offset": 320,
+            "symbol": "KN04trg1",
+            "bytes": 39,
+            "occurrences": [
+              565312
+            ]
+          },
+          {
+            "object_offset": 359,
+            "symbol": "Kd4",
+            "bytes": 123,
+            "occurrences": [
+              565351
+            ]
+          },
+          {
+            "object_offset": 482,
+            "symbol": "KN05trg2",
+            "bytes": 32,
+            "occurrences": [
+              565474
+            ]
+          },
+          {
+            "object_offset": 514,
+            "symbol": "Kd5",
+            "bytes": 79,
+            "occurrences": [
+              565506
+            ]
+          },
+          {
+            "object_offset": 593,
+            "symbol": "KN06pol2",
+            "bytes": 32,
+            "occurrences": [
+              565585
+            ]
+          },
+          {
+            "object_offset": 625,
+            "symbol": "Kd6",
+            "bytes": 77,
+            "occurrences": [
+              565617
+            ]
+          },
+          {
+            "object_offset": 702,
+            "symbol": "KN07krs1",
+            "bytes": 107,
+            "occurrences": [
+              565694
+            ]
+          },
+          {
+            "object_offset": 809,
+            "symbol": "Kd7",
+            "bytes": 133,
+            "occurrences": [
+              565801
+            ]
+          },
+          {
+            "object_offset": 942,
+            "symbol": "KN08grz2",
+            "bytes": 67,
+            "occurrences": [
+              565934
+            ]
+          },
+          {
+            "object_offset": 1009,
+            "symbol": "Kd8",
+            "bytes": 99,
+            "occurrences": [
+              566001
+            ]
+          },
+          {
+            "object_offset": 1108,
+            "symbol": "KN09mlt2",
+            "bytes": 94,
+            "occurrences": [
+              566100
+            ]
+          },
+          {
+            "object_offset": 1202,
+            "symbol": "Kd9",
+            "bytes": 157,
+            "occurrences": [
+              566194
+            ]
+          },
+          {
+            "object_offset": 1359,
+            "symbol": "KN10trg3",
+            "bytes": 32,
+            "occurrences": [
+              566351
+            ]
+          },
+          {
+            "object_offset": 1391,
+            "symbol": "Kd10",
+            "bytes": 147,
+            "occurrences": [
+              566383
+            ]
+          },
+          {
+            "object_offset": 1538,
+            "symbol": "KN11grz3",
+            "bytes": 77,
+            "occurrences": [
+              566530
+            ]
+          },
+          {
+            "object_offset": 1615,
+            "symbol": "Kd11",
+            "bytes": 155,
+            "occurrences": [
+              566607
+            ]
+          },
+          {
+            "object_offset": 1770,
+            "symbol": "Kd15",
+            "bytes": 163,
+            "occurrences": [
+              566762
+            ]
+          },
+          {
+            "object_offset": 1933,
+            "symbol": "KN16trg4",
+            "bytes": 57,
+            "occurrences": [
+              566925
+            ]
+          },
+          {
+            "object_offset": 1990,
+            "symbol": "Kd16",
+            "bytes": 127,
+            "occurrences": [
+              566982
+            ]
+          },
+          {
+            "object_offset": 2117,
+            "symbol": "KN17mlt3",
+            "bytes": 91,
+            "occurrences": [
+              567109
+            ]
+          },
+          {
+            "object_offset": 2208,
+            "symbol": "Kd17",
+            "bytes": 149,
+            "occurrences": [
+              567200
+            ]
+          },
+          {
+            "object_offset": 2357,
+            "symbol": "Kd19",
+            "bytes": 162,
+            "occurrences": [
+              567349
+            ]
+          },
+          {
+            "object_offset": 2519,
+            "symbol": "KN21plS3",
+            "bytes": 32,
+            "occurrences": [
+              567511
+            ]
+          },
+          {
+            "object_offset": 2551,
+            "symbol": "Kd21",
+            "bytes": 73,
+            "occurrences": [
+              567543
+            ]
+          },
+          {
+            "object_offset": 2624,
+            "symbol": "Kd22",
+            "bytes": 174,
+            "occurrences": [
+              567616
+            ]
+          },
+          {
+            "object_offset": 2798,
+            "symbol": "KN25plS4",
+            "bytes": 37,
+            "occurrences": [
+              567790
+            ]
+          },
+          {
+            "object_offset": 2835,
+            "symbol": "Kd25",
+            "bytes": 63,
+            "occurrences": [
+              567827
+            ]
+          },
+          {
+            "object_offset": 2898,
+            "symbol": "KN26mlt4",
+            "bytes": 40,
+            "occurrences": [
+              567890
+            ]
+          },
+          {
+            "object_offset": 2938,
+            "symbol": "Kd26",
+            "bytes": 114,
+            "occurrences": [
+              567930
+            ]
+          },
+          {
+            "object_offset": 3052,
+            "symbol": "KN27pol7",
+            "bytes": 37,
+            "occurrences": [
+              568044
+            ]
+          },
+          {
+            "object_offset": 3089,
+            "symbol": "Kd27",
+            "bytes": 108,
+            "occurrences": [
+              568081
+            ]
+          },
+          {
+            "object_offset": 3197,
+            "symbol": "KN28plS5",
+            "bytes": 40,
+            "occurrences": [
+              568189
+            ]
+          },
+          {
+            "object_offset": 3237,
+            "symbol": "Kd28",
+            "bytes": 70,
+            "occurrences": [
+              568229
+            ]
+          },
+          {
+            "object_offset": 3307,
+            "symbol": "KN29pol6",
+            "bytes": 37,
+            "occurrences": [
+              568299
+            ]
+          },
+          {
+            "object_offset": 3344,
+            "symbol": "Kd29",
+            "bytes": 123,
+            "occurrences": [
+              568336
+            ]
+          },
+          {
+            "object_offset": 3467,
+            "symbol": "KN30grz4",
+            "bytes": 62,
+            "occurrences": [
+              568459
+            ]
+          },
+          {
+            "object_offset": 3529,
+            "symbol": "Kd30",
+            "bytes": 109,
+            "occurrences": [
+              568521
+            ]
+          },
+          {
+            "object_offset": 3638,
+            "symbol": "KN31grz5",
+            "bytes": 76,
+            "occurrences": [
+              568630
+            ]
+          },
+          {
+            "object_offset": 3714,
+            "symbol": "Kd31",
+            "bytes": 115,
+            "occurrences": [
+              568706
+            ]
+          },
+          {
+            "object_offset": 3829,
+            "symbol": "micKN",
+            "bytes": 28,
+            "occurrences": [
+              568821
+            ]
+          },
+          {
+            "object_offset": 3857,
+            "symbol": "micKd1",
+            "bytes": 80,
+            "occurrences": [
+              568849
+            ]
+          },
+          {
+            "object_offset": 3937,
+            "symbol": "micKd2",
+            "bytes": 65,
+            "occurrences": [
+              568929
+            ]
+          },
+          {
+            "object_offset": 4002,
+            "symbol": "REM_DR",
+            "bytes": 83,
+            "occurrences": [
+              568994
+            ]
+          },
+          {
+            "object_offset": 4085,
+            "symbol": "KontUFO",
+            "bytes": 82,
+            "occurrences": [
+              569077
+            ]
+          },
+          {
+            "object_offset": 4167,
+            "symbol": "ufo_K",
+            "bytes": 66,
+            "occurrences": [
+              569159
+            ]
+          },
+          {
+            "object_offset": 4233,
+            "symbol": "UfoRD",
+            "bytes": 82,
+            "occurrences": [
+              569225
+            ]
+          },
+          {
+            "object_offset": 4315,
+            "symbol": "Kib_K",
+            "bytes": 40,
+            "occurrences": [
+              569307
+            ]
+          },
+          {
+            "object_offset": 4355,
+            "symbol": "KN03grz1",
+            "bytes": 77,
+            "occurrences": [
+              569347
+            ]
+          },
+          {
+            "object_offset": 4432,
+            "symbol": "Kd3",
+            "bytes": 112,
+            "occurrences": [
+              569424
+            ]
+          },
+          {
+            "object_offset": 4544,
+            "symbol": "KN13ufo2",
+            "bytes": 57,
+            "occurrences": [
+              569536
+            ]
+          },
+          {
+            "object_offset": 4601,
+            "symbol": "Kd13",
+            "bytes": 91,
+            "occurrences": [
+              569593
+            ]
+          },
+          {
+            "object_offset": 4692,
+            "symbol": "KN14ufo3",
+            "bytes": 54,
+            "occurrences": [
+              569684
+            ]
+          },
+          {
+            "object_offset": 4746,
+            "symbol": "Kd14",
+            "bytes": 126,
+            "occurrences": [
+              569738
+            ]
+          },
+          {
+            "object_offset": 4872,
+            "symbol": "Kd12",
+            "bytes": 144,
+            "occurrences": [
+              569864
+            ]
+          },
+          {
+            "object_offset": 5016,
+            "symbol": "KN18UFo4",
+            "bytes": 61,
+            "occurrences": [
+              570008
+            ]
+          },
+          {
+            "object_offset": 5077,
+            "symbol": "Kd18",
+            "bytes": 164,
+            "occurrences": [
+              570069
+            ]
+          },
+          {
+            "object_offset": 5241,
+            "symbol": "KN20ufo5",
+            "bytes": 69,
+            "occurrences": [
+              570233
+            ]
+          },
+          {
+            "object_offset": 5310,
+            "symbol": "Kd20",
+            "bytes": 140,
+            "occurrences": [
+              570302
+            ]
+          },
+          {
+            "object_offset": 5450,
+            "symbol": "KN24ufo7",
+            "bytes": 52,
+            "occurrences": [
+              570442
+            ]
+          },
+          {
+            "object_offset": 5502,
+            "symbol": "Kd24",
+            "bytes": 100,
+            "occurrences": [
+              570494
+            ]
+          },
+          {
+            "object_offset": 5602,
+            "symbol": "KN23ufo6",
+            "bytes": 64,
+            "occurrences": [
+              570594
+            ]
+          },
+          {
+            "object_offset": 5666,
+            "symbol": "Kd23",
+            "bytes": 97,
+            "occurrences": [
+              570658
+            ]
+          },
+          {
+            "object_offset": 5763,
+            "symbol": "KOBRA",
+            "bytes": 93,
+            "occurrences": [
+              570755
+            ]
+          },
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              570848
+            ]
+          },
+          {
+            "object_offset": 6016,
+            "symbol": "KRYL",
+            "bytes": 95,
+            "occurrences": [
+              571008
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              571103
+            ]
+          },
+          {
+            "object_offset": 6220,
+            "symbol": "OSKOL",
+            "bytes": 24,
+            "occurrences": [
+              571212
+            ]
+          },
+          {
+            "object_offset": 6244,
+            "symbol": "ROKET",
+            "bytes": 78,
+            "occurrences": [
+              571236
+            ]
+          },
+          {
+            "object_offset": 6330,
+            "symbol": "TRASH",
+            "bytes": 24,
+            "occurrences": [
+              571322
+            ]
+          },
+          {
+            "object_offset": 6354,
+            "symbol": "CRG1",
+            "bytes": 94,
+            "occurrences": [
+              571346
+            ]
+          },
+          {
+            "object_offset": 6448,
+            "symbol": "ASTER1",
+            "bytes": 120,
+            "occurrences": [
+              571440
+            ]
+          },
+          {
+            "object_offset": 6568,
+            "symbol": "ASTER2",
+            "bytes": 64,
+            "occurrences": [
+              571560
+            ]
+          },
+          {
+            "object_offset": 6632,
+            "symbol": "ASTER3",
+            "bytes": 54,
+            "occurrences": [
+              571624
+            ]
+          },
+          {
+            "object_offset": 6686,
+            "symbol": "UFO1D",
+            "bytes": 77,
+            "occurrences": [
+              571678
+            ]
+          },
+          {
+            "object_offset": 6763,
+            "symbol": "UFO1",
+            "bytes": 63,
+            "occurrences": [
+              571755
+            ]
+          },
+          {
+            "object_offset": 6826,
+            "symbol": "St1",
+            "bytes": 214,
+            "occurrences": [
+              571818
+            ]
+          },
+          {
+            "object_offset": 7040,
+            "symbol": "St2",
+            "bytes": 186,
+            "occurrences": [
+              572032
+            ]
+          },
+          {
+            "object_offset": 7226,
+            "symbol": "St3",
+            "bytes": 178,
+            "occurrences": [
+              572218
+            ]
+          },
+          {
+            "object_offset": 7404,
+            "symbol": "St4",
+            "bytes": 150,
+            "occurrences": [
+              572396
+            ]
+          },
+          {
+            "object_offset": 7554,
+            "symbol": "St5",
+            "bytes": 144,
+            "occurrences": [
+              572546
+            ]
+          },
+          {
+            "object_offset": 7698,
+            "symbol": "St6",
+            "bytes": 154,
+            "occurrences": [
+              572690
+            ]
+          },
+          {
+            "object_offset": 7852,
+            "symbol": "St7",
+            "bytes": 202,
+            "occurrences": [
+              572844
+            ]
+          },
+          {
+            "object_offset": 8054,
+            "symbol": "St8",
+            "bytes": 206,
+            "occurrences": [
+              573046
+            ]
+          },
+          {
+            "object_offset": 8260,
+            "symbol": "St9",
+            "bytes": 108,
+            "occurrences": [
+              573252
+            ]
+          },
+          {
+            "object_offset": 8368,
+            "symbol": "St10",
+            "bytes": 162,
+            "occurrences": [
+              573360
+            ]
+          },
+          {
+            "object_offset": 8530,
+            "symbol": "St11",
+            "bytes": 121,
+            "occurrences": [
+              573522
+            ]
+          },
+          {
+            "object_offset": 8651,
+            "symbol": "St12",
+            "bytes": 238,
+            "occurrences": [
+              573643
+            ]
+          },
+          {
+            "object_offset": 8889,
+            "symbol": "St13",
+            "bytes": 116,
+            "occurrences": [
+              573881
+            ]
+          },
+          {
+            "object_offset": 9005,
+            "symbol": "St14",
+            "bytes": 166,
+            "occurrences": [
+              573997
+            ]
+          },
+          {
+            "object_offset": 9171,
+            "symbol": "St15",
+            "bytes": 150,
+            "occurrences": [
+              574163
+            ]
+          },
+          {
+            "object_offset": 9321,
+            "symbol": "St16",
+            "bytes": 182,
+            "occurrences": [
+              574313
+            ]
+          },
+          {
+            "object_offset": 9503,
+            "symbol": "St_pirat",
+            "bytes": 162,
+            "occurrences": [
+              574495
+            ]
+          },
+          {
+            "object_offset": 9665,
+            "symbol": "Prison",
+            "bytes": 170,
+            "occurrences": [
+              574657
+            ]
+          },
+          {
+            "object_offset": 9835,
+            "symbol": "St_u1",
+            "bytes": 156,
+            "occurrences": [
+              574827
+            ]
+          },
+          {
+            "object_offset": 9991,
+            "symbol": "St_scince",
+            "bytes": 164,
+            "occurrences": [
+              574983
+            ]
+          },
+          {
+            "object_offset": 10155,
+            "symbol": "St_u2",
+            "bytes": 174,
+            "occurrences": [
+              575147
+            ]
+          },
+          {
+            "object_offset": 10329,
+            "symbol": "Gip_pl",
+            "bytes": 251,
+            "occurrences": [
+              575321
+            ]
+          }
+        ]
+      },
+      {
+        "member": "awk6.trd",
+        "stream_offsets": [],
+        "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+        "packets": [
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              514646
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              514806
+            ]
+          }
+        ]
+      },
+      {
+        "member": "SPACE.SCL",
+        "stream_offsets": [],
+        "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+        "packets": [
+          {
+            "object_offset": 165,
+            "symbol": "KN02mlt1",
+            "bytes": 39,
+            "occurrences": [
+              27728
+            ]
+          },
+          {
+            "object_offset": 204,
+            "symbol": "Kd2",
+            "bytes": 116,
+            "occurrences": [
+              27767
+            ]
+          },
+          {
+            "object_offset": 320,
+            "symbol": "KN04trg1",
+            "bytes": 39,
+            "occurrences": [
+              28067
+            ]
+          },
+          {
+            "object_offset": 482,
+            "symbol": "KN05trg2",
+            "bytes": 32,
+            "occurrences": [
+              28229
+            ]
+          },
+          {
+            "object_offset": 625,
+            "symbol": "Kd6",
+            "bytes": 77,
+            "occurrences": [
+              28372
+            ]
+          },
+          {
+            "object_offset": 5763,
+            "symbol": "KOBRA",
+            "bytes": 93,
+            "occurrences": [
+              27082
+            ]
+          },
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              27175
+            ]
+          },
+          {
+            "object_offset": 6016,
+            "symbol": "KRYL",
+            "bytes": 95,
+            "occurrences": [
+              27335
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              27430
+            ]
+          }
+        ]
+      },
+      {
+        "member": "CITY53.SCL",
+        "stream_offsets": [
+          206065
+        ],
+        "sha256": "788e39e25ebd16214695a62c4bf863ec6b7ec7568ddb7930f9a2bde1f1f78e9c",
+        "packets": [
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              12082
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              12242
+            ]
+          }
+        ]
+      },
+      {
+        "member": "CITY53.SCL",
+        "stream_offsets": [
+          219377
+        ],
+        "sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+        "packets": [
+          {
+            "object_offset": 165,
+            "symbol": "KN02mlt1",
+            "bytes": 39,
+            "occurrences": [
+              20763
+            ]
+          },
+          {
+            "object_offset": 204,
+            "symbol": "Kd2",
+            "bytes": 116,
+            "occurrences": [
+              20802
+            ]
+          },
+          {
+            "object_offset": 320,
+            "symbol": "KN04trg1",
+            "bytes": 39,
+            "occurrences": [
+              21102
+            ]
+          },
+          {
+            "object_offset": 482,
+            "symbol": "KN05trg2",
+            "bytes": 32,
+            "occurrences": [
+              21264
+            ]
+          },
+          {
+            "object_offset": 593,
+            "symbol": "KN06pol2",
+            "bytes": 32,
+            "occurrences": [
+              21375
+            ]
+          },
+          {
+            "object_offset": 625,
+            "symbol": "Kd6",
+            "bytes": 77,
+            "occurrences": [
+              21407
+            ]
+          },
+          {
+            "object_offset": 5763,
+            "symbol": "KOBRA",
+            "bytes": 93,
+            "occurrences": [
+              20117
+            ]
+          },
+          {
+            "object_offset": 5856,
+            "symbol": "KOBRAD",
+            "bytes": 160,
+            "occurrences": [
+              20210
+            ]
+          },
+          {
+            "object_offset": 6016,
+            "symbol": "KRYL",
+            "bytes": 95,
+            "occurrences": [
+              20370
+            ]
+          },
+          {
+            "object_offset": 6111,
+            "symbol": "KRYLD",
+            "bytes": 109,
+            "occurrences": [
+              20465
+            ]
+          },
+          {
+            "object_offset": 6448,
+            "symbol": "ASTER1",
+            "bytes": 120,
+            "occurrences": [
+              22172
+            ]
+          },
+          {
+            "object_offset": 6686,
+            "symbol": "UFO1D",
+            "bytes": 77,
+            "occurrences": [
+              22292
+            ]
+          }
+        ]
+      }
+    ],
+    "old_sp_object_bank_identified": false
+  },
   "original_table_rows": [
     {
       "index": "IPOL1",

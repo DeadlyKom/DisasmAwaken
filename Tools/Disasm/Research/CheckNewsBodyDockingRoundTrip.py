@@ -165,6 +165,11 @@ def inspect(*, verify_clock=False):
     symbols = json.loads((ROOT / 'Tools/Disasm/Reports/Symbols.json').read_bytes())
     original = payload(4)[STATION.start - 0x6000:STATION.stop - 0x6000]
     assert original == bytes.fromhex('01 00 00 00 00 00 01')
+    # NEWS занимает одни и те же семь байтов в переносимом блоке станции и в SAVE.
+    saved_offset = STATION.start - 0x983B
+    saved_news = {slot: payload(slot)[saved_offset:saved_offset + len(STATION)]
+                  for slot in range(11, 17)}
+    assert {slot: record for slot, record in saved_news.items() if record != original} == {15: bytes(7)}
 
     def profile(record):
         events, outcome = Counter(), {}
@@ -243,6 +248,8 @@ def inspect(*, verify_clock=False):
     zero_selector = profile(b'\x00' + original[1:])
     zero_variant = profile(b'\x00' + sample)
     assert zero_selector == zero_variant
+    save5 = profile(saved_news[15])
+    assert save5 == zero_selector
     result = baseline['route']['docking']['station_news_panel_after_docking']
     zero_panel = zero_selector['route']['docking']['station_news_panel_after_docking']
     assert zero_panel['text_reads'] != result['text_reads']
@@ -257,6 +264,10 @@ def inspect(*, verify_clock=False):
                                     for pc, source, target in TRANSFERS],
                 both_valid_selectors_copied_at_each_transfer=True,
                 selector_zero_prepared_in_station_RAM=True,
+                original_save_records={slot: record.hex() for slot, record in saved_news.items()},
+                save5_news_only_replay=dict(slot=15, byte_offset=saved_offset,
+                                           outcome_matches_other_selector_zero_cases=True,
+                                           entire_save_loaded=False),
                 open_panel_screen_matches_between_selectors=True,
                 drawn_visible_screen_differs_between_selectors=True,
                 selector_zero_panel=zero_panel, selector_one_panel=result,

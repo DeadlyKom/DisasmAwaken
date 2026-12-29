@@ -1,0 +1,113 @@
+{
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "inputs_sha256": {
+    "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "Functions": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "ModifiedCode": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+    "PreviewReadSitesInspection": "784a0fe155777d8a8a8e4b8331fc8ade67b83e2afbfc4e6b4b133574c8b0aaeb",
+    "PreviewFlagReadDomainsInspection": "f95389051aa5adc8edfbfbd4719afd16ef2e5d9b32f51b63043c64768127cd37",
+    "PreviewFillModeDomainInspection": "c31929435c460bff22635677db588b50a504cd59f156980ba44ebfdf9bbea5fe",
+    "PreviewFlagWriteDomainsInspection": "3b707a178b07d2df35eb7a3ac7653b7c5fd0881ae485ad5b64a58b6807af0081"
+  },
+  "previous_modified_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "changed_writers": [
+    [
+      17228,
+      43674
+    ],
+    [
+      17233,
+      43196
+    ]
+  ],
+  "direct_fill_calls": [
+    56369,
+    56378,
+    56712
+  ],
+  "conditional_exclusions": {
+    "indirect_data": 224,
+    "CPU_stack": 151,
+    "stack_exchange": 1
+  },
+  "mode_accesses": {
+    "54378": [
+      "read",
+      1
+    ],
+    "56334": [
+      "write",
+      1
+    ],
+    "56682": [
+      "write",
+      1
+    ]
+  },
+  "indirect_store_sites": 97,
+  "incoming_modes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "assumptions": [
+    "Выбран один из исходных потоков моделей, указатели и индексы не повреждены",
+    "Каждая команда выполняется с установленным банковым контекстом и неизменённым кодом",
+    "Выполнены условия всех локальных областей записи, включая окно заливки и допустимые индексы цен",
+    "Выполнены контракты всех восьми внешних станционных помощников и их внутренних глифовых процедур",
+    "Заголовки, указатели и C23B не меняются неявным стеком, IRQ или иными неохваченными писателями",
+    "В обработчики не входят после подготовки указателя или после чтения заголовка"
+  ],
+  "left": {
+    "states": 123,
+    "minimum_low_zero_bits_at_exits": {
+      "53985": 5,
+      "54014": 5,
+      "54031": 5,
+      "54073": 5,
+      "54088": 8
+    }
+  },
+  "right": {
+    "states": 120,
+    "minimum_low_zero_bits_at_exits": {
+      "54186": 5,
+      "54214": 5,
+      "54230": 5,
+      "54270": 5,
+      "54284": 8
+    }
+  },
+  "rows": {
+    "states": 164,
+    "packed_updates": [
+      53775,
+      53800,
+      53803,
+      53812
+    ],
+    "offsets_from_twice_mode": {
+      "53858": 0,
+      "53860": 1,
+      "53763": 16,
+      "53765": 17,
+      "53868": 0,
+      "53872": 16,
+      "53876": 17
+    }
+  },
+  "passed": true,
+  "producer_sha256": "3f63207a05c0afc27ac4ee9ed66b4029ce53828c4911e7caa111fcf2383574b5",
+  "original_D3D_instructions": 4086,
+  "original_primitive_sources": 219,
+  "incoming_header_states": 3,
+  "explicit_and_stack_read_sites": 383,
+  "regular_mask_address_limit": 320,
+  "additional_addresses_excluded_under_contracts": 192,
+  "all_other_banks_IRQ_or_unregistered_entries_covered": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

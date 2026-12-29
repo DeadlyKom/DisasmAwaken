@@ -88,7 +88,7 @@ def inspect(*,vertical=False):
         source_comparison=[1325,653],cases=cases,branch_cases=dict(branches),
         axis='vertical' if vertical else 'horizontal',field_address=field,maximum_address=maximum,
         field_byte_values=list(range(256)),maximum_low_byte_values=list(range(256)),
-        adjacent_byte_role='FArchiveEngineScene.Unknown0B' if vertical else 'ViewColumn.High',
+        adjacent_byte_role='FArchiveEngineScene.VerticalGap' if vertical else 'ViewColumn.High',
         adjacent_byte_and_maximum_high_values=[0,255],increasing_full_low_byte_cartesian_domain=True,
         all_registers_including_T_R_I_IFF_IM_checked=True,exact_full_AF_formula=True,
         exact_CPU_write_sequence_checked=True,same_value_write_observer_control=True,

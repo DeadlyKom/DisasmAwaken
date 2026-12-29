@@ -8,7 +8,7 @@ FIELDS=(('AppendPointLow',1,'младший байт адреса AppendSecondCl
         ('ToBottomLow',1,'младший байт адреса ClipInsideToBottom.Entry'),
         ('ToBottomRLow',1,'младший байт адреса ClipInsideToBottomRight.Entry'),
         ('ToBottomLLow',1,'младший байт адреса ClipInsideToBottomLeft.Entry'),
-        ('SeenFlags',1,'отметки TL, TR, BL, BR в битах 3..0, биты 7..4 сохраняются, их самостоятельное назначение не установлено'))
+        ('SeenFlags',1,'отметки TL, TR, BL, BR в битах 3..0, перед многоугольником сбрасываются, при отсечении отрезка накапливаются'))
 TABLES=((17,0x6000,('ActionClipDispatchPrefix','Source/Action/Data/ClipDispatchPrefix.asm',0x6F00,0x6F08,'FClipDispatchPrefix',FIELDS,('Value',))),
         (19,0xC000,('ThreeDClipDispatchPrefix','Source/ThreeD/Data/ClipDispatchPrefix.asm',0xF00,0xF08,'FClipDispatchPrefix',FIELDS,('Value',))))
 

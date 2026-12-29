@@ -1,9 +1,10 @@
                 module ControlsObjectClearMasks
                 ; документация [координаты и значки объектов](../../../Docs/ControlsObjectProjection.md)
                 ; шаг шесть байтов общий с фазами рисунка, DrawRadar использует только первые две маски на всех трёх строках
-                ; [Загрузка при вылете](../../../Docs/ControlsObjectProjection.md#загрузка-всех-восьми-фаз-mmask) записывает все 48 байтов CONTROL в банк 1.
+                ; фаза p = X AND 7, общая маска LeftMask и RightMask равна #FFFF XOR (#E000 >> p)
+                ; [загрузка при вылете](../../../Docs/ControlsObjectProjection.md#загрузка-всех-восьми-фаз-mmask) записывает все 48 байтов CONTROL в банк 1.
                 ; документация [тот же шаг и чтения в SPACE](../../../Docs/ControlsObjectProjection.md#маски-и-указатели-в-раннем-space)
-                ; [Условные указатели](../../../Docs/ControlsObjectProjection.md#маски-очистки-как-условные-указатели), исходное назначение Unknown02..Unknown05 не установлено
+                ; [условные указатели](../../../Docs/ControlsObjectProjection.md#маски-очистки-как-условные-указатели), исходное назначение Unknown02..Unknown05 не установлено
                 assert $ == #E68D
                 ; -----------------------------------------
                 ; исходная физическая запись Phase00

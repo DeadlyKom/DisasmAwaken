@@ -150,7 +150,7 @@ def inspect_absolute_writers():
                   assembly_executed=False, native_execution=False)
     (reports/'OwnedCargoAbsoluteWritersInspection.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('Прямые LD: 50957 инструкций, пять писателей груза станции, два совпадения с IRQ другого образа.')
+    print(f'Прямые LD: {checked} инструкций, пять писателей груза станции, два совпадения с IRQ другого образа.')
 
 
 def inspect_initial_quantities():

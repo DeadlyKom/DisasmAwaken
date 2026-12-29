@@ -1,13 +1,13 @@
 {
   "passed": true,
   "method": "symbolic_original_insert_code_with_nondeterministic_key_signs",
-  "producer_sha256": "5681ba1be694375ec2c1df9e3c460779faffafc41e7ff32fa561513d6af03e34",
+  "producer_sha256": "9ff645d1e552a728a14502a5fe138fdf5e5a00c7497f9b63f7e01f5ca9d85f9c",
   "source": "Source/D3D/InsertPreviewQueue.asm",
-  "source_sha256": "0bbbdaedf4f852a4e60744d7c9c17e1e1dcc7ba811f1b15f448ae55b6daf74f7",
+  "source_sha256": "65577681a9c1873bd506a209cdd410a709166ca2450fed3b7e5465cb5ffdc7ff",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "structure_source": "Includes/Structs/Preview.inc",
-  "structure_source_sha256": "0ed6e913f71221fa8e04e88a231da392a7963bf633b51c5b9ba7ab1b9ac00509",
+  "structure_source_sha256": "3925618a5b266149979d31c4ea9e0c34d5701cfbd0fd75127bdc434c411e3fed",
   "decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
   "original_instructions_redecoded": 86,
   "profiles": [
@@ -2180,7 +2180,7 @@
       }
     ],
     "all_remaining_original_queue_data_writes_inside_initializer_or_insert": true,
-    "modified_code_registry_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+    "modified_code_registry_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
     "registered_mutable_absolute_store": {
       "region": "D3D",
       "writer": 56242,
@@ -2202,7 +2202,7 @@
       50682,
       50942
     ],
-    "projection_domain_report_sha256": "fef5b39c9efcdd00f6364cd6e67944db4fde201206e4e0242848fde73f8553b5",
+    "projection_domain_report_sha256": "0d8d44da643cef9d36a3cc53e5fa78de0ab61d16f4f04f9d9b63d3ec9d8bd74c",
     "reused_indirect_reports_sha256": {
       "Tools/Disasm/Reports/PreviewClipSeenFlagStoreDomainInspection.json": "c9ce3741764650398f1638104466c36af15349d24d4ba2bb81a0ede0db49b7f4",
       "Tools/Disasm/Reports/PreviewClipAppenderWritePagesInspection.json": "bd8db35518c1e49991e93fede849f777958d10619b9b2f6de143bec99ddf1249",
@@ -2214,22 +2214,22 @@
       "Tools/Disasm/Reports/PreviewPolygonWindowDomainInspection.json": "807a2a060c06e9396c47c0fc22a94c53217d8925bac992c3a7bdfec70a6c997b"
     },
     "reused_stack_reports_sha256": {
-      "PreviewAngleStackDomainsInspection.json": "fef5b39c9efcdd00f6364cd6e67944db4fde201206e4e0242848fde73f8553b5",
-      "PreviewClassifierStackDomainsInspection.json": "c8c31d0a31741128e8e7df04995a094f1fe8a2df9661028c6b2c3cb424c98d4d",
-      "PreviewClipArithmeticStackDomainsInspection.json": "f2c8387604ecb76a95865b9bd3bd965a992d1329b0df387ebe9849450764d2e0",
-      "PreviewClipCaseStackDomainsInspection.json": "f8b77df7a94f5fd7d991ca854d137c161e416af018da7ed5c13422baaa367dfb",
-      "PreviewClipDispatcherStackInspection.json": "d5d72cc30d774c467696e87eb524f7b78eaae80856d75835bede34f574c7666e",
-      "PreviewFaceTraversalStackInspection.json": "64a6e1dba05b9857c80fd9237ad7bee5a93297e09e78f85aca9e42f3d86eff20",
-      "PreviewFrameStackInspection.json": "351dd8665e244f85503d66335b1df4b48446c4a8bf3a658a7d05f3eed3362892",
-      "PreviewMatrixStackDomainsInspection.json": "141a8dd895c9c53f097c369b4b401c5e845750fec6249f33514ad9e767e47539",
-      "PreviewModelGroupStackInspection.json": "49224829333a0d0877b456624cfd0985f1bb83b2bb9d8b2c26beb62314a16fa1",
-      "PreviewPolygonClipStackInspection.json": "52b1e3397fb485d280fb1cc779033fdd7fce331fb24816ee40f4bc619b9d1c81",
-      "PreviewPriceStackInspection.json": "ce13903659f48cffe0641d857b91703b8a0983df9b2d1564bda1dd72e48ce764",
-      "PreviewQueueRenderStackInspection.json": "0d2c13c2cbdfa8305ef880e7de7ef696f62bdb46019eec9c1975ec71d13af70e",
-      "PreviewSetupStackDomainsInspection.json": "1de2e9f3a93de5aa5ae95deae9170f3d64880351c69f57aa82f1fad05dde6f00",
-      "PreviewTextCountStackInspection.json": "8f20c6fe87b7470e22fdd8da13c71b3df83b551ff84d0d6a202afc1aa599dfe6",
-      "PreviewTextPrintStackInspection.json": "26f16efb4f5c7b0a75570aeb4079d7ef9257e3b715b487ce0a3bf3090b2608a0",
-      "PreviewVertexProductStackDomainsInspection.json": "82ed829df50d5ba8f9f28889e95f5c67e474e23d5d070ce50c01b21751fc4442"
+      "PreviewAngleStackDomainsInspection.json": "0d8d44da643cef9d36a3cc53e5fa78de0ab61d16f4f04f9d9b63d3ec9d8bd74c",
+      "PreviewClassifierStackDomainsInspection.json": "5fd2772a3b77915403c5bfbd28546c99e601caeea072d665ae45ddc78ff20233",
+      "PreviewClipArithmeticStackDomainsInspection.json": "31e712ed4b7913a7d3db12a9f268809656fdace7aa0f7f391142673f213a2a6c",
+      "PreviewClipCaseStackDomainsInspection.json": "3f27c42e9b331d40eadfd4e961e8a9d3aba88b1b53d537d4491e6e16f7fe1892",
+      "PreviewClipDispatcherStackInspection.json": "aab28616dd5f9b8b4635fdab3c34848e42440eb45beeb108c9ef55f16a2126c1",
+      "PreviewFaceTraversalStackInspection.json": "7421bad0c040df1f67ae217e105dd781c88101f4125a9b4dfaf4fa57308d7d3e",
+      "PreviewFrameStackInspection.json": "10d39db5017d6e3aa624419f128d1971748a9b6c633d13d21d39713a3f8a3fb4",
+      "PreviewMatrixStackDomainsInspection.json": "8feb9f9abe64e000e246fa3c935e6084ca7206f3a2f84880061ea68cd220dfa5",
+      "PreviewModelGroupStackInspection.json": "fc50d0256cd4add8e9403079e701f120e82e93311b910cb1f940851122eb0ec3",
+      "PreviewPolygonClipStackInspection.json": "d757558d025873e4a8ad9cc4a41132174c98394cfe004bdca8b838361b3eb30f",
+      "PreviewPriceStackInspection.json": "1afd42f1c15c5315b4785f3ca5f028b3664332307f61ab215251be666fd15cb6",
+      "PreviewQueueRenderStackInspection.json": "16b0ec9972e430b4e9872c4eb73024c56f298f87103da8208b0e4450274b073f",
+      "PreviewSetupStackDomainsInspection.json": "76e837ae03f526df26a211ce759eb478735e34fc8985aceeccc7329e3dcf2eca",
+      "PreviewTextCountStackInspection.json": "2b6ecdc74bb24bb55723cda705348e7f739982fd828d31672af02caf8b6afc0f",
+      "PreviewTextPrintStackInspection.json": "53d0c1122a51877aaf7140ddceb04722bb65d6d81e8be18ce6baffe211ccef9a",
+      "PreviewVertexProductStackDomainsInspection.json": "174f073b087ed021b6b55200a00faed5d090303e2ca7c43d08c0c40316d574fa"
     },
     "analysis_helper_sha256": {
       "CheckPreviewStateDirectWriters.py": "beab69b7578aac556c65959ab9478976e0831c7bc77d84d2a1118eca0079000b",
@@ -5643,13 +5643,13 @@
           "Source/Station/ReturnLegacyMissionSelection.asm": "e74192db7c30787e4dd799de52bf9b3c73453f31cc8ab2999b3bf9aa98253ea7"
         },
         "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-        "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+        "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
         "original_pair_hex": "c9c9",
         "normal_game_entry_proved": false,
         "assembly_executed": false
       },
       "helper_sha256": {
-        "PreviewPolygonRowsFacts.py": "fd81b3c1a6156063e534a05b4e803376db4cfaa59c407841adeb4f04910eeb1a",
+        "PreviewPolygonRowsFacts.py": "64c2bf0b39f83a46113e026d24621104c119481dfbacd993da6fefe3774925ab",
         "PreviewClipPolygonFacts.py": "431a376a71609b26831b176fb7c94cacf5d664a1b8edafe946f8490b6d1ad1c4",
         "PreviewClipDispatchFacts.py": "e7c24afd5b7cf65e0126ab5dbce64c42e530af3d0e213174687a4a12c1618e8c"
       },
@@ -5667,13 +5667,259 @@
     "global_or_native_queue_preservation_proved": false,
     "CPU_execution": false
   },
+  "node_fields": {
+    "physical_nodes": 18,
+    "bytes_checked": 252,
+    "indirect_reads": 383,
+    "conditional_exclusions_before_refinement": 347,
+    "line_segments": [
+      {
+        "model": "Dominion",
+        "header": 61865,
+        "first": 70,
+        "second": 105
+      },
+      {
+        "model": "Dominion",
+        "header": 61878,
+        "first": 75,
+        "second": 100
+      },
+      {
+        "model": "Sofist",
+        "header": 62189,
+        "first": 30,
+        "second": 80
+      },
+      {
+        "model": "Sofist",
+        "header": 62217,
+        "first": 35,
+        "second": 85
+      }
+    ],
+    "line_vertex_bytes": [
+      50718,
+      50719,
+      50720,
+      50721,
+      50722,
+      50723,
+      50724,
+      50725,
+      50726,
+      50727,
+      50758,
+      50759,
+      50760,
+      50761,
+      50762,
+      50763,
+      50764,
+      50765,
+      50766,
+      50767,
+      50768,
+      50769,
+      50770,
+      50771,
+      50772,
+      50773,
+      50774,
+      50775,
+      50776,
+      50777,
+      50788,
+      50789,
+      50790,
+      50791,
+      50792,
+      50793,
+      50794,
+      50795,
+      50796,
+      50797
+    ],
+    "read_field_offsets": {
+      "60987": 1,
+      "60993": 10,
+      "60996": 11,
+      "61007": 12,
+      "61010": 13,
+      "61021": 0,
+      "61033": 1,
+      "61039": 10,
+      "61042": 11,
+      "61057": 12,
+      "61060": 13,
+      "61125": 0,
+      "61179": 1,
+      "61181": 2,
+      "61187": 3,
+      "61189": 4,
+      "61195": 5,
+      "61200": 6,
+      "61202": 7,
+      "61208": 8,
+      "61210": 9,
+      "61216": 10,
+      "61218": 11,
+      "61224": 12,
+      "61226": 13,
+      "61270": 0
+    },
+    "flag_readers": [
+      60987,
+      61033,
+      61179
+    ],
+    "link_writers": [
+      61089,
+      61104,
+      61110,
+      61128,
+      61131
+    ],
+    "packing_offsets_in_write_order": {
+      "61140": [
+        13,
+        12
+      ],
+      "61141": [
+        11,
+        10
+      ],
+      "61145": [
+        9,
+        8
+      ],
+      "61149": [
+        7,
+        6
+      ],
+      "61153": [
+        5,
+        4
+      ],
+      "61158": [
+        4,
+        3
+      ],
+      "61162": [
+        2,
+        1
+      ]
+    },
+    "flag_writer": 61162,
+    "flag_source": 52986,
+    "inherited_reports_sha256": {
+      "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+      "Functions": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+      "ModifiedCode": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+      "PreviewReadSitesInspection": "784a0fe155777d8a8a8e4b8331fc8ade67b83e2afbfc4e6b4b133574c8b0aaeb",
+      "PreviewFlagReadDomainsInspection": "f95389051aa5adc8edfbfbd4719afd16ef2e5d9b32f51b63043c64768127cd37",
+      "PreviewFillModeDomainInspection": "c31929435c460bff22635677db588b50a504cd59f156980ba44ebfdf9bbea5fe",
+      "PreviewFlagWriteDomainsInspection": "3b707a178b07d2df35eb7a3ac7653b7c5fd0881ae485ad5b64a58b6807af0081"
+    },
+    "helpers_sha256": {
+      "InspectPreviewClippedIXDomain.py": "548efa1f391b1cb5e5facc19b18fb954ae3c974517f99370da230eee7bcc1713",
+      "InspectPreviewMaskIndexFlow.py": "3f63207a05c0afc27ac4ee9ed66b4029ce53828c4911e7caa111fcf2383574b5",
+      "InspectPreviewQueueNodeReadDomains.py": "08725719e285b02cc977ae83fc52c8802152a26083c7b3baf8e2cec151cb3394",
+      "PreviewModelPrimitiveStreams.py": "dca35f929896a80dcac90c56527c0531d8c2e398cddf660b8d6d2979653d68bd"
+    },
+    "unmodified_polyline_indices_and_valid_stream_alignment_required": true,
+    "paired_register_frames_and_queue_integrity_required": true,
+    "includes_IRQ": false
+  },
+  "original_scene": {
+    "sources": {
+      "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+      "Functions": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+      "ModifiedCode": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+      "PreviewReadSitesInspection": "784a0fe155777d8a8a8e4b8331fc8ade67b83e2afbfc4e6b4b133574c8b0aaeb",
+      "PreviewFlagReadDomainsInspection": "f95389051aa5adc8edfbfbd4719afd16ef2e5d9b32f51b63043c64768127cd37",
+      "PreviewFillModeDomainInspection": "c31929435c460bff22635677db588b50a504cd59f156980ba44ebfdf9bbea5fe",
+      "PreviewFlagWriteDomainsInspection": "3b707a178b07d2df35eb7a3ac7653b7c5fd0881ae485ad5b64a58b6807af0081",
+      "disk": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "PreviewObjectPOPDomainInspection": "615b59860e8def07330fc7f62cf132f271b468742f556532f1f99f5ffd0f7840",
+      "PreviewBuiltFlagDomainInspection": "a9f3b14c5d032d0a7b7ab9cbac38ff003cf80bf7aee15f6c1e892763ed42d6e1"
+    },
+    "object": 52672,
+    "terminator": 52736,
+    "possible_counts": [
+      0,
+      1
+    ],
+    "states": 279,
+    "next_record_sites_before_or_at_insert": [
+      60612,
+      60630,
+      60648,
+      60689,
+      60707,
+      60712,
+      60843,
+      60894,
+      60900,
+      60955,
+      60961,
+      60964
+    ],
+    "first_insert_positions": [
+      60964,
+      60968,
+      60972,
+      60975,
+      60977,
+      61075,
+      61078,
+      61080,
+      61083,
+      61084,
+      61086,
+      61089,
+      61090,
+      61091,
+      61094,
+      61133,
+      61135,
+      61138,
+      61139,
+      61140,
+      61141,
+      61142,
+      61145,
+      61146,
+      61149,
+      61150,
+      61153,
+      61154,
+      61155,
+      61158,
+      61159,
+      61162,
+      61163
+    ],
+    "insertion_comparisons_executed": [],
+    "single_node_Flags": 50945,
+    "single_node_Flags_reader": 61179,
+    "catalog_Flags": [
+      0,
+      1
+    ],
+    "domain_is_upper_bound_not_all_states_reached": true,
+    "caller_supplies_original_words_and_aligned_model_pointer": true,
+    "renderer_header_and_queue_unchanged_by_external_writers_required": true,
+    "preconditions_of_stack_pointer_scale_and_transform_proofs_required": true,
+    "hardware_interrupts_included": false
+  },
   "live_Flags_domain_under_composition": [
     0,
     1,
     128,
     129
   ],
-  "built_flag_proof_sha256": "33297b832c1b2f5859816ee35c00ecb0371cb162165bd16091bef0022164c2b1",
+  "built_flag_proof_sha256": "a9f3b14c5d032d0a7b7ab9cbac38ff003cf80bf7aee15f6c1e892763ed42d6e1",
   "inherited_build_flags_code_stack_and_no_IRQ_conditions_required": true,
   "direct_entries_with_arbitrary_queues_or_other_writers_exhausted": false,
   "global_semantic_role_of_other_flag_bits_proved": false,

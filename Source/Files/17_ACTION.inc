@@ -132,7 +132,6 @@
                 include "../Action/Data/ClassHandlers.asm"
                 ent
                 assert $ == #0761
-                ; Unknown, код после 26 указателей классов
                 disp #6524
                 include "../Action/ReturnIgnoredRecordClass.asm"
                 ent
@@ -338,7 +337,6 @@
                 include "../Action/IgnoreKey.asm"
                 ent
                 assert $ == #1289
-                ; Unknown, остальные обработчики ещё не разобраны
                 disp #704C
                 include "../Action/RequestMissile0.asm"                         ; (0) жёсткий порядок продолжения RequestMissile0
                 include "../Action/CompleteMissileLaunch.asm"                   ; (1) жёсткий порядок продолжения RequestMissile0
@@ -362,24 +360,18 @@
                 include "../Action/SelectMissileStock.asm"
                 ent
                 assert $ == #1333
-                ; Unknown, остальные обработчики ещё не разобраны
-                ; Unknown, соседний диапазон сохраняется без классификации
-                ; Unknown, соседний диапазон сохраняется без классификации
                 disp #70F6
                 include "../Action/RequestHyperJump.asm"                        ; (0) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #13B3
-                ; Unknown, соседний диапазон сохраняется без классификации
                 disp #7176
                 include "../Action/PrepareHyperJumpRelay.asm"                   ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #1408
-                ; Unknown, соседний диапазон сохраняется без классификации
                 disp #4200
                 include "../Action/ReloadActionAfterHyperJump.asm"
                 ent
                 assert $ == #1462
-                ; Unknown, соседний диапазон сохраняется без классификации
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionHyperReload.md)
                 disp #425A
                 include "../Action/Data/HyperReloadFileKey.asm"
@@ -397,11 +389,7 @@
                 include "../Action/ToggleTargetRequest.asm"
                 ent
                 assert $ == #1554
-                ; Unknown, соседний диапазон сохраняется без классификации
-                ; Unknown, соседний диапазон сохраняется без классификации
-                ; Unknown, соседний диапазон сохраняется без классификации
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionTractorCollect.md)
-                ; Unknown, соседние байты не объявляются свободными
                 disp #7317
                 include "../Action/RequestAimOrCollectTarget.asm"
                 ent
@@ -418,7 +406,6 @@
                 include "../Action/CycleTargetOverlayMode.asm"
                 ent
                 assert $ == #16E0
-                ; Unknown, соседний диапазон сохраняется без классификации
                 disp #74A3
                 include "../Action/RequestBoost.asm"
                 ent
@@ -427,8 +414,6 @@
                 include "../Action/SelectFuelStock.asm"
                 ent
                 assert $ == #1741
-                ; Unknown, соседние байты вне доказанного входа IncreaseGaugeWord
-                ; Unknown, соседний диапазон сохраняется без классификации
                 disp #7504
                 include "../Action/AdvanceBoost.asm"
                 ent
@@ -437,8 +422,6 @@
                 include "../Action/ToggleFreeFlightMode.asm"
                 ent
                 assert $ == #17D1
-                ; Unknown, соседний диапазон сохраняется без классификации
-                ; Unknown, соседний диапазон сохраняется без классификации
                 disp #7594
                 include "../Action/EjectCargo.asm"
                 ent
@@ -451,7 +434,6 @@
                 include "../Action/RequestStationReturn.asm"
                 ent
                 assert $ == #1867
-                ; Unknown, соседний диапазон сохраняется без классификации
                 disp #762A
                 include "../Action/ToggleViewDirection.asm"
                 ent
@@ -488,7 +470,6 @@
                 include "../Action/RequestYPositive.asm"
                 ent
                 assert $ == #19D6
-                ; Unknown, соседние байты вне доказанного входа RequestYPositive
                 disp #7799
                 include "../Action/Data/SpawnTemplates.asm"
                 ent
@@ -533,11 +514,8 @@
                 ; начальное содержимое 81CC..8BFF, хвост строки 14 с байта 12 и строки 15..95 линейного буфера
                 incbin "../Action/Resources/InitialLinearBufferTail.bin"
                 assert $ == #2C00
-                ; Unknown, промежуток 8C00..90FF не классифицирован этим разбором
                 ; документация [физические ячейки проекции](../../Docs/ActionProjectedPointsData.md)
-                ; Unknown, соседняя рабочая память не классифицирована этой типизацией
                 ; документация [физические входные состояния](../../Docs/ActionRasterWorkData.md)
-                ; Unknown, соседнее состояние требует отдельного разбора
                 ; документация [таблицы и сохранённые промежутки](../../Docs/PolygonFillPhysicalData.md)
                 disp #8C00
                 include "../Action/Data/PolygonMasks/EvenLeft0.asm"
@@ -709,7 +687,6 @@
                 include "../Action/Data/RasterPoints.asm"
                 ent
                 assert $ == #2D2E
-                ; Unknown, соседнее состояние требует отдельного разбора
                 ; документация [таблицы и сохранённые промежутки](../../Docs/PolygonFillPhysicalData.md)
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionPolygonExtraMaskPairs.md)
                 disp #8D2E
@@ -720,7 +697,6 @@
                 include "../Action/Data/PolygonMasks/OddRight1.asm"
                 ent
                 assert $ == #2D3A
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionClippedLineWorkData.md)
                 disp #8D3A
                 include "../Action/Data/ClipLineHead.asm"
@@ -730,7 +706,6 @@
                 include "../Action/Data/PolygonMasks/OddLeft2.asm"
                 ent
                 assert $ == #2D4A
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionClippedLineWorkData.md)
                 disp #8D4A
                 include "../Action/Data/ClipLineTail.asm"
@@ -740,13 +715,11 @@
                 include "../Action/Data/RasterMode.asm"
                 ent
                 assert $ == #2D50
-                ; Unknown, соседнее состояние требует отдельного разбора
                 ; документация [таблицы и сохранённые промежутки](../../Docs/PolygonFillPhysicalData.md)
                 disp #8D50
                 include "../Action/Data/PolygonMasks/OddRight2.asm"
                 ent
                 assert $ == #2D5A
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionClippedLineWorkData.md)
                 disp #8D5A
                 include "../Action/Data/FaceGate.asm"
@@ -895,12 +868,10 @@
                 include "../Action/Data/SineTable.asm"
                 ent
                 assert $ == #3A00
-                ; Unknown, исходные байты после синусоиды ACTION
                 disp #9A00
                 include "../Action/Data/SignedRatioCodes.asm"
                 ent
                 assert $ == #3B00
-                ; Unknown, следующие 18 байтов вне таблицы кодов отношения
                 disp #9B00
                 include "../Action/Data/RenderBasis.asm"
                 ent
@@ -913,7 +884,6 @@
                 include "../Action/Data/WordRandomState.asm"
                 ent
                 assert $ == #3B19
-                ; Unknown, исходные байты после состояния генератора
                 disp #9B19
                 include "../Action/Data/AimPoint.asm"
                 ent
@@ -922,7 +892,6 @@
                 include "../Action/Data/MissileTargets.asm"
                 ent
                 assert $ == #3B1E
-                ; Unknown, соседние данные ещё не разобраны
                 disp #9B1E
                 include "../Action/Data/ComponentWork.asm"
                 ent
@@ -943,15 +912,12 @@
                 include "../Action/Data/GlyphIndicatorState.asm"
                 ent
                 assert $ == #3B8D
-                ; Unknown, исходная область после входов знаков
                 ; документация [физические входные состояния](../../Docs/ActionInputContextData.md)
-                ; Unknown, соседнее состояние требует отдельного разбора
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionRenderHeaderPhysicalData.md)
                 disp #9B8D
                 include "../Action/Data/RenderHeader.asm"
                 ent
                 assert $ == #3B8F
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
                 disp #9B8F
                 include "../Action/Data/RenderInputSnapshot.asm"
@@ -989,7 +955,6 @@
                 include "../Action/Data/ParameterSeeds.asm"
                 ent
                 assert $ == #3BC6
-                ; Unknown, соседнее состояние требует отдельного разбора
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionLocalContextPhysicalData.md)
                 disp #9BC6
                 include "../Action/Data/OtherContext.asm"
@@ -1021,7 +986,6 @@
                 include "../Action/Data/FlightTonnage.asm"
                 ent
                 assert $ == #3BD4
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionOwnedCargoPhysicalData.md)
                 disp #9BD4
                 include "../Action/Data/OwnedCargoRows.asm"
@@ -1031,12 +995,10 @@
                 include "../Action/Data/PreferredByteState.asm"
                 ent
                 assert $ == #3C12
-                ; Unknown, соседний ресурс ещё не разобран
                 disp #9C12
                 include "../Action/Data/MissileStock.asm"
                 ent
                 assert $ == #3C14
-                ; Unknown, соседние данные ещё не разобраны
                 disp #9C14
                 include "../Action/Data/ShipEquipment.asm"
                 ent
@@ -1045,7 +1007,6 @@
                 include "../Action/Data/SkimmerEquipment.asm"
                 ent
                 assert $ == #3C41
-                ; Unknown, соседние байты вне подтверждённой раскладки оборудования
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionNewsOrdersAndJumpCost.md)
                 disp #9C41
                 include "../Action/Data/NewsState.asm"
@@ -1055,14 +1016,14 @@
                 include "../Action/Data/DeliveryOrders.asm"
                 ent
                 assert $ == #3C88
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
                 disp #9C88
                 include "../Action/Data/TransitionCounter.asm"
                 ent
                 assert $ == #3C89
                 ; документация [раскладка SPEED и DALNO](../../Docs/ActionArchivedBodyContext.md)
-                ; исходный второй байт архивной пары SPEED, роль после переноса неизвестна
+                ; второй байт архивной пары SPEED, при вылете LDIR заменяет #64 байтом станции #9907 через #40CC
+                ; [возврат в станцию](../../Docs/SavedStateLayout.md#ненулевые-байты-при-гиперпереходе-и-стыковке), самостоятельная роль в полёте неизвестна
                 incbin "../Action/Resources/InitialArchivedSkimmerSpeed.bin"
                 assert $ == #3C8A
                 disp #9C8A
@@ -1077,8 +1038,6 @@
                 include "../Action/Data/KeyScanInputs.asm"
                 ent
                 assert $ == #3D82
-                ; Unknown, соседние данные ещё не разобраны
-                ; Unknown, соседние байты вне доказанной таблицы OBJECT3D
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionContextTail.md)
                 disp #9D82
                 include "../Action/Data/ContextControlPairs.asm"
@@ -1121,10 +1080,8 @@
                 include "../Action/Data/ObjectRecords.asm"
                 ent
                 assert $ == #4780
-                ; Unknown, соседнее состояние A780..A794 ещё не разобрано
-                ; документация [таблицы и сохранённые промежутки](../../Docs/ActionPanelPhysicalData.md)
-                ; Unknown, соседние байты не объявляются свободными
-                ; документация [таблицы и сохранённые промежутки](../../Docs/InterfaceEventAndSpecialRecord.md)
+                ; документация [раскладка панели PLAYER](../../Docs/ActionPanelPhysicalData.md)
+                ; документация [поля и прямые записи в префикс](../../Docs/InterfaceEventAndSpecialRecord.md#прямые-записи-в-префикс-player)
                 disp #A780
                 include "../Action/Data/SpecialRecordPrefix.asm"
                 ent
@@ -1240,7 +1197,6 @@
                 include "../Action/ComputePatchedVector.asm"
                 ent
                 assert $ == #4FF5
-                ; Unknown, соседние байты вне доказанного входа BuildObjectOffsetCoefficients
                 disp #AFF5
                 include "../Action/NegateOuterBasisRows.asm"
                 ent
@@ -1679,7 +1635,6 @@
                 ent
                 assert $ == #6F3B
                 ; документация [таблицы и сохранённые промежутки](../../Docs/PolygonFillPhysicalData.md)
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
                 disp #CF3B
                 include "../Action/Data/ClipTargetLowTail3.asm"
@@ -1713,12 +1668,10 @@
                 include "../Action/PolygonFillRows.asm"
                 ent
                 assert $ == #7268
-                ; Unknown, соседние байты вне доказанного входа PolygonFillRows
                 disp #D268
                 include "../Action/SelectPolygonRightEdge.asm"
                 ent
                 assert $ == #726B
-                ; Unknown, соседние байты вне доказанного входа SelectPolygonRightEdge
                 disp #D26B
                 include "../Action/WrapPolygonLeftEdge.asm"
                 ent
@@ -1727,8 +1680,6 @@
                 include "../Action/UpdatePolygonLeftEdge.asm"
                 ent
                 assert $ == #73A8
-                ; Unknown, соседние байты вне доказанного входа UpdatePolygonLeftEdge
-                ; Unknown, соседние байты вне доказанного входа UpdatePolygonRightEdge
                 disp #D3A8
                 include "../Action/WrapPolygonRightEdge.asm"
                 ent
@@ -1741,22 +1692,18 @@
                 include "../Action/SelectPolygonRowLimit.asm"                   ; (1) жёсткий порядок, общий хвост после (0)
                 ent
                 assert $ == #74F5
-                ; Unknown, соседние байты вне доказанного входа SelectPolygonRowLimit
                 disp #D4F5
                 include "../Action/SetShortNegativeRightStep.asm"
                 ent
                 assert $ == #7503
-                ; Unknown, соседние байты вне доказанного входа SetShortNegativeRightStep
                 disp #D503
                 include "../Action/WrapPolygonLeftTop.asm"
                 ent
                 assert $ == #750A
-                ; Unknown, соседние байты вне доказанного входа WrapPolygonLeftTop
                 disp #D50A
                 include "../Action/WrapPolygonRightTop.asm"
                 ent
                 assert $ == #750F
-                ; Unknown, соседние байты вне доказанного входа WrapPolygonRightTop
                 disp #D50F
                 include "../Action/ReturnPolygonFill.asm"
                 ent
@@ -1805,7 +1752,6 @@
                 include "../Action/ClassifyProjectedVertices.asm"
                 ent
                 assert $ == #7FB6
-                ; Unknown, соседние байты вне доказанного входа ClassifyProjectedVertices
                 disp #DFB6
                 include "../Action/CheckFaceOrientation.asm"
                 ent
@@ -2007,7 +1953,6 @@
                 include "../Action/ToggleTargetOverlay.asm"
                 ent
                 assert $ == #8B6E
-                ; Unknown, соседние байты вне доказанного входа ToggleTargetOverlay
                 disp #EB6E
                 include "../Action/Data/OverlayLine.asm"
                 ent
@@ -2152,8 +2097,6 @@
                 include "../Action/Data/AyStreamsFirst.asm"
                 ent
                 assert $ == #8DC1
-                ; Unknown, соседние байты вне пяти доказанных потоков
-                ; Unknown, соседние байты вне доказанных потоков назначения цели
                 disp #EDC1
                 include "../Action/Data/AyAntimissileStream.asm"
                 ent
@@ -2162,7 +2105,6 @@
                 include "../Action/Data/AyCaptureStreams.asm"
                 ent
                 assert $ == #8E34
-                ; Unknown, соседние байты вне доказанных потоков назначения цели
                 disp #EE34
                 include "../Action/Data/AyPairedAimStream.asm"
                 ent
@@ -2171,7 +2113,6 @@
                 include "../Action/Data/AyStreamsLater.asm"
                 ent
                 assert $ == #8F50
-                ; Unknown, соседние байты вне пяти доказанных потоков
                 disp #EF50
                 include "../Action/Data/ObjectStateHandlers.asm"
                 ent
@@ -2248,7 +2189,6 @@
                 include "../Action/CreateMissileFromCurrentLink.asm"
                 ent
                 assert $ == #9280
-                ; Unknown, соседние байты вне доказанного входа HandleLinkedPhaseState
                 disp #F280
                 include "../Action/Data/ClassSpawnValues.asm"
                 ent
@@ -2333,7 +2273,6 @@
                 include "../Action/StepIdleObjectOffset.asm"
                 ent
                 assert $ == #968E
-                ; Unknown, соседние байты вне доказанного входа StepIdleObjectOffset
                 disp #F68E
                 include "../Action/EnterRandomClassGate.asm"
                 ent
@@ -2378,11 +2317,12 @@
                 include "../Action/DispatchObjectState.asm"
                 ent
                 assert $ == #9866
-                ; конец кода и загрузка нулевого хвоста [сверка версий](../../Docs/ActionArchivedFileEnd.md)
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
+                ; исходный хвост банка 0 от #F866 до #FFFF занимает 1946 нулевых байтов
+                ; до слова заливки #FFDE границы промежутков задают 41 адрес обращения ROM при смещённом IY
+                ; [происхождение границ](../../Docs/ActionArchivedFileEnd.md#физическая-разметка-всего-хвоста)
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionPolygonFill.md)
                 ; для 12 адресов последующих промежутков проверен условный выбор регистра букв через ROM.
-                ; [Поля и условия чтения](../../Docs/ActionNoiseExit.md#фактическая-работа-двенадцати-операндов-rom).
+                ; [поля и условия чтения](../../Docs/ActionNoiseExit.md#фактическая-работа-двенадцати-операндов-rom).
                 ; Unknown, назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9866_9A21.bin"
                 assert $ == #9A21
@@ -2444,6 +2384,8 @@
                 incbin "../Resources/17_ACTION/Unclassified9D15_9D3D.bin"
                 assert $ == #9D3D
                 ; исходный байт #FD3D, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
+                ; при IY=#FD0D тот же байт задаёт регистр буквы, если в #FD0E установлен бит 3
+                ; при исходном нуле #FD0E сам обработчик прерывания этот бит не устанавливает
                 incbin "../Action/Resources/InitialNoiseIrqByteFD3D.bin"
                 assert $ == #9D3E
                 ; Unknown, назначения соседних байтов не установлены
@@ -2497,7 +2439,7 @@
                 incbin "../Action/Resources/InitialNoiseIrqByteFD9C.bin"
                 assert $ == #9D9D
                 ; два исходных нуля загружаются в #FD9D и #FD9E банка 0, назначение не установлено.
-                ; [Адреса при перезагрузке ACTION](../../Docs/ActionHyperReload.md#последний-байт-контекста-и-одноимённое-смещение-файла)
+                ; [адреса при перезагрузке ACTION](../../Docs/ActionHyperReload.md#последний-байт-контекста-и-одноимённое-смещение-файла)
                 incbin "../Resources/17_ACTION/Unclassified9D9D_9D9F.bin"
                 assert $ == #9D9F
                 ; исходный байт #FD9F, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
@@ -2641,7 +2583,7 @@
                 assert $ == #9F7F
                 ; неразобранный промежуток #FF7F..#FFDD банка 0 перед временным словом заливки
                 ; собственные PUSH и POP подготовленной заливки обращаются только к #FFDE..#FFDF
-                ; [Пределы временного стека](../../Docs/UnclassifiedRanges.md#промежуток-action-между-шумовым-irq-и-временным-стеком)
+                ; [пределы временного стека](../../Docs/UnclassifiedRanges.md#промежуток-action-между-шумовым-irq-и-временным-стеком)
                 incbin "../Resources/17_ACTION/Unclassified9F7F_9FDE.bin"
                 assert $ == #9FDE
                 disp #FFDE
@@ -2651,6 +2593,6 @@
                 ; последние 32 исходных байта #FFE0..#FFFF банка 0
                 ; вершина временного стека #FFE0 даёт поправку минус 32, PUSH пишет ниже вершины
                 ; при подстановке StateCode подтверждена выборка этих байтов как NOP
-                ; [Границы использования хвоста](../../Docs/ActionArchivedFileEnd.md#последние-32-байта-action)
+                ; [границы использования хвоста](../../Docs/ActionArchivedFileEnd.md#последние-32-байта-action)
                 incbin "../Action/Data/UnusedFinalTail.bin"
                 assert $ == #A000

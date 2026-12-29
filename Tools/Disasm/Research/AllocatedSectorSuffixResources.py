@@ -33,3 +33,41 @@ def check_mirrors(sources):
     # Исходный потребитель ищет подчёркивание, в копии LANG такого байта нет.
     assert b'_' not in sources[5][0x0F18:0x1000]
     return total
+
+
+def inspect_mirror_sector_boundaries(image, sources, entries):
+    """Проверяет границу совпадения и все вхождения в той же позиции сектора."""
+    sector_size = 256
+    assert len(image) % sector_size == 0
+    total = check_mirrors(sources)
+    matches = []
+    for slot, start, end, _, _ in RANGES:
+        if slot not in MIRROR_STARTS:
+            continue
+        entry = entries[slot]
+        assert entry['length'] == start and entry['allocated_length'] == end
+        base = entry['offset']
+        assert base % sector_size == 0
+        last = end - sector_size
+        phase = start - last
+        earlier = MIRROR_STARTS[slot] - phase
+        assert 0 <= earlier < last and earlier % sector_size == 0
+        last_sector = image[base + last:base + end]
+        earlier_sector = image[base + earlier:base + earlier + sector_size]
+        assert last_sector == sources[slot][last:end]
+        assert earlier_sector == sources[slot][earlier:earlier + sector_size]
+        tail = last_sector[phase:]
+        assert len(set(tail)) > 1
+        hits = [offset for offset in range(0, len(image), sector_size)
+                if image[offset + phase:offset + sector_size] == tail]
+        assert hits == [base + earlier, base + last]
+        equal_start = 1 + max((index for index in range(phase)
+                               if earlier_sector[index] != last_sector[index]), default=-1)
+        assert phase - equal_start == (3 if slot == 23 else 0)
+        matches.append(dict(slot=slot, file=entry['name'], earlier_file_sector=earlier,
+                            last_file_sector=last, disk_sector_hits=hits,
+                            equal_suffix_starts_at=equal_start, logical_end_phase=phase,
+                            matching_bytes_inside_logical_end=phase - equal_start,
+                            tail_bytes=len(tail)))
+    assert len(matches) == len(MIRROR_STARTS)
+    return dict(aligned_sectors_checked=len(image) // sector_size, tail_bytes=total, matches=matches)

@@ -3,6 +3,11 @@
     "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
     "bytes": 655360,
     "checked_streams": 35,
+    "checked_streams_by_depth": [
+      35,
+      1,
+      2
+    ],
     "direct": [
       {
         "stride": 16,
@@ -14,6 +19,10 @@
           "ff000000000000000000000000000000",
           "ff000000000000000000000000000000",
           "ff000000000000000000000000000000"
+        ],
+        "map_list_counts": [
+          0,
+          0
         ],
         "nonempty_marker_rows": []
       },
@@ -28,6 +37,10 @@
           "ff000000000000000000000000000000",
           "ff000000000000000000000000000000"
         ],
+        "map_list_counts": [
+          0,
+          0
+        ],
         "nonempty_marker_rows": []
       }
     ],
@@ -40,6 +53,11 @@
       "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
       "bytes": 195127,
       "checked_streams": 24,
+      "checked_streams_by_depth": [
+        24,
+        13,
+        0
+      ],
       "direct": [],
       "decoded": []
     },
@@ -49,6 +67,11 @@
       "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
       "bytes": 303253,
       "checked_streams": 20,
+      "checked_streams_by_depth": [
+        20,
+        0,
+        0
+      ],
       "direct": [
         {
           "stride": 16,
@@ -60,6 +83,10 @@
             "ff000000000000000000000000000000",
             "ff000000000000000000000000000000",
             "ff000000000000000000000000000000"
+          ],
+          "map_list_counts": [
+            0,
+            0
           ],
           "nonempty_marker_rows": []
         },
@@ -74,6 +101,10 @@
             "ff000000000000000000000000000000",
             "ff000000000000000000000000000000"
           ],
+          "map_list_counts": [
+            0,
+            0
+          ],
           "nonempty_marker_rows": []
         }
       ],
@@ -85,6 +116,11 @@
       "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
       "bytes": 655360,
       "checked_streams": 5,
+      "checked_streams_by_depth": [
+        5,
+        0,
+        0
+      ],
       "direct": [
         {
           "stride": 16,
@@ -97,6 +133,10 @@
             "ff000000000000000000000000000000",
             "ff000000000000000000000000000000"
           ],
+          "map_list_counts": [
+            0,
+            0
+          ],
           "nonempty_marker_rows": []
         }
       ],
@@ -108,6 +148,11 @@
       "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
       "bytes": 655360,
       "checked_streams": 3,
+      "checked_streams_by_depth": [
+        3,
+        0,
+        0
+      ],
       "direct": [],
       "decoded": []
     },
@@ -117,6 +162,11 @@
       "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
       "bytes": 655360,
       "checked_streams": 0,
+      "checked_streams_by_depth": [
+        0,
+        0,
+        0
+      ],
       "direct": [],
       "decoded": []
     },
@@ -126,6 +176,11 @@
       "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
       "bytes": 655360,
       "checked_streams": 0,
+      "checked_streams_by_depth": [
+        0,
+        0,
+        0
+      ],
       "direct": [],
       "decoded": []
     },
@@ -135,6 +190,11 @@
       "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
       "bytes": 655360,
       "checked_streams": 19,
+      "checked_streams_by_depth": [
+        19,
+        0,
+        0
+      ],
       "direct": [
         {
           "stride": 16,
@@ -147,6 +207,10 @@
             "ff000000000000000000000000000000",
             "ff000000000000000000000000000000"
           ],
+          "map_list_counts": [
+            0,
+            0
+          ],
           "nonempty_marker_rows": []
         }
       ],
@@ -158,6 +222,11 @@
       "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
       "bytes": 655360,
       "checked_streams": 16,
+      "checked_streams_by_depth": [
+        16,
+        0,
+        0
+      ],
       "direct": [],
       "decoded": []
     },
@@ -167,6 +236,11 @@
       "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
       "bytes": 67681,
       "checked_streams": 0,
+      "checked_streams_by_depth": [
+        0,
+        0,
+        0
+      ],
       "direct": [],
       "decoded": []
     },
@@ -176,6 +250,11 @@
       "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
       "bytes": 249623,
       "checked_streams": 0,
+      "checked_streams_by_depth": [
+        0,
+        0,
+        0
+      ],
       "direct": [],
       "decoded": []
     },
@@ -185,24 +264,31 @@
       "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
       "bytes": 265569,
       "checked_streams": 22,
+      "checked_streams_by_depth": [
+        22,
+        9,
+        0
+      ],
       "direct": [],
       "decoded": []
     }
   ],
   "equipment_end": 128,
-  "fixed_suffix": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+  "fixed_empty_map_list": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
   "ORDERS_NEWS_SPEED_DALNO_match_any_bytes": true,
   "controls": [
     {
       "stride": 16,
       "nonempty_markers": true,
       "variable_NEWS_SPEED_DALNO": true,
+      "either_map_list_can_hold_points": true,
       "truncated_suffix_rejected": true
     },
     {
       "stride": 17,
       "nonempty_markers": true,
       "variable_NEWS_SPEED_DALNO": true,
+      "either_map_list_can_hold_points": true,
       "truncated_suffix_rejected": true
     }
   ],

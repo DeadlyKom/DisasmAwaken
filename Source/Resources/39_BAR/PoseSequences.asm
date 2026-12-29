@@ -1095,10 +1095,13 @@ BlockDuck01:    FFighterPoseStep {
                     #3C                                                         ; Height, число строк
                 }
                 assert $ == #04DC
-                ; эта группа без указателя использует тот же кадр приседания, что DuckResume00 и BlockDuck00.
-                ; при завершении единственного шага заголовок выбирает Idle.
-                ; при исходных BAR, указателях и записях бойцов счётчик и селектор не выбирают её байты.
-                ; [Область чтения шагов](../../../Docs/FighterAssets.md#область-шагов-при-произвольной-смене-действия)
+                ; группа без указателя использует кадр приседания DuckResume00 и BlockDuck00
+                ; при завершении единственного шага заголовок выбирает Idle
+                ; группа не используется при выборе позы из исходной таблицы BAR
+                ; при сохранных записях бойцов продвижение кадров также обходит этот диапазон
+                ; в 1620 кадрах с исходным вводом обращений к обеим физическим копиям группы не было
+                ; [область чтения шагов](../../../Docs/FighterAssets.md#область-шагов-при-произвольной-смене-действия)
+                ; [наблюдение в кадровых циклах](../../../Docs/FighterAssets.md#группа-04dc-при-вводе-обоих-бойцов)
 Group04DC:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
@@ -1873,6 +1876,7 @@ AirPunchUp15:   FFighterPoseStep {
                 }
                 assert $ == #084C
                 ; действие #1D, удар рукой в прыжке по направлению стороны
+                ; при [переносе индекса](../../../Docs/FighterAssets.md#перенос-индекса-прыжка-в-удар) 16 из JumpUp в AirPunchUp этот заголовок задаёт задержку 12 и MoveX=0
 AirPunchFwd:    FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
@@ -2013,6 +2017,7 @@ AirPunchFwd11:  FFighterPoseStep {
                 }
                 assert $ == #08F8
                 ; действие #1E, удар рукой в прыжке против направления стороны
+                ; при переходе из JumpFwd в AirPunchFwd с индексом 12 отсюда читаются задержка 12 и MoveX=0
 AirPunchBack:   FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
@@ -2153,6 +2158,7 @@ AirPunchBack11: FFighterPoseStep {
                 }
                 assert $ == #09A4
                 ; действие #1F, удар ногой в прыжке без горизонтального смещения
+                ; при переходе из JumpBack в AirPunchBack с индексом 12 отсюда читаются задержка 16 и MoveX=0
 AirKickUp:      FFighterPoseHeader {
                     #10,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
@@ -2337,6 +2343,7 @@ AirKickUp15:    FFighterPoseStep {
                 }
                 assert $ == #0A88
                 ; действие #20, удар ногой в прыжке по направлению стороны
+                ; при переходе из JumpUp в AirKickUp с индексом 16 отсюда читаются задержка 12 и MoveX=0
 AirKickFwd:     FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
@@ -2477,6 +2484,7 @@ AirKickFwd11:   FFighterPoseStep {
                 }
                 assert $ == #0B34
                 ; действие #21, удар ногой в прыжке против направления стороны
+                ; при переходе из JumpFwd в AirKickFwd с индексом 12 отсюда читаются задержка 12 и MoveX=0
 AirKickBack:    FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
@@ -2617,6 +2625,7 @@ AirKickBack11:  FFighterPoseStep {
                 }
                 assert $ == #0BE0
                 ; действие #22, начальный кадр немедленного разворота
+                ; при переходе из JumpBack в AirKickBack с индексом 12 отсюда читаются задержка 1 и MoveX=0
 TurnBegin:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction

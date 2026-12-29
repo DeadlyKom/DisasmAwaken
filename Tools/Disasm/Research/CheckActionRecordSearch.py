@@ -120,7 +120,7 @@ def inspect_reusable_call_guards():
                 pc+=len(bytes.fromhex(current['hex']))
             found.append(dict(call=row['address'],path=owner['path'],sequence=sequence,
                               flags_preserving_intermediate_operations=expected[row['address']][:-1]))
-    assert {row['call'] for row in found}==set(expected) and checked==50957
+    assert {row['call'] for row in found}==set(expected) and checked==50959
     registry_bytes=(reports/'ModifiedCode.json').read_bytes()
     mutations=[]
     for row in json.loads(registry_bytes):
@@ -139,7 +139,7 @@ def inspect_reusable_call_guards():
         CPU_executed=False,assembly_executed=False,native_execution=False)
     (reports/'ActionRecordSearchCallerGuardsInspection.json').write_text(
         json.dumps(report,indent=2)+'\n',encoding='utf-8')
-    print('50957 инструкций, восемь прямых вызовов, все проверяют Z, зарегистрированных правок вызовов и проверок нет.')
+    print(f'{checked} инструкций, восемь прямых вызовов, все проверяют Z, зарегистрированных правок вызовов и проверок нет.')
     return report
 
 

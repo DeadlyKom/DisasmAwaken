@@ -1,6 +1,7 @@
                 module Controls
                 module RunTemporaryModule
                 ; документация [банки и ограничения входа](../../Docs/ControlsTemporaryModule.md)
+                ; наблюдение [исходная копия в штатном полёте](../../Docs/ControlsTemporaryModule.md#физическая-копия-при-штатном-вылете-и-возврате)
                 ; источники и приёмники [шести пересылок](../../Docs/ControlsTemporaryModule.md#шесть-пересылок-в-перенесённой-обёртке)
                 ; пары клавиш [проверенная область поиска входа](../../Docs/ControlsTemporaryModule.md#пары-клавиш-в-одном-проходе-сканера)
                 ; документация [работающий предшественник в авторском демо](../../Docs/ControlsAuthorDemoHyperJump.md)

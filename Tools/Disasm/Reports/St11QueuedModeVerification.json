@@ -1,0 +1,898 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "1897be7440bd849f22c3243856b60ab34071ceff06d0e32c113c25835edd558a",
+  "base_source_sha256": "f1e139feb0ccba7dd5ad6a054ce026a3c89dec0edfa1393ad85da811ff8a74c2",
+  "frames": 8,
+  "entry": 57376,
+  "queue_mode": 36765,
+  "live_mode": 39821,
+  "diagnostic_trials": 1024,
+  "prepared_records_and_log_tables": true,
+  "ordinary_flight_reachability_proved": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "cases": [
+    {
+      "station_Y": 65,
+      "phase0": 0,
+      "last_input_depth": 1300,
+      "instructions": 159014,
+      "segment": [
+        255,
+        126,
+        0,
+        94
+      ],
+      "last_two_nodes": [
+        36748,
+        36762
+      ],
+      "header_stored": [
+        1,
+        2
+      ],
+      "header_after_line": [
+        14,
+        242
+      ],
+      "header_popped": [
+        14,
+        242
+      ],
+      "pointer": 57803,
+      "matrix": [
+        [
+          127,
+          4,
+          2
+        ],
+        [
+          2,
+          2,
+          127
+        ],
+        [
+          0,
+          127,
+          2
+        ]
+      ],
+      "accesses": [
+        [
+          58530,
+          36765,
+          "w",
+          1
+        ],
+        [
+          58530,
+          36766,
+          "w",
+          2
+        ],
+        [
+          57021,
+          36765,
+          "r",
+          1
+        ],
+        [
+          57011,
+          36765,
+          "w",
+          14
+        ],
+        [
+          57013,
+          36766,
+          "r",
+          2
+        ],
+        [
+          57019,
+          36766,
+          "w",
+          242
+        ],
+        [
+          58554,
+          36765,
+          "r",
+          14
+        ],
+        [
+          58554,
+          36766,
+          "r",
+          242
+        ]
+      ],
+      "diagnostic": {
+        "general": [
+          [
+            127,
+            4,
+            2
+          ],
+          [
+            2,
+            2,
+            127
+          ],
+          [
+            0,
+            127,
+            2
+          ]
+        ],
+        "single_axis": [
+          [
+            127,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            127
+          ],
+          [
+            0,
+            127,
+            0
+          ]
+        ],
+        "trials": 256,
+        "same_parity_identical_except_two_mode_bytes": true,
+        "original_and_bit0_only_to_return": true
+      }
+    },
+    {
+      "station_Y": 65,
+      "phase0": 0,
+      "last_input_depth": 1900,
+      "instructions": 166596,
+      "segment": [
+        255,
+        126,
+        0,
+        94
+      ],
+      "last_two_nodes": [
+        36762,
+        36748
+      ],
+      "header_stored": [
+        1,
+        2
+      ],
+      "header_after_line": [
+        14,
+        242
+      ],
+      "header_popped": [
+        1,
+        2
+      ],
+      "pointer": 49216,
+      "matrix": [
+        [
+          127,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          127
+        ],
+        [
+          0,
+          127,
+          0
+        ]
+      ],
+      "accesses": [
+        [
+          58530,
+          36765,
+          "w",
+          1
+        ],
+        [
+          58530,
+          36766,
+          "w",
+          2
+        ],
+        [
+          58554,
+          36765,
+          "r",
+          1
+        ],
+        [
+          58554,
+          36766,
+          "r",
+          2
+        ],
+        [
+          57021,
+          36765,
+          "r",
+          1
+        ],
+        [
+          57011,
+          36765,
+          "w",
+          14
+        ],
+        [
+          57013,
+          36766,
+          "r",
+          2
+        ],
+        [
+          57019,
+          36766,
+          "w",
+          242
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "station_Y": 65,
+      "phase0": 23,
+      "last_input_depth": 1300,
+      "instructions": 158467,
+      "segment": [
+        255,
+        126,
+        0,
+        94
+      ],
+      "last_two_nodes": [
+        36748,
+        36762
+      ],
+      "header_stored": [
+        0,
+        2
+      ],
+      "header_after_line": [
+        15,
+        242
+      ],
+      "header_popped": [
+        15,
+        242
+      ],
+      "pointer": 57803,
+      "matrix": [
+        [
+          127,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          127
+        ],
+        [
+          0,
+          127,
+          0
+        ]
+      ],
+      "accesses": [
+        [
+          58530,
+          36765,
+          "w",
+          0
+        ],
+        [
+          58530,
+          36766,
+          "w",
+          2
+        ],
+        [
+          57021,
+          36765,
+          "r",
+          0
+        ],
+        [
+          57011,
+          36765,
+          "w",
+          15
+        ],
+        [
+          57013,
+          36766,
+          "r",
+          2
+        ],
+        [
+          57019,
+          36766,
+          "w",
+          242
+        ],
+        [
+          58554,
+          36765,
+          "r",
+          15
+        ],
+        [
+          58554,
+          36766,
+          "r",
+          242
+        ]
+      ],
+      "diagnostic": {
+        "general": [
+          [
+            127,
+            2,
+            2
+          ],
+          [
+            3,
+            189,
+            108
+          ],
+          [
+            2,
+            106,
+            69
+          ]
+        ],
+        "single_axis": [
+          [
+            127,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            127
+          ],
+          [
+            0,
+            127,
+            0
+          ]
+        ],
+        "trials": 256,
+        "same_parity_identical_except_two_mode_bytes": true,
+        "original_and_bit0_only_to_return": true
+      }
+    },
+    {
+      "station_Y": 65,
+      "phase0": 23,
+      "last_input_depth": 1900,
+      "instructions": 168348,
+      "segment": [
+        255,
+        126,
+        0,
+        94
+      ],
+      "last_two_nodes": [
+        36762,
+        36748
+      ],
+      "header_stored": [
+        0,
+        2
+      ],
+      "header_after_line": [
+        15,
+        242
+      ],
+      "header_popped": [
+        0,
+        2
+      ],
+      "pointer": 49216,
+      "matrix": [
+        [
+          127,
+          2,
+          2
+        ],
+        [
+          3,
+          189,
+          108
+        ],
+        [
+          2,
+          106,
+          69
+        ]
+      ],
+      "accesses": [
+        [
+          58530,
+          36765,
+          "w",
+          0
+        ],
+        [
+          58530,
+          36766,
+          "w",
+          2
+        ],
+        [
+          58554,
+          36765,
+          "r",
+          0
+        ],
+        [
+          58554,
+          36766,
+          "r",
+          2
+        ],
+        [
+          57021,
+          36765,
+          "r",
+          0
+        ],
+        [
+          57011,
+          36765,
+          "w",
+          15
+        ],
+        [
+          57013,
+          36766,
+          "r",
+          2
+        ],
+        [
+          57019,
+          36766,
+          "w",
+          242
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "station_Y": 66,
+      "phase0": 0,
+      "last_input_depth": 1300,
+      "instructions": 158740,
+      "segment": [
+        255,
+        127,
+        0,
+        95
+      ],
+      "last_two_nodes": [
+        36748,
+        36762
+      ],
+      "header_stored": [
+        1,
+        2
+      ],
+      "header_after_line": [
+        241,
+        2
+      ],
+      "header_popped": [
+        241,
+        2
+      ],
+      "pointer": 49216,
+      "matrix": [
+        [
+          127,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          127
+        ],
+        [
+          0,
+          127,
+          0
+        ]
+      ],
+      "accesses": [
+        [
+          58530,
+          36765,
+          "w",
+          1
+        ],
+        [
+          58530,
+          36766,
+          "w",
+          2
+        ],
+        [
+          57013,
+          36765,
+          "r",
+          1
+        ],
+        [
+          57019,
+          36765,
+          "w",
+          241
+        ],
+        [
+          58554,
+          36765,
+          "r",
+          241
+        ],
+        [
+          58554,
+          36766,
+          "r",
+          2
+        ]
+      ],
+      "diagnostic": {
+        "general": [
+          [
+            127,
+            4,
+            2
+          ],
+          [
+            2,
+            2,
+            127
+          ],
+          [
+            0,
+            127,
+            2
+          ]
+        ],
+        "single_axis": [
+          [
+            127,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            127
+          ],
+          [
+            0,
+            127,
+            0
+          ]
+        ],
+        "trials": 256,
+        "same_parity_identical_except_two_mode_bytes": true,
+        "original_and_bit0_only_to_return": true
+      }
+    },
+    {
+      "station_Y": 66,
+      "phase0": 0,
+      "last_input_depth": 1900,
+      "instructions": 156002,
+      "segment": [
+        255,
+        127,
+        0,
+        95
+      ],
+      "last_two_nodes": [
+        36762,
+        36748
+      ],
+      "header_stored": [
+        1,
+        2
+      ],
+      "header_after_line": [
+        241,
+        2
+      ],
+      "header_popped": [
+        1,
+        2
+      ],
+      "pointer": 49216,
+      "matrix": [
+        [
+          127,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          127
+        ],
+        [
+          0,
+          127,
+          0
+        ]
+      ],
+      "accesses": [
+        [
+          58530,
+          36765,
+          "w",
+          1
+        ],
+        [
+          58530,
+          36766,
+          "w",
+          2
+        ],
+        [
+          58554,
+          36765,
+          "r",
+          1
+        ],
+        [
+          58554,
+          36766,
+          "r",
+          2
+        ],
+        [
+          57013,
+          36765,
+          "r",
+          1
+        ],
+        [
+          57019,
+          36765,
+          "w",
+          241
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "station_Y": 66,
+      "phase0": 23,
+      "last_input_depth": 1300,
+      "instructions": 158724,
+      "segment": [
+        255,
+        127,
+        0,
+        95
+      ],
+      "last_two_nodes": [
+        36748,
+        36762
+      ],
+      "header_stored": [
+        0,
+        2
+      ],
+      "header_after_line": [
+        240,
+        2
+      ],
+      "header_popped": [
+        240,
+        2
+      ],
+      "pointer": 49216,
+      "matrix": [
+        [
+          127,
+          2,
+          2
+        ],
+        [
+          3,
+          189,
+          108
+        ],
+        [
+          2,
+          106,
+          69
+        ]
+      ],
+      "accesses": [
+        [
+          58530,
+          36765,
+          "w",
+          0
+        ],
+        [
+          58530,
+          36766,
+          "w",
+          2
+        ],
+        [
+          57013,
+          36765,
+          "r",
+          0
+        ],
+        [
+          57019,
+          36765,
+          "w",
+          240
+        ],
+        [
+          58554,
+          36765,
+          "r",
+          240
+        ],
+        [
+          58554,
+          36766,
+          "r",
+          2
+        ]
+      ],
+      "diagnostic": {
+        "general": [
+          [
+            127,
+            2,
+            2
+          ],
+          [
+            3,
+            189,
+            108
+          ],
+          [
+            2,
+            106,
+            69
+          ]
+        ],
+        "single_axis": [
+          [
+            127,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            127
+          ],
+          [
+            0,
+            127,
+            0
+          ]
+        ],
+        "trials": 256,
+        "same_parity_identical_except_two_mode_bytes": true,
+        "original_and_bit0_only_to_return": true
+      }
+    },
+    {
+      "station_Y": 66,
+      "phase0": 23,
+      "last_input_depth": 1900,
+      "instructions": 157754,
+      "segment": [
+        255,
+        127,
+        0,
+        95
+      ],
+      "last_two_nodes": [
+        36762,
+        36748
+      ],
+      "header_stored": [
+        0,
+        2
+      ],
+      "header_after_line": [
+        240,
+        2
+      ],
+      "header_popped": [
+        0,
+        2
+      ],
+      "pointer": 49216,
+      "matrix": [
+        [
+          127,
+          2,
+          2
+        ],
+        [
+          3,
+          189,
+          108
+        ],
+        [
+          2,
+          106,
+          69
+        ]
+      ],
+      "accesses": [
+        [
+          58530,
+          36765,
+          "w",
+          0
+        ],
+        [
+          58530,
+          36766,
+          "w",
+          2
+        ],
+        [
+          58554,
+          36765,
+          "r",
+          0
+        ],
+        [
+          58554,
+          36766,
+          "r",
+          2
+        ],
+        [
+          57013,
+          36765,
+          "r",
+          0
+        ],
+        [
+          57019,
+          36765,
+          "w",
+          240
+        ]
+      ],
+      "diagnostic": null
+    }
+  ]
+}

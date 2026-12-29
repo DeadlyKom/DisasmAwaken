@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "scope": [
+    58001,
+    58551
+  ],
+  "compared_pairs": 512,
+  "speed_period": 1024,
+  "speed_word_modulus": 65536,
+  "equal_RAM_except_input_speed": true,
+  "exact_write_sequences_equal": true,
+  "differing_register": "H'",
+  "H_alt_is_high_byte_of_arithmetic_shift_by_two": true,
+  "change_of_four_can_change_background": true,
+  "stopped_before_object_pass": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

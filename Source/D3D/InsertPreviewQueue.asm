@@ -26,6 +26,7 @@
                 ;   HL, DE, BC, AF, IX, IY, SP, ссылки очереди и новый физический узел, R
                 ; Note:
                 ;   если бит 7 хотя бы одного сравниваемого Flags установлен, берётся SecondInput, иначе ThirdResult
+                ;   при разных значениях бита 7 результат может зависеть от порядка вставки, [сравнение трёх узлов](../../Docs/PreviewQueue.md#поиск-позиции)
                 ;   биты 6..0 не выбирают ключ сравнения, при упаковке все восемь битов Flags сохраняются без маскирования
                 ;   OR перед сравнением обнуляет перенос при любом Flags, временные Z и P/V от этого OR не проверяются
                 ;   позиция выбирается только по S после SBC старыйКлюч, новыйКлюч, переполнение P/V не учитывается
@@ -42,7 +43,7 @@ Entry:          LD BC, (PreviewTransformState.ResultThird)
                 LD DE, (PreviewTransformState.InputSecond)
                 ; чтение младшего индекса головы очереди
                 LD A, (PreviewQueueState.Head)
-                ; проверка маркера пустой активной цепочки
+                ; проверка пустой цепочки, для [единственной модели](../../Docs/PreviewQueue.md#граница-очереди-в-исходной-сцене) обе проверки ключей пропускаются
                 CP PreviewQueueConst.EndMarker
                 JR Z, .InsertHead                                               ; переход, если Head равен 1, новая запись станет головой
 
@@ -183,7 +184,7 @@ Entry:          LD BC, (PreviewTransformState.ResultThird)
                 PUSH HL
                 ; чтение Flags и ModelOffset для двух первых байтов после Next
                 LD HL, (PreviewQueueState.Flags)
-                ; сохранение Flags и ModelOffset, итоговый SP равен адресу поля Flags
+                ; запись ModelOffset, затем [полного байта Flags](../../Docs/PreviewQueue.md#кто-читает-и-записывает-флаги-узла), итоговый SP указывает на Flags
                 PUSH HL
                 ; продолжение исходного обхода по ECAE после успешной вставки
                 JP D3D.BuildPreviewQueue.NextRecord

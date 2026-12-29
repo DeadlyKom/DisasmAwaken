@@ -11,21 +11,21 @@
     "profiles": [
       {
         "upper_bank": 0,
-        "isolated_CPU_operations": 3990,
-        "observed_reads": 1911,
-        "observed_writes": 1911
+        "isolated_CPU_operations": 4028,
+        "observed_reads": 1921,
+        "observed_writes": 1921
       },
       {
         "upper_bank": 1,
-        "isolated_CPU_operations": 3990,
-        "observed_reads": 86,
-        "observed_writes": 86
+        "isolated_CPU_operations": 4028,
+        "observed_reads": 96,
+        "observed_writes": 96
       },
       {
         "upper_bank": 2,
-        "isolated_CPU_operations": 3990,
-        "observed_reads": 74,
-        "observed_writes": 74
+        "isolated_CPU_operations": 4028,
+        "observed_reads": 93,
+        "observed_writes": 93
       }
     ]
   },
@@ -8125,7 +8125,7 @@
   ],
   "unclassified_ACTION_tail": {
     "bank": 0,
-    "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
     "ranges": [
       {
         "start": 63590,
@@ -8295,6 +8295,69 @@
     "bytes": 1871,
     "frame_boundary_values_match_disk": true,
     "accesses": []
+  },
+  "archived_eye_state": {
+    "bank": 2,
+    "addresses": [
+      39832,
+      39833,
+      39834,
+      39835,
+      39836,
+      39837,
+      39838,
+      39839,
+      39840
+    ],
+    "upper_aliases": [
+      56216,
+      56217,
+      56218,
+      56219,
+      56220,
+      56221,
+      56222,
+      56223,
+      56224
+    ],
+    "original_bytes": "000000000000000000",
+    "accesses": [],
+    "count_address": 26763,
+    "wide_counts_on_frame_entry": {
+      "4": 497
+    },
+    "wide_count_accesses": [
+      {
+        "access": "read",
+        "PC": 26762,
+        "count": 497
+      },
+      {
+        "access": "read",
+        "PC": 27070,
+        "count": 497
+      },
+      {
+        "access": "read",
+        "PC": 27169,
+        "count": 497
+      },
+      {
+        "access": "read",
+        "PC": 27425,
+        "count": 497
+      },
+      {
+        "access": "read",
+        "PC": 32178,
+        "count": 3
+      },
+      {
+        "access": "read",
+        "PC": 32417,
+        "count": 5
+      }
+    ]
   },
   "radar_clear_masks": {
     "bank": 1,

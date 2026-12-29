@@ -1,0 +1,594 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "f1e139feb0ccba7dd5ad6a054ce026a3c89dec0edfa1393ad85da811ff8a74c2",
+  "frames": 36,
+  "entry": 57376,
+  "model_offset": 8569,
+  "projection": [
+    "2a7f8510a5",
+    "2aff4400d2"
+  ],
+  "products": {
+    "right": 134396139,
+    "left": 135457194,
+    "bottom": -1058304
+  },
+  "masks": {
+    "8F18": "0F",
+    "8F19": "F0",
+    "8F39": "0F",
+    "8F3A": "F0",
+    "8F5A": "0F",
+    "8F5B": "F0",
+    "8F7B": "0F",
+    "8F7C": "F0",
+    "8F9C": "0F",
+    "8F9D": "F0",
+    "8FBD": "0F",
+    "8FBE": "F0",
+    "8FDE": "0F",
+    "8FDF": "F0",
+    "8FFF": "0E"
+  },
+  "prepared_records": true,
+  "prepared_log_tables": true,
+  "normal_flight_reachability_proven": false,
+  "interrupts": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "runs": [
+    {
+      "last": 0,
+      "phase1": 192,
+      "fill": 0,
+      "order": [
+        36608
+      ],
+      "frames": [
+        {
+          "steps": 39375,
+          "gap_bytes": "0ff0",
+          "gap_11": 15,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 39375,
+          "gap_bytes": "0000",
+          "gap_11": 0,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 0,
+      "phase1": 192,
+      "fill": 85,
+      "order": [
+        36608
+      ],
+      "frames": [
+        {
+          "steps": 39375,
+          "gap_bytes": "5aa5",
+          "gap_11": 90,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 39375,
+          "gap_bytes": "5555",
+          "gap_11": 85,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 0,
+      "phase1": 192,
+      "fill": 255,
+      "order": [
+        36608
+      ],
+      "frames": [
+        {
+          "steps": 39375,
+          "gap_bytes": "f00f",
+          "gap_11": 240,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 39375,
+          "gap_bytes": "ffff",
+          "gap_11": 255,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 0,
+      "fill": 0,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 81973,
+          "gap_bytes": "0000",
+          "gap_11": 0,
+          "tail": 0,
+          "raster_writes": 0
+        },
+        {
+          "steps": 81963,
+          "gap_bytes": "0000",
+          "gap_11": 0,
+          "tail": 0,
+          "raster_writes": 0
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 0,
+      "fill": 85,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 81973,
+          "gap_bytes": "5555",
+          "gap_11": 85,
+          "tail": 0,
+          "raster_writes": 0
+        },
+        {
+          "steps": 81963,
+          "gap_bytes": "5555",
+          "gap_11": 85,
+          "tail": 0,
+          "raster_writes": 0
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 0,
+      "fill": 255,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 81973,
+          "gap_bytes": "ffff",
+          "gap_11": 255,
+          "tail": 0,
+          "raster_writes": 0
+        },
+        {
+          "steps": 81963,
+          "gap_bytes": "ffff",
+          "gap_11": 255,
+          "tail": 0,
+          "raster_writes": 0
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 128,
+      "fill": 0,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 78006,
+          "gap_bytes": "0000",
+          "gap_11": 0,
+          "tail": 0,
+          "raster_writes": 0
+        },
+        {
+          "steps": 77996,
+          "gap_bytes": "0000",
+          "gap_11": 0,
+          "tail": 0,
+          "raster_writes": 0
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 128,
+      "fill": 85,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 78006,
+          "gap_bytes": "5555",
+          "gap_11": 85,
+          "tail": 0,
+          "raster_writes": 0
+        },
+        {
+          "steps": 77996,
+          "gap_bytes": "5555",
+          "gap_11": 85,
+          "tail": 0,
+          "raster_writes": 0
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 128,
+      "fill": 255,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 78006,
+          "gap_bytes": "ffff",
+          "gap_11": 255,
+          "tail": 0,
+          "raster_writes": 0
+        },
+        {
+          "steps": 77996,
+          "gap_bytes": "ffff",
+          "gap_11": 255,
+          "tail": 0,
+          "raster_writes": 0
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 192,
+      "fill": 0,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 78611,
+          "gap_bytes": "0ff0",
+          "gap_11": 15,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 78602,
+          "gap_bytes": "0000",
+          "gap_11": 0,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 192,
+      "fill": 85,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 78611,
+          "gap_bytes": "5aa5",
+          "gap_11": 90,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 78602,
+          "gap_bytes": "5555",
+          "gap_11": 85,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 4,
+      "phase1": 192,
+      "fill": 255,
+      "order": [
+        36650,
+        36636,
+        36622,
+        36608,
+        36664
+      ],
+      "frames": [
+        {
+          "steps": 78611,
+          "gap_bytes": "f00f",
+          "gap_11": 240,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 78602,
+          "gap_bytes": "ffff",
+          "gap_11": 255,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 11,
+      "phase1": 192,
+      "fill": 0,
+      "order": [
+        36748,
+        36734,
+        36720,
+        36706,
+        36692,
+        36678,
+        36664,
+        36650,
+        36636,
+        36622,
+        36608,
+        36762
+      ],
+      "frames": [
+        {
+          "steps": 147259,
+          "gap_bytes": "0ff0",
+          "gap_11": 15,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 147253,
+          "gap_bytes": "0000",
+          "gap_11": 0,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 11,
+      "phase1": 192,
+      "fill": 85,
+      "order": [
+        36748,
+        36734,
+        36720,
+        36706,
+        36692,
+        36678,
+        36664,
+        36650,
+        36636,
+        36622,
+        36608,
+        36762
+      ],
+      "frames": [
+        {
+          "steps": 147259,
+          "gap_bytes": "5aa5",
+          "gap_11": 90,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 147253,
+          "gap_bytes": "5555",
+          "gap_11": 85,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 11,
+      "phase1": 192,
+      "fill": 255,
+      "order": [
+        36748,
+        36734,
+        36720,
+        36706,
+        36692,
+        36678,
+        36664,
+        36650,
+        36636,
+        36622,
+        36608,
+        36762
+      ],
+      "frames": [
+        {
+          "steps": 147259,
+          "gap_bytes": "f00f",
+          "gap_11": 240,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 147253,
+          "gap_bytes": "ffff",
+          "gap_11": 255,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 17,
+      "phase1": 192,
+      "fill": 0,
+      "order": [
+        36832,
+        36818,
+        36804,
+        36790,
+        36776,
+        36762,
+        36748,
+        36734,
+        36720,
+        36706,
+        36692,
+        36678,
+        36664,
+        36650,
+        36636,
+        36622,
+        36608,
+        36846
+      ],
+      "frames": [
+        {
+          "steps": 205328,
+          "gap_bytes": "0ff0",
+          "gap_11": 15,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 205321,
+          "gap_bytes": "0000",
+          "gap_11": 0,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 17,
+      "phase1": 192,
+      "fill": 85,
+      "order": [
+        36832,
+        36818,
+        36804,
+        36790,
+        36776,
+        36762,
+        36748,
+        36734,
+        36720,
+        36706,
+        36692,
+        36678,
+        36664,
+        36650,
+        36636,
+        36622,
+        36608,
+        36846
+      ],
+      "frames": [
+        {
+          "steps": 205328,
+          "gap_bytes": "5aa5",
+          "gap_11": 90,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 205321,
+          "gap_bytes": "5555",
+          "gap_11": 85,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    },
+    {
+      "last": 17,
+      "phase1": 192,
+      "fill": 255,
+      "order": [
+        36832,
+        36818,
+        36804,
+        36790,
+        36776,
+        36762,
+        36748,
+        36734,
+        36720,
+        36706,
+        36692,
+        36678,
+        36664,
+        36650,
+        36636,
+        36622,
+        36608,
+        36846
+      ],
+      "frames": [
+        {
+          "steps": 205328,
+          "gap_bytes": "f00f",
+          "gap_11": 240,
+          "tail": 14,
+          "raster_writes": 15
+        },
+        {
+          "steps": 205321,
+          "gap_bytes": "ffff",
+          "gap_11": 255,
+          "tail": 0,
+          "raster_writes": 15
+        }
+      ]
+    }
+  ]
+}

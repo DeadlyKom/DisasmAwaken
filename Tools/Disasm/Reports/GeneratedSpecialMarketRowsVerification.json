@@ -1,0 +1,308 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 18,
+  "skipped_rule_addresses": [
+    38135,
+    38136,
+    38137,
+    38223,
+    38225,
+    38227,
+    38228
+  ],
+  "outcomes": [
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 27,
+      "event": 9,
+      "generated_price": 230,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 0,
+      "final_cargo": 1,
+      "final_credits": 1770
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 27,
+      "event": 10,
+      "generated_price": 230,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 1,
+      "final_cargo": 2,
+      "final_credits": 2230
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 27,
+      "event": 11,
+      "generated_price": 230,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 3,
+      "final_cargo": 0,
+      "final_credits": 2690
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 28,
+      "event": 9,
+      "generated_price": 240,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 0,
+      "final_cargo": 1,
+      "final_credits": 1760
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 28,
+      "event": 10,
+      "generated_price": 240,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 1,
+      "final_cargo": 2,
+      "final_credits": 2240
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 28,
+      "event": 11,
+      "generated_price": 240,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 3,
+      "final_cargo": 0,
+      "final_credits": 2720
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 29,
+      "event": 9,
+      "generated_price": 250,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 0,
+      "final_cargo": 1,
+      "final_credits": 1750
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 29,
+      "event": 10,
+      "generated_price": 250,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 1,
+      "final_cargo": 2,
+      "final_credits": 2250
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        0
+      ],
+      "row": 29,
+      "event": 11,
+      "generated_price": 250,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 3,
+      "final_cargo": 0,
+      "final_credits": 2750
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 27,
+      "event": 9,
+      "generated_price": 230,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 0,
+      "final_cargo": 1,
+      "final_credits": 1770
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 27,
+      "event": 10,
+      "generated_price": 230,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 1,
+      "final_cargo": 2,
+      "final_credits": 2230
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 27,
+      "event": 11,
+      "generated_price": 230,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 3,
+      "final_cargo": 0,
+      "final_credits": 2690
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 28,
+      "event": 9,
+      "generated_price": 240,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 0,
+      "final_cargo": 1,
+      "final_credits": 1760
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 28,
+      "event": 10,
+      "generated_price": 240,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 1,
+      "final_cargo": 2,
+      "final_credits": 2240
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 28,
+      "event": 11,
+      "generated_price": 240,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 3,
+      "final_cargo": 0,
+      "final_credits": 2720
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 29,
+      "event": 9,
+      "generated_price": 250,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 0,
+      "final_cargo": 1,
+      "final_credits": 1750
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 29,
+      "event": 10,
+      "generated_price": 250,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 1,
+      "final_cargo": 2,
+      "final_credits": 2250
+    },
+    {
+      "key": [
+        19256,
+        17658,
+        1
+      ],
+      "row": 29,
+      "event": 11,
+      "generated_price": 250,
+      "actual_price_readers": [
+        50411
+      ],
+      "final_market_quantity": 3,
+      "final_cargo": 0,
+      "final_credits": 2750
+    }
+  ],
+  "original_markets_and_LANG_executed": true,
+  "actual_mouse_selection_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

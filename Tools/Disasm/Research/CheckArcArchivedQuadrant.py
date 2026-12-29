@@ -1,5 +1,6 @@
 """Происхождение снимка RDS и четыре управляющих бита ранней дуги STARHIDE."""
 from hashlib import sha256
+from itertools import product
 import json
 import re
 from zipfile import ZipFile
@@ -15,6 +16,7 @@ from CheckMusic import PC, SP, Simulator, get_registers
 from CheckMapCharacterTextIdentity import constant_HL_candidates
 from InspectActionRecordByte11Accesses import constant_pair_candidates
 from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+from skoolkit.simutils import A, B, C, D, E, F, H, L, R, T, xA, xF
 
 
 def match_readers(hits, old, current, origin):
@@ -111,8 +113,91 @@ def check_starhide_quadrant(current):
                 full_arc_rasterizer_executed=False, current_high_bit_use_proved=False)
 
 
+def compare_arc_clip_bodies(starhide, controls, code):
+    origin = 0xC000
+    current_start, historical_start = 0xD25E, 0xE21A
+    stop, relocation = 0xD314, 0xD25E - 0xE21A
+    field_remap = {0xE125: 0xD181, 0xE126: 0xD182}
+    entry_remap = {0xE447: 0xD485}
+
+    def current_entry(earlier):
+        return entry_remap.get(earlier, earlier + relocation)
+
+    changes = []
+    pc = current_start
+    while pc < stop:
+        row = code[pc]
+        raw = bytes.fromhex(row['hex'])
+        assert controls[pc - origin:pc - origin + len(raw)] == raw
+        historical_pc = pc - relocation
+        earlier = starhide[historical_pc - origin:historical_pc - origin + len(raw)]
+        if raw != earlier:
+            if pc == 0xD30C:
+                assert raw == b'\x26\xC3' and earlier == b'\x26\xEE'
+                changes.append(dict(pc=pc, role='square_page', old=0xEE, current=0xC3))
+            else:
+                assert len(raw) >= 3 and raw[:-2] == earlier[:-2]
+                old = int.from_bytes(earlier[-2:], 'little')
+                new = int.from_bytes(raw[-2:], 'little')
+                if row['operation'].startswith(('JP ', 'CALL ')):
+                    assert new == current_entry(old), (hex(pc), hex(old), hex(new))
+                    role = 'entry'
+                else:
+                    assert row['operation'].startswith('LD (#') and field_remap[old] == new
+                    role = 'workspace'
+                changes.append(dict(pc=pc, role=role, old=old, current=new))
+        pc += len(raw)
+    assert pc == stop
+    assert starhide[0x2E00:0x3000] == controls[0x0300:0x0500]
+
+    old_memory = bytearray(bytes(origin) + starhide)
+    new_memory = bytearray(bytes(origin) + controls)
+    cases = 0
+    exits = set()
+    return_pc = 0x3FFF
+    historical_targets = {0xE2D0, 0xE3A0, 0xE306, 0xE2FC, 0xE396,
+                          0xE447, 0xE352, 0xE3CA, 0xE348, 0xE3C0}
+    for x, y, radius, flag in product(
+            (0, 1, 47, 48, 119, 120, 121, 240, 248, 255),
+            (0, 1, 47, 48, 49, 119, 120, 248, 255),
+            (9, 0x28, 0x78, 0xF0, 0xFF), (0, 4, 8, 12)):
+        contexts = []
+        for memory, start, work, targets in (
+                (old_memory, historical_start, 0xE125, historical_targets | {return_pc}),
+                (new_memory, current_start, 0xD181, {current_entry(pc) for pc in historical_targets} | {return_pc})):
+            memory[work:work + 2] = bytes((y, x))
+            memory[0xBFFE:0xC000] = b'\xFF\x3F'
+            cpu = Simulator(memory)
+            cpu.registers[:] = get_registers(dict(PC=start, SP=0xBFFE, BC=x << 8 | y,
+                                                  DE=radius << 8 | flag, AF=0x1554), None, False)
+            for _ in range(120):
+                if cpu.registers[PC] in targets:
+                    break
+                cpu.run()
+            assert cpu.registers[PC] in targets
+            contexts.append((cpu.registers, tuple(memory[work:work + 2])))
+        old_regs, old_work = contexts[0]
+        new_regs, new_work = contexts[1]
+        expected_pc = return_pc if old_regs[PC] == return_pc else current_entry(old_regs[PC])
+        assert new_regs[PC] == expected_pc and old_work == new_work
+        assert all(old_regs[index] == new_regs[index] for index in (A, F, B, C, D, E, H, L, SP, R, T, xA, xF))
+        exits.add(expected_pc)
+        cases += 1
+    assert exits == {current_entry(pc) for pc in historical_targets} | {return_pc}, sorted(exits)
+    return dict(historical_start=historical_start, current_start=current_start, bytes=stop - current_start,
+                operand_relocations=changes, square_table_bytes=512, paired_profiles=cases,
+                current_exits=sorted(exits), downstream_raster_executed=False)
+
+
 def compare_projection_flag_lineage(disk):
     directory = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    map_data = payload(7)
+    workspace_pattern = re.compile(
+        re.escape(map_data[0x1F98:0x1FAB]) + rb'(.{24})' + re.escape(map_data[0x1FC3:0x1FD0]), re.S)
+    altered_workspace = bytes(range(0x80, 0x98))
+    test = map_data[0x1F98:0x1FAB] + altered_workspace + map_data[0x1FC3:0x1FD0]
+    assert workspace_pattern.fullmatch(test)[1] == altered_workspace
+    assert not workspace_pattern.search(test[1:])
     patterns = {
         'write_depth_flags': re.compile(
             rb'\xC5\x79\x90\xC1\x38.\x28.\xC3..\xCB\xD0\xC3..'
@@ -128,6 +213,7 @@ def compare_projection_flag_lineage(disk):
             images.extend((name, archive.read(name)) for name in archive.namelist()
                           if name.lower().endswith(('.scl', '.trd')))
     rows = []
+    workspaces = []
     stream_count = 0
     for name, image in images:
         streams = list(iter_packed_streams(image))
@@ -135,6 +221,19 @@ def compare_projection_flag_lineage(disk):
         for offset, codec, data in [(None, None, image), *streams]:
             matches = {kind: [match.start() for match in pattern.finditer(data)]
                        for kind, pattern in patterns.items()}
+            for match in workspace_pattern.finditer(data):
+                start = match.start(1)
+                assert len(matches['map_sign_writer']) == 1
+                producer = matches['map_sign_writer'][0]
+                assert start - producer == 0x1FAB - 0x93
+                write_target = int.from_bytes(data[producer + 12:producer + 14], 'little')
+                dispatcher = int.from_bytes(data[producer + 15:producer + 17], 'little')
+                assert write_target == 0xDFAD and dispatcher == 0xDFC3
+                assert match[1] == ORIGINAL
+                workspaces.append(dict(member=name, packed_offset=offset, workspace_offset=start,
+                    workspace_hex=match[1].hex(), quadrant_code=match[1][2],
+                    sign_producer_offset=producer, quadrant_destination=write_target,
+                    dispatcher_target=dispatcher))
             if any(matches.values()):
                 rows.append(dict(member=name, packed_offset=offset, codec=codec, matches=matches))
     assert len(images) == 12 and stream_count == 144
@@ -147,9 +246,11 @@ def compare_projection_flag_lineage(disk):
     }
     assert all(bool(item['matches']['write_depth_flags']) == bool(item['matches']['read_depth_flags'])
                for item in rows)
+    assert [(row['member'], row['packed_offset'], row['workspace_offset']) for row in workspaces] == [
+        ('original.trd', None, 0x25CAB), ('AWAK_SDC.SCL', None, 0x13D3C), ('awk6.trd', None, 0x808AB)]
 
     starhide, _ = read_space_entry(directory / 'ArchiveAwakenSpace.zip', b'STARHIDEC')
-    controls, map_data = payload(22), payload(7)
+    controls = payload(22)
     old_write = bytearray(starhide[0x20AB:0x20C3])
     assert old_write[9:11] == b'\x7B\xE0' and old_write[14:16] == b'\xC1\xE0'
     old_write[9:11] = b'\xD7\xD0'
@@ -186,9 +287,11 @@ def compare_projection_flag_lineage(disk):
     assert not any(pattern.search(map_data) for key, pattern in patterns.items() if key != 'map_sign_writer')
     assert patterns['map_sign_writer'].search(map_data).start() == 0x93
     return dict(images_checked=len(images), decoded_streams=stream_count, signature_matches=rows,
+                initial_workspace_matches=workspaces, workspace_control_replaces_all_24_bytes=True,
                 current_controls_slot=22, controls_equal_comparison_bytes=len(old_write),
                 controls_absolute_operand_relocations=[0xD110, 0xD115],
                 controls_identical_clip_dispatch_bytes=0x24,
+                full_clip_comparison=compare_arc_clip_bodies(starhide, controls, code),
                 controls_bit_writers=[0xD112, 0xD11B], controls_bit_readers=[0xD267, 0xD261],
                 controls_runtime_flag_address=0xD17F,
                 controls_runtime_flag_writers=[0xCF6B, 0xD045],

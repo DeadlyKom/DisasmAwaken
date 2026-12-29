@@ -1,7 +1,65 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "original_instructions_checked": 50957,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+  "registered_component_writers_match_absolute_overlaps": true,
+  "reset_row_in_bank4": {
+    "sequence": [
+      {
+        "address": 32324,
+        "operation": "LD A,#14",
+        "hex": "3e14",
+        "slot": 4,
+        "offset": 8432
+      },
+      {
+        "address": 32326,
+        "operation": "CALL #6396",
+        "hex": "cd9663",
+        "slot": 4,
+        "offset": 8434
+      },
+      {
+        "address": 32329,
+        "operation": "XOR A",
+        "hex": "af",
+        "slot": 4,
+        "offset": 8437
+      },
+      {
+        "address": 32330,
+        "operation": "LD (#E146),A",
+        "hex": "3246e1",
+        "slot": 4,
+        "offset": 8438
+      },
+      {
+        "address": 32333,
+        "operation": "LD A,#10",
+        "hex": "3e10",
+        "slot": 4,
+        "offset": 8441
+      },
+      {
+        "address": 32335,
+        "operation": "CALL #6396",
+        "hex": "cd9663",
+        "slot": 4,
+        "offset": 8443
+      },
+      {
+        "address": 32338,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 8446
+      }
+    ],
+    "written_value": 0,
+    "base_written": false
+  },
+  "original_instructions_checked": 50959,
   "absolute_store_writers": [
     {
       "region": "Text",
@@ -177,6 +235,23 @@
       "writer_bank": 5,
       "writer_slot": 4,
       "writer_offset": 7447,
+      "target_offset": 8518,
+      "target_path": "Source/D3D/SetupPreviewModel.asm"
+    },
+    {
+      "region": "Station",
+      "writer": 32330,
+      "target": 57670,
+      "target_instruction": 57669,
+      "size": 1,
+      "target_operation": "LD A,#00",
+      "path": "Source/Station/ResetShipPanelSelection.asm",
+      "target_region": "D3D",
+      "target_bank": 4,
+      "target_slot": 6,
+      "writer_bank": 5,
+      "writer_slot": 4,
+      "writer_offset": 8438,
       "target_offset": 8518,
       "target_path": "Source/D3D/SetupPreviewModel.asm"
     }

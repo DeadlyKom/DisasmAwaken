@@ -6,6 +6,7 @@
 """
 from collections import Counter
 from copy import deepcopy
+import argparse
 import contextlib
 from hashlib import sha256
 import io
@@ -49,8 +50,9 @@ def verify_preview_watch_controls(basic, addresses):
                 other_bank_excluded=True, all_RAM_preserved=True, isolated_opcodes_not_ROM_procedures=True)
 
 
-def inspect(*, open_preview=False, scroll_description=False):
+def inspect(*, open_preview=False, scroll_description=False, watch_catalogue_speed=False):
     assert not scroll_description or open_preview
+    assert not watch_catalogue_speed or scroll_description
     reports = ROOT / 'Tools/Disasm/Reports'
     basic_path = 'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom'
     dos_path = 'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom'
@@ -76,6 +78,28 @@ def inspect(*, open_preview=False, scroll_description=False):
     assert len(primitive_headers) == 223
     watched = frozenset(range(0xC000, 0xC200)) | primitive_headers
     watch_controls = verify_preview_watch_controls(basic, watched) if open_preview else None
+    speed_models = {}
+    speed_frames = []
+    transport_table = range(0x9802, 0x9839)
+    if watch_catalogue_speed:
+        catalogue = json.loads((reports / 'PrintedTransportSpeedVerification.json').read_bytes())
+        assert catalogue['passed'] and catalogue['disk_sha256'] == manifest['sha256']
+        assert catalogue['d3d_sha256'] == sha256(d3d).hexdigest()
+        for model in catalogue['models']:
+            digits = model['digit_addresses']
+            assert bytes(d3d[address - 0xC000] for address in digits) == str(model['literal']).encode('ascii')
+            for address in digits:
+                assert address not in speed_models
+                speed_models[address] = model['selector'], model['index']
+        watched |= speed_models.keys() | set(transport_table)
+
+    def observe_speed(stage, accesses):
+        counts = Counter((mode, address, pc) for mode, address, pc in accesses
+                         if address in speed_models or address in transport_table)
+        speed_frames.append(dict(stage=stage, accesses=[
+            dict(operation=mode, address=address, PC=pc, count=count)
+            for (mode, address, pc), count in sorted(counts.items())
+        ]))
     toggle_writers = {}
     flow_bytes = (reports/'ControlFlow.json').read_bytes()
     functions_bytes=(reports/'Functions.json').read_bytes()
@@ -302,9 +326,12 @@ def inspect(*, open_preview=False, scroll_description=False):
                 mouse.buttons, frame_steps = buttons, 0
                 with watch_addresses(cpu, watched, 4) as accesses:
                     cpu.run(0x9A81, 0x9A81, interrupts=True)
-                mask_reads = [address for mode, address, pc in accesses if mode == 'read' and address < 0xC200]
+                if watch_catalogue_speed:
+                    observe_speed(input_stage, accesses)
+                mask_reads = [address for mode, address, pc in accesses
+                              if mode == 'read' and 0xC000 <= address < 0xC200]
                 writes = [(address, pc) for mode, address, pc in accesses if mode == 'write']
-                mask_writes = [(address, pc) for address, pc in writes if address < 0xC200]
+                mask_writes = [(address, pc) for address, pc in writes if 0xC000 <= address < 0xC200]
                 header_writes = [(address, pc) for address, pc in writes if address in primitive_headers]
                 assert not mask_writes, mask_writes
                 assert all(toggle_writers.get(pc) == address for address, pc in header_writes), header_writes
@@ -333,7 +360,12 @@ def inspect(*, open_preview=False, scroll_description=False):
                 mouse.x,mouse.y=56,236
                 for input_stage,buttons in enumerate((255,253,255,253,255,254,255,254,255),7):
                     mouse.buttons,frame_steps=buttons,0
-                    cpu.run(0x9A81,0x9A81,interrupts=True)
+                    if watch_catalogue_speed:
+                        with watch_addresses(cpu, watched, 4) as accesses:
+                            cpu.run(0x9A81, 0x9A81, interrupts=True)
+                        observe_speed(input_stage, accesses)
+                    else:
+                        cpu.run(0x9A81,0x9A81,interrupts=True)
                     assert cpu.registers[SP]==0x5FFF and memory.o7ffd==0x10
                     input_frames.append(dict(stage=input_stage,buttons=buttons,instructions=frame_steps,
                         SP=cpu.registers[SP],page=memory.o7ffd,pointer=list(memory[0x6307:0x6309]),
@@ -431,8 +463,22 @@ def inspect(*, open_preview=False, scroll_description=False):
         preview_or_mouse_UI_path_prepared=False, trdos_calls_substituted=False,
         all_preview_callers_or_IRQ_schedules_proved=False,
         CPU_execution=True, assembly_executed=False, native_execution=False)
-    report_name = ('StationPreviewDescriptionStackVerification.json' if scroll_description else
+    report_name = ('StationCatalogueSpeedMouseVerification.json' if watch_catalogue_speed else
+        'StationPreviewDescriptionStackVerification.json' if scroll_description else
         'StationPreviewMouseStackVerification.json' if open_preview else 'StationPreviewStackOriginVerification.json')
+    if watch_catalogue_speed:
+        base = json.loads((reports / 'StationPreviewDescriptionStackVerification.json').read_bytes())
+        for key in ('disk_sha256', 'input_frames', 'input_text_call_stack_observations', 'final_station'):
+            assert result[key] == base[key], key
+        accesses = [row for frame in speed_frames for row in frame['accesses']]
+        assert all(row['operation'] == 'read' and row['address'] in speed_models for row in accesses)
+        assert {row['address'] for row in accesses if row['PC'] == 0xAE2A} == set(range(0xF70F, 0xF712))
+        assert {row['address'] for row in accesses if row['PC'] == 0xA398} == set(range(0xF62E, 0xF631))
+        result['catalogue_speed'] = dict(frames=speed_frames, original_frames_and_text_calls_equal=True,
+            watched_table=list(transport_table),
+            watched_digits=[dict(address=address, selector=selector, index=index,
+                                 value=d3d[address - 0xC000])
+                            for address, (selector, index) in sorted(speed_models.items())])
     (reports / report_name).write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(dict(final=final, periodic_calls=result['periodic_calls'],
@@ -442,4 +488,8 @@ def inspect(*, open_preview=False, scroll_description=False):
 
 
 if __name__ == '__main__':
-    inspect()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--catalogue-speed', action='store_true')
+    args = parser.parse_args()
+    inspect(open_preview=args.catalogue_speed, scroll_description=args.catalogue_speed,
+            watch_catalogue_speed=args.catalogue_speed)

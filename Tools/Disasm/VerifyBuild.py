@@ -111,12 +111,19 @@ def verify_packing_plan(manifest, original):
     archive = json.loads(archive_path.read_bytes())
     if not archive['passed'] or archive['original_disk_sha256'] != digest(original):
         raise ValueError('Реестр архивных областей относится к другому образу')
+    archive_entries = []
     for slot, offset, size, _ in archived:
         entry, = [row for row in archive['files'] if row['trd_slot'] == slot]
         if (offset, size) != (entry['original_disk_offset'], entry['allocated_bytes']):
             raise ValueError(f'Отличается размещение архивной записи {slot}')
+        header = original[16 * slot:16 * (slot + 1)]
+        catalogue_extent = ((header[15] * 16 + header[14]) * 256, header[13] * 256)
+        if header.hex() != entry['original_header_hex'] or catalogue_extent != (offset, size):
+            raise ValueError(f'Отличается исходный заголовок архивной записи {slot}')
         if digest(original[offset:offset + size]) != entry['physical_sha256']:
             raise ValueError(f'Отличаются исходные сектора архивной записи {slot}')
+        archive_entries.append(dict(slot=slot, disk_offset=offset, allocated_bytes=size,
+                                    catalogue_header=header.hex(), allocated_sha256=entry['physical_sha256']))
 
     builder = (ROOT / 'Builder/Main.asm').read_text('utf-8')
     blocks = re.findall(r'(?mi)^\s*ORG 0\s*\n\s*include "(\.\./Source/Files/(\d\d)_[^"\n]+\.inc)"\s*\n'
@@ -186,6 +193,7 @@ def verify_packing_plan(manifest, original):
                 active_file_fragment_bindings_checked=verified_fragments,source_map_sha256=digest(source_map_bytes),
                 archive_driver_includes_checked=len(archive_includes),
                 archived_offsets_and_original_sector_hashes_checked=True,
+                archived_catalogue_entries=archive_entries,
                 assembly_performed=False)
 
 

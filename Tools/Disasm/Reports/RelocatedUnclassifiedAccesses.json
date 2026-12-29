@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "source_map_sha256": "c3cc1042be07da89bb496ec93875ee3f140ae0725ee9db008bfa68d9aeab56d4",
+  "source_map_sha256": "1fc6783f975a5b59d9e3f7f33f8b82e1cb6a0c8de117a73eade65b974448a7bd",
   "profiles": {
     "station": {
       "frame_entries": 8,
-      "watched_addresses": 2830,
+      "watched_addresses": 1448,
       "first": [],
       "accesses": []
     },

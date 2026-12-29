@@ -25,6 +25,8 @@
       "logical_bytes": 28,
       "allocated_bytes": 256,
       "disk_offset": 553728,
+      "physical_component": "Tools/Disasm/Disk/Unallocated/087300.bin",
+      "offset_in_physical_component": 0,
       "sector_sha256": "db12e96a418d88c9f93a99b5a0bc6b49725b128d3765370e8123b9a00284e591"
     },
     {
@@ -33,6 +35,8 @@
       "logical_bytes": 15581,
       "allocated_bytes": 15616,
       "disk_offset": 553984,
+      "physical_component": "Tools/Disasm/Disk/Unallocated/087300.bin",
+      "offset_in_physical_component": 256,
       "sector_sha256": "6177f09f1b723ce97e5722e395338bfb7f7b708dc5a699c2f6bdf72d1cc434c6"
     },
     {
@@ -41,6 +45,8 @@
       "logical_bytes": 4187,
       "allocated_bytes": 4352,
       "disk_offset": 569600,
+      "physical_component": "Tools/Disasm/Disk/Unallocated/087300.bin",
+      "offset_in_physical_component": 15872,
       "sector_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d"
     },
     {
@@ -49,9 +55,18 @@
       "logical_bytes": 32967,
       "allocated_bytes": 33024,
       "disk_offset": 573952,
+      "physical_component": "Tools/Disasm/Disk/Unallocated/087300.bin",
+      "offset_in_physical_component": 20224,
       "sector_sha256": "2cb9d7b7b3660f0a1fc78b0482c54564218fa4b5953217407d10729781f9fde8"
     }
   ],
+  "zero_name_slots_with_nonzero_header_bytes": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "remaining_zero_name_slots_are_all_zero": true,
   "archive_registration_sha256": "bd2e9b8293e0c83ae04cbf8c5cf5da7b761de09c475a434f9eaf0460ebb9d4a7",
   "archived_ranges_counted_again_in_physical_coverage": false
 }

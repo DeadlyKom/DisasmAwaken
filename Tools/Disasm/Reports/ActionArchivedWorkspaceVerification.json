@@ -318,6 +318,427 @@
     "current_eye_stp_roles_proved_by_space": false,
     "stopped_at_rotator": 52144
   },
+  "angle_transfer_lineage": {
+    "images_checked": 12,
+    "decoded_streams": 144,
+    "angle_prefixes": [
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 269134,
+        "source": 39829,
+        "destination": 39698,
+        "call": 44471
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 135734,
+        "codec": "HR",
+        "offset": 4017,
+        "source": 36352,
+        "destination": 36382,
+        "call": 59439
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 149046,
+        "codec": "HR",
+        "offset": 28647,
+        "source": 37376,
+        "destination": 37406,
+        "call": 24685
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 195551,
+        "source": 39829,
+        "destination": 39698,
+        "call": 44471
+      },
+      {
+        "member": "awk2.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 276339,
+        "source": 49664,
+        "destination": 49667,
+        "call": 59975
+      },
+      {
+        "member": "awk5.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 524886,
+        "source": 39828,
+        "destination": 39698,
+        "call": 44623
+      },
+      {
+        "member": "SPACE.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 38212,
+        "source": 36352,
+        "destination": 39584,
+        "call": 60372
+      },
+      {
+        "member": "CITY53.SCL",
+        "packed_offset": 206065,
+        "codec": "HR",
+        "offset": 4017,
+        "source": 36352,
+        "destination": 36382,
+        "call": 59439
+      },
+      {
+        "member": "CITY53.SCL",
+        "packed_offset": 219377,
+        "codec": "HR",
+        "offset": 28647,
+        "source": 37376,
+        "destination": 37406,
+        "call": 24685
+      }
+    ],
+    "input_bytes_per_prefix": 3,
+    "vector_handoffs": [
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 239531,
+        "source": 39791,
+        "workspace": 39710,
+        "word_sources": [
+          39711,
+          39714,
+          39717
+        ],
+        "word_destinations": [
+          44872,
+          44886,
+          44905
+        ],
+        "cleared_low_bytes": [
+          39710,
+          39713,
+          39716
+        ],
+        "save_sp_operand": 27310,
+        "continuation": 27309,
+        "matrix_entry": 44867
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 149046,
+        "codec": "HR",
+        "offset": 3680,
+        "source": 42258,
+        "workspace": 37379,
+        "word_sources": [
+          37380,
+          37383,
+          37386
+        ],
+        "word_destinations": [
+          52145,
+          52254,
+          52368
+        ],
+        "cleared_low_bytes": [
+          37379,
+          37382,
+          37385
+        ],
+        "save_sp_operand": 27597,
+        "continuation": 27596,
+        "matrix_entry": 52144
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "packed_offset": 149046,
+        "codec": "HR",
+        "offset": 3838,
+        "source": 42267,
+        "workspace": 37379,
+        "word_sources": [
+          37380,
+          37383,
+          37386
+        ],
+        "word_destinations": [
+          52145,
+          52254,
+          52368
+        ],
+        "cleared_low_bytes": [
+          37379,
+          37382,
+          37385
+        ],
+        "save_sp_operand": 27755,
+        "continuation": 27754,
+        "matrix_entry": 52144
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 165948,
+        "source": 39791,
+        "workspace": 39710,
+        "word_sources": [
+          39711,
+          39714,
+          39717
+        ],
+        "word_destinations": [
+          44872,
+          44886,
+          44905
+        ],
+        "cleared_low_bytes": [
+          39710,
+          39713,
+          39716
+        ],
+        "save_sp_operand": 27310,
+        "continuation": 27309,
+        "matrix_entry": 44867
+      },
+      {
+        "member": "awk5.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 495229,
+        "source": 39791,
+        "workspace": 39710,
+        "word_sources": [
+          39711,
+          39714,
+          39717
+        ],
+        "word_destinations": [
+          45011,
+          45025,
+          45044
+        ],
+        "cleared_low_bytes": [
+          39710,
+          39713,
+          39716
+        ],
+        "save_sp_operand": 27264,
+        "continuation": 27263,
+        "matrix_entry": 45006
+      },
+      {
+        "member": "SPACE.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 14377,
+        "source": 39555,
+        "workspace": 36355,
+        "word_sources": [
+          36356,
+          36359,
+          36362
+        ],
+        "word_destinations": [
+          52145,
+          52254,
+          52368
+        ],
+        "cleared_low_bytes": [
+          36355,
+          36358,
+          36361
+        ],
+        "save_sp_operand": 29452,
+        "continuation": 29451,
+        "matrix_entry": 52144
+      },
+      {
+        "member": "SPACE.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 14535,
+        "source": 39564,
+        "workspace": 36355,
+        "word_sources": [
+          36356,
+          36359,
+          36362
+        ],
+        "word_destinations": [
+          52145,
+          52254,
+          52368
+        ],
+        "cleared_low_bytes": [
+          36355,
+          36358,
+          36361
+        ],
+        "save_sp_operand": 29610,
+        "continuation": 29609,
+        "matrix_entry": 52144
+      },
+      {
+        "member": "CITY53.SCL",
+        "packed_offset": 219377,
+        "codec": "HR",
+        "offset": 3680,
+        "source": 42258,
+        "workspace": 37379,
+        "word_sources": [
+          37380,
+          37383,
+          37386
+        ],
+        "word_destinations": [
+          52145,
+          52254,
+          52368
+        ],
+        "cleared_low_bytes": [
+          37379,
+          37382,
+          37385
+        ],
+        "save_sp_operand": 27597,
+        "continuation": 27596,
+        "matrix_entry": 52144
+      },
+      {
+        "member": "CITY53.SCL",
+        "packed_offset": 219377,
+        "codec": "HR",
+        "offset": 3838,
+        "source": 42267,
+        "workspace": 37379,
+        "word_sources": [
+          37380,
+          37383,
+          37386
+        ],
+        "word_destinations": [
+          52145,
+          52254,
+          52368
+        ],
+        "cleared_low_bytes": [
+          37379,
+          37382,
+          37385
+        ],
+        "save_sp_operand": 27755,
+        "continuation": 27754,
+        "matrix_entry": 52144
+      }
+    ],
+    "vector_bytes_per_handoff": 9,
+    "wide_motion_lineage": [
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 239047,
+        "bytes": 198,
+        "initial_count": 0,
+        "mode": "patched_quarter_steps",
+        "step_sources": [
+          58803,
+          58834,
+          58861
+        ],
+        "patched_words": [
+          26837,
+          26877,
+          26917
+        ],
+        "vector_base": 39719,
+        "runtime_loop": 26829,
+        "runtime_entry": 26762
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 165464,
+        "bytes": 198,
+        "initial_count": 0,
+        "mode": "patched_quarter_steps",
+        "step_sources": [
+          58803,
+          58834,
+          58861
+        ],
+        "patched_words": [
+          26837,
+          26877,
+          26917
+        ],
+        "vector_base": 39719,
+        "runtime_loop": 26829,
+        "runtime_entry": 26762
+      },
+      {
+        "member": "awk5.trd",
+        "packed_offset": null,
+        "codec": null,
+        "offset": 494798,
+        "bytes": 142,
+        "initial_count": 0,
+        "mode": "direct_steps",
+        "step_sources": [
+          58820,
+          58851,
+          58878
+        ],
+        "patched_words": [],
+        "vector_base": 39719,
+        "runtime_loop": 26777,
+        "runtime_entry": 26769
+      }
+    ],
+    "legacy_wide_motion": {
+      "file": "awk5.trd:SP.C",
+      "file_offset": 2766,
+      "runtime_entry": 26769,
+      "runtime_end_exclusive": 26911,
+      "profiles": 28,
+      "direct_signed_step": true,
+      "source_word_preserved_when_step_zero": true,
+      "wide_stride": 12,
+      "upper_word_compare": {
+        "file_address": 27715,
+        "runtime_address": 27142,
+        "current_address": 27188,
+        "identical_bytes": 28
+      },
+      "continuation_executed": false
+    },
+    "legacy_wide_projection": {
+      "legacy_loop_entry": 27368,
+      "current_loop_entry": 27414,
+      "identical_predicate_bytes": 69,
+      "legacy_predicate": 27131,
+      "current_predicate": 27177,
+      "legacy_far_target": 27432,
+      "current_far_target": 27499,
+      "legacy_completed_profiles": 28,
+      "current_target_profiles": 28,
+      "legacy_published_bytes_preserved": true,
+      "current_published_bytes_initialized": true,
+      "renderer_and_far_scaling_executed": false
+    },
+    "callee_behavior_and_current_eye_stp_roles_proved": false
+  },
   "assembly_executed": false,
   "native_execution": false
 }

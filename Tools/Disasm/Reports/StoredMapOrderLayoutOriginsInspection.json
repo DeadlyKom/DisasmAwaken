@@ -1,10 +1,10 @@
 {
   "passed": true,
   "method": "Layout_original_absolute_stores_initial_copies_and_OR_counter_boundary",
-  "source_script_sha256": "f70409e7621146a6609963ab7448fc2597968566824c32ec123d32be6179ab2b",
+  "source_script_sha256": "3067bb16ee5da3d5e93999c5a17e5bc91e865aac27e79fe8952b9c263a25e0d4",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "original_instructions_checked": 50957,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_instructions_checked": 50959,
   "absolute_store_writers": [
     {
       "region": "Map",
@@ -18,52 +18,88 @@
     {
       "slot": 4,
       "file_offset": 14704,
+      "disk_offset": 100208,
       "Layout": 34,
-      "high_bits": 0
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
     },
     {
       "slot": 11,
       "file_offset": 309,
+      "disk_offset": 233525,
       "Layout": 34,
-      "high_bits": 0
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
     },
     {
       "slot": 12,
       "file_offset": 309,
+      "disk_offset": 234037,
       "Layout": 34,
-      "high_bits": 0
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
     },
     {
       "slot": 13,
       "file_offset": 309,
+      "disk_offset": 234549,
       "Layout": 34,
-      "high_bits": 0
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
     },
     {
       "slot": 14,
       "file_offset": 309,
+      "disk_offset": 235061,
       "Layout": 34,
-      "high_bits": 0
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
     },
     {
       "slot": 15,
       "file_offset": 309,
+      "disk_offset": 235573,
       "Layout": 0,
-      "high_bits": 0
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
     },
     {
       "slot": 16,
       "file_offset": 309,
+      "disk_offset": 236085,
       "Layout": 34,
-      "high_bits": 0
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
     },
     {
       "slot": 17,
       "file_offset": 15602,
+      "disk_offset": 251890,
       "Layout": 34,
-      "high_bits": 0
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
+    },
+    {
+      "slot": 18,
+      "file_offset": 4338,
+      "disk_offset": 281586,
+      "Layout": 34,
+      "high_bits": 0,
+      "initial_order": "00000000000000000000"
     }
   ],
+  "identical_flight_state_blocks": {
+    "slots": [
+      17,
+      18
+    ],
+    "file_offsets": [
+      15293,
+      4029
+    ],
+    "bytes": 512,
+    "sha256": "4fef42b4cbfb110b55c8bdef47f8ac32fce486d5690552690927eb94040cad19"
+  },
   "initial_bits_7_6_are_zero": true,
   "CPU_cases": 2304,
   "tested_counts": [

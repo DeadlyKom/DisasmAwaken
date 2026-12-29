@@ -4,15 +4,17 @@ from hashlib import sha256
 from itertools import product
 import json
 from pathlib import Path
+import re
 from zipfile import ZipFile
 
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckActionArchivedFileEnd import read_space_file
 from CheckControlsAuthorDemoHyperJump import MAIN, unpack
 from CheckCoordinateDistance import reference
-from CheckStationFlightCycle import ROOT, payload
+from CheckMissionOfferArchivePresence import iter_packed_streams
+from CheckStationFlightCycle import DISK, ENTRIES, ROOT, payload
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import A, B, C, D, E, H, L, PC, SP, R, T, xB, xC, xD, xE, get_registers
+from skoolkit.simutils import A, B, C, D, E, H, L, MEMPTR, PC, SP, R, T, xB, xC, xD, xE, get_registers
 
 
 def check_layout(author, flight):
@@ -64,6 +66,170 @@ def check_consumers(station):
                 route_dispatch=0xC140, route_consumer=0xD1AC,
                 saved_lookup_base_before_record=[0x9903, 0x9905], first_saved_points=first_points,
                 route_points=[0x993B, 0x993D], route_order=[0x996E, 0x9970])
+
+
+def compare_route_order_rebuild(station):
+    origin, old, _ = read_entry(station, b'KARTA   C')
+    assert origin == 0xC000
+    current = payload(7)
+    entry, length = 0xC9FB, 74
+    start = entry - origin
+    assert [(index, before, after) for index, (before, after) in enumerate(zip(
+        old[start:start + length], current[start:start + length], strict=True)) if before != after] == [
+        (18, 0x3B, 0x3D), (33, 0x3B, 0x3D),
+        (52, 0x6E, 0x70), (58, 0x6E, 0x70), (64, 0x6F, 0x71),
+    ]
+    contexts = []
+    for map_data, base in ((old, 0x993B), (current, 0x993D)):
+        memory = bytearray(65536)
+        memory[origin:origin + len(map_data)] = map_data
+        memory[0x7FFE:0x8000] = b'\xFF\x3F'
+        memory[base - 5] = 0x21
+        memory[base + 50] = 0x80
+        contexts.append((memory, Simulator(memory), base))
+    profiles = 0
+    for mask, upper in product(range(1 << 10), range(16)):
+        occupied = [index for index in range(10) if mask & (1 << index)]
+        count = len(occupied)
+        header = upper << 4 | (mask & 0x0F)
+        phases = []
+        for memory, cpu, base in contexts:
+            order = base + 51
+            for index in range(10):
+                memory[base + 5 * index] = 0x17 + index if index in occupied else 0xFF
+            memory[0x6309:0x630B] = (base + 50).to_bytes(2, 'little')
+            memory[order:order + 11] = bytes((header, *range(0xA0, 0xAA)))
+            expected = memory[:]
+            cursor = base + 5 * (occupied[-1] if count else 0)
+            expected[0x6309:0x630B] = cursor.to_bytes(2, 'little')
+            expected[order] = (header & 0xF0) | count
+            expected[order + 1:order + count + 1] = bytes(5 * index for index in range(count))
+            cpu.registers[:] = get_registers(dict(PC=entry, SP=0x7FFE, R=mask & 0xFF), None, False)
+            cpu.run(start=entry, stop=0x3FFF)
+            assert memory == expected and cpu.registers[SP] == 0x8000
+            hl = cpu.registers[H] << 8 | cpu.registers[L]
+            assert hl == (order + 1 + count if count else order + 4)
+            phases.append(tuple(value for index, value in enumerate(cpu.registers)
+                                if index not in (H, L, MEMPTR)))
+        assert phases[0] == phases[1]
+        profiles += 1
+    return dict(profiles=profiles, executions=2 * profiles, entry=entry, module_origins=[origin] * 2,
+                point_bases=[row[2] for row in contexts], occupancy_masks=1 << 10, upper_nibbles=16,
+                entire_ram_compared=True, normalized_registers_R_and_T_equal=True, memptr_compared=False,
+                capacity_exceeded=False, renderer_executed=False)
+
+
+def inspect_machine_route_variants():
+    patterns = {
+        'writer': re.compile(
+            rb'\x3a(..)\xe6(.)\xb0\x32\1\x78\xa7\xc8\x21(..)\xaf\x77\x23\xc6(.)\x10\xfa\xc9', re.S),
+        'reader': re.compile(
+            rb'\x7e\xe6(.)\x47\x05\x7e\x23\xe6(.)\x28.\xfe(.)\x28.\x11..\x3e.\xc3..', re.S),
+        'caller': re.compile(rb'\x21(..)\x11(..)\xcb\x7e\xcc(..)', re.S),
+    }
+
+    def scan(data):
+        hits = {}
+        for kind, pattern in patterns.items():
+            hits[kind] = []
+            for match in pattern.finditer(data):
+                operands = [int.from_bytes(part, 'little') for part in match.groups()]
+                if kind == 'caller' and operands[1] - operands[0] != 51:
+                    continue
+                hits[kind].append(dict(offset=match.start(), operands=operands))
+        return hits
+
+    def scan_layouts(data):
+        empty_list = bytes((0xFF,)) * 50 + b'\x80'
+        candidates = set()
+        for match in re.finditer(re.escape(empty_list), data):
+            candidates.add(match.start())
+            candidates.add(match.start() - len(empty_list))
+        matches = []
+        for start in sorted(candidates):
+            if start < 0 or start + 113 > len(data) or data[start + 50] != 0x80 or data[start + 101] != 0x80:
+                continue
+            # Сохраняем свободными координаты, вариант, Layout и все десять смещений.
+            marked = data[start:start + 50:5]
+            route = data[start + 51:start + 101:5]
+            if any(0x80 <= marker < 0xFF for marker in marked + route):
+                continue
+            offset = start + 102
+            matches.append(dict(start=start, layout_offset=offset, layout=data[offset],
+                                order=data[offset + 1:offset + 11].hex(),
+                                marks_present=sum(marker != 0xFF for marker in marked),
+                                route_points_present=sum(marker != 0xFF for marker in route)))
+        return matches
+
+    route = bytearray(payload(7))
+    # Маски, операнды переходов и шаг записи могут отличаться в вариантах.
+    route[0xA32], route[0xA40 + 1], route[0x11F9], route[0x11FF] = 0xC0, 6, 7, 0x60
+    changed = scan(route)
+    assert changed['writer'] == [dict(offset=0xA2E, operands=[0x9970, 0xC0, 0x9971, 6])]
+    assert changed['reader'] == [dict(offset=0x11F7, operands=[7, 0x60, 0x10])]
+    route[0xA35] ^= 1
+    assert not scan(route)['writer']
+    control = bytearray(payload(4)[0x390A:0x397B])
+    control[102:113] = bytes((0xEA, *range(10)))
+    for occupied_list in (0, 51):
+        changed_layout = control.copy()
+        changed_layout[occupied_list + 15:occupied_list + 20] = bytes((1, 2, 3, 4, 5))
+        assert scan_layouts(changed_layout) == [dict(start=0, layout_offset=102, layout=0xEA,
+            order='00010203040506070809', marks_present=int(occupied_list == 0),
+            route_points_present=int(occupied_list == 51))]
+        changed_layout[occupied_list + 50] = 0xFF
+        assert not scan_layouts(changed_layout)
+
+    archives = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    images = [('original.trd', DISK)]
+    for path in sorted(archives.glob('*.zip')):
+        with ZipFile(path) as archive:
+            images.extend((name, archive.read(name)) for name in archive.namelist()
+                          if name.lower().endswith(('.scl', '.trd')))
+    expected = {'original.trd': (ENTRIES[7]['offset'], 0x9970),
+                'AWAK_SDC.SCL': (0x11D91, 0x9970), 'awk6.trd': (0x7E900, 0x996E)}
+    results = []
+    for name, image in images:
+        direct = scan(image)
+        layouts = []
+        streams_by_depth = [0, 0, 0]
+
+        def visit(data, path):
+            layouts.extend(dict(path=path, **row) for row in scan_layouts(data))
+            if path:
+                assert not any(scan(data).values())
+            if len(path) < len(streams_by_depth):
+                for offset, codec, decoded in iter_packed_streams(data):
+                    streams_by_depth[len(path)] += 1
+                    visit(decoded, [*path, dict(offset=offset, codec=codec)])
+
+        visit(image, [])
+        if name in expected:
+            origin, header = expected[name]
+            assert direct == {
+                'writer': [dict(offset=origin + 0xA2E, operands=[header, 0xF0, header + 1, 5])],
+                'reader': [dict(offset=origin + 0x11F7, operands=[0x0F, 0x30, 0x10])],
+                'caller': [dict(offset=origin + 0x140, operands=[header - 51, header, 0xD1AC])],
+            }
+        else:
+            assert not any(direct.values())
+        results.append(dict(image=name, sha256=sha256(image).hexdigest(), direct=direct,
+                            streams=streams_by_depth[0], streams_by_depth=streams_by_depth, layouts=layouts))
+    assert len(results) == 12 and sum(row['streams'] for row in results) == 144
+    assert sum(sum(row['streams_by_depth'][1:]) for row in results) == 25
+    layouts = [layout for image in results for layout in image['layouts']]
+    assert len(layouts) == 18 and all(layout['layout'] == 0x22 for layout in layouts)
+    assert all(not (layout['marks_present'] or layout['route_points_present'])
+               and layout['order'] == '00' * 10 and not layout['path'] for layout in layouts)
+    original_layouts = [(4, 0x390A), *((slot, 0xCF) for slot in (11, 12, 13, 14, 16)),
+                        (17, 0x3C8C), (18, 0x108C)]
+    assert [ENTRIES[slot]['offset'] + offset for slot, offset in original_layouts] == [
+        layout['start'] for layout in results[0]['layouts']]
+    for (slot, offset), layout in zip(original_layouts, results[0]['layouts']):
+        layout.update(slot=slot, file_offset=offset)
+    return dict(images=results, tested_changed_masks_and_stride=True,
+                layouts_with_either_empty_list=len(layouts), arbitrary_layout_and_nonempty_list_control=True,
+                tested_mismatched_writer_operands=True, equivalent_instruction_forms_exhausted=False)
 
 
 def check_route_and_geometry_modes(flight):
@@ -207,7 +373,9 @@ def main():
         result = dict(passed=True, archive_sha256=sha256(args.source_archive.read_bytes()).hexdigest(),
                       layout=check_layout(archive.read('awk1.trd'), flight),
                       consumers=check_consumers(station), distance=check_distance(station),
+                      route_order_rebuild=compare_route_order_rebuild(station),
                       route_and_geometry_modes=check_route_and_geometry_modes(flight),
+                      route_machine_variants=inspect_machine_route_variants(),
                       assembly_executed=False, native_execution=False)
     path = ROOT / 'Tools/Disasm/Reports/ArchivedMapPointRolesVerification.json'
     path.write_text(json.dumps(result, indent=2) + '\n', 'utf-8')

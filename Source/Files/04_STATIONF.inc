@@ -1011,12 +1011,10 @@
                 ; исходный ресурс FONT_256_GLYPHS_8_ROWS
                 incbin "../Station/Resources/FontGlyphs.bin"
                 assert $ == #3200
-                ; Unknown, исходные байты после шрифта
                 disp #9200
                 include "../Station/Data/GlyphRoutes.asm"
                 ent
                 assert $ == #3400
-                ; Unknown, исходные байты вне подтверждённых записей рынка
                 ; документация [таблицы и сохранённые промежутки](../../Docs/EquipmentPhysicalTables.md)
                 disp #9400
                 include "../Station/Data/EquipmentShipTypeSets.asm"
@@ -1130,11 +1128,8 @@
                 include "../Station/Data/MissionOffer.asm"
                 ent
                 assert $ == #38C0
-                ; Unknown, исходные данные после состояния предложения
                 ; документация [таблицы и сохранённые промежутки](../../Docs/MapDistanceAndRenderState.md)
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/StationTransportTradeTables.md)
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/StationOrderCompatibleSlots.md)
                 ; документация [перенос тела NEWS](../../Docs/StationNewsTransfer.md)
                 disp #98C0
@@ -1161,7 +1156,9 @@
                 ; второй печататель читает #9907 при продолжении списка за 14 строками
                 ; при переносе в ACTION это #9C89, архивно второй байт пары SPEED, современное назначение открыто
                 ; соседство с TransitionCounter не доказывает современное двухбайтовое поле [сравнение](../../Docs/ActionArchivedBodyContext.md#пара-speed-и-слово-dalno)
-                incbin "../Resources/04_STATIONF/Unclassified3907_3908.bin"
+                ; при повторном выборе с индексом 121 продажа читает #9907 как количество по #988E + 121
+                ; условия позднего сдвига мыши [описаны](../../Docs/EquipmentTrade.md#чтение-за-границей-оснащения)
+                incbin "../Station/Resources/ConditionalEquipment121.bin"
                 assert $ == #3908
                 disp #9908
                 include "../Station/Data/MeasuredDistance.asm"
@@ -1170,7 +1167,9 @@
                 ; второй печататель читает #9909 при продолжении списка за 14 строками
                 ; при переносе в ACTION это #9C8B, архивно старший байт DALNO, текущий измеритель пишет только #9908
                 ; штатная игровая роль этого байта не установлена [сравнение](../../Docs/ActionArchivedBodyContext.md#пара-speed-и-слово-dalno)
-                incbin "../Resources/04_STATIONF/Unclassified3909_390A.bin"
+                ; при повторном выборе с индексом 123 продажа читает #9909 как количество по #988E + 123
+                ; условия позднего сдвига мыши [описаны](../../Docs/EquipmentTrade.md#чтение-за-границей-оснащения)
+                incbin "../Station/Resources/ConditionalEquipment123.bin"
                 assert $ == #390A
                 disp #990A
                 include "../Station/Data/StoredMapPoints.asm"
@@ -2168,13 +2167,13 @@
                 ; хвост чтения удаления 64-го указателя, штатная длина не установлена
                 incbin "../Station/Resources/InitialConditionalPopupShiftTail.bin"
                 assert $ == #94DE
-                ; исходные байты условного продолжения списка по #F4DE..#F4F3.
-                ; первые четыре читаются при сдвиге списка из 66 указателей, в сохранённой трассе добавления записан весь диапазон.
-                ; [Границы записей](../../Docs/UnclassifiedRanges.md#граница-размеченного-продолжения-списка).
+                ; нулевое продолжение списка рисования по #F4DE..#FA57, при повторном добавлении указателя #6774 сдвигается ограничитель #0101
+                ; в [списке из 828 указателей](../../Docs/UnclassifiedRanges.md#список-из-828-указателей) записаны все 1402 байта, прочитаны первые 1400
+                ; первые четыре байта также читает [сдвиг списка](../../Docs/UnclassifiedRanges.md#граница-хвоста-при-сдвиге-списка-рисования) из 66 указателей
                 incbin "../Station/Resources/InitialConditionalLongDrawListTail.bin"
-                assert $ == #94F4
-                ; Unknown, 2828 нулевых байтов внутри логической длины STATIONF.
-                ; после загрузки по #6000 диапазон расположен по #F4F4..#FFFF в банке 0, неиспользуемость не доказана.
-                ; [Граница файла и условные обращения](../../Docs/UnclassifiedRanges.md#логическая-граница-нулевого-хвоста-stationf).
-                incbin "../Resources/04_STATIONF/Unclassified94F4_A000.bin"
+                assert $ == #9A58
+                ; назначение 1448 нулевых байтов внутри логической длины STATIONF остаётся неизвестным
+                ; после загрузки по #6000 диапазон расположен по #FA58..#FFFF в банке 0, неиспользуемость не доказана
+                ; [граница файла и условные обращения](../../Docs/UnclassifiedRanges.md#логическая-граница-нулевого-хвоста-stationf)
+                incbin "../Resources/04_STATIONF/Unclassified9A58_A000.bin"
                 assert $ == #A000

@@ -34,17 +34,56 @@ def find_variants(data, patterns):
     return results
 
 
+def inspect_raster_copies(data, mask_variants):
+    """Ищет текущий способ наложения строк независимо от начальных байтов масок."""
+    prefix = bytes.fromhex('1AA0B612231C1AA1B612')
+    offsets = [match.start() for match in re.finditer(re.escape(prefix), data)]
+    matches, accounted = [], set()
+    for first in offsets:
+        mask_load = data[max(0, first - 9):first]
+        if len(mask_load) != 9 or not (mask_load.startswith(b'\xE5\x21') and
+                                     mask_load.endswith(bytes.fromhex('0946234EE1'))):
+            continue
+        rows = [first + i * 0x1E for i in range(3)]
+        assert set(rows) <= set(offsets)
+        assert first + 0x79 in {row['offset'] for row in mask_variants if row['stride'] == 6}
+        assert all(data[pc + len(prefix):pc + len(prefix) + 3] == bytes.fromhex('231D14') for pc in rows[:2])
+        assert data[rows[-1] + len(prefix)] == 0xC3
+        matches.append(dict(mask_load_offset=first - 9, mask_operand=int.from_bytes(mask_load[2:4], 'little'),
+                            row_offsets=rows, mask_data_offset=first + 0x79))
+        accounted.update(rows)
+    assert set(offsets) == accounted
+    return matches
+
+
 def inspect_image(data, patterns):
     direct = find_variants(data, patterns)
     packed = []
     streams = 0
+    nested_rasters, nested_streams = [], 0
+
+    def scan_nested(parent, chain):
+        nonlocal nested_streams
+        for offset, _, expanded in iter_packed_streams(parent):
+            nested_streams += 1
+            path = [*chain, offset]
+            rasters = inspect_raster_copies(expanded, find_variants(expanded, patterns))
+            if rasters:
+                nested_rasters.append(dict(stream_offsets=path, rasters=rasters))
+            if len(path) < 3:
+                scan_nested(expanded, path)
+
     for offset, codec, expanded in iter_packed_streams(data):
         streams += 1
         matches = find_variants(expanded, patterns)
+        rasters = inspect_raster_copies(expanded, matches)
         if matches:
             packed.append(dict(offset=offset, codec=codec,
-                               expanded_sha256=sha256(expanded).hexdigest(), matches=matches))
-    return dict(sha256=sha256(data).hexdigest(), direct=direct, decoded_streams=streams, packed=packed)
+                               expanded_sha256=sha256(expanded).hexdigest(), matches=matches, rasters=rasters))
+        scan_nested(expanded, [offset])
+    return dict(sha256=sha256(data).hexdigest(), direct=direct, decoded_streams=streams, packed=packed,
+                direct_rasters=inspect_raster_copies(data, direct), nested_streams=nested_streams,
+                nested_rasters=nested_rasters)
 
 
 def inspect_awk1_control(image, match, masks):
@@ -164,10 +203,16 @@ def inspect():
         all_results.extend(image['direct'])
         for stream in image['packed']:
             all_results.extend(stream['matches'])
+    assert sum(image['nested_streams'] for image in (original, *members)) == 25
+    assert not any(image['nested_rasters'] for image in (original, *members))
+    raster_copies = sum(len(image['direct_rasters']) + sum(len(stream['rasters']) for stream in image['packed'])
+                        for image in (original, *members))
+    assert raster_copies == 6
     return dict(passed=True, first_pairs=[pair.hex() for pair in pairs], searched_strides=STRIDES,
                 cleared_column_patterns=cleared_columns,
                 controls=controls, original=original, members=members, embedded_demo=inspect_embedded_demo(demos, members),
                 match_counts_by_stride={stride: sum(hit['stride'] == stride for hit in all_results) for stride in STRIDES},
+                independent_raster_signature_copies=raster_copies,
                 nonzero_tails=sum(any(bytes.fromhex(tail).strip(b'\x00') for tail in hit['tails'])
                                   for hit in all_results),
                 assembly_executed=False, native_execution=False)

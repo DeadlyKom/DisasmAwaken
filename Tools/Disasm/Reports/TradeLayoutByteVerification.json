@@ -1,0 +1,566 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "payload_sha256": {
+    "4": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+    "5": "dccd2a9c1800630a76da5bbac2ddd0ae3958d4f09bc1dfdd256d5b04dc6d6d99",
+    "7": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0"
+  },
+  "producer_sha256": "da761bc835b25bc51e73abcbf8d8acc526bf02123fa3eee83a43cfdf4cce9758",
+  "helper_sha256": {
+    "CheckGrownTradeHover.py": "6fe344c4ecf05c68767c8267860297db1b4e40e0526ae0ea5c2f2456611583cd",
+    "CheckTrackGeometry.py": "610e3cf160374ac8dc89274cfc4d684639c5669246b8901e37b35292f0a43049",
+    "CheckTradePanelHover.py": "c3c3c6a1ac245ed1348c1b93f31f625d7cea56d0ccaf45c7ac0ad0f668950dbb",
+    "ProbeShipPreviewCallbacks.py": "13ca975f90c23a0135595e24fe1ae4e3f331026a0b0ad653449a2485ea1cab03",
+    "CheckTradeMapOrderAlias.py": "c7a1cee9a4b8749a358ade64e95e6b24410afe91d7d94c954b5be306d951cad3",
+    "CheckStationFlightCycle.py": "17dc3e7fe6f4c21c295c71034c739c538d2b845e56b15c5a6dbea6172f45d75b"
+  },
+  "first_sale": {
+    "height": 22,
+    "base": 7,
+    "rows": 17,
+    "extent": 136,
+    "leaves": true,
+    "irq_steps": 315,
+    "row": 136,
+    "index": 143,
+    "layout": 33,
+    "writes": [
+      {
+        "PC": 50868,
+        "address": 39280,
+        "value": 33
+      }
+    ],
+    "point": null,
+    "high": null,
+    "credits": 1,
+    "wakes": 1
+  },
+  "controls": [
+    {
+      "height": 22,
+      "base": 6,
+      "rows": 17,
+      "extent": 136,
+      "leaves": true,
+      "irq_steps": 315,
+      "row": 136,
+      "index": 142,
+      "layout": 34,
+      "writes": [],
+      "point": null,
+      "high": null,
+      "credits": 1,
+      "wakes": 1
+    },
+    {
+      "height": 22,
+      "base": 8,
+      "rows": 17,
+      "extent": 136,
+      "leaves": true,
+      "irq_steps": 315,
+      "row": 136,
+      "index": 144,
+      "layout": 34,
+      "writes": [],
+      "point": null,
+      "high": null,
+      "credits": 0,
+      "wakes": 1
+    },
+    {
+      "height": 22,
+      "base": 7,
+      "rows": 17,
+      "extent": 136,
+      "leaves": false,
+      "irq_steps": 307,
+      "row": 0,
+      "index": 7,
+      "layout": 34,
+      "writes": [],
+      "point": null,
+      "high": null,
+      "credits": 0,
+      "wakes": 1
+    },
+    {
+      "height": 19,
+      "base": 7,
+      "rows": 14,
+      "extent": 112,
+      "leaves": true,
+      "irq_steps": 315,
+      "row": 112,
+      "index": 119,
+      "layout": 34,
+      "writes": [],
+      "point": null,
+      "high": null,
+      "credits": 1,
+      "wakes": 1
+    }
+  ],
+  "repeated_sales": [
+    {
+      "height": 22,
+      "base": 7,
+      "rows": 17,
+      "extent": 136,
+      "leaves": true,
+      "irq_steps": 315,
+      "row": 136,
+      "index": 143,
+      "layout": 27,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 33
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 32
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 31
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 30
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 29
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 28
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 27
+        }
+      ],
+      "point": {
+        "last_index_address": 63545,
+        "X": 16384,
+        "Y": 56069,
+        "clip": 105,
+        "stop_PC": 49483,
+        "bitmap_sha256": "eb3ff1789fb93723b1dd9639efc5b85fea585c7de06406b387f762ec4f5d0fed"
+      },
+      "high": 0,
+      "credits": 7,
+      "wakes": 7
+    },
+    {
+      "height": 22,
+      "base": 7,
+      "rows": 17,
+      "extent": 136,
+      "leaves": true,
+      "irq_steps": 315,
+      "row": 136,
+      "index": 143,
+      "layout": 91,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 97
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 96
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 95
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 94
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 93
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 92
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 91
+        }
+      ],
+      "point": {
+        "last_index_address": 63545,
+        "X": 16384,
+        "Y": 6917,
+        "clip": 165,
+        "stop_PC": 49483,
+        "bitmap_sha256": "eb3ff1789fb93723b1dd9639efc5b85fea585c7de06406b387f762ec4f5d0fed"
+      },
+      "high": 64,
+      "credits": 7,
+      "wakes": 7
+    },
+    {
+      "height": 22,
+      "base": 7,
+      "rows": 17,
+      "extent": 136,
+      "leaves": true,
+      "irq_steps": 315,
+      "row": 136,
+      "index": 143,
+      "layout": 155,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 161
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 160
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 159
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 158
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 157
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 156
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 155
+        }
+      ],
+      "point": {
+        "last_index_address": 63545,
+        "X": 16384,
+        "Y": 23301,
+        "clip": 165,
+        "stop_PC": 49483,
+        "bitmap_sha256": "eb3ff1789fb93723b1dd9639efc5b85fea585c7de06406b387f762ec4f5d0fed"
+      },
+      "high": 128,
+      "credits": 7,
+      "wakes": 7
+    },
+    {
+      "height": 22,
+      "base": 7,
+      "rows": 17,
+      "extent": 136,
+      "leaves": true,
+      "irq_steps": 315,
+      "row": 136,
+      "index": 143,
+      "layout": 219,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 225
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 224
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 223
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 222
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 221
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 220
+        },
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 219
+        }
+      ],
+      "point": {
+        "last_index_address": 63545,
+        "X": 16384,
+        "Y": 39685,
+        "clip": 105,
+        "stop_PC": 49483,
+        "bitmap_sha256": "eb3ff1789fb93723b1dd9639efc5b85fea585c7de06406b387f762ec4f5d0fed"
+      },
+      "high": 192,
+      "credits": 7,
+      "wakes": 7
+    }
+  ],
+  "lang_replays": 512,
+  "replay_sha256": "34c1e874a8f319da72cffc76b2d6c63aacb655b725a25aa446259009f15cd605",
+  "examples": [
+    {
+      "event": 10,
+      "old": 0,
+      "new": 0,
+      "credits": 0,
+      "market": 1,
+      "writes": []
+    },
+    {
+      "event": 10,
+      "old": 1,
+      "new": 0,
+      "credits": 1,
+      "market": 2,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "event": 10,
+      "old": 34,
+      "new": 33,
+      "credits": 1,
+      "market": 2,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 33
+        }
+      ]
+    },
+    {
+      "event": 10,
+      "old": 64,
+      "new": 63,
+      "credits": 1,
+      "market": 2,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 63
+        }
+      ]
+    },
+    {
+      "event": 10,
+      "old": 127,
+      "new": 126,
+      "credits": 1,
+      "market": 2,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 126
+        }
+      ]
+    },
+    {
+      "event": 10,
+      "old": 128,
+      "new": 255,
+      "credits": 1,
+      "market": 2,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "event": 10,
+      "old": 162,
+      "new": 161,
+      "credits": 1,
+      "market": 2,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 161
+        }
+      ]
+    },
+    {
+      "event": 10,
+      "old": 255,
+      "new": 254,
+      "credits": 1,
+      "market": 2,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 254
+        }
+      ]
+    },
+    {
+      "event": 11,
+      "old": 0,
+      "new": 0,
+      "credits": 0,
+      "market": 1,
+      "writes": []
+    },
+    {
+      "event": 11,
+      "old": 1,
+      "new": 0,
+      "credits": 1,
+      "market": 2,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "event": 11,
+      "old": 34,
+      "new": 0,
+      "credits": 34,
+      "market": 35,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "event": 11,
+      "old": 64,
+      "new": 0,
+      "credits": 64,
+      "market": 65,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "event": 11,
+      "old": 127,
+      "new": 0,
+      "credits": 127,
+      "market": 0,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "event": 11,
+      "old": 128,
+      "new": 128,
+      "credits": 128,
+      "market": 1,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 128
+        }
+      ]
+    },
+    {
+      "event": 11,
+      "old": 162,
+      "new": 128,
+      "credits": 162,
+      "market": 35,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 128
+        }
+      ]
+    },
+    {
+      "event": 11,
+      "old": 255,
+      "new": 128,
+      "credits": 255,
+      "market": 127,
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 128
+        }
+      ]
+    }
+  ],
+  "prepared_trade_state": true,
+  "prepared_late_irq_timing": true,
+  "prepared_map_entry": true,
+  "consecutive_clicks_from_user_input_proven": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

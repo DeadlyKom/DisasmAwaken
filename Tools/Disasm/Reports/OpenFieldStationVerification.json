@@ -1,0 +1,744 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "3da441a7a85da7df21c4065918bee5f3497739da647bba77a1cd1eb00ee0b1ee",
+  "route_sha256": "245a60c2ae28d98c0ac4cb03d182ced33ef2b3b3820f17b29d62cae819bc7eb2",
+  "selection_sha256": "ef51a072f9bf9c927e44cbe762539e3e97c63737d58724f282f805dbee03d9d3",
+  "bytes_by_bank": {
+    "0": 46,
+    "2": 77,
+    "1": 96
+  },
+  "controls": {
+    "operations": 2384,
+    "wrong_pages": 1320,
+    "read_and_same_value_write": true,
+    "pages": [
+      0,
+      1,
+      2,
+      5
+    ]
+  },
+  "frames": 132,
+  "scene_calls": 31,
+  "attempt_at_capacity": true,
+  "layout_matches_route_monitor": true,
+  "other_upper_pages": {
+    "7": 7482,
+    "0": 10,
+    "1": 2549,
+    "3": 2
+  },
+  "all_fields_in_inventory": 80,
+  "interrupts": true,
+  "unobserved_proves_unused": false,
+  "field_role_implied_by_address": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "layout_control": {
+    "name": "FStoredMapOrder.Layout",
+    "bytes": 1,
+    "different_at_start": 0,
+    "read": {
+      "count": 121,
+      "sites": [
+        {
+          "bank": "1",
+          "pc": 51758,
+          "via_upper_alias": false,
+          "count": 10
+        },
+        {
+          "bank": "1",
+          "pc": 53676,
+          "via_upper_alias": false,
+          "count": 30
+        },
+        {
+          "bank": "1",
+          "pc": 53751,
+          "via_upper_alias": false,
+          "count": 27
+        },
+        {
+          "bank": "1",
+          "pc": 53756,
+          "via_upper_alias": false,
+          "count": 27
+        },
+        {
+          "bank": "1",
+          "pc": 54326,
+          "via_upper_alias": false,
+          "count": 27
+        }
+      ],
+      "distinct_bytes": 1
+    },
+    "write": {
+      "count": 10,
+      "sites": [
+        {
+          "bank": "1",
+          "pc": 51764,
+          "via_upper_alias": false,
+          "count": 10
+        }
+      ],
+      "distinct_bytes": 1
+    }
+  },
+  "fields": [
+    {
+      "name": "FActionOrderRecord.Byte01",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte02",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte03",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte04",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte05",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte06",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte07",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte08",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte09",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte10",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte11",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte12",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte13",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte14",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FActionOrderRecord.Byte15",
+      "bytes": 3,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FInterfaceItem.Flags",
+      "bytes": 46,
+      "different_at_start": 0,
+      "read": {
+        "count": 788,
+        "sites": [
+          {
+            "bank": "0",
+            "pc": 49826,
+            "via_upper_alias": false,
+            "count": 66
+          },
+          {
+            "bank": "0",
+            "pc": 49916,
+            "via_upper_alias": false,
+            "count": 40
+          },
+          {
+            "bank": "0",
+            "pc": 51376,
+            "via_upper_alias": false,
+            "count": 10
+          },
+          {
+            "bank": "2",
+            "pc": 40149,
+            "via_upper_alias": false,
+            "count": 20
+          },
+          {
+            "bank": "2",
+            "pc": 40439,
+            "via_upper_alias": false,
+            "count": 22
+          },
+          {
+            "bank": "2",
+            "pc": 40509,
+            "via_upper_alias": false,
+            "count": 429
+          },
+          {
+            "bank": "2",
+            "pc": 40606,
+            "via_upper_alias": false,
+            "count": 12
+          },
+          {
+            "bank": "2",
+            "pc": 40620,
+            "via_upper_alias": false,
+            "count": 24
+          },
+          {
+            "bank": "5",
+            "pc": 25648,
+            "via_upper_alias": false,
+            "count": 89
+          },
+          {
+            "bank": "5",
+            "pc": 25653,
+            "via_upper_alias": false,
+            "count": 32
+          },
+          {
+            "bank": "5",
+            "pc": 25726,
+            "via_upper_alias": false,
+            "count": 44
+          }
+        ],
+        "distinct_bytes": 21
+      },
+      "write": {
+        "count": 24,
+        "sites": [
+          {
+            "bank": "2",
+            "pc": 40627,
+            "via_upper_alias": false,
+            "count": 24
+          }
+        ],
+        "distinct_bytes": 2
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown02",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown03",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown04",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown05",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown06",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown07",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown08",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown09",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerCodes.Unknown10",
+      "bytes": 1,
+      "different_at_start": 0,
+      "read": {
+        "count": 31,
+        "sites": [
+          {
+            "bank": "1",
+            "pc": 49408,
+            "via_upper_alias": false,
+            "count": 31
+          }
+        ],
+        "distinct_bytes": 1
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerPhase.UnknownTail0",
+      "bytes": 48,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMapMarkerPhase.UnknownTail1",
+      "bytes": 48,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMissionOfferState.UnknownWord04",
+      "bytes": 2,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMissionOfferState.UnknownWord06",
+      "bytes": 2,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMissionOfferState.UnknownWord08",
+      "bytes": 2,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FMissionOfferState.UnknownWord0A",
+      "bytes": 2,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FStationShipTradeRow.TableSpeed",
+      "bytes": 7,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FStationSkimmerTradeRow.ListedSpeed",
+      "bytes": 4,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    },
+    {
+      "name": "FStationSkimmerTradeRow.TableTonnage",
+      "bytes": 4,
+      "different_at_start": 0,
+      "read": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      },
+      "write": {
+        "count": 0,
+        "sites": [],
+        "distinct_bytes": 0
+      }
+    }
+  ],
+  "read_fields": 10,
+  "written_fields": 1,
+  "untouched_fields": 24
+}

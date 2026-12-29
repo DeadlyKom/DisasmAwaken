@@ -1,8 +1,8 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "original_instructions_checked": 50957,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_instructions_checked": 50959,
   "direct_callers": [
     {
       "call": 24812,
@@ -131,7 +131,7 @@
       "flags_preserving_intermediate_operations": []
     }
   ],
-  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "modified_code_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
   "registered_mutations_touching_calls_or_guards": [],
   "all_registered_direct_callers_guard_Z": true,
   "POP_BC_preserves_returned_flags": true,

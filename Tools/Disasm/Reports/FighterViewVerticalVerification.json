@@ -1,11 +1,11 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "6f1d8bb31cc5531b5904bc336d78c5d34b17be1712aeaee3c2f66c8296ed4333",
-  "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+  "source_script_sha256": "65f96b748ce4260eed3ff281781dc49a602641bb70b8ba193aa106b03aee1cd7",
+  "helper_source_sha256": "127dfd931d094a466ce191c832d4e574886c60ee5ce0c34d59cb1199ba4e66cd",
   "source_sha256": {
-    "DecreaseViewY.asm": "d38719218fa108f5ec179c73ec9aea5a0ae17b25efb9d73b3e5e61350628c432",
-    "IncreaseViewY.asm": "235cd514383c3bf837e9a3a0bb0c23466637273de1ad7b6392dd1c753a0295d1"
+    "DecreaseViewY.asm": "a6a3973a0c9c51010668027e9387452cb251bec698c6f8759a067c9f012b2f74",
+    "IncreaseViewY.asm": "819cee7c960de172b6b366e09553e5708257a00d9d3b13cf1c2ddaf8a75d2e30"
   },
   "source_comparison": [
     1325,
@@ -537,7 +537,7 @@
     254,
     255
   ],
-  "adjacent_byte_role": "FArchiveEngineScene.Unknown0B",
+  "adjacent_byte_role": "FArchiveEngineScene.VerticalGap",
   "adjacent_byte_and_maximum_high_values": [
     0,
     255

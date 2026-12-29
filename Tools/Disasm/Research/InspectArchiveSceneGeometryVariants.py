@@ -9,7 +9,7 @@ from struct import Struct
 from zipfile import ZipFile
 
 from CheckArchiveEngineSource import DISK_OFFSET, ORIGIN, PHYSICAL_SIZE
-from CheckMissionOfferArchivePresence import iter_packed_streams
+from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
 from CheckStationFlightCycle import DISK, ROOT, payload
 
 
@@ -64,11 +64,105 @@ def scan_relocated_scene_neighbours(data):
             for offset, labels in sorted(anchors.items())]
 
 
+def scan_geometry_consumers(data):
+    """Ищет рабочие обращения к полям независимо от соседей записи сцены."""
+    prepare = re.compile(
+        rb'\x2A(?P<base>..)\x11\xE0\xFF\x19\x22..\x2A(?P=base)\x11\x20\x00\x19'
+        rb'\x2A(?P<width>..)\x11\xE0\xFF\x19\xCB\x3C\xCB\x1D\x11..\x19\x22(?P<column>..)', re.S)
+    viewport = re.compile(
+        rb'\x3E.\xCD..\x3A(?P<vertical>..)\xED\x5B(?P<base>..)\xCD..'
+        rb'\xED\x5B(?P<column>..)\x19\x11..', re.S)
+    limit = re.compile(
+        rb'\x3A(?P<position>..)\x21(?P<maximum>..)\xBE\xD0\x3C\x32(?P=position)\xC9', re.S)
+    consumers = {}
+
+    def add(role, match, base):
+        consumers.setdefault(base, []).append(dict(role=role, file_offset=match.start(), bytes=match[0].hex()))
+
+    for match in prepare.finditer(data):
+        base, width, column = (int.from_bytes(match[field], 'little') for field in ('base', 'width', 'column'))
+        if width - base == 2 and column - base == 12:
+            add('prepare_pages', match, base)
+    for match in viewport.finditer(data):
+        base, vertical, column = (int.from_bytes(match[field], 'little')
+                                  for field in ('base', 'vertical', 'column'))
+        if vertical - base == 10 and column - base == 12:
+            add('show_viewport', match, base)
+    for match in limit.finditer(data):
+        position, maximum = (int.from_bytes(match[field], 'little') for field in ('position', 'maximum'))
+        if position - maximum == 8:
+            add('horizontal_limit', match, maximum - 4)
+        if position - maximum == 2:
+            add('vertical_limit', match, maximum - 8)
+
+    required = {'prepare_pages', 'show_viewport', 'horizontal_limit', 'vertical_limit'}
+    return [dict(scene_base=base, sites=sorted(rows, key=lambda row: row['file_offset']))
+            for base, rows in sorted(consumers.items()) if required <= {row['role'] for row in rows}]
+
+
+def compare_scene_raster_variants(asset, images):
+    """Ищет сохранённые ряды фона при другом шаге и порядке строк."""
+    columns = (0, 24, 48, 66)
+    strides = (*range(-100, -89), *range(90, 101))
+    anchors = []
+    for row in range(0, 203, 7):
+        for column in columns:
+            offset = row * 92 + column
+            fragment = asset[offset:offset + 24]
+            if len(set(fragment)) >= 8:
+                anchors.append((row, column, fragment))
+    assert len(anchors) == 106 and len({row for row, _, _ in anchors}) == 27
+
+    def scan_raster(data):
+        candidates = {}
+        for row, column, fragment in anchors:
+            for offset in find_all(data, fragment):
+                for stride in strides:
+                    base = offset - row * stride - column
+                    candidates.setdefault((stride, base), set()).add(row)
+        return [dict(row_stride=stride, first_row_offset=base, rows=sorted(rows))
+                for (stride, base), rows in sorted(candidates.items()) if len(rows) >= 8]
+
+    rows = [asset[start:start + 92] for start in range(0, len(asset), 92)]
+    control = b'\x80' * 13 + b''.join(row + b'\xA5\x5A' for row in reversed(rows))
+    control_matches = scan_raster(control)
+    assert [(row['row_stride'], row['first_row_offset'], len(row['rows'])) for row in control_matches] == [
+        (-94, 13 + 202 * 94, 27)]
+    found = []
+    decoded = [0, 0, 0]
+
+    def scan_image(member, blob, chain=()):
+        matches = scan_raster(blob)
+        if matches:
+            found.append(dict(member=member, stream_offsets=chain, matches=matches))
+        if len(chain) < len(decoded):
+            for offset, _, stream in iter_packed_streams(blob):
+                decoded[len(chain)] += 1
+                scan_image(member, stream, (*chain, offset))
+
+    for member, image in images:
+        scan_image(member, image)
+    offsets = {'original.trd': 0x57700, 'AWAK_SDC.SCL': 0x45791, 'MKDEMO2.SCL': 0x113}
+    assert len(found) == len(offsets)
+    lookup = dict(images)
+    for result in found:
+        offset = offsets[result['member']]
+        assert not result['stream_offsets'] and len(result['matches']) == 1
+        match = result['matches'][0]
+        assert (match['row_stride'], match['first_row_offset'], len(match['rows'])) == (92, offset, 27)
+        assert lookup[result['member']][offset:offset + len(asset)] == asset
+    assert len(images) == 12 and decoded[0] == 144 and sum(decoded[1:]) == 25
+    return dict(anchor_bytes=24, selected_anchors=len(anchors), matching_rows_required=8,
+                searched_absolute_strides=[90, 100], scanned_streams_by_depth=decoded,
+                control=control_matches[0], matches=found)
+
+
 def inspect_image(image, left, right, fighter_anchors):
     streams = list(iter_packed_streams(image))
     packed = []
     packed_fighters = []
     packed_relocated = []
+    packed_consumers = []
     for offset, codec, data in streams:
         findings = scan(data, left, right)
         if findings:
@@ -80,10 +174,14 @@ def inspect_image(image, left, right, fighter_anchors):
         relocated = scan_relocated_scene_neighbours(data)
         if relocated:
             packed_relocated.append(dict(stream_offset=offset, codec=codec, matches=relocated))
+        consumers = scan_geometry_consumers(data)
+        if consumers:
+            packed_consumers.append(dict(stream_offset=offset, codec=codec, matches=consumers))
     return dict(sha256=sha256(image).hexdigest(), checked_streams=len(streams),
                 direct=scan(image, left, right), packed=packed,
                 fighter_pairs=scan_fighters(image, *fighter_anchors), packed_fighter_pairs=packed_fighters,
-                relocated_geometry=scan_relocated_scene_neighbours(image), packed_relocated_geometry=packed_relocated)
+                relocated_geometry=scan_relocated_scene_neighbours(image), packed_relocated_geometry=packed_relocated,
+                geometry_consumers=scan_geometry_consumers(image), packed_geometry_consumers=packed_consumers)
 
 
 def inspect():
@@ -96,6 +194,25 @@ def inspect():
     original_record = engine[start:end]
     assert SCENE_LAYOUT.unpack(original_record) == (92, 90, 58, 203, 11, 0, 0, 0xA100, 11, 0)
     assert len(payload(30)) == 92 * 203
+    consumers = scan_geometry_consumers(engine)
+    assert len(consumers) == 1 and consumers[0]['scene_base'] == 0x4A4B
+    sites = consumers[0]['sites']
+    assert [(row['role'], row['file_offset'] + ORIGIN) for row in sites] == [
+        ('horizontal_limit', 0x48E8), ('vertical_limit', 0x48F5),
+        ('prepare_pages', 0x492D), ('show_viewport', 0x4974),
+    ]
+    # Контроль меняет порядок процедур и переносит все обращения к полям.
+    old_base, new_base = 0x4A4B, 0x5100
+    pieces = []
+    for row in reversed(sites):
+        raw = bytes.fromhex(row['bytes'])
+        for field in (0, 2, 4, 8, 10, 12):
+            raw = raw.replace((old_base + field).to_bytes(2, 'little'),
+                              (new_base + field).to_bytes(2, 'little'))
+        pieces.append(raw)
+    relocated_controls = scan_geometry_consumers(b''.join(pieces))
+    assert len(relocated_controls) == 1 and relocated_controls[0]['scene_base'] == new_base
+    assert not scan_geometry_consumers(b''.join(pieces[:-1]))
 
     sample = SCENE_LAYOUT.pack(100, 97, 65, 205, 13, 1, 0xB7, 0xA200, 15, 0x1234)
     test = scan(left + sample + right, left, right)
@@ -136,6 +253,7 @@ def inspect():
     archives = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
     manifest = json.loads((archives / 'Manifest.json').read_bytes())
     members = []
+    raster_images = [('original.trd', DISK)]
     for entry in manifest['archives']:
         archive_path = ROOT / entry['path']
         assert sha256(archive_path.read_bytes()).hexdigest() == entry['sha256']
@@ -144,6 +262,7 @@ def inspect():
                 name = member['name']
                 if name.lower().endswith(('.scl', '.trd')):
                     data = bundle.read(name)
+                    raster_images.append((name, data))
                     result = inspect_image(data, left, right, fighter_anchors)
                     assert result['sha256'] == member['sha256']
                     if name == 'MKDEMO2.SCL':
@@ -162,11 +281,19 @@ def inspect():
     assert [row['image_offset'] for row in original['fighter_pairs']] == [DISK_OFFSET + first]
     assert {row['member']: len(row['direct']) for row in members if row['direct']} == {'MKDEMO2.SCL': 1}
     assert {row['member']: len(row['fighter_pairs']) for row in members if row['fighter_pairs']} == {'MKDEMO2.SCL': 1}
+    assert {row['member']: len(row['geometry_consumers']) for row in members if row['geometry_consumers']} == {
+        'MKDEMO2.SCL': 1}
     for image in (original, *members):
         assert not image['packed']
         assert all(row['hex'] == original_record.hex() for row in image['direct'])
         assert not image['packed_fighter_pairs']
         assert not image['packed_relocated_geometry']
+        assert not image['packed_geometry_consumers']
+        assert len(image['geometry_consumers']) == len(image['direct'])
+        for cluster, scene in zip(image['geometry_consumers'], image['direct'], strict=True):
+            assert cluster['scene_base'] == consumers[0]['scene_base']
+            assert [row['file_offset'] - scene['image_offset'] for row in cluster['sites']] == [
+                row['file_offset'] - start for row in sites]
         assert [row['image_offset'] for row in image['relocated_geometry']] == [
             row['image_offset'] for row in image['direct']]
         for match in image['fighter_pairs']:
@@ -178,11 +305,13 @@ def inspect():
                 scene_parameters_wildcard_bytes=SCENE_LAYOUT.size,
                 new_height_and_nonzero_offset_0B_detected=True,
                 independent_one_sided_anchors_with_relocation_controls_passed=True,
+                independent_consumer_signatures_with_relocation_and_permutation_passed=True,
                 additional_geometries_from_single_relocatable_anchor=False,
                 fighter_anchors=[value.hex() for value in fighter_anchors],
                 fighter_pair_address=FIGHTERS_START, fighter_pair_wildcard_bytes=2 * FIGHTER_SIZE,
                 control_both_records_accept_altered_unknown_bytes_and_flags=True,
                 initial_scene_raster_bytes=len(payload(30)),
+                scene_raster_variants=compare_scene_raster_variants(payload(30), raster_images),
                 all_possible_formats_covered=False, native_execution=False, assembly_executed=False)
 
 

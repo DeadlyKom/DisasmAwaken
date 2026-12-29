@@ -1,11 +1,12 @@
-"""Четыре неразмеченных байта каждого SAVE в настоящих ROM-передачах блока состояния.
+"""Четыре байта условных количеств каждого SAVE в настоящих ROM-передачах блока состояния.
 
-Документация: ../../../Docs/SavedStateLayout.md#неразмеченные-байты-при-rom-передачах-save
+Документация: ../../../Docs/SavedStateLayout.md#условные-количества-при-rom-передачах-save
 """
 from hashlib import sha256
 import json
 from pathlib import Path
 
+from CheckSavedStateLayout import quantity_ranges
 from CheckSaveSlotDosRom import DISK, ENTRIES, MODES, make_context, model_rom_context, payload, transfer
 
 
@@ -32,12 +33,9 @@ def check():
         slot, start = entry['slot'], entry['offset']
         original = DISK[start:start + 512]
         assert original == payload(slot) and entry['length'] == entry['allocated_length'] == 512
-        # Сверка всех трёх физических неизвестных диапазонов каждого файла.
-        ranges = [span for span in source_map if span['slot'] == slot and span['kind'] == 'unclassified']
-        assert sorted((span['offset'], span['length']) for span in ranges) == [(0xC9, 2), (0xCC, 1), (0xCE, 1)]
-        for span in ranges:
-            raw = original[span['offset']:span['offset'] + span['length']]
-            assert raw == (ROOT / span['path']).read_bytes()
+        # Физические экземпляры пары #9904..#9905 и двух отдельных позиций #9907 и #9909.
+        ranges = quantity_ranges(source_map, slot, original)
+        assert tuple(pos for span in ranges for pos in range(span['offset'], span['offset']+span['length'])) == OFFSETS
         disk = bytearray(DISK)
         pattern = bytes((index * 37 + row * 11 + 0x80) & 255 for index in range(512))
         # Чтение исходного файла, прежнее состояние RAM намеренно отличается.
@@ -54,18 +52,18 @@ def check():
             assert loaded[offset] == original[offset]
             assert stored[offset] == reloaded[offset] == pattern[offset]
         profiles.append(dict(row=row, slot=slot, file_disk_offset=start,
-            unknown_bytes=[dict(file_offset=offset, station_address=0x983B + offset,
+            quantity_alias_bytes=[dict(file_offset=offset, station_address=0x983B + offset,
                                 original=original[offset], loaded=loaded[offset],
                                 stored=stored[offset], reloaded=reloaded[offset]) for offset in OFFSETS],
             read_sectors=reads.attempts[-2:], written_sectors=writes.written_sectors,
             reload_sectors=reload.attempts[-2:], full_512_byte_block_verified=True))
-    dependencies = ['CheckSaveSlotDosRom.py', 'CheckSaveSlotProtocol.py', 'CheckAwakenBasicRun.py']
+    dependencies = ['CheckSavedStateLayout.py', 'CheckSaveSlotDosRom.py', 'CheckSaveSlotProtocol.py', 'CheckAwakenBasicRun.py']
     result = dict(passed=True, producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=disk_hash, source_map_sha256=sha256(source_map_bytes).hexdigest(),
         ROM_sha256={path: sha256((ROOT / path).read_bytes()).hexdigest() for path in paths},
         helper_sha256={name: sha256((Path(__file__).parent / name).read_bytes()).hexdigest() for name in dependencies},
-        profiles=profiles, SAVE_files_checked=6, unknown_ranges_checked=18,
-        unknown_physical_bytes_checked=24, ROM_transfers_executed=18,
+        profiles=profiles, SAVE_files_checked=6, quantity_ranges_checked=18,
+        quantity_physical_bytes_checked=24, ROM_transfers_executed=18,
         real_DOS_entry_and_modelled_FDC=True, writes_only_to_in_memory_disk=True,
         original_disk_file_unchanged=(ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes() == DISK,
         row_5_selected_by_fixture_not_ordinary_UI=True,
@@ -73,7 +71,7 @@ def check():
         all_game_paths_or_IRQ_timings_proved=False, assembly_executed=False, native_execution=False)
     (reports / 'SavedUnknownByteTransfersVerification.json').write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('SAVE0..5: 18 ROM-передач, 24 неизвестных байта перенесены без преобразования.')
+    print('SAVE0..5: 18 ROM-передач, 24 байта условных количеств перенесены без преобразования.')
     return result
 
 

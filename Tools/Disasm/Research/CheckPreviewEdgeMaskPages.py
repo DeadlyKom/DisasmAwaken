@@ -748,6 +748,156 @@ def inspect_face_and_classifier_write_pages():
     return report
 
 
+def inspect_main_mask_window_writers(main, current):
+    """Различает генератор таблицы и двусторонний перенос окна #8C00."""
+    from CheckMusic import Simulator
+
+    restore = bytes.fromhex('D9 3E 1F ED 79 D9 21 00 DB 11 00 60 01 00 20 ED B0 11 00 8C 01 00 05 ED B0')
+    save = bytes.fromhex('01 FD 7F 3E 1F ED 79 D9 21 00 60 11 00 DB 01 00 20 ED B0 21 00 8C 01 00 05 ED B0')
+    origin = 0x6000
+    assert main[0x9FB1 - origin:0x9FC9 + 1 - origin] == restore
+    assert main[0xA070 - origin:0xA08A + 1 - origin] == save
+    assert main[0x293:0x2D3] == bytes.fromhex(
+        '21 00 8C AF 5F 57 77 24 36 F0 25 2C 72 24 77 25 08 E5 D5 11 E9 74 '
+        '4D CB 39 CB 1A AF 21 AA B8 D9 67 6F 06 10 D9 29 8F ED 52 99 30 02 '
+        '19 89 D9 3F CB 15 CB 14 10 EE D1 08 19 88 EB E1 2C 20 CD C9')
+    outcomes = []
+    for input_b in (0, 1, 0x80, 0xFF):
+        memory = bytearray(65536)
+        memory[origin:origin + len(main)] = main
+        memory[0x5FFE:0x6000] = b'\xFF\x3F'
+        simulator = Simulator(memory, {'PC': 0x6293, 'SP': 0x5FFE, 'BC': input_b << 8})
+        simulator.run(0x6293, 0x3FFF)
+        expected = bytearray(512)
+        expected[0x100] = 0xF0
+        total = 0
+        for index in range(1, 256):
+            expected[index] = (total >> 8) & 0xFF
+            expected[0x100 + index] = total >> 16
+            quotient = (0xB8AA << 16) // ((index << 15) + 0x3AE9)
+            total = (total + quotient) & 0xFFFFFF
+        assert memory[0x8C00:0x8E00] == expected and expected != current
+        outcomes.append(dict(input_B=input_b, table_sha256=sha256(expected).hexdigest(),
+                             different_bytes_from_mask_table=sum(a != b for a, b in zip(expected, current, strict=True))))
+    return dict(generated_window=dict(entry=0x6293, formula_profiles=outcomes, bytes=512),
+                bank7_copy=dict(page_value=0x1F, saved_fixed_start=0x8C00, saved_bank_window_start=0xFB00,
+                                bytes=0x500, restore_LDIR=0x9FC8, save_LDIR=0xA089),
+                bank7_saved_contents_or_runtime_path_to_page_proved=False)
+
+
+def inspect_page_mask_bindings(current):
+    """Сопоставляет физические базы масок PAGE, MAIN, SPACE и D3D."""
+    from zipfile import ZipFile
+    from CheckActionArchivedFileEnd import read_space_file
+    from CheckActionLogRatio import compare_archive_table_path
+    from CheckMissionOfferArchivePresence import iter_packed_streams
+    from CheckStationFlightCycle import payload
+
+    archive_dir = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    editions = []
+    for name, member, page_offset, main_offset in (
+        ('ArchiveAwakenAuthor.zip', 'AWAKEN_D.SCL', 0x21236, 0x24636),
+        ('ArchiveCity53.zip', 'CITY53.SCL', 0x324F1, 0x358F1),
+    ):
+        with ZipFile(archive_dir / name) as archive:
+            image = archive.read(member)
+        selected = {offset: stream for offset, codec, stream in iter_packed_streams(image)
+                    if offset in (page_offset, main_offset) and codec == 'HR'}
+        page, main = selected[page_offset], selected[main_offset]
+        for offset, header in ((page_offset, b'PAGE    C\x00\xC0\x3A\x35'),
+                               (main_offset, b'SPACE   C\x00\x60\x88\x9F')):
+            end = offset + int.from_bytes(image[offset + 4:offset + 6], 'little')
+            assert image[end:end + 13] == header
+        editions.append(dict(member=member, page_offset=page_offset, main_offset=main_offset,
+                             page_sha256=sha256(page).hexdigest(), main_sha256=sha256(main).hexdigest()))
+    assert len({(row['page_sha256'], row['main_sha256']) for row in editions}) == 1
+    assert (len(page), len(main)) == (0x353A, 0x9F88)
+    assert page[0x1A71:0x1A82] == bytes.fromhex('16 D6 26 8C 3A 30 D7 ED 73 6A D7 31 E0 FF C3 2B D7')
+    assert main[0x7C71:0x7C82] == bytes.fromhex('16 D8 26 98 3A 30 D9 ED 73 6A D9 31 E0 FF C3 2B D9')
+    assert payload(6)[0x14CE:0x14DF] == bytes.fromhex('16 D1 26 C0 3A 3F D2 ED 73 7E D2 31 E0 FF C3 3A D2')
+    page_edge = bytes.fromhex('DD 7D 6F DD 7C 4F FD 94 30 0B 07 5F 0A A6 2C B6')
+    assert page[0x173B:0x174B] == main[0x792B + 0x10:0x792B + 0x20] == page_edge
+    assert main[0x2C00:0x2E00] == bytes(512)
+    assert main[0x3800:0x3A00] == current and current not in page
+    space, _ = read_space_file(archive_dir / 'ArchiveAwakenSpace.zip')
+    assert space[0x2C00:0x2E00] == current
+    return dict(editions=editions, first_page_setup=[
+        dict(region='PAGE.C', pc=0xDA73, mask_base=0x8C00, next_pc=0xD72B),
+        dict(region='MAIN', pc=0xDC73, mask_base=0x9800, next_pc=0xD92B),
+        dict(region='D3D', pc=0xD4D0, mask_base=0xC000, next_pc=0xD23A)],
+        main_at_8C00_zero_bytes=512, main_full_masks_address=0x9800,
+        separate_SPACE_SCL_full_masks_address=0x8C00, full_mask_block_in_PAGE=False,
+        main_fixed_window_writers=inspect_main_mask_window_writers(main, current),
+        log_table_consumers=[
+            dict(region='MAIN', **compare_archive_table_path(main, 0x6000, 0x6293, 0x6259, 0xD529, 0x8C, 0x91)),
+            dict(region='PAGE.C', **compare_archive_table_path(page, 0xC000, 0xE79C, 0xE762, 0xD2A0, 0x96, 0x95))],
+        observed_runtime_RAM_binding=False)
+
+
+def inspect_s3d_mask_pages(archived_disk, current):
+    """Архивные маски S3D.C до перехода к D9000.dat."""
+    from CheckControlsArchivedHyperEffect import read_entry
+    from skoolkit.simulator import Simulator
+    from skoolkit.simutils import get_registers
+
+    origin, old, _ = read_entry(archived_disk, b'S3D.C   C')
+    assert origin == 0xC000 and len(old) == 0x3F17
+    masks = old[:512]
+    expected = bytearray()
+    regular_patterns = ((0, 0x88, 0xAA, 0xEE, 0xFF), (0, 0x22, 0x55, 0xBB, 0xFF))
+    for patterns in regular_patterns:
+        for phase in range(8):
+            left = 0xFF ^ (0xFF >> phase)
+            right = left ^ 0xFF
+            for keep in (left, right):
+                for pattern in patterns:
+                    expected.extend((keep, pattern & (0xFF ^ keep)))
+                expected.extend(b'\x00\xff' * 3)
+    assert masks == expected
+    assert old[0x10AD:0x10B3] == bytes.fromhex('26C0ED7364CD')
+    assert old[0x0D3C:0x0D41] == bytes.fromhex('0AA62CB602')
+    assert old[0x0D48:0x0D56] == bytes.fromhex('7EFD5D6BB62C5F2FA66F0AA3B502')
+
+    memory = bytearray(65536)
+    memory[origin:origin + len(old)] = old
+    cpu = Simulator(memory)
+    separate_cases = shared_cases = 0
+    screen = 0x4800
+    for page in (0xC0, 0xC1):
+        for phase in range(8):
+            for mode in range(5, 8):
+                left = (page << 8) + phase * 32 + 2 * mode
+                cpu.registers[:] = get_registers(dict(BC=screen, HL=left), None, False)
+                initial = cpu.registers[:]
+                for value in range(256):
+                    memory[screen] = value
+                    cpu.registers[:] = initial
+                    cpu.run(start=0xCD3C, stop=0xCD41)
+                    assert memory[screen] == 0xFF
+                    separate_cases += 1
+                for right_phase in range(8):
+                    right = right_phase * 32 + 16 + 2 * mode
+                    cpu.registers[:] = get_registers(dict(BC=screen, HL=left, IY=right), None, False)
+                    initial = cpu.registers[:]
+                    for value in range(256):
+                        memory[screen] = value
+                        cpu.registers[:] = initial
+                        cpu.run(start=0xCD48, stop=0xCD56)
+                        assert memory[screen] == 0xFF
+                        shared_cases += 1
+    assert memory[origin:origin + len(old)] == old
+    extra = {offset for offset in range(len(masks)) if offset % 16 >= 10}
+    changed = {offset for offset, (before, after) in enumerate(zip(masks, current, strict=True)) if before != after}
+    assert len(changed & extra) == 127 and len(changed - extra) == 150
+    return dict(file='awk2.trd:S3D.C', origin=origin, sha256=sha256(old).hexdigest(),
+                mask_pages_sha256=sha256(masks).hexdigest(), regular_pairs=160,
+                follows_geometrical_storage_formula=True, extra_pairs=96, extra_pair_hex='00ff',
+                extra_pair_data_difference_bytes=len(changed & extra), regular_difference_bytes=len(changed - extra),
+                page_setup=0xD0AD, separate_left_cases=separate_cases, shared_cases=shared_cases,
+                original_indices_5_6_7_reachable_in_archive_game_proved=False,
+                current_authored_choice_of_extra_indices_proved=False)
+
+
 def inspect_archived_mask_images():
     """Происхождение полного блока D9000, различия архивных редакций не исправляют оригинал."""
     from zipfile import ZipFile
@@ -765,6 +915,7 @@ def inspect_archived_mask_images():
     assert len(regular)==320 and len(extra)==192
     images=[];plus=None
     with ZipFile(ARCHIVE) as archive:
+        s3d_masks = inspect_s3d_mask_pages(archive.read('awk2.trd'), current)
         for member in archive.namelist():
             if not member.lower().endswith('.trd'):continue
             archived_disk=archive.read(member)
@@ -795,6 +946,8 @@ def inspect_archived_mask_images():
         mask_bytes=512,regular_mode_bytes=320,extra_mode_bytes=192,original_extra_nonzero_bytes=79,
         archived_images=images,source_include=dict(member=source['member'],slot=source['slot'],
             line=5,raw_line_hex=lines[4].hex(),source_sha256=sha256(source['content']).hexdigest()),
+        archived_page_bindings=inspect_page_mask_bindings(current),
+        archived_S3D_mask_pages=s3d_masks,
         plus_variant_preserves_all_regular_bytes=True,plus_variant_has_all_extra_bytes_zero=True,
         plus_variant_applied_to_current_project=False,extra_byte_original_purpose_proved=False,
         global_extra_mode_unusedness_proved=False,assembly_executed=False,native_execution=False)
@@ -946,6 +1099,21 @@ def inspect_extra_mask_word_sequence():
                        for index, word in enumerate(pattern[1:], 1)):
                     yield start, stride
 
+    word_set = set(pattern)
+
+    def scan_permuted(data):
+        # Опорное слово может стоять на любом из девяти мест.
+        for anchor in find_all(data, pattern[0]):
+            for stride in range(2, 65):
+                for index in range(len(pattern)):
+                    start = anchor - stride * index
+                    end = start + stride * (len(pattern) - 1) + 2
+                    if start < 0 or end > len(data) or data[start:start + 2] not in word_set:
+                        continue
+                    words = [data[position:position + 2] for position in range(start, end - 1, stride)]
+                    if set(words) == word_set:
+                        yield start, stride
+
     controls = []
     for stride in (2, 6, 16, 64):
         sample = b''.join(word + b'\xA5' * (stride - 2) for word in pattern)
@@ -958,6 +1126,12 @@ def inspect_extra_mask_word_sequence():
     for index, record in enumerate(reversed(physical_records)):
         assert list(find_all(reordered, record)) == [index * 7]
     assert not list(scan(reordered))
+    permuted_sample = b''.join(word + b'\x31' * 5 for word in reversed(pattern))
+    assert list(scan_permuted(permuted_sample)) == [(0, 7)]
+    assert not list(scan(permuted_sample))
+    changed = bytearray(permuted_sample)
+    changed[14:16] = changed[7:9]
+    assert not list(scan_permuted(bytes(changed)))
 
     images = [('original.trd', DISK)]
     archives = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
@@ -966,6 +1140,7 @@ def inspect_extra_mask_word_sequence():
             images.extend((name, archive.read(name)) for name in archive.namelist()
                           if name.lower().endswith(('.trd', '.scl')))
     matches = []
+    permuted_matches = []
     record_matches = []
     packed_streams = 0
     for name, image in images:
@@ -975,6 +1150,9 @@ def inspect_extra_mask_word_sequence():
                 assert stride == 16 and start >= 10 and data[start - 10:start + 502] == block
                 matches.append(dict(member=name, packed_offset=offset, codec=codec,
                                     word_sequence_offset=start, stride=stride))
+            for start, stride in scan_permuted(data):
+                permuted_matches.append(dict(member=name, packed_offset=offset, codec=codec,
+                                             word_sequence_offset=start, stride=stride))
             for record_offset, record in zip(offsets, physical_records, strict=True):
                 for position in find_all(data, record):
                     block_start = position - record_offset
@@ -983,6 +1161,7 @@ def inspect_extra_mask_word_sequence():
                                                full_mask_block=block_start >= 0
                                                and data[block_start:block_start + 512] == block))
     assert (len(images), packed_streams, len(matches)) == (12, 144, 16)
+    assert permuted_matches == matches, permuted_matches
     assert record_matches and all(match['full_mask_block'] for match in record_matches)
     assert len(record_matches) == len(matches) * len(physical_records)
     report = dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
@@ -991,6 +1170,9 @@ def inspect_extra_mask_word_sequence():
                   grid_indices=grid_indices, images=len(images), decoded_streams=packed_streams,
                   searched_strides=[2, 64], positive_and_negative_controls=controls,
                   matches=matches, match_outside_full_mask_block=False,
+                  any_order_search=dict(match_count=len(permuted_matches),
+                      matches_identical_to_ordered_search=True,
+                      reversed_stride_seven_control_passed=True, duplicate_word_control_rejected=True),
                   three_word_fragments=[
                       dict(offset=offset, bytes_hex=record.hex(), words=fields)
                       for offset, record, fields in zip(offsets, physical_records, triples, strict=True)],
@@ -1016,6 +1198,14 @@ def inspect_extra_mask_word_operands():
     words = [int.from_bytes(disk[mask_offset + offset:mask_offset + offset + 2], 'little')
              for offset in positions]
     assert words == [0x7390 + 90 * index for index in (0, 10, 20, 1, 6, 11, 15, 18, 23)]
+    extra_words = {}
+    fillers = {0, 0xFFFF, 0x4000, 0xC000}
+    for half in range(0, 512, 16):
+        for offset in range(half + 10, half + 16, 2):
+            value = int.from_bytes(disk[mask_offset + offset:mask_offset + offset + 2], 'little')
+            if value not in fillers:
+                extra_words.setdefault(value, []).append(offset)
+    assert len(extra_words) == 29
 
     flow = json.loads((reports / 'ControlFlow.json').read_bytes())
     matches = []
@@ -1027,23 +1217,55 @@ def inspect_extra_mask_word_operands():
             assert disk[offset:offset + len(raw)] == raw
             checked += 1
             operands = {int(word, 16) for word in re.findall(r'#([0-9A-Fa-f]{4})\b', row['operation'])}
-            for value in sorted(operands.intersection(words)):
+            for value in sorted(operands.intersection(extra_words)):
                 matches.append(dict(region=region['name'], PC=row['address'], operand=value,
-                                    instruction=row['operation'], original_disk_offset=offset, hex=raw.hex()))
+                                    instruction=row['operation'], original_disk_offset=offset, hex=raw.hex(),
+                                    mask_word_offsets=extra_words[value]))
 
     assert [(row['region'], row['PC'], row['instruction']) for row in matches] == [
-        ('Station', 0x78A3, 'LD HL,#78D6'), ('Station', 0x79E1, 'JR Z,#79E4')]
+        ('Station', 0x633A, 'LD HL,#C900'), ('Station', 0x78A3, 'LD HL,#78D6'),
+        ('Station', 0x79E1, 'JR Z,#79E4'), ('Text', 0xC1CF, 'CALL #C900'),
+        ('Text', 0xC296, 'CALL #C900'), ('Controls', 0xD8E5, 'JR NC,#D8F0')]
     symbols = json.loads((reports / 'Symbols.json').read_bytes())
+    declarations = (ROOT / 'Includes/Variables/Include.inc').read_text(encoding='utf-8')
+    row_high = re.search(r'^ +module PreviewLineTable\nRowHigh +equ #([0-9A-F]{4})\b', declarations, re.M)
+    assert row_high
+    symbols['PreviewLineTable.RowHigh'] = int(row_high[1], 16)
     roles = (
+        ('PreviewLineTable.RowHigh', 'screen_row_address_table'),
         ('Station.UpdateVariantPanel.Entry', 'periodic_variant_panel_callback'),
         ('Station.ConfirmShipModelTrade.SelectCategory', 'ship_trade_category_branch'),
+        ('Text.GetEquipIndex.Entry', 'equipment_index_reader'),
+        ('Text.GetEquipIndex.Entry', 'equipment_index_reader'),
+        ('Controls.RightClippedCircleCore.Entry.PushSpan', 'circle_byte_span'),
     )
     for row, (symbol, role) in zip(matches, roles):
         assert symbols[symbol] == row['operand']
         row.update(target=symbol, target_role=role)
 
+    code_positions = {}
+    for name in ('Station', 'Action'):
+        region = next(region for region in flow if region['name'] == name)
+        owners = {}
+        for instruction in region['instructions']:
+            start = instruction['address']
+            size = len(bytes.fromhex(instruction['hex']))
+            for value in words:
+                if start <= value < start + size:
+                    assert value not in owners
+                    owners[value] = dict(word=value, instruction_address=start, offset_in_instruction=value - start,
+                                         operation=instruction['operation'], slot=instruction['slot'],
+                                         file_offset=instruction['offset'], instruction_hex=instruction['hex'])
+        assert set(owners) == set(words)
+        assert any(row['offset_in_instruction'] > 0 for row in owners.values())
+        code_positions[name] = [owners[value] for value in words]
+
     report = dict(passed=True, original_disk_sha256=manifest['sha256'], original_instructions_checked=checked,
-                  mask_offsets=list(positions), words=words, matches=matches,
+                  mask_offsets=list(positions), words=words,
+                  matches=[row for row in matches if row['operand'] in words],
+                  fixed_address_code_positions=code_positions,
+                  full_additional_word_scope=dict(excluded_values=sorted(fillers),
+                     word_positions=extra_words, matches=matches),
                   D3D_immediate_matches=sum(row['region'] == 'D3D' for row in matches),
                   computed_targets_not_excluded=True,
                   word_semantics_established=False, assembly_executed=False, native_execution=False)

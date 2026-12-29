@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "opening_key": 6,
+      "opening_frames": 8,
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "purchased_tractor": {
+        "scroll_bases": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "equipment_index": 20,
+        "mouse_pixels": [
+          32,
+          100
+        ],
+        "station_equipment_address": 39074,
+        "action_equipment_address": 39972,
+        "purchased_code": 254,
+        "credits_before": 2000,
+        "credits_carried_to_action": 1700,
+        "purchase_accesses": [
+          [
+            "read",
+            39074,
+            51376
+          ],
+          [
+            "read",
+            39074,
+            49628
+          ],
+          [
+            "read",
+            39074,
+            50560
+          ],
+          [
+            "read",
+            39074,
+            49628
+          ],
+          [
+            "read",
+            39074,
+            50908
+          ],
+          [
+            "write",
+            39074,
+            50914
+          ],
+          [
+            "read",
+            39074,
+            51376
+          ],
+          [
+            "read",
+            39074,
+            29341
+          ]
+        ],
+        "selected_departure_entry": 32346,
+        "frames_before_press": 64,
+        "mode_after": 1,
+        "delay_after": 10,
+        "request_at_end_of_frame": 1,
+        "flight_accesses": [
+          [
+            "read",
+            43103,
+            43102
+          ],
+          [
+            "read",
+            43103,
+            28485
+          ],
+          [
+            "read",
+            29753,
+            29753
+          ],
+          [
+            "read",
+            43103,
+            29753
+          ],
+          [
+            "write",
+            43103,
+            29760
+          ],
+          [
+            "read",
+            39972,
+            29763
+          ],
+          [
+            "read",
+            29464,
+            29774
+          ],
+          [
+            "write",
+            29464,
+            29779
+          ],
+          [
+            "read",
+            43662,
+            29426
+          ],
+          [
+            "write",
+            43662,
+            29431
+          ],
+          [
+            "read",
+            43662,
+            43661
+          ]
+        ]
+      }
+    }
+  ],
+  "physical_tail_bank": 2,
+  "input_ports_only": true,
+  "original_station_and_TRDOS_ROM_executed": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

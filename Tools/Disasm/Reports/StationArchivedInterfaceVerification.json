@@ -97,6 +97,35 @@
     "end_label_line": 38,
     "next_output_line": 40,
     "next_output": "LANG.C",
+    "first_origin_line": 7,
+    "first_origin": 24576,
+    "matched_explicit_outputs": [
+      {
+        "line": 40,
+        "name": "LANG.C",
+        "origin": 49152,
+        "logical_bytes": 4204
+      },
+      {
+        "line": 44,
+        "name": "D3D.C",
+        "origin": 49152,
+        "logical_bytes": 15978
+      },
+      {
+        "line": 64,
+        "name": "KARTA.C",
+        "origin": 49152,
+        "logical_bytes": 11776
+      },
+      {
+        "line": 69,
+        "name": "HELP.C",
+        "origin": 56064,
+        "logical_bytes": 5921
+      }
+    ],
+    "explicit_output_for_first_block_found": false,
     "root_context_hex": [
       "068c056e224f424a22",
       "068c056e22444154415422",

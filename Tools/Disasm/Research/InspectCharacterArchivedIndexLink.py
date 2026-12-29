@@ -12,10 +12,13 @@ from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
 from CheckControlsAuthorDemoHyperJump import unpack
 from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import D, E, H, L, PC, SP, get_registers
+from skoolkit.simutils import A, D, E, H, L, PC, SP, get_registers
 
 ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / 'Tools/Disasm/Reports'
+DEMO_SUBSCRIBER_CODES = bytes.fromhex('02010103010102030201010101010101ff')
+SUBSCRIBER_CODE_PATTERN = re.compile(
+    rb'(?=(.[\x00\x01]{2}\x03[\x00\x01]{2}\x02\x03\x02[\x00\x01]{7}[\x00\x80-\xff]))', re.S)
 
 
 def subscriber_text_matches(data, queries, lowercase):
@@ -29,6 +32,32 @@ def subscriber_text_matches(data, queries, lowercase):
                              system_offset=system_offset if system_offset >= 0 else None,
                              separator_hex=data[name_end:system_offset].hex() if system_offset >= 0 else None))
     return sorted(hits, key=lambda hit: hit['surname_offset'])
+
+
+def inspect_current_control_replacement(disk):
+    descriptor = disk[23 * 16:24 * 16]
+    origin = int.from_bytes(descriptor[9:11], 'little')
+    start = (16 * descriptor[15] + descriptor[14]) * 256
+    assert descriptor[:9] == b'CONTROL C' and origin == 0xDADE
+    control = disk[start:start + int.from_bytes(descriptor[11:13], 'little')]
+
+    # Старое относительное смещение C6 отсчитывается от начала родственного NDATA.
+    current_ndata = 0xDC19
+    first = current_ndata + 0xC6
+    key, preparation = 0xDCDA, 0xDCE3
+    assert first == 0xDCDF and preparation - first == 4
+    assert control[key - origin:preparation - origin] == b'STATIONFC'
+    prefix = bytes.fromhex('210058 110158 01FF02 75 EDB0 31')
+    assert control[preparation - origin:first - origin + len(DEMO_SUBSCRIBER_CODES)] == prefix
+    # Первая стадия переносит как ключ, так и этот префикс, но запускает вход по 4000.
+    relocation = bytes.fromhex('21A9DC 110040 010001 EDB0 C30040')
+    assert control[0xDC9B - origin:0xDCA9 - origin] == relocation
+    return dict(slot=23, origin=origin, disk_offset=start + first - origin,
+                current_range=[first, first + len(DEMO_SUBSCRIBER_CODES) - 1],
+                key_suffix=control[first - origin:preparation - origin].decode('ascii'),
+                preparation_prefix_hex=prefix.hex(),
+                relocation_entry=0xDC9B, relocated_range=[0x4036, 0x4046],
+                relocation_target=0x4000, archived_abons_vector_at_offset=False)
 
 
 def inspect_machine_signatures(original, associations):
@@ -75,6 +104,9 @@ def inspect_machine_signatures(original, associations):
             shifts=len(match[1])//3,base=int.from_bytes(match[2],'little'),
             next_bytes=data[match.end():match.end()+6].hex())
             for match in photo_stride_pattern.finditer(data)]
+        hits['subscriber_codes'] = [dict(offset=match.start(), raw=match[1].hex(),
+                                        following=data[match.start() + 17:match.start() + 30].hex())
+                                    for match in SUBSCRIBER_CODE_PATTERN.finditer(data)]
         return hits
 
     # Положительные контроли проверяют, что свободные адреса не требуют нынешних баз.
@@ -86,6 +118,11 @@ def inspect_machine_signatures(original, associations):
     assert scan(photograph_tail)['photo_stride'] == [dict(offset=0,raw=photograph_tail.hex(),
         shifts=1,base=0xE700,next_bytes='')]
     assert not scan(photograph_tail[1:])['photo_stride']
+    changed_codes = bytearray(DEMO_SUBSCRIBER_CODES)
+    changed_codes[0], changed_codes[1], changed_codes[-1] = 0, 0, 0x80
+    assert scan(changed_codes)['subscriber_codes'] == [dict(offset=0, raw=changed_codes.hex(), following='')]
+    changed_codes[3] = 1
+    assert not scan(changed_codes)['subscriber_codes']
     chars = bytes(range(256)).decode('cp866')
     lowercase = chars.lower().encode('cp866')
     queries = [(row['archived_NABONS_text_row'],
@@ -106,9 +143,10 @@ def inspect_machine_signatures(original, associations):
                           if member.lower().endswith(('.scl', '.trd')))
     rows = []
     text_copies = []
+    nested_streams = []
     for member, data in images:
         streams = list(iter_packed_streams(data))
-        packed = [dict(offset=offset, codec=codec, matches=hits)
+        packed = [dict(offset=offset, codec=codec, decoded_sha256=sha256(expanded).hexdigest(), matches=hits)
                   for offset, codec, expanded in streams if any((hits := scan(expanded)).values())]
         rows.append(dict(member=member, sha256=sha256(data).hexdigest(),
                          direct=scan(data), packed=packed, decoded_streams=len(streams)))
@@ -117,6 +155,21 @@ def inspect_machine_signatures(original, associations):
             if hits:
                 text_copies.append(dict(member=member, packed_offset=offset, codec=codec,
                                         data_sha256=sha256(candidate).hexdigest(), hits=hits))
+        image_hash = sha256(data).hexdigest()
+        pending = [([offset], [image_hash], candidate) for offset, _, candidate in streams]
+        while pending:
+            parent_offsets, ancestor_hashes, parent = pending.pop(0)
+            parent_hash = sha256(parent).hexdigest()
+            assert parent_hash not in ancestor_hashes
+            for offset, codec, candidate in iter_packed_streams(parent):
+                offsets = [*parent_offsets, offset]
+                found = scan(candidate)
+                navigation_hits = {name: hits for name, hits in found.items() if hits and name != 'photo_stride'}
+                nested_streams.append(dict(member=member, offsets=offsets, codec=codec,
+                                           decoded_bytes=len(candidate), decoded_sha256=sha256(candidate).hexdigest(),
+                                           navigation_hits=navigation_hits,
+                                           text_hits=subscriber_text_matches(candidate, queries, lowercase)))
+                pending.append((offsets, [*ancestor_hashes, parent_hash], candidate))
     assert len(rows) == 12
     assert [(row['member'], hit['offset'], hit['words']) for row in rows
             for hit in row['direct']['key_selector']] == [
@@ -152,9 +205,60 @@ def inspect_machine_signatures(original, associations):
     assert [(row['member'],stream['offset'],hit['offset'],hit['shifts'],hit['base'],hit['next_bytes']) for row in rows
             for stream in row['packed'] for hit in stream['matches']['photo_stride']] == [
                 ('awk1.trd',0x74903,0x584,2,0,'78fec0d0e5cd')]
+    code_copies = [(row['member'], None, hit['offset'], hit['raw']) for row in rows
+                   for hit in row['direct']['subscriber_codes']]
+    packed_copies = [(row['member'], stream['offset'], hit['offset'], hit['raw'])
+                     for row in rows for stream in row['packed'] for hit in stream['matches']['subscriber_codes']]
+    codes = DEMO_SUBSCRIBER_CODES.hex()
+    assert code_copies == [('awk1.trd', None, 0x885FE, codes)]
+    assert packed_copies == [
+        ('AWAKEN_D.SCL', 0x10B36, 0x1AE, codes), ('AWAKEN_D.SCL', 0x1C836, 0x5115, codes),
+        ('AWAKEN_D.SCL', 0x29533, 0x3377, codes), ('CITY53.SCL', 0x21DDB, 0x1AE, codes),
+        ('CITY53.SCL', 0x3A7EE, 0x3377, codes)]
+    copies_by_stream = {(row['member'], stream['offset']): stream['decoded_sha256']
+                        for row in rows for stream in row['packed'] if stream['matches']['subscriber_codes']}
+    for author, city in ((0x10B36, 0x21DDB), (0x29533, 0x3A7EE)):
+        assert copies_by_stream['AWAKEN_D.SCL', author] == copies_by_stream['CITY53.SCL', city]
+    bank3_copy = next(hit for row in rows if row['member'] == 'AWAKEN_D.SCL'
+                      for stream in row['packed'] if stream['offset'] == 0x29533
+                      for hit in stream['matches']['subscriber_codes'])
+    assert bank3_copy['following'] == 'd921b1f2113092010002edb0d9'
+    assert 0xC000 + bank3_copy['offset'] - 0xF2B1 == 0xC6 and 0x9230 + 0xC6 == 0x92F6
+    awk = dict(images)['awk1.trd']
+    descriptor = awk[61 * 16:62 * 16]
+    origin = int.from_bytes(descriptor[9:11], 'little')
+    start = (16 * descriptor[15] + descriptor[14]) * 256
+    assert descriptor[:9] == b'CONTROL C' and origin == 0xE013
+    assert start + (0xE211 - origin) == code_copies[0][2]
+    after_codes = code_copies[0][2] + len(DEMO_SUBSCRIBER_CODES)
+    assert awk[after_codes:after_codes + 13] == bytes.fromhex('D9 214BE1 11BD9B 010002 EDB0 D9')
+    assert 0xE211 - 0xE14B == 0xC6 and 0x9BBD + 0xC6 == 0x9C83
+    assert nested_streams and all(row['codec'] == 'HR' for row in nested_streams)
+    assert not [row for row in nested_streams if row['navigation_hits'] or row['text_hits']], nested_streams
+    original_nested = [(row['offsets'], row['decoded_bytes']) for row in nested_streams
+                       if row['member'] == 'original.trd']
+    assert original_nested == [
+        ([0x1303, 0x17D], 34000),
+        ([0x1303, 0x17D, 0x2811], 6912),
+        ([0x1303, 0x17D, 0x2CD7], 6912),
+    ], original_nested
+    early_context_nested = [(row['offsets'], row['decoded_bytes']) for row in nested_streams
+                            if row['member'] == 'AWAKEN_D.SCL' and row['offsets'][0] == 0x10B36]
+    assert early_context_nested == [([0x10B36, 0x1BF], 3150), ([0x10B36, 0x7A2], 12105)], early_context_nested
     return dict(images=rows, synthetic_controls=4,
+                nested_stream_search=dict(streams=nested_streams,
+                    unique_contents=len({row['decoded_sha256'] for row in nested_streams}),
+                    maximum_depth=max(len(row['offsets']) for row in nested_streams),
+                    photo_stride_included=False),
                 known_current_selector_copies=2, decoded_demo_variant_hits=2,
                 earlier_communications_menu_signatures=menu_signatures,
+                early_subscriber_code_vector=dict(direct=code_copies, unpacked=packed_copies,
+                    copies_in_original_trd=0, positive_and_negative_controls_passed=True,
+                    awk1_control_slot=61, awk1_control_address=0xE211,
+                    address_after_awk1_control_copy=0x9C83,
+                    bank3_control_address=0xF377, address_after_bank3_control_copy=0x92F6,
+                    current_control_replacement=inspect_current_control_replacement(original),
+                    matching_full_demo_streams_in_CITY53=2),
                 archived_photo_stride_signature=dict(expected_shifts=1,bytes_per_portrait=128,
                     authored_base=0xE700,address_operand_wildcard=True,one_shift_machine_hits=0,
                     repeated_shift_numeric_matches=2,equivalent_machine_forms_exhausted=False),
@@ -260,6 +364,65 @@ def inspect_demo_communications_menu(original):
                 original_dispatch_executed=True, current_marker_association_proved=False)
 
 
+def check_demo_subscriber_print(original, rows):
+    print_entry, draw_character = 0xB58E, 0xAF0A
+    bitmap_writers = (0xAF93, 0xAF97)
+    cursor = 0xAF0C
+    expected_text = {}
+    for row in rows:
+        pointer = row['print_pointer']
+        end = original.index(0x23, pointer)
+        name, system = original[pointer:end].split(b'\x60')
+        assert system[0] == row['column_padding'] and 0 < system[0] < 42
+        expected_text[pointer] = name + b' ' * system[0] + system[1:]
+
+    def trace(entry, stop, pointer=0):
+        memory = bytearray(original)
+        cpu = Simulator(memory)
+        cpu.registers[:] = get_registers(dict(PC=entry, HL=pointer, SP=0x5FFE), None, False)
+        memory[0x5FFE:0x6000] = b'\xFF\x3F'
+        memory[cursor:cursor + 2] = b'\x02\x02'
+        printed = []
+        raster_writes = 0
+        for _ in range(100000):
+            pc = cpu.registers[PC]
+            if pc == stop:
+                break
+            if pc == print_entry:
+                address = 256 * cpu.registers[H] + cpu.registers[L]
+                if any(row['print_pointer'] == address for row in rows):
+                    printed.append((address, []))
+            elif pc == draw_character:
+                printed[-1][1].append((cpu.registers[A], memory[cursor], memory[cursor + 1]))
+            elif pc in bitmap_writers:
+                address = 256 * cpu.registers[H] + cpu.registers[L]
+                assert 0x4000 <= address < 0x5800
+                raster_writes += 1
+            cpu.run()
+        else:
+            raise AssertionError(('Не завершена печать абонентов', entry, pointer))
+        assert raster_writes == 14 * sum(len(characters) for _, characters in printed)
+        for line, (address, characters) in enumerate(printed):
+            assert characters == [(char, 2 + column, 2 + line)
+                                  for column, char in enumerate(expected_text[address])]
+        assert list(memory[cursor:cursor + 2]) == [2, 2 + len(printed)]
+        return dict(pointers=[address for address, _ in printed], selected_characters=[
+                        len(characters) for _, characters in printed],
+                    screen_writes=raster_writes, final_SP=cpu.registers[SP])
+
+    isolated = [trace(print_entry, 0x3FFF, row['print_pointer']) for row in rows]
+    assert all(item['final_SP'] == 0x6000 for item in isolated)
+    assert [item['pointers'] for item in isolated] == [[row['print_pointer']] for row in rows]
+    original_list = trace(0x9D4B, 0x9D77)
+    visible = [0, 3, 6, 7, 8]
+    assert original_list['pointers'] == [rows[index]['print_pointer'] for index in visible]
+    assert original_list['final_SP'] == 0x5FFE
+    return dict(print_entry=print_entry, draw_character=draw_character, cursor=cursor,
+                separator=0x60, next_row=0x23, bitmap_writers=bitmap_writers, isolated_rows=isolated,
+                original_list=original_list, original_visible_indices=visible,
+                actual_padding_expanded_to_spaces=True, native_execution=False)
+
+
 def inspect_demo_subscribers(associations):
     """Машинный выбор строки абонента из распакованного STAT.C."""
     archive_path = ARCHIVE.parent / 'ArchiveAwakenAuthor.zip'
@@ -277,7 +440,7 @@ def inspect_demo_subscribers(associations):
     assert memory[print_call + 3:end] == bytes.fromhex('D1 C1 D9 0C D9 18DD')
     code_base, text = 0xBB15, 0xD309
     initial_codes = bytes(memory[code_base:code_base + 17])
-    assert initial_codes == bytes.fromhex('02010103010102030201010101010101ff')
+    assert initial_codes == DEMO_SUBSCRIBER_CODES
     cpu = Simulator(memory)
     rows = []
     for index, association in enumerate(associations):
@@ -312,13 +475,56 @@ def inspect_demo_subscribers(associations):
         text = next_text
     assert text == 0xD46E
     assert [row['index'] for row in rows if row['title_action_PC'] == print_call] == [0, 3, 6, 7, 8]
+    print_paths = check_demo_subscriber_print(memory, rows)
     return dict(packed_offset=packed, origin=origin, scl_sha256=sha256(scl).hexdigest(),
                 decompressed_sha256=sha256(data).hexdigest(), code_base=code_base, text_base=0xD309,
                 original_codes=initial_codes.hex(), rows=rows, cpu_cases=len(rows) * 7,
-                printed_row_call=print_call, text_renderer_executed=False,
+                printed_row_call=print_call, text_renderer_executed=True, text_renderer=print_paths,
                 communications_menu=inspect_demo_communications_menu(memory),
                 original_selection_dispatch=check_demo_subscriber_selection(memory, rows),
                 initial_cursor_and_index_prepared=True, current_marker_association_proved=False)
+
+
+def inspect_s3d_clip_pages(older, current):
+    """Проверяет границу соседства списка с адресными страницами отсечения."""
+    older_start, current_start = 0x1CCD, 0x2171
+    length = 123
+    relocated = bytearray(older[older_start:older_start + length])
+    changes = []
+    for offset, old, new in ((0x67, 0xDB, 0xCC), (0x6D, 0x3E, 0xE2), (0x6E, 0xDD, 0xE1)):
+        assert relocated[offset] == old
+        relocated[offset] = new
+        changes.append(dict(older_address=0xC000 + older_start + offset,
+                            current_address=0xC000 + current_start + offset, old=old, new=new))
+    assert relocated == current[current_start:current_start + length]
+    assert relocated[-1] == 0xC9
+    assert older[0x1CB0:0x1CC0] == current[0x0DB0:0x0DC0]
+    zones = (0, 1, 2, 4, 5, 6, 8, 9, 10)
+    older_low, older_high = 0x1B00, 0x1C00
+    current_low, current_high = 0x0C00, 0x0D00
+    targets, relocation_counts = [], {}
+    for first in zones:
+        for second in zones:
+            index = 16 * first + second
+            old = older[older_low + index] | older[older_high + index] << 8
+            new = current[current_low + index] | current[current_high + index] << 8
+            assert 0xDD47 <= old <= 0xE3B7 and 0xE1EB <= new <= 0xE85D
+            delta = new - old
+            relocation_counts[delta] = relocation_counts.get(delta, 0) + 1
+            targets.append(dict(index=index, older_target=old, current_target=new))
+    assert relocation_counts == {0x4A4: 73, 0x4A5: 2, 0x4A6: 6}
+    assert len({(row['older_target'], row['current_target']) for row in targets}) == 71
+    assert len({row['older_target'] for row in targets}) == len({row['current_target'] for row in targets}) == 71
+    last = targets[-1]['index']
+    assert last == 0xAA and older_low + last + 1 == 0x1BAB
+    assert older_high == 0x1C00
+    return dict(older_dispatch_entry=0xC000 + older_start, current_dispatch_entry=0xC000 + current_start,
+                dispatch_bytes=length, changed_operands=changes, target_pairs=targets,
+                target_address_delta_counts=relocation_counts, last_index=last,
+                text_first_address=0xC000 + older_low + last + 1,
+                text_end_exclusive=0xC000 + older_high,
+                older_high_page=0xDC, current_high_page=0xCD, same_pixel_mask_bytes=16,
+                only_valid_zone_pairs_checked=True, current_marker_binding_proved=False)
 
 
 def inspect_s3d_subscriber_fragment(disk, associations):
@@ -359,10 +565,14 @@ def inspect_s3d_subscriber_fragment(disk, associations):
     action = next(row for row in manifest['entries'] if row['slot'] == 17)
     sine_disk = action['offset'] + 0x3900
     assert binary[0x400:0x500] == disk[sine_disk:sine_disk + 0x100]
+    preview = next(row for row in manifest['entries'] if row['slot'] == 6)
+    preview_start = preview['offset']
+    clip_pages = inspect_s3d_clip_pages(binary, disk[preview_start:preview_start + 0x21EC])
     return dict(member='awk2.trd', member_sha256=sha256(image).hexdigest(),
         file='S3D.C', slot=slot, load_address=base, disk_offset=offset, fragments=fragments,
         divergent_byte_load_address=base + cursor, divergent_byte=binary[cursor],
-        sole_literal_word_is_within_identical_sine_table=True, current_marker_binding_proved=False)
+        sole_literal_word_is_within_identical_sine_table=True, clip_table_boundary=clip_pages,
+        current_marker_binding_proved=False)
 
 
 def current_selector(disk):

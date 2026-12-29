@@ -33,8 +33,18 @@
 по 14 байтов в 8F00..8FFB. При FreeOffset=FC вставка отказывается от создания
 узла. Последние четыре байта 8FFC..8FFF входят в авторский резерв
 страницы L9D. Они лежат за границей 18 полных узлов.
+При [выводе ребра St11](ActionRenderQueueInsert.md#полилиния-st11-в-занятом-узле)
+строка 127 доходит до последнего байта страницы. По `#8FFF` рисователь
+читает прежнее значение и меняет биты 3..1 маской XOR `#0E`.
 [Хвост L9D](../Source/Action/Resources/RenderQueuePageTail.bin) ·
 [Сверка авторского размещения](../Tools/Disasm/Reports/ActionArchivedWorkspaceVerification.json)
+
+В исходном ACTION все 252 байта резерва узлов и четыре байта хвоста
+нулевые. Та же исходная страница из 256 нулей сохранена в S3D.C
+по #C700, в SPACE.SCL по #9300, в распакованном SPACE.C из AWAKEN_D
+и в SP.C по #8F00. Нулевые Next и байты +1/+2 здесь принадлежат
+исходному резерву. Активную цепочку определяют сброс головы в 1
+и дальнейшее выделение узлов. [Сверка страниц пяти редакций](../Tools/Disasm/Reports/ArchivedRenderQueueHeadVerification.json).
 
 [RenderInsideRecords](../Source/Action/RenderInsideRecords.asm) и
 [RenderClippedRecords](../Source/Action/RenderClippedRecords.asm) копируют

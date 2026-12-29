@@ -88,6 +88,8 @@ ReadModelScale: LD A, (IX+FActionRecord.ModelOffset)
                 LD (ActionRecordScaleState.ShiftSkip), A
                 ; -----------------------------------------
                 ; передача в цепь удвоений
+                ; при ModelOffset=#FF в проверенном кадре e=#47, смещение #BF ведёт на #E55E внутрь адреса SavedCpuSP.
+                ; [повтор чтения через #E58E](../../Docs/ActionCandidateList.md#возврат-в-изменённый-код)
                 ; исходный FE заменён на 6-e, исполнение продолжается по E5A0..E5A4 внутри UpdateRecordComponents.asm.
 DispatchScale:  JR Action.PrepareRecordScale.DispatchScale                      ; после изменения ShiftSkip продолжение в выбранной точке цепи удвоений
 

@@ -1,12 +1,12 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "6cdd6a023d5baa81c10abf9b6bd149cc5de8aa0e0a41a2499511b28b55320e0f",
+  "source_script_sha256": "838778aedff405ff8595a4d5b364b68fefe87aacd9495ad24dc5be2c5eb220ce",
   "indexed_decoder_script_sha256": "f5e95fca61d17953f81c8ad6a1c50a5e5fc8b124fb2353e37da1aeb678b91a69",
   "input_report_sha256": {
-    "ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-    "Functions.json": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
-    "ModifiedCode.json": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1"
+    "ControlFlow.json": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "Functions.json": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "ModifiedCode.json": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4"
   },
   "checked_instructions_by_phase": {
     "ActionBoot": 260,
@@ -626,6 +626,133 @@
     42840
   ],
   "separate_PLAYER_numeric_address": 42904,
+  "indexed_writer_value_closure": {
+    "initial_regular_record_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "possible_value_superset": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      20,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "possible_top_three_bits": [
+      0,
+      7
+    ],
+    "fully_set_top_bits_not_equal_to_skip_code": [
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254
+    ],
+    "arbitrary_order_of_listed_rules_covered": true,
+    "game_reachability_of_each_value_proved": false
+  },
+  "indexed_reader_decisions": {
+    "bit_test_sites": [
+      {
+        "PC": 58655,
+        "bit": 4
+      },
+      {
+        "PC": 59499,
+        "bit": 2
+      },
+      {
+        "PC": 61485,
+        "bit": 4
+      },
+      {
+        "PC": 61877,
+        "bit": 2
+      },
+      {
+        "PC": 62067,
+        "bit": 3
+      },
+      {
+        "PC": 62204,
+        "bit": 2
+      }
+    ],
+    "two_bit_counter_site": 25623,
+    "unchanged_upper_bits_written_back": true,
+    "full_byte_skip_site": 59831,
+    "values_checked": 256,
+    "group_affected_by_upper_bits_for_skip": [
+      31,
+      63,
+      95,
+      127,
+      159,
+      191,
+      223,
+      255
+    ],
+    "A_on_accept_in_that_group": [
+      32,
+      64,
+      96,
+      128,
+      160,
+      192,
+      224
+    ],
+    "independent_upper_bit_test_sites": [],
+    "computed_readers_exhausted": false,
+    "all_argument_bases_proved": false
+  },
   "PLAYER_field_type_not_inferred_from_pool_structure": true,
   "upper_bank2_numeric_alias_addresses": [
     57624,
@@ -704,9 +831,9 @@
   "existing_scale_CPU_report_sha256": "e764d88531b0e7106297164d59c32f3b610dd1b0f32424204784a0961d20713d",
   "existing_scale_CPU_report_rerun": false,
   "word_starting_before_field_included": true,
-  "absolute_decoder_source_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+  "absolute_decoder_source_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
   "numeric_upper_address_is_not_physical_bank_identity": true,
-  "ordinary_pointer_source_report_sha256": "d2dbcb86771ba75d06d17c76ff2c699175313a8ac18cea98bcd56a98a2f179c0",
+  "ordinary_pointer_source_report_sha256": "fd5f5843277c62add3891a61e2d49020b6fed47b331dfe6ee704d1bed9362bf5",
   "ordinary_pointer_stores_queried": 151,
   "ordinary_pointer_stores_excluded_under_existing_conditions": 150,
   "ordinary_pointer_stores_without_address_certificate": 1,
@@ -20131,7 +20258,7 @@
       ]
     }
   ],
-  "functions_report_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "functions_report_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "arithmetic_rule_byte_profiles": 256,
   "CPU_execution": true,
   "CPU_execution_scope": "22_marker_Position_profiles_256_gauge_alias_profiles_73192_overlay_profiles_370525_radar_profiles_65934_small_body_profiles_3_circle_alias_profiles_and_144952_polygon_extra_entry_profiles",

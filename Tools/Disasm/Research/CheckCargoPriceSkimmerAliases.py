@@ -30,9 +30,11 @@ def inspect_selection_origins():
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     assert sha256(disk).hexdigest() == manifest['sha256']
     entries = {row['slot']: row for row in manifest['entries']}
-    flow = json.loads((reports / 'ControlFlow.json').read_bytes())
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    flow = json.loads(flow_bytes)
     widths = dict(A=1, HL=2, DE=2, BC=2, SP=2, IX=2, IY=2)
     writers = []
+    component_hits = set()
     checked = 0
     # Проверка физических инструкций и абсолютных записей, включая перекрытие словом.
     for region in flow:
@@ -45,6 +47,11 @@ def inspect_selection_origins():
             if match and any((int(match[1], 16) + i) & 65535 == 0x984A
                              for i in range(widths[match[2]])):
                 writers.append(dict(region=region['name'], **row))
+            if match:
+                for i in range(widths[match[2]]):
+                    address = (int(match[1], 16) + i) & 65535
+                    if address in (0xE146, 0xE148):
+                        component_hits.add((region['name'], row['address'], address))
     assert [(row['region'], row['address'], row['hex']) for row in writers] == [
         ('Text', 0xC1B1, '324a98')]
     # Проверка исходного сценария от фиксированного начала до первого терминатора NUL.
@@ -86,20 +93,32 @@ def inspect_selection_origins():
             role='unary_R_handler' if offset == 0xA65 else 'overlapping_CPIR_POP_BC_opcodes')
             for offset, value in word_hits],
         bank0_action_and_ThreeD_address_overlaps_are_not_LANG_entrypoints=True)
-    # Проверка банкового контекста шести зарегистрированных писателей компонентов.
-    registry = json.loads((reports / 'ModifiedCode.json').read_bytes())
+    # Сопоставление всех прямых записей с реестром по физическим байтам операндов банка 4.
+    registry_bytes = (reports / 'ModifiedCode.json').read_bytes()
+    registry = json.loads(registry_bytes)
     instructions = {(region['name'], row['address']): row
                     for region in flow for row in region['instructions']}
-    component_writers = [row for row in registry
-                         if row['target'] in (0xE146, 0xE148) and row.get('target_bank') == 4]
-    assert {(row['region'], row['writer'], row['target']) for row in component_writers} == {
+    component_writers = [row for row in registry if row.get('target_bank') == 4
+                         and any(row['target'] <= pc < row['target'] + row['size'] for pc in (0xE146, 0xE148))]
+    assert len(component_writers) == 7
+    assert {(row['region'], row['writer'], row['target']) for row in component_writers} == component_hits == {
         ('Station', 0x67B9, 0xE146), ('Station', 0x79D4, 0xE146),
         ('Station', 0x7A2B, 0xE146), ('Station', 0x7A6B, 0xE146),
+        ('Station', 0x7E4A, 0xE146),
         ('D3D', 0xE106, 0xE148), ('D3D', 0xE111, 0xE148)}
     for item in component_writers:
         row = instructions[item['region'], item['writer']]
         assert row['operation'] == f"LD (#{item['target']:04X}),A"
         assert row['slot'] == item['writer_slot'] and row['offset'] == item['writer_offset']
+        assert (item['target_region'], item['target_slot'], item['size']) == ('D3D', 6, 1)
+        assert item['target_offset'] == item['target'] - 0xC000
+        assert item['target_instruction'] == item['target'] - 1
+        target = instructions['D3D', item['target_instruction']]
+        assert target['offset'] + 1 == item['target_offset'] and len(bytes.fromhex(target['hex'])) == 2
+    # ResetShipPanelSelection выбирает банк 4, обнуляет только строку и возвращает банк 0.
+    reset = [instructions['Station', pc] for pc in (0x7E44, 0x7E46, 0x7E49, 0x7E4A, 0x7E4D, 0x7E4F, 0x7E52)]
+    assert [row['operation'] for row in reset] == [
+        'LD A,#14', 'CALL #6396', 'XOR A', 'LD (#E146),A', 'LD A,#10', 'CALL #6396', 'RET']
     # Проверка всех шестнадцати исходных рыночных баз скиммеров.
     station_start = entries[4]['offset']
     skimmer_bases = list(disk[station_start + 0x34BD:station_start + 0x34DC:2])
@@ -155,6 +174,9 @@ def inspect_selection_origins():
         assert value == (0 if slot == 15 else 255)
         initial_values.append(dict(slot=slot, file_offset=offset, value=value))
     result = dict(passed=True, original_disk_sha256=manifest['sha256'],
+        control_flow_sha256=sha256(flow_bytes).hexdigest(), modified_code_sha256=sha256(registry_bytes).hexdigest(),
+        registered_component_writers_match_absolute_overlaps=True,
+        reset_row_in_bank4=dict(sequence=reset, written_value=0, base_written=False),
         original_instructions_checked=checked, absolute_store_writers=writers,
         original_script_selection=original_script_selection,
         bank4_component_writers=component_writers, original_market_skimmer_bases=skimmer_bases,

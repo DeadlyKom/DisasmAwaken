@@ -44,7 +44,7 @@ def inspect():
             if overlap:
                 matches.append(dict(region=group['name'], PC=row['address'], operation=row['operation'],
                                     slot=row['slot'], offset=row['offset'], overlapped_bytes=overlap))
-    assert checked == 50957 and absolute == 2514
+    assert checked == 50959 and absolute == 2514
     assert {row['region'] for row in matches} == {'D3D'}
     assert {row['PC'] for row in matches} == {0xE084, 0xE088, 0xE090, 0xE09A, 0xE0A2, 0xE0AA}
     assert all(0xE07F <= row['PC'] < 0xE0AD for row in matches)

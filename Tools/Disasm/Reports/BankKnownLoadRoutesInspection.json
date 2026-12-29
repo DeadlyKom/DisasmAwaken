@@ -1,10 +1,10 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "a54e1cb4c6df22a49d0745976c00cfa066505ac73e88c0d9650fcab553232c59",
-  "catalogue_helper_sha256": "ab64bdf0d18971762db752743a392f515d357a033bb634c4c3ef9334eb58596a",
-  "direct_sector_report_sha256": "ee3bd0716a6b09a8a04534f6e7e8b332713cb62b3922d47244be6f01966af086",
-  "original_instructions_checked": 50957,
+  "source_script_sha256": "d4a0851f05c30580cb6d3c917485a1f8dfdfbb27166f713a104e6ed745e4c114",
+  "catalogue_helper_sha256": "8981cbabed5667752c8eb2b1f6ea1406379d90dc075db8145f9cb7f0ed9188a7",
+  "direct_sector_report_sha256": "acff1ac7ee34bd24242e21b082cbb96bda476a5fb14028107dc067918f2e60d0",
+  "original_instructions_checked": 50959,
   "registered_direct_TRDOS_dispatches": 28,
   "named_load_preparations": [
     {

@@ -12,6 +12,8 @@ from CheckStationFlightCycle import DISK, ROOT, payload
 
 WORD = b'\x06\x8c\x05h\x06\x83'
 BYTE = b'\x06\x8c\x05g\x06\x83'
+OUTPUT_PREFIX = b'\x06\x8c\x05v'
+OUTPUT_OPERANDS = re.compile(rb'\s*"([A-Z0-9]+)\.C",#([0-9A-F]{4})')
 
 
 def read_descriptors(lines):
@@ -30,6 +32,21 @@ def read_descriptors(lines):
             int(value, 16).to_bytes(2, 'little') for value in bounds.groups())
     assert len(rows) == 51
     return rows
+
+
+def read_root_outputs(lines, disk):
+    outputs = []
+    for number, line in enumerate(lines, 1):
+        if not line.startswith(OUTPUT_PREFIX):
+            continue
+        match = OUTPUT_OPERANDS.fullmatch(line[len(OUTPUT_PREFIX):])
+        assert match, (number, line.hex())
+        name, origin = match.groups()
+        address, data, _ = read_entry(disk, name.ljust(8) + b'C')
+        assert address == int(origin, 16)
+        outputs.append(dict(line=number, name=name.decode('ascii') + '.C',
+                            origin=address, logical_bytes=len(data)))
+    return outputs
 
 
 def compare_interface(archive_path):
@@ -53,6 +70,11 @@ def compare_interface(archive_path):
         b'\x06\x8c\x05n"OBJECT"', b'', b'', b'END', b'\xb1' * 12,
         b'\x06\x8c\x05v"LANG.C",#C000', b'\x06\x8c\x05n"LANG"',
     ]
+    root_outputs = read_root_outputs(root_lines, disk)
+    assert [(row['line'], row['name']) for row in root_outputs] == [
+        (40, 'LANG.C'), (44, 'D3D.C'), (64, 'KARTA.C'), (69, 'HELP.C'),
+    ]
+    assert root_lines[6] == b'\x06\x8c\x05e\x06\x82#6000'
 
     station = payload(4)
     base, list_start = 0x90FD, 0x93DE
@@ -90,6 +112,9 @@ def compare_interface(archive_path):
                 archived_source_boundary=dict(root='awk6.trd:DOS.a', object_include_line=include + 1,
                     object_terminator_line=terminator + 1, end_label_line=include + 4,
                     next_output_line=include + 6, next_output='LANG.C',
+                    first_origin_line=7, first_origin=0x6000,
+                    matched_explicit_outputs=root_outputs,
+                    explicit_output_for_first_block_found=False,
                     root_context_hex=[line.hex() for line in root_lines[include - 4:include + 7]]),
                 original_purpose_of_entire_tail_proved=False, assembly_executed=False)
 

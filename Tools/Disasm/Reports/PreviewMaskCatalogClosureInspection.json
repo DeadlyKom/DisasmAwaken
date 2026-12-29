@@ -1,0 +1,405 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "input_sha256": {
+    "PreviewMaskIndexFlowInspection": "c4c17f151691cb35900d7d61e63d45e7c6841bfb314fb32b32f20c7db16c2ef4",
+    "PreviewCatalogSelectionInspection": "7f79df9ca4287f941058fec30fc02ff7ea2d06d2f737eab8fa0d6342e7318caf",
+    "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "PreviewFlagWriteDomainsInspection": "3b707a178b07d2df35eb7a3ac7653b7c5fd0881ae485ad5b64a58b6807af0081",
+    "PreviewFlagStackDomainsInspection": "9a5ccfb78a0ffd11a97a4758f529dd1e58cdd82df7c7edc40c3763d3d0fd2a34",
+    "PreviewFillModeDomainInspection": "c31929435c460bff22635677db588b50a504cd59f156980ba44ebfdf9bbea5fe"
+  },
+  "producer_sha256": "ab83a1f40ada3d28ec2745646358eaee552d7f875ee605ebee491c3abc6fb939",
+  "setup_helper_sha256": "edf5d5dd91bc9c81a11f58366df15dd19407cb978cdd2323848e2c6daf6ee59e",
+  "writer_profile": {
+    "absolute_positions": 300,
+    "indirect_positions": 97,
+    "checked_stack_positions": 340,
+    "all_model_bytes": 1323,
+    "pointers": 22,
+    "states": [
+      {
+        "2": 83,
+        "0": 18,
+        "3": 56,
+        "1": 59,
+        "4": 3
+      },
+      {
+        "2": 73,
+        "0": 18,
+        "3": 56,
+        "1": 56,
+        "4": 16
+      },
+      {
+        "2": 86,
+        "0": 18,
+        "3": 56,
+        "1": 56,
+        "4": 3
+      }
+    ],
+    "positive_faces": 219,
+    "polylines": 4,
+    "preserved_stream_lengths": true,
+    "possible_modes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "regular_bytes": 320,
+    "unreachable_as_catalog_masks": 192,
+    "modified_header_controls": 3,
+    "test_face": 61559,
+    "bounds_require_intact_frames_and_registered_entries": true
+  },
+  "zoom_values": 112,
+  "zoom_range": [
+    540,
+    4092
+  ],
+  "depth_range": [
+    535,
+    4060
+  ],
+  "only_second_pointer_observed": true,
+  "paired_frames": 14784,
+  "normal_mask_bitmap_controls": 132,
+  "results": [
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 0,
+      "pointer": 61795,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 142453,
+      "max_ticks": 284269
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 1,
+      "pointer": 62144,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 163322,
+      "max_ticks": 333758
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 2,
+      "pointer": 61686,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 108715,
+      "max_ticks": 200296
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 3,
+      "pointer": 62065,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 93387,
+      "max_ticks": 253821
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 4,
+      "pointer": 61526,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 178270,
+      "max_ticks": 317154
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 5,
+      "pointer": 61942,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 147360,
+      "max_ticks": 295366
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 6,
+      "pointer": 61795,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 142453,
+      "max_ticks": 284269
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 7,
+      "pointer": 62673,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 210102,
+      "max_ticks": 444049
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 8,
+      "pointer": 62271,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 135596,
+      "max_ticks": 311296
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 9,
+      "pointer": 62567,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 117173,
+      "max_ticks": 296968
+    },
+    {
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "model_index": 10,
+      "pointer": 62379,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 220390,
+      "max_ticks": 339301
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 0,
+      "pointer": 61795,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 142353,
+      "max_ticks": 285453
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 1,
+      "pointer": 62144,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 163364,
+      "max_ticks": 292559
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 2,
+      "pointer": 61686,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 108604,
+      "max_ticks": 198793
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 3,
+      "pointer": 62065,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 93520,
+      "max_ticks": 242120
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 4,
+      "pointer": 61526,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 178146,
+      "max_ticks": 327898
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 5,
+      "pointer": 61942,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 147408,
+      "max_ticks": 309481
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 6,
+      "pointer": 61795,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 142353,
+      "max_ticks": 285453
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 7,
+      "pointer": 62673,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 209876,
+      "max_ticks": 454020
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 8,
+      "pointer": 62271,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 135348,
+      "max_ticks": 285900
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 9,
+      "pointer": 62567,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 117136,
+      "max_ticks": 285675
+    },
+    {
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "model_index": 10,
+      "pointer": 62379,
+      "pairs": 672,
+      "bitmap_controls": 6,
+      "min_ticks": 218915,
+      "max_ticks": 333393
+    }
+  ],
+  "frame_input": 57471,
+  "unchanged_return_and_registers": true,
+  "copied_tables_unchanged": true,
+  "assumptions": [
+    "Выбран один из исходных потоков моделей, указатели и индексы не повреждены",
+    "Каждая команда выполняется с установленным банковым контекстом и неизменённым кодом",
+    "Выполнены условия всех локальных областей записи, включая окно заливки и допустимые индексы цен",
+    "Выполнены контракты всех восьми внешних станционных помощников и их внутренних глифовых процедур",
+    "Заголовки, указатели и C23B не меняются неявным стеком, IRQ или иными неохваченными писателями",
+    "В обработчики не входят после подготовки указателя или после чтения заголовка"
+  ],
+  "prepared_seed_angles": [
+    0,
+    0,
+    0
+  ],
+  "header_states_and_angular_steps_varied_independently": true,
+  "catalog_model_and_window_prepared": true,
+  "bank_4_D3D_only": true,
+  "outside_module_writers_excluded": false,
+  "CPU_execution": true,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

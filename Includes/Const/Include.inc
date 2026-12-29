@@ -941,10 +941,10 @@ LInset          equ #36                                                         
 LMiddle         equ #38                                                         ; граница L между областями 1 и 2
 LInsetEnd       equ #3A                                                         ; исключённая верхняя граница L области 0
 LUpper          equ #3B                                                         ; исключённая верхняя граница L области 2
-Code0           equ #00                                                         ; числовой код первого прямоугольника
-Code1           equ #01                                                         ; числовой код второго прямоугольника
-Code2           equ #02                                                         ; числовой код третьего прямоугольника
-OutsideCode     equ #03                                                         ; числовой код вне всех прямоугольников
+Federation      equ #00                                                         ; код области «Федерация Галактики»
+Confederation   equ #01                                                         ; код области «Конфедерация Первых»
+Commonwealth    equ #02                                                         ; код области «Содружество Миров»
+FreeLands       equ #03                                                         ; код области «Свободные Земли»
                 endmodule
 
 
@@ -1927,11 +1927,11 @@ NegativeStep    equ #FFCE                                                       
 CloseAxes       equ #03                                                         ; все три старших байта должны быть 00 либо FF
 RequiredState   equ #04                                                         ; допускаемое StateCode захваченной записи
 PayloadClass    equ #13                                                         ; класс со своими байтами вида и количества
-AlternateClass  equ #10                                                         ; класс, выбирающий вид 0F
+FragmentClass   equ #10                                                         ; авторский T_CHIP, осколок
 InactiveHigh    equ #80                                                         ; полный код недоступности в старшем байте первой компоненты
 NoTarget        equ #FF                                                         ; полный код снятого захвата
-AlternateKind   equ #0F                                                         ; вид для класса 10
-DefaultKind     equ #1B                                                         ; вид для остальных непрофильных классов
+FragmentKind    equ #0F                                                         ; авторский вид чёрного металла для осколка, адрес Price строки 7
+ArtifactKind    equ #1B                                                         ; авторский вид артефакта для остальных классов, адрес Price строки 13
 RandomMask      equ #07                                                         ; маска R перед прибавлением единицы
 AccountingMask  equ #C0                                                         ; маска двухбитового поля учёта Current
 ByteEndLimit    equ #C9                                                         ; первая запрещённая сумма байта, 201

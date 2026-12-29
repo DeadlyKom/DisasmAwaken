@@ -1,6 +1,6 @@
                 module ThreeD
                 module DrawLinearLine
-                ; [Домены изменяемых opcode линии](../../Docs/ModifiedOpcodeDomains.md#четыре-рисователя-линий)
+                ; [домены изменяемых opcode линии](../../Docs/ModifiedOpcodeDomains.md#четыре-рисователя-линий)
                 ; документация [алгоритм и проверка](../../Docs/ThreeDOverlayMirror.md)
                 ; -----------------------------------------
                 ; растеризация отрезка в линейный буфер страницы 80 с режимами AND, OR и XOR без конечной точки

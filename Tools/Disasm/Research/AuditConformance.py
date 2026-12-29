@@ -30,10 +30,36 @@ CONDITION = r'(?:NZ|Z|NC|C|PO|PE|P|M)'
 CONDITIONAL_CONTROL = re.compile(rf'^(?:(JR|JP|CALL) {CONDITION},|(RET) {CONDITION}$)')
 CONTROL_WITH_BLANK = re.compile(r'^(?:JP|JR|DJNZ|RET|RETI|RETN)(?:\s|$)')
 LABEL_BODY = re.compile(r'^(?:\w+:|\.\w+:?)[ \t]*(\S.*)?$')
+COMMENT_LABEL = re.compile(r'(?:\w+:|\.\w+:?)')
+FLAG_COMMENT_OPENING = re.compile(r'^флаг\b', re.I)
+CONTRACT_SECTION = re.compile(r'^\s*; (In|Out|Corrupt|Note):\s*$')
+CONTRACT_DETAIL = re.compile(r'^\s*; {3,}(.*)$')
+REGISTER_ORDER = {name: rank for rank, name in enumerate(
+    ("HL", "DE", "BC", "AF", "HL'", "DE'", "BC'", "AF'", "IX", "IY"))}
+REGISTER = r"(?:(?:HL|DE|BC|AF)['′]?|IX|IY)(?![\w'′])"
+REGISTER_LIST = re.compile(rf'^{REGISTER}(?:(?:,\s+|\s+и\s+){REGISTER})+')
 CONDITION_COMMENT = {'JP': 'переход, если ', 'JR': 'переход, если ',
                      'CALL': 'вызов, если ', 'RET': 'выход, если '}
 UNKNOWN_LAYOUT_COMMENT = '; Unknown, исходные байты вне подтверждённого прямого потока управления'
 LAYOUT_INCLUDE = re.compile(r'^\s*(?:include|incbin)\s+"([^"]+)"', re.I)
+
+
+def contract_register_lists(lines):
+    """Выбирает перечисления регистров в начале пояснений In, Out и Corrupt."""
+    section = None
+    for line_number, line in enumerate(lines, 1):
+        if heading := CONTRACT_SECTION.fullmatch(line):
+            section = heading[1]
+            continue
+        detail = CONTRACT_DETAIL.fullmatch(line)
+        if not detail:
+            section = None
+        if section not in ('In', 'Out', 'Corrupt'):
+            continue
+        if listed := REGISTER_LIST.match(detail[1]):
+            registers = re.findall(REGISTER, listed[0])
+            ranks = [REGISTER_ORDER[name.replace('′', "'")] for name in registers]
+            yield line_number, section, registers, ranks == sorted(ranks)
 
 
 def layout_findings(path, lines, documented):
@@ -417,12 +443,22 @@ def audit():
     usage_classifications = []
     right_comments_checked = 0
     comment_separator_spacing_checked = 0
+    comment_delimiters_checked = 0
+    flag_comment_openings_checked = 0
     conditional_branch_comments_checked = 0
     comment_case_checked = 0
+    symbol_prefix_lines_checked = 0
+    register_lists_checked = 0
     # Проверка отдельных и правых комментариев во всём подключённом тексте, включая данные и Includes.
     for path in sorted(files):
         relative = path.relative_to(ROOT).as_posix()
         lines = path.read_text('utf-8').splitlines()
+        for line_number, section, registers, ordered in contract_register_lists(lines):
+            register_lists_checked += 1
+            if not ordered:
+                totals['contract_register_order'] += 1
+                findings.append(dict(path=relative, line=line_number, issue='contract_register_order',
+                                     section=section, registers=registers))
         for line_number, (line, styled) in enumerate(zip(lines, source_comment_lines(lines)), 1):
             if ASM_COMMENT_START.match(line):
                 comment_case_checked += 1
@@ -436,25 +472,34 @@ def audit():
                 findings.append(dict(path=relative, **issue))
         for line_number, line in enumerate(lines, 1):
             issues = []
+            symbol_prefix_lines_checked += 1
             if GLOBAL_SYMBOL_PREFIX.search(ASSEMBLY_STRING.sub('', line)):
                 issues.append('global_symbol_prefix')
             if comment_start := ASM_COMMENT_START.match(line):
                 comment = line[comment_start.end():]
+                opening = comment.lstrip()
                 comment_separator_spacing_checked += 1
+                comment_delimiters_checked += 1
+                if ';' in comment:
+                    issues.append('semicolon_inside_comment')
+                if FLAG_COMMENT_OPENING.match(opening):
+                    flag_comment_openings_checked += 1
+                    if not opening.lower().startswith('флаг, '):
+                        issues.append('flag_comment_without_comma')
                 # Цитаты, фрагменты в обратных кавычках и адреса ссылок сохраняют исходное написание.
                 if COMMENT_COMMA_WITHOUT_SPACE.search(COMMENT_LITERAL.sub('…', comment)):
                     issues.append('comment_comma_without_space')
-            if line.lstrip().startswith(';') and line.index(';') != 16:
-                totals['standalone_comment_column'] += 1
-                findings.append(dict(path=path.relative_to(ROOT).as_posix(), line=line_number,
-                                     issue='standalone_comment_column'))
-            elif ';' in line and not line.lstrip().startswith(';'):
-                right_comments_checked += 1
-                # Проверка позиции начала правого комментария без изменения исходного текста.
-                if line.index(';') != 80:
-                    totals['right_comment_column'] += 1
-                    findings.append(dict(path=path.relative_to(ROOT).as_posix(), line=line_number,
-                        issue='right_comment_column', actual=line.index(';'), expected=80))
+                column = comment_start.end() - 1
+                before = line[:column].rstrip()
+                if not before or COMMENT_LABEL.fullmatch(before):
+                    expected_column, column_issue = 16, 'standalone_comment_column'
+                else:
+                    expected_column, column_issue = 80, 'right_comment_column'
+                    right_comments_checked += 1
+                if column != expected_column:
+                    totals[column_issue] += 1
+                    findings.append(dict(path=relative, line=line_number, issue=column_issue,
+                                         actual=column, expected=expected_column))
             if line.rstrip() != line:
                 issues.append('trailing_whitespace')
             if (label := LABEL_BODY.match(line)) and label.start(1) != 16:
@@ -463,7 +508,7 @@ def audit():
             if condition := CONDITIONAL_CONTROL.match(op):
                 conditional_branch_comments_checked += 1
                 expected = CONDITION_COMMENT[condition[1] or condition[2]]
-                comment = line.partition(';')[2].strip()
+                comment = line[comment_start.end():].strip() if comment_start else ''
                 if not comment:
                     issues.append('conditional_without_right_comment')
                 elif not comment.lower().startswith(expected):
@@ -543,6 +588,7 @@ def audit():
     definitions = {}
     references = []
     local_references = []
+    local_declarations_checked = 0
     duplicates = []
     exact_definitions = set()
     structures = structure_fields(files)
@@ -578,6 +624,7 @@ def audit():
                 if instance and instance[1] in structures:
                     names.extend(name + "." + field for field in structures[instance[1]])
             if local := re.match(r'^\.([A-Za-z_]\w*)(?=[\s:])', line):
+                local_declarations_checked += 1
                 if entry is None:
                     findings.append(dict(path=relative, line=index+1, issue='local_label_without_entry'))
                 else:
@@ -674,6 +721,8 @@ def audit():
         "registered_functions": len(functions), "unlinked_functions": unlinked,
         "missing_includes_or_resources": missing, "missing_include_order": missing_order,
         "global_definitions": len(definitions), "global_references": len(references),
+        "global_symbol_prefix_lines_checked": symbol_prefix_lines_checked,
+        "local_label_declarations_checked": local_declarations_checked,
         "local_label_references_checked": len(local_references),
         "unresolved_global_references": unresolved, "duplicate_global_definitions": duplicates,
         "global_reference_case_mismatches": case_mismatches, "source_files_outside_graph": unused_sources,
@@ -708,7 +757,10 @@ def audit():
         "conditional_branch_comment_prefixes_checked": conditional_branch_comments_checked,
         "right_comment_columns_checked": right_comments_checked,
         "comment_separator_spacing_checked": comment_separator_spacing_checked,
+        "comment_delimiters_checked": comment_delimiters_checked,
+        "flag_comment_openings_checked": flag_comment_openings_checked,
         "comment_case_checked": comment_case_checked,
+        "leading_contract_register_lists_checked": register_lists_checked,
         "allocation_layout_files_checked": layout_count,
         "physical_primitive_structure_fields_alignment_checked": physical_fields_checked,
         "structure_fields_with_unresolved_annotations": unresolved_fields,

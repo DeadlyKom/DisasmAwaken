@@ -55,7 +55,6 @@
                 include "../Map/UpdateMapDistanceMinimum.asm"
                 ent
                 assert $ == #0677
-                ; Unknown, сохранённые байты вне новых доказанных входов
                 disp #C677
                 include "../Map/DrawVariantCluster.asm"                         ; (0) жёсткий порядок, последовательное исполнение
                 ent
@@ -128,7 +127,6 @@
                 include "../Map/RefreshSecondaryPointOrder.asm"
                 ent
                 assert $ == #0A45
-                ; Unknown, сохранённые байты вне новых доказанных входов
                 disp #CA45
                 include "../Map/Data/VariantPath7.asm"
                 ent

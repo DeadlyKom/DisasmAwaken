@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "base_slot": 17,
+  "overlay_slot": 19,
+  "overlay_sha256": "43f2c3e1cfb9d7b233a36680dc5ce9120cf4ee1d2bf6a04f850b88db9b649d0a",
+  "entry": 51521,
+  "zone_pairs": 81,
+  "low_nibbles": 16,
+  "upper_nibbles": 16,
+  "comparisons": 20736,
+  "seen_flag_writes": 5248,
+  "actual_input_codes_match_coordinates": true,
+  "execution_path_full_final_registers_and_write_order_equal": true,
+  "all_banks_equal_excluding_preserved_seen_upper_nibble": true,
+  "overlay_disk_payload_mapped_at_0xC000": true,
+  "original_overlay_loader_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false
+}

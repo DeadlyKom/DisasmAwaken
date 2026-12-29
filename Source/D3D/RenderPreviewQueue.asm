@@ -43,7 +43,7 @@ Entry:          LD A, (PreviewDrawState.Value.Head)
                 ; -----------------------------------------
                 ; сохранение адреса Next узла для возврата после рисования
 .NextObject     PUSH HL
-                ; переход к паре Flags и ModelOffset, продвижение остаётся внутри страницы C7
+                ; переход от Next к [полю Flags](../../Docs/PreviewQueue.md#кто-читает-и-записывает-флаги-узла), E получит весь байт без маскирования
                 INC L
                 LD E, (HL)
                 INC L

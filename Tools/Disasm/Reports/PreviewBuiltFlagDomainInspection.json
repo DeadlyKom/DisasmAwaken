@@ -1,11 +1,11 @@
 {
   "passed": true,
-  "producer_sha256": "0f8337294c7d2dd84decc952ddcf65c125af36990b689be580a187914dbf13da",
+  "producer_sha256": "687ceab4f73532240a90b1d0415ba2f50a04123ab651e089d48713eb0d8dbee3",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "dependency_report_sha256": {
     "PreviewFlagWriteDomainsInspection.json": "3b707a178b07d2df35eb7a3ac7653b7c5fd0881ae485ad5b64a58b6807af0081",
-    "PreviewFlagStackDomainsInspection.json": "a6dfd1e27d0248c1b7a696b392610b82ca94a3fe072001ba9181f87caa95cc95"
+    "PreviewFlagStackDomainsInspection.json": "9a5ccfb78a0ffd11a97a4758f529dd1e58cdd82df7c7edc40c3763d3d0fd2a34"
   },
   "proof": {
     "abstract_states": 349,
@@ -28,6 +28,423 @@
     128,
     129
   ],
+  "original_catalog": {
+    "pairs": [
+      {
+        "pair_offset": 0,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53250,
+            "model_address": 61795,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53248,
+            "model_address": 61795,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 4,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53254,
+            "model_address": 62144,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53252,
+            "model_address": 62144,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 8,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53258,
+            "model_address": 61686,
+            "raw_header": [
+              96,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53256,
+            "model_address": 61686,
+            "raw_header": [
+              96,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 12,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53262,
+            "model_address": 62065,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53260,
+            "model_address": 62065,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 16,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53266,
+            "model_address": 61526,
+            "raw_header": [
+              120,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53264,
+            "model_address": 61526,
+            "raw_header": [
+              120,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 20,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53270,
+            "model_address": 61942,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53268,
+            "model_address": 61942,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 24,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53274,
+            "model_address": 61795,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53272,
+            "model_address": 61795,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 28,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53278,
+            "model_address": 62673,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53276,
+            "model_address": 62673,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 32,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53282,
+            "model_address": 62271,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53280,
+            "model_address": 62271,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 36,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53286,
+            "model_address": 62567,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53284,
+            "model_address": 62567,
+            "raw_header": [
+              109,
+              2
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "pair_offset": 40,
+        "choices": [
+          {
+            "third_result_high_range": [
+              0,
+              30
+            ],
+            "pointer_address": 53290,
+            "model_address": 62379,
+            "raw_header": [
+              109,
+              3
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          },
+          {
+            "third_result_high_range": [
+              31,
+              127
+            ],
+            "pointer_address": 53288,
+            "model_address": 62379,
+            "raw_header": [
+              109,
+              3
+            ],
+            "flags_by_one_axis": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "flags": [
+      0,
+      1
+    ],
+    "unique_headers": 10
+  },
+  "catalog_header_bit7_control_detected": true,
   "every_reached_new_node_pack_requires_seed_then_header_join": true,
   "TransformPreviewCoords_returns_to_saved_IY_and_preserves_Flags_required": true,
   "original_code_saved_SP_nonoverlap_and_local_write_domain_preconditions_required": true,

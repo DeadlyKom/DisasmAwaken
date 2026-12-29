@@ -13,6 +13,7 @@ from CheckInterfaceBit3SlotPanels import follow
 from CheckMissionMouseCycle import inspect as boot
 from CheckSavedMapLayoutHighBits import reached_route
 from CheckStationFlightCycle import DISK, ENTRIES, ROOT, payload
+from CheckStationTradeSavedTailMouse import owner_at
 from skoolkit.simutils import A, B, C, D, E, H, IXh, IXl, L, PC, SP
 
 
@@ -180,6 +181,43 @@ def inspect():
                 assembly_executed=False, native_execution=False)
 
 
+def follow_original_slot_contract(cpu, mouse, subscribers):
+    memory = cpu.memory
+    watched = (1, *range(0x98B0, 0x98C0), *range(0x997B, 0x99AF), *subscribers)
+    expected_key = bytes(memory[0x98B0:0x98B4])
+    marker_bytes = bytes(memory[0x997B:0x99AF])
+    expected_accesses = [
+        ('write', 0x98BF, 0x7CC8),
+        ('read', 1, 0x7CCF), ('read', 1, 0x7CDE),
+        ('read', 0x98B0, 0x7CEE), ('read', 0x98B1, 0x7CF0),
+        ('read', 0x98B2, 0x7CF2), ('read', 0x98B3, 0x7CF4),
+    ]
+    frames = []
+    disk_attempts = len(mouse.attempts)
+    for index, buttons in enumerate((255, 253, 255, 255, 255, 255) * 2, 1):
+        assert owner_at(memory, 92, 180) == 18
+        mouse.x, mouse.y, mouse.buttons = 46, 166, buttons
+        mouse.release_after_samples = 8 if buttons == 253 else None
+        mouse.button_samples = []
+        with watch_addresses(cpu, watched, 0) as accesses:
+            cpu.run(FRAME, FRAME, interrupts=True)
+        assert (cpu.registers[PC], cpu.registers[SP], memory.o7ffd) == (FRAME, 0x5FFF, 0x10)
+        assert len(mouse.attempts) == disk_attempts
+        contract = [event for event in accesses if 0x7CC6 <= event[2] < 0x7CF8]
+        assert contract == (expected_accesses if index in (3, 9) else [])
+        if contract:
+            assert bytes(memory[0x9844:0x9848]) == expected_key
+            assert memory[0x98BF] == 1
+        assert not any(address in subscribers for _, address, _ in accesses)
+        assert bytes(memory[0x997B:0x99AF]) == marker_bytes
+        frames.append(dict(frame=index, buttons=buttons, contract_accesses=contract,
+            marker_code_reads=[address for kind, address, pc in accesses if kind == 'read' and pc == 0xC100]))
+    assert all(row['marker_code_reads'] == list(range(0x99A3, 0x99AF))
+               for row in frames if row['contract_accesses'])
+    return dict(selected_key=expected_key.hex(), button_pixels=[92, 180], frames=frames,
+                subscriber_accesses=[], marker_inputs_preserved=True, new_disk_attempts=0)
+
+
 def inspect_original_slots():
     rom = ROOT / 'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom'
     dos = rom.read_bytes()
@@ -197,6 +235,7 @@ def inspect_original_slots():
         def verify(cpu, mouse, basic):
             assert bytes(cpu.memory.banks[0][origin - 0xC000:origin - 0xC000 + len(names)]) == names
             result = follow_loaded_map(cpu, mouse, basic, dos, None, row=row, subscribers=addresses)
+            result['contract_button'] = follow_original_slot_contract(cpu, mouse, addresses)
             assert bytes(cpu.memory.banks[0][origin - 0xC000:origin - 0xC000 + len(names)]) == names
             return result
 

@@ -111,7 +111,667 @@
     ]
   },
   "verified_alternate_callers": 0,
-  "numeric_search_limited_to_streams_containing_both_entries": true,
+  "cross_file_alternate_transfers": {
+    "addresses": [
+      53799,
+      55132,
+      57547,
+      57827
+    ],
+    "streams_by_depth": [
+      144,
+      23,
+      2
+    ],
+    "counts": {
+      "cosine_table": 11,
+      "encoded_stream": 7,
+      "status_text_suffix": 27,
+      "unresolved_numeric_match": 2
+    },
+    "candidates": [
+      {
+        "member": "original.trd",
+        "path": [],
+        "offset": 304210,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [],
+        "offset": 83961,
+        "entry": 55132,
+        "bytes": "d45cd7",
+        "classification": "encoded_stream",
+        "enclosing_encoded_ranges": [
+          [
+            79411,
+            87946,
+            "HR"
+          ]
+        ],
+        "context_hex": "0571e5828cd45cd7be0c6990b4"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [],
+        "offset": 141610,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "encoded_stream",
+        "enclosing_encoded_ranges": [
+          [
+            135734,
+            143029,
+            "HR"
+          ]
+        ],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [],
+        "offset": 180406,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "encoded_stream",
+        "enclosing_encoded_ranges": [
+          [
+            176179,
+            181561,
+            "HR"
+          ]
+        ],
+        "context_hex": "e362f2e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 79411,
+            "codec": "HR"
+          }
+        ],
+        "offset": 5671,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ac20e1e2a0e2e3e1aeac2e2084"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 79411,
+            "codec": "HR"
+          }
+        ],
+        "offset": 12714,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2c20e1e2a0e2e3e1a52c20a4a5"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 79411,
+            "codec": "HR"
+          }
+        ],
+        "offset": 13304,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2c20e1e2a0e2e3e1a020a820e2"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 79411,
+            "codec": "HR"
+          }
+        ],
+        "offset": 14591,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ac20e1e2a0e2e3e1aeac20a2a0"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 79411,
+            "codec": "HR"
+          }
+        ],
+        "offset": 14666,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "a820e1e2a0e2e3e1a520e0aea7"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 79411,
+            "codec": "HR"
+          }
+        ],
+        "offset": 14723,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "a820e1e2a0e2e3e1a520afe0a8"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 79411,
+            "codec": "HR"
+          }
+        ],
+        "offset": 14785,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2d20e1e2a0e2e3e120e7a8e1e2"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 116790,
+            "codec": "HR"
+          }
+        ],
+        "offset": 25529,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "232391e2a0e2e3e13a23232020"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 116790,
+            "codec": "HR"
+          }
+        ],
+        "offset": 26064,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ae20e1e2a0e2e3e1a02c20afae"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 135734,
+            "codec": "HR"
+          }
+        ],
+        "offset": 11858,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 176179,
+            "codec": "HR"
+          }
+        ],
+        "offset": 5970,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "path": [
+          {
+            "offset": 181811,
+            "codec": "HR"
+          }
+        ],
+        "offset": 1523,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "000091e2a0e2e3e13a4092aead"
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "path": [],
+        "offset": 230627,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "awk1.trd",
+        "path": [],
+        "offset": 76114,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "awk1.trd",
+        "path": [],
+        "offset": 484105,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "encoded_stream",
+        "enclosing_encoded_ranges": [
+          [
+            477443,
+            495722,
+            "HR"
+          ]
+        ],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "awk1.trd",
+        "path": [],
+        "offset": 545618,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "awk1.trd",
+        "path": [
+          {
+            "offset": 477443,
+            "codec": "HR"
+          }
+        ],
+        "offset": 15186,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "awk5.trd",
+        "path": [],
+        "offset": 212530,
+        "entry": 57827,
+        "bytes": "ece3e1",
+        "classification": "unresolved_numeric_match",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "cecdcbd6eaece3e1e0dddde7f3",
+        "trd_owner": {
+          "slot": 20,
+          "name": "EFECT2.C",
+          "file_offset": 11826
+        }
+      },
+      {
+        "member": "awk5.trd",
+        "path": [],
+        "offset": 214105,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "unresolved_numeric_match",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "effafef4e6e4e3e1ebf9000b15",
+        "trd_owner": {
+          "slot": 20,
+          "name": "EFECT2.C",
+          "file_offset": 13401
+        }
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 90706,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 486060,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "672291e2a0e2e3e13a20222c45"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 490378,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2d20e1e2a0e2e3e10d20632020"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 491009,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "20b3e1e2a0e2e3e12020202020"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 491543,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "20b3e1e2a0e2e3e12020202020"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 492241,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "20b3e1e2a0e2e3e12020202020"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 492939,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "20b3e1e2a0e2e3e12020202020"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 494107,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2020e1e2a0e2e3e120a2e1a5a3"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 494834,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2d20e1e2a0e2e3e120a8a3e0ae"
+      },
+      {
+        "member": "awk6.trd",
+        "path": [],
+        "offset": 497588,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ac20e1e2a0e2e3e1aeac0d0db1"
+      },
+      {
+        "member": "SPACE.SCL",
+        "path": [],
+        "offset": 25007,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [],
+        "offset": 154270,
+        "entry": 55132,
+        "bytes": "d45cd7",
+        "classification": "encoded_stream",
+        "enclosing_encoded_ranges": [
+          [
+            149720,
+            158255,
+            "HR"
+          ]
+        ],
+        "context_hex": "0571e5828cd45cd7be0c6990b4"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [],
+        "offset": 211941,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "encoded_stream",
+        "enclosing_encoded_ranges": [
+          [
+            206065,
+            213360,
+            "HR"
+          ]
+        ],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [],
+        "offset": 250737,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "encoded_stream",
+        "enclosing_encoded_ranges": [
+          [
+            246510,
+            251892,
+            "HR"
+          ]
+        ],
+        "context_hex": "e362f2e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 149720,
+            "codec": "HR"
+          }
+        ],
+        "offset": 5671,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ac20e1e2a0e2e3e1aeac2e2084"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 149720,
+            "codec": "HR"
+          }
+        ],
+        "offset": 12714,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2c20e1e2a0e2e3e1a52c20a4a5"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 149720,
+            "codec": "HR"
+          }
+        ],
+        "offset": 13304,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2c20e1e2a0e2e3e1a020a820e2"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 149720,
+            "codec": "HR"
+          }
+        ],
+        "offset": 14591,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ac20e1e2a0e2e3e1aeac20a2a0"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 149720,
+            "codec": "HR"
+          }
+        ],
+        "offset": 14666,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "a820e1e2a0e2e3e1a520e0aea7"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 149720,
+            "codec": "HR"
+          }
+        ],
+        "offset": 14723,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "a820e1e2a0e2e3e1a520afe0a8"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 149720,
+            "codec": "HR"
+          }
+        ],
+        "offset": 14785,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "2d20e1e2a0e2e3e120e7a8e1e2"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 206065,
+            "codec": "HR"
+          }
+        ],
+        "offset": 11858,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 246510,
+            "codec": "HR"
+          }
+        ],
+        "offset": 5970,
+        "entry": 57827,
+        "bytes": "e4e3e1",
+        "classification": "cosine_table",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "ebeae8e7e6e4e3e1e0dfdddcdb"
+      },
+      {
+        "member": "CITY53.SCL",
+        "path": [
+          {
+            "offset": 252142,
+            "codec": "HR"
+          }
+        ],
+        "offset": 1523,
+        "entry": 57827,
+        "bytes": "e2e3e1",
+        "classification": "status_text_suffix",
+        "enclosing_encoded_ranges": [],
+        "context_hex": "000091e2a0e2e3e13a4092aead"
+      }
+    ],
+    "searches_other_files_and_streams": true,
+    "numeric_candidates_only": true,
+    "indirect_transfers_included": false
+  },
   "original_graphics_intent_proved": false,
   "assembly_executed": false
 }

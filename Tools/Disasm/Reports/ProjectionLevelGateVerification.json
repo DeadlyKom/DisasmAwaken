@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "0b25d0105af81e80bc0b548747aaeeaf70131509bb20d71fd21b0f11c2668e51",
+  "entry": 57692,
+  "cases": 23170,
+  "outcomes": {
+    "pass": 13025,
+    "X-": 2332,
+    "X+": 2301,
+    "Y-": 2302,
+    "Y+": 2301,
+    "depth": 269,
+    "negative": 512,
+    "station": 128
+  },
+  "normal_return_paths": {
+    "outside": 4260,
+    "ignored": 2016,
+    "second": 8064,
+    "inhibited": 8064,
+    "reverse": 126
+  },
+  "pointer_indices": 128,
+  "packet_count": 95,
+  "index_level_pairs": 2048,
+  "index_level_pairs_with_higher_old_maximum": 2048,
+  "distinct_axis_evaluations": 4096,
+  "by_level": {
+    "0": 2904,
+    "1": 1300,
+    "2": 1300,
+    "3": 1300,
+    "4": 1300,
+    "5": 1300,
+    "6": 1300,
+    "7": 1302,
+    "8": 1300,
+    "9": 1300,
+    "10": 1300,
+    "11": 1300,
+    "12": 1300,
+    "13": 1428,
+    "14": 1390,
+    "15": 1206
+  },
+  "extent_multipliers": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      9,
+      8
+    ]
+  ],
+  "target_class_0x12_test_inputs": {
+    "zero": 2,
+    "minus_one": 2
+  },
+  "signed_word_coordinates_prepared": true,
+  "original_table_required": true,
+  "interrupts": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

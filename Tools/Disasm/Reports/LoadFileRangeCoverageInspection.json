@@ -1,11 +1,11 @@
 {
   "passed": true,
-  "producer_sha256": "3aecb2bf4a3913b95258e8e903ac2b332d00ec24f34ed6cbbeeea477b4260e0e",
+  "producer_sha256": "23b8d7245bb5c4c4ccd5d8c9771382f59c62fa824fa6002b4d0afd547ba659ae",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "inventory_sha256": "1e51b4957cb689b3ddfab9a64d7d934876adfe1492c5df44dab7fc5b4eeede6e",
+  "inventory_sha256": "b37765575f4ec9759312cf38e3893c31a96cf9ffdf47bff86a173399b138c682",
   "ROM_report_sha256": {
-    "LoadFileMode0RangesVerification": "113d3855483e2fd128cfc3af98de2d9d88e2e89a19d7c5d5a3c35c1ad1aad747",
-    "LoadFileMode3RangesVerification": "8e0441d93830764f8fbcb652ae21c577793ef8362deb97594c3bf684dbd683cb"
+    "LoadFileMode0RangesVerification": "944b35eb00911b8311caabd74c1fe1c5d623a04d4d6046d7499c6d478b0655b6",
+    "LoadFileMode3RangesVerification": "fadc8f6972cb30df5a54dee6b15a089f4f227ada6bae45bed37494cc2c3de0b2"
   },
   "contexts": [
     {
@@ -153,6 +153,1119 @@
       "extra_sector_after_allocation": false
     }
   ],
+  "open_storage_routes": {
+    "report_sha256": {
+      "ResourceSemanticLimits": "01ad8a783bd7d0f6db5a92747f48cacdb5766a582d4f0ebdfc24a406e315eb8c",
+      "UnclassifiedRangeReferences": "0b456f1a728c5b40f2b8db999e13b990ae2e70ce285b8e4f25201d59b731db3e",
+      "OpenFieldReferencesInspection": "d4d01e504667456352e9232c1393701b310239bfbaa0e57c31460a1d4bea919e",
+      "BankDirectSectorDomainsInspection": "acff1ac7ee34bd24242e21b082cbb96bda476a5fb14028107dc067918f2e60d0",
+      "ArchiveOriginalCatalogueLookupVerification": "7f0452d0e38b907d94bfe6ef98dec159974f62e2e3fd083dacdefd28e3433d56",
+      "AwakenBasicRunVerification": "9bd9279d78f1818cff3dc9aedc203927059e2109cad22b4106fd960b021ee703"
+    },
+    "direct_requests": 25,
+    "all_unique_bytes": {
+      "LoadFile_only": 10482,
+      "LoadFile_and_direct": 4594,
+      "direct_only": 626,
+      "scratch_only": 86,
+      "BASIC_first_sector": 133,
+      "outside_checked_routes": 113525
+    },
+    "group_bytes": {
+      "LoadFile_only": 7739,
+      "LoadFile_and_direct": 3068,
+      "direct_only": 524,
+      "scratch_only": 86,
+      "BASIC_first_sector": 133,
+      "outside_checked_routes": 113525
+    },
+    "field_bytes": {
+      "LoadFile_only": 960,
+      "LoadFile_and_direct": 123,
+      "direct_only": 372,
+      "scratch_only": 0,
+      "BASIC_first_sector": 0,
+      "outside_checked_routes": 0
+    },
+    "unclassified_bytes": {
+      "LoadFile_only": 1871,
+      "LoadFile_and_direct": 1448,
+      "direct_only": 0,
+      "scratch_only": 0,
+      "BASIC_first_sector": 0,
+      "outside_checked_routes": 0
+    },
+    "group_and_field_bytes": {
+      "LoadFile_only": 88,
+      "LoadFile_and_direct": 45,
+      "direct_only": 270,
+      "scratch_only": 0,
+      "BASIC_first_sector": 0,
+      "outside_checked_routes": 0
+    },
+    "per_group": {
+      "bank_screen_strips": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 89046
+      },
+      "bank_partial_strip_copies": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 408
+      },
+      "bank_archive_route_copies": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 1200
+      },
+      "bank_strip_staging_tails": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 528
+      },
+      "bank_archive_tile_copies": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 1524
+      },
+      "scene1_pixel_planes": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 18676
+      },
+      "embedded_author_notes": {
+        "LoadFile_only": 3729,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "allocated_sector_suffixes": {
+        "LoadFile_only": 817,
+        "LoadFile_and_direct": 232,
+        "direct_only": 0,
+        "scratch_only": 86,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 1423
+      },
+      "news_and_order_records": {
+        "LoadFile_only": 71,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_news_transfer": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 6,
+        "direct_only": 36,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_detached_text": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 458,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "object3d_tail_packets": {
+        "LoadFile_only": 1259,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "object3d_tail_pointer_pairs": {
+        "LoadFile_only": 28,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "preview_root_samples": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 256,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_extra_polygon_pairs": {
+        "LoadFile_only": 175,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "bd2_mask_pixel_tail": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 720
+      },
+      "action_transferred_context": {
+        "LoadFile_only": 252,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_transferred_player_fields": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_save_transfer_trailers": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 29,
+        "direct_only": 174,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_order_compatible_slots": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 48,
+        "direct_only": 288,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "control_legacy_context_prefix": {
+        "LoadFile_only": 13,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "control_archived_reset_context_tail": {
+        "LoadFile_only": 109,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "control_archived_reset_revised_header": {
+        "LoadFile_only": 8,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "voxel_teleport_resource_tail": {
+        "LoadFile_only": 832,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "d3d_authored_reserves": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 305,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "object3d_authored_target_tail": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "control0_authored_dot_buffer_tail": {
+        "LoadFile_only": 186,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "control0_authored_star_workspace": {
+        "LoadFile_only": 24,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_authored_object_buffer_tail": {
+        "LoadFile_only": 5,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_authored_render_page_tails": {
+        "LoadFile_only": 60,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_authored_eye_state": {
+        "LoadFile_only": 9,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_authored_spawn_chances": {
+        "LoadFile_only": 10,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "lang_authored_assignment_buffer_tail": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 10,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_authored_job_list": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 160,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_authored_market_tables": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 91,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "detached_basic_number": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 12,
+        "outside_checked_routes": 0
+      },
+      "object_stream_extended_tail": {
+        "LoadFile_only": 13,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "detached_spawn_model_pairs": {
+        "LoadFile_only": 16,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_script_fields": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 29,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "detached_basic_line_suffix": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 9,
+        "outside_checked_routes": 0
+      },
+      "basic_first_sector_buffer_tail": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 112,
+        "outside_checked_routes": 0
+      },
+      "station_conditional_rebuild_shift_tail": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 34,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_noise_irq_aliases": {
+        "LoadFile_only": 41,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_archived_body_and_speed": {
+        "LoadFile_only": 2,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_archived_player_panel": {
+        "LoadFile_only": 5,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "intro_stack_sample_bytes": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 0,
+        "direct_only": 2,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_legacy_mission_return_pair": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 2,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_conditional_popup_shift_tail": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 2,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_conditional_long_draw_list_tail": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 1402,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_saved_quantity_alias_pair": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 2,
+        "direct_only": 12,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "station_conditional_equipment_quantity": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 2,
+        "direct_only": 12,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_object_table_alignment": {
+        "LoadFile_only": 67,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      }
+    },
+    "per_field": {
+      "FActionRecord.LinkFlags": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown11": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.ReuseByte": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown27": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown28": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown29": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown2A": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown2B": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown2C": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown2D": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown2E": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown2F": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown30": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown31": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown32": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown33": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown34": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown35": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown36": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown37": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown38": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown39": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown3A": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown3B": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown3C": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown3D": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown3E": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionRecord.Unknown3F": {
+        "LoadFile_only": 26,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FInterfaceItem.Flags": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 46,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMissionOfferState.UnknownWord04": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 2,
+        "direct_only": 12,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMissionOfferState.UnknownWord06": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 2,
+        "direct_only": 12,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMissionOfferState.UnknownWord08": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 2,
+        "direct_only": 12,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMissionOfferState.UnknownWord0A": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 2,
+        "direct_only": 12,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerPhase.UnknownTail0": {
+        "LoadFile_only": 48,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerPhase.UnknownTail1": {
+        "LoadFile_only": 48,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown02": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown03": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown04": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown05": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown06": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown07": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown08": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown09": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FMapMarkerCodes.Unknown10": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 1,
+        "direct_only": 6,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FSpawnTemplateEnd.Unknown00": {
+        "LoadFile_only": 16,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedEyeState.EyeX": {
+        "LoadFile_only": 2,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedEyeState.EyeY": {
+        "LoadFile_only": 2,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedEyeState.EyeZ": {
+        "LoadFile_only": 2,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedEyeState.StpA": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedEyeState.StpB": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedEyeState.StpG": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionNewsState.EndHour": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionNewsState.SystemWord0": {
+        "LoadFile_only": 2,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionNewsState.SystemWord1": {
+        "LoadFile_only": 2,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionNewsState.PlanetIndex": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte01": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte02": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte03": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte04": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte05": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte06": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte07": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte08": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte09": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte10": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte11": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte12": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte13": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte14": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FActionOrderRecord.Byte15": {
+        "LoadFile_only": 4,
+        "LoadFile_and_direct": 3,
+        "direct_only": 18,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedPlayerPanelWord.Value": {
+        "LoadFile_only": 2,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedPlayerPanelType.Byte0": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FArchivedPlayerPanelType.Byte2": {
+        "LoadFile_only": 1,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FObjectGlyphClearPhase.Unknown02": {
+        "LoadFile_only": 8,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FObjectGlyphClearPhase.Unknown03": {
+        "LoadFile_only": 8,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FObjectGlyphClearPhase.Unknown04": {
+        "LoadFile_only": 8,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FObjectGlyphClearPhase.Unknown05": {
+        "LoadFile_only": 8,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FStationShipTradeRow.TableSpeed": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 7,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FStationSkimmerTradeRow.TableTonnage": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 4,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "FStationSkimmerTradeRow.ListedSpeed": {
+        "LoadFile_only": 0,
+        "LoadFile_and_direct": 4,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      }
+    },
+    "runtime_usage_proved": false,
+    "absence_of_other_disk_access_proved": false
+  },
   "registered_physical_LoadFile_entries": 13,
   "registered_key_contexts": 16,
   "retained_CPU_profiles": 32,

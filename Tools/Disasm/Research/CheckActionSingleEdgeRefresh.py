@@ -2,11 +2,14 @@
 
 Документация: ../../../Docs/ActionSingleEdge.md#точный-r-полного-одиночного-ребра
 """
+import argparse
 from collections import Counter
+from hashlib import sha256
 import json,random
 from ClassifyControlsTextDisplay import ROOT
 from CheckActionParameterActivation import RecordedBanks,flat_action
 from CheckMusic import Simulator,get_registers,PC,SP
+from CheckStationFlightCycle import payload
 from InspectZ80 import decoder
 from ReferenceActionClipping import Clipping
 
@@ -62,4 +65,92 @@ def main(unconditional_branch=False):
     (ROOT/('Tools/Disasm/Reports/ActionSingleEdgeUnconditionalRefreshVerification.json' if unconditional_branch else 'Tools/Disasm/Reports/ActionSingleEdgeRefreshVerification.json')).write_bytes((json.dumps(report,indent=2)+'\n').encode('utf-8'));print(json.dumps(report,indent=2))
 
 
-if __name__=='__main__':main()
+def check_seen_upper_nibble():
+    flat = flat_action()
+    overlay = payload(19)
+    assert len(overlay) == 8224 and overlay == bytes(flat[0xC000:0xE020])
+    banks = [bytearray(0x4000) for _ in range(8)]
+    banks[5][:], banks[2][:], banks[0][:] = flat[0x4000:0x8000], flat[0x8000:0xC000], flat[0xC000:]
+    primary = RecordedBanks(banks=[bank.copy() for bank in banks], out7ffd=16)
+    overlay_memory = RecordedBanks(banks=[bank.copy() for bank in banks], out7ffd=16)
+    overlay_memory.banks[0][:len(overlay)] = overlay
+    cpus = Simulator(primary), Simulator(overlay_memory)
+    points = [(x, y, horizontal | vertical)
+              for x, horizontal in ((-64, 2), (7, 0), (319, 1))
+              for y, vertical in ((-64, 8), (11, 0), (159, 4))]
+    initial = get_registers(dict(PC=0xC941, SP=0xBFFE, AF=0xA55A, BC=0x7341, DE=0x2518,
+                                 HL=0x3824, IX=0xABCD, IY=0x5C3A), None, False)
+    flags_address = 0xCF07
+    flags_offset = flags_address - 0xC000
+
+    def run(cpu, first, second, seen):
+        memory = cpu.memory
+        memory.recording = False
+        for address, (x, y, code) in zip((0xCF0B, 0xCF1B), (first, second)):
+            data = ((x & 65535).to_bytes(2, 'little') + (y & 65535).to_bytes(2, 'little')
+                    + bytes((((code ^ 15) << 4) | code,)))
+            for offset, value in enumerate(data):
+                memory[address + offset] = value
+        memory[flags_address], memory[0xCF03], memory[0x9BA3] = seen, 0x5A, 0xA5
+        memory[0xBFFE], memory[0xBFFF] = 255, 63
+        memory.writes = []
+        memory.recording = True
+        cpu.registers[:] = initial
+        path = []
+        for _ in range(2000):
+            pc = cpu.registers[PC]
+            if pc == 0x3FFF:
+                break
+            path.append(pc)
+            cpu.run()
+        else:
+            raise AssertionError(('Не завершено одиночное ребро', first, second, seen))
+        memory.recording = False
+        assert cpu.registers[SP] == 0xC000
+        flags = memory[flags_address]
+        assert (flags & 0xF0) == (seen & 0xF0)
+        visits = sum(1 for bank, offset, _ in memory.writes if (bank, offset) == (0, flags_offset))
+        writes = [(bank, offset, value & 15 if (bank, offset) == (0, flags_offset) else value)
+                  for bank, offset, value in memory.writes]
+        memory[flags_address] &= 15
+        return path, tuple(cpu.registers), writes, visits
+
+    cases = flag_writes = 0
+    for first in points:
+        for second in points:
+            for low in range(16):
+                original = run(cpus[0], first, second, low)
+                # Восстанавливаем начальные страницы перед каждым исполнением второй физической копии.
+                for high in range(0, 256, 16):
+                    for target, source in zip(overlay_memory.banks, banks):
+                        target[:] = source
+                    overlay_memory.banks[0][:len(overlay)] = overlay
+                    result = run(cpus[1], first, second, low | high)
+                    assert result == original, (first, second, low, high)
+                    assert overlay_memory.banks == primary.banks
+                    cases += 1
+                    flag_writes += result[-1]
+                for target, source in zip(primary.banks, banks):
+                    target[:] = source
+    assert cases == 20736 and flag_writes > 0
+    report = dict(passed=True, base_slot=17, overlay_slot=19, overlay_sha256=sha256(overlay).hexdigest(),
+        entry=0xC941, zone_pairs=81, low_nibbles=16, upper_nibbles=16, comparisons=cases,
+        seen_flag_writes=flag_writes, actual_input_codes_match_coordinates=True,
+        execution_path_full_final_registers_and_write_order_equal=True,
+        all_banks_equal_excluding_preserved_seen_upper_nibble=True,
+        overlay_disk_payload_mapped_at_0xC000=True, original_overlay_loader_executed=False,
+        IRQ_executed=False, assembly_executed=False)
+    (ROOT/'Tools/Disasm/Reports/ClipSingleEdgeSeenUpperNibbleVerification.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return report
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--seen-upper-nibble', action='store_true')
+    args = parser.parse_args()
+    if args.seen_upper_nibble:
+        result = check_seen_upper_nibble()
+        print(f"Совпали {result['comparisons']} сравнений одиночного ребра ACTION и 3DPART")
+    else:
+        main()

@@ -343,6 +343,323 @@
     "0681056722afa0e2e0a8aee2aea220ada020a7a0e9a8e2e320e1a2aea5a3ae2022",
     "20056722a3aee1e3a4a0e0e1e2a2a021222c4554"
   ],
+  "historical_literal_text_records": [
+    {
+      "index": 0,
+      "literal_fragments": 0,
+      "literal_bytes": 0,
+      "explicit_ET_terminator": true
+    },
+    {
+      "index": 1,
+      "literal_fragments": 1,
+      "literal_bytes": 13,
+      "explicit_ET_terminator": true
+    },
+    {
+      "index": 2,
+      "literal_fragments": 5,
+      "literal_bytes": 128,
+      "explicit_ET_terminator": true
+    }
+  ],
+  "list_dispatch_source_line": 578,
+  "flist_separator_source_line": 591,
+  "machine_tail_and_text_search": {
+    "images": [
+      {
+        "member": "original.trd",
+        "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+        "direct": {
+          "tails": [
+            {
+              "offset": 89890,
+              "words": [
+                39103,
+                57954,
+                41850
+              ]
+            }
+          ],
+          "prefixes": [],
+          "alternatives": [
+            {
+              "form": "selector_then_text",
+              "offset": 89890,
+              "sequence": "3abf982162e2c37aa3"
+            }
+          ],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 35,
+        "nested_streams": 3
+      },
+      {
+        "member": "AWAKEN_D.SCL",
+        "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 24,
+        "nested_streams": 13
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+        "direct": {
+          "tails": [
+            {
+              "offset": 16307,
+              "words": [
+                39103,
+                57954,
+                41850
+              ]
+            }
+          ],
+          "prefixes": [],
+          "alternatives": [
+            {
+              "form": "selector_then_text",
+              "offset": 16307,
+              "sequence": "3abf982162e2c37aa3"
+            }
+          ],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 20,
+        "nested_streams": 0
+      },
+      {
+        "member": "awk1.trd",
+        "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 5,
+        "nested_streams": 0
+      },
+      {
+        "member": "awk2.trd",
+        "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 3,
+        "nested_streams": 0
+      },
+      {
+        "member": "awk3.trd",
+        "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 0,
+        "nested_streams": 0
+      },
+      {
+        "member": "awk4.trd",
+        "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 0,
+        "nested_streams": 0
+      },
+      {
+        "member": "awk5.trd",
+        "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 19,
+        "nested_streams": 0
+      },
+      {
+        "member": "awk6.trd",
+        "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [
+              482771
+            ],
+            [
+              482793
+            ],
+            [
+              482827
+            ],
+            [
+              482868
+            ],
+            [
+              482903
+            ],
+            [
+              482936
+            ]
+          ]
+        },
+        "decoded_streams": 16,
+        "nested_streams": 0
+      },
+      {
+        "member": "SPACE.SCL",
+        "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 0,
+        "nested_streams": 0
+      },
+      {
+        "member": "CITY53.SCL",
+        "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 22,
+        "nested_streams": 9
+      },
+      {
+        "member": "MKDEMO2.SCL",
+        "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+        "direct": {
+          "tails": [],
+          "prefixes": [],
+          "alternatives": [],
+          "text_offsets": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "decoded_streams": 0,
+        "nested_streams": 0
+      }
+    ],
+    "selector_addresses": [
+      39103,
+      39997,
+      39999,
+      40001
+    ],
+    "current_tail_pc": 28278,
+    "current_tail_context": "STATIONF PrintDecodedMessage",
+    "cp866_case_insensitive": true,
+    "alternative_tail_spacing_bytes": [
+      0,
+      6
+    ],
+    "maximum_decoding_depth": 3,
+    "alternative_tail_control_forms": [
+      "selector_then_text",
+      "text_then_selector",
+      "selector_via_HL"
+    ],
+    "control_prefix_and_text_detected": true,
+    "other_tails_and_indirect_readers_excluded": false
+  },
   "named_body_field_consumers_found": false,
   "numeric_or_aliased_references_excluded": false,
   "current_game_consumer_proved": false,

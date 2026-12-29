@@ -31,7 +31,64 @@
     "reload_data_sectors": 321,
     "complete_frames_after_reload": 0,
     "fixed_legacy_accesses_before_dos": 0,
-    "old_control_code_fetches_before_dos": 0
+    "old_control_code_fetches_before_dos": 0,
+    "context_and_physical_disk_tail_boundary": {
+      "last_context_address": 40349,
+      "last_buffer_address": 16864,
+      "snapshot_saved": 16,
+      "next_context_address": 40350,
+      "next_context_after_rom": 0,
+      "original_disk_tail_offset": 40349,
+      "disk_tail_bank": 0,
+      "disk_tail_addresses": [
+        64925,
+        64926
+      ],
+      "warmup": [
+        {
+          "operation": "read",
+          "address": 40349,
+          "pc": 16926
+        },
+        {
+          "operation": "write",
+          "address": 16864,
+          "pc": 16926
+        }
+      ],
+      "reload": [
+        {
+          "operation": "write",
+          "address": 40349,
+          "pc": 16364
+        },
+        {
+          "operation": "write",
+          "address": 40350,
+          "pc": 16364
+        },
+        {
+          "operation": "write",
+          "address": 64925,
+          "pc": 16364
+        },
+        {
+          "operation": "write",
+          "address": 64926,
+          "pc": 16364
+        },
+        {
+          "operation": "read",
+          "address": 16864,
+          "pc": 16958
+        },
+        {
+          "operation": "write",
+          "address": 40349,
+          "pc": 16958
+        }
+      ]
+    }
   },
   "scheduler": {
     "idle_complete_frames": 256,
@@ -629,6 +686,694 @@
       "code_substituted": false,
       "irq_executed": true,
       "model_table_preserved": true,
+      "station_record_origin": {
+        "LinkFlags": {
+          "frame": 168,
+          "pc": 30979,
+          "address": 41228,
+          "previous": 0,
+          "value": 0
+        },
+        "Unknown11": {
+          "frame": 168,
+          "pc": 30991,
+          "address": 41233,
+          "previous": 66,
+          "value": 0
+        },
+        "ClassCode": {
+          "frame": 168,
+          "pc": 30997,
+          "address": 41234,
+          "previous": 20,
+          "value": 18
+        },
+        "ReuseByte": {
+          "frame": 168,
+          "pc": 31019,
+          "address": 41240,
+          "previous": 0,
+          "value": 16
+        }
+      },
+      "station_slot_history": [
+        {
+          "frame": 0,
+          "component0": 32768,
+          "state": 0,
+          "auxiliary": 0,
+          "class_code": 0,
+          "reuse": 0
+        },
+        {
+          "frame": 8,
+          "component0": 64515,
+          "state": 1,
+          "auxiliary": 66,
+          "class_code": 1,
+          "reuse": 8
+        },
+        {
+          "frame": 9,
+          "component0": 64517,
+          "state": 1,
+          "auxiliary": 66,
+          "class_code": 1,
+          "reuse": 8
+        },
+        {
+          "frame": 10,
+          "component0": 64520,
+          "state": 1,
+          "auxiliary": 66,
+          "class_code": 1,
+          "reuse": 8
+        },
+        {
+          "frame": 11,
+          "component0": 64523,
+          "state": 1,
+          "auxiliary": 66,
+          "class_code": 1,
+          "reuse": 8
+        },
+        {
+          "frame": 12,
+          "component0": 64527,
+          "state": 1,
+          "auxiliary": 66,
+          "class_code": 1,
+          "reuse": 8
+        },
+        {
+          "frame": 13,
+          "component0": 32768,
+          "state": 1,
+          "auxiliary": 66,
+          "class_code": 1,
+          "reuse": 255
+        },
+        {
+          "frame": 16,
+          "component0": 32768,
+          "state": 1,
+          "auxiliary": 66,
+          "class_code": 1,
+          "reuse": 0
+        },
+        {
+          "frame": 71,
+          "component0": 28341,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 72,
+          "component0": 27533,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 73,
+          "component0": 26664,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 74,
+          "component0": 25733,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 75,
+          "component0": 24741,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 76,
+          "component0": 23687,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 77,
+          "component0": 22572,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 78,
+          "component0": 21395,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 79,
+          "component0": 20157,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 80,
+          "component0": 18857,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 81,
+          "component0": 17496,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 82,
+          "component0": 16073,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 83,
+          "component0": 14589,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 84,
+          "component0": 13043,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 85,
+          "component0": 11436,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 86,
+          "component0": 9767,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 87,
+          "component0": 8037,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 88,
+          "component0": 6245,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 89,
+          "component0": 4392,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 90,
+          "component0": 2477,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 91,
+          "component0": 512,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 92,
+          "component0": 64083,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 93,
+          "component0": 62118,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 94,
+          "component0": 60153,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 95,
+          "component0": 58188,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 96,
+          "component0": 56223,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 97,
+          "component0": 54258,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 98,
+          "component0": 52293,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 99,
+          "component0": 50328,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 100,
+          "component0": 48363,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 101,
+          "component0": 46398,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 102,
+          "component0": 44433,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 103,
+          "component0": 42468,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 104,
+          "component0": 40503,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 105,
+          "component0": 38538,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 106,
+          "component0": 36573,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 107,
+          "component0": 34608,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 108,
+          "component0": 32768,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 255
+        },
+        {
+          "frame": 119,
+          "component0": 32768,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 135,
+          "component0": 28958,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 136,
+          "component0": 26993,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 137,
+          "component0": 25028,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 138,
+          "component0": 23063,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 139,
+          "component0": 21098,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 140,
+          "component0": 19133,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 141,
+          "component0": 17168,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 142,
+          "component0": 15203,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 143,
+          "component0": 13238,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 144,
+          "component0": 11273,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 145,
+          "component0": 9308,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 146,
+          "component0": 7343,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 147,
+          "component0": 5378,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 148,
+          "component0": 3413,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 149,
+          "component0": 1448,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 150,
+          "component0": 65019,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 151,
+          "component0": 63054,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 152,
+          "component0": 61089,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 153,
+          "component0": 59124,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 154,
+          "component0": 57159,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 155,
+          "component0": 55194,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 156,
+          "component0": 53229,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 157,
+          "component0": 51264,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 158,
+          "component0": 49299,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 159,
+          "component0": 47334,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 160,
+          "component0": 45369,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 161,
+          "component0": 43404,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 162,
+          "component0": 41439,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 163,
+          "component0": 39474,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 164,
+          "component0": 37509,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 165,
+          "component0": 35544,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 166,
+          "component0": 33579,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 167,
+          "component0": 32768,
+          "state": 4,
+          "auxiliary": 66,
+          "class_code": 20,
+          "reuse": 0
+        },
+        {
+          "frame": 168,
+          "component0": 23845,
+          "state": 9,
+          "auxiliary": 0,
+          "class_code": 18,
+          "reuse": 16
+        }
+      ],
+      "earlier_slot_parameter_writes": [
+        {
+          "frame": 8,
+          "pc": 32229,
+          "parameter_address": 32228,
+          "value": 66
+        }
+      ],
       "render": {
         "frame": 177,
         "additional_inputs": [

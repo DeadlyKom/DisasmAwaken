@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "producer_sha256": "a4fa190af351f31701d07cd428e5b911cc06536033b739523326f0db66c676fa",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "inputs_sha256": {
+    "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "ModifiedCode": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+    "MapMarkerReadDomainVerification": "7de8e99ef1b022f153426e0b6611100e62796fc5253fec75b623921b248a00c2",
+    "MapImplicitReadFrontierInspection": "df165b8f81151f1bc19d750ff552934da987c2179bebf2037155d9c2c198312a",
+    "MapStackReadDomainsInspection": "883ebbc868fbf2ec2917ca147ca382c8ace761b0539823a744e40657277a0d24",
+    "MapArcQuadrantFlowInspection": "65ab9442e873cab8547eada50ab178be08a953ada8e3bf3813592218792c7519",
+    "MapSeenFlagsWriteDomainInspection": "fe95a0d949f3cb8cd420a047a55c1b8135d10601b668a6b32d89182f1aff6b76",
+    "MapLowerHelperWriteDomainInspection": "58825f646a5b5a8a8fe0b7045b90bf503282218a0257435cc5cec1661294b47f",
+    "Functions": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "GlyphPixelWriteDomainInspection": "ca76b0661edc6886d7f2422999e090b70f881464a32debcd75ff0aa05c8db33f",
+    "GlyphSetupWriteDomainInspection": "7582b5de62101bc11fcad86dd1f923096ab1dbf4a318874c9f473503159b1656",
+    "Symbols": "b4a877d6351419f79f54ea2e58235f13df1850cf6b8eefafd45d6460eedba144"
+  },
+  "original_KARTA_commands": 4636,
+  "read_positions": 787,
+  "absolute": 244,
+  "indirect": 281,
+  "scalar_groups": {
+    "scene_lists_cursor_and_codes_under_preserved_boundaries": 18,
+    "map_scene_sector_tables_and_raster": 23,
+    "seven_row_marker_tables_and_raster": 17,
+    "seven_row_marker_resource": 14,
+    "visible_selection_history": 7,
+    "stored_map_search_with_terminator": 9,
+    "variant_cursor_distance": 2,
+    "variant_centre_tables_and_pixels": 8,
+    "animated_variant_inputs_and_raster": 22,
+    "variant_resource_second_list": 5,
+    "selection_band_bitmap": 33,
+    "secondary_backward_search_with_preserved_anchor": 1,
+    "secondary_forward_count_with_terminator": 1,
+    "raster_window_fixed_tables": 6,
+    "point_chain_registered_scene_context": 24,
+    "line_masks_tables_and_bitmap_under_screen_contract": 12,
+    "outcode_work_page": 5,
+    "clip_dispatch_fixed_pages": 2,
+    "clip_corner_flag_byte": 40,
+    "arc_raster_set_with_conditional_row_contract": 16,
+    "fixed_table_helper": 12,
+    "system_name_next_prefix_byte": 1,
+    "seeded_root_fixed_pages": 3
+  },
+  "stack": 261,
+  "sector_POPs": 9,
+  "ordinary_stack_sufficient_entry_SP": [
+    16408,
+    49150
+  ],
+  "block_read_PC": 59064,
+  "block_source_bounds": [
+    59170,
+    59255
+  ],
+  "block_source_count": 71,
+  "direct_QuadrantCode_reads": [
+    57318,
+    57412,
+    57439,
+    57542,
+    57593,
+    57630,
+    57642,
+    57701,
+    57718,
+    57748,
+    57772,
+    57868,
+    57980
+  ],
+  "indirect_SeenFlags_reads": [
+    54520,
+    54525,
+    54546,
+    54551,
+    54572,
+    54577,
+    54598,
+    54603,
+    54918,
+    54920,
+    54953,
+    54955,
+    54972,
+    54977,
+    55022,
+    55024,
+    55047,
+    55049,
+    55084,
+    55089,
+    55114,
+    55116,
+    55145,
+    55147,
+    55279,
+    55281,
+    55295,
+    55300,
+    55339,
+    55341,
+    55376,
+    55378,
+    55408,
+    55410,
+    55436,
+    55438,
+    55495,
+    55497,
+    55508,
+    55513
+  ],
+  "phase_tail_addresses": 96,
+  "phase_tail_reads_under_contracts": [],
+  "normal_clip_pairs": 81,
+  "distinct_clip_indices": 73,
+  "ordinary_roots_valid_tables_and_pointer_histories_required": true,
+  "all_callees_external_phases_and_IRQ_included": false,
+  "direct_station_helpers": {
+    "profiles": [
+      {
+        "root": 51401,
+        "external_transfers": [
+          51426,
+          51430,
+          51440,
+          51445,
+          51461
+        ],
+        "bytes_below_SP": 28,
+        "states": 1651
+      },
+      {
+        "root": 51641,
+        "external_transfers": [
+          51675
+        ],
+        "bytes_below_SP": 8,
+        "states": 116
+      },
+      {
+        "root": 59051,
+        "external_transfers": [
+          59058
+        ],
+        "bytes_below_SP": 6,
+        "states": 124
+      }
+    ],
+    "station_instructions": 305,
+    "kernel_instructions": 2722,
+    "data_read_bounds": {
+      "key_and_cursor": [
+        25372,
+        25377
+      ],
+      "widths": [
+        35072,
+        35327
+      ],
+      "glyph_row_pages": [
+        35328,
+        37375
+      ],
+      "address_tables": [
+        33280,
+        34047
+      ],
+      "routes": [
+        37376,
+        37887
+      ],
+      "bitmap": [
+        16384,
+        22527
+      ],
+      "prefixes": [
+        59169,
+        59252
+      ]
+    },
+    "stack_safe_entry_SP": [
+      16412,
+      49150
+    ],
+    "dispatch_summarized_only_for_SP": true,
+    "original_or_suppressed_glyph_kernels_required": true,
+    "CPIR_requires_original_prefixes_and_LF": true,
+    "other_indirect_transfers_included": false
+  },
+  "label_stack_CPU": {
+    "cases": 2048,
+    "cases_per_depth": {
+      "16": 512,
+      "28": 1536
+    },
+    "SP": 24567,
+    "real_PrintWord_and_DrawGlyph": true,
+    "calls_stubbed": false,
+    "IRQ": false,
+    "all_keys": false
+  },
+  "instruction_fetches_included": false,
+  "CPU_execution": "PrintVariantLabel and station table setup only",
+  "assembly_executed": false,
+  "native_execution": false
+}

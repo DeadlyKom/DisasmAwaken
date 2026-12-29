@@ -7,9 +7,9 @@
   "producer_sha256": "a573052b50483382be67ba11159a881c5f8e8f2f98230a21dd92ac3e5daa1950",
   "source_sha256": {
     "Source/ArchiveEngine/SelectFighterAction.asm": "124274c4d2484a47b2e6021c55f785d3fdbc3dcdc401f3f8b6ebfec4fc85fe14",
-    "Source/ArchiveEngine/AdvanceFighterStep.asm": "79af767742099d759495100f6a3150259d56535f58a987cbb6492a27444d2c78",
+    "Source/ArchiveEngine/AdvanceFighterStep.asm": "094bc244805c5fbdaa67a8599f069b43548851f076d7a9023b529453e7437361",
     "Source/ArchiveEngine/RequestFighterTurn.asm": "6b8c6dba9aed5ff3f0f508b87f333ad44e9a0ec30e95110079ac925daaa9e907",
-    "Source/ArchiveEngine/ApplyFighterAction.asm": "fa1577b84cbf56e7159c0b4d612195644e5ab2822a8da906950aa3ca6353f086"
+    "Source/ArchiveEngine/ApplyFighterAction.asm": "f67ab6a690899603225db6f78a63becf86af3c84ec8a5a8daa349f961a1e701f"
   },
   "input_pairs": {
     "all_byte_pairs": 2359296,

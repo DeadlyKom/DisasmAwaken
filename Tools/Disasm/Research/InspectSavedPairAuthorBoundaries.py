@@ -9,9 +9,88 @@ import re
 from zipfile import ZipFile
 
 from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
+from CheckCity53AwakenVariant import check_scl
+from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
 
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def inspect_machine_contexts(disk, entries, station_context):
+    # Два байта рядом со счётчиком и расстоянием могут иметь иные инициализаторы.
+    station_shape = re.compile(b'(?=(' + re.escape(station_context[:17]) + b'.'
+                               + re.escape(station_context[18:19]) + b'.))', re.S)
+    archived_shape = bytes(3) + b'\xFF' * 11 + b'\x80'
+
+    def scan(data):
+        return dict(station_context=[dict(offset=match.start(), bytes_hex=match[1].hex())
+                                     for match in station_shape.finditer(data)],
+                    archive_boundary=list(find_all(data, archived_shape)))
+
+    edited = bytearray(station_context)
+    edited[17], edited[19] = 0xAA, 0x55
+    assert scan(edited)['station_context'] == [dict(offset=0, bytes_hex=edited.hex())]
+    edited[18] = 0x77
+    assert not scan(edited)['station_context']
+
+    archive_dir = ARCHIVE.parent
+    inventories = json.loads((archive_dir / 'Manifest.json').read_bytes())['archives']
+    members = []
+    sdc_entries = []
+    for bundle in inventories:
+        path = ROOT / bundle['path']
+        assert sha256(path.read_bytes()).hexdigest() == bundle['sha256']
+        with ZipFile(path) as archive:
+            for member in bundle['members']:
+                name = member['name']
+                if not name.lower().endswith(('.scl', '.trd')):
+                    continue
+                image = archive.read(name)
+                assert sha256(image).hexdigest() == member['sha256']
+                streams = list(iter_packed_streams(image))
+                decoded = []
+                for offset, codec, data in streams:
+                    hits = scan(data)
+                    if any(hits.values()):
+                        decoded.append(dict(offset=offset, codec=codec, **hits))
+                members.append(dict(image=name, direct=scan(image), streams=len(streams), decoded=decoded))
+                if name == 'AWAK_SDC.SCL':
+                    directory, offset = check_scl(image)
+                    for header in directory:
+                        size = 256 * header[13]
+                        length = int.from_bytes(header[11:13], 'little')
+                        sdc_entries.append((header[:9], offset, image[offset:offset + length]))
+                        offset += size
+
+    original = scan(disk)
+    original_streams = list(iter_packed_streams(disk))
+    assert all(not any(scan(data).values()) for _, _, data in original_streams)
+    # Для обеих редакций сопоставляется каталожный владелец каждого совпадения.
+    matched_slots = (4, 11, 12, 13, 14, 16)
+    assert [hit['offset'] for hit in original['station_context']] == [
+        entries[slot]['offset'] + (0x38F6 if slot == 4 else 0xBB) for slot in matched_slots]
+    sdc_offsets = []
+    for slot in matched_slots:
+        entry = entries[slot]
+        start = entry['offset']
+        descriptor = disk[16 * slot:16 * slot + 9]
+        sdc_start, data = next((offset, data) for name, offset, data in sdc_entries if name == descriptor)
+        assert data == disk[start:start + entry['length']]
+        sdc_offsets.append(sdc_start + (0x38F6 if slot == 4 else 0xBB))
+    assert [(row['image'], [hit['offset'] for hit in row['direct']['station_context']])
+            for row in members if row['direct']['station_context']] == [('AWAK_SDC.SCL', sdc_offsets)]
+    assert [(row['image'], row['direct']['archive_boundary'])
+            for row in members if row['direct']['archive_boundary']] == [
+        ('awk1.trd', [0x7F930]), ('awk5.trd', [0x7BE2E])]
+    assert all(not row['decoded'] for row in members)
+    total_streams = len(original_streams) + sum(row['streams'] for row in members)
+    assert len(members) == 11 and total_streams == 144
+    assert all(hit['bytes_hex'] == station_context.hex()
+               for image in [original, *(row['direct'] for row in members)] for hit in image['station_context'])
+    return dict(original=original, archives=members, matching_catalog_slots=matched_slots,
+                original_streams=len(original_streams), total_streams=total_streams,
+                station_wildcard_offsets=[17, 19], archived_boundary_hex=archived_shape.hex(),
+                controls_passed=True, computed_or_differently_encoded_layouts_excluded=False)
 
 
 def inspect():
@@ -103,6 +182,7 @@ def inspect():
                       whole_unzipped_members_including_free_sectors_scanned=True,
                       embedded_compressed_or_encoded_payloads_decoded=False,
                       machine_origin_of_current_pair_established=False),
+                  relaxed_machine_context_search=inspect_machine_contexts(disk, entries, pattern),
                   current_50FF_pair_is_not_the_archived_80_initializer=True,
                   equality_of_current_and_archived_aggregate_layout_claimed=False,
                   alias_or_computed_current_consumers_excluded=False,

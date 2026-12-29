@@ -1,0 +1,1408 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "copies": [
+    {
+      "slot": 4,
+      "offset": 14599,
+      "disk_offset": 100103,
+      "station_address": 39175,
+      "index": 121
+    },
+    {
+      "slot": 4,
+      "offset": 14601,
+      "disk_offset": 100105,
+      "station_address": 39177,
+      "index": 123
+    },
+    {
+      "slot": 11,
+      "offset": 204,
+      "disk_offset": 233420,
+      "station_address": 39175,
+      "index": 121
+    },
+    {
+      "slot": 11,
+      "offset": 206,
+      "disk_offset": 233422,
+      "station_address": 39177,
+      "index": 123
+    },
+    {
+      "slot": 12,
+      "offset": 204,
+      "disk_offset": 233932,
+      "station_address": 39175,
+      "index": 121
+    },
+    {
+      "slot": 12,
+      "offset": 206,
+      "disk_offset": 233934,
+      "station_address": 39177,
+      "index": 123
+    },
+    {
+      "slot": 13,
+      "offset": 204,
+      "disk_offset": 234444,
+      "station_address": 39175,
+      "index": 121
+    },
+    {
+      "slot": 13,
+      "offset": 206,
+      "disk_offset": 234446,
+      "station_address": 39177,
+      "index": 123
+    },
+    {
+      "slot": 14,
+      "offset": 204,
+      "disk_offset": 234956,
+      "station_address": 39175,
+      "index": 121
+    },
+    {
+      "slot": 14,
+      "offset": 206,
+      "disk_offset": 234958,
+      "station_address": 39177,
+      "index": 123
+    },
+    {
+      "slot": 15,
+      "offset": 204,
+      "disk_offset": 235468,
+      "station_address": 39175,
+      "index": 121
+    },
+    {
+      "slot": 15,
+      "offset": 206,
+      "disk_offset": 235470,
+      "station_address": 39177,
+      "index": 123
+    },
+    {
+      "slot": 16,
+      "offset": 204,
+      "disk_offset": 235980,
+      "station_address": 39175,
+      "index": 121
+    },
+    {
+      "slot": 16,
+      "offset": 206,
+      "disk_offset": 235982,
+      "station_address": 39177,
+      "index": 123
+    }
+  ],
+  "profiles": [
+    {
+      "scroll_steps": [
+        0,
+        1
+      ],
+      "pointer_leaves": false,
+      "rows": [
+        0,
+        0
+      ],
+      "index": 1,
+      "event": 5,
+      "message": 7,
+      "IRQ_steps": [
+        307,
+        307
+      ],
+      "HALT_wakeups": 7,
+      "accesses": []
+    },
+    {
+      "scroll_steps": [
+        0,
+        1
+      ],
+      "pointer_leaves": true,
+      "rows": [
+        120,
+        120
+      ],
+      "index": 121,
+      "event": 5,
+      "message": 8,
+      "IRQ_steps": [
+        315,
+        315
+      ],
+      "HALT_wakeups": 7,
+      "accesses": []
+    },
+    {
+      "scroll_steps": [
+        0,
+        1
+      ],
+      "pointer_leaves": false,
+      "rows": [
+        0,
+        0
+      ],
+      "index": 1,
+      "event": 6,
+      "message": 9,
+      "IRQ_steps": [
+        307,
+        307
+      ],
+      "HALT_wakeups": 7,
+      "accesses": []
+    },
+    {
+      "scroll_steps": [
+        0,
+        1
+      ],
+      "pointer_leaves": true,
+      "rows": [
+        120,
+        120
+      ],
+      "index": 121,
+      "event": 6,
+      "message": 9,
+      "IRQ_steps": [
+        315,
+        315
+      ],
+      "HALT_wakeups": 7,
+      "accesses": [
+        [
+          "read",
+          49628,
+          22,
+          39175,
+          0
+        ]
+      ]
+    },
+    {
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pointer_leaves": false,
+      "rows": [
+        0,
+        0
+      ],
+      "index": 3,
+      "event": 5,
+      "message": 7,
+      "IRQ_steps": [
+        307,
+        307
+      ],
+      "HALT_wakeups": 9,
+      "accesses": []
+    },
+    {
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pointer_leaves": true,
+      "rows": [
+        120,
+        120
+      ],
+      "index": 123,
+      "event": 5,
+      "message": 13,
+      "IRQ_steps": [
+        315,
+        315
+      ],
+      "HALT_wakeups": 9,
+      "accesses": [
+        [
+          "read",
+          50484,
+          22,
+          39176,
+          0
+        ],
+        [
+          "read",
+          50484,
+          22,
+          39175,
+          0
+        ],
+        [
+          "read",
+          50484,
+          22,
+          39174,
+          100
+        ]
+      ]
+    },
+    {
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pointer_leaves": false,
+      "rows": [
+        0,
+        0
+      ],
+      "index": 3,
+      "event": 6,
+      "message": 9,
+      "IRQ_steps": [
+        307,
+        307
+      ],
+      "HALT_wakeups": 9,
+      "accesses": []
+    },
+    {
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pointer_leaves": true,
+      "rows": [
+        120,
+        120
+      ],
+      "index": 123,
+      "event": 6,
+      "message": 9,
+      "IRQ_steps": [
+        315,
+        315
+      ],
+      "HALT_wakeups": 9,
+      "accesses": [
+        [
+          "read",
+          49628,
+          22,
+          39177,
+          0
+        ]
+      ]
+    }
+  ],
+  "mission_offer_deals": [
+    {
+      "index": 38,
+      "field": 39092,
+      "blocked": false,
+      "height": 8,
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "price": 2300,
+      "credits": [
+        2000,
+        2400,
+        2800,
+        3200,
+        3600,
+        4000,
+        4400,
+        2100,
+        4400
+      ],
+      "events": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        6
+      ],
+      "messages": [],
+      "accesses": [
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          6
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          6
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39090,
+          6
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          5
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          5
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          5
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39090,
+          5
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          4
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          4
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          4
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39090,
+          4
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          3
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          3
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          3
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39090,
+          3
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          2
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          2
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          2
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39090,
+          2
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39090,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39090,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          0
+        ],
+        [
+          "read",
+          50484,
+          22,
+          39091,
+          0
+        ],
+        [
+          "read",
+          50484,
+          22,
+          39090,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39092,
+          0
+        ],
+        [
+          "read",
+          50560,
+          22,
+          39092,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39092,
+          0
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39092,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39092,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39092,
+          0
+        ]
+      ],
+      "IRQ_steps": [
+        315,
+        315,
+        315,
+        315,
+        315,
+        315,
+        315,
+        315,
+        315,
+        315
+      ],
+      "HALT_wakeups": 23
+    },
+    {
+      "index": 39,
+      "field": 39093,
+      "blocked": false,
+      "height": 8,
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        32,
+        32,
+        32
+      ],
+      "price": 500,
+      "credits": [
+        2000,
+        1500,
+        2000
+      ],
+      "events": [
+        5,
+        6
+      ],
+      "messages": [],
+      "accesses": [
+        [
+          "read",
+          50505,
+          22,
+          39094,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39093,
+          0
+        ],
+        [
+          "read",
+          50560,
+          22,
+          39093,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39093,
+          0
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39093,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39093,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39093,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39093,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39093,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39093,
+          0
+        ]
+      ],
+      "IRQ_steps": [
+        315,
+        315,
+        315
+      ],
+      "HALT_wakeups": 15
+    },
+    {
+      "index": 40,
+      "field": 39094,
+      "blocked": false,
+      "height": 9,
+      "scroll_steps": [
+        0
+      ],
+      "rows": [
+        40,
+        40,
+        40
+      ],
+      "price": 1700,
+      "credits": [
+        2000,
+        300,
+        2000
+      ],
+      "events": [
+        5,
+        6
+      ],
+      "messages": [],
+      "accesses": [
+        [
+          "read",
+          50484,
+          22,
+          39093,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39094,
+          0
+        ],
+        [
+          "read",
+          50560,
+          22,
+          39094,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39094,
+          0
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39094,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39094,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39094,
+          0
+        ]
+      ],
+      "IRQ_steps": [
+        315,
+        315,
+        315
+      ],
+      "HALT_wakeups": 8
+    },
+    {
+      "index": 41,
+      "field": 39095,
+      "blocked": false,
+      "height": 9,
+      "scroll_steps": [
+        0,
+        1
+      ],
+      "rows": [
+        40,
+        40,
+        40
+      ],
+      "price": 600,
+      "credits": [
+        2000,
+        1400,
+        2000
+      ],
+      "events": [
+        5,
+        6
+      ],
+      "messages": [],
+      "accesses": [
+        [
+          "read",
+          50505,
+          22,
+          39096,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39095,
+          0
+        ],
+        [
+          "read",
+          50560,
+          22,
+          39095,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39095,
+          0
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39095,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39095,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39095,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39095,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39095,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39095,
+          0
+        ]
+      ],
+      "IRQ_steps": [
+        315,
+        315,
+        315
+      ],
+      "HALT_wakeups": 9
+    },
+    {
+      "index": 42,
+      "field": 39096,
+      "blocked": false,
+      "height": 9,
+      "scroll_steps": [
+        0,
+        1,
+        2
+      ],
+      "rows": [
+        40,
+        40,
+        40
+      ],
+      "price": 1500,
+      "credits": [
+        2000,
+        500,
+        2000
+      ],
+      "events": [
+        5,
+        6
+      ],
+      "messages": [],
+      "accesses": [
+        [
+          "read",
+          50484,
+          22,
+          39095,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39096,
+          0
+        ],
+        [
+          "read",
+          50560,
+          22,
+          39096,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39096,
+          0
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39096,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39096,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39096,
+          0
+        ]
+      ],
+      "IRQ_steps": [
+        315,
+        315,
+        315
+      ],
+      "HALT_wakeups": 10
+    },
+    {
+      "index": 43,
+      "field": 39097,
+      "blocked": false,
+      "height": 9,
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        40,
+        40,
+        40
+      ],
+      "price": 300,
+      "credits": [
+        2000,
+        1700,
+        2000
+      ],
+      "events": [
+        5,
+        6
+      ],
+      "messages": [],
+      "accesses": [
+        [
+          "read",
+          49628,
+          22,
+          39097,
+          0
+        ],
+        [
+          "read",
+          50560,
+          22,
+          39097,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39097,
+          0
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39097,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39097,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39097,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39097,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39097,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39097,
+          0
+        ]
+      ],
+      "IRQ_steps": [
+        315,
+        315,
+        315
+      ],
+      "HALT_wakeups": 11
+    },
+    {
+      "index": 44,
+      "field": 39098,
+      "blocked": false,
+      "height": 9,
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        40,
+        40,
+        40
+      ],
+      "price": 600,
+      "credits": [
+        2000,
+        1400,
+        2000
+      ],
+      "events": [
+        5,
+        6
+      ],
+      "messages": [],
+      "accesses": [
+        [
+          "read",
+          49628,
+          22,
+          39098,
+          0
+        ],
+        [
+          "read",
+          50560,
+          22,
+          39098,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39098,
+          0
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39098,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39098,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39098,
+          0
+        ]
+      ],
+      "IRQ_steps": [
+        315,
+        315,
+        315
+      ],
+      "HALT_wakeups": 12
+    },
+    {
+      "index": 45,
+      "field": 39099,
+      "blocked": false,
+      "height": 9,
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        40,
+        40,
+        40
+      ],
+      "price": 600,
+      "credits": [
+        2000,
+        1400,
+        2000
+      ],
+      "events": [
+        5,
+        6
+      ],
+      "messages": [],
+      "accesses": [
+        [
+          "read",
+          49628,
+          22,
+          39099,
+          0
+        ],
+        [
+          "read",
+          50560,
+          22,
+          39099,
+          0
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39099,
+          0
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39099,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39099,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39099,
+          1
+        ],
+        [
+          "read",
+          49628,
+          22,
+          39099,
+          1
+        ],
+        [
+          "read",
+          50908,
+          22,
+          39099,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39099,
+          0
+        ]
+      ],
+      "IRQ_steps": [
+        315,
+        315,
+        315
+      ],
+      "HALT_wakeups": 13
+    }
+  ],
+  "mission_offer_refusal": {
+    "index": 38,
+    "field": 39092,
+    "blocked": true,
+    "height": 8,
+    "scroll_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rows": [
+      32,
+      32
+    ],
+    "price": 2300,
+    "credits": [
+      2000,
+      2000
+    ],
+    "events": [
+      5
+    ],
+    "messages": [
+      13
+    ],
+    "accesses": [
+      [
+        "read",
+        50484,
+        22,
+        39091,
+        0
+      ],
+      [
+        "read",
+        50484,
+        22,
+        39090,
+        6
+      ]
+    ],
+    "IRQ_steps": [
+      315,
+      315
+    ],
+    "HALT_wakeups": 12
+  },
+  "producer_sha256": "adc8b55ed4c8050e9d8effea535562ad184cbd4ff40fc5cf561357b7f875e28a",
+  "prepared_panels_and_external_calls": true,
+  "prepared_resize_and_scroll_input": true,
+  "IRQ_position_prepared": true,
+  "ISR_executed": true,
+  "music_disabled": true,
+  "full_frame_timing_proved": false,
+  "independent_field_purpose_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

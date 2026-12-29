@@ -13,6 +13,7 @@ COMMENT_INTRO = re.compile(r'^(?:[^"\r\n;]|"(?:[^"\\]|\\.)*")*;[ \t]*')
 GLOBAL_SYMBOL_PREFIX = re.compile(r'@(?=[A-Za-z_])')
 ASSEMBLY_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
 INITIAL_RUSSIAN_WORD = re.compile(r'^(?:[А-ЯЁ][а-яё]+(?![А-Яа-яЁё])|[АВИКОСУЯ](?=[ \t]+\S))')
+INITIAL_MARKDOWN_LINK = re.compile(r'^\[(?P<label>[^\]\r\n]+)\]\([^\)\r\n]+\)')
 
 
 def structure_source_lines(path, ancestry=()):
@@ -30,9 +31,11 @@ def structure_source_lines(path, ancestry=()):
 
 
 def lower_comment_value(value):
-    opening = INITIAL_RUSSIAN_WORD.match(value)
-    if opening:
-        return value[0].lower() + value[1:]
+    link = INITIAL_MARKDOWN_LINK.match(value)
+    opening = link['label'] if link else value
+    if INITIAL_RUSSIAN_WORD.match(opening):
+        start = link.start('label') if link else 0
+        return value[:start] + value[start].lower() + value[start + 1:]
     return value
 
 

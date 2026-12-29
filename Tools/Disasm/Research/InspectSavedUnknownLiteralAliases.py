@@ -75,6 +75,131 @@ def inspect_index_base_paths(map_code, base_sites, watched):
     return dict(loops=result, marker_call_checks=dict(entry=0xC231, instructions=len(marker), preserves_IX=True))
 
 
+def classify_flight_writes(reports, publication, flow, watched):
+    """Сверяет адреса с областями записи пяти полётных модулей для заданного набора байтов."""
+    from collections import Counter
+    from InspectActionIndexedStoreInventory import destination
+    from InspectInterfaceFlagAccessors import memory_store_kind
+
+    hashes = {}
+    def verified(name, producer, previous=False):
+        data = (reports / (name + '.json')).read_bytes()
+        hashes[name] = sha256(data).hexdigest()
+        result = json.loads(data)
+        assert result['passed'] and result['original_disk_sha256'] == publication['original_disk_sha256']
+        assert sha256((reports.parent / 'Research' / producer).read_bytes()).hexdigest() == result['source_script_sha256']
+        if 'control_flow_sha256' in result:
+            prefix = 'previous_' if previous else ''
+            assert result['control_flow_sha256'] == publication[prefix + 'control_flow_sha256']
+            if 'functions_sha256' in result:
+                assert result['functions_sha256'] == publication[prefix + 'functions_sha256']
+        return result
+
+    main = verified('ActionPointerStoresInspection', 'InspectActionPointerStores.py')
+    other = verified('ReuseByteIndexedWritersInspection', 'InspectReuseByteWriters.py')
+    block = verified('FlightBlockWritesInspection', 'InspectFlightBlockWrites.py', previous=True)
+    assert publication['previous_full_registries_reconstructed_byte_identically']
+    assert main['source_map_sha256'] == publication['source_map_sha256']
+    assert other['ordinary_pointer_source_report_sha256'] == hashes['ActionPointerStoresInspection']
+    for path, digest in other['input_report_sha256'].items():
+        assert sha256((reports / path).read_bytes()).hexdigest() == digest
+
+    phases = {'ActionBoot', 'Action', 'ThreeD', 'Controls', 'Voxel'}
+    code = {(g['name'], row['address']): row for g in flow if g['name'] in phases for row in g['instructions']}
+    assert len(code) == 25702
+    classified = {}
+    for key, item in code.items():
+        raw = bytes.fromhex(item['hex'])
+        kind = memory_store_kind(raw)
+        if kind in ('indirect_data', 'block_data') and destination(raw) is None:
+            classified[key] = kind
+    assert Counter(classified.values()) == {'indirect_data': 703, 'block_data': 68}
+
+    def overlaps(domain):
+        if 'address' in domain:
+            return watched.intersection({domain['address']})
+        if 'addresses' in domain:
+            return watched.intersection(domain['addresses'])
+        if 'addresses_modulo_64' in domain:
+            assert domain['record_base_alignment'] == 64
+            return {a for a in watched if a % 64 in domain['addresses_modulo_64']}
+        if 'ranges_end_exclusive' in domain:
+            ranges = domain['ranges_end_exclusive']
+        elif 'range_end_exclusive' in domain:
+            ranges = [domain['range_end_exclusive']]
+        else:
+            ranges = [domain['virtual_range_end_exclusive']]
+        return {a for a in watched if any(lo <= a < hi for lo, hi in ranges)}
+
+    results = {}
+    for kind, rows, field in (
+            ('indirect_data', main['sites'] + other['remaining_three_phases_store_sites'], 'conditional_destination_domain'),
+            ('block_data', block['sites'], 'ordinary_entry_destination_certificate')):
+        assert len(rows) == len({(r['region'], r['PC']) for r in rows}) == Counter(classified.values())[kind]
+        unresolved, candidates = [], []
+        for row in rows:
+            key = row['region'], row['PC']
+            assert classified[key] == kind
+            ins = code[key]
+            assert (ins['hex'], ins['offset'], ins['slot']) == (row['original_hex'], row['file_offset'], row['slot'])
+            site = dict(phase=row['region'], PC=row['PC'], source=row['source'])
+            domain = row.get(field)
+            if domain is None:
+                unresolved.append(site)
+            elif hits := overlaps(domain):
+                candidates.append(dict(**site, numeric_addresses=sorted(hits)))
+                if row['source'].endswith('/DrawLinearLine.asm'):
+                    candidates[-1]['normal_profile_hits'] = sorted(overlaps(domain['normal_First_0_to_95_profile']))
+        results[kind] = dict(total=len(rows), conditional_disjoint=len(rows)-len(unresolved)-len(candidates),
+                             candidates=candidates, no_domain=unresolved)
+    return results, hashes, code
+
+
+def inspect_flight_writes(reports, publication, flow, watched):
+    """Четыре смещения SAVE в пяти полётных фазах. Области назначения сохраняют исходные ограничения."""
+    from collections import Counter
+
+    results, hashes, code = classify_flight_writes(reports, publication, flow, watched)
+    indirect, transfers = results['indirect_data'], results['block_data']
+    for site in indirect['candidates']:
+        if site['source'].endswith('/DrawLinearLine.asm'):
+            assert site.pop('normal_profile_hits') == []
+    assert {(r['phase'], r['PC']) for r in indirect['no_domain']} == {('Action', 0xD1C0), ('ThreeD', 0xD1C0)}
+    assert len(transfers['no_domain']) == 6
+    assert all(r['source'].endswith('/RunTemporaryModule.asm') for r in transfers['no_domain'])
+    assert Counter(Path(r['source']).stem for r in indirect['candidates']) == {
+        'DrawSixRowGauge': 18, 'DrawLinearLine': 16, 'XorBufferMarker': 9, 'UnpackResource': 5,
+        'ApplyPendingRecordLink': 1, 'CreateLinkedMissileRecord': 1, 'RequestAimOrCollectTarget': 1}
+    assert {(r['phase'], r['PC']) for r in transfers['candidates']} == {
+        ('ActionBoot', 0x6015), ('Action', 0xAB3C), ('Action', 0xABC0), ('Action', 0xABD9),
+        ('Action', 0x423E), ('Controls', 0x4229)}
+    # Блочные возвраты восстанавливают именно те же четыре смещения из обоих буферов.
+    restored = {}
+    for phase, pc, base in (('Action', 0x423E, 0x9BBD), ('Controls', 0x4229, 0x983B)):
+        assert [code[phase, pc+d]['operation'] for d in (-9, -6, -3, 0)] == [
+            'LD HL,#4000', f'LD DE,#{base:04X}', 'LD BC,#01E1', 'LDIR']
+        restored[phase] = [a-base for a in sorted(watched) if base <= a < base+0x1E1]
+        assert restored[phase] == [0xC9, 0xCA, 0xCC, 0xCE]
+    # Шесть штатных вызовов передают постоянный HL. Шкала меняет H только при переходе на строку.
+    action = {pc: item['operation'] for (phase, pc), item in code.items() if phase == 'Action'}
+    starts = {pc: int(action[pc-3].split('#')[1], 16) for pc, op in action.items() if op == 'CALL #6639'}
+    assert starts == {0x6654: 0x49A1, 0x6667: 0x49E1, 0x6675: 0x5121, 0x6686: 0x5181, 0x6697: 0x51C1, 0x66CE: 0x49B9}
+    assert all(action[pc-3] == f'LD HL,#{addr:04X}' for pc, addr in starts.items())
+    assert action[0x6640] == 'CALL #E8FD'
+    gauge_pages = {addr//256 + line for addr in starts.values() for line in range(6)}
+    assert all(a//256 not in gauge_pages for a in watched)
+    # Ветка груза сохраняет семибитовый вид. Два фиксированных вида тоже в этом интервале.
+    assert [action[pc] for pc in (0x64BC, 0x64BE, 0x73BC, 0x73C0, 0x73D2, 0x73EC, 0x73EF, 0x73F0, 0x73F7)] == [
+        'RES 7,B', 'LD (IY+#23),B', 'LD E,#0F', 'LD E,#1B', 'LD D,#00', 'LD HL,#9BD4',
+        'ADD HL,DE', 'EX DE,HL', 'LD (DE),A']
+    assert not watched.intersection(0x9BD4 + (kind & 127) for kind in range(256))
+    assert not watched.intersection(0xA100 + 64*i + 11 for i in range(27))
+    return dict(**results, input_sha256=hashes, restored_offsets=restored, gauge_calls=starts,
+                gauge_pages=sorted(gauge_pages), intact_created_PickupKind_range=[0, 127],
+                original_record_index_profile=[0, 26], conditions_proved_for_every_caller=False,
+                indexed_stack_and_generated_stores_covered=False, all_other_aliases_excluded=False)
+
+
 def inspect():
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -168,6 +293,7 @@ def inspect():
         legacy_return_publication=publication,
         original_instructions_checked=checked, canonical_addresses=canonical,
         canonical_and_upper_numeric_addresses=sorted(watched),
+        flight_writes=inspect_flight_writes(reports, publication, flow, watched),
         absolute_memory_sites=memory_sites, immediate_pointer_sites=pointer_sites,
         byte_accesses_to_adjacent_known_values=adjacent_byte_sites,
         direct_control_targets_not_data_access=branch_sites,

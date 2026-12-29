@@ -55,6 +55,26 @@
               ],
               "accept_record": [
                 13445
+              ],
+              "map_marker_loop": [],
+              "order_row": [
+                13507
+              ]
+            }
+          },
+          {
+            "packed_offset": 181811,
+            "codec": "HR",
+            "forms": {
+              "accepted_deadline": [],
+              "proposal_deadline": [],
+              "creation_timestamp": [],
+              "accept_record": [],
+              "map_marker_loop": [
+                6917
+              ],
+              "order_row": [
+                13593
               ]
             }
           }
@@ -112,7 +132,24 @@
         "file": "CITY53.SCL",
         "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
         "decoded_streams": 22,
-        "matches": []
+        "matches": [
+          {
+            "packed_offset": 252142,
+            "codec": "HR",
+            "forms": {
+              "accepted_deadline": [],
+              "proposal_deadline": [],
+              "creation_timestamp": [],
+              "accept_record": [],
+              "map_marker_loop": [
+                6917
+              ],
+              "order_row": [
+                13593
+              ]
+            }
+          }
+        ]
       },
       {
         "file": "MKDEMO2.SCL",
@@ -121,9 +158,825 @@
         "matches": []
       }
     ],
+    "order_row_bytes": 180,
+    "fixed_local_order_row_displacements": true,
     "absolute_addresses_and_branch_displacements_variable": true,
     "alternative_machine_implementations_excluded": false
   },
+  "archived_row_displays": [
+    {
+      "loop": 40432,
+      "handler": 40643,
+      "modelled_call_targets": [
+        44810,
+        45674,
+        45705,
+        45872,
+        55941,
+        57540,
+        59127
+      ],
+      "renderer_executed": false,
+      "all_occupied_output": [
+        [
+          "key",
+          "384b",
+          "5224"
+        ],
+        [
+          "weight",
+          5,
+          19
+        ],
+        [
+          "digit",
+          "1",
+          23
+        ],
+        [
+          "digit",
+          "2",
+          23
+        ],
+        [
+          "digit",
+          "3",
+          23
+        ],
+        [
+          "digit",
+          "4",
+          23
+        ],
+        [
+          "digit",
+          ":",
+          23
+        ],
+        [
+          "digit",
+          "6",
+          23
+        ],
+        [
+          "digit",
+          "7",
+          23
+        ],
+        [
+          "payment",
+          791,
+          31
+        ],
+        [
+          "key",
+          "394b",
+          "5324"
+        ],
+        [
+          "planet_step",
+          11
+        ],
+        [
+          "weight",
+          3,
+          19
+        ],
+        [
+          "digit",
+          "5",
+          23
+        ],
+        [
+          "digit",
+          "6",
+          23
+        ],
+        [
+          "digit",
+          "7",
+          23
+        ],
+        [
+          "digit",
+          "8",
+          23
+        ],
+        [
+          "digit",
+          ":",
+          23
+        ],
+        [
+          "digit",
+          "2",
+          23
+        ],
+        [
+          "digit",
+          "3",
+          23
+        ],
+        [
+          "payment",
+          21,
+          31
+        ],
+        [
+          "key",
+          "3a4b",
+          "5424"
+        ],
+        [
+          "planet_step",
+          11
+        ],
+        [
+          "planet_step",
+          11
+        ],
+        [
+          "weight",
+          2,
+          19
+        ],
+        [
+          "digit",
+          "7",
+          23
+        ],
+        [
+          "digit",
+          "8",
+          23
+        ],
+        [
+          "digit",
+          "9",
+          23
+        ],
+        [
+          "digit",
+          "0",
+          23
+        ],
+        [
+          "digit",
+          ":",
+          23
+        ],
+        [
+          "digit",
+          "0",
+          23
+        ],
+        [
+          "digit",
+          "1",
+          23
+        ],
+        [
+          "payment",
+          3,
+          31
+        ],
+        [
+          "key",
+          "3b4b",
+          "5524"
+        ],
+        [
+          "weight",
+          4,
+          19
+        ],
+        [
+          "digit",
+          "9",
+          23
+        ],
+        [
+          "digit",
+          "0",
+          23
+        ],
+        [
+          "digit",
+          "0",
+          23
+        ],
+        [
+          "digit",
+          "1",
+          23
+        ],
+        [
+          "digit",
+          ":",
+          23
+        ],
+        [
+          "digit",
+          "4",
+          23
+        ],
+        [
+          "digit",
+          "5",
+          23
+        ],
+        [
+          "payment",
+          137,
+          31
+        ]
+      ],
+      "scenarios": [
+        {
+          "occupied_mask": 0,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 1,
+          "entry_offsets": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "rows_displayed": 1,
+          "output_events": 10
+        },
+        {
+          "occupied_mask": 2,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 3,
+          "entry_offsets": [
+            0,
+            16,
+            32,
+            32
+          ],
+          "rows_displayed": 2,
+          "output_events": 21
+        },
+        {
+          "occupied_mask": 4,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 5,
+          "entry_offsets": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "rows_displayed": 1,
+          "output_events": 10
+        },
+        {
+          "occupied_mask": 6,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 7,
+          "entry_offsets": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "rows_displayed": 3,
+          "output_events": 33
+        },
+        {
+          "occupied_mask": 8,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 9,
+          "entry_offsets": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "rows_displayed": 1,
+          "output_events": 10
+        },
+        {
+          "occupied_mask": 10,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 11,
+          "entry_offsets": [
+            0,
+            16,
+            32,
+            32
+          ],
+          "rows_displayed": 2,
+          "output_events": 21
+        },
+        {
+          "occupied_mask": 12,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 13,
+          "entry_offsets": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "rows_displayed": 1,
+          "output_events": 10
+        },
+        {
+          "occupied_mask": 14,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 15,
+          "entry_offsets": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "rows_displayed": 4,
+          "output_events": 43
+        }
+      ]
+    },
+    {
+      "loop": 51662,
+      "handler": 62745,
+      "modelled_call_targets": [
+        53345,
+        54917,
+        56321,
+        57151,
+        62323,
+        62354,
+        62925
+      ],
+      "renderer_executed": false,
+      "all_occupied_output": [
+        [
+          "key",
+          "384b",
+          "5224"
+        ],
+        [
+          "weight",
+          5,
+          19
+        ],
+        [
+          "digit",
+          "1",
+          23
+        ],
+        [
+          "digit",
+          "2",
+          23
+        ],
+        [
+          "digit",
+          "3",
+          23
+        ],
+        [
+          "digit",
+          "4",
+          23
+        ],
+        [
+          "digit",
+          ":",
+          23
+        ],
+        [
+          "digit",
+          "6",
+          23
+        ],
+        [
+          "digit",
+          "7",
+          23
+        ],
+        [
+          "payment",
+          791,
+          31
+        ],
+        [
+          "key",
+          "394b",
+          "5324"
+        ],
+        [
+          "planet_step",
+          11
+        ],
+        [
+          "weight",
+          3,
+          19
+        ],
+        [
+          "digit",
+          "5",
+          23
+        ],
+        [
+          "digit",
+          "6",
+          23
+        ],
+        [
+          "digit",
+          "7",
+          23
+        ],
+        [
+          "digit",
+          "8",
+          23
+        ],
+        [
+          "digit",
+          ":",
+          23
+        ],
+        [
+          "digit",
+          "2",
+          23
+        ],
+        [
+          "digit",
+          "3",
+          23
+        ],
+        [
+          "payment",
+          21,
+          31
+        ],
+        [
+          "key",
+          "3a4b",
+          "5424"
+        ],
+        [
+          "planet_step",
+          11
+        ],
+        [
+          "planet_step",
+          11
+        ],
+        [
+          "weight",
+          2,
+          19
+        ],
+        [
+          "digit",
+          "7",
+          23
+        ],
+        [
+          "digit",
+          "8",
+          23
+        ],
+        [
+          "digit",
+          "9",
+          23
+        ],
+        [
+          "digit",
+          "0",
+          23
+        ],
+        [
+          "digit",
+          ":",
+          23
+        ],
+        [
+          "digit",
+          "0",
+          23
+        ],
+        [
+          "digit",
+          "1",
+          23
+        ],
+        [
+          "payment",
+          3,
+          31
+        ],
+        [
+          "key",
+          "3b4b",
+          "5524"
+        ],
+        [
+          "weight",
+          4,
+          19
+        ],
+        [
+          "digit",
+          "9",
+          23
+        ],
+        [
+          "digit",
+          "0",
+          23
+        ],
+        [
+          "digit",
+          "0",
+          23
+        ],
+        [
+          "digit",
+          "1",
+          23
+        ],
+        [
+          "digit",
+          ":",
+          23
+        ],
+        [
+          "digit",
+          "4",
+          23
+        ],
+        [
+          "digit",
+          "5",
+          23
+        ],
+        [
+          "payment",
+          137,
+          31
+        ]
+      ],
+      "scenarios": [
+        {
+          "occupied_mask": 0,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 1,
+          "entry_offsets": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "rows_displayed": 1,
+          "output_events": 10
+        },
+        {
+          "occupied_mask": 2,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 3,
+          "entry_offsets": [
+            0,
+            16,
+            32,
+            32
+          ],
+          "rows_displayed": 2,
+          "output_events": 21
+        },
+        {
+          "occupied_mask": 4,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 5,
+          "entry_offsets": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "rows_displayed": 1,
+          "output_events": 10
+        },
+        {
+          "occupied_mask": 6,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 7,
+          "entry_offsets": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "rows_displayed": 3,
+          "output_events": 33
+        },
+        {
+          "occupied_mask": 8,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 9,
+          "entry_offsets": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "rows_displayed": 1,
+          "output_events": 10
+        },
+        {
+          "occupied_mask": 10,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 11,
+          "entry_offsets": [
+            0,
+            16,
+            32,
+            32
+          ],
+          "rows_displayed": 2,
+          "output_events": 21
+        },
+        {
+          "occupied_mask": 12,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 13,
+          "entry_offsets": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "rows_displayed": 1,
+          "output_events": 10
+        },
+        {
+          "occupied_mask": 14,
+          "entry_offsets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rows_displayed": 0,
+          "output_events": 0
+        },
+        {
+          "occupied_mask": 15,
+          "entry_offsets": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "rows_displayed": 4,
+          "output_events": 43
+        }
+      ]
+    }
+  ],
   "key_cases": 12,
   "deadline_cases": 625,
   "proposal_refresh_cases": 625,
@@ -147,6 +1000,46 @@
       "54494d4506880568068323303132323b84858d9c",
       "068c056706832331302c2331303b9780919b2c8c888d93929b"
     ]
+  },
+  "archived_offer_sector_domain": {
+    "sector_classification_cases": 65536,
+    "accepted_center_sectors": 37,
+    "matching_current_classifiers": [
+      {
+        "slot": 7,
+        "offset": 10105,
+        "address": 59257
+      },
+      {
+        "slot": 17,
+        "offset": 4200,
+        "address": 28203
+      }
+    ],
+    "original_classifier_sha256": "fe74b1700fc3ac0127d2e49c10318c0b943d582074381ea4245b24799e79d11c",
+    "classifier_bytes": 65,
+    "current_MAP_political_label_names": [
+      "Федерация Галактики",
+      "Конфедерация Первых",
+      "Содружество Миров",
+      "Свободные Земли"
+    ],
+    "sector_selector_cases": 592,
+    "fallback_choices": 133,
+    "destination_word_store_cases": 37,
+    "destination_low_byte_values": [
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58
+    ],
+    "distinct_from_empty_marker_FF_for_valid_centers": true,
+    "authored_valid_center_required": true,
+    "full_generator_in_this_check": false,
+    "current_ACTION_record_roles_proved": false
   },
   "demo_delivery_map": {
     "instruction_spans": {

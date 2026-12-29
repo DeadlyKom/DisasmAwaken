@@ -1,10 +1,10 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+  "source_script_sha256": "127dfd931d094a466ce191c832d4e574886c60ee5ce0c34d59cb1199ba4e66cd",
   "documented_source_sha256": {
-    "AdvanceFighterStep.asm": "d7503bfe5e529609812f3435f745dd29dc046cb7322c711f6e640b0574bdfa35",
-    "ApplyFighterAction.asm": "444d243e34875f6be279e4353ade794f9331a558d5eb0ba15e6ca2e9a988dcf6"
+    "AdvanceFighterStep.asm": "094bc244805c5fbdaa67a8599f069b43548851f076d7a9023b529453e7437361",
+    "ApplyFighterAction.asm": "f67ab6a690899603225db6f78a63becf86af3c84ec8a5a8daa349f961a1e701f"
   },
   "source_comparison": [
     1325,
@@ -358,6 +358,204 @@
   ],
   "whole_action_writes_only_current_record_ViewColumn_and_four_stack_bytes": true,
   "whole_action_unknown_bits_only_in_input_and_copied_flags": true,
+  "original_repeat_period_profiles": [
+    {
+      "action": 1,
+      "fighter_state": 18498,
+      "source_header": 216,
+      "physical_delays": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repeat_index": 0,
+      "first_boundary": 9,
+      "periodic_calls": 9,
+      "reached_boundaries": [
+        9,
+        18,
+        27
+      ]
+    },
+    {
+      "action": 1,
+      "fighter_state": 18581,
+      "source_header": 216,
+      "physical_delays": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repeat_index": 0,
+      "first_boundary": 9,
+      "periodic_calls": 9,
+      "reached_boundaries": [
+        9,
+        18,
+        27
+      ]
+    },
+    {
+      "action": 2,
+      "fighter_state": 18498,
+      "source_header": 346,
+      "physical_delays": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repeat_index": 0,
+      "first_boundary": 9,
+      "periodic_calls": 9,
+      "reached_boundaries": [
+        9,
+        18,
+        27
+      ]
+    },
+    {
+      "action": 2,
+      "fighter_state": 18581,
+      "source_header": 346,
+      "physical_delays": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repeat_index": 0,
+      "first_boundary": 9,
+      "periodic_calls": 9,
+      "reached_boundaries": [
+        9,
+        18,
+        27
+      ]
+    },
+    {
+      "action": 9,
+      "fighter_state": 18498,
+      "source_header": 1162,
+      "physical_delays": [
+        1,
+        1
+      ],
+      "repeat_index": 1,
+      "first_boundary": 2,
+      "periodic_calls": 1,
+      "reached_boundaries": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "action": 9,
+      "fighter_state": 18581,
+      "source_header": 1162,
+      "physical_delays": [
+        1,
+        1
+      ],
+      "repeat_index": 1,
+      "first_boundary": 2,
+      "periodic_calls": 1,
+      "reached_boundaries": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "action": 11,
+      "fighter_state": 18498,
+      "source_header": 1212,
+      "physical_delays": [
+        1,
+        1
+      ],
+      "repeat_index": 1,
+      "first_boundary": 2,
+      "periodic_calls": 1,
+      "reached_boundaries": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "action": 11,
+      "fighter_state": 18581,
+      "source_header": 1212,
+      "physical_delays": [
+        1,
+        1
+      ],
+      "repeat_index": 1,
+      "first_boundary": 2,
+      "periodic_calls": 1,
+      "reached_boundaries": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "action": 18,
+      "fighter_state": 18498,
+      "source_header": 754,
+      "physical_delays": [
+        1
+      ],
+      "repeat_index": 0,
+      "first_boundary": 1,
+      "periodic_calls": 1,
+      "reached_boundaries": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "action": 18,
+      "fighter_state": 18581,
+      "source_header": 754,
+      "physical_delays": [
+        1
+      ],
+      "repeat_index": 0,
+      "first_boundary": 1,
+      "periodic_calls": 1,
+      "reached_boundaries": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
   "whole_action_initial_LoadedAction": 255,
   "whole_action_initial_StepIndex": 0,
   "same_action_all_FramePending_values_cases": 512,

@@ -1,0 +1,566 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "examined_text_sources": 129,
+  "examined_storm_sources": 31,
+  "text_mentions": [
+    {
+      "member": "awk1.trd",
+      "slot": 32,
+      "source": "OBJGENERa",
+      "line": 204,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303842b4143544e292c057e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c0520068303842b4d4f4445292c435f5354415953544154",
+        "068c0520068303842b5355424a292c057e",
+        "068c0520068303842b4143544e292c057e",
+        "068c0520068303842b52414e44292c057e",
+        "068c0520068303842b4d535044292c057e"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 32,
+      "source": "OBJGENERa",
+      "line": 380,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303832b4143544e292c30",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c053420524e444c34",
+        "545950455241494406840520068303832b54595045292c545f5049524154",
+        "068c0520068303832b4143544e292c30",
+        "068c0520068303832b52434f292c30",
+        "068c0520068303832b4f5355424a292c234646"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 32,
+      "source": "OBJGENERa",
+      "line": 893,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303832b4143544e292c30",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "5053534b0688052b0683233230",
+        "068c0520068303832b4c5a53292c057e",
+        "068c0520068303832b4143544e292c30",
+        "068c0520068303832b52434f292c30",
+        "068c0520068303832b4f5355424a292c234646"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 33,
+      "source": "EQUS    a",
+      "line": 315,
+      "identifier": "ACTN",
+      "raw_line_hex": "4143544e0688056606823132",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "5355424a0688056606823131",
+        "",
+        "4143544e0688056606823132",
+        "fe424954533a",
+        "fe302d415441434b20594f552c312d524f4b455420415441434b2c322d524f4b4554204b494c4c454420594f55"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 42,
+      "source": "BRAINDOPa",
+      "line": 411,
+      "identifier": "ACTN",
+      "raw_line_hex": "fe5355424a2026204143544e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8e9083808d88878096889f20829b919290858b80208f8590918e8d8086802082208a8e838e",
+        "8b88818e2c20829b82848e208b9397802c20888d889688808b88878096889f2084808d8d9b95",
+        "fe5355424a2026204143544e",
+        "068c05200683037e2c03832b50582b3129",
+        "068c052c0683233830"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 42,
+      "source": "BRAINDOPa",
+      "line": 428,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c05410682302c03842b4143544e293b46495245",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "50575050490687052c0683233441",
+        "068c05c40682464731",
+        "068c05410682302c03842b4143544e293b46495245",
+        "068c052d20038c2c058d",
+        "068c052e0682058c"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 42,
+      "source": "BRAINDOPa",
+      "line": 542,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303842b4143544e292c30",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "908586888c20828e878290809280208d802080919285908e8884",
+        "068c0520068303842b4f4d4f4445292c435f4241434b544f4153544552",
+        "068c0520068303842b4143544e292c30",
+        "068c0520068303842b54595045292c545f4d494b52",
+        "068c0520068303842b52434f292c30"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 44,
+      "source": "SETCONTRa",
+      "line": 511,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c05410682302c03832b4143544e29",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "",
+        "829b919290858b208b8087859080",
+        "068c05410682302c03832b4143544e29",
+        "8f908e922e90808a85928d809f2091889192858c80",
+        "068c05410682332c03832b4143544e29"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 44,
+      "source": "SETCONTRa",
+      "line": 513,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c05410682332c03832b4143544e29",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05410682302c03832b4143544e29",
+        "8f908e922e90808a85928d809f2091889192858c80",
+        "068c05410682332c03832b4143544e29",
+        "9088918e82808d8885208b888d8888208883908e8a80208a2090808a859285",
+        "068c05200683037e2c05832b50582b3129"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 714,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303842b4143544e292c30",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "908586888c20828e878290809280204241434b5550",
+        "068c0520068303842b4f4d4f4445292c435f4241434b504f4c494345",
+        "068c0520068303842b4143544e292c30",
+        "068c0520068303842b54595045292c545f504f4c494345",
+        "068c0520068303842b52434f292c30"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 881,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c05410682312c03842b4143544e29",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c05342047455441445259",
+        "8d80828584858d802090808a859280",
+        "068c05410682312c03842b4143544e29",
+        "068c05200683037e2c05832b52414e4429",
+        "8a928e208f939192888b2090808a859293"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 953,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c05410682322c03842b4143544e29",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "45584c34",
+        "90808a859280208f8e8f808b8020822096858b9c",
+        "068c05410682322c03842b4143544e29",
+        "068c05200683037e2c03832b4c5a5329",
+        "068c05290682057e"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 1111,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c05200683037e2c05832b4143544e29",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "53494e5432",
+        "85918b8820819b8b8e20848589919282888520918e2091928e908e8d9b",
+        "068c05200683037e2c05832b4143544e29",
+        "068c05290682057e",
+        "068c05b2068253494e54333b8d85819b8b8e"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 1161,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c053f0682332c03832b4143544e29",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "",
+        "85918b88209d928e20819b8b208f908e9288828e90808a85928d9b89208b80878590",
+        "068c053f0682332c03832b4143544e29",
+        "068c05c2068253494e543434",
+        "068c05200683037e2c2850524f54523129"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 1180,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303832b4143544e292c30",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8287909b82208e819a858a9280",
+        "068c0534204d414b454558504c4f",
+        "068c0520068303832b4143544e292c30",
+        "068c0533068353494e5431",
+        ""
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 46,
+      "source": "BRAINPROa",
+      "line": 1269,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303832b4143544e292c30",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "829b878e82208f908e96858493909b208e8190818e928a8820918e91928e9f8d889f",
+        "9192889080858c20808a9288828d8e91929c208d80208e819a858a92",
+        "068c0520068303832b4143544e292c30",
+        "818590858c20908586888c20918e91928e9f8d889f",
+        "068c05200683037e2c03832b4d4f444529"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 179,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303842b4143544e292c057e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c0520068303842b4d4f4445292c435f4e41564f44524f4b4554",
+        "068c0520068303842b5355424a292c057e",
+        "068c0520068303842b4143544e292c057e",
+        "8a928e208f939192888b2090808a859293",
+        "068c0520068303842b52414e44292c0577"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 196,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c05250682037e2c4143544e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c053420474554414452",
+        "068c05200683037e2c057c",
+        "068c05250682037e2c4143544e",
+        "068c05200683037c2c057e",
+        "068c05410682312c057d"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 288,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303842b4143544e292c057e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c052a0682057e",
+        "068c0520068303842b5345545550292c057e",
+        "068c0520068303842b4143544e292c057e",
+        "068c0520068303842b464f52534147292c057e",
+        "068c0520068303842b535054292c32"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 511,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c05200683038a2c4143544e",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "8d8520819b8b8e208f8e8f8084808d889f",
+        "068c05aa",
+        "068c05200683038a2c4143544e",
+        "068c05250682038c2c058a",
+        "829b919290858b208b808785908e8c"
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "slot": 50,
+      "source": "SLOWPRO a",
+      "line": 683,
+      "identifier": "ACTN",
+      "raw_line_hex": "068c0520068303842b4143544e292c30",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "068c0520068303842b4d4f4445292c435f464c5946524545",
+        "068c0520068303842b5355424a292c234646",
+        "068c0520068303842b4143544e292c30",
+        "068c05200683037e2c03832b414c464129",
+        "068c0520068303842b52414e44292c057e"
+      ]
+    },
+    {
+      "member": "awk3.trd",
+      "slot": 14,
+      "source": "EQUS_   a",
+      "line": 285,
+      "identifier": "ACTN",
+      "raw_line_hex": "4143544e0688056606823132",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "5355424a0688056606823131",
+        "",
+        "4143544e0688056606823132",
+        "fe424954533a",
+        "fe302d415441434b20594f552c312d524f4b455420415441434b2c322d524f4b4554204b494c4c454420594f55"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 14,
+      "source": "EQUS_   a",
+      "line": 285,
+      "identifier": "ACTN",
+      "raw_line_hex": "4143544e0688056606823132",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "5355424a0688056606823131",
+        "",
+        "4143544e0688056606823132",
+        "fe424954533a",
+        "fe302d415441434b20594f552c312d524f4b455420415441434b2c322d524f4b4554204b494c4c454420594f55"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 32,
+      "source": "EQUS    C",
+      "line": 29,
+      "identifier": "Actn",
+      "raw_line_hex": "4163746e2020202045515520233043",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "",
+        "5375626a2020202045515520233042",
+        "4163746e2020202045515520233043",
+        "3b424954533a",
+        "3b302d415441434b20594f552c312d524f4b455420415441434b2c322d524f4b4554204b494c4c"
+      ]
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 63,
+      "source": "EQUS    a",
+      "line": 30,
+      "identifier": "Actn",
+      "raw_line_hex": "4163746e068805660682233043",
+      "text_match_not_automatically_instruction": true,
+      "context_hex": [
+        "",
+        "5375626a068805660682233042",
+        "4163746e068805660682233043",
+        "fe424954533a",
+        "fe302d415441434b20594f552c312d524f4b455420415441434b2c322d524f4b4554204b494c4c"
+      ]
+    }
+  ],
+  "explicit_text_bits": [
+    {
+      "source": "BRAINDOPa",
+      "line": 428,
+      "mnemonic": "SET",
+      "bit": 0
+    },
+    {
+      "source": "SETCONTRa",
+      "line": 511,
+      "mnemonic": "SET",
+      "bit": 0
+    },
+    {
+      "source": "SETCONTRa",
+      "line": 513,
+      "mnemonic": "SET",
+      "bit": 3
+    },
+    {
+      "source": "BRAINPROa",
+      "line": 881,
+      "mnemonic": "SET",
+      "bit": 1
+    },
+    {
+      "source": "BRAINPROa",
+      "line": 953,
+      "mnemonic": "SET",
+      "bit": 2
+    },
+    {
+      "source": "BRAINPROa",
+      "line": 1161,
+      "mnemonic": "BIT",
+      "bit": 3
+    }
+  ],
+  "storm_instructions": [
+    {
+      "source": "BLK1    C",
+      "line": 425,
+      "mnemonic": "SET",
+      "operands": [
+        {
+          "byte_offset": 2,
+          "end_exclusive": 7,
+          "text": "(IX+Actn)"
+        }
+      ],
+      "comments": [
+        {
+          "byte_offset": 7,
+          "text": ";BЫCTPEЛ ЛA3EPA"
+        }
+      ],
+      "raw": "61ddb3c02839b32f429b435450458b018b413345504100",
+      "bit": 0
+    },
+    {
+      "source": "BLK1    C",
+      "line": 426,
+      "mnemonic": "SET",
+      "operands": [
+        {
+          "byte_offset": 2,
+          "end_exclusive": 7,
+          "text": "(IX+Actn)"
+        }
+      ],
+      "comments": [
+        {
+          "byte_offset": 7,
+          "text": ";HO ПPOTPAKET"
+        }
+      ],
+      "raw": "61e0b3c02839b32f484f018f504f5450414b455400",
+      "bit": 3
+    },
+    {
+      "source": "BLK2    C",
+      "line": 109,
+      "mnemonic": "ADD",
+      "operands": [],
+      "comments": [],
+      "raw": "5537c02839b3"
+    },
+    {
+      "source": "BLK2    C",
+      "line": 496,
+      "mnemonic": "LD",
+      "operands": [],
+      "comments": [],
+      "raw": "3cc02839b3"
+    },
+    {
+      "source": "BLK6    C",
+      "line": 329,
+      "mnemonic": "SET",
+      "operands": [
+        {
+          "byte_offset": 2,
+          "end_exclusive": 7,
+          "text": "(IY+Actn)"
+        }
+      ],
+      "comments": [
+        {
+          "byte_offset": 7,
+          "text": ";FIRE"
+        }
+      ],
+      "raw": "61ddbbc02839b32f4649524500",
+      "bit": 0
+    },
+    {
+      "source": "EQUS    C",
+      "line": 29,
+      "mnemonic": "EQU",
+      "operands": [
+        {
+          "byte_offset": 5,
+          "end_exclusive": 7,
+          "text": "#0C"
+        }
+      ],
+      "comments": [],
+      "raw": "c06839b30a890c"
+    }
+  ],
+  "matched_machine_code": [
+    {
+      "version": "AWAKEN_D:SPACE.C",
+      "original_file_offset": 5439,
+      "runtime_set0": 29292,
+      "runtime_set3": 29296,
+      "shared_data_hex": "2d7efe80c82c197efe8028f47dc6116f4e2d2d2d46d6116f79fe1120e978fe1a20e4dde52de5dde1ddcb0cc6ddcb0cde"
+    },
+    {
+      "version": "awk5.trd:SP.C",
+      "original_file_offset": 4888,
+      "runtime_set0": 28891,
+      "runtime_set3": 28895,
+      "shared_data_hex": "2d7efe80c82c197efe8028f47dc6116f4e2d2d2d46d6116f79fe1120e978fe1a20e4dde52de5dde1ddcb0cc6ddcb0cde"
+    },
+    {
+      "version": "Awakenv02:ACTION",
+      "original_file_offset": 5300,
+      "runtime_set0": 29303,
+      "runtime_set3": 29307,
+      "shared_data_hex": "2d7efe80c82c197efe8028f47dc6116f4e2d2d2d46d6116f79fe1120e978fe1a20e4dde52de5dde1ddcb0cc6ddcb0cde"
+    }
+  ],
+  "explicit_source_high_bit_operation_found": false,
+  "runtime_high_bit_role_established": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

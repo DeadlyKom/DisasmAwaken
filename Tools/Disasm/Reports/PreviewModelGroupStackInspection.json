@@ -3,11 +3,11 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_script_sha256": "7f2d2f237a7e43538ebbb520ca9068d02709d6d9b8832905e1f4eaba1bf36ec1",
   "composition_helper_sha256": "83adaf69a79a4c40909b12dc4f5d51a53d00b4d2f1f9d27ae48d017cb5917e2c",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "original_D3D_instructions_checked": 4086,
   "reused_report_sha256": {
-    "PreviewVertexProductStackDomainsInspection.json": "82ed829df50d5ba8f9f28889e95f5c67e474e23d5d070ce50c01b21751fc4442",
+    "PreviewVertexProductStackDomainsInspection.json": "174f073b087ed021b6b55200a00faed5d090303e2ca7c43d08c0c40316d574fa",
     "PreviewPerspectiveWorkStackDomainsInspection.json": "22e2ecab237e0fbb9e6712b389bd6f95e2dab3e6c2b9c8577080f586441af278"
   },
   "generator_saved_SP_protocol": {
@@ -330,7 +330,7 @@
     49150
   ],
   "negative_controls_rejected": 2,
-  "parent_coverage_report_sha256": "64a6e1dba05b9857c80fd9237ad7bee5a93297e09e78f85aca9e42f3d86eff20",
+  "parent_coverage_report_sha256": "7421bad0c040df1f67ae217e105dd781c88101f4125a9b4dfaf4fa57308d7d3e",
   "newly_covered_stack_sites": [
     55366,
     55382,

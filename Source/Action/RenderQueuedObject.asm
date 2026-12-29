@@ -62,7 +62,8 @@ Entry:          CALL Action.BuildRenderCoefficients.Entry
 .DrawClipped    CALL Action.RenderClippedRecords.Entry
                 ; -----------------------------------------
                 ; восстановление узла и продолжение обхода
-                ; снятие сохранённого указателя FActionRenderNode и чтение его Next перед последовательным E4FF.
+                ; восстановление адреса узла, линия St11 могла изменить Next уже после загрузки снимка
+                ; [сдвиг узла после изменения Next](../../Docs/ActionRenderQueueInsert.md#сдвиг-узла-после-изменения-next)
 .ReadNodeNext   POP HL
                 LD A, (HL)
                 ; JP Action.SelectRenderQueueNode.Entry, продолжение в SelectRenderQueueNode.asm

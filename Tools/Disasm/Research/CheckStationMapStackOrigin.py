@@ -48,7 +48,7 @@ def observer_controls(basic, watched_banks):
 
 
 def check(*, add_route_point=False, second_route_point=False, fill_route=False,
-          layout_high_bits=0, observe_frame=None, publish=True):
+          layout_high_bits=0, observe_frame=None, observe_dotb_alias=False, publish=True):
     assert not second_route_point or add_route_point
     assert not fill_route or second_route_point
     assert layout_high_bits in (0, 0x40, 0x80, 0xC0)
@@ -70,6 +70,17 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False,
     watched_banks.update({0x9970: 2, 0xD970: 2})
     controls = observer_controls(basic, watched_banks)
     active, stage, steps = False, 0, 0
+    dotb_alias_dispatches = Counter()
+    if observe_dotb_alias:
+        from CheckStationFlightCycle import payload
+
+        assert not publish
+        map_data = payload(7)
+        definitions = {row['address']: bytes.fromhex(row['hex'])
+                       for group in json.loads((reports / 'ControlFlow.json').read_bytes()) if group['name'] == 'Map'
+                       for row in group['instructions'] if 0xC546 <= row['address'] < 0xC600}
+        assert definitions and all(code == map_data[pc - 0xC000:pc - 0xC000 + len(code)]
+                                   for pc, code in definitions.items())
     entries, call_sites, frames, chain_decisions = [], [], [], []
     line_checks, active_line = [], None
     capacity_selections, capacity_additions = [], []
@@ -92,6 +103,11 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False,
                     assert steps < 4000000, ('input_frame_limit', stage, cpu.registers[PC])
                     pc, sp = cpu.registers[PC], cpu.registers[SP]
                     bank = 5 if pc < 0x8000 else 2 if pc < 0xC000 else cpu.memory.o7ffd & 7
+                    if observe_dotb_alias and bank == 1 and 0xC546 <= pc < 0xC600:
+                        code = definitions[pc]
+                        image = cpu.memory.banks[1]
+                        current = bytes(image[pc - 0xC000:pc - 0xC000 + len(code)])
+                        dotb_alias_dispatches[stage, pc, current.hex()] += 1
                     assert not 0x3D00 <= pc < 0x3E00, ('unexpected_DOS_entry', pc)
                     if (bank, pc) in targets:
                         entries.append(dict(stage=stage, name=targets[bank, pc], PC=pc, SP=sp,
@@ -364,6 +380,28 @@ def check(*, add_route_point=False, second_route_point=False, fill_route=False,
     if publish:
         (reports / report_name).write_text(
             json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if observe_dotb_alias:
+        assert dotb_alias_dispatches
+        modified = json.loads((reports / 'ModifiedCode.json').read_bytes())
+        changes = {}
+        for _, pc, current in dotb_alias_dispatches:
+            original = definitions[pc]
+            actual = bytes.fromhex(current)
+            if actual == original:
+                continue
+            assert actual[0] == original[0]
+            for offset, (before, after) in enumerate(zip(original, actual, strict=True)):
+                if before != after:
+                    address = pc + offset
+                    writers = [entry['writer'] for entry in modified if entry['region'] == 'Map'
+                               and entry['target'] <= address < entry['target'] + entry['size']]
+                    assert writers, (pc, address)
+                    changes[address] = sorted(set(writers))
+        result['dotb_alias_in_bank1'] = dict(start=0xC546, end_exclusive=0xC600,
+            registry_writers_for_changed_operand_bytes=changes,
+            instruction_dispatches=[dict(frame=stage, PC=pc, original=definitions[pc].hex(),
+                                         executed=current, count=count)
+                                    for (stage, pc, current), count in sorted(dotb_alias_dispatches.items())])
     print(json.dumps(dict(passed=True, entries=entries, final=result['final_station'])))
     return result
 
@@ -374,6 +412,14 @@ if __name__ == '__main__':
     parser.add_argument('--add-route-point', action='store_true')
     parser.add_argument('--second-route-point', action='store_true')
     parser.add_argument('--fill-route', action='store_true')
+    parser.add_argument('--dotb-alias', action='store_true')
     args = parser.parse_args()
-    check(add_route_point=args.add_route_point or args.second_route_point or args.fill_route,
-          second_route_point=args.second_route_point or args.fill_route, fill_route=args.fill_route)
+    result = check(add_route_point=args.add_route_point or args.second_route_point or args.fill_route,
+                   second_route_point=args.second_route_point or args.fill_route, fill_route=args.fill_route,
+                   observe_dotb_alias=args.dotb_alias, publish=not args.dotb_alias)
+    if args.dotb_alias:
+        report = dict(passed=result['passed'], original_disk_sha256=result['original_disk_sha256'],
+                      input_frames=len(result['input_frames']), physical_bank=1,
+                      **result['dotb_alias_in_bank1'], assembly_executed=False, native_execution=False)
+        (ROOT / 'Tools/Disasm/Reports/MapDotBufferAliasExecution.json').write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

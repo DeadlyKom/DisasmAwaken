@@ -150,7 +150,6 @@
                 ; исходная страница CB до построения байтовых столбцов
                 incbin "../D3D/Resources/InitialPreviewColumn.bin"
                 assert $ == #0C00
-                ; Unknown, диапазон до исходных масок пикселей сохранён буквально
                 ; документация [таблицы и сохранённые промежутки](../../Docs/PreviewClipTablePages.md)
                 disp #CC00
                 include "../D3D/Data/PreviewClipTargetLow.asm"
@@ -494,6 +493,8 @@
                 include "../D3D/BuildPreviewModelMatrix.asm"
                 ent
                 assert $ == #3056
+                ; группы и примитивы Orsan побайтово совпадают с пакетом KOBRAD в OBJECT3D.
+                ; документация [совпадения пакетов](../../Docs/ActionObjectPointers.md#копии-пакетов-в-d3d-и-ранних-образах)
                 disp #F056
                 include "../D3D/Data/ModelGroups/Orsan.asm"
                 ent
@@ -502,6 +503,7 @@
                 include "../D3D/Data/ModelPrimitives/Orsan.asm"
                 ent
                 assert $ == #30F6
+                ; группы и примитивы Memfis побайтово совпадают с пакетом KRYLD в OBJECT3D.
                 disp #F0F6
                 include "../D3D/Data/ModelGroups/Memfis.asm"
                 ent

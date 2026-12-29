@@ -1,15 +1,20 @@
-"""Парная ROM-цепочка открытия карты и выбора контракта при разном Flags.bit3.
+"""Парные ROM-цепочки карты и предпросмотра при разном Flags.bit3.
 
 Документация: ../../../Docs/Interface.md#бит-3-при-открытии-карты-и-выборе-контракта
 """
+import argparse
 from collections import deque
+from copy import deepcopy
+from contextlib import redirect_stdout
 from hashlib import sha256
 import json
+import io
 from pathlib import Path
 from struct import pack
 from unittest.mock import patch
 
 import CheckMapCallbackMouseOrigin as mouse_map
+from CheckAwakenBasicRun import BasicReadPorts
 from CheckInterfaceBit3Purchases import CACHE, FLAGS
 from CheckStationFlightCycle import payload
 from skoolkit.simutils import A, F, H, L, PC, SP
@@ -20,9 +25,10 @@ SAVE_AF = 0x9AF6
 AF_PRODUCERS = (0x9EAC, 0x9EB1, 0x63C5, 0x63D4, 0xC2A2)
 
 
-def run_profile(mask):
+def run_profile(mask, *, preview=False):
     load = mouse_map.check_intro_transition
     frames = []
+    preview_entries = []
 
     def transition(*args, flight_check, **kwargs):
         def watch(cpu, *flight_args, **flight_kwargs):
@@ -54,6 +60,8 @@ def run_profile(mask):
                     registers = cpu.registers
                     pc, page = registers[PC], memory.o7ffd
                     before_a, before_f = registers[A], registers[F]
+                    if preview and pc == 0xE07F and page & 7 == 4:
+                        preview_entries.append(dict(frame=len(frames) + 1, SP=registers[SP]))
                     if pc == SAVE_AF:
                         saved_af_source = tuple(recent_af)
                         saved_af_producers = af_producers.copy()
@@ -91,6 +99,16 @@ def run_profile(mask):
 
         return load(*args, flight_check=watch, **kwargs)
 
+    if preview:
+        folder = mouse_map.ROOT / 'Tools/Disasm/Research'
+        basic = (folder / 'vendor/skoolkit-10.1/skoolkit/resources/128-1.rom').read_bytes()
+        dos = (folder / 'Runtime/Unreal/rom/trdos504t.rom').read_bytes()
+        with redirect_stdout(io.StringIO()):
+            result = transition(basic, dos, 0, mark_context=False, flight_check=follow_preview_mouse)
+        assert len(frames) == 6 and [entry['SP'] for entry in preview_entries] == [0x5FF7, 0x5FF9, 0x5FFB, 0x5FFB]
+        return dict(original_disk_sha256=sha256((mouse_map.ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()).hexdigest(),
+                    input_preview_entries=preview_entries, **result['flight_transition']), frames
+
     old_report = mouse_map.ROOT / 'Tools/Disasm/Reports/ContractMapButtonMouseVerification.json'
     old_contents = old_report.read_bytes()
     write = Path.write_text
@@ -105,6 +123,38 @@ def run_profile(mask):
     assert old_report.read_bytes() == old_contents
     assert len(frames) == len(result['frames']) + len(result['contract_button_trace']['frames'])
     return result, frames
+
+
+def follow_preview_mouse(cpu, ports, basic_rom, dos_rom, set_rom, *, mark_context):
+    memory = cpu.memory
+    assert not mark_context and bytes(memory[0xF16D:0xF171]) == bytes((10, 21, 5, 2))
+
+    class PreviewMouse(BasicReadPorts):
+        buttons = 255
+
+        def read_port(self, registers, port, offset=0):
+            if registers[PC] >= 0x4000:
+                if port == 0xFADF:
+                    return self.buttons
+                if port == 0xFBDF:
+                    return 48
+                if port == 0xFFDF:
+                    return 168
+            return super().read_port(registers, port, offset)
+
+    mouse = PreviewMouse(memory)
+    for name, value in vars(ports).items():
+        if name != 'memory':
+            setattr(mouse, name, deepcopy(value))
+    cpu.set_tracer(mouse)
+    attempts = len(mouse.attempts)
+    for buttons in (255, 253, 255, 255, 255, 255):
+        mouse.buttons = buttons
+        cpu.run(0x9A81, 0x9A81, interrupts=True)
+        assert cpu.registers[SP] == 0x5FFF and memory.o7ffd == 0x10
+        assert bytes(memory[0x6307:0x6309]) == bytes((96, 176))
+    assert len(mouse.attempts) == attempts
+    return dict(periodic_callback=memory[0x9A89] | memory[0x9A8A] << 8, new_disk_attempts=0)
 
 
 def inspect():
@@ -176,8 +226,48 @@ def inspect():
                 global_bit3_role_proved=False, assembly_executed=False, native_execution=False)
 
 
+def inspect_preview():
+    original, frames = run_profile(0, preview=True)
+    changed, changed_frames = run_profile(8, preview=True)
+    assert original == changed
+    assert len(original['input_preview_entries']) == 4
+    snapshots = []
+    for frame, (before, after) in enumerate(zip(frames, changed_frames, strict=True), 1):
+        assert (before['registers'], before['page'], before['path']) == (
+            after['registers'], after['page'], after['path']), frame
+        assert all(before['banks'][bank] == after['banks'][bank] for bank in (1, 3, 4, 5, 6, 7))
+        flags = {i for i, (left, right) in enumerate(zip(before['banks'][0], after['banks'][0], strict=True))
+                 if left != right}
+        assert flags in (set(FLAGS), {*FLAGS, CACHE}), (frame, sorted(flags - set(FLAGS)))
+        assert all(before['banks'][0][i] ^ after['banks'][0][i] == 8 for i in flags)
+        stack = []
+        for offset, (left, right) in enumerate(zip(before['banks'][2], after['banks'][2], strict=True)):
+            if left == right:
+                continue
+            address = offset + 0x8000
+            assert address in STACK_BYTES, (frame, address)
+            assert before['stack_last_writes'][address] == (SAVE_AF, STACK_BYTES[0], left)
+            assert after['stack_last_writes'][address] == (SAVE_AF, STACK_BYTES[0], right)
+            assert left ^ right == (0x0C if address == STACK_BYTES[0] else 8)
+            stack.append(dict(address=address, PC=SAVE_AF, baseline=left, altered=right))
+        snapshots.append(dict(frame=frame, cached_flags_bit3_differs=CACHE in flags,
+            stack_residue=stack, execution_path_sha256=before['path'],
+            preview_bank_sha256=sha256(before['banks'][4]).hexdigest(),
+            screens_sha256=sha256(before['banks'][5][:0x1B00] + before['banks'][7][:0x1B00]).hexdigest()))
+    return dict(passed=True, original_disk_sha256=original['original_disk_sha256'],
+                preview_entries=original['input_preview_entries'], frames=snapshots,
+                changed_item_flags=len(FLAGS), changed_bit=3, changed_only_model_RAM=True,
+                periodic_callback=original['periodic_callback'], new_disk_attempts=original['new_disk_attempts'],
+                all_boundary_registers_equal=True, global_bit3_role_proved=False,
+                assembly_executed=False, native_execution=False)
+
+
 if __name__ == '__main__':
-    result = inspect()
-    report = mouse_map.ROOT / 'Tools/Disasm/Reports/InterfaceBit3MapVerification.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--preview', action='store_true')
+    args = parser.parse_args()
+    result = inspect_preview() if args.preview else inspect()
+    name = 'InterfaceBit3PreviewVerification.json' if args.preview else 'InterfaceBit3MapVerification.json'
+    report = mouse_map.ROOT / 'Tools/Disasm/Reports' / name
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print(f"Открытие карты и выбор контракта совпали во всех {len(result['frames'])} кадрах")
+    print(f"Регистры и ход выполнения совпали во всех {len(result['frames'])} кадрах")

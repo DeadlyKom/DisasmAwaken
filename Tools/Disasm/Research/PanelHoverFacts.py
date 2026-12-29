@@ -50,6 +50,7 @@ for a,name,index,draw,area,row,operand,pixel,description in PANELS:
 ship_contract=list(CONTRACTS['Station',0x67D0])
 ship_contract[1]=[line.replace('DrawItem25','DrawModelListPanel').replace('DE=1E1B','DE с младшим отступом 1B и старшим ModelListState.HoverRows').replace('D=30 запрошенных строк','D равен текущему ModelListState.HoverRows, исходно 30') for line in ship_contract[1]]
 ship_contract[3]=[*ship_contract[3],'DrawModelListPanel записывает вычисленный счётчик в 67D2, поэтому во время игры D не обязан равняться исходному 30']
+ship_contract[3].insert(3, 'при [повторном попадании](../../Docs/PreviewSetup.md#выбор-из-исходного-каталога) в текущий каталог номер строки меньше свежего счётчика ModelListState.HoverRows')
 CONTRACTS['Station',0x67D0]=tuple(ship_contract)
 COMMENTS[0x67D0]=(['выбор отступа 27 пикселей и текущего счётчика ModelListState.HoverRows, исходно 30'],None)
 
@@ -63,7 +64,12 @@ COMMENTS[0x6A4B]=(['выбор отступа 11 пикселей и текущ�
 # Рисователь оснащения меняет старший операнд запроса, включая посчитанную попытку маркера конца.
 equipment_contract=list(CONTRACTS['Station',0x7210])
 equipment_contract[1]=[line.replace('DrawItem38','DrawEquipmentList').replace('DE=1E1B','DE с младшим отступом 1B и старшим EquipmentListState.RowCount').replace('D=30 запрошенных строк','D равен текущему EquipmentListState.RowCount, исходно 30') for line in equipment_contract[1]]
-equipment_contract[3]=[*equipment_contract[3],'DrawEquipmentList записывает счётчик попыток с маркером 80 в старший операнд 7212, после отказа заголовка он равен нулю']
+equipment_contract[3]=[*equipment_contract[3][:3],
+ 'если при 15 строках указатель сместился с Y=28 на Y=26 при верхней границе окна 0,',
+ 'в EquipmentRow попадёт высота 120, при базе 1 либо 3 повторное подтверждение даст индекс 121 либо 123',
+ '[чтение хвоста сохранения](../../Docs/EquipmentTrade.md#чтение-за-границей-оснащения)',
+ *equipment_contract[3][3:],
+ 'DrawEquipmentList записывает счётчик попыток с маркером 80 в старший операнд 7212, после отказа заголовка он равен нулю']
 CONTRACTS['Station',0x7210]=tuple(equipment_contract)
 COMMENTS[0x7210]=(['выбор отступа 27 пикселей и текущего EquipmentListState.RowCount, исходно 30'],None)
 

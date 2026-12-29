@@ -223,6 +223,164 @@ def check_cruiser_row_references(sources, spawn_rows):
                 range_end_exclusive=0x7B58, preceding_word_start_included=True)
 
 
+def compare_sp_pointer_layout(sp, datas, current, rows):
+    def words(data):
+        return [int.from_bytes(data[index:index + 2], 'little') for index in range(0, len(data), 2)]
+
+    old_words = words(sp[0x3F00:0x4000])
+    current_words = words(current[0x3E00:0x3F1C])
+    current_indices = {}
+    for index, address in enumerate(current_words):
+        current_indices.setdefault(address, []).append(index * 2)
+    changed = []
+    for index, (before, after) in enumerate(zip(old_words, current_words[:128], strict=True)):
+        if before != after:
+            changed.append(dict(byte_selector=index * 2, old_address=before, current_address=after,
+                                current_pair=rows[index // 2]['index'],
+                                old_address_found_at_current_offsets=current_indices.get(before, [])))
+    assert [row['byte_selector'] for row in changed] == [0x70, 0x72, *range(0xB0, 0x100, 2)]
+    assert len(set(old_words)) == 95
+    assert sum(before in current_indices for before in old_words) == 93
+    old_only = sorted(set(old_words) - current_indices.keys())
+    assert len(old_only) == 18
+    assert sum(bool(row['old_address_found_at_current_offsets']) for row in changed) == 7
+
+    layout = []
+    following = b'\xFF' * 10 + b'\xFE'
+    for name, blob, origin, table_start, buffer in (
+        ('awk5.trd:SP.C', sp, 0x6000, 0x9F00, 0xA000),
+        ('awk1.trd:DATAS.C', datas, 0x8C00, 0x9F00, 0xA01C),
+        ('Awakenv02.trd:ACTION', current, 0x6000, 0x9E00, 0x9F1C),
+    ):
+        offset = buffer - origin
+        assert blob[offset:offset + 256] == bytes(256)
+        assert blob[offset + 256:offset + 267] == following
+        layout.append(dict(file=name, pointer_table=table_start, extra_words_before_buffer=(buffer - table_start - 256) // 2,
+                           buffer=buffer, zero_buffer_bytes=256, following_list=buffer + 256,
+                           following_list_hex=following.hex()))
+    return dict(same_selector_words=128 - len(changed), changed_words=changed, sp_distinct_addresses=95,
+                sp_words_with_address_present_in_current_table=93,
+                sp_addresses_absent_from_current_pointer_table=old_only, layout=layout,
+                sp_assets_restored_from_current_addresses=False)
+
+
+def compare_shared_preview_packets(packets):
+    """Проецирует исходные записи переключателя на два общих пакета."""
+    from CheckPreviewFaceFill import QUADS, TRIANGLES
+    from PreviewModelPrimitiveStreams import tables
+
+    d3d = payload(6)
+    switch = payload(4)[0x610:0x642]
+    quads = b''.join(b'\x32' + address.to_bytes(2, 'little') for address in QUADS)
+    triangles = b''.join(b'\x32' + address.to_bytes(2, 'little') for address in TRIANGLES)
+    assert switch == bytes.fromhex('3A F0 F0 EE 60') + quads + bytes.fromhex('3A B7 F2 EE 60') + triangles + b'\xC9'
+    records = {stream['name']: stream['records'] for stream in tables(d3d)}
+    mutated = bytearray(d3d)
+    snapshots = [d3d]
+    for _ in range(2):
+        quad_header = mutated[0x30F0] ^ 0x60
+        triangle_header = mutated[0x32B7] ^ 0x60
+        for addresses, header in ((QUADS, quad_header), (TRIANGLES, triangle_header)):
+            for address in addresses:
+                mutated[address - 0xC000] = header
+        snapshots.append(bytes(mutated))
+    compared = []
+    for object_offset, preview_offset, name, changed in (
+        (0x16E0, 0x3056, 'Orsan', 0x30F0), (0x17DF, 0x30F6, 'Memfis', 0x3144),
+    ):
+        packet_bytes = packets[object_offset]
+        end = preview_offset + len(packet_bytes)
+        assert d3d[preview_offset:end] == packet_bytes
+        assert {address - 0xC000 for address in QUADS + TRIANGLES
+                if preview_offset <= address - 0xC000 < end} == {changed}
+        primitive = next(row for row in records[name] if row['offset'] == changed)
+        assert primitive['size'] == 4 and primitive['header'] == 0x24 and not primitive['line']
+        differences = [[preview_offset + index for index, pair in enumerate(
+            zip(packet_bytes, state[preview_offset:end], strict=True)) if pair[0] != pair[1]]
+            for state in snapshots]
+        header_values = [state[changed] for state in snapshots]
+        assert differences == [[], [changed], []] and header_values == [0x24, 0x44, 0x24]
+        compared.append(dict(object_offset=object_offset, d3d_offset=preview_offset, preview=name,
+                             bytes=len(packet_bytes), source_header=list(packet_bytes[:2]),
+                             modified_primitive_offset=changed, primitive_count=primitive['size'],
+                             modified_object_offset=object_offset + changed - preview_offset,
+                             header_values=header_values, different_d3d_offsets=differences))
+    return compared
+
+
+def compare_archived_model_packets(objects, rows):
+    """Ищет полные пакеты OBJECT3D, раздельно в секторах и распакованных данных."""
+    from CheckActionObjectCopy import packet
+    from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
+
+    symbols = {target['address'] - 0xC000: target['symbol']
+               for row in rows for target in row['targets']}
+    packets = {offset: packet(objects, offset)[0] for offset in sorted(symbols)}
+    assert len(packets) == 102
+    assert [(offset, len(data)) for offset, data in packets.items() if len(data) < 20] == [(0x18B2, 4)]
+    packets.pop(0x18B2)
+    assert len(set(packets.values())) == len(packets)
+
+    matches = {}
+    decoded = [0, 0, 0]
+
+    def scan(member, data, parents=()):
+        found = [dict(object_offset=offset, symbol=symbols[offset], bytes=len(raw), occurrences=hits)
+                 for offset, raw in packets.items() if (hits := list(find_all(data, raw)))]
+        if found:
+            matches[member, parents] = dict(sha256=sha256(data).hexdigest(), packets=found)
+        if len(parents) < len(decoded):
+            for offset, _, stream in iter_packed_streams(data):
+                decoded[len(parents)] += 1
+                scan(member, stream, (*parents, offset))
+
+    scan('original.trd', DISK)
+    images = 1
+    archive_dir = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    for path in sorted(archive_dir.glob('*.zip')):
+        with ZipFile(path) as archive:
+            for member in archive.namelist():
+                if member.lower().endswith(('.scl', '.trd')):
+                    images += 1
+                    scan(member, archive.read(member))
+    full = {'original.trd': 0x4E900, 'AWAK_SDC.SCL': 0x3C991, 'awk1.trd': 0x89F00}
+    d3d_copies = {
+        'original.trd': {0x16E0: 0x22E56, 0x17DF: 0x22EF6},
+        'AWAK_SDC.SCL': {0x16E0: 0x10EE7, 0x17DF: 0x10F87},
+    }
+    for member, base in full.items():
+        found = matches[member, ()]['packets']
+        assert len(found) == 101
+        for row in found:
+            offset = row['object_offset']
+            additional = d3d_copies.get(member, {}).get(offset)
+            assert row['occurrences'] == ([base + offset] if additional is None else [additional, base + offset])
+
+    primary = [0xA5, 0xCC, 0x140, 0x1E2, 0x251, 0x271, 0x1683, 0x16E0, 0x1780, 0x17DF, 0x1930, 0x1A1E]
+    secondary = [0x16E0, 0x17DF]
+    partial = {
+        ('AWAKEN_D.SCL', (0x21236,)): secondary,
+        ('AWAKEN_D.SCL', (0x24636,)): primary,
+        ('CITY53.SCL', (0x324F1,)): secondary,
+        ('CITY53.SCL', (0x358F1,)): primary,
+        ('awk6.trd', ()): secondary,
+        ('SPACE.SCL', ()): [offset for offset in primary if offset not in (0x251, 0x1930, 0x1A1E)],
+    }
+    assert set(matches) == {(member, ()) for member in full} | set(partial)
+    for key, expected in partial.items():
+        found = matches[key]['packets']
+        assert [row['object_offset'] for row in found] == expected
+        assert all(len(row['occurrences']) == 1 for row in found)
+    for first, second in ((0x21236, 0x324F1), (0x24636, 0x358F1)):
+        assert matches['AWAKEN_D.SCL', (first,)] == matches['CITY53.SCL', (second,)]
+    assert (images, sum(decoded)) == (12, 169)
+    return dict(images=images, streams_by_depth=decoded, excluded_short_packet=0x18B2,
+                current_d3d_copies=compare_shared_preview_packets(packets),
+                matches=[dict(member=member, stream_offsets=chain, **row)
+                         for (member, chain), row in matches.items()],
+                old_sp_object_bank_identified=False)
+
+
 def check_alignment(archive_path):
     with ZipFile(archive_path) as archive:
         source_disk = archive.read('awk1.trd')
@@ -269,6 +427,8 @@ def check_alignment(archive_path):
                 archive_model_file_match_bytes=len(old_objects), matching_table_bytes=len(words),
                 alignment_ranges=ranges, published_ranges=[[0x3DBD, 0x3E00]],
                 current_alignment_bytes_inside_state_transfer=29, current_alignment_bytes_after_state_transfer=67,
+                sp_pointer_layout=compare_sp_pointer_layout(sp, datas, current, rows),
+                archived_model_packets=compare_archived_model_packets(old_objects, rows),
                 original_table_rows=rows, byte_selector_aliases=aliases,
                 tail_selector_text_references=check_tail_selectors(sources, rows),
                 current_tail_literal_scan=check_current_tail_literals(),

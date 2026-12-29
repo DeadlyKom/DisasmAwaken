@@ -715,70 +715,312 @@
             ],
             "frame_count": 1
           }
-        }
+        },
+        "partial_sprite_runs": [
+          {
+            "offset": 489045,
+            "stride": 14,
+            "original_offsets": [
+              85
+            ]
+          },
+          {
+            "offset": 489059,
+            "stride": 14,
+            "original_offsets": [
+              99
+            ]
+          },
+          {
+            "offset": 489073,
+            "stride": 14,
+            "original_offsets": [
+              113
+            ]
+          },
+          {
+            "offset": 489087,
+            "stride": 14,
+            "original_offsets": [
+              127
+            ]
+          },
+          {
+            "offset": 489115,
+            "stride": 14,
+            "original_offsets": [
+              155
+            ]
+          },
+          {
+            "offset": 489129,
+            "stride": 14,
+            "original_offsets": [
+              169
+            ]
+          },
+          {
+            "offset": 489143,
+            "stride": 14,
+            "original_offsets": [
+              183
+            ]
+          },
+          {
+            "offset": 489189,
+            "stride": 14,
+            "original_offsets": [
+              229
+            ]
+          },
+          {
+            "offset": 489203,
+            "stride": 14,
+            "original_offsets": [
+              243
+            ]
+          },
+          {
+            "offset": 489217,
+            "stride": 14,
+            "original_offsets": [
+              257
+            ]
+          },
+          {
+            "offset": 489231,
+            "stride": 14,
+            "original_offsets": [
+              271
+            ]
+          },
+          {
+            "offset": 489245,
+            "stride": 14,
+            "original_offsets": [
+              285
+            ]
+          },
+          {
+            "offset": 489259,
+            "stride": 14,
+            "original_offsets": [
+              299
+            ]
+          },
+          {
+            "offset": 489273,
+            "stride": 14,
+            "original_offsets": [
+              313
+            ]
+          },
+          {
+            "offset": 489319,
+            "stride": 14,
+            "original_offsets": [
+              359
+            ]
+          },
+          {
+            "offset": 489333,
+            "stride": 14,
+            "original_offsets": [
+              373
+            ]
+          },
+          {
+            "offset": 489347,
+            "stride": 14,
+            "original_offsets": [
+              387
+            ]
+          },
+          {
+            "offset": 489361,
+            "stride": 14,
+            "original_offsets": [
+              401
+            ]
+          },
+          {
+            "offset": 489375,
+            "stride": 14,
+            "original_offsets": [
+              415
+            ]
+          },
+          {
+            "offset": 489389,
+            "stride": 14,
+            "original_offsets": [
+              429
+            ]
+          },
+          {
+            "offset": 489403,
+            "stride": 14,
+            "original_offsets": [
+              443
+            ]
+          },
+          {
+            "offset": 489903,
+            "stride": 14,
+            "original_offsets": [
+              943
+            ]
+          },
+          {
+            "offset": 490089,
+            "stride": 14,
+            "original_offsets": [
+              1129
+            ]
+          },
+          {
+            "offset": 490317,
+            "stride": 14,
+            "original_offsets": [
+              1357
+            ]
+          },
+          {
+            "offset": 490345,
+            "stride": 14,
+            "original_offsets": [
+              1385
+            ]
+          },
+          {
+            "offset": 490391,
+            "stride": 14,
+            "original_offsets": [
+              1431
+            ]
+          },
+          {
+            "offset": 490419,
+            "stride": 14,
+            "original_offsets": [
+              1459
+            ]
+          },
+          {
+            "offset": 490603,
+            "stride": 14,
+            "original_offsets": [
+              1643
+            ]
+          },
+          {
+            "offset": 490617,
+            "stride": 14,
+            "original_offsets": [
+              1657
+            ]
+          },
+          {
+            "offset": 490663,
+            "stride": 14,
+            "original_offsets": [
+              1703
+            ]
+          },
+          {
+            "offset": 490677,
+            "stride": 14,
+            "original_offsets": [
+              1717
+            ]
+          },
+          {
+            "offset": 490723,
+            "stride": 14,
+            "original_offsets": [
+              1763
+            ]
+          },
+          {
+            "offset": 490769,
+            "stride": 14,
+            "original_offsets": [
+              1809
+            ]
+          }
+        ]
       },
       {
         "image": "AWAKEN_D.SCL",
         "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
         "decoded_streams": 24,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "AWAK_SDC.SCL",
         "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
         "decoded_streams": 20,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "awk1.trd",
         "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
         "decoded_streams": 5,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "awk2.trd",
         "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
         "decoded_streams": 3,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "awk3.trd",
         "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
         "decoded_streams": 0,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "awk4.trd",
         "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
         "decoded_streams": 0,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "awk5.trd",
         "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
         "decoded_streams": 19,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "awk6.trd",
         "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
         "decoded_streams": 16,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "SPACE.SCL",
         "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
         "decoded_streams": 0,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       },
       {
         "image": "MKDEMO2.SCL",
@@ -1097,14 +1339,248 @@
             ],
             "frame_count": 1
           }
-        }
+        },
+        "partial_sprite_runs": [
+          {
+            "offset": 131176,
+            "stride": 14,
+            "original_offsets": [
+              85
+            ]
+          },
+          {
+            "offset": 131190,
+            "stride": 14,
+            "original_offsets": [
+              99
+            ]
+          },
+          {
+            "offset": 131204,
+            "stride": 14,
+            "original_offsets": [
+              113
+            ]
+          },
+          {
+            "offset": 131218,
+            "stride": 14,
+            "original_offsets": [
+              127
+            ]
+          },
+          {
+            "offset": 131246,
+            "stride": 14,
+            "original_offsets": [
+              155
+            ]
+          },
+          {
+            "offset": 131260,
+            "stride": 14,
+            "original_offsets": [
+              169
+            ]
+          },
+          {
+            "offset": 131274,
+            "stride": 14,
+            "original_offsets": [
+              183
+            ]
+          },
+          {
+            "offset": 131320,
+            "stride": 14,
+            "original_offsets": [
+              229
+            ]
+          },
+          {
+            "offset": 131334,
+            "stride": 14,
+            "original_offsets": [
+              243
+            ]
+          },
+          {
+            "offset": 131348,
+            "stride": 14,
+            "original_offsets": [
+              257
+            ]
+          },
+          {
+            "offset": 131362,
+            "stride": 14,
+            "original_offsets": [
+              271
+            ]
+          },
+          {
+            "offset": 131376,
+            "stride": 14,
+            "original_offsets": [
+              285
+            ]
+          },
+          {
+            "offset": 131390,
+            "stride": 14,
+            "original_offsets": [
+              299
+            ]
+          },
+          {
+            "offset": 131404,
+            "stride": 14,
+            "original_offsets": [
+              313
+            ]
+          },
+          {
+            "offset": 131450,
+            "stride": 14,
+            "original_offsets": [
+              359
+            ]
+          },
+          {
+            "offset": 131464,
+            "stride": 14,
+            "original_offsets": [
+              373
+            ]
+          },
+          {
+            "offset": 131478,
+            "stride": 14,
+            "original_offsets": [
+              387
+            ]
+          },
+          {
+            "offset": 131492,
+            "stride": 14,
+            "original_offsets": [
+              401
+            ]
+          },
+          {
+            "offset": 131506,
+            "stride": 14,
+            "original_offsets": [
+              415
+            ]
+          },
+          {
+            "offset": 131520,
+            "stride": 14,
+            "original_offsets": [
+              429
+            ]
+          },
+          {
+            "offset": 131534,
+            "stride": 14,
+            "original_offsets": [
+              443
+            ]
+          },
+          {
+            "offset": 132034,
+            "stride": 14,
+            "original_offsets": [
+              943
+            ]
+          },
+          {
+            "offset": 132220,
+            "stride": 14,
+            "original_offsets": [
+              1129
+            ]
+          },
+          {
+            "offset": 132448,
+            "stride": 14,
+            "original_offsets": [
+              1357
+            ]
+          },
+          {
+            "offset": 132476,
+            "stride": 14,
+            "original_offsets": [
+              1385
+            ]
+          },
+          {
+            "offset": 132522,
+            "stride": 14,
+            "original_offsets": [
+              1431
+            ]
+          },
+          {
+            "offset": 132550,
+            "stride": 14,
+            "original_offsets": [
+              1459
+            ]
+          },
+          {
+            "offset": 132734,
+            "stride": 14,
+            "original_offsets": [
+              1643
+            ]
+          },
+          {
+            "offset": 132748,
+            "stride": 14,
+            "original_offsets": [
+              1657
+            ]
+          },
+          {
+            "offset": 132794,
+            "stride": 14,
+            "original_offsets": [
+              1703
+            ]
+          },
+          {
+            "offset": 132808,
+            "stride": 14,
+            "original_offsets": [
+              1717
+            ]
+          },
+          {
+            "offset": 132854,
+            "stride": 14,
+            "original_offsets": [
+              1763
+            ]
+          },
+          {
+            "offset": 132900,
+            "stride": 14,
+            "original_offsets": [
+              1809
+            ]
+          }
+        ]
       },
       {
         "image": "CITY53.SCL",
         "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
         "decoded_streams": 22,
         "groups_by_file_base": {},
-        "groups_by_sprite_sequence": {}
+        "groups_by_sprite_sequence": {},
+        "partial_sprite_runs": []
       }
     ],
     "changed_pose_bodies_excluded_by_match": true,
@@ -1136,6 +1612,13 @@
       ]
     ],
     "sprite_control_with_changed_header_and_motion": 37,
+    "partial_sprite_run_signatures": 33,
+    "partial_sprite_run_stride_range": [
+      13,
+      20
+    ],
+    "partial_sprite_runs_do_not_check_header": true,
+    "partial_sprite_run_controls_passed": true,
     "sprite_sequence_search_requires_original_frame_count_and_sprite_descriptors": true,
     "sprite_sequence_search_ignores_flags_repeat_next_durations_and_coordinates": true
   },

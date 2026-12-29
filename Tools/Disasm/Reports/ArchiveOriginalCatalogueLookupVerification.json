@@ -468,7 +468,7 @@
     }
   ],
   "registered_dispatch_inventory": {
-    "original_instruction_sites_checked": 50957,
+    "original_instruction_sites_checked": 50959,
     "direct_dispatch_sites": [
       {
         "region": "Basic",

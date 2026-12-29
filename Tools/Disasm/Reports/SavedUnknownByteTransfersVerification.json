@@ -1,23 +1,24 @@
 {
   "passed": true,
-  "producer_sha256": "dbffef74887f7b7a5dd162580f1832d7635371ff850af531b3d768463fab7614",
+  "producer_sha256": "346822496a56acf5b92478eaa584c41893b4c18e00e8919ffa810e00b0347716",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "source_map_sha256": "1fc6783f975a5b59d9e3f7f33f8b82e1cb6a0c8de117a73eade65b974448a7bd",
   "ROM_sha256": {
     "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
     "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
   },
   "helper_sha256": {
-    "CheckSaveSlotDosRom.py": "0c02be0b1ed26f3dc23a3995ee4c69aaa3ab5163bd6794eb7b8464a9072e4060",
+    "CheckSavedStateLayout.py": "faff08bca783e1d3e8d3438b0d1e25c46ee191e164529764c9b48232572517d2",
+    "CheckSaveSlotDosRom.py": "918598bda7aa6ef26a7c334f1e0b90358321cf8346a755ad6114bb6efae156e7",
     "CheckSaveSlotProtocol.py": "3ef0c4f1d4f3d869f3f5d711f93216ae431e809c145f5498da5561d91b56e2f1",
-    "CheckAwakenBasicRun.py": "46419e95e9c63793b1728d4dec8c2855e6dd980a06ab8d6e3d0141234db51ff8"
+    "CheckAwakenBasicRun.py": "392a9e54639de975d98424c338b997943fbdf92a132568b89e8c4370e9eb4352"
   },
   "profiles": [
     {
       "row": 0,
       "slot": 16,
       "file_disk_offset": 235776,
-      "unknown_bytes": [
+      "quantity_alias_bytes": [
         {
           "file_offset": 201,
           "station_address": 39172,
@@ -87,7 +88,7 @@
       "row": 1,
       "slot": 11,
       "file_disk_offset": 233216,
-      "unknown_bytes": [
+      "quantity_alias_bytes": [
         {
           "file_offset": 201,
           "station_address": 39172,
@@ -157,7 +158,7 @@
       "row": 2,
       "slot": 12,
       "file_disk_offset": 233728,
-      "unknown_bytes": [
+      "quantity_alias_bytes": [
         {
           "file_offset": 201,
           "station_address": 39172,
@@ -227,7 +228,7 @@
       "row": 3,
       "slot": 13,
       "file_disk_offset": 234240,
-      "unknown_bytes": [
+      "quantity_alias_bytes": [
         {
           "file_offset": 201,
           "station_address": 39172,
@@ -297,7 +298,7 @@
       "row": 4,
       "slot": 14,
       "file_disk_offset": 234752,
-      "unknown_bytes": [
+      "quantity_alias_bytes": [
         {
           "file_offset": 201,
           "station_address": 39172,
@@ -367,7 +368,7 @@
       "row": 5,
       "slot": 15,
       "file_disk_offset": 235264,
-      "unknown_bytes": [
+      "quantity_alias_bytes": [
         {
           "file_offset": 201,
           "station_address": 39172,
@@ -435,8 +436,8 @@
     }
   ],
   "SAVE_files_checked": 6,
-  "unknown_ranges_checked": 18,
-  "unknown_physical_bytes_checked": 24,
+  "quantity_ranges_checked": 18,
+  "quantity_physical_bytes_checked": 24,
   "ROM_transfers_executed": 18,
   "real_DOS_entry_and_modelled_FDC": true,
   "writes_only_to_in_memory_disk": true,

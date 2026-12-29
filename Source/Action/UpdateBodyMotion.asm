@@ -192,7 +192,9 @@ SubtractMotion: LD HL, (ActionStarPosition.Value.Component0.LowWord)
                 CP #02
                 JP NZ, Action.TransitionBodyMode.Entry                          ; переход, если режим отличается от 2 и максимум требует перехода
 
-                ; проверка длины списка широких векторов.
+                ; проверка длины списка, после переноса ядра она нулевая, BuildParameterTables задаёт от 0 до 6 векторов.
+                ; при шести записях последняя компонента заканчивается в #9B6E, сам цикл длину не ограничивает.
+                ; [источники длины и границы записи](../../Docs/ActionWideMotionPrefix.md#перенос-ядра-и-границы-записей-в-счётчик)
                 assert $ + 1 == ControlsParameterTablesState.SeedIndex
 MoveWideList:   LD A, #00
                 OR A

@@ -225,6 +225,39 @@
         }
       }
     ],
+    "initial_workspace_matches": [
+      {
+        "member": "original.trd",
+        "packed_offset": null,
+        "workspace_offset": 154795,
+        "workspace_hex": "00000f280000000000000000000000004000580000000000",
+        "quadrant_code": 15,
+        "sign_producer_offset": 146835,
+        "quadrant_destination": 57261,
+        "dispatcher_target": 57283
+      },
+      {
+        "member": "AWAK_SDC.SCL",
+        "packed_offset": null,
+        "workspace_offset": 81212,
+        "workspace_hex": "00000f280000000000000000000000004000580000000000",
+        "quadrant_code": 15,
+        "sign_producer_offset": 73252,
+        "quadrant_destination": 57261,
+        "dispatcher_target": 57283
+      },
+      {
+        "member": "awk6.trd",
+        "packed_offset": null,
+        "workspace_offset": 526507,
+        "workspace_hex": "00000f280000000000000000000000004000580000000000",
+        "quadrant_code": 15,
+        "sign_producer_offset": 518547,
+        "quadrant_destination": 57261,
+        "dispatcher_target": 57283
+      }
+    ],
+    "workspace_control_replaces_all_24_bytes": true,
     "current_controls_slot": 22,
     "controls_equal_comparison_bytes": 24,
     "controls_absolute_operand_relocations": [
@@ -232,6 +265,161 @@
       53525
     ],
     "controls_identical_clip_dispatch_bytes": 36,
+    "full_clip_comparison": {
+      "historical_start": 57882,
+      "current_start": 53854,
+      "bytes": 182,
+      "operand_relocations": [
+        {
+          "pc": 53896,
+          "role": "entry",
+          "old": 58064,
+          "current": 54036
+        },
+        {
+          "pc": 53905,
+          "role": "entry",
+          "old": 58272,
+          "current": 54244
+        },
+        {
+          "pc": 53908,
+          "role": "entry",
+          "old": 58118,
+          "current": 54090
+        },
+        {
+          "pc": 53915,
+          "role": "workspace",
+          "old": 57638,
+          "current": 53634
+        },
+        {
+          "pc": 53924,
+          "role": "entry",
+          "old": 58108,
+          "current": 54080
+        },
+        {
+          "pc": 53927,
+          "role": "entry",
+          "old": 58262,
+          "current": 54234
+        },
+        {
+          "pc": 53934,
+          "role": "workspace",
+          "old": 57637,
+          "current": 53633
+        },
+        {
+          "pc": 53941,
+          "role": "entry",
+          "old": 58055,
+          "current": 54027
+        },
+        {
+          "pc": 53947,
+          "role": "entry",
+          "old": 58055,
+          "current": 54027
+        },
+        {
+          "pc": 53955,
+          "role": "entry",
+          "old": 58055,
+          "current": 54027
+        },
+        {
+          "pc": 53960,
+          "role": "entry",
+          "old": 58439,
+          "current": 54405
+        },
+        {
+          "pc": 53967,
+          "role": "entry",
+          "old": 58055,
+          "current": 54027
+        },
+        {
+          "pc": 53972,
+          "role": "entry",
+          "old": 58194,
+          "current": 54166
+        },
+        {
+          "pc": 53975,
+          "role": "entry",
+          "old": 58314,
+          "current": 54286
+        },
+        {
+          "pc": 53986,
+          "role": "workspace",
+          "old": 57637,
+          "current": 53633
+        },
+        {
+          "pc": 53991,
+          "role": "entry",
+          "old": 58055,
+          "current": 54027
+        },
+        {
+          "pc": 53997,
+          "role": "entry",
+          "old": 58055,
+          "current": 54027
+        },
+        {
+          "pc": 54004,
+          "role": "entry",
+          "old": 58055,
+          "current": 54027
+        },
+        {
+          "pc": 54016,
+          "role": "entry",
+          "old": 58055,
+          "current": 54027
+        },
+        {
+          "pc": 54021,
+          "role": "entry",
+          "old": 58184,
+          "current": 54156
+        },
+        {
+          "pc": 54024,
+          "role": "entry",
+          "old": 58304,
+          "current": 54276
+        },
+        {
+          "pc": 54028,
+          "role": "square_page",
+          "old": 238,
+          "current": 195
+        }
+      ],
+      "square_table_bytes": 512,
+      "paired_profiles": 1800,
+      "current_exits": [
+        16383,
+        54036,
+        54080,
+        54090,
+        54156,
+        54166,
+        54234,
+        54244,
+        54276,
+        54286,
+        54405
+      ],
+      "downstream_raster_executed": false
+    },
     "controls_bit_writers": [
       53522,
       53531

@@ -2,8 +2,8 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_script_sha256": "faa83b03f84844eb01574bbc6ddaa07efd8cc67249879ba37dfb984b1f128de9",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "original_D3D_instructions_checked": 4086,
   "valid_sides": [
     0,
@@ -32809,7 +32809,7 @@
   ],
   "newly_covered_stack_site_count": 184,
   "negative_controls_rejected": 2,
-  "parent_coverage_report_sha256": "f2c8387604ecb76a95865b9bd3bd965a992d1329b0df387ebe9849450764d2e0",
+  "parent_coverage_report_sha256": "31e712ed4b7913a7d3db12a9f268809656fdace7aa0f7f391142673f213a2a6c",
   "covered_conditionally_in_combined_registry": 285,
   "pending_stack_sites": [
     54299,

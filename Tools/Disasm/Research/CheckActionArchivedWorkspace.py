@@ -62,6 +62,265 @@ def inspect_step_references(sources):
                 indirect_or_block_accesses_excluded=False, current_global_unusedness_proved=False)
 
 
+def inspect_angle_transfer_lineage(disk):
+    from CheckMissionOfferArchivePresence import iter_packed_streams
+
+    pattern = re.compile(rb'\x2a(..)\x22(..)\x3a(..)\x32(..)\xcd(..)', re.S)
+    vector_pattern = re.compile(rb'\x21(..)\x11(..)' + rb'\xed\xa0' * 9
+                                + rb'(?:\x2a(..)\x22(..))' * 3
+                                + rb'\xed\x73(..)\xaf\x32(..)\x32(..)\x32(..)\xfd\x21(..)\xc3(..)', re.S)
+
+    def scan_vectors(data):
+        hits = []
+        for match in vector_pattern.finditer(data):
+            words = [int.from_bytes(word, 'little') for word in match.groups()]
+            source, workspace = words[:2]
+            reads, operands = words[2:8:2], words[3:8:2]
+            stack, *zeros, continuation, compute = words[8:]
+            assert reads == [workspace + offset for offset in (1, 4, 7)]
+            assert zeros == [workspace + offset for offset in (0, 3, 6)]
+            assert continuation + 1 == stack
+            hits.append(dict(offset=match.start(), source=source, workspace=workspace,
+                             word_sources=reads, word_destinations=operands, cleared_low_bytes=zeros,
+                             save_sp_operand=stack, continuation=continuation, matrix_entry=compute))
+        return hits
+
+    def scan(data):
+        hits = []
+        for match in pattern.finditer(data):
+            source, target, source_third, target_third, callee = (
+                int.from_bytes(word, 'little') for word in match.groups())
+            if source >= 0x6000 and target >= 0x6000 and source_third == source + 2 and target_third == target + 2:
+                hits.append(dict(offset=match.start(), source=source, destination=target, call=callee))
+        return hits
+
+    sample = bytes.fromhex('2A005A 2200A0 3A025A 3202A0 CD0040')
+    assert not scan(sample)
+    sample = bytes.fromhex('2A006A 2200A0 3A026A 3202A0 CD0040')
+    assert scan(sample) == [dict(offset=0, source=0x6A00, destination=0xA000, call=0x4000)]
+    assert not scan(sample[:10] + b'\x03' + sample[11:])
+
+    archive_dir = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    images = [('original.trd', disk)]
+    for path in sorted(archive_dir.glob('*.zip')):
+        with ZipFile(path) as archive:
+            images.extend((name, archive.read(name)) for name in archive.namelist()
+                          if name.lower().endswith(('.scl', '.trd')))
+    rows = []
+    vector_rows = []
+    motion_rows = []
+    checked_streams = 0
+    for name, image in images:
+        streams = list(iter_packed_streams(image))
+        checked_streams += len(streams)
+        for offset, codec, data in [(None, None, image), *streams]:
+            for hit in scan(data):
+                rows.append(dict(member=name, packed_offset=offset, codec=codec, **hit))
+            for hit in scan_vectors(data):
+                vector_rows.append(dict(member=name, packed_offset=offset, codec=codec, **hit))
+            for hit in scan_wide_motion(data):
+                motion_rows.append(dict(member=name, packed_offset=offset, codec=codec, **hit))
+    assert len(images) == 12 and checked_streams == 144
+    assert [(row['member'], row['packed_offset'], row['offset'], row['source'], row['destination'], row['call'])
+            for row in rows] == [
+        ('original.trd', None, 0x41B4E, 0x9B95, 0x9B12, 0xADB7),
+        ('AWAKEN_D.SCL', 0x21236, 0xFB1, 0x8E00, 0x8E1E, 0xE82F),
+        ('AWAKEN_D.SCL', 0x24636, 0x6FE7, 0x9200, 0x921E, 0x606D),
+        ('AWAK_SDC.SCL', None, 0x2FBDF, 0x9B95, 0x9B12, 0xADB7),
+        ('awk2.trd', None, 0x43773, 0xC200, 0xC203, 0xEA47),
+        ('awk5.trd', None, 0x80256, 0x9B94, 0x9B12, 0xAE4F),
+        ('SPACE.SCL', None, 0x9544, 0x8E00, 0x9AA0, 0xEBD4),
+        ('CITY53.SCL', 0x324F1, 0xFB1, 0x8E00, 0x8E1E, 0xE82F),
+        ('CITY53.SCL', 0x358F1, 0x6FE7, 0x9200, 0x921E, 0x606D)]
+    assert [(row['member'], row['packed_offset'], row['offset'], row['source'], row['workspace'])
+            for row in vector_rows] == [
+        ('original.trd', None, 0x3A7AB, 0x9B6F, 0x9B1E),
+        ('AWAKEN_D.SCL', 0x24636, 0xE60, 0xA512, 0x9203),
+        ('AWAKEN_D.SCL', 0x24636, 0xEFE, 0xA51B, 0x9203),
+        ('AWAK_SDC.SCL', None, 0x2883C, 0x9B6F, 0x9B1E),
+        ('awk5.trd', None, 0x78E7D, 0x9B6F, 0x9B1E),
+        ('SPACE.SCL', None, 0x3829, 0x9A83, 0x8E03),
+        ('SPACE.SCL', None, 0x38C7, 0x9A8C, 0x8E03),
+        ('CITY53.SCL', 0x358F1, 0xE60, 0xA512, 0x9203),
+        ('CITY53.SCL', 0x358F1, 0xEFE, 0xA51B, 0x9203)]
+    assert [(row['member'], row['packed_offset'], row['offset'], row['mode']) for row in motion_rows] == [
+        ('original.trd', None, 0x3A5C7, 'patched_quarter_steps'),
+        ('AWAK_SDC.SCL', None, 0x28658, 'patched_quarter_steps'),
+        ('awk5.trd', None, 0x78CCE, 'direct_steps'),
+    ]
+    for row in vector_rows:
+        if row['member'] in ('AWAKEN_D.SCL', 'SPACE.SCL', 'CITY53.SCL'):
+            assert row['word_destinations'] == [0xCBB1, 0xCC1E, 0xCC90]
+            assert row['matrix_entry'] == 0xCBB0
+    with ZipFile(archive_dir / 'ArchiveAwakenSources.zip') as archive:
+        for member, slot, key, hit_offset, cpu_address in (
+            ('awk2.trd', 63, b'S3D.C   C', 0x43773, 0xE773),
+            ('awk5.trd', 68, b'SP      C', 0x80256, 0xE056),
+        ):
+            image = archive.read(member)
+            header = image[16 * slot:16 * (slot + 1)]
+            origin, content, _ = read_entry(image, key)
+            file_base = (16 * header[15] + header[14]) * 256
+            assert header[:9] == key and origin + hit_offset - file_base == cpu_address
+            assert scan(content)[0]['offset'] == hit_offset - file_base
+        sp_disk = archive.read('awk5.trd')
+        motion = check_legacy_wide_motion(sp_disk)
+        projection = compare_legacy_wide_projection(sp_disk)
+    return dict(images_checked=len(images), decoded_streams=checked_streams,
+                angle_prefixes=rows, input_bytes_per_prefix=3,
+                vector_handoffs=vector_rows, vector_bytes_per_handoff=9,
+                wide_motion_lineage=motion_rows, legacy_wide_motion=motion,
+                legacy_wide_projection=projection,
+                callee_behavior_and_current_eye_stp_roles_proved=False)
+
+
+def scan_wide_motion(data):
+    """Связывает установку трёх шагов с циклом вычитания из широких записей."""
+    step = rb'\x2A(..)\xCB\x2C\xCB\x1D\xCB\x2C\xCB\x1D\x7C\xB5\x20\x01\x2C\x22(..)'
+    matches = []
+    for mode, preparation, fetch in (('patched_quarter_steps', rb'\xF5' + step * 3 + rb'\xF1', rb'\x11..'),
+                                     ('direct_steps', b'', rb'\xED\x5B(..)')):
+        setup = rb'\x3E(.)\xB7\xC8' + preparation + rb'\xFD\x21(..)\x08'
+        axes = []
+        for base in (0, 4, 8):
+            lo, hi, upper_lo, upper_hi = (bytes((base + i,)) for i in range(4))
+            axes.append(rb'\xFD\x6E' + lo + rb'\xFD\x66' + hi + fetch + rb'\xCB\x7A\x01\x00\x00'
+                        rb'\x28\x01\x0B\xB7\xED\x52\xFD\x75' + lo + rb'\xFD\x74' + hi
+                        + rb'\xFD\x6E' + upper_lo + rb'\xFD\x66' + upper_hi + rb'\xED\x42'
+                        + rb'\xFD\x75' + upper_lo + rb'\xFD\x74' + upper_hi)
+        pattern = re.compile(setup + b''.join(axes) + rb'\x01\x0C\x00\xFD\x09\x08\x3D\xC2(..)', re.S)
+        for match in pattern.finditer(data):
+            words = [int.from_bytes(value, 'little') for value in match.groups()]
+            if mode == 'patched_quarter_steps':
+                count, sx, px, sy, py, sz, pz, vectors, loop = words
+                patches = [px, py, pz]
+                # Три изменяемых операнда принадлежат тому же циклу.
+                if patches != [loop + 8, loop + 0x30, loop + 0x58]:
+                    continue
+            else:
+                count, vectors, sx, sy, sz, loop = words
+                patches = []
+            start_delta = 0x43 if patches else 8
+            matches.append(dict(offset=match.start(), bytes=len(match[0]), initial_count=count, mode=mode,
+                                step_sources=[sx, sy, sz], patched_words=patches, vector_base=vectors,
+                                runtime_loop=loop, runtime_entry=loop - start_delta))
+    return sorted(matches, key=lambda row: row['offset'])
+
+
+def check_legacy_wide_motion(disk):
+    origin, sp, _ = read_entry(disk, b'SP      C')
+    assert origin == 0x6000
+    legacy, = scan_wide_motion(sp)
+    offset, length, start = (legacy[key] for key in ('offset', 'bytes', 'runtime_entry'))
+    end = start + length
+    relocation = origin + offset - start
+    assert (start, end, relocation) == (0x6891, 0x691F, 0x23D)
+    old_upper = sp[0x6C43 - origin:0x6C5F - origin]
+    assert old_upper == bytes(flat_action()[0x6A34:0x6A50])
+    # Переносится только тело исходного цикла. Операнды SP.C уже содержат рабочие адреса.
+    memory = bytearray(65536)
+    memory[start:end] = sp[offset:offset + length]
+    memory[0xBFFE:0xC000] = b'\xFF\x3F'
+    cpu = Simulator(memory)
+    profiles = 0
+    for count in range(7):
+        for steps in ((0, 0, 0), (4, -5, 1), (-32768, 32767, -1), (1, 2, 3)):
+            memory[start + 1] = count
+            for address, step in zip(legacy['step_sources'], steps, strict=True):
+                memory[address:address + 2] = step.to_bytes(2, 'little', signed=True)
+            base = legacy['vector_base']
+            for index in range(18):
+                address = base + index * 4
+                memory[address:address + 4] = (0 if index % 2 else 0x10000).to_bytes(4, 'little')
+            expected = memory[:]
+            for index in range(count * 3):
+                address = base + index * 4
+                value = int.from_bytes(expected[address:address + 4], 'little') - steps[index % 3]
+                expected[address:address + 4] = (value & 0xFFFFFFFF).to_bytes(4, 'little')
+            cpu.registers[:] = get_registers(dict(PC=start, SP=0xBFFE), None, False)
+            stop = end if count else 0x3FFF
+            for _ in range(600):
+                if cpu.registers[PC] == stop:
+                    break
+                cpu.run()
+            assert cpu.registers[PC] == stop
+            assert cpu.registers[SP] == (0xBFFE if count else 0xC000)
+            assert memory == expected
+            profiles += 1
+    return dict(file='awk5.trd:SP.C', file_offset=offset, runtime_entry=start,
+                runtime_end_exclusive=end, profiles=profiles, direct_signed_step=True,
+                source_word_preserved_when_step_zero=True, wide_stride=12,
+                upper_word_compare=dict(file_address=0x6C43, runtime_address=0x6C43 - relocation,
+                                        current_address=0x6A34, identical_bytes=len(old_upper)),
+                continuation_executed=False)
+
+
+def compare_legacy_wide_projection(disk):
+    origin, sp, _ = read_entry(disk, b'SP      C')
+    assert origin == 0x6000
+    relocation, low_size = 0x23D, 0x1D95
+    assert sp[:relocation].count(bytes.fromhex('3100C0 E5 110060 01951D EDB0')) == 1
+    old = bytearray(bytes(origin) + sp)
+    old[origin:origin + low_size] = sp[relocation:relocation + low_size]
+    current = bytearray(flat_action())
+    old_check, current_check = 0x69FB, 0x6A29
+    length = 69
+    assert old[old_check:old_check + length] == current[current_check:current_check + length]
+    assert old[0x6B03:0x6B08] == bytes.fromhex('CDFB69 3020')
+    assert old[0x6B28:0x6B2F] == bytes.fromhex('FD19 10D7 FDE1 C9')
+    assert current[0x6B3C:0x6B41] == bytes.fromhex('CD296A 302A')
+    assert current[0x6B6B:0x6B75] == bytes.fromhex('D5FDE5C5 FD4603 FD6602')
+    assert current[0x6B16:0x6B22] == bytes.fromhex('3E80 32879B 32889B 32899B 3A')
+
+    def prepare(memory, count, counter, positions):
+        memory[counter] = count
+        memory[0xBFFE:0xC000] = b'\xFF\x3F'
+        for index in range(count):
+            for axis in range(3):
+                address = 0x9B27 + index * 12 + axis * 4 + 2
+                memory[address:address + 2] = positions[axis].to_bytes(2, 'little', signed=True)
+
+    legacy_profiles = current_profiles = 0
+    for count in range(7):
+        for positions in ((60, 0, 0), (0, -61, 0), (0, 0, 60), (0, 0, -61)):
+            legacy_ram = old[:]
+            prepare(legacy_ram, count, 0x6892, positions)
+            legacy_ram[0x9B86:0x9B89] = b'\x12\x34\x56'
+            cpu = Simulator(legacy_ram)
+            cpu.registers[:] = get_registers(dict(PC=0x6AE8, SP=0xBFFE, IY=0x5C3A), None, False)
+            branches = 0
+            for _ in range(380):
+                pc = cpu.registers[PC]
+                if pc == 0x3FFF:
+                    break
+                if pc == 0x6B28:
+                    branches += 1
+                assert pc != 0x6B08
+                cpu.run()
+            assert cpu.registers[PC] == 0x3FFF and cpu.registers[SP] == 0xC000
+            assert legacy_ram[0x9B86:0x9B89] == b'\x12\x34\x56' and branches == count
+            legacy_profiles += 1
+
+            new_ram = current[:]
+            prepare(new_ram, count, 0x688B, positions)
+            cpu = Simulator(new_ram)
+            cpu.registers[:] = get_registers(dict(PC=0x6B16, SP=0xBFFE, IY=0x5C3A), None, False)
+            target = 0x6B6B if count else 0x3FFF
+            for _ in range(120):
+                if cpu.registers[PC] == target:
+                    break
+                cpu.run()
+            assert cpu.registers[PC] == target
+            assert new_ram[0x9B87:0x9B8A] == b'\x80\x80\x80'
+            current_profiles += 1
+    return dict(legacy_loop_entry=0x6AE8, current_loop_entry=0x6B16,
+                identical_predicate_bytes=length, legacy_predicate=old_check, current_predicate=current_check,
+                legacy_far_target=0x6B28, current_far_target=0x6B6B,
+                legacy_completed_profiles=legacy_profiles, current_target_profiles=current_profiles,
+                legacy_published_bytes_preserved=True, current_published_bytes_initialized=True,
+                renderer_and_far_scaling_executed=False)
+
+
 def inspect_space_render_vectors(action):
     archive = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSpace.zip'
     space, metadata = read_space_file(archive)
@@ -290,6 +549,7 @@ def main():
                   archived_step_references=step_references,
                   archived_spawn_chance_references=spawn_chance_references,
                   space_render_vectors=inspect_space_render_vectors(action),
+                  angle_transfer_lineage=inspect_angle_transfer_lineage(original),
                   assembly_executed=False, native_execution=False)
     path = ROOT / 'Tools/Disasm/Reports/ActionArchivedWorkspaceVerification.json'
     path.write_text(json.dumps(result, indent=2) + '\n', 'utf-8')

@@ -158,7 +158,7 @@ def inspect_bank_known_load_routes():
     inventory=inspect_registered_catalogue_indices()
     legacy=inspect_legacy_FDC_source_domain()
     named=inventory['direct_file_load_key_sources']+inventory['shared_file_load_caller_key_sources']
-    assert len(named)==16 and inventory['original_instruction_sites_checked']==50957
+    assert len(named)==16 and inventory['original_instruction_sites_checked']==50959
     assert len(inventory['direct_dispatch_sites'])==28
     bank_slots={row['slot'] for row in direct['banks']}
     assert bank_slots==set(range(33,39))
@@ -175,7 +175,7 @@ def inspect_bank_known_load_routes():
             (ROOT/'Tools/Disasm/Research/CheckArchiveMenuHandoff.py').read_bytes()).hexdigest(),
         direct_sector_report_sha256=hashlib.sha256(
             (reports/'BankDirectSectorDomainsInspection.json').read_bytes()).hexdigest(),
-        original_instructions_checked=50957,registered_direct_TRDOS_dispatches=28,
+        original_instructions_checked=inventory['original_instruction_sites_checked'],registered_direct_TRDOS_dispatches=28,
         named_load_preparations=named,named_load_preparation_count=16,
         named_load_catalogue_slots=sorted({r['catalogue_slot'] for r in named}),
         bank_catalogue_slots=sorted(bank_slots),named_preparations_select_no_BANK=True,
@@ -225,6 +225,53 @@ def basic_buffer_tail_release_provenance(sources,manifest):
         published_copy_provenance_established=True,
         initial_buffer_contents_origin_proved=False,individual_byte_purpose_proved=False,
         later_game_consumers_excluded=False,assembly_executed=False)
+
+
+def inspect_basic_buffer_fragments(disk, source, allocation):
+    """Ищет отдельно участки хвоста, не предполагая исполнимую разметку."""
+    from zipfile import ZipFile
+    from CheckMissionOfferArchivePresence import iter_packed_streams
+
+    patterns = {
+        'repeated_word': re.compile(rb'\x80\xCA(..)\x04\x00\x00\x00\1\x04\x00\x00\x00\x14\x00', re.S),
+        'middle_bytes': re.compile(re.escape(source[0xAA:0xC3])),
+        'short_instruction_shape': re.compile(
+            rb'\x3E.\x31..\xCD..\xCD..\xAF\x01\xF7\xEF\xED\x79\xCD..\x21\x00\x40', re.S),
+    }
+    def scan(data):
+        return {name: [match.start() for match in pattern.finditer(data)]
+                for name, pattern in patterns.items()}
+
+    repeat = bytearray(source[0x90:0xA0])
+    repeat[2:4] = repeat[8:10] = b'\x90\x60'
+    assert scan(repeat)['repeated_word'] == [0]
+    repeat[8] ^= 1
+    assert not scan(repeat)['repeated_word']
+
+    details = []
+    images = [('original.trd', disk)]
+    archive_dir = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
+    for path in sorted(archive_dir.glob('*.zip')):
+        with ZipFile(path) as archive:
+            images.extend((name, archive.read(name)) for name in archive.namelist()
+                          if name.lower().endswith(('.scl', '.trd')))
+    decoded = 0
+    for name, image in images:
+        for offset, codec, data in [(None, None, image), *iter_packed_streams(image)]:
+            decoded += codec is not None
+            hits = scan(data)
+            if any(hits.values()):
+                details.append(dict(member=name, packed_offset=offset, hits=hits))
+    assert (len(images), decoded) == (12, 144)
+    assert details == [
+        dict(member=name, packed_offset=None, hits={
+            'repeated_word': [base + 0x90], 'middle_bytes': [base + 0xAA],
+            'short_instruction_shape': [base + 0xCC],
+        })
+        for name, base in (('original.trd', allocation), ('AWAK_SDC.SCL', 0x191))
+    ], details
+    return dict(images=len(images), decoded_streams=decoded, matches=details,
+                repeated_word_relocation_control_passed=True, instruction_boundaries_proved=False)
 
 
 def main():
@@ -311,7 +358,7 @@ def main():
       ('d3d_authored_reserves',lambda r:r.get('format')=='D3D_AUTHORED_RESERVE',
        'авторские резервы рабочих страниц и записей объектов, обращения за пределами проверенных кадров открыты','Docs/PreviewRenderWorkspace.md'),
       ('object3d_authored_target_tail',lambda r:r.get('format')=='OBJECT3D_AUTHORED_TARGET_TAIL',
-       'хвост исходного TARGET после двух ограничителей, отдельное чтение не установлено','Docs/ActionModelPackets.md'),
+       'хвост после двух ограничителей, читатель заголовка и копировщик не обращаются к нему по исходным указателям','Docs/ActionModelPackets.md'),
       ('control0_authored_dot_buffer_tail',lambda r:r.get('format')=='CONTROL0_AUTHORED_DOT_BUFFER_TAIL',
        'часть исходного DOTB после 35 известных пар, отдельное чтение не установлено','Docs/ControlsBufferPoints.md'),
       ('control0_authored_star_workspace',lambda r:r.get('format') in ('CONTROL0_AUTHORED_TXTR_PAIR','CONTROL0_AUTHORED_SMALL_MASK_TAIL'),
@@ -323,15 +370,15 @@ def main():
       ('action_authored_eye_state',lambda r:r['path']=='Source/Action/Data/ArchivedEyeState.asm',
        'ширина и адреса EYE и STP совпадают с исходным 3DTABS, потребители не установлены','Docs/ActionInputContextData.md'),
       ('action_authored_spawn_chances',lambda r:r['path']=='Source/Action/Data/ArchivedSpawnChances.asm',
-       'хвост PLANDICTAT и поля WERPO доказаны по исходному 3DTABS, потребители не установлены','Docs/ActionQueueParameterPhysicalData.md'),
+       'хвост PLANDICTAT и поля WERPO подтверждены архивом, при наблюдении полёта обнаружены только дисковые записи и чтения операндов STATIONF','Docs/ActionQueueParameterPhysicalData.md'),
       ('lang_authored_assignment_buffer_tail',lambda r:r.get('format')=='LANG_AUTHORED_ASSIGNMENT_BUFFER_TAIL',
        'хвост ARGD, чтения и записи доказаны при вложении от семи уровней, штатный путь с такой глубиной не установлен','Docs/ExpressionStack.md'),
       ('station_authored_job_list',lambda r:r['path']=='Source/Station/Data/ArchivedJobList.asm',
-       'десять записей JLIST с полями из DATA_M и BLOCK2, отдельный потребитель в Awakenv02 не установлен','Docs/StationArchivedJobs.md'),
+       'формат десяти записей JLIST установлен, принятие и расторжение мышью читают отдельное предложение без доступа к списку','Docs/StationArchivedJobs.md'),
       ('station_authored_market_tables',lambda r:r['path'] in ('Source/Station/Data/MarketCategories.asm','Source/Station/Data/MarketRules.asm'),
-       'исходные категории и правила совпадают с DATA_M, генератор пропускает три последние категории и отдельный нулевой байт','Docs/MarketGeneration.md'),
+       'три фиксированные цены дошли до покупки и продажи мышью, потребители семи пропускаемых байтов остаются открытыми','Docs/MarketGeneration.md'),
       ('detached_basic_number',lambda r:r['path']=='Source/Basic/Data/DetachedSectorNumber.asm',
-       'равенство печатного и двоичного целого доказано, исходная команда и потребитель неизвестны','Docs/BasicProgram.md'),
+       'число 15616 встречается за логическим BASIC у четырёх загрузчиков, RUN его не переносит, исходная команда неизвестна','Docs/BasicProgram.md'),
       ('object_stream_extended_tail',lambda r:r.get('format')=='INITIAL_OBJECT_STREAM_EXTENDED_TAIL',
        'запись и чтение хвоста подтверждены с дополнительным пакетом E859, штатный путь его выбора не установлен','Docs/ActionObjectStreamStorage.md'),
       ('detached_spawn_model_pairs',lambda r:r['path']=='Source/Action/Data/DetachedSpawnModelChoices.asm',
@@ -339,7 +386,7 @@ def main():
       ('station_script_fields',lambda r:r['path']=='Source/Station/Data/ScriptFields.asm',
        'проверены байтовые режимы и поиск разделителей, игровые значения записей остаются открытыми','Docs/StationScriptFields.md'),
       ('detached_basic_line_suffix',lambda r:r['path']=='Source/Basic/Data/DetachedLineSuffix.asm',
-       'токен LINE и цифры 20 подтверждены, начало команды и назначение соседнего байта неизвестны','Docs/BasicProgram.md'),
+       'токен LINE и цифры 20 подтверждены, RUN копирует и затирает первый байт, исходная команда неизвестна','Docs/BasicProgram.md'),
       ('basic_first_sector_buffer_tail',lambda r:r.get('format')=='BASIC_FIRST_SECTOR_BUFFER_TAIL',
        'при RUN хвост записан в буфер и вытеснен до входа USR, происхождение исходных байтов неизвестно','Docs/BasicProgram.md'),
       ('station_conditional_rebuild_shift_tail',lambda r:r.get('format')=='INITIAL_STATION_CONDITIONAL_REBUILD_SHIFT_TAIL',
@@ -357,9 +404,11 @@ def main():
       ('station_conditional_popup_shift_tail',lambda r:r.get('format')=='INITIAL_STATION_CONDITIONAL_POPUP_SHIFT_TAIL',
        'чтение подтверждено при удалении последнего из 64 исходных указателей с повторами, штатная достижимость неизвестна','Docs/PopupItems.md'),
       ('station_conditional_long_draw_list_tail',lambda r:r.get('format')=='INITIAL_STATION_CONDITIONAL_LONG_DRAW_LIST_TAIL',
-       '22 байта условного продолжения списка, исходные команды в сохранённой трассе записали все 22 и прочитали первые 20','Docs/UnclassifiedRanges.md'),
+       '1402 байта продолжения списка из 828 указателей, исходные команды записали весь диапазон и прочитали первые 1400 байтов','Docs/UnclassifiedRanges.md'),
       ('station_saved_quantity_alias_pair',lambda r:r.get('format')=='STATION_SAVED_QUANTITY_ALIAS_PAIR',
        'условные чтения второго списка и запись #9904 исходной продажей при индексе 89, самостоятельное авторское назначение открыто','Docs/SavedStateLayout.md'),
+      ('station_conditional_equipment_quantity',lambda r:r.get('format')=='STATION_CONDITIONAL_EQUIPMENT_QUANTITY',
+       'продажа читает #9907 и #9909 при индексах 121 и 123, момент прерывания подготовлен, обычная роль полей открыта','Docs/EquipmentTrade.md'),
       ('action_object_table_alignment',lambda r:r.get('format')=='ACTION_OBJECT_TABLE_ALIGNMENT',
        'выравнивание подтверждено макросом ADRXX00 и тремя машинными версиями, косвенные обращения в игре остаются открытыми','Docs/ActionObjectPointers.md'))
     covered = []
@@ -381,6 +430,46 @@ def main():
         groups.append(dict(name=name,physical_bytes=sum(r['length'] for r in rows),ranges=len(rows),
             original_disk_ranges=physical_ranges,
             source_paths=[r['path'] for r in rows],limit=limit,document=doc,all_game_consumers_and_writers_proved=False))
+        if name == 'station_conditional_equipment_quantity':
+            proof_bytes = (reports/'EquipmentSavedTailVerification.json').read_bytes()
+            trace = json.loads(proof_bytes)
+            assert trace['passed'] and trace['original_disk_sha256'] == manifest['sha256']
+            assert trace['producer_sha256'] == hashlib.sha256((ROOT/'Tools/Disasm/Research/CheckEquipmentSavedTail.py').read_bytes()).hexdigest()
+            assert len(rows) == len(trace['copies']) == 14
+            for row, copy, item in zip(rows, trace['copies'], physical_ranges, strict=True):
+                assert (row['slot'], row['offset'], item['disk_offset']) == (copy['slot'], copy['offset'], copy['disk_offset'])
+                assert row['origin'] == (copy['station_address'] if row['slot'] == 4 else copy['offset'])
+                assert row['path'].endswith(f"/ConditionalEquipment{copy['index']}.bin")
+            sales = [x for x in trace['profiles'] if x['event'] == 6 and x['pointer_leaves']]
+            assert [(x['index'], x['message'], x['accesses']) for x in sales] == [
+                (index, 9, [['read', 0xC1DC, 0x16, 0x988E+index, 0]]) for index in (121, 123)]
+            assert not any(x['accesses'] for x in trace['profiles'] if not x['pointer_leaves'])
+            groups[-1]['equipment_proof_sha256'] = hashlib.sha256(proof_bytes).hexdigest()
+        if name == 'station_conditional_long_draw_list_tail':
+            trace = json.loads((reports/'StationLongDrawListVerification.json').read_bytes())
+            assert trace['passed'] and trace['original_disk_sha256'] == manifest['sha256']
+            assert trace['written_extent'] == [0xF4DE, 0xFA58] and trace['read_extent'] == [0xF4DE, 0xFA56]
+            assert len(rows) == 1 and rows[0]['offset'] == 0x94DE and rows[0]['slot'] == 4
+            assert rows[0]['sha256'] == trace['original_bytes_sha256']
+            groups[-1]['observed_list_count'] = trace['final_list_count']
+        if name == 'allocated_sector_suffixes':
+            from AllocatedSectorSuffixResources import inspect_mirror_sector_boundaries
+            from InspectAllocatedSectorSuffixes import (
+                inspect_datas_source_suffix, inspect_final_fill_suffix,
+                inspect_shared_catalogue_suffixes, inspect_threed_copy_ancestor, inspect_threed_zero_suffix,
+            )
+            entries = {row['slot']: row for row in manifest['entries']}
+            groups[-1]['same_file_sector_boundaries'] = inspect_mirror_sector_boundaries(disk, sources, entries)
+            groups[-1]['datas_source_suffix'] = inspect_datas_source_suffix(disk, entries[18], sources[18][0x1C2D:0x1D00])
+            groups[-1]['threed_zero_suffix'] = inspect_threed_zero_suffix(disk, entries[19], sources[19])
+            groups[-1]['threed_zero_suffix']['copy_ancestor'] = inspect_threed_copy_ancestor(disk, entries[17])
+            groups[-1]['final_fill_suffix'] = inspect_final_fill_suffix(disk, entries[29], sources[29])
+            shared = inspect_shared_catalogue_suffixes(disk, entries, sources[39][0xC04:0xD00])
+            for slot, sector in zip(range(39, 44), shared['sectors'][:5], strict=True):
+                stored = next(row for row in physical_ranges if row['slot'] == slot)
+                assert stored['disk_offset'] == sector['original_sector_offset'] + sector['catalogue_suffix_offset']
+                assert stored['bytes'] == sector['shared_catalogue_bytes']
+            groups[-1]['shared_catalogue_suffixes'] = shared
         # Привязка группы к совпавшим файлам релиза без объявления её достижимой из Awaken.
         slots=sorted({r['slot'] for r in rows})
         if all(slot in archive_members for slot in slots):
@@ -391,6 +480,101 @@ def main():
                 ranges_within_matched_physical_allocations=True,
                 proves_active_Awaken_entry=False,
                 proves_every_consumer_or_writer=False)
+        if name == 'object3d_authored_target_tail':
+            proof_path = reports/'Object3DArchivedTargetVerification.json'
+            proof_bytes = proof_path.read_bytes()
+            proof = json.loads(proof_bytes)
+            assert proof['passed'] and proof['original_object3d_sha256'] == entries[24]['payload_sha256']
+            assert len(rows) == 1 and rows[0]['offset'] == proof['tail_start'] - 0xC000
+            assert rows[0]['length'] == proof['tail_bytes'] == 4
+            trace = proof['original_pointer_reader_trace']
+            assert trace['physical_bank'] == 4 and trace['CPU_calls'] == 256 and trace['tail_reads'] == 0
+            groups[-1]['original_pointer_reader_scope'] = dict(report=proof_path.relative_to(ROOT).as_posix(),
+                report_sha256=hashlib.sha256(proof_bytes).hexdigest(),
+                original_even_pointers=trace['original_even_pointer_count'], CPU_calls=trace['CPU_calls'],
+                tail_reads=trace['tail_reads'], other_readers_excluded=False)
+        if name == 'action_authored_spawn_chances':
+            proof_path = reports/'ArchivedSpawnChanceFlightInspection.json'
+            proof_bytes = proof_path.read_bytes()
+            proof = json.loads(proof_bytes)
+            assert proof['passed'] and proof['original_disk_sha256'] == manifest['sha256']
+            assert len(rows) == 1 and (rows[0]['slot'], rows[0]['offset'], rows[0]['length']) == (17, 0x3BB3, 10)
+            assert proof['physical_bank'] == 2 and proof['tail_range'] == [0x9BB3, 0x9BBD]
+            assert bytes.fromhex(proof['station_overlay_bytes']) == sources[4][0x3BB3:0x3BBD]
+            reads = [row for row in proof['tail_accesses'] if row['operation'] == 'read']
+            writes = [row for row in proof['tail_accesses'] if row['operation'] == 'write']
+            assert {row['PC'] for row in reads} == {0x9BB3, 0x9BB7, 0x9BBA}
+            assert {row['PC'] for row in writes} == {0x3FEC}
+            groups[-1]['observed_flight_usage'] = dict(report=proof_path.relative_to(ROOT).as_posix(),
+                report_sha256=hashlib.sha256(proof_bytes).hexdigest(), docking_frame=proof['docking_frame'],
+                trdos_writes=sum(row['count'] for row in writes),
+                station_operand_reads=sum(row['count'] for row in reads), other_paths_excluded=False)
+        if name == 'station_authored_job_list':
+            proof_path = reports/'MissionMouseArchivedJobsVerification.json'
+            proof_bytes = proof_path.read_bytes()
+            proof = json.loads(proof_bytes)
+            assert proof['passed'] and proof['original_disk_sha256'] == manifest['sha256']
+            assert len(rows) == 1 and (rows[0]['slot'], rows[0]['offset'], rows[0]['length']) == (4, 0x3762, 160)
+            assert proof['physical_bank'] == 2 and proof['jlist_range'] == [0x9762, 0x9802]
+            assert proof['original_jlist_sha256'] == hashlib.sha256(sources[4][0x3762:0x3802]).hexdigest()
+            assert proof['jlist_reads'] == proof['jlist_writes'] == 0
+            assert len(proof['frames']) == 22 and proof['observer_controls']['wrong_upper_banks_excluded']
+            groups[-1]['mission_mouse_usage'] = dict(report=proof_path.relative_to(ROOT).as_posix(),
+                report_sha256=hashlib.sha256(proof_bytes).hexdigest(), mouse_frames=len(proof['frames']),
+                separate_offer_reads=sum(row['count'] for row in proof['original_offer_reads']),
+                jlist_reads=proof['jlist_reads'], jlist_writes=proof['jlist_writes'], other_paths_excluded=False)
+        if name == 'station_authored_market_tables':
+            proof_path = reports/'SpecialMarketMouseVerification.json'
+            proof_bytes = proof_path.read_bytes()
+            proof = json.loads(proof_bytes)
+            assert proof['passed'] and proof['original_disk_sha256'] == manifest['sha256']
+            assert len(rows) == 2 and all(row['slot'] == 4 for row in rows)
+            assert sorted((row['offset'], row['length']) for row in rows) == [(0x34DC, 30), (0x3518, 61)]
+            prices = list(sources[4][0x354E:0x3554:2])
+            for key in ('purchases', 'sales'):
+                assert [row['index'] for row in proof[key]] == [27, 28, 29]
+                assert [row['price'] for row in proof[key]] == prices
+            assert proof['input_ports_only'] and proof['skipped_rule_accesses'] == 0
+            assert proof['skipped_rule_addresses'] == [0x94F7, 0x94F8, 0x94F9, 0x954F, 0x9551, 0x9553, 0x9554]
+            groups[-1]['special_price_usage'] = dict(report=proof_path.relative_to(ROOT).as_posix(),
+                report_sha256=hashlib.sha256(proof_bytes).hexdigest(), mouse_frames=len(proof['frames']),
+                prices=prices, successful_purchases=len(proof['purchases']), successful_sales=len(proof['sales']),
+                observed_untouched_rule_addresses=proof['skipped_rule_addresses'], other_paths_excluded=False)
+        if name in ('detached_basic_number', 'detached_basic_line_suffix'):
+            proof_path = reports/'DetachedBasicNumberInspection.json'
+            proof_bytes = proof_path.read_bytes()
+            proof = json.loads(proof_bytes)
+            assert proof['passed'] and proof['original_disk_sha256'] == manifest['sha256']
+            evidence_key = 'number_matches' if name == 'detached_basic_number' else 'line_suffix_matches'
+            matches = proof[evidence_key]
+            assert len(rows) == 1 and rows[0]['slot'] == 3
+            assert sum(row['image'] == 'Awakenv02.trd' and row['slot'] == 3 and
+                       row['offset'] == physical_ranges[0]['disk_offset'] for row in matches) == 1
+            groups[-1]['literal_match_scope'] = dict(report=proof_path.relative_to(ROOT).as_posix(),
+                report_sha256=hashlib.sha256(proof_bytes).hexdigest(), physical_images=proof['physical_images'],
+                pattern_bytes=12 if name == 'detached_basic_number' else 8,
+                matches=matches, original_line_and_command_established=False)
+            start, length = rows[0]['offset'], rows[0]['length']
+            covered_start = max(start, buffer_tail['file_offsets'][0])
+            covered_end = start + length
+            assert buffer_tail['file_offsets'][0] <= covered_start < covered_end <= buffer_tail['file_offsets'][1]
+            groups[-1]['bootstrap_scope'] = dict(file_range_overwritten_before_USR=[covered_start, covered_end],
+                original_values_read_before_overwrite=False, original_USR_entry=basic_run['actual_basic_usr_entry'],
+                later_consumers_excluded=False)
+            if name == 'detached_basic_line_suffix':
+                trace_path = reports/'AwakenBasicDetachedByteInspection.json'
+                trace_bytes = trace_path.read_bytes()
+                trace = json.loads(trace_bytes)
+                assert trace['passed'] and trace['original_disk_sha256'] == manifest['sha256']
+                assert trace['file_offset'] == start == 0x7B and trace['value_at_usr'] == 0
+                assert covered_start == start + 1
+                groups[-1]['bootstrap_scope']['copied_first_byte'] = dict(
+                    file_offset=start, staged_address=trace['staged_address'],
+                    relocated_address=trace['final_basic_relative_address'], value_at_usr=trace['value_at_usr'],
+                    report=trace_path.relative_to(ROOT).as_posix(),
+                    report_sha256=hashlib.sha256(trace_bytes).hexdigest())
+            else:
+                assert covered_start == start == 0x84 and length == 12
         if name=='basic_first_sector_buffer_tail':
             # Привязка 112 байтов ресурса к полному наблюдаемому диапазону исходного RUN, не только к числу записей.
             assert len(rows)==1 and rows[0]['slot']==3 and rows[0]['offset']==0x90 and rows[0]['length']==112
@@ -407,7 +591,9 @@ def main():
                 later_disk_sector_reads_excluded=False,source_bytes_provenance_established=False,
                 whole_game_unusedness_proved=False,native_execution=False)
             groups[-1]['published_copy_provenance']=basic_buffer_tail_release_provenance(sources,manifest)
-    assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,22,14,67]
+            groups[-1]['independent_fragment_search'] = inspect_basic_buffer_fragments(
+                disk, sources[3], allocations[3][0])
+    assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,1402,14,14,67]
     unclassified = [row for row in sm if row['kind'] == 'unclassified']
     all_ranges = covered.copy()
     for row in unclassified:

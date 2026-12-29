@@ -55,6 +55,38 @@ def add_literal_contexts(result):
     result['unresolved_literal_candidates'] = counts['unresolved']
 
 
+def inspect_saved_range_copies(ranges, disk, disk_entries):
+    station, save_slots = disk_entries[4], range(11, 17)
+    assert station['name'] == 'STATIONF'
+    station_base = 0x383B
+    saved_size = 512
+    counterparts = {(row['slot'], row['offset']): row for row in ranges}
+    records = []
+    for save_offset in (0xCC, 0xCE):
+        copies = []
+        for slot, offset in [(4, station_base + save_offset), *((slot, save_offset) for slot in save_slots)]:
+            row = counterparts[slot, offset]
+            entry = disk_entries[slot]
+            assert row['length'] == 1 and row['original_disk_offset'] == entry['offset'] + offset
+            assert disk[row['original_disk_offset']] == 0
+            copies.append(dict(slot=slot, file=entry['name'], file_offset=offset,
+                               disk_offset=row['original_disk_offset']))
+        records.append(dict(save_offset=save_offset, station_address=0x6000 + station_base + save_offset,
+                            original_byte=0, copies=copies))
+    station_state = disk[station['offset'] + station_base:station['offset'] + station_base + saved_size]
+    for slot in save_slots:
+        entry = disk_entries[slot]
+        assert entry['length'] == saved_size
+        data = disk[entry['offset']:entry['offset'] + saved_size]
+        if entry['name'] == 'SAVE5':
+            assert data == bytes(saved_size)
+        else:
+            assert [index for index, (left, right) in enumerate(zip(station_state, data, strict=True))
+                    if left != right] == [3]
+    return dict(records=records, physical_ranges=sum(len(row['copies']) for row in records),
+                station_save_layout_offset=station_base, original_field_consumers_proved=False)
+
+
 def document_text(result):
     lines=['# Оставшиеся физические диапазоны','',
         'Это список текущих неизвестных, не результат их смысловой классификации. Числовое совпадение внутри той же зарегистрированной области даёт только кандидата обращения. Константа может не быть адресом, возможны другие банки и косвенные обращения. Отсутствие кандидатов не означает неиспользуемость.','',
@@ -66,12 +98,14 @@ def document_text(result):
     if 'byte_contents' in result:
         contents = result['byte_contents']
         lines.extend(('', '## Фактическое заполнение неизвестных диапазонов', '',
-            f"Полностью нулевых диапазонов {contents['all_zero_ranges']}, они занимают {contents['all_zero_range_bytes']} байтов. "
-            f"Ещё {contents['ranges_containing_nonzero_bytes']} диапазонов занимают {contents['mixed_or_nonzero_range_bytes']} байта, "
-            f"из которых {contents['nonzero_bytes']} ненулевых и {contents['zero_bytes_in_nonzero_ranges']} нулевых.", '',
+            (f"Во всех {contents['all_zero_ranges']} диапазонах исходные байты нулевые. Общий размер в байтах {contents['all_zero_range_bytes']}."
+             if not contents['ranges_containing_nonzero_bytes'] else
+             f"Полностью нулевых диапазонов {contents['all_zero_ranges']}, объём в байтах {contents['all_zero_range_bytes']}. "
+             f"Диапазонов с ненулевыми байтами {contents['ranges_containing_nonzero_bytes']}, "
+             f"ненулевых байтов {contents['nonzero_bytes']}, нулевых {contents['zero_bytes_in_nonzero_ranges']}."), '',
             'Каждый ресурс сверяется не только с SHA256 разметки, но и непосредственно с оригинальным TRD по физическому смещению записи каталога. '
             'Поле nonzero_file_bytes реестра перечисляет файловое смещение и значение каждого ненулевого байта. '
-            'Одинаковые байты разных SAVE учитываются отдельно, поскольку это разные физические диапазоны.', '',
+            'Условные количества в STATIONF и SAVE проверяются отдельно в [разборе оснащения](EquipmentTrade.md#чтение-за-границей-оснащения).', '',
             'Нулевое заполнение не доказывает резерв, выравнивание, отсутствие чтений либо возможность удаления. '
             'Классификация всех перечисленных диапазонов остаётся неизвестной. '
             'Кроме них сохраняются открытые игровые связи уже распознанных форматов, '
@@ -401,9 +435,22 @@ def main():
         catalog=original[resource['slot']*16:(resource['slot']+1)*16]
         file_disk_offset=(catalog[15]*16+catalog[14])*256
         assert file_disk_offset==disk_entries[resource['slot']]['offset']
+        logical_length=int.from_bytes(catalog[11:13],'little')
+        assert logical_length==disk_entries[resource['slot']]['length']
         assert 0<=resource['offset'] and resource['offset']+len(blob)<=catalog[13]*256
         disk_offset=file_disk_offset+resource['offset']
         assert blob==original[disk_offset:disk_offset+len(blob)]
+        logical_bytes=max(0,min(len(blob),logical_length-resource['offset']))
+        first_sector=disk_offset//256
+        last_sector=(disk_offset+len(blob)-1)//256
+        sectors=[]
+        for physical_sector in range(first_sector,last_sector+1):
+            sector_start=physical_sector*256
+            first=max(disk_offset,sector_start)
+            end=min(disk_offset+len(blob),sector_start+256)
+            sectors.append(dict(track=physical_sector//16,sector=physical_sector%16+1,
+                                byte_offset=first-sector_start,length=end-first))
+        assert sum(sector['length'] for sector in sectors)==len(blob)
         nonzero=[dict(file_offset=resource['offset']+index,value=value)
                  for index,value in enumerate(blob) if value]
         contexts=[];references=[]
@@ -429,6 +476,8 @@ def main():
         ranges.append(dict(resource,runtime_contexts=contexts,candidate_literal_references=references,
             candidate_reference_count=len(references),semantic_purpose_proved=False,
             original_disk_offset=disk_offset,original_disk_bytes_matched=True,
+            catalogue_logical_length=logical_length,logical_file_bytes=logical_bytes,
+            allocated_suffix_bytes=len(blob)-logical_bytes,original_sector_slices=sectors,
             all_bytes_zero=not nonzero,nonzero_byte_count=len(nonzero),nonzero_file_bytes=nonzero))
     assert sum(r['length'] for r in ranges)==inventory['physical_bytes_by_kind']['unclassified']
     assert len(ranges)==inventory['ranges_by_kind']['unclassified']
@@ -453,8 +502,21 @@ def main():
         zero_fill_does_not_prove_unused=True,semantic_classification_changed=False)
     result['object_table_alignment_classified'] = any(
         row.get('format') == 'ACTION_OBJECT_TABLE_ALIGNMENT' for row in source_map)
+    result['catalogue_storage'] = dict(logical_file_bytes=sum(row['logical_file_bytes'] for row in ranges),
+        allocated_suffix_bytes=sum(row['allocated_suffix_bytes'] for row in ranges),
+        distinct_sectors=len({(sector['track'],sector['sector']) for row in ranges
+                              for sector in row['original_sector_slices']}),
+        reported_sector_numbers_one_based=True)
     result['action_tail_contiguous_copy_destinations'] = action_tail_contiguous_copy_destinations(
         flow,original,disk_entries,ranges,(reports/'FlightBlockWritesInspection.json').read_bytes())
+    # Сверка копий с исходным образом остаётся обязательной и после переноса в условные количества.
+    saved = [dict(row, original_disk_offset=disk_entries[row['slot']]['offset'] + row['offset'])
+             for row in source_map if row.get('format') == 'STATION_CONDITIONAL_EQUIPMENT_QUANTITY']
+    if saved:
+        assert len(saved) == 14 and not any(row['slot'] in range(11, 17) for row in ranges)
+        result['classified_equipment_copies'] = inspect_saved_range_copies(saved, original, disk_entries)
+    else:
+        result['saved_range_copies'] = inspect_saved_range_copies(ranges, original, disk_entries)
     add_literal_contexts(result)
     if args.inspect_json:
         print(json.dumps(result,ensure_ascii=False,indent=2))
@@ -866,7 +928,7 @@ def inspect_control_message_pointer_sources():
             start=entries[row['slot']]['offset']+row['offset']
             assert disk[start:start+len(raw)]==raw
             checked+=1
-    assert checked==50957
+    assert checked==50959
     # Проверка сохранения DE до CALL производителя, OUT требует снятой блокировки страниц.
     action=code['Action']
     for pc,raw in {0x6040:'f5',0x6041:'c5',0x6042:'e5',0x6043:'3e11',0x6045:'cd1bab',

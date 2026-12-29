@@ -3,6 +3,7 @@
 Документация: ../../../Docs/ActionNewsOrdersAndJumpCost.md#исполняемая-доставка-в-statc
 """
 from hashlib import sha256
+from itertools import product
 import json
 import re
 from zipfile import ZipFile
@@ -13,7 +14,7 @@ from CheckMissionOfferArchivePresence import iter_packed_streams
 from CheckScreenUpdate import put
 from CheckStationFlightCycle import DISK, ROOT, payload, run_to
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import B, C, F, H, L, PC, SP, get_registers
+from skoolkit.simutils import A, B, C, F, H, IXh, IXl, L, PC, SP, get_registers
 
 
 ORIGIN, PACKED = 0x6A00, 0x1C836
@@ -355,6 +356,27 @@ def check_delivery_map(original):
 
 
 def inspect_delivery_machine_forms(expiry_pattern):
+    # Оба рисователя строки выводят четыре цифры дней из +5 и +4,
+    # двоеточие и две старшие цифры меньшей части срока из +7.
+    high_digit = rb'\xE6\xF0\x0F\x0F\x0F\x0F\xC6\x30'
+    low_digit = rb'\xE6\x0F\xC6\x30'
+    print_digit = rb'\xCD(?P=digit_printer)'
+    order_row = (
+        rb'\xDD\x7E\x00\x3C\xC8\xC5\x3D\x5F\xDD\x56\x01\xED\x53..'
+        rb'\xDD\x6E\x02\xDD\x66\x03\x22..\xCD..\x21..\xCD..'
+        rb'\x3E\x0B\x32(?P<column>..)\xDD\x7E\x0F\x3D\x28\x07\xF5\xCD..'
+        rb'\xF1\x18\xF6\xCD..\x3E\x13\x32(?P=column)\xDD\x7E\x0E\xCD..'
+        rb'\x3E\x17\x32(?P=column)\xDD\x7E\x05' + high_digit + rb'\xCD(?P<digit_printer>..)'
+        rb'\xDD\x7E\x05' + low_digit + print_digit
+        + rb'\xDD\x7E\x04' + high_digit + print_digit
+        + rb'\xDD\x7E\x04' + low_digit + print_digit
+        + rb'\x3E\x3A' + print_digit
+        + rb'\xDD\x7E\x07' + high_digit + print_digit
+        + rb'\xDD\x7E\x07' + low_digit + print_digit
+        + rb'\x3E\x1F\x32(?P=column)\xDD\x6E\x0C\xDD\x66\x0D\xCD..'
+        rb'\x3E\x02\x32(?P=column)\x3A(?P<row>..)\x3C\x32(?P=row)'
+        rb'\x01\x10\x00\xDD\x09\xC1\xC9'
+    )
     patterns = {
         'accepted_deadline': expiry_pattern,
         'proposal_deadline': re.compile(
@@ -365,7 +387,17 @@ def inspect_delivery_machine_forms(expiry_pattern):
         'accept_record': re.compile(
             rb'\xEB\x06\x00\x21..\x09\xE5\xDD\xE1\x3A..\xDD\x86\x0E\x4F\x3A..'
             rb'\xB9\x38.\x01\x10\x00\xED\xB0\xDD\x36\x05\x00\xDD\x36\x00\xFF', re.S),
+        'map_marker_loop': re.compile(
+            rb'\x06\x04\xDD\x21..\xC5\xE5\xD5\xDD\xE5\xDD\x7E\x00\x3C\xC4..'
+            rb'\xDD\xE1\x11\x10\x00\xDD\x19\xD1\xE1\xC1\x10.\xC9', re.S),
+        'order_row': re.compile(order_row, re.S),
     }
+    station_forms = dict(accepted_deadline=[0x8222 - ORIGIN], proposal_deadline=[0x9E31 - ORIGIN],
+                         creation_timestamp=[0x9F77 - ORIGIN], accept_record=[0x9E85 - ORIGIN],
+                         order_row=[0x9EC3 - ORIGIN])
+    map_origin = 0xC000
+    map_forms = dict(map_marker_loop=[0xDB05 - map_origin], order_row=[0xF519 - map_origin])
+    empty_forms = dict.fromkeys(patterns, [])
     images = [('original.trd', DISK)]
     directory = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
     for path in sorted(directory.glob('*.zip')):
@@ -384,12 +416,165 @@ def inspect_delivery_machine_forms(expiry_pattern):
         sources.append(dict(file=name, sha256=sha256(image).hexdigest(),
                             decoded_streams=len(streams), matches=matches))
     assert len(sources) == 12 and sum(row['decoded_streams'] for row in sources) == 144
-    expected = dict(accepted_deadline=[0x8222 - ORIGIN], proposal_deadline=[0x9E31 - ORIGIN],
-                    creation_timestamp=[0x9F77 - ORIGIN], accept_record=[0x9E85 - ORIGIN])
-    assert [(row['file'], row['matches']) for row in sources if row['matches']] == [
-        ('AWAKEN_D.SCL', [dict(packed_offset=PACKED, codec='HR', forms=expected)])]
-    return dict(sources=sources, absolute_addresses_and_branch_displacements_variable=True,
+    found = [(row['file'], row['matches']) for row in sources if row['matches']]
+    assert found == [
+        ('AWAKEN_D.SCL', [
+            dict(packed_offset=PACKED, codec='HR', forms=empty_forms | station_forms),
+            dict(packed_offset=0x2C633, codec='HR', forms=empty_forms | map_forms),
+        ]),
+        ('CITY53.SCL', [dict(packed_offset=0x3D8EE, codec='HR', forms=empty_forms | map_forms)]),
+    ], found
+    return dict(sources=sources, order_row_bytes=0x9F77 - 0x9EC3,
+                fixed_local_order_row_displacements=True,
+                absolute_addresses_and_branch_displacements_variable=True,
                 alternative_machine_implementations_excluded=False)
+
+
+def check_display_loop(memory, loop, row_entry, records, key_words, cursor, calls):
+    """Исполняет обход до выхода из цикла с наблюдателями внешних вызовов."""
+    column, row = cursor
+    digit_output, weight_output, payment_output, planet_step, keys_output, *other_calls = calls
+    stubs = set(calls)
+    payloads = (
+        bytes.fromhex('38 4B 52 24 34 12 45 67 89 90 99 23 17 03 05 01'),
+        bytes.fromhex('39 4B 53 24 78 56 81 23 90 89 99 24 15 00 03 02'),
+        bytes.fromhex('3A 4B 54 24 90 78 99 01 11 22 99 25 03 00 02 03'),
+        bytes.fromhex('3B 4B 55 24 01 90 67 45 33 44 99 26 89 00 04 01'),
+    )
+    initial = bytes(memory)
+    cpu = Simulator(memory)
+    final_pc = loop + 13
+    assert memory[loop:final_pc] == (
+        b'\xDD\x21' + records.to_bytes(2, 'little') + b'\x06\x04\xC5\xCD'
+        + row_entry.to_bytes(2, 'little') + b'\xC1\x10\xF9')
+    scenarios = []
+    for occupied in range(16):
+        memory[:] = initial
+        for index, record in enumerate(payloads):
+            address = records + 16 * index
+            memory[address:address + 16] = record if occupied & (1 << index) else b'\xFF' + bytes(15)
+        memory[row] = 0
+        cpu.registers[:] = get_registers(dict(PC=loop, SP=0x5FFE), None, False)
+        reg = cpu.registers
+        entries = []
+        output = []
+        for _ in range(800):
+            pc = reg[PC]
+            if pc == final_pc:
+                break
+            if pc == row_entry:
+                entries.append((reg[IXh] << 8 | reg[IXl]) - records)
+            if pc in stubs:
+                if pc == keys_output:
+                    output.append(('key', *(bytes(memory[key:key + 2]).hex() for key in key_words)))
+                elif pc == planet_step:
+                    output.append(('planet_step', memory[column]))
+                elif pc == digit_output:
+                    output.append(('digit', chr(reg[A]), memory[column]))
+                elif pc == weight_output:
+                    output.append(('weight', reg[A], memory[column]))
+                elif pc == payment_output:
+                    output.append(('payment', reg[H] << 8 | reg[L], memory[column]))
+                else:
+                    assert pc in other_calls
+                sp = reg[SP]
+                reg[PC] = int.from_bytes(memory[sp:sp + 2], 'little')
+                reg[SP] += 2
+                continue
+            cpu.run()
+        else:
+            raise AssertionError((hex(loop), occupied, hex(reg[PC])))
+        first_empty = next((index for index in range(4) if not occupied & (1 << index)), 4)
+        expected_output = []
+        for record in payloads[:first_empty]:
+            printed_term = f'{record[5]:02X}{record[4]:02X}:{record[7]:02X}'
+            expected_output.extend([
+                ('key', record[:2].hex(), record[2:4].hex()),
+                *[('planet_step', 11)] * (record[15] - 1),
+                ('weight', record[14], 19),
+                *(('digit', digit, 23) for digit in printed_term),
+                ('payment', int.from_bytes(record[12:14], 'little'), 31),
+            ])
+        assert entries == [16 * min(index, first_empty) for index in range(4)]
+        assert output == expected_output and memory[row] == first_empty
+        assert reg[SP] == 0x5FFE and (reg[IXh] << 8 | reg[IXl]) == records + 16 * first_empty
+        scenarios.append(dict(occupied_mask=occupied, entry_offsets=entries, rows_displayed=first_empty,
+                              output_events=len(output)))
+    return dict(loop=loop, handler=row_entry, modelled_call_targets=sorted(stubs),
+                renderer_executed=False, all_occupied_output=output, scenarios=scenarios)
+
+
+def check_offer_sector_domain(original):
+    """Проверяет выбор сектора до отдельного поиска планеты в STAT.C."""
+    def sector_code(high, low):
+        if 0x4A <= high < 0x4E and 0x36 <= low < 0x3A:
+            return 0
+        if 0x47 <= high < 0x4A and 0x34 <= low < 0x38:
+            return 1
+        if 0x47 <= high < 0x4A and 0x38 <= low < 0x3B:
+            return 2
+        return 3
+
+    classifier = bytes(original[0xD92A:0xD96B])
+    assert len(classifier) == 65
+    assert classifier == payload(7)[0x2779:0x27BA] == payload(17)[0x1068:0x10A9]
+    names_raw = payload(4)[0x90B2:0x90FD]
+    assert len(names_raw) == 75 and names_raw.startswith(b'\n') and names_raw.endswith(b'\n')
+    names = names_raw[1:-1].decode('cp866').split('\n')
+    assert names == ['Федерация Галактики', 'Конфедерация Первых', 'Содружество Миров', 'Свободные Земли']
+    memory = bytearray(original)
+    stack = 0x5FFE
+    memory[stack:stack + 2] = bytes.fromhex('ff3f')
+    cpu = Simulator(memory)
+    initial = get_registers(dict(SP=stack, IX=AVAILABLE), None, False)
+    valid = set()
+    for high, low in product(range(256), repeat=2):
+        cpu.registers[:] = initial
+        cpu.registers[H], cpu.registers[L] = high, low
+        cpu.run(start=0xD92A, stop=0x3FFF)
+        code = sector_code(high, low)
+        assert (cpu.registers[A], cpu.registers[H], cpu.registers[L]) == (code, high, low)
+        if code != 3:
+            valid.add((high, low))
+    assert len(valid) == 37
+
+    offsets = ((0, 0), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1))
+    selected_sectors = set()
+    fallback_choices = 0
+    for (high, low), nibble in product(sorted(valid), range(16)):
+        memory[0xBA53:0xBA55] = bytes((low, high))
+        cpu.registers[:] = initial
+        cpu.registers[H], cpu.registers[L] = nibble, 0x81
+        cpu.run(start=0x9F8E, stop=0xA000)
+        assert cpu.registers[SP] == stack
+        first = nibble if nibble < 9 else nibble - 9
+        for index in range(first, -1, -1):
+            delta_high, delta_low = offsets[index]
+            expected = high + delta_high, low + delta_low
+            if expected in valid:
+                break
+        assert (cpu.registers[H], cpu.registers[L]) == expected
+        fallback_choices += index != first
+        selected_sectors.add(expected)
+    assert selected_sectors == valid
+
+    # Проверяем запись выбранного слова отдельно от вычисления планеты и тарифа.
+    assert memory[0xA0CE:0xA0DA] == bytes.fromhex('DD7300 DD7201 DD7102 DD7003')
+    for high, low in sorted(selected_sectors):
+        cpu.registers[:] = get_registers(dict(SP=stack, IX=AVAILABLE, DE=high << 8 | low, BC=0x1234), None, False)
+        cpu.run(start=0xA0CE, stop=0xA0DA)
+        assert memory[AVAILABLE:AVAILABLE + 4] == bytes((low, high, 0x34, 0x12))
+    return dict(sector_classification_cases=65536, accepted_center_sectors=len(valid),
+                matching_current_classifiers=[dict(slot=7, offset=0x2779, address=0xE779),
+                                             dict(slot=17, offset=0x1068, address=0x6E2B)],
+                original_classifier_sha256=sha256(classifier).hexdigest(), classifier_bytes=len(classifier),
+                current_MAP_political_label_names=names,
+                sector_selector_cases=len(valid) * 16, fallback_choices=fallback_choices,
+                destination_word_store_cases=len(selected_sectors),
+                destination_low_byte_values=sorted({lo for _, lo in selected_sectors}),
+                distinct_from_empty_marker_FF_for_valid_centers=True,
+                authored_valid_center_required=True, full_generator_in_this_check=False,
+                current_ACTION_record_roles_proved=False)
 
 
 def verify():
@@ -546,6 +731,16 @@ def verify():
                 assert memory[ACCEPTED:ACCEPTED + 64] == expected_orders
                 assert memory[offer:offer + 16] == expected_offer and cpu.registers[SP] == 0x5FFE
                 acceptance_cases += 1
+    with ZipFile(archive_path) as archive:
+        bank = unpack(archive.read('AWAKEN_D.SCL'), 0x2C633)
+    bank_memory = bytearray(0x10000)
+    bank_memory[0xC000:0xC000 + len(bank)] = bank
+    row_displays = [
+        check_display_loop(original[:], 0x9DF0, 0x9EC3, ACCEPTED, (0xE6FB, 0xE6F8), (0xAF0C, 0xAF0D),
+                           (0xAF0A, 0xB330, 0xB289, 0xE6F7, 0xE0C4, 0xB26A, 0xDA85)),
+        check_display_loop(bank_memory, 0xC9CE, 0xF519, 0xC08B, (0xDF43, 0xDF40), (0xDC03, 0xDC04),
+                           (0xDC01, 0xF392, 0xF5CD, 0xDF3F, 0xD685, 0xF373, 0xD061)),
+    ]
     return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
                 scl_sha256=sha256(scl).hexdigest(), STAT_C_sha256=sha256(data).hexdigest(),
                 packed_offset=PACKED, origin=ORIGIN, accepted_start=ACCEPTED, available_start=AVAILABLE,
@@ -553,11 +748,13 @@ def verify():
                 instruction_spans={hex(pc): raw for pc, raw in spans.items()},
                 expiry_machine_pattern_found_in_STAT_C_only_relative_to_raw_original=True,
                 archive_machine_forms=inspect_delivery_machine_forms(expiry_pattern),
+                archived_row_displays=row_displays,
                 key_cases=key_cases, deadline_cases=deadline_cases, proposal_refresh_cases=deadline_cases,
                 clock_cases=clock_cases, acceptance_cases=acceptance_cases,
                 current_clock_tick_and_flight_swap_cases=compared_station_ticks,
                 common_clock_and_location_initial_bytes=station[0x383B:0x3843].hex(),
                 archived_TIME_source=check_archived_time_source(),
+                archived_offer_sector_domain=check_offer_sector_domain(original),
                 demo_delivery_map=check_delivery_map(original),
                 banked_delivery_lookup=check_banked_order_lookup(original),
                 current_ACTION_delivery_consumer_established=False, native_execution=False, assembly_executed=False)
@@ -569,4 +766,5 @@ if __name__ == '__main__':
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     total = sum(result[key] for key in ('key_cases', 'deadline_cases', 'proposal_refresh_cases',
                                          'clock_cases', 'acceptance_cases'))
-    print(f'Проверено {total} сценариев доставки и счётчика STAT.C')
+    display_total = sum(len(variant['scenarios']) for variant in result['archived_row_displays'])
+    print(f'Проверено {total} сценариев доставки и счётчика STAT.C, {display_total} обхода строк')

@@ -1,10 +1,13 @@
 """Исходный EAB6, разнесённая таблица и независимая рациональная геометрия отрезка."""
+import argparse
+from hashlib import sha256
+from itertools import product
 from pathlib import Path
 import collections,json,random,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import get_registers,A,F,B,C,D,E,H,L,SP
+from skoolkit.simutils import get_registers,A,F,B,C,D,E,H,L,PC,SP
 from Analyze import payload
 from CheckClipGeometry import expected,classify
 from CheckGlyphRenderer import compare_flags
@@ -55,4 +58,110 @@ def main():
  print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
-if __name__=='__main__':main()
+def check_seen_upper_nibble():
+    from CheckActionParameterActivation import RecordedBanks
+    from CheckStationFlightCycle import DISK, ENTRIES
+
+    entry = ENTRIES[6]
+    disk_code = DISK[entry['offset']:entry['offset'] + entry['allocated_length']]
+    assert disk_code == payload(6)
+    banks = [bytearray(0x4000) for _ in range(8)]
+    banks[4][:len(disk_code)] = disk_code
+    cpus = [Simulator(RecordedBanks(banks=[bank.copy() for bank in banks], out7ffd=0x14))
+            for _ in range(2)]
+    flags_address = 0xC24F
+    flags_location = (4, flags_address - 0xC000)
+    initial = get_registers(dict(SP=0x7FFE, AF=0x5A5D, BC=0x36C9, DE=0x247A,
+                                 HL=0x1357, IX=0x2468, IY=0x5C3A), None, False)
+
+    def configure(width, height):
+        cpu = cpus[0]
+        memory = cpu.memory
+        for bank, original in zip(memory.banks, banks, strict=True):
+            bank[:] = original
+        memory.banks[5][0x3FFE:0x4000] = b'\xFF\x3F'
+        cpu.registers[:] = initial
+        cpu.registers[H], cpu.registers[L] = height - 1, width - 1
+        cpu.registers[D] = cpu.registers[E] = 0
+        cpu.run(0xE011, 0x3FFF)
+        return [bank.copy() for bank in memory.banks]
+
+    def run(cpu, configured, first, second, seen):
+        memory = cpu.memory
+        # Все прогоны начинаются с одной настроенной копии модуля.
+        for bank, base in zip(memory.banks, configured, strict=True):
+            bank[:] = base
+        for address, (x, y, side) in zip((0xC22C, 0xC23C), (first, second), strict=True):
+            offset = address - 0xC000
+            memory.banks[4][offset:offset + 5] = ((x & 0xFFFF).to_bytes(2, 'little')
+                                                  + (y & 0xFFFF).to_bytes(2, 'little')
+                                                  + bytes((((side ^ 15) << 4) | side,)))
+        memory[flags_address] = seen
+        cpu.registers[:] = initial
+        cpu.registers[PC] = 0xEAB6
+        memory.writes = []
+        memory.recording = True
+        path = []
+        for _ in range(2000):
+            pc = cpu.registers[PC]
+            if pc == 0x3FFF:
+                break
+            path.append(pc)
+            cpu.run()
+        else:
+            raise AssertionError((first, second, seen, 'нет возврата отсечения'))
+        memory.recording = False
+        assert cpu.registers[SP] == 0x8000 and memory.o7ffd == 0x14
+        assert memory[flags_address] & 0xF0 == seen & 0xF0
+        assert memory[0xC22B] in (0, 2, 4) and memory[0xC250] == 1
+        flag_writes = [value for bank, offset, value in memory.writes if (bank, offset) == flags_location]
+        assert all(value & 0xF0 == seen & 0xF0 for value in flag_writes)
+        writes = [(bank, offset, value & 15 if (bank, offset) == flags_location else value)
+                  for bank, offset, value in memory.writes]
+        memory[flags_address] &= 15
+        return path, tuple(cpu.registers), writes, len(flag_writes)
+
+    profiles = []
+    for width, height in ((128, 96), (16, 24), (64, 64), (208, 112), (240, 176)):
+        configured = configure(width, height)
+        profile = (width - 1, height - 1, width, height)
+        points = [(x, y, classify((x, y), profile))
+                  for x, y in product((-16, width // 2, width + 16), (-16, height // 2, height + 16))]
+        assert {point[2] for point in points} == {0, 1, 2, 4, 5, 6, 8, 9, 10}
+        upper = list(range(0, 256, 16)) if width == 128 else [0xF0]
+        comparisons = flag_writes = 0
+        targets = set()
+        for first, second, low in product(points, points, range(16)):
+            base = run(cpus[0], configured, first, second, low)
+            target_index = base[0].index(0xEB07) + 1
+            targets.add(base[0][target_index])
+            for high in upper:
+                result = run(cpus[1], configured, first, second, low | high)
+                assert result == base, (profile, first, second, low, high)
+                assert cpus[0].memory.banks == cpus[1].memory.banks
+                flag_writes += result[3]
+                comparisons += 1
+        assert len(targets) == 63 and flag_writes > 0
+        profiles.append(dict(width=width, height=height, outcode_pairs=81, lower_nibbles=16,
+                             checked_upper_nibbles=upper, comparisons=comparisons,
+                             handler_targets=len(targets), seen_flag_writes=flag_writes))
+
+    report = dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(), disk_slot=6,
+                  physical_bank=4, seen_flags=flags_address, profiles=profiles,
+                  comparisons=sum(profile['comparisons'] for profile in profiles),
+                  equal_instruction_paths_registers_and_ordered_writes=True,
+                  all_banks_equal_except_input_upper_nibble=True,
+                  assembly_executed=False, native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/PreviewClipSegmentSeenUpperNibbleVerification.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(f'Сверены старшие биты SeenFlags в {report["comparisons"]} парах запусков D3D')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--seen-upper-nibble', action='store_true')
+    args = parser.parse_args()
+    if args.seen_upper_nibble:
+        check_seen_upper_nibble()
+    else:
+        main()

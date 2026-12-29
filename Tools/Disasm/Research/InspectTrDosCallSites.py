@@ -477,7 +477,7 @@ def inspect():
                             legacy_internal_ROM_gateway=True, caller_argument_domain_proved=False)
             calls.append(site)
 
-    assert sum(checked.values()) == 50957 and len(calls) == 29
+    assert sum(checked.values()) == 50959 and len(calls) == 29
     counts = Counter(row['service_name'] for row in calls if row['target'] == 0x3D13)
     assert counts == {'TrDos.ReadSectors': 4, 'TrDos.WriteSectors': 1,
                       'TrDos.ReadCatalog': 5, 'TrDos.FindFile': 5, 'TrDos.LoadFile': 13}

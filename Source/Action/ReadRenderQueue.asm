@@ -10,7 +10,7 @@
                 ;   SavedEntrySP по E4A7 задаёт восстанавливаемый стек, Head содержит смещение головы страницы 8F либо 01
                 ;   дополнительный LoadNode по E4B1 принимает HL как указатель FActionRenderNode, на CPU-стеке доступен возврат всего обхода
                 ;   для LoadNode курсоры AY и смеситель удовлетворяют договору UpdateAyEffects, R влияет на шум, IRQ не вмешиваются
-                ;   два неизвестных байта узла 01 и 02 не интерпретируются, ACTION доступен в банке 0
+                ;   при целых ссылках пропускаются GapAfterNext и GapBeforeMode, ACTION доступен в банке 0
                 ; Out:
                 ;   Entry восстанавливает SP=SavedEntrySP, A=Head, H=8F, L и DE, BC, F сохраняются, переход в SelectRenderQueueNode по E4FF
                 ;   если селектор видит Head=01, он возвращается по восстановленному стеку, иначе передаёт HL в LoadNode
@@ -44,12 +44,14 @@ Entry:          LD SP, #0000
                 ; сохранение указателя узла на обычном CPU-стеке и адреса его слова перед чтением данных через SP.
 LoadNode:       PUSH HL
                 LD (ActionRenderQueueControlState.SavedNodeSP), SP
-                ; расчёт адреса HeaderWord0, два неизвестных байта узла пропускаются.
+                ; [сдвиг узла после изменения Next](../../Docs/ActionRenderQueueInsert.md#сдвиг-узла-после-изменения-next)
+                ; расчёт адреса HeaderWord0, от фактической базы пропускаются Next и ещё два байта
                 INC L
                 INC L
                 INC L
                 LD SP, HL
-                ; восстановление двух исходных слов заголовка снимка в физическом порядке полей.
+                ; восстановление текущего слова режима и модели, затем пары фаз в физическом порядке полей
+                ; [линия St11](../../Docs/ActionRenderHeaderPhysicalData.md#линия-st11-меняет-следующий-заголовок) может переключить режим и модель до этого POP
                 POP HL
                 LD (ActionRenderQueueInsertState.HeaderWord0), HL
                 POP HL

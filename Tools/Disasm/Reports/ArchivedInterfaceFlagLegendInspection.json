@@ -9,8 +9,8 @@
     "disk_offset": 421632,
     "sha256": "18080d1d06ba52061082bcb6e13112a8d39b2d01b8a94671a76a57beb36ac25c"
   },
-  "source_script_sha256": "0e212cb0daa4810a6b7ee7609eb04fc4867620f3cb10a802d1a574b4db872ade",
-  "current_structure_sha256": "8d068b154bf3a2e4efdd8b146885e869b3fdebe770cba4c4794fcb0452147f40",
+  "source_script_sha256": "c417b8bfc891f074767a86070fa691910c4859be29ee8e769d6a3be0def55c79",
+  "current_structure_sha256": "135059a1ed724c3cb351c5fe43221d7f50363247a3df8b2e129239d4a8545eaa",
   "legend_rows": [
     {
       "line": 2,
@@ -2634,6 +2634,2043 @@
     "new_independent_matches": 4,
     "tokenized_and_plain_assembly_sources_checked": true,
     "current_interface_bit3_role_established": false
+  },
+  "literal_operations_in_storm_sources": {
+    "sources": 31,
+    "records": 18123,
+    "candidate_instructions_decoded": 1061,
+    "hits": [
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 215,
+        "raw_hex": "5fe0b2002f4300",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+0)"
+          }
+        ],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 4,
+            "text": ";C"
+          }
+        ],
+        "context": [
+          {
+            "line": 213,
+            "raw_hex": "c171300181"
+          },
+          {
+            "line": 214,
+            "raw_hex": "5fe1b2002f5600"
+          },
+          {
+            "line": 215,
+            "raw_hex": "5fe0b2002f4300"
+          },
+          {
+            "line": 216,
+            "raw_hex": "5179c23137322637b0"
+          },
+          {
+            "line": 217,
+            "raw_hex": "5fddb2022f5100"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 231,
+        "raw_hex": "5fe0b2022f5200",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+2)"
+          }
+        ],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 4,
+            "text": ";R"
+          }
+        ],
+        "context": [
+          {
+            "line": 229,
+            "raw_hex": "5fdeb2022f5700"
+          },
+          {
+            "line": 230,
+            "raw_hex": "5179c3373435322eb3"
+          },
+          {
+            "line": 231,
+            "raw_hex": "5fe0b2022f5200"
+          },
+          {
+            "line": 232,
+            "raw_hex": "5179d12a393a3733b8"
+          },
+          {
+            "line": 233,
+            "raw_hex": ""
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 245,
+        "raw_hex": "5fe0b1072f4e00",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+#07)"
+          }
+        ],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 4,
+            "text": ";N"
+          }
+        ],
+        "context": [
+          {
+            "line": 243,
+            "raw_hex": "5fdfb1002f5800"
+          },
+          {
+            "line": 244,
+            "raw_hex": "5179c3343c33b3"
+          },
+          {
+            "line": 245,
+            "raw_hex": "5fe0b1072f4e00"
+          },
+          {
+            "line": 246,
+            "raw_hex": "5179cb2a2b39b9"
+          },
+          {
+            "line": 247,
+            "raw_hex": "5fdfb1072f4d00"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 255,
+        "raw_hex": "5fe0b2062f4a00",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+6)"
+          }
+        ],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 4,
+            "text": ";J"
+          }
+        ],
+        "context": [
+          {
+            "line": 253,
+            "raw_hex": "5fddb2012f4100"
+          },
+          {
+            "line": 254,
+            "raw_hex": "5179c5312e332a82"
+          },
+          {
+            "line": 255,
+            "raw_hex": "5fe0b2062f4a00"
+          },
+          {
+            "line": 256,
+            "raw_hex": "5179c93a32352937bb"
+          },
+          {
+            "line": 257,
+            "raw_hex": "5fdfb2012f4400"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 259,
+        "raw_hex": "5fe0b2012f4600",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+1)"
+          }
+        ],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 4,
+            "text": ";F"
+          }
+        ],
+        "context": [
+          {
+            "line": 257,
+            "raw_hex": "5fdfb2012f4400"
+          },
+          {
+            "line": 258,
+            "raw_hex": "5179d233263726a9"
+          },
+          {
+            "line": 259,
+            "raw_hex": "5fe0b2012f4600"
+          },
+          {
+            "line": 260,
+            "raw_hex": "5fdeb2002f5a00"
+          },
+          {
+            "line": 261,
+            "raw_hex": "37abc22631283839b5"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 274,
+        "raw_hex": "5fe0b2062f4a00",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+6)"
+          }
+        ],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 4,
+            "text": ";J"
+          }
+        ],
+        "context": [
+          {
+            "line": 272,
+            "raw_hex": "2f8341984548884501504133834f484f42018f4f424f504f544f420188014a414d8f4f4200"
+          },
+          {
+            "line": 273,
+            "raw_hex": "cc7d3835a90a8a96"
+          },
+          {
+            "line": 274,
+            "raw_hex": "5fe0b2062f4a00"
+          },
+          {
+            "line": 275,
+            "raw_hex": "79cd34353c3782"
+          },
+          {
+            "line": 276,
+            "raw_hex": "3ea3cc263d3835a90a01"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 426,
+        "raw_hex": "61e0b3c02839b32f484f018f504f5450414b455400",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 7,
+            "text": "(IX+Actn)"
+          }
+        ],
+        "symbols": [
+          {
+            "name": "Actn",
+            "byte_offset": 3
+          }
+        ],
+        "comments": [
+          {
+            "byte_offset": 7,
+            "text": ";HO ПPOTPAKET"
+          }
+        ],
+        "context": [
+          {
+            "line": 424,
+            "raw_hex": "536f"
+          },
+          {
+            "line": 425,
+            "raw_hex": "61ddb3c02839b32f429b435450458b018b413345504100"
+          },
+          {
+            "line": 426,
+            "raw_hex": "61e0b3c02839b32f484f018f504f5450414b455400"
+          },
+          {
+            "line": 427,
+            "raw_hex": "2f484f890143884354454d9b00"
+          },
+          {
+            "line": 428,
+            "raw_hex": "2f5088432e8b88488888014f54018883504f4b41014b0150414b45544500"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 552,
+        "raw_hex": "61e0b2062f4a00",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+6)"
+          }
+        ],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 4,
+            "text": ";J"
+          }
+        ],
+        "context": [
+          {
+            "line": 550,
+            "raw_hex": "5cc9322eb32f4d88482e504143544f9f48884501848b9f018486414d8f4100"
+          },
+          {
+            "line": 551,
+            "raw_hex": "507ac92f2981"
+          },
+          {
+            "line": 552,
+            "raw_hex": "61e0b2062f4a00"
+          },
+          {
+            "line": 553,
+            "raw_hex": "52"
+          },
+          {
+            "line": 554,
+            "raw_hex": "c06b3a2ab1"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 566,
+        "raw_hex": "61e0b2062f4a00",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+6)"
+          }
+        ],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 4,
+            "text": ";J"
+          }
+        ],
+        "context": [
+          {
+            "line": 564,
+            "raw_hex": "3137"
+          },
+          {
+            "line": 565,
+            "raw_hex": "4c31"
+          },
+          {
+            "line": 566,
+            "raw_hex": "61e0b2062f4a00"
+          },
+          {
+            "line": 567,
+            "raw_hex": "527f"
+          },
+          {
+            "line": 568,
+            "raw_hex": "60e0b206"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK1    C",
+        "slot": 21,
+        "line": 568,
+        "raw_hex": "60e0b206",
+        "mnemonic": "RES",
+        "value": 3,
+        "operands": [
+          {
+            "byte_offset": 2,
+            "end_exclusive": 4,
+            "text": "(IX+6)"
+          }
+        ],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 566,
+            "raw_hex": "61e0b2062f4a00"
+          },
+          {
+            "line": 567,
+            "raw_hex": "527f"
+          },
+          {
+            "line": 568,
+            "raw_hex": "60e0b206"
+          },
+          {
+            "line": 569,
+            "raw_hex": "37dd"
+          },
+          {
+            "line": 570,
+            "raw_hex": "4b37"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "BLK7    C",
+        "slot": 26,
+        "line": 31,
+        "raw_hex": "61e031",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 29,
+            "raw_hex": "7afd"
+          },
+          {
+            "line": 30,
+            "raw_hex": "50fd"
+          },
+          {
+            "line": 31,
+            "raw_hex": "61e031"
+          },
+          {
+            "line": 32,
+            "raw_hex": "50f8"
+          },
+          {
+            "line": 33,
+            "raw_hex": "61df31"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 111,
+        "raw_hex": "5fe036",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 109,
+            "raw_hex": "51cb28292980"
+          },
+          {
+            "line": 110,
+            "raw_hex": "cb680906803e83cb0981092e"
+          },
+          {
+            "line": 111,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 112,
+            "raw_hex": "5078cb282a01ab"
+          },
+          {
+            "line": 113,
+            "raw_hex": "61e036"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 113,
+        "raw_hex": "61e036",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 111,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 112,
+            "raw_hex": "5078cb282a01ab"
+          },
+          {
+            "line": 113,
+            "raw_hex": "61e036"
+          },
+          {
+            "line": 114,
+            "raw_hex": "52"
+          },
+          {
+            "line": 115,
+            "raw_hex": "cb680906a751cb28292b86"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 397,
+        "raw_hex": "5fe036",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 395,
+            "raw_hex": "7fcb282702a7"
+          },
+          {
+            "line": 396,
+            "raw_hex": "3e83cb0981092e"
+          },
+          {
+            "line": 397,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 398,
+            "raw_hex": "61e036"
+          },
+          {
+            "line": 399,
+            "raw_hex": "5178cb282a01ab"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 398,
+        "raw_hex": "61e036",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 396,
+            "raw_hex": "3e83cb0981092e"
+          },
+          {
+            "line": 397,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 398,
+            "raw_hex": "61e036"
+          },
+          {
+            "line": 399,
+            "raw_hex": "5178cb282a01ab"
+          },
+          {
+            "line": 400,
+            "raw_hex": "cb6828098451cb282907aa"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 407,
+        "raw_hex": "5fe036",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 405,
+            "raw_hex": "7fcb28282783"
+          },
+          {
+            "line": 406,
+            "raw_hex": "3e83cb0981092e"
+          },
+          {
+            "line": 407,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 408,
+            "raw_hex": "61e036"
+          },
+          {
+            "line": 409,
+            "raw_hex": "5178cb282a01ab"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 408,
+        "raw_hex": "61e036",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 406,
+            "raw_hex": "3e83cb0981092e"
+          },
+          {
+            "line": 407,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 408,
+            "raw_hex": "61e036"
+          },
+          {
+            "line": 409,
+            "raw_hex": "5178cb282a01ab"
+          },
+          {
+            "line": 410,
+            "raw_hex": "50cb282709ab"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 428,
+        "raw_hex": "5fe036",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 426,
+            "raw_hex": "7fcb28092aa9"
+          },
+          {
+            "line": 427,
+            "raw_hex": "3e83cb0981092e"
+          },
+          {
+            "line": 428,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 429,
+            "raw_hex": "61e036"
+          },
+          {
+            "line": 430,
+            "raw_hex": "5178cb282a01ab"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 429,
+        "raw_hex": "61e036",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 427,
+            "raw_hex": "3e83cb0981092e"
+          },
+          {
+            "line": 428,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 429,
+            "raw_hex": "61e036"
+          },
+          {
+            "line": 430,
+            "raw_hex": "5178cb282a01ab"
+          },
+          {
+            "line": 431,
+            "raw_hex": "50cb28272889"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 433,
+        "raw_hex": "5fe036",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 431,
+            "raw_hex": "50cb28272889"
+          },
+          {
+            "line": 432,
+            "raw_hex": "cb68282aaa3e83cb0981092e"
+          },
+          {
+            "line": 433,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 434,
+            "raw_hex": "5078cb282a01ab"
+          },
+          {
+            "line": 435,
+            "raw_hex": "61e036"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XCLP    C",
+        "slot": 29,
+        "line": 435,
+        "raw_hex": "61e036",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 433,
+            "raw_hex": "5fe036"
+          },
+          {
+            "line": 434,
+            "raw_hex": "5078cb282a01ab"
+          },
+          {
+            "line": 435,
+            "raw_hex": "61e036"
+          },
+          {
+            "line": 436,
+            "raw_hex": "52"
+          },
+          {
+            "line": 437,
+            "raw_hex": "cb68282b8951cb28282aaa"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "xR2     C",
+        "slot": 33,
+        "line": 652,
+        "raw_hex": "5fe030",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 650,
+            "raw_hex": "d767823ddd"
+          },
+          {
+            "line": 651,
+            "raw_hex": "373b"
+          },
+          {
+            "line": 652,
+            "raw_hex": "5fe030"
+          },
+          {
+            "line": 653,
+            "raw_hex": "3ef9"
+          },
+          {
+            "line": 654,
+            "raw_hex": "5078c2263128a92f52454e44014f46015800"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "xR2     C",
+        "slot": 33,
+        "line": 1617,
+        "raw_hex": "cb690803ab61e031",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [
+          {
+            "name": "Ld83f",
+            "byte_offset": 0
+          }
+        ],
+        "comments": [],
+        "context": [
+          {
+            "line": 1615,
+            "raw_hex": "7acb29080484"
+          },
+          {
+            "line": 1616,
+            "raw_hex": "50cb29080486"
+          },
+          {
+            "line": 1617,
+            "raw_hex": "cb690803ab61e031"
+          },
+          {
+            "line": 1618,
+            "raw_hex": "50cb29080486"
+          },
+          {
+            "line": 1619,
+            "raw_hex": "cb6908048461df31"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "SERV    C",
+        "slot": 47,
+        "line": 120,
+        "raw_hex": "61e0332f555000",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [
+          {
+            "byte_offset": 3,
+            "text": ";UP"
+          }
+        ],
+        "context": [
+          {
+            "line": 118,
+            "raw_hex": "5934"
+          },
+          {
+            "line": 119,
+            "raw_hex": "78f7"
+          },
+          {
+            "line": 120,
+            "raw_hex": "61e0332f555000"
+          },
+          {
+            "line": 121,
+            "raw_hex": "3eabca0f1a22993035"
+          },
+          {
+            "line": 122,
+            "raw_hex": "5d3777"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "LAND    C",
+        "slot": 64,
+        "line": 1934,
+        "raw_hex": "61e033",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 1932,
+            "raw_hex": "5934"
+          },
+          {
+            "line": 1933,
+            "raw_hex": "78f7"
+          },
+          {
+            "line": 1934,
+            "raw_hex": "61e033"
+          },
+          {
+            "line": 1935,
+            "raw_hex": "3eabca0f1a2299"
+          },
+          {
+            "line": 1936,
+            "raw_hex": "3035"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "S3D     C",
+        "slot": 67,
+        "line": 490,
+        "raw_hex": "61e031",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 488,
+            "raw_hex": "7afd"
+          },
+          {
+            "line": 489,
+            "raw_hex": "50fd"
+          },
+          {
+            "line": 490,
+            "raw_hex": "61e031"
+          },
+          {
+            "line": 491,
+            "raw_hex": "50f8"
+          },
+          {
+            "line": 492,
+            "raw_hex": "61df31"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XR2     C",
+        "slot": 68,
+        "line": 739,
+        "raw_hex": "5fe030",
+        "mnemonic": "BIT",
+        "value": 3,
+        "operands": [],
+        "symbols": [],
+        "comments": [],
+        "context": [
+          {
+            "line": 737,
+            "raw_hex": "d767823ddd"
+          },
+          {
+            "line": 738,
+            "raw_hex": "373b"
+          },
+          {
+            "line": 739,
+            "raw_hex": "5fe030"
+          },
+          {
+            "line": 740,
+            "raw_hex": "3ef9"
+          },
+          {
+            "line": 741,
+            "raw_hex": "5078c2263128a92f52454e44014f46015800"
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "file": "XR2     C",
+        "slot": 68,
+        "line": 1835,
+        "raw_hex": "cb690803ab61e031",
+        "mnemonic": "SET",
+        "value": 3,
+        "operands": [],
+        "symbols": [
+          {
+            "name": "Ld83f",
+            "byte_offset": 0
+          }
+        ],
+        "comments": [],
+        "context": [
+          {
+            "line": 1833,
+            "raw_hex": "7acb29080484"
+          },
+          {
+            "line": 1834,
+            "raw_hex": "50cb29080486"
+          },
+          {
+            "line": 1835,
+            "raw_hex": "cb690803ab61e031"
+          },
+          {
+            "line": 1836,
+            "raw_hex": "50cb29080486"
+          },
+          {
+            "line": 1837,
+            "raw_hex": "cb6908048461df31"
+          }
+        ]
+      }
+    ],
+    "literal_mask_hits": 0,
+    "computed_operands_exhausted": false,
+    "current_flag_role_proved": false
+  },
+  "combined_literal_masks_in_awk6": {
+    "archive_member": "awk6.trd",
+    "sources_checked": 27,
+    "hits": [
+      {
+        "file": "CLPXR1  a",
+        "slot": 26,
+        "line": 76,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "CLPXR1  a",
+        "slot": 26,
+        "line": 1040,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "CLPXR1  a",
+        "slot": 26,
+        "line": 1334,
+        "operation": "AND",
+        "value": 128,
+        "raw_hex": "068c05290682233830"
+      },
+      {
+        "file": "CLPXR1  a",
+        "slot": 26,
+        "line": 1595,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "DRAWLIN a",
+        "slot": 27,
+        "line": 220,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "DRAWLIN a",
+        "slot": 27,
+        "line": 230,
+        "operation": "AND",
+        "value": 48,
+        "raw_hex": "068c05290682233330"
+      },
+      {
+        "file": "DRAWLIN a",
+        "slot": 27,
+        "line": 287,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "DRAWLIN a",
+        "slot": 27,
+        "line": 357,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682233037"
+      },
+      {
+        "file": "DRAWLIN a",
+        "slot": 27,
+        "line": 617,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 93,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05290682234530"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1082,
+        "operation": "AND",
+        "value": 1,
+        "raw_hex": "068c0529068231"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1098,
+        "operation": "AND",
+        "value": 1,
+        "raw_hex": "068c0529068231"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1147,
+        "operation": "AND",
+        "value": 1,
+        "raw_hex": "068c0529068231"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1256,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1264,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682233037"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1314,
+        "operation": "AND",
+        "value": 48,
+        "raw_hex": "068c05290682233330"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1370,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1437,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682233037"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1478,
+        "operation": "AND",
+        "value": 48,
+        "raw_hex": "068c05290682233330"
+      },
+      {
+        "file": "XR2     a",
+        "slot": 28,
+        "line": 1558,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682233037"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 262,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05290682234530"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 263,
+        "operation": "OR",
+        "value": 30,
+        "raw_hex": "5348310689052b0683233145",
+        "current_PC": 57588,
+        "current_source": "Source/Map/DrawClippedMapArc.asm",
+        "matched_code_hex": "e6e0f61e6f0e013aaddf",
+        "checked_original_disk_offset": 155122
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 284,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05290682234530"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 482,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05290682234530"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 483,
+        "operation": "OR",
+        "value": 30,
+        "raw_hex": "5348320689052b0683233145",
+        "current_PC": 57946,
+        "current_source": "Source/Map/PrepareArcLeftEdge.asm",
+        "matched_code_hex": "e6e0f61e6f0e01c9",
+        "checked_original_disk_offset": 155480
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 497,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05290682234530"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 566,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 578,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 686,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 697,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 864,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 875,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 990,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1016,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1055,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1063,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05200683037e2c037b3a0530037b3a0529373a053303932c242b3137"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1080,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c052f0682037b3a0520037e2c037b3a0529373a053303932c242b3137"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1085,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1105,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05290682234530"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1136,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05200683037e2c037b3a0530037b3a0529373a053503942c4c39303242"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1143,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1188,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c052f0682037b3a0520037e2c037b3a0529373a053503942c4c39303444"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1196,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037c3a05292345303a0520037c2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1308,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05200683037e2c037a3a05292346303a0520037a2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1315,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05200683037e2c037b3a05292346303a0520037b2c057e"
+      },
+      {
+        "file": "CIRCMATHa",
+        "slot": 30,
+        "line": 1322,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05200683037e2c03793a0529234630"
+      },
+      {
+        "file": "MACRO   a",
+        "slot": 35,
+        "line": 44,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c052f0682037b3a0520037e2c037b3a052937"
+      },
+      {
+        "file": "MACRO   a",
+        "slot": 35,
+        "line": 58,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c052f068203793a0520037e2c03793a052937"
+      },
+      {
+        "file": "MACRO   a",
+        "slot": 35,
+        "line": 67,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05200683037e2c037b3a0530037b3a052937"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 137,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 149,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 162,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 201,
+        "operation": "AND",
+        "value": 1,
+        "raw_hex": "068c0529068231"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 223,
+        "operation": "AND",
+        "value": 3,
+        "raw_hex": "068c0529068233"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 505,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 543,
+        "operation": "AND",
+        "value": 192,
+        "raw_hex": "068c05290682234330"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 563,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 603,
+        "operation": "AND",
+        "value": 119,
+        "raw_hex": "068c05200683037e2c037c3a05292337373a0525037e2c2331313a054b"
+      },
+      {
+        "file": "BLOCK2  a",
+        "slot": 36,
+        "line": 605,
+        "operation": "AND",
+        "value": 119,
+        "raw_hex": "068c05200683037e2c037b3a05292337373a0526037e2c303a054b"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 348,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 586,
+        "operation": "XOR",
+        "value": 10,
+        "raw_hex": "068c052a0682233041",
+        "current_PC": 50306,
+        "current_source": "Source/Map/BuildMapSectorTable.asm",
+        "matched_code_hex": "197cee0a67",
+        "checked_original_disk_offset": 147840
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 628,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c052906822531313130303030303a0520037a2c057e"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 1063,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05200683037e2c037c3a052937"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 1144,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529373a0530057e"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 1154,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05200683037e2c03773a0529234630"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 1215,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c052a068203793a0529373a0530057e"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 1239,
+        "operation": "AND",
+        "value": 3,
+        "raw_hex": "068c0529068233"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 1243,
+        "operation": "AND",
+        "value": 3,
+        "raw_hex": "068c0529068233"
+      },
+      {
+        "file": "KARTA   a",
+        "slot": 37,
+        "line": 1283,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05200683037e2c285741594d41534b293a0529253131313130303030"
+      },
+      {
+        "file": "SCR>TOKNa",
+        "slot": 41,
+        "line": 35,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682253030303030313131"
+      },
+      {
+        "file": "SCR>TOKNa",
+        "slot": 41,
+        "line": 40,
+        "operation": "AND",
+        "value": 192,
+        "raw_hex": "068c05290682234330"
+      },
+      {
+        "file": "BODY    a",
+        "slot": 44,
+        "line": 363,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05290682253131313030303030"
+      },
+      {
+        "file": "BODY    a",
+        "slot": 44,
+        "line": 491,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "BODY    a",
+        "slot": 44,
+        "line": 579,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037d3a0529253131313030303030"
+      },
+      {
+        "file": "BODY    a",
+        "slot": 44,
+        "line": 639,
+        "operation": "AND",
+        "value": 1,
+        "raw_hex": "068c0529068231"
+      },
+      {
+        "file": "OBR2    a",
+        "slot": 45,
+        "line": 936,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682373a052c343a05c4242b343a0520037e2c33"
+      },
+      {
+        "file": "BODYOCURa",
+        "slot": 46,
+        "line": 247,
+        "operation": "AND",
+        "value": 224,
+        "raw_hex": "068c05200683037e2c037a3a05292531313130303030303a0520037a2c057e"
+      },
+      {
+        "file": "BODYOCURa",
+        "slot": 46,
+        "line": 396,
+        "operation": "AND",
+        "value": 192,
+        "raw_hex": "068c05200683037e2c037d3a0529253131303030303030",
+        "known_context": "pointer_group"
+      },
+      {
+        "file": "BODYOCURa",
+        "slot": 46,
+        "line": 409,
+        "operation": "AND",
+        "value": 4,
+        "raw_hex": "068c0529068234",
+        "known_context": "pointer_top_block"
+      },
+      {
+        "file": "BODYOCURa",
+        "slot": 46,
+        "line": 414,
+        "operation": "AND",
+        "value": 2,
+        "raw_hex": "068c0529068232",
+        "known_context": "pointer_bottom_block"
+      },
+      {
+        "file": "BODYOCURa",
+        "slot": 46,
+        "line": 438,
+        "operation": "AND",
+        "value": 192,
+        "raw_hex": "068c05290682234330",
+        "known_context": "pointer_callback_group"
+      },
+      {
+        "file": "BODYOCURa",
+        "slot": 46,
+        "line": 462,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "BODYOCURa",
+        "slot": 46,
+        "line": 606,
+        "operation": "AND",
+        "value": 3,
+        "raw_hex": "4e6f6e64656606860529068233"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 784,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05200683037e2c03773a0529234630"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 792,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05200683037e2c03783a0529234630"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 805,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c05290682234630"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 817,
+        "operation": "AND",
+        "value": 240,
+        "raw_hex": "068c0520068303782c037e3a0529234630"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 860,
+        "operation": "AND",
+        "value": 192,
+        "raw_hex": "068c05200683037e2c037d3a0529253131303030303030",
+        "known_context": "close_group"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 864,
+        "operation": "AND",
+        "value": 96,
+        "raw_hex": "068c05200683037e2c037d3a034c3a0529253031313030303030",
+        "known_context": "close_inverted_pair"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 917,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682373a0530057e"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 1165,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682233037"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 1198,
+        "operation": "AND",
+        "value": 192,
+        "raw_hex": "068c05290682253131303030303030"
+      },
+      {
+        "file": "DOPPROC a",
+        "slot": 47,
+        "line": 1217,
+        "operation": "AND",
+        "value": 128,
+        "raw_hex": "5a4150524554068605290682233830"
+      },
+      {
+        "file": "LANG    a",
+        "slot": 48,
+        "line": 1172,
+        "operation": "AND",
+        "value": 128,
+        "raw_hex": "068c05200683037e2c037d3a05292338303a052b057a"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 322,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 335,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 478,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "20059f373a0520037e2c03863a03463a03463a03463a05292330373a4c44585f484c5f413a052f037a2c037b3a05a0"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 479,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05200683037e2c03863a03463a03463a03463a0529233037"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 484,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "20059f373a0520037e2c03863a03463a03463a03463a05292330373a4c44585f484c5f413a052f037a2c037b3a05a0"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 502,
+        "operation": "AND",
+        "value": 3,
+        "raw_hex": "20059f373a0520037e2c03863a03463a03463a0529333a4c44585f484c5f413a052f037a2c037b3a05a0"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 503,
+        "operation": "AND",
+        "value": 3,
+        "raw_hex": "068c05200683037e2c03863a03463a03463a052933"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 508,
+        "operation": "AND",
+        "value": 3,
+        "raw_hex": "20059f373a0520037e2c03863a03463a03463a0529333a4c44585f484c5f413a052f037a2c037b3a05a0"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 526,
+        "operation": "AND",
+        "value": 1,
+        "raw_hex": "20059f373a0520037e2c03863a03463a0529313a4c44585f484c5f413a052f037a2c037b3a05a0"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 527,
+        "operation": "AND",
+        "value": 1,
+        "raw_hex": "068c05200683037e2c03863a03463a052931"
+      },
+      {
+        "file": "PNT     a",
+        "slot": 51,
+        "line": 532,
+        "operation": "AND",
+        "value": 1,
+        "raw_hex": "20059f373a0520037e2c03863a03463a0529313a4c44585f484c5f413a052f037a2c037b3a05a0"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1080,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1268,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05290682253030303030313131"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1293,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05200683037e2c037d3a05292330373a0520037d2c057e"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1389,
+        "operation": "AND",
+        "value": 192,
+        "raw_hex": "068c05290682253131303030303030"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1477,
+        "operation": "AND",
+        "value": 4,
+        "raw_hex": "068c0529068234"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1614,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1633,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1656,
+        "operation": "AND",
+        "value": 2,
+        "raw_hex": "068c0529068232"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1798,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c05200683037e2c037c3a0529373a052b037a3a0520037c2c057e"
+      },
+      {
+        "file": "OBJ     a",
+        "slot": 55,
+        "line": 1806,
+        "operation": "AND",
+        "value": 7,
+        "raw_hex": "068c0529068237"
+      }
+    ],
+    "cleared_by_AND": 112,
+    "known_interface_masks": 6,
+    "OR_XOR_setting_or_inverting_position3": 3,
+    "all_OR_XOR_matches_are_map_arithmetic": true,
+    "includes_computed_masks": false,
+    "source_to_machine_match_required_for_OR_XOR": true
   },
   "current_bit3_purpose_proved": false,
   "current_bit3_unused_proved": false,

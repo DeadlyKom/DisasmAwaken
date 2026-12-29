@@ -43,7 +43,11 @@ def render(source, table):
                 lines[index]=line[:line.index(';')]+comment+('\n' if line.endswith('\n') else '')
         text=''.join(lines)
         # Сохранение доказанного общего шага фаз без переименования неизвестных байтов.
-        note = '                ; Шаг шесть байтов общий с фазами рисунка, DrawRadar использует только первые две маски на всех трёх строках\n                ; [Условные указатели](../../../Docs/ControlsObjectProjection.md#маски-очистки-как-условные-указатели), исходное назначение Unknown02..Unknown05 не установлено\n'
+        note = (
+            '                ; шаг шесть байтов общий с фазами рисунка, DrawRadar использует только первые две маски на всех трёх строках\n'
+            '                ; фаза p = X AND 7, общая маска LeftMask и RightMask равна #FFFF XOR (#E000 >> p)\n'
+            '                ; [условные указатели](../../../Docs/ControlsObjectProjection.md#маски-очистки-как-условные-указатели), исходное назначение Unknown02..Unknown05 не установлено\n'
+        )
         text=text.replace('                assert $ == #E68D',note+'                assert $ == #E68D',1)
     if table[0] == 'ControlsObjectGlyphPointers':
         for index,name in enumerate(ARCHIVED_POINTER_NAMES):

@@ -11,7 +11,7 @@ CONTRACTS = {('Controls',0xDE9A): (
      'банк 1 выбран, общее ядро ACTION перенесено в 6000, физический FWordRandomState доступен для записи',
      'на стеке внешний возврат, ещё шесть байтов нужны для сохранения BC и настоящих вложенных вызовов, IRQ не вмешиваются'],
     ['при T=(HIGH X XOR LOW X XOR HIGH Y XOR LOW Y) AND 7 и V=NOT выходного байта последнего StepWordRandom',
-     'H=4 при исходном ClassifyCoordinateRegion(X)=OutsideCode, иначе H=V DIV 64, L=((V DIV 4) AND 15)+1',
+     'H=4 при исходном ClassifyCoordinateRegion(X)=FreeLands, иначе H=V DIV 64, L=((V DIV 4) AND 15)+1',
      'D=HIGH Second после последнего шага, E=V AND 3, BC сохраняется',
      'A=MAX(T-1, 0), F=44 при T=0, F=42 при T=1, F=02 при T>=2',
      "HL', DE', BC' сохраняются, A'=V AND 3, F' соответствует AND этого A' с установленным H и сброшенными N, C",
@@ -36,8 +36,8 @@ COMMENTS = {
     0xDEA8: (['обновление физического состояния генератора двумя входными словами зерна'],None),
     0xDEAF: (['вычисление байтового счётчика шагов, нулевой B после FF означает 256 итераций'],None),
     0xDEB1: (['определение числового типа области по исходному первому слову зерна'],None),
-    0xDEB4: (['проверка OutsideCode перед выбором особого старшего индекса'],None),
-    0xDEBA: ([], 'переход, если тип области не равен OutsideCode, оставить C=0'),
+    0xDEB4: (['проверка FreeLands перед выбором особого старшего индекса'],None),
+    0xDEBA: ([], 'переход, если тип области не равен FreeLands, оставить C=0'),
     0xDEBC: (['выбор C=1 вне трёх координатных областей'],None),
     0xDEBD: (['обновление исходного генератора, он сохраняет счётчик B и признак C'],None),
     0xDEC2: (['инверсия выходного байта последнего шага перед выделением числовых индексов'],None),
@@ -58,7 +58,7 @@ def name_operands(region,function_address,operation):
         operation = operation.replace('(#9B15)','(@ActionWordRandomState.Value.First)')
         operation = operation.replace('(#9B17)','(@ActionWordRandomState.Value.Second)')
         operation = operation.replace('CALL #6E2B','CALL @Action.ClassifyCoordinateRegion.Entry')
-        operation = operation.replace('CP #03','CP @ActionRegionTypeConst.OutsideCode')
+        operation = operation.replace('CP #03','CP @ActionRegionTypeConst.FreeLands')
         for value,name in ((7,'HashMask'),(3,'PairMask'),(0x3C,'MiddleMask')):
             operation = operation.replace('AND #'+format(value,'02X'),'AND @ControlsSeededParametersConst.'+name)
         operation = operation.replace('LD A, #04','LD A, @ControlsSeededParametersConst.OutsideHigh')

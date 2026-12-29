@@ -47,6 +47,66 @@
     ]
   },
   "initial_R_codes_covered": 256,
+  "current_generated_tables_composition": {
+    "log_pc": 17295,
+    "exp_pc": 17237,
+    "divider_pc": 44659,
+    "log_low": 37120,
+    "log_high": 37376,
+    "exponential": 37632,
+    "generated_bytes_compared": 768,
+    "divider_cases": [
+      {
+        "numerator": 1,
+        "denominator": 1,
+        "result": 256,
+        "path": "positive"
+      },
+      {
+        "numerator": 1,
+        "denominator": 511,
+        "result": 0,
+        "path": "log_underflow"
+      },
+      {
+        "numerator": 3,
+        "denominator": 2,
+        "result": 385,
+        "path": "positive"
+      },
+      {
+        "numerator": 255,
+        "denominator": 128,
+        "result": 509,
+        "path": "positive"
+      },
+      {
+        "numerator": 256,
+        "denominator": 7,
+        "result": 9408,
+        "path": "positive"
+      },
+      {
+        "numerator": 65535,
+        "denominator": 2,
+        "result": 65407,
+        "path": "negative"
+      },
+      {
+        "numerator": 65281,
+        "denominator": 100,
+        "result": 64882,
+        "path": "negative"
+      },
+      {
+        "numerator": 32767,
+        "denominator": 1,
+        "result": 509,
+        "path": "overflow"
+      }
+    ],
+    "native_execution": false
+  },
   "stepwise_refresh_profiles": [
     {
       "numerator": 0,

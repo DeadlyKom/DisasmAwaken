@@ -94,6 +94,40 @@ def check_cpu(raw, locations):
                 tested_offsets=NODES, node_fields_after_first_link_byte_not_executed=True)
 
 
+def initial_queue_bytes(raw, origin, page):
+    """Физические байты области узлов до первого обращения к очереди."""
+    offset = page - origin
+    snapshot = raw[offset:offset + 0x100]
+    assert len(snapshot) == 0x100 and snapshot == bytes(0x100)
+    nodes = [dict(address=page + node, next=snapshot[node],
+                  gap=list(snapshot[node + 1:node + 3])) for node in NODES]
+    assert NODES[-1] + 14 == 0xFC and len(nodes) == 18
+    return dict(file_offset=offset, origin=page, preserved_page_sha256=sha256(snapshot).hexdigest(),
+                inactive_node_slots=nodes, page_tail=snapshot[0xFC:].hex())
+
+
+def check_s3d_empty_pool(raw):
+    memory = Memory(list((bytes(0xC000) + raw).ljust(65536, b'\0')))
+    assert bytes(memory[0xE782:0xE792]) == bytes.fromhex('21010022CBDC012000210067ED73DDE9')
+    assert bytes(memory[0xE9DC:0xE9E7]) == bytes.fromhex('3100003ACBDC26C7C340EA')
+    assert bytes(memory[0xEA40:0xEA43]) == bytes.fromhex('FE01C8')
+    cpu = Simulator(memory)
+    memory.recording = False
+    memory[0xC700:0xC800] = [(index * 73 + 19) & 255 for index in range(256)]
+    initial_pool = memory[0xC700:0xC800]
+    memory[0xBFFE:0xC000] = [0xFF, 0x3F]
+    cpu.registers[:] = get_registers(dict(SP=0xBFFE), None, False)
+    memory.writes, memory.recording = [], True
+    cpu.run(start=0xE782, stop=0xE792)
+    assert memory.writes == [(0xDCCB, 1), (0xDCCC, 0), (0xE9DD, 0xFE), (0xE9DE, 0xBF)]
+    memory.writes.clear()
+    cpu.run(start=0xE9DC, stop=0x3FFF)
+    assert cpu.registers[SP] == 0xC000 and not memory.writes
+    assert memory[0xC700:0xC800] == initial_pool
+    return dict(reset_entry=0xE782, head=0xDCCB, free_offset=0xDCCC, empty_reader=0xE9DC,
+                preserved_during_reset_and_empty_read=256, external_return_restored=True)
+
+
 def inspect():
     catalog = json.loads((ARCHIVE_DIR / 'Manifest.json').read_bytes())['archives']
     archive_paths = {Path(item['path']).name: item for item in catalog}
@@ -103,7 +137,9 @@ def inspect():
         assert sha256(archive.read_bytes()).hexdigest() == archive_paths[name]['sha256']
     with ZipFile(archives[names[0]]) as archive:
         origin, sp, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
+        s3d_origin, s3d, _ = read_entry(archive.read('awk2.trd'), b'S3D.C   C')
         assert origin == ORIGIN and len(sp) == 0x984B
+        assert s3d_origin == 0xC000 and len(s3d) == 0x3F17
     with ZipFile(archives[names[1]]) as archive:
         early = unpack(archive.read('AWAKEN_D.SCL'), MAIN)
         assert len(early) == 0x9F88
@@ -125,13 +161,24 @@ def inspect():
         assert (locations['head'], locations['queue_page']) == (expected_head, expected_page)
         assert raw[expected_head - ORIGIN:expected_head - ORIGIN + 2] == bytes(2)
         variants.append(dict(source=name, payload_sha256=sha256(raw).hexdigest(),
+                             initial_pool=initial_queue_bytes(raw, ORIGIN, expected_page),
                              **locations, **check_cpu(raw, locations)))
     assert [row['actual_writes_inside_current_numeric_EYE_STP_range'] for row in variants] == [
         [], [], [0x9BA0], []]
+    assert s3d[0x29B1:0x29C3] == bytes.fromhex('6F26C7DD7E00DD7500777DC60E32CCDC6FF9')
+    assert s3d[0x29DF:0x29E7] == bytes.fromhex('3ACBDC26C7C340EA')
+    assert s3d[0x1CCB:0x1CCD] == bytes(2)
+    current_pool = (ROOT / 'Source/Action/Resources/InitialRenderQueuePool.bin').read_bytes()
+    current_tail = (ROOT / 'Source/Action/Resources/RenderQueuePageTail.bin').read_bytes()
+    assert (len(current_pool), len(current_tail)) == (252, 4)
+    assert current_pool + current_tail == action[0x2F00:0x3000]
     return dict(passed=True, producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                 original_disk_sha256=manifest['sha256'],
                 archive_sha256={name: archive_paths[name]['sha256'] for name in names},
-                variants=variants, current_standalone_EYE_STP_roles_proved=False,
+                variants=variants, earlier_S3D_initial_pool=initial_queue_bytes(s3d, s3d_origin, 0xC700),
+                earlier_S3D_empty_pool=check_s3d_empty_pool(s3d),
+                physical_pool_and_tail_compared_in_ACTION=True,
+                current_standalone_EYE_STP_roles_proved=False,
                 assembly_executed=False, native_execution=False)
 
 

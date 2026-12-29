@@ -270,7 +270,7 @@
   },
   "input_price_entry": 57541,
   "input_model_list_entry": 26592,
-  "input_function_registry_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+  "input_function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "input_price_local_contract_result_sha256": "a4dd1bfece0afddffb42f93d0f2c8d56205a5f5bee7e608c0c2556c05ac38056",
   "input_price_observation_not_global_write_or_IRQ_safety_proof": true,
   "input_model_list_entries": [
@@ -1047,7 +1047,7 @@
     62840,
     62844
   ],
-  "input_resource_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "input_resource_control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "resource_watch_includes_writes_of_unchanged_values": true,
   "resource_watch_covers_scalar_Simulator_memory_accesses_only": true,
   "arbitrary_host_writes_directly_to_banks_excluded": false,

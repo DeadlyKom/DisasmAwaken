@@ -404,7 +404,6 @@
                 include "../ThreeD/Data/ClipFirstPoint.asm"
                 ent
                 assert $ == #0F10
-                ; Unknown, сохранённые физические байты вне доказанных процедур и типизированных записей
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
                 disp #CF10
                 include "../ThreeD/Data/ClipTargetLowRow1.asm"
@@ -414,7 +413,6 @@
                 include "../ThreeD/Data/ClipSecondPoint.asm"
                 ent
                 assert $ == #0F20
-                ; Unknown, сохранённые физические байты вне доказанных процедур и типизированных записей
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
                 disp #CF20
                 include "../ThreeD/Data/ClipTargetLowRow2.asm"
@@ -424,9 +422,7 @@
                 include "../ThreeD/Data/ClipProducts.asm"
                 ent
                 assert $ == #0F3B
-                ; Unknown, сохранённые физические байты вне доказанных процедур и типизированных записей
                 ; документация [таблицы и сохранённые промежутки](../../Docs/PolygonFillPhysicalData.md)
-                ; Unknown, соседние байты не объявляются свободными
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ClipTargetLowPhysicalData.md)
                 disp #CF3B
                 include "../ThreeD/Data/ClipTargetLowTail3.asm"
@@ -554,8 +550,7 @@
                 include "../ThreeD/Data/LineMasks.asm"
                 ent
                 assert $ == #2020
-                ; Unknown, сохранённые физические байты вне доказанных процедур и типизированных записей
-                ; физический суффикс выделенных секторов, неиспользуемость не установлена
-                ; документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)
+                ; 224 нулевых байта после логического конца, весь последний сектор совпадает с архивным 3DPART.
+                ; документация [сверка с архивной копией](../../Docs/AllocatedSectorSuffixes.md#нулевой-суффикс-3dpart)
                 incbin "../Resources/19_3DPART/SectorTail.bin"
                 assert $ == #2100

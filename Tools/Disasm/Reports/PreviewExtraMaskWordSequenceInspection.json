@@ -172,6 +172,12 @@
     }
   ],
   "match_outside_full_mask_block": false,
+  "any_order_search": {
+    "match_count": 16,
+    "matches_identical_to_ordered_search": true,
+    "reversed_stride_seven_control_passed": true,
+    "duplicate_word_control_rejected": true
+  },
   "three_word_fragments": [
     {
       "offset": 10,

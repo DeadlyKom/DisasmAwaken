@@ -21,8 +21,10 @@ from skoolkit.simutils import A, B, C, D, E, H, I, IFF, IM, L, PC, SP
 
 
 UNRESOLVED_SAVE_OFFSETS = (0xCC, 0xCE)
+OFFER_MIDDLE_OFFSETS = tuple(range(0x79, 0x81))
 NEWS_OFFSETS = tuple(range(0x84, 0x8B))
-WATCHED_SAVE_ADDRESSES = {0x983B + offset for offset in (*NEWS_OFFSETS, *UNRESOLVED_SAVE_OFFSETS)}
+TRACED_SAVE_OFFSETS = (*OFFER_MIDDLE_OFFSETS, *NEWS_OFFSETS, *UNRESOLVED_SAVE_OFFSETS)
+WATCHED_SAVE_ADDRESSES = {0x983B + offset for offset in TRACED_SAVE_OFFSETS}
 
 
 class SaveSlotPorts(FileReadPorts):
@@ -148,7 +150,7 @@ def check_save_trace(trace, data, command, dos):
     operation, pc, opcode = ('write', 0x3FEC, b'\xED\xA2') if command == 5 else ('read', 0x3FD1, b'\xED\xA3')
     assert dos[pc:pc + 2] == opcode
     expected = [(operation, pc, 0x983B + offset, data[offset])
-                for offset in (*NEWS_OFFSETS, *UNRESOLVED_SAVE_OFFSETS)]
+                for offset in TRACED_SAVE_OFFSETS]
     assert trace == Counter(expected), (command, trace, expected)
     return [dict(operation=kind, pc=pc, address=address, value=value)
             for kind, pc, address, value in expected if address - 0x983B in UNRESOLVED_SAVE_OFFSETS]
@@ -357,6 +359,11 @@ def main():
         original_events = check_save_trace(original_read, data, 5, dos)
         news_slice = slice(NEWS_OFFSETS[0], NEWS_OFFSETS[-1] + 1)
         original_news = data[news_slice].hex(' ')
+        offer_slice = slice(OFFER_MIDDLE_OFFSETS[0], OFFER_MIDDLE_OFFSETS[-1] + 1)
+        original_offer_middle = data[offer_slice]
+        assert original_offer_middle == bytes(8)
+        patterned_offer_middle = pattern[offer_slice]
+        assert len(set(patterned_offer_middle)) == len(patterned_offer_middle) == 8
         assert reads.attempts[-2:] == sectors and not reads.written_sectors
         data, writes = transfer(banks, sysvars, basic, dos, MODES[0], row, disk, pattern, slot,
                                 byte_trace=patterned_write)
@@ -371,6 +378,8 @@ def main():
                              offsets_with_unresolved_role=UNRESOLVED_SAVE_OFFSETS,
                              original_read=original_events, patterned_write=written_events,
                              patterned_reload=reloaded_events, original_news=original_news,
+                             original_offer_middle=original_offer_middle.hex(),
+                             patterned_offer_middle_roundtrip=data[offer_slice].hex(),
                              patterned_news_roundtrip=data[news_slice].hex(' ')))
     save2 = next(entry['slot'] for entry in ENTRIES.values() if entry['name'] == 'SAVE2')
     missing = [check_missing_slot(banks, sysvars, basic, dos, 0xFF),
@@ -382,6 +391,9 @@ def main():
                   news_trace=dict(save_offsets=NEWS_OFFSETS, station_address=0x98BF,
                                   rom_write_reads_pc=0x3FD1, rom_load_writes_pc=0x3FEC,
                                   accesses_per_byte_per_transfer=1),
+                  offer_middle_trace=dict(save_offsets=OFFER_MIDDLE_OFFSETS, station_address=0x98B4,
+                                          rom_write_reads_pc=0x3FD1, rom_load_writes_pc=0x3FEC,
+                                          accesses_per_byte_per_transfer=1, original_and_patterned_transfers=18),
                   reached_route_save_roundtrip=check_reached_route_save(banks, sysvars, basic, dos),
                   map_clip_state_isolation=check_clip_state_not_transferred(sysvars, basic, dos),
                   rom_interrupt_enablers=[0x3EFB, 0x3F32], real_dos_entry=True,

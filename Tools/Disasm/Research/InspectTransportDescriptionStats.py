@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256
 from CheckControlsArchivedHyperEffect import read_entry
-from CheckMissionOfferArchivePresence import iter_packed_streams
+from CheckMissionOfferArchivePresence import find_all, iter_packed_streams
 from MarketScriptTable import parse as parse_bytes
 from PreviewDescriptionTables import TABLES as DESCRIPTIONS
 from StationTransportTradeTables import TABLES as TRANSPORT, parse as parse_records
@@ -25,37 +25,98 @@ def inspect_table_variants(original, tables):
     patterns = {kind: re.compile(b''.join(
         b'.' + re.escape(table[offset + 1:offset + 3]) + b'.' + re.escape(table[offset + 4:offset + 5])
         for offset in range(0, len(table), 5)), re.S) for kind, table in tables.items()}
+    other_columns = {kind: re.compile(b''.join(
+        re.escape(table[offset:offset + 1]) + b'..' + re.escape(table[offset + 3:offset + 5])
+        for offset in range(0, len(table), 5)), re.S) for kind, table in tables.items()}
+    prices = {kind: {table[offset + 1:offset + 3] for offset in range(0, len(table), 5)}
+              for kind, table in tables.items()}
 
-    def find(data):
+    def find(data, columns=patterns):
         return [dict(table=kind, offset=match.start(), raw=match[0].hex(),
                      matches_current=match[0] == tables[kind])
-                for kind, pattern in patterns.items() for match in pattern.finditer(data)]
+                for kind, pattern in columns.items() for match in pattern.finditer(data)]
+
+    def find_price_runs(data):
+        hits = []
+        for kind, values in prices.items():
+            for price in sorted(values):
+                for offset in find_all(data, price):
+                    for stride in range(4, 9):
+                        sequence = {data[offset + stride * index:offset + stride * index + 2]
+                                    for index in range(3)}
+                        if len(sequence) == 3 and sequence <= values:
+                            hits.append(dict(table=kind, price_offset=offset, stride=stride))
+        return sorted(hits, key=lambda hit: (hit['table'], hit['price_offset'], hit['stride']))
 
     for kind, table in tables.items():
         changed = bytearray(table)
         changed[0] ^= 0xFF
         changed[3] ^= 0xFF
         assert find(changed) == [dict(table=kind, offset=0, raw=changed.hex(), matches_current=False)]
+        changed_prices = bytearray(table)
+        for offset in range(0, len(table), 5):
+            changed_prices[offset + 1] ^= 0xFF
+            changed_prices[offset + 2] ^= 0xFF
+        assert not find(changed_prices)
+        assert find(changed_prices, other_columns) == [
+            dict(table=kind, offset=0, raw=changed_prices.hex(), matches_current=False)]
+        # Порядок цен заменён, длина и все прочие байты строк произвольны.
+        first, second, third = sorted(prices[kind])[:3]
+        control = bytes(5).join((third, second, first))
+        assert [row for row in find_price_runs(control) if row['table'] == kind] == [
+            dict(table=kind, price_offset=0, stride=7)]
+        assert all(row['table'] != kind for row in find_price_runs(control[:-1]))
     images = [('original.trd', original)]
     for path in sorted(ARCHIVE.parent.glob('*.zip')):
         with ZipFile(path) as archive:
             images.extend((member, archive.read(member)) for member in archive.namelist()
                           if member.lower().endswith(('.scl', '.trd')))
+    def scan_streams(data):
+        stream_counts = [0, 0, 0]
+        matches = []
+
+        def visit(parent, chain):
+            depth = len(chain)
+            for offset, codec, expanded in iter_packed_streams(parent):
+                stream_counts[depth] += 1
+                path = [*chain, dict(offset=offset, codec=codec)]
+                table_hits = find(expanded)
+                other_hits = find(expanded, other_columns)
+                price_hits = find_price_runs(expanded)
+                if table_hits or other_hits or price_hits:
+                    matches.append(dict(path=path, tables=table_hits,
+                                        other_columns=other_hits, price_runs=price_hits))
+                if len(path) < len(stream_counts):
+                    visit(expanded, path)
+
+        visit(data, [])
+        return stream_counts, matches
+
     rows = []
     for name, data in images:
-        streams = list(iter_packed_streams(data))
-        packed = [dict(offset=offset, codec=codec, matches=matches)
-                  for offset, codec, expanded in streams if (matches := find(expanded))]
+        stream_counts, packed = scan_streams(data)
         rows.append(dict(member=name, sha256=sha256(data).hexdigest(),
-                         direct=find(data), packed=packed, decoded_streams=len(streams)))
+                         direct=find(data), packed=packed, decoded_streams=stream_counts[0],
+                         nested_streams_by_depth=stream_counts[1:],
+                         price_runs=find_price_runs(data),
+                         other_columns=find(data, other_columns)))
     assert len(rows) == 12
     assert {(row['member'], hit['table'], hit['offset'], hit['matches_current'])
             for row in rows for hit in row['direct']} == {
         ('original.trd', 'ship', 0x18602, True), ('original.trd', 'skimmer', 0x18625, True),
         ('AWAK_SDC.SCL', 'ship', 0x6693, True), ('AWAK_SDC.SCL', 'skimmer', 0x66B6, True)}
     assert not any(row['packed'] for row in rows)
+    assert sum(row['decoded_streams'] for row in rows) == 144
+    assert sum(sum(row['nested_streams_by_depth']) for row in rows) == 25
+    for row in rows:
+        assert row['other_columns'] == row['direct']
+        expected = [dict(table=hit['table'], price_offset=hit['offset'] + 1 + 5 * index, stride=5)
+                    for hit in row['direct'] for index in range(len(tables[hit['table']]) // 5 - 2)]
+        assert row['price_runs'] == expected
     return dict(images=rows, capacity_and_speed_bytes_ignored_in_search=True,
-                changed_value_positive_controls=2)
+                price_run_stride_range=[4, 8], price_run_required_distinct_prices=3,
+                price_run_positive_and_negative_controls_passed=True,
+                changed_value_positive_controls=2, changed_price_positive_controls=2)
 
 
 def inspect_text_packaging(disk):
@@ -143,10 +204,11 @@ def inspect():
         table_disk = entries[slot_number]['offset'] + table_begin
         assert table == disk[table_disk:table_disk + len(table)]
         hashes[table_path] = sha256((ROOT / table_path).read_bytes()).hexdigest()
-        texts = [part for part in blob.split(b'\n') if part]
+        texts = list(re.finditer(rb'[^\n]+', blob))
         assert len(texts) == len(names)
         rows = []
-        for number, text in enumerate(texts):
+        for number, entry in enumerate(texts):
+            text = entry[0]
             lines = text.decode('cp866').split('\r')
             stats = {}
             for line in lines:
@@ -155,11 +217,22 @@ def inspect():
                     assert match[1] not in stats
                     stats[match[1]] = int(match[2])
             assert set(stats) == ({'Скорость', 'Тоннаж', 'Вес'} if index == 0 else {'Скорость', 'Вес'})
+            speed_prefix = 'Скорость '.encode('cp866')
+            speed_line, = re.finditer(rb'(?:^|\r)(' + speed_prefix + rb'([0-9]+) *)\r', text)
+            assert int(speed_line[2]) == stats['Скорость']
+            line_offset = entry.start() + speed_line.start(1)
+            digits_offset = entry.start() + speed_line.start(2)
+            assert disk[original_start + line_offset:original_start + entry.start() + speed_line.end()] == (
+                speed_line[1] + b'\r')
             record = table[5 * number:5 * number + 5]
             rows.append(dict(index=number, source_label=names[number], name=lines[0].rstrip('.'),
                 table_address=origin + table_begin + 5 * number,
                 table_hex=record.hex(), table_capacity_byte=record[0], table_speed_byte=record[3],
                 table_last_byte=record[4], description_stats=stats,
+                description_speed_line=dict(line_address=0xC000 + begin + line_offset,
+                    digits_address=0xC000 + begin + digits_offset,
+                    disk_offset=original_start + line_offset, line_hex=(speed_line[1] + b'\r').hex(),
+                    unit_suffix=None),
                 speed_equal=record[3] == stats['Скорость'],
                 capacity_equal=record[0] == stats['Тоннаж'] if index == 0 else None,
                 skimmer_weight_equal=record[4] == stats['Вес'] if index == 1 else None))
@@ -194,6 +267,7 @@ def inspect():
         comparison_is_by_equal_ordinal_index=True, current_UI_selection_not_executed=True,
         ship_speed_mismatch_indices=[1, 6], ship_capacity_mismatch_indices=[1, 3, 4, 5],
         all_four_skimmer_speeds_and_weights_match=True,
+        description_speed_lines_without_unit_suffixes=len(ships) + len(skimmers),
         table_variant_search=variants,
         gameplay_speed_consumer_units_or_preferred_value_not_proved=True,
         source_game_instructions_data_and_field_names_changed=False,

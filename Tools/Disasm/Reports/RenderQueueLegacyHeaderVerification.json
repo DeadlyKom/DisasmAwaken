@@ -122,6 +122,575 @@
       ]
     }
   ],
+  "archive_queue_transfers": [
+    {
+      "member": "original.trd",
+      "direct": [
+        {
+          "role": "writer",
+          "file_offset": 142541,
+          "header_address": 52986,
+          "phase_address": 49694,
+          "header_offset": 1
+        },
+        {
+          "role": "linear_reader",
+          "file_offset": 142585,
+          "header_address": 52986,
+          "phase_address": 49694,
+          "header_offset": 1
+        },
+        {
+          "role": "writer",
+          "file_offset": 270214,
+          "header_address": 39821,
+          "phase_address": 39698,
+          "header_offset": 3
+        },
+        {
+          "role": "stack_reader",
+          "file_offset": 270257,
+          "header_address": 39821,
+          "phase_address": 39698,
+          "header_offset": 3
+        }
+      ],
+      "packed": [],
+      "streams": 35
+    },
+    {
+      "member": "AWAKEN_D.SCL",
+      "direct": [],
+      "packed": [
+        {
+          "offset": 135734,
+          "codec": "HR",
+          "sites": [
+            {
+              "role": "writer",
+              "file_offset": 4724,
+              "header_address": 62760,
+              "phase_address": 36382,
+              "header_offset": 1
+            },
+            {
+              "role": "linear_reader",
+              "file_offset": 4976,
+              "header_address": 62760,
+              "phase_address": 36382,
+              "header_offset": 1
+            }
+          ]
+        },
+        {
+          "offset": 149046,
+          "codec": "HR",
+          "sites": [
+            {
+              "role": "writer",
+              "file_offset": 29949,
+              "header_address": 42285,
+              "phase_address": 37406,
+              "header_offset": 1
+            },
+            {
+              "role": "early_stack_reader",
+              "file_offset": 30201,
+              "header_address": 42285,
+              "phase_address": 37406,
+              "header_offset": 1
+            }
+          ]
+        }
+      ],
+      "streams": 24
+    },
+    {
+      "member": "AWAK_SDC.SCL",
+      "direct": [
+        {
+          "role": "writer",
+          "file_offset": 68958,
+          "header_address": 52986,
+          "phase_address": 49694,
+          "header_offset": 1
+        },
+        {
+          "role": "linear_reader",
+          "file_offset": 69002,
+          "header_address": 52986,
+          "phase_address": 49694,
+          "header_offset": 1
+        },
+        {
+          "role": "writer",
+          "file_offset": 196631,
+          "header_address": 39821,
+          "phase_address": 39698,
+          "header_offset": 3
+        },
+        {
+          "role": "stack_reader",
+          "file_offset": 196674,
+          "header_address": 39821,
+          "phase_address": 39698,
+          "header_offset": 3
+        }
+      ],
+      "packed": [],
+      "streams": 20
+    },
+    {
+      "member": "awk1.trd",
+      "direct": [],
+      "packed": [
+        {
+          "offset": 477443,
+          "codec": "HR",
+          "sites": [
+            {
+              "role": "writer",
+              "file_offset": 28410,
+              "header_address": 39936,
+              "phase_address": 39938,
+              "header_offset": 1
+            },
+            {
+              "role": "early_stack_reader",
+              "file_offset": 28457,
+              "header_address": 39936,
+              "phase_address": 39938,
+              "header_offset": 1
+            }
+          ]
+        }
+      ],
+      "streams": 5
+    },
+    {
+      "member": "awk2.trd",
+      "direct": [
+        {
+          "role": "writer",
+          "file_offset": 276924,
+          "header_address": 56513,
+          "phase_address": 49667,
+          "header_offset": 3
+        },
+        {
+          "role": "stack_reader",
+          "file_offset": 276967,
+          "header_address": 56513,
+          "phase_address": 49667,
+          "header_offset": 3
+        }
+      ],
+      "packed": [],
+      "streams": 3
+    },
+    {
+      "member": "awk3.trd",
+      "direct": [],
+      "packed": [],
+      "streams": 0
+    },
+    {
+      "member": "awk4.trd",
+      "direct": [],
+      "packed": [],
+      "streams": 0
+    },
+    {
+      "member": "awk5.trd",
+      "direct": [
+        {
+          "role": "writer",
+          "file_offset": 525966,
+          "header_address": 39820,
+          "phase_address": 39698,
+          "header_offset": 3
+        },
+        {
+          "role": "stack_reader",
+          "file_offset": 526009,
+          "header_address": 39820,
+          "phase_address": 39698,
+          "header_offset": 3
+        }
+      ],
+      "packed": [],
+      "streams": 19
+    },
+    {
+      "member": "awk6.trd",
+      "direct": [
+        {
+          "role": "writer",
+          "file_offset": 514253,
+          "header_address": 52986,
+          "phase_address": 49694,
+          "header_offset": 1
+        },
+        {
+          "role": "linear_reader",
+          "file_offset": 514297,
+          "header_address": 52986,
+          "phase_address": 49694,
+          "header_offset": 1
+        }
+      ],
+      "packed": [],
+      "streams": 16
+    },
+    {
+      "member": "SPACE.SCL",
+      "direct": [
+        {
+          "role": "writer",
+          "file_offset": 39941,
+          "header_address": 39582,
+          "phase_address": 39584,
+          "header_offset": 1
+        },
+        {
+          "role": "early_stack_reader",
+          "file_offset": 39985,
+          "header_address": 39582,
+          "phase_address": 39584,
+          "header_offset": 1
+        }
+      ],
+      "packed": [],
+      "streams": 0
+    },
+    {
+      "member": "MKDEMO2.SCL",
+      "direct": [],
+      "packed": [],
+      "streams": 0
+    },
+    {
+      "member": "CITY53.SCL",
+      "direct": [],
+      "packed": [
+        {
+          "offset": 206065,
+          "codec": "HR",
+          "sites": [
+            {
+              "role": "writer",
+              "file_offset": 4724,
+              "header_address": 62760,
+              "phase_address": 36382,
+              "header_offset": 1
+            },
+            {
+              "role": "linear_reader",
+              "file_offset": 4976,
+              "header_address": 62760,
+              "phase_address": 36382,
+              "header_offset": 1
+            }
+          ]
+        },
+        {
+          "offset": 219377,
+          "codec": "HR",
+          "sites": [
+            {
+              "role": "writer",
+              "file_offset": 29949,
+              "header_address": 42285,
+              "phase_address": 37406,
+              "header_offset": 1
+            },
+            {
+              "role": "early_stack_reader",
+              "file_offset": 30201,
+              "header_address": 42285,
+              "phase_address": 37406,
+              "header_offset": 1
+            }
+          ]
+        }
+      ],
+      "streams": 22
+    }
+  ],
+  "early_plus1_writer_and_reader": {
+    "city_payload_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+    "rendering_executed": false,
+    "demo": {
+      "payload_sha256": "30421275b8a973a0a6aef0960207298d4d995f53510db9a225be74f85f337b2c",
+      "producer": 54356,
+      "writer": 54525,
+      "reader": 54777,
+      "reader_stop": 54816,
+      "node_page": 36608,
+      "free_offset": 42303,
+      "cases": 4608,
+      "work_addresses": {
+        "header": 42285,
+        "phases": 37406,
+        "phase2": 37408,
+        "x": 58311,
+        "y": 58070,
+        "depth": 58036,
+        "extra": 52254
+      },
+      "header_offset": 1,
+      "depth_offset": 10,
+      "extra_offset": 12,
+      "observed_node_reads": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sorted_insert": {
+        "entry": 54356,
+        "stop": 53401,
+        "compare_opcodes": {
+          "54385": "DD6E0A DD660B ED42",
+          "54399": "DD6E0C DD660D ED52",
+          "54431": "FD6E0A FD660B ED42",
+          "54449": "FD6E0C FD660D ED52"
+        },
+        "key_values": [
+          0,
+          1,
+          32767,
+          32768,
+          65534,
+          65535
+        ],
+        "header_mode_masks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "insertion_counts": {
+          "after_tail": 5856,
+          "between_nodes": 5088,
+          "before_head": 9792
+        },
+        "cases": 20736,
+        "depth_offset": 10,
+        "extra_offset": 12,
+        "zero_offset_equal_comparisons": 2640,
+        "uses_extra_when_either_header_bit_7_set": true,
+        "compares_wrapped_difference_sign": true,
+        "rendering_executed": false
+      },
+      "matrix_selector": {
+        "header": 42285,
+        "selector": 54865,
+        "one_axis_start": 54872,
+        "general_start": 54917,
+        "sets_values_checked": 256,
+        "outer_dispatch": null,
+        "matrix_body_executed": false
+      }
+    },
+    "awk1": {
+      "payload_sha256": "e7fd8ed4ad2faa01fb4f2e5358a23e38d55446814e5dcf7a2c68602f644d2554",
+      "producer": 52817,
+      "writer": 52986,
+      "reader": 53033,
+      "reader_stop": 53072,
+      "node_page": 38400,
+      "free_offset": 39973,
+      "cases": 4608,
+      "work_addresses": {
+        "header": 39936,
+        "phases": 39938,
+        "phase2": 39940,
+        "x": 56604,
+        "y": 56414,
+        "depth": 56380,
+        "extra": 39968
+      },
+      "header_offset": 1,
+      "depth_offset": 10,
+      "extra_offset": 12,
+      "observed_node_reads": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sorted_insert": {
+        "entry": 52817,
+        "stop": 50836,
+        "compare_opcodes": {
+          "52846": "DD6E0A DD660B ED42",
+          "52860": "DD6E0C DD660D ED52",
+          "52892": "FD6E0A FD660B ED42",
+          "52910": "FD6E0C FD660D ED52"
+        },
+        "key_values": [
+          0,
+          1,
+          32767,
+          32768,
+          65534,
+          65535
+        ],
+        "header_mode_masks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "insertion_counts": {
+          "after_tail": 5856,
+          "between_nodes": 5088,
+          "before_head": 9792
+        },
+        "cases": 20736,
+        "depth_offset": 10,
+        "extra_offset": 12,
+        "zero_offset_equal_comparisons": 2640,
+        "uses_extra_when_either_header_bit_7_set": true,
+        "compares_wrapped_difference_sign": true,
+        "rendering_executed": false
+      },
+      "matrix_selector": {
+        "header": 39936,
+        "selector": 53132,
+        "one_axis_start": 53139,
+        "general_start": 53184,
+        "sets_values_checked": 256,
+        "outer_dispatch": {
+          "entry": 53072,
+          "mask_address": 39947,
+          "true_address": 53095,
+          "false_address": 53083,
+          "cases": 512,
+          "operand": "SETS AND RAM[#9C0B], bit 0"
+        },
+        "matrix_body_executed": false
+      }
+    },
+    "space": {
+      "payload_sha256": "4d8d6f029952aa9151b0289fda8fea919bd7bdc3cf369fd4a1088ad7bd43d7ea",
+      "producer": 54783,
+      "writer": 54952,
+      "reader": 54996,
+      "reader_stop": 55035,
+      "node_page": 37632,
+      "free_offset": 39604,
+      "cases": 4608,
+      "work_addresses": {
+        "header": 39582,
+        "phases": 39584,
+        "phase2": 39586,
+        "x": 58513,
+        "y": 58323,
+        "depth": 58289,
+        "extra": 52254
+      },
+      "header_offset": 1,
+      "depth_offset": 10,
+      "extra_offset": 12,
+      "observed_node_reads": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sorted_insert": {
+        "entry": 54783,
+        "stop": 53407,
+        "compare_opcodes": {
+          "54812": "DD6E0A DD660B ED42",
+          "54826": "DD6E0C DD660D ED52",
+          "54858": "FD6E0A FD660B ED42",
+          "54876": "FD6E0C FD660D ED52"
+        },
+        "key_values": [
+          0,
+          1,
+          32767,
+          32768,
+          65534,
+          65535
+        ],
+        "header_mode_masks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "insertion_counts": {
+          "after_tail": 5856,
+          "between_nodes": 5088,
+          "before_head": 9792
+        },
+        "cases": 20736,
+        "depth_offset": 10,
+        "extra_offset": 12,
+        "zero_offset_equal_comparisons": 2640,
+        "uses_extra_when_either_header_bit_7_set": true,
+        "compares_wrapped_difference_sign": true,
+        "rendering_executed": false
+      },
+      "matrix_selector": {
+        "header": 39582,
+        "selector": 55084,
+        "one_axis_start": 55091,
+        "general_start": 55136,
+        "sets_values_checked": 256,
+        "outer_dispatch": null,
+        "matrix_body_executed": false
+      }
+    },
+    "city_has_same_tested_instructions": true,
+    "city_matrix_selector_matches_demo": true
+  },
   "earlier_s3d_writer_and_reader": {
     "member": "awk2.trd",
     "file": "S3D.C",

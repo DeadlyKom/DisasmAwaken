@@ -72,10 +72,10 @@ RightMask       db #00                                                          
 RowBytes        dw #0000                                                        ; полный шаг между строками рабочего растра
 SourceWidth     dw #0000                                                        ; полезная ширина строки в байтах для расчёта начального положения окна
 MaxHorizontal   dw #0000                                                        ; правый предел, потребитель читает младший байт
-SourceRows      dw #0000                                                        ; 203 строки логического scene1po, длину загрузки задаёт каталог, при ошибочной геометрии слово читается как маска и рисунок, штатный потребитель не установлен
+SourceRows      dw #0000                                                        ; 203 строки scene1po, загрузка и вывод не используют это число, при выходе за BAR оба байта могут служить парой маски и рисунка
 MaxVertical     dw #0000                                                        ; верхний предел вертикального смещения, читается младший байт
 VerticalOffset  db #00                                                          ; текущее смещение начала окна в строках
-Unknown0B       db #00                                                          ; исходный ноль, при ошибочной геометрии читается как рисунок, штатное назначение неизвестно
+VerticalGap     db #00                                                          ; пропуск после смещения строки, при выходе за BAR служит рисунком в паре с VerticalOffset
 ViewColumn      dw #0000                                                        ; адрес первого столбца окна в нулевой строке
 SpriteYBias     db #00                                                          ; прибавка к Y записи бойца при адресации рабочего растра
 MeterGapSource  dw #0000                                                        ; начало первой строки области индикаторов в текущем кадре
@@ -87,7 +87,7 @@ MeterGapSource  dw #0000                                                        
                 assert FArchiveEngineScene.SourceRows == #06
                 assert FArchiveEngineScene.MaxVertical == #08
                 assert FArchiveEngineScene.VerticalOffset == #0A
-                assert FArchiveEngineScene.Unknown0B == #0B
+                assert FArchiveEngineScene.VerticalGap == #0B
                 assert FArchiveEngineScene.ViewColumn == #0C
                 assert FArchiveEngineScene.SpriteYBias == #0E
                 assert FArchiveEngineScene.MeterGapSource == #0F
@@ -109,12 +109,12 @@ Mask            db #00                                                          
                 ends
                 assert FArchiveFighterKey == 3
 
-                ; Unknown08 и Unknown0A при ошибочной геометрии читаются как маски или рисунок.
+                ; WidthGap и HeightGap не используются для размеров, при выходе за BAR могут попасть в поток пикселей.
                 ; архивный формат бойца ENGINE демо Mortal Kombat II 0.2, данные принадлежат этой отдельной программе.
                 ; контекст [сохранившиеся файлы отдельного демо](../../Docs/ResourceSemanticLimits.md#контекст-архивного-engine).
-                ; эти условные чтения не устанавливают штатное назначение полей размеров.
+                ; [семь байтов сцены и бойцов](../../Docs/ArchiveEngineAnimation.md#семь-байтов-сцены-и-бойцов) проверены вместе с восстановлением фона.
                 ; PreviousWidth по #07 и PreviousHeight по #09 сохраняются побайтно в обеих ветвях DrawFighter.
-                ; восстановление фона читает эти два байта отдельно, Unknown08 и Unknown0A этими операциями не захватываются.
+                ; восстановление фона читает эти два байта отдельно, WidthGap и HeightGap этими операциями не захватываются.
                 ; соседство с размерами не доказывает формат слов, объединение полей в DW не выполняется.
                 ; документация [выход пиксельного потока в запись бойца](../../Docs/ArchiveEngineAnimation.md#граница-исполнения-ошибочного-рисователя)
                 struct FArchiveEngineFighter
@@ -124,12 +124,13 @@ FrameDest       FArchiveFighterWord                                             
 Request         db #00                                                          ; запрошенный номер действия
 LoadedAction    db #FF                                                          ; загруженное действие, FF заставляет загрузить первое
                 ; восстановление фона использует однобайтовые размеры, [сверка соседних полей](../../Docs/FighterAssets.md#поля-рядом-с-размерами-при-прыжках).
+                ; [восстановление фона](../../Docs/Scene1PixelPairs.md#договор-отдельного-восстановления-прямоугольника) проверено со всеми значениями соседних байтов.
                 ; при одиночном вводе оба соседних поля сохраняются без обращений в проверенных кадрах
                 ; [парное исполнение после ROM-загрузки](../../Docs/FighterAssets.md#соседние-поля-размеров-при-одиночном-вводе)
 PreviousWidth   db #00                                                          ; ширина предыдущего кадра в байтах
-Unknown08       db #00                                                          ; байт после PreviousWidth, исходный ноль, условный пиксельный источник, штатная роль не установлена
+WidthGap        db #00                                                          ; пропуск после ширины, при чтении от #00FF служит рисунком у первого бойца и маской у второго
 PreviousHeight  db #00                                                          ; высота предыдущего кадра в строках
-Unknown0A       db #00                                                          ; байт после PreviousHeight, исходный ноль, условный пиксельный источник, штатная роль не установлена
+HeightGap       db #00                                                          ; пропуск после высоты, при чтении от #00FF служит рисунком у первого бойца и маской у второго
 PreviousAddress FArchiveFighterWord                                             ; адрес предыдущего кадра, сохранённый при рисовании
 BarBase         FArchiveFighterWord                                             ; начало таблицы указателей BAR этого бойца
 StepIndex       db #00                                                          ; индекс шага в текущем действии
@@ -145,9 +146,10 @@ StepCount       db #00                                                          
 Steps           FArchiveFighterWord                                             ; адрес первой записи шага
 DrawX           db #00                                                          ; горизонтальный столбец с учётом поправки кадра
 DrawY           db #00                                                          ; вертикальная строка с учётом поправки кадра
-                ; разряды 7..0, ? R ? ? ? ? ? ?, маска R=40, полный байт получен из RepeatFlags.
-                ; ноль сбрасывает повтор, при завершении действия выбирается NextAction.
-ActionFlags     db #00                                                          ; флаг, бит 6 включает повтор с RepeatStep, при загрузке из исходного BAR биты 7 и 5..0 равны нулю, их смысл не установлен
+                ; разряды 7..0 после загрузки из BAR, 0 R 0 0 0 0 0 0, маска R=#40
+                ; биты маски #BF копируются из RepeatFlags без проверки, на выбор следующего шага не влияют
+                ; при выходе за границы группы [рисователь](../../Docs/ArchiveEngineAnimation.md#actionflags-в-рисователе) может прочитать весь байт как маску или рисунок
+ActionFlags     db #00                                                          ; флаг, бит 6 включает повтор с RepeatStep, ноль выбирает NextAction
 Primary0        FArchiveFighterKey                                              ; прямая сторона, бит 0
 Primary1        FArchiveFighterKey                                              ; прямая сторона, бит 1
 Primary2        FArchiveFighterKey                                              ; прямая сторона, бит 2
@@ -179,7 +181,7 @@ TurnPending     db #00                                                          
                 assert FArchiveEngineFighter.MoveX == #50
 
                 ; динамическая рамка боковых входов, память не выделяется
-                ; [Сохранённый MoveY и внешний возврат](../../Docs/ArchiveEngineAnimation.md#рамка-боковых-входов-и-полный-возврат)
+                ; [сохранённый MoveY и внешний возврат](../../Docs/ArchiveEngineAnimation.md#рамка-боковых-входов-и-полный-возврат)
                 struct FArchiveFighterClampFrame
 SavedMoveY      dw #0000                                                        ; указатель на слово MoveY, ранее сохранённый ApplyFighterStep через PUSH HL
 CallerReturn    dw #0000                                                        ; внешний возврат всего ApplyFighterStep, отдельного возврата ClampAtLeft/Right нет

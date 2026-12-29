@@ -5,10 +5,105 @@
 """
 from hashlib import sha256
 import json
+from zipfile import ZipFile
 
 from ArchivedSourceInventory import ARCHIVE, load_sources
+from ArchivedStormSources import load_storm_sources
+from CheckControlsArchivedHyperEffect import read_entry
+from InspectUnresolvedAuthorSymbols import inspect as inspect_storm
 from ProbePreviewPolygon import ROOT
+from PolygonFillPhysicalData import PATTERNS
 from PreviewEdgeMaskPages import TABLES, parse
+
+
+def archive_inverter_copies(sources):
+    # Сохраняем исходные записи двух токенизированных копий в их физических форматах.
+    storm = next(row for row in load_storm_sources() if row['member'] == 'awk2.trd' and row['slot'] == 32)
+    assert storm['name'] == 'INVTAB3DC'
+    storm_rows = [row['data'].hex() for row in storm['records']]
+    assert storm_rows == [
+        '098d0080', '3e8d0090', '308980', 'ccc1', '37362a112a31372a4b35',
+        '37362a112a59312a3637', '4c352a4b34', '37362a112a31372a4b35',
+        '37362a112a59312a3637', '4b352a4c34', '4fcc81', '52', '098d0090',
+        '4901dc44393030302b00',
+    ]
+    zasm = next(row for row in sources if row['member'] == 'awk4.trd' and row['slot'] == 48)
+    assert zasm['name'] == 'INVTAB3Da'
+    zasm_rows = zasm['content'].split(b'\r')[1:-1]
+    assert zasm_rows == [
+        b'\x06\x88\x05e#8000', b'\x06\x88\x05 \x03\x8c,#9000',
+        b'\x06\x88\x05 \x03w,#80', b'M1',
+        b'\x06\x88\x05 \x03~,\x03}:\x03L:\x05 \x03x,\x03~:\x05/\x05|',
+        b'\x06\x88\x05 \x03~,\x03}:\x03L:\x05)\x03x:\x05 \x03},\x05~',
+        b'\x06\x88\x050\x03|:\x05/\x05{',
+        b'\x06\x88\x05 \x03~,\x03}:\x03L:\x05 \x03x,\x03~:\x05/\x05|',
+        b'\x06\x88\x05 \x03~,\x03}:\x03L:\x05)\x03x:\x05 \x03},\x05~',
+        b'\x06\x88\x05/\x03|:\x050\x05{', b'\x06\x88\x056M1',
+        b'\x06\x88\x05$', b'\x06\x88\x05e#9000', b'\x06\x88\x05m"D9000+.C"',
+    ]
+    includes = inspect_storm({'D9000', 'INVTAB3D'})['mentions']
+    assert [(item['member'], item['slot'], item['line'], item['kind'], item['text']) for item in includes] == [
+        ('awk2.trd', 32, 14, 'string_literal', 'D9000+'),
+        ('awk2.trd', 67, 18, 'string_literal', 'D9000'),
+    ]
+    with ZipFile(ARCHIVE) as archive:
+        disk2, disk4 = archive.read('awk2.trd'), archive.read('awk4.trd')
+    _, input_data, _ = read_entry(disk2, b'D9000+  C')
+    _, output_data, _ = read_entry(disk2, b'D9000   C')
+    _, output_copy, _ = read_entry(disk4, b'D9000   C')
+    assert len(input_data) == len(output_data) == 512 and output_data == output_copy
+    assert not any(disk4[i:i + 9] == b'D9000+  C' for i in range(0, 0x800, 16))
+    converted = bytearray(input_data)
+    for offset in range(1, len(converted), 2):
+        converted[offset] = (converted[offset] ^ 255) & (converted[offset - 1] ^ 255)
+    assert converted == output_data
+    return dict(storm_member=storm['member'], storm_slot=storm['slot'], storm_sha256=storm['sha256'],
+                storm_record_bodies=storm_rows, storm_literal_references=includes,
+                zasm_member=zasm['member'], zasm_slot=zasm['slot'],
+                zasm_sha256=sha256(zasm['content']).hexdigest(),
+                zasm_record_bodies=[line.hex() for line in zasm_rows],
+                input_with_storm_copy_sha256=sha256(input_data).hexdigest(),
+                output_on_both_disks_sha256=sha256(output_data).hexdigest(),
+                input_catalogue_entry_present_on_awk4=False,
+                complete_transform_matches_both_archived_outputs=True)
+
+
+def common_phase_patterns(data):
+    """Проверяет один цветовой шаблон на восемь фаз, с учётом эффективной маски."""
+    groups = []
+    for page in range(2):
+        for mode in range(8):
+            sides = {}
+            for side, side_offset in (('Left', 0), ('Right', 16)):
+                constraints = []
+                for phase in range(8):
+                    offset = page * 256 + phase * 32 + side_offset + 2 * mode
+                    keep, set_bits = data[offset:offset + 2]
+                    effective_keep = keep & (set_bits ^ 255)
+                    clear_bits = (effective_keep | set_bits) ^ 255
+                    constraints.append(dict(phase=phase, address=0xC000 + offset,
+                        effective_keep=effective_keep, required_one=set_bits, required_zero=clear_bits))
+                possible = [pattern for pattern in range(256) if all(
+                    pattern & (row['effective_keep'] ^ 255) == row['required_one'] for row in constraints)]
+                witness = None
+                if not possible:
+                    set_row, clear_row = next((left, right) for left in constraints for right in constraints
+                                              if left['required_one'] & right['required_zero'])
+                    witness = dict(set_phase=set_row['phase'], clear_phase=clear_row['phase'],
+                                   bits=set_row['required_one'] & clear_row['required_zero'])
+                sides[side] = dict(patterns=possible, conflict=witness, phase_constraints=constraints)
+            common = sorted(set(sides['Left']['patterns']) & set(sides['Right']['patterns']))
+            if mode < 5:
+                first, delta = PATTERNS[mode]
+                assert common == [first ^ (delta if page else 0)]
+            else:
+                assert not common
+            groups.append(dict(page=page, fill_mode=mode, sides=sides, shared_patterns=common))
+    alternatives = [(row['page'], row['fill_mode'], side, values['patterns'])
+                    for row in groups if row['fill_mode'] >= 5
+                    for side, values in row['sides'].items() if values['patterns']]
+    assert alternatives == [(1, 5, 'Right', [0]), (1, 6, 'Right', [0])]
+    return groups
 
 
 def inspect():
@@ -23,6 +118,7 @@ def inspect():
         'DEC L:INC H', 'LD A,(HL):CPL:LD C,A:INC L',
         'LD A,(HL):CPL:AND C:LD (HL),A', 'INC L:DEC H', 'DJNZ M1', 'RET',
         'ORG #9000', 'INCB "D9000+"']
+    copies = archive_inverter_copies(sources)
 
     # Перебор всей области входов одной пары и подсчёт прообразов каждого результата.
     preimages = [[0] * 256 for _ in range(256)]
@@ -50,6 +146,8 @@ def inspect():
     incompatible = []
     for offset in range(0, 512, 2):
         keep, pattern = current[offset:offset + 2]
+        effective_keep = keep & (pattern ^ 255)
+        assert all((old & keep) | pattern == (old & effective_keep) | pattern for old in range(256))
         count = preimages[keep][pattern]
         if count == 0:
             incompatible.append(dict(offset=offset, address=0xC000 + offset,
@@ -95,6 +193,7 @@ def inspect():
     report = dict(passed=True, method='complete_byte_pair_transform_image_enumeration',
         archive_sha256=archive_hash, inverter_source_sha256=sha256(source['content']).hexdigest(),
         inverter_source=dict(member=source['member'], slot=source['slot'], lines=lines),
+        tokenized_inverter_copies=copies,
         original_disk_sha256=manifest['sha256'], current_masks_sha256=sha256(current).hexdigest(),
         source_path=definition[1], source_sha256=sha256(source_path.read_bytes()).hexdigest(),
         input_pairs_enumerated=65536, output_pairs_classified=65536,
@@ -107,6 +206,7 @@ def inspect():
         additional_AND_regular_formula_coincidences=5,
         outside_change_scope='literal single-byte AND/OR operation, not a complete polygon CPU execution',
         additional_pairs_compatible=65, additional_pairs_incompatible=31,
+        single_pattern_phase_groups=common_phase_patterns(current),
         incompatible_pairs=incompatible,
         current_full_block_cannot_be_unmodified_complete_utility_output=True,
         arbitrary_later_writes_excluded=False, true_original_generator_identified=False,

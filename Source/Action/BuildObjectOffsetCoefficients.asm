@@ -2,6 +2,7 @@
                 module BuildObjectOffsetCoefficients
                 ; документация [алгоритм и проверка](../../Docs/ActionObjectOffsetCoefficients.md)
                 ; документация [адреса и операнды в SPACE](../../Docs/ActionArchivedFileEnd.md#конец-spacec-до-размещения-процедур-в-action)
+                ; документация [тот же расчёт в AWAKEN_D](../../Docs/ActionArchivedFileEnd.md#коэффициенты-смещения-в-распакованном-awaken_d)
                 ; -----------------------------------------
                 ; подготовка коэффициентов смещения по трём фазовым парам
                 ; исходная запись 17, адреса B044..B0E8

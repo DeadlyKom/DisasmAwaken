@@ -319,17 +319,62 @@ def inspect_first_sector_over_existing_cycle(basic,dos):
     return report
 
 
+def inspect_detached_byte(basic, dos):
+    from collections import Counter
+    from CheckAuxiliaryMarkerDockingRoundTrip import install
+
+    # Три физических позиции одного файлового смещения в фазах RUN.
+    source, staged, relocated = (base + 0x7B for base in (0x5D25, 0x5E3C, 0x5D3B))
+    ordered = []
+
+    class AccessLog(Counter):
+        def __setitem__(self, key, value):
+            ordered.append(key)
+            super().__setitem__(key, value)
+
+    events = AccessLog()
+
+    def probe(cpu):
+        install(cpu, events, {source, staged, relocated})
+
+    cpu, _, run = load_basic(basic, dos, cpu_probe=probe)
+    assert run['actual_basic_usr_entry'] == 0x5D41 and run['copied_byte_after_autostart'] == 0x75
+    assert dos[0x3FEC:0x3FEE] == b'\xED\xA2' and dos[0x2FF0:0x2FF2] == b'\xED\xB0'
+    assert all(basic[pc:pc + 2] == b'\xED\xB0' for pc in (0x19F7, 0x33C3))
+    assert [event for event in ordered if event[-1] == 0x75] == [
+        ('write', 0x3FEC, source, 0x75), ('read', 0x2FF0, source, 0x75),
+        ('write', 0x2FF0, staged, 0x75), ('read', 0x19F7, staged, 0x75),
+        ('write', 0x19F7, relocated, 0x75),
+    ]
+    last_copy = ordered.index(('write', 0x19F7, relocated, 0x75))
+    assert next(event for event in ordered[last_copy + 1:] if event[2] == relocated) == (
+        'write', 0x33C3, relocated, 0)
+    assert cpu.memory[relocated] == 0
+    return dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+                file_offset=0x7B, sector_buffer_address=source, staged_address=staged,
+                final_basic_relative_address=relocated, value_at_usr=cpu.memory[relocated],
+                accesses=[dict(operation=operation, PC=pc, address=address, value=value)
+                          for operation, pc, address, value in ordered],
+                reached_original_usr=run['actual_basic_usr_entry'], assembly_executed=False,
+                native_execution=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dos_rom', type=Path)
-    parser.add_argument('--through-intro',action='store_true')
-    parser.add_argument('--inspect-existing-cycle',action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--through-intro',action='store_true')
+    mode.add_argument('--inspect-existing-cycle',action='store_true')
+    mode.add_argument('--inspect-detached-byte', action='store_true')
     args = parser.parse_args()
-    if args.through_intro and args.inspect_existing_cycle:
-        parser.error('Выберите один режим наблюдения')
     basic = (ROOT / 'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom').read_bytes()
     dos = args.dos_rom.read_bytes()
     assert len(basic) == len(dos) == 16384
+    if args.inspect_detached_byte:
+        report = inspect_detached_byte(basic, dos)
+        (ROOT/'Tools/Disasm/Reports/AwakenBasicDetachedByteInspection.json').write_text(
+            json.dumps(report, indent=2) + '\n', encoding='utf-8')
+        return
     if args.inspect_existing_cycle:
         report=inspect_first_sector_over_existing_cycle(basic,dos)
         (ROOT/'Tools/Disasm/Reports/AwakenFirstSectorCycleReadsInspection.json').write_text(

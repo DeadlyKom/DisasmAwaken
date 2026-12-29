@@ -67,7 +67,9 @@ def follow_new_mission_button(cpu, mouse, owner_key, basic_rom):
 
     memory = cpu.memory
     fields = range(0x98B0,0x98C0)
-    controls = observer_controls(basic_rom, dict.fromkeys(fields,2))
+    distance_fields = range(0x9907, 0x990A)
+    observed = dict.fromkeys((*fields, *distance_fields), 2)
+    controls = observer_controls(basic_rom, observed)
     expected_stores = {0x98B0:0xAC17, 0x98B1:0xAC17, 0x98B2:0xAC25, 0x98B3:0xAC25,
                        0x98BC:0xAC67, 0x98BD:0xAC67, 0x98BE:0xAC39, 0x98BF:0xAC29}
 
@@ -80,6 +82,9 @@ def follow_new_mission_button(cpu, mouse, owner_key, basic_rom):
     def snapshot():
         return bytes(memory.banks[2][0x18B0:0x18C0])
 
+    def distance_state():
+        return list(memory.banks[2][0x1907:0x190A])
+
     initial = snapshot()
     assert initial == bytes.fromhex('394b06000000000000000000e8030f01')
     map_entry = ENTRIES[7]
@@ -87,6 +92,7 @@ def follow_new_mission_button(cpu, mouse, owner_key, basic_rom):
     attempts = []
     for _ in range(2):
         before = snapshot()
+        distance_before = distance_state()
         mission_ports, welcome_ports = at_key(33), at_key(45)
         events, frames = [], []
         inputs = ((mission_ports,255,None), (mission_ports,253,None),
@@ -99,7 +105,7 @@ def follow_new_mission_button(cpu, mouse, owner_key, basic_rom):
                 first = int.from_bytes(memory.banks[2][0x183F:0x1841],'little')
                 second = int.from_bytes(memory.banks[2][0x1841:0x1843],'little')
                 seed = memory.banks[2][0x28AF]
-            with watch_addresses(cpu,fields,2) as accesses:
+            with watch_addresses(cpu, observed, observed) as accesses:
                 cpu.run(0x9A81,0x9A81,interrupts=True)
             assert (cpu.registers[PC],cpu.registers[SP],memory.o7ffd)==(0x9A81,0x5FFF,0x10)
             if stage==2:
@@ -109,7 +115,7 @@ def follow_new_mission_button(cpu, mouse, owner_key, basic_rom):
             frames.append(dict(stage=stage,ports=[x,y,buttons],button_samples=mouse.button_samples))
             events.extend((stage,operation,address,pc) for operation,address,pc in accesses)
         assert not any(0x98B4<=address<=0x98BB for _,_,address,_ in events)
-        writes = Counter((stage,address,pc) for stage,op,address,pc in events if op=='write')
+        writes = Counter((stage,address,pc) for stage,op,address,pc in events if op=='write' and address in fields)
         assert {(stage,address,pc) for stage,address,pc in writes} == {
             (4,address,pc) for address,pc in expected_stores.items()}, writes
         after = snapshot()
@@ -122,12 +128,18 @@ def follow_new_mission_button(cpu, mouse, owner_key, basic_rom):
         measured, *_ = distance(map_code, base_x | (rng_word&255), base_y | (rng_word>>8),
                                 base_x | (second&255), base_y | (second>>8), 1)
         assert int.from_bytes(after[12:14],'little')==(measured*20*tonnage)&65535
+        distance_events = [event for event in events if event[2] in distance_fields]
+        assert distance_events == [(4, 'write', 0x9908, 0xE830)]
+        distance_after = distance_state()
+        assert distance_after == [distance_before[0], measured, distance_before[2]]
         attempts.append(dict(frames=frames,before=before.hex(),after=after.hex(),
             current_key=[first,second], seed_before=seed, predicted_rng_word=rng_word,
             predicted_ROM_address=rom_address, predicted_required_tonnage=tonnage,
             predicted_distance=measured, generated_offer_matches_formula=True,
+            distance_context=dict(addresses=list(distance_fields), before=distance_before,
+                                  after=distance_after, events=distance_events),
             events=[dict(stage=stage,operation=op,address=address,PC=pc,count=count)
-                    for (stage,op,address,pc),count in sorted(Counter(events).items())]))
+                    for (stage,op,address,pc),count in sorted(Counter(events).items()) if address in fields]))
     return dict(attempts=attempts,physical_bank=2,unknown_words_untouched=True,
                 observer_controls=controls)
 
@@ -188,12 +200,166 @@ def follow_help_map_section(cpu, mouse, owner_key):
                 phrase_rendered=True, additional_disk_reads=False)
 
 
+def follow_mission_distance_into_flight(cpu, ports, basic, dos, set_rom, last_measurement, *, buy_trail=False,
+                                        buy_fuel=False):
+    """Проверяет перенос измерения и результат команды G."""
+    from unittest.mock import patch
+    from CheckStationFlightCycle import purchase_equipment
+    from CheckStationTradeSavedTailMouse import enter_flight
+
+    memory = cpu.memory
+    station, buffer, flight = tuple(range(0x9907, 0x990A)), tuple(range(0x40CC, 0x40CF)), tuple(range(0x9C89, 0x9C8C))
+    assert [memory[address] for address in station] == last_measurement
+    purchase = None
+    expected_stock = last_measurement[1] + 1 if buy_fuel else 0
+    if buy_trail:
+        row = 22
+        forbidden = list(memory[0x9400 + 4 * row:0x9404 + 4 * row])
+        price_address = 0x9592 + 2 * row
+        price = int.from_bytes(memory[price_address:price_address + 2], 'little')
+        credits = int.from_bytes(memory[0x984E:0x9850], 'little')
+        assert (memory[0x9849], credits, forbidden, price) == (6, 2000, [5, 4, 6, 255], 10000)
+        memory[0x9849] = 0
+        original_capacity = memory[0x9851]
+        if buy_fuel:
+            memory[0x9851] = memory[0x9802]
+        fuel_price = int.from_bytes(memory[0x9594:0x9596], 'little')
+        budget = price + expected_stock * fuel_price
+        memory[0x984E], memory[0x984F] = budget.to_bytes(2, 'little')
+        messages, remaining = purchase_equipment(cpu, row)
+        assert not messages and remaining == expected_stock * fuel_price and memory[0x98A4] == 254
+        for amount in range(1, expected_stock + 1):
+            messages, remaining = purchase_equipment(cpu, 1)
+            assert not messages and remaining == (expected_stock - amount) * fuel_price
+            assert list(memory[0x988E:0x9890]) == [0, amount]
+        assert [memory[address] for address in station] == last_measurement
+        purchase = dict(equipment_row=row, forbidden_ship_types=forbidden, prepared_ship_type=0,
+                        prepared_credits=budget, credits_after=remaining, resulting_equipment=memory[0x98A4],
+                        purchased_fallback=expected_stock, original_capacity=original_capacity,
+                        capacity_at_purchase=memory[0x9851])
+    destination = None
+    if buy_fuel:
+        destination = bytes(memory[0x98B0:0x98B4]) + b'\0'
+        assert destination[:4] != bytes(memory[0x983F:0x9843])
+        for address, byte in enumerate(destination, start=0x9844):
+            memory[address] = byte
+    watched = dict.fromkeys((*station, *flight), 2) | dict.fromkeys(buffer, 5)
+    with watch_addresses(cpu, watched, watched) as accesses:
+        enter_flight(cpu, ports, basic, dos, set_rom)
+    assert [memory[address] for address in flight] == last_measurement
+    copy = Counter(event for event in accesses if event[2] in (0x7EB0, 0x4240))
+    assert copy == Counter((mode, address, pc) for mode, addresses, pc in (
+        ('read', station, 0x7EB0), ('write', buffer, 0x7EB0), ('read', buffer, 0x4240),
+        ('write', flight, 0x4240)) for address in addresses)
+    if buy_fuel:
+        return follow_measured_hyperjump(cpu, ports, basic, dos, set_rom,
+                                         last_measurement, purchase, destination, watched, copy)
+    original_port = ports.read_port
+
+    def press_g(registers, port, offset=0):
+        value = original_port(registers, port, offset)
+        return value & 0xEF if port & 255 == 0xFE and not port & 0x0200 else value
+
+    handler, equipment, delay = 0x70F6, 0x9C26, 0xA85F
+    expected_equipment = 254 if buy_trail else 255
+    assert (memory[equipment], memory[delay]) == (expected_equipment, 0)
+    assert list(memory[0x9C10:0x9C12]) == [0, 0] and last_measurement[1] > 0
+    key_record = 0x9D4C + 2 * 0x17
+    assert tuple(memory[key_record:key_record + 2]) == (0xFD, 0x10)
+    key_watch = dict.fromkeys((*flight, equipment, 0x9C10, 0x9C11), 2) | {handler: 5, 0x70FF: 5, 0x7139: 5}
+    with patch.object(ports, 'read_port', press_g), watch_addresses(cpu, key_watch, key_watch) as key_accesses:
+        cpu.set_tracer(ports)
+        cpu.run(0xA85E, 0xA85E, interrupts=True)
+    cpu.set_tracer(ports)
+    assert ('read', handler, handler) in key_accesses and ('read', 0x70FF, 0x70FF) in key_accesses
+    assert ('read', equipment, 0x70FB) in key_accesses
+    cost_accesses = [event for event in key_accesses if event[1] in flight]
+    assert cost_accesses == ([('read', 0x9C8A, 0x7127)] if buy_trail else [])
+    assert (('read', 0x7139, 0x7139) in key_accesses) == buy_trail
+    stock_accesses = [event for event in key_accesses
+                      if event[1] in (0x9C10, 0x9C11) and handler <= event[2] < 0x7176]
+    assert stock_accesses == ([('read', 0x9C10, 0x7100), ('read', 0x9C11, 0x712D)] if buy_trail else [])
+    assert (cpu.registers[PC], cpu.registers[SP], memory.o7ffd) == (0xA85E, 0xBFFC, 0x10)
+    assert list(memory[0x9C10:0x9C12]) == [0, 0]
+    assert [memory[address] for address in flight] == last_measurement
+    return dict(station_bytes=last_measurement, flight_bytes=[memory[address] for address in flight],
+                addresses=dict(station=station, transfer=buffer, action=flight),
+                selected_departure_entry=0x7E5A, completed_flight_frames_before_press=64,
+                key_row=0xFD, key_mask=0x10, handler=handler, equipment_code=memory[equipment],
+                transfer_accesses=sorted(copy), key_accesses=key_accesses, equipment_purchase_fixture=purchase)
+
+
+def follow_measured_hyperjump(cpu, ports, basic, dos, set_rom, measurement, purchase, destination, watched, copy):
+    """Исполняет G через штатный сканер до полного кадра после перезагрузки."""
+    from CheckControlsLegacySectorRead import run_with_rom
+    from CheckFlightKeyPaths import KeyProbe
+    from CheckPurchasedHyperJump import file_sectors
+    from CheckStationFlightCycle import run_to
+
+    memory = cpu.memory
+    assert bytes(memory[0x9BC6:0x9BCB]) == destination
+    assert list(memory[0x9C10:0x9C12]) == [0, purchase['purchased_fallback']]
+    row = tuple(memory[0x9D7A:0x9D7C])
+    assert row == (0xFD, 0x10)
+    key = KeyProbe(memory, row)
+    cpu.set_tracer(key)
+    run_to(cpu, 0x6F1D)
+    key.observe(1, memory, cpu.registers)
+    run_to(cpu, 0x70F6, lambda _: key.observe(1, memory, cpu.registers))
+    key.observe(1, memory, cpu.registers)
+    assert key.handlers == [(0x17, 0, 0x70F6)]
+    watched[0x9C11] = 2
+    with watch_addresses(cpu, watched, watched) as before_dos:
+        run_to(cpu, 0x3D13)
+    assert ('read', 0x9C8A, 0x7127) in before_dos and ('write', 0x9C11, 0x713B) in before_dos
+    assert list(memory[0x9C10:0x9C12]) == [0, 1]
+    assert bytes(memory[0x9BC1:0x9BC6]) == destination
+    saved = bytes(memory[0x4000:0x41E1])
+    assert list(saved[0xCC:0xCF]) == measurement
+    assert bytes(memory[0x9BBD:0x9D9E]) == saved
+
+    cpu.set_tracer(ports)
+    first_read = len(ports.attempts)
+    with watch_addresses(cpu, watched, watched) as after_dos:
+        run_with_rom(cpu, basic, dos, set_rom, 0x6000, step_limit=5_500_000)
+    assert bytes(memory[0x9BBD:0x9D9E]) == saved
+    for pc, events, source, target in (
+        (0x421E, before_dos, 0x9C89, 0x40CC),
+        (0x423E, after_dos, 0x40CC, 0x9C89),
+    ):
+        carried = [event for event in events if event[2] == pc and event[1] != 0x9C11]
+        assert carried == [event for index in range(3)
+                           for event in (('read', source + index, pc), ('write', target + index, pc))]
+    set_rom(basic)
+    run_with_rom(cpu, basic, dos, set_rom, 0xA82D, step_limit=5_500_000)
+    expected_reads = file_sectors(17) + file_sectors(18)[:1]
+    for slot in (25, 20, 21, 22, 23, 24):
+        expected_reads.extend(file_sectors(slot))
+    assert [sector for sector in ports.attempts[first_read:] if sector[0]] == expected_reads
+    set_rom(basic)
+    cpu.run(0xA82D, 0xA85E, interrupts=True)
+    cpu.run(0xA85E, 0xA85E, interrupts=True)
+    assert (cpu.registers[SP], memory.o7ffd) == (0xBFFC, 0x10)
+    assert list(memory[0x9C10:0x9C12]) == [0, 1]
+    assert list(memory[0x9C89:0x9C8C]) == measurement
+    return dict(station_to_flight_accesses=sorted(copy), station_measurement=measurement,
+                departure_entry=0x7E5A, flight_frames_before_press=64, prepared_destination=destination.hex(),
+                equipment_purchase_fixture=purchase, dispatch=key.handlers, save_accesses=before_dos,
+                restore_accesses=after_dos, reloaded_context_bytes=len(saved), ROM_sectors=len(expected_reads),
+                final_stock=[0, 1], complete_frames_after_reload=1)
+
+
 def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
-          then_center_contract=False, then_generate_mission=False, then_select_map_help=False):
+          then_center_contract=False, then_generate_mission=False, then_select_map_help=False,
+          then_transfer_mission_distance=False, buy_mission_trail=False, buy_mission_fuel=False,
+          mouse_observer=None):
     assert not (hold_and_chord and first_press_chord)
     assert activation_key in (2, 3, 4, 5, 6, 7, 9) and (activation_key == 3 or first_press_chord)
     assert not then_center_contract or activation_key == 3 and first_press_chord
     assert not then_generate_mission or activation_key == 4 and first_press_chord
+    assert not then_transfer_mission_distance or then_generate_mission
+    assert not buy_mission_trail or then_transfer_mission_distance
+    assert not buy_mission_fuel or buy_mission_trail
     assert not then_select_map_help or activation_key == 9 and first_press_chord
     installer_PC, callback_target, group_keys = {
         3: (0x7AC0, 0x7AC4, [21, 18, 19, 12, 13, 14, 15, 17, 16, 11, 20]),
@@ -319,7 +485,6 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
             cpu.opcodes[opcode] = execute
 
     def mouse_phase(cpu, ports, basic_rom, dos_rom, set_rom, *, mark_context):
-        nonlocal active, frame_steps, map_button_visible_cells
         assert not mark_context
         memory = cpu.memory
         assert list(memory[0xF12D:0xF131]) == [2, 19, 4, 2]
@@ -348,6 +513,14 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
             if name != 'memory':
                 setattr(mouse, name, deepcopy(value))
         cpu.set_tracer(mouse)
+        if mouse_observer is not None:
+            return mouse_observer(cpu, mouse, basic_rom,
+                                  lambda: follow_port_ui(cpu, mouse, ports, basic_rom, dos_rom, set_rom))
+        return follow_port_ui(cpu, mouse, ports, basic_rom, dos_rom, set_rom)
+
+    def follow_port_ui(cpu, mouse, ports, basic_rom, dos_rom, set_rom):
+        nonlocal active, frame_steps, map_button_visible_cells
+        memory = cpu.memory
         before_reads = len(mouse.attempts)
         watch_help = activation_key == 9
         watch_news = activation_key == 2
@@ -478,6 +651,11 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
             contract_button_audit.update(follow_contract_button(cpu, mouse, owner_key))
         if then_generate_mission:
             new_mission_audit.update(follow_new_mission_button(cpu, mouse, owner_key, basic_rom))
+        if then_transfer_mission_distance:
+            last_measurement = new_mission_audit['attempts'][-1]['distance_context']['after']
+            new_mission_audit['flight_transfer'] = follow_mission_distance_into_flight(
+                cpu, ports, basic_rom, dos_rom, set_rom, last_measurement,
+                buy_trail=buy_mission_trail, buy_fuel=buy_mission_fuel)
         if then_select_map_help:
             help_map_section.update(follow_help_map_section(cpu, mouse, owner_key))
         return dict(PC=cpu.registers[PC], SP=cpu.registers[SP], page=memory.o7ffd,
@@ -548,7 +726,10 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
         result['contract_button_trace'] = contract_button_audit
     if new_mission_audit:
         result['new_mission_trace'] = new_mission_audit
-    report_name = ('MapHelpSectionMouseVerification.json' if then_select_map_help else
+    report_name = ('MissionDistanceHyperJumpVerification.json' if buy_mission_fuel else
+                   'MissionDistanceHyperTrailVerification.json' if buy_mission_trail else
+                   'MissionDistanceFlightTransferVerification.json' if then_transfer_mission_distance else
+                   'MapHelpSectionMouseVerification.json' if then_select_map_help else
                    'NewMissionButtonMouseVerification.json' if then_generate_mission else
                    'ContractMapButtonMouseVerification.json' if then_center_contract else
                    'TradeCallbackFirstPressChordVerification.json' if activation_key == 5 else
@@ -559,8 +740,9 @@ def check(*, hold_and_chord=False, first_press_chord=False, activation_key=3,
                    'HelpCallbackFirstPressChordVerification.json' if activation_key == 9 else
                    'MapCallbackFirstPressChordVerification.json' if first_press_chord else
                    'MapCallbackMouseChordVerification.json' if hold_and_chord else 'MapCallbackMouseOriginVerification.json')
-    (ROOT / 'Tools/Disasm/Reports' / report_name).write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if mouse_observer is None:
+        (ROOT / 'Tools/Disasm/Reports' / report_name).write_text(
+            json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('ROM и мышь, активный индекс', activation_key, ':', len(callbacks), 'возвратов callback, адреса',
           [hex(pc) for pc in result['observed_CloseActiveItem_caller_returns']],
           'цепочка Repaint достигнута:', result['callback_returned_to_RepaintItemCore'],

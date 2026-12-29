@@ -66,6 +66,8 @@
         }
       ],
       "original_news": "01 00 00 00 00 00 01",
+      "original_offer_middle": "0000000000000000",
+      "patterned_offer_middle_roundtrip": "fd22476c91b6db00",
       "patterned_news_roundtrip": "94 b9 de 03 28 4d 72"
     },
     {
@@ -130,6 +132,8 @@
         }
       ],
       "original_news": "01 00 00 00 00 00 01",
+      "original_offer_middle": "0000000000000000",
+      "patterned_offer_middle_roundtrip": "082d52779cc1e60b",
       "patterned_news_roundtrip": "9f c4 e9 0e 33 58 7d"
     },
     {
@@ -194,6 +198,8 @@
         }
       ],
       "original_news": "01 00 00 00 00 00 01",
+      "original_offer_middle": "0000000000000000",
+      "patterned_offer_middle_roundtrip": "13385d82a7ccf116",
       "patterned_news_roundtrip": "aa cf f4 19 3e 63 88"
     },
     {
@@ -258,6 +264,8 @@
         }
       ],
       "original_news": "01 00 00 00 00 00 01",
+      "original_offer_middle": "0000000000000000",
+      "patterned_offer_middle_roundtrip": "1e43688db2d7fc21",
       "patterned_news_roundtrip": "b5 da ff 24 49 6e 93"
     },
     {
@@ -322,6 +330,8 @@
         }
       ],
       "original_news": "01 00 00 00 00 00 01",
+      "original_offer_middle": "0000000000000000",
+      "patterned_offer_middle_roundtrip": "294e7398bde2072c",
       "patterned_news_roundtrip": "c0 e5 0a 2f 54 79 9e"
     },
     {
@@ -386,6 +396,8 @@
         }
       ],
       "original_news": "00 00 00 00 00 00 00",
+      "original_offer_middle": "0000000000000000",
+      "patterned_offer_middle_roundtrip": "34597ea3c8ed1237",
       "patterned_news_roundtrip": "cb f0 15 3a 5f 84 a9"
     }
   ],
@@ -616,6 +628,23 @@
     "rom_write_reads_pc": 16337,
     "rom_load_writes_pc": 16364,
     "accesses_per_byte_per_transfer": 1
+  },
+  "offer_middle_trace": {
+    "save_offsets": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128
+    ],
+    "station_address": 39092,
+    "rom_write_reads_pc": 16337,
+    "rom_load_writes_pc": 16364,
+    "accesses_per_byte_per_transfer": 1,
+    "original_and_patterned_transfers": 18
   },
   "reached_route_save_roundtrip": {
     "SAVE_slot": 16,

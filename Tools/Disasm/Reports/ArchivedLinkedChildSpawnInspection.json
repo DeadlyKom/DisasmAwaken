@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "archive_sha256": "9f58746be8a339575234f0823d41d0e2481eb75910d9439a10aff90eef4b87a6",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+  "exact_instruction_anchors": [
+    [
+      63731,
+      59535,
+      57
+    ],
+    [
+      63796,
+      59608,
+      30
+    ],
+    [
+      63834,
+      59646,
+      14
+    ]
+  ],
+  "current_unclassified_intersections": [
+    [
+      63688,
+      63862
+    ]
+  ],
+  "current_unclassified_bytes": 174,
+  "profiles": [
+    {
+      "version": "AWAKEN_D",
+      "entry": 63688,
+      "cases": 1024,
+      "records_checked": 1408,
+      "requested_and_created": [
+        {
+          "requested": 2,
+          "created": 0,
+          "count": 128
+        },
+        {
+          "requested": 2,
+          "created": 1,
+          "count": 128
+        },
+        {
+          "requested": 2,
+          "created": 2,
+          "count": 256
+        },
+        {
+          "requested": 3,
+          "created": 0,
+          "count": 128
+        },
+        {
+          "requested": 3,
+          "created": 1,
+          "count": 128
+        },
+        {
+          "requested": 3,
+          "created": 2,
+          "count": 128
+        },
+        {
+          "requested": 3,
+          "created": 3,
+          "count": 128
+        }
+      ],
+      "models": {
+        "24": 1408
+      },
+      "rejected_seed": 885,
+      "initial_parent_class_mismatch_rejected": true
+    },
+    {
+      "version": "ACTION",
+      "entry": 59499,
+      "cases": 1024,
+      "records_checked": 1024,
+      "requested_and_created": [
+        {
+          "requested": 1,
+          "created": 0,
+          "count": 128
+        },
+        {
+          "requested": 1,
+          "created": 1,
+          "count": 384
+        },
+        {
+          "requested": 2,
+          "created": 0,
+          "count": 128
+        },
+        {
+          "requested": 2,
+          "created": 1,
+          "count": 128
+        },
+        {
+          "requested": 2,
+          "created": 2,
+          "count": 256
+        }
+      ],
+      "models": {
+        "136": 512,
+        "140": 512
+      },
+      "rejected_seed": 885,
+      "initial_parent_class_mismatch_rejected": false
+    }
+  ],
+  "original_random_and_allocator_executed": true,
+  "prepared_parent_pool": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

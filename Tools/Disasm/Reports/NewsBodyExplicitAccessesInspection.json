@@ -371,8 +371,8 @@
     "runtime_derived_index_bases_exhausted": false
   },
   "known_index_base_plus_memory_displacement_exhausted": false,
-  "constant_pair_adapter_sha256": "f8148dd92b715c6e7bcc9d0b055990c39eaa3e23c4b3e8b445cfcb6b6daf7a79",
-  "constant_pair_CPU_control_report_sha256": "176a9f41515a8d372770891b82a0dcf5c8cb2b6d5b2b9a3c635d9ac739f1e223",
+  "constant_pair_adapter_sha256": "cfffaef17c78f2a26a488a2e738599cdf032cb55168ffc4ac401ecd66ffbe3fe",
+  "constant_pair_CPU_control_report_sha256": "d4ebfbe7d96b73e399d02f916901acc180423b2ac2c96125150b2aa07ad7a570",
   "constant_pair_CPU_controls_reexecuted_here": false,
   "actual_paging_at_all_D3D_entries_proved": false,
   "indirect_block_stack_computed_and_bytewise_pointer_uses_exhausted": false,

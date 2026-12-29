@@ -20,7 +20,7 @@
                 ;   области не пересекаются, сравнения беззнаковые, верхние границы исключены
                 ;   код является числовым результатом, независимые флаговые биты ему не приписываются
                 ;   RAM, порты и код не записываются, дополнительная рамка CPU-стека не создаётся
-                ;   игровой смысл областей ещё не установлен, потребитель BuildSeededIndices описан отдельно
+                ;   коды совпадают с политическими областями KARTA, применение в BuildSeededIndices описано отдельно
                 ; -----------------------------------------
                 ; проверка нижней границы H первой области
 Entry:          LD A, H
@@ -38,8 +38,8 @@ Entry:          LD A, H
 
                 ; проверка исключённой верхней границы L первой области, код загружается без изменения F
                 CP ActionRegionTypeConst.LInsetEnd
-                LD A, ActionRegionTypeConst.Code0
-                RET C                                                           ; выход, если L меньше LInsetEnd при уже проверенных остальных границах, вернуть Code0
+                LD A, ActionRegionTypeConst.Federation
+                RET C                                                           ; выход, если L меньше LInsetEnd при уже проверенных остальных границах, вернуть Federation
 
                 ; проверка нижней границы H второй области
 CheckSecond:    LD A, H
@@ -57,35 +57,35 @@ CheckSecond:    LD A, H
 
                 ; проверка исключённой верхней границы L второй области
                 CP ActionRegionTypeConst.LMiddle
-                LD A, ActionRegionTypeConst.Code1
-                RET C                                                           ; выход, если L меньше LMiddle при уже проверенных остальных границах, вернуть Code1
+                LD A, ActionRegionTypeConst.Confederation
+                RET C                                                           ; выход, если L меньше LMiddle при уже проверенных остальных границах, вернуть Confederation
 
-                ; проверка нижней границы H третьей области, вне неё возвращается OutsideCode
+                ; проверка нижней границы H третьей области, вне неё возвращается FreeLands
 CheckThird:     LD A, H
                 CP ActionRegionTypeConst.HLower
-                LD A, ActionRegionTypeConst.OutsideCode
-                RET C                                                           ; выход, если H меньше HLower, вернуть OutsideCode
+                LD A, ActionRegionTypeConst.FreeLands
+                RET C                                                           ; выход, если H меньше HLower, вернуть FreeLands
 
                 ; проверка исключённой верхней границы H третьей области
                 LD A, H
                 CP ActionRegionTypeConst.HMiddle
-                LD A, ActionRegionTypeConst.OutsideCode
-                RET NC                                                          ; выход, если H не меньше HMiddle, вернуть OutsideCode
+                LD A, ActionRegionTypeConst.FreeLands
+                RET NC                                                          ; выход, если H не меньше HMiddle, вернуть FreeLands
 
                 ; проверка нижней границы L третьей области
                 LD A, L
                 CP ActionRegionTypeConst.LMiddle
-                LD A, ActionRegionTypeConst.OutsideCode
-                RET C                                                           ; выход, если L меньше LMiddle, вернуть OutsideCode
+                LD A, ActionRegionTypeConst.FreeLands
+                RET C                                                           ; выход, если L меньше LMiddle, вернуть FreeLands
 
                 ; проверка исключённой верхней границы L третьей области
                 LD A, L
                 CP ActionRegionTypeConst.LUpper
-                LD A, ActionRegionTypeConst.Code2
-                RET C                                                           ; выход, если L меньше LUpper при уже проверенных остальных границах, вернуть Code2
+                LD A, ActionRegionTypeConst.Commonwealth
+                RET C                                                           ; выход, если L меньше LUpper при уже проверенных остальных границах, вернуть Commonwealth
 
-                ; выбор OutsideCode после отказа всех трёх областей, F от последнего CP сохраняется
-                LD A, ActionRegionTypeConst.OutsideCode
+                ; выбор FreeLands после отказа всех трёх областей, F от последнего CP сохраняется
+                LD A, ActionRegionTypeConst.FreeLands
                 RET
 
                 endmodule

@@ -19,7 +19,7 @@
                 ;   AF' - A'=E, F' от AND #03 с H=1, входной AF' не сохраняется
                 ;   IX, IY, I и IFF сохранены, SP восстановлен
                 ; Corrupt:
-                ;   HL, DE, AF, AF', R, SignatureState.WorkKey и временный CPU-стек
+                ;   HL, DE, AF, AF', R, SignatureState.WorkKey и [до восьми байтов под входным SP](../../Docs/VariantLabel.md#глубина-стека-подписи)
                 ; Note:
                 ;   четыре байта WorkKey инициализируются один раз и обновляются Variant+1 раз через StepSignatureKey, других постоянных записей ядро не выполняет
                 ;   PUSH BC сохраняет внешний контекст, PUSH AF хранит код области, CALL классификатора и шагов создают временные возвраты

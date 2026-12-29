@@ -11,6 +11,29 @@
   },
   "exact_write_order": true,
   "refresh_samples_observed": true,
+  "link_flags_reset": {
+    "PC": 60080,
+    "observed_writes": 696,
+    "initial_values": [
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "unallocated_records_preserved": true
+  },
   "synthetic_rom_sample_table": true,
   "assembly_executed": false,
   "native_execution": false

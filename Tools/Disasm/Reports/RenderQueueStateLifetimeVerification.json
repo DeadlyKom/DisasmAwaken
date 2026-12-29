@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "ed008c072cd7f0c3f952290861f511bbf200fa526c2dfebd74345f5909b19f7d",
+  "TRDOS_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "basic_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "profiles": [
+    {
+      "profile": "idle",
+      "frames": 256,
+      "writes": 402,
+      "nodes": 199,
+      "mode_counts": {
+        "1": 1,
+        "0": 401
+      },
+      "slots": {
+        "36611": 190,
+        "36625": 9
+      },
+      "pairs": [
+        {
+          "mode": 0,
+          "model": 8,
+          "count": 9
+        },
+        {
+          "mode": 0,
+          "model": 52,
+          "count": 190
+        }
+      ],
+      "reads": 7367,
+      "outputs": 10664,
+      "checks": 455,
+      "ports_sha256": "c687a546aa982f669c2cecd38c07975890ca85c7028799be6dae9fcfc3e5af75"
+    },
+    {
+      "profile": "straight_boost",
+      "frames": 64,
+      "writes": 54,
+      "nodes": 5,
+      "mode_counts": {
+        "1": 1,
+        "0": 53
+      },
+      "slots": {
+        "36611": 5
+      },
+      "pairs": [
+        {
+          "mode": 0,
+          "model": 192,
+          "count": 5
+        }
+      ],
+      "reads": 1797,
+      "outputs": 2002,
+      "checks": 69,
+      "ports_sha256": "87556270fc9ecfd39fb18797240af899531752707657232aedb1445d8c274787"
+    },
+    {
+      "profile": "navigation",
+      "frames": 177,
+      "writes": 258,
+      "nodes": 82,
+      "mode_counts": {
+        "1": 11,
+        "0": 247
+      },
+      "slots": {
+        "36611": 79,
+        "36625": 3
+      },
+      "pairs": [
+        {
+          "mode": 0,
+          "model": 80,
+          "count": 1
+        },
+        {
+          "mode": 0,
+          "model": 192,
+          "count": 71
+        },
+        {
+          "mode": 0,
+          "model": 194,
+          "count": 8
+        },
+        {
+          "mode": 1,
+          "model": 0,
+          "count": 1
+        },
+        {
+          "mode": 1,
+          "model": 80,
+          "count": 1
+        }
+      ],
+      "reads": 5038,
+      "outputs": 6266,
+      "checks": 259,
+      "ports_sha256": "38f5d2def93e18bfcbb0fdd3d75ad290aa0937f096f26ba2a39cd1e1a8e3b22d"
+    }
+  ],
+  "comparison_PCs": [
+    58622,
+    43102
+  ],
+  "separate_probes": [
+    "XOR FE after each E142",
+    "XOR 1..36 at node +1/+2 before first frame"
+  ],
+  "normalized_only_in_snapshot": true,
+  "registers_including_ticks": true,
+  "RAM_banks": 8,
+  "keyboard_and_port_output_compared": true,
+  "interrupts": true,
+  "universal_absence_of_other_accesses": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

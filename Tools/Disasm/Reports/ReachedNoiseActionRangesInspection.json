@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_map_sha256": "fc3ea4bbcfcb66cf18f36ca59d377a49a0bbbc1eb24ce7d21969049c8643f093",
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
   "ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
   "unknown_ranges": 41,
   "unknown_bytes": 1871,
@@ -21,6 +21,15 @@
     65281,
     65343
   ],
+  "player_fields": [
+    42893,
+    42894,
+    42897,
+    42899
+  ],
+  "player_aliases_in_upper_window": true,
+  "player_before_station_reload": "00000000",
+  "same_addresses_after_station_reload": "0125dd00",
   "observer_controls": {
     "separate_memory": true,
     "unchanged_value_writes_detected": true,
@@ -29,21 +38,21 @@
     "profiles": [
       {
         "upper_bank": 0,
-        "isolated_CPU_operations": 3770,
-        "observed_reads": 1885,
-        "observed_writes": 1885
+        "isolated_CPU_operations": 3786,
+        "observed_reads": 1889,
+        "observed_writes": 1889
       },
       {
         "upper_bank": 1,
-        "isolated_CPU_operations": 3770,
-        "observed_reads": 0,
-        "observed_writes": 0
+        "isolated_CPU_operations": 3786,
+        "observed_reads": 4,
+        "observed_writes": 4
       },
       {
         "upper_bank": 2,
-        "isolated_CPU_operations": 3770,
-        "observed_reads": 0,
-        "observed_writes": 0
+        "isolated_CPU_operations": 3786,
+        "observed_reads": 8,
+        "observed_writes": 8
       }
     ]
   },
@@ -134,6 +143,37 @@
           "PC": 14448,
           "count": 1
         }
+      ],
+      "player_noise_accesses": [],
+      "player_station_reload_accesses": [
+        {
+          "operation": "write",
+          "address": 42893,
+          "PC": 16364,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 42894,
+          "PC": 16364,
+          "value": 37,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 42897,
+          "PC": 16364,
+          "value": 221,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 42899,
+          "PC": 16364,
+          "value": 0,
+          "count": 1
+        }
       ]
     },
     {
@@ -213,6 +253,37 @@
           "operation": "read",
           "address": 64861,
           "PC": 14448,
+          "count": 1
+        }
+      ],
+      "player_noise_accesses": [],
+      "player_station_reload_accesses": [
+        {
+          "operation": "write",
+          "address": 42893,
+          "PC": 16364,
+          "value": 1,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 42894,
+          "PC": 16364,
+          "value": 37,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 42897,
+          "PC": 16364,
+          "value": 221,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 42899,
+          "PC": 16364,
+          "value": 0,
           "count": 1
         }
       ]

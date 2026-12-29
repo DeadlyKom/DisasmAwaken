@@ -178,6 +178,920 @@
     }
   ],
   "runs": 14336,
+  "station_writer": {
+    "station_program_sha256": "a6ffe1fc46cbb6f43e26f4af4da077e8d726049f25ce6ffa8547ffc34fa4e4cd",
+    "ROM48_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+    "physical_stage_offsets": [
+      234,
+      20559,
+      12977
+    ],
+    "context_prefix_lengths_before_codes": [
+      196,
+      198,
+      198
+    ],
+    "station_word_address": 47891,
+    "flight_word_address": 37620,
+    "next_codes_address": 47893,
+    "code_bytes_unchanged": "02010103010102030201010101010101ff",
+    "station_entry": 55409,
+    "station_code_hex": "ed4b7dd7ed5b66d7cd8dd828062213bbc38eb22213bb21bc6dc36ab278435f3af8e66f3afbe667a7ed42f2a5d87c2f677d2f6f23444d3af9e66f3afce667a7ed52f2bcd87c2f677d2f6f237db4b1b0ed730fd92846116484ed53655c113284ed53635c110a84ed53685c31fa84e5c5cd2b2dc1cd2b2def0438c1c5cd2b2dc1cd2b2def040f28383e03cd282def0538cda22d60697db420052c1802676f310000c9",
+    "profiles": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "expected": 0,
+        "steps": 36,
+        "writes": [
+          [
+            55428,
+            47891,
+            0
+          ],
+          [
+            55428,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45674
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "expected": 1,
+        "steps": 47928,
+        "writes": [
+          [
+            55422,
+            47891,
+            1
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 1,
+        "dy": 1,
+        "expected": 1,
+        "steps": 45736,
+        "writes": [
+          [
+            55422,
+            47891,
+            1
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 2,
+        "dy": 0,
+        "expected": 1,
+        "steps": 50127,
+        "writes": [
+          [
+            55422,
+            47891,
+            1
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 2,
+        "dy": 1,
+        "expected": 1,
+        "steps": 50436,
+        "writes": [
+          [
+            55422,
+            47891,
+            1
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 3,
+        "dy": 0,
+        "expected": 1,
+        "steps": 49852,
+        "writes": [
+          [
+            55422,
+            47891,
+            1
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 4,
+        "dy": 3,
+        "expected": 2,
+        "steps": 50601,
+        "writes": [
+          [
+            55422,
+            47891,
+            2
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 5,
+        "dy": 5,
+        "expected": 2,
+        "steps": 49822,
+        "writes": [
+          [
+            55422,
+            47891,
+            2
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 100,
+        "dy": 0,
+        "expected": 33,
+        "steps": 49814,
+        "writes": [
+          [
+            55422,
+            47891,
+            33
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 255,
+        "dy": 255,
+        "expected": 120,
+        "steps": 50591,
+        "writes": [
+          [
+            55422,
+            47891,
+            120
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 768,
+        "dy": 0,
+        "expected": 256,
+        "steps": 50723,
+        "writes": [
+          [
+            55422,
+            47891,
+            0
+          ],
+          [
+            55422,
+            47892,
+            1
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 768,
+        "dy": 768,
+        "expected": 362,
+        "steps": 52144,
+        "writes": [
+          [
+            55422,
+            47891,
+            106
+          ],
+          [
+            55422,
+            47892,
+            1
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 1000,
+        "dy": 1000,
+        "expected": 471,
+        "steps": 51876,
+        "writes": [
+          [
+            55422,
+            47891,
+            215
+          ],
+          [
+            55422,
+            47892,
+            1
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 300,
+        "dy": 400,
+        "expected": 167,
+        "steps": 50929,
+        "writes": [
+          [
+            55422,
+            47891,
+            167
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": -1,
+        "dy": 0,
+        "expected": 1,
+        "steps": 47935,
+        "writes": [
+          [
+            55422,
+            47891,
+            1
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 0,
+        "dy": -2,
+        "expected": 1,
+        "steps": 50134,
+        "writes": [
+          [
+            55422,
+            47891,
+            1
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": -4,
+        "dy": 3,
+        "expected": 2,
+        "steps": 50608,
+        "writes": [
+          [
+            55422,
+            47891,
+            2
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 4,
+        "dy": -3,
+        "expected": 2,
+        "steps": 50608,
+        "writes": [
+          [
+            55422,
+            47891,
+            2
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": -255,
+        "dy": -255,
+        "expected": 120,
+        "steps": 50605,
+        "writes": [
+          [
+            55422,
+            47891,
+            120
+          ],
+          [
+            55422,
+            47892,
+            0
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": -768,
+        "dy": 0,
+        "expected": 256,
+        "steps": 50730,
+        "writes": [
+          [
+            55422,
+            47891,
+            0
+          ],
+          [
+            55422,
+            47892,
+            1
+          ]
+        ],
+        "next_PC": 45710
+      },
+      {
+        "dx": 0,
+        "dy": -768,
+        "expected": 256,
+        "steps": 50727,
+        "writes": [
+          [
+            55422,
+            47891,
+            0
+          ],
+          [
+            55422,
+            47892,
+            1
+          ]
+        ],
+        "next_PC": 45710
+      }
+    ]
+  },
+  "banked_map_writer": {
+    "module_sha256": "761231ad270985b5771beddfbd836ddfe127f161e593f1b6e2d711eeddc0a744",
+    "entry": 52813,
+    "map_distance_word": 49357,
+    "map_context": [
+      49161,
+      49359
+    ],
+    "flight_context": [
+      37424,
+      37622
+    ],
+    "import_entry": 24629,
+    "import_bytes": "210040113092010002edb0",
+    "forward_copy_entry": 41038,
+    "forward_copy_bytes": "2130921109c001c600edb0",
+    "reverse_copy_entry": 40926,
+    "reverse_copy_pc": 40935,
+    "reverse_copy_bytes": "1130922109c001c600edb0",
+    "code_bytes_unchanged": true,
+    "profiles": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "distance": 0,
+        "writes": [
+          [
+            52832,
+            49357,
+            0
+          ],
+          [
+            52832,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 36,
+        "writer_continuation": 62323,
+        "copied_flight_word": "0000"
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "distance": 1,
+        "writes": [
+          [
+            52826,
+            49357,
+            1
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 47928,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0100"
+      },
+      {
+        "dx": 1,
+        "dy": 1,
+        "distance": 1,
+        "writes": [
+          [
+            52826,
+            49357,
+            1
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 45736,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0100"
+      },
+      {
+        "dx": 2,
+        "dy": 0,
+        "distance": 1,
+        "writes": [
+          [
+            52826,
+            49357,
+            1
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50127,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0100"
+      },
+      {
+        "dx": 2,
+        "dy": 1,
+        "distance": 1,
+        "writes": [
+          [
+            52826,
+            49357,
+            1
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50436,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0100"
+      },
+      {
+        "dx": 3,
+        "dy": 0,
+        "distance": 1,
+        "writes": [
+          [
+            52826,
+            49357,
+            1
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 49852,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0100"
+      },
+      {
+        "dx": 4,
+        "dy": 3,
+        "distance": 2,
+        "writes": [
+          [
+            52826,
+            49357,
+            2
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50601,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0200"
+      },
+      {
+        "dx": 5,
+        "dy": 5,
+        "distance": 2,
+        "writes": [
+          [
+            52826,
+            49357,
+            2
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 49822,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0200"
+      },
+      {
+        "dx": 100,
+        "dy": 0,
+        "distance": 33,
+        "writes": [
+          [
+            52826,
+            49357,
+            33
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 49814,
+        "writer_continuation": 62930,
+        "copied_flight_word": "2100"
+      },
+      {
+        "dx": 255,
+        "dy": 255,
+        "distance": 120,
+        "writes": [
+          [
+            52826,
+            49357,
+            120
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50591,
+        "writer_continuation": 62930,
+        "copied_flight_word": "7800"
+      },
+      {
+        "dx": 768,
+        "dy": 0,
+        "distance": 256,
+        "writes": [
+          [
+            52826,
+            49357,
+            0
+          ],
+          [
+            52826,
+            49358,
+            1
+          ]
+        ],
+        "writer_steps": 50723,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0001"
+      },
+      {
+        "dx": 768,
+        "dy": 768,
+        "distance": 362,
+        "writes": [
+          [
+            52826,
+            49357,
+            106
+          ],
+          [
+            52826,
+            49358,
+            1
+          ]
+        ],
+        "writer_steps": 52144,
+        "writer_continuation": 62930,
+        "copied_flight_word": "6a01"
+      },
+      {
+        "dx": 1000,
+        "dy": 1000,
+        "distance": 471,
+        "writes": [
+          [
+            52826,
+            49357,
+            215
+          ],
+          [
+            52826,
+            49358,
+            1
+          ]
+        ],
+        "writer_steps": 51876,
+        "writer_continuation": 62930,
+        "copied_flight_word": "d701"
+      },
+      {
+        "dx": 300,
+        "dy": 400,
+        "distance": 167,
+        "writes": [
+          [
+            52826,
+            49357,
+            167
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50929,
+        "writer_continuation": 62930,
+        "copied_flight_word": "a700"
+      },
+      {
+        "dx": -1,
+        "dy": 0,
+        "distance": 1,
+        "writes": [
+          [
+            52826,
+            49357,
+            1
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 47935,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0100"
+      },
+      {
+        "dx": 0,
+        "dy": -2,
+        "distance": 1,
+        "writes": [
+          [
+            52826,
+            49357,
+            1
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50134,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0100"
+      },
+      {
+        "dx": -4,
+        "dy": 3,
+        "distance": 2,
+        "writes": [
+          [
+            52826,
+            49357,
+            2
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50608,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0200"
+      },
+      {
+        "dx": 4,
+        "dy": -3,
+        "distance": 2,
+        "writes": [
+          [
+            52826,
+            49357,
+            2
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50608,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0200"
+      },
+      {
+        "dx": -255,
+        "dy": -255,
+        "distance": 120,
+        "writes": [
+          [
+            52826,
+            49357,
+            120
+          ],
+          [
+            52826,
+            49358,
+            0
+          ]
+        ],
+        "writer_steps": 50605,
+        "writer_continuation": 62930,
+        "copied_flight_word": "7800"
+      },
+      {
+        "dx": -768,
+        "dy": 0,
+        "distance": 256,
+        "writes": [
+          [
+            52826,
+            49357,
+            0
+          ],
+          [
+            52826,
+            49358,
+            1
+          ]
+        ],
+        "writer_steps": 50730,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0001"
+      },
+      {
+        "dx": 0,
+        "dy": -768,
+        "distance": 256,
+        "writes": [
+          [
+            52826,
+            49357,
+            0
+          ],
+          [
+            52826,
+            49358,
+            1
+          ]
+        ],
+        "writer_steps": 50727,
+        "writer_continuation": 62930,
+        "copied_flight_word": "0001"
+      }
+    ],
+    "normalized_operand_offsets": [
+      2,
+      6,
+      9,
+      14,
+      17,
+      20,
+      23,
+      26,
+      32,
+      36,
+      43,
+      55,
+      59,
+      66,
+      81,
+      86,
+      93,
+      100,
+      107
+    ],
+    "corpus_size_by_depth": [
+      12,
+      144,
+      23,
+      2
+    ],
+    "corpus_hits": [
+      [
+        "AWAKEN_D.SCL",
+        [
+          116790
+        ],
+        28273
+      ],
+      [
+        "AWAKEN_D.SCL",
+        [
+          181811
+        ],
+        3661
+      ],
+      [
+        "CITY53.SCL",
+        [
+          252142
+        ],
+        3661
+      ]
+    ]
+  },
   "original_prefix_steps": true,
   "host_prepared_CPU_and_RAM": true,
   "transfer_and_effect_executed": false,

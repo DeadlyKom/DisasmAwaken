@@ -2,14 +2,14 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_script_sha256": "50d463a90a8d14a3efca42e7bb940815f460d9ecdefae487ce612c12ae5e0193",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
-  "indexed_store_report_sha256": "58b980b2a6ffc4663a2dac2ac1af91c60f7da2aa027a77c17a31db13c3fa8f40",
-  "modified_code_registry_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+  "indexed_store_report_sha256": "2478e82d05521753fab0fef10f57610dd19332107e5887d29715d38ca5971a4c",
+  "modified_code_registry_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
   "helper_source_sha256": {
     "InspectActionIndexedStoreInventory.py": "4d7037f66ba3cec754781cdba269d9a0445e3086d3c80fbcc35ddef5804739a2",
-    "InspectInterfaceFlagAccessors.py": "982e9a967f29a22f7e21a907df1713598121e8cd45f31b6230923ba1cd115b00",
-    "InspectActionClassCodeWriters.py": "6adaa44043728e4adf1ca84c9bdd06807d958c8cc9bbbc45d78437bd00381079",
+    "InspectInterfaceFlagAccessors.py": "e710ae8f8a29444f2877257266bc0d20b60f8109fca255a77aa2b51c4bf26001",
+    "InspectActionClassCodeWriters.py": "167bada98051ba2b165e97293461dd84ef62efd0cfc0faa9c5318d3bff955c88",
     "CheckActionLineRaster.py": "4a9334b6b0cf43b9733be502da92d875e6027beca20f877bdd02561048b85298"
   },
   "instructions_physically_checked": 12300,
@@ -277,12 +277,12 @@
       "count": 4
     }
   ],
-  "polygon_address_certificate_report_sha256": "36be748925901d62ebf4dd78529546b4e838f268533dcc4aa2b982301ada7ec2",
+  "polygon_address_certificate_report_sha256": "a01cfbb6a1ce4e83fd375940a2b289006ad8938dc4577850fb98c0e636034fd4",
   "allocated_child_ModelOffset_writer": 60069,
   "allocated_child_ModelOffset_value": 184,
   "clip_SeenFlags_conditional_store_sites": 20,
   "bootstrap_conditional_store_sites": 12,
-  "logarithm_pointer_CPU_certificate_report_sha256": "556b6943cfa449199858707a630ad1b0b2179ea96f633e9a5e40062052b6c06d",
+  "logarithm_pointer_CPU_certificate_report_sha256": "e153c53bdbd6e6eaebed14dacf73f80948a4fc2aec4f6fd485bf0910803f2633",
   "folded_random_qualified_wrappers": [
     {
       "entry": 60274,
@@ -549,7 +549,7 @@
   "tractor_collect_qualified_pointer_store_sites": 5,
   "render_frame_marker_conditional_store_sites": 1,
   "candidate_list_local_marker_store_sites": 3,
-  "PANEL_pointer_CPU_certificate_report_sha256": "2171811f2a753abb383b6565dd1e1cbbcfd46ebbe4db0417e65de3a21cb3c6ff",
+  "PANEL_pointer_CPU_certificate_report_sha256": "c27614a9b9a71a2bb2d78b68e898041a3683783653e54317d959d016f6a6d036",
   "PANEL_profile_qualified_unpack_pointer_sites": 5,
   "nonindexed_sites_with_conditional_address_certificate": 150,
   "nonindexed_sites_without_conditional_address_certificate": 1,
@@ -4770,7 +4770,7 @@
       "destination_domain_proved": false,
       "unqualified_entry_context": {
         "registered_direct_control_references": [],
-        "all_region_instructions_physically_checked": 50957,
+        "all_region_instructions_physically_checked": 50959,
         "preceding_instruction": {
           "PC": 53650,
           "operation": "JP (IX)",

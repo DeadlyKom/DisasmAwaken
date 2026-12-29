@@ -1,6 +1,6 @@
                 module Action
                 module DrawLinearLine
-                ; [Домены изменяемых opcode линии](../../Docs/ModifiedOpcodeDomains.md#четыре-рисователя-линий)
+                ; [домены изменяемых opcode линии](../../Docs/ModifiedOpcodeDomains.md#четыре-рисователя-линий)
                 ; физическое состояние [упакованные точки и полные коды режима](../../Docs/ActionRasterWorkData.md)
                 ; документация [алгоритм и проверка](../../Docs/ActionLineRaster.md)
                 ; -----------------------------------------

@@ -150,12 +150,130 @@ def inspect_contract_map():
                 button_trace=baseline['contract_button_trace'], matched_state=state)
 
 
+def inspect_mission_cycle():
+    from CheckInterfaceBit3Purchases import observe
+    from CheckMissionMouseCycle import follow, inspect as inspect_mission
+
+    original, filled = station_records()
+    start = STATION.start - 0x8000
+    end = start + CHANGED_BYTES
+    watch = dict.fromkeys(range(STATION.start, STATION.start + CHANGED_BYTES), 2)
+
+    def profile(records):
+        snapshots = []
+
+        def observe_cycle(cpu, mouse, basic):
+            bank = cpu.memory.banks[2]
+            assert bytes(bank[start:end]) == original[:CHANGED_BYTES]
+            bank[start:end] = records[:CHANGED_BYTES]
+
+            def cycle(machine, pointer, _, rom):
+                return follow(machine, pointer, rom, interface_watch=watch)
+
+            result, frames = observe(cpu, mouse, None, basic, cycle, 0, frame_count=22)
+            snapshots.extend(frames)
+            return result
+
+        return inspect_mission(observe_cycle), snapshots
+
+    baseline, left = profile(original)
+    variant, right = profile(filled)
+    assert baseline == variant and len(left) == len(right) == 22
+    assert not any(entry['address'] in watch for entry in baseline['accesses'])
+    frames = []
+    for event, before, after in zip(baseline['frames'], left, right, strict=True):
+        assert {key: value for key, value in before.items() if key != 'banks'} == {
+            key: value for key, value in after.items() if key != 'banks'}, event
+        for bank, (empty, prepared) in enumerate(zip(before['banks'], after['banks'], strict=True)):
+            if bank == 2:
+                assert empty[start:end] == original[:CHANGED_BYTES]
+                assert prepared == empty[:start] + filled[:CHANGED_BYTES] + empty[end:], event
+            else:
+                assert prepared == empty, (event, bank)
+        frames.append(event | dict(instructions=before['steps'], path_sha256=before['path_sha256'],
+                                   io_sha256=before['io_sha256']))
+    return dict(passed=True, disk_sha256=baseline['disk_sha256'], station_start=STATION.start,
+                original_slots=original[:CHANGED_BYTES].hex(), prepared_slots=filled[:CHANGED_BYTES].hex(),
+                frames=frames, ORDER_CPU_accesses=0, equal_paths_ports_registers_and_remaining_RAM=True,
+                original_ROM_executed=True, input_ports_only_after_slot_preparation=True,
+                native_execution=False, assembly_executed=False)
+
+
+def inspect_mission_reward():
+    import CheckMissionRewardAfterDocking as reward
+
+    original, filled = station_records()
+    extent = slice(STATION.start - 0x8000, STATION.start - 0x8000 + CHANGED_BYTES)
+    watched = dict.fromkeys(range(STATION.start, STATION.start + CHANGED_BYTES), 2)
+    original_open = reward.open_contracts
+
+    def profile(records):
+        state = {}
+        expected = records[:CHANGED_BYTES]
+        events = Counter()
+
+        def boot(*args, flight_check, **kwargs):
+            def seed(cpu, *rom_args, **options):
+                bank = cpu.memory.banks[2]
+                assert bytes(bank[extent]) == original[:CHANGED_BYTES]
+                bank[extent] = expected
+                install(cpu, events, WATCHED)
+                return flight_check(cpu, *rom_args, **options)
+
+            return check_intro_transition(*args, flight_check=seed, **kwargs)
+
+        def open_contracts(cpu, ports):
+            bank = cpu.memory.banks[2]
+            assert bytes(bank[extent]) == expected
+            before = {key: count for key, count in events.items() if key[2] in watched}
+            result = original_open(cpu, ports)
+            assert before == {key: count for key, count in events.items() if key[2] in watched}
+            assert bytes(bank[extent]) == expected
+            banks = [bytearray(image) for image in cpu.memory.banks]
+            banks[2][extent] = original[:CHANGED_BYTES]
+            state.update(banks_sha256=[sha256(image).hexdigest() for image in banks],
+                         registers=list(cpu.registers), page=cpu.memory.o7ffd)
+            return result
+
+        with (patch.object(reward, 'check_intro_transition', boot),
+              patch.object(reward, 'open_contracts', open_contracts)):
+            report = reward.inspect()
+        assert state
+        for pc, source, target in TRANSFERS:
+            for value, read_at, write_at in zip(expected, source[:CHANGED_BYTES], target[:CHANGED_BYTES], strict=True):
+                assert events['read', pc, read_at, value] == events['write', pc, write_at, value] == 1
+        return report, state
+
+    baseline, left = profile(original)
+    variant, right = profile(filled)
+    assert baseline == variant and left == right
+    return dict(passed=True, original_disk_sha256=baseline['original_disk_sha256'],
+                docking_frame=baseline['docking_frame'], original_slots=original[:CHANGED_BYTES].hex(),
+                prepared_slots=filled[:CHANGED_BYTES].hex(), ORDER_accesses_during_reward=0,
+                verified_transport_instructions=[row[0] for row in TRANSFERS],
+                mission=baseline['mission'], matched_state=left,
+                original_ROM_executed=True, native_execution=False, assembly_executed=False)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--contract-map', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--contract-map', action='store_true')
+    modes.add_argument('--mission-cycle', action='store_true')
+    modes.add_argument('--mission-reward', action='store_true')
     args = parser.parse_args()
-    result = inspect_contract_map() if args.contract_map else inspect()
-    filename = 'FilledOrderContractMapVerification.json' if args.contract_map else 'FilledOrderRoundTripVerification.json'
+    if args.contract_map:
+        result = inspect_contract_map()
+        filename = 'FilledOrderContractMapVerification.json'
+    elif args.mission_cycle:
+        result = inspect_mission_cycle()
+        filename = 'FilledOrderMissionCycleVerification.json'
+    elif args.mission_reward:
+        result = inspect_mission_reward()
+        filename = 'FilledOrderMissionRewardVerification.json'
+    else:
+        result = inspect()
+        filename = 'FilledOrderRoundTripVerification.json'
     report = ROOT / 'Tools/Disasm/Reports' / filename
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print('Проверены три заполненные записи ORDER')

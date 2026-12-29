@@ -76,12 +76,18 @@ def inspect_pose_header_variants():
     expected = {offset: bar[offset + 1] for offset in sorted(offsets)}
     assert set(expected.values()) == {0, 0x40}
     sprite_sequences = {}
+    sprite_runs = {}
     for offset in expected:
         count = bar[offset]
         signature = tuple(bar[offset+13+14*step:offset+18+14*step] for step in range(count))
         assert count and all(len(part)==5 for part in signature)
         sprite_sequences.setdefault(signature,[]).append(offset)
+        for step in range(count - 2):
+            triple = signature[step:step + 3]
+            if len(set(triple)) == 3:
+                sprite_runs.setdefault(triple, []).append(offset + 13 + 14 * step)
     assert len(sprite_sequences)==31 and sum(len(rows)>1 for rows in sprite_sequences.values())==6
+    assert len(sprite_runs) == 33 and all(len(rows) == 1 for rows in sprite_runs.values())
 
     def groups(image):
         copies = {}
@@ -111,12 +117,25 @@ def inspect_pose_header_variants():
                                        BAR_offsets=origins, frame_count=len(signature))
         return copies
 
+    def find_partial_sprite_runs(image, patterns):
+        hits = []
+        for (first, second, third), original_offsets in patterns.items():
+            for offset in find_all(image, first):
+                for stride in range(13, 21):
+                    middle = offset + stride
+                    last = middle + stride
+                    if image[middle:middle + 5] == second and image[last:last + 5] == third:
+                        hits.append(dict(offset=offset, stride=stride, original_offsets=original_offsets))
+        return hits
+
     def scan(name, image):
         decoded = list(iter_packed_streams(image))
         assert all(not groups(data) for _, _, data in decoded), name
         assert all(not groups_by_sprites(data) for _,_,data in decoded), name
+        assert all(not find_partial_sprite_runs(data, sprite_runs) for _, _, data in decoded), name
         copies = groups(image)
         sprite_matches = groups_by_sprites(image)
+        partial_runs = find_partial_sprite_runs(image, sprite_runs)
         if name == 'original.trd':
             start=ENTRIES[39]['offset']
             assert copies == {start: expected}
@@ -126,15 +145,17 @@ def inspect_pose_header_variants():
             assert header[:9] == b'BAR     C' and copies == {start: expected}
         else:
             start=None
-            assert not copies and not sprite_matches, name
+            assert not copies and not sprite_matches and not partial_runs, name
         if start is not None:
             assert set(sprite_matches)=={start+offset for offset in expected}
             for position, row in sprite_matches.items():
                 offset=position-start
                 assert offset in row['BAR_offsets'] and row['header_hex']==bar[offset:offset+4].hex()
+            assert sorted((row['offset'] - start, row['stride']) for row in partial_runs) == sorted(
+                (offset, 14) for offsets in sprite_runs.values() for offset in offsets)
         return dict(image=name, sha256=sha256(image).hexdigest(),
                     decoded_streams=len(decoded), groups_by_file_base=copies,
-                    groups_by_sprite_sequence=sprite_matches)
+                    groups_by_sprite_sequence=sprite_matches, partial_sprite_runs=partial_runs)
 
     # Проверка обнаруживает копию с изменёнными битами флага и другим смещением.
     prefix_size = 13
@@ -156,6 +177,11 @@ def inspect_pose_header_variants():
     assert set(sprite_control)=={prefix_size+offset for offset in expected}
     assert all(offset in sprite_control[prefix_size+offset]['BAR_offsets'] for offset in expected)
     assert not groups(edited)
+    triple, offsets = next(iter(sprite_runs.items()))
+    run_control = (bytes(11).join(triple))
+    assert find_partial_sprite_runs(run_control, {triple: offsets}) == [
+        dict(offset=0, stride=16, original_offsets=offsets)]
+    assert not find_partial_sprite_runs(run_control[:-1], {triple: offsets})
 
     scans = [scan('original.trd', DISK)]
     manifest_path = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/Manifest.json'
@@ -175,6 +201,8 @@ def inspect_pose_header_variants():
                 sprite_sequence_signatures=len(sprite_sequences),
                 shared_sprite_sequences=[rows for rows in sprite_sequences.values() if len(rows)>1],
                 sprite_control_with_changed_header_and_motion=len(sprite_control),
+                partial_sprite_run_signatures=len(sprite_runs), partial_sprite_run_stride_range=[13, 20],
+                partial_sprite_runs_do_not_check_header=True, partial_sprite_run_controls_passed=True,
                 sprite_sequence_search_requires_original_frame_count_and_sprite_descriptors=True,
                 sprite_sequence_search_ignores_flags_repeat_next_durations_and_coordinates=True)
 

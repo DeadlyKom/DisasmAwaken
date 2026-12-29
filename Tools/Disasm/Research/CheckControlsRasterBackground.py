@@ -1,6 +1,8 @@
 """Исходные байты E291, накопитель фазы и фон до E4B7, без объектного прохода."""
 from collections import Counter
+from hashlib import sha256
 import json
+import sys
 from ClassifyControlsTextDisplay import ROOT
 from CheckControlsTextQueue import base_memory
 from CheckMusic import Simulator, get_registers, PC, SP
@@ -128,5 +130,63 @@ def main():
     print(json.dumps(report, indent=2))
 
 
+def check_speed_period():
+    from CheckStationFlightCycle import DISK, payload
+
+    original = base_memory()
+    controls = payload(23)
+    start, end = 0xE291, 0xE4B7
+    assert bytes(original[start:end]) == controls[start - 0xDADE:end - 0xDADE]
+    initial = get_registers({'PC': start, 'SP': 0xBFFE}, None, False)
+
+    def execute(word, fraction, phase):
+        memory = Memory(original)
+        memory.recording = False
+        memory[0xA78F:0xA791] = [word & 255, word >> 8]
+        memory[0xE2B0], memory[0xE2BC] = fraction, phase
+        cpu = Simulator(memory)
+        cpu.registers[:] = initial
+        memory.writes = []
+        memory.recording = True
+        for _ in range(2400):
+            if cpu.registers[PC] == end:
+                break
+            assert start <= cpu.registers[PC] < end
+            cpu.run()
+        assert cpu.registers[PC] == end
+        memory.recording = False
+        memory[0xA78F:0xA791] = original[0xA78F:0xA791]
+        return list(cpu.registers), bytes(memory), memory.writes
+
+    pairs = 0
+    for word in (0, 4, 0x01FC, 0x0200, 0x7FFF, 0x8000, 0xFC00, 0xFFFF):
+        for phase in range(16):
+            for fraction in (0, 1, 128, 255):
+                base, image, writes = execute(word, fraction, phase)
+                other_word = (word + 1024) & 65535
+                shifted, shifted_image, shifted_writes = execute(other_word, fraction, phase)
+                assert base[22] == accumulator(word, fraction)[0] >> 8
+                assert shifted[22] == accumulator(other_word, fraction)[0] >> 8
+                del base[22], shifted[22]
+                assert shifted == base and shifted_image == image and shifted_writes == writes
+                pairs += 1
+    _, low, _ = execute(0, 255, 0)
+    _, high, _ = execute(4, 255, 0)
+    assert (low[0xE2BC], high[0xE2BC]) == (0, 15)
+    assert low[0x4000:0x5800] != high[0x4000:0x5800]
+    report = dict(passed=True, original_disk_sha256=sha256(DISK).hexdigest(),
+        scope=[start, end], compared_pairs=pairs, speed_period=1024, speed_word_modulus=65536,
+        equal_RAM_except_input_speed=True, exact_write_sequences_equal=True,
+        differing_register="H'", H_alt_is_high_byte_of_arithmetic_shift_by_two=True,
+        change_of_four_can_change_background=True, stopped_before_object_pass=True,
+        assembly_executed=False, native_execution=False)
+    path = ROOT / 'Tools/Disasm/Reports/ControlsRadarSpeedPeriodVerification.json'
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(f'Сверены {pairs} пар скоростей с разностью 1024')
+
+
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--speed-period']:
+        check_speed_period()
+    else:
+        main()

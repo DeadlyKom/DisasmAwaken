@@ -12,7 +12,8 @@ from CheckMusic import Simulator, get_registers, PC, SP
 ROOT = Path(__file__).resolve().parents[3]
 HEAD = 0xF3DE
 FIRST = 0xF4DE
-CLASSIFIED_END = 0xF4F4
+FIRST_TRACE_END = 0xF4F4
+CLASSIFIED_END = 0xFA58
 
 
 def verify_observed_draw_list_extent(reports, disk_hash, original):
@@ -24,8 +25,8 @@ def verify_observed_draw_list_extent(reports, disk_hash, original):
     events = [event for frame in witness['tail_access_frames'] for event in frame['accesses']]
     reads = {address for mode, address, _ in events if mode == 'read'}
     writes = {address for mode, address, _ in events if mode == 'write'}
-    assert reads == set(range(FIRST, CLASSIFIED_END - 2))
-    assert writes == set(range(FIRST, CLASSIFIED_END))
+    assert reads == set(range(FIRST, FIRST_TRACE_END - 2))
+    assert writes == set(range(FIRST, FIRST_TRACE_END))
     operations = {0xBE3E: ('read', '4E'), 0xBE40: ('read', '46'), 0xBE80: ('write', '70'),
                   0xBE82: ('write', '71'), 0xBE85: ('write', '3601'), 0xBE88: ('write', '3601')}
     assert {(pc, mode) for mode, _, pc in events} == {(pc, mode) for pc, (mode, _) in operations.items()}
@@ -51,13 +52,14 @@ def verify_observed_draw_list_extent(reports, disk_hash, original):
             records.append(dict(address=marker - 2, value=completed['HL'], list_count=count))
         expected_events.extend((['write', marker, 0xBE85], ['write', marker + 1, 0xBE88]))
     assert events == expected_events
-    assert [row['address'] for row in records] == list(range(FIRST, CLASSIFIED_END - 2, 2))
+    assert [row['address'] for row in records] == list(range(FIRST, FIRST_TRACE_END - 2, 2))
     assert {row['value'] for row in records} == {witness['first_tail_write']['pointer_prefix'][-1]['pointer']}
     final_marker = dict(address=marker, value=0x0101)
-    assert final_marker['address'] == CLASSIFIED_END - 2
+    assert final_marker['address'] == FIRST_TRACE_END - 2
     return dict(trace=trace_path.name, trace_sha256=sha256(raw_trace).hexdigest(),
                 read_extent=[min(reads), max(reads) + 1], written_extent=[min(writes), max(writes) + 1],
-                physical_bank=0, events=len(events), first_unclassified=CLASSIFIED_END,
+                physical_bank=0, events=len(events), first_not_written_in_this_trace=FIRST_TRACE_END,
+                first_unclassified=CLASSIFIED_END,
                 original_opcodes={hex(pc): opcode for pc, (_, opcode) in operations.items()},
                 ordered_events_match_completed_appends=True,
                 final_pointer_words_derived_from_returned_HL=records,
@@ -85,7 +87,7 @@ def check():
         raw = bytes.fromhex(row['hex'])
         assert raw == original[row['offset']:row['offset'] + len(raw)]
     classified = (ROOT / 'Source/Station/Resources/InitialConditionalLongDrawListTail.bin').read_bytes()
-    remainder = (ROOT / 'Source/Resources/04_STATIONF/Unclassified94F4_A000.bin').read_bytes()
+    remainder = (ROOT / 'Source/Resources/04_STATIONF/Unclassified9A58_A000.bin').read_bytes()
     resource = classified + remainder
     assert len(classified) == CLASSIFIED_END - FIRST and resource == original[FIRST - 0x6000:]
 

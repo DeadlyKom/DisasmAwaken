@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "disk_slot": 6,
+  "physical_bank": 4,
+  "seen_flags": 49743,
+  "profiles": [
+    {
+      "width": 128,
+      "height": 96,
+      "outcode_pairs": 81,
+      "lower_nibbles": 16,
+      "checked_upper_nibbles": [
+        0,
+        16,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144,
+        160,
+        176,
+        192,
+        208,
+        224,
+        240
+      ],
+      "comparisons": 20736,
+      "handler_targets": 63,
+      "seen_flag_writes": 5376
+    },
+    {
+      "width": 16,
+      "height": 24,
+      "outcode_pairs": 81,
+      "lower_nibbles": 16,
+      "checked_upper_nibbles": [
+        240
+      ],
+      "comparisons": 1296,
+      "handler_targets": 63,
+      "seen_flag_writes": 336
+    },
+    {
+      "width": 64,
+      "height": 64,
+      "outcode_pairs": 81,
+      "lower_nibbles": 16,
+      "checked_upper_nibbles": [
+        240
+      ],
+      "comparisons": 1296,
+      "handler_targets": 63,
+      "seen_flag_writes": 392
+    },
+    {
+      "width": 208,
+      "height": 112,
+      "outcode_pairs": 81,
+      "lower_nibbles": 16,
+      "checked_upper_nibbles": [
+        240
+      ],
+      "comparisons": 1296,
+      "handler_targets": 63,
+      "seen_flag_writes": 336
+    },
+    {
+      "width": 240,
+      "height": 176,
+      "outcode_pairs": 81,
+      "lower_nibbles": 16,
+      "checked_upper_nibbles": [
+        240
+      ],
+      "comparisons": 1296,
+      "handler_targets": 63,
+      "seen_flag_writes": 336
+    }
+  ],
+  "comparisons": 25920,
+  "equal_instruction_paths_registers_and_ordered_writes": true,
+  "all_banks_equal_except_input_upper_nibble": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

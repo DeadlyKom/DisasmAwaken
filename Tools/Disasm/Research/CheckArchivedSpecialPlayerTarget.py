@@ -290,12 +290,163 @@ def inspect_panel_literals(cases):
         current['player'], {offset: current['matches'][offset] for offset in OPEN_OFFSETS}))
 
 
+def inspect_archived_ejected_cargo(sp, action):
+    reports = ROOT / 'Tools/Disasm/Reports'
+    functions = json.loads((reports / 'Functions.json').read_bytes())
+    owner = next(row for row in functions if row['region'] == 'Action' and row['name'] == 'CreateCargoAndUpdateList')
+    flow = json.loads((reports / 'ControlFlow.json').read_bytes())
+    code = next(region['instructions'] for region in flow if region['name'] == 'Action')
+    entry, relocation = 0x6441, 0x23D
+    offset = entry + relocation - ORIGIN
+    new = action[offset:owner['end_offset']]
+    old = bytearray(sp[offset:owner['end_offset']])
+    assert len(new) == len(old) == 158
+    replacements = ((3, 0xE9B2, 0xE9A1), (129, 0xE6D8, 0xE6C7),
+                    (133, 0xA0FF, 0xA01B), (146, 0xE6B8, 0xE6A7))
+    for location, previous, current in replacements:
+        assert old[location:location + 2] == previous.to_bytes(2, 'little')
+        assert new[location:location + 2] == current.to_bytes(2, 'little')
+        old[location:location + 2] = current.to_bytes(2, 'little')
+    assert old == new
+    reads = []
+    cursor = offset
+    for row in (row for row in code if row['slot'] == 17 and offset <= row['offset'] < owner['end_offset']):
+        raw = bytes.fromhex(row['hex'])
+        assert row['offset'] == cursor and row['address'] == ORIGIN + cursor - relocation
+        assert action[cursor:cursor + len(raw)] == raw
+        access = indexed_access(raw)
+        if access is not None and access[0] == 'IX':
+            assert access[3] == 'read' and sp[cursor:cursor + len(raw)] == raw
+            reads.append(dict(pc=row['address'], displacement=access[1]))
+        cursor += len(raw)
+    assert cursor == owner['end_offset']
+    assert [row['displacement'] for row in reads] == [0, 1, 2, 3, 4, 5, 7, 8, 9, 0x10]
+    assert not set(OPEN_OFFSETS).intersection(row['displacement'] for row in reads)
+    call_sites = []
+    for name, raw, player, files in (('SP.C', sp, 0xA880, (0x7665, 0x7693)),
+                                     ('ACTION', action, 0xA780, (0x77FC, 0x782A))):
+        for site in files:
+            expected = b'\xDD\x21' + player.to_bytes(2, 'little') + b'\xCD' + entry.to_bytes(2, 'little')
+            assert raw[site - ORIGIN:site - ORIGIN + len(expected)] == expected
+            call_sites.append(dict(file=name, file_address=site, runtime_address=site - relocation,
+                                   player=player, call_target=entry))
+    return dict(length=len(new), physical_entry=entry + relocation, runtime_entry=entry,
+                call_sites=call_sites, relocated_operands=replacements, player_IX_reads=reads,
+                indirect_callees_and_later_paths_covered=False)
+
+
+def inspect_archived_player_coordinates(archive_path):
+    """Сверяет Calcstp в машинном S3D.C и текстовом S3D с теми же алиасами."""
+    from ArchivedSourceInventory import load_sources
+
+    with ZipFile(archive_path) as archive:
+        origin, binary, _ = read_entry(archive.read('awk2.trd'), b'S3D.C   C')
+    assert origin == 0xC000
+    sources, _, _ = load_sources(archive_path)
+    plain = {row['name']: row['content'].split(b'\r') for row in sources if row['member'] == 'awk4.trd'}
+    aliases = plain['EQUS    C'][107:111]
+    assert [line.split(b'EQU')[1].strip() for line in aliases] == [
+        b'Carsb+Olen*(A3D-1)', b'PLAYER', b'XXP+3', b'YYP+3']
+    assert [line.split()[0] for line in aliases] == [b'PLAYER', b'XXP', b'YYP', b'ZZP']
+    source = plain['S3D     C']
+    memory = bytearray(65536)
+    memory[origin:origin + len(binary)] = binary
+    simulator = Simulator(memory)
+    results = []
+    for symbol, pc, base, line in ((b'XXP', 0xEB01, 0x6BE0, 375),
+                                   (b'YYP', 0xEB2A, 0x6BE3, 387),
+                                   (b'ZZP', 0xEB53, 0x6BE6, 399)):
+        source_lines = source[line - 1:line + 6]
+        assert [item.strip() for item in source_lines] == [
+            b'BIT 7,H', b'LD DE,(' + symbol + b'):ADD HL,DE', b'LD (' + symbol + b'),HL',
+            b'LD A,(' + symbol + b'+2)', b'JR Z,$+6:SBC A,0', b'JR $+4:ADC A,0',
+            b'LD (' + symbol + b'+1),A']
+        address = base.to_bytes(2, 'little')
+        code = (bytes.fromhex('CB 7C ED 5B') + address + bytes.fromhex('19 22') + address + b'\x3A'
+                + (base + 2).to_bytes(2, 'little') + bytes.fromhex('28 04 DE 00 18 02 CE 00 32')
+                + (base + 1).to_bytes(2, 'little'))
+        assert binary[pc - origin:pc - origin + len(code)] == code
+        cases = 0
+        for top in range(256):
+            for low_word, step in ((0, 1), (0xFFFF, 1), (0, 0xFFFF), (1, 0xFFFF),
+                                   (0x8000, 0x8000), (0x7FFF, 0x7FFF)):
+                memory[base - 1:base + 4] = b'\x56' + low_word.to_bytes(2, 'little') + bytes((top, 0xA9))
+                simulator.registers[:] = get_registers({'PC': pc, 'SP': 0x5FFE, 'HL': step}, None, False)
+                simulator.run(pc, pc + len(code))
+                total = low_word + step
+                carry = total >> 16
+                correction = -carry if step & 0x8000 else carry
+                assert memory[base - 1:base + 4] == bytes((0x56, total & 255, (top + correction) & 255, top, 0xA9))
+                assert (simulator.registers[H] << 8) | simulator.registers[L] == total & 65535
+                assert simulator.registers[SP] == 0x5FFE
+                cases += 1
+        results.append(dict(axis=symbol.decode('ascii'), source_start_line=line, machine_PC=pc,
+                            address=base, length=len(code), cases=cases))
+    return dict(source='awk4.trd:S3D.C', alias_source='awk4.trd:EQUS.C',
+                machine_source='awk2.trd:S3D.C', machine_slot=63, axes=results,
+                physical_player_offsets_written=[0, 1, 3, 4, 6, 7],
+                physical_player_offsets_read=[0, 1, 2, 3, 4, 5, 6, 7, 8],
+                refers_to_current_unresolved_player_fields=False)
+
+
+def inspect_current_player_prefix():
+    """Различает записи PLAYER и совпадающие адреса операндов D3D."""
+    entries = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())['entries']
+    base_by_slot = {entry['slot']: entry['offset'] for entry in entries}
+    flow = json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    fixed = set(range(0xA780, 0xA78C))
+    targets = fixed | {address + 0x4000 for address in fixed}
+    found = []
+    checked = 0
+    for region in flow:
+        for row in region['instructions']:
+            checked += 1
+            raw = bytes.fromhex(row['hex'])
+            start = base_by_slot[row['slot']] + row['offset']
+            assert DISK[start:start + len(raw)] == raw
+            operand = absolute_operand(raw)
+            if operand is None:
+                continue
+            mode, address, width = operand
+            touched = targets.intersection((address + i) & 0xFFFF for i in range(width))
+            if touched:
+                found.append(dict(region=region['name'], PC=row['address'], mode=mode,
+                                  address=address, width=width, touched=sorted(touched)))
+    assert [(row['region'], row['PC'], row['address'], row['mode']) for row in found] == [
+        ('Action', 0xA8CC, 0xA781, 'write'), ('D3D', 0xE03D, 0xE78B, 'write'),
+        ('D3D', 0xE05E, 0xE788, 'write')]
+    original_d3d = payload(6)
+    assert original_d3d[0x278A:0x278C] == b'\x36\x00'
+    assert original_d3d[0x2787:0x2789] == b'\x36\xFF'
+
+    action = payload(17)
+    assert action[0x48C8:0x48CF] == bytes.fromhex('CD 29 F7 AF 32 81 A7')
+    memory = bytearray(65536)
+    memory[ORIGIN:ORIGIN + len(action)] = action
+    simulator = Simulator(memory)
+    for original in range(256):
+        memory[0xA781] = original
+        expected = memory[:]
+        expected[0xA781] = 0
+        simulator.registers[:] = get_registers({'AF': ((original ^ 0xA5) << 8) | original,
+                                               'PC': 0xA8CB, 'SP': 0x5FFE}, None, False)
+        simulator.run(0xA8CB, 0xA8CF)
+        assert memory == expected
+        assert (simulator.registers[A], simulator.registers[F], simulator.registers[SP]) == (0, 0x44, 0x5FFE)
+    return dict(instructions_checked=checked, numeric_operand_matches=found,
+                direct_writes_in_original_player_context=[0xA8CC],
+                d3d_bank4_operands={0xE78B: 'MaxX4', 0xE788: 'MaxY3'},
+                clear_test_cases=256, clear_test_starts_after_UpdateObjects=True,
+                indexed_or_indirect_access_exhausted=False)
+
+
 def inspect():
     base = ROOT / 'Tools/Disasm/Research/References/AuthorArchives'
     space, old_metadata = read_space_file(base / 'ArchiveAwakenSpace.zip')
     with ZipFile(base / 'ArchiveAwakenAuthor.zip') as archive:
         demo = unpack(archive.read('AWAKEN_D.SCL'), MAIN)
-    with ZipFile(base / 'ArchiveAwakenSources.zip') as archive:
+    source_archive = base / 'ArchiveAwakenSources.zip'
+    with ZipFile(source_archive) as archive:
         origin, sp, _ = read_entry(archive.read('awk5.trd'), b'SP      C')
     assert old_metadata['origin'] == origin == ORIGIN
     cases = (
@@ -311,7 +462,10 @@ def inspect():
     assert [index for index in range(21) if panels[1][index] != panels[3][index]] == [0x0F]
     assert panels[2] == panels[3]
     return dict(passed=True, disk_sha256=sha256(DISK).hexdigest(), copies=copies,
+                archived_player_coordinates=inspect_archived_player_coordinates(source_archive),
+                current_player_prefix=inspect_current_player_prefix(),
                 panel_literal_operands=inspect_panel_literals(cases),
+                archived_ejected_cargo=inspect_archived_ejected_cargo(sp, cases[-1][1]),
                 test_cases=4 * 256, branch_after_non_special_entry_executed=False,
                 known_player_fields_preserved=True, independent_player_data_usage_proved=False,
                 assembly_executed=False, native_execution=False)

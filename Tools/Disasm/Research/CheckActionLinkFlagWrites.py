@@ -125,6 +125,58 @@ def collect(disk, entries):
     return writers, readers
 
 
+def inspect_pointer_writes(reports, manifest, action, lower_targets, all_targets):
+    """Пересечение с условными областями обычных косвенных записей ACTION."""
+    source = reports / 'ActionPointerStoresInspection.json'
+    raw = source.read_bytes()
+    inventory = json.loads(raw)
+    assert inventory['passed'] and inventory['original_disk_sha256'] == manifest['sha256']
+    assert inventory['source_script_sha256'] == sha256(
+        Path(__file__).with_name('InspectActionPointerStores.py').read_bytes()).hexdigest()
+    for key, name in (('control_flow_sha256', 'ControlFlow.json'), ('source_map_sha256', 'SourceMap.json'),
+                      ('modified_code_registry_sha256', 'ModifiedCode.json')):
+        assert inventory[key] == sha256((reports / name).read_bytes()).hexdigest(), name
+    domains = {'address', 'addresses', 'range_end_exclusive',
+               'virtual_range_end_exclusive', 'addresses_modulo_64'}
+    intersections, unresolved = {}, []
+    for index, row in enumerate(inventory['sites']):
+        pc = row['PC']
+        domain = row.get('conditional_destination_domain')
+        if domain is None:
+            unresolved.append(dict(region=row['region'], PC=pc, source=row['source']))
+            continue
+        kind, = domains.intersection(domain)
+        bounds = domain[kind]
+        if kind == 'address':
+            touched = all_targets & {bounds}
+        elif kind == 'addresses':
+            touched = all_targets.intersection(bounds)
+        elif kind == 'addresses_modulo_64':
+            assert domain['record_base_alignment'] == 64
+            touched = {address for address in all_targets if address % 64 in bounds}
+        else:
+            lo, hi = bounds
+            touched = {address for address in all_targets if lo <= address < hi}
+        if touched:
+            assert row['region'] == 'Action' and pc not in intersections
+            intersections[pc] = dict(PC=pc, source=row['source'], certificate_site=index,
+                                     possible_numeric_addresses=sorted(touched), conditional_domain=domain)
+    assert set(intersections) == {0x613B, 0x6365, 0x740C, 0xEAB0}
+    assert unresolved == [dict(region='Action', PC=0xD1C0, source='Source/Action/PolygonFillRows.asm')]
+    assert intersections[0x613B]['possible_numeric_addresses'] == sorted(lower_targets)
+    assert intersections[0x6365]['possible_numeric_addresses'] == sorted(all_targets)
+    assert intersections[0x740C]['possible_numeric_addresses'] == [0xA78C]
+    child = intersections[0xEAB0]
+    assert child['conditional_domain']['record_offset'] == 12
+    assert child['conditional_domain']['constant_value'] == 0
+    assert [action[pc]['operation'] for pc in (0xEAAF, 0xEAB0)] == ['XOR A', 'LD (DE),A']
+    assert len(child['possible_numeric_addresses']) == 25
+    return dict(certificate_report_sha256=sha256(raw).hexdigest(), sites=len(inventory['sites']),
+                excluded_under_conditions=len(inventory['sites']) - len(intersections) - len(unresolved),
+                overlapping_sites=list(intersections.values()), sites_without_certificate=unresolved,
+                child_uses_original_sequential_initializer=True, global_exclusion_proved=False)
+
+
 def inspect_indexed_operand_domain():
     """Все индексные #0C пяти полётных областей, включая совпавшие смещения других структур."""
     reports=ROOT/'Tools/Disasm/Reports'
@@ -258,6 +310,7 @@ def inspect_indexed_operand_domain():
             decoder_source_sha256=sha256(Path(__file__).with_name('InspectRenderHeaderAbsoluteAccesses.py').read_bytes()).hexdigest(),
             numerical_candidates=global_absolute,known_record_array_accesses_found=False),
         immediate_pair_pointer_candidates_to_fields_or_preceding_byte=pointer_literals,
+        action_pointer_writes=inspect_pointer_writes(reports, manifest, action, lower_targets, all_targets),
         absolute_scan_word_overlap_and_16_bit_wrap_checked=True,absolute_scan_excludes_port_operands=True,
         full_byte_then_bit1_prefix=[dict(pc=row['address'],operation=row['operation']) for row in prefix],
         computed_block_stack_and_ROM_accesses_exhausted=False,generated_code_exhausted=False,

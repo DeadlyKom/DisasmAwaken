@@ -67,7 +67,21 @@
       }
     ],
     "decoded_streams": 35,
-    "packed": []
+    "packed": [],
+    "direct_rasters": [
+      {
+        "mask_load_offset": 317997,
+        "mask_operand": 59021,
+        "row_offsets": [
+          318006,
+          318036,
+          318066
+        ],
+        "mask_data_offset": 318127
+      }
+    ],
+    "nested_streams": 3,
+    "nested_rasters": []
   },
   "members": [
     {
@@ -96,9 +110,24 @@
                 "00000000"
               ]
             }
+          ],
+          "rasters": [
+            {
+              "mask_load_offset": 3682,
+              "mask_operand": 52964,
+              "row_offsets": [
+                3691,
+                3721,
+                3751
+              ],
+              "mask_data_offset": 3812
+            }
           ]
         }
-      ]
+      ],
+      "direct_rasters": [],
+      "nested_streams": 13,
+      "nested_rasters": []
     },
     {
       "archive": "ArchiveAwakenSDC.zip",
@@ -122,6 +151,20 @@
       ],
       "decoded_streams": 20,
       "packed": [],
+      "direct_rasters": [
+        {
+          "mask_load_offset": 244414,
+          "mask_operand": 59021,
+          "row_offsets": [
+            244423,
+            244453,
+            244483
+          ],
+          "mask_data_offset": 244544
+        }
+      ],
+      "nested_streams": 0,
+      "nested_rasters": [],
       "control_provenance": {
         "catalog_slot": 20,
         "file": "CONTROL.C",
@@ -153,6 +196,20 @@
       ],
       "decoded_streams": 5,
       "packed": [],
+      "direct_rasters": [
+        {
+          "mask_load_offset": 561135,
+          "mask_operand": 60548,
+          "row_offsets": [
+            561144,
+            561174,
+            561204
+          ],
+          "mask_data_offset": 561265
+        }
+      ],
+      "nested_streams": 0,
+      "nested_rasters": [],
       "control_provenance": {
         "catalog_slot": 61,
         "file": "CONTROL.C",
@@ -213,7 +270,10 @@
       "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
       "direct": [],
       "decoded_streams": 3,
-      "packed": []
+      "packed": [],
+      "direct_rasters": [],
+      "nested_streams": 0,
+      "nested_rasters": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -221,7 +281,10 @@
       "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
       "direct": [],
       "decoded_streams": 0,
-      "packed": []
+      "packed": [],
+      "direct_rasters": [],
+      "nested_streams": 0,
+      "nested_rasters": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -229,7 +292,10 @@
       "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
       "direct": [],
       "decoded_streams": 0,
-      "packed": []
+      "packed": [],
+      "direct_rasters": [],
+      "nested_streams": 0,
+      "nested_rasters": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -237,7 +303,10 @@
       "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
       "direct": [],
       "decoded_streams": 19,
-      "packed": []
+      "packed": [],
+      "direct_rasters": [],
+      "nested_streams": 0,
+      "nested_rasters": []
     },
     {
       "archive": "ArchiveAwakenSources.zip",
@@ -245,7 +314,10 @@
       "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
       "direct": [],
       "decoded_streams": 16,
-      "packed": []
+      "packed": [],
+      "direct_rasters": [],
+      "nested_streams": 0,
+      "nested_rasters": []
     },
     {
       "archive": "ArchiveAwakenSpace.zip",
@@ -268,7 +340,21 @@
         }
       ],
       "decoded_streams": 0,
-      "packed": []
+      "packed": [],
+      "direct_rasters": [
+        {
+          "mask_load_offset": 1674,
+          "mask_operand": 50607,
+          "row_offsets": [
+            1683,
+            1713,
+            1743
+          ],
+          "mask_data_offset": 1804
+        }
+      ],
+      "nested_streams": 0,
+      "nested_rasters": []
     },
     {
       "archive": "ArchiveCity53.zip",
@@ -296,9 +382,24 @@
                 "00000000"
               ]
             }
+          ],
+          "rasters": [
+            {
+              "mask_load_offset": 3682,
+              "mask_operand": 52964,
+              "row_offsets": [
+                3691,
+                3721,
+                3751
+              ],
+              "mask_data_offset": 3812
+            }
           ]
         }
-      ]
+      ],
+      "direct_rasters": [],
+      "nested_streams": 9,
+      "nested_rasters": []
     },
     {
       "archive": "ArchiveMortalKombatDemo02.zip",
@@ -306,7 +407,10 @@
       "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
       "direct": [],
       "decoded_streams": 0,
-      "packed": []
+      "packed": [],
+      "direct_rasters": [],
+      "nested_streams": 0,
+      "nested_rasters": []
     }
   ],
   "embedded_demo": {
@@ -323,6 +427,7 @@
     "6": 6,
     "8": 0
   },
+  "independent_raster_signature_copies": 6,
   "nonzero_tails": 0,
   "assembly_executed": false,
   "native_execution": false

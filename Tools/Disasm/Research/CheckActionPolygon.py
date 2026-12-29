@@ -1,10 +1,13 @@
 """Полный C000, настоящие обработчики, все выходные регистры кроме R, вся RAM и стековые записи."""
+import argparse
 from collections import Counter
+from hashlib import sha256
 from itertools import product
 import json,random
 from ClassifyControlsTextDisplay import ROOT
 from CheckActionParameterActivation import RecordedBanks,flat_action
 from CheckMusic import Simulator,get_registers,PC,SP
+from CheckStationFlightCycle import payload
 from InspectZ80 import decoder
 from ReferenceActionPolygon import Polygon
 from ReferenceControlsPointRespawn import cp_flags
@@ -150,4 +153,88 @@ def main():
     (ROOT/'Tools/Disasm/Reports/ActionPolygonVerification.json').write_bytes((json.dumps(report,indent=2)+'\n').encode('utf-8'));print(json.dumps(report,indent=2))
 
 
-if __name__=='__main__':main()
+def check_seen_reset():
+    flat = flat_action()
+    overlay = payload(19)
+    assert len(overlay) == 8224 and overlay == bytes(flat[0xC000:0xE020])
+    base = [bytearray(0x4000) for _ in range(8)]
+    base[5][:], base[2][:], base[0][:] = flat[0x4000:0x8000], flat[0x8000:0xC000], flat[0xC000:]
+    flags_offset = 0x0F07
+    shapes = (
+        ((8, 8), (8, 40), (96, 25)),
+        ((-30, -20), (80, -20), (80, 60), (-30, 60)),
+        ((180, -20), (285, -20), (285, 60), (180, 60)),
+        ((-30, 30), (80, 30), (80, 140), (-30, 140)),
+        ((180, 30), (285, 30), (285, 140), (180, 140)),
+        ((-20, -15), (275, -15), (275, 120), (-20, 120)),
+        ((-50, 8), (-50, 32), (-12, 24)),
+        ((-30, 80), (30, 110), (190, 120), (285, 65), (255, 5), (80, -20), (0, -10), (-20, 10)),
+    )
+    counts = Counter()
+    final_flags = {}
+    for points in shapes:
+        banks = [bank.copy() for bank in base]
+        for i, (x, y) in enumerate(points):
+            code = (2 if x < 0 else 1 if x > 255 else 0) | (8 if y < 0 else 4 if y > 95 else 0)
+            point = ((x & 65535).to_bytes(2, 'little') + (y & 65535).to_bytes(2, 'little')
+                     + bytes(((code ^ 15) << 4 | code,)))
+            banks[2][0x0E00 + 5 * i:0x0E05 + 5 * i] = point
+            banks[2][0x2000 + i] = 5 * i
+        banks[2][0x3FFE:0x4000] = b'\xFF\x3F'
+        initial = get_registers(dict(PC=0xC000, SP=0xBFFE, AF=0x475A, HL=0xA000,
+                                     BC=len(points) << 8 | 0x62, DE=0x2468, IX=0xABCD, IY=0x5C3A), None, False)
+
+        def execute(bank_data, seen):
+            memory = RecordedBanks(banks=[bank.copy() for bank in bank_data], out7ffd=16)
+            memory.banks[0][flags_offset] = seen
+            memory.banks[0][0x0F03] = 0xA5
+            cpu = Simulator(memory)
+            cpu.registers[:] = initial
+            memory.recording = True
+            memory.writes = []
+            path = []
+            flags_stores = []
+            for _ in range(20000):
+                pc = cpu.registers[PC]
+                if pc == 0x3FFF:
+                    break
+                path.append(pc)
+                writes_before = len(memory.writes)
+                cpu.run()
+                flags_stores.extend((pc, value) for bank, offset, value in memory.writes[writes_before:]
+                                    if (bank, offset) == (0, flags_offset))
+            else:
+                raise AssertionError(('Полигон не вернулся', points, seen))
+            assert flags_stores[0] == (0xC007, 0) and cpu.registers[SP] == 0xC000
+            assert 0xC070 in path and path.index(0xC007) < path.index(0xC070)
+            return path, cpu.registers, memory.banks, memory.writes, flags_stores
+
+        reference = execute(banks, 0)
+        flags = reference[2][0][flags_offset]
+        assert flags < 16
+        final_flags[flags] = final_flags.get(flags, 0) + 1
+        overlay_banks = [bank.copy() for bank in banks]
+        overlay_banks[0][:len(overlay)] = overlay
+        for variant, bank_data in (('ACTION', banks), ('3DPART', overlay_banks)):
+            for seen in range(256):
+                assert execute(bank_data, seen) == reference, (variant, points, seen)
+                counts[variant] += 1
+    assert sum(counts.values()) == 4096 and len(final_flags) > 1
+    report = dict(passed=True, entry=0xC000, first_seen_write=0xC007, first_edge_jump=0xC070,
+        original_bytes_loaded_from_slots=[17, 19], overlay_sha256=sha256(overlay).hexdigest(),
+        shape_count=len(shapes), comparisons=counts, initial_seen_values=256,
+        outputs_by_final_seen_flags=final_flags, entire_paths_registers_RAM_and_write_order_equal=True,
+        overlay_loader_executed=False, IRQ_executed=False, assembly_executed=False)
+    (ROOT/'Tools/Disasm/Reports/ClipPolygonSeenResetVerification.json').write_text(
+        json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    return report
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--seen-reset', action='store_true')
+    args = parser.parse_args()
+    if args.seen_reset:
+        print(check_seen_reset()['comparisons'])
+    else:
+        main()

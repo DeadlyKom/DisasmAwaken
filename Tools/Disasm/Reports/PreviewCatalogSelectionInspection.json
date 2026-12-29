@@ -1,0 +1,464 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "producer_sha256": "7d28ae92b0eb50a3f4905aaa0edfb3b4abd14c2be02bfdb34986a7bf85ad7f00",
+  "dependency_sha256": {
+    "PreviewMaskIndexFlowInspection": "c4c17f151691cb35900d7d61e63d45e7c6841bfb314fb32b32f20c7db16c2ef4",
+    "PreviewOriginalModelFillModeDomainInspection": "d53b4abd47714fa9ab7273ce8cfefee84b21872a79267bfbe62f9a4f3afc918c",
+    "SkimmerSelectionOriginsInspection": "1d2e19f3e6e5d9a7e23420cce00ccf450e6c05f50d7dc5ab144ccc339d359511"
+  },
+  "physical_fragment_bytes": 299,
+  "price_CPU_and_reference_cases": 13398,
+  "clamp_CPU_cases": 107,
+  "pointer_Y_CPU_cases": 1344,
+  "ship_bases": [
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0
+  ],
+  "skimmer_bases": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "catalogues": [
+    {
+      "selector": 0,
+      "owned": 0,
+      "base": 0,
+      "counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "model_numbers_after_success": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "late_failure_pixel_heights": [
+        8,
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 0,
+      "base": 1,
+      "counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "model_numbers_after_success": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "late_failure_pixel_heights": [
+        8,
+        16,
+        24,
+        32,
+        40
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 0,
+      "base": 2,
+      "counts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "model_numbers_after_success": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "late_failure_pixel_heights": [
+        8,
+        16,
+        24,
+        32
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 0,
+      "base": 3,
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "model_numbers_after_success": [
+        3,
+        4,
+        5
+      ],
+      "late_failure_pixel_heights": [
+        8,
+        16,
+        24
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 0,
+      "base": 4,
+      "counts": [
+        1,
+        2
+      ],
+      "model_numbers_after_success": [
+        4,
+        5
+      ],
+      "late_failure_pixel_heights": [
+        8,
+        16
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 0,
+      "base": 5,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        5
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 1,
+      "base": 0,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        0
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 1,
+      "base": 1,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        1
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 1,
+      "base": 2,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        2
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 1,
+      "base": 3,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        3
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 1,
+      "base": 4,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        4
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 1,
+      "base": 5,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        5
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 0,
+      "owned": 1,
+      "base": 6,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        6
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 1,
+      "owned": 0,
+      "base": 0,
+      "counts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "model_numbers_after_success": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "late_failure_pixel_heights": [
+        8,
+        16,
+        24,
+        32
+      ]
+    },
+    {
+      "selector": 1,
+      "owned": 0,
+      "base": 1,
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "model_numbers_after_success": [
+        8,
+        9,
+        10
+      ],
+      "late_failure_pixel_heights": [
+        8,
+        16,
+        24
+      ]
+    },
+    {
+      "selector": 1,
+      "owned": 0,
+      "base": 2,
+      "counts": [
+        1,
+        2
+      ],
+      "model_numbers_after_success": [
+        9,
+        10
+      ],
+      "late_failure_pixel_heights": [
+        8,
+        16
+      ]
+    },
+    {
+      "selector": 1,
+      "owned": 0,
+      "base": 3,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        10
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 1,
+      "owned": 1,
+      "base": 0,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        7
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 1,
+      "owned": 1,
+      "base": 1,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        8
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 1,
+      "owned": 1,
+      "base": 2,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        9
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    },
+    {
+      "selector": 1,
+      "owned": 1,
+      "base": 3,
+      "counts": [
+        1
+      ],
+      "model_numbers_after_success": [
+        10
+      ],
+      "late_failure_pixel_heights": [
+        8
+      ]
+    }
+  ],
+  "pointers": {
+    "accepted_combinations": 42,
+    "pointer_reads": 84,
+    "table_offsets": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42
+    ],
+    "physical_model_addresses": [
+      61526,
+      61686,
+      61795,
+      61942,
+      62065,
+      62144,
+      62271,
+      62379,
+      62567,
+      62673
+    ]
+  },
+  "only_successful_second_hit_or_row_reset": true,
+  "origin": [
+    3,
+    4
+  ],
+  "item_Y": 0,
+  "assumed_original_catalogue_valid_base_same_category_and_fresh_count": true,
+  "selector_one_native_entry_proved": false,
+  "late_failure_used_as_model_number": false,
+  "continuous_UI_or_full_frame_executed": false,
+  "IRQ_executed": false,
+  "CPU_execution": true,
+  "native_execution": false,
+  "assembly_executed": false
+}

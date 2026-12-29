@@ -1,6 +1,7 @@
                 module Action
                 module PrepareBodyTransform
                 ; документация [алгоритм и проверка](../../Docs/ActionPrepareBodyTransform.md)
+                ; [перенос компонент в машинных редакциях](../../Docs/ActionInputContextData.md#перенос-трёх-компонент-к-вычислителю-матрицы)
                 ; -----------------------------------------
                 ; подготовка компонент тела и передача арифметическому преобразованию AF43
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #0CAB..#0CE9
@@ -9,7 +10,7 @@
                 ;   в окне C000 выбран банк 0 с кодом умножения и коэффициентами AF43, IX сохраняется, настоящий CPU-стек содержит внешний возврат
                 ;   действуют ограничения ComputePatchedVector и MultiplySignedScaled, повторный вход и вмешательство IRQ исключены
                 ; Out:
-                ;   девять байтов перенесены в записи проекции, младшие байты очищены, Input0..2 получают исходные старшие слова
+                ;   девять байтов перенесены в записи проекции, Input0..2 получают floor(компонента / 256), младшие байты проекции очищены
                 ;   SavedSP записан, IY указывает RestoreBodyStack, на входе PublishTransformedBody SP восстановлен и P/V сохраняет итог AF43
                 ;   HL и DE соответствуют ComputePatchedVector, B равен старшему байту разности (входной BC-9) AND FFFF, C=0
                 ;   AF и AF' соответствуют ComputePatchedVector, HL', DE', BC' и IX сохранены, IY=6AAD
@@ -23,7 +24,7 @@
                 ;   35 собственных M1 и один M1 RestoreBodyStack дополняют число выборок фактического пути ComputePatchedVector
                 ;   8846 проходов проверены до входа PublishTransformedBody, отдельная модель проверяет его последующее поведение
                 ; -----------------------------------------
-                ; копирование трёх физических 24-битных компонент в рабочие записи проекции.
+                ; копирование трёх знаковых компонент положения звезды в рабочую запись проекции
 Entry:          LD HL, ActionStarPosition.Value
                 LD DE, ActionComponentWork.Component0
                 LDI
@@ -35,21 +36,21 @@ Entry:          LD HL, ActionStarPosition.Value
                 LDI
                 LDI
                 LDI
-                ; запись старших слов компонент в три изменяемых входных операнда AF43.
+                ; расчёт входов матрицы, отбрасывание младшего байта каждой компоненты округляет её вниз до единиц проекции
                 LD HL, (ActionComponentWork.Component0.Middle)
                 LD (ActionPatchedVectorState.Input0), HL
                 LD HL, (ActionComponentWork.Component1.Middle)
                 LD (ActionPatchedVectorState.Input1), HL
                 LD HL, (ActionComponentWork.Component2.Middle)
                 LD (ActionPatchedVectorState.Input2), HL
-                ; сохранение настоящего SP до использования регистра как накопителя.
+                ; сохранение настоящего SP до использования регистра как накопителя
                 LD (ActionRestoreBodyStackState.SavedSP), SP
-                ; очистка младших байтов компонент проекции перед публикацией результатов.
+                ; очистка младших байтов копии, положение звезды остаётся с исходной точностью
                 XOR A
                 LD (ActionComponentWork.Component0.Low), A
                 LD (ActionComponentWork.Component1.Low), A
                 LD (ActionComponentWork.Component2.Low), A
-                ; установка продолжения, которое восстановит CPU-стек после любого выхода AF43.
+                ; установка продолжения, которое восстановит CPU-стек после любого выхода AF43
                 LD IY, Action.RestoreBodyStack.Entry
                 JP Action.ComputePatchedVector.Entry
 

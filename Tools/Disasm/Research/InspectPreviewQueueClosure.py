@@ -1,6 +1,8 @@
 """Символическая замкнутость цепочки вставки D3D, без исполнения CPU.
 
 Документация: ../../../Docs/PreviewQueue.md#символическая-замкнутость-цепочки
+Обращения к полям: ../../../Docs/PreviewQueue.md#кто-читает-и-записывает-флаги-узла
+Список объектов: ../../../Docs/PreviewQueue.md#граница-очереди-в-исходной-сцене
 """
 from hashlib import sha256
 import json
@@ -363,6 +365,267 @@ def queue_writer_boundary(all_code, disk, entry, memory, flow_bytes):
         global_or_native_queue_preservation_proved=False,CPU_execution=False)
 
 
+def node_fields(code, data, writer_boundary):
+    """Точные смещения чтений и записей при исходных потоках и очереди, построенной от Head=1."""
+    from InspectPreviewClippedIXDomain import prove as clipped
+    from InspectPreviewMaskIndexFlow import inputs, absolute_operand, check_slice
+    from InspectPreviewQueueNodeReadDomains import prove_insert, prove_render
+    from PreviewModelPrimitiveStreams import tables
+
+    # Сверка прежних адресных областей с текущей разметкой слота и реестром самозаписей.
+    verified, evidence = inputs()
+    assert verified == code
+    hashes = evidence['inputs_sha256']
+    def load(name):
+        raw = (REPORTS / (name+'.json')).read_bytes()
+        assert sha256(raw).hexdigest() == hashes[name]
+        return json.loads(raw)
+    modified = load('ModifiedCode')
+    functions = [f for f in load('Functions') if f['region'] == 'D3D']
+    listing = list(code.values())
+    lines = clipped(listing, modified)
+    insert = prove_insert(listing, functions)
+    render = prove_render(listing, functions)
+    block = set(range(0xC700, 0xC7FC))
+    flags = set(range(0xC701, 0xC7FC, 14))
+    assert len(flags) == 18
+    for row in listing:
+        if operand := absolute_operand(bytes.fromhex(row['hex'])):
+            _, address, width = operand
+            assert block.isdisjoint((address+i) & 65535 for i in range(width))
+    for patch in modified:
+        if patch['target_slot'] == 6:
+            first = 0xC000+patch['target_offset']
+            for address in range(first, first+patch['size']):
+                assert not 0xDC4D <= address < 0xDD4F
+                assert not ENTRY <= address < 0xEF5E or address in (0xEEEF, 0xEEF0)
+    domains = load('PreviewFlagReadDomainsInspection')
+    records = domains['excluded'] + domains['remaining']
+    possible = set()
+    for row in records:
+        limits = row.get('conditional_exclusions', row.get('known_domains'))
+        assert limits
+        if all(not block.isdisjoint(d.get('exact_addresses', range(d['low'], d['high']+1))) for d in limits):
+            possible.add(row['PC'])
+    assert len(records) == 383 and len(possible) == 36
+    assert possible == set(lines['read_PCs'] + insert['read_PCs'] + render['read_PCs'])
+
+    # В четырёх исходных полилиниях ровно по два индекса. После одного отрезка DJNZ завершает обход.
+    assert check_slice(code, 0xDC4D, ['AND #0F', 'LD B,A', 'BIT 6,(HL)', 'JR Z,#DC5A']) == 0xDC54
+    assert check_slice(code, 0xDC5A, ['DEC B', 'LD A,(HL)', 'INC HL', 'AND #30']) == 0xDC5F
+    assert check_slice(code, 0xDC81, ['LD IXH,#C6', 'LD A,(HL)', 'LD IXL,A', 'INC HL']) == 0xDC88
+    assert check_slice(code, 0xDCA2, ['LD A,(HL)', 'LD IXL,A', 'INC HL', 'PUSH BC', 'PUSH HL']) == 0xDCA8
+    assert check_slice(code, 0xDD02, ['POP HL', 'POP BC', 'DJNZ #DCA2', 'JP #DBE9']) == 0xDD09
+    addresses = {}
+    streams = tables(data)
+    segments = []
+    for stream in streams:
+        for row in stream['records']:
+            if not row['line']:
+                continue
+            pos = row['offset']
+            assert row['size'] == 2 and data[pos] in (0x82, 0xA2)
+            a, b = data[pos+1:pos+3]
+            segments.append(dict(model=stream['name'], header=0xC000+pos, first=a, second=b))
+    assert len(streams) == 10 and len(segments) == 4
+    for pc in lines['read_PCs']:
+        op = code[pc]['operation']
+        offset = int(re.fullmatch(r'LD [ADE],\(IX\+#(0[0-4])\)', op)[1], 16)
+        key = 'first' if pc < 0xDCA2 else 'second'
+        addresses[pc] = sorted({0xC600+s[key]+offset for s in segments})
+    vertex = set().union(*addresses.values())
+    assert len(vertex) == 40 and max(vertex) == 0xC66D and vertex.isdisjoint(block)
+
+    # Для старых узлов IX и IY указывают на Next, смещение задаёт сама инструкция.
+    offsets = {}
+    for pc in insert['read_PCs']:
+        field = re.search(r'\(I[XY]\+#([0-9A-F]{2})\)', code[pc]['operation'])
+        offsets[pc] = int(field[1], 16)
+    # При извлечении полезной части INC L проходит поля 1..13 без перехода на следующую страницу.
+    assert check_slice(code, 0xEF55, ['POP HL', 'LD A,(HL)', 'CP #01', 'RET Z',
+                                     'LD L,A', 'JP #EEF9']) == 0xEF5E
+    offset = 0
+    for pc, row in sorted(code.items()):
+        if not 0xEEFA <= pc < 0xEF30:
+            continue
+        op = row['operation']
+        if op == 'INC L':
+            offset += 1
+        elif pc in render['read_PCs']:
+            assert op in ('LD E,(HL)', 'LD D,(HL)', 'LD A,(HL)')
+            offsets[pc] = offset
+        else:
+            assert re.fullmatch(r'LD \(#[0-9A-F]{4}\),(DE|A)', op)
+    offsets[0xEF56] = 0
+    assert [offsets[pc] for pc in render['read_PCs']] == [*range(1, 14), 0]
+    assert set(offsets) == possible.difference(addresses)
+    for pc, offset in offsets.items():
+        addresses[pc] = [base+offset for base in range(0xC700, 0xC7FC, 14)]
+        assert set(addresses[pc]) <= block
+    readers = sorted(pc for pc, cells in addresses.items() if not flags.isdisjoint(cells))
+    assert readers == [0xEE3B, 0xEE69, 0xEEFB]
+
+    # Пять одиночных записей меняют Next. В семи PUSH указывается порядок байтов, в том числе временный F.
+    links = {r['pc'] for r in writer_boundary['queue_indirect_writer_positions']}
+    assert links == {0xEEA1, 0xEEB0, 0xEEB6, 0xEEC8, 0xEECB}
+    assert writer_boundary['all_remaining_original_queue_data_writes_inside_initializer_or_insert']
+    stack, = writer_boundary['queue_stack_writer_contexts']
+    sp = 14
+    writes = {}
+    for pc, row in sorted(code.items()):
+        if not 0xEED4 <= pc <= 0xEEEA:
+            continue
+        op = row['operation']
+        if op.startswith('PUSH '):
+            writes[pc] = [sp-1, sp-2]
+            sp -= 2
+        elif op == 'INC SP':
+            sp += 1
+        else:
+            assert op.startswith('LD ') and 'SP' not in op
+    assert sp == 1 and set(writes) == set(stack['writer_PCs'])
+    assert [pc for pc, pair in writes.items() if 1 in pair] == [0xEEEA]
+    assert check_slice(code, 0xEEE7, ['LD HL,(#CEFA)', 'PUSH HL']) == 0xEEEB
+    return dict(physical_nodes=18, bytes_checked=len(block), indirect_reads=len(records),
+                conditional_exclusions_before_refinement=len(records)-len(possible),
+                line_segments=segments, line_vertex_bytes=sorted(vertex), read_field_offsets=offsets,
+                flag_readers=readers, link_writers=sorted(links), packing_offsets_in_write_order=writes,
+                flag_writer=0xEEEA, flag_source=0xCEFA, inherited_reports_sha256=hashes,
+                helpers_sha256={name: sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                    for name in ('InspectPreviewClippedIXDomain.py', 'InspectPreviewMaskIndexFlow.py',
+                                 'InspectPreviewQueueNodeReadDomains.py', 'PreviewModelPrimitiveStreams.py')},
+                unmodified_polyline_indices_and_valid_stream_alignment_required=True,
+                paired_register_frames_and_queue_integrity_required=True, includes_IRQ=False)
+
+
+def one_object(code, data, writer_boundary, profiles, proof_hashes):
+    """Ограничение размера очереди исходным объектом и следующим за ним маркером."""
+    from InspectPreviewMaskIndexFlow import absolute_operand, check_slice
+    from InspectPreviewBuiltFlagDomain import inspect as check_flags
+    from InspectPreviewFlagStackDomains import inspect as check_stack
+
+    def previous(name, expected=None):
+        path = REPORTS / ('Preview'+name+'Inspection.json')
+        raw = path.read_bytes()
+        value = json.loads(raw)
+        assert value['passed'] and value['original_disk_sha256'] == proof_hashes['disk']
+        assert value['control_flow_sha256'] == proof_hashes['ControlFlow']
+        assert value['producer_sha256'] == sha256(Path(__file__).with_name('InspectPreview'+name+'.py').read_bytes()).hexdigest()
+        if expected:
+            assert sha256(raw).hexdigest() == expected
+        proof_hashes[path.stem] = sha256(raw).hexdigest()
+        return value
+
+    # Пять POP исходной записи и сохранение указателя через EXX и девять вызовов умножителя.
+    cursor = previous('ObjectPOPDomain')
+    assert cursor['functions_sha256'] == proof_hashes['Functions']
+    assert cursor['alternate_cursor_and_step_preserved_by_structural_checks']
+    assert cursor['read_addresses']['ECB4'] == [0xCDC0, 0xCDC1, 0xCE00, 0xCE01]
+    assert data[0xDC0:0xDC2] == b'\x00\x00' and data[0xE00:0xE02] == b'\x80\x80'
+    assert check_slice(code, 0xEC97, ['LD HL,#0001', 'LD (#CF02),HL', 'LD BC,#0040',
+                                     'LD HL,#CDC0', 'LD (#EEEF),SP', 'JR #ECB0']) == 0xECA9
+    assert check_slice(code, 0xECA9, ['LD A,L', 'AND A', 'JP M,#EEEE', 'EXX', 'ADD HL,BC',
+                                     'LD SP,HL', 'LD A,#80', 'EXX', 'POP HL', 'CP H', 'JR Z,#ECA9']) == 0xECB8
+
+    # Условие сохранности двух слов проверяется ещё и для косвенных записей, включая заимствованный SP.
+    protected = {0xCDC0, 0xCDC1, 0xCE00, 0xCE01}
+    for row in code.values():
+        op = absolute_operand(bytes.fromhex(row['hex']))
+        if op and op[0] == 'write':
+            assert protected.isdisjoint((op[1]+i) & 65535 for i in range(op[2]))
+    writers = previous('FlagWriteDomains', proof_hashes['PreviewFlagWriteDomainsInspection'])
+    for row in writers['conditional_indirect_domains']:
+        lo, hi = row['domain_inclusive']
+        assert protected.isdisjoint(range(lo, hi+1))
+    stack = check_stack()
+    assert stack['conditionally_excluded_positions'] == 340
+    for context in stack['contexts']:
+        for lo, hi in context['domains']:
+            assert protected.isdisjoint(range(lo, hi+1))
+    patches = (REPORTS / 'ModifiedCode.json').read_bytes()
+    assert sha256(patches).hexdigest() == proof_hashes['ModifiedCode']
+    for patch in json.loads(patches):
+        if patch['target_slot'] == 6:
+            start = 0xC000+patch['target_offset']
+            assert protected.isdisjoint(range(start, start+patch['size']))
+    lo, hi = writer_boundary['mutable_absolute_store_domain']
+    assert protected.isdisjoint(range(lo, hi+1))
+
+    # Оба исхода числовых проверок допустимы. Для первого объекта и маркера результаты CP H различаются.
+    assert profiles[0]['insertion_positions'] == [0] and not profiles[0]['full_stop']
+    insert = set(profiles[0]['visited_positions'])
+    assert 0xEEEA in insert and not insert.intersection((0xEE3B, 0xEE69))
+    pending = [(0xEC28, None, None)]
+    seen, finish, jumps = set(), set(), set()
+    while pending:
+        pc, pointer, count = state = pending.pop()
+        if state in seen:
+            continue
+        seen.add(state)
+        assert 0xEC28 <= pc <= 0xEEEE
+        if pc == 0xEEEE:
+            assert pointer == 0xCE00 and count in (0, 1)
+            finish.add(count)
+            continue
+        if pc == 0xEC9A:
+            assert count is None
+            count = 0
+        if pc == 0xECA0:
+            assert pointer is None and count == 0
+            pointer = 0xCDC0
+        if pc == 0xECAF:
+            assert pointer == 0xCDC0
+            pointer += 64
+        row = code[pc]
+        op = row['operation']
+        following = pc + len(bytes.fromhex(row['hex']))
+        if pc == 0xECB6:
+            assert pointer in (0xCDC0, 0xCE00)
+            targets = [0xECA9 if pointer == 0xCE00 else 0xECB8]
+        elif pc == 0xECAB:
+            assert pointer == 0xCE00
+            targets = [0xEEEE]
+        elif pc == ENTRY:
+            assert pointer == 0xCDC0 and count == 0
+            count = 1
+            targets = [SUCCESS]
+        elif pc == 0xED0E:
+            assert op == 'JP #EB7E' and code[0xED0A]['operation'] == 'LD IY,#ED11'
+            targets = [0xED11]
+        elif pc in (0xED5B, 0xEDC3, 0xEDFC):
+            assert op == f'JR #{pc:04X}'
+            targets = [pc+2+6-scale for scale in range(1, 7)]
+        elif branch := re.fullmatch(r'(?:JP|JR) (?:(NZ|Z|NC|C|PO|PE|P|M),)?#([0-9A-F]{4})', op):
+            targets = [int(branch[2], 16)] + ([following] if branch[1] else [])
+        else:
+            assert not op.startswith(('JP ', 'JR ', 'RET', 'CALL ', 'RST ', 'DJNZ ', 'HALT'))
+            targets = [following]
+        for target in targets:
+            assert target > pc or target in (0xECAE, 0xECA9)
+            assert not ENTRY < target < FULL
+            if target == SUCCESS:
+                jumps.add(pc)
+            pending.append((target, pointer, count))
+    assert finish == {0, 1}
+    assert check_slice(code, 0xEEEE, ['LD SP,#0000', 'LD A,(#CF02)', 'LD H,#C7', 'JP #EF57',
+                                     'PUSH HL', 'INC L', 'LD E,(HL)']) == 0xEEFC
+    assert check_slice(code, 0xEF55, ['POP HL', 'LD A,(HL)', 'CP #01', 'RET Z',
+                                     'LD L,A', 'JP #EEF9']) == 0xEF5E
+    assert len(jumps) == 12 and ENTRY in jumps
+    built = previous('BuiltFlagDomain')
+    assert json.loads(json.dumps(check_flags())) == built
+    assert built['original_catalog']['flags'] == [0, 1]
+    return dict(sources=proof_hashes, object=0xCDC0, terminator=0xCE00, possible_counts=sorted(finish),
+                states=len(seen), next_record_sites_before_or_at_insert=sorted(jumps),
+                first_insert_positions=sorted(insert), insertion_comparisons_executed=[],
+                single_node_Flags=0xC701, single_node_Flags_reader=0xEEFB, catalog_Flags=[0, 1],
+                domain_is_upper_bound_not_all_states_reached=True,
+                caller_supplies_original_words_and_aligned_model_pointer=True,
+                renderer_header_and_queue_unchanged_by_external_writers_required=True,
+                preconditions_of_stack_pointer_scale_and_transform_proofs_required=True,
+                hardware_interrupts_included=False)
+
+
 def inspect():
     disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -436,6 +699,9 @@ def inspect():
         else:
             raise AssertionError(('graph error missed',reason))
     writer_boundary['conditional_renderer_control_graph']['sensitivity_controls_rejected'] = graph_rejected
+    fields = node_fields(all_code, payload, writer_boundary)
+    original = one_object(all_code, payload, writer_boundary, profiles,
+                          fields['inherited_reports_sha256'] | {'disk': manifest['sha256']})
     return dict(passed=True,method='symbolic_original_insert_code_with_nondeterministic_key_signs',
         producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         source='Source/D3D/InsertPreviewQueue.asm',
@@ -454,7 +720,7 @@ def inspect():
         every_M_edge_taken_both_ways_including_numerically_incompatible_signs=True,
         initialized_Head_1_NextFree_0_and_no_external_queue_mutations_required=True,
         old_chain_acyclicity_and_new_payload_completeness_preserved=True,
-        conditional_queue_writer_boundary=writer_boundary,
+        conditional_queue_writer_boundary=writer_boundary, node_fields=fields, original_scene=original,
         live_Flags_domain_under_composition=[0,1,128,129],
         built_flag_proof_sha256=sha256(built_bytes).hexdigest(),
         inherited_build_flags_code_stack_and_no_IRQ_conditions_required=True,

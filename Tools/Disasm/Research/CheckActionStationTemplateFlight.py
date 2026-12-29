@@ -70,6 +70,20 @@ def signed_components(memory, addresses, width):
                  for address in addresses)
 
 
+def station_owner_ports(memory, key):
+    cells = []
+    for row in range(24):
+        for column in range(32):
+            owner = memory[0x8600 + 32 * row + column]
+            if owner:
+                pointer = 0x8500 + 2 * (owner - 1)
+                if int.from_bytes(bytes(memory[pointer:pointer + 2]), 'little') == key:
+                    cells.append((column, row))
+    assert cells, ('Нет видимых ячеек элемента', key)
+    column, row = cells[len(cells) // 2]
+    return (4 * column + 2, (-4 * row - 2) & 255)
+
+
 def open_news_after_docking(cpu, ports, *, expected_news=None, after_panel=None):
     memory = cpu.memory
 
@@ -90,19 +104,6 @@ def open_news_after_docking(cpu, ports, *, expected_news=None, after_panel=None)
                     return self.y
             return super().read_port(registers, port, offset)
 
-    def owner_ports(key):
-        cells = []
-        for row in range(24):
-            for column in range(32):
-                owner = memory[0x8600 + 32 * row + column]
-                if owner:
-                    pointer = 0x8500 + 2 * (owner - 1)
-                    if int.from_bytes(bytes(memory[pointer:pointer + 2]), 'little') == key:
-                        cells.append((column, row))
-        assert cells, ('Нет видимых ячеек элемента', key)
-        column, row = cells[len(cells) // 2]
-        return (4 * column + 2, (-4 * row - 2) & 255)
-
     mouse = NewsMouse(memory)
     for name, value in vars(ports).items():
         if name != 'memory':
@@ -120,7 +121,7 @@ def open_news_after_docking(cpu, ports, *, expected_news=None, after_panel=None)
     assert bytes(memory.banks[0][0x20E4:0x232E]) == original_text
     original_opcodes = cpu.opcodes.copy()
     observe_sites(cpu, (0x7AAE, 0x6DD4), visits.append)
-    news, welcome = owner_ports(2), owner_ports(45)
+    news, welcome = (station_owner_ports(memory, key) for key in (2, 45))
     sequence = (((16, 176), 255, None), (news, 253, None),
                 (welcome, 253, None), (welcome, 252, 8)) + ((welcome, 255, None),) * 4
     events = Counter()
@@ -194,7 +195,7 @@ def observe_sites(cpu, sites, observer):
         cpu.opcodes[opcode] = execute
 
 
-def observe_flight(cpu, *, stop_after_navigation=False):
+def observe_flight(cpu, *, stop_after_navigation=False, station_slot_accesses=None):
     memory, registers = cpu.memory, cpu.registers
     keys = FlightKeys(memory)
     cpu.set_tracer(keys)
@@ -211,6 +212,38 @@ def observe_flight(cpu, *, stop_after_navigation=False):
     other_selection = 0
     checkpoint_frame_end = None
     motion_steps, boost_requests = [], []
+    record_origin = {}
+    prior_parameter_writes = []
+    record_stores = {
+        0x7903: ('LinkFlags', 0x0C, 0x7906),
+        0x790F: ('Unknown11', 0x11, 0x7912),
+        0x7915: ('ClassCode', 0x12, 0x7919),
+        0x792B: ('ReuseByte', 0x18, 0x792F),
+    }
+    record_store_ends = {end: name for name, _, end in record_stores.values()}
+
+    def observe_record_store(pc):
+        if phase != 'navigation' or memory.o7ffd & 7:
+            return
+        if pc in record_stores:
+            name, offset, _ = record_stores[pc]
+            base = registers[IYh] * 256 + registers[IYl]
+            assert base == 0xA100 and name not in record_origin
+            record_origin[name] = dict(frame=frame, pc=pc, address=base + offset,
+                                      previous=model_table_ram[base + offset - 0x8000])
+        else:
+            event = record_origin[record_store_ends[pc]]
+            event['value'] = model_table_ram[event['address'] - 0x8000]
+
+    def observe_prior_parameter(pc):
+        if phase != 'navigation' or registers[IXh] * 256 + registers[IXl] != 0xA100:
+            return
+        if pc in (0x7A61, 0x7DE5):
+            parameter = memory.banks[5][0x7DE4 - 0x4000]
+            assert registers[A] == parameter
+            prior_parameter_writes.append(dict(frame=frame, pc=pc, parameter_address=0x7DE4, value=parameter))
+        else:
+            assert prior_parameter_writes[-1]['value'] == model_table_ram[0x2111]
 
     def snapshot():
         return tuple(bytes(bank) for bank in memory.banks), registers.copy()
@@ -247,6 +280,8 @@ def observe_flight(cpu, *, stop_after_navigation=False):
     start = snapshot()
     observe_sites(cpu, (ALTERNATE_GATE, TEMPLATE_ENTRY, TEMPLATE_ROW, TEMPLATE_END_CHECK, MODEL_WRITER, 0x7B78,
                         SUBTRACT_VECTOR, REQUEST_BOOST), observe)
+    observe_sites(cpu, (*record_stores, *record_store_ends), observe_record_store)
+    observe_sites(cpu, (0x7A61, 0x7A64, 0x7DE5, 0x7DE8), observe_prior_parameter)
     phase = 'idle'
     for frame in range(1, 257):
         cpu.run(FRAME, FRAME, interrupts=True)
@@ -294,6 +329,14 @@ def observe_flight(cpu, *, stop_after_navigation=False):
     templates.clear()
     created.clear()
     boost_requests.clear()
+    def first_slot_state():
+        start = 0xA100 - 0x8000
+        return dict(component0=int.from_bytes(model_table_ram[start:start + 2], 'little'),
+                    state=model_table_ram[start + 0x0A], auxiliary=model_table_ram[start + 0x11],
+                    class_code=model_table_ram[start + 0x12], reuse=model_table_ram[start + 0x18])
+
+    slot_history = [dict(frame=0, **first_slot_state())]
+    slot_events = []
     for frame in range(1, 169):
         keys.rows.clear()
         if frame <= 26:
@@ -301,11 +344,28 @@ def observe_flight(cpu, *, stop_after_navigation=False):
         if 20 < frame <= 26:
             keys.rows[0xFDFE] = 0xFD
         keys.boost_pressed = frame >= 59
+        access_start = len(station_slot_accesses) if station_slot_accesses is not None else 0
         cpu.run(FRAME, FRAME, interrupts=True)
         assert memory.o7ffd == 16 and registers[SP] == 0xBFFC
+        if station_slot_accesses is not None:
+            slot_events.extend(dict(frame=frame, operation=operation, address=address, pc=pc)
+                               for operation, address, pc in station_slot_accesses[access_start:])
+        state = first_slot_state()
+        if any(slot_history[-1][field] != value for field, value in state.items()):
+            slot_history.append(dict(frame=frame, **state))
     keys.rows.clear()
     keys.boost_pressed = False
     assert entries == [168] and templates == [0x784F] and created == [(0xA100, 0)]
+    assert {name: event['value'] for name, event in record_origin.items()} == {
+        'LinkFlags': 0, 'Unknown11': 0, 'ClassCode': 0x12, 'ReuseByte': 0x10}
+    assert {event['frame'] for event in record_origin.values()} == {168}
+    if station_slot_accesses is not None:
+        parameter_accesses = [(event['frame'], event['operation'], event['pc']) for event in slot_events
+                              if event['address'] in (0xA111, 0xE111)]
+        assert parameter_accesses == [(8, 'write', 0x7DE5), (168, 'write', 0x790F)]
+        class_writes = [(event['frame'], event['pc']) for event in slot_events
+                        if event['address'] in (0xA112, 0xE112) and event['operation'] == 'write']
+        assert class_writes == [(8, 0x7BDB), (71, 0x61DE), (135, 0x61DE), (168, 0x7915)]
     assert gate_rows[-1] == dict(frame=168, vector=[108, -23, -60])
     assert memory[0xA112] == 0x12 and memory[0xA106] == 0
     assert boost_requests == list(range(59, 169))
@@ -317,7 +377,8 @@ def observe_flight(cpu, *, stop_after_navigation=False):
         gate_visits=list(gate_rows), template_entries=list(entries), template_pointer=templates[0],
         created_record=created[0][0], created_class=memory[0xA112], created_selector=created[0][1],
         vector_substituted=False, code_substituted=False, irq_executed=True,
-        model_table_preserved=True)
+        model_table_preserved=True, station_record_origin=record_origin, station_slot_history=slot_history,
+        earlier_slot_parameter_writes=prior_parameter_writes)
 
     render_events, render_insertions, render_nodes, raster_changes = [], [], [], []
     render_decisions = []
@@ -382,6 +443,10 @@ def observe_flight(cpu, *, stop_after_navigation=False):
         raster_changed_bytes=raster_changes, model_table_preserved=True)
 
     if stop_after_navigation:
+        keys.station_record_origin = record_origin
+        keys.station_slot_history = slot_history
+        keys.earlier_slot_parameter_writes = prior_parameter_writes
+        keys.station_slot_field_events = slot_events
         return keys
 
     frame = idle[0]['frame']
@@ -426,6 +491,84 @@ def dock_from_navigation(cpu, keys, ports, basic, dos, set_rom, *, expected_save
     record = 0xA100
     assert (registers[PC], registers[SP], memory.o7ffd) == (FRAME, 0xBFFC, 16)
     assert signed_components(memory, WORK_VECTOR, 3) == (18873, -7500, -13998)
+    station_render = []
+    station_node = None
+    preparing_record = None
+    render_sample = None
+    raster_before = None
+    face_reads = []
+    tracked_face = None
+    material_writes = []
+    linear_raster = memory.banks[2]
+    object_bank = memory.banks[4]
+    original_models = payload(24)
+    original_pointers = bytes(memory[MODEL_POINTERS.start:MODEL_POINTERS.stop])
+    station_models = {0xC000: (0x9E00, 0x40, 'KN01pol1'), 0xC040: (0x9E02, 0x65, 'Kd1')}
+
+    def trace_render(pc):
+        nonlocal station_node, preparing_record, render_sample, raster_before, tracked_face
+        if pc == 0xA9A5:
+            assert memory.o7ffd == 0x14 and bytes(memory[pc:pc + 3]) == bytes.fromhex('32 9F C0')
+            value = registers[A]
+            assert value == object_bank[0x16CC] and value in (0x24, 0x44)
+            material_writes.append(dict(frame=frame, previous=object_bank[0x9F], value=value))
+        elif pc == 0xE020:
+            station_node = None
+            preparing_record = None
+        elif pc == 0xE1B2:
+            preparing_record = registers[SP] - 0x1A
+        elif pc == 0xE486 and preparing_record == record:
+            # ADD A, FActionRenderNode ещё не исполнена, A содержит начало нового узла.
+            station_node = 0x8F00 + registers[A]
+            assert registers[H] * 256 + registers[L] == station_node
+        elif pc == 0xE4B1:
+            node = registers[H] * 256 + registers[L]
+            render_sample = dict(frame=frame, node=node) if node == station_node else None
+        elif render_sample is not None:
+            if pc == 0xE4DB:
+                raster_before = bytes(linear_raster[:0xC00])
+            elif pc == 0xAAE4:
+                render_sample['pointer'] = registers[H] * 256 + registers[L]
+            elif pc == 0xAAF0:
+                assert memory.o7ffd == 0x14
+                render_sample['source'] = registers[H] * 256 + registers[L]
+            elif pc in (0xE4F4, 0xE4FA):
+                render_sample['draw_call'] = pc
+                source = render_sample['source']
+                pointer, model_length, model = station_models[source]
+                assert render_sample['pointer'] == pointer
+                stream_offset = source - 0xC000
+                original_packet = original_models[stream_offset:stream_offset + model_length]
+                active_packet = bytes(object_bank[stream_offset:stream_offset + model_length])
+                assert bytes(memory[0x9F1C:0x9F1C + model_length]) == active_packet
+                differences = [dict(address=source + offset, disk=disk, bank=active)
+                    for offset, (disk, active) in enumerate(zip(original_packet, active_packet, strict=True))
+                    if disk != active]
+                render_sample.update(model=model, copied_bytes=model_length, differences_from_disk=differences)
+            elif pc in (0xDBBD, 0xDD23):
+                tracked_face = None
+                if render_sample.get('source') == 0xC040 and registers[H] * 256 + registers[L] == 0x9F7B:
+                    assert memory.o7ffd == 0x10
+                    writer = material_writes[-1]
+                    header = linear_raster[0x1F7B]
+                    assert writer['frame'] < frame and header == writer['value']
+                    tracked_face = dict(frame=frame, pc=pc, header=header, writer_frame=writer['frame'])
+                    face_reads.append(tracked_face)
+            elif pc in (0xDBE2, 0xDD3E) and tracked_face is not None:
+                mode = registers[A]
+                assert mode == (tracked_face['header'] >> 4) & 7
+                tracked_face.update(mode=mode, mode_writer=pc)
+            elif pc == 0xD551 and tracked_face is not None:
+                assert memory.o7ffd == 0x10 and memory[0xD560] == tracked_face['mode']
+                tracked_face['fill_entry'] = pc
+            elif pc == 0xE4FD:
+                assert raster_before is not None
+                render_sample['changed_bytes'] = sum(old != new for old, new in
+                    zip(raster_before, linear_raster[:0xC00], strict=True))
+                station_render.append(render_sample)
+                render_sample = None
+                raster_before = None
+                tracked_face = None
 
     def trace(pc):
         if pc == 0x6CE4:
@@ -438,10 +581,13 @@ def dock_from_navigation(cpu, keys, ports, basic, dos, set_rom, *, expected_save
                 inputs=signed_components(memory, (0xAF48, 0xAF56, 0xAF69), 2)))
         else:
             dispatches.append(dict(frame=frame, SP=registers[SP],
-                class_code=memory[record+0x12], reuse_byte=memory[record+0x18]))
+                class_code=linear_raster[record - 0x8000 + 0x12],
+                reuse_byte=linear_raster[record - 0x8000 + 0x18]))
 
     turns = ({0xBFFE:0xFD}, {0xBFFE:0xFB}, {0xFDFE:0xFD}, {0xBFFE:0xFB}, {0xFDFE:0xFD}, {})
     inputs = []
+    clip_state_frames = []
+    clip_state_addresses = (0xCF03, 0xCF07)
 
     def drive(rows, frames, *, boost=False):
         nonlocal frame
@@ -452,19 +598,41 @@ def dock_from_navigation(cpu, keys, ports, basic, dos, set_rom, *, expected_save
                 frame += 1
                 cpu.run(FRAME, FRAME, interrupts=True)
                 assert (registers[SP], memory.o7ffd) == (0xBFFC, 16)
+                clip_state_frames.append(dict(frame=frame, values=[memory.banks[0][address - 0xC000]
+                                                                  for address in clip_state_addresses]))
         finally:
             inputs.append(dict(first_frame=first_frame, last_frame=frame, rows=rows, boost=boost))
 
     original_opcodes = cpu.opcodes.copy()
     observe_sites(cpu, (0xE1D1, 0xE506, 0xE51F, 0x6CE4), trace)
+    observe_sites(cpu, (0xA9A5, 0xE020, 0xE1B2, 0xE486, 0xE4B1, 0xE4DB, 0xAAE4, 0xAAF0,
+                        0xE4F4, 0xE4FA, 0xDBBD, 0xDD23, 0xDBE2, 0xDD3E, 0xD551, 0xE4FD), trace_render)
     flight_neighbors = tuple(0x9BBD + offset for offset in SAVED_NEIGHBOR_OFFSETS)
     buffer_neighbors = tuple(0x4000 + offset for offset in SAVED_NEIGHBOR_OFFSETS)
     station_neighbors = tuple(0x983B + offset for offset in SAVED_NEIGHBOR_OFFSETS)
     flight_watched = (*NEWS_ORDER_FLIGHT, *flight_neighbors)
     station_watched = (*NEWS_ORDER_STATION, *station_neighbors)
     buffer_watched = (*NEWS_ORDER_BUFFER, *buffer_neighbors)
+    queue_pool = set(range(0x8F00, 0x8FFC))
+    queue_skipped = {0x8F00 + 14 * node + offset for node in range(18) for offset in (1, 2)}
+    object_fields = {0xA100 + 64 * index + offset: name for index in range(26)
+                     for offset, name in ((0x0C, 'LinkFlags'), (0x11, 'Unknown11'), (0x18, 'ReuseByte'))}
+    object_fields.update(dict.fromkeys(RECORD_TAIL_BYTES, 'RecordTail'))
+    field_addresses = queue_pool | set(object_fields) | set(range(0x9B98, 0x9BA1)) | {0x9B8D}
+    field_watch = {address + alias: 2 for address in field_addresses for alias in (0, 0x4000)}
+    # По CF03/CF07 здесь наблюдается рабочая таблица ACTION банка 0.
+    # Фиксированная копия очереди 8F03/8F07 остаётся в наблюдении банка 2.
+    clip_watch = dict.fromkeys(clip_state_addresses, 0)
+    inhibit_address = 0xE507
+    inhibit_before = memory.banks[0][inhibit_address - 0xC000]
+    for address in clip_watch:
+        del field_watch[address]
+    active_watch = field_watch | {address + alias: 2 for address in flight_watched for alias in (0, 0x4000)}
+    active_watch.update(clip_watch)
+    active_watch[inhibit_address] = 0
+    initial_fields = {address: linear_raster[address - 0x8000] for address in field_addresses}
     try:
-        with watch_addresses(cpu, flight_watched, 2) as approaching:
+        with watch_addresses(cpu, active_watch, active_watch) as approaching:
             for rows in turns:
                 drive(rows, 4)
                 drive({}, 4)
@@ -481,7 +649,67 @@ def dock_from_navigation(cpu, keys, ports, basic, dos, set_rom, *, expected_save
     assert len(dispatches) == 1 and dispatches[-1]['frame'] == frame and dispatches[-1]['SP'] == 0xBFF4
     assert (dispatches[-1]['class_code'], dispatches[-1]['reuse_byte']) == (0x12, 0x10)
     assert registers[IXh] * 256 + registers[IXl] == record
-    assert not approaching
+    assert [sample['frame'] for sample in station_render] == list(range(178, 246))
+    assert [(sample['source'], sample['draw_call']) for sample in station_render] == (
+        [(0xC000, 0xE4F4)] * 61 + [(0xC040, 0xE4F4)] * 5 + [(0xC040, 0xE4FA)] * 2)
+    assert [station_render[index]['changed_bytes'] for index in (0, 61, 66, 67)] == [1, 23, 2951, 3040]
+    assert [sample['frame'] for sample in station_render if sample['differences_from_disk']] == [240, 242, 244]
+    for sample in station_render:
+        if sample['differences_from_disk']:
+            assert sample['differences_from_disk'] == [dict(address=0xC09F, disk=0x24, bank=0x44)]
+    assert [item['frame'] for item in face_reads] == list(range(239, 246))
+    assert [item['writer_frame'] for item in face_reads] == list(range(238, 245))
+    assert [item.get('mode') for item in face_reads] == [2, 4, 2, 4, 2, 4, None]
+    assert [item.get('fill_entry') for item in face_reads] == [0xD551] * 6 + [None]
+    assert bytes(memory[MODEL_POINTERS.start:MODEL_POINTERS.stop]) == original_pointers
+    assert all((address & 0xBFFF) not in flight_watched for _, address, _ in approaching)
+    inhibit_accesses = Counter((operation, pc) for operation, address, pc in approaching if address == inhibit_address)
+    assert inhibit_before == memory.banks[0][inhibit_address - 0xC000] == 0
+    assert inhibit_accesses == {('read', 0xA898): 68, ('read', 0xE506): 1}, inhibit_accesses
+    field_hits = Counter((operation, address, pc) for operation, address, pc in approaching if address in field_watch)
+    clip_hits = Counter((operation, address, pc) for operation, address, pc in approaching if address in clip_watch)
+    assert len(clip_state_frames) == 68
+    corner_frames = [(state['frame'], state['values'][1]) for state in clip_state_frames if state['values'][1]]
+    assert corner_frames == [(number, 8) for number in range(194, 244)] + [(244, 2)]
+    assert all(state['values'][0] == 0 for state in clip_state_frames)
+    assert clip_hits['write', 0xCF03, 0xC001] == clip_hits['write', 0xCF07, 0xC007] > 0
+    action = payload(17)
+    corner_bits = (0x46, 0x4E, 0x56, 0x5E)
+    corner_sets = (0xC6, 0xCE, 0xD6, 0xDE)
+    for operation, address, pc in clip_hits:
+        offset = pc - 0x6000
+        if (address, operation) == (0xCF03, 'read'):
+            assert action[offset:offset + 3] == bytes.fromhex('3A 03 CF')
+        elif pc in (0xC001, 0xC007):
+            assert operation == 'write' and action[offset:offset + 3] == bytes((0x32, address & 255, 0xCF))
+        else:
+            allowed = corner_sets if operation == 'write' else corner_bits + corner_sets
+            assert address == 0xCF07 and action[offset] == 0xCB and action[offset + 1] in allowed
+    # Сводим оба отображения одного физического банка, оставляя исходный адрес в отчёте.
+    def field_activity(addresses):
+        return [dict(operation=operation, address=address, pc=pc, count=count)
+                for (operation, address, pc), count in sorted(field_hits.items()) if (address & 0xBFFF) in addresses]
+
+    queue_accesses = field_activity(queue_pool)
+    assert {access['operation'] for access in queue_accesses} == {'read', 'write'}
+    assert not field_activity(queue_skipped)
+    stable_fields = queue_skipped | set(RECORD_TAIL_BYTES) | set(range(0x9B98, 0x9BA1))
+    assert not field_activity(stable_fields)
+    assert all(linear_raster[address - 0x8000] == initial_fields[address] for address in stable_fields)
+    field_groups = {name: field_activity({address for address, field in object_fields.items() if field == name})
+                    for name in ('LinkFlags', 'Unknown11', 'ReuseByte')}
+    station_field_accesses = {object_fields[address]: field_activity({address})
+                              for address in (record + 0x0C, record + 0x11, record + 0x18)}
+    assert not station_field_accesses['Unknown11'] and not station_field_accesses['ReuseByte']
+    assert {(item['operation'], item['pc'], item['count']) for item in station_field_accesses['LinkFlags']} == {
+        ('read', 0xF759, 68), ('write', 0xF843, 68)}
+    fixed_fields = dict(bank=2, first_frame=178, last_frame=246, interrupted_at_transfer=True,
+        upper_mirror_monitored=True, upper_mirror_on_bank0_watch=list(clip_state_addresses),
+        queue_accesses=queue_accesses, skipped_queue_addresses=sorted(queue_skipped),
+        action_record_accesses=field_groups, station_record_accesses=station_field_accesses,
+        record_tail_bytes_unchanged=len(RECORD_TAIL_BYTES),
+        eye_state_bytes_unchanged=9, render_header_accesses=field_activity({0x9B8D}),
+        observer_controls=observer_controls(basic, field_watch))
     flight_context = bytearray(memory[0x9BBD:0x9DBD])
     flight_context[2], flight_context[3] = flight_context[3], flight_context[2]
 
@@ -565,7 +793,21 @@ def dock_from_navigation(cpu, keys, ports, basic, dos, set_rom, *, expected_save
             reads=[dict(address=address, PC=pc) for _, address, pc in station_first_frame],
             source_ACTION_addresses=list(range(0x9C78, 0x9C86)), used_tonnage=memory[0x9850]),
         observer_controls=news_order_controls)
-    return dict(station_record=record, docking_frame=frame, inputs=inputs,
+    return dict(station_record=record, docking_frame=frame, inputs=inputs, station_render=station_render,
+        model_pointer_table_preserved=True,
+        station_record_origin=keys.station_record_origin, station_slot_history=keys.station_slot_history,
+        earlier_slot_parameter_writes=keys.earlier_slot_parameter_writes,
+        station_slot_field_events=keys.station_slot_field_events,
+        close_record_inhibit=dict(address=inhibit_address, bank=0, value=inhibit_before,
+            accesses=[dict(operation=operation, pc=pc, count=count)
+                      for (operation, pc), count in sorted(inhibit_accesses.items())]),
+        fixed_bank_field_coverage=fixed_fields,
+        clip_working_fields=dict(bank=0, frame_boundaries=clip_state_frames, accesses=[
+            dict(operation=operation, address=address, pc=pc, count=count)
+            for (operation, address, pc), count in sorted(clip_hits.items())],
+            observer_controls=observer_controls(basic, clip_watch)),
+        kd1_material=dict(write_pc=0xA9A5, bank=4, address=0xC09F, copied_header=0x9F7B,
+                          writes=material_writes, renderer_reads=face_reads),
         last_bounds=boundary[-4:], dispatch=dispatches[-1], transfer_address=0x6CE4,
         auxiliary_docking_entry_executed=False,
         loader_target=0xDCE3, relocated_loader=0x4200, station_boot=0x6300, first_station_frame=0x9A81,
@@ -610,8 +852,13 @@ def check_route(cpu, ports, basic, dos, set_rom, *, mark_context, symbols, dock=
     assert result['selected_context'] == DESTINATION and result['measured_cost'] == 3
     assert result['accepted'] and result['final_stock'] == [1, 0]
     if dock:
-        keys = observe_flight(cpu, stop_after_navigation=True)
-        return dict(hyperjump=result, docking=dock_from_navigation(cpu, keys, ports, basic, dos, set_rom))
+        fields = {address + alias: 2 for address in (0xA10C, 0xA111, 0xA112, 0xA118) for alias in (0, 0x4000)}
+        with watch_addresses(cpu, fields, fields) as accesses:
+            keys = observe_flight(cpu, stop_after_navigation=True, station_slot_accesses=accesses)
+        assert keys.station_slot_field_events
+        docking = dock_from_navigation(cpu, keys, ports, basic, dos, set_rom)
+        docking['station_slot_observer_controls'] = observer_controls(basic, fields)
+        return dict(hyperjump=result, docking=docking)
     font, template = range(0xC600, 0xC870), range(0xDADE, 0xDB5D)
     watched_banks = dict.fromkeys(range(ACTION_TAIL, 0x10000), 0)
     watched_banks.update(dict.fromkeys((*font, *template), 1))

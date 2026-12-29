@@ -1,0 +1,1078 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "edf5d5dd91bc9c81a11f58366df15dd19407cb978cdd2323848e2c6daf6ee59e",
+  "proofs": {
+    "hashes": {
+      "PreviewFlagAccessesInspection": "9f2f8d04b19d3115fef5b3e8fcae39366c54290d1c2e893125aef8deddb6e0a2",
+      "PreviewFlagConsumersInspection": "68d0086771d7fe1e689c37134ae838ff480406f1de892c289be11113cb8c9c87",
+      "PreviewFlagReadDomainsInspection": "f95389051aa5adc8edfbfbd4719afd16ef2e5d9b32f51b63043c64768127cd37",
+      "PreviewFlagWriteDomainsInspection": "3b707a178b07d2df35eb7a3ac7653b7c5fd0881ae485ad5b64a58b6807af0081",
+      "PreviewFlagStackDomainsInspection": "9a5ccfb78a0ffd11a97a4758f529dd1e58cdd82df7c7edc40c3763d3d0fd2a34",
+      "PreviewBuiltFlagDomainInspection": "a9f3b14c5d032d0a7b7ab9cbac38ff003cf80bf7aee15f6c1e892763ed42d6e1",
+      "PreviewQueueClosureInspection": "fff08d7b086166ecb838d36a298c3b568f2b1f1903b3285de71af0bd3c9f794a"
+    },
+    "orient_tests": [
+      54610,
+      54637,
+      54687,
+      54737,
+      54794,
+      54847,
+      54900,
+      54945,
+      61281
+    ],
+    "comparison_OR": [
+      60987,
+      61033
+    ],
+    "comparison_pairs": 65536,
+    "transfers": [
+      60744,
+      60745,
+      61159,
+      61162,
+      61179,
+      61183
+    ],
+    "normal_catalog_flags": [
+      0,
+      1
+    ],
+    "conditional_domains_required": true
+  },
+  "profiles": [
+    {
+      "selector": 0,
+      "index": 0,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 2,
+      "comparison_ticks": 180145,
+      "alternate_orientation_ticks": 183376
+    },
+    {
+      "selector": 0,
+      "index": 0,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 2,
+      "comparison_ticks": 238363,
+      "alternate_orientation_ticks": 180144
+    },
+    {
+      "selector": 0,
+      "index": 0,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 2,
+      "comparison_ticks": 179770,
+      "alternate_orientation_ticks": 183001
+    },
+    {
+      "selector": 0,
+      "index": 0,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 2,
+      "comparison_ticks": 251637,
+      "alternate_orientation_ticks": 179769
+    },
+    {
+      "selector": 0,
+      "index": 1,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 6,
+      "comparison_ticks": 184733,
+      "alternate_orientation_ticks": 188146
+    },
+    {
+      "selector": 0,
+      "index": 1,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 6,
+      "comparison_ticks": 172257,
+      "alternate_orientation_ticks": 184732
+    },
+    {
+      "selector": 0,
+      "index": 1,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 6,
+      "comparison_ticks": 184621,
+      "alternate_orientation_ticks": 188126
+    },
+    {
+      "selector": 0,
+      "index": 1,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 6,
+      "comparison_ticks": 172302,
+      "alternate_orientation_ticks": 184620
+    },
+    {
+      "selector": 0,
+      "index": 2,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 10,
+      "comparison_ticks": 133254,
+      "alternate_orientation_ticks": 136308
+    },
+    {
+      "selector": 0,
+      "index": 2,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 10,
+      "comparison_ticks": 170107,
+      "alternate_orientation_ticks": 133253
+    },
+    {
+      "selector": 0,
+      "index": 2,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 10,
+      "comparison_ticks": 133206,
+      "alternate_orientation_ticks": 136260
+    },
+    {
+      "selector": 0,
+      "index": 2,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 10,
+      "comparison_ticks": 170101,
+      "alternate_orientation_ticks": 133205
+    },
+    {
+      "selector": 0,
+      "index": 3,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 14,
+      "comparison_ticks": 103556,
+      "alternate_orientation_ticks": 106514
+    },
+    {
+      "selector": 0,
+      "index": 3,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 14,
+      "comparison_ticks": 139241,
+      "alternate_orientation_ticks": 103555
+    },
+    {
+      "selector": 0,
+      "index": 3,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 14,
+      "comparison_ticks": 103449,
+      "alternate_orientation_ticks": 106396
+    },
+    {
+      "selector": 0,
+      "index": 3,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 14,
+      "comparison_ticks": 145303,
+      "alternate_orientation_ticks": 103448
+    },
+    {
+      "selector": 0,
+      "index": 4,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 18,
+      "comparison_ticks": 224088,
+      "alternate_orientation_ticks": 227197
+    },
+    {
+      "selector": 0,
+      "index": 4,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 18,
+      "comparison_ticks": 276374,
+      "alternate_orientation_ticks": 224087
+    },
+    {
+      "selector": 0,
+      "index": 4,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 18,
+      "comparison_ticks": 224029,
+      "alternate_orientation_ticks": 227215
+    },
+    {
+      "selector": 0,
+      "index": 4,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 18,
+      "comparison_ticks": 297099,
+      "alternate_orientation_ticks": 224028
+    },
+    {
+      "selector": 0,
+      "index": 5,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 22,
+      "comparison_ticks": 187875,
+      "alternate_orientation_ticks": 190104
+    },
+    {
+      "selector": 0,
+      "index": 5,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 22,
+      "comparison_ticks": 191236,
+      "alternate_orientation_ticks": 187874
+    },
+    {
+      "selector": 0,
+      "index": 5,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 22,
+      "comparison_ticks": 187778,
+      "alternate_orientation_ticks": 190172
+    },
+    {
+      "selector": 0,
+      "index": 5,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 22,
+      "comparison_ticks": 191295,
+      "alternate_orientation_ticks": 187777
+    },
+    {
+      "selector": 0,
+      "index": 6,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 26,
+      "comparison_ticks": 180145,
+      "alternate_orientation_ticks": 183376
+    },
+    {
+      "selector": 0,
+      "index": 6,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 26,
+      "comparison_ticks": 238363,
+      "alternate_orientation_ticks": 180144
+    },
+    {
+      "selector": 0,
+      "index": 6,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 26,
+      "comparison_ticks": 179770,
+      "alternate_orientation_ticks": 183001
+    },
+    {
+      "selector": 0,
+      "index": 6,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 26,
+      "comparison_ticks": 251637,
+      "alternate_orientation_ticks": 179769
+    },
+    {
+      "selector": 1,
+      "index": 0,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 30,
+      "comparison_ticks": 243002,
+      "alternate_orientation_ticks": 246385
+    },
+    {
+      "selector": 1,
+      "index": 0,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 30,
+      "comparison_ticks": 313947,
+      "alternate_orientation_ticks": 243001
+    },
+    {
+      "selector": 1,
+      "index": 0,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 30,
+      "comparison_ticks": 243050,
+      "alternate_orientation_ticks": 246411
+    },
+    {
+      "selector": 1,
+      "index": 0,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 30,
+      "comparison_ticks": 330906,
+      "alternate_orientation_ticks": 243049
+    },
+    {
+      "selector": 1,
+      "index": 1,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 34,
+      "comparison_ticks": 150641,
+      "alternate_orientation_ticks": 154541
+    },
+    {
+      "selector": 1,
+      "index": 1,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 34,
+      "comparison_ticks": 214000,
+      "alternate_orientation_ticks": 150640
+    },
+    {
+      "selector": 1,
+      "index": 1,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 34,
+      "comparison_ticks": 150830,
+      "alternate_orientation_ticks": 154741
+    },
+    {
+      "selector": 1,
+      "index": 1,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 34,
+      "comparison_ticks": 213839,
+      "alternate_orientation_ticks": 150829
+    },
+    {
+      "selector": 1,
+      "index": 2,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 38,
+      "comparison_ticks": 136466,
+      "alternate_orientation_ticks": 139532
+    },
+    {
+      "selector": 1,
+      "index": 2,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 38,
+      "comparison_ticks": 230767,
+      "alternate_orientation_ticks": 136465
+    },
+    {
+      "selector": 1,
+      "index": 2,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 38,
+      "comparison_ticks": 136274,
+      "alternate_orientation_ticks": 139340
+    },
+    {
+      "selector": 1,
+      "index": 2,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 38,
+      "comparison_ticks": 237977,
+      "alternate_orientation_ticks": 136273
+    },
+    {
+      "selector": 1,
+      "index": 3,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 42,
+      "comparison_ticks": 293000,
+      "alternate_orientation_ticks": 304609
+    },
+    {
+      "selector": 1,
+      "index": 3,
+      "window": [
+        128,
+        96,
+        0,
+        0
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 42,
+      "comparison_ticks": 439432,
+      "alternate_orientation_ticks": 292999
+    },
+    {
+      "selector": 1,
+      "index": 3,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        0,
+        39,
+        0
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 1,
+      "model_offset": 42,
+      "comparison_ticks": 282407,
+      "alternate_orientation_ticks": 292248
+    },
+    {
+      "selector": 1,
+      "index": 3,
+      "window": [
+        111,
+        71,
+        56,
+        64
+      ],
+      "angles": [
+        19,
+        39,
+        57
+      ],
+      "checked": {
+        "prior_pairs": 4096,
+        "post_seed": 64
+      },
+      "expected_flags": 0,
+      "model_offset": 42,
+      "comparison_ticks": 411142,
+      "alternate_orientation_ticks": 282406
+    }
+  ],
+  "total_cases": {
+    "prior_pairs": 180224,
+    "post_seed": 2816
+  },
+  "control_bit0_changes": 44,
+  "prior_pairs_stop": 61163,
+  "changed_middle_bits_after": 60679,
+  "return_before": 57520,
+  "register_and_tick_match": true,
+  "compared_memory_except_verified_copies": [
+    52986,
+    50945
+  ],
+  "CPU_execution": true,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "original_D3D_protocol_only": true,
+  "unrelated_banks_and_arbitrary_external_writes_covered": false
+}

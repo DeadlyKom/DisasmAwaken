@@ -65,6 +65,26 @@
     "extra_tstates": 13,
     "other_fixed_ram_preserved_relative_to_archive": true
   },
+  "route_order_rebuild": {
+    "profiles": 16384,
+    "executions": 32768,
+    "entry": 51707,
+    "module_origins": [
+      49152,
+      49152
+    ],
+    "point_bases": [
+      39227,
+      39229
+    ],
+    "occupancy_masks": 1024,
+    "upper_nibbles": 16,
+    "entire_ram_compared": true,
+    "normalized_registers_R_and_T_equal": true,
+    "memptr_compared": false,
+    "capacity_exceeded": false,
+    "renderer_executed": false
+  },
   "route_and_geometry_modes": {
     "geometry": [
       {
@@ -142,6 +162,473 @@
     "route_bit6_geometry_gate_absent": true,
     "route_bit7_geometry_dispatch_absent": true,
     "global_route_upper_bits_role_established": false
+  },
+  "route_machine_variants": {
+    "images": [
+      {
+        "image": "original.trd",
+        "sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+        "direct": {
+          "writer": [
+            {
+              "offset": 149294,
+              "operands": [
+                39280,
+                240,
+                39281,
+                5
+              ]
+            }
+          ],
+          "reader": [
+            {
+              "offset": 151287,
+              "operands": [
+                15,
+                48,
+                16
+              ]
+            }
+          ],
+          "caller": [
+            {
+              "offset": 147008,
+              "operands": [
+                39229,
+                39280,
+                53676
+              ]
+            }
+          ]
+        },
+        "streams": 35,
+        "streams_by_depth": [
+          35,
+          1,
+          2
+        ],
+        "layouts": [
+          {
+            "path": [],
+            "start": 100106,
+            "layout_offset": 100208,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0,
+            "slot": 4,
+            "file_offset": 14602
+          },
+          {
+            "path": [],
+            "start": 233423,
+            "layout_offset": 233525,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0,
+            "slot": 11,
+            "file_offset": 207
+          },
+          {
+            "path": [],
+            "start": 233935,
+            "layout_offset": 234037,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0,
+            "slot": 12,
+            "file_offset": 207
+          },
+          {
+            "path": [],
+            "start": 234447,
+            "layout_offset": 234549,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0,
+            "slot": 13,
+            "file_offset": 207
+          },
+          {
+            "path": [],
+            "start": 234959,
+            "layout_offset": 235061,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0,
+            "slot": 14,
+            "file_offset": 207
+          },
+          {
+            "path": [],
+            "start": 235983,
+            "layout_offset": 236085,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0,
+            "slot": 16,
+            "file_offset": 207
+          },
+          {
+            "path": [],
+            "start": 251788,
+            "layout_offset": 251890,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0,
+            "slot": 17,
+            "file_offset": 15500
+          },
+          {
+            "path": [],
+            "start": 281484,
+            "layout_offset": 281586,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0,
+            "slot": 18,
+            "file_offset": 4236
+          }
+        ]
+      },
+      {
+        "image": "AWAKEN_D.SCL",
+        "sha256": "40611e87a5096060482bf29e65d7f78eb39b3fde0ffd52fa9ee4e13e54b1d0c5",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 24,
+        "streams_by_depth": [
+          24,
+          13,
+          0
+        ],
+        "layouts": []
+      },
+      {
+        "image": "AWAK_SDC.SCL",
+        "sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+        "direct": {
+          "writer": [
+            {
+              "offset": 75711,
+              "operands": [
+                39280,
+                240,
+                39281,
+                5
+              ]
+            }
+          ],
+          "reader": [
+            {
+              "offset": 77704,
+              "operands": [
+                15,
+                48,
+                16
+              ]
+            }
+          ],
+          "caller": [
+            {
+              "offset": 73425,
+              "operands": [
+                39229,
+                39280,
+                53676
+              ]
+            }
+          ]
+        },
+        "streams": 20,
+        "streams_by_depth": [
+          20,
+          0,
+          0
+        ],
+        "layouts": [
+          {
+            "path": [],
+            "start": 26523,
+            "layout_offset": 26625,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          },
+          {
+            "path": [],
+            "start": 159840,
+            "layout_offset": 159942,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          },
+          {
+            "path": [],
+            "start": 160352,
+            "layout_offset": 160454,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          },
+          {
+            "path": [],
+            "start": 160864,
+            "layout_offset": 160966,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          },
+          {
+            "path": [],
+            "start": 161376,
+            "layout_offset": 161478,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          },
+          {
+            "path": [],
+            "start": 162400,
+            "layout_offset": 162502,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          },
+          {
+            "path": [],
+            "start": 178205,
+            "layout_offset": 178307,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          },
+          {
+            "path": [],
+            "start": 207901,
+            "layout_offset": 208003,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          }
+        ]
+      },
+      {
+        "image": "awk1.trd",
+        "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 5,
+        "streams_by_depth": [
+          5,
+          0,
+          0
+        ],
+        "layouts": [
+          {
+            "path": [],
+            "start": 522634,
+            "layout_offset": 522736,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          }
+        ]
+      },
+      {
+        "image": "awk2.trd",
+        "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 3,
+        "streams_by_depth": [
+          3,
+          0,
+          0
+        ],
+        "layouts": []
+      },
+      {
+        "image": "awk3.trd",
+        "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 0,
+        "streams_by_depth": [
+          0,
+          0,
+          0
+        ],
+        "layouts": []
+      },
+      {
+        "image": "awk4.trd",
+        "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 0,
+        "streams_by_depth": [
+          0,
+          0,
+          0
+        ],
+        "layouts": []
+      },
+      {
+        "image": "awk5.trd",
+        "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 19,
+        "streams_by_depth": [
+          19,
+          0,
+          0
+        ],
+        "layouts": [
+          {
+            "path": [],
+            "start": 507528,
+            "layout_offset": 507630,
+            "layout": 34,
+            "order": "00000000000000000000",
+            "marks_present": 0,
+            "route_points_present": 0
+          }
+        ]
+      },
+      {
+        "image": "awk6.trd",
+        "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+        "direct": {
+          "writer": [
+            {
+              "offset": 521006,
+              "operands": [
+                39278,
+                240,
+                39279,
+                5
+              ]
+            }
+          ],
+          "reader": [
+            {
+              "offset": 522999,
+              "operands": [
+                15,
+                48,
+                16
+              ]
+            }
+          ],
+          "caller": [
+            {
+              "offset": 518720,
+              "operands": [
+                39227,
+                39278,
+                53676
+              ]
+            }
+          ]
+        },
+        "streams": 16,
+        "streams_by_depth": [
+          16,
+          0,
+          0
+        ],
+        "layouts": []
+      },
+      {
+        "image": "SPACE.SCL",
+        "sha256": "16bfba9fef7e75c71234f4a8f19f424ffcc81ebbcb19555cc47aeaa2b3aa4295",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 0,
+        "streams_by_depth": [
+          0,
+          0,
+          0
+        ],
+        "layouts": []
+      },
+      {
+        "image": "CITY53.SCL",
+        "sha256": "e051e30297971da78e9f12f15ba7fa59742f36f70df874318a66e877eddb6a04",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 22,
+        "streams_by_depth": [
+          22,
+          9,
+          0
+        ],
+        "layouts": []
+      },
+      {
+        "image": "MKDEMO2.SCL",
+        "sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+        "direct": {
+          "writer": [],
+          "reader": [],
+          "caller": []
+        },
+        "streams": 0,
+        "streams_by_depth": [
+          0,
+          0,
+          0
+        ],
+        "layouts": []
+      }
+    ],
+    "tested_changed_masks_and_stride": true,
+    "layouts_with_either_empty_list": 18,
+    "arbitrary_layout_and_nonempty_list_control": true,
+    "tested_mismatched_writer_operands": true,
+    "equivalent_instruction_forms_exhausted": false
   },
   "assembly_executed": false,
   "native_execution": false

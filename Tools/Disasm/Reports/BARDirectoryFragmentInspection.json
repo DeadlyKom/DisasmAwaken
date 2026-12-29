@@ -218,6 +218,68 @@
   "all_allocations_contiguous": true,
   "allocation_chain_first_LBA": 16,
   "allocation_chain_end_exclusive": 219,
+  "shared_catalogue_suffixes": {
+    "images": 12,
+    "decoded_streams": 144,
+    "sectors": [
+      {
+        "file": "BAR",
+        "original_sector_offset": 492032,
+        "catalogue_suffix_offset": 4,
+        "equal_suffix_starts_at": 4,
+        "shared_catalogue_bytes": 252,
+        "published_slot": 9,
+        "published_sector_offset": 134163
+      },
+      {
+        "file": "BD0",
+        "original_sector_offset": 508416,
+        "catalogue_suffix_offset": 140,
+        "equal_suffix_starts_at": 139,
+        "shared_catalogue_bytes": 116,
+        "published_slot": 10,
+        "published_sector_offset": 150547
+      },
+      {
+        "file": "BD1",
+        "original_sector_offset": 524800,
+        "catalogue_suffix_offset": 24,
+        "equal_suffix_starts_at": 24,
+        "shared_catalogue_bytes": 232,
+        "published_slot": 11,
+        "published_sector_offset": 166931
+      },
+      {
+        "file": "BD2",
+        "original_sector_offset": 541184,
+        "catalogue_suffix_offset": 120,
+        "equal_suffix_starts_at": 120,
+        "shared_catalogue_bytes": 136,
+        "published_slot": 12,
+        "published_sector_offset": 183315
+      },
+      {
+        "file": "BD3",
+        "original_sector_offset": 553472,
+        "catalogue_suffix_offset": 16,
+        "equal_suffix_starts_at": 16,
+        "shared_catalogue_bytes": 240,
+        "published_slot": 13,
+        "published_sector_offset": 195603
+      },
+      {
+        "file": "ENGINE",
+        "original_sector_offset": 573696,
+        "catalogue_suffix_offset": 91,
+        "equal_suffix_starts_at": 91,
+        "shared_catalogue_bytes": 165,
+        "published_slot": 16,
+        "published_sector_offset": 215827
+      }
+    ],
+    "allocated_bytes": 976,
+    "directory_disk_identified": false
+  },
   "exact_reserialization": true,
   "fragment_not_present_in_current_disk_directory": true,
   "original_catalogue_sector_and_disk_identified": false,
