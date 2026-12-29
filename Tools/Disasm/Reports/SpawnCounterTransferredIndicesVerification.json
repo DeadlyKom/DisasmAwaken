@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "03b89e6fd71c706291abb1df35ab17785bb06b1977cb1d79ebee30c13ded211a",
+  "producer_sha256": "3c5e776ed1211da9a4e952fba7531eb0e09d56d0e3d0e9580799d06c91f39389",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "context_station_address": 38971,
   "context_action_address": 39869,
@@ -10,7 +10,7 @@
     6,
     255
   ],
-  "station_LDIR_not_executed": true,
+  "station_LDIR_checked_in_isolated_segments": true,
   "requested_extra_frames": 0,
   "all_requested_frames_checked": true,
   "explicit_input_RAM_preparation": true,
@@ -45,7 +45,87 @@
     "final_PC": 43100,
     "final_SP": 49152,
     "final_page": 16,
-    "counter": 128
+    "counter": 128,
+    "vector_frames": [
+      {
+        "frame": 1,
+        "steps": [
+          1,
+          1,
+          1
+        ],
+        "far_vectors": [
+          12,
+          13,
+          14,
+          19,
+          22,
+          23,
+          29,
+          33,
+          38,
+          39,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "save_motion_writes": 512,
+        "save_after_sha256": "425461d4a4b7a19d9bf53957cff02d8aae5c13b30ba7676e71d6ed4f5d10b554",
+        "bank2_accesses_sha256": "fc592462074c0a3e6bafe9be3549edde8c7fed94a8cc17c66e482d381c30d493",
+        "station_replay": {
+          "station_copy_bytes": 481,
+          "first_code": 255,
+          "map_path": [
+            49401,
+            49405,
+            49408,
+            49409,
+            49410,
+            49411,
+            49413
+          ],
+          "stop": 49444,
+          "marker_calls": 0,
+          "full_docking_not_executed": true
+        },
+        "news": {
+          "before": "01000000000001",
+          "after": "0100ffffffff00",
+          "changed": 5,
+          "projection_reads": 7,
+          "motion_writes": 7
+        },
+        "orders": {
+          "before": "ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ffffffffffffffffffffffffffff50ff",
+          "after": "ff0000fffffffffffffffffffffffffffe0000fffffffffffffffffffffffffffe0000fffffffffffffffffffffffffffefffffefffffffefffffffeffff50fe",
+          "changed": 46,
+          "projection_reads": 81,
+          "motion_writes": 64
+        },
+        "jump_pair": {
+          "before": "0000",
+          "after": "00ff",
+          "changed": 1,
+          "projection_reads": 2,
+          "motion_writes": 2
+        },
+        "codes": {
+          "before": "0000010101010101010100",
+          "after": "ffff0001010100010101ff",
+          "changed": 5,
+          "projection_reads": 17,
+          "motion_writes": 11
+        }
+      }
+    ]
   },
   "frame_continuation": {
     "instruction_steps": 649934,
@@ -2248,7 +2328,7 @@
     "passed": true,
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
     "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-    "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+    "modified_code_sha256": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
     "source_script_sha256": "9807f3a7eb3603ee3e6b6dedd8406fc90cb615d7cc933463610db93c2946b5b9",
     "parent_script_sha256": "99ab073fab9a4ee4c172470f6f763ad6126c6455ef919118d47754bf270de7f3",
     "radar_phase": 0,
@@ -2279,11 +2359,11 @@
       "only_added_two_Station_RET_rows_and_analysis_roots": true,
       "previous_D3D_region_unchanged": true,
       "source_sha256": {
-        "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
-        "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+        "Source/Station/ReturnLegacyMissionAction.asm": "60a642c37a28ccf28b40d8a2e73f7f00ff5457d8d44530b10ec06868598f6398",
+        "Source/Station/ReturnLegacyMissionSelection.asm": "e74192db7c30787e4dd799de52bf9b3c73453f31cc8ab2999b3bf9aa98253ea7"
       },
       "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-      "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+      "source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
       "original_pair_hex": "c9c9",
       "normal_game_entry_proved": false,
       "assembly_executed": false
@@ -2291,8 +2371,8 @@
     "recomputed_report_sha256": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea"
   },
   "preserved_reports_sha256": {
-    "Tools/Disasm/Reports/SpawnGateOpcodeVerification.json": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
-    "Tools/Disasm/Reports/SpawnCounterEyeFrameContinuationVerification.json": "d4bda8901909db7cf194198537eadb5a1b08645c5a92f7a92d3e05705fa064e9"
+    "Tools/Disasm/Reports/SpawnGateOpcodeVerification.json": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea",
+    "Tools/Disasm/Reports/SpawnCounterEyeFrameContinuationVerification.json": "69ec7c8eeffa27d8bef00f1626fd1fba0b69c8ae7063a86ac72bf0a37802c0f9"
   },
   "CPU_execution": true,
   "IRQ_executed": false,

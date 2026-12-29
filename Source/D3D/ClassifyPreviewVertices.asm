@@ -38,6 +38,8 @@ Entry:          PUSH HL
                 ; поиск старшего байта второй координаты первой записи
                 LD HL, PreviewProjectedVertices.Vertex00.SecondAxis+#01
                 ; чтение следующего свободного смещения после проекции
+                ; при [индексе корабля 13](../../Docs/PreviewPrices.md#семь-разделителей-в-командах-d3d) DrawPreviewPrices временно меняет младший байт адреса по #DF4D с #0D на #0A
+                assert $ + 1 == PreviewPricePatch.ReadOffset
                 LD A, (PreviewVertexGroupState.NextOffset)
                 ; расчёт байтового смещения конца, из NextOffset исключается исходный сдвиг 4
                 SUB FPreviewProjectedVertex.Outcode

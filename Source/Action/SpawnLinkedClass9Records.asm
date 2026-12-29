@@ -32,7 +32,7 @@
                 ;   полное произведение списков и входов, аппаратные IRQ, точные T, сборка и нативный запуск не проверялись
                 ; -----------------------------------------
                 ; проверка допуска по биту 2 родителя, инициализатор отшельника может установить его до первого запроса детей.
-Entry:          BIT ActionSelectedRecordProximityConst.ClearedReuseBit, (IX + FActionRecord.ReuseByte)
+Entry:          BIT ActionReuseConst.SpawnBlockBit, (IX + FActionRecord.ReuseByte)
                 RET NZ                                                          ; выход, если бит 2 родителя установлен, не менять состояние потока и записей
 
                 ; сохранение входного A в общий операнд начального состояния детей до случайного допуска.
@@ -43,8 +43,8 @@ Entry:          BIT ActionSelectedRecordProximityConst.ClearedReuseBit, (IX + FA
                 CP ActionChildSpawnConst.LowLimit
                 RET NC                                                          ; выход, если новый L не меньше 0A, не устанавливать бит запроса родителя
 
-                ; обновление бита запроса до поиска места, отказ выделения этот бит не откатывает.
-                SET ActionSelectedRecordProximityConst.ClearedReuseBit, (IX + FActionRecord.ReuseByte)
+                ; запрет повторного запроса и создания груза в State05 сохраняется даже при отказе поиска места
+                SET ActionReuseConst.SpawnBlockBit, (IX + FActionRecord.ReuseByte)
                 ; расчёт числа запросов, младший бит реально прочитанного R плюс один даёт 1 либо 2.
                 LD A, R
                 AND #01
@@ -111,7 +111,7 @@ Entry:          BIT ActionSelectedRecordProximityConst.ClearedReuseBit, (IX + FA
                 ; проверка [путь от создателя до чтения порога](../../Docs/ActionChildSpawn.md#49-вызовов-state02-до-порога)
                 ; в проверенном цикле State0E и State0D до освобождения за 46 обходов байт сохраняется без чтения.
                 ; ограничения [жизненный цикл созданного объекта](../../Docs/ActionChildSpawn.md#освобождение-после-46-обходов)
-                LD (IY + FActionRecord.Unknown11), ActionChildSpawnConst.InitialParam11
+                LD (IY + ActionRecordRole.AttackThreshold), ActionChildSpawnConst.InitialParam11
                 LD (IY + FActionRecord.StateCode), #02
                 LD (IY + FActionRecord.SavedStateCode), ActionChildSpawnConst.SavedState
                 LD (IY + FActionRecord.LinkFlags), #00

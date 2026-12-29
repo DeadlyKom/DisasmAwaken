@@ -186,7 +186,7 @@ ReadPitch:      LD L, A
                 LD BC, #0000
                 ADD HL, BC
                 ; запись периода текущего канала до обновления шага скольжения
-                LD (#DC04), HL
+                LD (MusicAyBuffer.Registers.ToneC), HL
                 LD A, #00
                 ; расчёт уменьшенного счётчика тонального скольжения
                 DEC A

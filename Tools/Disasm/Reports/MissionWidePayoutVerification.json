@@ -1,0 +1,1707 @@
+{
+  "passed": true,
+  "source_sha256": "d0bf55635fec0e516f112c34878d9d0ba0cfa9a19567111bb8022268bfcb5d58",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": [
+    {
+      "count": 23,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": null,
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_returned": "394a060000ffffffff000000e8030f01",
+      "reward": 1000,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 1000,
+      "balance": 2999,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": null,
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_returned": "394a060000ffffffffffffffe7020f01",
+      "reward": 743,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 743,
+      "balance": 2742,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": 39092,
+      "offer_before": "394b06000100000000000000e8030f01",
+      "offer_returned": "394a060001ffffffffffffffe7020f01",
+      "reward": 743,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 743,
+      "balance": 2742,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": 39093,
+      "offer_before": "394b06000001000000000000e8030f01",
+      "offer_returned": "394a06000000000000ffffffe7020f01",
+      "reward": 743,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 743,
+      "balance": 2742,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": 39094,
+      "offer_before": "394b06000000010000000000e8030f01",
+      "offer_returned": "394a060000ff000000ffffffe7020f01",
+      "reward": 743,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 743,
+      "balance": 2742,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": 39095,
+      "offer_before": "394b06000000000100000000e8030f01",
+      "offer_returned": "394a060000ffff0000ffffffe7020f01",
+      "reward": 743,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 743,
+      "balance": 2742,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": 39096,
+      "offer_before": "394b06000000000001000000e8030f01",
+      "offer_returned": "394a060000ffffff00ffffffe7020f01",
+      "reward": 743,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 743,
+      "balance": 2742,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": 39097,
+      "offer_before": "394b06000000000000010000e8030f01",
+      "offer_returned": "394a060000ffffffff000000e8020f01",
+      "reward": 744,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 744,
+      "balance": 2743,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": 39098,
+      "offer_before": "394b06000000000000000100e8030f01",
+      "offer_returned": "394a060000ffffffffff0000e8020f01",
+      "reward": 744,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 744,
+      "balance": 2743,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 24,
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "single_one_at": 39099,
+      "offer_before": "394b06000000000000000001e8030f01",
+      "offer_returned": "394a060000ffffffffffff00e8020f01",
+      "reward": 744,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 744,
+      "balance": 2743,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 44,
+      "steps": [
+        1,
+        -1,
+        1
+      ],
+      "single_one_at": null,
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_returned": "394c060000ffffffffffffffe7040f01",
+      "reward": 1255,
+      "mask_on_return": 1,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 1255,
+      "balance": 3254,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 50,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ]
+      ]
+    },
+    {
+      "count": 45,
+      "steps": [
+        1,
+        -1,
+        1
+      ],
+      "single_one_at": null,
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_returned": "394c060000ffffffffffffffe7040f01",
+      "reward": 1255,
+      "mask_on_return": 0,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 0,
+      "balance": 1999,
+      "clicks": [
+        [
+          2,
+          84,
+          180,
+          3,
+          7
+        ],
+        [
+          2,
+          178,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          180,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 78,
+      "right_sets": 78,
+      "control_entries": 0,
+      "opens": 0,
+      "payout_stores": 0,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ],
+        [
+          40255,
+          26930
+        ]
+      ]
+    },
+    {
+      "count": 128,
+      "steps": [
+        1,
+        -1,
+        1
+      ],
+      "single_one_at": null,
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_returned": "394c060000ffffffffffffffe7040f01",
+      "reward": 1255,
+      "mask_on_return": 0,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 0,
+      "balance": 1999,
+      "clicks": [
+        [
+          2,
+          84,
+          180,
+          3,
+          7
+        ],
+        [
+          2,
+          178,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          180,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 78,
+      "right_sets": 78,
+      "control_entries": 0,
+      "opens": 0,
+      "payout_stores": 0,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ],
+        [
+          40255,
+          26930
+        ]
+      ]
+    },
+    {
+      "count": 45,
+      "steps": [
+        1,
+        -1,
+        1
+      ],
+      "single_one_at": null,
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_returned": "394c060000ffffffffffffffe7040f01",
+      "reward": 1255,
+      "mask_on_return": 0,
+      "reset_right": true,
+      "hold_left": false,
+      "paid": 1255,
+      "balance": 3254,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 50,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ],
+        [
+          40255,
+          26930
+        ]
+      ]
+    },
+    {
+      "count": 128,
+      "steps": [
+        1,
+        -1,
+        -1
+      ],
+      "single_one_at": null,
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_returned": "394c06000001000000ffffffe7040f01",
+      "reward": 1255,
+      "mask_on_return": 2,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 1255,
+      "balance": 3254,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ],
+        [
+          40255,
+          26930
+        ]
+      ]
+    },
+    {
+      "count": 128,
+      "steps": [
+        1,
+        -1,
+        -1
+      ],
+      "single_one_at": 39097,
+      "offer_before": "394b06000000000000010000e8030f01",
+      "offer_returned": "394c06000001000000000000e8040f01",
+      "reward": 1256,
+      "mask_on_return": 2,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 1256,
+      "balance": 3255,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ],
+        [
+          40255,
+          26930
+        ]
+      ]
+    },
+    {
+      "count": 128,
+      "steps": [
+        1,
+        -1,
+        -1
+      ],
+      "single_one_at": 39098,
+      "offer_before": "394b06000000000000000100e8030f01",
+      "offer_returned": "394c06000001000000ff0000e8040f01",
+      "reward": 1256,
+      "mask_on_return": 2,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 1256,
+      "balance": 3255,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ],
+        [
+          40255,
+          26930
+        ]
+      ]
+    },
+    {
+      "count": 128,
+      "steps": [
+        1,
+        -1,
+        -1
+      ],
+      "single_one_at": 39099,
+      "offer_before": "394b06000000000000000001e8030f01",
+      "offer_returned": "394c06000001000000ffff00e8040f01",
+      "reward": 1256,
+      "mask_on_return": 2,
+      "reset_right": false,
+      "hold_left": false,
+      "paid": 1256,
+      "balance": 3255,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 0,
+      "right_reads": 51,
+      "right_sets": 0,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ],
+        [
+          40255,
+          26930
+        ]
+      ]
+    },
+    {
+      "count": 45,
+      "steps": [
+        1,
+        -1,
+        1
+      ],
+      "single_one_at": null,
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_returned": "394c060000ffffffffffffffe7040f01",
+      "reward": 1255,
+      "mask_on_return": 0,
+      "reset_right": false,
+      "hold_left": true,
+      "paid": 1255,
+      "balance": 3254,
+      "clicks": [
+        [
+          2,
+          44,
+          180,
+          6,
+          4
+        ],
+        [
+          2,
+          132,
+          76,
+          10,
+          45
+        ],
+        [
+          3,
+          132,
+          76,
+          10,
+          45
+        ]
+      ],
+      "left_sets": 51,
+      "right_reads": 51,
+      "right_sets": 51,
+      "control_entries": 1,
+      "opens": 1,
+      "payout_stores": 1,
+      "movement_stores": [
+        [
+          39990,
+          26907
+        ],
+        [
+          39991,
+          26930
+        ],
+        [
+          39992,
+          26933
+        ],
+        [
+          39993,
+          26944
+        ],
+        [
+          39994,
+          26947
+        ],
+        [
+          39995,
+          26850
+        ],
+        [
+          39996,
+          26853
+        ],
+        [
+          39997,
+          26864
+        ],
+        [
+          39998,
+          26867
+        ],
+        [
+          39999,
+          26890
+        ],
+        [
+          40255,
+          26930
+        ]
+      ]
+    }
+  ],
+  "click_columns": [
+    "buttons",
+    "x",
+    "y",
+    "owner",
+    "item"
+  ],
+  "prepared_context_and_speeds": true,
+  "count_prepared": true,
+  "movement_and_docking_entries_prepared": true,
+  "file_reads_substituted": true,
+  "pointer_frames_with_interrupts": true,
+  "ordinary_game_reachability": false,
+  "author_intent_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

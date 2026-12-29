@@ -42,7 +42,7 @@ Entry:          LD HL, #0000
                 JR Z, .ChannelB                                                 ; переход, если старший байт CursorA равен нулю, канал A не обновлять
 
                 ; вывод двух байтов периода A в регистры 0 и 1, OUTI продвигает указатель строки.
-                LD BC, #FFFD
+                LD BC, Hardware.AySelect
                 XOR A
                 OUT (C), A
                 LD B, #BF
@@ -92,7 +92,7 @@ Entry:          LD HL, #0000
                 JR Z, .ChannelC                                                 ; переход, если старший байт CursorB равен нулю, канал B не обновлять
 
                 ; вывод двух байтов периода B в регистры 2 и 3.
-                LD BC, #FFFD
+                LD BC, Hardware.AySelect
                 LD A, #02
                 OUT (C), A
                 LD B, #BF

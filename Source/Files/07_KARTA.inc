@@ -160,7 +160,7 @@
                 ent
                 assert $ == #0D63
                 disp #CD63
-                include "../Map/Resources/VariantStored.asm"
+                include "../Map/Resources/VariantRoute.asm"
                 ent
                 assert $ == #0D93
                 disp #CD93
@@ -190,6 +190,42 @@
                 disp #D043
                 include "../Map/Resources/MarkerStored.asm"
                 ent
+                ; -----------------------------------------
+                ; проверка шага рисунков, после двух пропусков фазы 7 начинается следующий ресурс
+                ; [шесть вызовов рисователя](../../Docs/MapMarkerSprites.md#адрес-после-седьмой-строки)
+                assert MapMarkerSprites.Selected.Phase7.StrideGap1 + 1 == MapMarkerSprites.Secondary.Phase0
+                assert MapMarkerSprites.Secondary.Phase7.StrideGap1 + 1 == MapMarkerSprites.ActiveAux.Phase0
+                assert MapMarkerSprites.ActiveAux.Phase7.StrideGap1 + 1 == MapMarkerSprites.Cursor.Phase0
+                assert MapMarkerSprites.Cursor.Phase7.StrideGap1 + 1 == MapMarkerSprites.Primary.Phase0
+                assert MapMarkerSprites.Primary.Phase7.StrideGap1 + 1 == MapMarkerSprites.Stored.Phase0
+                ; проверка границы последней фазы перед SetupMapRasterWindow
+                assert MapMarkerSprites.Stored.Phase7.StrideGap1 + 1 == #D0C3
+                ; -----------------------------------------
+                ; проверка адресов, по которым байты рисунка исполняются как код при изменении порядка точек
+                ; [линии выполнения в банке 1](../../Docs/MapMarkerSprites.md#исполнение-рисунка-при-смещении-порядка)
+                ; три входа из DispatchMapClipEdge ведут на правую половину нижней строки фазы 3
+                assert MapMarkerSprites.Selected.Phase3.Row6Right == #CE00
+                assert MapMarkerSprites.ActiveAux.Phase3.Row6Right == #CF00
+                assert MapMarkerSprites.Primary.Phase3.Row6Right == #D000
+                ; проверка чтения ПЗУ, записи в #FF01 и снятия первого подставного возврата
+                assert MapMarkerSprites.Secondary.Phase2.Row3Left == #CE69
+                assert MapMarkerSprites.Secondary.Phase4.Row3Left == #CE89
+                assert MapMarkerSprites.Secondary.Phase6.Row2Right == #CEA8
+                ; проверка трёх попыток записи в ПЗУ и общего выхода второго и третьего путей
+                assert MapMarkerSprites.ActiveAux.Phase4.Row5Left == #CF0D
+                assert MapMarkerSprites.Cursor.Phase1.Row2Left == #CF57
+                assert MapMarkerSprites.Cursor.Phase1.Row4Left == #CF5B
+                assert MapMarkerSprites.Cursor.Phase6.Row1Right == #CFA6
+                ; проверка развилки по индексу и двух записей в верхнее окно
+                assert MapMarkerSprites.Primary.Phase5.Row5Left == #D01D
+                assert MapMarkerSprites.Primary.Phase5.Row5Right == #D01E
+                assert MapMarkerSprites.Primary.Phase6.Row0Left == #D023
+                ; проверка замены SP и двух переходов к конечному байту фазы 2 курсора
+                assert MapMarkerSprites.Stored.Phase2.Row0Left == #D063
+                assert MapMarkerSprites.Stored.Phase2.Row5Left == #D06D
+                assert MapMarkerSprites.Primary.Phase2.Row6Left == #CFEF
+                assert MapMarkerSprites.Cursor.Phase2.StrideGap0 == #CF71
+                ; -----------------------------------------
                 assert $ == #10C3
                 disp #D0C3
                 include "../Map/SetupMapRasterWindow.asm"
@@ -529,9 +565,7 @@
                 ; документация [размещение таблиц](../../Docs/MapMath.md)
                 incbin "../Map/Resources/DistanceTableAlignment.bin"
                 assert $ == #2900
-                ; таблица квадратов, 256 младших и 256 старших байтов
-                incbin "../Map/Resources/Squares.bin"
-                assert $ == #2B00
-                ; страницы EB, EC, ED начального приближения, см. ../../Docs/SeededRoot.md
-                incbin "../Map/Resources/RootSeeds.bin"
+                disp #E900
+                include "../Map/Data/DistanceTables.asm"
+                ent
                 assert $ == #2E00

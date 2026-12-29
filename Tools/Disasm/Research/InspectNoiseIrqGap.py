@@ -58,13 +58,20 @@ def original_absolute_accesses(disk, manifest, mapping):
                                  touched_addresses=touched))
     assert checked == 50959 and absolute == 4315
     assert index_loads == 95
-    assert [(hit['region'], hit['instruction']['address']) for hit in index_hits] == [
+    # Наименьший адрес при нулевой базе и знаковом смещении равен #FF80.
+    # После отделения двух участков DEC (HL) ни одна из девяти нулевых баз не достаёт до #FF7F.
+    assert not index_hits and max(watched) == 0xFF7F
+    conditional = {offset + 0x6000 for row in mapping
+                   if row['slot'] == 17 and row.get('format') == 'INITIAL_ACTION_VERTEX_DECREMENT'
+                   for offset in range(row['offset'], row['offset'] + row['length'])}
+    assert conditional == set(range(0xFF80, 0x10000)) - {0xFFDE, 0xFFDF}
+    vertex_bases = [(name, pc) for name, code in regions.items() for pc, row in code.items()
+                    if row['hex'].lower() in ('dd210000', 'fd210000')]
+    assert vertex_bases == [
         ('Station', 0x9A8B), ('Map', 0xDB8A), ('Music', 0xDFE6), ('Action', 0xAFEF),
         ('Action', 0xC71B), ('Action', 0xE794), ('ThreeD', 0xC71B), ('Controls', 0xD23E),
         ('D3D', 0xE890)]
-    assert all(hit['base'] == 0 and hit['possible_signed_offsets'] == list(range(-128, -34))
-               for hit in index_hits)
-    assert all(not -128 <= 0xFE64 - hit['base'] <= 127 for hit in index_hits)
+    assert {d & 0xFFFF for d in range(-128, 0) if d not in (-34, -33)} == conditional
     owners = {
         0xEDD3: 'VoxelSpriteState.SavedSP', 0xEDD7: 'VoxelSpriteState.SourceStride',
         0xEE13: 'VoxelSpriteState.RowStepHigh', 0xEE27: 'VoxelSpriteState.RightMaskFull',
@@ -74,7 +81,7 @@ def original_absolute_accesses(disk, manifest, mapping):
         0xFA4A: 'VoxelProjectionState.Horizontal', 0xFA4D: 'VoxelProjectionState.Vertical',
         0xFA51: 'VoxelProjectionState.Depth',
     }
-    assert len(watched) == 1871
+    assert len(watched) == 1777
     assert [(row['region'], row['instruction']['address'], row['mode']) for row in hits] == [
         ('Voxel', pc, 'write') for pc in owners]
 
@@ -132,6 +139,7 @@ def original_absolute_accesses(disk, manifest, mapping):
                 all_unclassified_ACTION_bytes_checked=len(watched), all_ACTION_tail_numeric_overlaps=hits,
                 immediate_index_loads_checked=index_loads, numeric_signed_index_base_candidates=index_hits,
                 signed_index_base_domain_count=len(valid_index_bases),
+                zero_base_loads_at_boundary=vertex_bases,
                 voxel_phase_physical_instruction_count=len(voxel), fixed_divider_instruction_count=len(divider),
                 external_VOXAL_control_targets=external, verified_in_bank_row_entry_targets=row_entries['dynamic_targets'],
                 original_bank_selecting_caller=caller, original_selector=selector,

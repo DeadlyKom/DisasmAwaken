@@ -1,5 +1,6 @@
                 module Map
                 module DrawMapScene
+                ; [прерывание обхода после изменения первого кода в полёте](../../Docs/ActionNewsOrdersAndJumpCost.md#обход-перенесённого-состояния)
                 ; документация [Map](../../Docs/FunctionDetails/Map.md)
                 ; подробный разбор [порядок слоёв, ограничители списков, HALT, SP и выходные регистры](../../Docs/MapScene.md)
                 ; возврат дуги [замена AF перед маркерами](../../Docs/ArcWorkspace.md#прямое-продолжение-после-диспетчера)
@@ -243,7 +244,8 @@ Entry:          LD (MapArcPatch.ModeControl), A
 
                 ; сохранение адреса следующего кода на время рисования
                 PUSH HL
-                ; чтение ключа в DE и BC, E:C образуют X, D:B образуют Y, первый байт пары старший
+                ; чтение ключа, X = E * 256 + C, Y = D * 256 + B
+                ; при IX от MapAuxiliaryCodes.State [коды становятся координатами](../../Docs/AuxiliaryMapPoints.md#координаты-из-кодов-при-длинном-обходе)
                 LD E, (IX + FMapCoordinateKey.FirstWord)
                 LD D, (IX + FMapCoordinateKey.FirstWord+1)
                 LD C, (IX + FMapCoordinateKey.SecondWord)
@@ -311,7 +313,7 @@ Entry:          LD (MapArcPatch.ModeControl), A
                 LD (MapScenePatch.HeightNegative), A
                 LD BC, #8070
                 ; начало стекового просмотра перед Cell00, первое POP пропускает предшествующее слово масок
-                LD SP, #F1FE
+                LD SP, MapSectorTables.Cell00 - 2
                 POP HL
                 ; чтение очередной пары X, Y из секторной страницы через POP, всего 128 слов
 .Scan00         POP HL
@@ -338,7 +340,7 @@ Entry:          LD (MapArcPatch.ModeControl), A
                 LD B, A
                 EX AF, AF'
                 LD L, A
-                LD H, #EE
+                LD H, MapMarkerConst.RowHighPage
                 ; расчёт экранного адреса из RowHigh, RowLow и ColumnByte перед XOR одноразрядной PixelMask
                 LD D, (HL)
                 INC H
@@ -381,7 +383,7 @@ Entry:          LD (MapArcPatch.ModeControl), A
                 LD B, A
                 EX AF, AF'
                 LD L, A
-                LD H, #EE
+                LD H, MapMarkerConst.RowHighPage
                 ; расчёт экранного адреса из RowHigh, RowLow и ColumnByte перед XOR одноразрядной PixelMask
                 LD D, (HL)
                 INC H
@@ -424,7 +426,7 @@ Entry:          LD (MapArcPatch.ModeControl), A
                 EX AF, AF'
                 NEG
                 LD L, A
-                LD H, #EE
+                LD H, MapMarkerConst.RowHighPage
                 ; расчёт экранного адреса из RowHigh, RowLow и ColumnByte перед XOR одноразрядной PixelMask
                 LD D, (HL)
                 INC H
@@ -468,7 +470,7 @@ Entry:          LD (MapArcPatch.ModeControl), A
                 EX AF, AF'
                 NEG
                 LD L, A
-                LD H, #EE
+                LD H, MapMarkerConst.RowHighPage
                 ; расчёт экранного адреса из RowHigh, RowLow и ColumnByte перед XOR одноразрядной PixelMask
                 LD D, (HL)
                 INC H

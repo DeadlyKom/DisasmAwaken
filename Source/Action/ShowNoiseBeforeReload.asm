@@ -32,28 +32,29 @@ Entry:          PUSH DE
                 ; выбор звукового потока и подготовка режима ожидания.
                 LD HL, ActionAyStreams.WaitLoopRow00
                 LD (ActionAyEffectsState.CursorB), HL
-                LD A, #3F
+                LD A, NoiseFrameConst.RomI
                 LD I, A
-                LD IY, #5C3A
-                LD B, #64
-                ; копирование очередного фрагмента ROM в линейный буфер.
+                LD IY, LoaderConst.SystemIY
+                LD B, NoiseFrameConst.WaitFrames
+                ; перенос растра из ПЗУ, последнее слово задаст IY на следующем прерывании
+                ; [выбор адресов клавиатуры и FRAMES](../../Docs/ActionNoiseExit.md#связь-байтов-растра-с-обращениями-пзу)
 DrawFrame:      PUSH BC
-                LD DE, #8000
+                LD DE, FlightViewport.Base
                 LD A, R
                 LD L, A
-                LD H, #05
-                LD BC, #0C00
+                LD H, NoiseFrameConst.SourcePage
+                LD BC, FlightViewport.Bytes
                 LDIR
                 ; ожидание пробуждения перед выводом готового кадра.
                 EI
                 HALT
                 DI
                 ; вывод буфера и шага текста в CONTROL, затем обновление AY в ACTION.
-                LD A, #11
+                LD A, ActionBankPage.Controls
                 CALL Action.SelectMemoryPage.Entry
                 CALL Controls.CopyViewportToScreen.Entry
                 CALL Controls.ConsumeTextQueue.Entry
-                LD A, #10
+                LD A, ActionBankPage.Runtime
                 CALL Action.SelectMemoryPage.Entry
                 CALL Action.UpdateAyEffects.Entry
                 POP BC
@@ -65,8 +66,8 @@ DrawFrame:      PUSH BC
                 LD B, #01
                 XOR A
                 IN A, (#FE)
-                AND #1F
-                CP #1F
+                AND NoiseFrameConst.KeyMask
+                CP NoiseFrameConst.KeyMask
                 JR Z, Action.ShowNoiseBeforeReload.DrawFrame                    ; переход, если младшие пять битов равны единице, ждать ещё кадр
 
                 JP Action.UpdateFrame.ReloadStation
@@ -75,8 +76,8 @@ DrawFrame:      PUSH BC
 PollDuringDelay:LD A, #01
                 XOR A
                 IN A, (#FE)
-                AND #1F
-                CP #1F
+                AND NoiseFrameConst.KeyMask
+                CP NoiseFrameConst.KeyMask
                 JR Action.ShowNoiseBeforeReload.DrawFrame
 
                 endmodule

@@ -34,7 +34,7 @@
 Entry:          LD A, #01
                 LD (VariantPanelState.RefreshPending), A
                 ; проверка первой физической записи A, последующие занятые записи не обходят этот запрет
-                LD A, (#990A)
+                LD A, (StoredMapPointsA.Point00.FirstWord)
                 INC A
                 RET Z                                                           ; выход, если первый байт Point00 равен FF, циклический выбор не выполняется
 

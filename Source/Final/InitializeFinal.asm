@@ -28,33 +28,33 @@
                 ;   нулевой операнд задержки даёт 256 проходов цикла, IRQ в задержке использует обычный SP
                 ;   при большом значении задержки дополнительный IRQ может использовать SP текущей половины строки
                 ; -----------------------------------------
-Entry:          LD HL, #5800
-                LD DE, #5801
-                LD BC, #02FF
+Entry:          LD HL, ScreenUpdateConst.BaseAttributes
+                LD DE, ScreenUpdateConst.BaseAttributes + 1
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
                 LD (HL), L
                 LDIR
                 LD A, #1F
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 OUT (C), A
-                LD HL, #D800
-                LD DE, #D801
-                LD BC, #02FF
+                LD HL, ScreenUpdateConst.BankAttributes
+                LD DE, ScreenUpdateConst.BankAttributes + 1
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
                 LD (HL), L
                 LDIR
                 DI
                 LD A, #07
-                LD HL, #62A9
-                LD BC, #7FFD
-                LD DE, #C000
+                LD HL, FinalSyncPointers.Value + FFinalSyncPointers
+                LD BC, Hardware.PagingPort
+                LD DE, ScreenUpdateConst.BankWindow
                 OUT (C), A
                 PUSH DE
                 PUSH BC
-                LD BC, #1800
+                LD BC, ScreenUpdateConst.BitmapBytes
                 LDIR
                 PUSH HL
-                LD HL, #D800
+                LD HL, ScreenUpdateConst.BankAttributes
                 INC DE
-                LD BC, #02FF
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
                 LD A, #88
                 LD (HL), A
                 LDIR
@@ -65,25 +65,25 @@ Entry:          LD HL, #5800
                 PUSH BC
                 LD A, #00
                 OUT (C), A
-                LD BC, #1800
+                LD BC, ScreenUpdateConst.BitmapBytes
                 LDIR
                 POP BC
                 POP DE
                 LD A, #01
                 OUT (C), A
-                LD BC, #1800
+                LD BC, ScreenUpdateConst.BitmapBytes
                 LDIR
-                LD HL, #BE00
-                LD DE, #BE01
+                LD HL, FinalDisplayChainConst.VectorTable
+                LD DE, FinalDisplayChainConst.VectorTable + 1
                 LD A, H
-                LD (HL), #BF
+                LD (HL), LOW(FinalFrameState.InterruptJump)
                 LD I, A
-                LD BC, #0100
+                LD BC, FinalDisplayChainConst.VectorTail
                 LDIR
                 LD A, #C3
-                LD (#BFBF), A
+                LD (FinalFrameState.InterruptJump), A
                 LD HL, Final.Interrupt.Entry
-                LD (#BFC0), HL
+                LD (FinalFrameState.InterruptJump + 1), HL
                 IM 2
                 CALL Final.PrepareFrame.Entry
                 ; ожидание IRQ перед подготовкой двух мест переключения страницы в создаваемой цепочке
@@ -109,7 +109,7 @@ Entry:          LD HL, #5800
                 LD (HL), D
                 INC HL
                 LD (HL), #76
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 LD A, #08
                 OUT (C), A
                 LD A, #00
@@ -117,7 +117,7 @@ Entry:          LD HL, #5800
                 LD A, #90
                 EX AF, AF'
                 CALL FinalDisplayChainConst.GeneratedEntry
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 LD A, #01
                 OUT (C), A
                 LD (Final.Interrupt.PagePatch + 1), A
@@ -140,57 +140,12 @@ Entry:          LD HL, #5800
                 LD (HL), D
                 INC HL
                 LD (HL), #76
+                assert $ + 1 == FinalFrameState.FrameDelay
                 LD A, #01
-.DelaySecond    NOP
+.DelaySecond    ; [214 тактов на шаг без IRQ](../../Docs/FinalSpeedKeys.md#время-ожидания-второй-фазы), нулевой счётчик даёт 256 шагов
+                rept FinalDisplayChainConst.DelayNops
                 NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
+                endr
                 DEC A
                 JP NZ, .DelaySecond                                             ; переход, если счётчик задержки после уменьшения ненулевой
 

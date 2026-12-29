@@ -24,7 +24,7 @@ def inspect():
     symbols = json.loads(symbols_bytes)
     structures = structure_symbols()
     assert structures['FMAPMARKERPHASE'] == 16
-    assert [structures['FMAPMARKERPHASE.UNKNOWNTAIL' + str(i)] for i in range(2)] == [14, 15]
+    assert [structures['FMAPMARKERPHASE.STRIDEGAP' + str(i)] for i in range(2)] == [14, 15]
     tails, resources = set(), []
     # Проверка всех физических экземпляров и их исходных байтов, нулевое значение не доказывает назначение.
     for name in ('Selected', 'Secondary', 'ActiveAux', 'Cursor', 'Primary', 'Stored'):

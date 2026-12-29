@@ -29,7 +29,7 @@ Entry:          DI
                 IM 1
                 LD A, #3F
                 LD I, A
-                LD IY, #5C3A
+                LD IY, LoaderConst.SystemIY
                 ; выбор страницы 1F и затем 18 исходными OUT, защёлка paging не блокируется.
                 LD A, #1F
                 LD BC, Hardware.PagingPort
@@ -40,17 +40,18 @@ Entry:          DI
                 LD SP, #5FFF
                 ; копирование девятибайтового ключа STATIONF с типом C из перенесённой копии.
                 LD HL, ControlsDirectStationKey.Value.Name
-                LD DE, #5CDD
+                LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
-                ; выбор нулевого диска перед файловым запросом.
+                ; выбор прямого чтения CODE перед файловым запросом
                 XOR A
-                LD (#5CF9), A
+                ; [ветвь чтения CODE](../../Docs/ActionNewsOrdersAndJumpCost.md#режим-чтения-code)
+                LD (TrDosState.LoadMode), A
                 ; создание слова 6300 на новом стеке для непосредственного внешнего возврата TR-DOS.
                 LD DE, StationBoot.RelocateBootstrap.Entry
                 PUSH DE
                 ; передача файловой операции 0E без локального CALL и проверки результата.
-                LD C, #0E
+                LD C, TrDos.LoadFile
                 JP TrDos.Dispatch
 
                 endmodule

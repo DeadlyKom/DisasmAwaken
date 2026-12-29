@@ -1,0 +1,1107 @@
+{
+  "passed": true,
+  "launched": [
+    {
+      "entry": 62037,
+      "player": 0,
+      "preferred": false,
+      "origin": [
+        62060,
+        62061,
+        62062,
+        24808,
+        24868
+      ],
+      "field_writes": [
+        [
+          24868,
+          41681,
+          0
+        ],
+        [
+          24871,
+          41682,
+          17
+        ],
+        [
+          24875,
+          41683,
+          10
+        ]
+      ],
+      "state_from_0A_to_19": "0800000100000000110a000000000000",
+      "copies": [
+        {
+          "phase": 167,
+          "source": 41680,
+          "copied": "0000110a00000000",
+          "field_readers": [
+            43762
+          ],
+          "displacement": 6,
+          "patch_sites": [
+            54747,
+            54750,
+            54753
+          ],
+          "jumps": [
+            [
+              55211,
+              55219,
+              36356
+            ],
+            [
+              55238,
+              55246,
+              36356
+            ],
+            [
+              55211,
+              55219,
+              36361
+            ],
+            [
+              55238,
+              55246,
+              36361
+            ]
+          ],
+          "vertices": 2,
+          "before": "21003700f08cff4100d2",
+          "after": "1c801c00f01c801c00d2",
+          "instructions_to_return": 327
+        },
+        {
+          "phase": 169,
+          "source": 41679,
+          "copied": "000000110a00",
+          "field_readers": [
+            43764,
+            43779
+          ],
+          "displacement": 6,
+          "patch_sites": [
+            54747,
+            54750,
+            54753
+          ],
+          "jumps": [],
+          "vertices": 0,
+          "before": "21003700f08cff4100d2",
+          "after": "21003700f08cff4100d2",
+          "instructions_to_return": 13
+        }
+      ],
+      "scene_replaces_coordinates_and_model": true
+    },
+    {
+      "entry": 62037,
+      "player": 0,
+      "preferred": true,
+      "origin": [
+        62060,
+        62061,
+        62062,
+        24808,
+        24868
+      ],
+      "field_writes": [
+        [
+          24868,
+          41681,
+          0
+        ],
+        [
+          24871,
+          41682,
+          17
+        ],
+        [
+          24875,
+          41683,
+          50
+        ]
+      ],
+      "state_from_0A_to_19": "08000001000000001132000000000000",
+      "copies": [
+        {
+          "phase": 167,
+          "source": 41680,
+          "copied": "0000113200000000",
+          "field_readers": [
+            43762
+          ],
+          "displacement": 6,
+          "patch_sites": [
+            54747,
+            54750,
+            54753
+          ],
+          "jumps": [
+            [
+              55211,
+              55219,
+              36356
+            ],
+            [
+              55238,
+              55246,
+              36356
+            ],
+            [
+              55211,
+              55219,
+              36361
+            ],
+            [
+              55238,
+              55246,
+              36361
+            ]
+          ],
+          "vertices": 2,
+          "before": "21003700f08cff4100d2",
+          "after": "1c801c00f01c801c00d2",
+          "instructions_to_return": 327
+        },
+        {
+          "phase": 169,
+          "source": 41679,
+          "copied": "000000113200",
+          "field_readers": [
+            43764,
+            43779
+          ],
+          "displacement": 6,
+          "patch_sites": [
+            54747,
+            54750,
+            54753
+          ],
+          "jumps": [],
+          "vertices": 0,
+          "before": "21003700f08cff4100d2",
+          "after": "21003700f08cff4100d2",
+          "instructions_to_return": 13
+        }
+      ],
+      "scene_replaces_coordinates_and_model": true
+    },
+    {
+      "entry": 24750,
+      "player": 1,
+      "preferred": false,
+      "origin": [
+        24791,
+        24793,
+        24808,
+        24868
+      ],
+      "field_writes": [
+        [
+          24868,
+          41681,
+          1
+        ],
+        [
+          24871,
+          41682,
+          17
+        ],
+        [
+          24875,
+          41683,
+          10
+        ]
+      ],
+      "state_from_0A_to_19": "0800001a00000001110a000000000000",
+      "copies": [
+        {
+          "phase": 167,
+          "source": 41680,
+          "copied": "0001110a00000000",
+          "field_readers": [
+            43762
+          ],
+          "displacement": 5,
+          "patch_sites": [
+            54747,
+            54750,
+            54753
+          ],
+          "jumps": [
+            [
+              55211,
+              55218,
+              36356
+            ],
+            [
+              55238,
+              55245,
+              36356
+            ],
+            [
+              55211,
+              55218,
+              36361
+            ],
+            [
+              55238,
+              55245,
+              36361
+            ]
+          ],
+          "vertices": 2,
+          "before": "21003700f08cff4100d2",
+          "after": "1c801c00f01c801c00d2",
+          "instructions_to_return": 331
+        },
+        {
+          "phase": 169,
+          "source": 41679,
+          "copied": "000001110a000000",
+          "field_readers": [
+            43764,
+            43768
+          ],
+          "displacement": 6,
+          "patch_sites": [
+            54747,
+            54750,
+            54753
+          ],
+          "jumps": [
+            [
+              55211,
+              55219,
+              36356
+            ],
+            [
+              55238,
+              55246,
+              36356
+            ]
+          ],
+          "vertices": 1,
+          "before": "21003700f08cff4100d2",
+          "after": "1c801c00f08cff4100d2",
+          "instructions_to_return": 248
+        }
+      ],
+      "scene_replaces_coordinates_and_model": true
+    },
+    {
+      "entry": 24750,
+      "player": 1,
+      "preferred": true,
+      "origin": [
+        24791,
+        24793,
+        24808,
+        24868
+      ],
+      "field_writes": [
+        [
+          24868,
+          41681,
+          1
+        ],
+        [
+          24871,
+          41682,
+          17
+        ],
+        [
+          24875,
+          41683,
+          50
+        ]
+      ],
+      "state_from_0A_to_19": "0800001a000000011132000000000000",
+      "copies": [
+        {
+          "phase": 167,
+          "source": 41680,
+          "copied": "0001113200000000",
+          "field_readers": [
+            43762
+          ],
+          "displacement": 5,
+          "patch_sites": [
+            54747,
+            54750,
+            54753
+          ],
+          "jumps": [
+            [
+              55211,
+              55218,
+              36356
+            ],
+            [
+              55238,
+              55245,
+              36356
+            ],
+            [
+              55211,
+              55218,
+              36361
+            ],
+            [
+              55238,
+              55245,
+              36361
+            ]
+          ],
+          "vertices": 2,
+          "before": "21003700f08cff4100d2",
+          "after": "1c801c00f01c801c00d2",
+          "instructions_to_return": 331
+        },
+        {
+          "phase": 169,
+          "source": 41679,
+          "copied": "0000011132000000",
+          "field_readers": [
+            43764,
+            43768
+          ],
+          "displacement": 6,
+          "patch_sites": [
+            54747,
+            54750,
+            54753
+          ],
+          "jumps": [
+            [
+              55211,
+              55219,
+              36356
+            ],
+            [
+              55238,
+              55246,
+              36356
+            ]
+          ],
+          "vertices": 1,
+          "before": "21003700f08cff4100d2",
+          "after": "1d801d00f08cff4100d2",
+          "instructions_to_return": 248
+        }
+      ],
+      "scene_replaces_coordinates_and_model": true
+    }
+  ],
+  "allocated": [
+    {
+      "previous_missile": false,
+      "preferred": false,
+      "field_writes": [
+        [
+          59834,
+          41688,
+          "w",
+          0
+        ],
+        [
+          30991,
+          41681,
+          "w",
+          0
+        ],
+        [
+          31013,
+          41686,
+          "w",
+          0
+        ],
+        [
+          31019,
+          41688,
+          "w",
+          16
+        ]
+      ],
+      "copies": [
+        {
+          "phase": 167,
+          "source": 41680,
+          "size": 8,
+          "copied": "000012ffffff0000",
+          "vertices": [
+            36356,
+            36361
+          ],
+          "last_record_reads": [],
+          "reads_at_projection": [
+            [
+              54746,
+              40733,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40734,
+              "r",
+              18
+            ],
+            [
+              54763,
+              40735,
+              "r",
+              255
+            ],
+            [
+              54765,
+              40736,
+              "r",
+              255
+            ],
+            [
+              54767,
+              40737,
+              "r",
+              255
+            ],
+            [
+              54757,
+              40738,
+              "r",
+              0
+            ]
+          ]
+        },
+        {
+          "phase": 169,
+          "source": 41679,
+          "size": 23,
+          "copied": "00000012ffffff0000100000000000b027000000000000",
+          "vertices": [],
+          "last_record_reads": [
+            [
+              43781,
+              41701,
+              0
+            ],
+            [
+              43795,
+              41701,
+              0
+            ]
+          ],
+          "reads_at_projection": [
+            [
+              54746,
+              40733,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40734,
+              "r",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "previous_missile": false,
+      "preferred": true,
+      "field_writes": [
+        [
+          59834,
+          41688,
+          "w",
+          0
+        ],
+        [
+          30991,
+          41681,
+          "w",
+          0
+        ],
+        [
+          31013,
+          41686,
+          "w",
+          0
+        ],
+        [
+          31019,
+          41688,
+          "w",
+          16
+        ],
+        [
+          62830,
+          41686,
+          "w",
+          2
+        ]
+      ],
+      "copies": [
+        {
+          "phase": 167,
+          "source": 41680,
+          "size": 12,
+          "copied": "000012ffffff020010000000",
+          "vertices": [
+            36356,
+            36361,
+            36366
+          ],
+          "last_record_reads": [],
+          "reads_at_projection": [
+            [
+              54746,
+              40733,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40734,
+              "r",
+              18
+            ],
+            [
+              54763,
+              40735,
+              "r",
+              255
+            ],
+            [
+              54765,
+              40736,
+              "r",
+              255
+            ],
+            [
+              54767,
+              40737,
+              "r",
+              255
+            ],
+            [
+              54757,
+              40738,
+              "r",
+              2
+            ],
+            [
+              54763,
+              40739,
+              "r",
+              0
+            ],
+            [
+              54765,
+              40740,
+              "r",
+              16
+            ],
+            [
+              54767,
+              40741,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40742,
+              "r",
+              0
+            ]
+          ]
+        },
+        {
+          "phase": 169,
+          "source": 41679,
+          "size": 23,
+          "copied": "00000012ffffff0200100000000000b027000000000000",
+          "vertices": [],
+          "last_record_reads": [
+            [
+              43781,
+              41701,
+              0
+            ],
+            [
+              43795,
+              41701,
+              0
+            ]
+          ],
+          "reads_at_projection": [
+            [
+              54746,
+              40733,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40734,
+              "r",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "previous_missile": true,
+      "preferred": false,
+      "field_writes": [
+        [
+          59834,
+          41688,
+          "w",
+          0
+        ],
+        [
+          24868,
+          41681,
+          "w",
+          1
+        ],
+        [
+          24879,
+          41701,
+          "w",
+          2
+        ],
+        [
+          61509,
+          41688,
+          "w",
+          255
+        ],
+        [
+          59834,
+          41688,
+          "w",
+          0
+        ],
+        [
+          59834,
+          41688,
+          "w",
+          0
+        ],
+        [
+          30991,
+          41681,
+          "w",
+          0
+        ],
+        [
+          31013,
+          41686,
+          "w",
+          0
+        ],
+        [
+          31019,
+          41688,
+          "w",
+          16
+        ]
+      ],
+      "copies": [
+        {
+          "phase": 167,
+          "source": 41680,
+          "size": 8,
+          "copied": "000012ffffff0000",
+          "vertices": [
+            36356,
+            36361
+          ],
+          "last_record_reads": [],
+          "reads_at_projection": [
+            [
+              54746,
+              40733,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40734,
+              "r",
+              18
+            ],
+            [
+              54763,
+              40735,
+              "r",
+              255
+            ],
+            [
+              54765,
+              40736,
+              "r",
+              255
+            ],
+            [
+              54767,
+              40737,
+              "r",
+              255
+            ],
+            [
+              54757,
+              40738,
+              "r",
+              0
+            ]
+          ]
+        },
+        {
+          "phase": 169,
+          "source": 41679,
+          "size": 26,
+          "copied": "00000012ffffff0000100000000000b027000000000002000000",
+          "vertices": [],
+          "last_record_reads": [
+            [
+              43781,
+              41701,
+              2
+            ],
+            [
+              43790,
+              41701,
+              2
+            ],
+            [
+              43790,
+              41702,
+              0
+            ],
+            [
+              43790,
+              41703,
+              0
+            ],
+            [
+              43781,
+              41704,
+              0
+            ],
+            [
+              43795,
+              41704,
+              0
+            ]
+          ],
+          "reads_at_projection": [
+            [
+              54746,
+              40733,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40734,
+              "r",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "previous_missile": true,
+      "preferred": true,
+      "field_writes": [
+        [
+          59834,
+          41688,
+          "w",
+          0
+        ],
+        [
+          24868,
+          41681,
+          "w",
+          1
+        ],
+        [
+          24879,
+          41701,
+          "w",
+          2
+        ],
+        [
+          61509,
+          41688,
+          "w",
+          255
+        ],
+        [
+          59834,
+          41688,
+          "w",
+          0
+        ],
+        [
+          59834,
+          41688,
+          "w",
+          0
+        ],
+        [
+          30991,
+          41681,
+          "w",
+          0
+        ],
+        [
+          31013,
+          41686,
+          "w",
+          0
+        ],
+        [
+          31019,
+          41688,
+          "w",
+          16
+        ],
+        [
+          62830,
+          41686,
+          "w",
+          2
+        ]
+      ],
+      "copies": [
+        {
+          "phase": 167,
+          "source": 41680,
+          "size": 12,
+          "copied": "000012ffffff020010000000",
+          "vertices": [
+            36356,
+            36361,
+            36366
+          ],
+          "last_record_reads": [],
+          "reads_at_projection": [
+            [
+              54746,
+              40733,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40734,
+              "r",
+              18
+            ],
+            [
+              54763,
+              40735,
+              "r",
+              255
+            ],
+            [
+              54765,
+              40736,
+              "r",
+              255
+            ],
+            [
+              54767,
+              40737,
+              "r",
+              255
+            ],
+            [
+              54757,
+              40738,
+              "r",
+              2
+            ],
+            [
+              54763,
+              40739,
+              "r",
+              0
+            ],
+            [
+              54765,
+              40740,
+              "r",
+              16
+            ],
+            [
+              54767,
+              40741,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40742,
+              "r",
+              0
+            ]
+          ]
+        },
+        {
+          "phase": 169,
+          "source": 41679,
+          "size": 26,
+          "copied": "00000012ffffff0200100000000000b027000000000002000000",
+          "vertices": [],
+          "last_record_reads": [
+            [
+              43781,
+              41701,
+              2
+            ],
+            [
+              43790,
+              41701,
+              2
+            ],
+            [
+              43790,
+              41702,
+              0
+            ],
+            [
+              43790,
+              41703,
+              0
+            ],
+            [
+              43781,
+              41704,
+              0
+            ],
+            [
+              43795,
+              41704,
+              0
+            ]
+          ],
+          "reads_at_projection": [
+            [
+              54746,
+              40733,
+              "r",
+              0
+            ],
+            [
+              54757,
+              40734,
+              "r",
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "separate_procedure_entries": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "54d7de7404829c2dc5f2963bce5c53709b6e7390d8fe3bde8868988a13ce3f25",
+  "rows": [
+    {
+      "phase": 25,
+      "source": 42444,
+      "instance": "Record13.LinkFlags",
+      "address": 42444,
+      "position": 0,
+      "original_byte": 0,
+      "copied_lengths": {
+        "4": 256
+      },
+      "distinct_displacements": 1,
+      "vertices": {
+        "0": 256
+      },
+      "total_points": 0,
+      "all_return_to": 58596
+    },
+    {
+      "phase": 27,
+      "source": 42444,
+      "instance": "Record13.LinkFlags",
+      "address": 42444,
+      "position": 0,
+      "original_byte": 0,
+      "copied_lengths": {
+        "4": 256
+      },
+      "distinct_displacements": 1,
+      "vertices": {
+        "0": 256
+      },
+      "total_points": 0,
+      "all_return_to": 58596
+    },
+    {
+      "phase": 167,
+      "source": 41680,
+      "instance": "Record07.Unknown11",
+      "address": 41681,
+      "position": 1,
+      "original_byte": 0,
+      "copied_lengths": {
+        "4": 256
+      },
+      "distinct_displacements": 256,
+      "vertices": {
+        "0": 256
+      },
+      "total_points": 0,
+      "all_return_to": 58596
+    },
+    {
+      "phase": 169,
+      "source": 41679,
+      "instance": "Record07.Unknown11",
+      "address": 41681,
+      "position": 2,
+      "original_byte": 0,
+      "copied_lengths": {
+        "4": 1,
+        "8": 255
+      },
+      "distinct_displacements": 1,
+      "vertices": {
+        "0": 1,
+        "1": 8,
+        "2": 28,
+        "3": 56,
+        "4": 70,
+        "5": 56,
+        "6": 28,
+        "7": 8,
+        "8": 1
+      },
+      "total_points": 1024,
+      "all_return_to": 58596
+    }
+  ],
+  "original_cases": 4,
+  "ram_controls": 1020,
+  "prepared_object_list": true,
+  "disk_calls_substituted": true,
+  "interrupts_during_test": false,
+  "usual_game_scene_proved": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

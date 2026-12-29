@@ -47,7 +47,7 @@ Entry:          LD (IntroLookupState.ParameterPtr), HL
                 LD HL, #4000
                 LD (IntroLookupState.CoordOrigin), HL
                 ; заполнение области #8000..#FFFF маркером #FF, начальный байт и ещё #7FFF байтов через LDIR
-                LD HL, #8000
+                LD HL, IntroLookupConst.TextureBase
                 LD BC, #7FFF
                 LD A, C
                 CALL Intro.FillForward.Entry
@@ -82,8 +82,8 @@ Entry:          LD (IntroLookupState.ParameterPtr), HL
                 JP Z, .Accumulate                                               ; переход, если ещё не записаны 128 координат
 
 
-                LD BC, #6400
-                LD IX, #6440
+                LD BC, IntroCoordinateSeed.Index00
+                LD IX, IntroCoordinateSeed.Index40
                 ; поиск двух координат в одной таблице со сдвигом индексов на 64
 .StoreLookup    LD H, #80
                 LD A, (BC)

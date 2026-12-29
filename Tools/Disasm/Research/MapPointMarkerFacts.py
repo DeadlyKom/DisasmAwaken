@@ -64,5 +64,18 @@ def name_operands(region,address,operation):
  if region=='Map' and address==0xC231:
   for raw,name in ((0x6300,'MapViewState.OriginLow'),(0x6302,'MapViewState.OriginHigh'),(0x6304,'MapViewState.Width'),(0x6305,'MapViewState.Height')):
    operation=operation.replace('(#'+format(raw,'04X')+')','(@'+name+')')
-  return operation.replace('LD H, #EE','LD H, @MapMarkerConst.RowHighPage').replace('SUB #08','SUB @MapMarkerConst.RightInset').replace('SUB #07','SUB @MapMarkerConst.BottomInset')
+  return operation.replace('LD H, #EE','LD H, @MapMarkerConst.RowHighPage').replace('SUB #07','SUB @MapMarkerConst.BottomInset')
+ return operation
+
+
+def name_marker_instruction(address,operation):
+ # Отступ окна применяется один раз. При переходе на новую строку вычитается высота знакоместа.
+ if address == 0xC259 and operation == 'SUB #08':
+  return 'SUB MapMarkerConst.RightInset'
+ if address in range(0xC292,0xC31A,27) and operation == 'SUB #08':
+  return 'SUB ScreenConst.PixelsPerChar'
+ if operation == 'AND #07':
+  return 'AND ScreenConst.PixelOffsetMask'
+ if operation == 'ADD A, #20':
+  return 'ADD A, ScreenConst.ByteColumns'
  return operation

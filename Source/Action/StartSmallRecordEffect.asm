@@ -6,7 +6,7 @@
                 ; исходная запись 17, адреса F6EC..F728
                 ; In:
                 ;   HL, DE, BC и AF числовых аргументов не задают, F альтернативного AF учитывается результатом банкового выделения
-                ;   IX указывает Components и ModelOffset текущей FActionRecord, StateCode и Unknown11 доступны для записи
+                ;   IX указывает Components и ModelOffset текущей FActionRecord, StateCode и DecayCount доступны для записи
                 ;   действуют договоры ReadObjectHeaderWord, DispatchBank3Callback, Voxel.CreateSmallEffect и RestoreRuntimePage
                 ;   OBJECT3D загружен в банк 4, VOXAL0 и VOXAL в банк 3, список эффектов от A795 имеет отрицательный маркер State
                 ;   изначально выбран ACTION банка 0, 7FFD разблокирован, шесть дополнительных байтов CPU-стека доступны, IRQ исключены
@@ -18,14 +18,14 @@
                 ;   IY указывает выбранную запись эффекта либо отрицательный маркер, IX и I/IM/IFF сохраняются, SP после RET увеличен на два
                 ;   старший байт заголовка модели задаёт Mode малого эффекта, его State=1A передаётся отдельно через альтернативный A
                 ;   при свободном слоте создана полная FVisualEffect с сохранёнными Components и ресурсом D800, при полном списке запись не создаётся
-                ;   в обоих случаях Enabled=1, Frames=max(прежние Frames, 26), родитель получает StateCode=07 и Unknown11=12
+                ;   в обоих случаях Enabled=1, Frames=max(прежние Frames, 26), родитель получает StateCode=07 и DecayCount=12
                 ;   OUT 7FFD последовательно получает 14, 10, 13 и 10, итоговая полная конфигурация равна 10
                 ;   R получает 142+7*n M1 при выделении после n занятых записей либо 100+7*n при отрицательном маркере, ещё 2 M1 при прежних Frames<26
                 ; Corrupt:
-                ;   HL, DE, BC, AF, HL', DE', BC', AF', IY, R, StateCode и Unknown11 родителя, условно запись эффекта, четыре операнда банка 3, Enabled, условно Frames, шесть временных байтов CPU-стека, 7FFD, SP внешним RET
+                ;   HL, DE, BC, AF, HL', DE', BC', AF', IY, R, StateCode и DecayCount родителя, условно запись эффекта, четыре операнда банка 3, Enabled, условно Frames, шесть временных байтов CPU-стека, 7FFD, SP внешним RET
                 ; Note:
                 ;   это исходная цель State06, при неудаче выделения переход к затуханию и включение обхода не отменяются
-                ;   Unknown11=12 означает 18 последующих вызовов State07 до освобождения при обычном проходе без иных писателей, это не универсальная длительность всех объектов
+                ;   DecayCount=12 означает 18 последующих вызовов State07 до освобождения при обычном проходе без иных писателей, это не универсальная длительность всех объектов
                 ;   32256 сценариев исполнили реальные чтение OBJECT3D, банковый создатель, выделение и оба возвратных хвоста до полного RET
                 ;   проверены исходные чётные ModelOffset, все Frames, все принудительные Mode и альтернативные F, тестовые подмены заголовка отмечены отдельно
                 ;   точные регистры, флаги, R, восемь банков, кратность записей и четыре настоящих OUT проверены, полное произведение входов не исчерпано
@@ -63,7 +63,7 @@ Entry:          LD A, (IX + FActionRecord.ModelOffset)
                 LD (ActionVisualEffectListState.Frames), A
                 ; обновление состояния родителя до State07 и исходного счётчика затухания 18.
 .SetDecay       LD (IX + FActionRecord.StateCode), ActionSmallEffectConst.DecayState
-                LD (IX + FActionRecord.Unknown11), ActionSmallEffectConst.DecayCount
+                LD (IX + ActionRecordRole.DecayCount), ActionSmallEffectConst.DecayCount
                 RET
 
                 endmodule

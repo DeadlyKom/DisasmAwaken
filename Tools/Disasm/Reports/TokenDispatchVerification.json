@@ -1,6 +1,203 @@
 {
   "method": "original_z80_bytes_without_assembly",
   "table_records_checked": 102,
+  "caller_cases": 4864,
+  "callers": [
+    {
+      "group": "Commands",
+      "caller": "SkipLine",
+      "entry": 49197,
+      "begin": 51509,
+      "size": 15,
+      "matches": 15,
+      "missing": 240,
+      "bypass_cr": 1
+    },
+    {
+      "group": "Operators",
+      "caller": "EmitOperator",
+      "entry": 51100,
+      "begin": 51554,
+      "size": 11,
+      "matches": 11,
+      "missing": 245,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Fields",
+      "caller": "DispatchReadField",
+      "entry": 51152,
+      "begin": 51587,
+      "size": 36,
+      "matches": 35,
+      "missing": 221,
+      "bypass_cr": 0
+    },
+    {
+      "group": "ShipStock",
+      "caller": "ReadEquipmentQuantity",
+      "entry": 49608,
+      "begin": 51695,
+      "size": 2,
+      "matches": 2,
+      "missing": 254,
+      "bypass_cr": 0
+    },
+    {
+      "group": "SkimmerStock",
+      "caller": "ReadSecondQuantity",
+      "entry": 49644,
+      "begin": 51701,
+      "size": 2,
+      "matches": 2,
+      "missing": 254,
+      "bypass_cr": 0
+    },
+    {
+      "group": "ShipGear",
+      "caller": "CheckEquipmentThreshold",
+      "entry": 49807,
+      "begin": 51707,
+      "size": 4,
+      "matches": 4,
+      "missing": 252,
+      "bypass_cr": 0
+    },
+    {
+      "group": "SkimmerGear",
+      "caller": "CheckSecondEntryThreshold",
+      "entry": 49851,
+      "begin": 51719,
+      "size": 4,
+      "matches": 4,
+      "missing": 252,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Cargo",
+      "caller": "ReadCargoField",
+      "entry": 49930,
+      "begin": 51731,
+      "size": 1,
+      "matches": 1,
+      "missing": 255,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Market",
+      "caller": "ReadMarketField",
+      "entry": 49773,
+      "begin": 51734,
+      "size": 3,
+      "matches": 3,
+      "missing": 253,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Ships",
+      "caller": "ReadSelectedPrimaryFields",
+      "entry": 49671,
+      "begin": 51743,
+      "size": 3,
+      "matches": 3,
+      "missing": 253,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Ships",
+      "caller": "ReadBank4PrimaryFields",
+      "entry": 49878,
+      "begin": 51743,
+      "size": 3,
+      "matches": 3,
+      "missing": 253,
+      "bypass_cr": 0
+    },
+    {
+      "group": "KeyParts",
+      "caller": "ReadCurrentKeyParams",
+      "entry": 50051,
+      "begin": 51752,
+      "size": 3,
+      "matches": 3,
+      "missing": 253,
+      "bypass_cr": 0
+    },
+    {
+      "group": "KeyParts",
+      "caller": "ReadOtherKeyParams",
+      "entry": 50073,
+      "begin": 51752,
+      "size": 3,
+      "matches": 3,
+      "missing": 253,
+      "bypass_cr": 0
+    },
+    {
+      "group": "KeyCodes",
+      "caller": "ReadCurrentKeyCodes",
+      "entry": 50095,
+      "begin": 51761,
+      "size": 2,
+      "matches": 2,
+      "missing": 254,
+      "bypass_cr": 0
+    },
+    {
+      "group": "KeyCodes",
+      "caller": "ReadOtherKeyCodes",
+      "entry": 50117,
+      "begin": 51761,
+      "size": 2,
+      "matches": 2,
+      "missing": 254,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Skimmers",
+      "caller": "ReadSelectedSecondaryFields",
+      "entry": 49703,
+      "begin": 51767,
+      "size": 2,
+      "matches": 2,
+      "missing": 254,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Skimmers",
+      "caller": "ReadBank4SecondaryFields",
+      "entry": 49904,
+      "begin": 51767,
+      "size": 2,
+      "matches": 2,
+      "missing": 254,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Writers",
+      "caller": "DispatchWriteField",
+      "entry": 51139,
+      "begin": 51773,
+      "size": 7,
+      "matches": 7,
+      "missing": 249,
+      "bypass_cr": 0
+    },
+    {
+      "group": "Unary",
+      "caller": "DispatchUnaryField",
+      "entry": 51126,
+      "begin": 51794,
+      "size": 7,
+      "matches": 7,
+      "missing": 249,
+      "bypass_cr": 0
+    }
+  ],
+  "ranges": 15,
+  "caller_matches": 111,
+  "caller_misses": 4752,
+  "cr_bypass": 1,
   "zero_counter_cases": 256,
   "missing_symbol_tail_checked": true,
   "operators_emitted": 11,

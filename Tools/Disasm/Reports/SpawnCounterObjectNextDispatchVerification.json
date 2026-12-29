@@ -6,7 +6,7 @@
     "address": 58789,
     "bank": 0,
     "path": "Includes/Const/Include.inc",
-    "source_sha256": "2c9dc187307b03c39fb6d42e0889cee3756a4accf5064d20dd2415162bce5d0b"
+    "source_sha256": "cf3c316f42010d26d2895b80110972c0bcc5436a313500dc2a7ac0d098504953"
   },
   "legacy_return_publication": {
     "passed": true,
@@ -19,51 +19,33 @@
     "only_added_two_Station_RET_rows_and_analysis_roots": true,
     "previous_D3D_region_unchanged": true,
     "source_sha256": {
-      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
-      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+      "Source/Station/ReturnLegacyMissionAction.asm": "60a642c37a28ccf28b40d8a2e73f7f00ff5457d8d44530b10ec06868598f6398",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "e74192db7c30787e4dd799de52bf9b3c73453f31cc8ab2999b3bf9aa98253ea7"
     },
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "source_map_sha256": "abc3086cd751ea157f2c151806066015655816dbad5031b56468fbd769571a03",
     "original_pair_hex": "c9c9",
     "normal_game_entry_proved": false,
     "assembly_executed": false
   },
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "preserved_report_sha256": {
-    "Tools/Disasm/Reports/SpawnGateOpcodeVerification.json": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
-    "Tools/Disasm/Reports/SpawnCounterEyeFrameContinuationVerification.json": "d4bda8901909db7cf194198537eadb5a1b08645c5a92f7a92d3e05705fa064e9"
+    "Tools/Disasm/Reports/SpawnGateOpcodeVerification.json": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea",
+    "Tools/Disasm/Reports/SpawnCounterEyeFrameContinuationVerification.json": "9f5ae77bff2d9f200fa90a8691cd54d1ade1270ec8ce80727ec4a85796f092bd"
   },
   "recomputation_comparison": {
     "SpawnGateOpcodeVerification.json": {
       "all_nonprovenance_results_equal": true,
-      "provenance_changes": {
-        "control_flow_sha256": {
-          "previous": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-          "current": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2"
-        }
-      }
+      "provenance_changes": {}
     },
     "SpawnCounterEyeFrameContinuationVerification.json": {
       "all_nonprovenance_results_equal": true,
-      "provenance_changes": {
-        "control_flow_sha256": {
-          "previous": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-          "current": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2"
-        },
-        "modified_code_sha256": {
-          "previous": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
-          "current": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8"
-        },
-        "parent_report_sha256": {
-          "previous": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
-          "current": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea"
-        }
-      }
+      "provenance_changes": {}
     }
   },
   "recomputed_report_sha256": {
     "SpawnGateOpcodeVerification.json": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea",
-    "SpawnCounterEyeFrameContinuationVerification.json": "a7dd0c8cb65540e1be77b439d7b1836a62d729b9f34d6a291df6f6c60b289bb9"
+    "SpawnCounterEyeFrameContinuationVerification.json": "9f5ae77bff2d9f200fa90a8691cd54d1ade1270ec8ce80727ec4a85796f092bd"
   },
   "object_state_observation": {
     "before": [

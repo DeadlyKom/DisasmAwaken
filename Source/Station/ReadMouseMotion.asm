@@ -27,7 +27,7 @@
                 ;   модель задаёт байты трёх портов, реальное устройство и вызов из ISR не проверены
                 ; -----------------------------------------
                 ; чтение исходных пиксельных координат и двух прежних аппаратных счётчиков
-Entry:          LD HL, (#6307)
+Entry:          LD HL, (StationState.PointerXY)
                 LD DE, (MouseInput.State + FMouseInput.PreviousX)
                 LD BC, MouseConst.XPort
                 IN A, (C)
@@ -65,7 +65,7 @@ SetX:           LD L, A
                 ; выбор порта счётчика Y с сохранением младшего номера порта DF
 ReadY:          LD B, #FF
                 IN A, (C)
-                LD (#658D), A
+                LD (MouseInput.State + FMouseInput.PreviousY), A
                 ; расчёт разности счётчика Y перед инверсией направления
                 SUB D
                 JR Z, Station.ReadMouseMotion.StoreXY                           ; переход, если счётчик Y не изменился, сохранить координаты без нормализации
@@ -99,7 +99,7 @@ PositiveY:      ADD A, A
 MaxY:           LD A, MouseConst.MaxY
 SetY:           LD H, A
                 ; обновление пары пиксельных координат после обоих аппаратных чтений
-StoreXY:        LD (#6307), HL
+StoreXY:        LD (StationState.PointerXY), HL
                 ; снятие FMousePollFrame.SavedIX перед возвратом исходному вызывающему коду
                 POP IX
                 RET

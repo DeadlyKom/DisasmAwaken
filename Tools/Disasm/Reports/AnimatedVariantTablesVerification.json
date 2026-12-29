@@ -50,6 +50,13 @@
   "sprite_phases": 32,
   "sprite_row_words": 96,
   "physical_bytes": 894,
+  "marker_layers": {
+    "phases": 8,
+    "route_matches_centered_planet": true,
+    "route_disjoint_from_cursor": true,
+    "current_and_selected_shapes_checked": true,
+    "combined_display_claimed": false
+  },
   "fourfold_path_symmetry": true,
   "exact_euclidean_radius_claimed": false,
   "all_phase_words_shifted_from_phase_zero": true,

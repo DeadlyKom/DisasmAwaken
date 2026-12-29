@@ -31,19 +31,19 @@
                 ; -----------------------------------------
                 ; обновление режима текста, для списка оборудования автоматический перенос выключен
 Entry:          XOR A
-                LD (#BD26), A
+                LD (TextWindow.Style), A
                 ; подготовка X второй колонки в пикселях относительно окна
                 LD A, EquipmentListConst.Column2X
-                LD (#BD73), A
+                LD (TextStreamState.Column2X), A
                 ; подготовка X третьей колонки
                 LD A, EquipmentListConst.Column3X
-                LD (#BD7E), A
+                LD (TextStreamState.Column3X), A
                 ; подготовка X четвёртой колонки
                 LD A, EquipmentListConst.Column4X
-                LD (#BD89), A
+                LD (TextStreamState.Column4X), A
                 ; подготовка X пятой колонки
                 LD A, EquipmentListConst.Column5X
-                LD (#BD94), A
+                LD (TextStreamState.Column5X), A
                 ; расчёт характеристики фактического текущего пятибайтового ключа
                 CALL Station.DescribeCurrentKey.Entry
                 ; сохранение результата L в операнд сравнения таблицы, флаги DescribeCurrentKey остаются прежними

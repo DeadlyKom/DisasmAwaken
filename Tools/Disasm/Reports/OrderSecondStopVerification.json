@@ -1,0 +1,178 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "906f04f3672d1a8dec728f4c3dd53526d1735fc8953384a4498a829e3bec5804",
+  "panel_model_sha256": "bfd42237d0316b6bb59a4ecdda335313fd073778bcad49bc45ed313770ea9793",
+  "panel_helper_sha256": "adc8b55ed4c8050e9d8effea535562ad184cbd4ff40fc5cf561357b7f875e28a",
+  "field": "Slot2.Byte07",
+  "station_address": 39149,
+  "action_copy_address": 40047,
+  "original_offsets": {
+    "STATIONF": 100077,
+    "SAVE1": 233394,
+    "SAVE2": 233906,
+    "SAVE3": 234418,
+    "SAVE4": 234930,
+    "SAVE5": 235442,
+    "SAVE0": 235954
+  },
+  "keyboard_row_mask_address": 38574,
+  "original_mask": 191,
+  "panels": [
+    {
+      "index": 95,
+      "height": 15,
+      "base": 7,
+      "event": 5,
+      "field": "Slot2.Byte07",
+      "station": 39149,
+      "action": null,
+      "before": 0,
+      "after": 0,
+      "message": 8,
+      "price": null,
+      "credits": 2000,
+      "neighbor_reads": 0
+    },
+    {
+      "index": 95,
+      "height": 15,
+      "base": 7,
+      "event": 6,
+      "field": "Slot2.Byte07",
+      "station": 39149,
+      "action": null,
+      "before": 0,
+      "after": 0,
+      "message": 9,
+      "price": null,
+      "credits": 2000,
+      "neighbor_reads": 0
+    },
+    {
+      "index": 100,
+      "height": 16,
+      "base": 4,
+      "event": 5,
+      "field": "Slot2.Byte12",
+      "station": 39154,
+      "action": 40052,
+      "before": 0,
+      "after": 1,
+      "message": null,
+      "price": 1023,
+      "credits": 977,
+      "neighbor_reads": 8
+    }
+  ],
+  "equipment_index": 95,
+  "low_and_variant_by_level": [
+    [
+      225,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      25,
+      1
+    ],
+    [
+      39,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      26,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      16,
+      0
+    ],
+    [
+      17,
+      0
+    ]
+  ],
+  "level_domain_counts": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "threshold_reader_PC": 49828,
+  "sale_reader_PC": 49628,
+  "purchase_M08": 16,
+  "sale_M09": 16,
+  "equal_threshold_M13": 16,
+  "scan": {
+    "karta_bank": 1,
+    "reader_PC": 51713,
+    "stop_before_PC": 51739,
+    "cursor_starts": 10,
+    "initial_counter_64_stops_at_9906": 10,
+    "prepared_counter_7F_stops_at_98F2": 1270,
+    "prepared_counter_7F_stops_at_98ED": 1290,
+    "changed_second_byte_controls_at_98ED": 127,
+    "changed_second_byte_controls_at_98E8": 129,
+    "cursor_after_clamp": 39229,
+    "full_scan_or_render_executed": false
+  },
+  "original_LANG": true,
+  "prepared_panels_and_IRQ_timing": true,
+  "consecutive_gameplay_proved": false,
+  "all_writers_excluded": false,
+  "order_delivery_role_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

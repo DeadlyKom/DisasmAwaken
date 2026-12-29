@@ -1,13 +1,14 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_map_sha256": "68b6cbed07fa8bb59d142c9dc0076ce6e16f4ef58f135da843036b9804f5b533",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_map_sha256": "abc3086cd751ea157f2c151806066015655816dbad5031b56468fbd769571a03",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "bank": 0,
   "cpu_start": 65504,
   "file_offset": 40928,
   "length": 32,
-  "resource": "Source/Action/Data/UnusedFinalTail.bin",
+  "resource": "Source/Action/Resources/InitialVertexDecrementHigh.bin",
+  "resource_format": "INITIAL_ACTION_VERTEX_DECREMENT",
   "resource_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
   "registered_instructions": {
     "instructions_checked": 25702,
@@ -126,7 +127,7 @@
     },
     {
       "report": "Tools/Disasm/Reports/ActionStationTemplateFlightVerification.json",
-      "sha256": "839a0d8fd5a1f7c62fec3d6ca14a7db1011f1ca829cf26aa74715ba90b9de855",
+      "sha256": "c441036cebf62ced0e9ae059ba66ceb8becb24aba2a890eabde53e7b6bb878b8",
       "observed_addresses": [
         65502,
         65503

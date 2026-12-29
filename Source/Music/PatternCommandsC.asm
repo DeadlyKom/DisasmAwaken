@@ -47,7 +47,7 @@ ReleaseNote:    LD (MusicState.GateCounterC), A
 ReadEnvelope:   LD (MusicEnvelopeState.Shape), A
                 LD A, (DE)
                 INC DE
-                LD (#DF51), A
+                LD (MusicEnvelopeState.Base + 1), A
                 LD A, (DE)
                 INC DE
                 LD (MusicEnvelopeState.Base), A

@@ -44,7 +44,7 @@ Entry:          LD HL, #0000
                 ; задание обычной политики текста и отмена прежней полосы наведения
                 XOR A
                 LD (TextWindow.Style), A
-                LD A, #FF
+                LD A, TradePanelConst.NoRow
                 LD (PanelHoverState.ShipsRow), A
                 ; задание колонки цены на 36 пикселях
                 LD A, PreviewPriceConst.PriceColumn
@@ -86,7 +86,7 @@ ReadBase:       LD A, (HL)
                 ; передача выбранной базы в альтернативный A для ценового рисователя
 PriceCall:      EX AF, AF'
                 ; выбор банка 4 с исходным D3D для реального ценового текста
-                LD A, #14
+                LD A, ShipPreviewConst.PreviewPage
                 CALL Station.SelectRamBank.Entry
                 ; передача режима в H и полного селектора в A без нормализации
                 LD A, (ShipPanelState.OwnedMode)
@@ -95,7 +95,7 @@ PriceCall:      EX AF, AF'
                 ; вызов настоящего рисователя цен и его временных разделителей
                 CALL D3D.DrawPreviewPrices.Entry
                 ; возврат в станционный банк 0 с сохранением альтернативного счётчика
-                LD A, #10
+                LD A, StationIrqConst.StationPage
                 CALL Station.SelectRamBank.Entry
                 ; получение счётчика из альтернативного AF и сохранение его в операнде наведения
                 EX AF, AF'

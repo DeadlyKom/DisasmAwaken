@@ -42,6 +42,96 @@ def own_writes(mem,index,push_address):
  return writes
 
 
+def check_table_bindings(original):
+    """Числа в командах LANG и границы соответствующих наборов STATIONF."""
+    import re
+    from WeightedLoadFacts import ROW_OPERANDS, name_table_operand
+    constants = (ROOT/'Includes/Const/Include.inc').read_text('utf8')
+    known = {}
+    for group in ('WeightedLoadConst', 'TradeTableConst'):
+        part = constants.split('module '+group+'\n')[1].split('endmodule')[0]
+        for field, value in re.findall(r'^(\w+) +equ +#([0-9A-Fa-f]+) ', part, re.M):
+            known[group+'.'+field] = int(value,16)
+    text, = (r for r in json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+             if r['name']=='Text')
+    checked = set()
+    for first, last, name in ((0xC4EF,0xC51A,'CheckThresholdSet30'), (0xC596,0xC5A9,'CheckThresholdSet14'),
+                              (0xC86F,0xC900,'ComputeWeightedLoad')):
+        rows = [op for op in text['instructions'] if first <= op['address'] < last]
+        source = (ROOT/'Source/Text'/(name+'.asm')).read_text('utf8')
+        commands = [line.split(';')[0].strip() for line in source.splitlines()]
+        commands = [op for op in commands if op and not op.lower().startswith(('module ', 'endmodule'))]
+        for row, command in zip(rows, commands, strict=True):
+            pc = row['address']
+            assert row['slot'] == 5 and pc-row['offset'] == 0xC000
+            raw = bytes.fromhex(row['hex'])
+            assert original[pc:pc+len(raw)] == raw
+            if pc in ROW_OPERANDS:
+                old = row['operation'].replace(',', ', ')
+                new = name_table_operand(pc, old)
+                assert new != old and command.endswith(new) and known[new.split()[-1]] == raw[1]
+                checked.add(pc)
+    assert len(checked) == 7 and checked == ROW_OPERANDS.keys()
+    assert known['WeightedLoadConst.CargoRows'] == (0x988E-0x9852)//2 == 0x9518-0x94FA
+    assert known['WeightedLoadConst.EquipmentRows'] == 0x98AC-0x988E == (0x962C-0x95F0)//2
+    assert known['WeightedLoadConst.SecondRows'] == 0x9904-0x98F6 == (0x964E-0x9632)//2
+    return len(checked)
+
+
+def check_double_reads(original, initial):
+    """Один байт используется как количество с инверсией и как полная добавка."""
+    from skoolkit.simutils import PC
+
+    class Trace(Memory):
+        def __getitem__(self, address):
+            value = super().__getitem__(address)
+            if self.recording and isinstance(address, int) and 0x98F6 <= address < 0x9906:
+                self.reads.append((self.registers[PC], address, value))
+            return value
+
+    ram = Trace(65536)
+    cpu = Simulator(ram)
+    ram.registers = cpu.registers
+    # Исходные четырнадцать кодов FF имеют нулевые количества, выбор груза отключён индексом FFFF.
+    assert original[0x984A] == 0xFF and original[0x98F6:0x9904] == bytes([255])*14
+    base = reference(original, 0xFFFF)[0]
+    groups = []
+    cases = 0
+    for i in range(16):
+        addr = 0x98F6+i
+        codes = [k for k in range(255) if 0x9829 + ((5*k + (k >> 6)) & 255) == addr]
+        weight = original[0x9633+2*i] if i < 14 else 0
+        # При FF в коде скиммера остаётся только первый путь через таблицу количеств.
+        for k in [255] + codes:
+            for byte in range(256):
+                ram[:] = original
+                ram[0x984A], ram[addr] = k, byte
+                ram[0x7FFE:0x8000] = bytes([255,63])
+                cpu.registers[:] = initial
+                cpu.registers[H] = cpu.registers[L] = 255
+                expected = [(0xC8D2, a, ram[a]) for a in range(0x98F6, 0x9904)]
+                if k != 255:
+                    expected.append((0xC8FD, addr, byte))
+                ram.reads, ram.writes = [], []
+                ram.recording = True
+                cpu.run(start=0xC86F, stop=0x3FFF)
+                ram.recording = False
+                assert ram.reads == expected
+                contribution = weight * min(byte, 255-byte)
+                extra = 0 if k == 255 else byte
+                assert cpu.registers[C] == (base + contribution) & 255
+                assert cpu.registers[A] == (base + contribution + extra) & 255
+                if k != 255 and weight == 1 and byte >= 128:
+                    assert cpu.registers[A] == (base - 1) & 255
+                cases += 1
+        if codes:
+            groups.append(dict(offset=i, address=addr, factor=weight, skimmer_codes=codes))
+    assert [g['offset'] for g in groups] == [0,4,5,9,10,14,15]
+    assert cases == (16+19)*256
+    return dict(cases=cases, baseline=base, controlled_skimmer_index=True, groups=groups,
+                weight_and_raw_byte=14*256, raw_byte_only=5*256, without_extra=16*256)
+
+
 def main():
  manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
  sources={e['slot']:(ROOT/(e['path']+'.sectors.bin')).read_bytes() for e in manifest['entries'] if e['slot'] in (4,5)}
@@ -99,7 +189,9 @@ def main():
   assert memory[0x7FFC:0x7FFE]==bytes([255,63])
   assert memory[0x7FFA:0x7FFC]==bytes([0xE5,0xC5])
   wrapper_cases+=1
- report=dict(passed=True,method='original_three_table_weighted_sum_with_selected_row_and_rotated_option',cases=cases,
+ bindings=check_table_bindings(original)
+ double_reads=check_double_reads(original,initial)
+ report=dict(passed=True,table_bindings=bindings,order3=double_reads,method='original_three_table_weighted_sum_with_selected_row_and_rotated_option',cases=cases,
   all_category_bytes=True,all_option_bytes=True,weights_use_complement_not_absolute_value=True,
   wrapper_cases=wrapper_cases,exact_CPU_write_sequence_checked=True,
   direct_own_writes=106,wrapper_own_writes=108,wrapper_consumed_index_word_overwritten_by_CALL=True,

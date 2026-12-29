@@ -44,7 +44,7 @@ Entry:          LD A, #FB
                 RET
 
 
-DecreaseDelay:  LD A, (#60D4)
+DecreaseDelay:  LD A, (FinalFrameState.FrameDelay)
                 OR A
                 RET Z                                                           ; выход, если задержка уже равна нулю, Q не уменьшает её дальше
 
@@ -52,12 +52,12 @@ DecreaseDelay:  LD A, (#60D4)
                 JP Final.ReadSpeedKeys.StoreDelay
 
 
-IncreaseDelay:  LD A, (#60D4)
+IncreaseDelay:  LD A, (FinalFrameState.FrameDelay)
                 CP #64
                 RET Z                                                           ; выход, если задержка уже равна ста, A не увеличивает её дальше
 
                 INC A
-StoreDelay:     LD (#60D4), A
+StoreDelay:     LD (FinalFrameState.FrameDelay), A
                 RET
 
 

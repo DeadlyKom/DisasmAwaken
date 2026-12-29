@@ -33,7 +33,7 @@
 Entry:          DI
                 EX AF, AF'
                 PUSH AF
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
 PagePatch:      LD A, #00
                 OUT (C), A
                 POP AF

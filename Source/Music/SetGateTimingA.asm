@@ -20,12 +20,12 @@
                 ;   нулевые длительности сохраняются без нормализации, достаточные условия неперекрытия не доказывают все варианты наложений
                 ; -----------------------------------------
                 ; обновление двух длительностей и включение отложенной команды
-Entry:          LD (#DE97), A
+Entry:          LD (MusicChannelAState.EnabledTicks), A
                 LD A, (DE)
                 INC DE
-                LD (#DE9F), A
+                LD (MusicChannelAState.DisabledTicks), A
                 LD A, #06
-                LD (#DE90), A
+                LD (MusicChannelAState.GateCommand), A
                 RET
 
 

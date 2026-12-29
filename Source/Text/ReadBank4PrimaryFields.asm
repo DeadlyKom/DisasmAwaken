@@ -33,10 +33,10 @@
 Entry:          CALL Station.SumBank4Index.Entry
                 ; установка числа свойств в альтернативном B
                 EXX
-                LD B, #03
+                LD B, ScriptConst.ShipCount
                 EXX
                 ; выбор адреса за одной записью до таблицы свойств набора
-                LD DE, #CA1C
+                LD DE, ScriptTokens.Ships.Price - FScriptToken
                 ; выбор локального возврата константы 127 для отсутствующей точки
                 LD HL, Text.ReadBank4PrimaryFields.NoSuffix
                 JP Text.ParseFieldSuffix.Entry

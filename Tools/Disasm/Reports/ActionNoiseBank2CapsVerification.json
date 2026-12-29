@@ -1,0 +1,520 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "31b471ead4a41900cdf0baefc8f4b1bb191b21001950b818ac17b0ef03de2124",
+  "profiles": [
+    {
+      "rom": "48.rom",
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "rows": [
+        {
+          "seed": 18,
+          "IY": 43025,
+          "target": 43073,
+          "raster_replaced": false,
+          "flag_before_copy": 0,
+          "mode_before_copy": 0,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 36,
+          "IY": 40450,
+          "target": 40498,
+          "raster_replaced": false,
+          "flag_before_copy": 192,
+          "mode_before_copy": 204,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 40,
+          "IY": 44546,
+          "target": 44594,
+          "raster_replaced": false,
+          "flag_before_copy": 125,
+          "mode_before_copy": 35,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 42,
+          "IY": 35370,
+          "target": 35418,
+          "raster_replaced": true,
+          "flag_before_copy": 16,
+          "mode_before_copy": 87,
+          "reads": 25,
+          "sample_hits": [
+            2,
+            3,
+            12
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 58,
+          "IY": 33322,
+          "target": 33370,
+          "raster_replaced": true,
+          "flag_before_copy": 221,
+          "mode_before_copy": 0,
+          "reads": 26,
+          "sample_hits": [
+            0,
+            3,
+            6
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 63,
+          "IY": 38349,
+          "target": 38397,
+          "raster_replaced": false,
+          "flag_before_copy": 192,
+          "mode_before_copy": 128,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 74,
+          "IY": 35370,
+          "target": 35418,
+          "raster_replaced": true,
+          "flag_before_copy": 7,
+          "mode_before_copy": 35,
+          "reads": 25,
+          "sample_hits": [
+            2,
+            3,
+            12
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 82,
+          "IY": 35642,
+          "target": 35690,
+          "raster_replaced": true,
+          "flag_before_copy": 254,
+          "mode_before_copy": 3,
+          "reads": 36,
+          "sample_hits": [
+            2,
+            9,
+            12
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 84,
+          "IY": 37468,
+          "target": 37516,
+          "raster_replaced": false,
+          "flag_before_copy": 6,
+          "mode_before_copy": 6,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 91,
+          "IY": 38653,
+          "target": 38701,
+          "raster_replaced": false,
+          "flag_before_copy": 31,
+          "mode_before_copy": 8,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 110,
+          "IY": 36897,
+          "target": 36945,
+          "raster_replaced": false,
+          "flag_before_copy": 0,
+          "mode_before_copy": 0,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 113,
+          "IY": 46541,
+          "target": 46589,
+          "raster_replaced": false,
+          "flag_before_copy": 131,
+          "mode_before_copy": 174,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 121,
+          "IY": 35419,
+          "target": 35467,
+          "raster_replaced": true,
+          "flag_before_copy": 255,
+          "mode_before_copy": 253,
+          "reads": 26,
+          "sample_hits": [
+            0,
+            3,
+            6
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 138,
+          "IY": 33314,
+          "target": 33362,
+          "raster_replaced": true,
+          "flag_before_copy": 215,
+          "mode_before_copy": 179,
+          "reads": 33,
+          "sample_hits": [
+            132,
+            141,
+            142
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 149,
+          "IY": 42795,
+          "target": 42843,
+          "raster_replaced": false,
+          "flag_before_copy": 0,
+          "mode_before_copy": 0,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 189,
+          "IY": 45659,
+          "target": 45707,
+          "raster_replaced": false,
+          "flag_before_copy": 144,
+          "mode_before_copy": 13,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 194,
+          "IY": 46155,
+          "target": 46203,
+          "raster_replaced": false,
+          "flag_before_copy": 128,
+          "mode_before_copy": 72,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 224,
+          "IY": 48171,
+          "target": 48219,
+          "raster_replaced": false,
+          "flag_before_copy": 58,
+          "mode_before_copy": 6,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 227,
+          "IY": 43002,
+          "target": 43050,
+          "raster_replaced": false,
+          "flag_before_copy": 0,
+          "mode_before_copy": 0,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 244,
+          "IY": 46147,
+          "target": 46195,
+          "raster_replaced": false,
+          "flag_before_copy": 132,
+          "mode_before_copy": 142,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        }
+      ],
+      "cases": 2560,
+      "reads": 171,
+      "controls": 14
+    },
+    {
+      "rom": "128-1.rom",
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "rows": [
+        {
+          "seed": 18,
+          "IY": 43025,
+          "target": 43073,
+          "raster_replaced": false,
+          "flag_before_copy": 0,
+          "mode_before_copy": 0,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 36,
+          "IY": 40450,
+          "target": 40498,
+          "raster_replaced": false,
+          "flag_before_copy": 192,
+          "mode_before_copy": 204,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 40,
+          "IY": 44546,
+          "target": 44594,
+          "raster_replaced": false,
+          "flag_before_copy": 125,
+          "mode_before_copy": 35,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 42,
+          "IY": 35370,
+          "target": 35418,
+          "raster_replaced": true,
+          "flag_before_copy": 16,
+          "mode_before_copy": 87,
+          "reads": 25,
+          "sample_hits": [
+            2,
+            3,
+            12
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 58,
+          "IY": 33322,
+          "target": 33370,
+          "raster_replaced": true,
+          "flag_before_copy": 221,
+          "mode_before_copy": 0,
+          "reads": 26,
+          "sample_hits": [
+            0,
+            3,
+            6
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 63,
+          "IY": 38349,
+          "target": 38397,
+          "raster_replaced": false,
+          "flag_before_copy": 192,
+          "mode_before_copy": 128,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 74,
+          "IY": 35370,
+          "target": 35418,
+          "raster_replaced": true,
+          "flag_before_copy": 7,
+          "mode_before_copy": 35,
+          "reads": 25,
+          "sample_hits": [
+            2,
+            3,
+            12
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 82,
+          "IY": 35642,
+          "target": 35690,
+          "raster_replaced": true,
+          "flag_before_copy": 254,
+          "mode_before_copy": 3,
+          "reads": 36,
+          "sample_hits": [
+            2,
+            9,
+            12
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 84,
+          "IY": 37468,
+          "target": 37516,
+          "raster_replaced": false,
+          "flag_before_copy": 6,
+          "mode_before_copy": 6,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 91,
+          "IY": 38653,
+          "target": 38701,
+          "raster_replaced": false,
+          "flag_before_copy": 31,
+          "mode_before_copy": 8,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 110,
+          "IY": 36897,
+          "target": 36945,
+          "raster_replaced": false,
+          "flag_before_copy": 0,
+          "mode_before_copy": 0,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 113,
+          "IY": 46541,
+          "target": 46589,
+          "raster_replaced": false,
+          "flag_before_copy": 131,
+          "mode_before_copy": 174,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 121,
+          "IY": 35419,
+          "target": 35467,
+          "raster_replaced": true,
+          "flag_before_copy": 255,
+          "mode_before_copy": 253,
+          "reads": 26,
+          "sample_hits": [
+            0,
+            3,
+            6
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 138,
+          "IY": 33314,
+          "target": 33362,
+          "raster_replaced": true,
+          "flag_before_copy": 215,
+          "mode_before_copy": 179,
+          "reads": 33,
+          "sample_hits": [
+            132,
+            141,
+            142
+          ],
+          "control_outside_raster": false
+        },
+        {
+          "seed": 149,
+          "IY": 42795,
+          "target": 42843,
+          "raster_replaced": false,
+          "flag_before_copy": 0,
+          "mode_before_copy": 0,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 189,
+          "IY": 45659,
+          "target": 45707,
+          "raster_replaced": false,
+          "flag_before_copy": 144,
+          "mode_before_copy": 13,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 194,
+          "IY": 46155,
+          "target": 46203,
+          "raster_replaced": false,
+          "flag_before_copy": 128,
+          "mode_before_copy": 72,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 224,
+          "IY": 48171,
+          "target": 48219,
+          "raster_replaced": false,
+          "flag_before_copy": 58,
+          "mode_before_copy": 6,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 227,
+          "IY": 43002,
+          "target": 43050,
+          "raster_replaced": false,
+          "flag_before_copy": 0,
+          "mode_before_copy": 0,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        },
+        {
+          "seed": 244,
+          "IY": 46147,
+          "target": 46195,
+          "raster_replaced": false,
+          "flag_before_copy": 132,
+          "mode_before_copy": 142,
+          "reads": 0,
+          "sample_hits": [],
+          "control_outside_raster": true
+        }
+      ],
+      "cases": 2560,
+      "reads": 171,
+      "controls": 14
+    }
+  ],
+  "input_key": "A",
+  "first_and_second_refresh_values_prepared": true,
+  "original_high_bit_preserved_between_frames": true,
+  "consecutive_R_sequence_proved": false,
+  "ordinary_game_reachability_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

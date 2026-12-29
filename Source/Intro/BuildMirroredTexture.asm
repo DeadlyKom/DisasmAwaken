@@ -35,7 +35,7 @@ Entry:          EI
                 LD (IntroState.LookupHLAlt), A
                 LD (IntroState.LookupDEAlt), A
                 LD H, #64
-                LD DE, #9400
+                LD DE, IntroLookupConst.FirstPhase
                 LD C, #03
                 CALL Intro.BuildPhaseTable.Entry
                 CALL Intro.BuildPhaseTable.Entry
@@ -45,8 +45,8 @@ Entry:          EI
                 CALL Intro.RenderLookupTexture.Entry
                 EI
                 ; выбор центральных 32 колонок и 32 строк, адрес #80D0 соответствует строке 3 и колонке 16.
-                LD HL, #80D0
-                LD DE, #8000
+                LD HL, IntroLookupConst.MirrorSource
+                LD DE, IntroLookupConst.TextureBase
                 LD IXL, #20
 MirrorRow:      LD BC, #0020
                 PUSH BC
@@ -73,8 +73,8 @@ MirrorPixel:    LD A, (HL)
 
 
                 ; отражение первых 2048 байтов в обратном порядке во вторую половину.
-                LD HL, #87FF
-                LD DE, #8800
+                LD HL, IntroLookupConst.MirrorHalf - 1
+                LD DE, IntroLookupConst.MirrorHalf
                 LD BC, #0800
 MirrorHalf:     LD A, (HL)
                 LD (DE), A
@@ -88,8 +88,8 @@ MirrorHalf:     LD A, (HL)
 
                 LD A, #14
                 CALL Intro.SelectMemoryPage.Entry
-                LD HL, #8000
-                LD DE, #C000
+                LD HL, IntroLookupConst.TextureBase
+                LD DE, ScreenUpdateConst.BankWindow
                 LD BC, #1000
                 LDIR
                 JP Intro.SelectIntroPage.Entry

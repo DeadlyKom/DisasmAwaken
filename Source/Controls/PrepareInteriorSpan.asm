@@ -28,8 +28,8 @@ Entry:          LD A, (ControlsInteriorRowsState.Mode)
                 AND A
                 ; вычисление младшего адреса первого внутреннего столбца из адреса строки
                 LD A, L
-                AND #E0
-                OR #01
+                AND InteriorRows.RowLowMask
+                OR InteriorRows.FirstColumn
                 LD E, A
                 ; подготовка полных масок C=FF и B=0 для отсутствующего правого ограничителя
                 LD C, #FF
@@ -40,19 +40,19 @@ Entry:          LD A, (ControlsInteriorRowsState.Mode)
                 ; заливка строк вверх или вниз с изменением предела и кода перехода
                 ; -----------------------------------------
                 ; выбор RowStep=-32 для движения к предыдущей строке
-FillRowsUp:     LD HL, #FFE0
+FillRowsUp:     LD HL, -ScreenConst.ByteColumns
                 ; обновление существующего операнда RowStep
                 LD (ControlsInteriorRowsState.RowStep), HL
                 ; подготовка двух байтов границы, LOW=80 для CP, HIGH=38 как код JR C
-                LD HL, #3880
+                LD HL, 256 * InteriorRows.ExitAbove + HIGH(FlightViewport.Base)
                 JR Controls.PrepareInteriorSpan.PrepareRows
 
                 ; выбор RowStep=32 для движения к следующей строке
-FillRowsDown:   LD HL, #0020
+FillRowsDown:   LD HL, ScreenConst.ByteColumns
                 ; обновление существующего операнда RowStep
                 LD (ControlsInteriorRowsState.RowStep), HL
                 ; подготовка двух байтов границы, LOW=8C для CP, HIGH=30 как код JR NC
-                LD HL, #308C
+                LD HL, 256 * InteriorRows.ExitBelow + HIGH(ActionWorkBufferConst.BufferEnd)
                 ; обновление BoundaryLimit и самого кода BoundaryBranch одним словом
 PrepareRows:    LD (ControlsInteriorRowsState.BoundaryLimit), HL
                 ; сохранение DE и номера строки с F от AND Mode в шестибайтовой рамке
@@ -60,13 +60,13 @@ PrepareRows:    LD (ControlsInteriorRowsState.BoundaryLimit), HL
                 PUSH AF
                 ; вычисление адреса правого крайнего столбца как 8000+32*A+31
                 LD L, A
-                LD H, #04
+                LD H, InteriorRows.RowBaseHigh
                 ADD HL, HL
                 ADD HL, HL
                 ADD HL, HL
                 ADD HL, HL
                 ADD HL, HL
-                LD DE, #001F
+                LD DE, ScreenConst.ColumnMask
                 ADD HL, DE
                 ; сохранение количества строк B и заменённого номером строки C
                 PUSH BC
@@ -75,7 +75,8 @@ PrepareRows:    LD (ControlsInteriorRowsState.BoundaryLimit), HL
                 INC B
                 JR Z, Controls.PrepareInteriorSpan.RestoreFrame                 ; переход, если количество строк B равно нулю, восстановить рамку в RestoreFrame
 
-                LD DE, #0020
+                assert $ + 1 == ControlsInteriorRowsState.RowStep
+                LD DE, ScreenConst.ByteColumns
                 ; сохранение правого столбца в C и выбор рисунка строки из IXL
 FillRow:        LD C, L
                 LD A, IXL
@@ -149,7 +150,9 @@ FillRow:        LD C, L
                 LD IXL, A
                 ; проверка выхода за край растра, BoundaryLimit и BoundaryBranch изменены направлением
                 LD A, H
+                assert $ + 1 == ControlsInteriorRowsState.BoundaryLimit
                 CP #00
+                assert $ == ControlsInteriorRowsState.BoundaryBranch
                 JR NC, Controls.PrepareInteriorSpan.RestoreFrame                ; переход, если достигнут край, после настройки вверх условие H<80, вниз условие H>=8C
 
                 ; проверка оставшегося количества строк после прохода, не пересёкшего край

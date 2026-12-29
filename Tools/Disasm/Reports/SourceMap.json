@@ -5330,8 +5330,8 @@
     "slot": 4,
     "offset": 32339,
     "length": 60,
-    "kind": "binary_resource",
-    "path": "Source/Station/Resources/SaveSlotLabels.bin",
+    "kind": "typed_data",
+    "path": "Source/Station/Data/SaveSlotLabels.asm",
     "origin": 56915,
     "format": "CP866_PANEL_TEXT_CR",
     "sha256": "fdb09b290a11f49112bb120d557910f2bd3e22147e61b4fd9b8dc786a8fdf4a3"
@@ -5340,8 +5340,8 @@
     "slot": 4,
     "offset": 32399,
     "length": 60,
-    "kind": "binary_resource",
-    "path": "Source/Station/Resources/LoadSlotLabels.bin",
+    "kind": "typed_data",
+    "path": "Source/Station/Data/LoadSlotLabels.asm",
     "origin": 56975,
     "format": "CP866_PANEL_TEXT_CR",
     "sha256": "38c03bd1e32cee633f71d5dfe52d627136da5e8061a50e1568971b74620c1642"
@@ -5616,19 +5616,19 @@
   {
     "slot": 4,
     "offset": 38110,
-    "length": 1402,
+    "length": 1452,
     "path": "Source/Station/Resources/InitialConditionalLongDrawListTail.bin",
-    "sha256": "77237783af0722de8e51ce36355ab6968c54bef172c1c4b6f4fb530861021183",
+    "sha256": "6013c9170030c639b5465ea1e72f12c4e045fdb481d07f964c37e5fe44ecb355",
     "kind": "binary_resource",
     "origin": 62686,
     "format": "INITIAL_STATION_CONDITIONAL_LONG_DRAW_LIST_TAIL"
   },
   {
     "slot": 4,
-    "offset": 39512,
-    "length": 1448,
-    "path": "Source/Resources/04_STATIONF/Unclassified9A58_A000.bin",
-    "sha256": "95438055654ed142a4bfe12fe65ff5fa5bdcb318fe4ae29bc1ec2a58366fedc6",
+    "offset": 39562,
+    "length": 1398,
+    "path": "Source/Resources/04_STATIONF/Unclassified9A8A_A000.bin",
+    "sha256": "3306125429c2835d7aec804960ccbe86a0d5b88780344d41070708c86b37f1fb",
     "kind": "unclassified",
     "origin": null
   },
@@ -8530,7 +8530,7 @@
     "offset": 3427,
     "length": 48,
     "kind": "typed_data",
-    "path": "Source/Map/Resources/VariantStored.asm",
+    "path": "Source/Map/Resources/VariantRoute.asm",
     "origin": 52579,
     "sha256": "fe1ce20406ac28718f6e830bc1820e23aa5ccaf6afe02b85bb5c8b5fc955c8a8"
   },
@@ -18029,11 +18029,21 @@
   {
     "slot": 17,
     "offset": 40831,
-    "length": 95,
-    "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-    "sha256": "8542681424ecba28d65569c3be0d3962837fdf9d6cb770620108a86cf9e8d75f",
+    "length": 1,
+    "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
     "kind": "unclassified",
     "origin": null
+  },
+  {
+    "slot": 17,
+    "offset": 40832,
+    "length": 94,
+    "path": "Source/Action/Resources/InitialVertexDecrementLow.bin",
+    "sha256": "d37ed83de65b33e0a0d73e0fe3045ec685df14c0342d21c476910211a95b8c46",
+    "kind": "binary_resource",
+    "origin": 65408,
+    "format": "INITIAL_ACTION_VERTEX_DECREMENT"
   },
   {
     "slot": 17,
@@ -18048,17 +18058,11 @@
     "slot": 17,
     "offset": 40928,
     "length": 32,
-    "kind": "binary_resource",
-    "path": "Source/Action/Data/UnusedFinalTail.bin",
-    "origin": null,
+    "path": "Source/Action/Resources/InitialVertexDecrementHigh.bin",
     "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
-    "format": "UNUSED_ACTION_FINAL_TAIL",
-    "usage_status": "unused_in_verified_current_version_profiles",
-    "classification_basis": "user_accepted_classification_after_registered_code_ROM_and_flight_checks",
-    "classification_scope": "registered_absolute_operands_noise_ROM_IRQ_and_recorded_render_flight_profiles",
-    "historical_purpose_established": false,
-    "global_unusedness_proved": false,
-    "reference_report": "Tools/Disasm/Reports/ActionFinalTailInspection.json"
+    "kind": "binary_resource",
+    "origin": 65504,
+    "format": "INITIAL_ACTION_VERTEX_DECREMENT"
   },
   {
     "slot": 18,

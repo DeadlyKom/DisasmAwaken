@@ -63,7 +63,7 @@ Entry:          EXX
                 ; подготовка старших байтов портов выбора и данных AY
                 LD DE, #FFBF
                 ; выбор порта FFFD и начала четырнадцатибайтового буфера AY
-                LD BC, #FFFD
+                LD BC, Hardware.AySelect
                 LD HL, MusicAyState.Registers
                 ; последовательный вывод тональных регистров AY0..5, OUTI использует зеркало BEFD
                 OUT (C), L

@@ -38,7 +38,7 @@ Entry:          LD A, #6F
                 LD HL, IntroAlternatingLookup.P00
                 CALL Intro.BuildTextureLookup.Entry
                 ; подготовка приёмника в фиксированном банке 2 и источника из построенной таблицы
-                LD DE, #8000
+                LD DE, IntroLookupConst.TextureBase
                 LD H, #A0
                 ; начало страницы источника, младший байт приёмника обнулён при входе или завершении предыдущей строки
 BeginRow:       LD L, #00

@@ -1,5 +1,75 @@
 {
   "passed": true,
+  "root_reads": {
+    "ordered_nonzero_pairs": 51719,
+    "maximum_total": 65533,
+    "distinct_quotients": 6945,
+    "greatest_quotient": 7281,
+    "pairs_at_maximum": [
+      [
+        39,
+        253
+      ],
+      [
+        45,
+        252
+      ],
+      [
+        142,
+        213
+      ],
+      [
+        179,
+        183
+      ],
+      [
+        183,
+        179
+      ],
+      [
+        213,
+        142
+      ],
+      [
+        252,
+        45
+      ],
+      [
+        253,
+        39
+      ]
+    ],
+    "missing_quotients": 337,
+    "first_missing": 166,
+    "calls": 103466,
+    "short_calls": 3714,
+    "read_indices": [
+      1,
+      28
+    ],
+    "direct_seed_reads": 0,
+    "observed_addresses": 84,
+    "pages": [
+      {
+        "pc": 59455,
+        "first": 60161,
+        "last": 60188,
+        "reads": 99752
+      },
+      {
+        "pc": 59468,
+        "first": 60417,
+        "last": 60444,
+        "reads": 99752
+      },
+      {
+        "pc": 59470,
+        "first": 60673,
+        "last": 60700,
+        "reads": 99752
+      }
+    ]
+  },
   "cases": 131272,
   "overflow_returns": 27802,
   "zero_returns": 4,

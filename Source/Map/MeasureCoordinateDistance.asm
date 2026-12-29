@@ -149,6 +149,7 @@ CheckCoincident:LD A, L
                 CALL Map.DivideSigned32To16.Entry
                 EX DE, HL
                 ; расчёт корня частного, доказанный вход не превышает 7281
+                ; [достижимые строки таблиц](../../Docs/CoordinateDistance.md#какие-строки-читает-карта), максимальный индекс #1C
                 CALL Map.SeededSqrt16.Entry
                 ; проверка нулевого корня при заведомо несовпадающих точках
                 OR A

@@ -171,6 +171,9 @@ Aux09:          FMapCoordinateKey {
                 ; переносимая группа MapAuxiliaryCodes
                 ; [исходные коды и восстановление](../../../Docs/AuxiliaryMapPoints.md#дисковые-коды-action-и-чтения-по-тем-же-адресам), в проверенном полёте сюда возвращаются коды станции
                 assert $ == #9D25
+                ; первый код списка входит в старшее слово второй компоненты вектора 42, заём может завершить обход карты
+                ; [проверка пересечения полей](../../../Docs/ActionNewsOrdersAndJumpCost.md#обход-перенесённого-состояния)
+                ; [перенос Z42, X43 и Y43 в коды карты](../../../Docs/AuxiliaryMapPoints.md#одиннадцатый-ключ-после-движения-и-стыковки)
 Codes00:        FMapMarkerCodes {
                     #01,                                                        ; ActiveCode, исходное значение ACTION
                     #00,                                                        ; CompletionCode, исходное значение ACTION
@@ -218,6 +221,8 @@ PointerLeft:    FKeyBinding {
                     #DF,                                                        ; RowMask, исходное значение ACTION
                     #02                                                         ; KeyMask, исходное значение ACTION
                 }
+                ; при обходе 45 векторов младший байт глубины последнего попадает в KeyMask и возвращается по #99BD
+                ; [влияние на опрос клавиатуры](../../../Docs/MissionOffer.md#изменение-награды-и-выбор-кнопки-после-полёта)
 PointerRight:   FKeyBinding {
                     #DF,                                                        ; RowMask, исходное значение ACTION
                     #01                                                         ; KeyMask, исходное значение ACTION

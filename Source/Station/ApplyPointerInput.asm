@@ -93,17 +93,19 @@ Entry:          LD E, A
                 RES 5, E
                 RES 6, E
                 ; расчёт адреса двухбайтового указателя направления по смещению текущей выборки
+                ; биты 6 и 7 исходной выборки переходят в биты 7 и 0 смещения после семи вращений
+                ; [границы таблицы и смежные команды](../../Docs/PointerInputs.md#полный-байт-джойстика)
                 LD HL, PointerDirections.None
                 ADD HL, DE
                 LD A, (HL)
                 INC HL
                 LD H, (HL)
                 LD L, A
-                LD DE, #66D3
+                LD DE, Station.CommitPointerInput.Entry
                 ; создание возврата CommitPointerInput поверх исходного адреса вызова
                 PUSH DE
                 ; чтение текущих координат перед выбранным обработчиком шага
-                LD BC, (#6307)
+                LD BC, (StationState.PointerXY)
                 ; чтение изменяемого шага, StartStation записывает 2
                 LD E, #01
                 ; чтение изменяемого предела Y, StartStation записывает 191

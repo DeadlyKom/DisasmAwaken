@@ -12,6 +12,16 @@ TABLES=(
  ('PreviewModelPointers','Source/D3D/Data/PreviewModelPointers.asm',0x1000,0x102C,'FPreviewModelPointers',POINTER_FIELDS,MODEL_NAMES))
 
 
+# заголовки физических групп в порядке строк DATA3D, у Карэна обе ссылки на Доминион
+MODEL_HEADERS = {
+ 'PreviewModelDominion.Header':0xF163, 'PreviewModelSofist.Header':0xF2C0,
+ 'PreviewModelMemfis.Header':0xF0F6, 'PreviewModelFirs.Header':0xF271,
+ 'PreviewModelOrsan.Header':0xF056, 'PreviewModelBaros.Header':0xF1F6,
+ 'PreviewModelFervest.Header':0xF4D1, 'PreviewModelKridon.Header':0xF33F,
+ 'PreviewModelProtos.Header':0xF467, 'PreviewModelAlgol.Header':0xF3AB,
+}
+
+
 def parse(text,table,origin=0xC000):
  module,path,start,end,structure,fields,names=table
  clean='\n'.join(line.split(';',1)[0] for line in text.splitlines())
@@ -19,7 +29,13 @@ def parse(text,table,origin=0xC000):
  if len(records)!=len(names):raise ValueError('Изменилось число записей '+module)
  for index,((label,arguments),expected_label) in enumerate(zip(records,names)):
   if label!=expected_label:raise ValueError('Изменился порядок записей '+module)
-  values=[int(v.strip().replace('#','0x'),0) for v in arguments.split(',')]
+  if module == 'PreviewModelPointers':
+   wanted = 'PreviewModel' + ('Dominion' if label == 'Karen' else label) + '.Header'
+   refs = [arg.strip() for arg in arguments.split(',')]
+   if refs != [wanted, wanted]:raise ValueError('Неверное назначение пары моделей '+label)
+   values=[MODEL_HEADERS[k] for k in refs]
+  else:
+   values=[int(v.strip().replace('#','0x'),0) for v in arguments.split(',')]
   if len(values)!=len(fields):raise ValueError('Изменилось число полей '+structure)
   address=origin+start+size*index;symbols[module+'.'+label]=address;offset=0
   for (field,width,_),value in zip(fields,values):
@@ -30,12 +46,16 @@ def parse(text,table,origin=0xC000):
 
 def render(source,table,origin=0xC000):
  module,path,start,end,structure,fields,names=table;size=sum(width for _,width,_ in fields)
- lines=['                module '+module,'                ; Документация [подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)','                assert $ == #'+format(origin+start,'04X')]
+ lines=['                module '+module,'                ; документация [подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)','                assert $ == #'+format(origin+start,'04X')]
  for index,label in enumerate(names):
   blob=source[start+index*size:start+(index+1)*size];offset=0;lines+=['                ; -----------------------------------------','                ; исходная физическая запись '+label,(label+':').ljust(16)+structure+' {']
   for j,(field,width,meaning) in enumerate(fields):
    value=int.from_bytes(blob[offset:offset+width],'little');offset+=width
-   line=' '*16+'    #'+format(value,'02X' if width==1 else '04X')+(',' if j+1<len(fields) else '')
+   if module == 'PreviewModelPointers':
+    target=next(name for name,address in MODEL_HEADERS.items() if address==value)
+   else:
+    target='#'+format(value,'02X' if width==1 else '04X')
+   line=' '*20+target+(',' if j+1<len(fields) else '')
    lines.append(line.ljust(80)+'; '+field+', '+meaning)
   lines.append('                }')
  lines+=['                assert $ == #'+format(origin+end,'04X'),'                endmodule'];text='\n'.join(lines)+'\n';raw,labels=parse(text,table,origin);assert raw==source[start:end]

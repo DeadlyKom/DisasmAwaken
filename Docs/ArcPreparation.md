@@ -24,8 +24,8 @@ MapArcState — адресные имена существующих рабоч�
 [LoadClippedArcInputs](../Source/Map/LoadClippedArcInputs.asm), E299, загружает BC из OffsetY, OffsetX и сохраняет основные HL, DE. C' получает отрицательную байтовую сумму ReferenceX+OffsetX, E' получает StartY из DFB3. A=StartY, но F остаётся от NEG этой суммы. Остальные альтернативные и индексные регистры не меняются. Вычисление StartY и выбор начальной точки рекурсии описаны в [ArcDispatcher](ArcDispatcher.md).
 
 Соседний вход E289 загружает те же смещения, но вычисляет C' как разность
-HalfXLimit и OffsetX. Проверены все пары байтов, штатная вызывающая ветвь
-пока неизвестна. [Отдельный договор](ArcHalfLimitInputs.md).
+HalfXLimit и OffsetX. Все четыре прямых вызова этой группы из диспетчера
+идут по E299. [Сравнение двух формул](ArcHalfLimitInputs.md#чем-отличаются-две-подготовки).
 
 [Пара проходов E228](../Source/Map/DrawClippedArcPair.asm) и [растровое ядро E2AB](../Source/Map/RasterizeArcEdges.asm) описаны с рабочими контрактами и пределами моделей в [ArcKernel](ArcKernel.md). Все исходные переходы, общие хвосты и стековые действия сохранены.
 

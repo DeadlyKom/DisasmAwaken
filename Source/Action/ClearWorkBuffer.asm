@@ -58,6 +58,7 @@ WriteBlock:     PUSH HL
                 ; -----------------------------------------
                 ; восстановление CPU-возврата
                 ; возврат исходного SP из изменяемого операнда перед RET.
+                assert $ + 1 == ActionWorkBufferState.SavedSP
 RestoreStack:   LD SP, #0000
                 RET
 

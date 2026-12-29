@@ -60,7 +60,7 @@ BuildSection:   EX AF, AF'
                 RET
 
                 ; начало верхнего прохода от нижней границы растра.
-StartAtBottom:  LD A, #5F
+StartAtBottom:  LD A, ActionWorkBufferConst.BlockCount - 1
                 CALL Controls.FillInteriorRowsUp.Entry
                 ; подготовка остаточной верхней половины после полосы.
                 CALL Controls.LoadCircleClipState.Entry

@@ -1,8 +1,8 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "020e1cf22ca46b026bd6bfa2273736fda918fa3ce10fa0a47cfbb30bd203f560",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "2f6930c57050ee3faa5372b818d229d06c523f097d1b527a805f9cfe16fd6991",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "function_instructions_checked": 192,
   "draw_entry": 49786,
   "abstract_branch_paths": 729,
@@ -488,7 +488,7 @@
     ],
     "read_address": 56889,
     "registered_code_writes": [],
-    "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "modified_code_sha256": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
     "no_registered_direct_edge_bypasses_HL_load": true,
     "assumptions": [
       "original blocks and normal Case entries before their HL loads",
@@ -4220,7 +4220,7 @@
   },
   "explicit_indirect_read_frontier": {
     "method": "original_registered_Map_explicit_register_indirect_RAM_read_census",
-    "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
     "original_instructions_physically_checked": 4636,
     "read_positions": 281,
     "conditionally_classified_positions": 281,
@@ -9288,7 +9288,7 @@
     "dependency_reports": {
       "visible": {
         "report": "Tools/Disasm/Reports/NearestVisiblePointEmptyRomVerification.json",
-        "report_sha256": "489277d44036730ff10ac1aee18dd294f4ed1fae827bb7a90f2287a18db00a1f",
+        "report_sha256": "9e1265110b22d0f14812c7746aae11a526e51d28470e4cdb6596eb7402a2d0ec",
         "source_script_sha256": "99535ac0b8d2f1edd60baf850e33deeb6eaa979e5aa9396bfcade81b2549a89d",
         "assumptions": [
           "original BuildVisibleMapPoints contract and source-sector SP progression",
@@ -9301,7 +9301,7 @@
       },
       "variant": {
         "report": "Tools/Disasm/Reports/NearestMapVariantVerification.json",
-        "report_sha256": "056a58aa78904ff3ad52388fd8e4c62d79c1e67753640f05cb66f6dac540c807",
+        "report_sha256": "519bd6e04b724b48a122b3638297c927fe28b12fc5fdea139414134f64b33b1d",
         "source_script_sha256": "1ec28372c3ba7dd583f6fe4fbf4caf9af3d40b18c17af02ec8d35016f4dfb676",
         "assumptions": [
           "original cursor initializers and only the six registered wrapper writers",

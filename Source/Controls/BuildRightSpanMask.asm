@@ -50,7 +50,7 @@ Entry:          PUSH AF
                 NEG
                 LD C, A
                 ; чтение D18C с последующим перезаписыванием его флагов циклом маски
-                LD A, (#D18C)
+                LD A, (ControlsCircleWork.Value.Mode)
                 AND A
                 LD A, C
                 LD C, #00

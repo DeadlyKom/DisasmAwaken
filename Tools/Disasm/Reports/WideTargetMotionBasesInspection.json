@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "producer_sha256": "f2ca239942e57ae50b51d628a378ec22e3cc2e108b035985c7729d8ceadf36fd",
+  "producer_sha256": "065bb8faf2aac20d436ce920c2cacece710f2692beb74f319f94c177cfa85244",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "indexed_census_sha256": "7687b915224851c3dc670ffc5670121deb3ab9b09bc4c6dc4b6338a96dd09b36",
-  "count_domain_report_sha256": "1f3a0936c1060265e2ab356cca83f51dcdb6725a44a5ec96baba95adc84ec00a",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "indexed_census_sha256": "dc87a60ac4f62df23270c37769a3150a8b979f9b91f18c46ef8132740e0475cd",
+  "count_domain_report_sha256": "7f42529e4eb2f10c46b9f3120e1096796dc58446f4a7b63ea39dc909e78fa68e",
   "checked_original_instructions": 90,
   "indexed_store_positions": [
     {
@@ -4183,7 +4183,7 @@
   "first_numerical_alias_count": 128,
   "first_numerical_alias_address": 41254,
   "retained_conditional_count_writer": {
-    "report_sha256": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+    "report_sha256": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea",
     "PC": 31584,
     "destination": 26763,
     "physical_bank": 5,
@@ -4191,12 +4191,12 @@
     "radar_profiles": 16,
     "reaches_first_numerical_alias_threshold": true,
     "continuous_execution_from_this_write_to_motion_store_proved_under_prepared_context": true,
-    "continuation_report_sha256": "5a76a7e3930e9b82d878225c6449417894a5a9a4baddaf8dd4a32e0889e85b77",
+    "continuation_report_sha256": "9090b4d86be618e63431252164b90e3d11b21345b89488d4ca82fa93214a13e3",
     "normal_game_reachability_proved": false,
     "CPU_model_reexecuted_here": false
   },
   "assumptions": [
-    "Entry through MoveWideVectors, original loop instructions and branch targets",
+    "Entry through MoveWideList, original loop instructions and branch targets",
     "688B retains a result of the proven BuildSeededIndices/BuildParameterTables chain",
     "Accessible stack does not overlap code/state, no IRQ or reentrant AF/AF-prime corruption"
   ],

@@ -2,10 +2,10 @@
   "passed": true,
   "producer_sha256": "d42a270fc2390559c8360ae789a608e3b524e9e1dde8169408d548dcea77cb8d",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
-  "indexed_census_sha256": "7687b915224851c3dc670ffc5670121deb3ab9b09bc4c6dc4b6338a96dd09b36",
-  "frame_report_sha256": "354d34b0a0f9c28d418f8c871a2ad8305c4a522906d9ede0eccc82400857551a",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "indexed_census_sha256": "dc87a60ac4f62df23270c37769a3150a8b979f9b91f18c46ef8132740e0475cd",
+  "frame_report_sha256": "801b16f58a0065cd827fa6d3c2503bbb1681f7afec40fa99f0996aa16a4d31f1",
   "checked_original_instructions": 622,
   "normal_roots": [
     {

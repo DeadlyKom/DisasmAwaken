@@ -2,18 +2,18 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "inputs": {
-    "OpenFieldReferencesInspection.json": "d4d01e504667456352e9232c1393701b310239bfbaa0e57c31460a1d4bea919e",
-    "OpenFieldFlightVerification.json": "b91f026ec0a01cbbb6c80ac20753577e4f779aa44063cd4a8f2e68f0b8844fec",
-    "OpenFieldStationVerification.json": "b45d2f8a316dccdde2d3d19083f4627fde7847a8283452daa99a8f658df7f351",
-    "OpenFieldEngineVerification.json": "f8fc52cb7f2355e73dca96f0776b8dd1d97b298bb280ad786c2abd269f781b30"
+    "OpenFieldReferencesInspection.json": "a1736104dcf5435ecd8ebbcd8829b8affba9db3c4b99915b5292871b0fc8d564",
+    "OpenFieldFlightVerification.json": "fad8d393ae555b8af41736c50617469ceced7fb167e29ff54db4474692e94c2c",
+    "OpenFieldStationVerification.json": "e5c2c76723154e341608031a559806431926a4f86d0b01cb0268ff3d064ad917",
+    "OpenFieldEngineVerification.json": "f5cfa71358df41ad39ac5c4a19b4672026541b2e89e217094ea464f9d03e1e3c"
   },
   "source_sha256": "e765b9bc6ff3c0a59e6a0e3856cda4ff7a843de532393493b1e9e05805361f0a",
-  "unique_fields": 80,
-  "structures": 14,
+  "unique_fields": 76,
+  "structures": 13,
   "profiles": {
     "Flight": {
-      "fields": 70,
-      "bindings": 858,
+      "fields": 68,
+      "bindings": 842,
       "original_bytes": 864,
       "watched_bytes": 864,
       "reads": 773,
@@ -21,20 +21,20 @@
       "observed_references": {
         "read_fields": 2,
         "written_fields": 3,
-        "untouched_fields": 67
+        "untouched_fields": 65
       }
     },
     "Station": {
-      "fields": 34,
-      "bindings": 215,
-      "original_bytes": 219,
-      "watched_bytes": 219,
+      "fields": 32,
+      "bindings": 119,
+      "original_bytes": 123,
+      "watched_bytes": 123,
       "reads": 1067,
       "writes": 24,
       "observed_references": {
         "read_fields": 10,
         "written_fields": 1,
-        "untouched_fields": 24
+        "untouched_fields": 22
       }
     },
     "Engine": {
@@ -57,12 +57,12 @@
     }
   },
   "profile_overlap": {
-    "Flight": 46,
+    "Flight": 44,
     "Flight+Station": 24,
-    "Station": 10
+    "Station": 8
   },
   "categories": {
-    "no_access_observed": 67,
+    "no_access_observed": 63,
     "read_write": 3,
     "write_only": 1,
     "read_only": 9
@@ -75,7 +75,7 @@
       "read_only": 0
     },
     "without_named_reference": {
-      "no_access_observed": 67,
+      "no_access_observed": 63,
       "read_write": 0,
       "write_only": 0,
       "read_only": 9
@@ -363,7 +363,7 @@
     },
     {
       "field": "FActionRecord.LinkFlags",
-      "named_references": 18,
+      "named_references": 19,
       "observed": "read_write",
       "read_write_by_profile": {
         "Flight": [
@@ -915,28 +915,6 @@
       }
     },
     {
-      "field": "FMapMarkerPhase.UnknownTail0",
-      "named_references": 0,
-      "observed": "no_access_observed",
-      "read_write_by_profile": {
-        "Station": [
-          0,
-          0
-        ]
-      }
-    },
-    {
-      "field": "FMapMarkerPhase.UnknownTail1",
-      "named_references": 0,
-      "observed": "no_access_observed",
-      "read_write_by_profile": {
-        "Station": [
-          0,
-          0
-        ]
-      }
-    },
-    {
       "field": "FMissionOfferState.UnknownWord04",
       "named_references": 0,
       "observed": "no_access_observed",
@@ -981,7 +959,7 @@
       }
     },
     {
-      "field": "FObjectGlyphClearPhase.Unknown02",
+      "field": "FObjectGlyphClearPhase.StrideWord0",
       "named_references": 0,
       "observed": "no_access_observed",
       "read_write_by_profile": {
@@ -992,29 +970,7 @@
       }
     },
     {
-      "field": "FObjectGlyphClearPhase.Unknown03",
-      "named_references": 0,
-      "observed": "no_access_observed",
-      "read_write_by_profile": {
-        "Flight": [
-          0,
-          0
-        ]
-      }
-    },
-    {
-      "field": "FObjectGlyphClearPhase.Unknown04",
-      "named_references": 0,
-      "observed": "no_access_observed",
-      "read_write_by_profile": {
-        "Flight": [
-          0,
-          0
-        ]
-      }
-    },
-    {
-      "field": "FObjectGlyphClearPhase.Unknown05",
+      "field": "FObjectGlyphClearPhase.StrideWord1",
       "named_references": 0,
       "observed": "no_access_observed",
       "read_write_by_profile": {

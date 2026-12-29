@@ -34,7 +34,7 @@ Entry:          LD A, #14
                 CALL Intro.SelectMemoryPage.Entry
                 ; первый проход заполняет только первые 64 байта каждой из 64 страниц приёмника
                 LD D, #80
-                LD HL, #C000
+                LD HL, ScreenUpdateConst.BankWindow
 .BeginRow       LD E, #00
                 LD B, #40
                 ; преобразование очередного байта текстуры с добавлением смещения IXL

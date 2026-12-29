@@ -1,0 +1,974 @@
+{
+  "passed": true,
+  "producer_sha256": "e10d135487ba0b2017315911d6f3deaa4a3bdb6b311826d234cf74a74886d350",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_slots_sha256": {
+    "4": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+    "5": "dccd2a9c1800630a76da5bbac2ddd0ae3958d4f09bc1dfdd256d5b04dc6d6d99",
+    "7": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0"
+  },
+  "original_script_sha256": "12386209f646b5820adfa3ba8b2eed9c7c4c32d0d810f774ada616309b53569f",
+  "profiles": [
+    {
+      "equipment_index": 38,
+      "cargo_index": 49,
+      "purchase_address": 39092,
+      "cargo_address": 39092,
+      "lang_price": 25256,
+      "printed_price": 25256,
+      "bitmap_sha256": "65a218bc16e93365591f5fb9077ff550cba2783e976e1b6db165080a5ac831c7",
+      "bitmap_verified": true,
+      "price_table_reloaded": false,
+      "equipment_price": 2300,
+      "market_address": 38327,
+      "market_price": 232,
+      "affected_price_index": 18,
+      "affected_price_before": 25000,
+      "affected_price_after": 25256,
+      "stock_before": 97,
+      "stock_after": 98,
+      "credits": [
+        4400,
+        2100,
+        2332
+      ],
+      "offer_before": "394b00000000000000000000e8030f01",
+      "offer_purchased": "394b00000100000000000000e8030f01",
+      "offer_after": "394b00000000000000000000e8030f01",
+      "saved_state_before_cargo_sha256": "e234292d7ba6952a67f49b2fd802e7c93b04466c91851db98379781a6c241dee",
+      "sold": true,
+      "events": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        11
+      ],
+      "messages": [],
+      "equipment_rows": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6
+      ],
+      "equipment_irq_steps": [
+        315,
+        315,
+        315,
+        315,
+        315,
+        315,
+        315,
+        315,
+        315
+      ],
+      "cargo_hover": {
+        "cargo_base": 1,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 16950
+      },
+      "cargo_irq_steps": 316,
+      "press_release_steps": [
+        9209,
+        60477
+      ],
+      "purchase_writes": [
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          5
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          4
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          3
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          2
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          1
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39090,
+          0
+        ],
+        [
+          "write",
+          50914,
+          22,
+          39092,
+          1
+        ]
+      ],
+      "cargo_accesses": [
+        [
+          "read",
+          49951,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39092,
+          1
+        ],
+        [
+          "read",
+          50864,
+          22,
+          39092,
+          1
+        ],
+        [
+          "write",
+          50868,
+          22,
+          39092,
+          0
+        ]
+      ]
+    },
+    {
+      "equipment_index": 39,
+      "cargo_index": 49,
+      "purchase_address": 39093,
+      "cargo_address": 39092,
+      "lang_price": 25000,
+      "printed_price": 25000,
+      "bitmap_sha256": "a6fec6f0ee2d2b29ad2954be7a85a439cfe02bfca3780c47b087df2a5a6d141c",
+      "bitmap_verified": true,
+      "price_table_reloaded": false,
+      "equipment_price": 500,
+      "market_address": 38327,
+      "market_price": 232,
+      "affected_price_index": 18,
+      "affected_price_before": 25000,
+      "affected_price_after": 25000,
+      "stock_before": 97,
+      "stock_after": 97,
+      "credits": [
+        2000,
+        1500,
+        1500
+      ],
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_purchased": "394b06000001000000000000e8030f01",
+      "offer_after": "394b06000001000000000000e8030f01",
+      "saved_state_before_cargo_sha256": "9e3536d42b535f80f95513932685044c74f27f9501d6f3ca8a2d2f19a60c2049",
+      "sold": false,
+      "events": [
+        5,
+        11
+      ],
+      "messages": [
+        9
+      ],
+      "equipment_rows": [
+        32,
+        32
+      ],
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "equipment_irq_steps": [
+        315,
+        315
+      ],
+      "cargo_hover": {
+        "cargo_base": 1,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 16950
+      },
+      "cargo_irq_steps": 316,
+      "press_release_steps": [
+        9209,
+        56126
+      ],
+      "purchase_writes": [
+        [
+          "write",
+          50914,
+          22,
+          39093,
+          1
+        ]
+      ],
+      "cargo_accesses": [
+        [
+          "read",
+          49951,
+          22,
+          39092,
+          0
+        ]
+      ]
+    },
+    {
+      "equipment_index": 40,
+      "cargo_index": 50,
+      "purchase_address": 39094,
+      "cargo_address": 39094,
+      "lang_price": 1256,
+      "printed_price": 1256,
+      "bitmap_sha256": "851beea7278e9b1b11ad3761dc8b6b9c74624d956fd406b8281ff016859eca5e",
+      "bitmap_verified": true,
+      "price_table_reloaded": false,
+      "equipment_price": 1700,
+      "market_address": 38329,
+      "market_price": 44,
+      "affected_price_index": 19,
+      "affected_price_before": 1000,
+      "affected_price_after": 1256,
+      "stock_before": 3,
+      "stock_after": 4,
+      "credits": [
+        2000,
+        300,
+        344
+      ],
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_purchased": "394b06000000010000000000e8030f01",
+      "offer_after": "394b06000000000000000000e8030f01",
+      "saved_state_before_cargo_sha256": "d0b7f9092ca2d0424dafeeb97d80b19df77a72c10740e7f1b4633310224a4f08",
+      "sold": true,
+      "events": [
+        5,
+        11
+      ],
+      "messages": [],
+      "equipment_rows": [
+        40,
+        40
+      ],
+      "scroll_steps": [
+        0
+      ],
+      "equipment_irq_steps": [
+        315,
+        315
+      ],
+      "cargo_hover": {
+        "cargo_base": 2,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 15119
+      },
+      "cargo_irq_steps": 316,
+      "press_release_steps": [
+        9209,
+        58663
+      ],
+      "purchase_writes": [
+        [
+          "write",
+          50914,
+          22,
+          39094,
+          1
+        ]
+      ],
+      "cargo_accesses": [
+        [
+          "read",
+          49951,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39094,
+          1
+        ],
+        [
+          "read",
+          50864,
+          22,
+          39094,
+          1
+        ],
+        [
+          "write",
+          50868,
+          22,
+          39094,
+          0
+        ]
+      ]
+    },
+    {
+      "equipment_index": 41,
+      "cargo_index": 50,
+      "purchase_address": 39095,
+      "cargo_address": 39094,
+      "lang_price": 1000,
+      "printed_price": 1000,
+      "bitmap_sha256": "6d55b0a8a1174080175d94497147def2ab016bcf3c709948645550cdb57add8e",
+      "bitmap_verified": true,
+      "price_table_reloaded": false,
+      "equipment_price": 600,
+      "market_address": 38329,
+      "market_price": 44,
+      "affected_price_index": 19,
+      "affected_price_before": 1000,
+      "affected_price_after": 1000,
+      "stock_before": 3,
+      "stock_after": 3,
+      "credits": [
+        2000,
+        1400,
+        1400
+      ],
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_purchased": "394b06000000000100000000e8030f01",
+      "offer_after": "394b06000000000100000000e8030f01",
+      "saved_state_before_cargo_sha256": "615d22d8f80965c4482e26b1e6f0946f037843110646b2520056f27e55275261",
+      "sold": false,
+      "events": [
+        5,
+        11
+      ],
+      "messages": [
+        9
+      ],
+      "equipment_rows": [
+        40,
+        40
+      ],
+      "scroll_steps": [
+        0,
+        1
+      ],
+      "equipment_irq_steps": [
+        315,
+        315
+      ],
+      "cargo_hover": {
+        "cargo_base": 2,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 15119
+      },
+      "cargo_irq_steps": 316,
+      "press_release_steps": [
+        9209,
+        54295
+      ],
+      "purchase_writes": [
+        [
+          "write",
+          50914,
+          22,
+          39095,
+          1
+        ]
+      ],
+      "cargo_accesses": [
+        [
+          "read",
+          49951,
+          22,
+          39094,
+          0
+        ]
+      ]
+    },
+    {
+      "equipment_index": 42,
+      "cargo_index": 51,
+      "purchase_address": 39096,
+      "cargo_address": 39096,
+      "lang_price": 556,
+      "printed_price": 556,
+      "bitmap_sha256": "beb5abedfec5f7fe3ce06da839bafa7127d98c0fc30595e8c7411f43b560a441",
+      "bitmap_verified": true,
+      "price_table_reloaded": false,
+      "equipment_price": 1500,
+      "market_address": 38331,
+      "market_price": 132,
+      "affected_price_index": 20,
+      "affected_price_before": 300,
+      "affected_price_after": 556,
+      "stock_before": 1,
+      "stock_after": 2,
+      "credits": [
+        2000,
+        500,
+        632
+      ],
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_purchased": "394b06000000000001000000e8030f01",
+      "offer_after": "394b06000000000000000000e8030f01",
+      "saved_state_before_cargo_sha256": "c52510df8a79e2118e026389db5a1b006ab053c558b0386b314e94967f354447",
+      "sold": true,
+      "events": [
+        5,
+        11
+      ],
+      "messages": [],
+      "equipment_rows": [
+        40,
+        40
+      ],
+      "scroll_steps": [
+        0,
+        1,
+        2
+      ],
+      "equipment_irq_steps": [
+        315,
+        315
+      ],
+      "cargo_hover": {
+        "cargo_base": 3,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13662
+      },
+      "cargo_irq_steps": 316,
+      "press_release_steps": [
+        9209,
+        57214
+      ],
+      "purchase_writes": [
+        [
+          "write",
+          50914,
+          22,
+          39096,
+          1
+        ]
+      ],
+      "cargo_accesses": [
+        [
+          "read",
+          49951,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39096,
+          1
+        ],
+        [
+          "read",
+          50864,
+          22,
+          39096,
+          1
+        ],
+        [
+          "write",
+          50868,
+          22,
+          39096,
+          0
+        ]
+      ]
+    },
+    {
+      "equipment_index": 43,
+      "cargo_index": 51,
+      "purchase_address": 39097,
+      "cargo_address": 39096,
+      "lang_price": 300,
+      "printed_price": 300,
+      "bitmap_sha256": "c87a3d8abc65bbd08539a6b318e89c437aaa173aad8084358d66a0688467084e",
+      "bitmap_verified": true,
+      "price_table_reloaded": false,
+      "equipment_price": 300,
+      "market_address": 38331,
+      "market_price": 132,
+      "affected_price_index": 20,
+      "affected_price_before": 300,
+      "affected_price_after": 300,
+      "stock_before": 1,
+      "stock_after": 1,
+      "credits": [
+        2000,
+        1700,
+        1700
+      ],
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_purchased": "394b06000000000000010000e8030f01",
+      "offer_after": "394b06000000000000010000e8030f01",
+      "saved_state_before_cargo_sha256": "fd3d3198a922753a7df8353dee2848c1370532d689225f667bc0923e71e8c9c8",
+      "sold": false,
+      "events": [
+        5,
+        11
+      ],
+      "messages": [
+        9
+      ],
+      "equipment_rows": [
+        40,
+        40
+      ],
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "equipment_irq_steps": [
+        315,
+        315
+      ],
+      "cargo_hover": {
+        "cargo_base": 3,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13662
+      },
+      "cargo_irq_steps": 316,
+      "press_release_steps": [
+        9209,
+        52838
+      ],
+      "purchase_writes": [
+        [
+          "write",
+          50914,
+          22,
+          39097,
+          1
+        ]
+      ],
+      "cargo_accesses": [
+        [
+          "read",
+          49951,
+          22,
+          39096,
+          0
+        ]
+      ]
+    },
+    {
+      "equipment_index": 44,
+      "cargo_index": 52,
+      "purchase_address": 39098,
+      "cargo_address": 39098,
+      "lang_price": 1156,
+      "printed_price": 1156,
+      "bitmap_sha256": "cd2ef501d253b48d5310d6d82fab0fddd38b9a72d0eaf1edd00b74707e9e6570",
+      "bitmap_verified": true,
+      "price_table_reloaded": false,
+      "equipment_price": 600,
+      "market_address": 38333,
+      "market_price": 16,
+      "affected_price_index": 21,
+      "affected_price_before": 900,
+      "affected_price_after": 1156,
+      "stock_before": 3,
+      "stock_after": 4,
+      "credits": [
+        2000,
+        1400,
+        1416
+      ],
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_purchased": "394b06000000000000000100e8030f01",
+      "offer_after": "394b06000000000000000000e8030f01",
+      "saved_state_before_cargo_sha256": "f107209670b5069d938d42e924cac6d46ba3b427036b6b361e7639eaf619ff74",
+      "sold": true,
+      "events": [
+        5,
+        11
+      ],
+      "messages": [],
+      "equipment_rows": [
+        40,
+        40
+      ],
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "equipment_irq_steps": [
+        315,
+        315
+      ],
+      "cargo_hover": {
+        "cargo_base": 4,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13057
+      },
+      "cargo_irq_steps": 316,
+      "press_release_steps": [
+        9209,
+        56578
+      ],
+      "purchase_writes": [
+        [
+          "write",
+          50914,
+          22,
+          39098,
+          1
+        ]
+      ],
+      "cargo_accesses": [
+        [
+          "read",
+          49951,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          49951,
+          22,
+          39098,
+          1
+        ],
+        [
+          "read",
+          50864,
+          22,
+          39098,
+          1
+        ],
+        [
+          "write",
+          50868,
+          22,
+          39098,
+          0
+        ]
+      ]
+    },
+    {
+      "equipment_index": 45,
+      "cargo_index": 52,
+      "purchase_address": 39099,
+      "cargo_address": 39098,
+      "lang_price": 900,
+      "printed_price": 900,
+      "bitmap_sha256": "dc8ad9192f7a432d9da944fc6301430faaaddc6fc6623aeec892f570d426cc59",
+      "bitmap_verified": true,
+      "price_table_reloaded": false,
+      "equipment_price": 600,
+      "market_address": 38333,
+      "market_price": 16,
+      "affected_price_index": 21,
+      "affected_price_before": 900,
+      "affected_price_after": 900,
+      "stock_before": 3,
+      "stock_after": 3,
+      "credits": [
+        2000,
+        1400,
+        1400
+      ],
+      "offer_before": "394b06000000000000000000e8030f01",
+      "offer_purchased": "394b06000000000000000001e8030f01",
+      "offer_after": "394b06000000000000000001e8030f01",
+      "saved_state_before_cargo_sha256": "76f5503a8741637c93dbc63b9114bd4fea18bdd1fff372dbe10f7f3f335d62dc",
+      "sold": false,
+      "events": [
+        5,
+        11
+      ],
+      "messages": [
+        9
+      ],
+      "equipment_rows": [
+        40,
+        40
+      ],
+      "scroll_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "equipment_irq_steps": [
+        315,
+        315
+      ],
+      "cargo_hover": {
+        "cargo_base": 4,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13057
+      },
+      "cargo_irq_steps": 316,
+      "press_release_steps": [
+        9209,
+        52233
+      ],
+      "purchase_writes": [
+        [
+          "write",
+          50914,
+          22,
+          39099,
+          1
+        ]
+      ],
+      "cargo_accesses": [
+        [
+          "read",
+          49951,
+          22,
+          39098,
+          0
+        ]
+      ]
+    }
+  ],
+  "cases": 8,
+  "low_byte_sales": 4,
+  "high_byte_refusals": 4,
+  "same_memory_per_profile": true,
+  "saved_bytes_verified_at_panel_switch": 512,
+  "offer_reseeded_between_deals": false,
+  "cargo_event_from_press_release": true,
+  "prepared_panel_transition": true,
+  "prepared_scroll_and_irq_timing": true,
+  "continuous_native_input": false,
+  "historical_purpose_proved": false,
+  "redraw_window_prepared": true,
+  "LANG_reader": 50391,
+  "station_drawer": 29260,
+  "reference_sha256": "83b24f9eb237d4b5774e46feb33e411a459219ea29dbe33e3f513559ee80a761",
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

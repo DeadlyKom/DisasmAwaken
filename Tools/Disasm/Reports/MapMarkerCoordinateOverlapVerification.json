@@ -1,0 +1,1118 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "ebc3137398e57afde8c6f3111249535dc5b56bfb0bf58f73c54af74a4deabdbb",
+  "helpers": {
+    "CheckMapScene.py": "207b995fc8d147d4c5cf5138d974bc9f28755dc15d6e7907bada6c349de16f05",
+    "CheckMapSectorTables.py": "e46b5bb080c280c619c0c764429771d8cecbcf7925021b8c6fcd049f4c42eb35",
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "CheckVoxelBasisRotation.py": "73cf5bff4bd6b11c86e34e98ef8cc7ecaad4bcbd2a455a7ffee2e1939719f008",
+    "CheckEffects.py": "bff504cf2691dce6e7e57d00153620c3ac504d25e89c2456cf38cbb0173475c8",
+    "CheckScreenUpdate.py": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a",
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "CheckWideMapAfterDocking.py": "3391728fd50a809b27fb987ff3a032efdaaaada082c78fd9150cc55d79bd4c84",
+    "CheckAwakenBasicRun.py": "392a9e54639de975d98424c338b997943fbdf92a132568b89e8c4370e9eb4352",
+    "CheckStationFlightCycle.py": "17dc3e7fe6f4c21c295c71034c739c538d2b845e56b15c5a6dbea6172f45d75b",
+    "TraceFlight.py": "c22c9af6bd6d8113d9ac470e06904760d6c93e389d4268771525fcb60d00d3d0"
+  },
+  "snapshots": [
+    {
+      "passes": 1025,
+      "sector": null,
+      "codes": "0000020501010205010120010180",
+      "view": "bad0384b9860",
+      "marker_calls": 11,
+      "code_and_key_reads": 58,
+      "last_three": [
+        {
+          "key": 39331,
+          "x": 2,
+          "y": 5,
+          "dx": 51013,
+          "dy": 46130,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39335,
+          "x": 258,
+          "y": 261,
+          "dx": 51269,
+          "dy": 46386,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39339,
+          "x": 288,
+          "y": 257,
+          "dx": 51299,
+          "dy": 46382,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        }
+      ],
+      "bitmap": "2104d29025655bb628125066028388991417286a3bc0fff2418577161c51f630"
+    },
+    {
+      "passes": 1025,
+      "sector": 0,
+      "codes": "0000020501010205010120010180",
+      "view": "000000009860",
+      "marker_calls": 11,
+      "code_and_key_reads": 58,
+      "last_three": [
+        {
+          "key": 39331,
+          "x": 2,
+          "y": 5,
+          "dx": 65535,
+          "dy": 2,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39335,
+          "x": 258,
+          "y": 261,
+          "dx": 255,
+          "dy": 258,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39339,
+          "x": 288,
+          "y": 257,
+          "dx": 285,
+          "dy": 254,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        }
+      ],
+      "bitmap": "2104d29025655bb628125066028388991417286a3bc0fff2418577161c51f630"
+    },
+    {
+      "passes": 1025,
+      "sector": 1,
+      "codes": "0000020501010205010120010180",
+      "view": "c8e800009860",
+      "marker_calls": 11,
+      "code_and_key_reads": 58,
+      "last_three": [
+        {
+          "key": 39331,
+          "x": 2,
+          "y": 5,
+          "dx": 65335,
+          "dy": 65306,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39335,
+          "x": 258,
+          "y": 261,
+          "dx": 55,
+          "dy": 26,
+          "taken_C255": false,
+          "resource_reads": 14,
+          "bitmap_bytes_changed": 8
+        },
+        {
+          "key": 39339,
+          "x": 288,
+          "y": 257,
+          "dx": 85,
+          "dy": 22,
+          "taken_C255": false,
+          "resource_reads": 14,
+          "bitmap_bytes_changed": 12
+        }
+      ],
+      "bitmap": "72e727c274469163dda2079ec25058cc00bebbeff79ad7ec8aafdf86863f63c5"
+    },
+    {
+      "passes": 1026,
+      "sector": null,
+      "codes": "0000030501010305010140010180",
+      "view": "bad0384b9860",
+      "marker_calls": 11,
+      "code_and_key_reads": 58,
+      "last_three": [
+        {
+          "key": 39331,
+          "x": 3,
+          "y": 5,
+          "dx": 51014,
+          "dy": 46130,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39335,
+          "x": 259,
+          "y": 261,
+          "dx": 51270,
+          "dy": 46386,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39339,
+          "x": 320,
+          "y": 257,
+          "dx": 51331,
+          "dy": 46382,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        }
+      ],
+      "bitmap": "2104d29025655bb628125066028388991417286a3bc0fff2418577161c51f630"
+    },
+    {
+      "passes": 1026,
+      "sector": 0,
+      "codes": "0000030501010305010140010180",
+      "view": "000000009860",
+      "marker_calls": 11,
+      "code_and_key_reads": 58,
+      "last_three": [
+        {
+          "key": 39331,
+          "x": 3,
+          "y": 5,
+          "dx": 0,
+          "dy": 2,
+          "taken_C255": false,
+          "resource_reads": 14,
+          "bitmap_bytes_changed": 7
+        },
+        {
+          "key": 39335,
+          "x": 259,
+          "y": 261,
+          "dx": 256,
+          "dy": 258,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39339,
+          "x": 320,
+          "y": 257,
+          "dx": 317,
+          "dy": 254,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        }
+      ],
+      "bitmap": "5e025ecede533023ea6d38c441b78c61e48ffc63657b9ef77230e25e2cb691cf"
+    },
+    {
+      "passes": 1026,
+      "sector": 1,
+      "codes": "0000030501010305010140010180",
+      "view": "c8e800009860",
+      "marker_calls": 11,
+      "code_and_key_reads": 58,
+      "last_three": [
+        {
+          "key": 39331,
+          "x": 3,
+          "y": 5,
+          "dx": 65336,
+          "dy": 65306,
+          "taken_C255": true,
+          "resource_reads": 0,
+          "bitmap_bytes_changed": 0
+        },
+        {
+          "key": 39335,
+          "x": 259,
+          "y": 261,
+          "dx": 56,
+          "dy": 26,
+          "taken_C255": false,
+          "resource_reads": 14,
+          "bitmap_bytes_changed": 7
+        },
+        {
+          "key": 39339,
+          "x": 320,
+          "y": 257,
+          "dx": 117,
+          "dy": 22,
+          "taken_C255": false,
+          "resource_reads": 14,
+          "bitmap_bytes_changed": 12
+        }
+      ],
+      "bitmap": "39fbc3dc3db5ddcccfafe6dff132e82ba3aab680b0635305d609c2bb298d6ded"
+    }
+  ],
+  "positive_code_controls": [
+    {
+      "index": 2,
+      "disk_offset": 100261,
+      "action_address": 40231,
+      "station_address": 39333,
+      "marker_index": 10,
+      "read_pc": 49423,
+      "coordinate_difference": [
+        1,
+        0
+      ],
+      "before": {
+        "key": 39331,
+        "x": 3,
+        "y": 5,
+        "dx": 0,
+        "dy": 2,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      },
+      "after": {
+        "key": 39331,
+        "x": 4,
+        "y": 5,
+        "dx": 1,
+        "dy": 2,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      }
+    },
+    {
+      "index": 3,
+      "disk_offset": 100262,
+      "action_address": 40232,
+      "station_address": 39334,
+      "marker_index": 10,
+      "read_pc": 49426,
+      "coordinate_difference": [
+        0,
+        1
+      ],
+      "before": {
+        "key": 39331,
+        "x": 3,
+        "y": 5,
+        "dx": 0,
+        "dy": 2,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      },
+      "after": {
+        "key": 39331,
+        "x": 3,
+        "y": 6,
+        "dx": 0,
+        "dy": 3,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      }
+    },
+    {
+      "index": 4,
+      "disk_offset": 100263,
+      "action_address": 40233,
+      "station_address": 39335,
+      "marker_index": 11,
+      "read_pc": 49417,
+      "coordinate_difference": [
+        256,
+        0
+      ],
+      "before": {
+        "key": 39335,
+        "x": 259,
+        "y": 261,
+        "dx": 56,
+        "dy": 26,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      },
+      "after": {
+        "key": 39335,
+        "x": 515,
+        "y": 261,
+        "dx": 312,
+        "dy": 26,
+        "taken_C255": true,
+        "resource_reads": 0,
+        "bitmap_bytes_changed": 0
+      }
+    },
+    {
+      "index": 5,
+      "disk_offset": 100264,
+      "action_address": 40234,
+      "station_address": 39336,
+      "marker_index": 11,
+      "read_pc": 49420,
+      "coordinate_difference": [
+        0,
+        256
+      ],
+      "before": {
+        "key": 39335,
+        "x": 259,
+        "y": 261,
+        "dx": 56,
+        "dy": 26,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      },
+      "after": {
+        "key": 39335,
+        "x": 259,
+        "y": 517,
+        "dx": 56,
+        "dy": 282,
+        "taken_C255": true,
+        "resource_reads": 0,
+        "bitmap_bytes_changed": 0
+      }
+    },
+    {
+      "index": 6,
+      "disk_offset": 100265,
+      "action_address": 40235,
+      "station_address": 39337,
+      "marker_index": 11,
+      "read_pc": 49423,
+      "coordinate_difference": [
+        1,
+        0
+      ],
+      "before": {
+        "key": 39335,
+        "x": 259,
+        "y": 261,
+        "dx": 56,
+        "dy": 26,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      },
+      "after": {
+        "key": 39335,
+        "x": 260,
+        "y": 261,
+        "dx": 57,
+        "dy": 26,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      }
+    },
+    {
+      "index": 7,
+      "disk_offset": 100266,
+      "action_address": 40236,
+      "station_address": 39338,
+      "marker_index": 11,
+      "read_pc": 49426,
+      "coordinate_difference": [
+        0,
+        1
+      ],
+      "before": {
+        "key": 39335,
+        "x": 259,
+        "y": 261,
+        "dx": 56,
+        "dy": 26,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      },
+      "after": {
+        "key": 39335,
+        "x": 259,
+        "y": 262,
+        "dx": 56,
+        "dy": 27,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 7
+      }
+    },
+    {
+      "index": 8,
+      "disk_offset": 100267,
+      "action_address": 40237,
+      "station_address": 39339,
+      "marker_index": 12,
+      "read_pc": 49417,
+      "coordinate_difference": [
+        256,
+        0
+      ],
+      "before": {
+        "key": 39339,
+        "x": 320,
+        "y": 257,
+        "dx": 117,
+        "dy": 22,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 12
+      },
+      "after": {
+        "key": 39339,
+        "x": 576,
+        "y": 257,
+        "dx": 373,
+        "dy": 22,
+        "taken_C255": true,
+        "resource_reads": 0,
+        "bitmap_bytes_changed": 0
+      }
+    },
+    {
+      "index": 9,
+      "disk_offset": 100268,
+      "action_address": 40238,
+      "station_address": 39340,
+      "marker_index": 12,
+      "read_pc": 49420,
+      "coordinate_difference": [
+        0,
+        256
+      ],
+      "before": {
+        "key": 39339,
+        "x": 320,
+        "y": 257,
+        "dx": 117,
+        "dy": 22,
+        "taken_C255": false,
+        "resource_reads": 14,
+        "bitmap_bytes_changed": 12
+      },
+      "after": {
+        "key": 39339,
+        "x": 320,
+        "y": 513,
+        "dx": 117,
+        "dy": 278,
+        "taken_C255": true,
+        "resource_reads": 0,
+        "bitmap_bytes_changed": 0
+      }
+    }
+  ],
+  "prepared_count": 44,
+  "orientation": {
+    "initial_IY": 42496,
+    "final_IY": 62882,
+    "controls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "basis_words": [
+      32767,
+      64156,
+      65328,
+      0,
+      65361,
+      33693,
+      0,
+      32151,
+      64757
+    ],
+    "page_switches": 72,
+    "coefficients": [
+      -1,
+      -125,
+      -4
+    ],
+    "speed_values": [
+      20,
+      28,
+      36,
+      44,
+      52,
+      60,
+      68,
+      76,
+      84,
+      92,
+      100,
+      108,
+      116,
+      124,
+      132
+    ],
+    "motion_components": [
+      -1,
+      -128,
+      -4
+    ],
+    "input_sequence_prepared": true,
+    "assigned_speed_or_coefficients": false,
+    "complete_game_frames": false
+  },
+  "steps": [
+    -1,
+    -32,
+    -1
+  ],
+  "docking_profile": {
+    "departure": {
+      "slot": 17,
+      "name": "ACTION  C",
+      "destination": 24576,
+      "size": 40960,
+      "return_address": 16950
+    },
+    "arrival": {
+      "slot": 4,
+      "name": "STATIONFC",
+      "destination": 24576,
+      "size": 40960,
+      "return_address": 16927
+    },
+    "original_count": 1,
+    "prepared_count": 44,
+    "assigned_count_in_game_proved": false,
+    "initial_IY": 65535,
+    "final_IY": 60218,
+    "inputs": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "angles": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stages": [
+      {
+        "presses": 13,
+        "speed": 124,
+        "components": [
+          -1,
+          -122,
+          -3
+        ],
+        "steps": [
+          -1,
+          -31,
+          -1
+        ],
+        "passes": 513,
+        "codes": "000002030101020301011fbf0080"
+      },
+      {
+        "presses": 1,
+        "speed": 132,
+        "components": [
+          -2,
+          -129,
+          -4
+        ],
+        "steps": [
+          -1,
+          -33,
+          -1
+        ],
+        "passes": 513,
+        "codes": "0000030501010305010140010180"
+      }
+    ],
+    "observed": {
+      "codes": "0000030501010305010140010180",
+      "view": "a91e384b9860",
+      "calls": [
+        {
+          "index": 2,
+          "code": 3,
+          "key": 39299,
+          "x": 2,
+          "y": 4,
+          "dx": 51030,
+          "dy": 46307
+        },
+        {
+          "index": 3,
+          "code": 5,
+          "key": 39303,
+          "x": 64,
+          "y": 128,
+          "dx": 51092,
+          "dy": 46431
+        },
+        {
+          "index": 4,
+          "code": 1,
+          "key": 39307,
+          "x": 2,
+          "y": 4,
+          "dx": 51030,
+          "dy": 46307
+        },
+        {
+          "index": 5,
+          "code": 1,
+          "key": 39311,
+          "x": 2,
+          "y": 4,
+          "dx": 51030,
+          "dy": 46307
+        },
+        {
+          "index": 6,
+          "code": 3,
+          "key": 39315,
+          "x": 64,
+          "y": 128,
+          "dx": 51092,
+          "dy": 46431
+        },
+        {
+          "index": 7,
+          "code": 5,
+          "key": 39319,
+          "x": 2,
+          "y": 4,
+          "dx": 51030,
+          "dy": 46307
+        },
+        {
+          "index": 8,
+          "code": 1,
+          "key": 39323,
+          "x": 2,
+          "y": 4,
+          "dx": 51030,
+          "dy": 46307
+        },
+        {
+          "index": 9,
+          "code": 1,
+          "key": 39327,
+          "x": 64,
+          "y": 128,
+          "dx": 51092,
+          "dy": 46431
+        },
+        {
+          "index": 10,
+          "code": 64,
+          "key": 39331,
+          "x": 3,
+          "y": 5,
+          "dx": 51031,
+          "dy": 46308
+        },
+        {
+          "index": 11,
+          "code": 1,
+          "key": 39335,
+          "x": 259,
+          "y": 261,
+          "dx": 51287,
+          "dy": 46564
+        },
+        {
+          "index": 12,
+          "code": 1,
+          "key": 39339,
+          "x": 320,
+          "y": 257,
+          "dx": 51348,
+          "dy": 46560
+        }
+      ],
+      "end_address": 39344,
+      "reads": [
+        [
+          49408,
+          39331
+        ],
+        [
+          49408,
+          39332
+        ],
+        [
+          49408,
+          39333
+        ],
+        [
+          49417,
+          39299
+        ],
+        [
+          49420,
+          39300
+        ],
+        [
+          49423,
+          39301
+        ],
+        [
+          49426,
+          39302
+        ],
+        [
+          49408,
+          39334
+        ],
+        [
+          49417,
+          39303
+        ],
+        [
+          49420,
+          39304
+        ],
+        [
+          49423,
+          39305
+        ],
+        [
+          49426,
+          39306
+        ],
+        [
+          49408,
+          39335
+        ],
+        [
+          49417,
+          39307
+        ],
+        [
+          49420,
+          39308
+        ],
+        [
+          49423,
+          39309
+        ],
+        [
+          49426,
+          39310
+        ],
+        [
+          49408,
+          39336
+        ],
+        [
+          49417,
+          39311
+        ],
+        [
+          49420,
+          39312
+        ],
+        [
+          49423,
+          39313
+        ],
+        [
+          49426,
+          39314
+        ],
+        [
+          49408,
+          39337
+        ],
+        [
+          49417,
+          39315
+        ],
+        [
+          49420,
+          39316
+        ],
+        [
+          49423,
+          39317
+        ],
+        [
+          49426,
+          39318
+        ],
+        [
+          49408,
+          39338
+        ],
+        [
+          49417,
+          39319
+        ],
+        [
+          49420,
+          39320
+        ],
+        [
+          49423,
+          39321
+        ],
+        [
+          49426,
+          39322
+        ],
+        [
+          49408,
+          39339
+        ],
+        [
+          49417,
+          39323
+        ],
+        [
+          49420,
+          39324
+        ],
+        [
+          49423,
+          39325
+        ],
+        [
+          49426,
+          39326
+        ],
+        [
+          49408,
+          39340
+        ],
+        [
+          49417,
+          39327
+        ],
+        [
+          49420,
+          39328
+        ],
+        [
+          49423,
+          39329
+        ],
+        [
+          49426,
+          39330
+        ],
+        [
+          49408,
+          39341
+        ],
+        [
+          49417,
+          39331
+        ],
+        [
+          49420,
+          39332
+        ],
+        [
+          49423,
+          39333
+        ],
+        [
+          49426,
+          39334
+        ],
+        [
+          49408,
+          39342
+        ],
+        [
+          49417,
+          39335
+        ],
+        [
+          49420,
+          39336
+        ],
+        [
+          49423,
+          39337
+        ],
+        [
+          49426,
+          39338
+        ],
+        [
+          49408,
+          39343
+        ],
+        [
+          49417,
+          39339
+        ],
+        [
+          49420,
+          39340
+        ],
+        [
+          49423,
+          39341
+        ],
+        [
+          49426,
+          39342
+        ],
+        [
+          49408,
+          39344
+        ]
+      ],
+      "taken_C255_to_C11B_by_key": [
+        39299,
+        39303,
+        39307,
+        39311,
+        39315,
+        39319,
+        39323,
+        39327,
+        39331,
+        39335,
+        39339
+      ],
+      "diamond_reads": 0,
+      "skipped_by_high_byte": 11,
+      "irq_entries": 52
+    },
+    "handler_order_and_docking_entry_prepared": true,
+    "file_reads_substituted": true,
+    "map_opened_by_mouse": true,
+    "station_interrupts": true,
+    "native_execution": false
+  },
+  "isolated_overlay_profiles": {
+    "simulated_context_copies": true,
+    "isolated_entries": true,
+    "station_input_emulated": false,
+    "interrupts": false
+  },
+  "orientation_from_handlers": true,
+  "orientation_from_keyboard_in_full_game_proved": false,
+  "ordinary_count_reachability_proved": false,
+  "marker_entity_names_proved": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

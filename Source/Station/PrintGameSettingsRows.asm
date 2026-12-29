@@ -31,7 +31,7 @@ Entry:          EX DE, HL
                 LD HL, #0800
                 LD (TextWindow.CursorX), HL
                 ; выбор CR-подписи игровых клавиш по младшему байту исходного индекса
-                LD HL, SettingsRowConst.GameLabels
+                LD HL, FlightLabels.Entry
                 PUSH DE
                 LD A, E
                 CALL Station.PrintAfterCR.Entry

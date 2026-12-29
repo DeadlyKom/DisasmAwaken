@@ -6,7 +6,7 @@
                 ; исходная запись 17, перенесённый код банка 5, адреса 60E8..6144
                 ; In:
                 ;   HL и DE числовых аргументов не задают, B задаёт копируемый индекс в Phase0OrLink, C обычный индекс целевой записи
-                ;   A задаёт начальный EffectReserve, HL', DE', BC' задают три копируемых Components, A' начальный Unknown11
+                ;   A задаёт начальный EffectReserve, HL', DE', BC' задают три копируемых Components, A' начальный PlayerMissile
                 ;   доступны исходный список FActionRecord до маркера 8080 и запись по A100+64*C, ограничение индекса не добавляется
                 ;   перенесённый общий код банка 5, ACTION банка 0 и изменяемый InitialParam доступны, шесть дополнительных байтов CPU-стека доступны, IRQ исключены
                 ; Out:
@@ -22,12 +22,12 @@
                 ;   InitialParam получает входной A даже при отсутствии слота, поиск может очистить и пропустить ReuseByte=FF
                 ;   при успехе Components ребёнка получают входные альтернативные HL, DE и BC, ModelOffset=90, OffsetPhase0/1/2=0, StateCode=8
                 ;   при инициализации ребёнка LinkedIndex=0 и LinkFlags=0, Phase0OrLink=B, Phase2OrTarget=C
-                ;   Unknown11 получает входной A', ClassCode=11, EffectReserve получает входной A, TargetCodeStep=2, прочие поля сохраняются после действий поиска
+                ;   PlayerMissile получает входной A', ClassCode=11, EffectReserve получает входной A, TargetCodeStep=2, прочие поля сохраняются после действий поиска
                 ;   затем у цели устанавливается бит 1 LinkFlags и её LinkedIndex получает индекс ребёнка, при совпадении цели с ребёнком его конечные LinkFlags=02 и LinkedIndex равен собственному индексу
                 ; Corrupt:
                 ;   HL, DE, AF, AF', IY, R, InitialParam, выделенная запись, обратная связь цели, шесть временных байтов CPU-стека, SP внешним RET
                 ; Note:
-                ;   Unknown11 ребёнка класса 17 соответствует авторскому LZS, ноль означает ракету персонажа, неноль ракету игрока, роли поля у других классов не переопределяются
+                ;   PlayerMissile ребёнка класса 17 соответствует авторскому LZS, ноль означает ракету персонажа, неноль ракету игрока, роли поля у других классов не переопределяются
                 ;   авторский T_ROKET=#11 и модель ROKET по смещению #90 подтверждены исходными байтами, общий вход обслуживает ракеты игрока и персонажей
                 ;   в 275 сценариях цель совпала с ребёнком, отдельно сверены окончательные поля после обратной связи и полное число M1 всех 66560 исполнений
                 ;   выделенные записи выровнены на 64 байта, преобразование IY даёт нулевой L и устанавливает Z/PV, успешный SCF сохраняет их, признаком успеха служит Carry
@@ -56,29 +56,32 @@ Entry:          LD (ActionClass17SpawnState.InitialParam), A
                 EXX
                 ; обновление исходных нулевых фаз, полей связи, модели и состояния дочерней записи.
                 XOR A
-                LD (IY + FActionRecord.ModelOffset), #90
+                LD (IY + FActionRecord.ModelOffset), ActionMissileCreateConst.MissileModel
                 LD (IY + FActionRecord.OffsetPhase0), A
                 LD (IY + FActionRecord.OffsetPhase1), A
                 LD (IY + FActionRecord.OffsetPhase2), A
-                LD (IY + FActionRecord.StateCode), #08
+                LD (IY + FActionRecord.StateCode), ActionMissileCreateConst.TrackState
                 LD (IY + FActionRecord.LinkedIndex), A
                 LD (IY + FActionRecord.LinkFlags), A
                 ; сохранение индекса стрелявшего B в Phase0OrLink и индекса цели C в Phase2OrTarget ракеты.
                 LD (IY + FActionRecord.Phase0OrLink), B
                 LD (IY + FActionRecord.Phase2OrTarget), C
-                ; преобразование альтернативного A в начальный Unknown11, альтернативный AF получает 0044 от XOR.
+                ; выбор владельца ракеты из A′, при пуске игроком записывается ActionMissileCreateConst.PlayerLaunch
+                ; при пуске персонажем записывается ноль, альтернативный AF получает #0044 от XOR
+                ; [признак владельца в смещённом заголовке](../../Docs/ActionObjectRecords.md#действующая-ракета-в-записи-07)
                 EX AF, AF'
-                LD (IY + FActionRecord.Unknown11), A
+                LD (IY + ActionRecordRole.PlayerMissile), A
                 ; обновление полного класса 17, изменяемого начального параметра и шага кодов движения.
-                LD (IY + FActionRecord.ClassCode), #11
+                LD (IY + FActionRecord.ClassCode), ActionMissileCreateConst.MissileClass
+                assert $ + 3 == ActionClass17SpawnState.InitialParam
                 LD (IY + FActionRecord.EffectReserve), #00
-                LD (IY + FActionRecord.TargetCodeStep), #02
+                LD (IY + FActionRecord.TargetCodeStep), ActionMissileCreateConst.TargetStep
                 ; расчёт адреса обычной целевой записи по входному C без особой обработки FF.
                 LD A, C
                 CALL Action.RecordIndexToAddress.Entry
                 ; расчёт адреса LinkFlags цели и установка флага ракетной атаки до обновления её LinkedIndex.
                 LD A, L
-                ADD A, #0C
+                ADD A, FActionRecord.LinkFlags
                 LD L, A
                 SET ActionArrivalConst.RocketAttackBit, (HL)
                 ; преобразование созданного адреса IY в обычный индекс и запись обратной ссылки у цели.

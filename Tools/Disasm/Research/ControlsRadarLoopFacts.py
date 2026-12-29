@@ -39,6 +39,38 @@ COMMENTS = {**BACKGROUND_COMMENTS, **OBJECT_COMMENTS}
 COMMENTS[0xE4B7] = (['Восстановление шага после обработки экранных координат или значка.'], None)
 
 
+
+# Одинаковые литералы в управляющем коде и в цикле фона имеют разный смысл.
+RADAR_VALUES = {
+    'LD B, #01': 'ForwardStep', 'LD B, #FF': 'BackStep',
+    'AND #0F': 'PeriodMask', 'LD A, #10': 'PeriodRows', 'LD A, #05': 'Periods',
+    'LD HL, #48B2': 'RowEnd', 'LD DE, #5555': 'GridWord', 'LD HL, #5555': 'GridWord',
+    'LD C, #80': 'GridColumn', 'LD HL, #572C': 'CenterTop', 'LD HL, #504C': 'CenterMiddle',
+    'LD A, #68': 'CenterX', 'LD A, #90': 'CenterY',
+    'CP #40': 'Left', 'CP #8D': 'RightLimit', 'CP #6B': 'Top', 'SUB #6B': 'Top',
+    'CP #B5': 'BottomLimit', 'SUB #B5': 'BottomLimit', 'CP #15': 'HiddenClass',
+}
+SCREEN_VALUES = {
+    'ADD A, #08': 'ScreenConst.PixelsPerChar', 'SUB #08': 'ScreenConst.PixelsPerChar',
+    'ADD A, #20': 'ScreenConst.ByteColumns', 'SUB #20': 'ScreenConst.ByteColumns',
+    'AND #07': 'ScreenConst.PixelOffsetMask', 'AND #F8': 'ControlsThreeRowGlyphConst.HighMergeMask',
+    'AND #C7': 'ControlsThreeRowGlyphConst.LowMergeMask', 'CP #14': 'ActionClass20SpawnConst.Class',
+    'LD SP, #E271': 'ControlsRasterReturns.Index00',
+}
+
+
+def name_radar_instruction(pc, operation):
+    name = RADAR_VALUES.get(operation)
+    if operation == 'CP #80':
+        name = 'EndByte' if pc in (0xE4B4, 0xE4BF) else 'MagnitudeLimit'
+    elif operation == 'LD A, #01':
+        name = 'FinalPass' if pc == 0xE486 else 'ForcedGlyph'
+    elif operation == 'LD C, #00' and pc != 0xE2B5:
+        name = 'BlankColumn'
+    value = 'ControlsRadarConst.'+name if name else SCREEN_VALUES.get(operation)
+    return operation.split('#')[0]+value if value else operation
+
+
 def name_operands(region, address, operation):
     if region != 'Controls' or address != 0xE291:
         return operation

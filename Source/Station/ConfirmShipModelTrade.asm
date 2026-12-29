@@ -42,19 +42,21 @@ Entry:          LD A, (PanelHoverState.ShipsRow)
                 RET Z                                                           ; выход, если строка равна FF, модель и банки не менять
 
                 ; выбор банка D3D для обновления исходного операнда строки
-                LD A, #14
+                ; [проверка перед покупкой](../../Docs/StationTransportTradeTables.md#цена-и-вместимость-из-соседних-полей)
+                ; высота вместо номера строки проходит ту же проверку на FF, границы таблицы здесь не проверяются
+                LD A, ShipPreviewConst.PreviewPage
                 CALL Station.SelectRamBank.Entry
                 LD A, (PanelHoverState.ShipsRow)
                 ; обновление компонента строки, смещение списка BaseOperand сохраняется
                 LD (D3DPreviewState.RowOperand), A
                 ; возврат банка станции перед чтением режимов интерфейса
-                LD A, #10
+                LD A, StationIrqConst.StationPage
                 CALL Station.SelectRamBank.Entry
                 ; чтение изменяемого полного режима покупки либо продажи
                 LD A, #00
                 ; проверка нулевого режима покупки
                 OR A
-                LD C, #01
+                LD C, TradeEvent.BuyShip
                 JR Z, Station.ConfirmShipModelTrade.SelectCategory              ; переход, если OwnedMode равен нулю, оставить событие покупки 1
 
                 ; расчёт события продажи 2 для ненулевого режима
@@ -66,17 +68,17 @@ SelectCategory: LD A, (ShipPanelState.Selector)
                 JR Z, Station.ConfirmShipModelTrade.RunEvent                    ; переход, если Selector равен нулю, оставить корабельное событие 1 либо 2
 
                 ; расчёт события второй категории добавлением двух по модулю 256
-                ADD A, #02
+                ADD A, TradeEvent.SkimmerOffset
                 ; обновление события перед входом в исходный LANG
                 ; [селектор и событие при подтверждении мышью](../../Docs/StationTransportTradeTables.md#селектор-категории-при-продаже-мышью)
 RunEvent:       LD (ScriptCallState.EventCode), A
                 ; выбор банка LANG, исходные события 3 и 4 отдельных ветвей не имеют
-                LD A, #16
+                LD A, TradePanelConst.LanguagePage
                 CALL Station.SelectRamBank.Entry
                 ; выполнение исходного сценария, отказ сделки не отменяет следующие действия интерфейса
                 CALL Text.RunMarketScript.Entry
                 ; возврат банка станции после нормального выхода интерпретатора
-                LD A, #10
+                LD A, StationIrqConst.StationPage
                 CALL Station.SelectRamBank.Entry
                 ; создание снимка экрана перед обновлением статуса игрока
                 CALL Station.BeginScreenUpdate.Entry

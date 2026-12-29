@@ -1,6 +1,8 @@
 {
   "method": "relocated_original_z80_bytes_and_port_log",
   "passed": true,
+  "direction_masks_with_button_controls": 768,
+  "only_stack_words_changed": true,
   "merged_page_cases": 65536,
   "direct_page_cases": 65536,
   "parameter_cases": 2305,

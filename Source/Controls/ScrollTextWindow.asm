@@ -30,7 +30,7 @@
                 ; сохранение настоящего SP перед переносом экрана через временные POP и PUSH
 Entry:          LD (ControlsTextDisplayState.SavedScrollSP), SP
                 ; перенос растровой строки 1 из 30, чтение шести слов перед их записью на восемь пикселей выше
-FirstSource:    LD SP, #5134
+FirstSource:    LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -38,7 +38,7 @@ FirstSource:    LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-FirstTarget:    LD SP, #5120
+FirstTarget:    LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -47,7 +47,7 @@ FirstTarget:    LD SP, #5120
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 2 из 30, чтение шести слов перед их записью на восемь пикселей выше
-SecondSource:   LD SP, #5134
+SecondSource:   LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -55,7 +55,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -64,7 +64,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 3 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -72,7 +72,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -81,7 +81,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 4 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -89,7 +89,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -98,7 +98,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 5 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -106,7 +106,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -115,7 +115,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 6 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -123,7 +123,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -132,7 +132,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 7 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -140,7 +140,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -149,7 +149,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 8 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -157,7 +157,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -166,7 +166,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 9 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -174,7 +174,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -183,7 +183,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 10 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -191,7 +191,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -200,7 +200,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 11 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -208,7 +208,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -217,7 +217,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 12 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -225,7 +225,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -234,7 +234,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 13 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -242,7 +242,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -251,7 +251,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 14 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -259,7 +259,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -268,7 +268,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 15 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -276,7 +276,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -285,7 +285,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 16 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -293,7 +293,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -302,7 +302,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 17 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -310,7 +310,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -319,7 +319,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 18 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -327,7 +327,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -336,7 +336,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 19 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -344,7 +344,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -353,7 +353,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 20 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -361,7 +361,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -370,7 +370,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 21 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -378,7 +378,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -387,7 +387,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 22 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -395,7 +395,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -404,7 +404,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 23 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -412,7 +412,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -421,7 +421,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 24 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -429,7 +429,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -438,7 +438,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 25 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -446,7 +446,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -455,7 +455,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 26 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -463,7 +463,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -472,7 +472,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 27 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -480,7 +480,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -489,7 +489,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 28 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -497,7 +497,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -506,7 +506,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 29 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -514,7 +514,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -523,7 +523,7 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; перенос растровой строки 30 из 30, чтение шести слов перед их записью на восемь пикселей выше
-                LD SP, #5134
+                LD SP, ControlsScrollPatchConst.RawSource
                 POP HL
                 POP DE
                 POP BC
@@ -531,7 +531,7 @@ SecondSource:   LD SP, #5134
                 EXX
                 POP BC
                 POP DE
-                LD SP, #5120
+                LD SP, ControlsScrollPatchConst.RawTargetSP
                 PUSH DE
                 PUSH BC
                 EXX
@@ -540,50 +540,51 @@ SecondSource:   LD SP, #5134
                 PUSH DE
                 PUSH HL
                 ; очистка нижнего ряда, исходный узор 00 и 01 последнего байта сохраняется
-                LD DE, #0100
+                LD DE, ControlsScrollPatchConst.RightEdge
                 LD HL, #0000
-                LD SP, #5100
+                LD SP, ControlsScrollPatchConst.ClearFirstSP
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
-                LD SP, #5200
+                LD SP, ControlsScrollPatchConst.ClearFirstSP + ControlsScrollPatchConst.ScanStep
                 PUSH DE
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
-                LD SP, #5300
+                LD SP, ControlsScrollPatchConst.ClearFirstSP + 2 * ControlsScrollPatchConst.ScanStep
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
-                LD SP, #5400
+                LD SP, ControlsScrollPatchConst.ClearFirstSP + 3 * ControlsScrollPatchConst.ScanStep
                 PUSH DE
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
-                LD SP, #5500
+                LD SP, ControlsScrollPatchConst.ClearFirstSP + 4 * ControlsScrollPatchConst.ScanStep
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
-                LD SP, #5600
+                LD SP, ControlsScrollPatchConst.ClearFirstSP + 5 * ControlsScrollPatchConst.ScanStep
                 PUSH DE
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
                 PUSH HL
+                assert $ + 1 == ControlsTextDisplayState.SavedScrollSP
                 LD SP, #0000
                 RET
 

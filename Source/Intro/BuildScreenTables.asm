@@ -26,8 +26,8 @@
                 ; -----------------------------------------
                 ; -----------------------------------------
                 ; отражение координатных отсчётов без изменения центрального индекса 128
-Entry:          LD HL, #647F
-                LD DE, #6481
+Entry:          LD HL, IntroCoordinateSeed.Index7F
+                LD DE, IntroCoordinateSeed.Index81
 .MirrorIndex    LD A, (HL)
                 LD (DE), A
                 DEC L
@@ -39,8 +39,8 @@ Entry:          LD HL, #647F
                 ; -----------------------------------------
                 ; адреса 32 экранных строк с шагом четыре пикселя по Y
                 ; подготовка первой страницы, каждая итерация запишет два адреса в поля 2 и 3 соседних записей
-                LD HL, #6000
-                LD DE, #4000
+                LD HL, IntroFrameConst.FirstRecords
+                LD DE, ScreenUpdateConst.BaseScreen
                 LD B, #10
 .FirstTableRow  INC L
                 INC L
@@ -73,8 +73,8 @@ Entry:          LD HL, #647F
                 ; -----------------------------------------
                 ; адреса промежуточных строк на второй странице
                 ; чтение 32 готовых указателей первой страницы, незаполняемые поля обеих страниц пропускаются
-                LD HL, #6000
-                LD DE, #6100
+                LD HL, IntroFrameConst.FirstRecords
+                LD DE, IntroFrameConst.SecondRecords
                 LD B, #20
 .SecondTableRow INC L
                 INC L

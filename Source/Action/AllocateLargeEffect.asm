@@ -47,14 +47,14 @@ Entry:          LD A, H
                 POP IX
                 ; включение кадрового обхода эффектов независимо от результата выделения.
                 LD A, #01
-                LD (#6D39), A
+                LD (ActionVisualEffectListState.Enabled), A
                 ; проверка оставшейся длительности обхода.
-                LD A, (#6D3D)
+                LD A, (ActionVisualEffectListState.Frames)
                 CP #10
                 JR NC, .CheckClass                                              ; переход, если общий счётчик уже не меньше #10
 
                 LD A, #10
-                LD (#6D3D), A
+                LD (ActionVisualEffectListState.Frames), A
                 ; проверка класса перед созданием дочерних записей.
 .CheckClass     LD A, (IX + FActionRecord.ClassCode)
                 CP #10
@@ -66,7 +66,7 @@ Entry:          LD A, H
                 AND #03
                 ADD A, #02
 .SaveCount      EX AF, AF'
-                LD DE, #0040
+                LD DE, FActionRecord
                 ; поиск записи со старшим байтом первой компоненты #80.
 .FindSlot       ADD HL, DE
                 LD A, (HL)

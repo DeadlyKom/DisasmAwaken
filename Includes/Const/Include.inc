@@ -8,6 +8,7 @@ WriteSectors    equ #06                                                         
 ReadCatalog     equ #08                                                         ; получение записи каталога
 FindFile        equ #0A                                                         ; поиск имени из системного буфера
 LoadFile        equ #0E                                                         ; загрузка файла через интерфейс TR-DOS
+LoadToHL        equ #03                                                         ; режим LoadFile, чтение полных секторов по адресу из HL
                 endmodule
 
                 module Hardware
@@ -17,6 +18,50 @@ BorderPort      equ #FE                                                         
 AySelect        equ #FFFD                                                       ; выбор регистра AY
 AyWrite         equ #BFFD                                                       ; запись регистра AY
                 endmodule
+
+                module FlightViewport
+Base            equ #8000                                                       ; первый пиксель линейного буфера в банке 2
+Bytes           equ #0C00                                                       ; 96 строк по 32 байта, последние два байта попадают в IY
+UpperPages      equ #08                                                         ; страницы буфера для первых 64 строк
+LowerPages      equ #04                                                         ; страницы буфера для следующих 32 строк
+                endmodule
+
+                module NoiseFrameConst
+RomI            equ #3F                                                         ; значение I перед переходом на прерывания ПЗУ
+SourcePage      equ #05                                                         ; старший байт начала растра в ПЗУ, младший берётся из R
+WaitFrames      equ #64                                                         ; минимальное число кадров до выхода по клавише
+KeyMask         equ #1F                                                         ; пять опрашиваемых разрядов клавиатуры, единицы означают отсутствие нажатий
+                endmodule
+
+                module NoiseIrqOffset
+Flags           equ #01                                                         ; чтение флагов и установка бита 5 в обработчике клавиатуры
+Mode            equ #07                                                         ; режим декодирования нажатой клавиши
+Caps            equ #30                                                         ; бит 3 выбора регистра буквы при разрешении во Flags
+FramesHi        equ #40                                                         ; старший байт счётчика прерываний при переполнении младшего слова
+                endmodule
+
+                ; [последнее слово растра и адреса в банке 0](../../Docs/ActionNoiseExit.md#связь-байтов-растра-с-обращениями-пзу)
+                ; число после R задаёт младший байт адреса начала растра, точка чтения слова равна #10FE + R
+                module NoiseRasterIY
+R06             equ #FD3C                                                       ; слово ПЗУ по #1104
+R21             equ #FD0D                                                       ; слово ПЗУ по #111F
+R25             equ #FD9E                                                       ; слово ПЗУ по #1123
+R5A             equ #FD7B                                                       ; слово ПЗУ по #1158
+R6A             equ #FD00                                                       ; слово ПЗУ по #1168
+R6C             equ #FE5E                                                       ; слово ПЗУ по #116A
+R73             equ #FD03                                                       ; слово ПЗУ по #1171
+R76             equ #FF00                                                       ; слово ПЗУ по #1174
+R8C             equ #FD5C                                                       ; слово ПЗУ по #118A
+R9A             equ #FD5C                                                       ; слово ПЗУ по #1198
+RA9             equ #FE7E                                                       ; слово ПЗУ по #11A7
+RB3             equ #FE23                                                       ; слово ПЗУ по #11B1
+RBA             equ #FF3E                                                       ; слово ПЗУ по #11B8
+RD0             equ #FED3                                                       ; слово ПЗУ по #11CE
+RE2             equ #FA20                                                       ; слово ПЗУ по #11E0
+                endmodule
+
+                assert FlightViewport.Bytes == (FlightViewport.UpperPages + FlightViewport.LowerPages) * #0100
+                assert NoiseRasterIY.R8C == NoiseRasterIY.R9A
 
                 module ActionPanelEventConst
 CostBit         equ #00                                                         ; бит переменной стоимости по установленной защите
@@ -31,6 +76,17 @@ FixedCostMask   equ #04                                                         
                 endmodule
 
                 module ScriptConst
+CommandCount    equ #0F                                                         ; число символов команд для поиска FindToken
+ShipStockCount  equ #02                                                         ; число свойств запаса корабельного оснащения для поиска FindToken
+SkimStockCount  equ #02                                                         ; число свойств запаса оснащения скиммера для поиска FindToken
+ShipGearCount   equ #04                                                         ; число свойств типа корабельного оснащения для поиска FindToken
+SkimGearCount   equ #04                                                         ; число свойств типа оснащения скиммера для поиска FindToken
+CargoCount      equ #01                                                         ; число свойств строки груза для поиска FindToken
+MarketCount     equ #03                                                         ; число свойств товара на рынке для поиска FindToken
+ShipCount       equ #03                                                         ; число свойств корабля для поиска FindToken
+KeyPartCount    equ #03                                                         ; число компонент ключа для поиска FindToken
+KeyCodeCount    equ #02                                                         ; число кодов ключа для поиска FindToken
+SkimmerCount    equ #02                                                         ; число свойств скиммера для поиска FindToken
 ReaderCount     equ #24                                                         ; число физических записей чтения, включая повтор y
 WriterCount     equ #07                                                         ; число записей выбора писателя присваивания
 UnaryCount      equ #07                                                         ; число записей унарного изменения поля
@@ -63,6 +119,8 @@ FrameBit        equ #00                                                         
                 endmodule
 
                 module LoaderConst
+StationBase     equ #6000                                                       ; начало загрузки STATIONF, возврат с диска указывает на RelocateBootstrap внутри файла
+StationRead     equ #C0                                                         ; число секторов в запросе чтения, последние 32 выходят за пределы верхнего банка
 StackTop        equ #5FFF                                                       ; исходная вершина стека первого загрузчика
 SystemIY        equ #5C3A                                                       ; исходное значение IY перед обращением к TR-DOS
 IntroSectors    equ #2C                                                         ; число физических секторов вступления
@@ -110,6 +168,12 @@ WriteRight      equ #71                                                         
                 endmodule
 
                 module StationTables
+VectorBase      equ #8000                                                       ; начало таблицы IM 2, старший байт передаётся в I
+VectorTail      equ #0100                                                       ; число повторов первого байта, последнее слово начинается с индекса FF
+VectorByte      equ #81                                                         ; оба байта адреса перехода при любом значении на шине
+InterruptJump   equ #8181                                                       ; команда JP Station.Interrupt.Entry в фиксированном банке 2
+JumpOpcode      equ #C3                                                         ; код абсолютного JP для трёхбайтового перехода
+RowHigh         equ #8200                                                       ; старшие байты экранных адресов строк, за ними идут младшие байты и столбцы
 RowHighPage     equ #82                                                         ; первая из трёх страниц табличного вычисления адреса рамки
 CellMapPage     equ #86                                                         ; первая страница карты владельцев экранных знакомест
 WorkspaceTail   equ #02FF                                                       ; число байтов после первого в карте из 768 знакомест
@@ -135,6 +199,10 @@ GlyphBase       equ #8A00                                                       
                 endmodule
 
                 module TextConst
+Column2         equ #02                                                         ; команда перехода в колонку TextStreamState.Column2X при выводе строки
+Column3         equ #03                                                         ; команда перехода в колонку TextStreamState.Column3X при выводе строки
+Column4         equ #04                                                         ; команда перехода в колонку TextStreamState.Column4X при выводе строки
+Column5         equ #05                                                         ; команда перехода в колонку TextStreamState.Column5X при выводе строки
 Space           equ #20                                                         ; граница слова, выводимая вызывающим выравнивателем
 FirstGlyph      equ #07                                                         ; первый код глифа, LF и CR обрабатываются отдельно
 CarriageReturn  equ #0D                                                         ; безусловный ограничитель измеряемого текста
@@ -246,6 +314,17 @@ BankAttributes  equ #D800                                                       
                 endmodule
 
                 module ControlsScrollPatchConst
+RawSource       equ #5134                                                       ; начало читаемой строки y=137 до настройки, x=160
+RawTargetSP     equ #5120                                                       ; вершина стека над строкой y=129 до настройки, первый PUSH пишет справа
+FirstRead       equ #5074                                                       ; левый край первой читаемой строки окна, x=160, y=152
+FirstWriteSP    equ #5060                                                       ; вершина стека после правого края первой строки назначения, y=144
+LineBytes       equ #0C                                                         ; шесть слов между x=160 и x=255 включительно
+LinesToMove     equ #1E                                                         ; пять рядов по шесть растровых строк
+GlyphHeight     equ #06                                                         ; после шести строк пропускаются две строки интервала
+RasterPage      equ #50                                                         ; старший байт первой растровой строки в нижней трети экрана
+ClearFirstSP    equ #5100                                                       ; при очистке шестого ряда запись идёт влево от этого адреса, y=184
+ScanStep        equ #0100                                                       ; расстояние между строками внутри знакоместа
+RightEdge       equ #0100                                                       ; крайнее слово на нечётных строках очистки, точка x=255 в старшем байте
 CursorSeed      equ #ED19                                                       ; IX за один шаг до первого операнда источника
 Stride          equ #14                                                         ; байты кода одного развёрнутого копирования
 SourceLow       equ #00                                                         ; младший байт исходного SP относительно IX
@@ -257,11 +336,21 @@ TargetHigh      equ #0B                                                         
                 assert TargetLow == Controls.ScrollTextWindow.FirstTarget - Controls.ScrollTextWindow.FirstSource
                 assert SourceHigh == SourceLow + 1
                 assert TargetHigh == TargetLow + 1
+                assert RawSource - RawTargetSP == ScreenConst.ByteColumns - LineBytes
+                assert FirstRead - FirstWriteSP == ScreenConst.ByteColumns - LineBytes
+                assert ClearFirstSP == FirstWriteSP + 5 * ScreenConst.ByteColumns
+                assert LinesToMove == 5 * GlyphHeight
                 endmodule
 
                 module RepaintConst
 AndA            equ #A7                                                         ; код AND A для очистки Carry в общем выходе
 SetCarry        equ #37                                                         ; код SCF для обязательного Carry после перерисовки
+                endmodule
+
+                module JoystickConst
+                ; [проба при загрузке и выбор направления](../../Docs/PointerInputs.md#полный-байт-джойстика)
+Input           equ #1F                                                         ; младший байт адреса джойстика, старший байт задаёт A до команды IN
+ProbeMask       equ #1F                                                         ; четыре направления и разряд Action2 при начальной пробе станции
                 endmodule
 
                 module MouseConst
@@ -284,11 +373,75 @@ TailWordValue   equ #A0B6                                                       
                 endmodule
 
                 module KeyboardConst
+                ; [опрос матрицы](../../Docs/ActionKeyDispatchPrefix.md#строки-и-маски-клавиатуры)
+RowCapsV        equ #FEFE                                                       ; ряд CapsShift Z X C V, биты от 0 до 4
+RowAG           equ #FDFE                                                       ; ряд A S D F G, биты от 0 до 4
+RowQT           equ #FBFE                                                       ; ряд Q W E R T, биты от 0 до 4
+Row15           equ #F7FE                                                       ; ряд 1 2 3 4 5, биты от 0 до 4
+Row06           equ #EFFE                                                       ; ряд 0 9 8 7 6, биты от 0 до 4
+RowPY           equ #DFFE                                                       ; ряд P O I U Y, биты от 0 до 4
+RowEnterH       equ #BFFE                                                       ; ряд Enter L K J H, биты от 0 до 4
+Input           equ #FE                                                         ; младший байт порта клавиатуры ULA
+SpaceSample     equ #BE                                                         ; точное значение при проверке Space во вступлении и перед финалом
 DelayTicks      equ #0A                                                         ; десять пробуждений HALT перед ожиданием нажатия
 FirstPort       equ #7FFE                                                       ; первая проверяемая строка матрицы
 MaskSeed        equ #80                                                         ; исходная маска, первый RLC даёт разряд 0
 TableBias       equ #6954                                                       ; отрицательный адрес Code1D по модулю 65536
 FirstCode       equ #1D                                                         ; возвращаемый код первой позиции таблицы
+                endmodule
+
+                module KeyBit
+KeyCapsShift    equ #00                                                         ; номер бита CapsShift в строке RowCapsV
+KeyA            equ #00                                                         ; номер бита A в строке RowAG
+KeyS            equ #01                                                         ; номер бита S в строке RowAG
+KeyD            equ #02                                                         ; номер бита D в строке RowAG
+KeyQ            equ #00                                                         ; номер бита Q в строке RowQT
+KeyW            equ #01                                                         ; номер бита W в строке RowQT
+Key0            equ #00                                                         ; номер бита 0 в строке Row06
+Key9            equ #01                                                         ; номер бита 9 в строке Row06
+Key8            equ #02                                                         ; номер бита 8 в строке Row06
+Key7            equ #03                                                         ; номер бита 7 в строке Row06
+Key6            equ #04                                                         ; номер бита 6 в строке Row06
+KeyI            equ #02                                                         ; номер бита I в строке RowPY
+KeyU            equ #03                                                         ; номер бита U в строке RowPY
+KeyY            equ #04                                                         ; номер бита Y в строке RowPY
+KeyEnter        equ #00                                                         ; номер бита Enter в строке RowEnterH
+KeySpace        equ #00                                                         ; номер бита Space в строке FirstPort
+                endmodule
+
+                module KeyMask
+KeyZ            equ #02                                                         ; маска Z в строке RowCapsV
+KeyX            equ #04                                                         ; маска X в строке RowCapsV
+KeyC            equ #08                                                         ; маска C в строке RowCapsV
+KeyV            equ #10                                                         ; маска V в строке RowCapsV
+KeyA            equ #01                                                         ; маска A в строке RowAG
+KeyS            equ #02                                                         ; маска S в строке RowAG
+KeyD            equ #04                                                         ; маска D в строке RowAG
+KeyF            equ #08                                                         ; маска F в строке RowAG
+KeyG            equ #10                                                         ; маска G в строке RowAG
+KeyQ            equ #01                                                         ; маска Q в строке RowQT
+KeyW            equ #02                                                         ; маска W в строке RowQT
+KeyE            equ #04                                                         ; маска E в строке RowQT
+KeyR            equ #08                                                         ; маска R в строке RowQT
+Key1            equ #01                                                         ; маска 1 в строке Row15
+Key2            equ #02                                                         ; маска 2 в строке Row15
+Key3            equ #04                                                         ; маска 3 в строке Row15
+Key7            equ #08                                                         ; маска 7 в строке Row06
+KeyP            equ #01                                                         ; маска P в строке RowPY
+KeyO            equ #02                                                         ; маска O в строке RowPY
+KeyI            equ #04                                                         ; маска I в строке RowPY
+KeyU            equ #08                                                         ; маска U в строке RowPY
+KeyY            equ #10                                                         ; маска Y в строке RowPY
+KeyEnter        equ #01                                                         ; маска Enter в строке RowEnterH
+KeyL            equ #02                                                         ; маска L в строке RowEnterH
+KeyK            equ #04                                                         ; маска K в строке RowEnterH
+KeyJ            equ #08                                                         ; маска J в строке RowEnterH
+KeyH            equ #10                                                         ; маска H в строке RowEnterH
+KeySpace        equ #01                                                         ; маска Space в строке FirstPort
+KeySymbolShift  equ #02                                                         ; маска SymbolShift в строке FirstPort
+KeyM            equ #04                                                         ; маска M в строке FirstPort
+KeyN            equ #08                                                         ; маска N в строке FirstPort
+KeyB            equ #10                                                         ; маска B в строке FirstPort
                 endmodule
 
                 module SettingsLabelConst
@@ -334,7 +487,8 @@ Separator       equ #3A                                                         
                 endmodule
 
                 module MapRootConst
-SeedPage        equ #EB                                                         ; страница байтов дополнения начального приближения
+SeedPage        equ #EB                                                         ; страница исходных байтов оценки до CPL
+DirectStart     equ #E9                                                         ; первый индекс с прямым корнем и положительным квадратом
 OffsetLowPage   equ #EC                                                         ; младшие байты исходного начального смещения
 OffsetHighPage  equ #ED                                                         ; старшие байты исходного начального смещения
                 endmodule
@@ -499,6 +653,11 @@ Bytes           equ #0200                                                       
                 endmodule
 
                 module FinalDisplayChainConst
+DelayNops       equ #32                                                         ; 50 холостых команд на один шаг ожидания перед вторым показом
+VectorTable     equ #BE00                                                       ; первый байт таблицы векторов IM 2 финального модуля
+VectorTail      equ #0100                                                       ; после первого байта нужны ещё 256, включая старший байт последнего вектора
+AttrCodeBytes   equ #0017                                                       ; число байтов шаблона одного ряда атрибутов
+HalfLineBytes   equ #0010                                                       ; число байтов, читаемых за половину строки экрана
 GeneratedEntry  equ #8000                                                       ; вход цепочки после записи команд поверх скопированного bitmap
 IrqStackTop     equ #6196                                                       ; верх временного стека, первый байт построителя остаётся за стеком
                 endmodule
@@ -549,6 +708,8 @@ HoverAreaInit   equ #1E23                                                       
                 endmodule
 
                 module TradeEvent
+BuyShip         equ #01                                                         ; покупка корабля, продажа получает следующий номер события
+SkimmerOffset   equ #02                                                         ; прибавка к номеру покупки или продажи при выборе скиммера
 BuyOne          equ #09                                                         ; исходная покупка одной единицы текущего товара
 SellOne         equ #0A                                                         ; исходная продажа одной единицы текущего груза
 SellCurrent     equ #0B                                                         ; исходная продажа всего текущего груза
@@ -741,18 +902,12 @@ Capacity        equ #0400                                                       
 SectionTitles   equ #E37C                                                       ; банк 7, начало физического CR-потока заголовков разделов справки
                 endmodule
 
-                module EquipmentInfoConst
-TextBase        equ #D1BA                                                       ; банк станции 0, исходный блок LF-описаний документации оснащения
-                endmodule
-
                 module KeyLabelConst
 FirstDirect     equ #21                                                         ; первый код, который обёртка передаёт одним вызовом DrawGlyph
 FirstExpanded   equ #1E                                                         ; первый штатный код физической четырёхсимвольной подписи Enter
                 endmodule
 
                 module SettingsRowConst
-EnvLabels       equ #DECB                                                       ; банк станции 0, CR-подписи установок среды
-GameLabels      equ #DF3C                                                       ; банк станции 0, CR-подписи игровых клавиш
 EnvColumn       equ #0042                                                       ; пиксельная X значений среды относительно окна
 GameColumn      equ #006E                                                       ; пиксельная X игровых значений относительно окна
                 endmodule
@@ -760,6 +915,13 @@ GameColumn      equ #006E                                                       
                 module SaveSlotConst
 RomI            equ #3F                                                         ; I режима Spectrum ROM перед последовательностью DOS
 SectorCount     equ #02                                                         ; фиксированный перенос двух секторов, всего 512 байтов
+                endmodule
+
+                module WeightedLoadConst
+CargoRows       equ #1E                                                         ; число строк груза и байтов масштаба
+EquipmentRows   equ #1E                                                         ; число кодов корабельного оснащения и пар порог, вес
+SecondRows      equ #0E                                                         ; число количеств оснащения скиммера, у проверки порогов иные шаги HL и DE
+ScaledMask      equ #0F                                                         ; младшие четыре разряда частного после деления количества на 16
                 endmodule
 
                 module EquipmentListConst
@@ -853,6 +1015,11 @@ Capacity        equ #10                                                         
 
                 ; полные управляющие байты 7FFD для межбанковых вызовов Action
                 module ActionBankPage
+LoadPanel       equ #1E                                                         ; экран 7, банк 6 с распакованной панелью PANEL
+LoadVoxel       equ #1B                                                         ; экран 7, банк 3 с загрузками VOXAL0 и VOXAL
+LoadControls    equ #19                                                         ; экран 7, банк 1 с CONTROL0 и CONTROL до показа панели
+LoadObjects     equ #1C                                                         ; экран 7, банк 4 с потоком моделей OBJECT3D
+PrepareTables   equ #18                                                         ; экран 7, банк 0 для начальной подготовки таблиц ACTION
 Runtime         equ #10                                                         ; ROM 1 и банк 0, фиксированное значение на выходе обёрток
 Controls        equ #11                                                         ; ROM 1 и банк 1 с очередью Controls
                 endmodule
@@ -976,6 +1143,35 @@ Bank0Value      equ #10                                                         
 
 
                 ; исходные маски упаковки адреса и шаг экранной группы
+                module ControlsRadarConst
+ForwardStep     equ #01                                                         ; приращение номера при переносе для неотрицательного движения, вычитается из фазы
+BackStep        equ #FF                                                         ; отрицательная единица для обратного хода при переносе
+PeriodMask      equ #0F                                                         ; маска номера строки в периоде фона
+PeriodRows      equ #10                                                         ; число адресов в таблице возвратов
+Periods         equ #05                                                         ; число периодов по 16 строк, с учётом последнего дополнения
+FinalPass       equ #01                                                         ; один проход оставшихся строк снизу
+RowEnd          equ #48B2                                                       ; адрес сразу за десятью байтами первой строки, X=64..143, Y=104
+GridWord        equ #5555                                                       ; пара байтов горизонтальной линии в конце периода
+GridColumn      equ #80                                                         ; левый пиксель пары в чётных строках фона
+BlankColumn     equ #00                                                         ; нулевой младший байт пары в нечётных строках до горизонтальной линии
+CenterTop       equ #572C                                                       ; первый байт верхнего ряда центральной метки, X=103, Y=143
+CenterMiddle    equ #504C                                                       ; первый байт среднего ряда центральной метки, X=103, Y=144
+CenterX         equ #68                                                         ; горизонтальное начало отсчёта в пикселях
+CenterY         equ #90                                                         ; вертикальное начало отсчёта в пикселях
+Left            equ #40                                                         ; первый допустимый X основания линии
+RightLimit      equ #8D                                                         ; первый исключённый X основания линии
+Top             equ #6B                                                         ; первая допустимая строка основания и вершины линии
+BottomLimit     equ #B5                                                         ; первая исключённая строка основания и вершины линии
+MagnitudeLimit  equ #80                                                         ; недопустимый модуль знакового байта координаты, исходное значение минус 128
+EndByte         equ #80                                                         ; значение обеих половин слова конца списка, при одном старшем #80 слот пропускается
+HiddenClass     equ #15                                                         ; второй код, исключённый до вычисления координат
+ForcedGlyph     equ #01                                                         ; индекс значка при TargetIdentity равном #FF
+                ; проверка согласованности маски и высоты фона
+                assert PeriodMask + 1 == PeriodRows
+                assert Periods * PeriodRows == 80
+                endmodule
+
+
                 module ControlsThreeRowGlyphConst
 HighMergeMask   equ #F8                                                         ; старшие разряды для объединения группы Y и номера строки
 LowMergeMask    equ #C7                                                         ; разряды объединения байтового X и группы Y
@@ -1063,6 +1259,10 @@ PlayerIndex     equ #1A                                                         
 
                 ; подтверждённые значения создания записи ракеты
                 module ActionMissileCreateConst
+PlayerLaunch    equ #01                                                         ; признак пуска игроком для состояния ракеты, ноль у ракеты персонажа
+MissileModel    equ #90                                                         ; байтовое смещение пары в таблице моделей OBJECT3D для ракеты класса #11
+TrackState      equ #08                                                         ; обработка связанной цели и проверка результата попадания
+TargetStep      equ #02                                                         ; предельный шаг фаз наведения, при освобождении записи сохраняется
 ActionSound     equ #EDA8                                                       ; поток канала A в ACTION банка 0
 LostText        equ #F248                                                       ; сообщение о потерянной цели, Controls банка 1
 InitialComp2    equ #0190                                                       ; третья компонента входа TransformVectorTransposed, 400 внутренних числовых единиц вектора 0, 0, 400
@@ -1260,6 +1460,8 @@ LowNibbleMask   equ #0F                                                         
 BufferEnd       equ #8C00                                                       ; исключённый верхний адрес 96 линейных строк
 FillWord        equ #FFFF                                                       ; два исходных байта заполнения FF
 BlockCount      equ #60                                                         ; 96 блоков по 16 PUSH и 32 байта
+                assert BufferEnd == FlightViewport.Base + FlightViewport.Bytes
+                assert FlightViewport.Bytes == BlockCount * #20
                 endmodule
 
 
@@ -1276,7 +1478,18 @@ FirstColumn     equ #C0                                                         
                 endmodule
 
 
+                module StationExitConst
+ShadowPage      equ #18                                                         ; банк 0, экран 7 и ROM 1 перед обращением к TR-DOS
+LowerPixels     equ #5000                                                       ; первый байт нижней трети экрана банка 5, строка 128
+UnusedCount     equ #02FF                                                       ; исходный счётчик, затирается до первого LDIR
+PixelOperand    equ #4215                                                       ; адрес операнда LD HL после переноса из области перехода IM 2
+                endmodule
+
                 module BootstrapMoveConst
+CoreBytes       equ #1C6A                                                       ; длина станционного ядра от BuildSpriteLineTable до конца DrawPlayerStatus
+ExitSource      equ #7EC0                                                       ; начало копии LoadAction после переноса ядра
+ExitBytes       equ #0100                                                       ; страница перехода, 204 байта перенесённого ядра и 52 байта прежней раскладки
+StateBytes      equ #0200                                                       ; размер состояния между началом счётчика станции и концом хвоста передачи
 StationSource   equ #6319                                                       ; исходный адрес загруженного станционного загрузчика
 StationBytes    equ #02B5                                                       ; 693 байта кода и данных, переносимых в 4000
 ActionSource    equ #6043                                                       ; исходный адрес загруженного полётного загрузчика
@@ -1285,6 +1498,10 @@ ActionBytes     equ #01FA                                                       
 
 
                 module IntroScreenConst
+BitmapSource    equ #6E31                                                       ; начало несжатого экрана, затем адрес исполнения распаковщика второго экрана
+TableArea       equ #6000                                                       ; начало очищаемой области таблиц перед построением эффектов
+TableTail       equ #03FF                                                       ; длина перекрывающегося заполнения после первого нуля
+AttrTail        equ #01FF                                                       ; ещё 511 атрибутов после первого, нижняя треть сохраняется
 GetPC           equ #1FC6                                                       ; ROM POP HL, RET Z, JP (HL), требуется Z=0
 PCDeltaSeed     equ #8E                                                         ; после INC E смещение от адреса продолжения до потока равно 008F
 GroupMarker     equ #56                                                         ; маска управляющих позиций переменной группы из семи битов
@@ -1298,6 +1515,15 @@ SourceClearRest equ #306C                                                       
 
 
                 module IntroLookupConst
+TextureBase     equ #8000                                                       ; начало рабочей текстуры в фиксированном банке 2
+TextureBytes    equ #1300                                                       ; 38 строк по 128 байтов, сохраняемых в банке 4
+BankBytes       equ #4000                                                       ; размер страницы RAM для очистки либо переноса текстуры
+PointerRows     equ #F000                                                       ; 256 строк выбора по 16 байтов в банке 1
+ColumnChain     equ #D000                                                       ; 64 копии шаблона ColumnSample для выборки столбцов
+ColumnTables    equ #D800                                                       ; начало таблиц выбора столбцов банка 1
+ResultBase      equ #9800                                                       ; таблица старших полубайтов для смешивания фаз
+MirrorSource    equ #80D0                                                       ; четвёртая строка выборки, смещение 16 в строке из 64 байтов
+MirrorHalf      equ #8800                                                       ; начало второй половины текстуры, отражение первых 32 строк
 LookupBase      equ #9300                                                       ; таблица 256 результатов суммы четырёх фаз
 ResultPage      equ #98                                                         ; старший байт таблицы результата по сумме
 FirstPhase      equ #9400                                                       ; первая таблица выборок
@@ -1310,6 +1536,14 @@ CopyChain       equ #A800                                                       
 
 
                 module IntroAttrConst
+LookupOrigin    equ #89                                                         ; исходные H и L адреса первой пары в эффекте табличной выборки
+ColumnOrigin    equ #C0                                                         ; исходные H и L в эффекте столбцов банка 1
+ScrollOrigin    equ #80                                                         ; исходные H и L при прокрутке в фиксированном банке 2
+WriterRows      equ #08                                                         ; строк матрицы, для каждой строки D увеличивается на 1
+WordsPerRow     equ #04                                                         ; слов в строке, между адресами соседних пар шаг 2
+WriterWords     equ #20                                                         ; восемь строк по четыре слова, на каждое слово отводится четыре байта кода
+PopWord         equ #E1                                                         ; код POP HL, чтение двух очередных байтов матрицы через SP
+StoreWord       equ #22                                                         ; код LD (nn), HL, далее построитель вписывает младший и старший байты назначения
 FirstMatrix     equ #60C0                                                       ; первая матрица 32 слов атрибутов
 SecondMatrix    equ #61C0                                                       ; вторая матрица 32 слов атрибутов
                 endmodule
@@ -1332,10 +1566,24 @@ SecondBuffer    equ #8340                                                       
                 endmodule
 
 
+                ; четыре трактовки одного физического байта, до определения роли действует FActionRecord.Unknown11
+                ; [потребители поля](../../Docs/ActionObjectRecords.md#контекстные-роли-байта-11)
+                module ActionRecordRole
+DecayCount      equ FActionRecord.Unknown11                                     ; оставшееся число входов State07 до освобождения, ноль означает 256
+AttackThreshold equ FActionRecord.Unknown11                                     ; порог L для связанной атаки в State02 и State10, равенство передаёт проверку ракетному окну
+PlayerMissile   equ FActionRecord.Unknown11                                     ; происхождение ракеты в State08, неноль разрешает сообщения игроку
+CargoAmount     equ FActionRecord.Unknown11                                     ; количество груза класса #13 для переноса в запас выбранного вида
+                assert FActionRecord.Unknown11 == #11
+                endmodule
+
+
                 module ActionReuseConst
 ReusableHigh    equ #80                                                         ; полный старший байт Component0 доступной записи
 ReusableLow     equ #00                                                         ; младший байт кода 8000, отличается от маркера конца 80
 SkipOnce        equ #FF                                                         ; первое достижение записи поиском обнуляет код и пропускает её
+SpawnBlockBit   equ #02                                                         ; бит запрета повторного запроса класса 9 и попытки создать груз у класса 8 в State05
+SpawnBlockMask  equ #04                                                         ; маска запрета, при нуле остаются проверки R, потока и наличия свободной записи
+                assert SpawnBlockMask == (1 << SpawnBlockBit)
                 endmodule
 
 
@@ -1345,6 +1593,19 @@ HalvedClass     equ #14                                                         
 
 
                 module ActionRecordScaleConst
+StackIntoPage   equ #AB22                                                       ; адрес RET селектора страниц, на него попадает PUSH BC при SP=#AB24
+                ; [переход через остаток банка 4](../../Docs/ActionRecordScale.md#переход-через-остаток-банка-4)
+ReuseBranch     equ #E521                                                       ; смещение ReuseByte образует JR, код BIT задаёт переход на RotateAgain
+EnterRomCall    equ #E548                                                       ; CALL PO в ПЗУ через младший байт адреса TransferToStationLoader
+RotateAgain     equ #E589                                                       ; возврат с ReuseBranch с установленным переносом и HL=200
+ReturnDirect    equ #E5C6                                                       ; RET через младший байт адреса CheckBound0 сразу возвращает диспетчеру
+JumpByScale     equ #E612                                                       ; старший байт адреса FindRecordByCode образует JP (HL), HL=200
+                ; [входы из нечётных смещений](../../Docs/ActionRecordScale.md#переходы-при-нечётных-смещениях)
+ReloadLoop      equ #E58C                                                       ; вход через ED E5 из адреса Active2, далее повторное чтение ModelOffset
+ReadAgain       equ #E591                                                       ; повторный вход в чтение слова по текущему A, пропуская загрузку из записи
+KeepShift       equ #E592                                                       ; вход по младшему байту адреса ReadObjectHeaderWord, CALL Z пропускается
+SubtractZero    equ #E596                                                       ; повторное вычитание при H=0 сохраняет смещение JR
+SkipReturn      equ #E598                                                       ; вход RET Z по младшему байту InitialValue, при смещении F9 возврат пропускается
 StackLoopEntry  equ #E59C                                                       ; вход PUSH HL по старшему байту адреса изменяемого JR в банке 0
 SkipBase        equ #0006                                                       ; из старшего байта заголовка получается смещение JR 6-e
 InitialValue    equ #00C8                                                       ; исходное слово перед цепью удвоений
@@ -1568,6 +1829,7 @@ BlockSize       equ #0100                                                       
 
                 ; исходные блоки подготовки возврата к станции, память не выделяется
                 module ControlsStationPrepareConst
+RestoreBytes    equ #01E1                                                       ; число возвращаемых байтов, последние 31 байт блока остаются из STATIONF
 SaveBytes       equ #0200                                                       ; исходная длина сохраняемого состояния от четырёх байтов BCD
 CodeSource      equ #DD23                                                       ; источник следующей стадии в банке 1
 NextEntry       equ #4200                                                       ; исходное назначение следующей стадии в фиксированном банке 5
@@ -1584,6 +1846,20 @@ AllCounterPairs equ #FF                                                         
 
 
                 ; порог и поправка горизонтального сечения
+                ; [границы заливки в изменяемых командах](../../Docs/ControlsInteriorRows.md#изменяемые-инструкции)
+                module InteriorRows
+RowLowMask      equ #E0                                                         ; биты 7..5 младшего байта адреса строки, биты 4..0 задают столбец
+FirstColumn     equ #01                                                         ; первый столбец после левого края
+RowBaseHigh     equ #04                                                         ; старший байт адреса начала растра перед пятью удвоениями
+ExitAbove       equ #38                                                         ; код JR C при выходе вверх из линейного растра
+ExitBelow       equ #30                                                         ; код JR NC при выходе вниз из линейного растра
+                assert RowBaseHigh * #0100 * ScreenConst.ByteColumns == FlightViewport.Base
+                assert RowLowMask + ScreenConst.ColumnMask == #FF
+                assert 256 * ExitAbove + HIGH(FlightViewport.Base) == #3880
+                assert 256 * ExitBelow + HIGH(ActionWorkBufferConst.BufferEnd) == #308C
+                endmodule
+
+
                 module ControlsHorizontalCircleConst
 OffsetLimit     equ #78                                                         ; порог внешнего горизонтального смещения
 ReleaseBias     equ #77                                                         ; вычитаемое при подготовке порога A prime
@@ -1627,12 +1903,6 @@ NearLimit       equ #02                                                         
                 ; полный числовой код резервного выбора записи
                 module ActionSelectClass8Const
 ClassCode       equ #08                                                         ; искомый полный код класса, сравнение не использует битовую маску
-                endmodule
-
-
-                ; номер точно сбрасываемого разряда, другие значения ReuseByte сохраняются
-                module ActionSelectedRecordProximityConst
-ClearedReuseBit equ #02                                                         ; бит с маской 04, полный игровой смысл разряда ещё не установлен
                 endmodule
 
 
@@ -1713,6 +1983,12 @@ FixedLast       equ #FFFF                                                       
 
                 ; числовой ограничитель после восьмибайтовых строк шаблона
                 module ActionSpawnTemplateConst
+FirstReuse      equ #10                                                         ; начальный ReuseByte первой созданной записи, бит 4 допускает эффект
+StartState      equ #09                                                         ; состояние новой записи до выбора опоры
+ClassCode       equ #12                                                         ; класс шаблонного объекта, общий для всех шестнадцати строк
+StartReserve    equ #FF                                                         ; начальный запас эффекта
+MissileDelay    equ #FF                                                         ; исходное значение задержки пуска, старший бит установлен
+NoOverride      equ #FF                                                         ; запрет подстановки индекса связи
 EndCode         equ #80                                                         ; точное значение старшего байта ограничителя, остальные значения продолжают цикл
                 endmodule
 
@@ -1850,7 +2126,6 @@ AntimissileBit  equ #03                                                         
 RocketAttackBit equ #01                                                         ; бит 1 LinkFlags, ракетная атака цели, устанавливается до проверки активности
 RocketHitBit    equ #02                                                         ; бит 2 LinkFlags, ракетное поражение цели в ближней области State08
 MissingText     equ #F248                                                       ; адрес текста Controls банка 1, не адрес кода ACTION
-StateOffset     equ #0A                                                         ; смещение StateCode внутри обычной записи, младший байт базы кратен 40
                 endmodule
 
 
@@ -1866,6 +2141,28 @@ XOffset         equ #08                                                         
 YOffset         equ #06                                                         ; перенос точки прицела по вертикали перед поправкой
                 endmodule
 
+
+                ; проверка препятствий и фазы форсажа
+                module ActionBoostConst
+Request         equ #01                                                         ; запрос шага движения до проверки препятствий
+EndLow          equ #80                                                         ; младший байт завершающего слова при недоступной первой компоненте
+HighToClass     equ #11                                                         ; от старшего байта первой компоненты до полного кода класса
+ExtraClass      equ #12                                                         ; дополнительный класс за основной границей, StateCode на допуск не влияет
+ClassLimit      equ #10                                                         ; исключённая верхняя граница основной группы препятствий
+HighSpan        equ #04                                                         ; возврат от старшего байта третьей компоненты к старшему байту первой
+NearLimit       equ #30                                                         ; исключённая верхняя граница побитового объединения свёрнутых координат
+FastStart       equ #00                                                         ; начало счётчика на 256 допущенных шагов
+SlowStart       equ #00                                                         ; начало счётчика переполнений быстрой фазы
+SlowMask        equ #07                                                         ; три младших разряда медленной фазы, списание запаса после восьми переполнений
+RefreshFuel     equ #01                                                         ; запрос перерисовки второй шкалы после списания запаса
+FirstSeed       equ #11                                                         ; первый допуск сразу и далее через четыре шага
+SecondSeed      equ #88                                                         ; допуск каждого четвёртого вращения, первая попытка создания на шаге 13
+SpeedLimit      equ #1000                                                       ; предел слова скорости для серии ускорений
+SpeedSteps      equ #10                                                         ; число вызовов MotionGate за один допущенный шаг
+                assert HighToClass == FActionRecord.ClassCode - FActionRecord.Components.Component0.High
+                assert HighSpan == FActionRecord.Components.Component2.High - FActionRecord.Components.Component0.High
+                assert EndLow == ActionReuseConst.ReusableHigh
+                endmodule
 
                 ; исходные значения записи класса 20
                 module ActionClass20SpawnConst
@@ -1939,13 +2236,13 @@ Sound           equ #EE1B                                                       
 HighToState     equ #09                                                         ; разность StateCode и High первой компоненты
 StateToValue    equ #06                                                         ; разность OffsetScaleLow и StateCode
 ClassToKind     equ #11                                                         ; разность PickupKind и ClassCode
-KindToAmount    equ #EE                                                         ; разность Unknown11 и PickupKind по модулю 256
+KindToAmount    equ #EE                                                         ; разность CargoAmount и PickupKind по модулю 256
 HighToReuse     equ #17                                                         ; разность ReuseByte и High первой компоненты
                 assert NegativeStep == #10000 - PullStep
                 assert HighToState == FActionRecord.StateCode - FActionRecord.Components.Component0.High
                 assert StateToValue == FActionRecord.OffsetScaleLow - FActionRecord.StateCode
                 assert ClassToKind == FActionRecord.PickupKind - FActionRecord.ClassCode
-                assert KindToAmount == #100 + FActionRecord.Unknown11 - FActionRecord.PickupKind
+                assert KindToAmount == #100 + ActionRecordRole.CargoAmount - FActionRecord.PickupKind
                 assert HighToReuse == FActionRecord.ReuseByte - FActionRecord.Components.Component0.High
                 endmodule
 
@@ -1996,6 +2293,7 @@ Pixels          equ #C600                                                       
 
                 ; смещение к маске уже пройденной пары входа клавиатуры
                 module ActionKeyScanConst
+ScanStart       equ #1C                                                         ; начальное значение L, перед первым из 27 опросов выполняется DEC L
 PrevMaskBack    equ #01                                                         ; расстояние от начала следующей пары до InputMask предыдущей
                 endmodule
 

@@ -40,15 +40,15 @@ Entry:          CALL Action.SelectFuelStock.Entry
                 JP M, Action.ReleaseBoostDebrisRecords.Entry                    ; переход, если A-1 имеет бит 7, освободить класс 14 без расхода и шагов шкалы
 
                 ; обновление быстрого фазового операнда по модулю 256.
-.StepFastPhase  LD A, #00
+.StepFastPhase  LD A, ActionBoostConst.FastStart
                 INC A
                 LD (ActionBoostState.FastPhase), A
                 JR NZ, .RotateFirst                                             ; переход, если FastPhase не перешёл в ноль, пропустить медленный шаг и расход
 
                 ; расчёт следующей медленной фазы, старшие пять битов отбрасываются маской 07.
-.StepSlowPhase  LD A, #00
+.StepSlowPhase  LD A, ActionBoostConst.SlowStart
                 INC A
-                AND #07
+                AND ActionBoostConst.SlowMask
                 LD (ActionBoostState.SlowPhase), A
                 JR NZ, .RotateFirst                                             ; переход, если SlowPhase ненулевой, пропустить расход выбранного байта
 
@@ -58,24 +58,24 @@ Entry:          CALL Action.SelectFuelStock.Entry
                 DEC A
                 LD (ActionFlightTonnage.Value.Used), A
                 ; создание запроса второй шкалы после расхода, нулевой Used исходно оборачивается в FF.
-                LD A, #01
+                LD A, ActionBoostConst.RefreshFuel
                 LD (ActionPanelGaugesState.SecondRequest), A
                 ; расчёт первого кольцевого вращения, Carry содержит старый бит 0.
-.RotateFirst    LD A, #11
+.RotateFirst    LD A, ActionBoostConst.FirstSeed
                 RRCA
                 LD (ActionBoostState.FirstRotation), A
                 JR NC, .SetBoostLimit                                           ; переход, если старый бит 0 FirstRotation сброшен, пропустить второе вращение и создание
 
                 ; расчёт второго вращения, его старый бит 0 допускает создание класса 20.
-.RotateSecond   LD A, #88
+.RotateSecond   LD A, ActionBoostConst.SecondSeed
                 RRCA
                 LD (ActionBoostState.SecondRotation), A
                 CALL C, Action.CreateBoostDebrisRecord.Entry                    ; вызов, если старый бит 0 SecondRotation установлен, создать запись класса 20
                 ; обновление существующего LimitWord перед шестнадцатью шагами, новое размещение памяти не создаётся.
-.SetBoostLimit  LD HL, #1000
+.SetBoostLimit  LD HL, ActionBoostConst.SpeedLimit
                 LD (ActionControlDecayState.LimitWord), HL
                 ; подготовка шестнадцати вызовов внутреннего входа шкалы, проверка SkipDetail пропускается.
-                LD B, #10
+                LD B, ActionBoostConst.SpeedSteps
                 ; сохранение счётчика и младшего C вокруг каждого настоящего шага шкалы.
 .IncreaseLoop   PUSH BC
                 CALL Action.IncreaseGaugeWord.MotionGate

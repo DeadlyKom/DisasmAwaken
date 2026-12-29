@@ -46,60 +46,60 @@ First:          FArchiveEngineFighter {
                     #00,                                                        ; DrawY, рисуемая строка
                     #00,                                                        ; ActionFlags, флаг, бит 6 задаёт повтор
                     {                                                           ; Primary0, W, прыжок
-                        #FBFE,                                                  ; Port
-                        #02                                                     ; Mask
+                        KeyboardConst.RowQT,                                    ; строка клавиши W
+                        KeyMask.KeyW                                            ; маска нажатия W
                     },
                     {                                                           ; Primary1, S, приседание
-                        #FDFE,                                                  ; Port
-                        #02                                                     ; Mask
+                        KeyboardConst.RowAG,                                    ; строка клавиши S
+                        KeyMask.KeyS                                            ; маска нажатия S
                     },
                     {                                                           ; Primary2, D, движение вправо
-                        #FDFE,                                                  ; Port
-                        #04                                                     ; Mask
+                        KeyboardConst.RowAG,                                    ; строка клавиши D
+                        KeyMask.KeyD                                            ; маска нажатия D
                     },
                     {                                                           ; Primary3, A, движение влево
-                        #FDFE,                                                  ; Port
-                        #01                                                     ; Mask
+                        KeyboardConst.RowAG,                                    ; строка клавиши A
+                        KeyMask.KeyA                                            ; маска нажатия A
                     },
                     {                                                           ; Primary4, V, блок
-                        #FEFE,                                                  ; Port
-                        #10                                                     ; Mask
+                        KeyboardConst.RowCapsV,                                 ; строка клавиши V
+                        KeyMask.KeyV                                            ; маска нажатия V
                     },
                     {                                                           ; Mirror0, клавиша W
-                        #FBFE,                                                  ; Port
-                        #02                                                     ; Mask
+                        KeyboardConst.RowQT,                                    ; строка клавиши W
+                        KeyMask.KeyW                                            ; маска нажатия W
                     },
                     {                                                           ; Mirror1, клавиша S
-                        #FDFE,                                                  ; Port
-                        #02                                                     ; Mask
+                        KeyboardConst.RowAG,                                    ; строка клавиши S
+                        KeyMask.KeyS                                            ; маска нажатия S
                     },
                     {                                                           ; Mirror2, клавиша A
-                        #FDFE,                                                  ; Port
-                        #01                                                     ; Mask
+                        KeyboardConst.RowAG,                                    ; строка клавиши A
+                        KeyMask.KeyA                                            ; маска нажатия A
                     },
                     {                                                           ; Mirror3, клавиша D
-                        #FDFE,                                                  ; Port
-                        #04                                                     ; Mask
+                        KeyboardConst.RowAG,                                    ; строка клавиши D
+                        KeyMask.KeyD                                            ; маска нажатия D
                     },
                     {                                                           ; Mirror4, клавиша V
-                        #FEFE,                                                  ; Port
-                        #10                                                     ; Mask
+                        KeyboardConst.RowCapsV,                                 ; строка клавиши V
+                        KeyMask.KeyV                                            ; маска нажатия V
                     },
                     {                                                           ; Extra0, C, нижний удар рукой
-                        #FEFE,                                                  ; Port
-                        #08                                                     ; Mask
+                        KeyboardConst.RowCapsV,                                 ; строка клавиши C
+                        KeyMask.KeyC                                            ; маска нажатия C
                     },
                     {                                                           ; Extra1, F, верхний удар рукой
-                        #FDFE,                                                  ; Port
-                        #08                                                     ; Mask
+                        KeyboardConst.RowAG,                                    ; строка клавиши F
+                        KeyMask.KeyF                                            ; маска нажатия F
                     },
                     {                                                           ; Extra2, B, нижний удар ногой
-                        #7FFE,                                                  ; Port
-                        #10                                                     ; Mask
+                        KeyboardConst.FirstPort,                                ; строка клавиши B
+                        KeyMask.KeyB                                            ; маска нажатия B
                     },
                     {                                                           ; Extra3, G, верхний удар ногой
-                        #FDFE,                                                  ; Port
-                        #10                                                     ; Mask
+                        KeyboardConst.RowAG,                                    ; строка клавиши G
+                        KeyMask.KeyG                                            ; маска нажатия G
                     },
                     #00,                                                        ; RepeatStep, шаг повтора
                     #00,                                                        ; PrimaryBits, пока нет основных нажатий
@@ -160,60 +160,60 @@ Second:         FArchiveEngineFighter {
                     #00,                                                        ; DrawY, рисуемая строка
                     #00,                                                        ; ActionFlags, флаг, бит 6 задаёт повтор
                     {                                                           ; Primary0, 7, прыжок
-                        #EFFE,                                                  ; Port
-                        #08                                                     ; Mask
+                        KeyboardConst.Row06,                                    ; строка клавиши 7
+                        KeyMask.Key7                                            ; маска нажатия 7
                     },
                     {                                                           ; Primary1, U, приседание
-                        #DFFE,                                                  ; Port
-                        #08                                                     ; Mask
+                        KeyboardConst.RowPY,                                    ; строка клавиши U
+                        KeyMask.KeyU                                            ; маска нажатия U
                     },
                     {                                                           ; Primary2, I, движение вправо
-                        #DFFE,                                                  ; Port
-                        #04                                                     ; Mask
+                        KeyboardConst.RowPY,                                    ; строка клавиши I
+                        KeyMask.KeyI                                            ; маска нажатия I
                     },
                     {                                                           ; Primary3, Y, движение влево
-                        #DFFE,                                                  ; Port
-                        #10                                                     ; Mask
+                        KeyboardConst.RowPY,                                    ; строка клавиши Y
+                        KeyMask.KeyY                                            ; маска нажатия Y
                     },
                     {                                                           ; Primary4, Enter, блок
-                        #BFFE,                                                  ; Port
-                        #01                                                     ; Mask
+                        KeyboardConst.RowEnterH,                                ; строка клавиши Enter
+                        KeyMask.KeyEnter                                        ; маска нажатия Enter
                     },
                     {                                                           ; Mirror0, клавиша 7
-                        #EFFE,                                                  ; Port
-                        #08                                                     ; Mask
+                        KeyboardConst.Row06,                                    ; строка клавиши 7
+                        KeyMask.Key7                                            ; маска нажатия 7
                     },
                     {                                                           ; Mirror1, клавиша U
-                        #DFFE,                                                  ; Port
-                        #08                                                     ; Mask
+                        KeyboardConst.RowPY,                                    ; строка клавиши U
+                        KeyMask.KeyU                                            ; маска нажатия U
                     },
                     {                                                           ; Mirror2, клавиша Y
-                        #DFFE,                                                  ; Port
-                        #10                                                     ; Mask
+                        KeyboardConst.RowPY,                                    ; строка клавиши Y
+                        KeyMask.KeyY                                            ; маска нажатия Y
                     },
                     {                                                           ; Mirror3, клавиша I
-                        #DFFE,                                                  ; Port
-                        #04                                                     ; Mask
+                        KeyboardConst.RowPY,                                    ; строка клавиши I
+                        KeyMask.KeyI                                            ; маска нажатия I
                     },
                     {                                                           ; Mirror4, клавиша Enter
-                        #BFFE,                                                  ; Port
-                        #01                                                     ; Mask
+                        KeyboardConst.RowEnterH,                                ; строка клавиши Enter
+                        KeyMask.KeyEnter                                        ; маска нажатия Enter
                     },
                     {                                                           ; Extra0, K, нижний удар рукой
-                        #BFFE,                                                  ; Port
-                        #04                                                     ; Mask
+                        KeyboardConst.RowEnterH,                                ; строка клавиши K
+                        KeyMask.KeyK                                            ; маска нажатия K
                     },
                     {                                                           ; Extra1, O, верхний удар рукой
-                        #DFFE,                                                  ; Port
-                        #02                                                     ; Mask
+                        KeyboardConst.RowPY,                                    ; строка клавиши O
+                        KeyMask.KeyO                                            ; маска нажатия O
                     },
                     {                                                           ; Extra2, L, нижний удар ногой
-                        #BFFE,                                                  ; Port
-                        #02                                                     ; Mask
+                        KeyboardConst.RowEnterH,                                ; строка клавиши L
+                        KeyMask.KeyL                                            ; маска нажатия L
                     },
                     {                                                           ; Extra3, P, верхний удар ногой
-                        #DFFE,                                                  ; Port
-                        #01                                                     ; Mask
+                        KeyboardConst.RowPY,                                    ; строка клавиши P
+                        KeyMask.KeyP                                            ; маска нажатия P
                     },
                     #00,                                                        ; RepeatStep, шаг повтора
                     #00,                                                        ; PrimaryBits, пока нет основных нажатий

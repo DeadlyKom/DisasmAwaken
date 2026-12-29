@@ -49,6 +49,7 @@ Entry:          PUSH DE
 
                 INC B
                 INC HL
+                ; [при повторном входе](../../Docs/RepaintChain.md#возврат-через-обработчик-модели) у HandleShipModelAction здесь читается адрес RepaintAndFlag вместо индекса
                 ; переход к младшему байту изменяемого индекса Handler+1
                 INC BC
                 LD A, (BC)

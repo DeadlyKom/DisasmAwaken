@@ -1,7 +1,7 @@
                 module ScriptTokens
                 ; документация [торговый язык](../../../Docs/ScriptLanguage.md)
                 ; физические записи FScriptToken, исходный диапазон #C935..#CA66
-                ; имена экземпляров обозначают символы, смысл неизвестных свойств ещё разбирается
+                ; подтаблицы разделены по фактическим входам и границам поиска FindToken
                 assert $ == #C935
 
                 module Commands
@@ -65,6 +65,7 @@ UpperW:         FScriptToken {
                     #57,                                                        ; Symbol, исходный ASCII-код
                     Text.RequestFlightTransition.Entry                          ; Handler, адрес из исходной записи
                 }
+                assert $ == Question + ScriptConst.CommandCount * FScriptToken
                 endmodule
 
                 module Operators
@@ -112,6 +113,7 @@ Colon:          FScriptToken {
                     #3A,                                                        ; Symbol, исходный ASCII-код
                     Text.CopyRightOperand.Entry                                 ; Handler, адрес из исходной записи
                 }
+                assert $ == Equal + ScriptConst.OperatorCount * FScriptToken
                 endmodule
 
                 module Fields
@@ -259,169 +261,215 @@ LowerY2:        FScriptToken {
                     #79,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadFieldLowery.Entry                                  ; Handler, адрес из исходной записи
                 }
+                assert $ == LowerC + ScriptConst.ReaderCount * FScriptToken
                 endmodule
 
-                module Suffixes
-LowerS:         FScriptToken {
+                module ShipStock
+Threshold:      FScriptToken {
                     #73,                                                        ; Symbol, исходный ASCII-код
                     Text.CheckThresholdSet30.Entry                              ; Handler, адрес из исходной записи
                 }
-LowerN:         FScriptToken {
+Neighbor:       FScriptToken {
                     #6E,                                                        ; Symbol, исходный ASCII-код
                     Text.HasActiveNeighbor.Entry                                ; Handler, адрес из исходной записи
                 }
-LowerS2:        FScriptToken {
+                assert $ == Threshold + ScriptConst.ShipStockCount * FScriptToken
+                endmodule
+
+                module SkimmerStock
+Threshold:      FScriptToken {
                     #73,                                                        ; Symbol, исходный ASCII-код
                     Text.CheckThresholdSet14.Entry                              ; Handler, адрес из исходной записи
                 }
-LowerN2:        FScriptToken {
+Neighbor:       FScriptToken {
                     #6E,                                                        ; Symbol, исходный ASCII-код
                     Text.HasSecondActiveNeighbor.Entry                          ; Handler, адрес из исходной записи
                 }
-LowerC:         FScriptToken {
+                assert $ == Threshold + ScriptConst.SkimStockCount * FScriptToken
+                endmodule
+
+                module ShipGear
+Price:          FScriptToken {
                     #63,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadStridedWord.Entry                                  ; Handler, адрес из исходной записи
                 }
-LowerV:         FScriptToken {
+Weight:         FScriptToken {
                     #76,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadStridedByte.Entry                                  ; Handler, адрес из исходной записи
                 }
-LowerS3:        FScriptToken {
+MissingType:    FScriptToken {
                     #73,                                                        ; Symbol, исходный ASCII-код
                     Text.IsShipTypeMissingFromRow.Entry                         ; Handler, адрес из исходной записи
                 }
-LowerK:         FScriptToken {
+Limit:          FScriptToken {
                     #6B,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadShipEquipmentLimit.Entry                           ; Handler, адрес из исходной записи
                 }
-LowerC2:        FScriptToken {
+                assert $ == Price + ScriptConst.ShipGearCount * FScriptToken
+                endmodule
+
+                module SkimmerGear
+Price:          FScriptToken {
                     #63,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadSecondaryEquipmentPrice.Entry                      ; Handler, адрес из исходной записи
                 }
-LowerV2:        FScriptToken {
+Weight:         FScriptToken {
                     #76,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadSecondaryEquipmentWeight.Entry                     ; Handler, адрес из исходной записи
                 }
-LowerS4:        FScriptToken {
+MissingType:    FScriptToken {
                     #73,                                                        ; Symbol, исходный ASCII-код
                     Text.IsSkimmerTypeMissingFromRow.Entry                      ; Handler, адрес из исходной записи
                 }
-LowerK2:        FScriptToken {
+Limit:          FScriptToken {
                     #6B,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadSkimmerEquipmentLimit.Entry                        ; Handler, адрес из исходной записи
                 }
-LowerC3:        FScriptToken {
+                assert $ == Price + ScriptConst.SkimGearCount * FScriptToken
+                endmodule
+
+                module Cargo
+Price:          FScriptToken {
                     #63,                                                        ; Symbol, исходный ASCII-код
                     Text.GetCargoSecondByte.Entry                               ; Handler, адрес из исходной записи
                 }
-LowerC4:        FScriptToken {
+                assert $ == Price + ScriptConst.CargoCount * FScriptToken
+                endmodule
+
+                module Market
+Price:          FScriptToken {
                     #63,                                                        ; Symbol, исходный ASCII-код
                     Text.GetMarketPrice.Entry                                   ; Handler, адрес из исходной записи
                 }
-LowerS5:        FScriptToken {
+LegalSale:      FScriptToken {
                     #73,                                                        ; Symbol, исходный ASCII-код
                     Text.IsMarketSaleLegal.Entry                                ; Handler, адрес из исходной записи
                 }
-LowerM:         FScriptToken {
+Load:           FScriptToken {
                     #6D,                                                        ; Symbol, исходный ASCII-код
                     Text.GetIndexedLoad.Entry                                   ; Handler, адрес из исходной записи
                 }
-LowerC5:        FScriptToken {
+                assert $ == Price + ScriptConst.MarketCount * FScriptToken
+                endmodule
+
+                module Ships
+Price:          FScriptToken {
                     #63,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadStrideFiveWord.Entry                               ; Handler, адрес из исходной записи
                 }
-LowerT:         FScriptToken {
+Capacity:       FScriptToken {
                     #74,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadStrideFiveByte.Entry                               ; Handler, адрес из исходной записи
                 }
-LowerS6:        FScriptToken {
+SaleField:      FScriptToken {
                     #73,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadShipSaleField.Entry                                ; Handler, адрес из исходной записи
                 }
-LowerS7:        FScriptToken {
+                assert $ == Price + ScriptConst.ShipCount * FScriptToken
+                endmodule
+
+                module KeyParts
+Major:          FScriptToken {
                     #73,                                                        ; Symbol, исходный ASCII-код
                     Text.GetKeyMajor.Entry                                      ; Handler, адрес из исходной записи
                 }
-LowerC6:        FScriptToken {
+Minor:          FScriptToken {
                     #63,                                                        ; Symbol, исходный ASCII-код
                     Text.GetKeyMinor.Entry                                      ; Handler, адрес из исходной записи
                 }
-LowerU:         FScriptToken {
+KeySize:        FScriptToken {
                     #75,                                                        ; Symbol, исходный ASCII-код
                     Text.GetKeySize.Entry                                       ; Handler, адрес из исходной записи
                 }
-LowerP:         FScriptToken {
+                assert $ == Major + ScriptConst.KeyPartCount * FScriptToken
+                endmodule
+
+                module KeyCodes
+Fingerprint:    FScriptToken {
                     #70,                                                        ; Symbol, исходный ASCII-код
                     Text.GetKeyFingerprint.Entry                                ; Handler, адрес из исходной записи
                 }
-LowerG:         FScriptToken {
+Region:         FScriptToken {
                     #67,                                                        ; Symbol, исходный ASCII-код
                     Text.GetKeyRegion.Entry                                     ; Handler, адрес из исходной записи
                 }
-LowerC7:        FScriptToken {
+                assert $ == Fingerprint + ScriptConst.KeyCodeCount * FScriptToken
+                endmodule
+
+                module Skimmers
+Price:          FScriptToken {
                     #63,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadSkimmerPriceField.Entry                            ; Handler, адрес из исходной записи
                 }
-LowerV3:        FScriptToken {
+LoadAddend:     FScriptToken {
                     #76,                                                        ; Symbol, исходный ASCII-код
                     Text.ReadSkimmerLoadAddend.Entry                            ; Handler, адрес из исходной записи
                 }
-LowerC8:        FScriptToken {
+                assert $ == Price + ScriptConst.SkimmerCount * FScriptToken
+                endmodule
+
+                module Writers
+WordC:          FScriptToken {
                     #63,                                                        ; Symbol, исходный ASCII-код
                     Text.PushWordFieldWriter.Entry                              ; Handler, адрес из исходной записи
                 }
-LowerU2:        FScriptToken {
+ByteU:          FScriptToken {
                     #75,                                                        ; Symbol, исходный ASCII-код
                     Text.PushByteUWriter.Entry                                  ; Handler, адрес из исходной записи
                 }
-LowerG2:        FScriptToken {
+Cargo:          FScriptToken {
                     #67,                                                        ; Symbol, исходный ASCII-код
                     Text.PushCargo7BitWriter.Entry                              ; Handler, адрес из исходной записи
                 }
-UpperG:         FScriptToken {
+Market:         FScriptToken {
                     #47,                                                        ; Symbol, исходный ASCII-код
                     Text.PushMarket7BitWriter.Entry                             ; Handler, адрес из исходной записи
                 }
-LowerO:         FScriptToken {
+ShipStock:      FScriptToken {
                     #6F,                                                        ; Symbol, исходный ASCII-код
                     Text.PushEquipmentQuantityWriter.Entry                      ; Handler, адрес из исходной записи
                 }
-LowerI:         FScriptToken {
+SkimmerStock:   FScriptToken {
                     #69,                                                        ; Symbol, исходный ASCII-код
                     Text.PushSecondQuantityWriter.Entry                         ; Handler, адрес из исходной записи
                 }
-UpperJ:         FScriptToken {
+ByteJ:          FScriptToken {
                     #4A,                                                        ; Symbol, исходный ASCII-код
                     Text.PushByteJWriter.Entry                                  ; Handler, адрес из исходной записи
                 }
-LowerT2:        FScriptToken {
+                assert $ == WordC + ScriptConst.WriterCount * FScriptToken
+                endmodule
+
+                module Unary
+Resource:       FScriptToken {
                     #74,                                                        ; Symbol, исходный ASCII-код
                     Text.ActivateResourceRecord.Entry                           ; Handler, адрес из исходной записи
                 }
-LowerP2:        FScriptToken {
+ModeP:          FScriptToken {
                     #70,                                                        ; Symbol, исходный ASCII-код
                     Text.WriteIndexedPMode.Entry                                ; Handler, адрес из исходной записи
                 }
-LowerV4:        FScriptToken {
+ModeV:          FScriptToken {
                     #76,                                                        ; Symbol, исходный ASCII-код
                     Text.WriteIndexedVMode.Entry                                ; Handler, адрес из исходной записи
                 }
-LowerM2:        FScriptToken {
+ModeM:          FScriptToken {
                     #6D,                                                        ; Symbol, исходный ASCII-код
                     Text.WriteIndexedMMode.Entry                                ; Handler, адрес из исходной записи
                 }
-LowerE:         FScriptToken {
+ModeE:          FScriptToken {
                     #65,                                                        ; Symbol, исходный ASCII-код
                     Text.WriteIndexedEMode.Entry                                ; Handler, адрес из исходной записи
                 }
-UpperK:         FScriptToken {
+SelectShip:     FScriptToken {
                     #4B,                                                        ; Symbol, исходный ASCII-код
                     Text.SetPrimarySelection.Entry                              ; Handler, адрес из исходной записи
                 }
-UpperR:         FScriptToken {
+SelectSkimmer:  FScriptToken {
                     #52,                                                        ; Symbol, исходный ASCII-код
                     Text.SetSecondarySelection.Entry                            ; Handler, адрес из исходной записи
                 }
+                assert $ == Resource + ScriptConst.UnaryCount * FScriptToken
                 endmodule
                 assert $ == #CA67
                 endmodule

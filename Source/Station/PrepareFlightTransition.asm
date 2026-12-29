@@ -61,12 +61,12 @@ BeginTransition:LD A, (CurrentModels.ShipIndex)
 Prepare:        DI
                 ; выбор банка 7, теневого экрана и ROM 1 без обновления программной тени страницы
                 LD A, #1F
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 OUT (C), A
                 ; очистка атрибутов теневого экрана банка 7 копированием нулевого байта
-                LD HL, #D800
-                LD DE, #D801
-                LD BC, #02FF
+                LD HL, ScreenUpdateConst.BankAttributes
+                LD DE, ScreenUpdateConst.BankAttributes + 1
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
                 LD (HL), L
                 LDIR
                 ; проверка системы Ус-01, код FF пропускает прибавление к StationTransitionCounter.
@@ -79,9 +79,9 @@ Prepare:        DI
                 ADD A, #1E
                 LD (StationTransitionCounter.Value.Count), A
                 ; очистка атрибутов фиксированного экрана перед заменой его начала
-ClearAttributes:LD HL, #5800
-                LD DE, #5801
-                LD BC, #02FF
+ClearAttributes:LD HL, ScreenUpdateConst.BaseAttributes
+                LD DE, ScreenUpdateConst.BaseAttributes + 1
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
                 LD (HL), L
                 LDIR
                 ; фиксация запрета прерываний и режима IM 1 для передаваемого состояния
@@ -98,13 +98,15 @@ ClearAttributes:LD HL, #5800
                 LD (StationTimer.Counter.Low), A
                 ; копирование 512 байтов контекста в начало фиксированного экрана
                 LD HL, StationTimer.Counter
-                LD DE, #4000
-                LD BC, #0200
+                LD DE, ScreenUpdateConst.BaseScreen
+                LD BC, BootstrapMoveConst.StateBytes
                 LDIR
-                ; копирование исходных 256 байтов перехода на исполняемый адрес 4200
-                LD HL, #7EC0
-                LD DE, #4200
-                LD BC, #0100
+                ; копирование [двух частей страницы перехода](../../Docs/StationExit.md#из-чего-собирается-страница-перехода)
+                ; LoadAction и ключ файла занимают первые 81 байт, дальше копируется код других процедур станции
+                assert Station.DrawLaunchButton.Entry == BootstrapMoveConst.ExitSource + #51
+                LD HL, BootstrapMoveConst.ExitSource
+                LD DE, StationExit.LoadAction.Entry
+                LD BC, BootstrapMoveConst.ExitBytes
                 LDIR
                 ; передача управления скопированной версии кода, продолжение в банк LANG не предусматривается
                 JP StationExit.LoadAction.Entry

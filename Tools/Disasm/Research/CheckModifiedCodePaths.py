@@ -121,6 +121,53 @@ def action_boot_fixed_writes(flow):
     return pairs
 
 
+def station_boot_fixed_writes(flow):
+    """Прямые записи в действующий STATIONF после LDIR #65CE → #6322."""
+    from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+
+    boot=next(group['instructions'] for group in flow if group['name']=='StationBoot')
+    station=next(group['instructions'] for group in flow if group['name']=='Station')
+    prefix={item['address']:item for item in boot}
+    assert [prefix[pc]['operation'] for pc in (0x4000,0x4003,0x4006,0x4009)]==[
+        'LD HL,#65CE','LD DE,#6322','LD BC,#1C6A','LDIR']
+    # Прежние команды #6300 уже пройдены. Здесь учитывается только
+    # действующее ядро и фиксированная часть станции до окна #C000.
+    occupied=set()
+    for item in station:
+        pc=item['address']
+        if 0x6322<=pc<0x7F8C or 0x8238<=pc<0xC000:
+            offset=pc-0x6322+0x5CE if pc<0x8000 else pc-0x6000
+            assert item['slot']==4 and item['offset']==offset
+            occupied.update(range(pc,pc+len(bytes.fromhex(item['hex']))))
+    pairs=set()
+    for item in boot:
+        if not 0x400B<=item['address']<=0x42B4:continue
+        operand=absolute_operand(bytes.fromhex(item['hex']))
+        if operand is None or operand[0]!='write':continue
+        _,target,size=operand
+        if occupied.intersection(range(target,target+size)):
+            pairs.add((item['address'],target,size))
+    return pairs
+
+
+def before_boot_writers(records):
+    """Предыдущий реестр для сверки исторических доказательств KARTA и D3D."""
+    reports=ROOT/'Tools/Disasm/Reports'
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    expected=station_boot_fixed_writes(flow)
+    station=[r for r in records if r['region']=='StationBoot' and r['target_region']=='Station']
+    assert len(station)==len(expected)==12
+    assert {(r['writer'],r['target'],r['size']) for r in station}==expected
+    assert all(r['writer_slot']==r['target_slot']==4 and r['target_bank'] in (2,5) for r in station)
+    action=[r for r in records if r['region']=='ActionBoot' and r['target_region']=='Action']
+    assert len(action)==2 and {(r['writer'],r['target'],r['size']) for r in action}=={
+        (0x434C,0xAA9A,1),(0x4351,0xA8BC,1)}
+    assert all(r['writer_slot']==r['target_slot']==17 and r['target_bank']==2 for r in action)
+    # До восстановления первичных проверок удаляем только эти 14 строк
+    # из локального списка. Файлы и данные текущего анализа не подменяются.
+    return [r for r in records if r not in station and r not in action]
+
+
 def audit(records,source_map):
     errors=[];physical=0;path_only=0
     reports=ROOT/'Tools/Disasm/Reports'
@@ -150,6 +197,17 @@ def audit(records,source_map):
     if activation!=['LD A,#10','CALL #AB1B','CALL #AC5D']:
         errors.append(dict(kind='parameter_activation_bank0_selection_changed',actual=activation))
     direct=direct_write_candidates(records,flow)
+    # Проверка связей между кодом запуска и физической копией станции.
+    station_pairs=station_boot_fixed_writes(flow)
+    registered_station=[(row['writer'],row['target'],row['size']) for row in records
+        if row['region']=='StationBoot' and row.get('target_region')=='Station'
+        and 0x4000<=row['target']<0xC000]
+    if len(station_pairs)!=12 or sum(size for _,_,size in station_pairs)!=15:
+        errors.append(dict(kind='station_boot_fixed_write_candidates_changed',actual=sorted(station_pairs)))
+    if sorted(registered_station)!=sorted(station_pairs):
+        errors.append(dict(kind='station_boot_fixed_writers_mismatch',
+            missing=sorted(station_pairs-set(registered_station)),
+            extra=sorted(set(registered_station)-station_pairs),registered=len(registered_station)))
     boot_pairs=action_boot_fixed_writes(flow)
     # InitializeFlight вызывает InitializeRandomStates после переноса ядра ниже #8000.
     # Проверенные записи исполняются при входе в игру, прочие совпадения требуют своей квалификации.
@@ -287,6 +345,8 @@ def audit(records,source_map):
             if not set(range(item['target'],item['target']+item['size']))<=covered:
                 errors.append(dict(region=item['region'],writer=item['writer'],kind='incomplete_target_instruction_spans'))
     return dict(passed=not errors,records_checked=len(records),
+                station_boot_fixed_writes_checked=len(station_pairs),
+                station_boot_fixed_writes_registered=len(registered_station),
                 action_boot_fixed_writes_checked=len(boot_pairs),
                 action_boot_fixed_writes_registered=len(registered_boot_pairs),
                 direct_fixed_window_pairs_checked=direct['fixed_window_pairs_checked'],
@@ -393,6 +453,12 @@ def main():
     assert not rejected_boot['passed'] and any(error['kind']=='unregistered_action_boot_fixed_code_writer'
                                               for error in rejected_boot['errors'])
     result['missing_action_boot_fixed_writer_probe_rejected']=True
+    station_probe=[row for row in records if not (row['region']=='StationBoot'
+                   and row['writer']==0x421A and row['target']==0x6639)]
+    rejected_station=audit(station_probe,source_map)
+    assert any(e['kind']=='station_boot_fixed_writers_mismatch' and e['missing']==[(0x421A,0x6639,1)]
+               for e in rejected_station['errors'])
+    result['missing_station_boot_joystick_writer_probe_rejected']=True
     # Проверка чувствительности к пропуску писателя музыкального банка, без изменения реестра на диске.
     music_probe=[item for item in records if not (item['region']=='Music'
                  and item['writer']==0xDE4E and item['target']==0xE0BB)]

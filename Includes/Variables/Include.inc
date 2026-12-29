@@ -44,6 +44,12 @@ LowerRow        equ #DFBC                                                       
 NextIntroBlock  equ #5CF4                                                       ; слово дорожки и сектора, читаемое первым загрузчиком
                 endmodule
 
+                ; существующие адреса программы финала
+                module FinalFrameState
+InterruptJump   equ #BFBF                                                       ; команда JP, все слова вектора IM 2 содержат этот адрес
+FrameDelay      equ #60D4                                                       ; начальный счётчик задержки, клавиши Q и A меняют операнд LD A, n
+                endmodule
+
                 module IntroState
 LookupHL        equ #6BA2                                                       ; младший байт указателя HL табличного преобразования
 LookupBCAlt     equ #6BA6                                                       ; младший байт указателя BC альтернативного набора
@@ -364,6 +370,11 @@ ItemIndex       equ #7690                                                       
 RangeSource     equ #988E                                                       ; исходное слово показанной дальности топлива и геометрии дуги
                 endmodule
 
+                module PlayerStatusText
+LegalNames      equ #EA3B                                                       ; LF перед четырьмя градациями розыска и строкой прототипа
+Fields          equ #EA89                                                       ; общий LF после строки прототипа и перед подписями ST, KR и TN
+                endmodule
+
                 module SystemInfoText
 Template        equ #EA9B                                                       ; исходные подписи полей панели систем
 NoPlanets       equ #EB82                                                       ; исходная фраза Планет нет. до LF
@@ -374,10 +385,6 @@ PoliticalAreas  equ #F0B2                                                       
 Cursor          equ #7C99                                                       ; изменяемый операнд LD HL циклического выбора первого списка
                 endmodule
 
-                module DecodedMessageText
-Entry           equ #E262                                                       ; начальный LF перед сообщениями о системе и иносигнале
-                endmodule
-
                 module DecodedPanelState
 ItemIndex       equ #6DD5                                                       ; изменяемый индекс FInterfaceItem панели расшифровки
 ArtifactCode    equ #98A0                                                       ; код количества X артефакта, строка 18 списка оснащения
@@ -386,10 +393,6 @@ ArtifactCode    equ #98A0                                                       
 
                 module QueuedMessageState
 ItemIndex       equ #6E8B                                                       ; изменяемый индекс FInterfaceItem уведомления
-                endmodule
-
-                module QueuedMessageText
-Entry           equ #CE19                                                       ; начальный LF таблицы уведомлений
                 endmodule
 
                 module PanelHoverState
@@ -452,12 +455,9 @@ SaveIndex       equ #7493                                                       
 LoadIndex       equ #751C                                                       ; изменяемый индекс рисователя пяти позиций чтения
                 endmodule
 
-                module SaveSlotText
-SaveOptions     equ #DE53                                                       ; пять CR-строк В позицию 1..5, конец LF
-LoadOptions     equ #DE8F                                                       ; пять CR-строк С позиции 1..5, конец LF
-                endmodule
-
                 module TrDosState
+ReturnStub      equ #5CC2                                                       ; две команды POP AF и RET, установленные при подготовке полёта
+LoadMode        equ #5CF9                                                       ; флаг, #00..#FE задают прямое чтение CODE, #FF выбирает другую ветвь
 SearchKeyLength equ #5D06                                                       ; число сравниваемых байтов ключа, 9 включает имя и тип файла
 Descriptor      equ #5CDD                                                       ; системный FTrDosEntry, начало имени и каталожного дескриптора
                 endmodule
@@ -496,7 +496,6 @@ RowCount        equ #73D9                                                       
                 module SecondaryEquipmentData
 Quantities      equ #98F6                                                       ; байтовые количества второго набора
                 assert Quantities == StationSecondaryQuantities.Item00.Code
-Names           equ #F066                                                       ; исходный CR-поток топлива и подписей доставки
                 endmodule
 
                 module CenteredItemDrawState
@@ -668,6 +667,7 @@ SecondSkip      equ #EDFD                                                       
                 endmodule
 
                 module PreviewQueueBuildState
+RomLoop         equ #ED34                                                       ; операнд ADD A, 2 выполняется как LD (BC), A при чтении #AFF3 вместо заголовка
 RawFirst        equ #CEFC                                                       ; последняя прочитанная первая координата записи
 RawSecond       equ #CEFE                                                       ; последняя прочитанная вторая координата
 RawThird        equ #CF00                                                       ; последняя прочитанная третья координата
@@ -719,6 +719,16 @@ SecondOutput    equ #DBB6                                                       
 PreserveTarget  equ #DBC0                                                       ; операнд адреса повторной записи прежнего слова по входному SP-6
                 endmodule
 
+                ; временные разделители DrawPreviewPrices при выходе за ценовой список
+                module PreviewPricePatch
+InitOffset      equ #D8A3                                                       ; адрес установки NextOffset перед первой группой, индекс корабля 11
+SaveOffset      equ #DA0E                                                       ; адрес сохранения NextOffset после группы, индекс корабля 12
+ReadOffset      equ #DF4D                                                       ; адрес чтения NextOffset для отсечения, индекс корабля 13
+Coeff11High     equ #EC35                                                       ; адрес старшего байта Coeff11, индекс корабля 16
+HeadKeyHigh     equ #EE54                                                       ; смещение старшего байта SecondInput от IX, индекс корабля 17
+NextKeyHigh     equ #EE86                                                       ; смещение старшего байта SecondInput от IY, индекс корабля 18
+                endmodule
+
                 module PreviewVertexGroupState
 PackedFirst     equ #D910                                                       ; операнд первой упакованной пары произведений
 PackedSecond    equ #D913                                                       ; операнд второй упакованной пары произведений
@@ -726,6 +736,7 @@ PackedThird     equ #D916                                                       
 DepthFirst      equ #D956                                                       ; операнд первого произведения третьей компоненты
 DepthSecond     equ #D955                                                       ; операнд второго произведения третьей компоненты
 DepthThird      equ #D953                                                       ; операнд третьего произведения третьей компоненты
+OffsetTarget    equ #D843                                                       ; младший байт адреса NextOffset в LD (nn), A, при индексе корабля 10 временно получает LF
 NextOffset      equ #D90D                                                       ; младший байт LD SP страницы C6, следующий свободный индекс
 SavedSP         equ #DA11                                                       ; операнд восстановления CPU-SP после генерации группы
 PackedVertex0   equ #D97A                                                       ; операнд двух упакованных осей комбинации 0
@@ -1024,6 +1035,9 @@ RepeatIndex     equ #E471                                                       
 
                 ; существующее состояние, память не выделяется
                 module ActionPanelGaugesState
+BlinkPhase      equ #A92D                                                       ; вращаемая маска мигания, разряд 0 включает цвет #35 и запрос потока B
+BlinkAttr       equ #5A1C                                                       ; атрибут мигающей ячейки панели, строка 16, столбец 28
+ModeAttr        equ #5A1A                                                       ; атрибут режима панели, строка 16, столбец 26
 FirstRequest    equ #664A                                                       ; операнд первого LD A, n, ненулевой код запрашивает обновление первой шкалы
 SecondRequest   equ #665C                                                       ; операнд второго LD A, n, запрос сохраняется после обновления
 ThirdRequest    equ #666B                                                       ; операнд третьего LD A, n, сбрасывается после вывода
@@ -1246,6 +1260,9 @@ Buffer          equ #9F1C                                                       
 
                 ; существующие операнды и состояние, память не выделяется
                 module ActionPerspectiveState
+DepthDec        equ #D7E6                                                       ; вход в DEC (HL) через второй байт SLL L, JR по #D7AB при показателе #CD
+AxisDecNear     equ #D9F5                                                       ; вход в DEC (HL) через второй байт SLL L, JR по #D9B8 при показателе #CB
+AxisDecFar      equ #DA32                                                       ; вход в DEC (HL) через второй байт SLL L, JR по #D9B8 при показателе #8E
 DepthShiftSkip  equ #D7AC                                                       ; изменяемый JR глубины, допустимое смещение 6-exponent от 0 до 5
 FirstShiftSkip  equ #D7C7                                                       ; изменяемый JR первой координаты, тот же показатель масштаба
 SecondShiftSkip equ #D9B9                                                       ; изменяемый JR второй координаты, тот же показатель масштаба
@@ -1330,8 +1347,15 @@ SavedSP         equ #DEED                                                       
                 endmodule
 
 
+                ; операнды растеризатора страницы 4, отдельно от копии в ACTION
+                module ThreeDPolygonState
+RightSubtract   equ #D21F                                                       ; операнд SUB при обновлении ошибки правой границы
+SpanJumpLow     equ #D244                                                       ; младший байт адреса JP в развёрнутую запись середины строки
+                endmodule
+
                 ; существующие операнды и состояние, память не выделяется
                 module ActionPolygonPreparationState
+SpanJumpLow     equ #D244                                                       ; младший байт JP, выбирает вход в развёрнутую запись середины строки
 Vertices        equ #9000                                                       ; исходные пары Second, First, длина задаётся OutputSize
 Patterns        equ #D100                                                       ; пять исходных пар шаблон и XOR соседней строки
                 assert Patterns == ActionPolygonPatterns.Mode0.Pattern
@@ -1430,6 +1454,8 @@ PointerRowPhase equ #6D40                                                       
 
 
                 module IntroAttrState
+Writer          equ #68A9                                                       ; первый байт исходных NOP, после BuildAttributeWriter начинается последовательность POP HL
+PatchOpcode     equ #67FE                                                       ; операнд LD H, n, задаёт вторую команду коррекции адреса столбца
 FramePhase      equ #67F2                                                       ; байт фазы PresentInterlacedFrame, ноль либо 80 в штатном чередовании
 SavedSP         equ #692A                                                       ; операнд LD SP, nn после 128 байтов созданного писателя
                 endmodule
@@ -1633,9 +1659,19 @@ ChildMask       equ #EAC4                                                       
                 ; существующее состояние, память не выделяется
                 module ActionBodyMotionState
 PhaseWord       equ #6781                                                       ; изменяемое слово фазового входа
+RefuelPhase     equ #683C                                                       ; маска пополнения, перенос из разряда 0 разрешает попытку увеличить счётчик
 WideStepX       equ #68D5                                                       ; знаковый шаг X для широких векторов
 WideStepY       equ #68FD                                                       ; знаковый шаг Y для широких векторов
 WideStepDepth   equ #6925                                                       ; знаковый шаг глубины для широких векторов
+                endmodule
+
+
+                ; существующее состояние, память не выделяется
+                module ActionSpawnState
+InitialReuse    equ #792E                                                       ; операнд LD (IY+d), n, первый успех обнуляет его для следующих строк
+SpawnPhase      equ #7B59                                                       ; вращаемая маска, разряд 0 разрешает вход в OpcodeGate
+ModelBias       equ #79DE                                                       ; прибавка к смещению модели, #00 или #20 по младшему биту R
+ClassCode       equ #7A6A                                                       ; класс новой записи, #00 при ModelBias=#00 и #06 при ModelBias=#20
                 endmodule
 
 
@@ -1644,6 +1680,20 @@ WideStepDepth   equ #6925                                                       
 Enabled         equ #6D39                                                       ; операнд допуска кадрового обхода
 Frames          equ #6D3D                                                       ; операнд числа оставшихся кадров
 SavedSP         equ #6DD2                                                       ; операнд восстановления настоящего SP
+                endmodule
+
+                ; промежуточные компоненты вращения в банке 3, хранятся в операндах инструкций
+                module VoxelBasisState
+FirstX0         equ #E7AF                                                       ; компонента X вектора 0 после первого поворота по Phase2
+FirstX1         equ #E801                                                       ; компонента X вектора 1 после первого поворота по Phase2
+FirstX2         equ #E853                                                       ; компонента X вектора 2 после первого поворота по Phase2
+FirstY0         equ #E67B                                                       ; компонента Y вектора 0 после первого поворота по Phase2
+FirstY1         equ #E6CD                                                       ; компонента Y вектора 1 после первого поворота по Phase2
+FirstY2         equ #E71F                                                       ; компонента Y вектора 2 после первого поворота по Phase2
+SecondZ0        equ #E7BA                                                       ; компонента Z вектора 0 после второго поворота по Phase0
+SecondZ1        equ #E80C                                                       ; компонента Z вектора 1 после второго поворота по Phase0
+SecondZ2        equ #E85E                                                       ; компонента Z вектора 2 после второго поворота по Phase0
+LowerBits       equ #E913                                                       ; разряды 7..2 содержат шесть младших битов модуля BC для второй части произведения
                 endmodule
 
                 ; изменяемые операнды кода банка 3, память не выделяется
@@ -1768,6 +1818,17 @@ DepthSignMode   equ #6E75                                                       
                 ; документация [переход к станции](../../Docs/IntroStationTransition.md)
                 module IntroStationRuntime
 Entry           equ #5D3B                                                       ; первые байты Intro.LoadStation после переноса из 65B7
+                endmodule
+
+                ; адреса рамок в линейном буфере полёта, [рисователь](../../Source/Controls/ToggleTargetOverlay.asm)
+                module ControlsFrameEdges
+UpperLeft       equ #842E                                                       ; поперечная маска слева над первой короткой рамкой
+UpperRight      equ #8431                                                       ; поперечная маска справа над первой короткой рамкой
+LowerLeft       equ #87EE                                                       ; поперечная маска слева под второй короткой рамкой
+LowerRight      equ #87F1                                                       ; поперечная маска справа под второй короткой рамкой
+TopRight        equ #8116                                                       ; правый байт верхней полосы полной рамки, запись идёт влево
+SideLeft        equ #8129                                                       ; начало левой стороны полной рамки
+SideRight       equ #8136                                                       ; начало правой стороны полной рамки
                 endmodule
 
                 ; существующий изменяемый операнд отображения, память не выделяется

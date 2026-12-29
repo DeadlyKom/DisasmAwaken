@@ -154,7 +154,7 @@
     }
   },
   "unknown_range_history": {
-    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+    "source_map_sha256": "abc3086cd751ea157f2c151806066015655816dbad5031b56468fbd769571a03",
     "ranges": [
       {
         "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
@@ -917,16 +917,16 @@
         }
       },
       {
-        "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+        "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
         "file_offset": 40831,
-        "length": 95,
+        "length": 1,
         "space": {
           "logical_bytes": 0,
           "nonzero_bytes": 0
         },
         "awaken_d": {
-          "logical_bytes": 9,
-          "nonzero_bytes": 9
+          "logical_bytes": 1,
+          "nonzero_bytes": 1
         },
         "both_old_logical_bytes": 0,
         "old_bytes_equal": 0,
@@ -942,8 +942,8 @@
         "nonzero_bytes": 1578
       },
       "awaken_d": {
-        "logical_bytes": 1785,
-        "nonzero_bytes": 1712
+        "logical_bytes": 1777,
+        "nonzero_bytes": 1704
       }
     },
     "both_old_logical_bytes": 1662,

@@ -30,13 +30,13 @@
                 ;   нативный запуск и произвольные состояния IRQ не проверены
                 ; -----------------------------------------
 Entry:          CALL Intro.SelectIntroPage.Entry
-                LD DE, #D000
-                LD HL, #6B5A
+                LD DE, IntroLookupConst.ColumnChain
+                LD HL, IntroTemplates.ColumnSample.Entry
                 LD BC, #4019
                 CALL Intro.RepeatPattern.Entry
                 LD (HL), #C9
                 LD IXH, #D8
-                LD HL, #D800
+                LD HL, IntroLookupConst.ColumnTables
                 LD DE, #0100
                 LD C, #10
 .ColumnTable    PUSH HL
@@ -78,12 +78,13 @@ Entry:          CALL Intro.SelectIntroPage.Entry
                 JR NZ, .CopyTail                                                ; переход, если ещё не заполнены хвосты всех 32 страниц
 
 
-                LD (#67FE), A
+                ; после последнего DEC A обнуляем операнд LD H, n, обе команды коррекции станут NOP
+                LD (IntroAttrState.PatchOpcode), A
                 LD IXL, #00
                 CALL Intro.ExpandTextureRows.Entry
-                LD HL, #8000
+                LD HL, IntroLookupConst.TextureBase
                 PUSH HL
-                LD DE, #C000
+                LD DE, ScreenUpdateConst.BankWindow
                 LD BC, #0100
                 LDIR
                 POP HL
@@ -116,8 +117,8 @@ Entry:          CALL Intro.SelectIntroPage.Entry
 
                 SUB A
                 LD (IntroAttributeNibbleSeeds.A0), A
-                LD IXL, #C0
-                LD DE, #D800
+                LD IXL, IntroAttrConst.ColumnOrigin
+                LD DE, IntroLookupConst.ColumnTables
                 LD BC, #0100
                 CALL Intro.BuildAttributeWriter.Entry
                 JP Intro.PresentAttributes.Entry

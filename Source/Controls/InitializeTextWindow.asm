@@ -21,7 +21,7 @@
 Entry:          LD HL, #0000
                 LD (ControlsTextDisplayState.ActiveString), HL
                 ; установка курсора перед первым элементом, потребитель сначала прибавляет два
-                LD HL, #EC7E
+                LD HL, ControlsTextQueue.Slot00 - FTextQueueItem
                 LD (ControlsTextDisplayState.ReadCursor), HL
                 INC HL
                 INC HL
@@ -29,9 +29,9 @@ Entry:          LD HL, #0000
                 ; подготовка обхода операндов 30 развёрнутых копирований по 20 байтов кода
                 LD IX, ControlsScrollPatchConst.CursorSeed
                 LD BC, ControlsScrollPatchConst.Stride
-                LD HL, #5074
-                LD DE, #5060
-                LD A, #1E
+                LD HL, ControlsScrollPatchConst.FirstRead
+                LD DE, ControlsScrollPatchConst.FirstWriteSP
+                LD A, ControlsScrollPatchConst.LinesToMove
                 ; обновление пары адресов источника и вершины стека назначения текущей растровой строки
 .PatchRow       ADD IX, BC
                 LD (IX + ControlsScrollPatchConst.SourceLow), L
@@ -43,18 +43,18 @@ Entry:          LD HL, #0000
                 INC H
                 INC D
                 LD A, H
-                AND #07
-                CP #06
+                AND ScreenConst.PixelOffsetMask
+                CP ControlsScrollPatchConst.GlyphHeight
                 JR NZ, .NextScan                                                ; переход, если шестая строка ещё не пройдена, сохранить текущую символьную строку
 
                 ; вычисление следующего текстового ряда с шагом 32 байта и двумя пустыми растровыми строками
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
-                LD H, #50
+                LD H, ControlsScrollPatchConst.RasterPage
                 LD D, H
 .NextScan       EX AF, AF'
                 DEC A

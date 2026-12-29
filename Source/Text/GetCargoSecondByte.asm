@@ -24,7 +24,7 @@
                 ; при индексе за пределами списка g91.c и g92.c выбирают #9907 и #9909, g174.c выбирает код карты по #99AD
                 ; [смещение цены и коды карты](../../Docs/SecondaryContextAliases.md#смещение-цены-и-коды-карты)
                 ; выбор базы вторых байтов двухбайтовых грузовых записей
-Entry:          LD DE, #9853
+Entry:          LD DE, OwnedCargoRows.Row00 + FOwnedCargoRow.Price
                 JP Text.ReadStridedByte.ReadAtBase
 
                 endmodule

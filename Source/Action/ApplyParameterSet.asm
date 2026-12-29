@@ -82,6 +82,8 @@ Entry:          LD HL, ControlsParameterTablesState.Parameters
                 INC HL
                 ; установка значения SpawnField11 для новых записей, это же значение остаётся в A.
                 LD A, (HL)
+                ; для индексов построителя H=0..3 таблица даёт #37+C, для H=4 даёт #73+C, C=0..15
+                ; [порог после установки параметров](../../Docs/ActionObjectRecords.md#порог-после-установки-параметров)
                 LD (ActionApplyParametersState.SpawnField11), A
                 RET
 

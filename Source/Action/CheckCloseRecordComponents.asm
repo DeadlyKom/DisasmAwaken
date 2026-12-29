@@ -25,6 +25,9 @@
                 ;   после последнего условного JP возможен проход в соседний ReverseCloseRecordState, include имеют жёсткий порядок
                 ; -----------------------------------------
                 ; проверка бита 4 ReuseByte дополнительного входа, это не корневая проверка ClassCode.
+                ; [переход через остаток банка 4](../../Docs/ActionRecordScale.md#переход-через-остаток-банка-4)
+                ; при e=#84 смещение #18 и код #66 внутри BIT образуют JR на повторный сдвиг младшего байта
+                assert $ + 2 == ActionRecordScaleConst.ReuseBranch
 Entry:          BIT ActionCloseRecordConst.ComponentBit, (IX + FActionRecord.ReuseByte)
                 JR Z, Action.ReverseCloseRecordState.Entry                      ; переход, если бит 4 ReuseByte сброшен, выполнить ReverseCloseRecordState
 
@@ -56,6 +59,8 @@ Entry:          BIT ActionCloseRecordConst.ComponentBit, (IX + FActionRecord.Reu
                 CPL
                 ; проверка последней компоненты перед передачей следующему режиму.
 .CheckComp2     CP ActionCloseRecordConst.HighLimit
+                ; при e=#5D нет переполнения, вход в адрес перехода вызывает ПЗУ по #216C
+                assert $ + 1 == ActionRecordScaleConst.EnterRomCall
                 JP C, Action.TransferToStationLoader.Entry                      ; переход, если проверяемый старший байт Component2 меньше 4, выполнить TransferToStationLoader
 
                 ; JP Action.ReverseCloseRecordState.Entry, продолжение в ReverseCloseRecordState.asm

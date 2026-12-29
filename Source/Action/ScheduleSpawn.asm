@@ -30,13 +30,16 @@
                 ;   модели разделяют точки входа, полный выход регистров после диспетчера, IRQ и нативный игровой запуск не проверены
                 ; -----------------------------------------
                 ; вращение фазового операнда и проверка прежнего младшего бита.
+                assert $ + 1 == ActionSpawnState.SpawnPhase
 Entry:          LD A, #80
                 RRCA
-                LD (#7B59), A
+                LD (ActionSpawnState.SpawnPhase), A
                 RET NC                                                          ; выход, если прежний младший бит фазы равен нулю
 
                 NOP
                 ; загрузка исходного счётчика, ResetFlightContext может заменить опкод по этому адресу.
+                ; после INC BC или INC B сам счётчик может читать или менять байт по координатам последней записи радара
+                ; [адрес из координат радара](../../Docs/ActionArchivedFileEnd.md#адрес-из-координат-радара)
 OpcodeGate:     LD A, #00
                 ; проверка счётчика после вычитания по модулю 256, при исходном LD A допускаются прежние коды #01..#80
                 DEC A
@@ -239,14 +242,14 @@ CreateEffect:   LD A, L
                 CALL Action.DispatchBank3Callback.Entry
                 ; включение кадрового обхода после попытки создания эффекта независимо от свободного места
                 LD A, #01
-                LD (#6D39), A
+                LD (ActionVisualEffectListState.Enabled), A
                 ; проверка остатка кадров, срок меньше 26 увеличивается до 26, больший срок сохраняется
-                LD A, (#6D3D)
+                LD A, (ActionVisualEffectListState.Frames)
                 CP #1A
                 JR NC, Action.ScheduleSpawn.AimWithEffect                       ; переход, если остаток кадров обхода не меньше 26
 
                 LD A, #1A
-                LD (#6D3D), A
+                LD (ActionVisualEffectListState.Frames), A
 AimWithEffect:  LD (IX + FActionRecord.StateCode), #01
                 ; выбор широкой цели и первоначальный шаг объекта после задания состояния движения
                 CALL Action.SelectWideTargetAndStep.Entry
@@ -302,10 +305,10 @@ TryNearby:      LD A, R
                 LD (IX + FActionRecord.OffsetPhase2), #00
                 JP Action.FinishSpawnRecord.InitParameters
 
-                ; чтение трёх знаковых компонент исходного вектора и выделение модулей.
-BuildPosition:  LD HL, (#9B70)
-                LD DE, (#9B73)
-                LD BC, (#9B76)
+                ; чтение разрядов 23..8 каждой координаты звезды, младшие восемь разрядов в расчёт позиции не входят
+BuildPosition:  LD HL, (ActionStarPosition.Value.Component0.LowWord + 1)
+                LD DE, (ActionStarPosition.Value.Component1.LowWord + 1)
+                LD BC, (ActionStarPosition.Value.Component2.LowWord + 1)
                 ; проверка знака первой компоненты, модуль 8000 остаётся 8000 после отрицания
                 BIT 7, H
                 JR Z, Action.ScheduleSpawn.AbsSecond                            ; переход, если первая компонента неотрицательна
@@ -370,7 +373,7 @@ RestoreFirst:   RR H
                 RES 1, D
                 RES 1, H
                 ; проверка исходного знака первой компоненты, вычисленный масштаб сам по себе знак не хранит
-                LD A, (#9B71)
+                LD A, (ActionStarPosition.Value.Component0.High)
                 AND A
                 JP P, Action.ScheduleSpawn.SignSecond                           ; переход, если исходная первая компонента неотрицательна
 
@@ -382,7 +385,7 @@ RestoreFirst:   RR H
                 CPL
                 LD H, A
                 INC HL
-SignSecond:     LD A, (#9B74)
+SignSecond:     LD A, (ActionStarPosition.Value.Component1.High)
                 AND A
                 JP P, Action.ScheduleSpawn.SignThird                            ; переход, если исходная вторая компонента неотрицательна
 
@@ -394,7 +397,7 @@ SignSecond:     LD A, (#9B74)
                 CPL
                 LD D, A
                 INC DE
-SignThird:      LD A, (#9B77)
+SignThird:      LD A, (ActionStarPosition.Value.Component2.High)
                 AND A
                 JP P, Action.ScheduleSpawn.JitterPosition                       ; переход, если исходная третья компонента неотрицательна
 
@@ -485,11 +488,11 @@ ReduceIndex:    CP H
 
                 ; сохранение индекса и вычисление адреса широкой цели с шагом 12 байтов.
 SelectTarget:   LD (IX + FActionRecord.WideTargetIndex), A
-                LD IY, #9B1B
-                LD DE, #000C
+                LD IY, ActionWideStateConst.BeforeFirst
+                LD DE, FActionWideVector
                 LD B, A
                 INC B
-                ; расчёт адреса как #9B1B + 12 * (индекс + 1), первая запись начинается после базы
+                ; первое сложение переводит BeforeFirst в Vector00, оставшиеся шаги выбирают запись с индексом WideTargetIndex
 AdvanceTarget:  ADD IY, DE
                 DJNZ Action.ScheduleSpawn.AdvanceTarget
 

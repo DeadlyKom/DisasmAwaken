@@ -12,6 +12,116 @@ from CheckIntro import ROOT
 from CheckMusic import PC, SP, Simulator, get_registers
 
 
+def check_dispatch(baseline, code, disk, slot_start):
+    """Проверка двух выборок R от входа UpdateObjects с контролем другого состояния #10."""
+    # привязка к физической таблице через LD DE,nn перед JP (HL)
+    table = int.from_bytes(baseline[0xF850:0xF852], 'little')
+    assert table == 0xEF50 and code[0xF85D]['operation'] == 'JP (HL)'
+    handlers = {2: 0xF138, 5: 0xF289, 0x10: 0xF3C8}
+    pointers = []
+    for state, target in handlers.items():
+        address = table + 2 * state
+        pos = slot_start + address - 0x6000
+        assert disk[pos:pos+2] == bytes(baseline[address:address+2]) == target.to_bytes(2, 'little')
+        pointers.append(dict(state=state, address=address, disk_offset=pos, target=target))
+
+    # один и тот же полный класс проверяется после возврата E863 и перед BIT 2
+    # между F179 и F1B5 нет вызова или записи ClassCode при исходном коде без прерываний
+    assert [code[pc]['operation'] for pc in (0xF179, 0xF17C, 0xF17E, 0xF1A6, 0xF1B1, 0xF1B3)] == [
+        'LD A,(IX+#12)', 'CP #08', 'JP Z,#F6BD', 'LD A,(IX+#12)', 'CP #08', 'JR NZ,#F1BB']
+    assert code[0xF1B5]['operation'] == code[0xF2FC]['operation'] == 'BIT 2,(IX+#18)'
+    assert code[0xF2E9]['operation'] == 'CP #28' and code[0xF1A2]['operation'] == 'CP #32'
+
+    # вторая серия начинается с потока 11 после 48 вызовов исходной процедуры
+    warm = baseline.copy()
+    warm[0xBFFE:0xC000] = [255, 63]
+    cpu = Simulator(warm)
+    draws = []
+    for _ in range(48):
+        cpu.registers[:] = get_registers(dict(PC=0xEBBF, SP=0xBFFE), None, False)
+        cpu.run(0xEBBF, 0x3FFF)
+        draws.append(cpu.registers[7])
+    assert draws[0] == 60 and min(draws) >= 10
+    # проверка заполненного пула, маркер A740 остаётся по исходному адресу
+    parent = 0xA100
+    profiles = [(s, c, b, 0) for s in (2, 5) for c in (1, 8) for b in (1, 5)]
+    profiles.extend([(2, 8, 1, 48), (0x10, 8, 1, 0)])
+    groups = []
+    for state, cls, reuse, advance in profiles:
+        setup = (warm if advance else baseline).copy()
+        for a in range(parent, 0xA740, 64):
+            setup[a + 1] = 0
+        assert bytes(setup[0xA740:0xA742]) == bytes.fromhex('80 80')
+        setup[parent:parent+64] = [0]*64
+        setup[parent+10], setup[parent+11], setup[parent+18] = state, 1, cls
+        setup[parent+24], setup[parent+34] = reuse, 1
+        outcomes = Counter()
+        tests = Counter()
+        values = set()
+        for seed in range(256):
+            m = setup.copy()
+            cpu = Simulator(m)
+            cpu.registers[:] = get_registers(dict(PC=0xF729, SP=0xBFFE, R=seed), None, False)
+            r = cpu.registers
+            trace = []
+            gate = None
+            # до общего продолжения обрабатываем ровно одну запись без подмены перехода или указателя
+            for _ in range(2000):
+                pc = r[PC]
+                trace.append(pc)
+                if pc in (0xF0F8, 0xF1CD, 0xF314, 0xF6BD, 0xF3C8):
+                    break
+                if pc in (0xF18A, 0xF2D1):
+                    assert gate is None
+                    gate = r[0]
+                    values.add(gate)
+                if pc == 0xE879:
+                    assert r[0] == (9 if advance else 60)
+                if pc == 0xE888:
+                    assert r[1] & 0x40 and m[parent + 24] == 5
+                cpu.run()
+            else:
+                raise AssertionError(('dispatcher_step_limit', state, cls, reuse, seed))
+            assert trace[trace.index(0xF85D)+1] == handlers[state] and trace.count(0xF85D) == 1
+            assert r[SP] == 0xBFFA and bytes(m[0xBFFA:0xBFFE]) == bytes.fromhex('5E F8 00 A1')
+            assert 0xF1B5 not in trace and m[parent+18] == cls
+            # у состояния 02 с полным классом 8 запрос дочерней записи предшествует JP Z
+            if state == 2 and cls == 8:
+                assert trace[-4:] == [0xF179, 0xF17C, 0xF17E, 0xF6BD]
+                assert 0xE86B in trace and (0xEBBF in trace) == (reuse == 1)
+                assert (0xE87A in trace) == (0xE888 in trace) == bool(advance)
+                assert gate is None and m[parent+24] == (5 if advance else reuse)
+                outcomes['state12'] += 1
+            elif state == 0x10:
+                assert pc == 0xF3C8 and gate is None and m[parent+24] == reuse
+                outcomes['timed_overlay_entry'] += 1
+            else:
+                # при классе 8 в состоянии 05 допускаются все R от #28 до #FF
+                assert gate is not None
+                tested = state == 5 and cls == 8 and gate >= 0x28
+                assert (0xF2FC in trace) == tested
+                if state == 2:
+                    called = gate < 0x32
+                elif cls == 8:
+                    called = tested and not (reuse & 4)
+                else:
+                    called = 0x28 <= gate < 0x64
+                assert (0x6417 in trace) == called
+                assert m[parent+24] == reuse - int(called)
+                effect = cls == 1 and gate >= 0x64
+                assert m[parent+10] == (6 if effect else 15 if called and cls == 1 else state)
+                assert pc == (0xF0F8 if effect or called else 0xF1CD if state == 2 else 0xF314)
+                outcomes['cargo_call' if called else 'state06' if effect else 'fallback'] += 1
+            for test in (0xE86B, 0xE87A, 0xF1B5, 0xF2FC):
+                tests[f'{test:04X}'] += trace.count(test)
+        assert values == (set(range(256)) if state == 5 or cls == 1 else set())
+        assert sum(outcomes.values()) == 256
+        groups.append(dict(state=state, parent_class=cls, reuse=reuse, previous_stream11_calls=advance,
+                           gate_values=len(values), outcomes=dict(outcomes), bit_sites=dict(tests)))
+    return dict(entry=0xF729, table=table, pointers=pointers, cases=256*len(groups), groups=groups,
+                prepared_records_and_full_pool=True, linked_index=1, full_frame=False)
+
+
 def check():
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -30,11 +140,12 @@ def check():
             assert bytes(baseline[pc:pc + len(raw)]) == raw
     assert code[0xF1BB]['operation'] == 'CALL #6417'
     assert code[0xF302]['operation'] == 'CALL #6417'
+    dispatched = check_dispatch(baseline, code, disk, entries[17]['offset'])
     groups = []
     zero_counter_repeats = 0
     parent = 0xA700
     # Исполнение обеих R-зависимых ветвей с обычным классом и исключением класса 8.
-    for state, start, fallback in ((2, 0xF188, 0xF1CD), (0x10, 0xF2CF, 0xF314)):
+    for state, start, fallback in ((2, 0xF188, 0xF1CD), (5, 0xF2CF, 0xF314)):
         for cls in (1, 8):
             counts = Counter()
             pairs = Counter()
@@ -114,6 +225,7 @@ def check():
         zero_counter_class8_repeat_executions=zero_counter_repeats,
         zero_counter_class8_repeats_full_RAM_unchanged=True,
         total_parent_suffix_executions=1024 + zero_counter_repeats,
+        dispatcher=dispatched, total_with_dispatch=1024 + zero_counter_repeats + dispatched['cases'],
         conditional_suffix_entries=[0xF188, 0xF2CF], stop_before_continuation=0xF0F8,
         stop_before_fallbacks=[0xF1CD, 0xF314], parent_ReuseByte_prepared=1,
         ordinary_class_changes_to_State0F_after_attempt=True, class8_retains_parent_state_after_attempt=True,
@@ -124,7 +236,7 @@ def check():
         IRQ_executed=False, assembly_executed=False, native_execution=False)
     (reports / 'CargoParentSpawnGatesVerification.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps(dict(passed=True, CPU_cases=1024,
+    print(json.dumps(dict(passed=True, CPU_cases=1024, dispatcher_cases=dispatched['cases'],
         kind18_amounts=[dict(state=g['parent_state'], cls=g['parent_class'],
             amounts=sorted({r['amount'] for r in g['kind18_inputs']})) for g in groups])))
 

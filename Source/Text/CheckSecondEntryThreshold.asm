@@ -36,10 +36,10 @@
                 ; -----------------------------------------
                 ; установка числа четырёх свойств второго набора в альтернативном B
 Entry:          EXX
-                LD B, #04
+                LD B, ScriptConst.SkimGearCount
                 EXX
                 ; выбор адреса за одной записью до свойств второго набора
-                LD DE, #CA04
+                LD DE, ScriptTokens.SkimmerGear.Price - FScriptToken
                 ; получение вторичного байтового индекса
                 CALL Text.SumSecondaryIndex.Entry
                 ; выбор прямого чтения порога второго набора

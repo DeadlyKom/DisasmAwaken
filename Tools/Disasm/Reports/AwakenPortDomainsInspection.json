@@ -1,0 +1,1147 @@
+{
+  "passed": true,
+  "producer_sha256": "006e9a26365ef42fbbb9c990326c8b9fc46a9670d63494dc2b762fc39a2282b5",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "dependencies": {
+    "music": "5b1a88c1d3cabc30a30baea482264e84564786f59187c52ee414e988a74e159a",
+    "control_flow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2"
+  },
+  "phases": 20,
+  "instructions": 50959,
+  "sites": [
+    {
+      "phase": "Intro",
+      "pc": 25872,
+      "slot": 3,
+      "offset": 528,
+      "low": 254,
+      "op": "OUT (#FE),A"
+    },
+    {
+      "phase": "Intro",
+      "pc": 26047,
+      "slot": 3,
+      "offset": 703,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Intro",
+      "pc": 26087,
+      "slot": 3,
+      "offset": 743,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Intro",
+      "pc": 27152,
+      "slot": 3,
+      "offset": 1808,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Intro",
+      "pc": 27219,
+      "slot": 3,
+      "offset": 1875,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "IntroUnpack",
+      "pc": 29898,
+      "slot": 3,
+      "offset": 11466,
+      "low": 254,
+      "op": "OUT (#FE),A"
+    },
+    {
+      "phase": "StationBoot",
+      "pc": 16397,
+      "slot": 4,
+      "offset": 806,
+      "low": 254,
+      "op": "OUT (#FE),A"
+    },
+    {
+      "phase": "StationBoot",
+      "pc": 16905,
+      "slot": 4,
+      "offset": 1314,
+      "low": 31,
+      "op": "IN A,(#1F)"
+    },
+    {
+      "phase": "StationBoot",
+      "pc": 16928,
+      "slot": 4,
+      "offset": 1337,
+      "low": 223,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "StationBoot",
+      "pc": 16938,
+      "slot": 4,
+      "offset": 1347,
+      "low": 223,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 25510,
+      "slot": 4,
+      "offset": 1618,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 26052,
+      "slot": 4,
+      "offset": 2160,
+      "low": 223,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26082,
+      "slot": 4,
+      "offset": 2190,
+      "low": 223,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26122,
+      "slot": 4,
+      "offset": 2230,
+      "low": 223,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26172,
+      "slot": 4,
+      "offset": 2280,
+      "low": 31,
+      "op": "IN A,(#1F)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26185,
+      "slot": 4,
+      "offset": 2293,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26196,
+      "slot": 4,
+      "offset": 2304,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26207,
+      "slot": 4,
+      "offset": 2315,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26218,
+      "slot": 4,
+      "offset": 2326,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26229,
+      "slot": 4,
+      "offset": 2337,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 26240,
+      "slot": 4,
+      "offset": 2348,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 32361,
+      "slot": 4,
+      "offset": 8469,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39731,
+      "slot": 4,
+      "offset": 15155,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39733,
+      "slot": 4,
+      "offset": 15157,
+      "low": 253,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Station",
+      "pc": 39741,
+      "slot": 4,
+      "offset": 15165,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39746,
+      "slot": 4,
+      "offset": 15170,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39751,
+      "slot": 4,
+      "offset": 15175,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39757,
+      "slot": 4,
+      "offset": 15181,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39762,
+      "slot": 4,
+      "offset": 15186,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39768,
+      "slot": 4,
+      "offset": 15192,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39773,
+      "slot": 4,
+      "offset": 15197,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39789,
+      "slot": 4,
+      "offset": 15213,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 39795,
+      "slot": 4,
+      "offset": 15219,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Station",
+      "pc": 41251,
+      "slot": 4,
+      "offset": 16675,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Music",
+      "pc": 56195,
+      "slot": 10,
+      "offset": 131,
+      "low": 253,
+      "op": "OUT (C),D"
+    },
+    {
+      "phase": "Music",
+      "pc": 56199,
+      "slot": 10,
+      "offset": 135,
+      "low": 253,
+      "op": "OUT (C),E"
+    },
+    {
+      "phase": "Music",
+      "pc": 58137,
+      "slot": 10,
+      "offset": 2073,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58140,
+      "slot": 10,
+      "offset": 2076,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58143,
+      "slot": 10,
+      "offset": 2079,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58146,
+      "slot": 10,
+      "offset": 2082,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58149,
+      "slot": 10,
+      "offset": 2085,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58152,
+      "slot": 10,
+      "offset": 2088,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58155,
+      "slot": 10,
+      "offset": 2091,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58158,
+      "slot": 10,
+      "offset": 2094,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58161,
+      "slot": 10,
+      "offset": 2097,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58164,
+      "slot": 10,
+      "offset": 2100,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58167,
+      "slot": 10,
+      "offset": 2103,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58170,
+      "slot": 10,
+      "offset": 2106,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58173,
+      "slot": 10,
+      "offset": 2109,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58182,
+      "slot": 10,
+      "offset": 2118,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Music",
+      "pc": 58186,
+      "slot": 10,
+      "offset": 2122,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58191,
+      "slot": 10,
+      "offset": 2127,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Music",
+      "pc": 58195,
+      "slot": 10,
+      "offset": 2131,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58198,
+      "slot": 10,
+      "offset": 2134,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58201,
+      "slot": 10,
+      "offset": 2137,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58204,
+      "slot": 10,
+      "offset": 2140,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58207,
+      "slot": 10,
+      "offset": 2143,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58210,
+      "slot": 10,
+      "offset": 2146,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58213,
+      "slot": 10,
+      "offset": 2149,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58216,
+      "slot": 10,
+      "offset": 2152,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58219,
+      "slot": 10,
+      "offset": 2155,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58222,
+      "slot": 10,
+      "offset": 2158,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Music",
+      "pc": 58229,
+      "slot": 10,
+      "offset": 2165,
+      "low": 253,
+      "op": "OUT (C),L"
+    },
+    {
+      "phase": "Music",
+      "pc": 58232,
+      "slot": 10,
+      "offset": 2168,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "ActionBoot",
+      "pc": 24577,
+      "slot": 17,
+      "offset": 1,
+      "low": 254,
+      "op": "OUT (#FE),A"
+    },
+    {
+      "phase": "ActionBoot",
+      "pc": 24584,
+      "slot": 17,
+      "offset": 8,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "ActionBoot",
+      "pc": 24602,
+      "slot": 17,
+      "offset": 26,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 24728,
+      "slot": 17,
+      "offset": 725,
+      "low": 254,
+      "op": "IN A,(#FE)"
+    },
+    {
+      "phase": "Action",
+      "pc": 24742,
+      "slot": 17,
+      "offset": 739,
+      "low": 254,
+      "op": "IN A,(#FE)"
+    },
+    {
+      "phase": "Action",
+      "pc": 28468,
+      "slot": 17,
+      "offset": 4465,
+      "low": 254,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Action",
+      "pc": 29103,
+      "slot": 17,
+      "offset": 5100,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 16912,
+      "slot": 17,
+      "offset": 5144,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 30245,
+      "slot": 17,
+      "offset": 6242,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 43807,
+      "slot": 17,
+      "offset": 19231,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60595,
+      "slot": 17,
+      "offset": 36019,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60599,
+      "slot": 17,
+      "offset": 36023,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Action",
+      "pc": 60605,
+      "slot": 17,
+      "offset": 36029,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60609,
+      "slot": 17,
+      "offset": 36033,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Action",
+      "pc": 60615,
+      "slot": 17,
+      "offset": 36039,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60617,
+      "slot": 17,
+      "offset": 36041,
+      "low": 253,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Action",
+      "pc": 60624,
+      "slot": 17,
+      "offset": 36048,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60631,
+      "slot": 17,
+      "offset": 36055,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60635,
+      "slot": 17,
+      "offset": 36059,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Action",
+      "pc": 60651,
+      "slot": 17,
+      "offset": 36075,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60653,
+      "slot": 17,
+      "offset": 36077,
+      "low": 253,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Action",
+      "pc": 60659,
+      "slot": 17,
+      "offset": 36083,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60673,
+      "slot": 17,
+      "offset": 36097,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60677,
+      "slot": 17,
+      "offset": 36101,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Action",
+      "pc": 60683,
+      "slot": 17,
+      "offset": 36107,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60687,
+      "slot": 17,
+      "offset": 36111,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Action",
+      "pc": 60693,
+      "slot": 17,
+      "offset": 36117,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60695,
+      "slot": 17,
+      "offset": 36119,
+      "low": 253,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Action",
+      "pc": 60705,
+      "slot": 17,
+      "offset": 36129,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60712,
+      "slot": 17,
+      "offset": 36136,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60716,
+      "slot": 17,
+      "offset": 36140,
+      "low": 253,
+      "op": "OUTI"
+    },
+    {
+      "phase": "Action",
+      "pc": 60732,
+      "slot": 17,
+      "offset": 36156,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60734,
+      "slot": 17,
+      "offset": 36158,
+      "low": 253,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Action",
+      "pc": 60740,
+      "slot": 17,
+      "offset": 36164,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60748,
+      "slot": 17,
+      "offset": 36172,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60754,
+      "slot": 17,
+      "offset": 36178,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60760,
+      "slot": 17,
+      "offset": 36184,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60773,
+      "slot": 17,
+      "offset": 36197,
+      "low": 253,
+      "op": "IN A,(C)"
+    },
+    {
+      "phase": "Action",
+      "pc": 60780,
+      "slot": 17,
+      "offset": 36204,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60786,
+      "slot": 17,
+      "offset": 36210,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60792,
+      "slot": 17,
+      "offset": 36216,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60798,
+      "slot": 17,
+      "offset": 36222,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Action",
+      "pc": 60812,
+      "slot": 17,
+      "offset": 36236,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 56041,
+      "slot": 23,
+      "offset": 11,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 56058,
+      "slot": 23,
+      "offset": 28,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 56111,
+      "slot": 23,
+      "offset": 81,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 56128,
+      "slot": 23,
+      "offset": 98,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 56137,
+      "slot": 23,
+      "offset": 107,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 24119,
+      "slot": 23,
+      "offset": 151,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 24129,
+      "slot": 23,
+      "offset": 161,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 24135,
+      "slot": 23,
+      "offset": 167,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 16400,
+      "slot": 23,
+      "offset": 475,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 16404,
+      "slot": 23,
+      "offset": 479,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Controls",
+      "pc": 16901,
+      "slot": 23,
+      "offset": 586,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24593,
+      "slot": 29,
+      "offset": 17,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24619,
+      "slot": 29,
+      "offset": 43,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24648,
+      "slot": 29,
+      "offset": 72,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24659,
+      "slot": 29,
+      "offset": 83,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24735,
+      "slot": 29,
+      "offset": 159,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24753,
+      "slot": 29,
+      "offset": 177,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24851,
+      "slot": 29,
+      "offset": 275,
+      "low": 254,
+      "op": "OUT (#FE),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24858,
+      "slot": 29,
+      "offset": 282,
+      "low": 254,
+      "op": "IN A,(#FE)"
+    },
+    {
+      "phase": "Final",
+      "pc": 24869,
+      "slot": 29,
+      "offset": 293,
+      "low": 254,
+      "op": "IN A,(#FE)"
+    },
+    {
+      "phase": "Final",
+      "pc": 24877,
+      "slot": 29,
+      "offset": 301,
+      "low": 254,
+      "op": "IN A,(#FE)"
+    },
+    {
+      "phase": "Final",
+      "pc": 24911,
+      "slot": 29,
+      "offset": 335,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24923,
+      "slot": 29,
+      "offset": 347,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "Final",
+      "pc": 24948,
+      "slot": 29,
+      "offset": 372,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "StationExit",
+      "pc": 16914,
+      "slot": 4,
+      "offset": 8574,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "StationFinalExit",
+      "pc": 16401,
+      "slot": 4,
+      "offset": 4302,
+      "low": 253,
+      "op": "OUT (C),A"
+    },
+    {
+      "phase": "StationFinalExit",
+      "pc": 16418,
+      "slot": 4,
+      "offset": 4319,
+      "low": 254,
+      "op": "OUT (#FE),A"
+    },
+    {
+      "phase": "StationFinalExit",
+      "pc": 16423,
+      "slot": 4,
+      "offset": 4324,
+      "low": 254,
+      "op": "IN A,(C)"
+    }
+  ],
+  "counts": {
+    "OUT_FE": 6,
+    "OUT_FD": 101,
+    "IN_FE": 15,
+    "IN_1F": 2,
+    "IN_DF": 5,
+    "IN_FD": 6
+  },
+  "local_states": 387,
+  "calls_to_Controls_in_bank_1": [
+    [
+      "Action",
+      24599,
+      60659
+    ],
+    [
+      "Action",
+      24624,
+      60659
+    ],
+    [
+      "Action",
+      24602,
+      60712
+    ]
+  ],
+  "synthetic_changes_rejected": 4,
+  "legacy_conditional_OUT": {
+    "words": 65536,
+    "stop": 24121,
+    "expected_stack_word": 32765,
+    "data": 17,
+    "conditional_FDC_low_counts": {
+      "31": 256,
+      "63": 256,
+      "95": 256,
+      "127": 256,
+      "255": 256
+    },
+    "hardware_port_decoding": false
+  },
+  "no_FDC_OUT_on_qualified_paths": true,
+  "assumptions": [
+    "Вход с начала локального участка и исходные присваивания C",
+    "Исправная рамка CPU, обычные возвраты обработчиков и доступное переключение банков",
+    "Копия временной обёртки в фиксированной памяти для кода после первого OUT",
+    "Слово #7FFD на стеке при выполнении POP BC перед #5E37"
+  ],
+  "ROM_instructions_included": false,
+  "all_generated_paths_proved": false,
+  "game_reachability_of_nonstandard_ports_proved": false,
+  "full_disk_IO_graph": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

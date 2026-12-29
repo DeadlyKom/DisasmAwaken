@@ -2,9 +2,9 @@
   "passed": true,
   "producer_sha256": "9f71c81dc3a64cf95fff0dba036973667685d3759b3dde13d8970349e301628a",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
-  "indexed_census_sha256": "7687b915224851c3dc670ffc5670121deb3ab9b09bc4c6dc4b6338a96dd09b36",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "indexed_census_sha256": "dc87a60ac4f62df23270c37769a3150a8b979f9b91f18c46ef8132740e0475cd",
   "original_instruction_count": 1201,
   "local_CFG_states": 74,
   "qualified_sites": [
@@ -1970,9 +1970,9 @@
     "remaining_positions": [],
     "known_conditional_CPU_overlap_in_motion": true,
     "dependency_report_sha256": {
-      "Control": "ab132da1d5b7b124e7ee471e245413756ddf2fe62ac6fafe70372f0dd3c24d9f",
-      "Voxel": "761e1119097ac3ac9b605b2999e5525954f7c80ba79021acaba430ed4b69cb78",
-      "Motion": "2fc872de980c40f12c4fec046c14e0d4db3818811a9fa293499f001b4276abd0"
+      "Control": "fc1b77a125a935237f81b5d53d0b585e944e46f5c189ffd33280b2eb12b80531",
+      "Voxel": "f04ffa77d4c7e0fd1b76b789e06d50c7e2e4d0801855d7a0a6af714f9fe32ab4",
+      "Motion": "778fcc31a14cd63301d9e6f1e1162a03c7036be6e6b8589c0c6b3f875185abaf"
     },
     "per_group_preconditions_required": true,
     "global_noninterference_proved": false
@@ -2014,8 +2014,8 @@
         "writer_source_classified": true
       }
     ],
-    "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
-    "overlap_helper_sha256": "8c7f4505e6ceb8f3ff89640794492f5970a4bd5f5b3453bcfcf51e227c84ff2f",
+    "modified_code_sha256": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
+    "overlap_helper_sha256": "a84a166a21a470b0c51f93d37ce032616fb40bdd93c643d90c8770f9613a494e",
     "prepared_pointer_values_aligned": true,
     "FF_special_address": 42880,
     "special_link_1A_ignores_prepared_pointer": true,

@@ -42,7 +42,7 @@ Entry:          EX AF, AF'
                 CALL Text.ReadDecimal5.Entry
                 PUSH HL
                 ; выбор исходного начала текстовых заголовков ресурса
-                LD HL, #CF18
+                LD HL, MarketScript.Terminator + 1
                 ; создание внутреннего предела CPIR в 65536 сравнений
 NextHeader:     LD BC, #0000
                 ; выбор подчёркивания как начала следующего заголовка

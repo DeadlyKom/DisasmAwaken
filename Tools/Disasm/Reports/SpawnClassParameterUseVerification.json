@@ -1,0 +1,225 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "7abb5c6b0a682ea80890282a34fb8bb424350d44b18413b0fe3a39a441027dec",
+  "boot": {
+    "initial_R": 158,
+    "sampled_R": 162,
+    "warm_calls": 3,
+    "states": [
+      3917781,
+      40283,
+      51157,
+      58939,
+      24222,
+      63672,
+      44,
+      21,
+      46450,
+      63779,
+      50692,
+      333,
+      200,
+      13,
+      66317
+    ]
+  },
+  "phases": [
+    {
+      "stream": 0,
+      "draws": 89,
+      "state": 13735329
+    },
+    {
+      "stream": 0,
+      "draws": 106,
+      "state": 2189979
+    },
+    {
+      "stream": 4,
+      "draws": 897,
+      "state": 12315018
+    },
+    {
+      "stream": 10,
+      "draws": 0,
+      "state": 50692
+    },
+    {
+      "stream": 10,
+      "draws": 2,
+      "state": 1002992
+    }
+  ],
+  "alternate_extra_draws": {
+    "4": 897,
+    "10": 2
+  },
+  "profiles": [
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 0,
+      "class_at_F17E": 0,
+      "neighbor_class": 3,
+      "Stream0_draws": 106,
+      "LinkedIndex": 26,
+      "A_at_F212": 22,
+      "F217": 233,
+      "F222": 23,
+      "F6BD": 0
+    },
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 1,
+      "class_at_F17E": 0,
+      "neighbor_class": 3,
+      "Stream0_draws": 89,
+      "LinkedIndex": 26,
+      "A_at_F212": 128,
+      "F217": 127,
+      "F222": 129,
+      "F6BD": 0
+    },
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 2,
+      "class_at_F17E": 2,
+      "neighbor_class": 6,
+      "Stream0_draws": 106,
+      "LinkedIndex": 1,
+      "A_at_F212": 22,
+      "F217": 233,
+      "F222": 23,
+      "F6BD": 0
+    },
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 3,
+      "class_at_F17E": 3,
+      "neighbor_class": 5,
+      "Stream0_draws": 106,
+      "LinkedIndex": 1,
+      "A_at_F212": 22,
+      "F217": 233,
+      "F222": 23,
+      "F6BD": 0
+    },
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 4,
+      "class_at_F17E": 4,
+      "neighbor_class": 5,
+      "Stream0_draws": 106,
+      "LinkedIndex": 1,
+      "A_at_F212": 22,
+      "F217": 233,
+      "F222": 23,
+      "F6BD": 0
+    },
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 5,
+      "class_at_F17E": 5,
+      "neighbor_class": 3,
+      "Stream0_draws": 89,
+      "LinkedIndex": 26,
+      "A_at_F212": 128,
+      "F217": 127,
+      "F222": 129,
+      "F6BD": 0
+    },
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 6,
+      "class_at_F17E": 6,
+      "neighbor_class": 3,
+      "Stream0_draws": 106,
+      "LinkedIndex": 26,
+      "A_at_F212": 54,
+      "F217": 201,
+      "F222": 55,
+      "F6BD": 0
+    },
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 7,
+      "class_at_F17E": 7,
+      "neighbor_class": 3,
+      "Stream0_draws": 106,
+      "LinkedIndex": 1,
+      "A_at_F212": 22,
+      "F217": 233,
+      "F222": 23,
+      "F6BD": 0
+    },
+    {
+      "entry": 32212,
+      "writer": 32229,
+      "spawn_R": 128,
+      "spawn_class": 8,
+      "class_at_F17E": 8,
+      "neighbor_class": 3,
+      "Stream0_draws": 89,
+      "LinkedIndex": 26,
+      "A_at_F212": null,
+      "F217": 0,
+      "F222": 0,
+      "F6BD": 256
+    },
+    {
+      "entry": 31144,
+      "writer": 31329,
+      "spawn_R": 128,
+      "spawn_class": 6,
+      "class_at_F17E": 6,
+      "neighbor_class": 3,
+      "Stream0_draws": 106,
+      "LinkedIndex": 0,
+      "A_at_F212": 54,
+      "F217": 201,
+      "F222": 55,
+      "F6BD": 0
+    },
+    {
+      "entry": 31144,
+      "writer": 31329,
+      "spawn_R": 129,
+      "spawn_class": 0,
+      "class_at_F17E": 0,
+      "neighbor_class": 3,
+      "Stream0_draws": 106,
+      "LinkedIndex": 1,
+      "A_at_F212": 22,
+      "F217": 233,
+      "F222": 23,
+      "F6BD": 0
+    }
+  ],
+  "cases": 2816,
+  "reads_at_F212": 2560,
+  "bypass_at_F6BD": 256,
+  "prepared_entries_R_records_and_7DE4": true,
+  "simultaneous_stream_phases_proved": false,
+  "external_call_of_F729": true,
+  "first_record_turn_only": true,
+  "all_game_paths_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -70,27 +70,44 @@ Entry:          LD (ActionOffsetState.SavedCpuSP), SP
                 LD (ActionOffsetState.Original2), HL
                 ; расчёт знаковой половины Active2 с округлением отрицательных нечётных слов вниз.
                 SRA H
+                ; [переход через остаток банка 4](../../Docs/ActionRecordScale.md#переход-через-остаток-банка-4)
+                ; при входе с ReuseBranch перенос равен 1, L=#C8, поэтому Active2 получает #00E4
+                assert $ == ActionRecordScaleConst.RotateAgain
                 RR L
                 ; обновление Active2 для следующего вычитания из Component2.
+                ; при смещениях #B3 и #B5 повтор начинается внутри адреса Active2, далее снова читается та же запись
+                assert $ + 1 == ActionRecordScaleConst.ReloadLoop
                 LD (ActionOffsetState.Active2), HL
                 ; -----------------------------------------
                 ; выбор числа удвоений
                 ; чтение ModelOffset как байтового смещения таблицы моделей, смещение задаёт исходный заголовок модели.
 ReadModelScale: LD A, (IX+FActionRecord.ModelOffset)
                 ; чтение первого слова исходной модели с настоящим переключением банка 4 и возвратом к банку 0.
+                ; при ModelOffset=#99 второй вход использует A=#F2, полученное из первого заголовка
+                ; при #1D и слове #130F вход внутри CALL сохраняет A=#F3 и снова записывает его в ShiftSkip
+                assert $ == ActionRecordScaleConst.ReadAgain
+                assert $ + 1 == ActionRecordScaleConst.KeepShift
                 CALL Action.ReadObjectHeaderWord.Entry
                 ; расчёт числа пропускаемых удвоений, старший байт e исходного заголовка лежит в диапазоне 1..5.
                 LD A, ActionRecordScaleConst.SkipBase
+                ; на повторном входе при смещении #F7 старший байт InitialValue равен нулю
+                assert $ == ActionRecordScaleConst.SubtractZero
                 SUB H
                 ; подготовка начального значения 200, фактические удвоения выполняются после изменяемого JR.
+                ; при смещении #F9 вместо загрузки выполняются RET Z с нулевым флагом Z и NOP, переход остаётся прежним
+                assert $ + 1 == ActionRecordScaleConst.SkipReturn
                 LD HL, ActionRecordScaleConst.InitialValue
                 ; обновление смещения ShiftSkip в JR, цель равна адресу следующего байта E59F плюс 6-e.
+                assert $ + 2 == ActionRecordScaleConst.StackLoopEntry
                 LD (ActionRecordScaleState.ShiftSkip), A
                 ; -----------------------------------------
+                ; [переходы при нечётных смещениях](../../Docs/ActionRecordScale.md#переходы-при-нечётных-смещениях)
+                ; при ModelOffset=#29 слово #087A получается на стыке Class02 и Class03, смещение #FE возвращает JR на себя
                 ; передача в цепь удвоений
                 ; при ModelOffset=#FF в проверенном кадре e=#47, смещение #BF ведёт на #E55E внутрь адреса SavedCpuSP.
                 ; [повтор чтения через #E58E](../../Docs/ActionCandidateList.md#возврат-в-изменённый-код)
                 ; исходный FE заменён на 6-e, исполнение продолжается по E5A0..E5A4 внутри UpdateRecordComponents.asm.
+                assert $ + 1 == ActionRecordScaleState.ShiftSkip
 DispatchScale:  JR Action.PrepareRecordScale.DispatchScale                      ; после изменения ShiftSkip продолжение в выбранной точке цепи удвоений
 
                 ; -----------------------------------------

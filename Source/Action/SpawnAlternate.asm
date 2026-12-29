@@ -57,19 +57,19 @@ Entry:          LD A, (ActionGlyphIndicatorState.Control.TemplateMode)
                 LD (ActionGlyphIndicatorState.Control.TemplateMode), A
                 LD (ActionGlyphIndicatorState.Control.ThirdGate), A
                 EXX
-                LD A, #10
+                LD A, ActionSpawnTemplateConst.FirstReuse
                 ; установка особого ReuseByte только для первой успешно созданной записи группы
-                LD (Action.SpawnAlternate.InitialReuse + 3), A
+                LD (ActionSpawnState.InitialReuse), A
                 ; чтение двух слов зерна и управляющего байта BuildSeededIndices
-                LD HL, (#9BC1)
-                LD DE, (#9BC3)
-                LD A, (#9BC5)
+                LD HL, (ActionParameterSeeds.Value.SeedFirst)
+                LD DE, (ActionParameterSeeds.Value.SeedSecond)
+                LD A, (ActionParameterSeeds.Value.StepControl)
                 EX AF, AF'
-                LD A, #11
+                LD A, ActionBankPage.Controls
                 CALL Action.SelectMemoryPage.Entry
                 EX AF, AF'
                 CALL Controls.BuildSeededIndices.Entry
-                LD A, #10
+                LD A, ActionBankPage.Runtime
                 CALL Action.SelectMemoryPage.Entry
                 ; расчёт байтового смещения двухбайтового указателя по результату генератора от 1 до 16
                 DEC L
@@ -145,7 +145,7 @@ CheckOverflow:  OR A
                 XOR A
                 LD (IY + FActionRecord.OffsetPhase0), A
                 LD (IY + FActionRecord.OffsetPhase2), A
-                LD (IY + FActionRecord.StateCode), #09
+                LD (IY + FActionRecord.StateCode), ActionSpawnTemplateConst.StartState
                 LD (IY + FActionRecord.LinkedIndex), A
                 LD (IY + FActionRecord.LinkFlags), A
                 LD (IY + FActionRecord.Phase0OrLink), A
@@ -163,15 +163,18 @@ CheckOverflow:  OR A
                 LD (IY + FActionRecord.Unknown11), A
                 ; повтор исходной записи OffsetScaleLow сохраняется, алгоритм не сокращается
                 LD (IY + FActionRecord.OffsetScaleLow), A
-                LD (IY + FActionRecord.ClassCode), #12
-                LD (IY + FActionRecord.EffectReserve), #FF
-                LD (IY + FActionRecord.MissileDelay), #FF
-                LD (IY + FActionRecord.LinkOverride), #FF
+                LD (IY + FActionRecord.ClassCode), ActionSpawnTemplateConst.ClassCode
+                LD (IY + FActionRecord.EffectReserve), ActionSpawnTemplateConst.StartReserve
+                LD (IY + FActionRecord.MissileDelay), ActionSpawnTemplateConst.MissileDelay
+                LD (IY + FActionRecord.LinkOverride), ActionSpawnTemplateConst.NoOverride
                 LD (IY + FActionRecord.SavedStateCode), A
                 LD (IY + FActionRecord.PhaseMoveTimer), A
-InitialReuse:   LD (IY + FActionRecord.ReuseByte), #10
+                assert $ + 3 == ActionSpawnState.InitialReuse
+InitialReuse:   LD (IY + FActionRecord.ReuseByte), ActionSpawnTemplateConst.FirstReuse
                 ; обновление операнда для остальных строк, после первого успеха их ReuseByte будет нулевым
-                LD (Action.SpawnAlternate.InitialReuse + 3), A
+                LD (ActionSpawnState.InitialReuse), A
+                ; TargetCodeStep прежнего владельца не сбрасывается, при #A9 он выбирает длину блока
+                ; проверка [повторное выделение Record07 после ракеты](../../Docs/ActionObjectRecords.md#повторное-выделение-record07-после-ракеты)
                 LD (IY + FActionRecord.OffsetScaleHigh), A
                 ; расчёт адреса следующей строки с шагом ровно восемь байтов
                 LD BC, FSpawnTemplateRow
@@ -281,7 +284,7 @@ CheckSavedWord: LD DE, #0000
 
                 LD A, #FF
                 ; обновление счётчика и при отрицательном входе двух операндов модели и класса.
-SetCountdown:   LD (#7B61), A
+SetCountdown:   LD (Action.ScheduleSpawn.OpcodeGate + 1), A
                 AND A
                 JP P, Action.SpawnAlternate.BuildRandom                         ; переход, если входной счётчик неотрицателен, параметры оставить прежними
 
@@ -289,7 +292,7 @@ SetCountdown:   LD (#7B61), A
                 LD A, E
                 AND #03
                 ADD A, #05
-                LD (#7B61), A
+                LD (Action.ScheduleSpawn.OpcodeGate + 1), A
                 ; выбор связанной пары параметров по одному считанному биту R, RRA переносит его в Carry
                 LD A, R
                 RRA
@@ -297,13 +300,13 @@ SetCountdown:   LD (#7B61), A
                 JR C, Action.SpawnAlternate.StoreModelBias                      ; переход, если считанный младший бит R установлен, сохранить прибавку #20
 
                 LD A, #00
-StoreModelBias: LD (#79DE), A
+StoreModelBias: LD (ActionSpawnState.ModelBias), A
                 ; LD и запись прибавки не меняют Carry, тот же выбор задаёт класс 0 либо 6
                 LD A, #06
                 JR C, Action.SpawnAlternate.StoreClass                          ; переход, если считанный младший бит R установлен, сохранить класс 6
 
                 LD A, #00
-StoreClass:     LD (#7A6A), A
+StoreClass:     LD (ActionSpawnState.ClassCode), A
                 ; поиск свободной записи для альтернативного объекта.
 BuildRandom:    CALL Action.FindReusableRecord.Entry
                 RET Z                                                           ; выход, если поиск свободной записи дошёл до маркера конца
@@ -317,6 +320,7 @@ BuildRandom:    CALL Action.FindReusableRecord.Entry
                 XOR H
                 AND #1C
                 OR #40
+                assert $ + 1 == ActionSpawnState.ModelBias
                 ADD A, #00
                 LD (IX + FActionRecord.ModelOffset), A
                 LD L, A
@@ -357,14 +361,14 @@ BuildRandom:    CALL Action.FindReusableRecord.Entry
                 CALL Action.DispatchBank3Callback.Entry
                 ; включение кадрового обхода после попытки создания эффекта, даже если его пул заполнен
                 LD A, #01
-                LD (#6D39), A
+                LD (ActionVisualEffectListState.Enabled), A
                 ; проверка минимального остатка кадров, больший срок сохраняется
-                LD A, (#6D3D)
+                LD A, (ActionVisualEffectListState.Frames)
                 CP #1A
                 JR NC, Action.SpawnAlternate.SetOffsets                         ; переход, если остаток кадров обхода не меньше 26
 
                 LD A, #1A
-                LD (#6D3D), A
+                LD (ActionVisualEffectListState.Frames), A
                 ; расчёт начальных смещений по потокам 9 и 10.
 SetOffsets:     LD (IX + FActionRecord.OffsetPhase0), #00
                 ; расчёт OffsetPhase1 как H плюс или минус младшие два бита L по знаку L
@@ -391,19 +395,23 @@ StoreOffset:    ADD A, H
                 AND #2A
                 AND L
                 LD L, A
-                ; запись ровно SpawnField11, нулевой L не вносит случайной добавки
+                ; установка порога связанной атаки для классов 0 и 6, нулевой L не вносит случайной добавки
+                ; [два порога планировщика и первое чтение](../../Docs/ActionSpawnSchedule.md#совместное-условие-двух-порогов)
+                ; для индексов построителя H=0..3 таблица даёт #37+C, для H=4 даёт #73+C, C=0..15
+                ; [порог после установки параметров](../../Docs/ActionObjectRecords.md#порог-после-установки-параметров)
                 LD A, (ActionApplyParametersState.SpawnField11)
                 OR L
-                LD (IX + FActionRecord.Unknown11), A
+                LD (IX + ActionRecordRole.AttackThreshold), A
                 ; продвижение потока 2 и установка исходных параметров выбранного класса
                 CALL Action.NextRandomWord2.Entry
+                assert $ + 3 == ActionSpawnState.ClassCode
                 LD (IX + FActionRecord.ClassCode), #00
                 LD (IX + FActionRecord.LinkFlags), #00
                 LD (IX + FActionRecord.MissileDelay), #00
                 LD (IX + FActionRecord.LinkOverride), #FF
                 LD (IX + FActionRecord.LinkedIndex), #FF
                 ; сохранение прежнего слова потока 3 в двух полях до его последующего продвижения
-                LD HL, (#EBDB)
+                LD HL, (ActionRandomStreams.Stream3.LowWord)
                 LD (IX + FActionRecord.Phase0OrLink), L
                 LD (IX + FActionRecord.LocalPhase1), H
                 ; расчёт кандидата EffectReserve объединением байта потока 13 с параметром SpawnValueMask
@@ -430,7 +438,7 @@ StoreLimit:     LD (IX + FActionRecord.EffectReserve), A
                 LD (IX + FActionRecord.ProximityIndex), #FF
                 LD (IX + FActionRecord.ProximityClass), #FF
                 ; обнуление байта свёртки потока 3 перед продвижением, ранее сохранённые поля остаются прежними
-                LD (#EBDD), A
+                LD (ActionRandomStreams.Stream3.FoldByte), A
                 CALL Action.NextRandomWord3.Entry
                 ; сохранение текущего StateCode до завершающей инициализации и диспетчера класса
                 LD A, (IX + FActionRecord.StateCode)

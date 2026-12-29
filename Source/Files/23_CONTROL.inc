@@ -154,6 +154,32 @@
                 ; физические записи ControlsObjectGlyphs
                 disp #E6BD
                 include "../Controls/Data/ObjectGlyphs.asm"
+                ; -----------------------------------------
+                ; проверка общего шага фазы масок и фазы значка, BC используется для обеих таблиц
+                ; [выбор после фильтра классов](../../Docs/ControlsObjectProjection.md#различие-классов-14-и-94)
+                assert FObjectGlyphClearPhase == FThreeRowGlyphPhase
+                assert ControlsObjectClearMasks.Phase07 + FObjectGlyphClearPhase == ControlsObjectGlyphs.BarI00
+                assert ControlsObjectGlyphPointers.Kind00 + ControlsRadarConst.ForcedGlyph * FObjectGlyphPointer == ControlsObjectGlyphPointers.Kind01
+                ; проверка слов за двадцатью адресами, индекс после удвоения теряет старший бит
+                assert ControlsObjectGlyphPointers.Kind00 + #14 * FObjectGlyphPointer == ControlsObjectPixelMasks.Phase00
+                assert ControlsObjectGlyphPointers.Kind00 + #15 * FObjectGlyphPointer == ControlsObjectPixelMasks.Phase02
+                assert ControlsObjectGlyphPointers.Kind00 + #19 * FObjectGlyphPointer == ControlsObjectClearMasks.Phase00.StrideWord0
+                assert ControlsObjectGlyphPointers.Kind00 + #1A * FObjectGlyphPointer == ControlsObjectClearMasks.Phase00.StrideWord1
+                assert ControlsObjectGlyphPointers.Kind00 + #1C * FObjectGlyphPointer == ControlsObjectClearMasks.Phase01.StrideWord0
+                assert ControlsObjectGlyphPointers.Kind00 + #1D * FObjectGlyphPointer == ControlsObjectClearMasks.Phase01.StrideWord1
+                assert ControlsObjectGlyphPointers.Kind00 + #1F * FObjectGlyphPointer == ControlsObjectClearMasks.Phase02.StrideWord0
+                assert ControlsObjectGlyphPointers.Kind00 + #20 * FObjectGlyphPointer == ControlsObjectClearMasks.Phase02.StrideWord1
+                assert ControlsObjectGlyphPointers.Kind00 + #22 * FObjectGlyphPointer == ControlsObjectClearMasks.Phase03.StrideWord0
+                assert ControlsObjectGlyphPointers.Kind00 + #23 * FObjectGlyphPointer == ControlsObjectClearMasks.Phase03.StrideWord1
+                assert ControlsObjectGlyphPointers.Kind00 + #25 * FObjectGlyphPointer == ControlsObjectClearMasks.Phase04.StrideWord0
+                assert ControlsObjectGlyphPointers.Kind00 + #26 * FObjectGlyphPointer == ControlsObjectClearMasks.Phase04.StrideWord1
+                assert ControlsObjectGlyphPointers.Kind00 + #28 * FObjectGlyphPointer == ControlsObjectClearMasks.Phase05.StrideWord0
+                assert ControlsObjectGlyphPointers.Kind00 + #29 * FObjectGlyphPointer == ControlsObjectClearMasks.Phase05.StrideWord1
+                assert ControlsObjectGlyphPointers.Kind00 + #2B * FObjectGlyphPointer == ControlsObjectClearMasks.Phase06.StrideWord0
+                assert ControlsObjectGlyphPointers.Kind00 + #2C * FObjectGlyphPointer == ControlsObjectClearMasks.Phase06.StrideWord1
+                assert ControlsObjectGlyphPointers.Kind00 + #2E * FObjectGlyphPointer == ControlsObjectClearMasks.Phase07.StrideWord0
+                assert ControlsObjectGlyphPointers.Kind00 + #2F * FObjectGlyphPointer == ControlsObjectClearMasks.Phase07.StrideWord1
+                ; -----------------------------------------
                 ent
                 assert $ == #0E1F
                 disp #E8FD

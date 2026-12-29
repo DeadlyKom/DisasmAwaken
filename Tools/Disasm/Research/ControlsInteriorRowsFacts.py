@@ -79,6 +79,18 @@ COMMENTS = {
 
 def name_operands(region,function_address,operation):
     if region == 'Controls' and function_address in FUNCTIONS:
+        if function_address == 0xD57B:
+            operation = {
+                'AND #E0': 'AND InteriorRows.RowLowMask',
+                'OR #01': 'OR InteriorRows.FirstColumn',
+                'LD HL, #FFE0': 'LD HL, -ScreenConst.ByteColumns',
+                'LD HL, #0020': 'LD HL, ScreenConst.ByteColumns',
+                'LD DE, #0020': 'LD DE, ScreenConst.ByteColumns',
+                'LD HL, #3880': 'LD HL, 256 * InteriorRows.ExitAbove + HIGH(FlightViewport.Base)',
+                'LD HL, #308C': 'LD HL, 256 * InteriorRows.ExitBelow + HIGH(ActionWorkBufferConst.BufferEnd)',
+                'LD H, #04': 'LD H, InteriorRows.RowBaseHigh',
+                'LD DE, #001F': 'LD DE, ScreenConst.ColumnMask',
+            }.get(operation,operation)
         for address,name in ((0xD18C,'Mode'),(0xD5B5,'RowStep'),(0xD600,'BoundaryLimit')):
             operation = operation.replace('(#'+format(address,'04X')+')','(@ControlsInteriorRowsState.'+name+')')
     return operation

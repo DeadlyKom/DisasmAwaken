@@ -33,7 +33,7 @@ def inspect():
         assert data == original[start:start + length] == bytes(length)
         assert sha256(data).hexdigest() == row['sha256']
         watched.update(dict.fromkeys(range(0x6000 + start, 0x6000 + start + length), 0))
-    assert len(rows) == 41 and len(watched) == 1871
+    assert len(rows) == 41 and len(watched) == 1777
     baserom = Path(reached.noise.ROM128[1]).read_bytes()
     _, invariant = flag_invariant(reached.noise.ROM128[1], reached.noise.flat_action(), True)
     guards = {row['flag_address']: 0 for row in invariant['flags']}
@@ -140,4 +140,4 @@ if __name__ == '__main__':
     result = inspect()
     report = ROOT / 'Tools/Disasm/Reports/ReachedNoiseActionRangesInspection.json'
     report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print('Проверены 1871 байт и 14 флагов в обоих достигнутых шумовых переходах')
+    print('Проверены 1777 байтов и 14 флагов в обоих достигнутых шумовых переходах')

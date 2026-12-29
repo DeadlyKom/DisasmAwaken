@@ -49,7 +49,7 @@ Entry:          LD HL, #0000
                 ; переход от Flags к TextIndex и выбор начального потока статусных подписей
                 INC HL
                 LD A, (HL)
-                LD HL, #EA89
+                LD HL, PlayerStatusText.Fields
                 CALL Station.SkipLfRecords.Entry
                 CALL Station.PrintText.Entry
                 ; сохранение продолжения общего потока вокруг отдельного выбора полицейского статуса
@@ -67,7 +67,7 @@ Entry:          LD HL, #0000
                 ; ограничение кодов 4..7 последней строкой статуса Приговоренный
                 LD A, #03
                 ; поиск LF-записи полицейского статуса по ограниченному индексу
-SelectStatus:   LD HL, #EA3B
+SelectStatus:   LD HL, PlayerStatusText.LegalNames
                 CALL Station.SkipLfRecords.Entry
                 CALL Station.PrintText.Entry
                 ; восстановление продолжения общего потока и печать подписи денег

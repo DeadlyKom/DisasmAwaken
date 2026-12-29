@@ -20,11 +20,11 @@
                 ;   нулевые длительности сохраняются без нормализации, достаточные условия неперекрытия не доказывают все варианты наложений
                 ; -----------------------------------------
                 ; обновление текущего счётчика и значений перезагрузки
-Entry:          LD (#E2E7), A
+Entry:          LD (MusicGateState.EnabledTicksC), A
                 LD (MusicState.GateCounterC), A
                 LD A, (DE)
                 INC DE
-                LD (#E2E3), A
+                LD (MusicGateState.DisabledTicksC), A
                 RET
 
 

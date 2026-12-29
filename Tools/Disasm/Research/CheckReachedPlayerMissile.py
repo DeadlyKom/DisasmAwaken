@@ -57,7 +57,7 @@ def check():
         assert sha256(raw).hexdigest() == row['sha256']
         tail_ranges.append((0x6000 + offset, 0x6000 + offset + length))
     tail_banks = {address: 0 for start, end in tail_ranges for address in range(start, end)}
-    assert len(tail_banks) == sum(end - start for start, end in tail_ranges) == 1871
+    assert len(tail_banks) == sum(end - start for start, end in tail_ranges) == 1777
     basic = (ROOT / 'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom').read_bytes()
     tail_controls = observer_controls(basic, tail_banks)
     tail_frames = []

@@ -14,7 +14,7 @@
 | StationBoot | 3 | 3 | [Факты](FunctionDetails/StationBoot.md) |
 | StationExit | 1 | 1 | [Факты](FunctionDetails/StationExit.md) |
 | StationFinalExit | 1 | 1 | [Факты](FunctionDetails/StationFinalExit.md) |
-| Station | 430 | 430 | [Факты](FunctionDetails/Station.md) |
+| Station | 432 | 432 | [Факты](FunctionDetails/Station.md) |
 | Text | 126 | 126 | [Факты](FunctionDetails/Text.md) |
 | D3D | 71 | 71 | [Факты](FunctionDetails/D3D.md) |
 | Map | 90 | 90 | [Факты](FunctionDetails/Map.md) |
@@ -22,7 +22,7 @@
 | Music | 49 | 49 | [Факты](FunctionDetails/Music.md) |
 | ActionBoot | 9 | 9 | [Факты](FunctionDetails/ActionBoot.md) |
 | Action | 370 | 370 | [Факты](FunctionDetails/Action.md) |
-| ThreeD | 122 | 121 | [Факты](FunctionDetails/ThreeD.md) |
+| ThreeD | 121 | 121 | [Факты](FunctionDetails/ThreeD.md) |
 | Voxel | 12 | 12 | [Факты](FunctionDetails/Voxel.md) |
 | Controls | 88 | 88 | [Факты](FunctionDetails/Controls.md) |
 | Final | 9 | 9 | [Факты](FunctionDetails/Final.md) |
@@ -319,8 +319,8 @@
 | #A436 | [Station.RestoreTextWindow](../Source/Station/RestoreTextWindow.asm) | Восстановление девяти байтов текстового окна из изменяемых операндов LD A |
 | #A464 | [Station.DescribeCurrentKey](../Source/Station/DescribeCurrentKey.asm) | Чтение текущего пятибайтового ключа и получение его банковой характеристики |
 | #A46E | [Station.DescribeKeyBanked](../Source/Station/DescribeKeyBanked.asm) | Характеристика числового ключа через банк 1 с сохранением AF результата |
-| #A480 | [Station.DescribeCurrentKeyForLang](../Source/Station/DescribeCurrentKeyForLang.asm) | Характеристика текущего ключа с возвратом банка языка 6 |
-| #A48B | [Station.DescribeKeyForLang](../Source/Station/DescribeKeyForLang.asm) | Характеристика входного ключа с возвратом банка языка 6 |
+| #A480 | [Station.DescribeCurrentKeyForLang](../Source/Station/DescribeCurrentKeyForLang.asm) | Характеристика текущего ключа с возвратом банка языка 6. [Контракт и 11 исходных байтов](SignatureReturn.md) |
+| #A48B | [Station.DescribeKeyForLang](../Source/Station/DescribeKeyForLang.asm) | Характеристика входного ключа с возвратом банка языка 6. [Контракт и 11 исходных байтов](SignatureReturn.md) |
 | #A496 | [Station.EndScreenUpdate](../Source/Station/EndScreenUpdate.asm) | Возобновление указателя и переключение отображения на обновлённый базовый экран |
 | #A49F | [Station.BeginScreenUpdate](../Source/Station/BeginScreenUpdate.asm) | Копирование старого экрана в банк 7 перед восстановлением фона указателя и скрытым обновлением |
 | #A6C4 | [Station.CheckItemRect](../Source/Station/CheckItemRect.asm) | Проверка неотрицательного начала, экранных границ и минимального размера элемента |
@@ -354,6 +354,8 @@
 | #AA3D | [Station.RefreshMissionOfferPanels](../Source/Station/RefreshMissionOfferPanels.asm) | Генерация нового предложения и последовательное обновление цели, условий миссии и статуса |
 | #AA4F | [Station.DrawNewMissionOfferButton](../Source/Station/DrawNewMissionOfferButton.asm) | Рисование кнопки нового предложения миссии через изменяемый индекс и DrawCenteredItem |
 | #AA55 | [Station.HandleContractHover](../Source/Station/HandleContractHover.asm) | Пустая JP-обёртка наведения панели контракта |
+| #AA82 | [Station.ReturnLegacyMissionAction](../Source/Station/ReturnLegacyMissionAction.asm) | Сохранённый обычный возврат после действия панели контракта |
+| #AA83 | [Station.ReturnLegacyMissionSelection](../Source/Station/ReturnLegacyMissionSelection.asm) | Сохранённый возврат архивной проверки селектора панели контракта |
 | #AA84 | [Station.IgnoreContractHover](../Source/Station/IgnoreContractHover.asm) | Игнорирование наведения панели контракта с полным сохранением контекста |
 | #AA85 | [Station.DrawMissionConditions](../Source/Station/DrawMissionConditions.asm) | Вывод условий миссии и однократное завершение с наградой при достижении цели |
 | #AC14 | [Station.GenerateMissionOffer](../Source/Station/GenerateMissionOffer.asm) | Генерация координат предложения, требуемого тоннажа и награды по расстоянию |
@@ -1278,14 +1280,6 @@
 | #6247 | [FinalTemplates.BitmapLine](../Source/FinalTemplates/BitmapLine.asm) | 52-байтовый образец переноса 32 байтов строки через два набора регистров и временный SP |
 | #627D | [FinalTemplates.AttributeRow](../Source/FinalTemplates/AttributeRow.asm) | 23-байтовый образец заполнения 32 атрибутов байтом из альтернативного A |
 
-## DescribeCurrentKeyForLang
-
-[DescribeCurrentKeyForLang](../Source/Station/DescribeCurrentKeyForLang.asm) — Характеристика текущего ключа с возвратом банка языка 6. CPU #A480, 11 исходных байтов. Подробный контракт находится в исходнике и документе SignatureReturn.md.
-
-## DescribeKeyForLang
-
-[DescribeKeyForLang](../Source/Station/DescribeKeyForLang.asm) — Характеристика входного ключа с возвратом банка языка 6. CPU #A48B, 11 исходных байтов. Подробный контракт находится в исходнике и документе SignatureReturn.md.
-
 | #6E9C | [Station.ProcessMissionAction](../Source/Station/ProcessMissionAction.asm) | Проверка селектора и строки, принятие либо расторжение миссии с общей перерисовкой |
 
 | #6F5D | [Station.CancelMission](../Source/Station/CancelMission.asm) | Расторжение миссии на сохранённом кадре, пересчёт загрузки и денежный штраф |
@@ -1614,10 +1608,6 @@
 | Адрес | Процедура | Назначение |
 | --- | --- | --- |
 | #7F30 | [Station.ResumeActionPointer](../Source/Station/ResumeActionPointer.asm) | Возобновление указателя после RET непрямого рисователя с продолжением восстановления AF |
-
-[StageEnvelopeAndNoise](../Source/Music/StageEnvelopeAndNoise.asm) — Подготовка формы огибающей и шума, перезапуск её периода и отложенного скольжения.
-
-[CommitEnvelopeSlide](../Source/Music/CommitEnvelopeSlide.asm) — Фиксация шага и задержки скольжения огибающей перед продолжением разбора канала A.
 
 | #DB8C | [Music.ReadEnvelopeSlide](../Source/Music/ReadEnvelopeSlide.asm) | Чтение задержки и знакового слова шага, включение отложенного скольжения огибающей |
 

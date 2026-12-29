@@ -42,7 +42,7 @@ Entry:          CALL Station.RepaintAndFlag.Entry
                 LD (ScrollState.RenderCall), HL
                 ; чтение полного предела строк из операнда LineCount
                 LD HL, #0000
-                LD (#A235), HL
+                LD (ScrollState.EndLimit), HL
                 ; подготовка отступа 8 и сохранённого слова TopRow
                 LD A, #08
                 LD HL, #0000

@@ -1,23 +1,23 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+  "source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
   "groups": {
     "unresolved_zero_gaps": {
       "ranges": 41,
-      "bytes": 1871
+      "bytes": 1777
     },
     "conditional_ROM_cells": {
       "ranges": 41,
       "bytes": 41
     },
+    "vertex_decrement": {
+      "ranges": 2,
+      "bytes": 126
+    },
     "polygon_scratch": {
       "ranges": 1,
       "bytes": 2
-    },
-    "final_tail": {
-      "ranges": 1,
-      "bytes": 32
     }
   },
   "parts": [
@@ -895,15 +895,25 @@
       "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
     },
     {
-      "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+      "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
       "file_offset": 40831,
-      "length": 95,
+      "length": 1,
       "CPU_start": 65407,
-      "CPU_end_exclusive": 65502,
+      "CPU_end_exclusive": 65408,
       "physical_bank": 0,
       "group": "unresolved_zero_gaps",
-      "source_sha256": "8542681424ecba28d65569c3be0d3962837fdf9d6cb770620108a86cf9e8d75f",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
       "conditional_BIT_targets": []
+    },
+    {
+      "path": "Source/Action/Resources/InitialVertexDecrementLow.bin",
+      "file_offset": 40832,
+      "length": 94,
+      "CPU_start": 65408,
+      "CPU_end_exclusive": 65502,
+      "physical_bank": 0,
+      "group": "vertex_decrement",
+      "source_sha256": "d37ed83de65b33e0a0d73e0fe3045ec685df14c0342d21c476910211a95b8c46"
     },
     {
       "path": "Source/Action/Data/PolygonScratch.asm",
@@ -916,13 +926,13 @@
       "source_sha256": "d366c090d44c4911642355b25af1aa422683181e6281ee584e2a73551f7bc321"
     },
     {
-      "path": "Source/Action/Data/UnusedFinalTail.bin",
+      "path": "Source/Action/Resources/InitialVertexDecrementHigh.bin",
       "file_offset": 40928,
       "length": 32,
       "CPU_start": 65504,
       "CPU_end_exclusive": 65536,
       "physical_bank": 0,
-      "group": "final_tail",
+      "group": "vertex_decrement",
       "source_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
     }
   ],
@@ -1229,6 +1239,83 @@
         ]
       }
     },
+    "physical_labels": {
+      "FlagsRE2": 64033,
+      "ModeRE2": 64039,
+      "CapsRE2": 64080,
+      "FramesHiRE2": 64096,
+      "FlagsR6A": 64769,
+      "FlagsR73": 64772,
+      "ModeR6A": 64775,
+      "ModeR73": 64778,
+      "FlagsR21": 64782,
+      "ModeR21": 64788,
+      "CapsR6A": 64816,
+      "CapsR73": 64819,
+      "FlagsR06": 64829,
+      "CapsR21": 64829,
+      "FramesHiR6A": 64832,
+      "ModeR06": 64835,
+      "FramesHiR73": 64835,
+      "FramesHiR21": 64845,
+      "FlagsR8C": 64861,
+      "FlagsR9A": 64861,
+      "ModeR8C": 64867,
+      "ModeR9A": 64867,
+      "CapsR06": 64876,
+      "FlagsR5A": 64892,
+      "FramesHiR06": 64892,
+      "ModeR5A": 64898,
+      "CapsR8C": 64908,
+      "CapsR9A": 64908,
+      "FramesHiR8C": 64924,
+      "FramesHiR9A": 64924,
+      "FlagsR25": 64927,
+      "ModeR25": 64933,
+      "CapsR5A": 64939,
+      "FramesHiR5A": 64955,
+      "CapsR25": 64974,
+      "FramesHiR25": 64990,
+      "FlagsRB3": 65060,
+      "ModeRB3": 65066,
+      "CapsRB3": 65107,
+      "FlagsR6C": 65119,
+      "FramesHiRB3": 65123,
+      "ModeR6C": 65125,
+      "FlagsRA9": 65151,
+      "ModeRA9": 65157,
+      "CapsR6C": 65166,
+      "FramesHiR6C": 65182,
+      "CapsRA9": 65198,
+      "FramesHiRA9": 65214,
+      "FlagsRD0": 65236,
+      "ModeRD0": 65242,
+      "FlagsR76": 65281,
+      "CapsRD0": 65283,
+      "ModeR76": 65287,
+      "FramesHiRD0": 65299,
+      "CapsR76": 65328,
+      "FlagsRBA": 65343,
+      "FramesHiR76": 65344,
+      "ModeRBA": 65349,
+      "CapsRBA": 65390,
+      "FramesHiRBA": 65406
+    },
+    "conditional_labels_in_gaps": {
+      "CapsRE2": 64080,
+      "CapsR6A": 64816,
+      "CapsR73": 64819,
+      "CapsR06": 64876,
+      "CapsR8C": 64908,
+      "CapsR9A": 64908,
+      "CapsR25": 64974,
+      "CapsRB3": 65107,
+      "CapsR6C": 65166,
+      "CapsRA9": 65198,
+      "CapsRD0": 65283,
+      "CapsR76": 65328,
+      "CapsRBA": 65390
+    },
     "BIT_targets_excluded_under_zero_flags": {
       "64080": 64033,
       "64816": 64769,
@@ -1288,7 +1375,7 @@
       65406
     ],
     "gaps_without_indexed_candidate": 30,
-    "bytes_in_gaps_without_indexed_candidate": 1481,
+    "bytes_in_gaps_without_indexed_candidate": 1387,
     "directive_order_matched": true,
     "zero_initial_flags_and_no_external_writes_required": true
   },

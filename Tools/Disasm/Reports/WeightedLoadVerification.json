@@ -1,5 +1,84 @@
 {
   "passed": true,
+  "table_bindings": 7,
+  "order3": {
+    "cases": 8960,
+    "baseline": 13,
+    "controlled_skimmer_index": true,
+    "groups": [
+      {
+        "offset": 0,
+        "address": 39158,
+        "factor": 1,
+        "skimmer_codes": [
+          41,
+          92,
+          143,
+          194
+        ]
+      },
+      {
+        "offset": 4,
+        "address": 39162,
+        "factor": 2,
+        "skimmer_codes": [
+          246
+        ]
+      },
+      {
+        "offset": 5,
+        "address": 39163,
+        "factor": 1,
+        "skimmer_codes": [
+          42,
+          93,
+          144,
+          195
+        ]
+      },
+      {
+        "offset": 9,
+        "address": 39167,
+        "factor": 2,
+        "skimmer_codes": [
+          247
+        ]
+      },
+      {
+        "offset": 10,
+        "address": 39168,
+        "factor": 1,
+        "skimmer_codes": [
+          43,
+          94,
+          145,
+          196
+        ]
+      },
+      {
+        "offset": 14,
+        "address": 39172,
+        "factor": 0,
+        "skimmer_codes": [
+          248
+        ]
+      },
+      {
+        "offset": 15,
+        "address": 39173,
+        "factor": 0,
+        "skimmer_codes": [
+          44,
+          95,
+          146,
+          197
+        ]
+      }
+    ],
+    "weight_and_raw_byte": 3584,
+    "raw_byte_only": 1280,
+    "without_extra": 4096
+  },
   "method": "original_three_table_weighted_sum_with_selected_row_and_rotated_option",
   "cases": 512,
   "all_category_bytes": true,

@@ -80,7 +80,7 @@ def name_operands(region,function_address,operation):
     for address,name in ((0xEBBF,'NextRandomWord11'),(0xE9A1,'FindReusableRecord'),(0xE6C7,'RecordAddressToIndex')):
         operation=operation.replace('CALL #'+format(address,'04X'),'CALL @Action.'+name+'.Entry')
     operation=operation.replace('(#E8F1)','(@ActionChildSpawnState.InitialState)')
-    for old,new in (('BIT 2,','BIT @ActionSelectedRecordProximityConst.ClearedReuseBit,'),('SET 2,','SET @ActionSelectedRecordProximityConst.ClearedReuseBit,'),
+    for old,new in (('BIT 2,','BIT @ActionReuseConst.SpawnBlockBit,'),('SET 2,','SET @ActionReuseConst.SpawnBlockBit,'),
                     ('CP #0A','CP @ActionChildSpawnConst.LowLimit'),('AND #0F','AND @ActionChildSpawnConst.Phase1Mask'),('AND #07','AND @ActionChildSpawnConst.Phase2Mask'),
                     ('LD C, #88','LD C, @ActionChildSpawnConst.ModelWithBit7'),('LD C, #8C','LD C, @ActionChildSpawnConst.ModelNoBit7')):
         operation=operation.replace(old,new)

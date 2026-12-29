@@ -2,8 +2,233 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "cases": 512,
+  "pixel_source_domain": {
+    "counts": {
+      "by_class": 2048,
+      "pixel_reads": 24576,
+      "mask_reads": 8192,
+      "alias_pointer_reads": 768,
+      "forced": 2048
+    },
+    "words": 128,
+    "distinct_words": 42,
+    "pixel_reads_per_16K_window": {
+      "0": 8444,
+      "1": 196,
+      "2": 856,
+      "3": 15080
+    },
+    "addresses_wrapping_into_rom": {
+      "33": {
+        "word": 65507,
+        "phases": {
+          "4": [
+            65531,
+            65532,
+            65533,
+            65534,
+            65535,
+            0
+          ],
+          "5": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "6": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "7": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        "codes": [
+          33,
+          161
+        ]
+      },
+      "36": {
+        "word": 65521,
+        "phases": {
+          "2": [
+            65533,
+            65534,
+            65535,
+            0,
+            1,
+            2
+          ],
+          "3": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "4": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "5": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "6": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "7": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        "codes": [
+          36,
+          164
+        ]
+      },
+      "39": {
+        "word": 65528,
+        "phases": {
+          "1": [
+            65534,
+            65535,
+            0,
+            1,
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "3": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "4": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "5": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "6": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "7": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        },
+        "codes": [
+          39,
+          167
+        ]
+      }
+    },
+    "pixel_reads_from_MMASK": 0,
+    "local_entry": 58853,
+    "class_filter_executed": false,
+    "source_pixel_values_outside_resources_verified": false
+  },
+  "phase_stride": {
+    "unique_mask_addresses": [
+      59021,
+      59027,
+      59033,
+      59039,
+      59045,
+      59051,
+      59057,
+      59063
+    ],
+    "masks_observed_via_middle_row": 128,
+    "unchanged_pixels_and_registers": 40960,
+    "ordinary_classes": 20,
+    "conditional_word_tests": [
+      {
+        "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+        "cases": 4096,
+        "ram_sources": 512,
+        "rom_sources": 3584,
+        "changed_pixel_range": [
+          7,
+          37
+        ]
+      },
+      {
+        "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "cases": 4096,
+        "ram_sources": 512,
+        "rom_sources": 3584,
+        "changed_pixel_range": [
+          7,
+          37
+        ]
+      }
+    ],
+    "altered_data_in_model_only": true,
+    "natural_out_of_table_classes_proved": false
+  },
   "filter_and_coordinate_code_executed": true,
-  "original_instructions_checked": 215,
+  "original_instructions_checked": 280,
   "original_resource_bytes_checked": 672,
   "nonzero_pointer_controls": 32,
   "nonzero_control_pointer": 42330,
@@ -1569,7 +1794,7 @@
   ],
   "all_32_unknown_physical_bytes_read_as_pointer_parts": true,
   "forced_icon1_has_no_clear_mask_pointer_aliases": true,
-  "stop_before_regular_clear_mask_load_and_icon_raster": true,
+  "pointer_profiles_stop_before_raster": true,
   "fixture_coordinates": {
     "component1B": 0,
     "component1D": 0,

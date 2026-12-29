@@ -33,18 +33,18 @@
                 ; начальный вывод FE и выбор банкового экрана.
                 ; вывод нуля задаёт исходное состояние порта FE перед очисткой экранов.
 Entry:          XOR A
-                OUT (#FE), A
+                OUT (Hardware.BorderPort), A
                 ; выбор банка 7 с обычным экраном и ROM 1, запрет paging делает эту запись неэффективной.
-                LD BC, #7FFD
-                LD A, #17
+                LD BC, Hardware.PagingPort
+                LD A, ScreenUpdateConst.CopyPage
                 OUT (C), A
                 ; -----------------------------------------
                 ; очистка выбранного банкового окна.
                 ; EXX сохраняет BC порта 7FFD в другом наборе, LDIR использует собственные адреса и счётчик.
                 EXX
-                LD HL, #C000
-                LD DE, #C001
-                LD BC, #1AFF
+                LD HL, ScreenUpdateConst.BankWindow
+                LD DE, ScreenUpdateConst.BankWindow + 1
+                LD BC, ScreenUpdateConst.ScreenBytes - 1
                 ; начальный ноль распространяется по C000..DAFF, всего очищается 6912 байтов.
                 LD (HL), L
                 LDIR
@@ -53,12 +53,12 @@ Entry:          XOR A
                 ; -----------------------------------------
                 ; подготовка фиксированного экрана.
                 ; выбор банка 0 и показа теневого экрана, при запрете paging остаётся прежнее отображение.
-                LD A, #18
+                LD A, ScreenUpdateConst.HiddenPage
                 OUT (C), A
                 ; очистка bitmap распространяет ноль также в первый байт атрибутов по 5800.
-                LD HL, #4000
-                LD DE, #4001
-                LD BC, #1800
+                LD HL, ScreenUpdateConst.BaseScreen
+                LD DE, ScreenUpdateConst.BaseScreen + 1
+                LD BC, ScreenUpdateConst.BitmapBytes
                 LD (HL), L
                 LDIR
                 ; верхние 384 атрибута получают 38, перекрывающееся копирование затрагивает также 5980.

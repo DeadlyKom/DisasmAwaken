@@ -1,8 +1,8 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "source_script_sha256": "b1fac2f9ba70070c598230f40dc3f0c7b4d820a18b8213b2891ead3b71a8eaee",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "source_script_sha256": "5cbc5998196b1b269505c8d1694248f3faee831945a367a4f7285a27558a212d",
   "original_Action_instructions_checked": 12040,
   "CPU_cases": 1024,
   "groups": [
@@ -498,7 +498,7 @@
       ]
     },
     {
-      "parent_state": 16,
+      "parent_state": 5,
       "parent_class": 1,
       "initial_R_cases": 256,
       "outcomes": {
@@ -776,7 +776,7 @@
       ]
     },
     {
-      "parent_state": 16,
+      "parent_state": 5,
       "parent_class": 8,
       "initial_R_cases": 256,
       "outcomes": {
@@ -1331,49 +1331,49 @@
           "parent_read_R": 50,
           "creator_read_R": 82,
           "amount": 6,
-          "parent_state_after": 16
+          "parent_state_after": 5
         },
         {
           "initial_R": 80,
           "parent_read_R": 82,
           "creator_read_R": 114,
           "amount": 8,
-          "parent_state_after": 16
+          "parent_state_after": 5
         },
         {
           "initial_R": 108,
           "parent_read_R": 110,
           "creator_read_R": 18,
           "amount": 2,
-          "parent_state_after": 16
+          "parent_state_after": 5
         },
         {
           "initial_R": 140,
           "parent_read_R": 142,
           "creator_read_R": 178,
           "amount": 4,
-          "parent_state_after": 16
+          "parent_state_after": 5
         },
         {
           "initial_R": 172,
           "parent_read_R": 174,
           "creator_read_R": 210,
           "amount": 6,
-          "parent_state_after": 16
+          "parent_state_after": 5
         },
         {
           "initial_R": 204,
           "parent_read_R": 206,
           "creator_read_R": 242,
           "amount": 8,
-          "parent_state_after": 16
+          "parent_state_after": 5
         },
         {
           "initial_R": 236,
           "parent_read_R": 238,
           "creator_read_R": 146,
           "amount": 2,
-          "parent_state_after": 16
+          "parent_state_after": 5
         }
       ]
     }
@@ -1383,6 +1383,206 @@
   "zero_counter_class8_repeat_executions": 266,
   "zero_counter_class8_repeats_full_RAM_unchanged": true,
   "total_parent_suffix_executions": 1290,
+  "dispatcher": {
+    "entry": 63273,
+    "table": 61264,
+    "pointers": [
+      {
+        "state": 2,
+        "address": 61268,
+        "disk_offset": 272980,
+        "target": 61752
+      },
+      {
+        "state": 5,
+        "address": 61274,
+        "disk_offset": 272986,
+        "target": 62089
+      },
+      {
+        "state": 16,
+        "address": 61296,
+        "disk_offset": 273008,
+        "target": 62408
+      }
+    ],
+    "cases": 2560,
+    "groups": [
+      {
+        "state": 2,
+        "parent_class": 1,
+        "reuse": 1,
+        "previous_stream11_calls": 0,
+        "gate_values": 256,
+        "outcomes": {
+          "fallback": 50,
+          "state06": 156,
+          "cargo_call": 50
+        },
+        "bit_sites": {
+          "E86B": 0,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 0
+        }
+      },
+      {
+        "state": 2,
+        "parent_class": 1,
+        "reuse": 5,
+        "previous_stream11_calls": 0,
+        "gate_values": 256,
+        "outcomes": {
+          "fallback": 50,
+          "state06": 156,
+          "cargo_call": 50
+        },
+        "bit_sites": {
+          "E86B": 0,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 0
+        }
+      },
+      {
+        "state": 2,
+        "parent_class": 8,
+        "reuse": 1,
+        "previous_stream11_calls": 0,
+        "gate_values": 0,
+        "outcomes": {
+          "state12": 256
+        },
+        "bit_sites": {
+          "E86B": 256,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 0
+        }
+      },
+      {
+        "state": 2,
+        "parent_class": 8,
+        "reuse": 5,
+        "previous_stream11_calls": 0,
+        "gate_values": 0,
+        "outcomes": {
+          "state12": 256
+        },
+        "bit_sites": {
+          "E86B": 256,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 0
+        }
+      },
+      {
+        "state": 5,
+        "parent_class": 1,
+        "reuse": 1,
+        "previous_stream11_calls": 0,
+        "gate_values": 256,
+        "outcomes": {
+          "cargo_call": 60,
+          "state06": 156,
+          "fallback": 40
+        },
+        "bit_sites": {
+          "E86B": 0,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 0
+        }
+      },
+      {
+        "state": 5,
+        "parent_class": 1,
+        "reuse": 5,
+        "previous_stream11_calls": 0,
+        "gate_values": 256,
+        "outcomes": {
+          "cargo_call": 60,
+          "state06": 156,
+          "fallback": 40
+        },
+        "bit_sites": {
+          "E86B": 0,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 0
+        }
+      },
+      {
+        "state": 5,
+        "parent_class": 8,
+        "reuse": 1,
+        "previous_stream11_calls": 0,
+        "gate_values": 256,
+        "outcomes": {
+          "cargo_call": 216,
+          "fallback": 40
+        },
+        "bit_sites": {
+          "E86B": 0,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 216
+        }
+      },
+      {
+        "state": 5,
+        "parent_class": 8,
+        "reuse": 5,
+        "previous_stream11_calls": 0,
+        "gate_values": 256,
+        "outcomes": {
+          "fallback": 256
+        },
+        "bit_sites": {
+          "E86B": 0,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 216
+        }
+      },
+      {
+        "state": 2,
+        "parent_class": 8,
+        "reuse": 1,
+        "previous_stream11_calls": 48,
+        "gate_values": 0,
+        "outcomes": {
+          "state12": 256
+        },
+        "bit_sites": {
+          "E86B": 256,
+          "E87A": 256,
+          "F1B5": 0,
+          "F2FC": 0
+        }
+      },
+      {
+        "state": 16,
+        "parent_class": 8,
+        "reuse": 1,
+        "previous_stream11_calls": 0,
+        "gate_values": 0,
+        "outcomes": {
+          "timed_overlay_entry": 256
+        },
+        "bit_sites": {
+          "E86B": 0,
+          "E87A": 0,
+          "F1B5": 0,
+          "F2FC": 0
+        }
+      }
+    ],
+    "prepared_records_and_full_pool": true,
+    "linked_index": 1,
+    "full_frame": false
+  },
+  "total_with_dispatch": 3850,
   "conditional_suffix_entries": [
     61832,
     62159

@@ -953,6 +953,13 @@
                 assert $ == #20CB
                 disp #7E1F
                 include "../Station/ResetShipPanelSelection.asm"
+                ; -----------------------------------------
+                ; проверка входа из прерывания через младший байт адреса Selector, команда LD B, #69
+                ; [возврат после переполнения списка](../../Docs/RepaintChain.md#исполнение-кадров-на-экране)
+                assert Station.ResetShipPanelSelection.Entry + 1 == #7E20
+                assert ShipPanelState.Selector == #6906
+                assert Station.ResetShipPanelSelection.Entry + 3 == #7E22
+                ; -----------------------------------------
                 ent
                 assert $ == #20FF
                 disp #7E53
@@ -1430,6 +1437,17 @@
                 assert $ == #449F
                 disp #A49F
                 include "../Station/BeginScreenUpdate.asm"
+                ; -----------------------------------------
+                ; проверка кадра 497, старший байт SavedDE и слово SavedIX попадают в банк 7 как CALL Z, #CC8E
+                ; [выборка команды из экранной копии](../../Docs/RepaintChain.md#исполнение-кадров-на-экране)
+                assert FRepaintChain + FRepaintFrame.ReturnAddress == 10
+                assert #5FF1 - 497 * 10 + FRepaintChain + FRepaintFrame.SavedDE + 1 == #4C8E
+                assert #4C8E - ScreenUpdateConst.BaseScreen + ScreenUpdateConst.BankWindow == #CC8E
+                assert Station.BeginScreenUpdate.Copy256 + 2 * #8E == #A5D1
+                ; проверка первого исполняемого SavedIX и адреса перехода при обнулении C
+                assert #5FF1 - 752 * 10 + FRepaintChain + FRepaintFrame.SavedIX == #4299
+                assert #5FF1 - 624 * 10 + FRepaintChain + FRepaintFrame.SavedDE + 1 == #4798
+                ; -----------------------------------------
                 ent
                 assert $ == #46C4
                 disp #A6C4
@@ -2068,31 +2086,47 @@
                 incbin "../Resources/04_STATIONF/WelcomeTemplate.bin"
                 assert $ == #6E19
                 ; документация [исходные потоки панелей](../../Docs/StationPanelTextResources.md)
-                ; исходный поток CP866, переводы и управляющие коды не исправляются
-                incbin "../Station/Resources/QueuedMessages.bin"
+                ; выбор по LF в DrawQueuedMessagePanel, записей 17
+                disp #CE19
+                include "../Station/Data/QueuedMessages.asm"
+                ent
                 assert $ == #71BA
-                ; исходный поток CP866, переводы и управляющие коды не исправляются
-                incbin "../Station/Resources/EquipmentDescriptions.bin"
+                ; выбор по LF в UpdateEquipmentInfo, записей 34
+                disp #D1BA
+                include "../Station/Data/EquipmentDescriptions.asm"
+                ent
                 assert $ == #7E53
-                ; исходный поток CP866, переводы и управляющие коды не исправляются
-                incbin "../Station/Resources/SaveSlotLabels.bin"
+                ; подписи окна записи, пять записей FSlotMenuRow
+                disp #DE53
+                include "../Station/Data/SaveSlotLabels.asm"
+                ent
                 assert $ == #7E8F
-                ; исходный поток CP866, переводы и управляющие коды не исправляются
-                incbin "../Station/Resources/LoadSlotLabels.bin"
+                ; подписи окна чтения, пять записей FSlotMenuRow
+                disp #DE8F
+                include "../Station/Data/LoadSlotLabels.asm"
+                ent
                 assert $ == #7ECB
-                ; исходный поток CP866, переводы и управляющие коды не исправляются
-                incbin "../Station/Resources/EnvironmentLabels.bin"
+                ; выбор по CR в PrintEnvironmentRows, записей 13
+                disp #DECB
+                include "../Station/Data/EnvironmentLabels.asm"
+                ent
                 assert $ == #7F3C
-                ; исходный поток CP866, переводы и управляющие коды не исправляются
-                incbin "../Station/Resources/GameSettingsLabels.bin"
+                ; выбор по CR в PrintGameSettingsRows, записей 43
+                disp #DF3C
+                include "../Station/Data/GameSettingsLabels.asm"
+                ent
                 assert $ == #80E4
                 ; заголовок и 16 строк абонентов с разделителем второй колонки 02
                 ; последняя строка заканчивается CR, PrintText потребляет следующий LF по #E262 из DecodedMessages
                 ; документация [формат и граница списка абонентов](../../Docs/AuxiliaryMapPoints.md#печать-сохранившегося-списка)
-                incbin "../Station/Resources/SubscriberSystemRows.bin"
+                disp #E0E4
+                include "../Station/Data/SubscriberSystemRows.asm"
+                ent
                 assert $ == #8262
-                ; исходный поток CP866, переводы и управляющие коды не исправляются
-                incbin "../Station/Resources/DecodedMessages.bin"
+                ; выбор по LF в PrintDecodedMessage, записей 2
+                disp #E262
+                include "../Station/Data/DecodedMessages.asm"
+                ent
                 assert $ == #832E
                 disp #E32E
                 include "../Station/Data/ContextMenuText.asm"
@@ -2136,7 +2170,9 @@
                 incbin "../Station/Resources/EquipmentNames.bin"
                 assert $ == #9066
                 ; подпись топлива и заголовок доставки с кодами колонок 02..05
-                incbin "../Station/Resources/FuelAndDeliveryLabels.bin"
+                disp #F066
+                include "../Station/Data/FuelAndDeliveryLabels.asm"
+                ent
                 assert $ == #90B2
                 ; исходные подписи CP866, общий LF соседних потоков не дублируется
                 incbin "../Station/Resources/PoliticalAreaLabels.bin"
@@ -2161,19 +2197,22 @@
                 ; исходный хвост LDIR при включении всех 46 физических обработчиков в модели
                 incbin "../Station/Resources/InitialFullDrawListShiftTail.bin"
                 assert $ == #94BA
-                ; исходный хвост LDIR при 47..63 указателях, штатное достижение не установлено
+                ; при длине списка 110..126 сюда записывается [ограничитель](../../Docs/UnclassifiedRanges.md#первое-обращение-к-каждому-слову), затем указатель #6774
+                ; при сдвиге подготовленного списка из 47..63 указателей LDIR читает исходные нули
                 incbin "../Station/Resources/InitialConditionalRebuildShiftTail.bin"
                 assert $ == #94DC
-                ; хвост чтения удаления 64-го указателя, штатная длина не установлена
+                ; при длине списка 127 слово #F4DC занимает [ограничитель](../../Docs/UnclassifiedRanges.md#первое-обращение-к-каждому-слову), затем указатель #6774
+                ; при удалении последнего из 64 подготовленных указателей сдвиг читает это слово
                 incbin "../Station/Resources/InitialConditionalPopupShiftTail.bin"
                 assert $ == #94DE
-                ; нулевое продолжение списка рисования по #F4DE..#FA57, при повторном добавлении указателя #6774 сдвигается ограничитель #0101
-                ; в [списке из 828 указателей](../../Docs/UnclassifiedRanges.md#список-из-828-указателей) записаны все 1402 байта, прочитаны первые 1400
+                ; нулевое продолжение списка рисования по #F4DE..#FA89, при повторном добавлении указателя #6774 сдвигается ограничитель #0101
+                ; в [списке из 828 указателей](../../Docs/UnclassifiedRanges.md#список-из-828-указателей) записаны первые 1402 байта, прочитаны 1400
+                ; при [853 указателях](../../Docs/UnclassifiedRanges.md#список-из-853-указателей) прочитаны 1450 байтов, завершающее слово #0101 записано по #FA88
                 ; первые четыре байта также читает [сдвиг списка](../../Docs/UnclassifiedRanges.md#граница-хвоста-при-сдвиге-списка-рисования) из 66 указателей
                 incbin "../Station/Resources/InitialConditionalLongDrawListTail.bin"
-                assert $ == #9A58
-                ; назначение 1448 нулевых байтов внутри логической длины STATIONF остаётся неизвестным
-                ; после загрузки по #6000 диапазон расположен по #FA58..#FFFF в банке 0, неиспользуемость не доказана
+                assert $ == #9A8A
+                ; назначение 1398 нулевых байтов внутри логической длины STATIONF остаётся неизвестным
+                ; после загрузки по #6000 диапазон расположен по #FA8A..#FFFF в банке 0, неиспользуемость не доказана
                 ; [граница файла и условные обращения](../../Docs/UnclassifiedRanges.md#логическая-граница-нулевого-хвоста-stationf)
-                incbin "../Resources/04_STATIONF/Unclassified9A58_A000.bin"
+                incbin "../Resources/04_STATIONF/Unclassified9A8A_A000.bin"
                 assert $ == #A000

@@ -57,7 +57,7 @@ ScrollTitles:   CALL Station.DisableTextWrap.Entry
                 LD (ScrollState.RenderCall), HL
                 ; подготовка предела 7 для восьми исходных CR-заголовков
                 LD HL, #0007
-                LD (#A235), HL
+                LD (ScrollState.EndLimit), HL
                 ; подготовка верхнего отступа 8 и полного индекса ContentsTop
                 LD A, #08
                 LD HL, #0000

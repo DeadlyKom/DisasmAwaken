@@ -4,43 +4,57 @@
                 assert $ == #CE40
                 ; -----------------------------------------
                 ; цена модели «Доминион», исходные байты ценового потока
-Dominion:       DB #0D, #84, #AE, #AC, #A8, #AD, #A8, #AE, #AD, #02, #36, #34, #30, #30, #30
+Dominion:       DB TextConst.CarriageReturn, #84, #AE, #AC, #A8, #AD, #A8, #AE, #AD
+                DB TextConst.Column2, "64000"
                 ; -----------------------------------------
                 ; цена модели «Софист», исходные байты ценового потока
-Sofist:         DB #0D, #91, #AE, #E4, #A8, #E1, #E2, #02, #34, #34, #30, #30, #30
+Sofist:         DB TextConst.CarriageReturn, #91, #AE, #E4, #A8, #E1, #E2
+                DB TextConst.Column2, "44000"
                 ; -----------------------------------------
                 ; цена модели «Мемфис», исходные байты ценового потока
-Memfis:         DB #0D, #8C, #A5, #AC, #E4, #A8, #E1, #02, #34, #30, #30, #30, #30
+Memfis:         DB TextConst.CarriageReturn, #8C, #A5, #AC, #E4, #A8, #E1
+                DB TextConst.Column2, "40000"
                 ; -----------------------------------------
                 ; цена модели «Фирс», исходные байты ценового потока
-Firs:           DB #0D, #94, #A8, #E0, #E1, #02, #33, #35, #30, #30, #30
+Firs:           DB TextConst.CarriageReturn, #94, #A8, #E0, #E1
+                DB TextConst.Column2, "35000"
                 ; -----------------------------------------
                 ; цена модели «Орсан», исходные байты ценового потока
-Orsan:          DB #0D, #8E, #E0, #E1, #A0, #AD, #02, #33, #34, #30, #30, #30
+Orsan:          DB TextConst.CarriageReturn, #8E, #E0, #E1, #A0, #AD
+                DB TextConst.Column2, "34000"
                 ; -----------------------------------------
                 ; цена модели «Барос», исходные байты ценового потока
-Baros:          DB #0D, #81, #A0, #E0, #AE, #E1, #02, #32, #37, #30, #30, #30
+Baros:          DB TextConst.CarriageReturn, #81, #A0, #E0, #AE, #E1
+                DB TextConst.Column2, "27000"
                 ; -----------------------------------------
                 ; цена модели «Карэн», исходные байты ценового потока
                 ; начальный LF отделяет Карэна от обычного рыночного списка, для собственного индекса 6 меняется на CR
-Karen:          DB #0A, #8A, #A0, #E0, #ED, #AD, #02, #31, #33, #30, #30, #30, #0A
+                ; в каталоге 13000, в StationShipTradeRows.Ship6.Price для расчёта сделки 12000
+Karen:          DB TextConst.LineFeed, #8A, #A0, #E0, #ED, #AD
+                DB TextConst.Column2, "13000", TextConst.LineFeed
                 ; -----------------------------------------
                 ; цена модели «Фервест», исходные байты ценового потока
-Fervest:        DB #0D, #94, #A5, #E0, #A2, #A5, #E1, #E2, #02, #33, #30, #30, #30, #30
+Fervest:        DB TextConst.CarriageReturn, #94, #A5, #E0, #A2, #A5, #E1, #E2
+                DB TextConst.Column2, "30000"
                 ; -----------------------------------------
                 ; цена модели «Кридан», исходные байты ценового потока
                 ; исходное имя Кридан сохранено, в описательном потоке исходник использует Кридон
-Kridan:         DB #0D, #8A, #E0, #A8, #A4, #A0, #AD, #02, #32, #37, #30, #30, #30
+Kridan:         DB TextConst.CarriageReturn, #8A, #E0, #A8, #A4, #A0, #AD
+                DB TextConst.Column2, "27000"
                 ; -----------------------------------------
                 ; цена модели «Протос», исходные байты ценового потока
-Protos:         DB #0D, #8F, #E0, #AE, #E2, #AE, #E1, #02, #32, #34, #30, #30, #30
+Protos:         DB TextConst.CarriageReturn, #8F, #E0, #AE, #E2, #AE, #E1
+                DB TextConst.Column2, "24000"
                 ; -----------------------------------------
                 ; цена модели «Алгол», исходные байты ценового потока
-Algol:          DB #0D, #80, #AB, #A3, #AE, #AB, #02, #31, #38, #30, #30, #30, #0A
+Algol:          DB TextConst.CarriageReturn, #80, #AB, #A3, #AE, #AB
+                DB TextConst.Column2, "18000", TextConst.LineFeed
                 ; -----------------------------------------
                 ; заголовок «Модель», исходные байты ценового потока
                 ; 31 исходный байт FF после CR сохранены, они не заменяются пробелами ASCII
-Heading:        DB #8C, #AE, #A4, #A5, #AB, #EC, #02, #96, #A5, #AD, #A0, #0D, #FF, #FF, #FF, #FF
+Heading:        DB #8C, #AE, #A4, #A5, #AB, #EC
+                DB TextConst.Column2, #96, #A5, #AD, #A0, TextConst.CarriageReturn
                 DB #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF
-                DB #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #0A
+                DB #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF, #FF
+                DB TextConst.LineFeed
                 endmodule

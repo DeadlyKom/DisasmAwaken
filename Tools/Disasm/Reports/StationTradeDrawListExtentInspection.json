@@ -6,8 +6,8 @@
     62430,
     65536
   ],
-  "open_tail_start": 64088,
-  "original_open_tail_bytes": 1448,
+  "open_tail_start": 64138,
+  "original_open_tail_bytes": 1398,
   "observer_controls": {
     "separate_memory": true,
     "unchanged_value_writes_detected": true,

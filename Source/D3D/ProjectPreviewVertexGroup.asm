@@ -236,6 +236,8 @@ Entry:          LD (PreviewVertexGroupState.SavedSP), SP
                 ; чтение младшего байта следующего рабочего адреса для последующей группы
                 LD A, L
                 ; обновление NextOffset перед восстановлением CPU-стека
+                ; при [индексе корабля 12](../../Docs/PreviewPrices.md#семь-разделителей-в-командах-d3d) DrawPreviewPrices временно меняет младший байт адреса по #DA0E с #0D на #0A
+                assert $ + 1 == PreviewPricePatch.SaveOffset
                 LD (PreviewVertexGroupState.NextOffset), A
                 ; восстановление исходного CPU-SP из сохранённого операнда
                 LD SP, #0000

@@ -32,11 +32,11 @@ Entry:          DEC C
                 JP NZ, Station.DescribeCurrentKeyForLang.Entry                  ; переход, если входной C отличался от 1, получить характеристику текущего ключа и вернуть банк 6
 
                 ; чтение первого слова второго ключа из существующей области станции
-                LD HL, (#9844)
+                LD HL, (MapSelection.FirstWord)
                 ; чтение второго слова выбранного ключа
-                LD DE, (#9846)
+                LD DE, (MapSelection.SecondWord)
                 ; чтение байтового варианта второго ключа
-                LD A, (#9848)
+                LD A, (MapSelection.Variant)
                 JP Station.DescribeKeyForLang.Entry
 
                 endmodule

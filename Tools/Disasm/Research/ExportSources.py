@@ -396,13 +396,30 @@ def main():
     symbols["InterfaceItems.End"] = 0xF0FD+16*len(interface)
     write("Source/Station/Data/InterfaceItems.asm", "\n".join(item_lines))
     list_lines = [asm("module InterfaceDrawList"),
-                  "                ; Список рисователей с ограничителем #0101, соответствует архивному Sur1 по формату",
-                  "                ; Документация [список и граница хвоста](../../../Docs/Rendering.md#список-рисователей)"]
-    for offset in range(item_end, list_end-2, 2):
-        value = int.from_bytes(data_by_slot[4][offset:offset+2],"little")
-        expression = "@"+names[("Station",value)] if ("Station",value) in names else f"#{value:04X}"
-        list_lines.append(asm("DW "+expression))
-    list_lines.extend([asm("DW #0101", "ограничитель списка обработчиков", "End:"), asm("endmodule")])
+                  "                ; список рисователей с ограничителем #0101, соответствует архивному Sur1 по формату",
+                  "                ; документация [список и граница хвоста](../../../Docs/Rendering.md#список-рисователей)"]
+    # Проверка границ десяти обработчиков и слова #0101 в исходном списке STATIONF.
+    assert (item_end, list_end) == (0x93DE, 0x93F4)
+    draw_items = (
+        ("PlayerStatus", "панель состояния игрока"),
+        ("GalaxyNews", "кнопка галактических новостей"),
+        ("GalaxyMap", "кнопка карты галактики"),
+        ("Contracts", "кнопка контрактов"),
+        ("Trade", "кнопка торговли"),
+        ("Equipment", "кнопка оснащения"),
+        ("ShipControl", "управление кораблём"),
+        ("Launch", "кнопка вылета"),
+        ("Help", "кнопка справки"),
+        ("Welcome", "панель приветствия"),
+    )
+    # Имена записей задают исходный порядок, адреса обработчиков берутся из STATIONF.
+    list_lines.append(asm("assert $ == #F3DE"))
+    for offset, (label, note) in zip(range(item_end, list_end-2, 2), draw_items, strict=True):
+        value = int.from_bytes(data_by_slot[4][offset:offset+2], "little")
+        expression = names[("Station", value)]
+        list_lines.append(asm("FDrawListEntry { " + expression + " }", "Handler, " + note, label + ":"))
+    list_lines.extend([asm("FDrawListEntry { #0101 }", "Handler, старший байт #01 завершает обход", "End:"),
+                       asm("assert $ == #F3F4"), asm("endmodule")])
     write("Source/Station/Data/DrawList.asm", "\n".join(list_lines))
     special = {(4,0x90FD):(item_end,"Source/Station/Data/InterfaceItems.asm",0xF0FD),
                (4,item_end):(list_end,"Source/Station/Data/DrawList.asm",0xF3DE)}
@@ -1515,7 +1532,7 @@ def main():
     for start,end,path,kind,_ in STATION_POPUP_SHIFT_TAIL:
         if kind is not None:binary_resources[4,start]=(end,path,kind)
 
-    binary_resources[4,0x94DE] = (0x9A58, 'Source/Station/Resources/InitialConditionalLongDrawListTail.bin',
+    binary_resources[4,0x94DE] = (0x9A8A, 'Source/Station/Resources/InitialConditionalLongDrawListTail.bin',
                                  'INITIAL_STATION_CONDITIONAL_LONG_DRAW_LIST_TAIL')
 
     binary_resources[4,0x3904] = (0x3906, 'Source/Station/Resources/SavedQuantityAliasPair.bin',
@@ -1548,6 +1565,9 @@ def main():
     from ClassifyActionNoiseLetterCase import RESOURCES as ACTION_NOISE_LETTER_CASE
     for start,end,path,kind,_ in ACTION_NOISE_LETTER_CASE:
         if kind is not None:binary_resources[17,start]=(end,path,kind)
+    # Два участка вокруг слова стека заливки, к которым обращается DEC (HL) при входе внутрь SLL L.
+    binary_resources[17,0x9F80] = (0x9FDE, "Source/Action/Resources/InitialVertexDecrementLow.bin", "INITIAL_ACTION_VERTEX_DECREMENT")
+    binary_resources[17,0x9FE0] = (0xA000, "Source/Action/Resources/InitialVertexDecrementHigh.bin", "INITIAL_ACTION_VERTEX_DECREMENT")
 
     # Тексты панелей банка станции, исходные управляющие коды и написание сохраняются.
     from StationPanelTextResources import RESOURCES as PANEL_TEXTS, path as panel_text_path

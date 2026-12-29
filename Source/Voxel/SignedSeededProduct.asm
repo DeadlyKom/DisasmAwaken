@@ -61,7 +61,7 @@ SplitMagnitude: LD A, C
                 RL B
                 RLA
                 RL B
-                LD (#E913), A
+                LD (VoxelBasisState.LowerBits), A
                 EX DE, HL
                 XOR A
                 LD C, A
@@ -138,6 +138,7 @@ UpperShift8:    ADD HL, HL
                 LD L, A
                 LD H, C
                 ADC HL, HL
+                assert $ + 1 == VoxelBasisState.LowerBits
                 LD A, #00
                 RLA
                 JR NC, Voxel.SignedSeededProduct.LowerShift1                    ; переход, если разряд 5 модуля BC нулевой, слагаемое DE пропускается

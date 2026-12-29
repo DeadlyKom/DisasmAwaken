@@ -27,6 +27,36 @@ class Keyboard:
   return self.q if port==0xFBFE else self.a
 
 
+def delay_loop(raw):
+    # Время от LD A,n до следующей установки A. Прерывания и задержки памяти отключены.
+    from skoolkit.simutils import A, F, PC, R, T
+    assert raw[0xD3:0x10B] == bytes.fromhex('3e 01') + bytes(50) + bytes.fromhex('3d c2 d5 60')
+    memory = Memory(65536)
+    memory[0x6000:0x6000+len(raw)] = raw
+    cpu = Simulator(memory)
+    ticks = []
+    for value in range(256):
+        memory[0x60D4] = value
+        r = cpu.registers
+        r[:] = get_registers({'PC': 0x60D3, 'R': value, 'F': value}, None, False)
+        initial = r.copy()
+        memory.writes = []
+        memory.recording = True
+        cpu.run(start=0x60D3, stop=0x610B)
+        memory.recording = False
+        count = value or 256
+        # У последнего DEC A вход 1, выход 0. Перенос остаётся входным.
+        expected = initial.copy()
+        expected[A], expected[F], expected[PC] = 0, 0x42 | (value & 1), 0x610B
+        expected[R] = (value & 128) | ((value+1+52*count) & 127)
+        expected[T] += 7 + (50*4 + 4 + 10)*count
+        assert list(r) == list(expected) and not memory.writes, value
+        ticks.append(r[T]-initial[T])
+    return dict(cases=len(ticks), NOPs_per_step=50, M1_per_step=52, ticks_per_step=214,
+                includes_initial_load=True, zero=ticks[0], one=ticks[1], maximum_key_delay=ticks[100],
+                last_byte=ticks[255], no_writes=True, contention=False, irq=False)
+
+
 def main():
  raw=payload(29);m=Memory(65536);m[0x6000:0x6000+len(raw)]=raw;m[0xBFFE:0xC000]=b'\xff\x3f'
  s=Simulator(m);keyboard=Keyboard();s.set_tracer(keyboard)
@@ -71,7 +101,7 @@ def main():
     assert keyboard.reads==([0xFBFE] if q_pressed else [0xFBFE,0xFDFE])
     counts[kind]+=1;cases+=1
  assert seeds==set(range(256))
- report=dict(passed=True,cases=cases,outcomes=dict(counts),all_256_delay_bytes=True,all_256_input_flag_bytes=True,
+ report=dict(passed=True,cases=cases,delay_loop=delay_loop(raw),outcomes=dict(counts),all_256_delay_bytes=True,all_256_input_flag_bytes=True,
   all_four_Q_A_combinations=True,all_other_port_bits_varied=True,Q_has_priority_and_skips_A_port=True,
   exact_AF_all_other_registers_SP_PC_and_memory_writes=True,all_initial_R_values=True,
   every_instruction_R_and_original_bytes_checked=True,R_bit7_and_varied_I_IM_IFF_preserved=True,

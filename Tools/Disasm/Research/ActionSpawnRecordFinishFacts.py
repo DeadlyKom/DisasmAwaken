@@ -50,6 +50,7 @@ def name_operands(region, address, operation):
         fields[offset] = KNOWN.get(int(offset, 16), ('Unknown' + offset,))[0]
     for offset, name in fields.items():
         operation = operation.replace('IX+#' + offset, 'IX + @FActionRecord.' + name)
+    operation = operation.replace('SET 2, C', 'SET @ActionReuseConst.SpawnBlockBit, C')
     return operation.replace('(#EBDB)', '(@ActionRandomStreams.Stream3.LowWord)').replace(
         '(#EBDD)', '(@ActionRandomStreams.Stream3.FoldByte)')
 

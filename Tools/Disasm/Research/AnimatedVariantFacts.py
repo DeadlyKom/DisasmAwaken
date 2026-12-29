@@ -36,10 +36,10 @@ CONTRACTS={('Map',0xC677):(
  ['HL - указатель ресурса, AF - входной A сохраняется, если ресурс не Selected',
   'MapVariantState.BlinkMask является доступным изменяемым операндом, KARTA выбран',
   'при подсчёте R отсутствуют принятые IRQ и NMI'],
- ['DE - MapVariantResources.Selected, BC сохраняется',
+ ['DE - MapVariantSprites.Selected.Phase0, BC сохраняется',
   'при HL, отличном от Selected, HL и A сохраняются, маска не меняется',
   'при Selected маска циклически поворачивается вправо на один бит и сохраняется, A получает повёрнутый байт',
-  'старый младший бит 1 оставляет Selected, бит 0 заменяет HL на MapVariantResources.Default',
+  'старый младший бит 1 оставляет Selected, бит 0 заменяет HL на MapVariantSprites.Default.Phase0',
   'для несовпавшего HL флаги S, Z, PV берутся от HL-Selected, H, C и разряды 5, 3 от восстанавливающего ADD HL, DE, N сброшен',
   'при Selected RRCA сохраняет S, Z, PV от сравнения и восстановления, сбрасывает H, N, Carry получает старый младший бит маски',
   'все альтернативные и индексные регистры, I и IFF сохранены, SP обычного возврата равен входному SP+2'],
@@ -161,6 +161,6 @@ def name_operands(region,address,operation):
   for value,name in ((0xCA45,'Radius7.Point00'),(0xCA7E,'Radius10.Point00'),(0xCACF,'Radius13.Point00'),(0xCB38,'Radius16.Point00'),(0xCBB9,'Radius19.Point00'),(0xCC52,'Radius22.Point00'),
    (0xCAF7,'Radius13.Point20'),(0xCA9A,'Radius10.Point14'),(0xCA51,'Radius7.Point06'),(0xCB74,'Radius16.Point30'),(0xCC1D,'Radius19.Point50')):
    operation=operation.replace('LD HL, #'+format(value,'04X'),'LD HL, @MapVariantPaths.'+name)
- if address==0xC76E:operation=operation.replace('LD DE, #CD93','LD DE, @MapVariantResources.Selected').replace('LD HL, #CD03','LD HL, @MapVariantResources.Default')
+ if address==0xC76E:operation=operation.replace('LD DE, #CD93','LD DE, @MapVariantSprites.Selected.Phase0').replace('LD HL, #CD03','LD HL, @MapVariantSprites.Default.Phase0')
  if address==0xC827:operation=operation.replace('AND #07','AND @MapVariantConst.PhaseMask')
  return operation

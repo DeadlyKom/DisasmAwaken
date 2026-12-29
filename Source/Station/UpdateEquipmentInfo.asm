@@ -30,7 +30,7 @@ Entry:          LD A, #01
                 LD (TextWindow.Style), A
                 ; поиск TextIndex плюс одного LF от исходного блока документации
                 LD A, #00
-                LD HL, EquipmentInfoConst.TextBase
+                LD HL, EquipmentText.Entry
                 CALL Station.SkipLfRecords.Entry
                 ; обновление слова начала текста непосредственно в LD HL печатателя
                 LD (EquipmentInfoState.SourcePointer), HL

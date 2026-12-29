@@ -41,6 +41,13 @@ class Observer(bytearray):
 def indexed(sites, memory, cpu, original):
     """Сверка операндов исходников с байтами TRD и действиями одной инструкции."""
     symbols = structure_symbols()
+    # Контекстные имена ссылаются на тот же байт, для каждого проверяем объявление в проекте.
+    text = (ROOT/'Includes/Const/Include.inc').read_text('utf8')
+    roles = text.split('module ActionRecordRole\n')[1].split('endmodule')[0]
+    aliases = {'ActionRecordRole.'+name: target for name, target in re.findall(
+        r'^([A-Za-z]+) +equ +(FActionRecord[.]\w+) +', roles, re.M)}
+    assert len(aliases) == 4 and set(aliases.values()) == {'FActionRecord.Unknown11'}
+    alias_sites = Counter()
     grouped, fields, census, other = defaultdict(list), {}, defaultdict(list), Counter()
     for row in sites:
         grouped[row['source']].append(row)
@@ -51,6 +58,9 @@ def indexed(sites, memory, cpu, original):
         for operand, row in zip(operands, sorted(rows, key=lambda r: r['file_offset']), strict=True):
             register, sign, field = operand.groups()
             assert register == row['register'] and sign == ('-' if row['displacement'] < 0 else '+')
+            if field in aliases:
+                alias_sites[field] += 1
+                field = aliases[field]
             if not field.startswith('FActionRecord.'):
                 other[field.split('.')[0]] += 1
                 continue
@@ -75,7 +85,9 @@ def indexed(sites, memory, cpu, original):
     counts = Counter(mode for rows in census.values() for _, _, _, mode in rows)
     assert counts == {'read': 300, 'write': 332, 'read_write': 22}
     assert counts.total() + other.total() == len(sites) == 841
-    return dict(indexed_by_mode=counts, excluded_operands=other,
+    assert alias_sites.total() == 11 and set(alias_sites) == set(aliases)
+    assert alias_sites['ActionRecordRole.AttackThreshold'] == 5
+    return dict(indexed_by_mode=counts, excluded_operands=other, role_aliases=alias_sites,
                 single_instruction_cases=counts.total() * COUNT,
                 events=(counts.total() + counts['read_write']) * COUNT,
                 field_sites=[dict(offset=k, field=fields[k], sites=sorted(census[k]))
@@ -262,6 +274,84 @@ def shifted(memory, cpu, code):
     return len(events)
 
 
+def record_stride(memory, cpu, code, image):
+    """Две исходные последовательности изменяют только L. Сверка всех положений внутри страницы."""
+    symbols = structure_symbols()
+    fields = tuple(symbols['FACTIONRECORD.'+field] for field in
+                   ('STATECODE', 'CLASSCODE', 'PICKUPKIND', 'UNKNOWN11', 'WIDETARGETINDEX'))
+    assert fields == (0x0A, 0x12, 0x23, 0x11, 0x26)
+    state, kind, pickup, amount, last = fields
+    # Независимое указание шага в растровом обходе. Не используем его как фильтр двух выборок.
+    assert code[0xE0D1] == bytes.fromhex('014000') and code[0xE0D4] == bytes.fromhex('2100a1')
+    assert code[0xE0E3] == b'\x09'
+    memory[:] = image
+    r = cpu.registers
+
+    def observe(pc, stop, low):
+        r[:] = get_registers(dict(HL=BASE+low, PC=pc), None, False)
+        memory.events = []
+        for _ in range(20):
+            site = r[PC]
+            if site == stop:
+                break
+            raw = code[site]
+            assert memory[site:site+len(raw)] == raw
+            memory.pc = site
+            cpu.run()
+            memory.pc = None
+        assert r[PC] == stop and r[H] == BASE >> 8
+        return [(pc, address-BASE) for pc, op, address in memory.events if op == 'r']
+
+    good_state, good_cargo = set(), set()
+    # Имитируем собранный груз только в копии данных. Оригинальные переходы и адреса чтений неизменны.
+    for low in range(256):
+        target = observe(0xF621, 0xF626, low)
+        assert target == [(0xF625, low | state)]
+        if target[0][1] == low+state:
+            good_state.add(low)
+        address = BASE + ((low + kind) & 255)
+        memory[address] = 0x13
+        actual = observe(0x73B1, 0x73D2, low)
+        memory[address] = image[address]
+        expected = [(0x73B5, low+kind), (0x73CD, low+pickup), (0x73D1, low+amount)]
+        assert actual == [(pc, pos & 255) for pc, pos in expected]
+        if actual == expected:
+            good_cargo.add(low)
+    assert bytes(memory) == image
+    assert good_state == {lo for lo in range(256) if not lo & state}
+    assert good_cargo == set(range(256-pickup))
+    # Берём только 25 обычных слотов, без ограничителя и PLAYER.
+    strides = range(last+1, STEP+1)
+    slots = range(COUNT-1)
+    state_steps = [s for s in strides if all((s*i & 255) in good_state for i in slots)]
+    cargo_steps = [s for s in strides if all((s*i & 255) in good_cargo for i in slots)]
+    assert state_steps == [48, 64] and cargo_steps == [64]
+    rejected = []
+    for s in strides:
+        if s in cargo_steps:
+            continue
+        i = next(i for i in slots if s*i & 255 not in good_cargo)
+        base = BASE + s*i
+        field = kind if (base & 255)+kind > 255 else pickup
+        rejected.append(dict(stride=s, index=i, base=base, field=field,
+                             expected=base+field, actual=base+field-256))
+    assert len(rejected) == 25
+    # Проверка физических экземпляров вплоть до специальной записи с индексом #1A.
+    physical = json.loads((REPORTS/'Symbols.json').read_bytes())
+    for index in range(COUNT):
+        record = 'ActionObjectRecords.'+(f'Record{index:02X}' if index < COUNT-1 else 'EndMarker')
+        base = BASE+STEP*index
+        assert physical[record] == base
+        assert physical[record+'.WideTargetIndex'] == base+last
+        for off in range(last+1, STEP):
+            assert physical[record+f'.Unknown{off:02X}'] == base+off
+    assert physical['ActionSpecialRecord.Value'] == END
+    return dict(low_inputs_per_reader=256, ordinary_slots=COUNT-1, state_steps=state_steps,
+                cargo_steps=cargo_steps, first_cargo_violations=rejected, observed_record_bytes=last+1,
+                physical_stride=STEP, physical_tail_bytes=(STEP-1-last)*COUNT,
+                alternate_strides_only_for_comparison=True, tail_nonuse_proved=False)
+
+
 def main():
     result, memory, cpu, code, original, image, roots = execute()
     routes = paths(memory, cpu, code, original, image, roots)
@@ -286,6 +376,7 @@ def main():
         route_steps=sum(route['steps'] for route in routes),
         route_events=sum(n for row in routes for _, _, _, n in row['accesses']),
         shifted_IX_positive_controls=shifted(memory, cpu, code),
+        address_stride=record_stride(memory, cpu, code, image),
         record_offsets_read_and_written=list(range(0x27)),
         limits=['single_indexed_opcodes_with_supplied_bases',
                 'selected_paths_and_prepared_inputs_in_flat_memory',

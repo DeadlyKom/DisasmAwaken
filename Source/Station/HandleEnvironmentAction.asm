@@ -64,7 +64,7 @@ ScrollRows:     CALL Station.SetupEnvironmentText.Entry
                 LD (ScrollState.RenderCall), HL
                 ; подготовка последнего индекса двенадцать и верхнего отступа 8
                 LD HL, SettingsEditConst.EnvLastRow
-                LD (#A235), HL
+                LD (ScrollState.EndLimit), HL
                 LD A, #08
                 ; чтение полного сохранённого индекса TopRow для прокрутки
                 LD HL, #0000

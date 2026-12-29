@@ -32,12 +32,12 @@
                 ; -----------------------------------------
                 ; установка числа 3 свойств выбранной группы в альтернативном B
 Entry:          EXX
-                LD B, #03
+                LD B, ScriptConst.KeyPartCount
                 EXX
                 ; выбор кода 1 по умолчанию, второй ключ
                 LD C, #01
                 ; выбор адреса за одной записью до группы s/c/u
-                LD DE, #CA25
+                LD DE, ScriptTokens.KeyParts.Major - FScriptToken
                 ; выбор локального RET для пути без точки, DE остаётся адресом таблицы
                 LD HL, Text.ReadOtherKeyParams.NoSuffix
                 JP Text.ParseFieldSuffix.Entry

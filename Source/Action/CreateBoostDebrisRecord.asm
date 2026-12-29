@@ -97,6 +97,8 @@ Entry:          CALL Action.FindReusableRecord.Entry
                 LD (IY + FActionRecord.StateCode), ActionClass20SpawnConst.State
                 ; обнуление ReuseByte, флагов связи и старшего байта масштаба смещения.
                 ; Unknown11 остаётся от прежнего объекта, [повторное выделение слота в полёте](../../Docs/ActionStationTransfer.md#стыковка-с-st16k-после-гиперперехода).
+                ; до освобождения в двух проверенных ветвях класс #14 сохраняет все 256 прежних значений без обращения к байту
+                ; [срок жизни байта](../../Docs/ActionObjectRecords.md#порог-после-установки-параметров)
                 XOR A
                 LD (IY + FActionRecord.ReuseByte), A
                 LD (IY + FActionRecord.LinkFlags), A

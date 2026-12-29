@@ -54,6 +54,7 @@ Entry:          LD A, #00
 
 
                 ; создание слова 1400, little-endian запись даст вставку NOP и INC D.
+                assert $ + 1 == IntroAttrState.PatchOpcode
                 LD H, IntroFrameConst.IncrementD
                 ; обновление двух байтов кода коррекции адреса, NOP NOP либо NOP INC D
                 ; обновление двух исходных байтов AddressPatch до ожидания кадрового IRQ.

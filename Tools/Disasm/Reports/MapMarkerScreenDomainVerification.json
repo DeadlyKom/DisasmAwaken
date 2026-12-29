@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "9ab3e17bd6764a15cdbfae7bea85ecde6fc8e0f6424b6b7d47a8191c5b689b9c",
+  "test_viewport": [
+    0,
+    0,
+    0,
+    193
+  ],
+  "screen_cases": 276768,
+  "phases": 48,
+  "cases_per_phase": 5766,
+  "transitions": {
+    "within": 71424,
+    "character": 187488,
+    "third": 17856
+  },
+  "resource_reads": 3874752,
+  "ordered_writes_per_case": 14,
+  "tail_reads": 0,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "all_game_viewports_reached": false,
+  "other_consumers_excluded": false,
+  "assembly_executed": false
+}

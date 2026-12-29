@@ -51,6 +51,34 @@ COMMENTS={
  0x74F8:(['Передача в освобождение всех записей класса 14, общий Request остаётся установленным.'],None)}
 
 
+# Два CP #80 проверяют разные половины слова, две фазы имеют разные изменяемые операнды.
+BOOST_INPUTS = {
+    0x74A6: ('CP #C9', 'CP ActionFreeFlightConst.ReturnOpcode'),
+    0x74A9: ('LD A, #01', 'LD A, ActionBoostConst.Request'),
+    0x74B9: ('CP #80', 'CP ActionBoostConst.EndLow'),
+    0x74BF: ('CP #80', 'CP ActionReuseConst.ReusableHigh'),
+    0x74CA: ('ADD A, #11', 'ADD A, ActionBoostConst.HighToClass'),
+    0x74CE: ('SUB #11', 'SUB ActionBoostConst.HighToClass'),
+    0x74D2: ('CP #12', 'CP ActionBoostConst.ExtraClass'),
+    0x74D6: ('CP #10', 'CP ActionBoostConst.ClassLimit'),
+    0x74EF: ('SUB #04', 'SUB ActionBoostConst.HighSpan'),
+    0x74F3: ('CP #30', 'CP ActionBoostConst.NearLimit'),
+    0x750C: ('LD A, #00', 'LD A, ActionBoostConst.FastStart'),
+    0x7514: ('LD A, #00', 'LD A, ActionBoostConst.SlowStart'),
+    0x7517: ('AND #07', 'AND ActionBoostConst.SlowMask'),
+    0x7526: ('LD A, #01', 'LD A, ActionBoostConst.RefreshFuel'),
+    0x752B: ('LD A, #11', 'LD A, ActionBoostConst.FirstSeed'),
+    0x7533: ('LD A, #88', 'LD A, ActionBoostConst.SecondSeed'),
+    0x753C: ('LD HL, #1000', 'LD HL, ActionBoostConst.SpeedLimit'),
+    0x7542: ('LD B, #10', 'LD B, ActionBoostConst.SpeedSteps'),
+}
+
+
+def name_boost_instruction(pc, operation):
+    pair = BOOST_INPUTS.get(pc)
+    return pair[1] if pair and pair[0] == operation else operation
+
+
 def name_operands(region,function_address,operation):
     if (region,function_address)!=('Action',0x74A3):return operation
     replacements={'(#6E72)':'(@ActionGaugeWordKeysState.MotionOpcode)',

@@ -1,11 +1,11 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
   "source_script_sha256": "9807f3a7eb3603ee3e6b6dedd8406fc90cb615d7cc933463610db93c2946b5b9",
   "parent_script_sha256": "99ab073fab9a4ee4c172470f6f763ad6126c6455ef919118d47754bf270de7f3",
-  "parent_report_sha256": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+  "parent_report_sha256": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea",
   "parent_report": "SpawnGateOpcodeVerification.json",
   "continuation": {
     "instruction_steps": 582575,

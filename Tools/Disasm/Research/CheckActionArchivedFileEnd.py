@@ -274,7 +274,10 @@ def compare_space_tail(archive, source_archive):
         assert current[offset:offset + length] == bytes(length) == (ROOT / item['path']).read_bytes()
         ranges.append(dict(offset=offset, length=length,
                            old_nonzero_bytes=sum(bool(byte) for byte in old[offset:offset + length])))
-    assert (len(ranges), sum(row['length'] for row in ranges)) == (41, 1871)
+    # Последний открытый байт #FF7F предшествует области изменений вершин с #FF80.
+    assert (len(ranges), sum(row['length'] for row in ranges)) == (41, 1777)
+    assert max(row['offset'] + row['length'] for row in ranges) == 0x9F80
+    assert sum(max(0, min(logical_length - row['offset'], row['length'])) for row in ranges) == 1662
     assert sum(row['old_nonzero_bytes'] for row in ranges) == 1578
     assert sum(row['old_nonzero_bytes'] > 0 for row in ranges) == 34
     with ZipFile(source_archive) as bundle:
@@ -522,7 +525,10 @@ def compare_demo_distance_tail():
             archived_nonzero=sum(value != 0 for value in old_bytes),archived_distance_bytes=overlap))
     assert len(ranges) == 41
     assert tuple(sum(row[key] for row in ranges) for key in ('length','archived_present','archived_nonzero','archived_distance_bytes')) == (
-        1871,1785,1712,79)
+        1777,1777,1704,71)
+    # Из последних девяти байтов вычислителя в открытых диапазонах остался только #FF7F.
+    assert demo[0x9F7F:] == bytes.fromhex('2F 67 23 D1 7C B2 D1 B2 C9')
+    assert any(row['offset'] == 0x9F7F and row['length'] == 1 for row in ranges)
     assert all(row['archived_nonzero'] for row in ranges)
     return dict(archive_sha256=sha256(archive.read_bytes()).hexdigest(),scl_sha256=sha256(scl).hexdigest(),
         expanded_sha256=sha256(demo).hexdigest(),scl_stream_offset=MAIN,origin=origin,length=len(demo),

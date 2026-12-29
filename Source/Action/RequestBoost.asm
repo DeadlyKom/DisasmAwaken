@@ -30,11 +30,11 @@
                 ; -----------------------------------------
                 ; проверка возвратного опкода координатной цепочки перед установкой запроса ускорения.
 Entry:          LD A, (ActionGaugeWordKeysState.MotionOpcode)
-                CP #C9
+                CP ActionFreeFlightConst.ReturnOpcode
                 RET Z                                                           ; выход, если MotionOpcode равен C9, сохранить состояние
 
                 ; обновление общего Request до проверки пространства и доступного выбранного байта.
-                LD A, #01
+                LD A, ActionBoostConst.Request
                 LD (ActionControlDecayState.Request), A
                 ; подготовка адреса перед первой записью списка, шаг равен размеру FActionRecord.
                 LD HL, ActionObjectRecords.Record00.Components.Component0.High - FActionRecord
@@ -45,13 +45,13 @@ Entry:          LD A, (ActionGaugeWordKeysState.MotionOpcode)
 .CheckMarker    DEC L
                 LD A, (HL)
                 INC L
-                CP #80
+                CP ActionBoostConst.EndLow
                 JR Z, Action.AdvanceBoost.Entry                                 ; переход, если Low свободной записи равен 80, продолжить в AdvanceBoost
 
                 ; поиск следующей записи, High=80 означает свободный слот.
 .NextRecord     ADD HL, DE
                 LD A, (HL)
-                CP #80
+                CP ActionReuseConst.ReusableHigh
                 JR Z, .CheckMarker                                              ; переход, если High равен 80, проверить конечный маркер
 
                 ; расчёт свёртки старшего байта первой компоненты, отрицательный байт инвертируется без прибавления единицы.
@@ -62,17 +62,17 @@ Entry:          LD A, (ActionGaugeWordKeysState.MotionOpcode)
 .FirstFolded    LD C, A
                 ; чтение ClassCode через исходное смещение младшего байта адреса.
                 LD A, L
-                ADD A, #11
+                ADD A, ActionBoostConst.HighToClass
                 LD L, A
                 LD B, (HL)
-                SUB #11
+                SUB ActionBoostConst.HighToClass
                 LD L, A
                 ; проверка класса препятствия, допускаются значения меньше 10 и отдельный класс 12.
                 LD A, B
-                CP #12
+                CP ActionBoostConst.ExtraClass
                 JR Z, .CheckOtherAxes                                           ; переход, если ClassCode равен 12, проверить остальные компоненты
 
-                CP #10
+                CP ActionBoostConst.ClassLimit
                 JR NC, .NextRecord                                              ; переход, если ClassCode не меньше 10 и не равен 12, пропустить запись
 
                 ; расчёт свёртки второго старшего байта и объединение с первой компонентой.
@@ -97,10 +97,10 @@ Entry:          LD A, (ActionGaugeWordKeysState.MotionOpcode)
                 LD C, A
                 ; восстановление адреса High первой компоненты и проверка объединённого квантованного признака.
                 LD A, L
-                SUB #04
+                SUB ActionBoostConst.HighSpan
                 LD L, A
                 LD A, C
-                CP #30
+                CP ActionBoostConst.NearLimit
                 JP NC, .NextRecord                                              ; переход, если объединённый байт не меньше 30, продолжить поиск
 
                 ; передача в освобождение всех записей класса 14, общий Request остаётся установленным.

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HEAD = 0xF3DE
 FIRST = 0xF4DE
 FIRST_TRACE_END = 0xF4F4
-CLASSIFIED_END = 0xFA58
+CLASSIFIED_END = 0xFA8A
 
 
 def verify_observed_draw_list_extent(reports, disk_hash, original):
@@ -87,7 +87,7 @@ def check():
         raw = bytes.fromhex(row['hex'])
         assert raw == original[row['offset']:row['offset'] + len(raw)]
     classified = (ROOT / 'Source/Station/Resources/InitialConditionalLongDrawListTail.bin').read_bytes()
-    remainder = (ROOT / 'Source/Resources/04_STATIONF/Unclassified9A58_A000.bin').read_bytes()
+    remainder = (ROOT / 'Source/Resources/04_STATIONF/Unclassified9A8A_A000.bin').read_bytes()
     resource = classified + remainder
     assert len(classified) == CLASSIFIED_END - FIRST and resource == original[FIRST - 0x6000:]
 

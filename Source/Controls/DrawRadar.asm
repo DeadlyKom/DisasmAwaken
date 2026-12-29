@@ -23,8 +23,8 @@
                 ;   фон периодичен по SpeedWord с шагом 1024, до объектного прохода H' сохраняет старший байт сдвинутого слова
                 ; -----------------------------------------
                 ; сохранение CPU-стека перед записью фона через PUSH в экранную память.
-Entry:          LD IX, #A0C0
-                LD (#E48F), SP
+Entry:          LD IX, ActionObjectRecords.Record00 - FActionRecord
+                LD (Controls.DrawRadar.RestoreStack + 1), SP
                 ; расчёт приращения из младшего байта знакового слова после сдвига вправо на два разряда.
                 LD HL, (ActionPanelGaugesState.SpeedWord)
                 SRA H
@@ -34,15 +34,15 @@ Entry:          LD IX, #A0C0
                 ; проверка знака именно младшего байта после сдвига, знак исходного слова здесь не проверяется.
                 LD A, L
                 BIT 7, L
-                LD B, #01
+                LD B, ControlsRadarConst.ForwardStep
                 JR Z, Controls.DrawRadar.Accumulate                             ; переход, если младший байт сдвинутого слова неотрицателен
 
-                LD B, #FF
+                LD B, ControlsRadarConst.BackStep
                 NEG
                 ; прибавление модуля приращения к дробному остатку предыдущего вызова.
 Accumulate:     LD L, #00
                 ADD A, L
-                LD (#E2B0), A
+                LD (Controls.DrawRadar.Accumulate + 1), A
                 LD C, #00
                 JP NC, Controls.DrawRadar.DispatchIndex                         ; переход, если сумма не переполнила байт, фаза остаётся прежней
 
@@ -51,7 +51,7 @@ Accumulate:     LD L, #00
 DispatchIndex:  LD A, #00
                 SUB C
                 EXX
-                AND #0F
+                AND ControlsRadarConst.PeriodMask
                 LD (ControlsRasterReturnsState.EntryIndex), A
                 LD (ControlsRasterReturnsState.RepeatIndex), A
                 RLCA
@@ -62,9 +62,9 @@ DispatchIndex:  LD A, #00
                 ADD HL, SP
                 LD SP, HL
                 ; подготовка правой границы десяти байтов фона, начальная строка экрана 104.
-                LD HL, #48B2
-                LD DE, #5555
-                LD A, #05
+                LD HL, ControlsRadarConst.RowEnd
+                LD DE, ControlsRadarConst.GridWord
+                LD A, ControlsRadarConst.Periods
                 EX AF, AF'
                 RET
 
@@ -72,7 +72,7 @@ DispatchIndex:  LD A, #00
 DrawPhase00:    EX AF, AF'
 RepeatPhase:    EX AF, AF'
                 ; строка фазы 0, пять пар байтов 80, 00.
-                LD C, #80
+                LD C, ControlsRadarConst.GridColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -81,19 +81,19 @@ RepeatPhase:    EX AF, AF'
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase01                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase01                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 1, пять пар байтов 00, 00.
-DrawPhase01:    LD C, #00
+DrawPhase01:    LD C, ControlsRadarConst.BlankColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -102,19 +102,19 @@ DrawPhase01:    LD C, #00
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase02                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase02                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 2, пять пар байтов 80, 00.
-DrawPhase02:    LD C, #80
+DrawPhase02:    LD C, ControlsRadarConst.GridColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -123,19 +123,19 @@ DrawPhase02:    LD C, #80
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase03                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase03                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 3, пять пар байтов 00, 00.
-DrawPhase03:    LD C, #00
+DrawPhase03:    LD C, ControlsRadarConst.BlankColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -144,19 +144,19 @@ DrawPhase03:    LD C, #00
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase04                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase04                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 4, пять пар байтов 80, 00.
-DrawPhase04:    LD C, #80
+DrawPhase04:    LD C, ControlsRadarConst.GridColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -165,19 +165,19 @@ DrawPhase04:    LD C, #80
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase05                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase05                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 5, пять пар байтов 00, 00.
-DrawPhase05:    LD C, #00
+DrawPhase05:    LD C, ControlsRadarConst.BlankColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -186,19 +186,19 @@ DrawPhase05:    LD C, #00
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase06                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase06                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 6, пять пар байтов 80, 00.
-DrawPhase06:    LD C, #80
+DrawPhase06:    LD C, ControlsRadarConst.GridColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -207,19 +207,19 @@ DrawPhase06:    LD C, #80
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase07                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase07                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 7, пять пар байтов 00, 00.
-DrawPhase07:    LD C, #00
+DrawPhase07:    LD C, ControlsRadarConst.BlankColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -228,19 +228,19 @@ DrawPhase07:    LD C, #00
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase08                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase08                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 8, пять пар байтов 80, 00.
-DrawPhase08:    LD C, #80
+DrawPhase08:    LD C, ControlsRadarConst.GridColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -249,19 +249,19 @@ DrawPhase08:    LD C, #80
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase09                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase09                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 9, пять пар байтов 00, 00.
-DrawPhase09:    LD C, #00
+DrawPhase09:    LD C, ControlsRadarConst.BlankColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -270,19 +270,19 @@ DrawPhase09:    LD C, #00
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase10                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase10                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 10, пять пар байтов 80, 00.
-DrawPhase10:    LD C, #80
+DrawPhase10:    LD C, ControlsRadarConst.GridColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -291,19 +291,19 @@ DrawPhase10:    LD C, #80
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase11                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase11                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 11, пять пар байтов 00, 00.
-DrawPhase11:    LD C, #00
+DrawPhase11:    LD C, ControlsRadarConst.BlankColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -312,19 +312,19 @@ DrawPhase11:    LD C, #00
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase12                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase12                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 12, пять пар байтов 80, 00.
-DrawPhase12:    LD C, #80
+DrawPhase12:    LD C, ControlsRadarConst.GridColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -333,19 +333,19 @@ DrawPhase12:    LD C, #80
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase13                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase13                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 13, пять пар байтов 00, 00.
-DrawPhase13:    LD C, #00
+DrawPhase13:    LD C, ControlsRadarConst.BlankColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -354,19 +354,19 @@ DrawPhase13:    LD C, #00
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase14                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase14                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 14, пять пар байтов 80, 00.
-DrawPhase14:    LD C, #80
+DrawPhase14:    LD C, ControlsRadarConst.GridColumn
                 LD SP, HL
                 PUSH BC
                 PUSH BC
@@ -375,16 +375,16 @@ DrawPhase14:    LD C, #80
                 PUSH BC
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawPhase15                           ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.DrawPhase15                            ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; строка фазы 15, десять байтов 55 образуют горизонтальную разделительную полосу.
 DrawPhase15:    LD SP, HL
@@ -395,16 +395,16 @@ DrawPhase15:    LD SP, HL
                 PUSH DE
                 INC H
                 LD A, H
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.FinishPeriod                          ; переход, если следующая строка остаётся внутри знакоместа
 
                 LD A, L
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD L, A
                 JR C, Controls.DrawRadar.FinishPeriod                           ; переход, если перенос столбцового байта уже перевёл адрес в следующую треть экрана
 
                 LD A, H
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD H, A
                 ; проверка оставшихся повторов периода, счётчик хранится в альтернативном A.
 FinishPeriod:   EX AF, AF'
@@ -419,30 +419,30 @@ FinishPeriod:   EX AF, AF'
                 ; расчёт входа 16 минус фаза, нижнее дополнение повторяет хвост периода, не его начало.
                 EX DE, HL
                 LD L, A
-                LD A, #10
+                LD A, ControlsRadarConst.PeriodRows
                 SUB L
                 RLCA
                 LD L, A
                 XOR A
                 LD H, A
                 LD (ControlsRasterReturnsState.RepeatIndex), A
-                LD SP, #E271
+                LD SP, ControlsRasterReturns.Index00
                 ADD HL, SP
                 LD SP, HL
-                LD A, #01
-                LD HL, #5555
+                LD A, ControlsRadarConst.FinalPass
+                LD HL, ControlsRadarConst.GridWord
                 EX DE, HL
                 EX AF, AF'
                 RET
 
                 ; восстановление CPU-стека и установка центрального квадрата 3 на 3 пикселя, X от 103, Y от 143.
 RestoreStack:   LD SP, #0000
-                LD HL, #572C
+                LD HL, ControlsRadarConst.CenterTop
                 SET 0, (HL)
                 INC L
                 SET 7, (HL)
                 SET 6, (HL)
-                LD HL, #504C
+                LD HL, ControlsRadarConst.CenterMiddle
                 SET 0, (HL)
                 INC L
                 SET 7, (HL)
@@ -457,29 +457,31 @@ RestoreStack:   LD SP, #0000
 
                 ; проверка завершения списка, этот вход достижим только после маркера 80 в поле IX+1.
 CheckEnd:       LD A, (IX + FActionRecord.Components.Component0.Low)
-                CP #80
+                CP ControlsRadarConst.EndByte
                 RET Z                                                           ; выход, если поле IX+0 тоже равно 80, список завершён
 
                 ; восстановление шага после обработки экранных координат или значка.
-ResetStride:    LD DE, #0040
+ResetStride:    LD DE, FActionRecord
                 ; переход к следующей физической записи размером 64 байта.
 NextRecord:     ADD IX, DE
                 LD A, (IX + FActionRecord.Components.Component0.High)
                 ; проверка кода состояния, значение 80 направляет к маркеру окончания.
-                CP #80
+                CP ControlsRadarConst.EndByte
                 JR Z, Controls.DrawRadar.CheckEnd                               ; переход, если поле IX+1 равно 80, требуется проверить маркер окончания
 
                 LD A, (IX + FActionRecord.ClassCode)
-                ; проверка двух типов, пропускаемых этим отображением, остальные коды здесь не ограничиваются.
-                CP #14
+                ; [обломки форсажа в полёте](../../Docs/ControlsObjectProjection.md#от-создания-обломка-до-следующего-шага-радара)
+                ; проверка полных кодов #14 и #15 до удвоения индекса, #94 и #95 проходят дальше
+                ; [чтение рисунка из экрана и ПЗУ](../../Docs/ControlsObjectProjection.md#различие-классов-14-и-94)
+                CP ActionClass20SpawnConst.Class
                 JR Z, Controls.DrawRadar.NextRecord                             ; переход, если код типа равен 14, запись не отображается
 
-                CP #15
+                CP ControlsRadarConst.HiddenClass
                 JR Z, Controls.DrawRadar.NextRecord                             ; переход, если код типа равен 15, запись не отображается
 
                 LD A, (IX + FActionRecord.ViewPosition.X.High)
                 ; проверка недопустимого знакового байта 80 в первой координате.
-                CP #80
+                CP ControlsRadarConst.MagnitudeLimit
                 JR Z, Controls.DrawRadar.NextRecord                             ; переход, если первая координата равна 80, запись пропускается
 
                 LD C, A
@@ -487,7 +489,7 @@ NextRecord:     ADD IX, DE
                 JP P, Controls.DrawRadar.CheckX                                 ; переход, если первая координата неотрицательна, модуль уже находится в A
 
                 NEG
-CheckX:         CP #80
+CheckX:         CP ControlsRadarConst.MagnitudeLimit
                 JR NC, Controls.DrawRadar.NextRecord                            ; переход, если модуль первой координаты не меньше 80, запись пропускается
 
                 LD A, (IX + FActionRecord.ViewPosition.Y.High)
@@ -497,7 +499,7 @@ CheckX:         CP #80
                 JP P, Controls.DrawRadar.CheckHeight                            ; переход, если высота неотрицательна, модуль уже находится в A
 
                 NEG
-CheckHeight:    CP #80
+CheckHeight:    CP ControlsRadarConst.MagnitudeLimit
                 JR NC, Controls.DrawRadar.NextRecord                            ; переход, если высота равна знаковому байту 80, запись пропускается
 
                 LD A, (IX + FActionRecord.ViewPosition.Depth.High)
@@ -507,7 +509,7 @@ CheckHeight:    CP #80
                 JP P, Controls.DrawRadar.CheckDepth                             ; переход, если вторая координата неотрицательна, модуль уже находится в A
 
                 NEG
-CheckDepth:     CP #80
+CheckDepth:     CP ControlsRadarConst.MagnitudeLimit
                 JR NC, Controls.DrawRadar.ResetStride                           ; переход, если вторая координата равна 80, шаг DE сначала восстанавливается
 
                 ; расчёт экранного Y из противоположного по знаку ViewPosition.Depth.High и X из ViewPosition.X.High.
@@ -530,22 +532,22 @@ CheckDepth:     CP #80
                 ADC A, E
                 LD E, A
                 ; проверка экранного Y относительно центра 144 и диапазона от 107 до 180 включительно.
-                LD A, #90
+                LD A, ControlsRadarConst.CenterY
                 ADD A, C
-                CP #B5
+                CP ControlsRadarConst.BottomLimit
                 JR NC, Controls.DrawRadar.ResetStride                           ; переход, если экранный Y не меньше 181, объект вне нижней границы
 
-                CP #6B
+                CP ControlsRadarConst.Top
                 JR C, Controls.DrawRadar.ResetStride                            ; переход, если экранный Y меньше 107, объект вне верхней границы
 
                 LD C, A
                 ; проверка экранного X относительно центра 104 и диапазона от 64 до 140 включительно.
-                LD A, #68
+                LD A, ControlsRadarConst.CenterX
                 ADD A, E
-                CP #8D
+                CP ControlsRadarConst.RightLimit
                 JR NC, Controls.DrawRadar.ResetStride                           ; переход, если экранный X не меньше 141, объект вне правой границы
 
-                CP #40
+                CP ControlsRadarConst.Left
                 JR C, Controls.DrawRadar.ResetStride                            ; переход, если экранный X меньше 64, объект вне левой границы
 
                 LD E, A
@@ -558,7 +560,7 @@ CheckDepth:     CP #80
                 AND A
                 RRA
                 XOR C
-                AND #F8
+                AND ControlsThreeRowGlyphConst.HighMergeMask
                 XOR C
                 EXX
                 LD D, A
@@ -569,7 +571,7 @@ CheckDepth:     CP #80
                 RLCA
                 RLCA
                 XOR C
-                AND #C7
+                AND ControlsThreeRowGlyphConst.LowMergeMask
                 XOR C
                 RLCA
                 RLCA
@@ -579,7 +581,7 @@ CheckDepth:     CP #80
                 LD A, E
                 EXX
                 ; выбор одиночной пиксельной маски по фазе X внутри экранного байта.
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 LD C, A
                 LD B, #00
                 LD HL, ControlsObjectPixelMasks.Phase00
@@ -602,12 +604,12 @@ CheckDepth:     CP #80
                 EXX
                 ; проверка верхнего конца линии относительно строки 107.
                 SUB B
-                CP #6B
+                CP ControlsRadarConst.Top
                 CCF
                 JR C, Controls.DrawRadar.BeginUp                                ; переход, если верхний конец не выше строки 107, длина не ограничивается
 
                 ; расчёт сокращённой длины до верхней границы, сброс Carry затем запрещает значок.
-                SUB #6B
+                SUB ControlsRadarConst.Top
                 ADD A, B
                 JP M, Controls.DrawRadar.PrepareIcon                            ; переход, если пересчитанная длина отрицательна, линия не рисуется
 
@@ -623,45 +625,45 @@ DrawUp:         LD A, (DE)
                 LD (DE), A
                 LD A, D
                 DEC D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.RepeatUp                              ; переход, если исходная строка не первая в знакоместе, адрес предыдущей строки готов
 
                 LD A, E
-                SUB #20
+                SUB ScreenConst.ByteColumns
                 LD E, A
                 JP C, Controls.DrawRadar.RepeatUp                               ; переход, если исходный E меньше #20, переход в предыдущую треть уже учтён
 
                 LD A, D
-                ADD A, #08
+                ADD A, ScreenConst.PixelsPerChar
                 LD D, A
 RepeatUp:       DJNZ Controls.DrawRadar.DrawUp
 
                 ; отступ ещё на две строки вверх, трёхстрочный значок заканчивается на верхнем конце линии.
                 LD A, D
                 DEC D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.CheckIconTop                          ; переход, если исходная строка не первая в знакоместе, первая строка отступа найдена
 
                 LD A, E
-                SUB #20
+                SUB ScreenConst.ByteColumns
                 LD E, A
                 JP C, Controls.DrawRadar.CheckIconTop                           ; переход, если исходный E меньше #20, первая строка отступа лежит в предыдущей трети
 
                 LD A, D
-                ADD A, #08
+                ADD A, ScreenConst.PixelsPerChar
                 LD D, A
 CheckIconTop:   LD A, D
                 DEC D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.CheckIconBase                         ; переход, если исходная строка не первая в знакоместе, вторая строка отступа найдена
 
                 LD A, E
-                SUB #20
+                SUB ScreenConst.ByteColumns
                 LD E, A
                 JR C, Controls.DrawRadar.CheckIconBase                          ; переход, если исходный E меньше #20, вторая строка отступа лежит в предыдущей трети
 
                 LD A, D
-                ADD A, #08
+                ADD A, ScreenConst.PixelsPerChar
                 LD D, A
 CheckIconBase:  LD A, D
                 JP Controls.DrawRadar.CheckIcon
@@ -672,11 +674,11 @@ CheckBottom:    LD B, A
                 EXX
                 ; проверка нижнего конца линии относительно исключающей границы 181.
                 ADD A, B
-                CP #B5
+                CP ControlsRadarConst.BottomLimit
                 JR C, Controls.DrawRadar.BeginDown                              ; переход, если нижний конец выше строки 181, значок будет допущен
 
                 ; расчёт числа пикселей до строки 180 включительно, значок при нижнем отсечении пропускается.
-                SUB #B5
+                SUB ControlsRadarConst.BottomLimit
                 SUB B
                 NEG
                 LD B, A
@@ -693,16 +695,16 @@ DrawDown:       LD A, (DE)
                 LD (DE), A
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.RepeatDown                            ; переход, если новая строка не первая в знакоместе, адрес следующей строки готов
 
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JR C, Controls.DrawRadar.RepeatDown                             ; переход, если сложение E с #20 дало перенос, следующая треть уже выбрана
 
                 LD A, D
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
 RepeatDown:     DJNZ Controls.DrawRadar.DrawDown
 
@@ -713,7 +715,7 @@ CheckIcon:      EX AF, AF'
                 ; расчёт смещения шестибайтовой фазы значка по альтернативному E, содержащему экранный X.
 PrepareIcon:    EXX
                 LD A, E
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 ADD A, A
                 LD E, A
                 ADD A, A
@@ -727,12 +729,14 @@ PrepareIcon:    EXX
                 LD A, (IX + FActionRecord.ClassCode)
                 JR NZ, Controls.DrawRadar.FindIcon                              ; переход, если идентификатор целей присутствует, выбрать форму по классу записи
 
-                LD A, #01
-                ; поиск указателя формы, таблица содержит двадцать исходных записей по два байта.
+                LD A, ControlsRadarConst.ForcedGlyph
+                ; поиск формы по младшим семи битам класса в таблице из двадцати указателей
+                ; при выходе за таблицу классы 25+3*p и 26+3*p читают два нулевых слова фазы p
+                ; [адреса пикселей и масок](../../Docs/ControlsObjectProjection.md#чтение-пикселей-для-всех-кодов-класса)
 FindIcon:       SLA A
-                ADD A, #5D
+                ADD A, LOW(ControlsObjectGlyphPointers.Kind00)
                 LD L, A
-                LD A, #E6
+                LD A, HIGH(ControlsObjectGlyphPointers.Kind00)
                 ADC A, #00
                 LD H, A
                 LD A, (HL)
@@ -764,16 +768,16 @@ FindIcon:       SLA A
                 DEC E
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawIconMiddle                        ; переход, если средняя строка остаётся внутри знакоместа
 
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JP C, Controls.DrawRadar.DrawIconMiddle                         ; переход, если перенос младшего байта уже выбрал следующую треть экрана
 
                 LD A, D
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; обновление средней строки значка теми же двумя масками очистки.
 DrawIconMiddle: LD A, (DE)
@@ -790,16 +794,16 @@ DrawIconMiddle: LD A, (DE)
                 DEC E
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Controls.DrawRadar.DrawIconBottom                        ; переход, если нижняя строка остаётся внутри знакоместа
 
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JP C, Controls.DrawRadar.DrawIconBottom                         ; переход, если перенос младшего байта уже выбрал следующую треть экрана
 
                 LD A, D
-                SUB #08
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; обновление нижней строки значка и продолжение обхода записей.
 DrawIconBottom: LD A, (DE)

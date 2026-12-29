@@ -94,7 +94,7 @@ Entry:          LD A, #0A
                 ; инициализация порога State02 для младшего байта потока 0, здесь байт 11 не декрементируется.
                 ; в проверенной цепочке созданный ребёнок впервые читает #46 на 58-м вызове State02, это не длительность в кадрах.
                 ; проверка [созданный класс 3 до первого чтения порога](../../Docs/ActionPeriodicClass3State.md#созданный-класс-3-до-первого-чтения-порога)
-                LD (IY + FActionRecord.Unknown11), ActionPeriodicClass3Const.LinkedThreshold
+                LD (IY + ActionRecordRole.AttackThreshold), ActionPeriodicClass3Const.LinkedThreshold
                 LD (IY + FActionRecord.StateCode), ActionPeriodicClass3Const.InitialState
                 LD (IY + FActionRecord.SavedStateCode), ActionPeriodicClass3Const.SavedState
                 LD (IY + FActionRecord.LinkFlags), #00

@@ -1,0 +1,705 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "producer_sha256": "75cd3444df11180b0f17973e5a7dc66306c4253d2d97f592c699a46c2c79bcfd",
+  "model_sha256": {
+    "CheckSaveSlotDosRom.py": "918598bda7aa6ef26a7c334f1e0b90358321cf8346a755ad6114bb6efae156e7",
+    "CheckSaveSlotProtocol.py": "3ef0c4f1d4f3d869f3f5d711f93216ae431e809c145f5498da5561d91b56e2f1",
+    "CheckStationFlightCycle.py": "17dc3e7fe6f4c21c295c71034c739c538d2b845e56b15c5a6dbea6172f45d75b",
+    "CheckAwakenBasicRun.py": "392a9e54639de975d98424c338b997943fbdf92a132568b89e8c4370e9eb4352",
+    "CheckBasicIntroDiskRead.py": "53d84032a7482634ee3510a670001b353591a6adb91c1152d2d6eca714c40031",
+    "CheckControlsLegacySectorRead.py": "25d37b4be49f52f267f0351994c1aa2f3a5ae696558caf304e3021f800b3cca8",
+    "ProbeShipPreviewCallbacks.py": "13ca975f90c23a0135595e24fe1ae4e3f331026a0b0ad653449a2485ea1cab03",
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f"
+  },
+  "first_SAVE_row": 255,
+  "first_SAVE_reads": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      16
+    ]
+  ],
+  "sectors_written_per_SAVE": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "ordinary_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "last_LOAD_row": "(row + 1) % 6",
+  "repeated_chains": 48,
+  "repeated_descriptor_index": 255,
+  "repeated_profiles": [
+    {
+      "source": "STATIONF",
+      "block_sha256": "3722ca0ed506baf4433e47ead5a43be36ef93224697b62fa5201b870fd3eca6e",
+      "first_zero": 1,
+      "replacement": "SAVE0",
+      "first_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "second_SAVE_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "last_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": 6
+    },
+    {
+      "source": "SAVE1",
+      "block_sha256": "6f91999c3cf574ca099d1cd805120cd3048320a5d3992b7f5c7e850101aaa189",
+      "first_zero": 1,
+      "replacement": "STATIONF",
+      "first_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "second_SAVE_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "last_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": 6
+    },
+    {
+      "source": "SAVE2",
+      "block_sha256": "39615841139ad50f01b0618453066ba27d8a287746718dea6139cfe0fca53d27",
+      "first_zero": 1,
+      "replacement": "STATIONF",
+      "first_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "second_SAVE_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "last_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": 6
+    },
+    {
+      "source": "SAVE3",
+      "block_sha256": "b5b9675c7d00b6a5d453bb4a09927f0bc8b20f58a324b9a5f75a56279460bf08",
+      "first_zero": 1,
+      "replacement": "STATIONF",
+      "first_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "second_SAVE_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "last_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": 6
+    },
+    {
+      "source": "SAVE4",
+      "block_sha256": "36bad78201c11dcd1340e881376f9c3f956ea7dde767532b4ed4f60c8de9ad12",
+      "first_zero": 1,
+      "replacement": "STATIONF",
+      "first_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "second_SAVE_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "last_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": 6
+    },
+    {
+      "source": "SAVE5",
+      "block_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+      "first_zero": 0,
+      "replacement": "STATIONF",
+      "first_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "second_SAVE_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "last_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": 6
+    },
+    {
+      "source": "SAVE0",
+      "block_sha256": "cf3886691e1c91fc6e52a89366bc07965e71eca19a4c4deaf3acbc3c1837e610",
+      "first_zero": 1,
+      "replacement": "STATIONF",
+      "first_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "second_SAVE_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "last_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": 6
+    },
+    {
+      "source": "pattern",
+      "block_sha256": "1ba1f24f0c43d022d2fb51d1868bad16a99cfbff80423e147cbbaeff5e76d88d",
+      "first_zero": 44,
+      "replacement": "STATIONF",
+      "first_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "second_SAVE_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "last_LOAD_reads": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": 6
+    }
+  ],
+  "synthetic_control_chains": 12,
+  "synthetic_headers": [
+    {
+      "coordinates_from": 44,
+      "position": 0,
+      "descriptor_index": 0,
+      "data_offset": 553728,
+      "LOAD_sectors": [
+        [
+          135,
+          4
+        ],
+        [
+          135,
+          5
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 44,
+      "position": 1,
+      "descriptor_index": 1,
+      "data_offset": 553728,
+      "LOAD_sectors": [
+        [
+          135,
+          4
+        ],
+        [
+          135,
+          5
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 44,
+      "position": 2,
+      "descriptor_index": 255,
+      "data_offset": 0,
+      "LOAD_sectors": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 45,
+      "position": 0,
+      "descriptor_index": 0,
+      "data_offset": 553984,
+      "LOAD_sectors": [
+        [
+          135,
+          5
+        ],
+        [
+          135,
+          6
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 45,
+      "position": 1,
+      "descriptor_index": 1,
+      "data_offset": 553984,
+      "LOAD_sectors": [
+        [
+          135,
+          5
+        ],
+        [
+          135,
+          6
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 45,
+      "position": 2,
+      "descriptor_index": 255,
+      "data_offset": 0,
+      "LOAD_sectors": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 46,
+      "position": 0,
+      "descriptor_index": 0,
+      "data_offset": 569600,
+      "LOAD_sectors": [
+        [
+          139,
+          2
+        ],
+        [
+          139,
+          3
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 46,
+      "position": 1,
+      "descriptor_index": 1,
+      "data_offset": 569600,
+      "LOAD_sectors": [
+        [
+          139,
+          2
+        ],
+        [
+          139,
+          3
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 46,
+      "position": 2,
+      "descriptor_index": 255,
+      "data_offset": 0,
+      "LOAD_sectors": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 47,
+      "position": 0,
+      "descriptor_index": 0,
+      "data_offset": 573952,
+      "LOAD_sectors": [
+        [
+          140,
+          3
+        ],
+        [
+          140,
+          4
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 47,
+      "position": 1,
+      "descriptor_index": 1,
+      "data_offset": 573952,
+      "LOAD_sectors": [
+        [
+          140,
+          3
+        ],
+        [
+          140,
+          4
+        ]
+      ]
+    },
+    {
+      "coordinates_from": 47,
+      "position": 2,
+      "descriptor_index": 255,
+      "data_offset": 0,
+      "LOAD_sectors": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ],
+  "total_transfers": 216,
+  "same_CPU_controller_disk_and_sysvars_within_chain": true,
+  "panel_frames_and_blocks_prepared": true,
+  "row_FF_from_mouse_proved": false,
+  "synthetic_headers_from_game_proved": false,
+  "all_possible_saved_states_covered": false,
+  "archive_execution_proved": false,
+  "writes_in_memory_only": true,
+  "IRQ_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

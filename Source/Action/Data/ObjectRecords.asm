@@ -595,6 +595,7 @@ Record06:       FActionRecord {
                 }
                 ; -----------------------------------------
                 ; исходный слот 07, первый компонент 8000 означает начальную доступность
+                ; при смещении узла St11 [показатель масштаба либо маска первой группы](../../../Docs/ActionObjectRecords.md#поля-записей-вместо-заголовка-модели)
 Record07:       FActionRecord {
                     {                                                           ; Components, три исходных слова записи, 60AE записывает результаты TransformVectorTransposed
                         {                                                       ; Component0, координатное слово XW объектной записи, числовой шаг 1 во внутренних единицах игры, исходное #8000 задаёт доступность слота
@@ -651,8 +652,8 @@ Record07:       FActionRecord {
                     #00,                                                        ; OffsetScaleHigh, старший байт масштаба смещения, в состоянии ожидания используется как фазовый счётчик
                     #00,                                                        ; TargetCodeStep, числовой предельный шаг подвода второго и третьего фазовых кодов
                     #00,                                                        ; WideTargetIndex, индекс строки из трёх 32-разрядных компонент широкой цели, шаг строки 12 байтов
-                    #00,                                                        ; Unknown27, игровой смысл ещё неизвестен
-                    #00,                                                        ; Unknown28, игровой смысл ещё неизвестен
+                    #00,                                                        ; Unknown27, при фазе #A9 после ракеты второй байт тела блока с длиной TargetCodeStep, самостоятельная роль не установлена
+                    #00,                                                        ; Unknown28, при фазе #A9 после ракеты младшая тетрада завершает переменные блоки, самостоятельная роль не установлена
                     #00,                                                        ; Unknown29, игровой смысл ещё неизвестен
                     #00,                                                        ; Unknown2A, игровой смысл ещё неизвестен
                     #00,                                                        ; Unknown2B, игровой смысл ещё неизвестен
@@ -1607,6 +1608,7 @@ Record12:       FActionRecord {
                 }
                 ; -----------------------------------------
                 ; исходный слот 13, первый компонент 8000 означает начальную доступность
+                ; при смещении узла St11 [первый байт копируемого заголовка](../../../Docs/ActionObjectRecords.md#поля-записей-вместо-заголовка-модели)
 Record13:       FActionRecord {
                     {                                                           ; Components, три исходных слова записи, 60AE записывает результаты TransformVectorTransposed
                         {                                                       ; Component0, координатное слово XW объектной записи, числовой шаг 1 во внутренних единицах игры, исходное #8000 задаёт доступность слота
@@ -2194,5 +2196,23 @@ EndMarker:      FActionRecord {
                     #00,                                                        ; Unknown3E, игровой смысл ещё неизвестен
                     #00                                                         ; Unknown3F, игровой смысл ещё неизвестен
                 }
+                ; адреса чтения при смещении индекса модели, [повторное выделение Record07 после ракеты](../../../Docs/ActionObjectRecords.md#повторное-выделение-record07-после-ракеты)
+                ; проверка двух смещённых заголовков, [владелец ракеты в преобразовании вершин](../../../Docs/ActionObjectRecords.md#действующая-ракета-в-записи-07)
+                ; при фазе #A7 байт владельца становится показателем, а класс задаёт маску
+                assert Record07.OffsetScaleLow + FActionModelHeader.ScaleExponent == Record07.Unknown11
+                assert Record07.OffsetScaleLow + FActionModelHeader + FActionModelGroup.Mask == Record07.ClassCode
+                assert Record07.OffsetScaleLow + FActionModelHeader + FActionModelGroup.Component0 == Record07.EffectReserve
+                ; при фазе #A9 маска попадает на владельца ракеты, код класса и запас переходят в первую пару компонент
+                assert Record07.Phase2OrTarget + FActionModelHeader + FActionModelGroup.Mask == Record07.Unknown11
+                assert Record07.Phase2OrTarget + FActionModelHeader + FActionModelGroup.Component0 == Record07.ClassCode
+                assert Record07.Phase2OrTarget + FActionModelHeader + FActionModelGroup.Component1 == Record07.EffectReserve
+                assert Record07 + FActionRecord.Unknown11 == #A2D1
+                assert Record07 + FActionRecord.SavedStateCode == #A2D6
+                assert Record07 + FActionRecord.ReuseByte == #A2D8
+                assert Record07 + FActionRecord.TargetCodeStep == #A2E5
+                assert Record07 + FActionRecord.WideTargetIndex == #A2E6
+                assert Record07 + FActionRecord.Unknown27 == #A2E7
+                assert Record07 + FActionRecord.Unknown28 == #A2E8
+                assert Record13 + FActionRecord.LinkFlags == #A5CC
                 assert $ == #A780
                 endmodule

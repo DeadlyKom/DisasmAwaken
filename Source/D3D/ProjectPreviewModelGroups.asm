@@ -41,6 +41,7 @@
                 ; -----------------------------------------
                 ; указатель модели и масштаб
                 ; -----------------------------------------
+                ; [при повторном открытии панелей](../../Docs/PreviewPrices.md#модель-при-повторном-открытии-панелей) выбор слова не зависит от разделителей цены
                 ; поиск выбранного указателя по ModelOffset в исходной странице D0
 Entry:          LD A, (PreviewQueueState.ModelOffset)
                 LD L, A
@@ -52,6 +53,8 @@ Entry:          LD A, (PreviewQueueState.ModelOffset)
                 LD L, A
                 ; установка исходного свободного смещения 4 для первой записи проекции
                 LD A, FPreviewProjectedVertex.Outcode
+                ; при [индексе корабля 11](../../Docs/PreviewPrices.md#семь-разделителей-в-командах-d3d) DrawPreviewPrices временно меняет младший байт адреса по #D8A3 с #0D на #0A
+                assert $ + 1 == PreviewPricePatch.InitOffset
                 LD (PreviewVertexGroupState.NextOffset), A
                 ; пропуск байта размера заголовка и подготовка трёх JR по показателю следующего байта
                 INC HL

@@ -7,6 +7,44 @@
 отдельной моделью полного возврата. Сквозной путь без нажатий проверен
 в составе [обновления смещений](ActionMotionVectorTail.md).
 
+## Строки и маски клавиатуры
+
+В [таблице ACTION](../Source/Action/Data/KeyScanInputs.asm) поле RowSelect
+получает старший байт порта, InputMask задаёт одну клавишу. Младший
+байт #FE устанавливает [сканер](../Source/Action/ScanActionKeys.asm).
+[Имена строк, битов и масок](../Includes/Const/Include.inc) используются
+также в [меню RUN](../Source/ArchiveRun/RunMenu.asm), при выборе
+[левого](../Source/ArchiveStart/ScanLeftKeys.asm) и
+[правого](../Source/ArchiveStart/ScanRightKeys.asm) бойцов и в
+[28 записях клавиш ENGINE](../Source/ArchiveEngine/Data/Fighters.asm).
+Нажатие обнуляет соответствующий разряд.
+
+| Порт | Бит 0 | Бит 1 | Бит 2 | Бит 3 | Бит 4 |
+| --- | --- | --- | --- | --- | --- |
+| #FEFE | Caps Shift | Z | X | C | V |
+| #FDFE | A | S | D | F | G |
+| #FBFE | Q | W | E | R | T |
+| #F7FE | 1 | 2 | 3 | 4 | 5 |
+| #EFFE | 0 | 9 | 8 | 7 | 6 |
+| #DFFE | P | O | I | U | Y |
+| #BFFE | Enter | L | K | J | H |
+| #7FFE | Space | Symbol Shift | M | N | B |
+
+В [архивном меню](../Source/ArchiveRun/RunMenu.asm) проверяется бит 0
+в строке Space. [Вступление](../Source/Intro/RunTimedEffect.asm) и
+[переход к финалу](../Source/StationFinalExit/LoadFinal.asm) сравнивают
+весь ответ с #BE. Если одновременно замкнуть контакты Symbol Shift,
+получится #BC, точное сравнение уже не пройдёт.
+
+[Двадцать шесть слов](../Source/Action/Data/KeyHandlerPointers.asm)
+кончаются по #704A включительно. Последнее условие Index1A с клавишей S
+снова проходит после Index00. Его адрес составлен из #C9 команды
+[RET](../Source/Action/IgnoreKey.asm) и #C0 команды
+[RET NZ](../Source/Action/RequestMissile0.asm). Связь числа условий
+с обеими командами проверяется [при размещении](../Source/Files/17_ACTION.inc).
+В [управляемом повороте](ActionObjectStateDispatch.md#поворот-через-обработчики-клавиш)
+132 нажатия S дали по 132 вызова обеих целей.
+
 ## Сканирование и динамический вызов
 
 IX получает 9D4C, DE получает 7015, L получает 1C, C получает FE.

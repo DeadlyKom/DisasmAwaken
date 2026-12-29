@@ -56,7 +56,39 @@ def render(source,table):
         '[частичный диспетчер клавиш](../../../Docs/ActionKeyDispatchPrefix.md)'),labels
 
 
+# имена читаются из физического раздела констант, проверяется и соответствие клавиши строке
+def resolve_inputs(text):
+    from pathlib import Path
+    source=(Path(__file__).resolve().parents[3]/'Includes/Const/Include.inc').read_text('utf-8')
+    def values(module):
+        section=source.split('module '+module+'\n',1)[1].split('endmodule',1)[0]
+        return {k:int(n,16) for k,n in re.findall(r'^(\w+)\s+equ\s+#([0-9A-F]+)',section,re.M)}
+    rows=values('KeyboardConst')
+    masks=values('KeyMask')
+    keyboard=('S X K L N M A Space SymbolShift P H C 1 2 3 J F Z R B Q W E G D V S').split()
+    # индекс 1A использует вторую пару S через перекрытое с кодом слово
+    lines=text.splitlines(keepends=True)
+    i=0
+    for j,line in enumerate(lines):
+        match=re.fullmatch(r'HIGH\(KeyboardConst\.(\w+)\),',line.partition(';')[0].strip())
+        if not match:
+            continue
+        pair=lines[j+1].partition(';')[0].strip()
+        assert pair=='KeyMask.Key'+keyboard[i]
+        port=rows[match[1]]
+        assert port&255==rows['Input']==254
+        mask=masks['Key'+keyboard[i]]
+        assert mask in (1,2,4,8,16)
+        lines[j]=line.replace('HIGH(KeyboardConst.'+match[1]+')',f'#{port>>8:02X}')
+        lines[j+1]=lines[j+1].replace(pair,f'#{mask:02X}',1)
+        i+=1
+    assert i in (0,len(keyboard))
+    return ''.join(lines)
+
+
 def parse(text,table):
+    if table[0]=='ActionKeyScanInputs':
+        text=resolve_inputs(text)
     module,path,start,end,structure,fields,names=table
     clean=[line.partition(';')[0].strip() for line in text.splitlines()]
     clean=[line for line in clean if line]

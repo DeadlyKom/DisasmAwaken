@@ -30,136 +30,14 @@
                 ; сохранение исходного CPU SP перед чтением 32 слов через POP.
 Entry:          LD (IntroAttrState.SavedSP), SP
                 LD SP, HL
-                ; 128 байтов места для 32 генерируемых пар POP HL и LD (nn), HL
-                ; исходные 128 NOP заменяются BuildAttributeWriter на 32 пары POP HL и LD (nn), HL.
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
-                NOP
+                ; одна группа исходных NOP соответствует слову матрицы, порядок строк и столбцов задаёт BuildAttributeWriter
+                ; [три фактических варианта кода](../../Docs/IntroPresentAttributes.md#запись-матриц-при-запуске-вступления)
+                rept IntroAttrConst.WriterWords
+                NOP                                                             ; после построения POP HL читает слово из текущей матрицы
+                NOP                                                             ; код LD (nn), HL для вывода этого слова
+                NOP                                                             ; младший байт адреса, IXL плюс удвоенный номер слова в строке
+                NOP                                                             ; старший байт адреса, IXL плюс номер строки
+                endr
                 ; восстановление исходного CPU SP из SavedSP перед внешним RET.
                 LD SP, #3131
                 RET

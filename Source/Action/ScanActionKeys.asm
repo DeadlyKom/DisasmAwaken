@@ -4,6 +4,7 @@
                 ; проверка [тройки клавиш и состояние IFF](../../Docs/ControlsTemporaryModule.md#тройки-клавиш-в-одном-проходе-сканера)
                 ; проверка [непрерывное удержание и общие точки отсечения](../../Docs/ActionContinuousKeyClip.md)
                 ; документация [алгоритм и проверка](../../Docs/ActionMotionVectorTail.md)
+                ; проверка [поворот через обработчики клавиш](../../Docs/ActionObjectStateDispatch.md#поворот-через-обработчики-клавиш)
                 ; -----------------------------------------
                 ; обход 27 клавиатурных условий и программные вызовы обработчиков
                 ; исходная запись 17, перенесённое ядро 6000..7F8E, смещения #115A..#118A
@@ -26,9 +27,9 @@
                 ; -----------------------------------------
                 ; подготовка указателей условий и целей, первый шаг сдвигает адрес цели на два.
 Entry:          LD IX, ActionKeyScanInputs.Index00.RowSelect
-                LD DE, ActionKeyHandlerPointers.Index00 - 2
-                LD L, #1C
-                LD C, #FE
+                LD DE, ActionKeyHandlerPointers.Index00 - FKeyHandlerPointer
+                LD L, ActionKeyScanConst.ScanStart
+                LD C, KeyboardConst.Input
                 ; проверка окончания 27 входных условий.
 ScanNext:       DEC L
                 JR Z, Action.LatchControlsAndDecay.Entry                        ; переход, если все условия просмотрены, завершить затуханием
@@ -54,7 +55,7 @@ ScanNext:       DEC L
                 INC DE
                 LD A, (DE)
                 LD H, A
-                LD A, (#A85F)
+                LD A, (ActionMissileLaunchState.CommandDelay)
                 AND A
                 LD DE, Action.RestoreKeyScanFrame.Entry
                 PUSH DE

@@ -1,0 +1,839 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "bank": 1,
+  "slot": 7,
+  "producer_sha256": "098ad1c80e24de69c58ba8c8747d2b232019875e73988d773b18025cc4c163ab",
+  "call_sites": 6,
+  "original_calls": 48,
+  "raster_bits": 5376,
+  "gap_bits": 768,
+  "symbolic_draw_paths": 729,
+  "paired_bit_trials": 6144,
+  "offsets": [
+    52689,
+    52690,
+    52705,
+    52706,
+    52721,
+    52722,
+    52737,
+    52738,
+    52753,
+    52754,
+    52769,
+    52770,
+    52785,
+    52786,
+    52801,
+    52802,
+    52817,
+    52818,
+    52833,
+    52834,
+    52849,
+    52850,
+    52865,
+    52866,
+    52881,
+    52882,
+    52897,
+    52898,
+    52913,
+    52914,
+    52929,
+    52930,
+    52945,
+    52946,
+    52961,
+    52962,
+    52977,
+    52978,
+    52993,
+    52994,
+    53009,
+    53010,
+    53025,
+    53026,
+    53041,
+    53042,
+    53057,
+    53058,
+    53073,
+    53074,
+    53089,
+    53090,
+    53105,
+    53106,
+    53121,
+    53122,
+    53137,
+    53138,
+    53153,
+    53154,
+    53169,
+    53170,
+    53185,
+    53186,
+    53201,
+    53202,
+    53217,
+    53218,
+    53233,
+    53234,
+    53249,
+    53250,
+    53265,
+    53266,
+    53281,
+    53282,
+    53297,
+    53298,
+    53313,
+    53314,
+    53329,
+    53330,
+    53345,
+    53346,
+    53361,
+    53362,
+    53377,
+    53378,
+    53393,
+    53394,
+    53409,
+    53410,
+    53425,
+    53426,
+    53441,
+    53442
+  ],
+  "scenes": [
+    {
+      "name": "Primary",
+      "call": 49327,
+      "phase": 0,
+      "start": 53187,
+      "last_HL": 53200,
+      "gap": [
+        53201,
+        53202
+      ],
+      "following_HL": 52675,
+      "replace_HL": "ed5b4498ed4b469821c3cd",
+      "file_offset": 4035,
+      "disk": 150723
+    },
+    {
+      "name": "Primary",
+      "call": 49327,
+      "phase": 1,
+      "start": 53203,
+      "last_HL": 53216,
+      "gap": [
+        53217,
+        53218
+      ],
+      "following_HL": 52675,
+      "replace_HL": "ed5b4498ed4b469821c3cd",
+      "file_offset": 4051,
+      "disk": 150739
+    },
+    {
+      "name": "Primary",
+      "call": 49327,
+      "phase": 2,
+      "start": 53219,
+      "last_HL": 53232,
+      "gap": [
+        53233,
+        53234
+      ],
+      "following_HL": 52675,
+      "replace_HL": "ed5b4498ed4b469821c3cd",
+      "file_offset": 4067,
+      "disk": 150755
+    },
+    {
+      "name": "Primary",
+      "call": 49327,
+      "phase": 3,
+      "start": 53235,
+      "last_HL": 53248,
+      "gap": [
+        53249,
+        53250
+      ],
+      "following_HL": 52675,
+      "replace_HL": "ed5b4498ed4b469821c3cd",
+      "file_offset": 4083,
+      "disk": 150771
+    },
+    {
+      "name": "Primary",
+      "call": 49327,
+      "phase": 4,
+      "start": 53251,
+      "last_HL": 53264,
+      "gap": [
+        53265,
+        53266
+      ],
+      "following_HL": 52675,
+      "replace_HL": "ed5b4498ed4b469821c3cd",
+      "file_offset": 4099,
+      "disk": 150787
+    },
+    {
+      "name": "Primary",
+      "call": 49327,
+      "phase": 5,
+      "start": 53267,
+      "last_HL": 53280,
+      "gap": [
+        53281,
+        53282
+      ],
+      "following_HL": 52675,
+      "replace_HL": "ed5b4498ed4b469821c3cd",
+      "file_offset": 4115,
+      "disk": 150803
+    },
+    {
+      "name": "Primary",
+      "call": 49327,
+      "phase": 6,
+      "start": 53283,
+      "last_HL": 53296,
+      "gap": [
+        53297,
+        53298
+      ],
+      "following_HL": 52675,
+      "replace_HL": "ed5b4498ed4b469821c3cd",
+      "file_offset": 4131,
+      "disk": 150819
+    },
+    {
+      "name": "Primary",
+      "call": 49327,
+      "phase": 7,
+      "start": 53299,
+      "last_HL": 53312,
+      "gap": [
+        53313,
+        53314
+      ],
+      "following_HL": 52675,
+      "replace_HL": "ed5b4498ed4b469821c3cd",
+      "file_offset": 4147,
+      "disk": 150835
+    },
+    {
+      "name": "Selected",
+      "call": 49341,
+      "phase": 0,
+      "start": 52675,
+      "last_HL": 52688,
+      "gap": [
+        52689,
+        52690
+      ],
+      "following_HL": 39229,
+      "replace_HL": "2a0963",
+      "file_offset": 3523,
+      "disk": 150211
+    },
+    {
+      "name": "Selected",
+      "call": 49341,
+      "phase": 1,
+      "start": 52691,
+      "last_HL": 52704,
+      "gap": [
+        52705,
+        52706
+      ],
+      "following_HL": 39229,
+      "replace_HL": "2a0963",
+      "file_offset": 3539,
+      "disk": 150227
+    },
+    {
+      "name": "Selected",
+      "call": 49341,
+      "phase": 2,
+      "start": 52707,
+      "last_HL": 52720,
+      "gap": [
+        52721,
+        52722
+      ],
+      "following_HL": 39229,
+      "replace_HL": "2a0963",
+      "file_offset": 3555,
+      "disk": 150243
+    },
+    {
+      "name": "Selected",
+      "call": 49341,
+      "phase": 3,
+      "start": 52723,
+      "last_HL": 52736,
+      "gap": [
+        52737,
+        52738
+      ],
+      "following_HL": 39229,
+      "replace_HL": "2a0963",
+      "file_offset": 3571,
+      "disk": 150259
+    },
+    {
+      "name": "Selected",
+      "call": 49341,
+      "phase": 4,
+      "start": 52739,
+      "last_HL": 52752,
+      "gap": [
+        52753,
+        52754
+      ],
+      "following_HL": 39229,
+      "replace_HL": "2a0963",
+      "file_offset": 3587,
+      "disk": 150275
+    },
+    {
+      "name": "Selected",
+      "call": 49341,
+      "phase": 5,
+      "start": 52755,
+      "last_HL": 52768,
+      "gap": [
+        52769,
+        52770
+      ],
+      "following_HL": 39229,
+      "replace_HL": "2a0963",
+      "file_offset": 3603,
+      "disk": 150291
+    },
+    {
+      "name": "Selected",
+      "call": 49341,
+      "phase": 6,
+      "start": 52771,
+      "last_HL": 52784,
+      "gap": [
+        52785,
+        52786
+      ],
+      "following_HL": 39229,
+      "replace_HL": "2a0963",
+      "file_offset": 3619,
+      "disk": 150307
+    },
+    {
+      "name": "Selected",
+      "call": 49341,
+      "phase": 7,
+      "start": 52787,
+      "last_HL": 52800,
+      "gap": [
+        52801,
+        52802
+      ],
+      "following_HL": 39229,
+      "replace_HL": "2a0963",
+      "file_offset": 3635,
+      "disk": 150323
+    },
+    {
+      "name": "Cursor",
+      "call": 49361,
+      "phase": 0,
+      "start": 53059,
+      "last_HL": 53072,
+      "gap": [
+        53073,
+        53074
+      ],
+      "following_HL": 39178,
+      "replace_HL": "210a99",
+      "file_offset": 3907,
+      "disk": 150595
+    },
+    {
+      "name": "Cursor",
+      "call": 49361,
+      "phase": 1,
+      "start": 53075,
+      "last_HL": 53088,
+      "gap": [
+        53089,
+        53090
+      ],
+      "following_HL": 39178,
+      "replace_HL": "210a99",
+      "file_offset": 3923,
+      "disk": 150611
+    },
+    {
+      "name": "Cursor",
+      "call": 49361,
+      "phase": 2,
+      "start": 53091,
+      "last_HL": 53104,
+      "gap": [
+        53105,
+        53106
+      ],
+      "following_HL": 39178,
+      "replace_HL": "210a99",
+      "file_offset": 3939,
+      "disk": 150627
+    },
+    {
+      "name": "Cursor",
+      "call": 49361,
+      "phase": 3,
+      "start": 53107,
+      "last_HL": 53120,
+      "gap": [
+        53121,
+        53122
+      ],
+      "following_HL": 39178,
+      "replace_HL": "210a99",
+      "file_offset": 3955,
+      "disk": 150643
+    },
+    {
+      "name": "Cursor",
+      "call": 49361,
+      "phase": 4,
+      "start": 53123,
+      "last_HL": 53136,
+      "gap": [
+        53137,
+        53138
+      ],
+      "following_HL": 39178,
+      "replace_HL": "210a99",
+      "file_offset": 3971,
+      "disk": 150659
+    },
+    {
+      "name": "Cursor",
+      "call": 49361,
+      "phase": 5,
+      "start": 53139,
+      "last_HL": 53152,
+      "gap": [
+        53153,
+        53154
+      ],
+      "following_HL": 39178,
+      "replace_HL": "210a99",
+      "file_offset": 3987,
+      "disk": 150675
+    },
+    {
+      "name": "Cursor",
+      "call": 49361,
+      "phase": 6,
+      "start": 53155,
+      "last_HL": 53168,
+      "gap": [
+        53169,
+        53170
+      ],
+      "following_HL": 39178,
+      "replace_HL": "210a99",
+      "file_offset": 4003,
+      "disk": 150691
+    },
+    {
+      "name": "Cursor",
+      "call": 49361,
+      "phase": 7,
+      "start": 53171,
+      "last_HL": 53184,
+      "gap": [
+        53185,
+        53186
+      ],
+      "following_HL": 39178,
+      "replace_HL": "210a99",
+      "file_offset": 4019,
+      "disk": 150707
+    },
+    {
+      "name": "Stored",
+      "call": 49387,
+      "phase": 0,
+      "start": 53315,
+      "last_HL": 53328,
+      "gap": [
+        53329,
+        53330
+      ],
+      "following_HL": 39183,
+      "replace_HL": "e1",
+      "file_offset": 4163,
+      "disk": 150851
+    },
+    {
+      "name": "Stored",
+      "call": 49387,
+      "phase": 1,
+      "start": 53331,
+      "last_HL": 53344,
+      "gap": [
+        53345,
+        53346
+      ],
+      "following_HL": 39183,
+      "replace_HL": "e1",
+      "file_offset": 4179,
+      "disk": 150867
+    },
+    {
+      "name": "Stored",
+      "call": 49387,
+      "phase": 2,
+      "start": 53347,
+      "last_HL": 53360,
+      "gap": [
+        53361,
+        53362
+      ],
+      "following_HL": 39183,
+      "replace_HL": "e1",
+      "file_offset": 4195,
+      "disk": 150883
+    },
+    {
+      "name": "Stored",
+      "call": 49387,
+      "phase": 3,
+      "start": 53363,
+      "last_HL": 53376,
+      "gap": [
+        53377,
+        53378
+      ],
+      "following_HL": 39183,
+      "replace_HL": "e1",
+      "file_offset": 4211,
+      "disk": 150899
+    },
+    {
+      "name": "Stored",
+      "call": 49387,
+      "phase": 4,
+      "start": 53379,
+      "last_HL": 53392,
+      "gap": [
+        53393,
+        53394
+      ],
+      "following_HL": 39183,
+      "replace_HL": "e1",
+      "file_offset": 4227,
+      "disk": 150915
+    },
+    {
+      "name": "Stored",
+      "call": 49387,
+      "phase": 5,
+      "start": 53395,
+      "last_HL": 53408,
+      "gap": [
+        53409,
+        53410
+      ],
+      "following_HL": 39183,
+      "replace_HL": "e1",
+      "file_offset": 4243,
+      "disk": 150931
+    },
+    {
+      "name": "Stored",
+      "call": 49387,
+      "phase": 6,
+      "start": 53411,
+      "last_HL": 53424,
+      "gap": [
+        53425,
+        53426
+      ],
+      "following_HL": 39183,
+      "replace_HL": "e1",
+      "file_offset": 4259,
+      "disk": 150947
+    },
+    {
+      "name": "Stored",
+      "call": 49387,
+      "phase": 7,
+      "start": 53427,
+      "last_HL": 53440,
+      "gap": [
+        53441,
+        53442
+      ],
+      "following_HL": 39183,
+      "replace_HL": "e1",
+      "file_offset": 4275,
+      "disk": 150963
+    },
+    {
+      "name": "ActiveAux",
+      "call": 49432,
+      "phase": 0,
+      "start": 52931,
+      "last_HL": 52944,
+      "gap": [
+        52945,
+        52946
+      ],
+      "following_HL": 39332,
+      "replace_HL": "e1",
+      "file_offset": 3779,
+      "disk": 150467
+    },
+    {
+      "name": "ActiveAux",
+      "call": 49432,
+      "phase": 1,
+      "start": 52947,
+      "last_HL": 52960,
+      "gap": [
+        52961,
+        52962
+      ],
+      "following_HL": 39332,
+      "replace_HL": "e1",
+      "file_offset": 3795,
+      "disk": 150483
+    },
+    {
+      "name": "ActiveAux",
+      "call": 49432,
+      "phase": 2,
+      "start": 52963,
+      "last_HL": 52976,
+      "gap": [
+        52977,
+        52978
+      ],
+      "following_HL": 39332,
+      "replace_HL": "e1",
+      "file_offset": 3811,
+      "disk": 150499
+    },
+    {
+      "name": "ActiveAux",
+      "call": 49432,
+      "phase": 3,
+      "start": 52979,
+      "last_HL": 52992,
+      "gap": [
+        52993,
+        52994
+      ],
+      "following_HL": 39332,
+      "replace_HL": "e1",
+      "file_offset": 3827,
+      "disk": 150515
+    },
+    {
+      "name": "ActiveAux",
+      "call": 49432,
+      "phase": 4,
+      "start": 52995,
+      "last_HL": 53008,
+      "gap": [
+        53009,
+        53010
+      ],
+      "following_HL": 39332,
+      "replace_HL": "e1",
+      "file_offset": 3843,
+      "disk": 150531
+    },
+    {
+      "name": "ActiveAux",
+      "call": 49432,
+      "phase": 5,
+      "start": 53011,
+      "last_HL": 53024,
+      "gap": [
+        53025,
+        53026
+      ],
+      "following_HL": 39332,
+      "replace_HL": "e1",
+      "file_offset": 3859,
+      "disk": 150547
+    },
+    {
+      "name": "ActiveAux",
+      "call": 49432,
+      "phase": 6,
+      "start": 53027,
+      "last_HL": 53040,
+      "gap": [
+        53041,
+        53042
+      ],
+      "following_HL": 39332,
+      "replace_HL": "e1",
+      "file_offset": 3875,
+      "disk": 150563
+    },
+    {
+      "name": "ActiveAux",
+      "call": 49432,
+      "phase": 7,
+      "start": 53043,
+      "last_HL": 53056,
+      "gap": [
+        53057,
+        53058
+      ],
+      "following_HL": 39332,
+      "replace_HL": "e1",
+      "file_offset": 3891,
+      "disk": 150579
+    },
+    {
+      "name": "Secondary",
+      "call": 49465,
+      "phase": 0,
+      "start": 52803,
+      "last_HL": 52816,
+      "gap": [
+        52817,
+        52818
+      ],
+      "following_HL": 39234,
+      "replace_HL": "e1",
+      "file_offset": 3651,
+      "disk": 150339
+    },
+    {
+      "name": "Secondary",
+      "call": 49465,
+      "phase": 1,
+      "start": 52819,
+      "last_HL": 52832,
+      "gap": [
+        52833,
+        52834
+      ],
+      "following_HL": 39234,
+      "replace_HL": "e1",
+      "file_offset": 3667,
+      "disk": 150355
+    },
+    {
+      "name": "Secondary",
+      "call": 49465,
+      "phase": 2,
+      "start": 52835,
+      "last_HL": 52848,
+      "gap": [
+        52849,
+        52850
+      ],
+      "following_HL": 39234,
+      "replace_HL": "e1",
+      "file_offset": 3683,
+      "disk": 150371
+    },
+    {
+      "name": "Secondary",
+      "call": 49465,
+      "phase": 3,
+      "start": 52851,
+      "last_HL": 52864,
+      "gap": [
+        52865,
+        52866
+      ],
+      "following_HL": 39234,
+      "replace_HL": "e1",
+      "file_offset": 3699,
+      "disk": 150387
+    },
+    {
+      "name": "Secondary",
+      "call": 49465,
+      "phase": 4,
+      "start": 52867,
+      "last_HL": 52880,
+      "gap": [
+        52881,
+        52882
+      ],
+      "following_HL": 39234,
+      "replace_HL": "e1",
+      "file_offset": 3715,
+      "disk": 150403
+    },
+    {
+      "name": "Secondary",
+      "call": 49465,
+      "phase": 5,
+      "start": 52883,
+      "last_HL": 52896,
+      "gap": [
+        52897,
+        52898
+      ],
+      "following_HL": 39234,
+      "replace_HL": "e1",
+      "file_offset": 3731,
+      "disk": 150419
+    },
+    {
+      "name": "Secondary",
+      "call": 49465,
+      "phase": 6,
+      "start": 52899,
+      "last_HL": 52912,
+      "gap": [
+        52913,
+        52914
+      ],
+      "following_HL": 39234,
+      "replace_HL": "e1",
+      "file_offset": 3747,
+      "disk": 150435
+    },
+    {
+      "name": "Secondary",
+      "call": 49465,
+      "phase": 7,
+      "start": 52915,
+      "last_HL": 52928,
+      "gap": [
+        52929,
+        52930
+      ],
+      "following_HL": 39234,
+      "replace_HL": "e1",
+      "file_offset": 3763,
+      "disk": 150451
+    }
+  ],
+  "callers_and_coordinates_prepared": true,
+  "bitmap_and_registers_compared_for_gap": true,
+  "other_readers_excluded": false,
+  "interrupts": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

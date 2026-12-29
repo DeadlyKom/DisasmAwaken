@@ -11,6 +11,83 @@
     192,
     248
   ],
+  "live_intro": {
+    "origins": [
+      137,
+      192,
+      128
+    ],
+    "calls": [
+      {
+        "origin": 137,
+        "source": 24768,
+        "stack": 24573,
+        "paging": 17,
+        "target_first": 35209,
+        "target_last": 37008,
+        "target_bank": 2,
+        "source_sha256": "0a3467f0ca0763e1d18fdc68573819551d644c35424325c807a2ea907ac02b8f"
+      },
+      {
+        "origin": 192,
+        "source": 24768,
+        "stack": 24573,
+        "paging": 17,
+        "target_first": 49344,
+        "target_last": 51143,
+        "target_bank": 1,
+        "source_sha256": "a06a610443916522a46c2a5871775bc82a17d159314143247847d5cb43c385b7"
+      },
+      {
+        "origin": 128,
+        "source": 24768,
+        "stack": 24573,
+        "paging": 17,
+        "target_first": 32896,
+        "target_last": 34695,
+        "target_bank": 2,
+        "source_sha256": "a06a610443916522a46c2a5871775bc82a17d159314143247847d5cb43c385b7"
+      },
+      {
+        "origin": 128,
+        "source": 25024,
+        "stack": 24567,
+        "paging": 22,
+        "target_first": 32896,
+        "target_last": 34695,
+        "target_bank": 2,
+        "source_sha256": "71c8ccc47a287619168cee04613c2b3d13d46867f91cf6205c9fbfc5710adb1f"
+      },
+      {
+        "origin": 128,
+        "source": 24768,
+        "stack": 24567,
+        "paging": 22,
+        "target_first": 32896,
+        "target_last": 34695,
+        "target_bank": 2,
+        "source_sha256": "a06a610443916522a46c2a5871775bc82a17d159314143247847d5cb43c385b7"
+      },
+      {
+        "origin": 128,
+        "source": 25024,
+        "stack": 24567,
+        "paging": 22,
+        "target_first": 32896,
+        "target_last": 34695,
+        "target_bank": 2,
+        "source_sha256": "71c8ccc47a287619168cee04613c2b3d13d46867f91cf6205c9fbfc5710adb1f"
+      }
+    ],
+    "writes_checked": 396,
+    "accepted_irqs": 54,
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "stop": 23867,
+    "final_frames": 3,
+    "prepared_entry": true,
+    "ROM48": true,
+    "native_execution": false
+  },
   "all_initial_AF_R_values_separately": true,
   "joint_inputs_exhausted": false,
   "actual_code_generator_executed": true,
@@ -24,7 +101,8 @@
   "every_instruction_and_R_step_checked": true,
   "M1_per_call": 69,
   "stepped_instructions_per_call": 68,
-  "irq_executed": false,
+  "isolated_irq_executed": false,
+  "irq_executed": true,
   "native_execution": false,
   "assembly_executed": false
 }

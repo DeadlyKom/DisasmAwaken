@@ -74,7 +74,7 @@ FMapVariantPhase содержит три пары Row0Left/Right, Row1Left/Right
 | --- | --- | --- |
 | [Default](../Source/Map/Resources/VariantDefault.asm) | 000 / 010 / 000 | Обычный вариант |
 | [Current](../Source/Map/Resources/VariantCurrent.asm) | 101 / 010 / 101 | Текущий ключ и вариант |
-| [Stored](../Source/Map/Resources/VariantStored.asm) | 111 / 101 / 111 | Совпадение во втором сохранённом списке |
+| [Route](../Source/Map/Resources/VariantRoute.asm) | 111 / 101 / 111 | [Планета маршрута](VariantResources.md#метка-маршрута-на-двух-картах) |
 | [Selected](../Source/Map/Resources/VariantSelected.asm) | 010 / 111 / 010 | Выбранный порядковый вариант |
 
 Приоритет выбора описан в [VariantResources](VariantResources.md). Для рисуемого шага X=(OffsetX+BaseX)&FF, Y=(OffsetY+BaseY)&FF. Ресурс выбирается по смещению 6*(X AND 7). Строки читаются по станционным RowHigh/RowLow/ColumnByte, в отличие от карты C000 с собственными страницами EE..F1. Рисуются три строки по два соседних байта, отдельного отсечения нет. После восстановления указателя потока AF сбрасывается через XOR A, этим обеспечено продолжение после RET M.

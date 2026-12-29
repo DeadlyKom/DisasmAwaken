@@ -41,7 +41,7 @@ Entry:          EX DE, HL
                 ; сохранение базы количеств и выбор исходного текста
                 LD HL, SecondaryEquipmentData.Quantities
                 PUSH HL
-                LD HL, SecondaryEquipmentData.Names
+                LD HL, FuelAndDelivery.Entry
                 JP Station.PrintEquipmentRows.AtNameStream
 
                 endmodule

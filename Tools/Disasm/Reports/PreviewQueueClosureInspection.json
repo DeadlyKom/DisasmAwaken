@@ -3,7 +3,7 @@
   "method": "symbolic_original_insert_code_with_nondeterministic_key_signs",
   "producer_sha256": "9ff645d1e552a728a14502a5fe138fdf5e5a00c7497f9b63f7e01f5ca9d85f9c",
   "source": "Source/D3D/InsertPreviewQueue.asm",
-  "source_sha256": "65577681a9c1873bd506a209cdd410a709166ca2450fed3b7e5465cb5ffdc7ff",
+  "source_sha256": "a0e81208fa2b977dc2f0ac5336188f353c20069d75db7a683ca12d71ab4e8c69",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "structure_source": "Includes/Structs/Preview.inc",
@@ -2180,7 +2180,7 @@
       }
     ],
     "all_remaining_original_queue_data_writes_inside_initializer_or_insert": true,
-    "modified_code_registry_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+    "modified_code_registry_sha256": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
     "registered_mutable_absolute_store": {
       "region": "D3D",
       "writer": 56242,
@@ -5625,8 +5625,8 @@
         6
       ],
       "dependency_report_sha256": {
-        "SecondaryListReferencesInspection.json": "432affa873328564ea9faf931107f91433962b297d08ee194dd4446f394a4262",
-        "ModifiedBranchOperandDomainsInspection.json": "a5b15fbfee417bff7ed3afc5f1733645f05672807dc2af3f16c16d7bda2f672b"
+        "SecondaryListReferencesInspection.json": "a8cc219d0af84c674cd23fc4efbbe082c87542af9be976661f57abce111c09cd",
+        "ModifiedBranchOperandDomainsInspection.json": "ce1b5365640e7d6fa72aea96ce357c3c9737c5969abca977249b0a6b12653cb1"
       },
       "legacy_registry_delta_checked": {
         "passed": true,
@@ -5643,7 +5643,7 @@
           "Source/Station/ReturnLegacyMissionSelection.asm": "e74192db7c30787e4dd799de52bf9b3c73453f31cc8ab2999b3bf9aa98253ea7"
         },
         "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-        "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+        "source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
         "original_pair_hex": "c9c9",
         "normal_game_entry_proved": false,
         "assembly_executed": false
@@ -5815,7 +5815,7 @@
     "inherited_reports_sha256": {
       "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
       "Functions": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
-      "ModifiedCode": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+      "ModifiedCode": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
       "PreviewReadSitesInspection": "784a0fe155777d8a8a8e4b8331fc8ade67b83e2afbfc4e6b4b133574c8b0aaeb",
       "PreviewFlagReadDomainsInspection": "f95389051aa5adc8edfbfbd4719afd16ef2e5d9b32f51b63043c64768127cd37",
       "PreviewFillModeDomainInspection": "c31929435c460bff22635677db588b50a504cd59f156980ba44ebfdf9bbea5fe",
@@ -5823,7 +5823,7 @@
     },
     "helpers_sha256": {
       "InspectPreviewClippedIXDomain.py": "548efa1f391b1cb5e5facc19b18fb954ae3c974517f99370da230eee7bcc1713",
-      "InspectPreviewMaskIndexFlow.py": "3f63207a05c0afc27ac4ee9ed66b4029ce53828c4911e7caa111fcf2383574b5",
+      "InspectPreviewMaskIndexFlow.py": "82a1a0747395ef536bc63b02040d8972b197680444c1c74226b432bcfcd65f10",
       "InspectPreviewQueueNodeReadDomains.py": "08725719e285b02cc977ae83fc52c8802152a26083c7b3baf8e2cec151cb3394",
       "PreviewModelPrimitiveStreams.py": "dca35f929896a80dcac90c56527c0531d8c2e398cddf660b8d6d2979653d68bd"
     },
@@ -5835,7 +5835,7 @@
     "sources": {
       "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
       "Functions": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
-      "ModifiedCode": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+      "ModifiedCode": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
       "PreviewReadSitesInspection": "784a0fe155777d8a8a8e4b8331fc8ade67b83e2afbfc4e6b4b133574c8b0aaeb",
       "PreviewFlagReadDomainsInspection": "f95389051aa5adc8edfbfbd4719afd16ef2e5d9b32f51b63043c64768127cd37",
       "PreviewFillModeDomainInspection": "c31929435c460bff22635677db588b50a504cd59f156980ba44ebfdf9bbea5fe",

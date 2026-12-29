@@ -78,13 +78,13 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "original_RUN_sha256": "db4e13c4403d6ff057c0cfdce4070257ff991947ca19b1978857fc1764d2e1bb",
   "contract_source_sha256": {
-    "PixelAddress": "fe9481dbd2f9aa90126463c12279abe3828a53cf1ee7d3cdd9235e8739189276",
-    "FindSelectionMarker": "94b90c48d0eaa6558d9635e45499777b832193e70934d2d05ddf379a047173b7",
-    "ToggleSelectionMarker": "04f8e16f40fd5de2ef3b3ce6cf2f02e088d4e81d925b726ea4398893cdfd7603",
-    "NextBitmapRowHL": "8cb41771a4c57fe19f8615163ae6e0530835444d114f526ff2fdaee11d512cee",
-    "NextBitmapRowDE": "a2fc807947a7b7de50e584b4116720e38af3c8706112519985643233632c0bcd",
-    "PrevBitmapRowHL": "c6e4897eb0ec78a3786f3fe9d1c7151df49c759392ed39ac1cd31a2e53c5999b",
-    "SetVisibleScreen": "c2e35f2e66abd468d7fe82fb69a7e0097b4e32f1f494df9ab5325f82e9378946"
+    "PixelAddress": "2a65ddcc8783928be4e88e378c542e466e904c70f084cc832b882ec202c3a5ea",
+    "FindSelectionMarker": "6af37afe0b4ab48d50e82baa9bcd36998ac7ae6cbd7ded6cc5276cfba64f6c35",
+    "ToggleSelectionMarker": "b84524e19b2536ef447d79996fbafb27a0a44f891d8bb45dae652bad8febff97",
+    "NextBitmapRowHL": "0afa70da2d3930835af713ea649694eebce029e4f72d4d89ee66a1d7c3d7db79",
+    "NextBitmapRowDE": "03f49251f1e5c87c939571c03e339d04d6a71e6d2d4b8c2da737858414de052d",
+    "PrevBitmapRowHL": "24458d3a43e7969015f8dc9eacfb0d051b36b6d558a23cedb40114f31497585a",
+    "SetVisibleScreen": "372a6c67b5203c7712aa166a098bc18ea5fe688f3246edbf3032e6e137f8b355"
   },
   "assembly_executed": false,
   "native_execution": false

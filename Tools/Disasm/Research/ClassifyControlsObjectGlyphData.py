@@ -123,7 +123,7 @@ def main():
     assert previous.read_bytes()==original==(history/previous.relative_to(ROOT)).read_bytes()
     previous.unlink()
     report=dict(passed=True,typed_bytes=672,physical_records=132,physical_shape_count=12,
-        pointer_entries=20,unknown_clear_record_fields=['Unknown02','Unknown03','Unknown04','Unknown05'],
+        pointer_entries=20,conditional_pointer_fields=['StrideWord0','StrideWord1'],natural_alias_classes_proved=False,
         physical_bytes_preserved=True,full_e291_proved=False,assembly_executed=False)
     (ROOT/'Tools/Disasm/Reports/ControlsObjectGlyphDataClassification.json').write_bytes(encode(report))
     print(json.dumps(report,indent=2))

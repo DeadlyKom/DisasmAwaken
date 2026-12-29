@@ -19,14 +19,14 @@
 Entry:          LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
-                LD C, #0A
+                LD C, TrDos.FindFile
                 CALL TrDos.Dispatch
                 LD A, C
-                LD C, #08
+                LD C, TrDos.ReadCatalog
                 CALL TrDos.Dispatch
-                LD HL, (#5CEB)
+                LD HL, (TrDosState.Descriptor + FTrDosEntry.FirstSector)
                 INC L
-                LD A, (#5CEA)
+                LD A, (TrDosState.Descriptor + FTrDosEntry.SectorCount)
                 RET
 
 

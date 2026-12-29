@@ -1,0 +1,1536 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "07e7c42399e83f19448285673a9b708c96439d8db27c8049eb770c0245ca7e9d",
+  "profiles_per_end": 5,
+  "radar_calls_per_profile": 16,
+  "controls_without_reads": [
+    "3E/00",
+    "3E/08",
+    "03/00"
+  ],
+  "conditional_reader": "03/08",
+  "conditional_writer": "02/00",
+  "prepared_records_angles_key_and_partial_frame": true,
+  "prepared_cache": false,
+  "full_game_reachability_proved": false,
+  "IRQ": false,
+  "assembly": false,
+  "native_run": false,
+  "cases": [
+    {
+      "name": "End05",
+      "address": 30657,
+      "disk_offset": 242942,
+      "first_xyz": [
+        11621,
+        -16533,
+        -1522
+      ],
+      "second_xyz": [
+        27719,
+        25845,
+        28221
+      ],
+      "angles": [
+        254,
+        85,
+        200
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6730,
+        "positions_hex": "81e08120804082c081778380",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30657,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        27684,
+        25969,
+        27999
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6730,
+        "positions_hex": "81e08120804080c181778280",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30657,
+            128
+          ],
+          [
+            31584,
+            30657,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End04",
+      "address": 30667,
+      "disk_offset": 242952,
+      "first_xyz": [
+        11621,
+        -16533,
+        -1522
+      ],
+      "second_xyz": [
+        27373,
+        27087,
+        25996
+      ],
+      "angles": [
+        254,
+        85,
+        200
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6730,
+        "positions_hex": "81e08120804082ca80778280",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30667,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        27339,
+        27211,
+        25774
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6730,
+        "positions_hex": "81e08120804082cb81778180",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30667,
+            128
+          ],
+          [
+            31584,
+            30667,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End13",
+      "address": 30677,
+      "disk_offset": 242962,
+      "first_xyz": [
+        11621,
+        -16533,
+        -1522
+      ],
+      "second_xyz": [
+        27028,
+        28328,
+        23771
+      ],
+      "angles": [
+        254,
+        85,
+        200
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6730,
+        "positions_hex": "81e08120804082d480778280",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30677,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        26994,
+        28452,
+        23548
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6730,
+        "positions_hex": "81e08120804081d581778380",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30677,
+            128
+          ],
+          [
+            31584,
+            30677,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End03",
+      "address": 30687,
+      "disk_offset": 242972,
+      "first_xyz": [
+        18502,
+        7565,
+        -3582
+      ],
+      "second_xyz": [
+        -28136,
+        26848,
+        -24604
+      ],
+      "angles": [
+        173,
+        189,
+        118
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6573,
+        "positions_hex": "82e07f20824080de7f778480",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30687,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        -28172,
+        26625,
+        -24716
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6573,
+        "positions_hex": "82e07f20824081df7f778380",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30687,
+            128
+          ],
+          [
+            31584,
+            30687,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End07",
+      "address": 30697,
+      "disk_offset": 242982,
+      "first_xyz": [
+        15482,
+        -11077,
+        -7097
+      ],
+      "second_xyz": [
+        -22643,
+        -27665,
+        28248
+      ],
+      "angles": [
+        101,
+        42,
+        16
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6762,
+        "positions_hex": "83e08120804082e87f778380",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30697,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        -22572,
+        -27490,
+        28423
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6762,
+        "positions_hex": "83e08120804081e980778480",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30697,
+            128
+          ],
+          [
+            31584,
+            30697,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End06",
+      "address": 30707,
+      "disk_offset": 242992,
+      "first_xyz": [
+        1303,
+        8356,
+        18448
+      ],
+      "second_xyz": [
+        -25570,
+        27612,
+        -24613
+      ],
+      "angles": [
+        127,
+        152,
+        134
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6462,
+        "positions_hex": "80e080207f4080f280778180",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30707,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        -25358,
+        27647,
+        -24755
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6462,
+        "positions_hex": "80e080207f407ff382778180",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30707,
+            128
+          ],
+          [
+            31584,
+            30707,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End09",
+      "address": 30717,
+      "disk_offset": 243002,
+      "first_xyz": [
+        -12907,
+        -10807,
+        11156
+      ],
+      "second_xyz": [
+        21941,
+        -27894,
+        -27654
+      ],
+      "angles": [
+        145,
+        169,
+        245
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6425,
+        "positions_hex": "82e07f20804081fc80778580",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30717,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        21832,
+        -27772,
+        -27852
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6425,
+        "positions_hex": "82e07f20804081fd7e778480",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30717,
+            128
+          ],
+          [
+            31584,
+            30717,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End10",
+      "address": 30727,
+      "disk_offset": 243012,
+      "first_xyz": [
+        3149,
+        -17912,
+        -8809
+      ],
+      "second_xyz": [
+        -27236,
+        25569,
+        -25782
+      ],
+      "angles": [
+        160,
+        73,
+        205
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6393,
+        "positions_hex": "81e080208140820681788480",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30727,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        -27420,
+        25568,
+        -25605
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6393,
+        "positions_hex": "81e080208140820781788380",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30727,
+            128
+          ],
+          [
+            31584,
+            30727,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End00",
+      "address": 30737,
+      "disk_offset": 243022,
+      "first_xyz": [
+        11597,
+        -12486,
+        10977
+      ],
+      "second_xyz": [
+        25918,
+        25812,
+        -26769
+      ],
+      "angles": [
+        141,
+        174,
+        61
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6452,
+        "positions_hex": "81e080207d40821082788380",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30737,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        25837,
+        25712,
+        -26987
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6452,
+        "positions_hex": "81e080207d40821181788280",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30737,
+            128
+          ],
+          [
+            31584,
+            30737,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End15",
+      "address": 30747,
+      "disk_offset": 243032,
+      "first_xyz": [
+        16681,
+        9423,
+        -6788
+      ],
+      "second_xyz": [
+        -24320,
+        26875,
+        27589
+      ],
+      "angles": [
+        8,
+        102,
+        255
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6765,
+        "positions_hex": "80e081207f40811a7f788180",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30747,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        -24526,
+        26909,
+        27440
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6765,
+        "positions_hex": "80e081207f40801b81788180",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30747,
+            128
+          ],
+          [
+            31584,
+            30747,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End08",
+      "address": 30757,
+      "disk_offset": 243042,
+      "first_xyz": [
+        16681,
+        9423,
+        -6788
+      ],
+      "second_xyz": [
+        -26379,
+        27211,
+        26096
+      ],
+      "angles": [
+        8,
+        102,
+        255
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6765,
+        "positions_hex": "80e081207f40802480788180",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30757,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        -26585,
+        27245,
+        25947
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6765,
+        "positions_hex": "80e081207f40802580788280",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30757,
+            128
+          ],
+          [
+            31584,
+            30757,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End12",
+      "address": 30767,
+      "disk_offset": 243052,
+      "first_xyz": [
+        1312,
+        20186,
+        -2652
+      ],
+      "second_xyz": [
+        27965,
+        -24449,
+        -28188
+      ],
+      "angles": [
+        227,
+        219,
+        208
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6193,
+        "positions_hex": "82e07f208040802e80788380",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30767,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        28150,
+        -24546,
+        -28035
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6193,
+        "positions_hex": "82e07f208040802f80788380",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30767,
+            128
+          ],
+          [
+            31584,
+            30767,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End02",
+      "address": 30777,
+      "disk_offset": 243062,
+      "first_xyz": [
+        -18528,
+        3911,
+        7487
+      ],
+      "second_xyz": [
+        27932,
+        -26061,
+        28405
+      ],
+      "angles": [
+        83,
+        211,
+        239
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6472,
+        "positions_hex": "84e08020824081387f788280",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30777,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        27957,
+        -26293,
+        28301
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6472,
+        "positions_hex": "84e08020824081397f788280",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30777,
+            128
+          ],
+          [
+            31584,
+            30777,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End01",
+      "address": 30787,
+      "disk_offset": 243072,
+      "first_xyz": [
+        -9829,
+        -13953,
+        -10365
+      ],
+      "second_xyz": [
+        -27434,
+        28663,
+        27143
+      ],
+      "angles": [
+        123,
+        55,
+        191
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6627,
+        "positions_hex": "81e082207e4081427e788280",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30787,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        -27405,
+        28603,
+        27390
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6627,
+        "positions_hex": "81e082207e4082437d788380",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30787,
+            128
+          ],
+          [
+            31584,
+            30787,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End14",
+      "address": 30797,
+      "disk_offset": 243082,
+      "first_xyz": [
+        8035,
+        -16361,
+        -8684
+      ],
+      "second_xyz": [
+        -27434,
+        28628,
+        -28264
+      ],
+      "angles": [
+        184,
+        76,
+        208
+      ],
+      "read": {
+        "prefix_angles": [],
+        "rendered_steps": 6477,
+        "positions_hex": "82e0802081400d4c0a78fa80",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30797,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        -27683,
+        28607,
+        -28215
+      ],
+      "write": {
+        "prefix_angles": [],
+        "rendered_steps": 6477,
+        "positions_hex": "82e0802081400d4d0b78f980",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30797,
+            128
+          ],
+          [
+            31584,
+            30797,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    },
+    {
+      "name": "End11",
+      "address": 30807,
+      "disk_offset": 243092,
+      "first_xyz": [
+        -974,
+        -19659,
+        5089
+      ],
+      "second_xyz": [
+        27672,
+        28088,
+        28059
+      ],
+      "angles": [
+        75,
+        220,
+        153
+      ],
+      "read": {
+        "prefix_angles": [
+          [
+            215,
+            254,
+            230
+          ],
+          [
+            3,
+            202,
+            148
+          ],
+          [
+            241,
+            213,
+            251
+          ],
+          [
+            73,
+            27,
+            81
+          ]
+        ],
+        "rendered_steps": 6639,
+        "positions_hex": "84e07f2081400b560a78f980",
+        "count_opcodes": [
+          8,
+          10
+        ],
+        "count_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ],
+        "reads": [
+          [
+            31585,
+            30807,
+            255
+          ]
+        ],
+        "writes": [],
+        "A_at_7B66": [
+          254
+        ]
+      },
+      "writer_xyz": [
+        27900,
+        28158,
+        27960
+      ],
+      "write": {
+        "prefix_angles": [
+          [
+            215,
+            254,
+            230
+          ],
+          [
+            3,
+            202,
+            148
+          ],
+          [
+            241,
+            213,
+            251
+          ],
+          [
+            73,
+            27,
+            81
+          ]
+        ],
+        "rendered_steps": 6639,
+        "positions_hex": "84e07f2081400a570b78f880",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            30807,
+            128
+          ],
+          [
+            31584,
+            30807,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
                 module Action
                 module ProjectWideVectors
+                ; [сверка входов преобразования по перенесённым полям](../../Docs/ActionNewsOrdersAndJumpCost.md#обход-перенесённого-состояния)
                 ; физические поля [локальный контекст](../../Docs/ActionLocalContextPhysicalData.md)
                 ; документация [алгоритм и проверка](../../Docs/ActionWideProjectionInput.md)
                 ; -----------------------------------------

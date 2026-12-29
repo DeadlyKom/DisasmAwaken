@@ -19,22 +19,25 @@
                 ;   ActiveItemState.Active и бордюр обнулены, SP после обоих вызовов возвращён к входному значению
                 ;   12 сценариев сверили размещение, два банковых перехода, регистры и экран
                 ; -----------------------------------------
-Entry:          LD HL, #65CE
-                LD DE, #6322
-                LD BC, #1C6A
+                ; пропуск ровно того загрузчика, который RelocateBootstrap уже перенёс на экран
+Entry:          LD HL, BootstrapMoveConst.StationSource + BootstrapMoveConst.StationBytes
+                LD DE, Station.BuildSpriteLineTable.Entry
+                LD BC, BootstrapMoveConst.CoreBytes
                 LDIR
                 DI
                 XOR A
                 OUT (#FE), A
+                ; сброс признака активного элемента в операнде CloseActiveItem
+                ; [записи загрузчика в операнды станции](../../Docs/StationBootstrap.md#записи-загрузчика-в-операнды-станции)
                 LD (ActiveItemState.Active), A
-                LD A, #17
+                LD A, ScreenUpdateConst.CopyPage
                 CALL Station.SelectMemoryPage.Entry
-                LD HL, #C000
-                LD DE, #C001
-                LD BC, #1AFF
+                LD HL, ScreenUpdateConst.BankWindow
+                LD DE, ScreenUpdateConst.BankWindow + 1
+                LD BC, ScreenUpdateConst.ScreenBytes - 1
                 LD (HL), L
                 LDIR
-                LD A, #18
+                LD A, ScreenUpdateConst.HiddenPage
                 CALL Station.SelectMemoryPage.Entry
                 JR StationBoot.StartStation.Entry
 

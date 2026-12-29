@@ -1,0 +1,436 @@
+{
+  "passed": true,
+  "script_sha256": "a17a7505234bd66d7eb07fac3853a16df5308220420dbbf908e63b793139716a",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_slot": 4,
+  "original_file_disk_offset": 85504,
+  "physical_bank": 0,
+  "model_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "reference": "StationSuffixDrawListVerification.json",
+  "reference_trace_sha256": "9b2a8eca692e5ce8ecd31bb9b7b30d40491c64c56a6cd3753f44b5572536b2e6",
+  "conditions": [
+    "до обработки события разные штатные обёртки из исходного списка и 35 прямых входов в #CBA9",
+    "индексы, флаги группы, адреса процедур и ограничитель сохранены, активная 30 присутствует",
+    "ветвь #79C7 удаляет группу продажи, в остатке появляется только уведомление 10",
+    "повторяется наблюдённый путь без иных изменений списка или стека, на #654A выполняется RET NZ",
+    "граница до первого выхода в экранный код в ПЗУ сохранённого опыта"
+  ],
+  "wrapper_count": 46,
+  "candidate_keys": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "event_suppressing_keys": [
+    10,
+    40,
+    43,
+    44
+  ],
+  "max_keys_before_sale": 41,
+  "removed_in_order": [
+    25,
+    30,
+    26,
+    27,
+    28,
+    29
+  ],
+  "keys_after_sale": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    41,
+    42,
+    45
+  ],
+  "max_keys_after_sale": 36,
+  "first_SP": 24561,
+  "bytes_per_recursion": 10,
+  "nested_stack_bytes": 20,
+  "last_SP": 16401,
+  "return_word_in_rom": 16381,
+  "final_PC": 17049,
+  "computed_frames": 817,
+  "matched_checkpoints": 25,
+  "matched_trace_events": 698,
+  "conditional_max_list_count": 853,
+  "marker": 64136,
+  "first_unreached_address": 64138,
+  "first_unreached_file_offset": 39562,
+  "first_unreached_disk_offset": 125066,
+  "remaining_bytes": 1398,
+  "global_upper_bound_proved": false,
+  "panel_profiles": [
+    {
+      "index": 25,
+      "handler": 26484,
+      "handler_operand": 52203,
+      "pointer": [
+        36,
+        28
+      ],
+      "mouse_ports": [
+        18,
+        216
+      ],
+      "buttons": [
+        253,
+        253,
+        253,
+        252
+      ],
+      "selectors": [
+        129,
+        129,
+        129,
+        2
+      ],
+      "entries": {
+        "interrupts": 1834,
+        "callback": 1,
+        "search": 817,
+        "append": 817,
+        "stack": 817,
+        "repeat": 816
+      },
+      "last_marker": 64136,
+      "accesses_from_FA58": 698,
+      "final_PC": 17049,
+      "final_SP": 16383,
+      "remaining_tail_accesses": 0,
+      "copy_to_page7": [
+        [
+          "write",
+          52366,
+          42449
+        ],
+        [
+          "write",
+          52367,
+          42451
+        ],
+        [
+          "write",
+          52368,
+          42453
+        ]
+      ],
+      "screen_path": {
+        "frame": "8ecc77670ccc0c180ccc",
+        "first_screen_pc": 17049,
+        "taken_call": 18328,
+        "self_call": 52366,
+        "self_calls_before_IM2": 152,
+        "first_interrupts": [
+          [
+            920,
+            16075,
+            4136
+          ]
+        ],
+        "resumed_by_ISR": [
+          4136
+        ],
+        "stop": 4572,
+        "final_SP": 16081,
+        "counts": {
+          "steps": 1726,
+          "IRQ": 1,
+          "0000": 1,
+          "11CB": 1
+        },
+        "trace_sha256": "03a5d75c49d85e0f931d4c7d4ff0b51d71f965aa22a2cbc660f6c160ed5989b9",
+        "remaining_tail_accesses": 0,
+        "tail_bank": 0,
+        "from_address": 64138,
+        "full_continuation_after_ROM_entry_proved": false
+      }
+    },
+    {
+      "index": 26,
+      "handler": 26682,
+      "handler_operand": 52192,
+      "pointer": [
+        204,
+        28
+      ],
+      "mouse_ports": [
+        102,
+        216
+      ],
+      "buttons": [
+        253
+      ],
+      "selectors": [
+        129
+      ],
+      "entries": {
+        "interrupts": 1832,
+        "callback": 1,
+        "search": 817,
+        "append": 817,
+        "stack": 817,
+        "repeat": 816
+      },
+      "last_marker": 64136,
+      "accesses_from_FA58": 698,
+      "final_PC": 17049,
+      "final_SP": 16383,
+      "remaining_tail_accesses": 0,
+      "copy_to_page7": [
+        [
+          "write",
+          52366,
+          42449
+        ],
+        [
+          "write",
+          52367,
+          42451
+        ],
+        [
+          "write",
+          52368,
+          42453
+        ]
+      ],
+      "screen_path": {
+        "frame": "8ecc3d680ccc0c180ccc",
+        "first_screen_pc": 17049,
+        "taken_call": 18328,
+        "self_call": 52366,
+        "self_calls_before_IM2": 2933,
+        "first_interrupts": [
+          [
+            3701,
+            10513,
+            9189
+          ],
+          [
+            9221,
+            10513,
+            9189
+          ]
+        ],
+        "resumed_by_ISR": [
+          9189,
+          9189,
+          4890,
+          9189,
+          9189,
+          4890,
+          9189,
+          9189,
+          9189,
+          9189,
+          4890,
+          9189,
+          9189,
+          9189,
+          4890,
+          9189,
+          9189,
+          4890,
+          9189,
+          9189,
+          4890,
+          9189,
+          4890,
+          54737,
+          4444,
+          52366,
+          52366,
+          63242
+        ],
+        "stop": 4572,
+        "final_SP": 52365,
+        "counts": {
+          "steps": 155807,
+          "IRQ": 28,
+          "FFFE": 1,
+          "11CB": 1
+        },
+        "trace_sha256": "7581237528483c14f2d5574cb17d46826d256e447a983a5db72aeab26d1df030",
+        "remaining_tail_accesses": 0,
+        "tail_bank": 0,
+        "from_address": 64138,
+        "full_continuation_after_ROM_entry_proved": false
+      }
+    },
+    {
+      "index": 27,
+      "handler": 26902,
+      "handler_operand": 52203,
+      "pointer": [
+        100,
+        28
+      ],
+      "mouse_ports": [
+        50,
+        216
+      ],
+      "buttons": [
+        253,
+        253,
+        253,
+        252
+      ],
+      "selectors": [
+        129,
+        129,
+        129,
+        2
+      ],
+      "entries": {
+        "interrupts": 1834,
+        "callback": 1,
+        "search": 817,
+        "append": 817,
+        "stack": 817,
+        "repeat": 816
+      },
+      "last_marker": 64136,
+      "accesses_from_FA58": 698,
+      "final_PC": 17049,
+      "final_SP": 16383,
+      "remaining_tail_accesses": 0,
+      "copy_to_page7": [
+        [
+          "write",
+          52366,
+          42449
+        ],
+        [
+          "write",
+          52367,
+          42451
+        ],
+        [
+          "write",
+          52368,
+          42453
+        ]
+      ],
+      "screen_path": {
+        "frame": "8ecc19690ccc0c180ccc",
+        "first_screen_pc": 17049,
+        "taken_call": 18328,
+        "self_call": 52366,
+        "self_calls_before_IM2": 123,
+        "first_interrupts": [
+          [
+            891,
+            16133,
+            32288
+          ],
+          [
+            8658,
+            16131,
+            8312
+          ]
+        ],
+        "resumed_by_ISR": [
+          32288,
+          8312
+        ],
+        "stop": 8312,
+        "final_SP": 16133,
+        "counts": {
+          "steps": 9357,
+          "IRQ": 2,
+          "7E20": 280,
+          "7E22": 280,
+          "7E35": 280,
+          "9EED": 279
+        },
+        "trace_sha256": "7780923e093c1dd178dae7e66f768696c618b6a03ea7c5d41a642a0076bf3763",
+        "remaining_tail_accesses": 0,
+        "tail_bank": 0,
+        "from_address": 64138,
+        "full_continuation_after_ROM_entry_proved": false
+      }
+    }
+  ],
+  "reached_keys": [
+    25,
+    26,
+    27
+  ],
+  "selection_by_mouse_ports": true,
+  "assembly_executed": false,
+  "cpu_rerun": true,
+  "native_execution": false
+}

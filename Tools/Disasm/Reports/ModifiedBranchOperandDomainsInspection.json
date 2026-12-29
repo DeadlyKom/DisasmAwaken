@@ -1,11 +1,11 @@
 {
   "passed": true,
-  "source_script_sha256": "1907b639cf05ae4b891fec41ed1d7652d66608286766fd2043c1b5c4c5ee0a8f",
+  "source_script_sha256": "f7d43e1f267ad62b1435d39c689701d66f767c6fd6bddf808b7dc54efde28e13",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
-  "original_instructions_checked": 50957,
-  "registered_mutations_scanned": 1624,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
+  "original_instructions_checked": 50959,
+  "registered_mutations_scanned": 1639,
   "writer_instruction_intersections": 95,
   "unique_initial_branch_instructions": 59,
   "writer_intersections_by_kind": {
@@ -347,7 +347,69 @@
       "all_byte_offset_target_min": 55085,
       "all_byte_offset_target_max": 55340,
       "all_byte_offset_target_count": 256,
-      "direct_ROM_target_possible_under_original_JR": false
+      "direct_ROM_target_possible_under_original_JR": false,
+      "prepared_frames_with_operand_write": 251,
+      "first_depth_branches": 225,
+      "phase_self_jumps": [
+        41,
+        45
+      ],
+      "changed_target_opcodes": [
+        {
+          "phase": 15,
+          "pc": 55164,
+          "writes": [
+            [
+              54985,
+              1
+            ]
+          ],
+          "instruction": "LD BC,#E83E"
+        },
+        {
+          "phase": 173,
+          "pc": 55099,
+          "writes": [
+            [
+              54964,
+              174
+            ]
+          ],
+          "instruction": "XOR (HL)"
+        }
+      ],
+      "conditional_DEC_HL": [
+        {
+          "phase1": 99,
+          "phase2": 0,
+          "entry": 55270,
+          "bank0_decrements": 195
+        },
+        {
+          "phase1": 99,
+          "phase2": 1,
+          "entry": 55270,
+          "bank0_decrements": 194
+        },
+        {
+          "phase1": 99,
+          "phase2": 2,
+          "entry": 55270,
+          "bank0_decrements": 192
+        },
+        {
+          "phase1": 99,
+          "phase2": 3,
+          "entry": 55270,
+          "bank0_decrements": 193
+        }
+      ],
+      "conditional_RET": {
+        "entry": 55199,
+        "stack": 36356,
+        "original_scene_destination": 36080,
+        "reordered_objects_destination": 63593
+      }
     },
     {
       "region": "Action",
@@ -366,7 +428,8 @@
       "all_byte_offset_target_min": 55112,
       "all_byte_offset_target_max": 55367,
       "all_byte_offset_target_count": 256,
-      "direct_ROM_target_possible_under_original_JR": false
+      "direct_ROM_target_possible_under_original_JR": false,
+      "prepared_frames_with_operand_write": 251
     },
     {
       "region": "Action",
@@ -385,7 +448,22 @@
       "all_byte_offset_target_min": 55610,
       "all_byte_offset_target_max": 55865,
       "all_byte_offset_target_count": 256,
-      "direct_ROM_target_possible_under_original_JR": false
+      "direct_ROM_target_possible_under_original_JR": false,
+      "prepared_frames_with_operand_write": 251,
+      "conditional_DEC_HL": [
+        {
+          "phase1": 101,
+          "phase2": 0,
+          "entry": 55858,
+          "bank0_decrements": 129
+        },
+        {
+          "phase1": 113,
+          "phase2": 0,
+          "entry": 55797,
+          "bank0_decrements": 69
+        }
+      ]
     },
     {
       "region": "Action",
@@ -3202,7 +3280,7 @@
     31048,
     43605
   ],
-  "Station_hover_functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "Station_hover_functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "Controls_point_respawn_writer_count": 2,
   "Controls_point_respawn_selector_cases": [
     {
@@ -4826,7 +4904,7 @@
   "Voxel_sprite_row_entry_visible_intervals": 2080,
   "Voxel_sprite_row_entry_static_helper_reexecuted": true,
   "Voxel_sprite_row_entry_helper_sha256": "420c33e0b1f2ba5b9d3ac34a9da11f6b731ff94ef6b46110d8750d881a424d47",
-  "Voxel_sprite_row_entry_report_sha256": "6b521a822679856f7559ba8f7781877845d9ff75b83e281ed66d6e6bca64f177",
+  "Voxel_sprite_row_entry_report_sha256": "a52b0554358db9c9de05ad642911f3177dfbc19ab842ee3a0da1a05b5e38b5b2",
   "D3D_multiplier_continuation_writer_count": 1,
   "D3D_multiplier_prepared_continuation_sites": [
     {
@@ -5879,7 +5957,7 @@
   "Station_glyph_nonzero_target_count": 225,
   "Station_glyph_address_helper_reexecuted": true,
   "Station_glyph_address_helper_sha256": "c4230846c1802e35ab5ebd3721aed3aa0422d98ee4b17415203c4cd6eab65abc",
-  "Station_glyph_address_report_sha256": "e3b5748d04a68cb9c5aee8ab0e7b363f88823f8138c64a083c265c98b597e7fa",
+  "Station_glyph_address_report_sha256": "ca76b0661edc6886d7f2422999e090b70f881464a32debcd75ff0aa05c8db33f",
   "Intro_timed_effect_writer_count": 1,
   "Intro_timed_effect_prepared_target": 26142,
   "Intro_timed_effect_same_numeric_target_contexts": [
@@ -6041,7 +6119,7 @@
     43581
   ],
   "Station_close_callback_original_Item08_checked": true,
-  "Station_close_callback_source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "Station_close_callback_source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
   "Station_close_callback_same_numeric_other_contexts": [
     {
       "region": "Action",
@@ -6072,5 +6150,16 @@
   "global_indirect_control_flow_or_BANK_unreachability_proved": false,
   "CPU_execution": false,
   "assembly_executed": false,
-  "native_execution": false
+  "native_execution": false,
+  "Action_vertex_phase_models": {
+    "bank": 0,
+    "slot": 17,
+    "proof_sha256": {
+      "St11PhaseBranches": "5c4d2f6cfc98511df9c8a9b256a44c07cc15817fcb7268d6f6ab75bcf56d3082",
+      "ActionTailVertexDecrement": "13878c7af653f9059660f0e5f88f77f2a9449d5ff8dd24b5304868dcfd79188e",
+      "ActionTailVertexReturn": "77d1ba4386ecd49075385f6a694e2b9965b18da7ce256a620f7b73163f90f0de"
+    },
+    "conditions_prepared": true,
+    "other_banks_or_all_game_inputs_checked": false
+  }
 }

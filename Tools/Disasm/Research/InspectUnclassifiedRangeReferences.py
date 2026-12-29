@@ -382,7 +382,7 @@ def action_tail_contiguous_copy_destinations(flow, disk, entries, ranges, certif
         assert not any(watched.intersection(range(first,last)) for first,last in source_ranges)
         sites.append(dict(region=region,PC=terminal,slot=site['slot'],file_offset=site['file_offset'],
                           range_end_exclusive=[start,end],source_ranges_end_exclusive=source_ranges,prefix=prefix))
-    assert len(sites)==21 and len(watched)==1871
+    assert len(sites)==21 and len(watched)==1777
     for transfer in bootstrap:
         for key in ('range_end_exclusive','source_range_end_exclusive'):
             assert not watched.intersection(range(*transfer[key]))

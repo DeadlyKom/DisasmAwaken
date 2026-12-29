@@ -28,7 +28,7 @@ def inspect_station_tail_flag_aliases():
     assert bytes(station)==disk[entry['offset']:entry['offset']+entry['allocated_length']]
     layout=json.loads((ROOT/'Tools/Disasm/Reports/SourceMap.json').read_bytes())
     tail=[row for row in layout if row['slot']==4 and 0x94DE<=row['offset']<0xA000]
-    assert [(row['offset'],row['length']) for row in tail]==[(0x94DE,1402),(0x9A58,1448)]
+    assert [(row['offset'],row['length']) for row in tail]==[(0x94DE,1452),(0x9A8A,1398)]
     assert b''.join((ROOT/row['path']).read_bytes() for row in tail)==station[0x94DE:]
     physical=next(row for row in layout if row['path']=='Source/Station/Data/InterfaceItems.asm')
     assert physical['offset']==0x90FD and physical['length']==46*16+1
@@ -47,7 +47,7 @@ def inspect_station_tail_flag_aliases():
                 self.writes.append((self.registers[PC],index,value))
             super().__setitem__(index,value)
     results=[]
-    # Поиск всех восьмибитных индексов, чьё поле Flags попадает в неизвестный хвост.
+    # Поиск всех восьмибитных индексов, чьё поле Flags попадает в область от #F4DE до конца банка.
     aliases=[(index,(0xF0FD+16*index+4)&65535) for index in range(256)
              if 0xF4DE<=((0xF0FD+16*index+4)&65535)<0x10000]
     assert [index for index,_ in aliases]==list(range(62,240))

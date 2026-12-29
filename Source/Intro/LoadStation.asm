@@ -27,41 +27,41 @@
                 ; -----------------------------------------
 Entry:          CALL IntroUnpack.UnpackScreen.Entry
                 LD A, #1F
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 OUT (C), A
-                LD HL, #D800
-                LD DE, #D801
-                LD BC, #02FF
+                LD HL, ScreenUpdateConst.BankAttributes
+                LD DE, ScreenUpdateConst.BankAttributes + 1
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
                 LD (HL), L
                 LDIR
-                LD HL, #4000
-                LD DE, #C000
-                LD BC, #1B00
+                LD HL, ScreenUpdateConst.BaseScreen
+                LD DE, ScreenUpdateConst.BankWindow
+                LD BC, ScreenUpdateConst.ScreenBytes
                 LDIR
                 DI
-                LD SP, #5FFF
+                LD SP, LoaderConst.StackTop
                 LD A, #3F
                 LD I, A
                 IM 1
                 LD A, #18
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 OUT (C), A
-                LD IY, #5C3A
+                LD IY, LoaderConst.SystemIY
                 LD HL, IntroStationFileKey.Entry
                 LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
-                LD C, #0A
+                LD C, TrDos.FindFile
                 CALL TrDos.Dispatch
                 LD A, C
-                LD C, #08
+                LD C, TrDos.ReadCatalog
                 CALL TrDos.Dispatch
-                LD HL, #6300
+                LD HL, StationBoot.RelocateBootstrap.Entry
                 PUSH HL
-                LD HL, #6000
-                LD DE, (#5CEB)
-                LD B, #C0
-                LD C, #05
+                LD HL, LoaderConst.StationBase
+                LD DE, (TrDosState.Descriptor + FTrDosEntry.FirstSector)
+                LD B, LoaderConst.StationRead
+                LD C, TrDos.ReadSectors
                 JP TrDos.Dispatch
 
 

@@ -36,7 +36,7 @@ Entry:          LD SP, #C000
                 LD DE, #6000
                 LD BC, #1F8F
                 LDIR
-                LD A, #1E
+                LD A, ActionBankPage.LoadPanel
                 CALL Action.SelectMemoryPage.Entry
                 ; поиск сравнивает восемь символов имени и отдельный байт типа файла.
                 LD A, FTrDosFileKey
@@ -45,16 +45,16 @@ Entry:          LD SP, #C000
                 LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
-                LD HL, #C000
+                LD HL, ScreenUpdateConst.BankWindow
                 PUSH HL
-                LD A, #03
-                LD C, #0E
+                LD A, TrDos.LoadToHL
+                LD C, TrDos.LoadFile
                 CALL TrDos.Dispatch
                 POP HL
                 LD D, H
                 LD E, L
                 CALL Action.UnpackResource.Entry
-                LD A, #1B
+                LD A, ActionBankPage.LoadVoxel
                 CALL Action.SelectMemoryPage.Entry
                 LD HL, ActionBootFileKeys.Voxal0
                 LD DE, TrDosState.Descriptor
@@ -65,14 +65,15 @@ Entry:          LD SP, #C000
                 LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
-                LD HL, #EC00
+                LD HL, Voxel.CreateSmallEffect.Entry
                 PUSH HL
-                LD A, #03
-                LD C, #0E
+                LD A, TrDos.LoadToHL
+                LD C, TrDos.LoadFile
                 CALL TrDos.Dispatch
                 POP HL
-                LD A, #19
+                LD A, ActionBankPage.LoadControls
                 CALL Action.SelectMemoryPage.Entry
+                ; [загрузка CONTROL0](../../Docs/MapMarkerSprites.md#смена-владельца-при-вылете-с-карты) перекрывает фазы маркеров KARTA в банке 1
                 LD HL, ActionBootFileKeys.Control0
                 CALL ActionBoot.GetFileLocation.Entry
                 ; запись координат и числа секторов CONTROL0 по адресам операндов старой копии.
@@ -84,20 +85,20 @@ Entry:          LD SP, #C000
                 ; выбор начала CONTROL в банке 1 как адреса загрузки, вызов временного модуля здесь не выполняется.
                 LD HL, Controls.RunTemporaryModule.Entry
                 CALL ActionBoot.LoadFileAtAddress.Entry
-                LD A, #1C
+                LD A, ActionBankPage.LoadObjects
                 CALL Action.SelectMemoryPage.Entry
                 LD HL, ActionBootFileKeys.Object3D
                 LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
                 CALL ActionBoot.LoadFileToBank.Entry
-                LD A, #18
+                LD A, ActionBankPage.PrepareTables
                 CALL Action.SelectMemoryPage.Entry
                 CALL ActionBoot.InitializeRandomStates.Entry
                 CALL ActionBoot.BuildExponentialTable.Entry
                 CALL ActionBoot.BuildLogarithmTable.Entry
                 CALL ActionBoot.BuildBitmapTables.Entry
-                LD A, #19
+                LD A, ActionBankPage.LoadControls
                 CALL Action.SelectMemoryPage.Entry
                 CALL Controls.InitializeTextWindow.Entry
                 JP Action.StartFlight.Entry

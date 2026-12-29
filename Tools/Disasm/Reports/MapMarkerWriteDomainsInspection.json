@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "producer_sha256": "7dee1afb96e34f81d42443603d1b89225ef7d599886502c9ee356acd510483c7",
+  "producer_sha256": "2500e6022b4a7671027f0d3b0bbb3485c166b947a693952820c9658fe10d62a6",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "symbols_sha256": "b4a877d6351419f79f54ea2e58235f13df1850cf6b8eefafd45d6460eedba144",
-  "structs_sha256": "8916d3dfd2ad443657aa69cba7bc8ff8f97892c4aacce4f1b20eec4d0a56b7db",
+  "symbols_sha256": "03b7fcb3b53abc5993d24bc7b901abfe4dd84648971d16ce0a0ec7a1074e2de7",
+  "structs_sha256": "219f9ccb24e7c1ff0e74e6d60901a6fb440e283201df757bcd3f56f561a24c0a",
   "write_domain_report_sha256": "1717709d30745d9f2d3e85d3e5fd690927d3b32b8d1f183f7c6be6f38838c5fe",
   "physical_resource_bank": 1,
   "resources": [

@@ -2,10 +2,10 @@
   "passed": true,
   "producer_sha256": "23b8d7245bb5c4c4ccd5d8c9771382f59c62fa824fa6002b4d0afd547ba659ae",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "inventory_sha256": "b37765575f4ec9759312cf38e3893c31a96cf9ffdf47bff86a173399b138c682",
+  "inventory_sha256": "05eca5f9cf4fa861306f2ff3f17a872db9896215d0cfd8053d720fcc20342395",
   "ROM_report_sha256": {
-    "LoadFileMode0RangesVerification": "944b35eb00911b8311caabd74c1fe1c5d623a04d4d6046d7499c6d478b0655b6",
-    "LoadFileMode3RangesVerification": "fadc8f6972cb30df5a54dee6b15a089f4f227ada6bae45bed37494cc2c3de0b2"
+    "LoadFileMode0RangesVerification": "359f36017becb9782ab1103d17938a26bcafc4855cdb3dd48aa19af29d58b78f",
+    "LoadFileMode3RangesVerification": "68a7aaf6bbecddf36e78050b496cb687f78d697a137c6df95899b19b4d4c9813"
   },
   "contexts": [
     {
@@ -155,16 +155,16 @@
   ],
   "open_storage_routes": {
     "report_sha256": {
-      "ResourceSemanticLimits": "01ad8a783bd7d0f6db5a92747f48cacdb5766a582d4f0ebdfc24a406e315eb8c",
-      "UnclassifiedRangeReferences": "0b456f1a728c5b40f2b8db999e13b990ae2e70ce285b8e4f25201d59b731db3e",
-      "OpenFieldReferencesInspection": "d4d01e504667456352e9232c1393701b310239bfbaa0e57c31460a1d4bea919e",
+      "ResourceSemanticLimits": "9cc1394c6711106d60db0a120fe1c3b7e4fbb3b665c08e6285131297df467ff0",
+      "UnclassifiedRangeReferences": "58328fb7ab8068bdd2fbc6e188af07078e57728409e86e157061cea2a56667b8",
+      "OpenFieldReferencesInspection": "a1736104dcf5435ecd8ebbcd8829b8affba9db3c4b99915b5292871b0fc8d564",
       "BankDirectSectorDomainsInspection": "acff1ac7ee34bd24242e21b082cbb96bda476a5fb14028107dc067918f2e60d0",
       "ArchiveOriginalCatalogueLookupVerification": "7f0452d0e38b907d94bfe6ef98dec159974f62e2e3fd083dacdefd28e3433d56",
       "AwakenBasicRunVerification": "9bd9279d78f1818cff3dc9aedc203927059e2109cad22b4106fd960b021ee703"
     },
     "direct_requests": 25,
     "all_unique_bytes": {
-      "LoadFile_only": 10482,
+      "LoadFile_only": 10418,
       "LoadFile_and_direct": 4594,
       "direct_only": 626,
       "scratch_only": 86,
@@ -172,15 +172,15 @@
       "outside_checked_routes": 113525
     },
     "group_bytes": {
-      "LoadFile_only": 7739,
-      "LoadFile_and_direct": 3068,
+      "LoadFile_only": 7865,
+      "LoadFile_and_direct": 3118,
       "direct_only": 524,
       "scratch_only": 86,
       "BASIC_first_sector": 133,
       "outside_checked_routes": 113525
     },
     "field_bytes": {
-      "LoadFile_only": 960,
+      "LoadFile_only": 864,
       "LoadFile_and_direct": 123,
       "direct_only": 372,
       "scratch_only": 0,
@@ -188,8 +188,8 @@
       "outside_checked_routes": 0
     },
     "unclassified_bytes": {
-      "LoadFile_only": 1871,
-      "LoadFile_and_direct": 1448,
+      "LoadFile_only": 1777,
+      "LoadFile_and_direct": 1398,
       "direct_only": 0,
       "scratch_only": 0,
       "BASIC_first_sector": 0,
@@ -590,7 +590,7 @@
       },
       "station_conditional_long_draw_list_tail": {
         "LoadFile_only": 0,
-        "LoadFile_and_direct": 1402,
+        "LoadFile_and_direct": 1452,
         "direct_only": 0,
         "scratch_only": 0,
         "BASIC_first_sector": 0,
@@ -614,6 +614,14 @@
       },
       "action_object_table_alignment": {
         "LoadFile_only": 67,
+        "LoadFile_and_direct": 0,
+        "direct_only": 0,
+        "scratch_only": 0,
+        "BASIC_first_sector": 0,
+        "outside_checked_routes": 0
+      },
+      "action_vertex_decrement": {
+        "LoadFile_only": 126,
         "LoadFile_and_direct": 0,
         "direct_only": 0,
         "scratch_only": 0,
@@ -882,22 +890,6 @@
         "LoadFile_only": 0,
         "LoadFile_and_direct": 2,
         "direct_only": 12,
-        "scratch_only": 0,
-        "BASIC_first_sector": 0,
-        "outside_checked_routes": 0
-      },
-      "FMapMarkerPhase.UnknownTail0": {
-        "LoadFile_only": 48,
-        "LoadFile_and_direct": 0,
-        "direct_only": 0,
-        "scratch_only": 0,
-        "BASIC_first_sector": 0,
-        "outside_checked_routes": 0
-      },
-      "FMapMarkerPhase.UnknownTail1": {
-        "LoadFile_only": 48,
-        "LoadFile_and_direct": 0,
-        "direct_only": 0,
         "scratch_only": 0,
         "BASIC_first_sector": 0,
         "outside_checked_routes": 0
@@ -1206,32 +1198,16 @@
         "BASIC_first_sector": 0,
         "outside_checked_routes": 0
       },
-      "FObjectGlyphClearPhase.Unknown02": {
-        "LoadFile_only": 8,
+      "FObjectGlyphClearPhase.StrideWord0": {
+        "LoadFile_only": 16,
         "LoadFile_and_direct": 0,
         "direct_only": 0,
         "scratch_only": 0,
         "BASIC_first_sector": 0,
         "outside_checked_routes": 0
       },
-      "FObjectGlyphClearPhase.Unknown03": {
-        "LoadFile_only": 8,
-        "LoadFile_and_direct": 0,
-        "direct_only": 0,
-        "scratch_only": 0,
-        "BASIC_first_sector": 0,
-        "outside_checked_routes": 0
-      },
-      "FObjectGlyphClearPhase.Unknown04": {
-        "LoadFile_only": 8,
-        "LoadFile_and_direct": 0,
-        "direct_only": 0,
-        "scratch_only": 0,
-        "BASIC_first_sector": 0,
-        "outside_checked_routes": 0
-      },
-      "FObjectGlyphClearPhase.Unknown05": {
-        "LoadFile_only": 8,
+      "FObjectGlyphClearPhase.StrideWord1": {
+        "LoadFile_only": 16,
         "LoadFile_and_direct": 0,
         "direct_only": 0,
         "scratch_only": 0,

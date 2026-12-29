@@ -44,14 +44,14 @@ Invoke:         POP DE
                 ; замена слова Operator адресом Store, остальная рамка сохраняется
                 PUSH HL
                 ; чтение текущего значения целевого поля в HL перед обменом с адресом оператора
-                LD HL, (#984B)
+                LD HL, (PlayerSaveHeader.Entry + FPlayerSaveHeader.StatusCode)
                 LD H, #00
                 EX DE, HL
                 JP (HL)
 
                 ; сохранение младшего E через A без изменения F в исходное поле
 Store:          LD A, E
-                LD (#984B), A
+                LD (PlayerSaveHeader.Entry + FPlayerSaveHeader.StatusCode), A
                 RET
 
                 endmodule

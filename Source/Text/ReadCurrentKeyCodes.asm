@@ -32,12 +32,12 @@
                 ; -----------------------------------------
                 ; установка числа 2 свойств выбранной группы в альтернативном B
 Entry:          EXX
-                LD B, #02
+                LD B, ScriptConst.KeyCodeCount
                 EXX
                 ; выбор кода 0 по умолчанию, текущий ключ
                 LD C, #00
                 ; выбор адреса за одной записью до группы p/g
-                LD DE, #CA2E
+                LD DE, ScriptTokens.KeyCodes.Fingerprint - FScriptToken
                 ; выбор локального RET для пути без точки, DE остаётся адресом таблицы
                 LD HL, Text.ReadCurrentKeyCodes.NoSuffix
                 JP Text.ParseFieldSuffix.Entry

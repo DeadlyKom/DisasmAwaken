@@ -81,7 +81,7 @@ Entry:          PUSH DE
                 LDIR
                 ; копирование 90 байтов кода и девятибайтового ключа ACTION в существующее окно 4200.
                 LD HL, ActionHyperReloadConst.CodeSource
-                LD DE, #4200
+                LD DE, Action.ReloadActionAfterHyperJump.Entry
                 LD BC, ActionHyperReloadConst.CopyLength
                 LDIR
                 ; передача в копию загрузчика по 4200, исходный блок по 71CB не является местом исполнения этой стадии.

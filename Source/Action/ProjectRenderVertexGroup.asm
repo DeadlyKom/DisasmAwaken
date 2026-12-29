@@ -154,6 +154,8 @@ Masked:         LD A, IXH
                 LD HL, Action.ProjectRenderVertexGroup.Next1
                 JP NZ, Action.ProjectRenderVertex.Entry                         ; переход, если выбран разряд 0, спроектировать соответствующую комбинацию
 
+                ; при фазе #AD старший байт Corner1 исполняется как [XOR (HL)](../../Docs/ActionPerspective.md#переходы-при-чтении-фазы-вместо-индекса)
+                assert $ + 1 == ActionVertexGroupState.Corner1
 Next1:          LD DE, #0000
                 LD A, IYH
                 ; проверка выбора комбинации 1 в исходном коде группы.
@@ -189,7 +191,11 @@ Next7:          LD DE, #0000
                 LD HL, Action.ProjectRenderVertexGroup.Next5
                 JP NZ, Action.ProjectRenderVertex.Entry                         ; переход, если выбран разряд 7, спроектировать соответствующую комбинацию
 
+                ; при фазе #0F старший байт Corner5 становится кодом [LD BC, nn](../../Docs/ActionPerspective.md#переходы-при-чтении-фазы-вместо-индекса)
+                ; младший байт константы берётся из кода LD A, n, старший задаёт Depth5
+                assert $ + 1 == ActionVertexGroupState.Corner5
 Next5:          LD DE, #0000
+                assert $ + 1 == ActionVertexGroupState.Depth5
                 LD A, #00
                 ; проверка выбора комбинации 5 в исходном коде группы.
                 BIT 5, B
@@ -210,8 +216,11 @@ Finish:         LD HL, #0000
                 ADD HL, SP
                 LD A, L
                 LD (ActionVertexGroupState.NextOffset), A
+                assert $ + 1 == ActionVertexGroupState.SavedSP
                 LD SP, #0000
-                RET
+                ; при [переходе через стек вершин](../../Docs/ActionArchivedFileEnd.md#переход-через-стек-вершин) JR глубины пропускает восстановление SP
+                ; тогда RET берёт код отсечения и младший байт координаты следующей точки по #8E04 и #8E05
+ReturnViaSP:    RET
 
                 ; -----------------------------------------
                 endmodule

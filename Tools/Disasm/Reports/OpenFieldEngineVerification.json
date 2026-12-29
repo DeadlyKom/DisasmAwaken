@@ -395,7 +395,7 @@
   "separate_ENGINE_entry": true,
   "reached_from_Awaken": false,
   "unobserved_proves_unused": false,
-  "all_fields_in_inventory": 80,
+  "all_fields_in_inventory": 76,
   "native_execution": false,
   "assembly_executed": false
 }

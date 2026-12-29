@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "explicit_separation_of_format_proof_and_game_use_proof",
-  "source_map_sha256": "1fc6783f975a5b59d9e3f7f33f8b82e1cb6a0c8de117a73eade65b974448a7bd",
+  "source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
   "groups": [
     {
       "name": "bank_screen_strips",
@@ -2563,9 +2563,25 @@
       "source_paths": [
         "Source/Station/Resources/InitialConditionalRebuildShiftTail.bin"
       ],
-      "limit": "физические обращения установлены для списка из 47..63 исходных указателей с повторами, штатная достижимость неизвестна",
+      "limit": "в списке из 853 указателей первыми записаны ограничители слов 110..126, сдвиг LDIR проверен отдельно для подготовленных списков длиной 47..63",
       "document": "Docs/RebuildInterface.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "repaint_accesses": {
+        "start": 62650,
+        "end_exclusive": 62684,
+        "file_offset": 38074,
+        "original_disk_offset": 123578,
+        "original_sha256": "eb142b0cae0baa72a767ebc0823d1be94e14c5bfc52d8e417fc4302fceb6240c",
+        "bytes": 34,
+        "first_marker_at_length": 110,
+        "reads": 24990,
+        "writes": 68,
+        "original_zeros_read": false,
+        "first_write_pair": [
+          48773,
+          48776
+        ]
+      }
     },
     {
       "name": "action_noise_irq_aliases",
@@ -3035,30 +3051,63 @@
       "source_paths": [
         "Source/Station/Resources/InitialConditionalPopupShiftTail.bin"
       ],
-      "limit": "чтение подтверждено при удалении последнего из 64 исходных указателей с повторами, штатная достижимость неизвестна",
+      "limit": "в списке из 853 указателей первым записан ограничитель слова 127, чтение при удалении 64-го указателя проверено в подготовленном списке",
       "document": "Docs/PopupItems.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "repaint_accesses": {
+        "start": 62684,
+        "end_exclusive": 62686,
+        "file_offset": 38108,
+        "original_disk_offset": 123612,
+        "original_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "bytes": 2,
+        "first_marker_at_length": 127,
+        "reads": 1452,
+        "writes": 4,
+        "original_zeros_read": false,
+        "first_write_pair": [
+          48773,
+          48776
+        ]
+      }
     },
     {
       "name": "station_conditional_long_draw_list_tail",
-      "physical_bytes": 1402,
+      "physical_bytes": 1452,
       "ranges": 1,
       "original_disk_ranges": [
         {
           "slot": 4,
           "file_offset": 38110,
           "disk_offset": 123614,
-          "bytes": 1402,
+          "bytes": 1452,
           "path": "Source/Station/Resources/InitialConditionalLongDrawListTail.bin"
         }
       ],
       "source_paths": [
         "Source/Station/Resources/InitialConditionalLongDrawListTail.bin"
       ],
-      "limit": "1402 байта продолжения списка из 828 указателей, исходные команды записали весь диапазон и прочитали первые 1400 байтов",
+      "limit": "1452 байта продолжения списка, в опыте с 853 указателями последние два байта занял ограничитель #0101",
       "document": "Docs/UnclassifiedRanges.md",
       "all_game_consumers_and_writers_proved": false,
-      "observed_list_count": 828
+      "observed_list_count": 853,
+      "suffix_proof_sha256": "775ec661e5b4aa0edec7a8bb120117b0e2ed8b7dc03fa83ea937e479518ff9b1",
+      "repaint_accesses": {
+        "start": 62686,
+        "end_exclusive": 64138,
+        "file_offset": 38110,
+        "original_disk_offset": 123614,
+        "original_sha256": "6013c9170030c639b5465ea1e72f12c4e045fdb481d07f964c37e5fe44ecb355",
+        "bytes": 1452,
+        "first_marker_at_length": 128,
+        "reads": 526350,
+        "writes": 2902,
+        "original_zeros_read": false,
+        "first_write_pair": [
+          48773,
+          48776
+        ]
+      }
     },
     {
       "name": "station_saved_quantity_alias_pair",
@@ -3272,11 +3321,48 @@
       "limit": "выравнивание подтверждено макросом ADRXX00 и тремя машинными версиями, косвенные обращения в игре остаются открытыми",
       "document": "Docs/ActionObjectPointers.md",
       "all_game_consumers_and_writers_proved": false
+    },
+    {
+      "name": "action_vertex_decrement",
+      "physical_bytes": 126,
+      "ranges": 2,
+      "original_disk_ranges": [
+        {
+          "slot": 17,
+          "file_offset": 40832,
+          "disk_offset": 277120,
+          "bytes": 94,
+          "path": "Source/Action/Resources/InitialVertexDecrementLow.bin"
+        },
+        {
+          "slot": 17,
+          "file_offset": 40928,
+          "disk_offset": 277216,
+          "bytes": 32,
+          "path": "Source/Action/Resources/InitialVertexDecrementHigh.bin"
+        }
+      ],
+      "source_paths": [
+        "Source/Action/Resources/InitialVertexDecrementLow.bin",
+        "Source/Action/Resources/InitialVertexDecrementHigh.bin"
+      ],
+      "limit": "в шести подготовленных кадрах DEC (HL) читает и меняет 126 исходных байтов по сторонам PolygonScratch, обычное достижение этих фаз не доказано",
+      "document": "Docs/ActionArchivedFileEnd.md",
+      "all_game_consumers_and_writers_proved": false,
+      "vertex_proof_sha256": "13878c7af653f9059660f0e5f88f77f2a9449d5ff8dd24b5304868dcfd79188e",
+      "conditional_decrements": [
+        671,
+        280
+      ],
+      "separately_typed_scratch_decrements": [
+        10,
+        11
+      ]
     }
   ],
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "original_disjoint_ranges_checked": 230,
-  "groups_with_unproved_game_use": 52,
+  "original_disjoint_ranges_checked": 232,
+  "groups_with_unproved_game_use": 53,
   "archive_release_provenance": {
     "archive_sha256": "cd51aa138ee47bf7ce4d74351a1e5f56473efa967ef81e533ddb7fd3cc57eb90",
     "scl_member": "MKDEMO2.SCL",
@@ -3305,9 +3391,9 @@
     "active_Awaken_entry_proved": false,
     "native_execution": false
   },
-  "classified_format_or_extent_bytes_with_unproved_game_use": 125075,
+  "classified_format_or_extent_bytes_with_unproved_game_use": 125251,
   "unclassified_ranges": 42,
-  "unclassified_bytes": 3319,
+  "unclassified_bytes": 3175,
   "classified_and_unclassified_ranges_physically_disjoint": true,
   "adjacent_control_header": {
     "control_header_offset": 328,

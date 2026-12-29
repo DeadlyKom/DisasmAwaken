@@ -9,6 +9,32 @@ from InspectZ80 import entry
 from AnimatedVariantTables import PATHS,SPRITES,render
 
 
+def check_marker_layers(raw):
+    """Сравнение рисунков систем и планет в каждой физической фазе KARTA."""
+    def phase_rows(address, size, count, phase):
+        start = address - 0xC000 + size * phase
+        return [int.from_bytes(raw[i:i+2], 'big') for i in range(start,start+2*count,2)]
+    for phase in range(8):
+        # Проверка совпадения квадратов маршрута при совмещённых центрах.
+        route = phase_rows(0xCE43,16,7,phase)
+        small = phase_rows(0xCD63,6,3,phase)
+        assert route == [0,0] + [word>>2 for word in small] + [0,0]
+        # Проверка XOR двух одновременных маркеров одной позиции маршрута.
+        cursor = phase_rows(0xCF43,16,7,phase)
+        assert all((a & b)==0 for a,b in zip(route,cursor))
+        combined = [a^b for a,b in zip(route,cursor)]
+        assert combined == [v<<(8-phase) for v in (0,0x38,0x7C,0x6C,0x7C,0x38,0)]
+        # Геометрическая проверка соответствия центров, карты показываются раздельно.
+        for outer,inner,shape in ((0xCFC3,0xCD33,(0x82,0x44,0x28,0x10,0x28,0x44,0x82)),
+                                  (0xCDC3,0xCD93,(0x10,0x10,0x10,0xFE,0x10,0x10,0x10))):
+            mark=phase_rows(outer,16,7,phase)
+            core=[0,0]+[word>>2 for word in phase_rows(inner,6,3,phase)]+[0,0]
+            assert not any(a&b for a,b in zip(mark,core))
+            assert [a^b for a,b in zip(mark,core)] == [v<<(8-phase) for v in shape]
+    return dict(phases=8,route_matches_centered_planet=True,route_disjoint_from_cursor=True,
+                current_and_selected_shapes_checked=True,combined_display_claimed=False)
+
+
 def main():
     karta = entry(7)
     raw = (ROOT / (karta['path'] + '.sectors.bin')).read_bytes()
@@ -48,6 +74,7 @@ def main():
     assert len(texts) == 10 and sum(row['points'] for row in rows) == 348
     report = dict(passed=True, original_disk_sha256=manifest['sha256'], paths=rows, path_points=348,
         path_terminators=6, sprite_phases=32, sprite_row_words=96, physical_bytes=894,
+        marker_layers=check_marker_layers(raw),
         fourfold_path_symmetry=True, exact_euclidean_radius_claimed=False, all_phase_words_shifted_from_phase_zero=True,
         all_circle_samples_match_nearest_integer=True, angular_step_degrees='90 / radius',
         historical_generation_method_proved=False,

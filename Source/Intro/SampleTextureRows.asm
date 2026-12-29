@@ -43,7 +43,7 @@ ReadNextRow:    LD SP, HL
                 ; выбор рабочего набора источника и назначения, счётчик строк остаётся в B другого набора
                 EXX
                 ; чтение текущего смещения из изменённых SourceLow и SourceHigh, 8000 является исходным значением операнда
-                LD BC, #8000
+                LD BC, IntroLookupConst.TextureBase
                 LD E, IntroScrolledConst.FirstColumn
                 JP IntroScrolledConst.ChainEntry
 

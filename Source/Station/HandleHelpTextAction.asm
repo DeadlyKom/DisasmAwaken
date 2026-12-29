@@ -43,7 +43,7 @@ ScrollRows:     LD HL, Station.PrintHelpLine.Entry
                 LD (ScrollState.RenderCall), HL
                 ; чтение полного числа индексированных строк как предела прокрутки
                 LD HL, #0000
-                LD (#A235), HL
+                LD (ScrollState.EndLimit), HL
                 ; подготовка верхнего отступа 8 пикселей и сохранённого индекса TopLine
                 LD A, #08
                 LD HL, #0000

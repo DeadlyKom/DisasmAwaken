@@ -78,6 +78,8 @@ Entry:          LD A, (PreviewSharedSeed.Value.PlanarAngleBase)
                 LD L, A
                 ; установка исходного свободного смещения 4 для первой записи проекции
                 LD A, FPreviewProjectedVertex.Outcode
+                assert $ + 1 == PreviewVertexGroupState.OffsetTarget
+                ; при [индексе корабля 10](../../Docs/PreviewPrices.md#семь-разделителей-в-командах-d3d) DrawPreviewPrices временно меняет младший байт адреса по #D843 с #0D на #0A
                 LD (PreviewVertexGroupState.NextOffset), A
                 ; пропуск байта размера заголовка и подготовка трёх JR по показателю следующего байта
                 INC HL

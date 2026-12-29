@@ -12,30 +12,30 @@
                 ; -----------------------------------------
                 ; проверка клавиши I, увеличивающей младший индекс правой стороны
 Entry:          LD IX, ArchiveStartKeys.KeyI
-                LD BC, #DFFE
+                LD BC, KeyboardConst.RowPY
                 IN A, (C)
-                BIT 2, A
+                BIT KeyBit.KeyI, A
                 JP Z, ArchiveStart.ApplySelectorKey.Entry                       ; переход, если нажата клавиша I
 
                 ; проверка клавиши Y, уменьшающей младший индекс правой стороны
                 LD IX, ArchiveStartKeys.KeyY
-                LD BC, #DFFE
+                LD BC, KeyboardConst.RowPY
                 IN A, (C)
-                BIT 4, A
+                BIT KeyBit.KeyY, A
                 JP Z, ArchiveStart.ApplySelectorKey.Entry                       ; переход, если нажата клавиша Y
 
                 ; проверка клавиши U, увеличивающей старший индекс правой стороны
                 LD IX, ArchiveStartKeys.KeyU
-                LD BC, #DFFE
+                LD BC, KeyboardConst.RowPY
                 IN A, (C)
-                BIT 3, A
+                BIT KeyBit.KeyU, A
                 JP Z, ArchiveStart.ApplySelectorKey.Entry                       ; переход, если нажата клавиша U
 
                 ; проверка клавиши 7, уменьшающей старший индекс правой стороны
                 LD IX, ArchiveStartKeys.Key7
-                LD BC, #EFFE
+                LD BC, KeyboardConst.Row06
                 IN A, (C)
-                BIT 3, A
+                BIT KeyBit.Key7, A
                 JP Z, ArchiveStart.ApplySelectorKey.Entry                       ; переход, если нажата клавиша 7
 
                 ; сброс фиксатора после отпускания всех четырёх клавиш группы

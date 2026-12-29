@@ -114,6 +114,97 @@ class Accesses:
                     untouched_fields=sum(not (r['read']['count'] or r['write']['count']) for r in rows))
 
 
+class BoostRadar:
+    """Связь создания, проверки класса и выбора формы в рамках одного вылета."""
+
+    addresses = frozenset(0xA100 + 64*i + j for i in range(26) for j in (1, 0x11, 0x12, 0x18))
+    table = frozenset(range(0xE65D, 0xE75D))
+
+    def __init__(self, probe):
+        self.probe = probe
+        self.bank = probe.memory.banks[2]
+        self.pending = None
+        self.live = {}
+        self.generations = []
+        self.classes = Counter()
+        self.forms = Counter()
+        self.frame = 0
+
+    def append(self, event):
+        kind, addr, pc = event
+        m = self.probe.memory
+        page = m.o7ffd & 7
+        if addr in self.probe.addresses:
+            self.probe.append(event)
+        # Чтение младшего байта указателя MOTAB, а не совпадение с адресом в ACTION.
+        if addr in self.table and page == 1 and pc == 0xE606:
+            assert kind == 'read' and self.pending is None and (addr - 0xE65D) % 2 == 0
+            self.forms[(addr - 0xE65D)//2] += 1
+        if addr >= 0xC000 and page == 2:
+            addr -= 0x4000
+        if addr not in self.addresses:
+            return
+        slot, field = divmod(addr - 0xA100, 64)
+        base = 0x2100 + 64*slot
+        value = self.bank[base + field]
+        if kind == 'write':
+            if field == 0x12:
+                # Одна и та же запись может повторно получить тот же класс.
+                self.live.pop(slot, None)
+                if pc == 0x61DE:
+                    assert slot < 25 and self.bank[base+6] == 0xC0
+                    row = dict(frame=self.frame, slot=slot, previous_class=value,
+                               inherited_11=self.bank[base+0x11], radar_skips=0)
+                    self.generations.append(row)
+                    self.live[slot] = row
+            elif slot in self.live:
+                row = self.live[slot]
+                if field == 0x11:
+                    assert pc == 0x790F
+                    row['next_parameter_write'] = self.frame
+                if field == 0x18 and pc in (0xF39C, 0xF045) and page == 0:
+                    assert bytes(self.bank[base:base+2]) == b'\x00\x80'
+                    row['release'] = [self.frame, pc]
+            return
+        if field == 0x18 and pc == 0xE9B7 and page == 0 and slot in self.live and value == 0xFF:
+            self.live[slot]['skip_once'] = self.frame
+        if page != 1:
+            return
+        # После JR Z следующая проверка High обязана относиться к следующему слоту.
+        if pc == 0xE4BC and self.pending is not None:
+            assert (slot, field) == (self.pending + 1, 1)
+            self.pending = None
+        if pc != 0xE4C3:
+            return
+        assert self.pending is None and field == 0x12 and slot < 25
+        self.classes[value] += 1
+        if value == 0x14:
+            row = self.live[slot]
+            assert 'release' not in row and self.bank[base + 0x11] == row['inherited_11']
+            row['radar_skips'] += 1
+            self.pending = slot
+
+    def result(self, profile):
+        assert self.pending is None
+        assert self.classes[0x14] == sum(row['radar_skips'] for row in self.generations)
+        # Независимые контрольные точки для каждой ветви от общего снимка.
+        expected = {
+            'idle': ({1: 246, 3: 161}, 401, []),
+            'straight_boost': ({1: 54, 20: 8}, 49, [(57, 0, 1, 0x42, 8, None, None)]),
+            'navigation': ({1: 73, 3: 9, 18: 10, 20: 183}, 73, [
+                (71, 0, 1, 0x42, 37, [108, 0xF39C], 119), (87, 2, 0, 0, 31, [118, 0xF39C], 119),
+                (103, 3, 0, 0, 31, [134, 0xF39C], None), (119, 4, 0, 0, 32, [151, 0xF39C], None),
+                (135, 0, 20, 0x42, 32, [167, 0xF39C], 167), (151, 1, 3, 0x42, 18, [169, 0xF045], None),
+                (167, 2, 20, 0, 2, [169, 0xF045], None)])}
+        classes, count, records = expected[profile]
+        assert self.classes == classes and self.forms == {1: count}
+        assert [(r['frame'], r['slot'], r['previous_class'], r['inherited_11'], r['radar_skips'],
+                 r.get('release'), r.get('skip_once')) for r in self.generations] == records
+        assert [(r['frame'], r['next_parameter_write']) for r in self.generations
+                if 'next_parameter_write' in r] == ([(135, 168)] if profile == 'navigation' else [])
+        return dict(classes=dict(self.classes), forms=dict(self.forms), debris=self.generations)
+
+
 def controls(basic, targets):
     memory = BasicLoadMemory()
     memory.roms = (basic, basic)
@@ -179,8 +270,12 @@ def inspect():
             keys = ObservedKeys(memory)
             cpu.set_tracer(keys)
             probe = Accesses(memory, observed)
+            radar = BoostRadar(probe)
             with probe.watch(cpu):
+                memory.watched_addresses |= radar.addresses | radar.table
+                memory.watched_accesses = radar
                 for frame in range(1, frames + 1):
+                    radar.frame = frame
                     if profile == 'navigation':
                         steer(keys, frame)
                     elif profile == 'straight_boost':
@@ -192,7 +287,8 @@ def inspect():
             for key, visits in probe.touched.items():
                 total.touched[key].update(visits)
             checks = sum(n for key, n in probe.counts.items() if key[0] == mode)
-            profiles.append(dict(profile=profile, frames=frames, accesses=sum(probe.counts.values()) - checks,
+            profiles.append(dict(profile=profile, frames=frames, boost_radar=radar.result(profile),
+                                 accesses=sum(probe.counts.values()) - checks,
                                  mode_control_accesses=checks, wrong_upper_page_including_control=dict(probe.other_page),
                                  ports_sha256=keys.ports.hexdigest()))
         changed[mode] = int(saved[mode_cell[0]][mode_cell[1]] != payload(17)[0x3B8D])

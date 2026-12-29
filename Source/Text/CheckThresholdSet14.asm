@@ -44,7 +44,7 @@ Entry:          POP HL
                 ; выбор порогов по #98F6 с двухбайтовым шагом
                 LD HL, SecondaryEquipmentData.Quantities
                 ; выбор 14 строк второго входа
-                LD B, #0E
+                LD B, WeightedLoadConst.SecondRows
                 JP Text.CheckThresholdSet30.NextRow
 
                 endmodule

@@ -193,7 +193,9 @@ def station_cursor_overlay(codes,mutations,disk_hash):
     assert boot[0x42B2]['operation']=='JP #9A59'
     assert codes['Map'][0xC0C0]['operation']=='LD HL,(#6309)'
     assert codes['Map'][0xC9FB]['operation']=='LD HL,(#6309)'
-    variables=(ROOT/'Includes/Variables/Include.inc').read_text('utf-8')
+    # Cursor объявлен во вложенном Map.inc. Читаем только подключённые исходники переменных.
+    from SourcePresentation import structure_source_lines
+    variables = '\n'.join(line for _, line in structure_source_lines(ROOT/'Includes/Variables/Include.inc'))
     assert re.search(r'module SecondaryPointState\s+Cursor\s+equ #6309\b',variables)
     path=ROOT/'Tools/Disasm/Reports/StationCursorRuntimeOverlayVerification.json'
     model_bytes=path.read_bytes()
@@ -723,6 +725,75 @@ def inspect():
     return report
 
 
+def attach_action_vertex_branches(reports, sites, base):
+    """Связь писателей только банка 0 с выполненными переходами подготовленных кадров."""
+    hashes = {}
+
+    def load(name):
+        raw = (reports/(name+'Verification.json')).read_bytes()
+        model = json.loads(raw)
+        assert model['passed'] and model['original_disk_sha256'] == base['original_disk_sha256']
+        assert model['source_sha256'] == sha256(Path(__file__).with_name('Check'+name+'.py').read_bytes()).hexdigest()
+        assert not model['assembly_executed'] and not model['native_execution']
+        hashes[name] = sha256(raw).hexdigest()
+        return model
+
+    survey = load('St11PhaseBranches')
+    decrement = load('ActionTailVertexDecrement')
+    via_stack = load('ActionTailVertexReturn')
+    assert survey['control_flow_sha256'] == base['control_flow_sha256']
+    assert survey['basis_sha256'] == sha256((reports/'St11PhaseCopyVerification.json').read_bytes()).hexdigest()
+    assert via_stack['physical_fields']['helper_sha256'] == decrement['source_sha256']
+    assert via_stack['physical_fields']['source_map_sha256'] == sha256((reports/'SourceMap.json').read_bytes()).hexdigest()
+    groups = {}
+    for writer, pc in survey['written_pairs']:
+        # Совпадающие по адресу записи ThreeD относятся к другой загрузке.
+        site, = (row for row in sites if row['region'] == 'Action' and row['writer'] == writer)
+        assert site['instruction'] == pc and site['operand_bytes_overwritten'] == [pc+1]
+        assert site['kind'] == 'JR' and site['original_hex'] == '18fe'
+        groups[pc] = site
+    assert sorted(groups) == [0xD7AB, 0xD7C6, 0xD9B8]
+    counts = Counter()
+    branches = []
+    phases = survey['phases']
+    assert len(phases) == 256
+    for index, row in enumerate(phases):
+        assert index == row['phase']
+        if row['stop'] == 'copy_overwrites_entry':
+            continue
+        displacement = ((6 - row['exponent'] + 128) % 256) - 128
+        assert row['displacement'] == displacement
+        for pc, target in zip(sorted(groups), row['targets'], strict=True):
+            assert target[0] == pc + 2 + displacement
+            counts[pc] += 1
+        if row['stop'] == 'first_depth_branch':
+            assert row['depth_target'] == row['targets'][0][0]
+            assert row['byte_on_arrival'] == bytes.fromhex(row['entry']['raw'])[0]
+            branches.append(row)
+    assert len(branches) == 225 and sum(counts.values()) == survey['stores'] == 753
+    for pc, site in groups.items():
+        site['prepared_frames_with_operand_write'] = counts[pc]
+    # В сводном переборе исполнена первая команда глубины. Остальные адреса требуют отдельной трассы.
+    groups[0xD7AB].update(first_depth_branches=len(branches),
+        phase_self_jumps=[row['phase'] for row in branches if row['depth_target'] == 0xD7AB],
+        changed_target_opcodes=[dict(phase=row['phase'], pc=row['depth_target'], writes=row['target_writes'],
+                                     instruction=row['entry']['operation']) for row in branches if row['target_writes']])
+    for profile in decrement['profiles']:
+        pc, target = profile['branch_pc'], profile['dec_pc']
+        phase = phases[profile['phase1']]
+        assert phase['exponent'] == profile['exponent'] and target == pc + 2 + phase['displacement']
+        groups[pc].setdefault('conditional_DEC_HL', []).append(
+            dict(phase1=profile['phase1'], phase2=profile['phase2'], entry=target,
+                 bank0_decrements=profile['bank0_decrements']))
+    assert phases[0x99]['depth_target'] == 0xD79F
+    assert via_stack['trial']['first_pc'] == 0xF869
+    groups[0xD7AB]['conditional_RET'] = dict(entry=0xD79F, stack=0x8E04,
+        original_scene_destination=phases[0x99]['entry']['next_pc'],
+        reordered_objects_destination=via_stack['trial']['first_pc'])
+    return dict(bank=0, slot=17, proof_sha256=hashes, conditions_prepared=True,
+                other_banks_or_all_game_inputs_checked=False)
+
+
 def inspect_branch_operand_domains():
     """Пересечения с исходными операндами не доказывают действующую команду в каждой фазе.
 
@@ -1216,6 +1287,7 @@ def inspect_branch_operand_domains():
         and not r['actual_absolute_destination_domain_proved_here']
         and not r.get('hardware_PC_restoration_proved_for_preserved_context',False)]
     assert len(absolute_remaining)==0
+    vertex_proofs = attach_action_vertex_branches(reports, sites, base)
     counts=Counter(r['kind'] for r in sites)
     unique={(r['target_region'],r['instruction']) for r in sites}
     report=dict(passed=True,source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -1266,6 +1338,7 @@ def inspect_branch_operand_domains():
         instruction_entry_opcode_preservation_and_runtime_phase_assumed=True,
         global_indirect_control_flow_or_BANK_unreachability_proved=False,
         CPU_execution=False,assembly_executed=False,native_execution=False)
+    report['Action_vertex_phase_models'] = vertex_proofs
     (reports/'ModifiedBranchOperandDomainsInspection.json').write_text(
         json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return report

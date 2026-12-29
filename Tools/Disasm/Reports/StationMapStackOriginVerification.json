@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "906132537e2edd946e89e0d9cd7a522d4ee4c3dd8a85a90ecb88de67eb6a5b8a",
+  "producer_sha256": "245a60c2ae28d98c0ac4cb03d182ced33ef2b3b3820f17b29d62cae819bc7eb2",
   "loader_harness_sha256": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "basic_rom": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom",
@@ -322,7 +322,7 @@
     "route_toggle": null,
     "second_selection": null
   },
-  "symbols_sha256": "d04810a0816e44d17bed3f398136dfb79b3d7a0bbfcb7ac769483286b30234ba",
+  "symbols_sha256": "38476988eae3e083919a7929e781932a235ce4a64fa8705848f376be66cb20d4",
   "marker_tail_CPU_addresses": [
     52689,
     52690,

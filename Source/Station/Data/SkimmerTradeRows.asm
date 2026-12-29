@@ -1,5 +1,6 @@
                 module StationSkimmerTradeRows
                 ; документация [физические записи транспорта и количества](../../../Docs/StationTransportTradeTables.md)
+                ; условный путь [от движения четырнадцатого вектора до записи загрузки](../../../Docs/ActionTransferredPlayerFields.md#загрузка-после-изменения-индекса-скиммера)
                 ; ListedSpeed содержит четыре табличные скорости CNSK, совпадающие с описаниями D3D.
                 ; сравнение [числа таблиц и описаний D3D](../../../Docs/StationTransportTradeTables.md#числа-в-описаниях-d3d-и-таблицах-сделки)
                 ; ComputeWeightedLoad читает ListedSpeed строк Skimmer1..3 как полную байтовую добавку, без масштабирования скорости.

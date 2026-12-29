@@ -63,8 +63,9 @@ Entry:          BIT 7, A
                 CALL Station.MoveItemToTail.Entry
                 JP Z, Station.RepaintItemCore.AlreadyLast                       ; переход, если MoveItemToTail вернул Z, пропустить перерисовку уже последнего обработчика
 
+                ; [при повторном вызове HandleShipModelAction](../../Docs/RepaintChain.md#возврат-через-обработчик-модели) адрес AfterDraw попадает в DE как следующий ключ поиска
                 ; подготовка адреса продолжения после нормального RET выбранного рисователя
-                LD DE, #CC0C
+                LD DE, Station.RepaintItemCore.AfterDraw
                 ; создание FRepaintChain, сначала AfterDraw, затем адрес DrawHandler
                 PUSH DE
                 PUSH HL

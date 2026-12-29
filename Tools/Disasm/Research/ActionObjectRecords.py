@@ -5,6 +5,8 @@ PATH='Source/Action/Data/ObjectRecords.asm'
 START,END=0x4100,0x4780
 NAMES=tuple('Record'+format(i,'02X') for i in range(25))+('EndMarker',)
 INSTANCE_NOTES = {
+    MODULE+'.Record07.Unknown27': 'при фазе #A9 после ракеты второй байт тела блока с длиной TargetCodeStep, самостоятельная роль не установлена',
+    MODULE+'.Record07.Unknown28': 'при фазе #A9 после ракеты младшая тетрада завершает переменные блоки, самостоятельная роль не установлена',
     'ActionObjectRecords.Record04.Unknown35': 'младший байт по #A235, станционный ScrollState.EndLimit перекрывается исходным нулём при загрузке ACTION, полётная роль неизвестна',
     'ActionObjectRecords.Record04.Unknown36': 'старший байт по #A236, станционный ScrollState.EndLimit перекрывается исходным нулём при загрузке ACTION, полётная роль неизвестна',
     'ActionObjectRecords.Record0C.Unknown37': 'байт по #A437, станционный SavedXLow перекрывается исходным нулём при загрузке ACTION, полётная роль неизвестна',
@@ -55,7 +57,7 @@ KNOWN={17:('Unknown11','таймер State07, порог State02/10, проис�
        12:('LinkFlags','бит 0 запрашивает обработку атаки, бит 1 ракетную атаку, бит 2 ракетное поражение в State08, бит 3 противоракетный выбор порога PS1/PS2, биты 7..4 влияют на ненулевость, отдельные роли неизвестны'),
        15:('Phase2OrTarget','третья локальная фаза, индекс цели или порог счётчика, назначение выбирает обработчик'),
        18:('ClassCode','полный код класса, используется FindRecordByCode, создаваемая ракета получает 11'),
-       24:('ReuseByte','FF задаёт однократный пропуск поиска, в отдельных контекстах биты 1..0 задают счётчик, бит 2 запрос детей, бит 3 выбирает EffectReserve ракеты, бит 4 допуск эффекта, отдельные роли битов 7..5 не установлены')}
+       24:('ReuseByte','FF задаёт однократный пропуск поиска, в отдельных контекстах биты 1..0 задают счётчик, бит 2 запрещает повторный запрос детей и для класса 8 создание груза в State05, бит 3 выбирает EffectReserve ракеты, бит 4 допуск эффекта, отдельные роли битов 7..5 не установлены')}
 INIT_NOTES={6:'60AE записывает 90',7:'60AE обнуляет',8:'60AE обнуляет',9:'60AE обнуляет',10:'60AE записывает 08',
  17:'60AE записывает 01',37:'60AE записывает 02'}
 
@@ -134,6 +136,24 @@ def structure_text():
     return '\n'.join(lines)+'\n\n'
 
 
+def stream_assertions(symbols):
+    # Адреса полей в смещённых потоках St11 вычисляем по реальной раскладке записей.
+    lines = []
+    # Проверка источника показателя по #A7 и двух соседних масок по #A7 и #A9.
+    lines.append('assert Record07.OffsetScaleLow + FActionModelHeader.ScaleExponent == Record07.Unknown11')
+    for source, destinations in (('OffsetScaleLow', ('ClassCode', 'EffectReserve')),
+                                 ('Phase2OrTarget', ('Unknown11', 'ClassCode', 'EffectReserve'))):
+        for n, target in enumerate(destinations):
+            assert symbols[f'{MODULE}.Record07.{source}'] + 2+n == symbols[f'{MODULE}.Record07.{target}']
+            field = ('Mask', 'Component0', 'Component1')[n]
+            lines.append(f'assert Record07.{source} + FActionModelHeader + FActionModelGroup.{field} == Record07.{target}')
+    fields = ('Unknown11', 'SavedStateCode', 'ReuseByte', 'TargetCodeStep', 'WideTargetIndex', 'Unknown27', 'Unknown28')
+    for record, field in [('Record07', name) for name in fields] + [('Record13', 'LinkFlags')]:
+        address = symbols[f'{MODULE}.{record}.{field}']
+        lines.append(f'assert {record} + FActionRecord.{field} == #{address:04X}')
+    return lines
+
+
 def render(source):
     lines=['                module '+MODULE,
         '                ; Документация [начальные записи и известные поля](../../../Docs/ActionObjectRecords.md)',
@@ -156,6 +176,7 @@ def render(source):
             '                ; '+('Отдельный исходный маркер 8080, не дополнительный рабочий слот' if name=='EndMarker' else 'Исходный слот '+format(index,'02X')+', первый компонент 8000 означает начальную доступность'),
             (name+':').ljust(16)+'FActionRecord {']
         assert values('FActionRecord',source[start:start+64],address,key,20)==64;lines.append('                }')
+    lines.extend('                '+check for check in stream_assertions(symbols))
     lines+=['                assert $ == #A780','                endmodule'];text='\n'.join(lines)+'\n'
     raw,parsed=parse(text);assert raw==source[START:END] and parsed==symbols
     return text,symbols
@@ -182,5 +203,6 @@ def parse(text):
         assert clean[cursor]==(name+':').ljust(16)+'FActionRecord {';cursor+=1
         address=0xA100+64*index;key=MODULE+'.'+name;symbols[key]=address
         assert values('FActionRecord',address,key)==64;assert clean[cursor]=='}';cursor+=1
-    assert clean[cursor:]==['assert $ == #A780','endmodule'] and len(raw)==END-START
+    assert clean[cursor:] == stream_assertions(symbols) + ['assert $ == #A780', 'endmodule']
+    assert len(raw) == END-START
     return bytes(raw),symbols

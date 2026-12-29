@@ -117,11 +117,11 @@ COMMENTS={
  0x766C:(['отключение переноса и выбор колонки игровых значений X=110'],None)}
 TARGETS={0x6BA5:'Station.DrawEnvironmentPanel.Entry',0xCB64:'Station.TestDrawPointer.Entry',0xC287:'Station.DrawCaptionItem.Entry',
  0x6B95:'PanelHoverState.EnvironmentRow',0x6C00:'Station.SetupEnvironmentText.Entry',0x6B23:'EnvironmentPanelState.TopRow',0x6BBE:'Station.PrintEnvironmentRows.Entry',
- 0x6B90:'EnvironmentPanelState.RowCount',0x6320:'TextWindow.CursorX',0x6321:'TextWindow.CursorY',0xDECB:'SettingsRowConst.EnvLabels',
+ 0x6B90:'EnvironmentPanelState.RowCount',0x6320:'TextWindow.CursorX',0x6321:'TextWindow.CursorY',0xDECB:'EnvLabels.Entry',
  0xA36E:'Station.PrintAfterCR.Entry',0x9728:'SettingsText.Interface',0xBD73:'TextStreamState.Column2X',0xBDF0:'Station.DrawKeyLabel.Entry',
  0x6BEF:'Station.PrintEnvironmentRows.NextRow',0xAEAB:'TextWindow.Height',0x6BD9:'Station.PrintEnvironmentRows.DrawValue',0xBD26:'TextWindow.Style',
  0x7637:'Station.DrawGameSettings.Entry',0x7627:'PanelHoverState.GameSettingsRow',0x766C:'Station.SetupGameSettingsText.Entry',0x75D3:'GameSettingsPanelState.TopRow',
- 0x7650:'Station.PrintGameSettingsRows.Entry',0x7622:'GameSettingsPanelState.RowCount',0xDF3C:'SettingsRowConst.GameLabels',0x9736:'SettingsText.Controls',
+ 0x7650:'Station.PrintGameSettingsRows.Entry',0x7622:'GameSettingsPanelState.RowCount',0xDF3C:'FlightLabels.Entry',0x9736:'SettingsText.Controls',
  0x6BD7:'Station.PrintEnvironmentRows.ResetCount'}
 MODIFIED_WRITES=((0x6BAD,0x6B95,'Station',0x6B94,1,5),(0x6BBA,0x6B90,'Station',0x6B8E,1,5),
  (0x6C01,0xBD26,'Station',0xBD25,1,2),(0x6C06,0xBD73,'Station',0xBD72,1,2),

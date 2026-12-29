@@ -16,7 +16,7 @@ SITES = {
     0x64A6: ('CreateCargoAndUpdateList', 'write', 'количество подбора создаваемого груза'),
     0x6DF4: ('ResumeVisualEffect', 'other_structure_read', 'FrameHeight записи FVisualEffect'),
     0x790F: ('SpawnAlternate', 'write', 'нулевая инициализация шаблонного родителя класса 12'),
-    0x7A61: ('SpawnAlternate', 'write', 'подстановка SpawnField11 без случайной добавки на этой ветви'),
+    0x7A61: ('SpawnAlternate', 'write', 'порог связанной атаки для классов 0 и 6 из SpawnField11 без случайной добавки'),
     0x7DE5: ('FinishSpawnRecord', 'write', 'значение SpawnField11, маски исключают вклад результата потока 12'),
     0x7E55: ('FinishSpawnRecord', 'write_in_locally_unreachable_block', 'константа 6E после несовместимых проверок классов 6 и 7'),
     0xE8EA: ('SpawnLinkedClass9Records', 'write', 'начальный параметр 28 создаваемой связанной записи'),
@@ -221,6 +221,28 @@ def inspect_literal_index_bases(flow, flight, disk_hash, flow_hash):
                 subsequent_pointer_arithmetic_or_patch_writers_excluded=False)
 
 
+def byte11_operand(pc, operation, source):
+    # физическое смещение одинаково, допустимое имя выбирается по точке обращения
+    names = {0xF66A:'DecayCount', 0xF724:'DecayCount', 0x6124:'PlayerMissile',
+             0xF59F:'PlayerMissile', 0xF630:'PlayerMissile', 0x64A6:'CargoAmount',
+             0xE8EA:'AttackThreshold', 0xF212:'AttackThreshold', 0xF3E4:'AttackThreshold',
+             0xF45E:'AttackThreshold', 0x7A61:'AttackThreshold'}
+    if pc in (0x6DF4,0xEC7A):
+        name='FVisualEffect.FrameHeight'
+    elif pc in names:
+        name='ActionRecordRole.'+names[pc]
+        text=(ROOT/'Includes/Const/Include.inc').read_text('utf-8')
+        block=text.split('module ActionRecordRole\n')[1].split('endmodule')[0]
+        assert re.search(r'^'+names[pc]+r' +equ +FActionRecord\.Unknown11 ',block,re.M)
+    else:
+        assert pc in (0x790F,0x7DE5,0x7E55)
+        name='FActionRecord.Unknown11'
+    reg=re.search(r'\((I[XY])\s*\+\s*#11\)',operation)[1]
+    indexed=re.compile(r'\('+reg+r'\s*\+\s*'+re.escape(name)+r'\)')
+    assert any(indexed.search(line.partition(';')[0]) for line in source.splitlines()), (pc,name)
+    return name
+
+
 def inspect():
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -248,10 +270,10 @@ def inspect():
         source_hashes[owner[0]['path']] = sha256(source.read_bytes()).hexdigest()
         # Проверка физически именованного поля в текущем исходнике владельца.
         field = 'FVisualEffect.FrameHeight' if kind == 'other_structure_read' else 'FActionRecord.Unknown11'
-        assert field in source.read_text('utf-8')
+        operand = byte11_operand(row['address'], row['operation'], source.read_text('utf-8'))
         sites.append(dict(pc=row['address'], operation=row['operation'], original_hex=row['hex'],
             slot=row['slot'], offset=row['offset'], function=name, source=owner[0]['path'],
-            field=field, kind=kind, local_role=role,
+            field=field, source_operand=operand, kind=kind, local_role=role,
             entry_and_index_pointer_contract_required=True))
     assert {row['pc'] for row in sites} == set(SITES)
     code = {row['address']: row for row in action['instructions']}

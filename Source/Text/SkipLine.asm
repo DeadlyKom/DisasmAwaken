@@ -48,9 +48,9 @@ DispatchCommand:CP #0D
                 JR Z, Text.SkipLine.AfterCR                                     ; переход, если символ CR, проверить режим завершения
 
                 ; выбор якоря перед исходной таблицей команд
-                LD HL, #C932
+                LD HL, ScriptTokens.Commands.Question - FScriptToken
                 ; выбор числа физических записей команд, порядок таблицы сохраняется
-                LD B, #0F
+                LD B, ScriptConst.CommandCount
                 JP Text.DispatchToken.Entry
 
                 endmodule

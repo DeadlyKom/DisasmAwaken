@@ -20,21 +20,21 @@
                 ; -----------------------------------------
                 ; сохранение режима и инверсия поперечных масок коротких рамок.
 Entry:          EX AF, AF'
-                LD A, (#8431)
+                LD A, (ControlsFrameEdges.UpperRight)
                 XOR #FE
-                LD (#8431), A
-                LD A, (#87F1)
+                LD (ControlsFrameEdges.UpperRight), A
+                LD A, (ControlsFrameEdges.LowerRight)
                 XOR #FE
-                LD (#87F1), A
-                LD A, (#842E)
+                LD (ControlsFrameEdges.LowerRight), A
+                LD A, (ControlsFrameEdges.UpperLeft)
                 XOR #FE
-                LD (#842E), A
-                LD A, (#87EE)
+                LD (ControlsFrameEdges.UpperLeft), A
+                LD A, (ControlsFrameEdges.LowerLeft)
                 XOR #FE
-                LD (#87EE), A
-                LD HL, #844E
-                LD DE, #8451
-                LD BC, #0020
+                LD (ControlsFrameEdges.LowerLeft), A
+                LD HL, ControlsFrameEdges.UpperLeft + ScreenConst.ByteColumns
+                LD DE, ControlsFrameEdges.UpperRight + ScreenConst.ByteColumns
+                LD BC, ScreenConst.ByteColumns
                 EXX
                 LD L, #07
                 ; инверсия боковых битов первой короткой рамки.
@@ -54,8 +54,8 @@ Entry:          EX AF, AF'
                 JP NZ, .ToggleFirst                                             ; переход, если остались строки первой рамки
 
                 EXX
-                LD HL, #870E
-                LD DE, #8711
+                LD HL, ControlsFrameEdges.LowerLeft - 7 * ScreenConst.ByteColumns
+                LD DE, ControlsFrameEdges.LowerRight - 7 * ScreenConst.ByteColumns
                 EXX
                 LD L, #07
                 ; инверсия боковых битов второй короткой рамки.
@@ -78,7 +78,7 @@ Entry:          EX AF, AF'
                 DEC A
                 RET Z                                                           ; выход, если исходный режим равен 1
 
-                LD HL, #8116
+                LD HL, ControlsFrameEdges.TopRight
                 LD B, #0E
                 ; инверсия верхней полосы полной рамки.
 .InvertTop      LD A, (HL)
@@ -87,9 +87,9 @@ Entry:          EX AF, AF'
                 DEC L
                 DJNZ .InvertTop
 
-                LD HL, #8129
-                LD DE, #8136
-                LD BC, #0020
+                LD HL, ControlsFrameEdges.SideLeft
+                LD DE, ControlsFrameEdges.SideRight
+                LD BC, ScreenConst.ByteColumns
                 EXX
                 LD L, #57
                 ; инверсия боковых битов полной рамки.
@@ -108,8 +108,8 @@ Entry:          EX AF, AF'
                 DEC L
                 JP NZ, .ToggleSides                                             ; переход, если остались строки полной рамки
 
-                LD DE, #0040
-                LD IX, #A0C0
+                LD DE, FActionRecord
+                LD IX, ActionObjectRecords.Record00 - FActionRecord
                 JP .ResetStride
 
                 ; проверка младшего байта конечного маркера.
@@ -117,7 +117,7 @@ Entry:          EX AF, AF'
                 CP #80
                 RET Z                                                           ; выход, если младший байт маркера равен #80
 
-.ResetStride    LD DE, #0040
+.ResetStride    LD DE, FActionRecord
 .ReadNext       ADD IX, DE
                 LD A, (IX + FActionRecord.Components.Component0.High)
                 CP #80
@@ -190,7 +190,7 @@ Entry:          EX AF, AF'
                 LD A, IXH
                 LD H, A
                 PUSH DE
-                LD DE, #5F00
+                LD DE, ActionAimFollowConst.RecordBias
                 ADD HL, DE
                 POP DE
                 LD A, H
@@ -199,15 +199,15 @@ Entry:          EX AF, AF'
                 SLA L
                 RLA
                 LD L, A
-                LD A, (#9B1B)
+                LD A, (ActionMissileTargets.Value.Target0)
                 CP L
                 JR Z, .HighlightIcon                                            ; переход, если совпал первый индекс выделения
 
-                LD A, (#9B1C)
+                LD A, (ActionMissileTargets.Value.Target1)
                 CP L
                 JR Z, .HighlightIcon                                            ; переход, если совпал второй индекс выделения
 
-                LD A, (#9B1D)
+                LD A, (ActionMissileTargets.Value.Target2)
                 CP L
                 JR NZ, .DrawIcon                                                ; переход, если третий индекс тоже отличается, оставить обычный значок
 

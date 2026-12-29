@@ -177,7 +177,7 @@ DrawRow:        INC D
                 ; расчёт младшего адреса развёрнутого продолжения, два байта кода на каждый средний байт.
                 ADD A, A
                 ; обновление младшего байта JP по D243 перед исполнением развёрнутой записи.
-                LD (#D244), A
+                LD (ActionPolygonPreparationState.SpanJumpLow), A
                 ; запись левого крайнего байта с сохранением пикселей перед границей.
                 LD A, (BC)
                 AND (HL)
@@ -188,6 +188,7 @@ DrawRow:        INC D
                 INC C
                 EX AF, AF'
                 ; переход к установленному SpanN либо FinishWide, исходный D100 является неисполняемым до настройки шаблоном операнда.
+                assert $ + 1 == ActionPolygonPreparationState.SpanJumpLow
                 JP ActionPolygonPatterns.Mode0.Pattern
 
                 ; проверка совпадающего адреса двух крайних байтов.

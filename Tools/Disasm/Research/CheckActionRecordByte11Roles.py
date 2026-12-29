@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from zipfile import ZipFile
+from InspectActionRecordByte11Accesses import byte11_operand
 
 from CheckStationFlightCycle import ROOT, payload
 from CheckControlsArchivedHyperEffect import read_entry
@@ -98,7 +99,7 @@ def check_companion_regions(flow, functions):
                             and item['offset'] <= row['offset'] < item['end_offset'])
             visual = (region['name'], row['address']) in {('Action', 0x6DF4), ('Voxel', 0xEC7A)}
             source = (ROOT / function['path']).read_text(encoding='utf-8')
-            assert ('FVisualEffect.FrameHeight' if visual else 'FActionRecord.Unknown11') in source
+            byte11_operand(row['address'], row['operation'], source)
             accesses.append(dict(region=region['name'], pc=row['address'], operation=row['operation'],
                                  path=function['path'], structure='FVisualEffect' if visual else 'FActionRecord'))
     assert set(counts) == regions
@@ -366,7 +367,7 @@ def main():
         if row['address'] == 0x6DF4:
             assert row['operation'] == 'LD H,(IX+#11)' and 'FVisualEffect.FrameHeight' in source
             continue
-        assert 'FActionRecord.Unknown11' in source
+        byte11_operand(row['address'], row['operation'], source)
         rows.append(dict(pc=row['address'], operation=row['operation'], path=function['path'],
                          role=ROLES[row['address']]))
 

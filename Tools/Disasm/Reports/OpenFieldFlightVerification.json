@@ -1,8 +1,8 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_sha256": "1464781a43ab01604acb1cf0818b0396bc492b16332923c75c88b4cd08156bd8",
-  "selection_sha256": "a8f1095885bfd55f83df19654d97a12c19cc73d43f8f3a42d6d2983096ea8dd9",
+  "source_sha256": "91f5e1e2863ded43cd1493499b1f7ee98c2f8b704cd5876d04e5047c7c74419e",
+  "selection_sha256": "7b4933d518e47cd107578967c713d55f26922b8ddbdf0daa664b7f0928dfbbcb",
   "bytes_by_bank": {
     "2": 816,
     "5": 16,
@@ -19,7 +19,7 @@
       5
     ]
   },
-  "all_fields_in_inventory": 80,
+  "all_fields_in_inventory": 76,
   "interrupts": true,
   "unobserved_proves_unused": false,
   "field_role_implied_by_address": false,
@@ -29,6 +29,16 @@
     {
       "profile": "idle",
       "frames": 256,
+      "boost_radar": {
+        "classes": {
+          "1": 246,
+          "3": 161
+        },
+        "forms": {
+          "1": 401
+        },
+        "debris": []
+      },
       "accesses": 834,
       "mode_control_accesses": 2591,
       "wrong_upper_page_including_control": {
@@ -42,6 +52,24 @@
     {
       "profile": "straight_boost",
       "frames": 64,
+      "boost_radar": {
+        "classes": {
+          "1": 54,
+          "20": 8
+        },
+        "forms": {
+          "1": 49
+        },
+        "debris": [
+          {
+            "frame": 57,
+            "slot": 0,
+            "previous_class": 1,
+            "inherited_11": 66,
+            "radar_skips": 8
+          }
+        ]
+      },
       "accesses": 141,
       "mode_control_accesses": 109,
       "wrong_upper_page_including_control": {
@@ -55,6 +83,100 @@
     {
       "profile": "navigation",
       "frames": 177,
+      "boost_radar": {
+        "classes": {
+          "1": 73,
+          "20": 183,
+          "3": 9,
+          "18": 10
+        },
+        "forms": {
+          "1": 73
+        },
+        "debris": [
+          {
+            "frame": 71,
+            "slot": 0,
+            "previous_class": 1,
+            "inherited_11": 66,
+            "radar_skips": 37,
+            "release": [
+              108,
+              62364
+            ],
+            "skip_once": 119
+          },
+          {
+            "frame": 87,
+            "slot": 2,
+            "previous_class": 0,
+            "inherited_11": 0,
+            "radar_skips": 31,
+            "release": [
+              118,
+              62364
+            ],
+            "skip_once": 119
+          },
+          {
+            "frame": 103,
+            "slot": 3,
+            "previous_class": 0,
+            "inherited_11": 0,
+            "radar_skips": 31,
+            "release": [
+              134,
+              62364
+            ]
+          },
+          {
+            "frame": 119,
+            "slot": 4,
+            "previous_class": 0,
+            "inherited_11": 0,
+            "radar_skips": 32,
+            "release": [
+              151,
+              62364
+            ]
+          },
+          {
+            "frame": 135,
+            "slot": 0,
+            "previous_class": 20,
+            "inherited_11": 66,
+            "radar_skips": 32,
+            "release": [
+              167,
+              62364
+            ],
+            "skip_once": 167,
+            "next_parameter_write": 168
+          },
+          {
+            "frame": 151,
+            "slot": 1,
+            "previous_class": 3,
+            "inherited_11": 66,
+            "radar_skips": 18,
+            "release": [
+              169,
+              61509
+            ]
+          },
+          {
+            "frame": 167,
+            "slot": 2,
+            "previous_class": 20,
+            "inherited_11": 0,
+            "radar_skips": 2,
+            "release": [
+              169,
+              61509
+            ]
+          }
+        ]
+      },
       "accesses": 626,
       "mode_control_accesses": 1146,
       "wrong_upper_page_including_control": {
@@ -1268,8 +1390,8 @@
       }
     },
     {
-      "name": "FObjectGlyphClearPhase.Unknown02",
-      "bytes": 8,
+      "name": "FObjectGlyphClearPhase.StrideWord0",
+      "bytes": 16,
       "different_at_start": 0,
       "read": {
         "count": 0,
@@ -1283,38 +1405,8 @@
       }
     },
     {
-      "name": "FObjectGlyphClearPhase.Unknown03",
-      "bytes": 8,
-      "different_at_start": 0,
-      "read": {
-        "count": 0,
-        "sites": [],
-        "distinct_bytes": 0
-      },
-      "write": {
-        "count": 0,
-        "sites": [],
-        "distinct_bytes": 0
-      }
-    },
-    {
-      "name": "FObjectGlyphClearPhase.Unknown04",
-      "bytes": 8,
-      "different_at_start": 0,
-      "read": {
-        "count": 0,
-        "sites": [],
-        "distinct_bytes": 0
-      },
-      "write": {
-        "count": 0,
-        "sites": [],
-        "distinct_bytes": 0
-      }
-    },
-    {
-      "name": "FObjectGlyphClearPhase.Unknown05",
-      "bytes": 8,
+      "name": "FObjectGlyphClearPhase.StrideWord1",
+      "bytes": 16,
       "different_at_start": 0,
       "read": {
         "count": 0,
@@ -1345,5 +1437,5 @@
   ],
   "read_fields": 2,
   "written_fields": 3,
-  "untouched_fields": 67
+  "untouched_fields": 65
 }

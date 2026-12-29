@@ -31,7 +31,7 @@ Entry:          EX DE, HL
                 LD HL, #0800
                 LD (TextWindow.CursorX), HL
                 ; поиск CR-подписи, только E задаёт число пропускаемых разделителей
-                LD HL, SettingsRowConst.EnvLabels
+                LD HL, EnvLabels.Entry
                 PUSH DE
                 LD A, E
                 CALL Station.PrintAfterCR.Entry

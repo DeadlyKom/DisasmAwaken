@@ -53,6 +53,7 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 LD C, #00
                 LD D, #00
                 ; расчёт P(C00, Coeff11) для выходного Coeff11.
+                assert $ + 1 == ActionPatchedVectorCoeffs.C00
                 LD A, #00
                 SRA A
                 LD L, B
@@ -70,6 +71,9 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 JR NZ, .Last11                                                  ; переход, если бит одной фазы установлен, средний член Coeff11 пропустить
 
                 ; расчёт P(C01, Coeff21) для выходного Coeff11.
+                ; при транспонировании вместе с коэффициентом переносится префикс CB следующей SRA A
+                ; [обмен двухбайтовых пар](../../Docs/ModifiedCode.md#запись-слова-на-границе-команд)
+                assert $ + 1 == ActionPatchSwapState.Pair0B
                 LD A, #00
                 SRA A
                 LD L, C
@@ -93,6 +97,7 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 DEC A
 .Partial11      LD IXH, A
                 ; расчёт P(C02, Coeff31) для выходного Coeff11.
+                assert $ + 1 == ActionPatchSwapState.Pair1B
 .Last11         LD A, #00
                 SRA A
                 LD L, D
@@ -116,6 +121,7 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 DEC A
 .Store11        LD (ActionRenderMatrixState.Coeff11), A
                 ; расчёт P(C10, Coeff11) для выходного Coeff21.
+                assert $ + 1 == ActionPatchSwapState.Pair0A
                 LD A, #00
                 SRA A
                 LD L, B
@@ -133,6 +139,7 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 JR NZ, .Last21                                                  ; переход, если бит одной фазы установлен, средний член Coeff21 пропустить
 
                 ; расчёт P(C11, Coeff21) для выходного Coeff21.
+                assert $ + 1 == ActionPatchedVectorCoeffs.C11
                 LD A, #00
                 SRA A
                 LD L, C
@@ -156,6 +163,7 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 DEC A
 .Partial21      LD IXH, A
                 ; расчёт P(C12, Coeff31) для выходного Coeff21.
+                assert $ + 1 == ActionPatchSwapState.Pair2B
 .Last21         LD A, #00
                 SRA A
                 LD L, D
@@ -179,6 +187,7 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 DEC A
 .Store21        LD (ActionRenderMatrixState.Coeff21), A
                 ; расчёт P(C20, Coeff11) для выходного Coeff31.
+                assert $ + 1 == ActionPatchSwapState.Pair1A
                 LD A, #00
                 SRA A
                 LD L, B
@@ -196,6 +205,7 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 JR NZ, .Last31                                                  ; переход, если бит одной фазы установлен, средний член Coeff31 пропустить
 
                 ; расчёт P(C21, Coeff21) для выходного Coeff31.
+                assert $ + 1 == ActionPatchSwapState.Pair2A
                 LD A, #00
                 SRA A
                 LD L, C
@@ -219,6 +229,7 @@ Entry:          LD H, ActionProjectionClipConst.SquarePage
                 DEC A
 .Partial31      LD IXH, A
                 ; расчёт P(C22, Coeff31) для выходного Coeff31.
+                assert $ + 1 == ActionPatchedVectorCoeffs.C22
 .Last31         LD A, #00
                 SRA A
                 LD L, D

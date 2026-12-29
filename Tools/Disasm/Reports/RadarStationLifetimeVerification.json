@@ -1,0 +1,2083 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_sequences": [
+    {
+      "gate": 2,
+      "handlers": [
+        [
+          30442,
+          30512,
+          30582
+        ],
+        [
+          30512
+        ],
+        [
+          30407,
+          30547
+        ],
+        [
+          30512,
+          30547
+        ],
+        [
+          30512
+        ],
+        [
+          30477,
+          30547
+        ],
+        [
+          30407,
+          30477,
+          30547
+        ],
+        [
+          30407,
+          30582
+        ],
+        [
+          30407,
+          30512,
+          30582
+        ],
+        [
+          30442,
+          30477
+        ],
+        [
+          30442,
+          30582
+        ]
+      ],
+      "repeat_each": 33,
+      "repeat_last": 14,
+      "iterations": 344,
+      "first": [
+        -9197,
+        -5788,
+        17894
+      ],
+      "second": [
+        -27363,
+        -28410,
+        -28290
+      ],
+      "angle_hash": "c7ab055514a6f7b713e6f374f47e0c621e2e2fd71e35c8403c4beee895d7b69b",
+      "matrix": [
+        [
+          18,
+          125,
+          -8
+        ],
+        [
+          -121,
+          -1,
+          -3
+        ],
+        [
+          11,
+          10,
+          127
+        ]
+      ],
+      "radar": {
+        "scanner": {
+          "reads": 9288,
+          "targets": {
+            "0x76a3": 4,
+            "0x76c7": 132,
+            "0x76ea": 80,
+            "0x770d": 99,
+            "0x7730": 165,
+            "0x7753": 132,
+            "0x7776": 113,
+            "0xc0c9": 132
+          },
+          "source_rows": [
+            [
+              253,
+              2
+            ],
+            [
+              254,
+              4
+            ],
+            [
+              191,
+              4
+            ],
+            [
+              191,
+              2
+            ],
+            [
+              127,
+              8
+            ],
+            [
+              127,
+              4
+            ],
+            [
+              253,
+              1
+            ],
+            [
+              127,
+              1
+            ],
+            [
+              127,
+              2
+            ]
+          ],
+          "input_hash": "73b7dfcb1cb0128b2c2fa75b1327feaf019ec6f0f738bd6caa2d2c2a73d75aba"
+        },
+        "rendered_steps": 4991,
+        "positions_hex": "83e081208140828b7e688480",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            26763,
+            128
+          ],
+          [
+            31584,
+            26763,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      },
+      "speeds": [
+        20,
+        12,
+        4,
+        -4,
+        -12
+      ],
+      "products": [
+        -1,
+        0,
+        -11
+      ],
+      "motion_events": [
+        [
+          26899,
+          "read",
+          41226,
+          9
+        ],
+        [
+          26907,
+          "write",
+          41226,
+          8
+        ],
+        [
+          26856,
+          "read",
+          41233,
+          0
+        ],
+        [
+          26859,
+          "read",
+          41234,
+          18
+        ],
+        [
+          26864,
+          "write",
+          41233,
+          0
+        ],
+        [
+          26867,
+          "write",
+          41234,
+          18
+        ]
+      ],
+      "before_dispatch": "00000001000000ffffff080300000001000012feffff0003100083e18120813f00000003000000",
+      "selected": [
+        62847
+      ],
+      "byte11_reads": [
+        62879
+      ],
+      "freed": true,
+      "angles_speed_matrix_and_count_injected": false,
+      "handler_inputs_prepared": true,
+      "keyboard_scanner_executed": true,
+      "braking_scans": [
+        63,
+        64,
+        65,
+        66
+      ],
+      "game_frame_sequence": false
+    },
+    {
+      "gate": 201,
+      "handlers": [
+        [
+          30442,
+          30512,
+          30582
+        ],
+        [
+          30512
+        ],
+        [
+          30407,
+          30547
+        ],
+        [
+          30512,
+          30547
+        ],
+        [
+          30512
+        ],
+        [
+          30477,
+          30547
+        ],
+        [
+          30407,
+          30477,
+          30547
+        ],
+        [
+          30407,
+          30582
+        ],
+        [
+          30407,
+          30512,
+          30582
+        ],
+        [
+          30442,
+          30477
+        ],
+        [
+          30442,
+          30582
+        ]
+      ],
+      "repeat_each": 33,
+      "repeat_last": 14,
+      "iterations": 344,
+      "first": [
+        -9197,
+        -5788,
+        17894
+      ],
+      "second": [
+        -27363,
+        -28410,
+        -28290
+      ],
+      "angle_hash": "c7ab055514a6f7b713e6f374f47e0c621e2e2fd71e35c8403c4beee895d7b69b",
+      "matrix": [
+        [
+          18,
+          125,
+          -8
+        ],
+        [
+          -121,
+          -1,
+          -3
+        ],
+        [
+          11,
+          10,
+          127
+        ]
+      ],
+      "radar": {
+        "scanner": {
+          "reads": 9288,
+          "targets": {
+            "0x76a3": 4,
+            "0x76c7": 132,
+            "0x76ea": 80,
+            "0x770d": 99,
+            "0x7730": 165,
+            "0x7753": 132,
+            "0x7776": 113,
+            "0xc0c9": 132
+          },
+          "source_rows": [
+            [
+              253,
+              2
+            ],
+            [
+              254,
+              4
+            ],
+            [
+              191,
+              4
+            ],
+            [
+              191,
+              2
+            ],
+            [
+              127,
+              8
+            ],
+            [
+              127,
+              4
+            ],
+            [
+              253,
+              1
+            ],
+            [
+              127,
+              1
+            ],
+            [
+              127,
+              2
+            ]
+          ],
+          "input_hash": "73b7dfcb1cb0128b2c2fa75b1327feaf019ec6f0f738bd6caa2d2c2a73d75aba"
+        },
+        "rendered_steps": 4991,
+        "positions_hex": "83e081208140828b7e688480",
+        "count_opcodes": [],
+        "count_writes": [],
+        "reads": [],
+        "writes": [],
+        "A_at_7B66": []
+      },
+      "speeds": [
+        20,
+        12,
+        4,
+        -4,
+        -12
+      ],
+      "products": [
+        -1,
+        0,
+        -11
+      ],
+      "motion_events": [],
+      "before_dispatch": "00000000000000000000090000000000000012ffffff0000100083e08120814000000000000000",
+      "selected": [
+        62750
+      ],
+      "byte11_reads": [],
+      "freed": false,
+      "angles_speed_matrix_and_count_injected": false,
+      "handler_inputs_prepared": true,
+      "keyboard_scanner_executed": true,
+      "braking_scans": [
+        63,
+        64,
+        65,
+        66
+      ],
+      "game_frame_sequence": false
+    }
+  ],
+  "scripts": {
+    "CheckRadarStationLifetime": "8410ac359030068d0dba70a80b8cafc75a9c9010a84733d2284a322ef083e4be",
+    "CheckClass12StateClosure": "92ebceee495550e6fdaf66511a3fed3caa20450a870f498ddbd6d63e4a1ded3d",
+    "CheckActionTailRadarAccess": "e13fc6ec70fea751a1f6a1a3513c9b39bbd0733e8ce6d7bdfcd86e07680eaee9",
+    "CheckSpawnEndRadarPositions": "07e7c42399e83f19448285673a9b708c96439d8db27c8049eb770c0245ca7e9d",
+    "CheckFlightKeyPairs": "cf589f4948566be5e77ac1911ae6eaa370e68641075a905509502c3eea43fca0",
+    "CheckVoxelBasisRotation": "73cf5bff4bd6b11c86e34e98ef8cc7ecaad4bcbd2a455a7ffee2e1939719f008",
+    "CheckActionTextQueueCalls": "0ec41ed3dd784bb5aa92ae175e19a0b8a88e0e00e9e5b66fbaea33e84a189066",
+    "CheckMusic": "617113ab02f416ee0621f7f9cb3836c40ddf2c4c9c8015ec61da7b5303fe2462"
+  },
+  "first_angles": [
+    46,
+    20,
+    255
+  ],
+  "pulse": [
+    193,
+    0,
+    0
+  ],
+  "repetitions": 380,
+  "final_angles": [
+    230,
+    220,
+    0
+  ],
+  "matrix": [
+    [
+      43,
+      74,
+      -112
+    ],
+    [
+      51,
+      -101,
+      -30
+    ],
+    [
+      -111,
+      -7,
+      -59
+    ]
+  ],
+  "objects": [
+    [
+      -14439,
+      -15821,
+      -6781
+    ],
+    [
+      25957,
+      -28322,
+      25337
+    ]
+  ],
+  "profiles": [
+    {
+      "opcode": 2,
+      "keys": [
+        19257,
+        19933
+      ],
+      "radar": {
+        "rendered_steps": 5425,
+        "positions_hex": "82e07f207f40838b80688280",
+        "count_opcodes": [
+          0,
+          127
+        ],
+        "count_writes": [
+          [
+            31144,
+            127
+          ],
+          [
+            31144,
+            127
+          ]
+        ],
+        "reads": [],
+        "writes": [
+          [
+            31584,
+            26763,
+            128
+          ],
+          [
+            31584,
+            26763,
+            128
+          ]
+        ],
+        "A_at_7B66": []
+      },
+      "runs": [
+        {
+          "speed": -20,
+          "products": [
+            17,
+            1,
+            9
+          ],
+          "steps": [
+            4,
+            1,
+            2
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              8
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              255
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              17
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "fffffffcffffffffffff08fefffffffcffff11feffff00fe0f0082dc7f207f3f000000feffffff",
+          "entry": 62847,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": -12,
+          "products": [
+            10,
+            0,
+            5
+          ],
+          "steps": [
+            2,
+            1,
+            1
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              8
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              255
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              17
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "fffffffeffffffffffff08fffffffffeffff11feffff00ff0f0082de7f207f3f000000ffffffff",
+          "entry": 62847,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": -4,
+          "products": [
+            3,
+            0,
+            1
+          ],
+          "steps": [
+            1,
+            1,
+            1
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              8
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              255
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              17
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "ffffffffffffffffffff08ffffffffffffff11feffff00ff0f0082df7f207f3f000000ffffffff",
+          "entry": 62847,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 4,
+          "products": [
+            -3,
+            0,
+            -1
+          ],
+          "steps": [
+            -1,
+            1,
+            -1
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              8
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000001000000ffffff080100000001000012feffff0001100082e17f207f3f00000001000000",
+          "entry": 62847,
+          "byte11_handler_reads": [
+            [
+              62879,
+              0
+            ]
+          ],
+          "released": true,
+          "next_search_checked": true
+        },
+        {
+          "speed": 12,
+          "products": [
+            -10,
+            0,
+            -5
+          ],
+          "steps": [
+            -3,
+            1,
+            -2
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              8
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000003000000ffffff080200000003000012feffff0002100082e37f207f3f00000002000000",
+          "entry": 62847,
+          "byte11_handler_reads": [
+            [
+              62879,
+              0
+            ]
+          ],
+          "released": true,
+          "next_search_checked": true
+        },
+        {
+          "speed": 20,
+          "products": [
+            -17,
+            -1,
+            -9
+          ],
+          "steps": [
+            -5,
+            -1,
+            -3
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "000000050000000100000903000000050000120000000103100082e57f207f4100000003000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 28,
+          "products": [
+            -24,
+            -1,
+            -12
+          ],
+          "steps": [
+            -6,
+            -1,
+            -3
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "000000060000000100000903000000060000120000000103100082e67f207f4100000003000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 36,
+          "products": [
+            -31,
+            -1,
+            -16
+          ],
+          "steps": [
+            -8,
+            -1,
+            -4
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "000000080000000100000904000000080000120000000104100082e87f207f4100000004000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 44,
+          "products": [
+            -38,
+            -2,
+            -20
+          ],
+          "steps": [
+            -10,
+            -1,
+            -5
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "0000000a00000001000009050000000a0000120000000105100082ea7f207f4100000005000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 52,
+          "products": [
+            -45,
+            -2,
+            -23
+          ],
+          "steps": [
+            -12,
+            -1,
+            -6
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "0000000c00000001000009060000000c0000120000000106100082ec7f207f4100000006000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 60,
+          "products": [
+            -52,
+            -3,
+            -27
+          ],
+          "steps": [
+            -13,
+            -1,
+            -7
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "0000000d00000001000009070000000d0000120000000107100082ed7f207f4100000007000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 68,
+          "products": [
+            -58,
+            -3,
+            -31
+          ],
+          "steps": [
+            -15,
+            -1,
+            -8
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "0000000f00000001000009080000000f0000120000000108100082ef7f207f4100000008000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 76,
+          "products": [
+            -65,
+            -4,
+            -35
+          ],
+          "steps": [
+            -17,
+            -1,
+            -9
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "000000110000000100000909000000110000120000000109100082f17f207f4100000009000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 84,
+          "products": [
+            -72,
+            -4,
+            -38
+          ],
+          "steps": [
+            -18,
+            -1,
+            -10
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000012000000010000090a00000012000012000000010a100082f27f207f410000000a000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 92,
+          "products": [
+            -79,
+            -5,
+            -42
+          ],
+          "steps": [
+            -20,
+            -2,
+            -11
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000014000000020000090b00000014000012010000010b100082f47f207f420000000b000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 100,
+          "products": [
+            -86,
+            -5,
+            -46
+          ],
+          "steps": [
+            -22,
+            -2,
+            -12
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000016000000020000090c00000016000012010000010c100082f67f207f420000000c000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 108,
+          "products": [
+            -93,
+            -5,
+            -49
+          ],
+          "steps": [
+            -24,
+            -2,
+            -13
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000018000000020000090d00000018000012010000010d100082f87f207f420000000d000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 116,
+          "products": [
+            -100,
+            -6,
+            -53
+          ],
+          "steps": [
+            -25,
+            -2,
+            -14
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000019000000020000090e00000019000012010000010e100082f97f207f420000000e000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 124,
+          "products": [
+            -107,
+            -6,
+            -57
+          ],
+          "steps": [
+            -27,
+            -2,
+            -15
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "0000001b000000020000090f0000001b000012010000010f100082fb7f207f420000000f000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 132,
+          "products": [
+            -114,
+            -7,
+            -60
+          ],
+          "steps": [
+            -29,
+            -2,
+            -15
+          ],
+          "motion_events": [
+            [
+              26899,
+              "read",
+              41226,
+              9
+            ],
+            [
+              26907,
+              "write",
+              41226,
+              9
+            ],
+            [
+              26856,
+              "read",
+              41233,
+              0
+            ],
+            [
+              26859,
+              "read",
+              41234,
+              18
+            ],
+            [
+              26864,
+              "write",
+              41233,
+              0
+            ],
+            [
+              26867,
+              "write",
+              41234,
+              18
+            ]
+          ],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "0000001d000000020000090f0000001d000012010000010f100082fd7f207f420000000f000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        }
+      ]
+    },
+    {
+      "opcode": 201,
+      "keys": [
+        19257,
+        33280
+      ],
+      "radar": {
+        "rendered_steps": 5425,
+        "positions_hex": "82e07f207f40838b80688280",
+        "count_opcodes": [],
+        "count_writes": [],
+        "reads": [],
+        "writes": [],
+        "A_at_7B66": []
+      },
+      "runs": [
+        {
+          "speed": -20,
+          "products": [
+            17,
+            1,
+            9
+          ],
+          "steps": [
+            4,
+            1,
+            2
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": -12,
+          "products": [
+            10,
+            0,
+            5
+          ],
+          "steps": [
+            2,
+            1,
+            1
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": -4,
+          "products": [
+            3,
+            0,
+            1
+          ],
+          "steps": [
+            1,
+            1,
+            1
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 4,
+          "products": [
+            -3,
+            0,
+            -1
+          ],
+          "steps": [
+            -1,
+            1,
+            -1
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 12,
+          "products": [
+            -10,
+            0,
+            -5
+          ],
+          "steps": [
+            -3,
+            1,
+            -2
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 20,
+          "products": [
+            -17,
+            -1,
+            -9
+          ],
+          "steps": [
+            -5,
+            -1,
+            -3
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 28,
+          "products": [
+            -24,
+            -1,
+            -12
+          ],
+          "steps": [
+            -6,
+            -1,
+            -3
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 36,
+          "products": [
+            -31,
+            -1,
+            -16
+          ],
+          "steps": [
+            -8,
+            -1,
+            -4
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 44,
+          "products": [
+            -38,
+            -2,
+            -20
+          ],
+          "steps": [
+            -10,
+            -1,
+            -5
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 52,
+          "products": [
+            -45,
+            -2,
+            -23
+          ],
+          "steps": [
+            -12,
+            -1,
+            -6
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 60,
+          "products": [
+            -52,
+            -3,
+            -27
+          ],
+          "steps": [
+            -13,
+            -1,
+            -7
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 68,
+          "products": [
+            -58,
+            -3,
+            -31
+          ],
+          "steps": [
+            -15,
+            -1,
+            -8
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 76,
+          "products": [
+            -65,
+            -4,
+            -35
+          ],
+          "steps": [
+            -17,
+            -1,
+            -9
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 84,
+          "products": [
+            -72,
+            -4,
+            -38
+          ],
+          "steps": [
+            -18,
+            -1,
+            -10
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 92,
+          "products": [
+            -79,
+            -5,
+            -42
+          ],
+          "steps": [
+            -20,
+            -2,
+            -11
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 100,
+          "products": [
+            -86,
+            -5,
+            -46
+          ],
+          "steps": [
+            -22,
+            -2,
+            -12
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 108,
+          "products": [
+            -93,
+            -5,
+            -49
+          ],
+          "steps": [
+            -24,
+            -2,
+            -13
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 116,
+          "products": [
+            -100,
+            -6,
+            -53
+          ],
+          "steps": [
+            -25,
+            -2,
+            -14
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 124,
+          "products": [
+            -107,
+            -6,
+            -57
+          ],
+          "steps": [
+            -27,
+            -2,
+            -15
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        },
+        {
+          "speed": 132,
+          "products": [
+            -114,
+            -7,
+            -60
+          ],
+          "steps": [
+            -29,
+            -2,
+            -15
+          ],
+          "motion_events": [],
+          "record_before": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "record_after_motion": "00000000000000000000090000000000000012ffffff0000100082e07f207f4000000000000000",
+          "entry": 62750,
+          "byte11_handler_reads": [],
+          "released": false,
+          "next_search_checked": false
+        }
+      ]
+    }
+  ],
+  "handler_calls": 40,
+  "unmodified_count_operand_by_harness": true,
+  "prepared_input_angles_positions_seed_speed_and_boundaries": true,
+  "uninterrupted_gameplay_proved": false,
+  "IRQ": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

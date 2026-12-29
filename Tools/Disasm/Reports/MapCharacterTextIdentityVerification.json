@@ -594,7 +594,7 @@
   "current_NABONS_bytes": 358,
   "current_first_name_start": 57597,
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+  "source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "constant_HL_prefix_inspection": {
     "method": "constant_only_straight_line_HL_prefixes",
@@ -4821,7 +4821,7 @@
       }
     ],
     "context_preserving_interrupts_required": true,
-    "modified_code_sha256": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+    "modified_code_sha256": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
     "music_loader_original_instructions": [
       {
         "address": 16527,

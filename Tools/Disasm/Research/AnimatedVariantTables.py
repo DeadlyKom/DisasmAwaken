@@ -1,6 +1,6 @@
 """Шесть циклических траекторий и четыре восьмифазных трёхстрочных ресурса."""
 PATHS=((7,0xCA45),(10,0xCA7E),(13,0xCACF),(16,0xCB38),(19,0xCBB9),(22,0xCC52))
-SPRITES=(('Default',0xCD03),('Current',0xCD33),('Stored',0xCD63),('Selected',0xCD93))
+SPRITES=(('Default',0xCD03),('Current',0xCD33),('Route',0xCD63),('Selected',0xCD93))
 RANGES=tuple((address-0xC000,address-0xC000+8*radius+1,'Source/Map/Data/VariantPath'+str(radius)+'.asm') for radius,address in PATHS)+tuple((a-0xC000,a-0xC000+48,'Source/Map/Resources/Variant'+n+'.asm') for n,a in SPRITES)
 
 

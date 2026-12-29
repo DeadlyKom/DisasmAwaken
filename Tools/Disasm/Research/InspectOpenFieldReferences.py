@@ -10,7 +10,7 @@ import re
 
 from AuditConformance import unresolved_structure_annotations
 from CheckArchiveEngineSource import DRIVER as ENGINE_DRIVER, compare_source as compare_engine_source
-from VerifySources import structure_symbols
+from VerifySources import structure_symbols, record_role_offsets
 from SourcePresentation import structure_source_lines
 
 
@@ -442,6 +442,28 @@ def inspect():
         field_in_current_open_remainder=bool(targets),
         source_map_sha256=sha256(map_path.read_bytes()).hexdigest(),
         physical_source_sha256=sha256((ROOT / physical_path).read_bytes()).hexdigest())]
+
+    # контекстное имя поля не должно скрывать чтение или запись в общем физическом байте
+    roles = record_role_offsets(symbols)
+    targets = [i for i,row in enumerate(rows) if (row['structure'],row['field'])==('FActionRecord','Unknown11')]
+    assert len(targets)<=1
+    const_path = ROOT/'Includes/Const/Include.inc'
+    found_roles = set()
+    for number, code, _, modules in modules_and_lines(texts[const_path]):
+        m = re.fullmatch(r'(\w+)\s+equ\s+FActionRecord\.Unknown11',code.strip(),re.I)
+        if not m:
+            continue
+        name = '.'.join((*modules,m[1]))
+        assert name.upper() in roles and name not in found_roles
+        found_roles.add(name)
+        for i in targets:
+            rows[i]['qualified_names'] = sorted([*rows[i]['qualified_names'],name])
+            aliases[name.upper()].add(i)
+        verified_equ_aliases.append(dict(name=name,offset=roles[name.upper()],
+            declaration_path=const_path.relative_to(ROOT).as_posix(),declaration_line=number,
+            physical_field='FActionRecord.Unknown11',structure='FActionRecord',field='Unknown11',
+            scope='role_of_physical_field_by_caller',field_in_current_open_remainder=bool(targets)))
+    assert {name.upper() for name in found_roles}==set(roles)
 
     def referenced(text, modules):
         found = set()

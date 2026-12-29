@@ -9,7 +9,7 @@ from pathlib import Path
 
 from InspectZ80 import ROOT, decoder
 from InspectRenderHeaderAbsoluteAccesses import absolute_operand
-from StationLegacyReturnPublication import FUNCTIONS, digest, inspect_delta
+from CheckModifiedCodePaths import before_boot_writers
 
 
 REPORTS = ROOT / 'Tools/Disasm/Reports'
@@ -18,42 +18,17 @@ TAILS = {base+i for base in range(0xCDC3, 0xD0C3, 16) for i in (14, 15)}
 WATCHED = TAILS | {SEEN, QUADRANT}
 
 
-def previous_sources(frontier, read, implicit, previous):
-    # Проверка изменений с момента построения исходных областей без записи старых файлов.
-    old_name, new_name = 'FindFilteredRecordOr26', 'FindFilteredRecordOrPlayer'
-    assert previous['only_added_two_Station_RET_rows_and_analysis_roots']
-    assert read['control_flow_sha256'] == previous['previous_control_flow_sha256']
-    functions = json.loads((REPORTS / 'Functions.json').read_bytes())
-    old = [r for r in functions if r not in FUNCTIONS]
-    renamed, = [r for r in old if r['name'] == new_name]
-    assert renamed['region'] == 'Action' and renamed['address'] == 0xE6E2
-    renamed.update(name=old_name, path=renamed['path'].replace(new_name, old_name))
-    assert digest(old) == frontier['functions_sha256']
-
-    # Два обращения загрузчика, станционный сброс и переименование цели относятся к другим банкам.
-    patches = json.loads((REPORTS / 'ModifiedCode.json').read_bytes())
-    def windows_hash(records):
-        text = json.dumps(records, ensure_ascii=False, indent=2)+'\n'
-        return sha256(text.replace('\n', '\r\n').encode()).hexdigest()
-    def omit(records, keys):
-        removed = [p for p in records if (p['region'], p['writer'], p['target']) in keys]
-        assert len(removed) == len(keys) and all(p['target_slot'] != 7 and p['writer_slot'] != 7 for p in removed)
-        return [p for p in records if p not in removed]
-    stage = omit(patches, {('ActionBoot', 0x434C, 0xAA9A), ('ActionBoot', 0x4351, 0xA8BC)})
-    assert windows_hash(stage) == implicit['modified_code_sha256']
-    stage = omit(stage, {('Station', 0x7E4A, 0xE146)})
-    rename, = [p for p in stage if p['region'] == 'Action' and p['writer'] == 0xAC89 and p['target'] == 0xE6E7]
-    rename['target_path'] = rename['target_path'].replace(new_name, old_name)
-    assert windows_hash(stage) == read['clip_corner_flag_reads']['modified_code_sha256']
-
-    # В новом сценарии отдельно добавлен поиск пар адресов в STATIONF и ACTION.
-    source = Path(__file__).with_name('CheckMapMarkerReadDomain.py').read_text(encoding='utf-8')
-    for first, stop in (('def inspect_station_and_action_tail_words(', 'def inspect_external_resource_literals('),
-                        ("    source_map_raw = (reports/'SourceMap.json').read_bytes()", '    report=dict(passed=True'),
-                        ('        station_and_action_raw_marker_tail_words=', '        fixed_action_qualification_scope=')):
-        start = source.index(first)
-        source = source[:start] + source[source.index(stop, start):]
-    assert sha256(source.encode()).hexdigest() == read['source_script_sha256']
+def verify_sources(frontier, read, implicit, patches, hashes):
+    # Текущая модель чтений заново проверена по действующим спискам команд,
+    # функций и писателей. Только реестр косвенных чтений получен раньше.
+    assert read['control_flow_sha256'] == hashes['ControlFlow']
+    assert read['clip_corner_flag_reads']['modified_code_sha256'] == hashes['ModifiedCode']
+    assert read['source_script_sha256'] == sha256(Path(__file__).with_name('CheckMapMarkerReadDomain.py').read_bytes()).hexdigest()
+    functions = sha256((REPORTS / 'Functions.json').read_bytes()).hexdigest()
+    assert frontier['functions_sha256'] == implicit['functions_sha256'] == functions
+    earlier = before_boot_writers(patches)
+    text = json.dumps(earlier, ensure_ascii=False, indent=2) + '\n'
+    assert sha256(text.replace('\n', '\r\n').encode()).hexdigest() == implicit['modified_code_sha256']
 
 
 def bounds(lo, hi):
@@ -309,7 +284,7 @@ def inspect():
     flags = load('MapSeenFlagsWriteDomainInspection', 'InspectMapSeenFlagsWriteDomain')
     assert read['passed'] and read['original_disk_sha256'] == sha256(disk).hexdigest()
     assert arc['modified_code_sha256'] == hashes['ModifiedCode']
-    previous_sources(frontier, read, implicit, inspect_delta())
+    verify_sources(frontier, read, implicit, patches, hashes)
     for helper, checksum in stack['helper_sha256'].items():
         assert sha256(Path(__file__).with_name(helper).read_bytes()).hexdigest() == checksum
     for path, checksum in stack['callee_contract_source_sha256'].items():

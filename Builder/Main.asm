@@ -99,6 +99,7 @@
                 ; сборка исходных секторов записи 17
                 ORG 0
                 include "../Source/Files/17_ACTION.inc"
+                include "StateTransfer.inc"
                 assert $ == #A000
                 SAVETRD "Awakenv02.trd", "S17.C", 0, 40960
 

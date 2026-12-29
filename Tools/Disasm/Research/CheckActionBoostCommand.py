@@ -10,11 +10,59 @@ from ActionRandomStreamLayout import STREAMS
 from CheckActionPatchedVector import COEFFICIENTS
 
 
+def check_boost_inputs(flat):
+    """Сверка литералов и смещений перенесённого ACTION с исходным образом."""
+    import re
+    from hashlib import sha256
+    from ActionBoostCommandFacts import BOOST_INPUTS, name_boost_instruction
+    base = ROOT/'Tools/Disasm'
+    image = (base/'Disk/original.trd').read_bytes()
+    manifest = json.loads((base/'Disk/Manifest.json').read_bytes())
+    assert sha256(image).hexdigest() == manifest['sha256']
+    entry, = (r for r in manifest['entries'] if r['slot'] == 17)
+    action, = (r for r in json.loads((base/'Reports/ControlFlow.json').read_bytes()) if r['name']=='Action')
+    constants = (ROOT/'Includes/Const/Include.inc').read_text('utf8')
+    values = {}
+    for group in ('ActionBoostConst', 'ActionFreeFlightConst', 'ActionReuseConst'):
+        part = constants.split('module '+group+'\n')[1].split('endmodule')[0]
+        for name, value in re.findall(r'^(\w+) +equ +#([0-9A-Fa-f]+) ', part, re.M):
+            values[group+'.'+name] = int(value,16)
+    done = set()
+    for start, end, name in ((0x74A3, 0x74FB, 'RequestBoost'), (0x7504, 0x754C, 'AdvanceBoost')):
+        text = (ROOT/'Source/Action'/(name+'.asm')).read_text('utf8')
+        commands = [s for line in text.splitlines()
+                    if (s := line.split(';')[0].strip()) and not s.lower().startswith(('module ', 'endmodule'))]
+        instructions = [r for r in action['instructions'] if start <= r['address'] < end]
+        cursor = start
+        for row, command in zip(instructions, commands, strict=True):
+            pc = row['address']
+            raw = bytes.fromhex(row['hex'])
+            assert cursor == pc == 0x5DC3 + row['offset'] and row['slot'] == 17
+            offset = entry['offset'] + row['offset']
+            cursor += len(raw)
+            assert image[offset:offset+len(raw)] == raw == bytes(flat[pc:cursor])
+            if pc in BOOST_INPUTS:
+                op = row['operation'].replace(',', ', ')
+                mapped = name_boost_instruction(pc, op)
+                assert mapped != op and command.endswith(mapped), (pc, command, mapped)
+                assert int.from_bytes(raw[1:], 'little') == values[mapped.split()[-1]]
+                done.add(pc)
+        assert cursor == end
+    assert len(done) == 18 and done == BOOST_INPUTS.keys()
+    # Во всех обычных слотах изменение L сохраняет номер страницы каждой компоненты.
+    for slot in range(25):
+        high = 0xA101 + 64 * slot
+        assert high + values['ActionBoostConst.HighToClass'] == 0xA112 + 64 * slot < (high | 255)
+        assert high + 4 - values['ActionBoostConst.HighSpan'] == high
+    return len(done)
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--quick',action='store_true');args=parser.parse_args()
     flat=flat_action();baseline=[bytearray([160+i]*16384) for i in range(8)]
     baseline[5]=bytearray(flat[0x4000:0x8000]);baseline[2]=bytearray(flat[0x8000:0xC000]);baseline[0]=bytearray(flat[0xC000:])
     memory=RecordedBanks(banks=[bytearray(b) for b in baseline],out7ffd=16);simulator=Simulator(memory);counts=Counter();paths=Counter();depth=0
+    named_inputs = check_boost_inputs(flat)
     seed=next(p for n,_,p in STREAMS if n==8)
     def check(preferred=1,fallback=0,highs=(48,48,48),code=1,opcode=58,fast=0,slow=0,rotation=17,second=136,word=136,current=0,free=True):
         nonlocal depth
@@ -70,7 +118,7 @@ def main():
             for high in range(256):
                 values=[0,0,0];values[axis]=high;check(highs=tuple(values))
         for word in (0,1,0x0F78,0x0F80,0x0FF8,0x1000,0x7FF8,0x8000,0xFFFF):check(word=word,rotation=1,second=1)
-    result=dict(passed=True,total_cases=counts['cases'],paths=dict(paths),quick_scope=args.quick,
+    result=dict(passed=True,named_operands=named_inputs,total_cases=counts['cases'],paths=dict(paths),quick_scope=args.quick,
         all_preferred_fallback_pairs=not args.quick,all_fast_counter_and_three_bit_slow_pairs=not args.quick,
         all_high_bytes_each_axis=not args.quick,all_opcode_class_rotation_bytes=not args.quick,
         real_release_search_spawn_random_transform_and_sixteen_gauge_calls_executed=True,

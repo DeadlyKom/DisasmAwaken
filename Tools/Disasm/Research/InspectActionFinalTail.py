@@ -54,8 +54,12 @@ def main():
     assert original == bytes(action[TAIL.start:TAIL.stop]) == bytes(32)
     source_map_bytes = (reports / 'SourceMap.json').read_bytes()
     source_map = json.loads(source_map_bytes)
-    resource = next(row for row in source_map if row['slot'] == 17 and row['offset'] == 0x9FE0)
-    assert resource['length'] == 32
+    # Последние 32 байта образуют верхний участок DEC (HL) сразу за словом PolygonScratch.
+    resource, = (row for row in source_map if row['slot'] == 17 and row['offset'] == 0x9FE0)
+    assert resource['length'] == len(TAIL) and resource['kind'] == 'binary_resource'
+    assert resource['format'] == 'INITIAL_ACTION_VERTEX_DECREMENT'
+    assert resource['path'] == 'Source/Action/Resources/InitialVertexDecrementHigh.bin'
+    assert resource['sha256'] == sha256(original).hexdigest()
     assert (ROOT / resource['path']).read_bytes() == original
     flow_bytes = (reports / 'ControlFlow.json').read_bytes()
     flow = json.loads(flow_bytes)
@@ -103,7 +107,7 @@ def main():
                   source_map_sha256=sha256(source_map_bytes).hexdigest(),
                   control_flow_sha256=sha256(flow_bytes).hexdigest(),
                   bank=0, cpu_start=TAIL.start, file_offset=0x9FE0, length=32,
-                  resource=resource['path'], resource_sha256=sha256(original).hexdigest(),
+                  resource=resource['path'], resource_format=resource['format'], resource_sha256=sha256(original).hexdigest(),
                   registered_instructions=registered, fresh_rom_irq_checks=irq,
                   historical_trace_evidence=traces, zero_fill_is_not_usage_evidence=True,
                   synthetic_cross_boundary_word_candidate_detected=True,

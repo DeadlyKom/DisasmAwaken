@@ -139,4 +139,5 @@ def name_operands(region,function_address,operation):
         operation=operation.replace('#'+format(address,'04X'),'@Action.'+name+'.Entry')
     for index,address in enumerate((0xAF48,0xAF56,0xAF69)):
         operation=operation.replace('(#'+format(address,'04X')+')','(@ActionPatchedVectorState.Input'+str(index)+')')
+    operation=operation.replace('BIT 2, (IX + @FActionRecord.ReuseByte)','BIT @ActionReuseConst.SpawnBlockBit, (IX + @FActionRecord.ReuseByte)')
     return operation.replace('#EF50','@ActionObjectStateHandlers.State00')

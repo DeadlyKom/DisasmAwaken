@@ -30,9 +30,12 @@
                 ; -----------------------------------------
                 ; очистка атрибутов до переноса станционного загрузчика.
                 ; начальный ноль распространяется перекрывающимся LDIR по всем 768 знакоместам.
-Entry:          LD HL, #5800
-                LD DE, #5801
-                LD BC, #02FF
+Entry:          LD HL, ScreenUpdateConst.BaseAttributes
+                LD DE, ScreenUpdateConst.BaseAttributes + 1
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
+                ; после переноса StartStation запишет поверх кода адрес первой точки второго списка
+                ; [границы записи по #6309](../../Docs/ModifiedCode.md#запись-слова-на-границе-команд)
+                assert $ == SecondaryPointState.Cursor
                 LD (HL), L
                 LDIR
                 ; -----------------------------------------

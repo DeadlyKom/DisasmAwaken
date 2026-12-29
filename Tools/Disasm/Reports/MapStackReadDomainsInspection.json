@@ -8,7 +8,7 @@
     "InspectMapImplicitReadFrontier.py": "7eea7c6312575a37289be13788b8ea0d5300d700850a06447a082fd2f9787a5e",
     "InspectMapArcStackDomain.py": "e5e39ffee8a56ae5f8205c91dbd519dd00917b5e2c6d6e325c0db32b9108f5ec",
     "InspectMapSectorStackDomain.py": "8a4b61d9e43b0658225fff0895e8522bd889d5347e0e83bcb733f735c7f308c6",
-    "MarkerSpriteTables.py": "753d6dab5e897a815e41d97e210419cc8c6cf328e3ef2b7bc5a9a075e1340fb3"
+    "MarkerSpriteTables.py": "99148df2b3255ad2d0ca9af9a2a8492ff4ab931e64bd5c3c1a5f8488728b9032"
   },
   "original_implicit_read_positions": 261,
   "symbolic_profiles": [
@@ -40738,7 +40738,7 @@
   "no_OUT_in_successful_combined_profiles": true,
   "callee_contract_source_sha256": {
     "Source/Map/BuildVisibleMapPoints.asm": "fa72571e5c26fb32a75b818633e1469b29e96eca08f765c699f2318d91e2598b",
-    "Source/Station/DrawGlyph.asm": "06ea3497d86a418c9b90d7b0895f85b45a64dedf4716448858bfbe8528a417ba",
+    "Source/Station/DrawGlyph.asm": "7c88b23ce8a7096149c971d8faf735abb826acbab7015752b5307c3efc22587b",
     "Source/Station/StepSignatureKey.asm": "052a6f8a6177bfb9d28fe81fdb1e50f1d4d7ab9fb128ee8c9c3ededa9c705ac5",
     "Source/Station/PrintWord.asm": "87730efaf5f0c33f4fc9fe31a0f532dc364f24a0524e0ca22c25e3ac8ee1a5d1"
   },

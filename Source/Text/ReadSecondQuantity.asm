@@ -36,10 +36,10 @@
                 ; -----------------------------------------
                 ; установка числа двух свойств s и n второго набора
 Entry:          EXX
-                LD B, #02
+                LD B, ScriptConst.SkimStockCount
                 EXX
                 ; выбор адреса за одной записью до свойств второго набора
-                LD DE, #C9F2
+                LD DE, ScriptTokens.SkimmerStock.Threshold - FScriptToken
                 ; получение вторичного индекса суммой исходных компонент
                 CALL Text.SumSecondaryIndex.Entry
                 ; выбор прямого чтения количества второго набора

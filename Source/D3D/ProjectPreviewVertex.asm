@@ -564,6 +564,7 @@ SecondCentre:   LD DE, #0000
                 ; обновление адреса повторной записи прежнего слова
                 LD (PreviewPerspectiveState.PreserveTarget), HL
                 ; чтение подготовленного второго результата перед упаковкой
+                assert $ + 1 == PreviewPerspectiveState.SecondOutput
                 LD HL, #0000
                 ; запись второго результата по входному SP-4
                 PUSH HL
@@ -572,6 +573,7 @@ SecondCentre:   LD DE, #0000
                 ADD HL, SP
                 LD SP, HL
                 ; повторная запись прежнего слова по входному SP-6, сохраняется исходное поведение
+                assert $ + 2 == PreviewPerspectiveState.PreserveTarget
                 LD (#0000), BC
                 ; восстановление сохранённых BC, DE и непрямого продолжения HL
                 EXX

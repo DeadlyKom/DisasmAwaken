@@ -3,7 +3,7 @@
   "inputs_sha256": {
     "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
     "Functions": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
-    "ModifiedCode": "059fa879cbd90187f0ab7b140f3c893348f93d864b260b8c4597305949fc69c4",
+    "ModifiedCode": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
     "PreviewReadSitesInspection": "784a0fe155777d8a8a8e4b8331fc8ade67b83e2afbfc4e6b4b133574c8b0aaeb",
     "PreviewFlagReadDomainsInspection": "f95389051aa5adc8edfbfbd4719afd16ef2e5d9b32f51b63043c64768127cd37",
     "PreviewFillModeDomainInspection": "c31929435c460bff22635677db588b50a504cd59f156980ba44ebfdf9bbea5fe",
@@ -11,6 +11,54 @@
   },
   "previous_modified_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
   "changed_writers": [
+    [
+      16399,
+      40568
+    ],
+    [
+      16820,
+      40102
+    ],
+    [
+      16875,
+      26319
+    ],
+    [
+      16880,
+      26321
+    ],
+    [
+      16885,
+      25857
+    ],
+    [
+      16890,
+      26317
+    ],
+    [
+      16896,
+      25936
+    ],
+    [
+      16902,
+      25779
+    ],
+    [
+      16922,
+      26169
+    ],
+    [
+      16955,
+      26024
+    ],
+    [
+      16959,
+      40106
+    ],
+    [
+      17062,
+      39778
+    ],
     [
       17228,
       43674
@@ -99,7 +147,7 @@
     }
   },
   "passed": true,
-  "producer_sha256": "3f63207a05c0afc27ac4ee9ed66b4029ce53828c4911e7caa111fcf2383574b5",
+  "producer_sha256": "82a1a0747395ef536bc63b02040d8972b197680444c1c74226b432bcfcd65f10",
   "original_D3D_instructions": 4086,
   "original_primitive_sources": 219,
   "incoming_header_states": 3,

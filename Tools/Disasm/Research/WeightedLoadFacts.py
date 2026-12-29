@@ -80,6 +80,23 @@ COMMENTS={
  0xC8FE:(['расчёт окончательной байтовой суммы с дополнительным слагаемым'],None)}
 
 
+# У двух команд LD A, #1E одинаковый размер, но разные физические таблицы.
+ROW_OPERANDS = {
+    0xC4FD: ('LD B, #1E', 'LD B, WeightedLoadConst.EquipmentRows'),
+    0xC5A4: ('LD B, #0E', 'LD B, WeightedLoadConst.SecondRows'),
+    0xC87A: ('LD A, #1E', 'LD A, WeightedLoadConst.CargoRows'),
+    0xC880: ('AND #7F', 'AND TradeTableConst.QuantityMask'),
+    0xC899: ('AND #0F', 'AND WeightedLoadConst.ScaledMask'),
+    0xC8AD: ('LD A, #1E', 'LD A, WeightedLoadConst.EquipmentRows'),
+    0xC8CF: ('LD A, #0E', 'LD A, WeightedLoadConst.SecondRows'),
+}
+
+
+def name_table_operand(pc, operation):
+    binding = ROW_OPERANDS.get(pc)
+    return binding[1] if binding and binding[0] == operation else operation
+
+
 def name_operands(region,address,operation):
  if region!='Text' or address!=0xC86F:return operation
  operation=operation.replace('#94FA','@StationCargoScale.Row00.Code')

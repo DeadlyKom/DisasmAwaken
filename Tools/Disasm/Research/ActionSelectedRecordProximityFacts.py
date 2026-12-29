@@ -54,7 +54,7 @@ CONTRACTS={('Action',0xF04A):(
      'это исходный адрес State0D, проверяется только полный старший байт доступности 80, младший байт в первой проверке не читается',
      'сравнение класса не является проверкой битовой маски, индекс 00..FF не ограничивается принадлежностью физическому исходному массиву',
      'при IY=IX сначала сбрасывается бит 2, затем тот же ReuseByte получает FF, последнее значение FF сохранено',
-     'бит 2 имеет маску 04, его полная игровая роль среди других применений ReuseByte не объявляется установленной',
+     'при IY<>IX сброс SpawnBlockBit снова допускает запрос класса 9 и проверку создания груза в State05 у класса 8',
      '1024 сценария проверили все 256 индексов, четыре профиля, самовыбор, оба резервных результата и обе ветви расстояния',
      'за исходным массивом тест сохраняет оригинальные байты цели, включая находящийся там исполняемый код',
      'все возможные данные записей, аппаратные IRQ, точные T, сборка и нативная игра не проверялись',
@@ -84,12 +84,7 @@ COMMENTS={
     0xF06F:(['Подвод двух фазовых кодов текущей записи через настоящую цепочку геометрии и шага.'],None),
     0xF072:(['Передача общему подготовителю смещений с исходным внешним CPU-стеком.'],None),
 }
-INCLUDE_BLOCKS=(('Includes/Const/Include.inc','module ActionSelectedRecordProximityConst','''
-                ; Номер точно сбрасываемого разряда, другие значения ReuseByte сохраняются
-                module ActionSelectedRecordProximityConst
-ClearedReuseBit equ #02                                                         ; бит с маской 04, полный игровой смысл разряда ещё не установлен
-                endmodule
-'''),)
+INCLUDE_BLOCKS=()
 
 
 def name_operands(region,function_address,operation):
@@ -103,7 +98,7 @@ def name_operands(region,function_address,operation):
             .replace('JP NZ, #E97C','JP NZ, @Action.SelectClass8ForRecord.Entry')
             .replace('CALL #EAE9','CALL @Action.MaxRecordDeltaHigh.Entry')
             .replace('CP #02','CP @ActionClass18ProximityConst.NearLimit')
-            .replace('RES 2,','RES @ActionSelectedRecordProximityConst.ClearedReuseBit,')
+            .replace('RES 2,','RES @ActionReuseConst.SpawnBlockBit,')
             .replace('JP #F394','JP @Action.MarkRecordForReuse.Entry')
             .replace('CALL #F36B','CALL @Action.StepCodesTowardRecord.Entry')
             .replace('JP #F0F8','JP @Action.PrepareObjectOffsetTransform.Entry'))

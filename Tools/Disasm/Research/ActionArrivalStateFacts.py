@@ -2,7 +2,7 @@
 FUNCTIONS={0xF57F:('ApproachTargetRecordAndResolve','Сближение с выбранной записью, обновление связи и завершение через большой эффект')}
 LOCAL={0xF5AD:'EffectCurrent',0xF5B4:'Approach',0xF61B:'Reached',0xF62C:'MarkArrival',0xF655:'ScoreTarget',0xF65E:'EffectTarget'}
 STATE_MODULE='ActionArrivalState'
-STATE_FIELDS=(('RankScore',0x9BCE,'очки ранга за уничтожение целей классов 0, 5, 6 или 7 при ненулевом Unknown11'),)
+STATE_FIELDS=(('RankScore',0x9BCE,'очки ранга за уничтожение целей классов 0, 5, 6 или 7 при ненулевом PlayerMissile'),)
 MODIFIED_WRITERS=((0xF611,0xE5B0,0xE5AF,2),(0xF614,0xE5CF,0xE5CE,2),(0xF617,0xE5EA,0xE5E9,2))
 CONTRACTS={('Action',0xF57F):(
     ['HL, DE, BC и AF числовых аргументов не задают, IX указывает текущую FActionRecord',
@@ -11,12 +11,12 @@ CONTRACTS={('Action',0xF57F):(
      'OBJECT3D банка 4, эффект банка 3, Controls банка 1 и исходные списки игровых и эффектных записей доступны',
      'ROM выбрана по фактическому paging, код в общей RAM и ACTION доступны, до 18 дополнительных байтов CPU-стека доступны, IRQ исключены'],
     ['до проверки активности цели у неё устанавливается бит 1 LinkFlags, LinkOverride получает текущий Phase0OrLink, LinkedIndex индекс текущего IX',
-     'при Component0.High цели=80 ненулевой Unknown11 пытается поставить текст F248 в очередь Controls, затем большой эффект выполняется на текущем IX',
+     'при Component0.High цели=80 ненулевой PlayerMissile пытается поставить текст F248 в очередь Controls, затем большой эффект выполняется на текущем IX',
      'при доступной цели три Components приближаются настоящим ApproachWordAndAccumulate с общим OR-накопителем в C\'',
      'первая и вторая рассчитанные Components записываются сразу, третья только при ненулевом накопителе остаточных старших байтов',
      'на дальнем пути все три результата сохранены, фазы увеличены на 1, 2 и 3, Base0/1/2 UpdateRecordComponents обнулены, затем внешний RET',
      'на ближнем пути третья рассчитанная компонента не сохраняется, при StateCode цели, отличном от FF, текущая запись помечается для повторного использования',
-     'затем у цели устанавливается бит 2 LinkFlags, ненулевой Unknown11 вызывает очередь текста F293',
+     'затем у цели устанавливается бит 2 LinkFlags, ненулевой PlayerMissile вызывает очередь текста F293',
      'только при таком уведомлении и полном классе цели 0, 5, 6 или 7 RankScore увеличивается на один по модулю 65536',
      'ближний путь вызывает большой эффект на выбранной цели с сохранением исходного IX, потерянный путь на текущей записи',
      "на дальнем пути HL=0, DE адрес цели, BC её третья компонента, A=C' общий накопитель, F от последнего INC OffsetPhase2, остальные альтернативные пары и AF' сохраняются",
@@ -35,8 +35,8 @@ COMMENTS={
     0xF585:(['Обновление флага ракетной атаки, LinkOverride и LinkedIndex цели до проверки её активности.'],None),
     0xF595:(['Проверка полного старшего байта первой компоненты цели, C уже содержит младший байт.'],None),
     0xF59D:([],'переход, если Component0.High цели не равен 80, начать три шага сближения'),
-    0xF59F:(['Проверка ненулевого Unknown11 для уведомления о потерянной цели.'],None),
-    0xF5A3:([],'переход, если Unknown11 равен нулю, пропустить очередь потерянной цели'),
+    0xF59F:(['Проверка ненулевого PlayerMissile для уведомления о потерянной цели.'],None),
+    0xF5A3:([],'переход, если PlayerMissile равен нулю, пропустить очередь потерянной цели'),
     0xF5A5:(['Создание запроса текста F248 в очереди банка 1 с сохранением DE, приём не гарантирован.'],None),
     0xF5AD:(['Выбор текущего IX для большого эффекта при недоступной цели.'],None),
     0xF5B4:(['Подготовка первой базовой компоненты и очистка только альтернативного накопителя C\'.'],None),
@@ -52,8 +52,8 @@ COMMENTS={
     0xF627:([],'переход, если StateCode цели равен FF, не освобождать текущую запись'),
     0xF629:(['Обновление текущей записи до кода доступности 8000 с однократным FF-пропуском повторного поиска.'],None),
     0xF62C:(['Обновление флага ракетного поражения цели после достижения ближней области.'],None),
-    0xF630:(['Проверка Unknown11 перед уведомлением и отдельным учётом выбранных полных классов.'],None),
-    0xF634:([],'переход, если Unknown11 равен нулю, пропустить уведомление и счётчик'),
+    0xF630:(['Проверка PlayerMissile перед уведомлением и отдельным учётом выбранных полных классов.'],None),
+    0xF634:([],'переход, если PlayerMissile равен нулю, пропустить уведомление и счётчик'),
     0xF636:(['Постановка сообщения об уничтожении цели в очередь Controls банка 1.'],None),
     0xF63E:(['Проверка полного класса цели для увеличения RankScore независимо от принятия текста.'],None),
     0xF643:([],'переход, если полный ClassCode цели равен 0, начислить очко ранга'),
@@ -72,7 +72,6 @@ INCLUDE_BLOCKS=(('Includes/Const/Include.inc','module ActionArrivalConst','''
 RocketAttackBit equ #01                                                         ; бит 1 LinkFlags, ракетная атака цели, устанавливается до проверки активности
 RocketHitBit    equ #02                                                         ; бит 2 LinkFlags, ракетное поражение цели в ближней области State08
 MissingText     equ #F248                                                       ; адрес текста Controls банка 1, не адрес кода ACTION
-StateOffset     equ #0A                                                         ; смещение StateCode внутри обычной записи, младший байт базы кратен 40
                 endmodule
 '''),)
 
@@ -93,7 +92,7 @@ def name_operands(region,function_address,operation):
             .replace('LD DE, #F248','LD DE, @ActionArrivalConst.MissingText')
             .replace('LD DE, #F293','LD DE, @ControlsFlightText.TargetDestroyed')
             .replace('SET 1,','SET @ActionArrivalConst.RocketAttackBit,').replace('SET 2,','SET @ActionArrivalConst.RocketHitBit,')
-            .replace('OR #0A','OR @ActionArrivalConst.StateOffset').replace('CP #80','CP @ActionReuseConst.ReusableHigh'))
+            .replace('OR #0A','OR @FActionRecord.StateCode').replace('CP #80','CP @ActionReuseConst.ReusableHigh'))
 
 
 def qualify_mutations(records,flow,functions,pieces):

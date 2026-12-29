@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "1418da49829b3e695d351e59fdec0e7c87754d756519493d778b0040fc1bbf5a",
+  "instructions_checked": 226,
+  "search_cases": 2048,
+  "search": [
+    {
+      "call": 24812,
+      "stop_before": 24838,
+      "equal_inputs": 255,
+      "selected_if_FF": 41280,
+      "normal_instructions": 26,
+      "skipped_instructions": 37
+    },
+    {
+      "call": 24957,
+      "stop_before": 60437,
+      "equal_inputs": 255,
+      "selected_if_FF": 41280,
+      "normal_instructions": 32,
+      "skipped_instructions": 43
+    },
+    {
+      "call": 25667,
+      "stop_before": 25753,
+      "equal_inputs": 255,
+      "selected_if_FF": 41280,
+      "normal_instructions": 45,
+      "skipped_instructions": 56
+    },
+    {
+      "call": 30881,
+      "stop_before": 30897,
+      "equal_inputs": 255,
+      "selected_if_FF": 41280,
+      "normal_instructions": 24,
+      "skipped_instructions": 35
+    },
+    {
+      "call": 31180,
+      "stop_before": 60437,
+      "equal_inputs": 255,
+      "selected_if_FF": 41280,
+      "normal_instructions": 34,
+      "skipped_instructions": 45
+    },
+    {
+      "call": 31599,
+      "stop_before": 60437,
+      "equal_inputs": 255,
+      "selected_if_FF": 41280,
+      "normal_instructions": 35,
+      "skipped_instructions": 46
+    },
+    {
+      "call": 59525,
+      "stop_before": 59082,
+      "equal_inputs": 255,
+      "selected_if_FF": 41280,
+      "normal_instructions": 21,
+      "skipped_instructions": 32
+    },
+    {
+      "call": 62459,
+      "stop_before": 59059,
+      "equal_inputs": 255,
+      "selected_if_FF": 41280,
+      "normal_instructions": 24,
+      "skipped_instructions": 35
+    }
+  ],
+  "cargo_cases": 2048,
+  "cargo": [
+    {
+      "call": 61883,
+      "parent_class": 0,
+      "full_pool": false,
+      "equal_groups": 32,
+      "inputs_in_group": 8,
+      "stop_before": 45134
+    },
+    {
+      "call": 61883,
+      "parent_class": 0,
+      "full_pool": true,
+      "equal_groups": 32,
+      "inputs_in_group": 8,
+      "stop_before": 45134
+    },
+    {
+      "call": 61883,
+      "parent_class": 8,
+      "full_pool": false,
+      "equal_groups": 32,
+      "inputs_in_group": 8,
+      "stop_before": 45134
+    },
+    {
+      "call": 61883,
+      "parent_class": 8,
+      "full_pool": true,
+      "equal_groups": 32,
+      "inputs_in_group": 8,
+      "stop_before": 45134
+    },
+    {
+      "call": 62210,
+      "parent_class": 0,
+      "full_pool": false,
+      "equal_groups": 32,
+      "inputs_in_group": 8,
+      "stop_before": 45134
+    },
+    {
+      "call": 62210,
+      "parent_class": 0,
+      "full_pool": true,
+      "equal_groups": 32,
+      "inputs_in_group": 8,
+      "stop_before": 45134
+    },
+    {
+      "call": 62210,
+      "parent_class": 8,
+      "full_pool": false,
+      "equal_groups": 32,
+      "inputs_in_group": 8,
+      "stop_before": 45134
+    },
+    {
+      "call": 62210,
+      "parent_class": 8,
+      "full_pool": true,
+      "equal_groups": 32,
+      "inputs_in_group": 8,
+      "stop_before": 45134
+    }
+  ],
+  "cargo_original_C_verified_at_load_return_and_before_replacement": true,
+  "cargo_comparison_excludes_only_mask_E0_at_A198": true,
+  "equal_registers_and_paths_within_groups": true,
+  "all_eight_banks_compared": true,
+  "begins_at_calls": true,
+  "arbitrary_parent_and_pool_states": false,
+  "natural_scene_proved": false,
+  "all_indirect_uses_checked": false,
+  "interrupts_delivered": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

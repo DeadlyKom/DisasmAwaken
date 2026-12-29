@@ -21,7 +21,7 @@
                 ;   на конечной границе HL=41E1, DE=9D9E, BC=0, AF=0044, IFF=0, IX и IY сохраняют возвращённые TR-DOS значения
                 ;   I, IM, альтернативные регистры и paging после дискового вызова не устанавливаются повторно и зависят от внешнего возврата
                 ; Corrupt:
-                ;   HL, DE, BC, AF, IY до TR-DOS, SP, I, IM, IFF, R, 481 байт буфера и состояния, ключ запроса, системный байт диска, четыре байта состояния и paging до вызова, прочие эффекты внешнего TR-DOS
+                ;   HL, DE, BC, AF, IY до TR-DOS, SP, I, IM, IFF, R, 481 байт буфера и состояния, ключ запроса, флаг чтения CODE, четыре байта состояния и paging до вызова, прочие эффекты внешнего TR-DOS
                 ; Note:
                 ;   адрес 6000 здесь относится к свежезагруженному ACTION, это не QueueNumberBank1 перенесённого ядра
                 ;   исходная длина сохранения равна 01E1, она не расширена до 0200 по аналогии с другими переходами
@@ -36,33 +36,34 @@ Entry:          DI
                 IM 1
                 LD A, #3F
                 LD I, A
-                LD IY, #5C3A
+                LD IY, LoaderConst.SystemIY
                 ; выбор банка 0 с теневым экраном перед обращением к TR-DOS.
                 LD A, #18
                 LD BC, Hardware.PagingPort
                 OUT (C), A
                 ; сохранение ровно 481 байта текущего состояния в существующий буфер 4000.
                 LD SP, #5000
-                LD HL, #9BBD
-                LD DE, #4000
+                LD HL, ActionFlightCounter.Value
+                LD DE, ScreenUpdateConst.BaseScreen
                 LD BC, ActionHyperReloadConst.StateLength
                 LDIR
                 ; копирование физического девятибайтового ключа ACTION с типом C в системный ключ TR-DOS.
                 LD HL, ActionHyperReloadFileKey.Action.Name
-                LD DE, #5CDD
+                LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
-                ; выбор нулевого диска, байт 5CF9 обнуляется до вызова файловой службы.
+                ; выбор прямого чтения CODE перед вызовом TrDos.LoadFile
                 XOR A
-                LD (#5CF9), A
+                ; [ветвь чтения CODE](../../Docs/ActionNewsOrdersAndJumpCost.md#режим-чтения-code)
+                LD (TrDosState.LoadMode), A
                 ; запрос файловой операции 0E, после CALL код ошибки и Carry исходно не проверяются.
-                LD C, #0E
+                LD C, TrDos.LoadFile
                 CALL TrDos.Dispatch
                 ; внешнее продолжение после TR-DOS, успешная загрузка ACTION по 6000 является отдельным условием.
 AfterLoad:      DI
                 ; восстановление 481 байта сохранённого состояния, оставшиеся 31 байт 512-байтовой области не копируются.
-                LD HL, #4000
-                LD DE, #9BBD
+                LD HL, ScreenUpdateConst.BaseScreen
+                LD DE, ActionFlightCounter.Value
                 LD BC, ActionHyperReloadConst.StateLength
                 LDIR
                 ; замена CPU-стека и частичное обновление координат станции перед новым загрузчиком

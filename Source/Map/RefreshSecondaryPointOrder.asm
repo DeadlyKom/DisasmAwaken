@@ -37,7 +37,8 @@
                 ; -----------------------------------------
                 ; чтение текущего указателя второго списка и подготовка шага назад размером одной записи
 Entry:          LD HL, (SecondaryPointState.Cursor)
-                LD BC, #FFFB
+                LD BC, -FStoredMapPoint
+                ; [вторая остановка по #98ED](../../Docs/SecondaryPointOrder.md#вторая-остановка-по-98ed) при пропуске счётчика и Slot2.Byte12
                 ; поиск назад первого байта 00..7E, INC исключает также исходный 7F
 .FindPrevious   LD A, (HL)
                 INC A
@@ -96,7 +97,7 @@ Entry:          LD HL, (SecondaryPointState.Cursor)
                 ; запись очередного плотного смещения и расчёт следующего прибавлением физического шага 5
 .StoreOffset    LD (HL), A
                 INC HL
-                ADD A, #05
+                ADD A, FStoredMapPoint
                 DJNZ .StoreOffset
 
                 RET

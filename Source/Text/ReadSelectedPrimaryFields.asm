@@ -30,21 +30,21 @@
                 ;   неизвестный суффикс передаёт управление SkipLine без обычного числового результата
                 ; -----------------------------------------
                 ; чтение слова по адресу селектора, следующий байт B сразу отбрасывается
-Entry:          LD BC, (#9849)
+Entry:          LD BC, (PlayerSaveHeader.Entry + FPlayerSaveHeader.ShipIndex)
                 ; обнуление B, индекс по умолчанию остаётся в C
                 LD B, #00
                 ; установка числа свойств в альтернативном B
                 EXX
-                LD B, #03
+                LD B, ScriptConst.ShipCount
                 EXX
                 ; выбор адреса за одной записью до таблицы свойств набора
-                LD DE, #CA1C
+                LD DE, ScriptTokens.Ships.Price - FScriptToken
                 ; выбор локального чтения исходного селектора без точки
                 LD HL, Text.ReadSelectedPrimaryFields.NoSuffix
                 JP Text.ParseFieldSuffix.Entry
 
                 ; повторное чтение байта селектора, явный числовой индекс здесь не используется
-NoSuffix:       LD DE, (#9849)
+NoSuffix:       LD DE, (PlayerSaveHeader.Entry + FPlayerSaveHeader.ShipIndex)
                 LD D, #00
                 RET
 

@@ -18,6 +18,6 @@ def render(source):
    prefix='MapMarkerSprites.'+name+'.Phase'+str(phase);symbols[prefix]=address+phase*16
    for row in range(7):
     for byte,side in enumerate(('Left','Right')):symbols[prefix+'.Row'+str(row)+side]=address+phase*16+2*row+byte
-   symbols[prefix+'.UnknownTail0']=address+phase*16+14;symbols[prefix+'.UnknownTail1']=address+phase*16+15
+   symbols[prefix+'.StrideGap0']=address+phase*16+14;symbols[prefix+'.StrideGap1']=address+phase*16+15
   lines+=['                assert $ == #'+format(end,'04X'),'                endmodule','                endmodule'];texts[path]='\n'.join(lines)+'\n'
  return texts,symbols

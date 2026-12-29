@@ -37,9 +37,9 @@ Entry:          LD (Intro.RunTimedEffect.StepCall + 1), HL
 CheckSpace:     PUSH BC
                 PUSH AF
                 ; проверка всей строки клавиатуры, только точный код BE выбирает досрочный выход
-                LD BC, #7FFE
+                LD BC, KeyboardConst.FirstPort
                 IN A, (C)
-                CP #BE
+                CP KeyboardConst.SpaceSample
                 JP Z, Intro.InitializeIntro.EnterStation                        ; переход, если строка клавиатуры равна #BE и вступление нужно завершить
 
 

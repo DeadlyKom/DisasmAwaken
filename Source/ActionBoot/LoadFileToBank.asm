@@ -14,7 +14,7 @@
                 ; Note:
                 ;   этот вход задаёт HL=C000 до передачи в LoadFileAtAddress, вызова между фрагментами нет, исходный HL не является адресом возврата результата
                 ; -----------------------------------------
-Entry:          LD HL, #C000
+Entry:          LD HL, ScreenUpdateConst.BankWindow
                 ; JP ActionBoot.LoadFileAtAddress.Entry, продолжение в LoadFileAtAddress.asm
 
                 endmodule

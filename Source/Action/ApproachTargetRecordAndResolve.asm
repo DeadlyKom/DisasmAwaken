@@ -13,12 +13,12 @@
                 ;   ROM выбрана по фактическому paging, код в общей RAM и ACTION доступны, до 18 дополнительных байтов CPU-стека доступны, IRQ исключены
                 ; Out:
                 ;   до проверки активности цели у неё устанавливается бит 1 LinkFlags, LinkOverride получает текущий Phase0OrLink, LinkedIndex индекс текущего IX
-                ;   при Component0.High цели=80 ненулевой Unknown11 пытается поставить текст F248 в очередь Controls, затем большой эффект выполняется на текущем IX
+                ;   при Component0.High цели=80 ненулевой PlayerMissile пытается поставить текст F248 в очередь Controls, затем большой эффект выполняется на текущем IX
                 ;   при доступной цели три Components приближаются настоящим ApproachWordAndAccumulate с общим OR-накопителем в C'
                 ;   первая и вторая рассчитанные Components записываются сразу, третья только при ненулевом накопителе остаточных старших байтов
                 ;   на дальнем пути все три результата сохранены, фазы увеличены на 1, 2 и 3, Base0/1/2 UpdateRecordComponents обнулены, затем внешний RET
                 ;   на ближнем пути третья рассчитанная компонента не сохраняется, при StateCode цели, отличном от FF, текущая запись помечается для повторного использования
-                ;   затем у цели устанавливается бит 2 LinkFlags, ненулевой Unknown11 вызывает очередь текста F293
+                ;   затем у цели устанавливается бит 2 LinkFlags, ненулевой PlayerMissile вызывает очередь текста F293
                 ;   только при таком уведомлении и полном классе цели 0, 5, 6 или 7 RankScore увеличивается на один по модулю 65536
                 ;   ближний путь вызывает большой эффект на выбранной цели с сохранением исходного IX, потерянный путь на текущей записи
                 ;   на дальнем пути HL=0, DE адрес цели, BC её третья компонента, A=C' общий накопитель, F от последнего INC OffsetPhase2, остальные альтернативные пары и AF' сохраняются
@@ -50,10 +50,12 @@ Entry:          LD A, (IX + FActionRecord.Phase2OrTarget)
                 CP ActionReuseConst.ReusableHigh
                 JR NZ, .Approach                                                ; переход, если Component0.High цели не равен 80, начать три шага сближения
 
-                ; проверка ненулевого Unknown11 для уведомления о потерянной цели.
-                LD A, (IX + FActionRecord.Unknown11)
+                ; при изменении состояния через широкий вектор проверка затрагивает и байт живой станции класса #12
+                ; [от поворота до освобождения станции](../../Docs/ActionObjectStateDispatch.md#от-поворота-до-освобождения-станции)
+                ; проверка ненулевого PlayerMissile для уведомления о потерянной цели.
+                LD A, (IX + ActionRecordRole.PlayerMissile)
                 AND A
-                JR Z, .EffectCurrent                                            ; переход, если Unknown11 равен нулю, пропустить очередь потерянной цели
+                JR Z, .EffectCurrent                                            ; переход, если PlayerMissile равен нулю, пропустить очередь потерянной цели
 
                 ; создание запроса текста F248 в очереди банка 1 с сохранением DE, приём не гарантирован.
                 PUSH DE
@@ -120,7 +122,9 @@ Entry:          LD A, (IX + FActionRecord.Phase2OrTarget)
 .Reached        LD A, (IX + FActionRecord.Phase2OrTarget)
                 CALL Action.RecordIndexToAddress.Entry
                 LD A, L
-                OR ActionArrivalConst.StateOffset
+                ; у всех слотов биты 3 и 1 адреса свободны, OR выбирает StateCode без переноса в H
+                ; [адресация внутри страницы](../../Docs/ActionObjectRecords.md#почему-шаг-записи-равен-64)
+                OR FActionRecord.StateCode
                 LD L, A
                 LD A, (HL)
                 INC A
@@ -130,10 +134,10 @@ Entry:          LD A, (IX + FActionRecord.Phase2OrTarget)
                 CALL Action.MarkRecordForReuse.Entry
                 ; обновление флага ракетного поражения цели после достижения ближней области.
 .MarkArrival    SET ActionArrivalConst.RocketHitBit, (IY + FActionRecord.LinkFlags)
-                ; проверка Unknown11 перед уведомлением и отдельным учётом выбранных полных классов.
-                LD A, (IX + FActionRecord.Unknown11)
+                ; проверка PlayerMissile перед уведомлением и отдельным учётом выбранных полных классов.
+                LD A, (IX + ActionRecordRole.PlayerMissile)
                 AND A
-                JR Z, .EffectTarget                                             ; переход, если Unknown11 равен нулю, пропустить уведомление и счётчик
+                JR Z, .EffectTarget                                             ; переход, если PlayerMissile равен нулю, пропустить уведомление и счётчик
 
                 ; постановка сообщения об уничтожении цели в очередь Controls банка 1.
                 PUSH DE

@@ -58,6 +58,7 @@ Entry:          EXX
                 NEG
                 LD H, A
                 ; выбор числа удвоений, действующий JR получает 6-exponent, исходный FE здесь не является рабочим смещением.
+                assert $ + 1 == ActionPerspectiveState.DepthShiftSkip
 DepthShift:     JR Action.ProjectRenderVertex.DepthShift
 
                 ; расчёт signed8 локальной глубины, умноженной на 2^(exponent-1), с оборачиванием слова.
@@ -86,6 +87,7 @@ DepthShift:     JR Action.ProjectRenderVertex.DepthShift
                 LD H, A
                 ; чтение Output1 и выбор масштаба первой координаты через изменяемый JR.
                 LD BC, #0000
+                assert $ + 1 == ActionPerspectiveState.FirstShiftSkip
 FirstShift:     JR Action.ProjectRenderVertex.FirstShift
 
                 ; расчёт первой координаты со степенным масштабом.
@@ -118,6 +120,8 @@ FirstMagnitude: EX AF, AF'
                 JP Z, Action.ProjectRenderVertex.FirstLowDepth                  ; переход, если HIGH(depth)=0, начать деление без вводимых нормализацией единиц
 
                 XOR A
+                ; при показателе #CD переход с #D7AB попадает на [DEC (HL)](../../Docs/ActionArchivedFileEnd.md#уменьшение-байтов-через-второй-байт-sll-l)
+                assert $ + 1 == ActionPerspectiveState.DepthDec
                 ; расчёт нормализованного числителя первой оси, SLL вводит единицу в младший разряд.
                 SLL L
                 RL H
@@ -591,6 +595,7 @@ StoreFirst:     PUSH HL
                 LD H, A
                 ; чтение Output0 и выбор одинакового степенного масштаба второй оси.
                 LD BC, #0000
+                assert $ + 1 == ActionPerspectiveState.SecondShiftSkip
 SecondShift:    JR Action.ProjectRenderVertex.SecondShift
 
                 ; расчёт второй координаты со степенным масштабом.
@@ -648,6 +653,8 @@ SecondMagnitude:EX AF, AF'
                 RL H
                 JR C, Action.ProjectRenderVertex.SecondLead05                   ; переход, если из модуля второй оси вышел старший ненулевой разряд, продолжить нормализацию
 
+                ; при показателе #CB переход с #D9B8 попадает на [DEC (HL)](../../Docs/ActionArchivedFileEnd.md#уменьшение-байтов-через-второй-байт-sll-l)
+                assert $ + 1 == ActionPerspectiveState.AxisDecNear
                 ; расчёт нормализованного числителя второй оси, SLL вводит единицу в младший разряд.
                 SLL L
                 RL H
@@ -699,6 +706,8 @@ SecondMagnitude:EX AF, AF'
                 RL H
                 JR C, Action.ProjectRenderVertex.SecondLead15                   ; переход, если из модуля второй оси вышел старший ненулевой разряд, продолжить нормализацию
 
+                ; при показателе #8E переход с #D9B8 попадает на [DEC (HL)](../../Docs/ActionArchivedFileEnd.md#уменьшение-байтов-через-второй-байт-sll-l)
+                assert $ + 1 == ActionPerspectiveState.AxisDecFar
                 ; расчёт нормализованного числителя второй оси, SLL вводит единицу в младший разряд.
                 SLL L
                 RL H

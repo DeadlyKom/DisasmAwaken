@@ -10,10 +10,10 @@
                 ;   MapVariantState.BlinkMask является доступным изменяемым операндом, KARTA выбран
                 ;   при подсчёте R отсутствуют принятые IRQ и NMI
                 ; Out:
-                ;   DE - MapVariantResources.Selected, BC сохраняется
+                ;   DE - MapVariantSprites.Selected.Phase0, BC сохраняется
                 ;   при HL, отличном от Selected, HL и A сохраняются, маска не меняется
                 ;   при Selected маска циклически поворачивается вправо на один бит и сохраняется, A получает повёрнутый байт
-                ;   старый младший бит 1 оставляет Selected, бит 0 заменяет HL на MapVariantResources.Default
+                ;   старый младший бит 1 оставляет Selected, бит 0 заменяет HL на MapVariantSprites.Default.Phase0
                 ;   для несовпавшего HL флаги S, Z, PV берутся от HL-Selected, H, C и разряды 5, 3 от восстанавливающего ADD HL, DE, N сброшен
                 ;   при Selected RRCA сохраняет S, Z, PV от сравнения и восстановления, сбрасывает H, N, Carry получает старый младший бит маски
                 ;   все альтернативные и индексные регистры, I и IFF сохранены, SP обычного возврата равен входному SP+2
@@ -27,7 +27,7 @@
                 ;   bit7 R сохранён, младшие 7 бит увеличены на соответствующее число M1 по модулю 128
                 ; -----------------------------------------
                 ; проверка полного указателя ресурса на совпадение с Selected, SBC временно вычитает адрес
-Entry:          LD DE, MapVariantResources.Selected
+Entry:          LD DE, MapVariantSprites.Selected.Phase0
                 OR A
                 SBC HL, DE
                 ; восстановление исходного HL, Z от вычитания сохраняется через ADD HL, DE
@@ -42,7 +42,7 @@ Entry:          LD DE, MapVariantResources.Selected
                 RET C                                                           ; выход, если старый младший бит маски равен единице, оставить Selected
 
                 ; выбор обычного ресурса на выключенной фазе мигания
-                LD HL, MapVariantResources.Default
+                LD HL, MapVariantSprites.Default.Phase0
                 RET
 
                 endmodule

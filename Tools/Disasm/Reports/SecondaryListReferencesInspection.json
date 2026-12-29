@@ -3,8 +3,8 @@
   "source_script_sha256": "23ff0b3ceab226902309616c446f29ffdcfad6ee55f09c1a7d16c4480b3cd927",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "disk_bytes_checked": 655360,
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "registered_instructions_checked": 50957,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "registered_instructions_checked": 50959,
   "physical_word_candidates": [
     {
       "target": 29535,
@@ -651,7 +651,7 @@
     }
   ],
   "whole_block_external_registered_direct_transfer_count": 0,
-  "modified_branch_domain_report_sha256": "a5b15fbfee417bff7ed3afc5f1733645f05672807dc2af3f16c16d7bda2f672b",
+  "modified_branch_domain_report_sha256": "ce1b5365640e7d6fa72aea96ce357c3c9737c5969abca977249b0a6b12653cb1",
   "modified_branch_domain_report_reexecuted_here": false,
   "conditional_patched_branch_targets_inside_block": [
     {
@@ -1187,7 +1187,7 @@
     }
   ],
   "Station_register_indirect_all_runtime_sources_exhausted": false,
-  "pointer_direction_source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "pointer_direction_source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
   "pointer_direction_offsets_for_64_input_codes": [
     0,
     2,

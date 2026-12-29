@@ -20,7 +20,7 @@
                 ;   запись имеет ширину слова, хотя источник байтовый, старший байт всегда нулевой
                 ; -----------------------------------------
                 ; чтение исходного байта #984B без предположения о его игровых единицах
-Entry:          LD A, (#984B)
+Entry:          LD A, (PlayerSaveHeader.Entry + FPlayerSaveHeader.StatusCode)
                 JP Text.PushUsedTonnage.AppendByte
 
                 endmodule

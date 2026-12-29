@@ -480,6 +480,12 @@
                 assert $ == #1D03
                 disp #7AC6
                 include "../Action/Data/SpawnModelChoices.asm"
+                ; [нечётный указатель на границе двух классов](../../Docs/ActionRecordScale.md#переходы-при-нечётных-смещениях)
+                ; адрес #7ACB даёт старший байт ссылки Class02 и младший байт ссылки Class03
+                assert ActionSpawnModels.Class02 + 1 == #7ACB
+                assert ActionSpawnModels.Class03 == ActionSpawnModels.Class02 + FSpawnDataPointer
+                assert HIGH(ActionSpawnModels.C7AF8_0) == #7A
+                assert LOW(ActionSpawnModels.C7B08_0) == #08
                 ent
                 assert $ == #1D85
                 ; восемь дополнительных пар, штатный указатель на строку не установлен.
@@ -1036,6 +1042,13 @@
                 assert $ == #3D4C
                 disp #9D4C
                 include "../Action/Data/KeyScanInputs.asm"
+                ; [повторное нажатие S и перекрытое слово](../../Docs/ActionKeyDispatchPrefix.md#строки-и-маски-клавиатуры)
+                ; индекс последней пары совпадает с номером слова, составленного из RET и RET NZ
+                assert ActionKeyScanInputs.Index1A - ActionKeyScanInputs.Index00 == (ActionKeyScanConst.ScanStart - 2) * FKeyScanInput
+                assert ActionKeyHandlerPointers.Index00 + (ActionKeyScanConst.ScanStart - 2) * FKeyHandlerPointer == Action.IgnoreKey.Entry
+                assert ActionKeyHandlerPointers.Index19.Target + FKeyHandlerPointer == Action.IgnoreKey.Entry
+                assert Action.IgnoreKey.Entry + 1 == Action.RequestMissile0.Entry
+                assert Action.ClipInsideToTopLeft.Entry == #C0C9
                 ent
                 assert $ == #3D82
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionContextTail.md)
@@ -1079,11 +1092,39 @@
                 disp #A100
                 include "../Action/Data/ObjectRecords.asm"
                 ent
+                ; -----------------------------------------
+                ; проверка наложения векторов 125 и 126 на первую запись при изменённом счётчике
+                ; [вызов обработчика ракеты для станции](../../Docs/ActionObjectStateDispatch.md#от-поворота-до-освобождения-станции)
+                ; [переход через остаток банка 4](../../Docs/ActionRecordScale.md#переход-через-остаток-банка-4)
+                ; обход 128 векторов одновременно изменяет оба края страницы указателей и индекс в первой записи
+                assert ActionWideVectors.Vector00 + 60 * FActionWideVector + FActionWideVector.Component2 + FActionWideComponent.Byte1 == ActionObjectPointers.Offset00.Target
+                assert ActionWideVectors.Vector00 + 82 * FActionWideVector + FActionWideVector.Component0 + FActionWideComponent.Byte0 == ActionObjectPointers.OffsetFE.Target + 1
+                assert ActionWideVectors.Vector00 + 125 * FActionWideVector + FActionWideVector.Component0 + FActionWideComponent.Byte3 == ActionObjectRecords.Record00.ModelOffset
+                assert ActionWideVectors.Vector00 + 125 * FActionWideVector + FActionWideVector.Component1 + FActionWideComponent.Byte3 == ActionObjectRecords.Record00.StateCode
+                assert ActionWideVectors.Vector00 + 125 * FActionWideVector + FActionWideVector.Component2 + FActionWideComponent.Byte0 == ActionObjectRecords.Record00.LinkedIndex
+                assert ActionWideVectors.Vector00 + 125 * FActionWideVector + FActionWideVector.Component2 + FActionWideComponent.Byte1 == ActionObjectRecords.Record00.LinkFlags
+                assert ActionWideVectors.Vector00 + 126 * FActionWideVector + FActionWideVector.Component0 + FActionWideComponent.Byte0 == ActionObjectRecords.Record00.Phase2OrTarget
+                assert ActionWideVectors.Vector00 + 126 * FActionWideVector + FActionWideVector.Component0 + FActionWideComponent.Byte2 == ActionObjectRecords.Record00.Unknown11
+                assert ActionWideVectors.Vector00 + 126 * FActionWideVector + FActionWideVector.Component0 + FActionWideComponent.Byte3 == ActionObjectRecords.Record00.ClassCode
+                assert ActionWideVectors.Vector00 + 126 * FActionWideVector + FActionWideVector.Component2 + FActionWideComponent.Byte1 == ActionObjectRecords.Record00.ReuseByte
+                ; -----------------------------------------
                 assert $ == #4780
                 ; документация [раскладка панели PLAYER](../../Docs/ActionPanelPhysicalData.md)
                 ; документация [поля и прямые записи в префикс](../../Docs/InterfaceEventAndSpecialRecord.md#прямые-записи-в-префикс-player)
                 disp #A780
                 include "../Action/Data/SpecialRecordPrefix.asm"
+                ; -----------------------------------------
+                ; проверка шага 25 обычных записей, ограничителя и начала PLAYER
+                ; [оба способа адресации через L](../../Docs/ActionObjectRecords.md#почему-шаг-записи-равен-64)
+                assert ActionObjectRecords.Record18 + FActionRecord == ActionObjectRecords.EndMarker
+                assert ActionObjectRecords.EndMarker + FActionRecord == ActionSpecialRecord.Value
+                assert ActionObjectRecords.Record00 + ActionRecordIndexConst.PlayerIndex * FActionRecord == ActionSpecialRecord.Value
+                ; проверка перехода от ClassCode к PickupKind и обратно к количеству без изменения H
+                assert FActionRecord.PickupKind < FActionRecord
+                assert FActionRecord.StateCode == #0A
+                assert ActionObjectRecords.Record03.PickupKind == #A1E3
+                assert ActionObjectRecords.Record04.StateCode == #A20A
+                ; -----------------------------------------
                 ent
                 assert $ == #478C
                 disp #A78C
@@ -1782,9 +1823,11 @@
                 disp #E299
                 include "../Action/PrepareProjectedBounds.asm"                  ; (4) жёсткий порядок продолжения E020
                 ent
+                assert $ == #830F
                 disp #E30F
                 include "../Action/CaptureProjectedRecord.asm"                  ; (5) жёсткий порядок продолжения E020
                 ent
+                assert $ == #836A
                 disp #E36A
                 include "../Action/FollowProjectedTarget.asm"                   ; (6) жёсткий порядок продолжения E020
                 ent
@@ -1819,6 +1862,19 @@
                 assert $ == #855C
                 disp #E55C
                 include "../Action/PrepareRecordScale.asm"
+                ; для повторных входов смещение отсчитывается от следующего за JR байта
+                ; проверка относительной ветви внутри BIT и возврата через смещение на саму команду JR
+                assert ActionRecordScaleConst.ReuseBranch + 2 + #66 == ActionRecordScaleConst.RotateAgain
+                assert $ - #7E == ActionRecordScaleConst.ReuseBranch
+                assert $ - #57 == ActionRecordScaleConst.EnterRomCall
+                assert $ + #27 == ActionRecordScaleConst.ReturnDirect
+                assert $ + #73 == ActionRecordScaleConst.JumpByScale
+                assert $ - #13 == ActionRecordScaleConst.ReloadLoop
+                assert $ - #0E == ActionRecordScaleConst.ReadAgain
+                assert $ - #0D == ActionRecordScaleConst.KeepShift
+                assert $ - #09 == ActionRecordScaleConst.SubtractZero
+                assert $ - #07 == ActionRecordScaleConst.SkipReturn
+                assert $ - #02 == Action.PrepareRecordScale.DispatchScale
                 ent
                 assert $ == #859F
                 disp #E59F
@@ -2317,274 +2373,346 @@
                 include "../Action/DispatchObjectState.asm"
                 ent
                 assert $ == #9866
+                module ActionNoiseIrq
+                disp #F866
+                ; [привязка к словам ПЗУ](../../Docs/ActionNoiseExit.md#связь-байтов-растра-с-обращениями-пзу)
                 ; исходный хвост банка 0 от #F866 до #FFFF занимает 1946 нулевых байтов
+                ; [адрес из координат радара](../../Docs/ActionArchivedFileEnd.md#адрес-из-координат-радара)
                 ; до слова заливки #FFDE границы промежутков задают 41 адрес обращения ROM при смещённом IY
                 ; [происхождение границ](../../Docs/ActionArchivedFileEnd.md#физическая-разметка-всего-хвоста)
                 ; документация [таблицы и сохранённые промежутки](../../Docs/ActionPolygonFill.md)
                 ; для 12 адресов последующих промежутков проверен условный выбор регистра букв через ROM.
                 ; [поля и условия чтения](../../Docs/ActionNoiseExit.md#фактическая-работа-двенадцати-операндов-rom).
-                ; Unknown, назначения соседних байтов не установлены
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9866_9A21.bin"
-                assert $ == #9A21
+                assert $ == NoiseRasterIY.RE2 + NoiseIrqOffset.Flags
                 ; исходный байт #FA21, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFA21.bin"
-                assert $ == #9A22
-                ; Unknown, назначение соседних байтов не установлено
+FlagsRE2:       incbin "../Action/Resources/InitialNoiseIrqByteFA21.bin"
+                assert $ == #FA22
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9A22_9A27.bin"
-                assert $ == #9A27
+                assert $ == NoiseRasterIY.RE2 + NoiseIrqOffset.Mode
                 ; исходный байт #FA27, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFA27.bin"
-                assert $ == #9A28
-                ; ROM по #035A проверяет бит 3 в #FA50, если установлен бит 3 в #FA21.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9A28_9A60.bin"
-                assert $ == #9A60
+ModeRE2:        incbin "../Action/Resources/InitialNoiseIrqByteFA27.bin"
+                assert $ == #FA28
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9A28_9A60.bin", #00, #28
+                assert $ == NoiseRasterIY.RE2 + NoiseIrqOffset.Caps
+                assert $ == FlagsRE2 + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsRE2 по #FA21
+CapsRE2:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9A28_9A60.bin", #29, #0F
+                assert $ == NoiseRasterIY.RE2 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FA60, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFA60.bin"
-                assert $ == #9A61
-                ; Unknown, назначения соседних байтов не установлены
+FramesHiRE2:    incbin "../Action/Resources/InitialNoiseIrqByteFA60.bin"
+                assert $ == #FA61
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9A61_9D01.bin"
-                assert $ == #9D01
+                assert $ == NoiseRasterIY.R6A + NoiseIrqOffset.Flags
                 ; исходный байт #FD01, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD01.bin"
-                assert $ == #9D02
-                ; Unknown, назначения соседних байтов не установлены
+FlagsR6A:       incbin "../Action/Resources/InitialNoiseIrqByteFD01.bin"
+                assert $ == #FD02
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9D02_9D04.bin"
-                assert $ == #9D04
+                assert $ == NoiseRasterIY.R73 + NoiseIrqOffset.Flags
                 ; исходный байт #FD04, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD04.bin"
-                assert $ == #9D05
-                ; Unknown, назначение соседних байтов не установлено
+FlagsR73:       incbin "../Action/Resources/InitialNoiseIrqByteFD04.bin"
+                assert $ == #FD05
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9D05_9D07.bin"
-                assert $ == #9D07
+                assert $ == NoiseRasterIY.R6A + NoiseIrqOffset.Mode
                 ; исходный байт #FD07, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD07.bin"
-                assert $ == #9D08
-                ; Unknown, назначение соседних байтов не установлено
+ModeR6A:        incbin "../Action/Resources/InitialNoiseIrqByteFD07.bin"
+                assert $ == #FD08
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9D08_9D0A.bin"
-                assert $ == #9D0A
+                assert $ == NoiseRasterIY.R73 + NoiseIrqOffset.Mode
                 ; исходный байт #FD0A, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD0A.bin"
-                assert $ == #9D0B
-                ; Unknown, назначение соседних байтов не установлено
+ModeR73:        incbin "../Action/Resources/InitialNoiseIrqByteFD0A.bin"
+                assert $ == #FD0B
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9D0B_9D0E.bin"
-                assert $ == #9D0E
+                assert $ == NoiseRasterIY.R21 + NoiseIrqOffset.Flags
                 ; исходный байт #FD0E, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD0E.bin"
-                assert $ == #9D0F
-                ; Unknown, назначение соседних байтов не установлено
+FlagsR21:       incbin "../Action/Resources/InitialNoiseIrqByteFD0E.bin"
+                assert $ == #FD0F
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9D0F_9D14.bin"
-                assert $ == #9D14
+                assert $ == NoiseRasterIY.R21 + NoiseIrqOffset.Mode
                 ; исходный байт #FD14, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD14.bin"
-                assert $ == #9D15
-                ; ROM по #035A проверяет бит 3 в #FD30, если установлен бит 3 в #FD01.
-                ; ROM по #035A проверяет бит 3 в #FD33, если установлен бит 3 в #FD04.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9D15_9D3D.bin"
-                assert $ == #9D3D
+ModeR21:        incbin "../Action/Resources/InitialNoiseIrqByteFD14.bin"
+                assert $ == #FD15
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9D15_9D3D.bin", #00, #1B
+                assert $ == NoiseRasterIY.R6A + NoiseIrqOffset.Caps
+                assert $ == FlagsR6A + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsR6A по #FD01
+CapsR6A:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9D15_9D3D.bin", #1C, #02
+                assert $ == NoiseRasterIY.R73 + NoiseIrqOffset.Caps
+                assert $ == FlagsR73 + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsR73 по #FD04
+CapsR73:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9D15_9D3D.bin", #1F, #09
+                assert $ == NoiseRasterIY.R06 + NoiseIrqOffset.Flags
+                assert $ == NoiseRasterIY.R21 + NoiseIrqOffset.Caps
                 ; исходный байт #FD3D, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
                 ; при IY=#FD0D тот же байт задаёт регистр буквы, если в #FD0E установлен бит 3
                 ; при исходном нуле #FD0E сам обработчик прерывания этот бит не устанавливает
-                incbin "../Action/Resources/InitialNoiseIrqByteFD3D.bin"
-                assert $ == #9D3E
-                ; Unknown, назначения соседних байтов не установлены
+FlagsR06:       ; флаги клавиатуры при R=#06
+CapsR21:        incbin "../Action/Resources/InitialNoiseIrqByteFD3D.bin"
+                assert $ == #FD3E
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9D3E_9D40.bin"
-                assert $ == #9D40
+                assert $ == NoiseRasterIY.R6A + NoiseIrqOffset.FramesHi
                 ; исходный байт #FD40, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFD40.bin"
-                assert $ == #9D41
-                ; Unknown, назначения соседних байтов не установлены
+FramesHiR6A:    incbin "../Action/Resources/InitialNoiseIrqByteFD40.bin"
+                assert $ == #FD41
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9D41_9D43.bin"
-                assert $ == #9D43
+                assert $ == NoiseRasterIY.R06 + NoiseIrqOffset.Mode
+                assert $ == NoiseRasterIY.R73 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FD43, ROM читает его через IY+7 либо увеличивает при переполнении FRAMES
-                incbin "../Action/Resources/InitialNoiseIrqByteFD43.bin"
-                assert $ == #9D44
-                ; Unknown, назначения соседних байтов не установлены
+ModeR06:        ; режим клавиатуры при R=#06
+FramesHiR73:    incbin "../Action/Resources/InitialNoiseIrqByteFD43.bin"
+                assert $ == #FD44
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9D44_9D4D.bin"
-                assert $ == #9D4D
+                assert $ == NoiseRasterIY.R21 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FD4D, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFD4D.bin"
-                assert $ == #9D4E
-                ; Unknown, назначения соседних байтов не установлены
+FramesHiR21:    incbin "../Action/Resources/InitialNoiseIrqByteFD4D.bin"
+                assert $ == #FD4E
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9D4E_9D5D.bin"
-                assert $ == #9D5D
+                assert $ == NoiseRasterIY.R8C + NoiseIrqOffset.Flags
+                assert $ == NoiseRasterIY.R9A + NoiseIrqOffset.Flags
                 ; исходный байт #FD5D, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD5D.bin"
-                assert $ == #9D5E
-                ; Unknown, назначение соседних байтов не установлено
+FlagsR8C:       ; флаги клавиатуры при R=#8C
+FlagsR9A:       incbin "../Action/Resources/InitialNoiseIrqByteFD5D.bin"
+                assert $ == #FD5E
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9D5E_9D63.bin"
-                assert $ == #9D63
+                assert $ == NoiseRasterIY.R8C + NoiseIrqOffset.Mode
+                assert $ == NoiseRasterIY.R9A + NoiseIrqOffset.Mode
                 ; исходный байт #FD63, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD63.bin"
-                assert $ == #9D64
-                ; ROM по #035A проверяет бит 3 в #FD6C, если установлен бит 3 в #FD3D.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9D64_9D7C.bin"
-                assert $ == #9D7C
+ModeR8C:        ; режим клавиатуры при R=#8C
+ModeR9A:        incbin "../Action/Resources/InitialNoiseIrqByteFD63.bin"
+                assert $ == #FD64
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9D64_9D7C.bin", #00, #08
+                assert $ == NoiseRasterIY.R06 + NoiseIrqOffset.Caps
+                assert $ == FlagsR06 + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsR06 по #FD3D
+CapsR06:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9D64_9D7C.bin", #09, #0F
+                assert $ == NoiseRasterIY.R5A + NoiseIrqOffset.Flags
+                assert $ == NoiseRasterIY.R06 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FD7C, ROM обрабатывает флаги клавиатуры либо увеличивает байт при переполнении FRAMES
-                incbin "../Action/Resources/InitialNoiseIrqByteFD7C.bin"
-                assert $ == #9D7D
-                ; Unknown, назначение соседних байтов не установлено
+FlagsR5A:       ; флаги клавиатуры при R=#5A
+FramesHiR06:    incbin "../Action/Resources/InitialNoiseIrqByteFD7C.bin"
+                assert $ == #FD7D
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9D7D_9D82.bin"
-                assert $ == #9D82
+                assert $ == NoiseRasterIY.R5A + NoiseIrqOffset.Mode
                 ; исходный байт #FD82, обе ROM читают его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD82.bin"
-                assert $ == #9D83
-                ; ROM по #035A проверяет бит 3 в #FD8C, если установлен бит 3 в #FD5D.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9D83_9D9C.bin"
-                assert $ == #9D9C
+ModeR5A:        incbin "../Action/Resources/InitialNoiseIrqByteFD82.bin"
+                assert $ == #FD83
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9D83_9D9C.bin", #00, #09
+                assert $ == NoiseRasterIY.R8C + NoiseIrqOffset.Caps
+                assert $ == FlagsR8C + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                assert $ == NoiseRasterIY.R9A + NoiseIrqOffset.Caps
+                assert $ == FlagsR9A + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsR8C по #FD5D
+CapsR8C:        ; тот же байт при R=#8C
+CapsR9A:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9D83_9D9C.bin", #0A, #0F
+                assert $ == NoiseRasterIY.R8C + NoiseIrqOffset.FramesHi
+                assert $ == NoiseRasterIY.R9A + NoiseIrqOffset.FramesHi
                 ; исходный байт #FD9C, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFD9C.bin"
-                assert $ == #9D9D
+FramesHiR8C:    ; перенос из младшего слова FRAMES при R=#8C
+FramesHiR9A:    incbin "../Action/Resources/InitialNoiseIrqByteFD9C.bin"
+                assert $ == #FD9D
                 ; два исходных нуля загружаются в #FD9D и #FD9E банка 0, назначение не установлено.
                 ; [адреса при перезагрузке ACTION](../../Docs/ActionHyperReload.md#последний-байт-контекста-и-одноимённое-смещение-файла)
                 incbin "../Resources/17_ACTION/Unclassified9D9D_9D9F.bin"
-                assert $ == #9D9F
+                assert $ == NoiseRasterIY.R25 + NoiseIrqOffset.Flags
                 ; исходный байт #FD9F, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFD9F.bin"
-                assert $ == #9DA0
-                ; Unknown, назначение соседних байтов не установлено
+FlagsR25:       incbin "../Action/Resources/InitialNoiseIrqByteFD9F.bin"
+                assert $ == #FDA0
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9DA0_9DA5.bin"
-                assert $ == #9DA5
+                assert $ == NoiseRasterIY.R25 + NoiseIrqOffset.Mode
                 ; исходный байт #FDA5, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFDA5.bin"
-                assert $ == #9DA6
-                ; Unknown, назначение соседних байтов не установлено
+ModeR25:        incbin "../Action/Resources/InitialNoiseIrqByteFDA5.bin"
+                assert $ == #FDA6
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9DA6_9DAB.bin"
-                assert $ == #9DAB
+                assert $ == NoiseRasterIY.R5A + NoiseIrqOffset.Caps
                 ; исходный байт #FDAB, ROM проверяет бит 3 через IY+#30 при вводе буквы
-                incbin "../Action/Resources/InitialNoiseIrqByteFDAB.bin"
-                assert $ == #9DAC
-                ; Unknown, назначение соседних байтов не установлено
+CapsR5A:        incbin "../Action/Resources/InitialNoiseIrqByteFDAB.bin"
+                assert $ == #FDAC
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9DAC_9DBB.bin"
-                assert $ == #9DBB
+                assert $ == NoiseRasterIY.R5A + NoiseIrqOffset.FramesHi
                 ; исходный байт #FDBB, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFDBB.bin"
-                assert $ == #9DBC
-                ; ROM по #035A проверяет бит 3 в #FDCE, если установлен бит 3 в #FD9F.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9DBC_9DDE.bin"
-                assert $ == #9DDE
+FramesHiR5A:    incbin "../Action/Resources/InitialNoiseIrqByteFDBB.bin"
+                assert $ == #FDBC
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9DBC_9DDE.bin", #00, #12
+                assert $ == NoiseRasterIY.R25 + NoiseIrqOffset.Caps
+                assert $ == FlagsR25 + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsR25 по #FD9F
+CapsR25:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9DBC_9DDE.bin", #13, #0F
+                assert $ == NoiseRasterIY.R25 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FDDE, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFDDE.bin"
-                assert $ == #9DDF
-                ; Unknown, назначения соседних байтов не установлены
+FramesHiR25:    incbin "../Action/Resources/InitialNoiseIrqByteFDDE.bin"
+                assert $ == #FDDF
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9DDF_9E24.bin"
-                assert $ == #9E24
+                assert $ == NoiseRasterIY.RB3 + NoiseIrqOffset.Flags
                 ; исходный байт #FE24, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFE24.bin"
-                assert $ == #9E25
-                ; Unknown, назначение соседних байтов не установлено
+FlagsRB3:       incbin "../Action/Resources/InitialNoiseIrqByteFE24.bin"
+                assert $ == #FE25
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9E25_9E2A.bin"
-                assert $ == #9E2A
+                assert $ == NoiseRasterIY.RB3 + NoiseIrqOffset.Mode
                 ; исходный байт #FE2A, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFE2A.bin"
-                assert $ == #9E2B
-                ; ROM по #035A проверяет бит 3 в #FE53, если установлен бит 3 в #FE24.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9E2B_9E5F.bin"
-                assert $ == #9E5F
+ModeRB3:        incbin "../Action/Resources/InitialNoiseIrqByteFE2A.bin"
+                assert $ == #FE2B
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9E2B_9E5F.bin", #00, #28
+                assert $ == NoiseRasterIY.RB3 + NoiseIrqOffset.Caps
+                assert $ == FlagsRB3 + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsRB3 по #FE24
+CapsRB3:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9E2B_9E5F.bin", #29, #0B
+                assert $ == NoiseRasterIY.R6C + NoiseIrqOffset.Flags
                 ; исходный байт #FE5F, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFE5F.bin"
-                assert $ == #9E60
-                ; Unknown, назначения соседних байтов не установлены
+FlagsR6C:       incbin "../Action/Resources/InitialNoiseIrqByteFE5F.bin"
+                assert $ == #FE60
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9E60_9E63.bin"
-                assert $ == #9E63
+                assert $ == NoiseRasterIY.RB3 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FE63, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFE63.bin"
-                assert $ == #9E64
-                ; Unknown, назначение соседних байтов не установлено
+FramesHiRB3:    incbin "../Action/Resources/InitialNoiseIrqByteFE63.bin"
+                assert $ == #FE64
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9E64_9E65.bin"
-                assert $ == #9E65
+                assert $ == NoiseRasterIY.R6C + NoiseIrqOffset.Mode
                 ; исходный байт #FE65, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFE65.bin"
-                assert $ == #9E66
-                ; Unknown, назначение соседних байтов не установлено
+ModeR6C:        incbin "../Action/Resources/InitialNoiseIrqByteFE65.bin"
+                assert $ == #FE66
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9E66_9E7F.bin"
-                assert $ == #9E7F
+                assert $ == NoiseRasterIY.RA9 + NoiseIrqOffset.Flags
                 ; исходный байт #FE7F, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFE7F.bin"
-                assert $ == #9E80
-                ; Unknown, назначение соседних байтов не установлено
+FlagsRA9:       incbin "../Action/Resources/InitialNoiseIrqByteFE7F.bin"
+                assert $ == #FE80
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9E80_9E85.bin"
-                assert $ == #9E85
+                assert $ == NoiseRasterIY.RA9 + NoiseIrqOffset.Mode
                 ; исходный байт #FE85, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFE85.bin"
-                assert $ == #9E86
-                ; ROM по #035A проверяет бит 3 в #FE8E, если установлен бит 3 в #FE5F.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9E86_9E9E.bin"
-                assert $ == #9E9E
+ModeRA9:        incbin "../Action/Resources/InitialNoiseIrqByteFE85.bin"
+                assert $ == #FE86
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9E86_9E9E.bin", #00, #08
+                assert $ == NoiseRasterIY.R6C + NoiseIrqOffset.Caps
+                assert $ == FlagsR6C + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsR6C по #FE5F
+CapsR6C:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9E86_9E9E.bin", #09, #0F
+                assert $ == NoiseRasterIY.R6C + NoiseIrqOffset.FramesHi
                 ; исходный байт #FE9E, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFE9E.bin"
-                assert $ == #9E9F
-                ; ROM по #035A проверяет бит 3 в #FEAE, если установлен бит 3 в #FE7F.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9E9F_9EBE.bin"
-                assert $ == #9EBE
+FramesHiR6C:    incbin "../Action/Resources/InitialNoiseIrqByteFE9E.bin"
+                assert $ == #FE9F
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9E9F_9EBE.bin", #00, #0F
+                assert $ == NoiseRasterIY.RA9 + NoiseIrqOffset.Caps
+                assert $ == FlagsRA9 + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsRA9 по #FE7F
+CapsRA9:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9E9F_9EBE.bin", #10, #0F
+                assert $ == NoiseRasterIY.RA9 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FEBE, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFEBE.bin"
-                assert $ == #9EBF
-                ; Unknown, назначения соседних байтов не установлены
+FramesHiRA9:    incbin "../Action/Resources/InitialNoiseIrqByteFEBE.bin"
+                assert $ == #FEBF
+                ; назначения соседних байтов не установлены
                 incbin "../Resources/17_ACTION/Unclassified9EBF_9ED4.bin"
-                assert $ == #9ED4
+                assert $ == NoiseRasterIY.RD0 + NoiseIrqOffset.Flags
                 ; исходный байт #FED4, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFED4.bin"
-                assert $ == #9ED5
-                ; Unknown, назначение соседних байтов не установлено
+FlagsRD0:       incbin "../Action/Resources/InitialNoiseIrqByteFED4.bin"
+                assert $ == #FED5
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9ED5_9EDA.bin"
-                assert $ == #9EDA
+                assert $ == NoiseRasterIY.RD0 + NoiseIrqOffset.Mode
                 ; исходный байт #FEDA, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFEDA.bin"
-                assert $ == #9EDB
-                ; Unknown, назначение соседних байтов не установлено
+ModeRD0:        incbin "../Action/Resources/InitialNoiseIrqByteFEDA.bin"
+                assert $ == #FEDB
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9EDB_9F01.bin"
-                assert $ == #9F01
+                assert $ == NoiseRasterIY.R76 + NoiseIrqOffset.Flags
                 ; исходный байт #FF01, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFF01.bin"
-                assert $ == #9F02
-                ; ROM по #035A проверяет бит 3 в #FF03, если установлен бит 3 в #FED4.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9F02_9F07.bin"
-                assert $ == #9F07
+FlagsR76:       incbin "../Action/Resources/InitialNoiseIrqByteFF01.bin"
+                assert $ == #FF02
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9F02_9F07.bin", #00, #01
+                assert $ == NoiseRasterIY.RD0 + NoiseIrqOffset.Caps
+                assert $ == FlagsRD0 + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsRD0 по #FED4
+CapsRD0:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9F02_9F07.bin", #02, #03
+                assert $ == NoiseRasterIY.R76 + NoiseIrqOffset.Mode
                 ; исходный байт #FF07, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFF07.bin"
-                assert $ == #9F08
-                ; Unknown, назначение соседних байтов не установлено
+ModeR76:        incbin "../Action/Resources/InitialNoiseIrqByteFF07.bin"
+                assert $ == #FF08
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9F08_9F13.bin"
-                assert $ == #9F13
+                assert $ == NoiseRasterIY.RD0 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FF13, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFF13.bin"
-                assert $ == #9F14
-                ; ROM по #035A проверяет бит 3 в #FF30, если установлен бит 3 в #FF01.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9F14_9F3F.bin"
-                assert $ == #9F3F
+FramesHiRD0:    incbin "../Action/Resources/InitialNoiseIrqByteFF13.bin"
+                assert $ == #FF14
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9F14_9F3F.bin", #00, #1C
+                assert $ == NoiseRasterIY.R76 + NoiseIrqOffset.Caps
+                assert $ == FlagsR76 + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsR76 по #FF01
+CapsR76:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9F14_9F3F.bin", #1D, #0E
+                assert $ == NoiseRasterIY.RBA + NoiseIrqOffset.Flags
                 ; исходный байт #FF3F, ROM 128K проверяет бит 4, обе ROM читают байт и ставят бит 5 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFF3F.bin"
-                assert $ == #9F40
+FlagsRBA:       incbin "../Action/Resources/InitialNoiseIrqByteFF3F.bin"
+                assert $ == NoiseRasterIY.R76 + NoiseIrqOffset.FramesHi
                 ; исходный байт #FF40, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFF40.bin"
-                assert $ == #9F41
-                ; Unknown, назначение соседних байтов не установлено
+FramesHiR76:    incbin "../Action/Resources/InitialNoiseIrqByteFF40.bin"
+                assert $ == #FF41
+                ; назначение соседних байтов не установлено
                 incbin "../Resources/17_ACTION/Unclassified9F41_9F45.bin"
-                assert $ == #9F45
+                assert $ == NoiseRasterIY.RBA + NoiseIrqOffset.Mode
                 ; исходный байт #FF45, ROM читает его через IY+7 при декодировании клавиши
-                incbin "../Action/Resources/InitialNoiseIrqByteFF45.bin"
-                assert $ == #9F46
-                ; ROM по #035A проверяет бит 3 в #FF6E, если установлен бит 3 в #FF3F.
-                ; Unknown, назначение остальных байтов и штатное появление разрешающего флага не установлены.
-                incbin "../Resources/17_ACTION/Unclassified9F46_9F7E.bin"
-                assert $ == #9F7E
+ModeRBA:        incbin "../Action/Resources/InitialNoiseIrqByteFF45.bin"
+                assert $ == #FF46
+                ; для соседних байтов роль остаётся открытой, условие чтения флага в обычном полёте не подтверждено
+                incbin "../Resources/17_ACTION/Unclassified9F46_9F7E.bin", #00, #28
+                assert $ == NoiseRasterIY.RBA + NoiseIrqOffset.Caps
+                assert $ == FlagsRBA + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags
+                ; проверка регистра буквы по #035A, если установлен бит 3 в FlagsRBA по #FF3F
+CapsRBA:        db #00                                                          ; бит 3 сброшен, при B=#FF буква переводится в нижний регистр
+                incbin "../Resources/17_ACTION/Unclassified9F46_9F7E.bin", #29, #0F
+                assert $ == NoiseRasterIY.RBA + NoiseIrqOffset.FramesHi
                 ; исходный байт #FF7E, ROM увеличивает байт при переполнении FRAMES и смещённом IY
-                incbin "../Action/Resources/InitialNoiseIrqByteFF7E.bin"
-                assert $ == #9F7F
-                ; неразобранный промежуток #FF7F..#FFDD банка 0 перед временным словом заливки
-                ; собственные PUSH и POP подготовленной заливки обращаются только к #FFDE..#FFDF
+FramesHiRBA:    incbin "../Action/Resources/InitialNoiseIrqByteFF7E.bin"
+                assert $ == #FF7F
+                ; назначение байта #FF7F не установлено, знаковое расширение координаты даёт адреса от #FF80
                 ; [пределы временного стека](../../Docs/UnclassifiedRanges.md#промежуток-action-между-шумовым-irq-и-временным-стеком)
-                incbin "../Resources/17_ACTION/Unclassified9F7F_9FDE.bin"
+                incbin "../Resources/17_ACTION/Unclassified9F7F_9F80.bin"
+                ent
+                endmodule
+                assert $ == #9F80
+                ; при переходе на второй байт SLL L выполняется [уменьшение по HL](../../Docs/ActionArchivedFileEnd.md#уменьшение-байтов-через-второй-байт-sll-l)
+                ; отрицательные значения от −128 до −35 адресуют эти 94 байта перед временным словом заливки
+                incbin "../Action/Resources/InitialVertexDecrementLow.bin"
                 assert $ == #9FDE
                 disp #FFDE
                 include "../Action/Data/PolygonScratch.asm"
@@ -2594,5 +2722,6 @@
                 ; вершина временного стека #FFE0 даёт поправку минус 32, PUSH пишет ниже вершины
                 ; при подстановке StateCode подтверждена выборка этих байтов как NOP
                 ; [границы использования хвоста](../../Docs/ActionArchivedFileEnd.md#последние-32-байта-action)
-                incbin "../Action/Data/UnusedFinalTail.bin"
+                ; при [входе внутрь SLL L](../../Docs/ActionArchivedFileEnd.md#уменьшение-байтов-через-второй-байт-sll-l) значения от −32 до −1 адресуют эти байты через HL
+                incbin "../Action/Resources/InitialVertexDecrementHigh.bin"
                 assert $ == #A000

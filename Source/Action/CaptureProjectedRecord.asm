@@ -40,7 +40,7 @@ Entry:          LD A, #01
                 ; -----------------------------------------
                 ; проверка допуска по Y
                 ; расчёт signed8-поправки от байта 9B1A к исходному центру 2B, затем расширение знака до слова.
-                LD A, (#9B1A)
+                LD A, (ActionAimPoint.Value.Y)
                 SUB #2B
                 NEG
                 LD L, A
@@ -72,7 +72,7 @@ Entry:          LD A, #01
                 ; проверка допуска по X
                 ; чтение изменяемого ProjectedX и расчёт signed8-поправки от байта 9B19 к центру 77.
                 LD DE, #0000
-                LD A, (#9B19)
+                LD A, (ActionAimPoint.Value.X)
                 SUB #77
                 NEG
                 LD L, A

@@ -85,7 +85,7 @@ COMMENTS={
 TARGETS={0x6AAE:'Station.IgnoreEquipmentInfoHover.Entry',0xCBEB:'Station.RepaintAndFlag.Entry',0x6AAD:'Station.HandleEquipmentInfoAction.NoSelection',
  0xC85E:'Station.CloseMenuOnRow.Entry',0x6AC6:'Station.UpdateEquipmentInfo.Entry',0x6ADE:'Station.PrintEquipmentInfo.Entry',0x6AA4:'EquipmentInfoState.TopRow',
  0xA1D6:'Station.ScrollWindowRows.Entry',0x6AB6:'Station.DrawEquipmentInfo.Entry',0xCB64:'Station.TestDrawPointer.Entry',0xC287:'Station.DrawCaptionItem.Entry',
- 0xBD26:'TextWindow.Style',0xD1BA:'EquipmentInfoConst.TextBase',0xA390:'Station.SkipLfRecords.Entry',0x6AE0:'EquipmentInfoState.SourcePointer',
+ 0xBD26:'TextWindow.Style',0xD1BA:'EquipmentText.Entry',0xA390:'Station.SkipLfRecords.Entry',0x6AE0:'EquipmentInfoState.SourcePointer',
  0xA82D:'Station.CountTextRows.Entry',0x6A9C:'EquipmentInfoState.LineCount',0xA843:'Station.PrintFromRow.Entry'}
 MODIFIED_WRITES=((0x6A98,0xA265,'Station',0xA264,2,2),(0x6A9E,0xA235,'Station',0xA234,2,2),(0x6AA9,0x6AA4,'Station',0x6AA3,2,5),
  (0x6AC8,0xBD26,'Station',0xBD25,1,2),(0x6AD3,0x6AE0,'Station',0x6ADF,2,5),(0x6AD9,0x6A9C,'Station',0x6A9B,2,5))

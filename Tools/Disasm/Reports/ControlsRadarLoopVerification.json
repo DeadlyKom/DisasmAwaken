@@ -7,6 +7,338 @@
     "skipped": 1504,
     "clipped_stem": 192
   },
+  "source_sha256": "adaba57d45e7d1ae699c95e25893782d48c243b2d64ec6f3c1f27fc68f197c09",
+  "operands": {
+    "instructions": 650,
+    "checked_operands": 117,
+    "references": {
+      "ControlsRadarConst.ForwardStep": 1,
+      "ControlsRadarConst.BackStep": 1,
+      "ControlsRadarConst.PeriodMask": 1,
+      "ControlsRasterReturns.Index00": 2,
+      "ControlsRadarConst.RowEnd": 1,
+      "ControlsRadarConst.GridWord": 2,
+      "ControlsRadarConst.Periods": 1,
+      "ControlsRadarConst.GridColumn": 8,
+      "ScreenConst.PixelOffsetMask": 24,
+      "ScreenConst.ByteColumns": 22,
+      "ScreenConst.PixelsPerChar": 22,
+      "ControlsRadarConst.BlankColumn": 7,
+      "ControlsRadarConst.PeriodRows": 1,
+      "ControlsRadarConst.FinalPass": 1,
+      "ControlsRadarConst.CenterTop": 1,
+      "ControlsRadarConst.CenterMiddle": 1,
+      "ControlsRadarConst.EndByte": 2,
+      "ActionClass20SpawnConst.Class": 1,
+      "ControlsRadarConst.HiddenClass": 1,
+      "ControlsRadarConst.MagnitudeLimit": 4,
+      "ControlsRadarConst.CenterY": 1,
+      "ControlsRadarConst.BottomLimit": 3,
+      "ControlsRadarConst.Top": 3,
+      "ControlsRadarConst.CenterX": 1,
+      "ControlsRadarConst.RightLimit": 1,
+      "ControlsRadarConst.Left": 1,
+      "ControlsThreeRowGlyphConst.HighMergeMask": 1,
+      "ControlsThreeRowGlyphConst.LowMergeMask": 1,
+      "ControlsRadarConst.ForcedGlyph": 1
+    },
+    "image_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32"
+  },
+  "full_class_selection": {
+    "variants": [
+      {
+        "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+        "cases": 4096,
+        "counts": {
+          "other": 1760,
+          "filtered": 32,
+          "mask_pair_as_pointer": 256,
+          "pixel_pair_as_pointer": 16,
+          "forced": 2032
+        },
+        "conditional_mask_offsets": [
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          17,
+          20,
+          21,
+          22,
+          23,
+          26,
+          27,
+          28,
+          29,
+          32,
+          33,
+          34,
+          35,
+          38,
+          39,
+          40,
+          41,
+          44,
+          45,
+          46,
+          47
+        ],
+        "selected_examples": [
+          {
+            "class_code": 148,
+            "phase": 0,
+            "pixel_source": 16512,
+            "pixels": "b3d8fd22476c"
+          },
+          {
+            "class_code": 149,
+            "phase": 0,
+            "pixel_source": 4128,
+            "pixels": "15cdd415e1e1"
+          },
+          {
+            "class_code": 148,
+            "phase": 2,
+            "pixel_source": 16524,
+            "pixels": "6f94b9de0328"
+          },
+          {
+            "class_code": 149,
+            "phase": 2,
+            "pixel_source": 4140,
+            "pixels": "007ec0f9c937"
+          },
+          {
+            "class_code": 148,
+            "phase": 3,
+            "pixel_source": 16530,
+            "pixels": "4d7297bce106"
+          },
+          {
+            "class_code": 149,
+            "phase": 3,
+            "pixel_source": 4146,
+            "pixels": "cd9511ed5219"
+          },
+          {
+            "class_code": 148,
+            "phase": 5,
+            "pixel_source": 16542,
+            "pixels": "092e53789dc2"
+          },
+          {
+            "class_code": 149,
+            "phase": 5,
+            "pixel_source": 4158,
+            "pixels": "626b231ae6f0"
+          },
+          {
+            "class_code": 148,
+            "phase": 6,
+            "pixel_source": 16548,
+            "pixels": "e70c31567ba0"
+          },
+          {
+            "class_code": 149,
+            "phase": 6,
+            "pixel_source": 4164,
+            "pixels": "fe102009231a"
+          },
+          {
+            "class_code": 148,
+            "phase": 1,
+            "pixel_source": 16518,
+            "pixels": "91b6db00254a"
+          },
+          {
+            "class_code": 149,
+            "phase": 1,
+            "pixel_source": 4134,
+            "pixels": "e1223d5cfdcb"
+          },
+          {
+            "class_code": 148,
+            "phase": 4,
+            "pixel_source": 16536,
+            "pixels": "2b50759abfe4"
+          },
+          {
+            "class_code": 149,
+            "phase": 4,
+            "pixel_source": 4152,
+            "pixels": "23c1d8c5444d"
+          },
+          {
+            "class_code": 148,
+            "phase": 7,
+            "pixel_source": 16554,
+            "pixels": "c5ea0f34597e"
+          },
+          {
+            "class_code": 149,
+            "phase": 7,
+            "pixel_source": 4170,
+            "pixels": "d617ce002001"
+          }
+        ]
+      },
+      {
+        "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "cases": 4096,
+        "counts": {
+          "other": 1760,
+          "filtered": 32,
+          "mask_pair_as_pointer": 256,
+          "pixel_pair_as_pointer": 16,
+          "forced": 2032
+        },
+        "conditional_mask_offsets": [
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          17,
+          20,
+          21,
+          22,
+          23,
+          26,
+          27,
+          28,
+          29,
+          32,
+          33,
+          34,
+          35,
+          38,
+          39,
+          40,
+          41,
+          44,
+          45,
+          46,
+          47
+        ],
+        "selected_examples": [
+          {
+            "class_code": 148,
+            "phase": 0,
+            "pixel_source": 16512,
+            "pixels": "b3d8fd22476c"
+          },
+          {
+            "class_code": 149,
+            "phase": 0,
+            "pixel_source": 4128,
+            "pixels": "15cdd415e1e1"
+          },
+          {
+            "class_code": 148,
+            "phase": 2,
+            "pixel_source": 16524,
+            "pixels": "6f94b9de0328"
+          },
+          {
+            "class_code": 149,
+            "phase": 2,
+            "pixel_source": 4140,
+            "pixels": "007ec0f9c937"
+          },
+          {
+            "class_code": 148,
+            "phase": 3,
+            "pixel_source": 16530,
+            "pixels": "4d7297bce106"
+          },
+          {
+            "class_code": 149,
+            "phase": 3,
+            "pixel_source": 4146,
+            "pixels": "cd9511ed5219"
+          },
+          {
+            "class_code": 148,
+            "phase": 5,
+            "pixel_source": 16542,
+            "pixels": "092e53789dc2"
+          },
+          {
+            "class_code": 149,
+            "phase": 5,
+            "pixel_source": 4158,
+            "pixels": "626b231ae6f0"
+          },
+          {
+            "class_code": 148,
+            "phase": 6,
+            "pixel_source": 16548,
+            "pixels": "e70c31567ba0"
+          },
+          {
+            "class_code": 149,
+            "phase": 6,
+            "pixel_source": 4164,
+            "pixels": "fe102009231a"
+          },
+          {
+            "class_code": 148,
+            "phase": 1,
+            "pixel_source": 16518,
+            "pixels": "91b6db00254a"
+          },
+          {
+            "class_code": 149,
+            "phase": 1,
+            "pixel_source": 4134,
+            "pixels": "e1223d5cfdcb"
+          },
+          {
+            "class_code": 148,
+            "phase": 4,
+            "pixel_source": 16536,
+            "pixels": "2b50759abfe4"
+          },
+          {
+            "class_code": 149,
+            "phase": 4,
+            "pixel_source": 4152,
+            "pixels": "23c1d8c5444d"
+          },
+          {
+            "class_code": 148,
+            "phase": 7,
+            "pixel_source": 16554,
+            "pixels": "c5ea0f34597e"
+          },
+          {
+            "class_code": 149,
+            "phase": 7,
+            "pixel_source": 4170,
+            "pixels": "d617ce002001"
+          }
+        ]
+      }
+    ],
+    "cases": 8192,
+    "entry": 58001,
+    "inputs_prepared": true,
+    "real_class_generation_proved": false,
+    "attributes_compared": true
+  },
   "whole_screen_bitmap_compared": true,
   "assembly_executed": false,
   "native_execution": false

@@ -35,7 +35,11 @@ InitParameters: CALL Action.NextRandomWord12.Entry
                 AND #2A
                 AND L
                 ; подстановка SpawnField11, исходно 20, поле 0E ApplyParameterSet меняет операнд.
+                ; для индексов построителя H=0..3 таблица даёт #37+C, для H=4 даёт #73+C, C=0..15
+                ; [порог после установки параметров](../../Docs/ActionObjectRecords.md#порог-после-установки-параметров)
                 OR #20
+                ; у классов 0..7 этот параметр может служить порогом атаки, класс 8 обходит сравнение в State02
+                ; [первое чтение по классам](../../Docs/ActionObjectRecords.md#первое-чтение-по-классам)
                 LD (IX + FActionRecord.Unknown11), A
                 ; подготовка нулевых флагов связи и задержки, коды FF означают исходные значения двух полей связи
                 LD (IX + FActionRecord.LinkFlags), #00
@@ -119,8 +123,8 @@ InitParameters: CALL Action.NextRandomWord12.Entry
                 AND #40
                 JR Z, .StoreReuse                                               ; переход, если бит 6 второго чтения R сброшен, оставить исходную выборку
 
-                ; установка разряда 2 не является прибавлением четырёх, ранее установленный бит сохраняется
-                SET 2, C
+                ; запретить запрос детей класса 9 и попытку создания груза в State05, сохранив счётчик в битах 1..0
+                SET ActionReuseConst.SpawnBlockBit, C
 .StoreReuse     LD (IX + FActionRecord.ReuseByte), C
                 ; подготовка нулевого таймера движения и отсутствия ближайшего индекса и класса
                 LD (IX + FActionRecord.PhaseMoveTimer), #00

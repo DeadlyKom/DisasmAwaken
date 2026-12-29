@@ -15,7 +15,7 @@ CONTRACTS={('Action',0x7317):(
     ['HL, DE, BC и AF входных числовых аргументов не задают, результат сохранения зависит от выбранной ветви',
      'Mode по 7318 выбирает действие, ноль передаёт управление RequestPairedAimLines с его отдельным договором',
      'при ненулевом Mode Target0 задаёт полный байт кода, 80..FF дают отказ по знаку, для остальных адрес записи должен быть доступен',
-     'компоненты, поля StateCode, ClassCode, OffsetScaleLow, Unknown11, ReuseByte и PickupKind доступны, запись и SavedSP доступны для изменения',
+     'компоненты, поля StateCode, ClassCode, OffsetScaleLow, CargoAmount, ReuseByte и PickupKind доступны, запись и SavedSP доступны для изменения',
      'банк 0 выбран, поля Used, Capacity и байты от Row00 доступны, чтение правила по виду не проверяет границы таблицы',
      'действуют QueueTextItemBank1 и договор прицельного ребёнка, обычная рамка допускает восемнадцать дополнительных байтов',
      'обычный стек не пересекается с записью и изменяемым кодом, IRQ и повторный вход исключены, обработчик сам DI не выполняет'],
@@ -33,8 +33,8 @@ CONTRACTS={('Action',0x7317):(
      'после сообщения итоговая страница 10, прочие пути сохраняют paging, отказ очереди не отменяет сбор'],
     ['HL, DE, BC, AF, AF\' на прицельном пути, R, временный SP, SavedSP, координаты и поля записи, Target0, байт груза, Used, флаг события, CursorA, очередь, paging и временный CPU-стек по пути'],
     ['не исправлены оборачивание сумм, снятие Target0 до отказа, байтовая индексация пар груза и чтение двух правил из байтов следующей инструкции',
-     'для класса 13 количество и вид читаются из Unknown11 и PickupKind, для класса 10 выбран вид 0F, иначе 1B, количество 1..8 получено из R',
-     'при штатном подборе купленного и выброшенного груза Unknown11 пополняет ту же строку, из которой команда выброса сняла это количество',
+     'для класса 13 количество и вид читаются из CargoAmount и PickupKind, для класса 10 выбран вид 0F, иначе 1B, количество 1..8 получено из R',
+     'при штатном подборе купленного и выброшенного груза CargoAmount пополняет ту же строку, из которой команда выброса сняла это количество',
      '264679 сценариев исполняют обработчик до внешнего RET, четыре прицельных сценария действительно рисуют обе линии',
      'сверены регистры кроме полного итогового R и тактов, RAM и кратность записей вне восемнадцати обычных временных байтов стека',
      'M1 до чтения R учтены отдельно, аппаратные IRQ и нативная игра не выполнялись'])}
@@ -89,7 +89,7 @@ COMMENTS={
  0x73BA:(['Проверка класса 10, он выбирает вид 0F, остальные классы вид 1B.'],None),
  0x73BE:([],'переход, если ClassCode равен 10, сохранить уже выбранный вид 0F'),
  0x73C2:(['Расчёт количества 1..8 из фактического R после исходных M1, программный генератор не вызывается.'],None),
- 0x73C9:(['Чтение полного PickupKind как вида и Unknown11 как количества, ограничения диапазона нет.'],None),
+ 0x73C9:(['Чтение полного PickupKind как вида и CargoAmount как количества, ограничения диапазона нет.'],None),
  0x73D2:(['Расчёт адреса правила 741D+вид, после 28 самостоятельных байтов чтение продолжается в код.'],None),
  0x73D9:(['Чтение Used и поля учёта из двух старших битов правила.'],None),
  0x73E1:([],'переход, если поле учёта C0 ненулевое, сохранить Used без проверки его кандидата'),
@@ -169,14 +169,14 @@ def prepare(pending,symbols,root):
         ('RandomMask','#07','маска R перед прибавлением единицы'),('AccountingMask','#C0','маска двухбитового поля учёта Used'),
         ('ByteEndLimit','#C9','первая запрещённая сумма байта, 201'),('Sound','#EE1B','исходный поток AY после принятого сбора'),
         ('HighToState','#09','разность StateCode и High первой компоненты'),('StateToValue','#06','разность OffsetScaleLow и StateCode'),
-        ('ClassToKind','#11','разность PickupKind и ClassCode'),('KindToAmount','#EE','разность Unknown11 и PickupKind по модулю 256'),
+        ('ClassToKind','#11','разность PickupKind и ClassCode'),('KindToAmount','#EE','разность CargoAmount и PickupKind по модулю 256'),
         ('HighToReuse','#17','разность ReuseByte и High первой компоненты')):
         addition+=(name.ljust(16)+'equ '+value).ljust(80)+'; '+description+'\n'
     addition+='                assert NegativeStep == #10000 - PullStep\n'
     addition+='                assert HighToState == FActionRecord.StateCode - FActionRecord.Components.Component0.High\n'
     addition+='                assert StateToValue == FActionRecord.OffsetScaleLow - FActionRecord.StateCode\n'
     addition+='                assert ClassToKind == FActionRecord.PickupKind - FActionRecord.ClassCode\n'
-    addition+='                assert KindToAmount == #100 + FActionRecord.Unknown11 - FActionRecord.PickupKind\n'
+    addition+='                assert KindToAmount == #100 + ActionRecordRole.CargoAmount - FActionRecord.PickupKind\n'
     addition+='                assert HighToReuse == FActionRecord.ReuseByte - FActionRecord.Components.Component0.High\n'
     addition+='                endmodule\n\n';pending[path]=text.replace('                endif',addition+'                endif').encode('utf-8')
     # Документирование двух байтов правил внутри настоящей инструкции следующего обработчика, без второго вывода данных.

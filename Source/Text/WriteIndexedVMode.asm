@@ -28,7 +28,7 @@
                 ; чтение десятичного смещения для поля v
 Entry:          CALL Text.ReadDecimal5.Entry
                 ; выбор базы v перед общей записью режима
-                LD DE, #9A1E
+                LD DE, ControlOptions.ResourceSelect + FScriptResourceSelection
                 JR Text.WriteIndexedPMode.StoreAtBase
 
                 endmodule

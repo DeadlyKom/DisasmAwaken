@@ -41,19 +41,19 @@
                 ; -----------------------------------------
                 ; расчёт полного адреса выбранной строки без обрезания входного HL до байта
 Entry:          ADD HL, HL
-                LD DE, #9852
+                LD DE, OwnedCargoRows.Row00 + FOwnedCargoRow.QuantityAndMark
                 ADD HL, DE
                 ; обновление операнда SelectedRow, совпавшая строка получает дополнительную единицу
                 LD (WeightedLoadState.SelectedRow), HL
                 ; выбор 30 кодов масштаба и обнуление байтового накопителя
                 LD HL, StationCargoScale.Row00.Code
-                LD A, #1E
+                LD A, WeightedLoadConst.CargoRows
                 LD C, #00
                 ; сохранение счётчика строк в альтернативном AF на время расчёта слагаемого
 CargoRow:       EX AF, AF'
                 LD A, (DE)
                 ; удаление старшего маркера количества до проверки выбранной строки
-                AND #7F
+                AND TradeTableConst.QuantityMask
                 PUSH HL
                 ; чтение самомодифицированного адреса выбранной строки
                 LD HL, #0000
@@ -79,7 +79,7 @@ ScaleCargo:     INC DE
                 RRCA
                 RRCA
                 RRCA
-                AND #0F
+                AND WeightedLoadConst.ScaledMask
                 ; проверка кода 1, для него сохраняется частное от деления на 16
                 DEC B
                 JP M, Text.ComputeWeightedLoad.AddCargo                         ; переход, если код масштаба равен 1, добавить шестнадцатую часть количества
@@ -97,7 +97,7 @@ AddCargo:       ADD A, C
                 ; выбор 30 байтовых множителей с шагом два и 30 кодов количества
                 LD HL, EquipmentWeights.Row00.Weight
                 LD DE, EquipmentListData.Quantities
-                LD A, #1E
+                LD A, WeightedLoadConst.EquipmentRows
 WeightRow:      EX AF, AF'
                 LD A, (DE)
                 INC DE
@@ -129,7 +129,7 @@ Multiply:       ADD A, #00
                 ; выбор 14 множителей с шагом два и 14 кодов количества третьего набора
                 LD HL, SecondWeightFactors.Row00.Factor
                 LD DE, SecondaryEquipmentData.Quantities
-                LD A, #0E
+                LD A, WeightedLoadConst.SecondRows
 SecondRow:      EX AF, AF'
                 LD A, (DE)
                 INC DE
@@ -175,6 +175,10 @@ MultiplySecond: ADD A, #00
                 LD D, #00
                 LD HL, StationSkimmerTradeRows.Skimmer0.LoadAddend
                 ; расчёт адреса дополнительного байта относительно #9829
+                ; код #E9 после длинного обхода выбирает старший байт MissionOffer.Entry.UnknownWord08
+                ; [чтение заказов при стыковке](../../Docs/StationOrderCompatibleSlots.md#шестой-путь-по-индексу-скимера)
+                ; [двойной учёт количества](../../Docs/WeightedLoad.md#повторное-чтение-кода-количества)
+                ; [источник индекса и прибавка к загрузке](../../Docs/MissionOffer.md#чтение-восьми-байтов-после-стыковки)
                 ADD HL, DE
                 LD A, (HL)
                 ; расчёт окончательной байтовой суммы с дополнительным слагаемым

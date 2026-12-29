@@ -61,9 +61,9 @@ Entry:          LD A, #00
 .ResetFrame     XOR A
                 LD (ActionProjectedBoundsState.CompanionMask), A
                 LD (ActionAyEffectsState.ChannelCLevel), A
-                LD HL, (#9B95)
+                LD HL, (ActionFlightControls.Value.YControl)
                 LD (ActionRenderPhases.Value.Phase0), HL
-                LD A, (#9B97)
+                LD A, (ActionFlightControls.Value.TurnControl)
                 LD (ActionRenderPhases.Value.Phase2), A
                 CALL Action.RotateBankedBasis.Entry
                 LD A, (ActionRenderBasis.C00.High)
@@ -128,9 +128,9 @@ Entry:          LD A, #00
                 ; инициализация пустой очереди и сохранение настоящего SP.
                 LD HL, #0001
                 LD (ActionRenderQueueCursor.Value.Head), HL
-                LD BC, #0040
-                LD HL, #A100
-                LD (#E4A7), SP
+                LD BC, FActionRecord
+                LD HL, ActionObjectRecords.Record00
+                LD (ActionRenderQueueControlState.SavedEntrySP), SP
                 JR Action.RenderSceneFrame.AdvanceRecord.ReadRecord
 
                 ; проверка признака конца в младшем байте маркера.
@@ -291,7 +291,7 @@ AdvanceRecord:  EXX
                 ADD A, FObjectDataPointer
                 LD (ActionObjectVerticesState.ModelByteOffset), A
                 ; восстановление настоящего SP перед чтением заголовка модели.
-.ReadModelHead  LD SP, (#E4A7)
+.ReadModelHead  LD SP, (ActionRenderQueueControlState.SavedEntrySP)
                 CALL Action.ReadObjectHeaderWord.Entry
                 ; JP Action.PrepareProjectionScale.Entry, продолжение в PrepareProjectionScale.asm
 

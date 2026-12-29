@@ -509,9 +509,9 @@
   "station_draw_after_docking": {
     "observed_from_LDIR": 16937,
     "upper_bank": 0,
-    "unknown_tail_start": 64088,
-    "unknown_tail_bytes": 1448,
-    "unknown_tail_sha256": "95438055654ed142a4bfe12fe65ff5fa5bdcb318fe4ae29bc1ec2a58366fedc6",
+    "unknown_tail_start": 64138,
+    "unknown_tail_bytes": 1398,
+    "unknown_tail_sha256": "3306125429c2835d7aec804960ccbe86a0d5b88780344d41070708c86b37f1fb",
     "unknown_tail_accesses": 0,
     "last_draw_list_address": 62577,
     "access_sites": [

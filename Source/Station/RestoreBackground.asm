@@ -37,16 +37,16 @@
 Entry:          LD A, #13
                 CALL Station.SelectRamBank.Entry
                 ; подготовка альтернативных указателей атрибутов экрана и фона
-                LD HL, #5800
-                LD DE, #D800
+                LD HL, ScreenUpdateConst.BaseAttributes
+                LD DE, ScreenUpdateConst.BankAttributes
                 ; выбор страницы индексных пар владельцев
                 LD B, #85
                 ; перенос указателей атрибутов в альтернативный набор перед обходом пикселей
                 EXX
                 ; подготовка обхода всех 768 ячеек карты и последовательного источника восьмибайтовых знакомест
                 LD HL, StationState.DirtyCells
-                LD DE, #4000
-                LD BC, #C000
+                LD DE, ScreenUpdateConst.BaseScreen
+                LD BC, ScreenUpdateConst.BankWindow
                 ; чтение владельца очередного знакоместа
 NextCell:       LD A, (HL)
                 ; проверка нулевого владельца, свободная ячейка требует восстановления фона

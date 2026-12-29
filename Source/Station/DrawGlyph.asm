@@ -91,6 +91,7 @@ CheckBottom:    CP FontConst.GlyphTopLimit
 
                 ; начало пиксельной части, временный JP ReturnGlyph.Entry позволяет только продвижение курсора
 KernelPrefix:   LD L, B
+                assert $ == GlyphState.KernelPrefix + 1
                 LD C, B
                 LD H, StationTables.RowHighPage
                 LD B, (HL)

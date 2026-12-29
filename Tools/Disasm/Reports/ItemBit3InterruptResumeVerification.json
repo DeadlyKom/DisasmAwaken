@@ -1,0 +1,937 @@
+{
+  "passed": true,
+  "source_script_sha256": "a789b38bf60235ff72f172338df9413517ba5413c4148e6dd0df37113cf452b8",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "helpers": {
+    "CheckMapCallbackMouseOrigin.py": "6578f505743d6270ff0324af5298730924971e9ce5727ba6baf7db3c9dff3d97",
+    "CheckBootBankFileReads.py": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
+    "CheckInterfaceBit3Purchases.py": "62e680b232f5b31f72ec007a059f36ca072292462515a6f14f641764cedb2ece"
+  },
+  "paired_profiles": [
+    {
+      "key": 2,
+      "callback": 31406,
+      "interrupts": 41,
+      "restored_AF_differences": [
+        {
+          "IRQ": 4,
+          "resume": 40634,
+          "AF": [
+            [
+              65,
+              4
+            ],
+            [
+              73,
+              8
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "54a401006008018a54400040003fffffffffff3fff400040000000589a"
+        },
+        {
+          "IRQ": 7,
+          "resume": 40634,
+          "AF": [
+            [
+              64,
+              0
+            ],
+            [
+              72,
+              12
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 10,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 23,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              8
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 29,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        }
+      ],
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "ROM_sha256": {
+        "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+      }
+    },
+    {
+      "key": 3,
+      "callback": 31428,
+      "interrupts": 56,
+      "restored_AF_differences": [
+        {
+          "IRQ": 4,
+          "resume": 40634,
+          "AF": [
+            [
+              65,
+              4
+            ],
+            [
+              73,
+              8
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "20a00100600801845048c2894208e2000200020002fffcffff0000589a"
+        },
+        {
+          "IRQ": 7,
+          "resume": 40634,
+          "AF": [
+            [
+              64,
+              0
+            ],
+            [
+              72,
+              12
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 10,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 25,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              136
+            ],
+            [
+              9,
+              136
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 38,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              128
+            ],
+            [
+              9,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 42,
+          "resume": 49290,
+          "AF": [
+            [
+              2,
+              136
+            ],
+            [
+              10,
+              136
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 43,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 53,
+          "resume": 49290,
+          "AF": [
+            [
+              2,
+              136
+            ],
+            [
+              10,
+              136
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        }
+      ],
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "ROM_sha256": {
+        "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+      }
+    },
+    {
+      "key": 4,
+      "callback": 32135,
+      "interrupts": 41,
+      "restored_AF_differences": [
+        {
+          "IRQ": 4,
+          "resume": 40634,
+          "AF": [
+            [
+              65,
+              4
+            ],
+            [
+              73,
+              8
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "2cb40100600801c554400040003fffffffffffed1feb6be76f0000589a"
+        },
+        {
+          "IRQ": 7,
+          "resume": 40634,
+          "AF": [
+            [
+              64,
+              0
+            ],
+            [
+              72,
+              12
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 10,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 23,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              128
+            ],
+            [
+              9,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 25,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              136
+            ],
+            [
+              9,
+              136
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 29,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        }
+      ],
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "ROM_sha256": {
+        "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+      }
+    },
+    {
+      "key": 5,
+      "callback": 32169,
+      "interrupts": 45,
+      "restored_AF_differences": [
+        {
+          "IRQ": 4,
+          "resume": 40634,
+          "AF": [
+            [
+              65,
+              4
+            ],
+            [
+              73,
+              8
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "34a401006008018654400040003fffffffffffffff000000000000589a"
+        },
+        {
+          "IRQ": 7,
+          "resume": 40634,
+          "AF": [
+            [
+              64,
+              0
+            ],
+            [
+              72,
+              12
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 10,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 24,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              8
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 34,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        }
+      ],
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "ROM_sha256": {
+        "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+      }
+    },
+    {
+      "key": 6,
+      "callback": 32197,
+      "interrupts": 52,
+      "restored_AF_differences": [
+        {
+          "IRQ": 4,
+          "resume": 40634,
+          "AF": [
+            [
+              65,
+              4
+            ],
+            [
+              73,
+              8
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "94ac0100600801b254000000000c4c90d4994c954cc95400000000589a"
+        },
+        {
+          "IRQ": 7,
+          "resume": 40634,
+          "AF": [
+            [
+              64,
+              0
+            ],
+            [
+              72,
+              12
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 10,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 23,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              136
+            ],
+            [
+              9,
+              136
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 32,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              136
+            ],
+            [
+              9,
+              136
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 41,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        }
+      ],
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "ROM_sha256": {
+        "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+      }
+    },
+    {
+      "key": 7,
+      "callback": 32241,
+      "interrupts": 82,
+      "restored_AF_differences": [
+        {
+          "IRQ": 4,
+          "resume": 40634,
+          "AF": [
+            [
+              65,
+              4
+            ],
+            [
+              73,
+              8
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "54b40100600801ca54400040003fffffffffffb7ecb5cf97ee0000589a"
+        },
+        {
+          "IRQ": 7,
+          "resume": 40634,
+          "AF": [
+            [
+              64,
+              0
+            ],
+            [
+              72,
+              12
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 10,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 25,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 28,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              136
+            ],
+            [
+              9,
+              136
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 35,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 40,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 50,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 53,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              136
+            ],
+            [
+              9,
+              136
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 60,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        }
+      ],
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "ROM_sha256": {
+        "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+      }
+    },
+    {
+      "key": 9,
+      "callback": 31378,
+      "interrupts": 61,
+      "restored_AF_differences": [
+        {
+          "IRQ": 4,
+          "resume": 40634,
+          "AF": [
+            [
+              65,
+              4
+            ],
+            [
+              73,
+              8
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "04a401006008018054400240023ffcffffffffff3fff40ff400000589a"
+        },
+        {
+          "IRQ": 7,
+          "resume": 40634,
+          "AF": [
+            [
+              64,
+              0
+            ],
+            [
+              72,
+              12
+            ]
+          ],
+          "equal_registers_before": 49897,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 10,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c000800000000589a"
+        },
+        {
+          "IRQ": 23,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              8
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 47,
+          "resume": 49290,
+          "AF": [
+            [
+              1,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        },
+        {
+          "IRQ": 50,
+          "resume": 49290,
+          "AF": [
+            [
+              3,
+              128
+            ],
+            [
+              11,
+              128
+            ]
+          ],
+          "equal_registers_before": 48982,
+          "pointer_at_resume_hex": "844c0100600801304c00002354545456545555222c00080000cdf34879"
+        }
+      ],
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "ROM_sha256": {
+        "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+      }
+    }
+  ],
+  "paired_interrupts": 378,
+  "different_AF_by_resume": {
+    "40634": 14,
+    "49290": 32
+  },
+  "pointer_fields": [
+    [
+      25351,
+      2
+    ],
+    [
+      39702,
+      1
+    ],
+    [
+      25779,
+      2
+    ],
+    [
+      25857,
+      1
+    ],
+    [
+      25928,
+      1
+    ],
+    [
+      25936,
+      2
+    ],
+    [
+      25973,
+      16
+    ],
+    [
+      39565,
+      2
+    ],
+    [
+      39568,
+      2
+    ]
+  ],
+  "flags_or_mask": 8,
+  "altered_slots": 46,
+  "replay": [
+    {
+      "entry": 40634,
+      "stop_before": 49897,
+      "AF_cases": 65536,
+      "distinct_register_and_RAM_outcomes": 1,
+      "initial_memory_sha256": "6ad350bc67ce3acadcddfe975bb29f10017dac0cca47664a2cb49ab1b7adbd7d",
+      "varying_AF_outcomes": [
+        {
+          "A_bit0": null,
+          "memory_sha256": "17c99065f7d2bd2c410f63846ddbea9d8d6c40cc3351d5cca080e43164fc90a9",
+          "changed_bytes": [
+            24553,
+            24554,
+            24555,
+            24556,
+            24557,
+            24558,
+            24559,
+            24560,
+            24561
+          ]
+        }
+      ]
+    },
+    {
+      "entry": 49290,
+      "stop_before": 48982,
+      "AF_cases": 65536,
+      "distinct_register_and_RAM_outcomes": 2,
+      "initial_memory_sha256": "e83492bdaba330aa5927342a6d072ee3ab8eba2d4e1429e54aba9e3d351e7976",
+      "varying_AF_outcomes": [
+        {
+          "A_bit0": 0,
+          "memory_sha256": "fbd70273e14a6d6491dfbe5c5a86cf79ad380d0c711f68a626a09bc0e24a7169",
+          "changed_bytes": [
+            24537,
+            24538,
+            24539,
+            49354
+          ]
+        },
+        {
+          "A_bit0": 1,
+          "memory_sha256": "fddd51e75d4b04ae401c2adcc0036c080a1dac45f5ba7f71dd62e103f073cbb4",
+          "changed_bytes": [
+            24537,
+            24538,
+            24539
+          ]
+        }
+      ]
+    }
+  ],
+  "all_AF_in_replay_only": true,
+  "replay_interrupts": false,
+  "assembly_executed": false,
+  "global_bit3_role_proved": false,
+  "native_execution": false
+}

@@ -2,8 +2,8 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_script_sha256": "0289be54275e1dbd79a2dc530f947b7ba991f32d9c04fb9e45590311d96433a3",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "unresolved_ranges_sha256": "9a9a7498187dc811bb14242bcd2c4ddc5e2aea5a55868cd7517a06be5a1e81e2",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "unresolved_ranges_sha256": "807c500fec39148ed5abe35a6d4c5327a095844137f2db786548116e8b311469",
   "cases": [
     {
       "StateCode": 30,
@@ -12,11 +12,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
@@ -215,6 +210,11 @@
         {
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
+          "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
           "length": 1
         }
       ]
@@ -227,11 +227,6 @@
       "final_SP": 49146,
       "unresolved_ranges_executed": [
         {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
-        {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
           "length": 56
@@ -430,6 +425,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -440,11 +440,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -524,6 +519,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -534,11 +534,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -598,6 +593,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
           "first_pc": 65345,
           "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -608,11 +608,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
@@ -811,6 +806,11 @@
         {
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
+          "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
           "length": 1
         }
       ]
@@ -823,11 +823,6 @@
       "final_SP": 49146,
       "unresolved_ranges_executed": [
         {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
-        {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
           "length": 56
@@ -1026,6 +1021,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -1036,11 +1036,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -1100,6 +1095,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
           "first_pc": 65345,
           "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -1110,11 +1110,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -1199,6 +1194,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -1209,11 +1209,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -1298,6 +1293,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -1308,11 +1308,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
@@ -1512,6 +1507,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -1522,11 +1522,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -1611,6 +1606,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -1621,11 +1621,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -1745,6 +1740,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -1755,11 +1755,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -1944,6 +1939,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -1954,11 +1954,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
@@ -2158,6 +2153,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -2168,11 +2168,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
@@ -2372,6 +2367,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -2382,11 +2382,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -2466,6 +2461,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -2476,11 +2476,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -2540,6 +2535,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
           "first_pc": 65345,
           "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -2550,11 +2550,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
@@ -2753,6 +2748,11 @@
         {
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
+          "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
           "length": 1
         }
       ]
@@ -2765,11 +2765,6 @@
       "final_SP": 49146,
       "unresolved_ranges_executed": [
         {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
-        {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
           "length": 56
@@ -2968,6 +2963,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -2978,11 +2978,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -3042,6 +3037,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
           "first_pc": 65345,
           "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -3052,11 +3052,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -3141,6 +3136,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -3151,11 +3151,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -3240,6 +3235,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -3250,11 +3250,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
           "first_pc": 64040,
@@ -3454,6 +3449,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -3464,11 +3464,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -3553,6 +3548,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -3563,11 +3563,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -3687,6 +3682,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     },
@@ -3697,11 +3697,6 @@
       "final_PC": 0,
       "final_SP": 49146,
       "unresolved_ranges_executed": [
-        {
-          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
-          "first_pc": 65407,
-          "length": 95
-        },
         {
           "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
           "first_pc": 65243,
@@ -3886,6 +3881,11 @@
           "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
           "first_pc": 65124,
           "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+          "first_pc": 65407,
+          "length": 1
         }
       ]
     }
@@ -3894,7 +3894,7 @@
   "NOP_steps": 27038,
   "distinct_wrapped_indices": 13,
   "distinct_target_addresses": 10,
-  "distinct_unresolved_bytes_executed": 1779,
+  "distinct_unresolved_bytes_executed": 1685,
   "exact_all_banks_and_registers_except_PC_R_T_preserved": true,
   "memory_writes_and_OUT_absent": true,
   "R_increment_and_four_T_per_NOP_checked": true,

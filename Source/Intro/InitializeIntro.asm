@@ -34,46 +34,46 @@
                 ; перенос загрузчика и последовательное использование области экранного ресурса
 Entry:          DI
                 ; перенос 256 байтов завершающего загрузчика в фиксированную RAM до подготовки эффектов
-                LD HL, #65B7
+                LD HL, Intro.LoadStation.Entry
                 LD DE, IntroStationRuntime.Entry
                 LD BC, #0100
                 LDIR
                 ; замена стека вступления, прежний адрес возврата загрузчика больше не используется
-                LD SP, #5FFF
+                LD SP, LoaderConst.StackTop
                 ; установка чёрного бордюра и нулевых выходных битов ULA
                 SUB A
                 OUT (#FE), A
                 ; вывод исходных 6912 байтов экрана, bitmap и атрибуты копируются вместе
-                LD HL, #6E31
-                LD DE, #4000
-                LD BC, #1B00
+                LD HL, IntroScreenConst.BitmapSource
+                LD DE, ScreenUpdateConst.BaseScreen
+                LD BC, ScreenUpdateConst.ScreenBytes
                 LDIR
                 ; перенос распаковщика и потока на место исходного экранного ресурса после его копирования
                 ; длина включает RAM за загруженными секторами, граница самого потока установлена отдельно
-                LD HL, #8931
-                LD DE, #6E31
-                LD BC, #1B00
+                LD HL, IntroScreenConst.BitmapSource + ScreenUpdateConst.ScreenBytes
+                LD DE, IntroUnpack.UnpackScreen.Entry
+                LD BC, ScreenUpdateConst.ScreenBytes
                 LDIR
                 ; заполнение только первых 128 строк bitmap единицами, атрибуты сохраняются от исходного экрана
                 LD C, #FF
                 CALL Intro.FillBitmap.Entry
                 ; подготовка исходного системного IY и сохранение существующего указателя CPU-стека для эффектов
-                LD IY, #5C3A
+                LD IY, LoaderConst.SystemIY
                 LD (IntroStackSnapshot.Value.Stack), SP
                 ; -----------------------------------------
                 ; -----------------------------------------
                 ; очистка исходных рабочих областей
                 ; выбор банка 1 и распространение первого нуля на всё окно C000..FFFF
                 CALL Intro.SelectIntroPage.Entry
-                LD HL, #C000
-                LD DE, #C001
-                LD BC, #3FFF
+                LD HL, ScreenUpdateConst.BankWindow
+                LD DE, ScreenUpdateConst.BankWindow + 1
+                LD BC, IntroLookupConst.BankBytes - 1
                 LD (HL), L
                 LDIR
                 ; очистка фиксированного диапазона 6000..63FF, это не выбранный верхний банк
-                LD HL, #6000
-                LD DE, #6001
-                LD BC, #03FF
+                LD HL, IntroScreenConst.TableArea
+                LD DE, IntroScreenConst.TableArea + 1
+                LD BC, IntroScreenConst.TableTail
                 LD (HL), L
                 LDIR
                 ; -----------------------------------------
@@ -88,17 +88,17 @@ Entry:          DI
                 ; очистка первых #1300 байтов банка 4, остальная часть этим LDIR не заполняется
                 LD A, #14
                 CALL Intro.SelectMemoryPage.Entry
-                LD HL, #C000
-                LD DE, #C001
-                LD BC, #12FF
+                LD HL, ScreenUpdateConst.BankWindow
+                LD DE, ScreenUpdateConst.BankWindow + 1
+                LD BC, IntroLookupConst.TextureBytes - 1
                 LD (HL), L
                 LDIR
                 ; очистка всего верхнего окна банка 6 перед построением текстур
                 LD A, #16
                 CALL Intro.SelectMemoryPage.Entry
-                LD HL, #C000
-                LD DE, #C001
-                LD BC, #3FFF
+                LD HL, ScreenUpdateConst.BankWindow
+                LD DE, ScreenUpdateConst.BankWindow + 1
+                LD BC, IntroLookupConst.BankBytes - 1
                 LD (HL), L
                 LDIR
                 ; -----------------------------------------
@@ -119,9 +119,9 @@ Entry:          DI
                 LD C, #00
                 CALL Intro.FillBitmap.Entry
                 ; заполнение первых 512 атрибутов кодом 88, нижние восемь строк атрибутов не затрагиваются этим LDIR
-                LD HL, #5800
-                LD DE, #5801
-                LD BC, #01FF
+                LD HL, ScreenUpdateConst.BaseAttributes
+                LD DE, ScreenUpdateConst.BaseAttributes + 1
+                LD BC, IntroScreenConst.AttrTail
                 LD (HL), #88
                 LDIR
                 ; запуск 300 шагов заключительного эффекта, досрочный выход по Space обрабатывает RunTimedEffect

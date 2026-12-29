@@ -1813,6 +1813,18 @@ ACTION_FIXED_OPERANDS = {
 
 def name_instruction(region, function_address, address, operation):
     """Уточнение одинаковых литералов с разным смыслом в конкретных инструкциях."""
+    if region == 'Text' and function_address in (0xC4EF, 0xC596, 0xC86F):
+        from WeightedLoadFacts import name_table_operand
+        operation = name_table_operand(address, operation)
+    if region == 'Action' and function_address in (0x74A3, 0x7504):
+        from ActionBoostCommandFacts import name_boost_instruction
+        operation = name_boost_instruction(address, operation)
+    if region == 'Controls' and function_address == 0xE291:
+        from ControlsRadarLoopFacts import name_radar_instruction
+        operation = name_radar_instruction(address, operation)
+    if region == 'Map' and function_address == 0xC231:
+        from MapPointMarkerFacts import name_marker_instruction
+        operation = name_marker_instruction(address,operation)
     from ControlsPointMotionFacts import name_instruction as point_motion_instruction
     from ActionBank4Writes import name_instruction as action_material_instruction
     operation = confirmed_indexed_field_name_instruction(region, function_address, address, operation)

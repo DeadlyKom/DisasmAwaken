@@ -26,7 +26,7 @@ ORDER_STATION = range(0x9970, STATION.start)
 ORDER_FLIGHT = range(0x9CF2, FLIGHT.start)
 ORDER_BUFFER = range(0x4135, BUFFER.start)
 DISTANCE_STATION = range(0x9907, 0x990A)
-DRAW_LIST_START, UNKNOWN_TAIL_START = 0xF3DE, 0xFA58
+DRAW_LIST_START, UNKNOWN_TAIL_START = 0xF3DE, 0xFA8A
 WATCHED = {**dict.fromkeys(STATION, 'station'), **dict.fromkeys(FLIGHT, 'flight'),
            **dict.fromkeys(BUFFER, 'buffer'), **dict.fromkeys(ORDER_STATION, 'order_station'),
            **dict.fromkeys(ORDER_FLIGHT, 'order_flight'), **dict.fromkeys(ORDER_BUFFER, 'order_buffer')}

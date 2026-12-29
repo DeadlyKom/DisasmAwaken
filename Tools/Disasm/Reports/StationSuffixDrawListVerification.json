@@ -1,0 +1,691 @@
+{
+  "initial_keys": [
+    7,
+    3,
+    6,
+    4,
+    9,
+    8,
+    2,
+    5,
+    0,
+    24,
+    45,
+    41,
+    42,
+    23,
+    22,
+    35,
+    34,
+    31,
+    33,
+    32,
+    36,
+    37,
+    38,
+    39,
+    21,
+    18,
+    12,
+    13,
+    14,
+    15,
+    17,
+    16,
+    11,
+    20,
+    19,
+    29,
+    27,
+    28,
+    26,
+    25,
+    30
+  ],
+  "frames_after_news": 88,
+  "keys_after_callback": [
+    7,
+    3,
+    6,
+    4,
+    9,
+    8,
+    2,
+    5,
+    0,
+    24,
+    45,
+    41,
+    42,
+    23,
+    22,
+    35,
+    34,
+    31,
+    33,
+    32,
+    36,
+    37,
+    38,
+    39,
+    21,
+    18,
+    12,
+    13,
+    14,
+    15,
+    17,
+    16,
+    11,
+    20,
+    19,
+    10
+  ],
+  "repaint": {
+    "entries_by_PC": {
+      "6774": 817,
+      "CBFE": 817,
+      "BE7F": 817,
+      "A49F": 817
+    },
+    "first_key": 25,
+    "repeated_key": 52236,
+    "key_at_handler": 52203,
+    "first_SP": 24561,
+    "last_SP": 16401,
+    "bytes_per_recursion": 10,
+    "all_frames_verified": true
+  },
+  "final_PC": 17049,
+  "final_SP": 16383,
+  "final_page": 23,
+  "chord_steps_before_screen": 11170418,
+  "chord_interrupts": 1831,
+  "draw_list_spans": [
+    {
+      "start": 62650,
+      "end_exclusive": 62684,
+      "file_offset": 38074,
+      "original_disk_offset": 123578,
+      "original_sha256": "eb142b0cae0baa72a767ebc0823d1be94e14c5bfc52d8e417fc4302fceb6240c",
+      "bytes": 34,
+      "first_marker_at_length": 110,
+      "reads": 24990,
+      "writes": 68,
+      "original_zeros_read": false,
+      "first_write_pair": [
+        48773,
+        48776
+      ]
+    },
+    {
+      "start": 62684,
+      "end_exclusive": 62686,
+      "file_offset": 38108,
+      "original_disk_offset": 123612,
+      "original_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "bytes": 2,
+      "first_marker_at_length": 127,
+      "reads": 1452,
+      "writes": 4,
+      "original_zeros_read": false,
+      "first_write_pair": [
+        48773,
+        48776
+      ]
+    },
+    {
+      "start": 62686,
+      "end_exclusive": 64138,
+      "file_offset": 38110,
+      "original_disk_offset": 123614,
+      "original_sha256": "6013c9170030c639b5465ea1e72f12c4e045fdb481d07f964c37e5fe44ecb355",
+      "bytes": 1452,
+      "first_marker_at_length": 128,
+      "reads": 526350,
+      "writes": 2902,
+      "original_zeros_read": false,
+      "first_write_pair": [
+        48773,
+        48776
+      ]
+    }
+  ],
+  "passed": true,
+  "script_sha256": "70894da359cb497558e3407413d9ca372a98074fd00941ab544985efda44cb7f",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_slot": 4,
+  "physical_bank": 0,
+  "original_bytes_sha256": "cc2786e1f9910a9d811400edcddaf7075195f7a16b216dcbefba3bc7c4f2ae51",
+  "first_remaining_file_offset": 39562,
+  "final_list_count": 853,
+  "marker": 64136,
+  "read_extent": [
+    64088,
+    64136
+  ],
+  "written_extent": [
+    64088,
+    64138
+  ],
+  "combined_written_extent": [
+    62686,
+    64138
+  ],
+  "combined_bytes": 1452,
+  "combined_bytes_sha256": "6013c9170030c639b5465ea1e72f12c4e045fdb481d07f964c37e5fe44ecb355",
+  "new_bytes": 50,
+  "written_bytes": 50,
+  "observed_until": 65536,
+  "accesses_by_address": [
+    {
+      "address": 64088,
+      "disk_offset": 125016,
+      "reads": 24,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64089,
+      "disk_offset": 125017,
+      "reads": 24,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64090,
+      "disk_offset": 125018,
+      "reads": 23,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64091,
+      "disk_offset": 125019,
+      "reads": 23,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64092,
+      "disk_offset": 125020,
+      "reads": 22,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64093,
+      "disk_offset": 125021,
+      "reads": 22,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64094,
+      "disk_offset": 125022,
+      "reads": 21,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64095,
+      "disk_offset": 125023,
+      "reads": 21,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64096,
+      "disk_offset": 125024,
+      "reads": 20,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64097,
+      "disk_offset": 125025,
+      "reads": 20,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64098,
+      "disk_offset": 125026,
+      "reads": 19,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64099,
+      "disk_offset": 125027,
+      "reads": 19,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64100,
+      "disk_offset": 125028,
+      "reads": 18,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64101,
+      "disk_offset": 125029,
+      "reads": 18,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64102,
+      "disk_offset": 125030,
+      "reads": 17,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64103,
+      "disk_offset": 125031,
+      "reads": 17,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64104,
+      "disk_offset": 125032,
+      "reads": 16,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64105,
+      "disk_offset": 125033,
+      "reads": 16,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64106,
+      "disk_offset": 125034,
+      "reads": 15,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64107,
+      "disk_offset": 125035,
+      "reads": 15,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64108,
+      "disk_offset": 125036,
+      "reads": 14,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64109,
+      "disk_offset": 125037,
+      "reads": 14,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64110,
+      "disk_offset": 125038,
+      "reads": 13,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64111,
+      "disk_offset": 125039,
+      "reads": 13,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64112,
+      "disk_offset": 125040,
+      "reads": 12,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64113,
+      "disk_offset": 125041,
+      "reads": 12,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64114,
+      "disk_offset": 125042,
+      "reads": 11,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64115,
+      "disk_offset": 125043,
+      "reads": 11,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64116,
+      "disk_offset": 125044,
+      "reads": 10,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64117,
+      "disk_offset": 125045,
+      "reads": 10,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64118,
+      "disk_offset": 125046,
+      "reads": 9,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64119,
+      "disk_offset": 125047,
+      "reads": 9,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64120,
+      "disk_offset": 125048,
+      "reads": 8,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64121,
+      "disk_offset": 125049,
+      "reads": 8,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64122,
+      "disk_offset": 125050,
+      "reads": 7,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64123,
+      "disk_offset": 125051,
+      "reads": 7,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64124,
+      "disk_offset": 125052,
+      "reads": 6,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64125,
+      "disk_offset": 125053,
+      "reads": 6,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64126,
+      "disk_offset": 125054,
+      "reads": 5,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64127,
+      "disk_offset": 125055,
+      "reads": 5,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64128,
+      "disk_offset": 125056,
+      "reads": 4,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64129,
+      "disk_offset": 125057,
+      "reads": 4,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64130,
+      "disk_offset": 125058,
+      "reads": 3,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64131,
+      "disk_offset": 125059,
+      "reads": 3,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64132,
+      "disk_offset": 125060,
+      "reads": 2,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64133,
+      "disk_offset": 125061,
+      "reads": 2,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64134,
+      "disk_offset": 125062,
+      "reads": 1,
+      "writes": 2,
+      "final_value": 116
+    },
+    {
+      "address": 64135,
+      "disk_offset": 125063,
+      "reads": 1,
+      "writes": 2,
+      "final_value": 103
+    },
+    {
+      "address": 64136,
+      "disk_offset": 125064,
+      "reads": 0,
+      "writes": 1,
+      "final_value": 1
+    },
+    {
+      "address": 64137,
+      "disk_offset": 125065,
+      "reads": 0,
+      "writes": 1,
+      "final_value": 1
+    }
+  ],
+  "checkpoints": [
+    [
+      829,
+      64088,
+      16641,
+      2
+    ],
+    [
+      830,
+      64090,
+      16631,
+      8
+    ],
+    [
+      831,
+      64092,
+      16621,
+      16
+    ],
+    [
+      832,
+      64094,
+      16611,
+      26
+    ],
+    [
+      833,
+      64096,
+      16601,
+      38
+    ],
+    [
+      834,
+      64098,
+      16591,
+      52
+    ],
+    [
+      835,
+      64100,
+      16581,
+      68
+    ],
+    [
+      836,
+      64102,
+      16571,
+      86
+    ],
+    [
+      837,
+      64104,
+      16561,
+      106
+    ],
+    [
+      838,
+      64106,
+      16551,
+      128
+    ],
+    [
+      839,
+      64108,
+      16541,
+      152
+    ],
+    [
+      840,
+      64110,
+      16531,
+      178
+    ],
+    [
+      841,
+      64112,
+      16521,
+      206
+    ],
+    [
+      842,
+      64114,
+      16511,
+      236
+    ],
+    [
+      843,
+      64116,
+      16501,
+      268
+    ],
+    [
+      844,
+      64118,
+      16491,
+      302
+    ],
+    [
+      845,
+      64120,
+      16481,
+      338
+    ],
+    [
+      846,
+      64122,
+      16471,
+      376
+    ],
+    [
+      847,
+      64124,
+      16461,
+      416
+    ],
+    [
+      848,
+      64126,
+      16451,
+      458
+    ],
+    [
+      849,
+      64128,
+      16441,
+      502
+    ],
+    [
+      850,
+      64130,
+      16431,
+      548
+    ],
+    [
+      851,
+      64132,
+      16421,
+      596
+    ],
+    [
+      852,
+      64134,
+      16411,
+      646
+    ],
+    [
+      853,
+      64136,
+      16401,
+      698
+    ]
+  ],
+  "reads": 600,
+  "writes": 98,
+  "trace_sha256": "9b2a8eca692e5ce8ecd31bb9b7b30d40491c64c56a6cd3753f44b5572536b2e6",
+  "opening_sha256": "6578f505743d6270ff0324af5298730924971e9ce5727ba6baf7db3c9dff3d97",
+  "assembly_executed": false,
+  "native_execution": false,
+  "maximum_list_length_proved": false
+}

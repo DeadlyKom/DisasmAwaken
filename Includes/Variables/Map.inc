@@ -53,14 +53,6 @@ BlinkMask       equ #C777                                                       
                 endmodule
 
 
-                module MapVariantResources
-Default         equ #CD03                                                       ; обычный ресурс варианта KARTA, формат потребителя ещё разбирается
-Current         equ #CD33                                                       ; ресурс текущего варианта
-Stored          equ #CD63                                                       ; ресурс варианта второго списка
-Selected        equ #CD93                                                       ; ресурс выбранного варианта
-                endmodule
-
-
                 module SecondaryPointState
 Cursor          equ #6309                                                       ; существующий указатель текущей пятибайтовой записи второго списка
                 endmodule

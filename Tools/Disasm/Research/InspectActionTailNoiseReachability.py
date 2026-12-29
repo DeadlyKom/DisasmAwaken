@@ -93,18 +93,106 @@ def irq_tail_boundaries(path, action, extended):
     return profile['sha256'], seeds, hits, cells, excluded
 
 
+def verify_noise_layout(parts, seeds, hits, source, constants):
+    """Сверка физического смещения, логических адресов и имён с двумя образами ПЗУ."""
+    def fields(name):
+        block = constants.split('module ' + name + '\n',1)[1].split('endmodule',1)[0]
+        result = {}
+        for line in block.strip().splitlines():
+            label, binding, raw = line.partition(';')[0].split()
+            assert label not in result and binding == 'equ'
+            result[label] = int(raw[1:],16)
+        return result
+
+    frame = fields('FlightViewport')
+    assert frame['Base'] == 0x8000 and frame['Bytes'] == 0xC00
+    assert (frame['UpperPages'],frame['LowerPages']) == (8,4)
+    assert fields('NoiseFrameConst') == dict(RomI=63,SourcePage=5,WaitFrames=100,KeyMask=31)
+    assert fields('NoiseRasterIY') == {f'R{r:02X}':iy for r,iy in seeds.items()}
+    offsets = fields('NoiseIrqOffset')
+    assert offsets == dict(Flags=1,Mode=7,Caps=0x30,FramesHi=0x40)
+    names = {v:k for k,v in offsets.items()}
+    lines = [' '.join(l.partition(';')[0].split()) for l in source.splitlines() if l.partition(';')[0].strip()]
+    directives = ['assert $ == #9866', 'module ActionNoiseIrq', 'disp #F866']
+    labels = {}
+    for row in parts:
+        address = row['CPU_start']
+        assert address == row['file_offset'] + 0x6000
+        relative = Path(row['path']).relative_to('Source').as_posix()
+        include = f'incbin "../{relative}"'
+        if row['group'] == 'conditional_ROM_cells':
+            # Один адрес может иметь несколько источников, для каждого проверяем отдельное равенство.
+            for offset in sorted(hits[address]):
+                for r in hits[address][offset]:
+                    field = names[offset]
+                    assert seeds[r] + offset == address
+                    directives.append(f'assert $ == NoiseRasterIY.R{r:02X} + NoiseIrqOffset.{field}')
+            for offset in sorted(hits[address]):
+                for r in hits[address][offset]:
+                    label = f'{names[offset]}R{r:02X}'
+                    assert label not in labels
+                    labels[label] = address
+                    directives.append(label + ':')
+            directives[-1] += ' ' + include
+        else:
+            if address == 0xFF80:
+                directives.extend(['ent', 'endmodule'])
+            if address != 0xF866:
+                position = address if address < 0xFF80 else row['file_offset']
+                directives.append(f'assert $ == #{position:04X}')
+            if row['group'] == 'polygon_scratch':
+                directives.extend(['disp #FFDE', f'include "../{relative}"', 'ent'])
+            elif row['group'] == 'unresolved_zero_gaps' and any(address <= a < row['CPU_end_exclusive'] for a in hits):
+                # Условный BIT по #035A внутри промежутка. Размеры срезов следуют из слов ПЗУ.
+                start = 0
+                for a in sorted(t for t in hits if address <= t < row['CPU_end_exclusive']):
+                    position = a - address
+                    assert position > start and set(hits[a]) == {offsets['Caps']}
+                    directives.append(f'{include}, #{start:02X}, #{position-start:02X}')
+                    for r in hits[a][offsets['Caps']]:
+                        tag = f'R{r:02X}'
+                        assert labels['Flags'+tag] == a-offsets['Caps']+offsets['Flags']
+                        directives.append(f'assert $ == NoiseRasterIY.{tag} + NoiseIrqOffset.Caps')
+                        directives.append(f'assert $ == Flags{tag} + NoiseIrqOffset.Caps - NoiseIrqOffset.Flags')
+                    for r in hits[a][offsets['Caps']]:
+                        name = f'CapsR{r:02X}'
+                        assert name not in labels
+                        directives.append(name+':')
+                        labels[name] = a
+                    directives[-1] += ' db #00'
+                    start = position+1
+                assert start < row['length']
+                directives.append(f"{include}, #{start:02X}, #{row['length']-start:02X}")
+            else:
+                directives.append(include)
+    directives.append('assert $ == #A000')
+    # Независимая проверка трёх физических пересечений разных операций ПЗУ.
+    assert labels['FlagsR06'] == labels['CapsR21'] == 0xFD3D
+    assert labels['FramesHiR73'] == labels['ModeR06'] == 0xFD43
+    assert labels['FramesHiR06'] == labels['FlagsR5A'] == 0xFD7C
+    assert labels['CapsR8C'] == labels['CapsR9A'] == 0xFD8C
+    assert len(labels) == 60 and set(labels.values()) == set(hits)
+    assert lines[lines.index('assert $ == #9866'):] == directives
+    return labels
+
+
 def check_tail_boundaries(parts, action):
-    """Сверить порядок включения, ячейки и дополнение их множества до слова заливки."""
+    """Сверить порядок включения, ячейки IRQ и промежутки до области DEC (HL)."""
     first, *domain = irq_tail_boundaries(ROM48, action, False)
     second, *other = irq_tail_boundaries(ROM128[1], action, True)
     assert domain == other
     seeds, hits, cells, excluded = domain
-    # Все невыделенные адреса до PolygonScratch образуют максимальные промежутки.
-    bounds = [0xF865, *sorted(cells), 0xFFDE]
+    # Последний промежуток заканчивается перед #FF80, слово PolygonScratch внутри области DEC (HL) сохраняет отдельное описание.
+    bounds = [0xF865, *sorted(cells), 0xFF80]
     intervals = [(a + 1, b) for a, b in zip(bounds, bounds[1:]) if a + 1 < b]
     gaps = [row for row in parts if row['group'] == 'unresolved_zero_gaps']
     assert intervals == [(row['CPU_start'], row['CPU_end_exclusive']) for row in gaps]
-    assert len(gaps) == 41
+    assert len(gaps) == 41 and sum(row['length'] for row in gaps) == 1777
+    assert gaps[-1]['path'] == 'Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin'
+    # Сверка границ обоих фрагментов вокруг слова временного стека по #FFDE.
+    assert [(row['CPU_start'], row['length'], row['group']) for row in parts[-4:]] == [
+        (0xFF7F, 1, 'unresolved_zero_gaps'), (0xFF80, 94, 'vertex_decrement'),
+        (0xFFDE, 2, 'polygon_scratch'), (0xFFE0, 32, 'vertex_decrement')]
     for row in parts:
         if row['group'] == 'conditional_ROM_cells':
             assert row['length'] == 1 and row['CPU_start'] in cells
@@ -112,20 +200,13 @@ def check_tail_boundaries(parts, action):
     assert {row['CPU_start'] for row in parts if row['group'] == 'conditional_ROM_cells'} == cells
     # Проверяем сами директивы файла. Сравнение SourceMap с диском этого не делает.
     source = ROOT / 'Source/Files/17_ACTION.inc'
-    lines = [code for line in source.read_text(encoding='utf-8').splitlines()
-             if (code := line.split(';', 1)[0].strip())]
-    directives = []
-    for row in parts:
-        directives.append(f"assert $ == #{row['file_offset']:04X}")
-        relative = Path(row['path']).relative_to('Source').as_posix()
-        if row['group'] == 'polygon_scratch':
-            directives.extend(['disp #FFDE', f'include "../{relative}"', 'ent'])
-        else:
-            directives.append(f'incbin "../{relative}"')
-    directives.append('assert $ == #A000')
-    assert lines[lines.index('assert $ == #9866'):] == directives
+    labels = verify_noise_layout(parts, seeds, hits, source.read_text('utf-8'),
+                                 (ROOT / 'Includes/Const/Include.inc').read_text('utf-8'))
     # Считаем каждый адрес один раз, даже если к нему ведут разные значения R.
     conditional = hits.keys() - cells
+    aliases = {name:a for name,a in labels.items() if a in conditional}
+    assert len(aliases) == 13 and set(aliases.values()) == conditional
+    assert all(name.startswith('CapsR') for name in aliases)
     for row in gaps:
         row['conditional_BIT_targets'] = sorted(address for address in conditional
             if row['CPU_start'] <= address < row['CPU_end_exclusive'])
@@ -133,7 +214,8 @@ def check_tail_boundaries(parts, action):
     assert (len(with_bit), sum(row['length'] for row in with_bit)) == (11, 390)
     assert sum(len(row['conditional_BIT_targets']) for row in gaps) == len(conditional)
     return dict(ROM_sha256=[first, second], same_tail_sources_in_both_ROMs=True,
-                initial_R_to_IY=seeds, R_by_address_and_IY_offset=hits,
+                initial_R_to_IY=seeds, R_by_address_and_IY_offset=hits, physical_labels=labels,
+                conditional_labels_in_gaps=aliases,
                 BIT_targets_excluded_under_zero_flags=excluded, distinct_cells=sorted(cells),
                 gaps_without_indexed_candidate=len(gaps) - len(with_bit),
                 bytes_in_gaps_without_indexed_candidate=sum(row['length'] for row in gaps
@@ -164,8 +246,12 @@ def inspect_tail_partition():
         elif row['path'].endswith('/PolygonScratch.asm'):
             group = 'polygon_scratch'
         else:
-            assert row['path'].endswith('/UnusedFinalTail.bin')
-            group = 'final_tail'
+            # Проверка исходных байтов двух участков DEC (HL) по обе стороны PolygonScratch.
+            assert row['kind'] == 'binary_resource' and row['format'] == 'INITIAL_ACTION_VERTEX_DECREMENT'
+            assert row['path'] == {0x9F80: 'Source/Action/Resources/InitialVertexDecrementLow.bin',
+                                   0x9FE0: 'Source/Action/Resources/InitialVertexDecrementHigh.bin'}[cursor]
+            group = 'vertex_decrement'
+        assert sha256(raw).hexdigest() == row['sha256']
         if row['kind'] == 'typed_data':
             assert group == 'polygon_scratch' and row['length'] == 2
             literals = [int(match[1], 16) for line in source.decode('utf-8').splitlines()

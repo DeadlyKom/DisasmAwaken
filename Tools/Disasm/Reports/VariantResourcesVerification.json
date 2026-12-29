@@ -2,6 +2,20 @@
   "passed": true,
   "direct_cases": 9216,
   "prepare_cases": 1024,
+  "route_layers": {
+    "cases": 354,
+    "categories": {
+      "current": 60,
+      "selected": 60,
+      "route": 60,
+      "default": 174
+    },
+    "positions": 10,
+    "planet_numbers": 6,
+    "exact_list_reads": true,
+    "first_list_reads": 0,
+    "prepared_inputs": true
+  },
   "method": "original_variant_resource_priority_all_variant_bytes_and_all_prepare_counts",
   "negative_empty_byte_terminates_secondary_scan": true,
   "count_zero_prepares_six": true,

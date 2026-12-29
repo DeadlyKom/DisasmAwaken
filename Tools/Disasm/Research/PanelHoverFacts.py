@@ -48,7 +48,12 @@ for a,name,index,draw,area,row,operand,pixel,description in PANELS:
 
 # Старший операнд корабельного наведения перезаписывается доказанным рисователем, 30 является только исходным значением.
 ship_contract=list(CONTRACTS['Station',0x67D0])
-ship_contract[1]=[line.replace('DrawItem25','DrawModelListPanel').replace('DE=1E1B','DE с младшим отступом 1B и старшим ModelListState.HoverRows').replace('D=30 запрошенных строк','D равен текущему ModelListState.HoverRows, исходно 30') for line in ship_contract[1]]
+ship_contract[1]=[line.replace('DrawItem25','DrawModelListPanel').replace(
+    'DE=1E1B','DE с младшим отступом 1B и старшим ModelListState.HoverRows') for line in ship_contract[1]]
+ship_contract[1][3:4] = [
+    'перед ClampRowHeight D содержит число строк, E=27 пикселей',
+    'при позднем отказе повторной проверки D остаётся высотой в пикселях, она попадает в ShipsRow',
+    '[границы индексов рынка](../../Docs/StationTransportTradeTables.md#какие-индексы-даёт-список-кораблей)']
 ship_contract[3]=[*ship_contract[3],'DrawModelListPanel записывает вычисленный счётчик в 67D2, поэтому во время игры D не обязан равняться исходному 30']
 ship_contract[3].insert(3, 'при [повторном попадании](../../Docs/PreviewSetup.md#выбор-из-исходного-каталога) в текущий каталог номер строки меньше свежего счётчика ModelListState.HoverRows')
 CONTRACTS['Station',0x67D0]=tuple(ship_contract)

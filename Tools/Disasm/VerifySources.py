@@ -13,6 +13,22 @@ from MarketScriptTable import PATH as MARKET_SCRIPT_PATH, START as MARKET_SCRIPT
 from SourcePresentation import structure_source_lines
 
 
+def record_role_offsets(symbols):
+    text = (ROOT / 'Includes/Const/Include.inc').read_text('utf-8')
+    block, = re.findall(r'(?ms)^ +module ActionRecordRole\s*$(.*?)^ +endmodule\s*$', text)
+    aliases = {}
+    for line in block.splitlines():
+        code = line.split(';',1)[0].strip()
+        if not code or code == 'assert FActionRecord.Unknown11 == #11':
+            continue
+        name, equ, field = code.split()
+        assert equ == 'equ' and field == 'FActionRecord.Unknown11' and name not in aliases
+        aliases[name] = symbols[field.upper()]
+    assert set(aliases) == {'DecayCount','AttackThreshold','PlayerMissile','CargoAmount'}
+    assert set(aliases.values()) == {0x11} and symbols['FACTIONRECORD'] == 64
+    return {'ACTIONRECORDROLE.' + name.upper():value for name,value in aliases.items()}
+
+
 def structure_symbols(source_path=None):
     """Чтение DB/DW/DS и вложенных STRUCT из фактических объявлений, без внешнего реестра."""
     symbols = {}
@@ -85,19 +101,494 @@ def verify_source_allocations(manifest, sources, disk):
                 deleted_allocations_and_sector_tails_included=True)
 
 
+
+def verify_slot_menu_rows(symbols, station, source_map):
+    """Две таблицы подписей, исходные номера позиций и границы прохода PrintText."""
+    def lines(path):
+        return [code for line in (ROOT / path).read_text('utf-8').splitlines()
+                if (code := line.split(';', 1)[0].strip())]
+
+    # размеры полей берутся из действующего объявления структуры
+    fields = {'Caption': 0, 'VisibleDigit': 10, 'BreakCode': 11}
+    stride = symbols['FSLOTMENUROW']
+    assert stride == 12 and all(symbols['FSLOTMENUROW.' + k.upper()] == v for k, v in fields.items())
+    order = lines('Source/Files/04_STATIONF.inc')
+    labels, counts = {}, {}
+    for kind, first, caption in [('Save', 0xDE53, 'В позицию '), ('Load', 0xDE8F, 'С позиции ')]:
+        stem = kind + 'SlotLabels'
+        path = 'Source/Station/Data/' + stem + '.asm'
+        begin = first - 0x6000
+        end = first + 5 * stride
+        row, = (r for r in source_map if r['path'] == path)
+        assert (row['slot'], row['offset'], row['length'], row['origin'], row['kind']) == (
+            4, begin, 5 * stride, first, 'typed_data')
+        inc = f'include "../Station/Data/{stem}.asm"'
+        pos = order.index(inc)
+        assert order.count(inc) == 1 and order[pos-2:pos+3] == [
+            f'assert $ == #{begin:04X}', f'disp #{first:04X}', inc,
+            'ent', f'assert $ == #{end-0x6000:04X}']
+        assert not any(stem + '.bin' in line for line in order)
+        # адрес начала задаёт физическая метка первой строки
+        start = kind + 'Options'
+        labels['SaveSlotText.' + start] = first
+        panel = lines(f'Source/Station/Draw{kind}SlotPanel.asm')
+        assert panel.count('LD HL, SaveSlotText.' + start) == 1
+        code = lines(path)
+        assert code[:3] == ['module SaveSlotText', f'assert $ == #{first:04X}', start + ':']
+        assert code[-3:] == [f'assert {kind}Row5 == {start} + 4 * FSlotMenuRow',
+                             f'assert $ == #{end:04X}', 'endmodule']
+        assert len(code) == 6 + 5 * 5
+        actual = bytearray()
+        for i in range(5):
+            name = f'{kind}Row{i+1}'
+            label = 'SaveSlotText.' + name
+            labels[label] = first + len(actual)
+            labels.update({label + '.' + field: labels[label] + offset for field, offset in fields.items()})
+            decl, text, digit, control, close = code[3+5*i:8+5*i]
+            assert decl == name + ':'.ljust(16-len(name)) + 'FSlotMenuRow {' and close == '}'
+            assert text.startswith('{ ') and text.endswith(' },') and digit.endswith(',')
+            # сверяем отдельно префикс CP866, видимую цифру и управляющий байт
+            tokens = text[2:-3].split(', ') + [digit[:-1]]
+            assert all(re.fullmatch(r'#[0-9A-F]{2}', v) for v in tokens)
+            data = bytes(int(v[1:], 16) for v in tokens)
+            assert data == caption.encode('cp866') + bytes([0x31 + i])
+            assert control == ('TextConst.CarriageReturn' if i < 4 else 'TextConst.LineFeed')
+            actual.extend(data)
+            actual.append(symbols[control.upper()])
+        expected = station[begin:end-0x6000]
+        assert actual == expected == (ROOT / f'Source/Station/Resources/{stem}.bin').read_bytes()
+        counts[stem] = dict(rows=5, bytes=len(actual), first=first, last_control=actual[-1])
+    assert {k.upper():v for k, v in labels.items()} == {
+        k:v for k, v in symbols.items() if k.startswith('SAVESLOTTEXT.')}
+    return counts
+
+
+def verify_panel_records(symbols, station):
+    """Сверить реальные имена с результатом поиска LF/CR на тех же байтах."""
+    from StationPanelTextResources import RESOURCES, records, path
+
+    def lines(filename):
+        return [code for line in (ROOT / filename).read_text('utf-8').splitlines()
+                if (code := line.split(';', 1)[0].strip())]
+
+    evidence = read_json('StationPhysicalTextSelectorsVerification.json')
+    assert evidence['passed'] and evidence['real_original_skip_code'] and evidence['registers_and_carry_checked']
+    tables = {t['name']: t for t in evidence['tables']}
+    bases = {'EquipmentDescriptions':'EquipmentText', 'DecodedMessages':'DecodedMessageText',
+             'QueuedMessages':'QueuedMessageText', 'EnvironmentLabels':'EnvLabels', 'GameSettingsLabels':'FlightLabels'}
+    order = lines('Source/Files/04_STATIONF.inc')
+    checked = {}
+    for start, end, stem, count, sep, consumer in RESOURCES:
+        if stem not in bases:
+            continue
+        # один вызов процедуры получает начало таблицы, а поиск возвращает первый байт выбранной записи
+        first = start + 0x6000
+        module = bases[stem]
+        assert lines(f'Source/Station/{consumer}.asm').count(f'LD HL, {module}.Entry') == 1
+        include = f'include "../Station/Data/{stem}.asm"'
+        pos = order.index(include)
+        assert order.count(include) == 1 and order[pos-2:pos+3] == [
+            f'assert $ == #{start:04X}', f'disp #{first:04X}', include, 'ent', f'assert $ == #{end:04X}']
+        assert not any(stem + '.bin' in item for item in order)
+        code = lines(f'Source/Station/Data/{stem}.asm')
+        assert code[:2] == ['module ' + module, f'assert $ == #{first:04X}']
+        assert code[-2:] == [f'assert $ == #{0x6000+end:04X}', 'endmodule']
+        blob = (ROOT / path(stem)).read_bytes()
+        assert blob == station[start:end]
+        actual = bytearray()
+        labels = {}
+        for entry in code[2:-2]:
+            label, _, op = entry.rpartition(':')
+            op = op.strip()
+            if label:
+                name = (module + '.' + label).upper()
+                assert name not in labels and symbols[name] == first + len(actual)
+                labels[name] = symbols[name]
+            if op.startswith('db '):
+                operands = op[3:].split(', ')
+                assert set(operands) <= {'TextConst.CarriageReturn', 'TextConst.LineFeed', 'TextConst.Space'}
+                actual.extend(symbols[k.upper()] for k in operands)
+            else:
+                item = re.fullmatch(r'incbin "\.\./Resources/(\w+)\.bin", #([0-9A-F]+), #([0-9A-F]+)', op)
+                assert item and item[1] == stem, op
+                off, size = int(item[2],16), int(item[3],16)
+                assert off == len(actual) and size and off+size <= len(blob)
+                part = blob[off:off+size]
+                assert not ({10, 13} & set(part)) and part.strip(b' ')
+                actual.extend(part)
+        assert actual == blob and symbols[module.upper()+'.ENTRY'] == first
+        assert labels == {k:v for k,v in symbols.items() if k.startswith(module.upper()+'.')}
+        # CR внутри уведомления не открывает следующую запись LF, конечный LF не является подписью
+        found = tables[stem]
+        assert found['base'] == first and found['delimiter'] == (10 if sep=='LF' else 13)
+        addresses = [first+offset for offset, _ in records(blob, sep)]
+        assert len(addresses) == count and list(labels.values()) == [first, *addresses]
+        assert addresses == [row['address'] for row in found['physical_indices_checked']]
+        checked[stem] = dict(bytes=len(actual), records=count)
+    assert set(checked) == set(bases)
+    return checked
+
+
+def verify_station_text(symbols, station):
+    """Сопоставление полей CP866 и команд печати с байтами STATIONF."""
+    def lines(path):
+        return [code for line in (ROOT / path).read_text('utf-8').splitlines()
+                if (code := line.split(';', 1)[0].strip())]
+
+    order = lines('Source/Files/04_STATIONF.inc')
+    counts = {}
+    for stem, module, first, end, fields in (
+        ('SubscriberSystemRows', 'SubscriberRows', 0xE0E4, 0xE262, 34),
+        ('FuelAndDeliveryLabels', 'FuelAndDelivery', 0xF066, 0xF0B2, 7),
+    ):
+        include = f'include "../Station/Data/{stem}.asm"'
+        pos = order.index(include)
+        assert order.count(include) == 1 and order[pos-2:pos+3] == [
+            f'assert $ == #{first-0x6000:04X}', f'disp #{first:04X}', include,
+            'ent', f'assert $ == #{end-0x6000:04X}']
+        source = lines(f'Source/Station/Data/{stem}.asm')
+        assert source[:2] == ['module '+module, f'assert $ == #{first:04X}']
+        assert source[-2:] == [f'assert $ == #{end:04X}', 'endmodule']
+        expected = station[first-0x6000:end-0x6000]
+        blob = (ROOT / f'Source/Station/Resources/{stem}.bin').read_bytes()
+        assert blob == expected
+        parts = list(re.finditer(rb'[\x20-\xff]+|[\x00-\x1f]+', expected))
+        assert len(parts) == len(source)-4
+        emitted = bytearray()
+        names = {}
+        slices = 0
+        for line, part in zip(source[2:-2], parts):
+            label, _, op = line.rpartition(':')
+            op = op.strip()
+            if label:
+                name = (module+'.'+label).upper()
+                assert name not in names and symbols[name] == first+len(emitted)
+                names[name] = symbols[name]
+            if part[0][0] >= 32:
+                item = re.fullmatch(r'incbin "\.\./Resources/(\w+)\.bin", #([\dA-F]+), #([\dA-F]+)', op)
+                assert item and item[1] == stem and label, line
+                offset, size = int(item[2], 16), int(item[3], 16)
+                assert offset == part.start() and size == len(part[0])
+                emitted.extend(blob[offset:offset+size])
+                slices += 1
+            else:
+                assert op.startswith('db TextConst.') and bool(label) == (part.start() == 0)
+                emitted.extend(symbols[v.upper()] for v in op[3:].split(', '))
+            assert emitted[part.start():] == part[0], line
+        assert names == {k: v for k, v in symbols.items() if k.startswith(module.upper()+'.')}
+        assert slices == fields and emitted == expected
+        counts[stem] = dict(fields=slices, labels=len(names), bytes=len(emitted))
+    assert station[0x8262] == symbols['TEXTCONST.LINEFEED'] == 10
+    assert symbols['FUELANDDELIVERY.ENTRY'] == 0xF066
+    return counts
+
+
+def verify_map_math(symbols, sources):
+    """Литералы KARTA в другом порядке относительно двух физических таблиц CONTROL0."""
+    from ControlsRootCacheData import validate as root_bytes
+    from ControlsSquareTable import validate as square_bytes
+    unit = (ROOT/'Source/Files/07_KARTA.inc').read_text('utf8')
+    include = 'include "../Map/Data/DistanceTables.asm"'
+    assert unit.count(include) == 1
+    assert re.search(r'assert \$ == #2900\s+disp #E900\s+' + re.escape(include) +
+                     r'\s+ent\s+assert \$ == #2E00', unit)
+    path = ROOT/'Source/Map/Data/DistanceTables.asm'
+    lines = [line.partition(';')[0].strip() for line in path.read_text('utf8').splitlines()]
+    ops = [line for line in lines if line and not line.startswith('assert ')]
+    assert ops.pop(0) == 'module MapMathTables' and ops.pop() == 'endmodule'
+    layout = [('SquareLow', 'Squares', 0, 256), ('SquareHigh', 'Squares', 256, 256)]
+    for page, low, high in ((0,'Seed','DirectSeed'), (256,'OffsetLow','DirectLow'), (512,'OffsetHigh','DirectHigh')):
+        layout.extend(((low,'RootSeeds',page,233), (high,'RootSeeds',page+233,23)))
+    emitted = bytearray()
+    for op, item in zip(ops, layout, strict=True):
+        part = re.fullmatch(r'(\w+): +incbin "\.\./Resources/(Squares|RootSeeds)\.bin", #([0-9A-F]+), #([0-9A-F]+)', op)
+        assert part and (part[1], part[2], int(part[3],16), int(part[4],16)) == item, op
+        label, stem, offset, size = item
+        assert symbols['MAPMATHTABLES.'+label.upper()] == 0xE900+len(emitted)
+        raw = (path.parent.parent/'Resources'/(stem+'.bin')).read_bytes()
+        emitted.extend(raw[offset:offset+size])
+    assert symbols['MAPCONST.SQUARELOWPAGE'] == 0xE9
+    assert [symbols['MAPROOTCONST.'+name] for name in ('SEEDPAGE','OFFSETLOWPAGE','OFFSETHIGHPAGE')] == [235,236,237]
+    assert symbols['MAPROOTCONST.DIRECTSTART'] == 233
+    assert symbols['FSQUARETABLEBYTE'] == symbols['FROOTCACHEBYTE'] == 1
+    assert emitted == sources[7][0x2900:0x2E00] == square_bytes(sources[22]) + root_bytes(sources[22])
+    return dict(labels=len(layout), bytes=len(emitted), planes=5, first_direct_index=233)
+
+
+def verify_state_transfer(symbols):
+    # В блоке после ACTION разрешены только проверки адресов, не выделяющие память.
+    path = ROOT / 'Builder/StateTransfer.inc'
+    entry = 'include "../Source/Files/17_ACTION.inc"'
+    check = 'include "StateTransfer.inc"'
+    main = (ROOT / 'Builder/Main.asm').read_text('utf-8')
+    assert main.count(check) == 1 and main.index(entry) < main.index(check) < main.index('"S17.C"')
+    def side(text):
+        # Суммы, разности и произведения смещений без исполнения текста исходника.
+        fields = re.split(r'\s+([+-])\s+', text)
+        value = 0
+        for i in range(0, len(fields), 2):
+            term = 1
+            for name in fields[i].split(' * '):
+                term *= int(name) if name.isdecimal() else symbols[name.upper()]
+            value += -term if i and fields[i-1] == '-' else term
+        return value
+
+    pairs = []
+    for line in path.read_text('utf-8').splitlines():
+        statement = line.partition(';')[0].strip()
+        if not statement:
+            continue
+        match = re.fullmatch(r'assert (.+?) (==|<=) (.+)', statement)
+        assert match, statement
+        left, right = side(match[1]), side(match[3])
+        assert (left == right if match[2] == '==' else left <= right), statement
+        pairs.append((left, right))
+    # Контроль в том числе обеих границ наложения и последнего смещения второго набора.
+    # Каждая пара кодов оснащения покрывает строку груза, остаток рынка и цена попадают в соседние слова.
+    sales = tuple(a for j in range(4) for a in (0x98B4+2*j,0x98B5+2*j,
+                   0x98B4+2*j,0x98B5+2*j,0x95B7+2*j,0x95B8+2*j))
+    offsets = (0x7ED5,*sales,0x9849,0x984A,14,15,16,17,19,21,22,0x9BCB,0x9BCC,0x9BCD,0x9BCE,
+               0x9C32,0x9C36,0x9C38,0x9C3A,0x9C3C,0x9C3E,0x9C40,
+               0x9C36,0x9C37,0x9C38,0x9C39,0x9C3A,0x9C3C,0x9C3D,
+               0x98B5,0x98B6,0x98B7,0x98B8,0x98BA,0x98BB,0x98BC,
+               0x9C3B,0x9C3E,0x9C3F,0x99A3,0x9D25,0x9D25,0x99AE,0x9D30,
+               0x99A3,0x99A4,0x99A5,0x99A6,0x99A7,0x99A8,0x99A9,0x99AA,
+               0x99AB,0x99AC,0x99AD,0x99AE,0x99AF,0x99B0,
+               0x9D25,0x9D27,0x9D2B,0x9D2F,0x9D30,0x9D3F,0x9D3F,
+               0x84,0x85,0x86,0x88,0x8A,0x8B,0x9B,0xAB,
+               # Все 14 кодов количества, затем размеры трёх наборов и граница Order3.
+               *range(0xBB,0xC9),60,30,60,0x9632,30,28,14,14,0x9C88)
+    assert pairs == [(n,n) for n in offsets]+[(0xCB,481),(481,481)]
+
+
+def verify_modified_sources(records, indexed, globals_checked):
+    """Связать каждый байт записи с командами до подмены и с реальным исходником."""
+    direct = indirect = anchored = 0
+    sites, touched, pairs, seen = set(), set(), {}, set()
+    # Для косвенных обращений отдельно проверяем множество известных целей.
+    through_hl = {
+        ('Action',0xE54D): ('DEC (HL)', (0xE507,)),
+        ('Music',0xE642): ('LD (HL),A', (0xDE4D,)),
+        ('Music',0xE693): ('LD (HL),A', (0xDEDB,)),
+        ('Music',0xE6EB): ('LD (HL),#00', (0xE2B9,)),
+        ('Controls',0xDE88): ('LD (HL),A', (0x7B97,)),
+        ('Controls',0xDE93): ('LD (HL),A', tuple(range(0x7B9D,0x7BC8,6)))
+    }
+    for row in records:
+        key = row['writer_slot'],row['writer_offset']
+        start = row['target_slot'],row['target_offset']
+        assert (key,start) not in seen, row
+        seen.add((key,start))
+        path,writer,operand,code,_ = indexed[key]
+        assert (path,writer) == (row['path'],row['writer']), row
+        target, size = row['target'], row['size']
+        # У прямой записи размер задаёт исходный регистр, адрес стоит в конце команды.
+        store = re.fullmatch(r'LD \(([^)]+)\), (HL|DE|BC|IX|SP|A)',operand)
+        if store and store[1] != 'HL':
+            assert re.fullmatch(r'[A-Za-z_]\w*(?:\.\w+)+(?:\s*\+\s*(?:[0-9]+|#[0-9A-Fa-f]+))?',store[1]), operand
+            assert size == (1 if store[2] == 'A' else 2), row
+            assert bytes.fromhex(code['hex'])[-2:] == target.to_bytes(2,'little')
+            direct += 1
+        else:
+            op, allowed = through_hl[row['region'],writer]
+            assert size == 1 and code['operation'] == op and target in allowed, row
+            indirect += 1
+        # Файловое смещение обязательно. Один адрес CPU используют разные образы и разные страницы.
+        delta = target - row['target_instruction']
+        slot,pos = start
+        dst = indexed[slot,pos-delta]
+        path,pc,_,ins,placements = dst
+        assert (path,pc,ins['operation']) == (row['target_path'],row['target_instruction'],row['target_operation']), row
+        length = len(bytes.fromhex(ins['hex']))
+        assert 0 <= delta < length and 0 <= row['target_bank'] < 8, row
+        sites.add((slot,pos,size))
+        if delta in placements:
+            anchored += 1
+        for j in range(size):
+            touched.add((slot,pos+j))
+        # Старший байт слова иногда меняет код следующей команды.
+        if delta+size > length:
+            assert delta+size == length+1 and size == 2
+            path2,pc2,_,following,_ = indexed[slot,pos+1]
+            assert path2 == path and pc2 == target+1, row
+            first = bytes.fromhex(ins['hex'])[delta:]
+            second = bytes.fromhex(following['hex'])[:1]
+            value = (first+second).hex().upper()
+            pairs.setdefault((slot,target,row['target_bank'],value),[]).append(writer)
+            assert delta in placements or target in (0x6E75,0x6E88,0x6E9B), row
+    expected = {
+        (17,0x6E75,5,'0000'):[0x7649,0x7666], (17,0x6E88,5,'0000'):[0x764C,0x7669],
+        (17,0x6E9B,5,'0000'):[0x764F,0x766C], (22,0xD600,1,'0030'):[0xD59E],
+        (4,0xAED6,2,'4826'):[0xAD43,0xADA2], (4,0xC17C,0,'722C'):[0xBF51],
+        (4,0x6309,5,'75ED'):[0x42AC],
+    }
+    for address,pc in zip((0xCB54,0xCB8B,0xCB6F,0xCBD8,0xCBBC,0xCBEE),
+                          (0xAD24,0xAD27,0xAD32,0xAD35,0xAD40,0xAD43)):
+        expected[17,address,0,'00CB'] = [pc]
+    expected[3,0x6839,5,'0000'] = [0x67FF]
+    assert pairs == expected, pairs
+    # Из двенадцати записей StationBoot шесть диапазонов уже имеют других писателей.
+    assert (direct,indirect,len(sites),len(touched)) == (1626,13,955,1218)
+    return dict(direct=direct, indirect=indirect, physical_target_ranges=len(sites),
+                physical_bytes=len(touched), writes_with_placement_assertion=anchored,
+                checked_module_labels=len(globals_checked),
+                split_instruction_writes=sum(map(len,pairs.values())),
+                split_targets=[dict(slot=slot,address=address,bank=bank,original_bytes=raw,writers=writers)
+                               for (slot,address,bank,raw),writers in sorted(pairs.items())],
+                runtime_reachability_proved=False, indirect_writers_exhausted=False)
+
+
+def verify_vertex_return(symbols, sources, addresses, actual, placements):
+    """Проверка нетипичного пути к RET, адреса слов принадлежат разным банкам."""
+    action, model = sources[17], sources[24]
+    # Указатель начинается со старшего байта одной записи и захватывает младший байт другой.
+    lo = symbols['ACTIONOBJECTPOINTERS.OFFSET98.TARGET'] - 0x6000
+    hi = symbols['ACTIONOBJECTPOINTERS.OFFSET9A.TARGET'] - 0x6000
+    assert hi - lo == symbols['FOBJECTDATAPOINTER'] == 2
+    target = symbols['ACTIONMODELS.CRG1']
+    assert action[lo:hi+2] == target.to_bytes(2, 'little') * 2
+    pointer = int.from_bytes(action[lo+1:hi+1], 'little')
+    assert lo + 1 == 0x3E99 and pointer == 0xD2D8
+    # В OBJECT3D пара состоит из последнего индекса грани и заголовка следующей грани Kd14.
+    assert pointer == symbols['ACTIONMODELS.R128A_09'] + symbols['FACTIONMODELPRIMITIVE4.VERTEX3']
+    assert pointer + 1 == symbols['ACTIONMODELS.R128A_0A'] + symbols['FACTIONMODELPRIMITIVE4.HEADER']
+    offset = pointer - 0xC000
+    assert model[offset:offset+2] == bytes.fromhex('23 14')
+    # Для показателя #14 смещение отрицательно. Цель JR должна совпасть с RET после LD SP,nn.
+    delta = symbols['ACTIONOBJECTVERTICESCONST.SCALELIMIT'] - model[offset+1]
+    pc = symbols['ACTIONPERSPECTIVESTATE.DEPTHSHIFTSKIP'] + 1 + delta
+    assert delta == -14 and pc == symbols['ACTION.PROJECTRENDERVERTEXGROUP.RETURNVIASP'] == addresses[-1]
+    assert actual[-1] == ('ReturnViaSP', 'RET') and placements[len(actual)-2, 1] == 'ActionVertexGroupState.SavedSP'
+    assert action[pc-0x6000-3:pc-0x6000+1] == bytes.fromhex('31 00 00 C9')
+    # По рабочему SP младший байт берётся из ClipCode первой точки, старший из Second следующей.
+    page = symbols['ACTIONVERTEXGROUPCONST.WORKPAGE']
+    stack = page + symbols['FRENDERPROJECTEDPOINT.CLIPCODE']
+    assert stack == 0x8E04 and stack + 1 == page + symbols['FRENDERPROJECTEDPOINT'] + symbols['FRENDERPROJECTEDPOINT.SECOND']
+    return dict(action_slot=17, pointer_offset=lo+1, object3d_slot=24, header_offset=offset,
+                exponent=model[offset+1], signed_displacement=delta, return_pc=pc, working_stack=stack)
+
+
+def verify_scroll_words(item, data, operations, placements):
+    """Связь адресов POP/PUSH исходного CONTROL с изменяемыми словами окна."""
+    assert (item['slot'], item['offset'], item['origin'], len(data)) == (23, 0x124A, 0xED28, 668)
+    # Для каждой строки первое слово задаёт левый край, второе стоит сразу справа от двенадцати байтов.
+    block = bytes.fromhex('31 34 51 E1 D1 C1 F1 D9 C1 D1 31 20 51 D5 C5 D9 F5 C5 D5 E5')
+    assert data[:4] == bytes.fromhex('ED 73 C1 EF')
+    for index in range(30):
+        begin = 4 + len(block) * index
+        address = item['origin'] + begin
+        assert data[begin:begin+len(block)] == block
+        assert operations[address] == 'LD SP, ControlsScrollPatchConst.RawSource'
+        assert operations[address+10] == 'LD SP, ControlsScrollPatchConst.RawTargetSP'
+    # После копии идут две загрузки слов заполнения, шесть групп очистки и восстановление стека.
+    cursor = 4 + len(block) * 30
+    assert data[cursor:cursor+6] == bytes.fromhex('11 00 01 21 00 00')
+    for scan in range(6):
+        offset = cursor + 6 + scan * 9
+        top = int.from_bytes(data[offset+1:offset+3], 'little')
+        assert data[offset] == 0x31 and top == 0x5100 + scan * 0x100
+        assert data[offset+3:offset+9] == (b'\xD5' if scan & 1 else b'\xE5') + b'\xE5' * 5
+    assert data[-4:] == bytes.fromhex('31 00 00 C9')
+    assert placements[len(operations)-2, 1] == 'ControlsTextDisplayState.SavedScrollSP'
+    return dict(slot=23, bank=1, first_pair=[0xED2D, 0xED37], last_pair=[address+1, address+11],
+                pair_count=30, patch_bytes=120, stride=len(block), restore_operand=0xEFC1,
+                uninitialized_source_y=137, uninitialized_target_y=129, bottom_row_y=[184, 189])
+
+
+def verify_loader_targets(item, data, operations, source_map, sources, disk):
+    """Проверка физического ключа, команды выбора банка и имени приёмника прямого LoadFile."""
+    # Один адрес #DB00 обозначает музыку или справку, а #C000 бывает началом кода или данных.
+    # Адреса в таблице относятся к перенесённым загрузчикам, файловые смещения отсчитываются внутри слота.
+    bindings = {
+        "Source/StationBoot/StartStation.asm": (
+            (0x4075, 0x407A, 0x4085, 1, 7, "Map.DrawMapScene.Entry"),
+            (0x408F, 0x4094, 0x409F, 3, 10, "Music.Initialize.Entry"),
+            (0x40AC, 0x40B1, 0x40BC, 7, 8, "Help.IndexTextLines.Entry"),
+            (0x40C6, 0x40CB, 0x40D6, 4, 6, "PreviewEdgeMasks.Even0"),
+            (0x4107, 0x410C, 0x4117, 6, 5, "Text.RunMarketScript.Entry"),
+        ),
+        "Source/ActionBoot/InitializeFlight.asm": (
+            (0x420C, 0x4216, 0x4221, 6, 25, "ScreenUpdateConst.BankWindow"),
+            (0x4232, 0x4245, 0x4250, 3, 21, "Voxel.CreateSmallEffect.Entry"),
+        ),
+    }
+    rows = bindings.get(item["path"])
+    if not rows:
+        return []
+    station = item["slot"] == 4
+    keys, = (row for row in source_map if row["slot"] == item["slot"]
+             and row["path"].endswith("Boot/Data/FileKeys.asm"))
+    result = []
+    for page_pc, key_pc, destination_pc, bank, slot, name in rows:
+        # Определение номера страницы непосредственно по LD A,n и следующему CALL селектора.
+        page = page_pc - item["origin"]
+        page_call = bytes.fromhex("CD9F63" if station else "CD1BAB")
+        if data[page] != 0x3E or data[page+1] & 7 != bank or data[page+2:page+5] != page_call:
+            raise ValueError(f"Команда выбора банка {bank} перед {name} не совпала с оригиналом")
+        # LD HL,ключ, копирование девяти байтов через LDIR и выбор записи TR-DOS по имени с типом.
+        start = key_pc - item["origin"]
+        destination = destination_pc - item["origin"]
+        if data[start] != 0x21 or data[start+3:destination] != bytes.fromhex("11DD5C010900EDB0"):
+            raise ValueError(f"Подготовка ключа {name} не совпала с оригиналом")
+        delta = int.from_bytes(data[start+1:start+3], "little") - keys["origin"]
+        if delta % 9 or not 0 <= delta <= keys["length"] - 9:
+            raise ValueError(f"Ключ {name} не попадает в таблицу загрузчика")
+        file_offset = keys["offset"] + delta
+        key = sources[item["slot"]][file_offset:file_offset+9]
+        if key != disk[16*slot:16*slot+9]:
+            raise ValueError(f"Ключ {name} не совпал с записью {slot} в каталоге TRD")
+        # PANEL распаковывается на месте, остальные адреса относятся к началу размеченного файла.
+        first, = (row for row in source_map if row["slot"] == slot and row["offset"] == 0)
+        target = 0xC000 if slot == 25 else first["origin"]
+        setup = bytes.fromhex("0E0E3E03CD133D" if station else "E53E030E0ECD133D")
+        expected = bytes([0x21]) + target.to_bytes(2, "little") + setup
+        if data[destination:destination+len(expected)] != expected:
+            raise ValueError(f"Неверный адрес или режим LoadFile для {name}")
+        if operations[destination_pc] != "LD HL, " + name:
+            raise ValueError(f"Ожидается имя {name} для слота {slot} в банке {bank}")
+        result.append(dict(loader=item["slot"], slot=slot, key=key.decode("ascii"), page_PC=page_pc,
+                           bank=bank, destination_PC=destination_pc, address=target, symbol=name))
+    return result
+
+
 def main():
     source_map = read_json("SourceMap.json")
     flow = read_json("ControlFlow.json")
     instructions = {(i["slot"],i["offset"]):i for r in flow for i in r["instructions"]}
     manifest = json.loads((ROOT / "Tools/Disasm/Disk/Manifest.json").read_text(encoding="utf-8"))
     sources = {e["slot"]:(ROOT / (e["path"]+".sectors.bin")).read_bytes() for e in manifest["entries"]}
-    provenance = verify_source_allocations(manifest, sources, (ROOT / "Tools/Disasm/Disk/original.trd").read_bytes())
+    original_disk = (ROOT / "Tools/Disasm/Disk/original.trd").read_bytes()
+    provenance = verify_source_allocations(manifest, sources, original_disk)
+    boot_destinations = []
+    scroll_words = None
+    vertex_entries = []
+    vertex_return = None
+    # в банке 4 разделитель может оказаться в байте адреса либо индексного смещения
+    price_operands = {
+        0x1842:(1,'PreviewVertexGroupState.OffsetTarget'),
+        0x18A2:(1,'PreviewPricePatch.InitOffset'),
+        0x1A0D:(1,'PreviewPricePatch.SaveOffset'),
+        0x1F4C:(1,'PreviewPricePatch.ReadOffset'),
+        0x2C34:(1,'PreviewPricePatch.Coeff11High'),
+        0x2E52:(2,'PreviewPricePatch.HeadKeyHigh'),
+        0x2E84:(2,'PreviewPricePatch.NextKeyHigh'),
+    }
+    price_sites = set()
+    preview_rom_loop = False
     symbols = read_json("Symbols.json")
     symbols.update({"TrDos.Dispatch":0x3D13,"StationState.CurrentPage":0x6306,
                     "StationState.ItemIndex":0x8500,"StationState.DirtyCells":0x8600,
                     "StationState.Items":0xF0FD,"StationState.DrawList":0xF3DE})
     symbols = {key.upper():value for key,value in symbols.items()}
     symbols.update(structure_symbols())
+    # Начала подтаблиц нужны до проверки операндов. Ниже сверяем каждый адрес с физической записью.
+    from TokenTables import GROUPS as token_groups, WINDOWS as token_windows
+    token_records = read_json('TokenBindings.json')
+    assert len(token_records) == 102 and symbols['FSCRIPTTOKEN'] == 3
+    for index, row in enumerate(token_records):
+        name = row['symbol_name'].upper()
+        assert row['offset'] == 0x935 + 3*index and name not in symbols
+        symbols[name] = 0xC000 + row['offset']
     from ActionArchivedFields import FIELDS as archived_fields, LABELS as archived_labels, verify_archived_fields
     verify_archived_fields(ROOT, sources[17])
     for structure, fields in archived_fields.items():
@@ -122,6 +613,15 @@ def main():
             elif current_module and binding:
                 symbols[current_module + "." + binding[1].upper()] = int(binding[2], 16)
 
+    # проверка имён, которые ссылаются на один реальный байт структуры при разных состояниях
+    roles = record_role_offsets(symbols)
+    symbols.update(roles)
+    verify_state_transfer(symbols)
+    map_math = verify_map_math(symbols, sources)
+    station_text = verify_station_text(symbols, sources[4])
+    slot_menu = verify_slot_menu_rows(symbols, sources[4], source_map)
+    panel_records_checked = verify_panel_records(symbols, sources[4])
+
     def number(expression):
         expression = expression.strip()
         if expression.lstrip('@').upper() in symbols:
@@ -138,6 +638,10 @@ def main():
             operands = re.sub(r'(?<![\w#.])@?([A-Z_]\w*(?:\.\w+)*)',
                               lambda match: f'#{symbols[match[1]]:X}' if match[1] in symbols else match[0], operands)
             operation = mnemonic + separator + operands
+        # Байт адреса, из которого StartStation собирает JP для собственного обработчика IM 2.
+        operation = re.sub(r"\b(LOW|HIGH)\(#([0-9A-F]+)\)",
+                           lambda m: "#" + format(int(m[2], 16) >> (8 if m[1] == 'HIGH' else 0) & 255, "X"),
+                           operation)
         # Вычисление числа соседних записей перед сложением с именованным полем.
         operation = re.sub(r"(?<![#A-Z0-9_])([0-9]+)\s*\*\s*#([0-9A-F]+)",
                            lambda m: "#" + format(int(m[1]) * int(m[2], 16), "X"), operation)
@@ -179,6 +683,9 @@ def main():
     for start,end,name,count,separator,consumer in PANEL_TEXTS:
         raw=(ROOT/panel_path(name)).read_bytes()
         assert raw==sources[4][start:end] and len(panel_records(raw,separator))==count
+        if name in slot_menu:
+            assert slot_menu[name]['bytes'] == end-start and slot_menu[name]['rows'] == count
+            continue
         rows=[p for p in source_map if p['path']==panel_path(name)]
         assert len(rows)==1 and rows[0]['kind']=='binary_resource'
         assert (rows[0]['offset'],rows[0]['length'],rows[0]['origin'])==(start,end-start,start+0x6000)
@@ -916,6 +1423,29 @@ def main():
 
     code_count = 0
     local_label_count = 0
+    literal_addresses = []
+    patch_rows = read_json('ModifiedCode.json')
+    patch_keys = set()
+    for rec in patch_rows:
+        patch_keys.add((rec['writer_slot'],rec['writer_offset']))
+        pos = rec['target_offset'] - rec['target'] + rec['target_instruction']
+        patch_keys.add((rec['target_slot'],pos))
+        if rec['size'] == 2:
+            patch_keys.add((rec['target_slot'],rec['target_offset']+1))
+    patch_source = {}
+    module_labels = set()
+    preserve_writers = [row for row in patch_rows
+                        if row['target_slot'] == 6 and row['target_offset'] == 0x1BC0]
+    if len(preserve_writers) != 1:
+        raise ValueError('В D3D ожидается один прямой писатель адреса PreserveTarget')
+    preserve = preserve_writers[0]
+    if (preserve['writer_slot'], preserve['writer_offset'], preserve['writer_bank'],
+            preserve['writer'], preserve['target_bank'], preserve['target_instruction'],
+            preserve['target'], preserve['size']) != (6, 0x1BB2, 4, 0xDBB2, 4, 0xDBBE, 0xDBC0, 2):
+        raise ValueError('Писатель PreserveTarget не совпал с физической командой D3D')
+    if sources[6][0x1BB2:0x1BB5] != bytes.fromhex('22 C0 DB') or sources[6][0x1BBE:0x1BC2] != bytes.fromhex('ED 43 00 00'):
+        raise ValueError('Изменились исходные команды сохранения стекового слова D3D')
+    preserve_checked = False
     coverage = {e["slot"]:bytearray(e["allocated_length"]) for e in manifest["entries"] if not e["deleted"]}
     for item in source_map:
         slot, offset, length = item["slot"], item["offset"], item["length"]
@@ -932,6 +1462,9 @@ def main():
         elif item["kind"] == "code":
             expected = []
             addresses = []
+            sizes = []
+            positions = []
+            placements = {}
             position = offset
             while position < offset+length:
                 instruction = instructions[(slot,position)]
@@ -939,13 +1472,40 @@ def main():
                 if sources[slot][position:position+len(raw)] != raw:
                     raise ValueError("Декодированные байты не совпали с оригиналом")
                 addresses.append(instruction['address'])
+                positions.append(position)
+                sizes.append(len(raw))
                 expected.append(normalize(instruction["operation"]))
                 position += len(raw)
             actual = []
             scope = None
             modules = []
             local = {}
-            for line in (ROOT/item["path"]).read_text(encoding="utf-8").splitlines():
+            code_lines = (ROOT/item["path"]).read_text(encoding="utf-8").splitlines()
+            if item["path"] == 'Source/Final/InitializeFinal.asm':
+                # Проверяем цепочку NOP по её границам в исходном файле FINALF.
+                lines = [line.split(';', 1)[0].strip() for line in code_lines]
+                start = lines.index('rept FinalDisplayChainConst.DelayNops')
+                stop = lines.index('endr', start)
+                count = number('FinalDisplayChainConst.DelayNops')
+                assert lines[start-1] == '.DelaySecond' and lines[start+1:stop] == ['NOP']
+                assert number('Final.InitializeFinal.Entry.DelaySecond') == 0x60D5 == number('FinalFrameState.FrameDelay')+1
+                assert count == 0x6107-0x60D5 and sources[29][0xD5:0x107] == bytes(count)
+                assert number('FinalFrameState.InterruptJump') == 0xBFBF
+                code_lines[start:stop+1] = code_lines[start+1:stop]*count
+            if item["path"] == 'Source/Intro/RunAttributeWriter.asm':
+                # В исходном файле каждая из 32 будущих пар команд занимает четыре NOP.
+                # Разбираем только эту запись, не исполняя директивы из файлов проекта.
+                lines = [line.split(';', 1)[0].strip() for line in code_lines]
+                start = lines.index('rept IntroAttrConst.WriterWords')
+                stop = lines.index('endr', start)
+                count = number('IntroAttrConst.WriterWords')
+                assert lines[start+1:stop] == ['NOP']*4
+                assert count == number('IntroAttrConst.WriterRows') * number('IntroAttrConst.WordsPerRow') == 32
+                assert (number('IntroAttrConst.PopWord'), number('IntroAttrConst.StoreWord')) == (0xE1, 0x22)
+                assert addresses[2] == number('IntroAttrState.Writer') == 0x68A9
+                assert addresses[2+4*count]+1 == number('IntroAttrState.SavedSP') == 0x692A
+                code_lines[start:stop+1] = code_lines[start+1:stop]*count
+            for line in code_lines:
                 if not line.strip() or line.lstrip().startswith(";"):
                     continue
                 operation = line[16:].split(";",1)[0].strip()
@@ -959,6 +1519,11 @@ def main():
                     continue
                 if entry := re.match(r'^([A-Za-z_]\w*):', line):
                     scope = entry[1]
+                    symbol = '.'.join([*modules,scope]).upper()
+                    address = addresses[len(actual)] if len(actual) < len(addresses) else addresses[-1]+sizes[-1]
+                    if symbol in module_labels or symbols.get(symbol) != address:
+                        raise ValueError(f'Метка {symbol} не совпадает с адресом в {item["path"]}')
+                    module_labels.add(symbol)
                 elif label := re.match(r'^\.([A-Za-z_]\w*)(?=[\s:])', line):
                     key = (scope, label[1])
                     if scope is None or key in local or len(actual) >= len(addresses):
@@ -971,18 +1536,102 @@ def main():
                     local_label_count += 1
                 if not operation:
                     continue
-                placement = re.fullmatch(r'assert \$ \+ 1 == ([A-Za-z_]\w*(?:\.\w+)+)', operation)
-                if placement:
-                    if len(actual) >= len(addresses) or number(placement[1]) != addresses[len(actual)] + 1:
-                        raise ValueError(f'Адрес операнда {placement[1]} отличается от оригинала')
+                # У LD (IX+d), n константа n идёт за префиксом, кодом команды и смещением d.
+                # Проверки адресов из таблиц станции не занимают байтов в потоке команд.
+                if operation.startswith('assert ') and '$' not in operation:
+                    relation = re.fullmatch(r'assert ([\w.]+) == ([\w.]+) ([+*]) (#[0-9A-Fa-f]+)', operation)
+                    high = re.fullmatch(r'assert HIGH\(([\w.]+)\) == ([\w.]+)', operation)
+                    if high:
+                        left, right = number(high[1]) >> 8, number(high[2])
+                    elif relation:
+                        left, base_value, delta = map(number, (relation[1], relation[2], relation[4]))
+                        right = base_value + delta if relation[3] == '+' else base_value * delta
+                    else:
+                        raise ValueError(f'Неизвестный формат проверки: {operation}')
+                    if left != right:
+                        raise ValueError(f'Расхождение адресов в {item["path"]}: {operation}')
                     continue
+                # Начало команды тоже может быть изменяемым байтом.
+                current = re.fullmatch(r'assert \$ == ([A-Za-z_]\w*(?:\.\w+)+)(?: \+ (\d+))?', operation)
+                if current:
+                    index = len(actual)
+                    if index >= len(addresses) or number(current[1])+int(current[2] or 0) != addresses[index]:
+                        raise ValueError(f'Изменяемый код не совпал с адресом в {item["path"]}')
+                    placements[index,0] = current[1]
+                    continue
+                placement = re.fullmatch(r'assert \$ \+ (1|2|3) == ([A-Za-z_]\w*(?:\.\w+)+)', operation)
+                if placement:
+                    index, delta, name = len(actual), int(placement[1]), placement[2]
+                    if index >= len(addresses) or delta >= sizes[index]:
+                        raise ValueError(f'Смещение операнда {name} вне инструкции')
+                    if number(name) != addresses[index] + delta:
+                        raise ValueError(f'Адрес операнда {name} отличается от оригинала')
+                    # Смещение привязано к этой инструкции и к физическому блоку исходного файла.
+                    placements[len(actual), delta] = name
+                    continue
+                index = len(actual)
+                if index < len(addresses) and re.search(r'\(\s*#[0-9A-Fa-f]{4}\s*\)', operation):
+                    literal_addresses.append(dict(slot=slot, offset=positions[index], address=addresses[index],
+                                                  path=item['path'], operation=operation))
+                if index < len(addresses) and slot == 6 and positions[index] in price_operands:
+                    pos = positions[index]
+                    delta, name = price_operands[pos]
+                    if placements.get((index, delta)) != name or sources[6][pos+delta] != 13:
+                        raise ValueError(f'Утрачена привязка разделителя цены к операнду {name}')
+                    price_sites.add(pos)
+                if index < len(addresses) and slot == 6 and positions[index] == 0x2D33:
+                    assert placements.get((index, 1)) == 'PreviewQueueBuildState.RomLoop'
+                    assert sources[6][0x2D33:0x2D35] == bytes.fromhex('C602')
+                    assert sources[6][0x102C:0x1100] == bytes(212)
+                    assert number('PreviewQueueBuildState.SizeSkip') + 1 + 6 - (0xAF & 127) == addresses[index] + 1
+                    preview_rom_loop = True
+                if index < len(addresses) and slot == 6 and positions[index] == 0x1BBE:
+                    if placements.get((index, 2)) != 'PreviewPerspectiveState.PreserveTarget':
+                        raise ValueError('Адрес записи по SP-6 не привязан к операнду PreserveTarget')
+                    preserve_checked = True
                 actual.append((scope, operation))
+            if item["path"] in ("Source/StationBoot/StartStation.asm", "Source/ActionBoot/InitializeFlight.asm"):
+                named = dict(zip(addresses, (op for scope, op in actual), strict=True))
+                boot_destinations.extend(verify_loader_targets(item, data, named, source_map, sources, original_disk))
+            if item["path"] == "Source/Action/ProjectRenderVertexGroup.asm":
+                assert slot == 17
+                vertex_return = verify_vertex_return(symbols, sources, addresses, actual, placements)
+            if item["path"] == "Source/Action/ProjectRenderVertex.asm":
+                # Для основного входа CB 35 остаётся одной командой. Отдельно сверяем все три цели JR по байту 35.
+                assert slot == 17
+                for label, pc in (('DepthShiftSkip', 0xD7AB), ('FirstShiftSkip', 0xD7C6), ('SecondShiftSkip', 0xD9B8)):
+                    assert placements[addresses.index(pc), 1] == 'ActionPerspectiveState.' + label
+                    assert sources[17][pc-0x6000:pc-0x6000+2] == bytes.fromhex('18 FE')
+                for name, branch, exponent in (('DepthDec', 0xD7AB, 0xCD), ('AxisDecNear', 0xD9B8, 0xCB),
+                                               ('AxisDecFar', 0xD9B8, 0x8E)):
+                    entry = branch + 2 + ((6 - exponent) & 255)
+                    index = addresses.index(entry - 1)
+                    assert placements[index, 1] == 'ActionPerspectiveState.' + name
+                    assert actual[index][1] == 'SLL L' and positions[index] == entry - 1 - 0x6000
+                    assert sources[17][positions[index]:positions[index]+2] == bytes.fromhex('CB 35')
+                    vertex_entries.append(dict(slot=17, bank=0, name=name, branch=branch, exponent=exponent,
+                                               address=entry, offset=positions[index]+1, operation='DEC (HL)'))
+            if item["path"] == "Source/Controls/ScrollTextWindow.asm":
+                named = dict(zip(addresses, (op for scope, op in actual), strict=True))
+                scroll_words = verify_scroll_words(item, data, named, placements)
+            if modules:
+                raise ValueError(f'Не закрыт модуль в {item["path"]}')
+            for i,pos in enumerate(positions):
+                if (slot,pos) in patch_keys:
+                    anchors = {d:name for (index,d),name in placements.items() if i == index}
+                    patch_source[slot,pos] = (item['path'],addresses[i],actual[i][1],instructions[slot,pos],anchors)
             actual = [normalize(re.sub(r'(?<![\w@.])\.([A-Za-z_]\w*)',
                                        lambda match: f'#{local[scope, match[1]]:04X}', operation))
                       for scope, operation in actual]
             if actual != expected:
                 raise ValueError("Текст инструкций отличается от исходной разметки " + item["path"])
             code_count += len(actual)
+    patch_summary = verify_modified_sources(patch_rows,patch_source,module_labels)
+    price_target_checked = price_sites == set(price_operands)
+    if not price_target_checked or not preview_rom_loop or len(boot_destinations) != 7:
+        raise ValueError("Не проверены семь приёмников LoadFile или операнд внутри D3D")
+    if not preserve_checked:
+        raise ValueError('Не проверена команда записи по SP-6 в D3D')
     if not all(all(c) for c in coverage.values()):
         raise ValueError("Неполное покрытие действующих областей")
 
@@ -1922,6 +2571,7 @@ def main():
 
     # Проверка фактических байтов CP866 цен и их управляющих разделителей.
     from PreviewPriceTable import PATH as PREVIEW_PRICE_PATH, START as PREVIEW_PRICE_START, END as PREVIEW_PRICE_END, parse as parse_preview_prices
+    from PreviewPriceTable import CONTROL as PRICE_CONTROL, verify_trade_prices
     preview_price_bytes = 0
     preview_price_labels = 0
     price_entries = [item for item in source_map if item['path'] == PREVIEW_PRICE_PATH]
@@ -1934,6 +2584,8 @@ def main():
             raise ValueError('Изменилось размещение цен D3D')
         if raw != sources[6][PREVIEW_PRICE_START:PREVIEW_PRICE_END] or any(symbols.get(key.upper()) != value for key,value in labels.items()):
             raise ValueError('Изменились исходные байты либо метки цен D3D')
+        assert all(symbols[key.upper()] == value for key,value in PRICE_CONTROL.items())
+        assert len(verify_trade_prices(raw, labels, sources[4])) == 11
         preview_price_bytes = len(raw)
         preview_price_labels = len(labels)
 
@@ -1970,7 +2622,9 @@ def main():
         model_availability_records = len(records_available)
 
     # Проверка физических исходных параметров, матрицы и пар указателей моделей по реальным полям.
-    from PreviewSceneTables import TABLES as PREVIEW_SCENE_TABLES, parse as parse_preview_scene
+    from PreviewSceneTables import TABLES as PREVIEW_SCENE_TABLES, parse as parse_preview_scene, MODEL_HEADERS
+    assert len(MODEL_HEADERS) == 10
+    assert all(symbols[name.upper()] == value for name,value in MODEL_HEADERS.items())
     from PreviewDrawStateTable import TABLE as PREVIEW_DRAW_STATE_TABLE
     from PreviewEdgeData import TABLES as PREVIEW_EDGE_TABLES
     from PreviewPolygonData import TABLES as PREVIEWPOLYGONDATA_TABLES
@@ -2155,16 +2809,58 @@ def main():
     if packed != sources[4][0x90FD:0x90FD+len(packed)] or len(records) != 46:
         raise ValueError("Инициализаторы интерфейса отличаются от оригинала")
 
+    # Сверка границ начального списка в STATIONF и расположения единственного поля Handler.
+    draw_path = "Source/Station/Data/DrawList.asm"
+    draw_spans = [(row["slot"], row["offset"], row["length"], row["origin"], row["kind"])
+                  for row in source_map if row["path"] == draw_path]
+    if draw_spans != [(4, 0x93DE, 22, 0xF3DE, "typed_data")] or 0x90FD + len(packed) != 0x93DE:
+        raise ValueError("Неверные границы списка сразу за таблицей элементов STATIONF")
+    if symbols["FDRAWLISTENTRY"] != 2 or symbols["FDRAWLISTENTRY.HANDLER"] != 0:
+        raise ValueError("Изменён размер FDrawListEntry или смещение Handler")
+    # Исключаем комментарии, сохраняя все директивы и физические экземпляры в исходном порядке.
+    draw_lines = [line.split(";", 1)[0].strip() for line in (ROOT / draw_path).read_text(encoding="utf-8").splitlines()]
+    draw_lines = [line for line in draw_lines if line]
+    if (len(draw_lines) != 15 or draw_lines[:2] != ["module InterfaceDrawList", "assert $ == #F3DE"]
+            or draw_lines[-2:] != ["assert $ == #F3F4", "endmodule"]):
+        raise ValueError("Нарушены границы или число записей InterfaceDrawList")
+    # Проверка десяти имён обработчиков по Symbols и ограничителя End по исходным секторам TRD.
+    draw_labels = set()
+    for index, line in enumerate(draw_lines[2:-2]):
+        entry = re.fullmatch(r"(\w+):\s+FDrawListEntry\s*\{\s*(Station\.\w+\.Entry|#0101)\s*\}", line)
+        if not entry or entry[1] in draw_labels:
+            raise ValueError("Неверный именованный экземпляр FDrawListEntry, " + line)
+        draw_labels.add(entry[1])
+        if (entry[1] == "End") != (index == 10) or (entry[2] == "#0101") != (index == 10):
+            raise ValueError("Ограничитель InterfaceDrawList.End должен находиться по #F3F2")
+        # Физическое смещение слова в слоте 4, загруженном с #6000.
+        offset = 0x93DE + 2 * index
+        if number(entry[2]).to_bytes(2, "little") != sources[4][offset:offset + 2]:
+            raise ValueError("Слово InterfaceDrawList отличается от оригинала, " + entry[1])
+
     # Проверка каждого физического экземпляра таблиц токенов по исходному символу и адресу.
     token_text = (ROOT / "Source/Text/Data/TokenBindings.asm").read_text(encoding="utf-8")
-    token_text = "\n".join(line.split(";", 1)[0] for line in token_text.splitlines())
-    tokens = re.findall(r"FScriptToken\s*\{([^}]+)\}", token_text)
+    token_text = "\n".join(line.split(";", 1)[0].strip() for line in token_text.splitlines())
+    tokens = []
     token_bytes = bytearray()
-    for token in tokens:
-        values = [number(value) for value in token.split(",")]
-        if len(values) != 2:
-            raise ValueError("Неверное число полей FScriptToken")
-        token_bytes += values[0].to_bytes(1, "little") + values[1].to_bytes(2, "little")
+    modules = re.findall(r"(?ms)^module (?!ScriptTokens$)(\w+)\n(.*?)^endmodule$", token_text)
+    assert len(modules) == len(token_groups)
+    anchors = {'Fields': 'ReadAnchor', 'Operators': 'OperatorAnchor', 'Writers': 'WriteAnchor', 'Unary': 'UnaryAnchor'}
+    for (begin, end, group), (_, _, counter, _, _), (module, body) in zip(
+            token_groups, token_windows, modules, strict=True):
+        assert module == group and begin == 0x935 + len(token_bytes)
+        if group in anchors:
+            assert number('ScriptTables.' + anchors[group]) + 3 == 0xC000 + begin
+        items = re.findall(r"(?m)^(\w+):\s+FScriptToken\s*\{([^}]+)\}", body)
+        assert len(items) == number('ScriptConst.' + counter) == (end-begin)//3
+        assert body.strip().endswith(f'assert $ == {items[0][0]} + ScriptConst.{counter} * FScriptToken')
+        for label, token in items:
+            name = f'ScriptTokens.{group}.{label}'
+            values = [number(value) for value in token.split(",")]
+            row = token_records[len(tokens)]
+            assert name == row['symbol_name'] and values == [row['symbol'], row['handler']]
+            assert number(name) == 0xC935 + len(token_bytes)
+            token_bytes += values[0].to_bytes(1, "little") + values[1].to_bytes(2, "little")
+            tokens.append(name)
     if len(tokens) != 102 or token_bytes != sources[5][0x935:0xA67]:
         raise ValueError("Физические записи токенов отличаются от оригинала")
 
@@ -2630,7 +3326,7 @@ def main():
             if len(values) != 16:
                 raise ValueError("Изменилось число байтов фазы маркера " + name)
             raw.extend(values)
-        fields = ["Row"+str(row)+side for row in range(7) for side in ("Left","Right")]+["UnknownTail0","UnknownTail1"]
+        fields = ["Row"+str(row)+side for row in range(7) for side in ("Left","Right")]+["StrideGap0","StrideGap1"]
         if symbols["FMAPMARKERPHASE"] != 16 or any(symbols["FMAPMARKERPHASE."+field.upper()] != offset for offset,field in enumerate(fields)):
             raise ValueError("Изменились поля физической фазы маркера")
         if raw != sources[7][address-0xC000:address-0xC000+128]:
@@ -2662,10 +3358,22 @@ def main():
         if raw != sources[7][address-0xC000:address-0xC000+8*radius+1]:
             raise ValueError("Изменились исходные смещения траектории")
         variant_path_points += 4*radius
-    for name,address in (("Default",0xCD03),("Current",0xCD33),("Stored",0xCD63),("Selected",0xCD93)):
+    for name,address in (("Default",0xCD03),("Current",0xCD33),("Route",0xCD63),("Selected",0xCD93)):
         path = "Source/Map/Resources/Variant"+name+".asm"
-        if not any(item["path"] == path for item in source_map):
-            continue
+        bindings = [item for item in source_map if item["path"] == path]
+        assert len(bindings) == 1 and bindings[0]["slot"] == 7
+        assert (bindings[0]["origin"], bindings[0]["offset"], bindings[0]["length"]) == (address,address-0xC000,48)
+        code = [line.split(";",1)[0].strip() for line in (ROOT/path).read_text(encoding="utf-8").splitlines()]
+        directives = [line for line in code if line]
+        assert directives[:3] == ["module MapVariantSprites","module "+name,"assert $ == #"+format(address,"04X")]
+        assert directives[-3:] == ["assert $ == #"+format(address+48,"04X"),"endmodule","endmodule"]
+        assert len(directives) == 14
+        for phase in range(8):
+            key = "MAPVARIANTSPRITES."+name.upper()+".PHASE"+str(phase)
+            assert symbols[key] == address+6*phase
+            for row in range(3):
+                for side,label in enumerate(("LEFT","RIGHT")):
+                    assert symbols[key+".ROW"+str(row)+label] == address+6*phase+row*2+side
         text = "\n".join(line.split(";",1)[0] for line in (ROOT/path).read_text(encoding="utf-8").splitlines())
         instances = re.findall(r"Phase([0-7]):\s+FMapVariantPhase\s*\{([^}]+)\}",text)
         fields = ["Row"+str(row)+side for row in range(3) for side in ("Left","Right")]
@@ -2819,11 +3527,24 @@ def main():
     if packed_final_byte_records not in (0, len(screens)):
         raise ValueError("Типизация финальных байтов должна охватывать все HR-ресурсы")
     report = dict(method="text_and_resource_comparison_without_assembly", passed=True,
-                  original_allocation_provenance=provenance,
+                  original_allocation_provenance=provenance, station_text=station_text, slot_menu=slot_menu,
+                  panel_records=panel_records_checked,
                   instruction_count=code_count, local_labels_checked=local_label_count, active_allocations=len(coverage),
+                  numeric_absolute_memory_operands=literal_addresses, D3D_preserve_target_checked=preserve_checked,
                   covered_bytes=sum(len(c) for c in coverage.values()),
                   interface_records=len(records), script_token_records=len(tokens), texture_phase_records=len(phases), glyph_route_records=len(glyph_routes), packed_screens=len(screens),
                   pointer_records=pointer_counts, mouse_records=mouse_records, pointer_input_records=pointer_input_records, station_irq_records=station_irq_records, matrix_key_records=matrix_key_records, setting_records=setting_records, setting_text_bytes=setting_text_bytes, context_menu_bytes=context_menu_bytes, random_state_records=random_state_records, signature_input_records=signature_input_records, market_records=market_records, assignment_records=assignment_records, action_file_keys=action_file_keys, save_slot_file_keys=save_slot_file_keys, final_file_keys=final_file_keys, expression_stack_records=expression_stack_records, rank_threshold_records=rank_threshold_records, rank_text_bytes=rank_text_bytes, mission_offer_records=mission_offer_records, system_prefix_bytes=system_prefix_bytes, mission_message_bytes=mission_message_bytes, mission_text_bytes=mission_text_bytes, stored_map_point_records=stored_map_point_records, stored_map_order_records=stored_map_order_records, clip_work_records=clip_work_records, clip_output_size_bytes=clip_output_size_bytes, semantic_completeness_proved=False)
+    report['direct_mode3_targets'] = boot_destinations
+    assert scroll_words is not None
+    report['scroll_patch_words'] = scroll_words
+    assert len(vertex_entries) == 3
+    report['vertex_overlapping_entries'] = vertex_entries
+    assert vertex_return is not None
+    report['vertex_stack_return'] = vertex_return
+    report['D3D_price_target_checked'] = price_target_checked
+    report['D3D_price_operand_count'] = len(price_sites)
+    report['D3D_preview_ROM_loop_operand'] = preview_rom_loop
+    report['initial_draw_list_records'] = len(draw_labels)
     report['map_line_records'] = map_line_records
     report['packed_final_byte_records'] = packed_final_byte_records
     report['map_chain_point_records'] = map_chain_point_records
@@ -2864,6 +3585,7 @@ def main():
     report['wide_vector_records'] = wide_vector_records
     report['signed_work_vector_records'] = signed_work_vector_records
     report['visual_effect_records'] = visual_effect_records
+    report['map_math_tables'] = map_math
     report['root_cache_records'] = root_cache_records
     report['square_table_records'] = square_records
     report['small_mask_records'] = small_mask_records
@@ -2886,6 +3608,7 @@ def main():
     report['sector_suffix_mirror_bytes'] = sector_suffix_mirror_bytes
     report['glyph_input_records'] = glyph_input_records
     report['parameter_rule_records'] = parameter_rule_records
+    report['modified_source_bindings'] = patch_summary
     report['candidate_list_records'] = len(CANDIDATE_LIST_TABLE[-1])
     report['render_basis_word_records'] = len(RENDER_BASIS_TABLE[-1])
     report['equipment_code_records'] = sum(len(table[-1]) for table in EQUIPMENT_TABLES)

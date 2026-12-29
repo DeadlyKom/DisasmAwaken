@@ -1,5 +1,6 @@
                 module Controls
                 module LoadStationStateRelay
+                ; [чтение первого кода после возврата 481 байта](../../Docs/ActionNewsOrdersAndJumpCost.md#обход-перенесённого-состояния)
                 ; документация [перенесённая загрузка STATIONF с восстановлением состояния](../../Docs/ControlsStateStationRelay.md)
                 ; при восстановлении [соседние байты состояния](../../Docs/SavedStateLayout.md#переносы-и-косвенные-записи-полётных-модулей) из #40CC и #40CE возвращаются в #9907 и #9909
                 ; -----------------------------------------
@@ -34,23 +35,24 @@ Entry:          LD A, #18
                 LD BC, Hardware.PagingPort
                 OUT (C), A
                 ; установка системного IY без изменения I, IM и IFF, они подготовлены вызывающим кодом.
-                LD IY, #5C3A
+                LD IY, LoaderConst.SystemIY
                 ; копирование девятибайтового ключа STATIONF с типом C из перенесённой копии.
                 LD HL, ControlsStateStationKey.Value.Name
-                LD DE, #5CDD
+                LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
-                ; выбор нулевого диска, затем файловая операция 0E через настоящий CALL.
+                ; выбор прямого чтения CODE перед вызовом TrDos.LoadFile
                 XOR A
-                LD (#5CF9), A
-                LD C, #0E
+                ; [ветвь чтения CODE](../../Docs/ActionNewsOrdersAndJumpCost.md#режим-чтения-code)
+                LD (TrDosState.LoadMode), A
+                LD C, TrDos.LoadFile
                 CALL TrDos.Dispatch
                 ; внешнее продолжение после TR-DOS, условие успешной загрузки задано отдельно, Carry не проверяется.
 AfterLoad:      DI
                 ; восстановление ровно 481 байта в контекст станции, оставшиеся 31 байт копии родителя не переносятся.
-                LD HL, #4000
-                LD DE, #983B
-                LD BC, #01E1
+                LD HL, ScreenUpdateConst.BaseScreen
+                LD DE, StationTimer.Counter
+                LD BC, ControlsStationPrepareConst.RestoreBytes
                 LDIR
                 ; замена стека и переход в загрузчик свежего STATIONF, прежняя рамка не восстанавливается.
                 LD SP, #5FFF

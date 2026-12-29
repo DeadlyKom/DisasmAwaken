@@ -56,49 +56,49 @@ FrameWait:      HALT
 
                 ; сброс кода действия кадра и проверка Caps Shift
                 LD E, ArchiveRunConst.NoKeyCode
-                LD BC, #FEFE
+                LD BC, KeyboardConst.RowCapsV
                 IN A, (C)
-                BIT 0, A
+                BIT KeyBit.KeyCapsShift, A
                 JR Z, ArchiveRun.RunMenu.CursorKeys                             ; переход, если нажат Caps Shift, проверить клавиши курсора
 
                 ; проверка 9 и 8 в строке цифр
-                LD BC, #EFFE
+                LD BC, KeyboardConst.Row06
                 IN A, (C)
-                BIT 1, A
+                BIT KeyBit.Key9, A
                 CALL Z, ArchiveRun.MoveSelectionUp.Entry                        ; вызов, если нажата 9, выбрать предыдущий пункт
-                BIT 2, A
+                BIT KeyBit.Key8, A
                 CALL Z, ArchiveRun.MoveSelectionDown.Entry                      ; вызов, если нажата 8, выбрать следующий пункт
 
                 ; проверка 0 для подтверждения
-ConfirmZero:    BIT 0, A
+ConfirmZero:    BIT KeyBit.Key0, A
                 CALL Z, ArchiveRun.InvokeSelection.Entry                        ; вызов, если нажат 0, выполнить выбранный пункт
 
                 ; проверка Enter
-                LD BC, #BFFE
+                LD BC, KeyboardConst.RowEnterH
                 IN A, (C)
-                BIT 0, A
+                BIT KeyBit.KeyEnter, A
                 CALL Z, ArchiveRun.InvokeSelection.Entry                        ; вызов, если нажат Enter, выполнить выбранный пункт
 
                 ; проверка Q и W для движения к предыдущему пункту
-                LD BC, #FBFE
+                LD BC, KeyboardConst.RowQT
                 IN A, (C)
-                BIT 0, A
+                BIT KeyBit.KeyQ, A
                 CALL Z, ArchiveRun.MoveSelectionUp.Entry                        ; вызов, если нажата Q, выбрать предыдущий пункт
-                BIT 1, A
+                BIT KeyBit.KeyW, A
                 CALL Z, ArchiveRun.MoveSelectionUp.Entry                        ; вызов, если нажата W, выбрать предыдущий пункт
 
                 ; проверка A и S для движения к следующему пункту
-                LD BC, #FDFE
+                LD BC, KeyboardConst.RowAG
                 IN A, (C)
-                BIT 0, A
+                BIT KeyBit.KeyA, A
                 CALL Z, ArchiveRun.MoveSelectionDown.Entry                      ; вызов, если нажата A, выбрать следующий пункт
-                BIT 1, A
+                BIT KeyBit.KeyS, A
                 CALL Z, ArchiveRun.MoveSelectionDown.Entry                      ; вызов, если нажата S, выбрать следующий пункт
 
                 ; проверка Space для подтверждения
-                LD BC, #7FFE
+                LD BC, KeyboardConst.FirstPort
                 IN A, (C)
-                BIT 0, A
+                BIT KeyBit.KeySpace, A
                 CALL Z, ArchiveRun.InvokeSelection.Entry                        ; вызов, если нажат Space, выполнить выбранный пункт
 
                 ; запись последнего кода действия для блокировки удерживаемой клавиши
@@ -107,11 +107,11 @@ ConfirmZero:    BIT 0, A
                 JR ArchiveRun.RunMenu.FrameWait
 
                 ; проверка цифровых курсоров при удержании Caps Shift
-CursorKeys:     LD BC, #EFFE
+CursorKeys:     LD BC, KeyboardConst.Row06
                 IN A, (C)
-                BIT 3, A
+                BIT KeyBit.Key7, A
                 CALL Z, ArchiveRun.MoveSelectionUp.Entry                        ; вызов, если нажата 7 вместе с Caps Shift, выбрать предыдущий пункт
-                BIT 4, A
+                BIT KeyBit.Key6, A
                 CALL Z, ArchiveRun.MoveSelectionDown.Entry                      ; вызов, если нажата 6 вместе с Caps Shift, выбрать следующий пункт
                 JR ArchiveRun.RunMenu.ConfirmZero
 

@@ -149,8 +149,9 @@ Entry:          LD A, (IX + FActionRecord.LinkedIndex)
                 CP ActionLinkedPhaseConst.Class8
                 JR NZ, .SpawnClass19                                            ; переход, если ClassCode не равен 8, вызвать общий создатель класса 19
 
-                ; проверка бита 2 запроса полного класса 8 перед общим создателем.
-                BIT 2, (IX + FActionRecord.ReuseByte)
+                ; проверка запрета для класса 8, при R >= #28 только сброшенный бит допускает вызов CreateCargoAndUpdateList
+                ; [проверка через диспетчер](../../Docs/ActionClass19Spawn.md#проверка-через-диспетчер-состояний)
+                BIT ActionReuseConst.SpawnBlockBit, (IX + FActionRecord.ReuseByte)
                 JR NZ, .PrepareLinked                                           ; переход, если бит 2 ReuseByte установлен, пропустить попытку класса 19
 
                 ; создание класса 19 по младшему двухбитовому счётчику с исходными изменениями списка.

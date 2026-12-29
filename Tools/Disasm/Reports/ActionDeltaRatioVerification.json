@@ -9,11 +9,26 @@
     "quadrant_2": 1621,
     "quadrant_3": 1613
   },
+  "entry_AE24": {
+    "checked_cases": 8192,
+    "instructions": 13,
+    "m1": 15,
+    "t_states_without_contention": 74,
+    "writes": 0,
+    "registers_and_both_subtraction_flags_checked": true,
+    "denominator_numerator_borrows": {
+      "00": 2317,
+      "01": 2063,
+      "10": 1987,
+      "11": 1825
+    }
+  },
   "actual_fallthrough_encoder_and_divider_executed": true,
   "exact_registers_including_R": true,
   "every_memory_write_checked": true,
   "complete_four_word_input_product_exhausted": false,
-  "runtime_caller_found": false,
+  "start_pc": "AE15",
+  "game_caller_executed": false,
   "assembly_executed": false,
   "irq_executed": false,
   "native_execution": false

@@ -22,16 +22,19 @@
                 ;   модель проверяет копирование и страницы с подменённым чтением TR-DOS
                 ; -----------------------------------------
 Entry:          DI
-                LD A, #1E
+                ; вывод распакованной панели в банк 5, пока виден экран банка 7
+                ; [байт панели по #50D2](../../Docs/ActionPerspective.md#переходы-при-чтении-фазы-вместо-индекса) копируется из #D0D2 банка 6
+                LD A, ActionBankPage.LoadPanel
                 CALL Action.SelectMemoryPage.Entry
-                LD HL, #C000
-                LD DE, #4000
-                LD BC, #1B00
+                LD HL, ScreenUpdateConst.BankWindow
+                LD DE, ScreenUpdateConst.BaseScreen
+                LD BC, ScreenUpdateConst.ScreenBytes
                 LDIR
-                LD A, #10
+                ; включение заполненного экрана банка 5 и возврат к коду ACTION в банке 0
+                LD A, ActionBankPage.Runtime
                 CALL Action.SelectMemoryPage.Entry
                 CALL Action.RefreshFlightPanel.Entry
-                LD A, #11
+                LD A, ActionBankPage.Controls
                 CALL Action.SelectMemoryPage.Entry
                 CALL Controls.BuildAndActivateParameters.Entry
                 CALL Action.InitializeBankedBufferPoints.Entry

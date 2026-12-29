@@ -32,7 +32,7 @@ Entry:          LD A, #00
                 JP M, Action.UpdateFrame.BeginScene                             ; переход, если уменьшенный байт задержки отрицателен, оставить прежний операнд
 
 
-                LD (#A85F), A
+                LD (ActionMissileLaunchState.CommandDelay), A
 BeginScene:     CALL Action.ScheduleSpawn.Entry
                 ; при потере #FE поиск кандидатов может записать #FF по #A86B, тогда этот CALL ведёт в #D1FF.
                 ; [изменение адреса после отрисовки St11](../../Docs/ActionCandidateList.md#возврат-в-изменённый-код)
@@ -47,7 +47,7 @@ BeginScene:     CALL Action.ScheduleSpawn.Entry
                 CALL Action.UpdateThirdGlyphVector.Entry
                 ; проверка двух порогов шкал и списание при установленном признаке близкой записи.
                 LD A, #01
-                LD (#E310), A
+                LD (ActionProjectedCaptureState.Gate), A
                 ; проверка предела сближения с планетой.
                 LD A, (ActionPanelGaugesState.PlanetProximity)
                 CP #2E
@@ -79,7 +79,7 @@ BeginScene:     CALL Action.ScheduleSpawn.Entry
                 ; обновление фазы третьей шкалы, поле 05 ApplyParameterSet задаёт ThirdGaugeStep, исходно 14.
 StepGaugePhase: LD A, #00
                 ADD A, #14
-                LD (#A8B3), A
+                LD (Action.UpdateFrame.StepGaugePhase + 1), A
                 JR NC, Action.UpdateFrame.UpdateRecords                         ; переход, если прибавление текущего ThirdGaugeStep не переполнило байт
 
 
@@ -151,9 +151,10 @@ CheckBlink:     BIT ActionPanelEventConst.BlinkBit, C
 
 
                 ; обновление фазы мигания, цвета и запроса второго потока AY.
+                assert $ + 1 == ActionPanelGaugesState.BlinkPhase
                 LD A, #80
                 RRCA
-                LD (#A92D), A
+                LD (ActionPanelGaugesState.BlinkPhase), A
                 LD A, #05
                 JR NC, Action.UpdateFrame.StoreBlink                            ; переход, если прежний младший бит фазы мигания сброшен
 
@@ -161,14 +162,14 @@ CheckBlink:     BIT ActionPanelEventConst.BlinkBit, C
                 LD HL, ActionAyStreams.EventBit1Row00
                 LD (ActionAyEffectsState.CursorB), HL
                 LD A, #35
-StoreBlink:     LD (#5A1C), A
+StoreBlink:     LD (ActionPanelGaugesState.BlinkAttr), A
                 XOR A
                 LD (ActionPanelEvents.Value.Flags), A
                 JP Action.UpdateFrame.CheckDrain
 
 
 ClearBlink:     LD A, #05
-                LD (#5A1C), A
+                LD (ActionPanelGaugesState.BlinkAttr), A
 CheckDrain:     BIT ActionPanelEventConst.FixedCostBit, C
                 JR Z, Action.UpdateFrame.StepRegenPhase                         ; переход, если бит 2 сохранённой маски событий сброшен
 
@@ -187,7 +188,7 @@ CheckDrain:     BIT ActionPanelEventConst.FixedCostBit, C
                 ; обновление фазы восстановления, поле 03 ApplyParameterSet задаёт RegenPhaseStep, исходно 50.
 StepRegenPhase: LD A, #00
                 ADD A, #50
-                LD (#A966), A
+                LD (Action.UpdateFrame.StepRegenPhase + 1), A
                 JR NC, Action.UpdateFrame.BeginEffects                          ; переход, если прибавление текущего RegenPhaseStep не переполнило байт
 
 
@@ -305,7 +306,7 @@ BeginEffects:   CALL Action.UpdateAyEffects.Entry
 
 
                 LD A, #05
-StorePanelAttr: LD (#5A1A), A
+StorePanelAttr: LD (ActionPanelGaugesState.ModeAttr), A
                 ; чтение режима отображения, 1 пропускает вызов, 2 выбирает короткие рамки, 3 полный проход.
 OverlayMode:    LD A, #00
                 DEC A

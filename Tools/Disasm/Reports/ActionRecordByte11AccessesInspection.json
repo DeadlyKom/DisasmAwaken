@@ -4,20 +4,20 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
-  "producer_sha256": "cfffaef17c78f2a26a488a2e738599cdf032cb55168ffc4ac401ecd66ffbe3fe",
+  "producer_sha256": "57bf1a5ada49c9ae1c0a9c4b707865d8f7cdfc3f764034bc140475723bb3467e",
   "owner_source_sha256": {
-    "Source/Action/CreateLinkedMissileRecord.asm": "9acce5a3f81081f9a2b3c870ad4029515185f9594bd905d0d953a616212c87f2",
-    "Source/Action/CreateCargoAndUpdateList.asm": "a2550151f455fd2b70a60d1b9d376ba6fe446c06ead1f7b1b32c2164747c4acd",
+    "Source/Action/CreateLinkedMissileRecord.asm": "5912a81a3fa8116b469f07c334088d5fc90d151549705f5674fde8be43bb3d80",
+    "Source/Action/CreateCargoAndUpdateList.asm": "70f104cc6e63117d2e3fb5f4d51baa3831665cf646b8930c265edc84304c1703",
     "Source/Action/ResumeVisualEffect.asm": "fdfe6653f6b3c6f873676d31cbe0bb89a29fb34227eedfc3ff3d5f158a0603bb",
-    "Source/Action/SpawnAlternate.asm": "d6111c7af5258c46196caf7fb899de1f53d2a9a367d78db64b5638109a81fe8d",
-    "Source/Action/FinishSpawnRecord.asm": "e8e466babf606532506d1f07f677444b00bdf71e874edab437fce5e56dbf3162",
-    "Source/Action/SpawnLinkedClass9Records.asm": "2acfd554e93a1f34e50282ec40a56760035781117d3ef44a63d9a766f0be93f9",
-    "Source/Action/HandleLinkedTargetState.asm": "85cf82a3e6e737c3836812132f82d846e5954c628e3a64d7f08f32c088547039",
-    "Source/Action/StepTimedLinkedOverlay.asm": "8e7cf7270f36dc9195da982b993f2ad1cb1b080fe646ed4b04e6a518bf136e21",
-    "Source/Action/SpawnPeriodicClass3Record.asm": "a668309969807dae1d84d83dded4727363d811762430dd27840bae4b89f9c293",
-    "Source/Action/ApproachTargetRecordAndResolve.asm": "b8eedd9a6ea5762ef9077fc5817fa1fe0e98d2b0a5b049b40b7cfea581b4d173",
-    "Source/Action/StepTimedRecordDecay.asm": "13a803a8d3419ec64c3419b442382c9237c88fa478d80325ab21b560decdf137",
-    "Source/Action/StartSmallRecordEffect.asm": "f0de1d0fa96fcb2d631c4b3c643ba7734208984549955cec4b8e5ff6b8db75c9",
+    "Source/Action/SpawnAlternate.asm": "9f7155506906f702d8a03ab938225815dd6c430f6a4d40650381370c3685b1ca",
+    "Source/Action/FinishSpawnRecord.asm": "d0a7264f0cba31886a831a71b41b37280635b86abdd8a7917bd32f31357a4652",
+    "Source/Action/SpawnLinkedClass9Records.asm": "47743e6aa292e9bf2f70acca14c20aea2eeec3cdaf5aadf8d4c9c205a582f01c",
+    "Source/Action/HandleLinkedTargetState.asm": "d0f6c0ebcfb24278a6e19d05217509ad0f9b6ae9068742887fec364203e0f82d",
+    "Source/Action/StepTimedLinkedOverlay.asm": "0082b7131e22f97e5804bf0fcc942ebfd28963190eb3abcd099a50db722a16c1",
+    "Source/Action/SpawnPeriodicClass3Record.asm": "c1ace04d89dd4429158051fa66c817805d5b0d5752ed04d37cf4c9e2da703ee0",
+    "Source/Action/ApproachTargetRecordAndResolve.asm": "c78f1899a32e1d837e44fe3db6fcce4408ad3ae9e25def1a766162c36ac3ff54",
+    "Source/Action/StepTimedRecordDecay.asm": "082b113133d2bdebb11c8d20145f617225ab21781003fae25482ebd7e9fee6b4",
+    "Source/Action/StartSmallRecordEffect.asm": "12da7d4457a06a8727d7d602cd550e7ad9ab15c0d164b97b6918d8c0017036fc",
     "Source/Voxel/AllocateEffect.asm": "a018e29627f24a6950f5c7494f9ee4cc443dc7c17c0d49188ac44920e71e294e"
   },
   "original_ACTION_instructions_checked": 12040,
@@ -334,7 +334,7 @@
       "57676": 1
     },
     "projection_evidence_path": "Tools/Disasm/Reports/MapCharacterTextIdentityVerification.json",
-    "projection_evidence_sha256": "b928259c1cd8936ea15025fe69aaa007d71fc9f38493c9d15049c0d132145a93",
+    "projection_evidence_sha256": "abd505e3d9ad312f74cbad0a076149a8a0d608689a22905b31ed5c849a65e956",
     "scope": "unchanged_immediate_bases_and_original_flight_index_displacements",
     "subsequent_pointer_arithmetic_or_patch_writers_excluded": false
   },
@@ -653,8 +653,8 @@
       }
     ],
     "CPU_execution_scope": "synthetic_pair_controls_only_not_game_paths",
-    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
-    "station_interrupt_source_sha256": "2fed5b6e919f27144ff833a1aba11a8ce75a5877734fa7ee06df3319e66e436d",
+    "source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
+    "station_interrupt_source_sha256": "8c407a8b34e02bda8cf959832eb6d1c08ee8486f5bb123a805463e529a5bcce2",
     "target_source_sha256": "cf9688d303347dc1ffcf479847cca9c0c43f037c9a7bdb9986ee1dabbab92c6f",
     "classifier_sha256": {
       "InspectRenderHeaderAbsoluteAccesses.py": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
@@ -683,6 +683,7 @@
       "function": "CreateLinkedMissileRecord",
       "source": "Source/Action/CreateLinkedMissileRecord.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.PlayerMissile",
       "kind": "write",
       "local_role": "признак происхождения ракеты из альтернативного A",
       "entry_and_index_pointer_contract_required": true
@@ -696,6 +697,7 @@
       "function": "CreateCargoAndUpdateList",
       "source": "Source/Action/CreateCargoAndUpdateList.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.CargoAmount",
       "kind": "write",
       "local_role": "количество подбора создаваемого груза",
       "entry_and_index_pointer_contract_required": true
@@ -709,6 +711,7 @@
       "function": "ResumeVisualEffect",
       "source": "Source/Action/ResumeVisualEffect.asm",
       "field": "FVisualEffect.FrameHeight",
+      "source_operand": "FVisualEffect.FrameHeight",
       "kind": "other_structure_read",
       "local_role": "FrameHeight записи FVisualEffect",
       "entry_and_index_pointer_contract_required": true
@@ -722,6 +725,7 @@
       "function": "SpawnAlternate",
       "source": "Source/Action/SpawnAlternate.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "FActionRecord.Unknown11",
       "kind": "write",
       "local_role": "нулевая инициализация шаблонного родителя класса 12",
       "entry_and_index_pointer_contract_required": true
@@ -735,8 +739,9 @@
       "function": "SpawnAlternate",
       "source": "Source/Action/SpawnAlternate.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.AttackThreshold",
       "kind": "write",
-      "local_role": "подстановка SpawnField11 без случайной добавки на этой ветви",
+      "local_role": "порог связанной атаки для классов 0 и 6 из SpawnField11 без случайной добавки",
       "entry_and_index_pointer_contract_required": true
     },
     {
@@ -748,6 +753,7 @@
       "function": "FinishSpawnRecord",
       "source": "Source/Action/FinishSpawnRecord.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "FActionRecord.Unknown11",
       "kind": "write",
       "local_role": "значение SpawnField11, маски исключают вклад результата потока 12",
       "entry_and_index_pointer_contract_required": true
@@ -761,6 +767,7 @@
       "function": "FinishSpawnRecord",
       "source": "Source/Action/FinishSpawnRecord.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "FActionRecord.Unknown11",
       "kind": "write_in_locally_unreachable_block",
       "local_role": "константа 6E после несовместимых проверок классов 6 и 7",
       "entry_and_index_pointer_contract_required": true
@@ -774,6 +781,7 @@
       "function": "SpawnLinkedClass9Records",
       "source": "Source/Action/SpawnLinkedClass9Records.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.AttackThreshold",
       "kind": "write",
       "local_role": "начальный параметр 28 создаваемой связанной записи",
       "entry_and_index_pointer_contract_required": true
@@ -787,6 +795,7 @@
       "function": "HandleLinkedTargetState",
       "source": "Source/Action/HandleLinkedTargetState.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.AttackThreshold",
       "kind": "read",
       "local_role": "порог сравнения для выбора связанной атаки",
       "entry_and_index_pointer_contract_required": true
@@ -800,6 +809,7 @@
       "function": "StepTimedLinkedOverlay",
       "source": "Source/Action/StepTimedLinkedOverlay.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.AttackThreshold",
       "kind": "read",
       "local_role": "порог сравнения при шаге связанного состояния",
       "entry_and_index_pointer_contract_required": true
@@ -813,6 +823,7 @@
       "function": "SpawnPeriodicClass3Record",
       "source": "Source/Action/SpawnPeriodicClass3Record.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.AttackThreshold",
       "kind": "write",
       "local_role": "начальный порог 46 создаваемого ребёнка класса 3",
       "entry_and_index_pointer_contract_required": true
@@ -826,6 +837,7 @@
       "function": "ApproachTargetRecordAndResolve",
       "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.PlayerMissile",
       "kind": "read",
       "local_role": "ненулевой признак разрешает уведомление о потерянной цели",
       "entry_and_index_pointer_contract_required": true
@@ -839,6 +851,7 @@
       "function": "ApproachTargetRecordAndResolve",
       "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.PlayerMissile",
       "kind": "read",
       "local_role": "ненулевой признак разрешает уведомление о поражении и учёт класса",
       "entry_and_index_pointer_contract_required": true
@@ -852,6 +865,7 @@
       "function": "StepTimedRecordDecay",
       "source": "Source/Action/StepTimedRecordDecay.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.DecayCount",
       "kind": "read_modify_write",
       "local_role": "уменьшение таймера затухания State07",
       "entry_and_index_pointer_contract_required": true
@@ -865,6 +879,7 @@
       "function": "StartSmallRecordEffect",
       "source": "Source/Action/StartSmallRecordEffect.asm",
       "field": "FActionRecord.Unknown11",
+      "source_operand": "ActionRecordRole.DecayCount",
       "kind": "write",
       "local_role": "таймер 12 при переводе родителя в State07",
       "entry_and_index_pointer_contract_required": true
@@ -1566,8 +1581,8 @@
     "valid_target_record_base_before_73B1_required": true,
     "actual_callers_and_target_selection_not_executed": true
   },
-  "structure_source_sha256": "cfa6f1288ce97db241dbab42867a4dbc6b14b4fe8c9770883b3f65239e8fdea5",
-  "object_records_source_sha256": "ba555496910c80147c9105d23fce1b98c31f60a339bf96c9757373b027b142b8",
+  "structure_source_sha256": "af8b34eb382e60e710514204dbbc1d48a4a1d8078ebf0ac2efc6be93ea867c16",
+  "object_records_source_sha256": "89e1ea6b35ff4aab51ce3c5115632dc24d996845ca73d4746a598b2e8c501439",
   "record_pointer_domains_not_proved_by_numeric_displacement": true,
   "computed_HL_DE_BC_shifted_index_block_stack_ROM_and_generated_accesses_not_exhausted": true,
   "locally_unreachable_block_not_global_entry_exclusion": true,

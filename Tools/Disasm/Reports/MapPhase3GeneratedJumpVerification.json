@@ -1,0 +1,6373 @@
+{
+  "disassembly": {
+    "CE00": {
+      "disk": 150272,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase3.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE01": {
+      "disk": 150273,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase3.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE02": {
+      "disk": 150274,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase3.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE03": {
+      "disk": 150275,
+      "code": "010001",
+      "operation": "LD BC,#0100",
+      "field": "MapMarkerSprites.Selected.Phase4.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE06": {
+      "disk": 150278,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase4.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE07": {
+      "disk": 150279,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase4.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE08": {
+      "disk": 150280,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase4.Row2Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE09": {
+      "disk": 150281,
+      "code": "0c",
+      "operation": "INC C",
+      "field": "MapMarkerSprites.Selected.Phase4.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE0A": {
+      "disk": 150282,
+      "code": "60",
+      "operation": "LD H,B",
+      "field": "MapMarkerSprites.Selected.Phase4.Row3Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE0B": {
+      "disk": 150283,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase4.Row4Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE0C": {
+      "disk": 150284,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase4.Row4Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE0D": {
+      "disk": 150285,
+      "code": "010001",
+      "operation": "LD BC,#0100",
+      "field": "MapMarkerSprites.Selected.Phase4.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE10": {
+      "disk": 150288,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase4.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE11": {
+      "disk": 150289,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase4.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE12": {
+      "disk": 150290,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase4.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE13": {
+      "disk": 150291,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE14": {
+      "disk": 150292,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Selected.Phase5.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE15": {
+      "disk": 150293,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE16": {
+      "disk": 150294,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Selected.Phase5.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE17": {
+      "disk": 150295,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE18": {
+      "disk": 150296,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.Row2Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE19": {
+      "disk": 150297,
+      "code": "0630",
+      "operation": "LD B,#30",
+      "field": "MapMarkerSprites.Selected.Phase5.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE1B": {
+      "disk": 150299,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.Row4Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE1C": {
+      "disk": 150300,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.Row4Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE1D": {
+      "disk": 150301,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE1E": {
+      "disk": 150302,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Selected.Phase5.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE1F": {
+      "disk": 150303,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.Row6Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE20": {
+      "disk": 150304,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Selected.Phase5.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE21": {
+      "disk": 150305,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE22": {
+      "disk": 150306,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase5.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE23": {
+      "disk": 150307,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE24": {
+      "disk": 150308,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Selected.Phase6.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE25": {
+      "disk": 150309,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE26": {
+      "disk": 150310,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Selected.Phase6.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE27": {
+      "disk": 150311,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE28": {
+      "disk": 150312,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.Row2Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE29": {
+      "disk": 150313,
+      "code": "03",
+      "operation": "INC BC",
+      "field": "MapMarkerSprites.Selected.Phase6.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE2A": {
+      "disk": 150314,
+      "code": "1800",
+      "operation": "JR #CE2C",
+      "field": "MapMarkerSprites.Selected.Phase6.Row3Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE2C": {
+      "disk": 150316,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.Row4Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE2D": {
+      "disk": 150317,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE2E": {
+      "disk": 150318,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Selected.Phase6.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE2F": {
+      "disk": 150319,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.Row6Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE30": {
+      "disk": 150320,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Selected.Phase6.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE31": {
+      "disk": 150321,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE32": {
+      "disk": 150322,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase6.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE33": {
+      "disk": 150323,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase7.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE34": {
+      "disk": 150324,
+      "code": "2000",
+      "operation": "JR NZ,#CE36",
+      "field": "MapMarkerSprites.Selected.Phase7.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE36": {
+      "disk": 150326,
+      "code": "2000",
+      "operation": "JR NZ,#CE38",
+      "field": "MapMarkerSprites.Selected.Phase7.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE38": {
+      "disk": 150328,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase7.Row2Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE39": {
+      "disk": 150329,
+      "code": "018c00",
+      "operation": "LD BC,#008C",
+      "field": "MapMarkerSprites.Selected.Phase7.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE3C": {
+      "disk": 150332,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase7.Row4Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE3D": {
+      "disk": 150333,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase7.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE3E": {
+      "disk": 150334,
+      "code": "2000",
+      "operation": "JR NZ,#CE40",
+      "field": "MapMarkerSprites.Selected.Phase7.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE40": {
+      "disk": 150336,
+      "code": "2000",
+      "operation": "JR NZ,#CE42",
+      "field": "MapMarkerSprites.Selected.Phase7.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE42": {
+      "disk": 150338,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Selected.Phase7.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE43": {
+      "disk": 150339,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE44": {
+      "disk": 150340,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE45": {
+      "disk": 150341,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE46": {
+      "disk": 150342,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE47": {
+      "disk": 150343,
+      "code": "3800",
+      "operation": "JR C,#CE49",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE49": {
+      "disk": 150345,
+      "code": "2800",
+      "operation": "JR Z,#CE4B",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE4B": {
+      "disk": 150347,
+      "code": "3800",
+      "operation": "JR C,#CE4D",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row4Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE4D": {
+      "disk": 150349,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE4E": {
+      "disk": 150350,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE4F": {
+      "disk": 150351,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row6Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE50": {
+      "disk": 150352,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE51": {
+      "disk": 150353,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE52": {
+      "disk": 150354,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase0.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE53": {
+      "disk": 150355,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE54": {
+      "disk": 150356,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE55": {
+      "disk": 150357,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE56": {
+      "disk": 150358,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE57": {
+      "disk": 150359,
+      "code": "1c",
+      "operation": "INC E",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE58": {
+      "disk": 150360,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row2Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE59": {
+      "disk": 150361,
+      "code": "14",
+      "operation": "INC D",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE5A": {
+      "disk": 150362,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row3Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE5B": {
+      "disk": 150363,
+      "code": "1c",
+      "operation": "INC E",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row4Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE5C": {
+      "disk": 150364,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row4Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE5D": {
+      "disk": 150365,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE5E": {
+      "disk": 150366,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE5F": {
+      "disk": 150367,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row6Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE60": {
+      "disk": 150368,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE61": {
+      "disk": 150369,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE62": {
+      "disk": 150370,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase1.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE63": {
+      "disk": 150371,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE64": {
+      "disk": 150372,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE65": {
+      "disk": 150373,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE66": {
+      "disk": 150374,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE67": {
+      "disk": 150375,
+      "code": "0e00",
+      "operation": "LD C,#00",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE69": {
+      "disk": 150377,
+      "code": "0a",
+      "operation": "LD A,(BC)",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE6A": {
+      "disk": 150378,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row3Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE6B": {
+      "disk": 150379,
+      "code": "0e00",
+      "operation": "LD C,#00",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row4Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE6D": {
+      "disk": 150381,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE6E": {
+      "disk": 150382,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE6F": {
+      "disk": 150383,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row6Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE70": {
+      "disk": 150384,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE71": {
+      "disk": 150385,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE72": {
+      "disk": 150386,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase2.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE73": {
+      "disk": 150387,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE74": {
+      "disk": 150388,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE75": {
+      "disk": 150389,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE76": {
+      "disk": 150390,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE77": {
+      "disk": 150391,
+      "code": "07",
+      "operation": "RLCA",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE78": {
+      "disk": 150392,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row2Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE79": {
+      "disk": 150393,
+      "code": "05",
+      "operation": "DEC B",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE7A": {
+      "disk": 150394,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row3Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE7B": {
+      "disk": 150395,
+      "code": "07",
+      "operation": "RLCA",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row4Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE7C": {
+      "disk": 150396,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row4Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE7D": {
+      "disk": 150397,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE7E": {
+      "disk": 150398,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE7F": {
+      "disk": 150399,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row6Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE80": {
+      "disk": 150400,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE81": {
+      "disk": 150401,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE82": {
+      "disk": 150402,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase3.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE83": {
+      "disk": 150403,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE84": {
+      "disk": 150404,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE85": {
+      "disk": 150405,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE86": {
+      "disk": 150406,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE87": {
+      "disk": 150407,
+      "code": "03",
+      "operation": "INC BC",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE88": {
+      "disk": 150408,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row2Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE89": {
+      "disk": 150409,
+      "code": "02",
+      "operation": "LD (BC),A",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row3Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE8A": {
+      "disk": 150410,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row3Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE8B": {
+      "disk": 150411,
+      "code": "03",
+      "operation": "INC BC",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row4Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE8C": {
+      "disk": 150412,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row4Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE8D": {
+      "disk": 150413,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row5Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE8E": {
+      "disk": 150414,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE8F": {
+      "disk": 150415,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row6Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE90": {
+      "disk": 150416,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE91": {
+      "disk": 150417,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE92": {
+      "disk": 150418,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase4.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE93": {
+      "disk": 150419,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE94": {
+      "disk": 150420,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE95": {
+      "disk": 150421,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE96": {
+      "disk": 150422,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE97": {
+      "disk": 150423,
+      "code": "01c001",
+      "operation": "LD BC,#01C0",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE9A": {
+      "disk": 150426,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row3Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE9B": {
+      "disk": 150427,
+      "code": "01c000",
+      "operation": "LD BC,#00C0",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row4Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE9E": {
+      "disk": 150430,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row5Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CE9F": {
+      "disk": 150431,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row6Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA0": {
+      "disk": 150432,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.Row6Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA1": {
+      "disk": 150433,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.StrideGap0",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA2": {
+      "disk": 150434,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase5.StrideGap1",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA3": {
+      "disk": 150435,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase6.Row0Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA4": {
+      "disk": 150436,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase6.Row0Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA5": {
+      "disk": 150437,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase6.Row1Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA6": {
+      "disk": 150438,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase6.Row1Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA7": {
+      "disk": 150439,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Secondary.Phase6.Row2Left",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CEA8": {
+      "disk": 150440,
+      "code": "e0",
+      "operation": "RET PO",
+      "field": "MapMarkerSprites.Secondary.Phase6.Row2Right",
+      "scenes": [
+        0,
+        3
+      ]
+    },
+    "CF00": {
+      "disk": 150528,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase3.Row6Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF01": {
+      "disk": 150529,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase3.StrideGap0",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF02": {
+      "disk": 150530,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase3.StrideGap1",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF03": {
+      "disk": 150531,
+      "code": "010002",
+      "operation": "LD BC,#0200",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row0Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF06": {
+      "disk": 150534,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row1Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF07": {
+      "disk": 150535,
+      "code": "04",
+      "operation": "INC B",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row2Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF08": {
+      "disk": 150536,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row2Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF09": {
+      "disk": 150537,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row3Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF0A": {
+      "disk": 150538,
+      "code": "2004",
+      "operation": "JR NZ,#CF10",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row3Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF0C": {
+      "disk": 150540,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row4Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF0D": {
+      "disk": 150541,
+      "code": "02",
+      "operation": "LD (BC),A",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row5Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF0E": {
+      "disk": 150542,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row5Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF0F": {
+      "disk": 150543,
+      "code": "010000",
+      "operation": "LD BC,#0000",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.Row6Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF12": {
+      "disk": 150546,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase4.StrideGap1",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF13": {
+      "disk": 150547,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.Row0Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF14": {
+      "disk": 150548,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.Row0Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF15": {
+      "disk": 150549,
+      "code": "014002",
+      "operation": "LD BC,#0240",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.Row1Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF18": {
+      "disk": 150552,
+      "code": "2004",
+      "operation": "JR NZ,#CF1E",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.Row2Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF1E": {
+      "disk": 150558,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.Row5Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF1F": {
+      "disk": 150559,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.Row6Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF20": {
+      "disk": 150560,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.Row6Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF21": {
+      "disk": 150561,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.StrideGap0",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF22": {
+      "disk": 150562,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase5.StrideGap1",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF23": {
+      "disk": 150563,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row0Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF24": {
+      "disk": 150564,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row0Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF25": {
+      "disk": 150565,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row1Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF26": {
+      "disk": 150566,
+      "code": "a0",
+      "operation": "AND B",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row1Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF27": {
+      "disk": 150567,
+      "code": "011002",
+      "operation": "LD BC,#0210",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row2Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF2A": {
+      "disk": 150570,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row3Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF2B": {
+      "disk": 150571,
+      "code": "011000",
+      "operation": "LD BC,#0010",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row4Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF2E": {
+      "disk": 150574,
+      "code": "a0",
+      "operation": "AND B",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row5Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF2F": {
+      "disk": 150575,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row6Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF30": {
+      "disk": 150576,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.Row6Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF31": {
+      "disk": 150577,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.StrideGap0",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF32": {
+      "disk": 150578,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase6.StrideGap1",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF33": {
+      "disk": 150579,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row0Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF34": {
+      "disk": 150580,
+      "code": "2000",
+      "operation": "JR NZ,#CF36",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row0Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF36": {
+      "disk": 150582,
+      "code": "50",
+      "operation": "LD D,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row1Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF37": {
+      "disk": 150583,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row2Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF38": {
+      "disk": 150584,
+      "code": "88",
+      "operation": "ADC A,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row2Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF39": {
+      "disk": 150585,
+      "code": "010400",
+      "operation": "LD BC,#0004",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row3Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF3C": {
+      "disk": 150588,
+      "code": "88",
+      "operation": "ADC A,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row4Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF3D": {
+      "disk": 150589,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row5Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF3E": {
+      "disk": 150590,
+      "code": "50",
+      "operation": "LD D,B",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row5Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF3F": {
+      "disk": 150591,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row6Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF40": {
+      "disk": 150592,
+      "code": "2000",
+      "operation": "JR NZ,#CF42",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.Row6Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF42": {
+      "disk": 150594,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.ActiveAux.Phase7.StrideGap1",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF43": {
+      "disk": 150595,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row0Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF44": {
+      "disk": 150596,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row0Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF45": {
+      "disk": 150597,
+      "code": "3800",
+      "operation": "JR C,#CF47",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row1Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF47": {
+      "disk": 150599,
+      "code": "44",
+      "operation": "LD B,H",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row2Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF48": {
+      "disk": 150600,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row2Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF49": {
+      "disk": 150601,
+      "code": "44",
+      "operation": "LD B,H",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row3Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF4A": {
+      "disk": 150602,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row3Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF4B": {
+      "disk": 150603,
+      "code": "44",
+      "operation": "LD B,H",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row4Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF4C": {
+      "disk": 150604,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row4Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF4D": {
+      "disk": 150605,
+      "code": "3800",
+      "operation": "JR C,#CF4F",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row5Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF4F": {
+      "disk": 150607,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row6Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF50": {
+      "disk": 150608,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.Row6Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF51": {
+      "disk": 150609,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.StrideGap0",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF52": {
+      "disk": 150610,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase0.StrideGap1",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF53": {
+      "disk": 150611,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row0Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF54": {
+      "disk": 150612,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row0Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF55": {
+      "disk": 150613,
+      "code": "1c",
+      "operation": "INC E",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row1Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF56": {
+      "disk": 150614,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row1Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF57": {
+      "disk": 150615,
+      "code": "220022",
+      "operation": "LD (#2200),HL",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row2Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF5A": {
+      "disk": 150618,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row3Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF5B": {
+      "disk": 150619,
+      "code": "22001c",
+      "operation": "LD (#1C00),HL",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row4Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF5E": {
+      "disk": 150622,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row5Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF5F": {
+      "disk": 150623,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row6Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF60": {
+      "disk": 150624,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.Row6Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF61": {
+      "disk": 150625,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.StrideGap0",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF62": {
+      "disk": 150626,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase1.StrideGap1",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF63": {
+      "disk": 150627,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row0Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF64": {
+      "disk": 150628,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row0Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF65": {
+      "disk": 150629,
+      "code": "0e00",
+      "operation": "LD C,#00",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row1Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF67": {
+      "disk": 150631,
+      "code": "110011",
+      "operation": "LD DE,#1100",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row2Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF6A": {
+      "disk": 150634,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row3Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF6B": {
+      "disk": 150635,
+      "code": "11000e",
+      "operation": "LD DE,#0E00",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row4Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF6E": {
+      "disk": 150638,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row5Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF6F": {
+      "disk": 150639,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row6Left",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF70": {
+      "disk": 150640,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase2.Row6Right",
+      "scenes": [
+        1,
+        4
+      ]
+    },
+    "CF71": {
+      "disk": 150641,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase2.StrideGap0",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF72": {
+      "disk": 150642,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase2.StrideGap1",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF73": {
+      "disk": 150643,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row0Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF74": {
+      "disk": 150644,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row0Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF75": {
+      "disk": 150645,
+      "code": "07",
+      "operation": "RLCA",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row1Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF76": {
+      "disk": 150646,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row1Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF77": {
+      "disk": 150647,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row2Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF78": {
+      "disk": 150648,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row2Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF79": {
+      "disk": 150649,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row3Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF7A": {
+      "disk": 150650,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row3Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF7B": {
+      "disk": 150651,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row4Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF7C": {
+      "disk": 150652,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row4Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF7D": {
+      "disk": 150653,
+      "code": "07",
+      "operation": "RLCA",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row5Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF7E": {
+      "disk": 150654,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row5Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF7F": {
+      "disk": 150655,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row6Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF80": {
+      "disk": 150656,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase3.Row6Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF81": {
+      "disk": 150657,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase3.StrideGap0",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF82": {
+      "disk": 150658,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase3.StrideGap1",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF83": {
+      "disk": 150659,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row0Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF84": {
+      "disk": 150660,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row0Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF85": {
+      "disk": 150661,
+      "code": "03",
+      "operation": "INC BC",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row1Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF86": {
+      "disk": 150662,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row1Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF87": {
+      "disk": 150663,
+      "code": "04",
+      "operation": "INC B",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row2Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF88": {
+      "disk": 150664,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row2Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF89": {
+      "disk": 150665,
+      "code": "04",
+      "operation": "INC B",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row3Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF8A": {
+      "disk": 150666,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row3Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF8B": {
+      "disk": 150667,
+      "code": "04",
+      "operation": "INC B",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row4Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF8C": {
+      "disk": 150668,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row4Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF8D": {
+      "disk": 150669,
+      "code": "03",
+      "operation": "INC BC",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row5Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF8E": {
+      "disk": 150670,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row5Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF8F": {
+      "disk": 150671,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row6Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF90": {
+      "disk": 150672,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase4.Row6Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF91": {
+      "disk": 150673,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase4.StrideGap0",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF92": {
+      "disk": 150674,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase4.StrideGap1",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF93": {
+      "disk": 150675,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase5.Row0Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF94": {
+      "disk": 150676,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase5.Row0Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF95": {
+      "disk": 150677,
+      "code": "01c002",
+      "operation": "LD BC,#02C0",
+      "field": "MapMarkerSprites.Cursor.Phase5.Row1Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF98": {
+      "disk": 150680,
+      "code": "2002",
+      "operation": "JR NZ,#CF9C",
+      "field": "MapMarkerSprites.Cursor.Phase5.Row2Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF9C": {
+      "disk": 150684,
+      "code": "2001",
+      "operation": "JR NZ,#CF9F",
+      "field": "MapMarkerSprites.Cursor.Phase5.Row4Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CF9F": {
+      "disk": 150687,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase5.Row6Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CFA0": {
+      "disk": 150688,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase5.Row6Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CFA1": {
+      "disk": 150689,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase5.StrideGap0",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CFA2": {
+      "disk": 150690,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase5.StrideGap1",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CFA3": {
+      "disk": 150691,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase6.Row0Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CFA4": {
+      "disk": 150692,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase6.Row0Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CFA5": {
+      "disk": 150693,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Cursor.Phase6.Row1Left",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CFA6": {
+      "disk": 150694,
+      "code": "e0",
+      "operation": "RET PO",
+      "field": "MapMarkerSprites.Cursor.Phase6.Row1Right",
+      "scenes": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "CFEF": {
+      "disk": 150767,
+      "code": "2080",
+      "operation": "JR NZ,#CF71",
+      "field": "MapMarkerSprites.Primary.Phase2.Row6Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D000": {
+      "disk": 150784,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Primary.Phase3.Row6Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D001": {
+      "disk": 150785,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase3.StrideGap0",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D002": {
+      "disk": 150786,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase3.StrideGap1",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D003": {
+      "disk": 150787,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.Primary.Phase4.Row0Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D004": {
+      "disk": 150788,
+      "code": "2004",
+      "operation": "JR NZ,#D00A",
+      "field": "MapMarkerSprites.Primary.Phase4.Row0Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D006": {
+      "disk": 150790,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Primary.Phase4.Row1Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D007": {
+      "disk": 150791,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase4.Row2Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D008": {
+      "disk": 150792,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase4.Row2Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D009": {
+      "disk": 150793,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase4.Row3Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D00A": {
+      "disk": 150794,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase4.Row3Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D00B": {
+      "disk": 150795,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase4.Row4Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D00C": {
+      "disk": 150796,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase4.Row4Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D00D": {
+      "disk": 150797,
+      "code": "04",
+      "operation": "INC B",
+      "field": "MapMarkerSprites.Primary.Phase4.Row5Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D00E": {
+      "disk": 150798,
+      "code": "40",
+      "operation": "LD B,B",
+      "field": "MapMarkerSprites.Primary.Phase4.Row5Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D00F": {
+      "disk": 150799,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.Primary.Phase4.Row6Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D010": {
+      "disk": 150800,
+      "code": "2000",
+      "operation": "JR NZ,#D012",
+      "field": "MapMarkerSprites.Primary.Phase4.Row6Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D012": {
+      "disk": 150802,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase4.StrideGap1",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D013": {
+      "disk": 150803,
+      "code": "04",
+      "operation": "INC B",
+      "field": "MapMarkerSprites.Primary.Phase5.Row0Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D014": {
+      "disk": 150804,
+      "code": "1002",
+      "operation": "DJNZ #D018",
+      "field": "MapMarkerSprites.Primary.Phase5.Row0Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D018": {
+      "disk": 150808,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase5.Row2Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D019": {
+      "disk": 150809,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase5.Row3Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D01A": {
+      "disk": 150810,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase5.Row3Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D01B": {
+      "disk": 150811,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase5.Row4Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D01C": {
+      "disk": 150812,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase5.Row4Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D01D": {
+      "disk": 150813,
+      "code": "02",
+      "operation": "LD (BC),A",
+      "field": "MapMarkerSprites.Primary.Phase5.Row5Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D01E": {
+      "disk": 150814,
+      "code": "2004",
+      "operation": "JR NZ,#D024",
+      "field": "MapMarkerSprites.Primary.Phase5.Row5Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D020": {
+      "disk": 150816,
+      "code": "1000",
+      "operation": "DJNZ #D022",
+      "field": "MapMarkerSprites.Primary.Phase5.Row6Right",
+      "scenes": [
+        5
+      ]
+    },
+    "D022": {
+      "disk": 150818,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase5.StrideGap1",
+      "scenes": [
+        5
+      ]
+    },
+    "D023": {
+      "disk": 150819,
+      "code": "02",
+      "operation": "LD (BC),A",
+      "field": "MapMarkerSprites.Primary.Phase6.Row0Left",
+      "scenes": [
+        5
+      ]
+    },
+    "D024": {
+      "disk": 150820,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.Primary.Phase6.Row0Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D025": {
+      "disk": 150821,
+      "code": "011000",
+      "operation": "LD BC,#0010",
+      "field": "MapMarkerSprites.Primary.Phase6.Row1Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D028": {
+      "disk": 150824,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase6.Row2Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D029": {
+      "disk": 150825,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase6.Row3Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D02A": {
+      "disk": 150826,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase6.Row3Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D02B": {
+      "disk": 150827,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase6.Row4Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D02C": {
+      "disk": 150828,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase6.Row4Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D02D": {
+      "disk": 150829,
+      "code": "011002",
+      "operation": "LD BC,#0210",
+      "field": "MapMarkerSprites.Primary.Phase6.Row5Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D030": {
+      "disk": 150832,
+      "code": "08",
+      "operation": "EX AF,AF'",
+      "field": "MapMarkerSprites.Primary.Phase6.Row6Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D031": {
+      "disk": 150833,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase6.StrideGap0",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D032": {
+      "disk": 150834,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase6.StrideGap1",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D033": {
+      "disk": 150835,
+      "code": "010400",
+      "operation": "LD BC,#0004",
+      "field": "MapMarkerSprites.Primary.Phase7.Row0Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D036": {
+      "disk": 150838,
+      "code": "88",
+      "operation": "ADC A,B",
+      "field": "MapMarkerSprites.Primary.Phase7.Row1Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D037": {
+      "disk": 150839,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase7.Row2Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D038": {
+      "disk": 150840,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase7.Row2Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D039": {
+      "disk": 150841,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase7.Row3Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D03A": {
+      "disk": 150842,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase7.Row3Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D03B": {
+      "disk": 150843,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase7.Row4Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D03C": {
+      "disk": 150844,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase7.Row4Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D03D": {
+      "disk": 150845,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase7.Row5Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D03E": {
+      "disk": 150846,
+      "code": "88",
+      "operation": "ADC A,B",
+      "field": "MapMarkerSprites.Primary.Phase7.Row5Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D03F": {
+      "disk": 150847,
+      "code": "010400",
+      "operation": "LD BC,#0004",
+      "field": "MapMarkerSprites.Primary.Phase7.Row6Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D042": {
+      "disk": 150850,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Primary.Phase7.StrideGap1",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D043": {
+      "disk": 150851,
+      "code": "c600",
+      "operation": "ADD A,#00",
+      "field": "MapMarkerSprites.Stored.Phase0.Row0Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D045": {
+      "disk": 150853,
+      "code": "82",
+      "operation": "ADD A,D",
+      "field": "MapMarkerSprites.Stored.Phase0.Row1Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D046": {
+      "disk": 150854,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.Row1Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D047": {
+      "disk": 150855,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.Row2Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D048": {
+      "disk": 150856,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.Row2Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D049": {
+      "disk": 150857,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.Row3Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D04A": {
+      "disk": 150858,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.Row3Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D04B": {
+      "disk": 150859,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.Row4Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D04C": {
+      "disk": 150860,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.Row4Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D04D": {
+      "disk": 150861,
+      "code": "82",
+      "operation": "ADD A,D",
+      "field": "MapMarkerSprites.Stored.Phase0.Row5Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D04E": {
+      "disk": 150862,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.Row5Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D04F": {
+      "disk": 150863,
+      "code": "c600",
+      "operation": "ADD A,#00",
+      "field": "MapMarkerSprites.Stored.Phase0.Row6Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D051": {
+      "disk": 150865,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.StrideGap0",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D052": {
+      "disk": 150866,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase0.StrideGap1",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D053": {
+      "disk": 150867,
+      "code": "63",
+      "operation": "LD H,E",
+      "field": "MapMarkerSprites.Stored.Phase1.Row0Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D054": {
+      "disk": 150868,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row0Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D055": {
+      "disk": 150869,
+      "code": "41",
+      "operation": "LD B,C",
+      "field": "MapMarkerSprites.Stored.Phase1.Row1Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D056": {
+      "disk": 150870,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row1Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D057": {
+      "disk": 150871,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row2Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D058": {
+      "disk": 150872,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row2Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D059": {
+      "disk": 150873,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row3Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D05A": {
+      "disk": 150874,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row3Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D05B": {
+      "disk": 150875,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row4Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D05C": {
+      "disk": 150876,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row4Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D05D": {
+      "disk": 150877,
+      "code": "41",
+      "operation": "LD B,C",
+      "field": "MapMarkerSprites.Stored.Phase1.Row5Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D05E": {
+      "disk": 150878,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row5Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D05F": {
+      "disk": 150879,
+      "code": "63",
+      "operation": "LD H,E",
+      "field": "MapMarkerSprites.Stored.Phase1.Row6Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D060": {
+      "disk": 150880,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.Row6Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D061": {
+      "disk": 150881,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.StrideGap0",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D062": {
+      "disk": 150882,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase1.StrideGap1",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D063": {
+      "disk": 150883,
+      "code": "318020",
+      "operation": "LD SP,#2080",
+      "field": "MapMarkerSprites.Stored.Phase2.Row0Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D066": {
+      "disk": 150886,
+      "code": "80",
+      "operation": "ADD A,B",
+      "field": "MapMarkerSprites.Stored.Phase2.Row1Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D067": {
+      "disk": 150887,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase2.Row2Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D068": {
+      "disk": 150888,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase2.Row2Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D069": {
+      "disk": 150889,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase2.Row3Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D06A": {
+      "disk": 150890,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase2.Row3Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D06B": {
+      "disk": 150891,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase2.Row4Left",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D06C": {
+      "disk": 150892,
+      "code": "00",
+      "operation": "NOP",
+      "field": "MapMarkerSprites.Stored.Phase2.Row4Right",
+      "scenes": [
+        2,
+        5
+      ]
+    },
+    "D06D": {
+      "disk": 150893,
+      "code": "2080",
+      "operation": "JR NZ,#CFEF",
+      "field": "MapMarkerSprites.Stored.Phase2.Row5Left",
+      "scenes": [
+        2,
+        5
+      ]
+    }
+  },
+  "decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "producer_sha256": "1cf8ccc47b2626cd7f8d4f39d8385bcdcd736799ec12d50419b14e1aff444f20",
+  "helpers": {
+    "CheckGrownTradeHover": "6fe344c4ecf05c68767c8267860297db1b4e40e0526ae0ea5c2f2456611583cd",
+    "CheckTrackGeometry": "610e3cf160374ac8dc89274cfc4d684639c5669246b8901e37b35292f0a43049",
+    "InspectMapArcTableAliases": "fd27ce1f990fb61f2c506fa70c8f6f02f6200a3d050025f2c42f964e292f2896",
+    "CheckMapSectorTables": "e46b5bb080c280c619c0c764429771d8cecbcf7925021b8c6fcd049f4c42eb35",
+    "CheckTradePanelHover": "c3c3c6a1ac245ed1348c1b93f31f625d7cea56d0ccaf45c7ac0ad0f668950dbb",
+    "CheckTradeMapOrderAlias": "c7a1cee9a4b8749a358ade64e95e6b24410afe91d7d94c954b5be306d951cad3",
+    "CheckRowHighlight": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "CheckScreenUpdate": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a",
+    "ProbeShipPreviewCallbacks": "13ca975f90c23a0135595e24fe1ae4e3f331026a0b0ad653449a2485ea1cab03",
+    "CheckExpressionControl": "b105eab977df898e68f3238f3e620b37241bd29c03bc54e30e7a209c1cb0d25e"
+  },
+  "tails_as_NOP": [
+    52737,
+    52738,
+    52753,
+    52754,
+    52769,
+    52770,
+    52785,
+    52786,
+    52802,
+    52817,
+    52818,
+    52833,
+    52834,
+    52849,
+    52850,
+    52865,
+    52866,
+    52881,
+    52882,
+    52897,
+    52898,
+    52993,
+    52994,
+    53010,
+    53025,
+    53026,
+    53041,
+    53042,
+    53058,
+    53073,
+    53074,
+    53089,
+    53090,
+    53105,
+    53106,
+    53121,
+    53122,
+    53137,
+    53138,
+    53153,
+    53154,
+    53249,
+    53250,
+    53266,
+    53282,
+    53297,
+    53298,
+    53314,
+    53329,
+    53330,
+    53345,
+    53346
+  ],
+  "tails_as_operands": [
+    52801,
+    53009,
+    53265,
+    53281,
+    53313
+  ],
+  "skipped_JR_NZ_displacement": 53057,
+  "pairs": [
+    {
+      "sectors": [
+        [
+          55,
+          73,
+          0
+        ],
+        [
+          57,
+          6,
+          0
+        ],
+        [
+          57,
+          91,
+          52
+        ]
+      ],
+      "moved": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14592,
+            1666
+          ],
+          [
+            14629,
+            23320
+          ]
+        ],
+        "origin": [
+          14565,
+          23272
+        ],
+        "Y_after_IRQ": 19,
+        "cargo_index": 144,
+        "order_before": "2300050a",
+        "order_after": "2300040a",
+        "order_writes": [
+          {
+            "PC": 50868,
+            "address": 39282,
+            "value": 4
+          }
+        ],
+        "second_point_Y_high": 171,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            50
+          ],
+          [
+            49274,
+            57259,
+            206
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            57003,
+            0
+          ],
+          [
+            54484,
+            57259,
+            206
+          ]
+        ],
+        "target": 52736,
+        "marker": {
+          "first_three": [
+            [
+              52736,
+              0
+            ],
+            [
+              52737,
+              0
+            ],
+            [
+              52738,
+              0
+            ]
+          ],
+          "instructions": 148,
+          "last": [
+            52904,
+            224
+          ],
+          "pc_sequence": [
+            52736,
+            52737,
+            52738,
+            52739,
+            52742,
+            52743,
+            52744,
+            52745,
+            52746,
+            52747,
+            52748,
+            52749,
+            52752,
+            52753,
+            52754,
+            52755,
+            52756,
+            52757,
+            52758,
+            52759,
+            52760,
+            52761,
+            52763,
+            52764,
+            52765,
+            52766,
+            52767,
+            52768,
+            52769,
+            52770,
+            52771,
+            52772,
+            52773,
+            52774,
+            52775,
+            52776,
+            52777,
+            52778,
+            52780,
+            52781,
+            52782,
+            52783,
+            52784,
+            52785,
+            52786,
+            52787,
+            52788,
+            52790,
+            52792,
+            52793,
+            52796,
+            52797,
+            52798,
+            52800,
+            52802,
+            52803,
+            52804,
+            52805,
+            52806,
+            52807,
+            52809,
+            52811,
+            52813,
+            52814,
+            52815,
+            52816,
+            52817,
+            52818,
+            52819,
+            52820,
+            52821,
+            52822,
+            52823,
+            52824,
+            52825,
+            52826,
+            52827,
+            52828,
+            52829,
+            52830,
+            52831,
+            52832,
+            52833,
+            52834,
+            52835,
+            52836,
+            52837,
+            52838,
+            52839,
+            52841,
+            52842,
+            52843,
+            52845,
+            52846,
+            52847,
+            52848,
+            52849,
+            52850,
+            52851,
+            52852,
+            52853,
+            52854,
+            52855,
+            52856,
+            52857,
+            52858,
+            52859,
+            52860,
+            52861,
+            52862,
+            52863,
+            52864,
+            52865,
+            52866,
+            52867,
+            52868,
+            52869,
+            52870,
+            52871,
+            52872,
+            52873,
+            52874,
+            52875,
+            52876,
+            52877,
+            52878,
+            52879,
+            52880,
+            52881,
+            52882,
+            52883,
+            52884,
+            52885,
+            52886,
+            52887,
+            52890,
+            52891,
+            52894,
+            52895,
+            52896,
+            52897,
+            52898,
+            52899,
+            52900,
+            52901,
+            52902,
+            52903,
+            52904
+          ],
+          "branch_states": [
+            [
+              52778,
+              9,
+              48,
+              52780
+            ],
+            [
+              52788,
+              9,
+              48,
+              52790
+            ],
+            [
+              52790,
+              9,
+              48,
+              52792
+            ],
+            [
+              52798,
+              9,
+              0,
+              52800
+            ],
+            [
+              52800,
+              9,
+              0,
+              52802
+            ],
+            [
+              52807,
+              9,
+              0,
+              52809
+            ],
+            [
+              52809,
+              9,
+              0,
+              52811
+            ],
+            [
+              52811,
+              9,
+              0,
+              52813
+            ],
+            [
+              52904,
+              153,
+              0,
+              54493
+            ]
+          ],
+          "suppressed_ROM_stores": [],
+          "all_tail_fetches": [
+            52737,
+            52738,
+            52753,
+            52754,
+            52769,
+            52770,
+            52785,
+            52786,
+            52802,
+            52817,
+            52818,
+            52833,
+            52834,
+            52849,
+            52850,
+            52865,
+            52866,
+            52881,
+            52882,
+            52897,
+            52898
+          ],
+          "tail_operands": [
+            [
+              52800,
+              52801,
+              0
+            ]
+          ],
+          "external_reads": [
+            [
+              52841,
+              0,
+              243
+            ],
+            [
+              52904,
+              32750,
+              221
+            ],
+            [
+              52904,
+              32751,
+              212
+            ]
+          ],
+          "writes_before_after": [
+            [
+              52873,
+              65281,
+              0,
+              206
+            ]
+          ],
+          "after_RET": 54493,
+          "after_SP": 32752,
+          "SP_in_model_ROM": false,
+          "path_sha256": "0e0cd8c0006c99488c313ced0814373eeb2828f97e2850d7d4d9a703c18126f0"
+        },
+        "finish": {
+          "following_jumps": [
+            54903
+          ],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 206
+        }
+      },
+      "control": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14592,
+            1666
+          ],
+          [
+            14629,
+            23320
+          ]
+        ],
+        "origin": [
+          14565,
+          23272
+        ],
+        "Y_after_IRQ": 35,
+        "cargo_index": 8,
+        "order_before": "2300050a",
+        "order_after": "2300050a",
+        "order_writes": [],
+        "second_point_Y_high": 171,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            50
+          ],
+          [
+            49274,
+            57259,
+            206
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            56960,
+            121
+          ],
+          [
+            54484,
+            57216,
+            215
+          ]
+        ],
+        "target": 55161,
+        "marker": null,
+        "finish": {
+          "following_jumps": [],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 0
+        }
+      }
+    },
+    {
+      "sectors": [
+        [
+          55,
+          73,
+          0
+        ],
+        [
+          56,
+          0,
+          6
+        ],
+        [
+          56,
+          85,
+          24
+        ]
+      ],
+      "moved": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14572,
+            196
+          ],
+          [
+            14587,
+            21785
+          ]
+        ],
+        "origin": [
+          14523,
+          21737
+        ],
+        "Y_after_IRQ": 19,
+        "cargo_index": 144,
+        "order_before": "2300050a",
+        "order_after": "2300040a",
+        "order_writes": [
+          {
+            "PC": 50868,
+            "address": 39282,
+            "value": 4
+          }
+        ],
+        "second_point_Y_high": 171,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            8
+          ],
+          [
+            49274,
+            57259,
+            207
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            57003,
+            0
+          ],
+          [
+            54484,
+            57259,
+            207
+          ]
+        ],
+        "target": 52992,
+        "marker": {
+          "first_three": [
+            [
+              52992,
+              0
+            ],
+            [
+              52993,
+              0
+            ],
+            [
+              52994,
+              0
+            ]
+          ],
+          "instructions": 129,
+          "last": [
+            53158,
+            224
+          ],
+          "pc_sequence": [
+            52992,
+            52993,
+            52994,
+            52995,
+            52998,
+            52999,
+            53000,
+            53001,
+            53002,
+            53004,
+            53005,
+            53006,
+            53007,
+            53010,
+            53011,
+            53012,
+            53013,
+            53016,
+            53022,
+            53023,
+            53024,
+            53025,
+            53026,
+            53027,
+            53028,
+            53029,
+            53030,
+            53031,
+            53034,
+            53035,
+            53038,
+            53039,
+            53040,
+            53041,
+            53042,
+            53043,
+            53044,
+            53046,
+            53047,
+            53048,
+            53049,
+            53052,
+            53053,
+            53054,
+            53055,
+            53056,
+            53058,
+            53059,
+            53060,
+            53061,
+            53063,
+            53064,
+            53065,
+            53066,
+            53067,
+            53068,
+            53069,
+            53071,
+            53072,
+            53073,
+            53074,
+            53075,
+            53076,
+            53077,
+            53078,
+            53079,
+            53082,
+            53083,
+            53086,
+            53087,
+            53088,
+            53089,
+            53090,
+            53091,
+            53092,
+            53093,
+            53095,
+            53098,
+            53099,
+            53102,
+            53103,
+            53104,
+            53105,
+            53106,
+            53107,
+            53108,
+            53109,
+            53110,
+            53111,
+            53112,
+            53113,
+            53114,
+            53115,
+            53116,
+            53117,
+            53118,
+            53119,
+            53120,
+            53121,
+            53122,
+            53123,
+            53124,
+            53125,
+            53126,
+            53127,
+            53128,
+            53129,
+            53130,
+            53131,
+            53132,
+            53133,
+            53134,
+            53135,
+            53136,
+            53137,
+            53138,
+            53139,
+            53140,
+            53141,
+            53144,
+            53148,
+            53151,
+            53152,
+            53153,
+            53154,
+            53155,
+            53156,
+            53157,
+            53158
+          ],
+          "branch_states": [
+            [
+              53002,
+              74,
+              3,
+              53004
+            ],
+            [
+              53016,
+              0,
+              2,
+              53022
+            ],
+            [
+              53044,
+              84,
+              0,
+              53046
+            ],
+            [
+              53056,
+              64,
+              0,
+              53058
+            ],
+            [
+              53061,
+              64,
+              0,
+              53063
+            ],
+            [
+              53069,
+              64,
+              207,
+              53071
+            ],
+            [
+              53144,
+              136,
+              2,
+              53148
+            ],
+            [
+              53148,
+              136,
+              2,
+              53151
+            ],
+            [
+              53158,
+              136,
+              2,
+              54493
+            ]
+          ],
+          "suppressed_ROM_stores": [
+            [
+              53005,
+              768,
+              15,
+              1
+            ],
+            [
+              53079,
+              8704,
+              52992,
+              2
+            ],
+            [
+              53083,
+              7168,
+              52992,
+              2
+            ]
+          ],
+          "all_tail_fetches": [
+            52993,
+            52994,
+            53010,
+            53025,
+            53026,
+            53041,
+            53042,
+            53058,
+            53073,
+            53074,
+            53089,
+            53090,
+            53105,
+            53106,
+            53121,
+            53122,
+            53137,
+            53138,
+            53153,
+            53154
+          ],
+          "tail_operands": [
+            [
+              53007,
+              53009,
+              0
+            ]
+          ],
+          "external_reads": [
+            [
+              53158,
+              32750,
+              221
+            ],
+            [
+              53158,
+              32751,
+              212
+            ]
+          ],
+          "writes_before_after": [],
+          "after_RET": 54493,
+          "after_SP": 32752,
+          "SP_in_model_ROM": false,
+          "path_sha256": "722fab0c4b42f60b4e8d87ba3e890f35d16826ad08dc82ed5dcfaaf79ee0d025"
+        },
+        "finish": {
+          "following_jumps": [
+            54903
+          ],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 0
+        }
+      },
+      "control": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14572,
+            196
+          ],
+          [
+            14587,
+            21785
+          ]
+        ],
+        "origin": [
+          14523,
+          21737
+        ],
+        "Y_after_IRQ": 35,
+        "cargo_index": 8,
+        "order_before": "2300050a",
+        "order_after": "2300050a",
+        "order_writes": [],
+        "second_point_Y_high": 171,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            8
+          ],
+          [
+            49274,
+            57259,
+            207
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            56960,
+            121
+          ],
+          [
+            54484,
+            57216,
+            215
+          ]
+        ],
+        "target": 55161,
+        "marker": null,
+        "finish": {
+          "following_jumps": [],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 0
+        }
+      }
+    },
+    {
+      "sectors": [
+        [
+          55,
+          73,
+          0
+        ],
+        [
+          57,
+          0,
+          0
+        ],
+        [
+          57,
+          85,
+          3
+        ]
+      ],
+      "moved": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14592,
+            130
+          ],
+          [
+            14613,
+            21786
+          ]
+        ],
+        "origin": [
+          14549,
+          21738
+        ],
+        "Y_after_IRQ": 19,
+        "cargo_index": 144,
+        "order_before": "2300050a",
+        "order_after": "2300040a",
+        "order_writes": [
+          {
+            "PC": 50868,
+            "address": 39282,
+            "value": 4
+          }
+        ],
+        "second_point_Y_high": 171,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            34
+          ],
+          [
+            49274,
+            57259,
+            208
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            57003,
+            0
+          ],
+          [
+            54484,
+            57259,
+            208
+          ]
+        ],
+        "target": 53248,
+        "marker": {
+          "first_three": [
+            [
+              53248,
+              64
+            ],
+            [
+              53249,
+              0
+            ],
+            [
+              53250,
+              0
+            ]
+          ],
+          "instructions": 136,
+          "last": [
+            53158,
+            224
+          ],
+          "pc_sequence": [
+            53248,
+            53249,
+            53250,
+            53251,
+            53252,
+            53254,
+            53255,
+            53256,
+            53257,
+            53258,
+            53259,
+            53260,
+            53261,
+            53262,
+            53263,
+            53264,
+            53266,
+            53267,
+            53268,
+            53272,
+            53273,
+            53274,
+            53275,
+            53276,
+            53277,
+            53278,
+            53284,
+            53285,
+            53288,
+            53289,
+            53290,
+            53291,
+            53292,
+            53293,
+            53296,
+            53297,
+            53298,
+            53299,
+            53302,
+            53303,
+            53304,
+            53305,
+            53306,
+            53307,
+            53308,
+            53309,
+            53310,
+            53311,
+            53314,
+            53315,
+            53317,
+            53318,
+            53319,
+            53320,
+            53321,
+            53322,
+            53323,
+            53324,
+            53325,
+            53326,
+            53327,
+            53329,
+            53330,
+            53331,
+            53332,
+            53333,
+            53334,
+            53335,
+            53336,
+            53337,
+            53338,
+            53339,
+            53340,
+            53341,
+            53342,
+            53343,
+            53344,
+            53345,
+            53346,
+            53347,
+            53350,
+            53351,
+            53352,
+            53353,
+            53354,
+            53355,
+            53356,
+            53357,
+            53231,
+            53105,
+            53106,
+            53107,
+            53108,
+            53109,
+            53110,
+            53111,
+            53112,
+            53113,
+            53114,
+            53115,
+            53116,
+            53117,
+            53118,
+            53119,
+            53120,
+            53121,
+            53122,
+            53123,
+            53124,
+            53125,
+            53126,
+            53127,
+            53128,
+            53129,
+            53130,
+            53131,
+            53132,
+            53133,
+            53134,
+            53135,
+            53136,
+            53137,
+            53138,
+            53139,
+            53140,
+            53141,
+            53144,
+            53148,
+            53151,
+            53152,
+            53153,
+            53154,
+            53155,
+            53156,
+            53157,
+            53158
+          ],
+          "branch_states": [
+            [
+              53252,
+              74,
+              251,
+              53254
+            ],
+            [
+              53264,
+              136,
+              252,
+              53266
+            ],
+            [
+              53268,
+              168,
+              253,
+              53272
+            ],
+            [
+              53278,
+              168,
+              252,
+              53284
+            ],
+            [
+              53357,
+              0,
+              4,
+              53231
+            ],
+            [
+              53231,
+              0,
+              4,
+              53105
+            ],
+            [
+              53144,
+              40,
+              2,
+              53148
+            ],
+            [
+              53148,
+              40,
+              2,
+              53151
+            ],
+            [
+              53158,
+              40,
+              2,
+              53776
+            ]
+          ],
+          "suppressed_ROM_stores": [],
+          "all_tail_fetches": [
+            53249,
+            53250,
+            53266,
+            53297,
+            53298,
+            53314,
+            53329,
+            53330,
+            53345,
+            53346,
+            53105,
+            53106,
+            53121,
+            53122,
+            53137,
+            53138,
+            53153,
+            53154
+          ],
+          "tail_operands": [
+            [
+              53264,
+              53265,
+              0
+            ],
+            [
+              53311,
+              53313,
+              0
+            ]
+          ],
+          "external_reads": [
+            [
+              53158,
+              8320,
+              16
+            ],
+            [
+              53158,
+              8321,
+              210
+            ]
+          ],
+          "writes_before_after": [
+            [
+              53277,
+              64596,
+              0,
+              171
+            ]
+          ],
+          "after_RET": 53776,
+          "after_SP": 8322,
+          "SP_in_model_ROM": true,
+          "path_sha256": "6136f34a5b761bb6786411e3f9be595f233d841aaaac7e7b6d0580ab4056c325"
+        },
+        "finish": null
+      },
+      "control": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14592,
+            130
+          ],
+          [
+            14613,
+            21786
+          ]
+        ],
+        "origin": [
+          14549,
+          21738
+        ],
+        "Y_after_IRQ": 35,
+        "cargo_index": 8,
+        "order_before": "2300050a",
+        "order_after": "2300050a",
+        "order_writes": [],
+        "second_point_Y_high": 171,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            34
+          ],
+          [
+            49274,
+            57259,
+            208
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            56960,
+            121
+          ],
+          [
+            54484,
+            57216,
+            215
+          ]
+        ],
+        "target": 55161,
+        "marker": null,
+        "finish": {
+          "following_jumps": [],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 0
+        }
+      }
+    },
+    {
+      "sectors": [
+        [
+          55,
+          73,
+          0
+        ],
+        [
+          59,
+          1,
+          5
+        ],
+        [
+          59,
+          85,
+          115
+        ]
+      ],
+      "moved": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            15300,
+            488
+          ],
+          [
+            15297,
+            21962
+          ]
+        ],
+        "origin": [
+          15233,
+          21914
+        ],
+        "Y_after_IRQ": 19,
+        "cargo_index": 144,
+        "order_before": "2300050a",
+        "order_after": "2300040a",
+        "order_writes": [
+          {
+            "PC": 50868,
+            "address": 39282,
+            "value": 4
+          }
+        ],
+        "second_point_Y_high": 172,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            206
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            57004,
+            0
+          ],
+          [
+            54484,
+            57260,
+            206
+          ]
+        ],
+        "target": 52736,
+        "marker": {
+          "first_three": [
+            [
+              52736,
+              0
+            ],
+            [
+              52737,
+              0
+            ],
+            [
+              52738,
+              0
+            ]
+          ],
+          "instructions": 148,
+          "last": [
+            52904,
+            224
+          ],
+          "pc_sequence": [
+            52736,
+            52737,
+            52738,
+            52739,
+            52742,
+            52743,
+            52744,
+            52745,
+            52746,
+            52747,
+            52748,
+            52749,
+            52752,
+            52753,
+            52754,
+            52755,
+            52756,
+            52757,
+            52758,
+            52759,
+            52760,
+            52761,
+            52763,
+            52764,
+            52765,
+            52766,
+            52767,
+            52768,
+            52769,
+            52770,
+            52771,
+            52772,
+            52773,
+            52774,
+            52775,
+            52776,
+            52777,
+            52778,
+            52780,
+            52781,
+            52782,
+            52783,
+            52784,
+            52785,
+            52786,
+            52787,
+            52788,
+            52790,
+            52792,
+            52793,
+            52796,
+            52797,
+            52798,
+            52800,
+            52802,
+            52803,
+            52804,
+            52805,
+            52806,
+            52807,
+            52809,
+            52811,
+            52813,
+            52814,
+            52815,
+            52816,
+            52817,
+            52818,
+            52819,
+            52820,
+            52821,
+            52822,
+            52823,
+            52824,
+            52825,
+            52826,
+            52827,
+            52828,
+            52829,
+            52830,
+            52831,
+            52832,
+            52833,
+            52834,
+            52835,
+            52836,
+            52837,
+            52838,
+            52839,
+            52841,
+            52842,
+            52843,
+            52845,
+            52846,
+            52847,
+            52848,
+            52849,
+            52850,
+            52851,
+            52852,
+            52853,
+            52854,
+            52855,
+            52856,
+            52857,
+            52858,
+            52859,
+            52860,
+            52861,
+            52862,
+            52863,
+            52864,
+            52865,
+            52866,
+            52867,
+            52868,
+            52869,
+            52870,
+            52871,
+            52872,
+            52873,
+            52874,
+            52875,
+            52876,
+            52877,
+            52878,
+            52879,
+            52880,
+            52881,
+            52882,
+            52883,
+            52884,
+            52885,
+            52886,
+            52887,
+            52890,
+            52891,
+            52894,
+            52895,
+            52896,
+            52897,
+            52898,
+            52899,
+            52900,
+            52901,
+            52902,
+            52903,
+            52904
+          ],
+          "branch_states": [
+            [
+              52778,
+              9,
+              48,
+              52780
+            ],
+            [
+              52788,
+              9,
+              48,
+              52790
+            ],
+            [
+              52790,
+              9,
+              48,
+              52792
+            ],
+            [
+              52798,
+              9,
+              0,
+              52800
+            ],
+            [
+              52800,
+              9,
+              0,
+              52802
+            ],
+            [
+              52807,
+              9,
+              0,
+              52809
+            ],
+            [
+              52809,
+              9,
+              0,
+              52811
+            ],
+            [
+              52811,
+              9,
+              0,
+              52813
+            ],
+            [
+              52904,
+              153,
+              0,
+              54493
+            ]
+          ],
+          "suppressed_ROM_stores": [],
+          "all_tail_fetches": [
+            52737,
+            52738,
+            52753,
+            52754,
+            52769,
+            52770,
+            52785,
+            52786,
+            52802,
+            52817,
+            52818,
+            52833,
+            52834,
+            52849,
+            52850,
+            52865,
+            52866,
+            52881,
+            52882,
+            52897,
+            52898
+          ],
+          "tail_operands": [
+            [
+              52800,
+              52801,
+              0
+            ]
+          ],
+          "external_reads": [
+            [
+              52841,
+              0,
+              243
+            ],
+            [
+              52904,
+              32750,
+              221
+            ],
+            [
+              52904,
+              32751,
+              212
+            ]
+          ],
+          "writes_before_after": [
+            [
+              52873,
+              65281,
+              0,
+              206
+            ]
+          ],
+          "after_RET": 54493,
+          "after_SP": 32752,
+          "SP_in_model_ROM": false,
+          "path_sha256": "0e0cd8c0006c99488c313ced0814373eeb2828f97e2850d7d4d9a703c18126f0"
+        },
+        "finish": {
+          "following_jumps": [
+            54903
+          ],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 206
+        }
+      },
+      "control": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            15300,
+            488
+          ],
+          [
+            15297,
+            21962
+          ]
+        ],
+        "origin": [
+          15233,
+          21914
+        ],
+        "Y_after_IRQ": 35,
+        "cargo_index": 8,
+        "order_before": "2300050a",
+        "order_after": "2300050a",
+        "order_writes": [],
+        "second_point_Y_high": 172,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            206
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            56960,
+            121
+          ],
+          [
+            54484,
+            57216,
+            215
+          ]
+        ],
+        "target": 55161,
+        "marker": null,
+        "finish": {
+          "following_jumps": [],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 0
+        }
+      }
+    },
+    {
+      "sectors": [
+        [
+          55,
+          73,
+          0
+        ],
+        [
+          57,
+          1,
+          5
+        ],
+        [
+          57,
+          85,
+          5
+        ]
+      ],
+      "moved": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14788,
+            492
+          ],
+          [
+            14786,
+            21992
+          ]
+        ],
+        "origin": [
+          14722,
+          21944
+        ],
+        "Y_after_IRQ": 19,
+        "cargo_index": 144,
+        "order_before": "2300050a",
+        "order_after": "2300040a",
+        "order_writes": [
+          {
+            "PC": 50868,
+            "address": 39282,
+            "value": 4
+          }
+        ],
+        "second_point_Y_high": 172,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            207
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            57004,
+            0
+          ],
+          [
+            54484,
+            57260,
+            207
+          ]
+        ],
+        "target": 52992,
+        "marker": {
+          "first_three": [
+            [
+              52992,
+              0
+            ],
+            [
+              52993,
+              0
+            ],
+            [
+              52994,
+              0
+            ]
+          ],
+          "instructions": 129,
+          "last": [
+            53158,
+            224
+          ],
+          "pc_sequence": [
+            52992,
+            52993,
+            52994,
+            52995,
+            52998,
+            52999,
+            53000,
+            53001,
+            53002,
+            53004,
+            53005,
+            53006,
+            53007,
+            53010,
+            53011,
+            53012,
+            53013,
+            53016,
+            53022,
+            53023,
+            53024,
+            53025,
+            53026,
+            53027,
+            53028,
+            53029,
+            53030,
+            53031,
+            53034,
+            53035,
+            53038,
+            53039,
+            53040,
+            53041,
+            53042,
+            53043,
+            53044,
+            53046,
+            53047,
+            53048,
+            53049,
+            53052,
+            53053,
+            53054,
+            53055,
+            53056,
+            53058,
+            53059,
+            53060,
+            53061,
+            53063,
+            53064,
+            53065,
+            53066,
+            53067,
+            53068,
+            53069,
+            53071,
+            53072,
+            53073,
+            53074,
+            53075,
+            53076,
+            53077,
+            53078,
+            53079,
+            53082,
+            53083,
+            53086,
+            53087,
+            53088,
+            53089,
+            53090,
+            53091,
+            53092,
+            53093,
+            53095,
+            53098,
+            53099,
+            53102,
+            53103,
+            53104,
+            53105,
+            53106,
+            53107,
+            53108,
+            53109,
+            53110,
+            53111,
+            53112,
+            53113,
+            53114,
+            53115,
+            53116,
+            53117,
+            53118,
+            53119,
+            53120,
+            53121,
+            53122,
+            53123,
+            53124,
+            53125,
+            53126,
+            53127,
+            53128,
+            53129,
+            53130,
+            53131,
+            53132,
+            53133,
+            53134,
+            53135,
+            53136,
+            53137,
+            53138,
+            53139,
+            53140,
+            53141,
+            53144,
+            53148,
+            53151,
+            53152,
+            53153,
+            53154,
+            53155,
+            53156,
+            53157,
+            53158
+          ],
+          "branch_states": [
+            [
+              53002,
+              74,
+              3,
+              53004
+            ],
+            [
+              53016,
+              0,
+              2,
+              53022
+            ],
+            [
+              53044,
+              84,
+              0,
+              53046
+            ],
+            [
+              53056,
+              64,
+              0,
+              53058
+            ],
+            [
+              53061,
+              64,
+              0,
+              53063
+            ],
+            [
+              53069,
+              64,
+              207,
+              53071
+            ],
+            [
+              53144,
+              136,
+              2,
+              53148
+            ],
+            [
+              53148,
+              136,
+              2,
+              53151
+            ],
+            [
+              53158,
+              136,
+              2,
+              54493
+            ]
+          ],
+          "suppressed_ROM_stores": [
+            [
+              53005,
+              768,
+              15,
+              1
+            ],
+            [
+              53079,
+              8704,
+              52992,
+              2
+            ],
+            [
+              53083,
+              7168,
+              52992,
+              2
+            ]
+          ],
+          "all_tail_fetches": [
+            52993,
+            52994,
+            53010,
+            53025,
+            53026,
+            53041,
+            53042,
+            53058,
+            53073,
+            53074,
+            53089,
+            53090,
+            53105,
+            53106,
+            53121,
+            53122,
+            53137,
+            53138,
+            53153,
+            53154
+          ],
+          "tail_operands": [
+            [
+              53007,
+              53009,
+              0
+            ]
+          ],
+          "external_reads": [
+            [
+              53158,
+              32750,
+              221
+            ],
+            [
+              53158,
+              32751,
+              212
+            ]
+          ],
+          "writes_before_after": [],
+          "after_RET": 54493,
+          "after_SP": 32752,
+          "SP_in_model_ROM": false,
+          "path_sha256": "722fab0c4b42f60b4e8d87ba3e890f35d16826ad08dc82ed5dcfaaf79ee0d025"
+        },
+        "finish": {
+          "following_jumps": [
+            54903
+          ],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 0
+        }
+      },
+      "control": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14788,
+            492
+          ],
+          [
+            14786,
+            21992
+          ]
+        ],
+        "origin": [
+          14722,
+          21944
+        ],
+        "Y_after_IRQ": 35,
+        "cargo_index": 8,
+        "order_before": "2300050a",
+        "order_after": "2300050a",
+        "order_writes": [],
+        "second_point_Y_high": 172,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            207
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            56960,
+            121
+          ],
+          [
+            54484,
+            57216,
+            215
+          ]
+        ],
+        "target": 55161,
+        "marker": null,
+        "finish": {
+          "following_jumps": [],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 0
+        }
+      }
+    },
+    {
+      "sectors": [
+        [
+          55,
+          73,
+          0
+        ],
+        [
+          56,
+          1,
+          0
+        ],
+        [
+          56,
+          85,
+          10
+        ]
+      ],
+      "moved": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14336,
+            386
+          ],
+          [
+            14371,
+            21891
+          ]
+        ],
+        "origin": [
+          14307,
+          21843
+        ],
+        "Y_after_IRQ": 19,
+        "cargo_index": 144,
+        "order_before": "2300050a",
+        "order_after": "2300040a",
+        "order_writes": [
+          {
+            "PC": 50868,
+            "address": 39282,
+            "value": 4
+          }
+        ],
+        "second_point_Y_high": 172,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            208
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            57004,
+            0
+          ],
+          [
+            54484,
+            57260,
+            208
+          ]
+        ],
+        "target": 53248,
+        "marker": {
+          "first_three": [
+            [
+              53248,
+              64
+            ],
+            [
+              53249,
+              0
+            ],
+            [
+              53250,
+              0
+            ]
+          ],
+          "instructions": 139,
+          "last": [
+            53158,
+            224
+          ],
+          "pc_sequence": [
+            53248,
+            53249,
+            53250,
+            53251,
+            53252,
+            53254,
+            53255,
+            53256,
+            53257,
+            53258,
+            53259,
+            53260,
+            53261,
+            53262,
+            53263,
+            53264,
+            53266,
+            53267,
+            53268,
+            53272,
+            53273,
+            53274,
+            53275,
+            53276,
+            53277,
+            53278,
+            53280,
+            53282,
+            53283,
+            53284,
+            53285,
+            53288,
+            53289,
+            53290,
+            53291,
+            53292,
+            53293,
+            53296,
+            53297,
+            53298,
+            53299,
+            53302,
+            53303,
+            53304,
+            53305,
+            53306,
+            53307,
+            53308,
+            53309,
+            53310,
+            53311,
+            53314,
+            53315,
+            53317,
+            53318,
+            53319,
+            53320,
+            53321,
+            53322,
+            53323,
+            53324,
+            53325,
+            53326,
+            53327,
+            53329,
+            53330,
+            53331,
+            53332,
+            53333,
+            53334,
+            53335,
+            53336,
+            53337,
+            53338,
+            53339,
+            53340,
+            53341,
+            53342,
+            53343,
+            53344,
+            53345,
+            53346,
+            53347,
+            53350,
+            53351,
+            53352,
+            53353,
+            53354,
+            53355,
+            53356,
+            53357,
+            53231,
+            53105,
+            53106,
+            53107,
+            53108,
+            53109,
+            53110,
+            53111,
+            53112,
+            53113,
+            53114,
+            53115,
+            53116,
+            53117,
+            53118,
+            53119,
+            53120,
+            53121,
+            53122,
+            53123,
+            53124,
+            53125,
+            53126,
+            53127,
+            53128,
+            53129,
+            53130,
+            53131,
+            53132,
+            53133,
+            53134,
+            53135,
+            53136,
+            53137,
+            53138,
+            53139,
+            53140,
+            53141,
+            53144,
+            53148,
+            53151,
+            53152,
+            53153,
+            53154,
+            53155,
+            53156,
+            53157,
+            53158
+          ],
+          "branch_states": [
+            [
+              53252,
+              74,
+              254,
+              53254
+            ],
+            [
+              53264,
+              136,
+              255,
+              53266
+            ],
+            [
+              53268,
+              80,
+              0,
+              53272
+            ],
+            [
+              53278,
+              80,
+              255,
+              53280
+            ],
+            [
+              53280,
+              80,
+              255,
+              53282
+            ],
+            [
+              53357,
+              8,
+              4,
+              53231
+            ],
+            [
+              53231,
+              8,
+              4,
+              53105
+            ],
+            [
+              53144,
+              40,
+              2,
+              53148
+            ],
+            [
+              53148,
+              40,
+              2,
+              53151
+            ],
+            [
+              53158,
+              40,
+              2,
+              53776
+            ]
+          ],
+          "suppressed_ROM_stores": [],
+          "all_tail_fetches": [
+            53249,
+            53250,
+            53266,
+            53282,
+            53297,
+            53298,
+            53314,
+            53329,
+            53330,
+            53345,
+            53346,
+            53105,
+            53106,
+            53121,
+            53122,
+            53137,
+            53138,
+            53153,
+            53154
+          ],
+          "tail_operands": [
+            [
+              53264,
+              53265,
+              0
+            ],
+            [
+              53280,
+              53281,
+              0
+            ],
+            [
+              53311,
+              53313,
+              0
+            ]
+          ],
+          "external_reads": [
+            [
+              53158,
+              8320,
+              16
+            ],
+            [
+              53158,
+              8321,
+              210
+            ]
+          ],
+          "writes_before_after": [
+            [
+              53277,
+              65365,
+              0,
+              172
+            ],
+            [
+              53283,
+              65109,
+              0,
+              172
+            ]
+          ],
+          "after_RET": 53776,
+          "after_SP": 8322,
+          "SP_in_model_ROM": true,
+          "path_sha256": "9a38a9e8aa5b61caec761e3ff81c61c4eebd3a2b3f4ec7f0f60cef4c77e01b63"
+        },
+        "finish": null
+      },
+      "control": {
+        "points": [
+          [
+            14080,
+            18818
+          ],
+          [
+            14336,
+            386
+          ],
+          [
+            14371,
+            21891
+          ]
+        ],
+        "origin": [
+          14307,
+          21843
+        ],
+        "Y_after_IRQ": 35,
+        "cargo_index": 8,
+        "order_before": "2300050a",
+        "order_after": "2300050a",
+        "order_writes": [],
+        "second_point_Y_high": 172,
+        "arc_writes": [
+          [
+            49217,
+            57260,
+            208
+          ]
+        ],
+        "table_reads": [
+          [
+            54482,
+            56960,
+            121
+          ],
+          [
+            54484,
+            57216,
+            215
+          ]
+        ],
+        "target": 55161,
+        "marker": null,
+        "finish": {
+          "following_jumps": [],
+          "map_IM2": 1,
+          "final_SP": 32768,
+          "byte_FF01": 0
+        }
+      }
+    }
+  ],
+  "marker_paths": 6,
+  "map_returns": 10,
+  "bank": 1,
+  "CPU_execution": true,
+  "IRQ_execution": true,
+  "first_hit_panel_base_click_owner_prices_sectors_and_call_frames_prepared": true,
+  "radius_and_order_not_injected": true,
+  "cargo_row_not_injected": true,
+  "whole_UI_path_proved": false,
+  "original_marker_tail_purpose_proved": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

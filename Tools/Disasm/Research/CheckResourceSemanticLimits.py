@@ -390,7 +390,7 @@ def main():
       ('basic_first_sector_buffer_tail',lambda r:r.get('format')=='BASIC_FIRST_SECTOR_BUFFER_TAIL',
        'при RUN хвост записан в буфер и вытеснен до входа USR, происхождение исходных байтов неизвестно','Docs/BasicProgram.md'),
       ('station_conditional_rebuild_shift_tail',lambda r:r.get('format')=='INITIAL_STATION_CONDITIONAL_REBUILD_SHIFT_TAIL',
-       'физические обращения установлены для списка из 47..63 исходных указателей с повторами, штатная достижимость неизвестна','Docs/RebuildInterface.md'),
+       'в списке из 853 указателей первыми записаны ограничители слов 110..126, сдвиг LDIR проверен отдельно для подготовленных списков длиной 47..63','Docs/RebuildInterface.md'),
       ('action_noise_irq_aliases',lambda r:r.get('format')=='INITIAL_ACTION_NOISE_IRQ_ALIAS',
        'ROM читает и пишет эти байты банка 0 при смещённом IY, подтверждение всех сочетаний в нативной игре отсутствует','Docs/ActionNoiseExit.md'),
       ('action_archived_body_and_speed',lambda r:r.get('format') in ('ACTION_LEGACY_BODY_INDEX_LOAD','ACTION_ARCHIVED_SKIMMER_SPEED'),
@@ -402,15 +402,17 @@ def main():
       ('station_legacy_mission_return_pair',lambda r:r.get('format')=='STATION_LEGACY_MISSION_RETURN_PAIR',
        'два RET соответствуют раскладке WMISS2 перед пустым наведением, штатный вход в текущей версии не установлен','Docs/PassivePanelHovers.md'),
       ('station_conditional_popup_shift_tail',lambda r:r.get('format')=='INITIAL_STATION_CONDITIONAL_POPUP_SHIFT_TAIL',
-       'чтение подтверждено при удалении последнего из 64 исходных указателей с повторами, штатная достижимость неизвестна','Docs/PopupItems.md'),
+       'в списке из 853 указателей первым записан ограничитель слова 127, чтение при удалении 64-го указателя проверено в подготовленном списке','Docs/PopupItems.md'),
       ('station_conditional_long_draw_list_tail',lambda r:r.get('format')=='INITIAL_STATION_CONDITIONAL_LONG_DRAW_LIST_TAIL',
-       '1402 байта продолжения списка из 828 указателей, исходные команды записали весь диапазон и прочитали первые 1400 байтов','Docs/UnclassifiedRanges.md'),
+       '1452 байта продолжения списка, в опыте с 853 указателями последние два байта занял ограничитель #0101','Docs/UnclassifiedRanges.md'),
       ('station_saved_quantity_alias_pair',lambda r:r.get('format')=='STATION_SAVED_QUANTITY_ALIAS_PAIR',
        'условные чтения второго списка и запись #9904 исходной продажей при индексе 89, самостоятельное авторское назначение открыто','Docs/SavedStateLayout.md'),
       ('station_conditional_equipment_quantity',lambda r:r.get('format')=='STATION_CONDITIONAL_EQUIPMENT_QUANTITY',
        'продажа читает #9907 и #9909 при индексах 121 и 123, момент прерывания подготовлен, обычная роль полей открыта','Docs/EquipmentTrade.md'),
       ('action_object_table_alignment',lambda r:r.get('format')=='ACTION_OBJECT_TABLE_ALIGNMENT',
-       'выравнивание подтверждено макросом ADRXX00 и тремя машинными версиями, косвенные обращения в игре остаются открытыми','Docs/ActionObjectPointers.md'))
+       'выравнивание подтверждено макросом ADRXX00 и тремя машинными версиями, косвенные обращения в игре остаются открытыми','Docs/ActionObjectPointers.md'),
+      ('action_vertex_decrement',lambda r:r.get('format')=='INITIAL_ACTION_VERTEX_DECREMENT',
+       'в шести подготовленных кадрах DEC (HL) читает и меняет 126 исходных байтов по сторонам PolygonScratch, обычное достижение этих фаз не доказано','Docs/ActionArchivedFileEnd.md'))
     covered = []
     for name,predicate,limit,doc in definitions:
         rows=[r for r in sm if predicate(r)];assert rows
@@ -445,13 +447,78 @@ def main():
                 (index, 9, [['read', 0xC1DC, 0x16, 0x988E+index, 0]]) for index in (121, 123)]
             assert not any(x['accesses'] for x in trace['profiles'] if not x['pointer_leaves'])
             groups[-1]['equipment_proof_sha256'] = hashlib.sha256(proof_bytes).hexdigest()
+        if name == 'action_vertex_decrement':
+            proof = (reports / 'ActionTailVertexDecrementVerification.json').read_bytes()
+            trace = json.loads(proof)
+            assert trace['passed'] and trace['original_disk_sha256'] == manifest['sha256']
+            script = ROOT/'Tools/Disasm/Research/CheckActionTailVertexDecrement.py'
+            assert trace['source_sha256'] == hashlib.sha256(script.read_bytes()).hexdigest()
+            assert (trace['action_slot'], trace['bank'], trace['original_zero_operands']) == (17, 0, 126)
+            assert not trace['natural_game_scene_proved'] and trace['ff7f_excluded_by_sign_extension']
+            # Суммирование счётчиков трассы независимо от группировки двух участков в отчёте модели.
+            profiles = trace['profiles']
+            assert [(p['phase1'], p['phase2']) for p in profiles] == [
+                (0x63, 0), (0x65, 0), (0x71, 0), (0x63, 1), (0x63, 2), (0x63, 3)]
+            counts = [0] * 128
+            for profile in profiles:
+                sample = bytes.fromhex(profile['counts_from_FF80_hex'])
+                assert len(sample) == 128 and sum(sample) == profile['bank0_decrements']
+                counts = [total + value for total, value in zip(counts, sample, strict=True)]
+                jump, pc = profile['branch_pc'], profile['dec_pc']
+                assert jump + 2 + ((6 - profile['exponent']) & 255) == pc
+                assert sources[17][pc-0x6001:pc-0x5FFF] == bytes.fromhex('CB35')
+            # Временное слово заливки по #FFDE входит в трассу, но учитывается в собственной физической записи.
+            assert min(counts) > 0 and counts[94:96] == [10, 11] and sum(counts) == 972
+            for item, row, (start, stop) in zip(physical_ranges, rows, [(0, 94), (96, 128)], strict=True):
+                assert row['origin'] == 0xFF80 + start and item['slot'] == 17
+                assert item['file_offset'] == 0x9F80 + start and item['bytes'] == stop - start
+                assert sources[17][0x9F80 + start:0x9F80 + stop] == bytes(stop-start)
+            groups[-1].update(vertex_proof_sha256=hashlib.sha256(proof).hexdigest(),
+                              conditional_decrements=[sum(counts[:94]), sum(counts[96:])],
+                              separately_typed_scratch_decrements=counts[94:96])
         if name == 'station_conditional_long_draw_list_tail':
             trace = json.loads((reports/'StationLongDrawListVerification.json').read_bytes())
             assert trace['passed'] and trace['original_disk_sha256'] == manifest['sha256']
             assert trace['written_extent'] == [0xF4DE, 0xFA58] and trace['read_extent'] == [0xF4DE, 0xFA56]
             assert len(rows) == 1 and rows[0]['offset'] == 0x94DE and rows[0]['slot'] == 4
-            assert rows[0]['sha256'] == trace['original_bytes_sha256']
-            groups[-1]['observed_list_count'] = trace['final_list_count']
+            # Проверка старого диапазона и его продолжения по разным последовательностям действий мышью.
+            tail = sources[4][rows[0]['offset']:rows[0]['offset'] + rows[0]['length']]
+            assert trace['final_list_count'] == 828 and trace['original_bytes_sha256'] == hashlib.sha256(tail[:1402]).hexdigest()
+            proof = (reports / 'StationSuffixDrawListVerification.json').read_bytes()
+            extension = json.loads(proof)
+            assert extension['passed'] and extension['original_disk_sha256'] == manifest['sha256']
+            assert extension['script_sha256'] == hashlib.sha256((ROOT / 'Tools/Disasm/Research/CheckStationSuffixDrawList.py').read_bytes()).hexdigest()
+            assert (extension['original_slot'], extension['physical_bank']) == (4, 0)
+            assert extension['read_extent'] == [0xFA58, 0xFA88] and extension['written_extent'] == [0xFA58, 0xFA8A]
+            assert extension['marker'] == 0xF3DE + 2 * extension['final_list_count'] == 0xFA88
+            assert extension['first_remaining_file_offset'] == 0x9A8A
+            assert extension['combined_written_extent'] == [0xF4DE, 0xFA8A]
+            assert extension['new_bytes'] == len(tail[1402:]) == 50
+            assert extension['original_bytes_sha256'] == hashlib.sha256(tail[1402:]).hexdigest()
+            assert extension['combined_bytes_sha256'] == rows[0]['sha256']
+            groups[-1].update(observed_list_count=extension['final_list_count'],
+                              suffix_proof_sha256=hashlib.sha256(proof).hexdigest())
+            # Сверка последовательных слов в трёх физических ресурсах с независимым расчётом проходов от начала списка.
+            names = ('station_conditional_rebuild_shift_tail', 'station_conditional_popup_shift_tail', name)
+            left = 0xF4BA
+            for key, span in zip(names, extension['draw_list_spans'], strict=True):
+                group, = (item for item in groups if item['name'] == key)
+                allocation, = group['original_disk_ranges']
+                right = left + allocation['bytes']
+                start = allocation['disk_offset']
+                assert allocation['slot'] == 4 and span['original_disk_offset'] == start
+                assert span['file_offset'] == allocation['file_offset'] == left - 0x6000
+                assert (span['start'], span['end_exclusive'], span['bytes']) == (left, right, right - left)
+                assert span['original_sha256'] == hashlib.sha256(disk[start:start + right - left]).hexdigest()
+                assert not span['original_zeros_read'] and span['first_write_pair'] == [0xBE85, 0xBE88]
+                # При длине n ограничитель занимает слово n, ещё 853 − n поисков читают обе его половины.
+                first, stop = (left - 0xF3DE) // 2, (right - 0xF3DE) // 2
+                assert span['first_marker_at_length'] == first
+                assert span['reads'] == 2 * sum(853 - n for n in range(first, stop))
+                assert span['writes'] == 4 * (stop - first) - (2 if stop == 854 else 0)
+                group['repaint_accesses'] = span
+                left = right
+            assert left == 0xFA8A
         if name == 'allocated_sector_suffixes':
             from AllocatedSectorSuffixResources import inspect_mirror_sector_boundaries
             from InspectAllocatedSectorSuffixes import (
@@ -593,7 +660,7 @@ def main():
             groups[-1]['published_copy_provenance']=basic_buffer_tail_release_provenance(sources,manifest)
             groups[-1]['independent_fragment_search'] = inspect_basic_buffer_fragments(
                 disk, sources[3], allocations[3][0])
-    assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,1402,14,14,67]
+    assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,1452,14,14,67,126]
     unclassified = [row for row in sm if row['kind'] == 'unclassified']
     all_ranges = covered.copy()
     for row in unclassified:

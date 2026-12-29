@@ -30,19 +30,19 @@
                 ; -----------------------------------------
                 ; создание исполняемой цепочки поверх уже скопированных исходных bitmap
 Entry:          DI
-                LD HL, #C000
+                LD HL, ScreenUpdateConst.BankWindow
                 LD (FinalTemplates.BitmapLine.Entry + 1), HL
-                LD HL, #4010
+                LD HL, ScreenUpdateConst.BaseScreen + FinalDisplayChainConst.HalfLineBytes
                 LD (FinalTemplates.BitmapLine.WriteFirstHalf + 1), HL
-                LD HL, #C010
+                LD HL, ScreenUpdateConst.BankWindow + FinalDisplayChainConst.HalfLineBytes
                 LD (FinalTemplates.BitmapLine.ReadSecondHalf + 1), HL
-                LD HL, #4020
+                LD HL, ScreenUpdateConst.BaseScreen + ScreenConst.ByteColumns
                 LD (FinalTemplates.BitmapLine.WriteLastHalf + 1), HL
-                LD HL, #5820
+                LD HL, ScreenUpdateConst.BaseAttributes + ScreenConst.ByteColumns
                 LD (FinalTemplates.AttributeRow.AttrStack + 1), HL
                 LD HL, FinalTemplates.AttributeRow.Entry
                 LD (Final.EmitAttributeRow.Entry + 1), HL
-                LD HL, #0017
+                LD HL, FinalDisplayChainConst.AttrCodeBytes
                 LD (Final.EmitAttributeRow.TemplateSize + 1), HL
                 ; запись заголовка исполняемой цепочки по адресу будущего входа.
                 LD HL, FinalDisplayChainConst.GeneratedEntry

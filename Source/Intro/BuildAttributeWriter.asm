@@ -40,15 +40,15 @@
                 ; временное сохранение основных DE и BC в альтернативном наборе до генерации писателя
 Entry:          EXX
                 ; подготовка 128-байтовой цепочки, начальный D берётся из того же IXL, что младшие адреса строк
-                LD HL, #68A9
+                LD HL, IntroAttrState.Writer
                 LD D, IXL
-                LD C, #08
+                LD C, IntroAttrConst.WriterRows
 .WriterRow      LD E, IXL
-                LD B, #04
+                LD B, IntroAttrConst.WordsPerRow
                 ; создание четырёх байтов команды, #E1 означает POP HL, #22 означает LD (nn), HL
-.WriterWord     LD (HL), #E1
+.WriterWord     LD (HL), IntroAttrConst.PopWord
                 INC HL
-                LD (HL), #22
+                LD (HL), IntroAttrConst.StoreWord
                 INC HL
                 LD (HL), E
                 INC HL
@@ -67,17 +67,17 @@ Entry:          EXX
 
                 ; восстановление исходных DE и BC для двух таблиц, параметры сгенерированного писателя остаются в другом наборе
                 EXX
-                LD HL, #6000
+                LD HL, IntroFrameConst.FirstRecords
                 LD A, #26
                 CALL Intro.BuildPairedPointers.Entry
                 ; первая матрица использует один и тот же набор 6993..699A для строк и столбцов
-                LD DE, #60C0
+                LD DE, IntroAttrConst.FirstMatrix
                 LD HL, IntroAttributeNibbleSeeds.A0
                 LD B, H
                 LD C, L
                 CALL Intro.CombineAttributeNibbles.Entry
                 ; вторая матрица использует уже продвинутый HL=699B, возврат первой матрицы не восстанавливал HL
-                LD DE, #61C0
+                LD DE, IntroAttrConst.SecondMatrix
                 LD B, H
                 LD C, L
                 ; JP Intro.CombineAttributeNibbles.Entry, продолжение в CombineAttributeNibbles.asm

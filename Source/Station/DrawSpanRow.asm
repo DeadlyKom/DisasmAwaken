@@ -23,9 +23,11 @@
                 ; -----------------------------------------
                 ; сохранение исходной колонки в A и начало записи левого края полосы
 Entry:          LD A, L
+                assert $ == StationRaster.LeftCode
                 LD (HL), D
                 INC L
                 ; пропуск лишних пар записи по настроенному SpanSkip, исходное смещение ноль выводит 30 средних байтов
+                assert $ + 1 == StationRaster.SpanSkip
                 JR Station.DrawSpanRow.Middle
 
 Middle:         LD (HL), E
@@ -89,6 +91,7 @@ Middle:         LD (HL), E
                 LD (HL), E
                 INC L
                 ; запись правого края после выбранного числа средних байтов
+                assert $ == StationRaster.RightCode
                 LD (HL), C
                 ; возврат к исходной колонке перед переходом к следующей пиксельной строке знакоместа
                 LD L, A

@@ -22,11 +22,14 @@
                 ; сохранение BC в общей RAM до изменения выбранного верхнего окна
 Entry:          PUSH BC
                 ; подготовка полного адреса порта 7FFD без изменения F
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 ; выдача A на шину 7FFD, исходная аппаратная блокировка может сохранить прежнее отображение
                 OUT (C), A
                 ; восстановление BC из общей RAM без изменения AF
                 POP BC
+                ; [перезапись кода стеком](../../Docs/ActionRecordScale.md#перезапись-кода-стеком)
+                ; при исчерпании стека по этому адресу вместо RET начинается LD BC, #D8C4
+                assert $ == ActionRecordScaleConst.StackIntoPage
                 RET
 
                 endmodule

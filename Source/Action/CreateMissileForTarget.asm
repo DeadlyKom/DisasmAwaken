@@ -69,7 +69,7 @@ BuildComponents:PUSH BC
                 EXX
                 POP BC
                 ; сохранение признака ракеты игрока 01 для Unknown11 в альтернативном A, авторский LZS.
-                LD A, #01
+                LD A, ActionMissileCreateConst.PlayerLaunch
                 EX AF, AF'
                 ; выбор поля запаса только для параметра новой записи, уменьшения запаса здесь нет.
                 CALL Action.SelectMissileStock.Entry

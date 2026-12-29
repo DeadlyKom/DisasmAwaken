@@ -9,9 +9,67 @@
     "allocation_offsets_derived_from_original_catalogue": true,
     "deleted_allocations_and_sector_tails_included": true
   },
+  "station_text": {
+    "SubscriberSystemRows": {
+      "fields": 34,
+      "labels": 34,
+      "bytes": 382
+    },
+    "FuelAndDeliveryLabels": {
+      "fields": 7,
+      "labels": 8,
+      "bytes": 76
+    }
+  },
+  "slot_menu": {
+    "SaveSlotLabels": {
+      "rows": 5,
+      "bytes": 60,
+      "first": 56915,
+      "last_control": 10
+    },
+    "LoadSlotLabels": {
+      "rows": 5,
+      "bytes": 60,
+      "first": 56975,
+      "last_control": 10
+    }
+  },
+  "panel_records": {
+    "QueuedMessages": {
+      "bytes": 929,
+      "records": 17
+    },
+    "EquipmentDescriptions": {
+      "bytes": 3225,
+      "records": 34
+    },
+    "EnvironmentLabels": {
+      "bytes": 113,
+      "records": 13
+    },
+    "GameSettingsLabels": {
+      "bytes": 424,
+      "records": 43
+    },
+    "DecodedMessages": {
+      "bytes": 204,
+      "records": 2
+    }
+  },
   "instruction_count": 50959,
   "local_labels_checked": 1432,
   "active_allocations": 41,
+  "numeric_absolute_memory_operands": [
+    {
+      "slot": 6,
+      "offset": 7102,
+      "address": 56254,
+      "path": "Source/D3D/ProjectPreviewVertex.asm",
+      "operation": "LD (#0000), BC"
+    }
+  ],
+  "D3D_preserve_target_checked": true,
   "covered_bytes": 479744,
   "interface_records": 46,
   "script_token_records": 102,
@@ -68,6 +126,146 @@
   },
   "clip_output_size_bytes": 1,
   "semantic_completeness_proved": false,
+  "direct_mode3_targets": [
+    {
+      "loader": 4,
+      "slot": 7,
+      "key": "KARTA   C",
+      "page_PC": 16501,
+      "bank": 1,
+      "destination_PC": 16517,
+      "address": 49152,
+      "symbol": "Map.DrawMapScene.Entry"
+    },
+    {
+      "loader": 4,
+      "slot": 10,
+      "key": "MUZ1    C",
+      "page_PC": 16527,
+      "bank": 3,
+      "destination_PC": 16543,
+      "address": 56064,
+      "symbol": "Music.Initialize.Entry"
+    },
+    {
+      "loader": 4,
+      "slot": 8,
+      "key": "HELP    C",
+      "page_PC": 16556,
+      "bank": 7,
+      "destination_PC": 16572,
+      "address": 56064,
+      "symbol": "Help.IndexTextLines.Entry"
+    },
+    {
+      "loader": 4,
+      "slot": 6,
+      "key": "D3D     C",
+      "page_PC": 16582,
+      "bank": 4,
+      "destination_PC": 16598,
+      "address": 49152,
+      "symbol": "PreviewEdgeMasks.Even0"
+    },
+    {
+      "loader": 4,
+      "slot": 5,
+      "key": "LANG    C",
+      "page_PC": 16647,
+      "bank": 6,
+      "destination_PC": 16663,
+      "address": 49152,
+      "symbol": "Text.RunMarketScript.Entry"
+    },
+    {
+      "loader": 17,
+      "slot": 25,
+      "key": "PANEL   C",
+      "page_PC": 16908,
+      "bank": 6,
+      "destination_PC": 16929,
+      "address": 49152,
+      "symbol": "ScreenUpdateConst.BankWindow"
+    },
+    {
+      "loader": 17,
+      "slot": 21,
+      "key": "VOXAL   C",
+      "page_PC": 16946,
+      "bank": 3,
+      "destination_PC": 16976,
+      "address": 60416,
+      "symbol": "Voxel.CreateSmallEffect.Entry"
+    }
+  ],
+  "scroll_patch_words": {
+    "slot": 23,
+    "bank": 1,
+    "first_pair": [
+      60717,
+      60727
+    ],
+    "last_pair": [
+      61297,
+      61307
+    ],
+    "pair_count": 30,
+    "patch_bytes": 120,
+    "stride": 20,
+    "restore_operand": 61377,
+    "uninitialized_source_y": 137,
+    "uninitialized_target_y": 129,
+    "bottom_row_y": [
+      184,
+      189
+    ]
+  },
+  "vertex_overlapping_entries": [
+    {
+      "slot": 17,
+      "bank": 0,
+      "name": "DepthDec",
+      "branch": 55211,
+      "exponent": 205,
+      "address": 55270,
+      "offset": 30694,
+      "operation": "DEC (HL)"
+    },
+    {
+      "slot": 17,
+      "bank": 0,
+      "name": "AxisDecNear",
+      "branch": 55736,
+      "exponent": 203,
+      "address": 55797,
+      "offset": 31221,
+      "operation": "DEC (HL)"
+    },
+    {
+      "slot": 17,
+      "bank": 0,
+      "name": "AxisDecFar",
+      "branch": 55736,
+      "exponent": 142,
+      "address": 55858,
+      "offset": 31282,
+      "operation": "DEC (HL)"
+    }
+  ],
+  "vertex_stack_return": {
+    "action_slot": 17,
+    "pointer_offset": 16025,
+    "object3d_slot": 24,
+    "header_offset": 4824,
+    "exponent": 20,
+    "signed_displacement": -14,
+    "return_pc": 55199,
+    "working_stack": 36356
+  },
+  "D3D_price_target_checked": true,
+  "D3D_price_operand_count": 7,
+  "D3D_preview_ROM_loop_operand": true,
+  "initial_draw_list_records": 11,
   "map_line_records": {
     "FClipOutputPoint": 2,
     "FMapLineMode": 1,
@@ -154,6 +352,12 @@
   "wide_vector_records": 6,
   "signed_work_vector_records": 2,
   "visual_effect_records": 8,
+  "map_math_tables": {
+    "labels": 8,
+    "bytes": 1280,
+    "planes": 5,
+    "first_direct_index": 233
+  },
   "root_cache_records": 768,
   "square_table_records": 512,
   "small_mask_records": 30,
@@ -176,6 +380,149 @@
   "sector_suffix_mirror_bytes": 1061,
   "glyph_input_records": 4,
   "parameter_rule_records": 15,
+  "modified_source_bindings": {
+    "direct": 1626,
+    "indirect": 13,
+    "physical_target_ranges": 955,
+    "physical_bytes": 1218,
+    "writes_with_placement_assertion": 181,
+    "checked_module_labels": 4527,
+    "split_instruction_writes": 18,
+    "split_targets": [
+      {
+        "slot": 3,
+        "address": 26681,
+        "bank": 5,
+        "original_bytes": "0000",
+        "writers": [
+          26623
+        ]
+      },
+      {
+        "slot": 4,
+        "address": 25353,
+        "bank": 5,
+        "original_bytes": "75ED",
+        "writers": [
+          17068
+        ]
+      },
+      {
+        "slot": 4,
+        "address": 44758,
+        "bank": 2,
+        "original_bytes": "4826",
+        "writers": [
+          44355,
+          44450
+        ]
+      },
+      {
+        "slot": 4,
+        "address": 49532,
+        "bank": 0,
+        "original_bytes": "722C",
+        "writers": [
+          48977
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 28277,
+        "bank": 5,
+        "original_bytes": "0000",
+        "writers": [
+          30281,
+          30310
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 28296,
+        "bank": 5,
+        "original_bytes": "0000",
+        "writers": [
+          30284,
+          30313
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 28315,
+        "bank": 5,
+        "original_bytes": "0000",
+        "writers": [
+          30287,
+          30316
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 52052,
+        "bank": 0,
+        "original_bytes": "00CB",
+        "writers": [
+          44324
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 52079,
+        "bank": 0,
+        "original_bytes": "00CB",
+        "writers": [
+          44338
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 52107,
+        "bank": 0,
+        "original_bytes": "00CB",
+        "writers": [
+          44327
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 52156,
+        "bank": 0,
+        "original_bytes": "00CB",
+        "writers": [
+          44352
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 52184,
+        "bank": 0,
+        "original_bytes": "00CB",
+        "writers": [
+          44341
+        ]
+      },
+      {
+        "slot": 17,
+        "address": 52206,
+        "bank": 0,
+        "original_bytes": "00CB",
+        "writers": [
+          44355
+        ]
+      },
+      {
+        "slot": 22,
+        "address": 54784,
+        "bank": 1,
+        "original_bytes": "0030",
+        "writers": [
+          54686
+        ]
+      }
+    ],
+    "runtime_reachability_proved": false,
+    "indirect_writers_exhausted": false
+  },
   "candidate_list_records": 11,
   "render_basis_word_records": 9,
   "equipment_code_records": 45

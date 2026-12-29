@@ -22,6 +22,7 @@
                 ;   первое ADD оборачивает сумму до NEG, флаги NEG сохраняются при последующем чтении StartY
                 ;   DrawClippedMapArc вычисляет StartY через SqrtSquareDiff, выбор оси и входной заём описаны в ArcDispatcher.md
                 ; -----------------------------------------
+                ; [четыре вызова и разность счётчиков](../../Docs/ArcHalfLimitInputs.md#чем-отличаются-две-подготовки)
                 ; загрузка двух рабочих смещений без изменения основных HL и DE
 Entry:          LD BC, (MapArcState.OffsetY)
                 ; расчёт отрицательной суммы ReferenceX+OffsetX для начального альтернативного C
@@ -36,6 +37,8 @@ Entry:          LD BC, (MapArcState.OffsetY)
                 LD E, A
                 EXX
                 RET
+
+                assert Map.LoadClippedArcInputs.Entry == Map.LoadHalfLimitArcInputs.Entry + #10
 
                 endmodule
                 endmodule

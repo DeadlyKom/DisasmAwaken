@@ -1,6 +1,20 @@
 {
   "passed": true,
   "cases": 262144,
+  "delay_loop": {
+    "cases": 256,
+    "NOPs_per_step": 50,
+    "M1_per_step": 52,
+    "ticks_per_step": 214,
+    "includes_initial_load": true,
+    "zero": 54791,
+    "one": 221,
+    "maximum_key_delay": 21407,
+    "last_byte": 54577,
+    "no_writes": true,
+    "contention": false,
+    "irq": false
+  },
   "outcomes": {
     "no_key": 65536,
     "Q_zero": 512,

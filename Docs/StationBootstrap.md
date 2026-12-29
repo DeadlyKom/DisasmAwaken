@@ -33,6 +33,54 @@ HL равен `#DAFF`, DE равен `#DB00`, BC равен нулю, A раве
 до первого обращения к диску.
 
 
+## Записи загрузчика в операнды станции
+
+[InitializeStation](../Source/StationBoot/InitializeStation.asm) завершает
+LDIR по #4009 до первой записи в операнд. Код писателей лежит в копии
+по #4000, смещение в STATIONF равно PC − #4000 + #0319. Адрес назначения
+в #6322..#7F8B уже относится к другой копии, его смещение равно
+адрес − #6322 + #05CE. Для неподвижного кода банка 2 вычитается #6000.
+Например, запись по #421A меняет байт #6639 из смещения #08E5,
+а исходный байт STATIONF по смещению #0639 здесь уже не действует.
+
+В таблице показаны значения операндов до и после записи. Слова
+приведены числом, в памяти первым идёт младший байт. Первая команда
+принадлежит InitializeStation, остальные исполняет
+[StartStation](../Source/StationBoot/StartStation.asm).
+
+| Команда | Операнд | Банк | Байт в STATIONF | До | После | Процедура |
+| --- | --- | --- | --- | --- | --- | --- |
+| #400F | #9E78 | 2 | #3E78 | #00 | #00 | [CloseActiveItem](../Source/Station/CloseActiveItem.asm) |
+| #41B4 | #9CA6 | 2 | #3CA6 | #F3DE | #F3DE | [RebuildInterface](../Source/Station/RebuildInterface.asm) |
+| #41EB | #66CF | 5 | #097B | #00 | #BF | [ApplyPointerInput](../Source/Station/ApplyPointerInput.asm) |
+| #41F0 | #66D1 | 5 | #097D | #00 | #FF | [ApplyPointerInput](../Source/Station/ApplyPointerInput.asm) |
+| #41F5 | #6501 | 5 | #07AD | #08 | #08 | [DrawPointer](../Source/Station/DrawPointer.asm) |
+| #41FA | #66CD | 5 | #0979 | #01 | #02 | [ApplyPointerInput](../Source/Station/ApplyPointerInput.asm) |
+| #4200 | #6550 | 5 | #07FC | #0000 | #0000 | [RestorePointer](../Source/Station/RestorePointer.asm) |
+| #4206 | #64B3 | 5 | #075F | #0000 | #6000 | [DrawPointer](../Source/Station/DrawPointer.asm) |
+| #421A | #6639 | 5 | #08E5 | #00 | #00 или #01 | [PollJoystick](../Source/Station/PollJoystick.asm) |
+| #423B | #65A8 | 5 | #0854 | #00 | #00 | [PollMouse](../Source/Station/PollMouse.asm) |
+| #423F | #9CAA | 2 | #3CAA | #00 | #00 | [RebuildInterface](../Source/Station/RebuildInterface.asm) |
+| #42A6 | #9B62 | 2 | #3B62 | #00 | #00 | [Interrupt](../Source/Station/Interrupt.asm) |
+
+В семи строках записывается прежнее значение. Простое сравнение
+снимков памяти пропустило бы эти команды. Каждая из 15 ячеек
+записана один раз в каждом из 16 профилей. Для #6639 проверены
+[оба результата пробы джойстика](PointerInputs.md#полный-байт-джойстика).
+В [реестре](ModifiedCode.md#между-загрузчиком-и-кодом-станции)
+учитываются также другие писатели тех же операндов.
+
+Три записи по адресам #6307, #6304 и #6309 приходятся на место
+прежнего загрузчика, исполняемая копия уже работает по #4000.
+Одиннадцать записей в #C2xx сделаны при выбранном банке 4.
+Приписывать их коду станции банка 0 по тому же адресу нельзя.
+
+[Проверка запуска](../Tools/Disasm/Research/CheckStationStartContext.py)
+сопоставляет команды, исходные операнды и каждую запись с байтами диска.
+[Протокол](../Tools/Disasm/Reports/StationStartContextVerification.json)
+содержит отдельные значения по начальному R. Вход в загрузчик подготовлен,
+вызовы TR-DOS подменены, прерывания не исполнялись.
+
 ## R, флаги и рабочий стек
 
 От первого входа #4000 до StartStation по #4070 выполняются

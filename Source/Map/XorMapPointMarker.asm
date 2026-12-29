@@ -93,6 +93,7 @@ Entry:          LD A, B
 
                 RET Z                                                           ; выход, если DY равен исключённой нижней границе Height-7
 
+                ; [проверка всех экранных позиций и адресов фаз](../../Docs/MapPointMarker.md#все-экранные-позиции-шести-маркеров)
                 ; поиск первой экранной строки через RowHigh[DY] и RowLow[DY]
                 LD H, MapMarkerConst.RowHighPage
                 LD D, (HL)
@@ -105,7 +106,7 @@ Entry:          LD A, B
                 LD E, A
                 ; расчёт смещения восьми фаз, младшие три разряда DX умножаются на 16
                 LD A, L
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 RLCA
                 RLCA
                 RLCA
@@ -128,17 +129,17 @@ DrawRow0:       LD A, (DE)
                 ; расчёт следующего пиксельного адреса внутри восьмистрочного блока Spectrum
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Map.XorMapPointMarker.DrawRow1                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JR C, Map.XorMapPointMarker.DrawRow1                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB MapMarkerConst.RightInset
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; объединение двух байтов строки 2 маркера с экраном через XOR
 DrawRow1:       LD A, (DE)
@@ -154,17 +155,17 @@ DrawRow1:       LD A, (DE)
                 ; расчёт следующего пиксельного адреса внутри восьмистрочного блока Spectrum
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Map.XorMapPointMarker.DrawRow2                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JR C, Map.XorMapPointMarker.DrawRow2                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB MapMarkerConst.RightInset
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; объединение двух байтов строки 3 маркера с экраном через XOR
 DrawRow2:       LD A, (DE)
@@ -180,17 +181,17 @@ DrawRow2:       LD A, (DE)
                 ; расчёт следующего пиксельного адреса внутри восьмистрочного блока Spectrum
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Map.XorMapPointMarker.DrawRow3                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JR C, Map.XorMapPointMarker.DrawRow3                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB MapMarkerConst.RightInset
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; объединение двух байтов строки 4 маркера с экраном через XOR
 DrawRow3:       LD A, (DE)
@@ -206,17 +207,17 @@ DrawRow3:       LD A, (DE)
                 ; расчёт следующего пиксельного адреса внутри восьмистрочного блока Spectrum
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Map.XorMapPointMarker.DrawRow4                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JR C, Map.XorMapPointMarker.DrawRow4                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB MapMarkerConst.RightInset
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; объединение двух байтов строки 5 маркера с экраном через XOR
 DrawRow4:       LD A, (DE)
@@ -232,17 +233,17 @@ DrawRow4:       LD A, (DE)
                 ; расчёт следующего пиксельного адреса внутри восьмистрочного блока Spectrum
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Map.XorMapPointMarker.DrawRow5                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JR C, Map.XorMapPointMarker.DrawRow5                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB MapMarkerConst.RightInset
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; объединение двух байтов строки 6 маркера с экраном через XOR
 DrawRow5:       LD A, (DE)
@@ -258,17 +259,17 @@ DrawRow5:       LD A, (DE)
                 ; расчёт следующего пиксельного адреса внутри восьмистрочного блока Spectrum
                 INC D
                 LD A, D
-                AND #07
+                AND ScreenConst.PixelOffsetMask
                 JP NZ, Map.XorMapPointMarker.DrawRow6                           ; переход, если младшие три разряда D не обнулились, рисовать следующую строку внутри блока
 
                 ; расчёт следующей символьной строки после перехода границы восьми пикселей
                 LD A, E
-                ADD A, #20
+                ADD A, ScreenConst.ByteColumns
                 LD E, A
                 JR C, Map.XorMapPointMarker.DrawRow6                            ; переход, если прибавление 20 переполнило E, адрес уже перешёл в следующую треть экрана
 
                 LD A, D
-                SUB MapMarkerConst.RightInset
+                SUB ScreenConst.PixelsPerChar
                 LD D, A
                 ; объединение двух байтов строки 7 маркера с экраном через XOR
 DrawRow6:       LD A, (DE)

@@ -50,6 +50,15 @@ def name_operands(region,address,operation):
  if region=='Station' and address==0x6D58:
   return operation.replace('CALL NZ, #C49B','CALL NZ, @Map.BuildMapScreenTables.Entry').replace('(#6304)','(@MapViewState.Width)')
  if region=='Map' and address==0xC49B:
+  operation = {
+   'ADD A, #08': 'ADD A, SpriteLineConst.XInset',
+   'ADD A, #10': 'ADD A, SpriteLineConst.YInset',
+   'AND #1F': 'AND ScreenConst.ColumnMask',
+   'AND #E0': 'AND SpriteLineConst.RowLowMask',
+   'AND #07': 'AND ScreenConst.PixelOffsetMask',
+   'ADD A, #20': 'ADD A, ScreenConst.ByteColumns',
+   'SUB #08': 'SUB ScreenConst.PixelsPerChar',
+  }.get(operation,operation)
   return operation.replace('LD H, #82','LD H, @StationTables.RowHighPage').replace('LD HL, #EE00','LD HL, @MapScreenTables.RowHigh')
  return operation
 

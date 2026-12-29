@@ -1,10 +1,30 @@
 {
   "passed": true,
-  "source_script_sha256": "07468093ad4ebe8c76ec180245dd8648a635db0145310edcec9ab436c13b282c",
+  "source_script_sha256": "a138fcd58ffe9ce0946a4e22c3a6a7431c99fdcacbf8891bbbde7a9144d99933",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
-  "resource_path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+  "source_map_sha256": "abc3086cd751ea157f2c151806066015655816dbad5031b56468fbd769571a03",
+  "resource_spans": [
+    {
+      "slot": 17,
+      "offset": 40831,
+      "length": 1,
+      "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "kind": "unclassified",
+      "origin": null
+    },
+    {
+      "slot": 17,
+      "offset": 40832,
+      "length": 94,
+      "path": "Source/Action/Resources/InitialVertexDecrementLow.bin",
+      "sha256": "d37ed83de65b33e0a0d73e0fe3045ec685df14c0342d21c476910211a95b8c46",
+      "kind": "binary_resource",
+      "origin": 65408,
+      "format": "INITIAL_ACTION_VERTEX_DECREMENT"
+    }
+  ],
   "resource_sha256": "8542681424ecba28d65569c3be0d3962837fdf9d6cb770620108a86cf9e8d75f",
   "slot": 17,
   "file_offset": 40831,

@@ -33,7 +33,7 @@ Entry:          LD A, B
                 JR Controls.DrawFullWidthCircle.BuildSection
 
                 ; расчёт порога снятия отсечения по исходному горизонтальному смещению.
-InsideXEntry:   LD A, #88
+InsideXEntry:   LD A, 256 - ControlsHorizontalCircleConst.OffsetLimit
                 ADD A, B
                 INC A
                 ; сохранение порога и расчёт длины полноширинной полосы по дальнему горизонтальному плечу.

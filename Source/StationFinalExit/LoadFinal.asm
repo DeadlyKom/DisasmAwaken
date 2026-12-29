@@ -47,7 +47,7 @@ Entry:          DI
                 LD SP, #5FFF
                 ; прямой выбор банка 7 и теневого экрана, CurrentPage не обновляется
                 LD A, #1F
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 OUT (C), A
                 ; подготовка перекрывающегося заполнения всех 768 атрибутов теневого экрана единицей
                 LD HL, #D800
@@ -63,10 +63,10 @@ Entry:          DI
                 ; ожидание точного клавиатурного байта
                 ; -----------------------------------------
                 ; выбор порта 7FFE для повторного чтения
-                LD BC, #7FFE
+                LD BC, KeyboardConst.FirstPort
                 ; проверка полного входного байта, принимается только BE
 WaitKey:        IN A, (C)
-                CP #BE
+                CP KeyboardConst.SpaceSample
                 JP NZ, StationFinalExit.LoadFinal.WaitKey                       ; переход, если прочитанный байт отличается от BE, продолжить ожидание
 
                 ; -----------------------------------------
@@ -82,20 +82,21 @@ WaitKey:        IN A, (C)
                 ; выбор исходного режима прерываний IM 1, разрешение IFF не выполняется
                 IM 1
                 ; восстановление адреса системных переменных ROM в IY и исходного I=3F
-                LD IY, #5C3A
+                LD IY, LoaderConst.SystemIY
                 LD A, #3F
                 LD I, A
                 ; подготовка переноса имени и типа из девяти физических байтов фиксированной копии
                 LD HL, FinalFileName.Entry
-                LD DE, #5CDD
+                LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 ; копирование FTrDosFileKey в системное поле TR-DOS без нулевого терминатора
                 LDIR
                 ; подготовка режима A=0 и обнуление системного байта 5CF9
                 XOR A
-                LD (#5CF9), A
+                ; [ветвь чтения CODE](../../Docs/ActionNewsOrdersAndJumpCost.md#режим-чтения-code)
+                LD (TrDosState.LoadMode), A
                 ; выбор файловой функции 0E и исходного адреса 6000
-                LD C, #0E
+                LD C, TrDos.LoadFile
                 LD DE, #6000
                 ; помещение 6000 на CPU-стек как внешнего адреса продолжения после DOS
                 PUSH DE

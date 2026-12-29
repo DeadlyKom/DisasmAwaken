@@ -10,6 +10,66 @@ from CheckWorldSignature import logical_flags
 from CheckRowHighlight import make_context
 
 
+def check_route_layers(original):
+ """Сравнение обоих списков при всех позициях и совпадении отдельных полей ключа."""
+ class Seen(bytearray):
+  def __getitem__(self,addr):
+   if isinstance(addr,int) and 0x990A <= addr <= 0x996F:
+    self.seen.append(addr)
+   return super().__getitem__(addr)
+ mem=Seen(original)
+ sim=Simulator(mem)
+ key=bytes.fromhex('39 4B 06 00')
+ # Приоритет текущего и выбранного варианта проверяется до входа в цикл по #993D.
+ categories=dict(current=0,selected=0,route=0,default=0)
+ for slot in range(10):
+  for variant in range(6):
+   for mode in ('route','memory','planet','early_ff','current','selected'):
+    if mode=='early_ff' and not slot:continue
+    mem[:]=original
+    mem[0x7FFE:0x8000]=bytes.fromhex('FF 3F')
+    record=key+bytes([variant])
+    mem[0x9844:0x9849]=key+bytes([variant if mode=='selected' else (variant+1)%6])
+    mem[0x983F:0x9844]=record if mode=='current' else bytes.fromhex('38 4B 06 00 00')
+    mem[0xC7B6]=6
+    # Пятибайтовая запись в памяти систем совпадает с запрошенной при любом режиме.
+    mem[0x990A:0x993D]=bytes([0xFF])*50+b'\x80'
+    mem[0x990A+slot*5:0x990F+slot*5]=record
+    # Позиции до исследуемой отличаются первым словом, после неё сразу идёт конец маршрута.
+    start=0x993D+slot*5
+    mem[0x993D:0x9970]=bytes.fromhex('38 4B 06 00 00')*10+b'\x80'
+    if mode!='memory':mem[start:start+5]=record
+    if mode=='planet':mem[start+4]=(variant+1)%6
+    if mode=='early_ff':mem[start-5]=255
+    mem[start+5]=128
+    mem.seen=[]
+    sim.registers[:]=get_registers(dict(SP=0x7FFE,BC=(6-variant)*256+0x5B,IX=0x1357),None,False)
+    for count in range(400):
+     if count==0:sim.registers[PC]=0xC7B4
+     if sim.registers[PC]==0x3FFF:break
+     sim.run()
+    else:raise AssertionError((slot,variant,mode))
+    category=mode if mode in ('route','current','selected') else 'default'
+    expected={'current':0xCD33,'selected':0xCD93,'route':0xCD63,'default':0xCD03}[category]
+    regs=sim.registers
+    assert regs[H]*256+regs[L]==expected and regs[SP]==0x8000
+    assert (regs[B],regs[C])==(6-variant,0x5B)
+    reads=[]
+    if category in ('current','selected'):ix=0x1357
+    else:
+     ix=start+{'planet':5,'memory':5,'early_ff':-5}.get(mode,0)
+     for pos in range(0x993D,ix+1,5):
+      reads.append(pos)
+      if pos==ix and category=='default':break
+      reads.extend([pos+2,pos+3,pos+1])
+      if pos==start and mode!='memory':reads.append(pos+4)
+    assert regs[8]*256+regs[9]==ix and mem.seen==reads,(slot,variant,mode,mem.seen,reads)
+    categories[category]+=1
+ assert categories==dict(current=60,selected=60,route=60,default=174)
+ return dict(cases=sum(categories.values()),categories=categories,positions=10,planet_numbers=6,
+             exact_list_reads=True,first_list_reads=0,prepared_inputs=True)
+
+
 def main():
  _,source,banks=make_context();original=bytearray(65536);original[0x4000:0x8000]=bytes(banks[5]);original[0x8000:0xC000]=bytes(banks[2]);original[0xC000:0xC000+len(source)]=source
  memory=original.copy();sim=Simulator(memory);initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5C,
@@ -115,6 +175,7 @@ def main():
    assert all(r[i]==wanted[i] for i in range(len(r)) if i!=25),(count,mode,wanted,r)
    prepared+=1
  report=dict(passed=True,direct_cases=direct,prepare_cases=prepared,
+  route_layers=check_route_layers(original),
   method='original_variant_resource_priority_all_variant_bytes_and_all_prepare_counts',
   negative_empty_byte_terminates_secondary_scan=True,count_zero_prepares_six=True,
   max_pointers_written=6,calls_stubbed=False,irq_executed=False,native_execution=False,assembly_executed=False)

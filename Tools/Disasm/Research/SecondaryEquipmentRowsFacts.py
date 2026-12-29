@@ -172,7 +172,7 @@ OPERANDS = {
     0x983A: 'ScriptCallState.EventCode', 0xEE19: 'EquipmentListText.Headings',
     0x984A: 'CurrentModels.SkimmerIndex', 0x95D4: 'SecondEquipmentPrices.Row00.Price',
     0x9484: 'EquipmentSkimmerTypeSets.Row00.Type0', 0x9632: 'SecondWeightFactors.Row00.Threshold',
-    0x98F6: 'SecondaryEquipmentData.Quantities', 0xF066: 'SecondaryEquipmentData.Names',
+    0x98F6: 'SecondaryEquipmentData.Quantities', 0xF066: 'FuelAndDelivery.Entry',
     0x7264: 'Station.PrintEquipmentRows.AtNameStream', 0xA26F: 'Station.XorRowIfSelected.Entry',
     0xA1D6: 'Station.ScrollWindowRows.Entry', 0xA49F: 'Station.BeginScreenUpdate.Entry',
     0x6AAF: 'Station.TryDrawEquipmentInfo.Entry', 0xA496: 'Station.EndScreenUpdate.Entry',
@@ -217,9 +217,8 @@ def prepare(pending, symbols, root):
              '                endmodule\n\n'
              '                module SecondaryEquipmentData\n'
              'Quantities      equ #98F6                                                       ; байтовые количества второго набора\n'
-             'Names           equ #F066                                                       ; исходный CR-поток топлива и подписей доставки\n'
              '                endmodule\n\n')
     pending[path] = text.replace(needle, lines + needle).encode('utf-8')
     symbols.update({'SecondaryEquipmentState.TopRow': 0x737D, 'SecondaryEquipmentState.Row': 0x73D8,
                     'SecondaryEquipmentState.RowCount': 0x73D9, 'SecondaryEquipmentData.Quantities': 0x98F6,
-                    'SecondaryEquipmentData.Names': 0xF066})
+                    'FuelAndDelivery.Entry': 0xF066})

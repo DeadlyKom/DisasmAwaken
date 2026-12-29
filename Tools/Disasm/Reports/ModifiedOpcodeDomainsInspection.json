@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "source_script_sha256": "1907b639cf05ae4b891fec41ed1d7652d66608286766fd2043c1b5c4c5ee0a8f",
+  "source_script_sha256": "f7d43e1f267ad62b1435d39c689701d66f767c6fd6bddf808b7dc54efde28e13",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "modified_code_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
-  "original_instructions_checked": 50957,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "48f06b5d6474a94280df852b8b327f48d2d7415f60f4305fa1fbe48a5445c19c",
+  "original_instructions_checked": 50959,
   "registrations_matching_original_instruction_start": 88,
   "runtime_data_overlay_sites": [
     {
@@ -18,7 +18,7 @@
       "runtime_value": 39229,
       "is_opcode_change_in_checked_startup_phase": false,
       "startup_model_report": "Tools/Disasm/Reports/StationCursorRuntimeOverlayVerification.json",
-      "startup_model_report_sha256": "1332ddc633d70b7d7820961ee63705029d6605a396a86ade972ad5bc893b6d05",
+      "startup_model_report_sha256": "4cbfc13472822d366a6ef422091ad69dfb7c9f61b0c5fdeea691c8e6d318b51b",
       "model_reexecuted_in_static_scan": false,
       "original_ModifiedCode_record_preserved": true,
       "arbitrary_bootstrap_reexecution_and_other_phases_proved": false
@@ -1221,12 +1221,12 @@
     "unsupported_stream_handlers_external_writes_and_IRQ_exhausted": false
   },
   "music_marker_copy_site_count": 6,
-  "music_model_report_sha256": "97dee8a1efc5eb95c027b5dc6dfdebf8635ed8636d2ed3e9bd473a9439347af0",
+  "music_model_report_sha256": "07937e6a63ceb3d1a21b2d1aaf6dae42649b0b6b297129e734317a3155f1f9c5",
   "music_model_reexecuted": false,
   "music_verified_writer_sites": 2,
   "remaining_opcode_start_sites": [],
   "music_tick_entry_site_count": 1,
-  "music_tick_entry_report_sha256": "a11af9e72398b16b9036dc467cf5386d0b594382101297d6b6a97d96a103c18f",
+  "music_tick_entry_report_sha256": "67f3860d76c62f0f59b811255d5ca7c54527cf7d62f64cdea2747245753f472a",
   "music_tick_entry_model_reexecuted": false,
   "all_26_Music_opcode_start_registrations_accounted_for": true,
   "intro_opcode_domains": {
@@ -1279,7 +1279,7 @@
   },
   "intro_opcode_site_count": 2,
   "spawn_gate_opcode_site_count": 1,
-  "spawn_gate_model_report_sha256": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+  "spawn_gate_model_report_sha256": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea",
   "spawn_gate_model_reexecuted": false,
   "spawn_gate_opcode_domain": [
     1,
@@ -1653,7 +1653,7 @@
   "station_frame_edge_indirect_destination_domain_proved_here": false,
   "selected_opcode_start_registrations_categorized": true,
   "remaining_opcode_start_count": 0,
-  "registered_mutation_ranges_scanned_for_later_prefix_opcodes": 1624,
+  "registered_mutation_ranges_scanned_for_later_prefix_opcodes": 1639,
   "later_prefix_opcode_sites": [
     {
       "region": "Intro",

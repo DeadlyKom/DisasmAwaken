@@ -35,10 +35,10 @@
                 ; -----------------------------------------
                 ; установка числа двух свойств s и n в альтернативном B
 Entry:          EXX
-                LD B, #02
+                LD B, ScriptConst.ShipStockCount
                 EXX
                 ; выбор адреса за одной записью до свойств первого набора
-                LD DE, #C9EC
+                LD DE, ScriptTokens.ShipStock.Threshold - FScriptToken
                 ; получение байтового индекса оснащения по выбранной строке и базе списка
                 CALL Text.GetEquipIndex.Entry
                 ; выбор прямого чтения количества для пути без точки

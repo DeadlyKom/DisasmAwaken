@@ -109,7 +109,26 @@ def main():
             if simulator.registers[reg] != initial[reg]:
                 raise ValueError("Проверка параметров изменила сохраняемый регистр")
         motion += 1
+    # Независимая проверка наличия направлений при разных состояниях кнопок и аппаратных счётчиков.
+    excluded = (0x6585, 0x658A, 0x658B, 0x658C, 0x658D, 0x66EC, 0x66ED)
+    input_cases = 0
+    for mask, other in product(range(256), (0, 1, 255)):
+        for index, address in enumerate(fields):
+            memory[address] = mask & (1 << index)
+        for address in excluded:
+            memory[address] = other
+        memory[0xBFFA:0xBFFE] = [0xA5] * 4
+        before = memory.copy()
+        simulator.registers[:] = initial
+        simulator.run(start=0x63F1, stop=0x3FFF)
+        assert (simulator.registers[A], simulator.registers[F], simulator.registers[SP]) == (
+            mask, logic_flags(mask), 0xC000)
+        # PUSH HL и PUSH DE оставляют на месте сохранённые входные слова даже после POP.
+        before[0xBFFA:0xBFFE] = [0x68, 0x24, 0x57, 0x13]
+        assert memory == before
+        input_cases += 1
     report = {"method": "relocated_original_z80_bytes_and_port_log", "passed": True,
+              "direction_masks_with_button_controls": input_cases, "only_stack_words_changed": True,
               "merged_page_cases": merged, "direct_page_cases": direct, "parameter_cases": motion,
               "source_sha256": hashlib.sha256(source).hexdigest(),
               "original_disk_sha256": hashlib.sha256(disk).hexdigest(),

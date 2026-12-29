@@ -16,8 +16,9 @@
                 ; Note:
                 ;   остальные альтернативные и индексные регистры, I, IM и IFF сохранены
                 ;   арифметика байтовая, Carry от вычитания сохраняется при чтении StartY
-                ;   проверены все 65536 пары аргументов, вызывающая цепочка пока не установлена
+                ;   в разобранных ветвях DrawClippedMapArc не используется, все четыре вызова идут в LoadClippedArcInputs
                 ; -----------------------------------------
+                ; [различие формул и загрузок банка 1](../../Docs/ArcHalfLimitInputs.md#вызовы-и-разные-владельцы-верхнего-окна)
                 ; загрузка смещений без изменения HL и DE.
 Entry:          LD BC, (MapArcState.OffsetY)
                 ; расчёт разности полуширины окна и горизонтального смещения.
@@ -31,6 +32,8 @@ Entry:          LD BC, (MapArcState.OffsetY)
                 LD E, A
                 EXX
                 RET
+
+                assert Map.LoadHalfLimitArcInputs.Entry == Map.LoadArcRasterInputs.Entry + #11
 
                 endmodule
                 endmodule

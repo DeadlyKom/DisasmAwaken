@@ -154,5 +154,6 @@ def name_operands(region,function_address,operation):
         operation=operation.replace('CP #'+literal,'CP @ActionLinkedPhaseConst.'+name)
     for literal,name in (('0E','LinkedState'),('06','EffectState'),('0F','PhaseState')):
         operation=operation.replace('LD (IX + @FActionRecord.StateCode), #'+literal,'LD (IX + @FActionRecord.StateCode), @ActionLinkedPhaseConst.'+name)
+    operation=operation.replace('BIT 2, (IX + @FActionRecord.ReuseByte)','BIT @ActionReuseConst.SpawnBlockBit, (IX + @FActionRecord.ReuseByte)')
     return (operation.replace('LD (IX + @FActionRecord.LinkedIndex), #FF','LD (IX + @FActionRecord.LinkedIndex), @ActionLinkedPhaseConst.NoLink')
             .replace('#EF50','@ActionObjectStateHandlers.State00').replace('#F201','@Action.HandleLinkedTargetState.CheckMotion'))

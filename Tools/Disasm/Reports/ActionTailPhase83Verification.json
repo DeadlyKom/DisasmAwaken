@@ -1,0 +1,196 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "rom_128_1_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "source_sha256": "9e7dff0b78655a8a632126cbcdf1707ebab6ab5a9b33541a44fcd143fdd9082f",
+  "phase": 131,
+  "x2": 640,
+  "x4": 2,
+  "profile": {
+    "y9": 64,
+    "instructions": 162726,
+    "stop": 4574,
+    "copy_indices": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      238,
+      131
+    ],
+    "scratch_byte_writes": 304,
+    "scratch_byte_reads": 304,
+    "rom_tail_writes": 1946,
+    "copy_source": 16585,
+    "copy_length": 1980,
+    "copy_sha256": "0bdf86e1f808bbb505276469b38f82f2f207d7a5d894f8f13236b1036fa85810",
+    "milestones": [
+      55211,
+      55134,
+      55135,
+      16,
+      5618,
+      5620,
+      5676,
+      45043,
+      48053,
+      48071,
+      48104,
+      48106,
+      0,
+      4555,
+      4572
+    ],
+    "links_pc_address_mode_value": [
+      [
+        58526,
+        36642,
+        "w",
+        131
+      ],
+      [
+        58479,
+        36734,
+        "w",
+        1
+      ],
+      [
+        57011,
+        36734,
+        "w",
+        30
+      ],
+      [
+        58622,
+        36734,
+        "r",
+        30
+      ],
+      [
+        58554,
+        36642,
+        "r",
+        131
+      ],
+      [
+        58555,
+        39822,
+        "w",
+        131
+      ],
+      [
+        54729,
+        39822,
+        "r",
+        131
+      ],
+      [
+        43748,
+        40579,
+        "r",
+        201
+      ],
+      [
+        43750,
+        40580,
+        "r",
+        64
+      ],
+      [
+        43762,
+        16586,
+        "r",
+        85
+      ],
+      [
+        43762,
+        40733,
+        "w",
+        85
+      ],
+      [
+        54746,
+        40733,
+        "r",
+        85
+      ],
+      [
+        54747,
+        55212,
+        "w",
+        177
+      ],
+      [
+        55211,
+        55212,
+        "r",
+        177
+      ],
+      [
+        5620,
+        23633,
+        "r",
+        0
+      ],
+      [
+        5620,
+        23634,
+        "r",
+        0
+      ],
+      [
+        48106,
+        36348,
+        "r",
+        0
+      ],
+      [
+        48106,
+        36349,
+        "r",
+        0
+      ]
+    ],
+    "author_notes_instructions": 48,
+    "reset_step": 154928,
+    "first_rom_write": 154945,
+    "last_rom_write": 162725,
+    "unclassified_ranges_written": 41,
+    "unclassified_bytes_written": 1777,
+    "all_banks_checked_from_reset_entry": true,
+    "prior_tail_accesses_only_polygon_scratch": true
+  },
+  "control": {
+    "y9": 65,
+    "instructions": 152950,
+    "stop": 43136,
+    "copy_indices": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      238
+    ],
+    "scratch_byte_writes": 310,
+    "scratch_byte_reads": 310,
+    "rom_tail_writes": 0
+  },
+  "boot_disk_calls_substituted": true,
+  "uses_zero_CURCHL_and_zero_word_8DFC": true,
+  "prepared_scene": true,
+  "interrupts_delivered": false,
+  "natural_game_scene_proved": false,
+  "historical_purpose_established": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

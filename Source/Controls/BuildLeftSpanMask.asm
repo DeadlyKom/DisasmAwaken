@@ -40,7 +40,7 @@ Entry:          LD L, C
                 AND #07
                 LD B, A
                 ; чтение общего байта D18C, его флаги будут перезаписаны циклом маски
-                LD A, (#D18C)
+                LD A, (ControlsCircleWork.Value.Mode)
                 AND A
                 LD A, B
                 LD B, #FF

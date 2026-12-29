@@ -4,7 +4,7 @@
   "producer_sha256": "5df2e6fbb1839cd35492919c0b0a09bd6dcb446ba3a28bd0c59468f89b7ba17c",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
-  "source_map_sha256": "1fc6783f975a5b59d9e3f7f33f8b82e1cb6a0c8de117a73eade65b974448a7bd",
+  "source_map_sha256": "abc3086cd751ea157f2c151806066015655816dbad5031b56468fbd769571a03",
   "recognized_text_sources_checked": 129,
   "declarations": [
     {

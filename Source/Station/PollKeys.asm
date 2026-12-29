@@ -63,6 +63,8 @@ CheckLeft:      LD HL, (PointerKeys.Left)
 
                 SET 1, E
                 ; чтение FKeyBinding для Right и выбор её строки клавиатуры
+                ; при нулевой KeyMask сдвиг вправо запрашивается при любом ответе порта, Left отменяет сдвиг
+                ; [выбор кнопки после возврата из полёта](../../Docs/MissionOffer.md#изменение-награды-и-выбор-кнопки-после-полёта)
 CheckRight:     LD HL, (PointerKeys.Right)
                 LD B, L
                 IN A, (C)

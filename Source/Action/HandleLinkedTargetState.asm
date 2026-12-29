@@ -149,7 +149,7 @@ CheckSpawn:     LD A, C
                 CP #32
                 JR NC, Action.HandleLinkedTargetState.PrepareLinked             ; переход, если тот же R не меньше 32, пропустить создание и подготовить связь
 
-                ; проверка полных исключённых классов 3, 2 и отдельного бита запроса класса 8.
+                ; проверка полных классов 3 и 2, при неизменном классе 8 переход выше уже передал управление State12
                 LD A, (IX + FActionRecord.ClassCode)
                 CP #03
                 JR Z, Action.HandleLinkedTargetState.PrepareLinked              ; переход, если ClassCode равен 3, пропустить создание класса 19
@@ -160,7 +160,9 @@ CheckSpawn:     LD A, C
                 CP #08
                 JR NZ, Action.HandleLinkedTargetState.SpawnClass19              ; переход, если ClassCode не равен 8, выполнить общий создатель класса 19
 
-                BIT 2, (IX + FActionRecord.ReuseByte)
+                ; проверка запрета при входе сразу в CheckSpawn, из CheckLinked класс 8 сюда не доходит
+                ; [проверка через диспетчер](../../Docs/ActionClass19Spawn.md#проверка-через-диспетчер-состояний)
+                BIT ActionReuseConst.SpawnBlockBit, (IX + FActionRecord.ReuseByte)
                 JR NZ, Action.HandleLinkedTargetState.PrepareLinked             ; переход, если бит 2 ReuseByte установлен, не повторять запрос создания
 
                 ; попытка создания класса 19 по младшему двухбитовому счётчику с исходными побочными эффектами списка.
@@ -218,7 +220,7 @@ LoadMotion:     LD DE, #0000
                 ; расчёт шага кодов либо временного состояния по фактическому расстоянию выбранной записи.
 CheckMotion:    CALL Action.CheckLinkedDistanceAndStepCodes.Entry
                 ; ближний путь мог записать StateCode=#11, текущий обработчик после возврата продолжает проверки.
-                ; порог Unknown11 ниже сохраняет свою роль, StateCode=#11 ещё не означает новый диспетчерный вход.
+                ; порог AttackThreshold ниже сохраняет свою роль, StateCode=#11 ещё не означает новый диспетчерный вход.
                 ; проверка [порог после смены состояния](../../Docs/ActionLinkedTargetState.md#порог-после-смены-состояния)
                 LD A, H
                 CP L
@@ -232,9 +234,9 @@ CheckDelta:     CP #06
                 ; обновление потока 0 перед выбором общего окна создания либо экранного сегмента.
                 CALL Action.NextRandomWord0.Entry
                 LD A, L
-                ; выбор попытки связанной атаки при L<Unknown11, иначе проверяется окно ракетного пуска.
-                CP (IX + FActionRecord.Unknown11)
-                JR NC, Action.CheckMissileSpawnWindow.Entry                     ; переход, если L не меньше Unknown11, проверить общее окно создания класса 17
+                ; выбор попытки связанной атаки при L<AttackThreshold, иначе проверяется окно ракетного пуска.
+                CP (IX + ActionRecordRole.AttackThreshold)
+                JR NC, Action.CheckMissileSpawnWindow.Entry                     ; переход, если L не меньше AttackThreshold, проверить общее окно создания класса 17
 
                 ; попытка связанной атаки, Carry дочернего обработчика выбирает необходимость повторного обновления класса.
                 CALL Action.CheckAndToggleLinkedOverlay.Entry

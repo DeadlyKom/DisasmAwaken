@@ -154,7 +154,7 @@ def current_phase_fields(text):
  blocks=re.findall(r'^\s*struct FMapMarkerPhase\s*$(.*?)^\s*ends\s*$',text,re.M|re.S)
  assert len(blocks)==1,'FMapMarkerPhase declaration count'
  lines=[line.split(';',1)[0].strip() for line in blocks[0].splitlines()]
- fields=[f'Row{row}{side}' for row in range(7) for side in ('Left','Right')]+['UnknownTail0','UnknownTail1']
+ fields=[f'Row{row}{side}' for row in range(7) for side in ('Left','Right')]+['StrideGap0','StrideGap1']
  assert all(
   re.fullmatch(re.escape(name)+r'\s+db\s+#00',line)
   for name,line in zip(fields,[line for line in lines if line]))
@@ -469,7 +469,7 @@ def main():
    current_source_path=path,current_source_sha256=hashlib.sha256(current).hexdigest(),current_initializer_bytes_matched=True))
  report=dict(passed=True,resources=records,bytes_checked=768,phase_records=48,row_words_checked=rows,
   method='all_original_marker_phase_words_against_independent_16_bit_right_shifts',
-  renderer_reads_seven_rows=True,preserved_unknown_tail_bytes=96,global_tail_purpose_proved=False,
+  renderer_reads_seven_rows=True,preserved_stride_gap_bytes=96,global_tail_purpose_proved=False,
   centred_vertical_phase_symmetry_count=48,
   compacted_phase_control=dict(phase_0_preserved=6, phase_1_to_6_changed=36, phase_7_starts_outside_resource=6),
   source_archive_sha256=ARCHIVE_SHA256,all_authored_DB_bytes_matched=True,

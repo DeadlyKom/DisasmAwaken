@@ -1,6 +1,7 @@
                 module MapVariantSprites
-                module Stored
+                module Route
                 ; документация [трёхстрочные фазы варианта](../../../Docs/AnimatedVariants.md)
+                ; [квадрат планеты маршрута и позиция на карте систем](../../../Docs/VariantResources.md#метка-маршрута-на-двух-картах)
                 assert $ == #CD63
                 ; Row0..Row2 содержат по два смежных экранных байта, сдвиг фазы соответствует младшим трём битам X
 Phase0:         FMapVariantPhase { #E0, #00, #A0, #00, #E0, #00 }

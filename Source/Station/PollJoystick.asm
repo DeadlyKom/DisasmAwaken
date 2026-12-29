@@ -38,7 +38,9 @@ Entry:          LD A, #00
                 RET NZ                                                          ; выход, если джойстик запрещён, не читать порт и не менять флаги ввода
 
                 ; чтение текущей выборки с полного адреса #001F, A до IN равен нулю
-                IN A, (#1F)
+                ; в отличие от пробы StartStation, все восемь разрядов участвуют в разборе
+                ; [выбор адреса по полному байту](../../Docs/PointerInputs.md#полный-байт-джойстика)
+                IN A, (JoystickConst.Input)
                 JP Station.ApplyPointerInput.Entry
 
                 endmodule

@@ -309,7 +309,7 @@
     "scl_slot": 3,
     "origin": 24576,
     "logical_length": 40712,
-    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "source_map_sha256": "abc3086cd751ea157f2c151806066015655816dbad5031b56468fbd769571a03",
     "logical_end_exclusive": 65288,
     "sector_padding_bytes": 248,
     "old_coefficient_routine": 65123,
@@ -584,7 +584,7 @@
       },
       {
         "offset": 40831,
-        "length": 95,
+        "length": 1,
         "old_nonzero_bytes": 0
       }
     ],
@@ -1310,10 +1310,10 @@
       },
       {
         "offset": 40831,
-        "length": 95,
-        "archived_present": 9,
-        "archived_nonzero": 9,
-        "archived_distance_bytes": 9
+        "length": 1,
+        "archived_present": 1,
+        "archived_nonzero": 1,
+        "archived_distance_bytes": 1
       }
     ],
     "global_original_zero_tail_usage_proved": false

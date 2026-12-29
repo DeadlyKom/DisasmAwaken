@@ -70,5 +70,7 @@ def name_operands(region, address, operation):
             .replace('ADD A, #78', 'ADD A, @ControlsHorizontalCircleConst.OffsetLimit')
             .replace('LD A, #78', 'LD A, @ControlsHorizontalCircleConst.OffsetLimit')
             .replace('SUB #77', 'SUB @ControlsHorizontalCircleConst.ReleaseBias')
+            .replace('LD A, #88', 'LD A, 256 - ControlsHorizontalCircleConst.OffsetLimit')
+            .replace('LD A, #5F', 'LD A, ActionWorkBufferConst.BlockCount - 1')
             .replace('BIT 0, A', 'BIT @ControlsProjectConst.XPlusBit, A')
             .replace('BIT 1, E', 'BIT @ControlsProjectConst.YMinusBit, E'))

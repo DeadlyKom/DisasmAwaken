@@ -25,7 +25,7 @@ Entry:          LD DE, #0E00
                 ; расчёт номера очередного аппаратного регистра от 13 до 0
 MuteNext:       DEC D
                 ; выбор регистра через FFFD и запись нуля через BFFD без изменения RAM-буфера
-                LD BC, #FFFD
+                LD BC, Hardware.AySelect
                 OUT (C), D
                 LD B, #BF
                 OUT (C), E

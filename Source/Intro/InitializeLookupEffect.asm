@@ -32,27 +32,27 @@
                 ; -----------------------------------------
 Entry:          LD A, #14
                 CALL Intro.SelectMemoryPage.Entry
-                LD HL, #C000
-                LD DE, #AD00
-                LD BC, #1300
+                LD HL, ScreenUpdateConst.BankWindow
+                LD DE, IntroLookupRowsConst.FirstWords
+                LD BC, IntroLookupConst.TextureBytes
                 LDIR
                 CALL Intro.SelectIntroPage.Entry
-                LD DE, #9100
-                LD HL, #6D78
+                LD DE, IntroSamplerConst.ChainEntry
+                LD HL, IntroTemplates.PointerSample.Entry
                 LD BC, #4006
                 CALL Intro.RepeatPattern.Entry
                 DEC HL
-                LD DE, #6BED
+                LD DE, Intro.NextTextureSampleRow.Entry
                 CALL Intro.WriteJump.Entry
-                LD DE, #9900
-                LD HL, #6D7E
+                LD DE, IntroLookupConst.SumChain
+                LD HL, IntroTemplates.PhaseSum.Entry
                 LD BC, #000F
                 CALL Intro.RepeatPattern.Entry
                 DEC HL
                 DEC HL
                 LD (HL), #C9
-                LD HL, #A800
-                LD DE, #C000
+                LD HL, IntroLookupConst.CopyChain
+                LD DE, ScreenUpdateConst.BankWindow
                 LD C, #26
 .WriterRow      LD B, #08
 .WriterWord     LD (HL), #E1
@@ -73,9 +73,9 @@ Entry:          LD A, #14
                 JR NZ, .WriterRow                                               ; переход, если ещё не созданы писатели всех 38 строк
 
 
-                LD DE, #6BBC
+                LD DE, Intro.PresentLookupTexture.Entry
                 CALL Intro.WriteJump.Entry
-                LD HL, #9800
+                LD HL, IntroLookupConst.ResultBase
                 ; создание таблицы старших полубайтов для индексов от 0 до 255
 .BuildNibble    LD A, L
                 RRCA
@@ -89,7 +89,7 @@ Entry:          LD A, #14
 
 
                 LD H, #64
-                LD DE, #9400
+                LD DE, IntroLookupConst.FirstPhase
                 LD C, #09
                 CALL Intro.BuildPhaseTable.Entry
                 LD C, #06
@@ -98,7 +98,7 @@ Entry:          LD A, #14
                 CALL Intro.BuildPhaseTable.Entry
                 LD C, #05
                 CALL Intro.BuildPhaseTable.Entry
-                LD HL, #F000
+                LD HL, IntroLookupConst.PointerRows
                 LD D, #B0
                 LD C, #00
                 ; создание строки из 16 значений выборки, начало ограничиваемого диапазона задаёт D
@@ -144,8 +144,8 @@ Entry:          LD A, #14
 
                 LD A, #88
                 LD (IntroAttributeNibbleSeeds.A0), A
-                LD IXL, #89
-                LD DE, #8000
+                LD IXL, IntroAttrConst.LookupOrigin
+                LD DE, IntroLookupRowsConst.FirstBuffer
                 LD BC, #0040
                 CALL Intro.BuildAttributeWriter.Entry
                 JP Intro.PresentAttributes.Entry

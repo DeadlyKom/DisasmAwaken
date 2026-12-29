@@ -35,7 +35,7 @@ Entry:          LD A, #2C
                 LD IYL, #C0
                 CALL Intro.BuildTextureLookup.Entry
                 ; подготовка непрерывного приёмника с 8000 и первой исходной страницы AD, число копий оставлено в A результата
-                LD DE, #8000
+                LD DE, IntroLookupConst.TextureBase
                 LD H, #AD
                 ; копирование 128 средних байтов из очередной исходной страницы.
 .CopySampleRow  LD L, #40
@@ -51,10 +51,10 @@ Entry:          LD A, #2C
                 ; сохранение начала подготовленного буфера в банке 4.
                 LD A, #14
                 CALL Intro.SelectMemoryPage.Entry
-                LD HL, #8000
-                LD DE, #C000
+                LD HL, IntroLookupConst.TextureBase
+                LD DE, ScreenUpdateConst.BankWindow
                 ; перенос первых 38 фрагментов по 128 байтов, оставшаяся подготовленная копия в банке 1 сюда не входит
-                LD BC, #1300
+                LD BC, IntroLookupConst.TextureBytes
                 LDIR
                 RET
 

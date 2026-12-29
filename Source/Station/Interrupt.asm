@@ -89,7 +89,7 @@ ServiceSound:   LD A, (StationIrqState.MusicMode)
                 JR Z, Station.Interrupt.ClockTick                               ; переход, если текущий режим совпал с прежним операндом, пропустить глушение AY
 
                 ; выбор регистра 7 AY перед сохранением его прежнего значения
-                LD BC, #FFFD
+                LD BC, Hardware.AySelect
                 LD A, #07
                 OUT (C), A
                 IN A, (C)
@@ -130,7 +130,7 @@ MusicMode:      CP #00
                 JR Z, Station.Interrupt.PlayMusic                               ; переход, если прежний операнд уже равен #81, пропустить восстановление микшера
 
                 ; выбор регистра 7 AY перед восстановлением сохранённого микшера
-                LD BC, #FFFD
+                LD BC, Hardware.AySelect
                 LD A, #07
                 OUT (C), A
                 LD B, #BF
@@ -189,7 +189,10 @@ RestoreContext: POP AF
                 ; восстановление полного исходного байта страницы до ремонта внешнего стека
                 CALL Station.SelectMemoryPage.Entry
                 ; чтение адреса аппаратного слова PC из сохранённого стека
+                ; [при повторном IM 2 из #3DD8](../../Docs/PointerInputs.md#вложенное-прерывание-при-опросе-джойстика) обе записи PUSH HL меняют это слово до чтения
+                ; [после продажи при стеке в ПЗУ](../../Docs/RepaintChain.md#прерывание-внутри-повторного-call) адресами возврата становятся #1028, #23E5 или #7E20
                 LD HL, (StationIrqState.SavedSP)
+                ; [при SP=2 на входе IM2](../../Docs/PreviewQueueBuild.md#нулевая-модель-после-покупки) сохранённое слово читается из ПЗУ, возврат идёт на #AFF3
                 LD E, (HL)
                 INC HL
                 LD D, (HL)

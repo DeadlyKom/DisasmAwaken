@@ -478,11 +478,13 @@ CopyPage:       LD (ControlsBufferCopyState.RemainingPages), A
                 ; вычисление следующей 256-байтовой страницы источника, младший байт уже равен нулю
                 INC H
                 ; восстановление счётчика страниц, пиксельные флаги пока остаются в F
+                assert $ + 1 == ControlsBufferCopyState.RemainingPages
                 LD A, #00
                 DEC A
                 JP NZ, Controls.CopyScreenRows.CopyPage                         ; переход, если после копирования остались страницы, сохранить новый счётчик и повторить
 
                 ; восстановление настоящего CPU-стека перед внешним возвратом
+                assert $ + 1 == ControlsBufferCopyState.SavedStack
                 LD SP, #0000
                 RET
 

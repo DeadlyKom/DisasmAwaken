@@ -33,10 +33,10 @@
 Entry:          CALL Station.SumBank4Index.Entry
                 ; установка числа свойств в альтернативном B
                 EXX
-                LD B, #02
+                LD B, ScriptConst.SkimmerCount
                 EXX
                 ; выбор адреса за одной записью до таблицы свойств набора
-                LD DE, #CA34
+                LD DE, ScriptTokens.Skimmers.Price - FScriptToken
                 ; выбор локального возврата константы 127 для отсутствующей точки
                 LD HL, Text.ReadBank4SecondaryFields.NoSuffix
                 JP Text.ParseFieldSuffix.Entry

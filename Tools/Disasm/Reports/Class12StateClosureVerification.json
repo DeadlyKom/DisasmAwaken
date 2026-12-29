@@ -1,0 +1,410 @@
+{
+  "passed": true,
+  "source_script_sha256": "92ebceee495550e6fdaf66511a3fed3caa20450a870f498ddbd6d63e4a1ded3d",
+  "source": {
+    "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "checked_instructions": 25702,
+    "indexed_state_and_class_writers": {
+      "10": [
+        [
+          "Action",
+          24851
+        ],
+        [
+          "Action",
+          25062
+        ],
+        [
+          "Action",
+          25287
+        ],
+        [
+          "Action",
+          25718
+        ],
+        [
+          "Action",
+          25897
+        ],
+        [
+          "Action",
+          25914
+        ],
+        [
+          "Action",
+          25937
+        ],
+        [
+          "Action",
+          25966
+        ],
+        [
+          "Action",
+          25987
+        ],
+        [
+          "Action",
+          26008
+        ],
+        [
+          "Action",
+          26037
+        ],
+        [
+          "Action",
+          26061
+        ],
+        [
+          "Action",
+          26069
+        ],
+        [
+          "Action",
+          26086
+        ],
+        [
+          "Action",
+          26134
+        ],
+        [
+          "Action",
+          26150
+        ],
+        [
+          "Action",
+          26164
+        ],
+        [
+          "Action",
+          26944
+        ],
+        [
+          "Action",
+          30972
+        ],
+        [
+          "Action",
+          31854
+        ],
+        [
+          "Action",
+          31946
+        ],
+        [
+          "Action",
+          32167
+        ],
+        [
+          "Action",
+          59630
+        ],
+        [
+          "Action",
+          59692
+        ],
+        [
+          "Action",
+          59720
+        ],
+        [
+          "Action",
+          59763
+        ],
+        [
+          "Action",
+          61327
+        ],
+        [
+          "Action",
+          61359
+        ],
+        [
+          "Action",
+          61433
+        ],
+        [
+          "Action",
+          61557
+        ],
+        [
+          "Action",
+          61605
+        ],
+        [
+          "Action",
+          61684
+        ],
+        [
+          "Action",
+          61772
+        ],
+        [
+          "Action",
+          61850
+        ],
+        [
+          "Action",
+          61894
+        ],
+        [
+          "Action",
+          62109
+        ],
+        [
+          "Action",
+          62177
+        ],
+        [
+          "Action",
+          62221
+        ],
+        [
+          "Action",
+          62401
+        ],
+        [
+          "Action",
+          62420
+        ],
+        [
+          "Action",
+          62477
+        ],
+        [
+          "Action",
+          62562
+        ],
+        [
+          "Action",
+          62613
+        ],
+        [
+          "Action",
+          62724
+        ],
+        [
+          "Action",
+          62822
+        ],
+        [
+          "Action",
+          63264
+        ],
+        [
+          "Action",
+          63352
+        ],
+        [
+          "Action",
+          63455
+        ],
+        [
+          "Action",
+          63552
+        ],
+        [
+          "Voxel",
+          60513
+        ],
+        [
+          "Controls",
+          60470
+        ]
+      ],
+      "18": [
+        [
+          "Action",
+          24871
+        ],
+        [
+          "Action",
+          25054
+        ],
+        [
+          "Action",
+          25769
+        ],
+        [
+          "Action",
+          26024
+        ],
+        [
+          "Action",
+          30997
+        ],
+        [
+          "Action",
+          31335
+        ],
+        [
+          "Action",
+          31707
+        ],
+        [
+          "Action",
+          59642
+        ],
+        [
+          "Action",
+          62574
+        ]
+      ]
+    }
+  },
+  "local_rules": {
+    "handlers": {
+      "9": 62750,
+      "10": 62620,
+      "11": 62448
+    },
+    "direct_handler_stores": {
+      "62477": "LD (IX+#0A),#09",
+      "62558": "LD (IY+#11),#46",
+      "62562": "LD (IY+#0A),#02",
+      "62574": "LD (IY+#12),#03",
+      "62613": "LD (IX+#0A),#09",
+      "62724": "LD (IX+#0A),#0B",
+      "62822": "LD (IY+#0A),#0B"
+    },
+    "possible_owner_exits": {
+      "9": [
+        9,
+        10,
+        11
+      ],
+      "10": [
+        9,
+        10,
+        11
+      ],
+      "11": [
+        9,
+        10,
+        11
+      ]
+    },
+    "normal_aligned_record_and_unmodified_dispatch_required": true
+  },
+  "station_checks": {
+    "cases": 768,
+    "prepared_flags_per_state": 256,
+    "initial_handler_final": {
+      "09/09/09": 1,
+      "09/0B/0B": 127,
+      "09/0A/0A": 128,
+      "0A/0A/0B": 129,
+      "0A/0B/0B": 127,
+      "0B/0B/0B": 128,
+      "0B/0A/0A": 128
+    },
+    "owner_byte11_accesses": 0,
+    "full_UpdateObjects": true
+  },
+  "wide_overlap": {
+    "first_write_counts": {
+      "10": 126,
+      "17": 127,
+      "18": 127
+    },
+    "prepared_counts_and_motion_words": true,
+    "calls": [
+      {
+        "count": 0,
+        "stores": []
+      },
+      {
+        "count": 1,
+        "stores": []
+      },
+      {
+        "count": 2,
+        "stores": []
+      },
+      {
+        "count": 3,
+        "stores": []
+      },
+      {
+        "count": 4,
+        "stores": []
+      },
+      {
+        "count": 5,
+        "stores": []
+      },
+      {
+        "count": 6,
+        "stores": []
+      },
+      {
+        "count": 125,
+        "stores": []
+      },
+      {
+        "count": 126,
+        "stores": [
+          [
+            26907,
+            41226,
+            8
+          ]
+        ]
+      },
+      {
+        "count": 127,
+        "stores": [
+          [
+            26907,
+            41226,
+            8
+          ],
+          [
+            26864,
+            41233,
+            0
+          ],
+          [
+            26867,
+            41234,
+            18
+          ]
+        ]
+      },
+      {
+        "count": 128,
+        "stores": [
+          [
+            26907,
+            41226,
+            8
+          ],
+          [
+            26864,
+            41233,
+            0
+          ],
+          [
+            26867,
+            41234,
+            18
+          ]
+        ],
+        "prepared_counter_example": {
+          "handler": 62847,
+          "target": 41280,
+          "read_pc": 62879,
+          "read_value": 0,
+          "stopped_before": 62882,
+          "target_inactive": true
+        }
+      }
+    ],
+    "production_of_counter_128_and_matching_steps_not_proven": true
+  },
+  "global_closure_proven": false,
+  "arbitrary_memory_aliases_exhausted": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -11,9 +11,9 @@ ARCHIVED_POINTER_NAMES = ('MPIRAT','MTRADER','MARMY','MPOLICE','MHUNTER','MPIRAT
 POINTER_FIELDS = (('Target',2,'адрес восьми фаз значка класса, порядок MOTAB и определения T_* подтверждены'),)
 PIXEL_FIELDS = (('Mask',1,'одиночный бит X внутри экранного байта'),)
 CLEAR_FIELDS = (('LeftMask',1,'сохраняемые биты левой части строки'),
-                ('RightMask',1,'сохраняемые биты правой части строки')) + tuple(
-    ('Unknown'+format(i,'02d'),1,
-     ('младший' if i%2==0 else 'старший')+' байт условного указателя за MOTAB, очиститель его не читает') for i in range(2,6))
+                ('RightMask',1,'сохраняемые биты правой части строки'),
+                ('StrideWord0',2,'промежуток шага, при классе 25+3*p адрес рисунка, штатный выбор не установлен'),
+                ('StrideWord1',2,'промежуток шага, при классе 26+3*p адрес рисунка, штатный выбор не установлен'))
 TABLES = (
     ('ControlsObjectGlyphPointers','Source/Controls/Data/ObjectGlyphPointers.asm',0xB7F,0xBA7,
      'FObjectGlyphPointer',POINTER_FIELDS,tuple('Kind'+format(i,'02X') for i in range(20))),
@@ -25,6 +25,15 @@ TABLES = (
      'FThreeRowGlyphPhase',GLYPH_FIELDS,tuple(name+format(i,'02X') for name in SHAPES for i in range(8))))
 
 
+def glyph_targets():
+    # первая из восьми физических фаз каждого рисунка
+    module, _, start, end, _, fields, names = TABLES[3]
+    stride = sum(width for _, width, _ in fields)
+    assert stride == 6 and len(names) == 96 and end - start == stride * len(names)
+    return {module + '.' + name: 0xDADE + start + index * stride
+            for index, name in enumerate(names) if index % 8 == 0}
+
+
 def render(source, table):
     text, symbols = render_records(source,table,0xDADE)
     if table[0] == 'ControlsObjectClearMasks':
@@ -34,22 +43,25 @@ def render(source, table):
         for index,line in enumerate(lines):
             if match:=re.match(r'Phase([0-9A-F]{2}):',line):
                 phase=int(match[1],16)
-            if match:=re.search(r'; Unknown(0[2-5]),',line):
+            if match:=re.search(r'; StrideWord([01]),',line):
                 assert phase is not None and 0<=phase<8
-                offset=int(match[1])
-                kind=25+3*phase+(offset-2)//2
-                comment=(f'; Unknown{offset:02d}, '+('младший' if offset%2==0 else 'старший')+
-                         f' байт условного указателя для ClassCode #{kind:02X}/#{kind+128:02X}, очиститель не читает')
+                word=int(match[1])
+                kind=25+3*phase+word
+                comment=(f'; StrideWord{word}, при ClassCode #{kind:02X}/#{kind+128:02X} исходный адрес #0000 в ПЗУ')
                 lines[index]=line[:line.index(';')]+comment+('\n' if line.endswith('\n') else '')
         text=''.join(lines)
-        # Сохранение доказанного общего шага фаз без переименования неизвестных байтов.
+        # Шаг совпадает с рисунком, обе условные адресные пары сохраняются физически.
         note = (
             '                ; шаг шесть байтов общий с фазами рисунка, DrawRadar использует только первые две маски на всех трёх строках\n'
             '                ; фаза p = X AND 7, общая маска LeftMask и RightMask равна #FFFF XOR (#E000 >> p)\n'
-            '                ; [условные указатели](../../../Docs/ControlsObjectProjection.md#маски-очистки-как-условные-указатели), исходное назначение Unknown02..Unknown05 не установлено\n'
+            '                ; [условные указатели](../../../Docs/ControlsObjectProjection.md#маски-очистки-как-условные-указатели), обычный выбор этих адресов в игре не установлен\n'
         )
         text=text.replace('                assert $ == #E68D',note+'                assert $ == #E68D',1)
     if table[0] == 'ControlsObjectGlyphPointers':
+        labels = {address: label for label, address in glyph_targets().items()}
+        for address in set(int.from_bytes(source[i:i+2], 'little') for i in range(table[2], table[3], 2)):
+            text = text.replace(('#%04X' % address).ljust(60) + '; Target',
+                                labels[address].ljust(60) + '; Target')
         for index,name in enumerate(ARCHIVED_POINTER_NAMES):
             old='исходная физическая запись Kind'+format(index,'02X')
             text=text.replace(old,old+', авторский '+name)
@@ -62,12 +74,21 @@ def parse(text,table):
     clean=[line.partition(';')[0].strip() for line in text.splitlines()]
     clean=[line for line in clean if line]
     assert clean.pop(0)=='module '+module and clean.pop(0)=='assert $ == #'+format(0xDADE+start,'04X')
+    targets = glyph_targets() if table == TABLES[0] else {}
     for name in names:
         assert clean.pop(0)==(name+':').ljust(16)+structure+' {'
         for index,(_,width,_) in enumerate(fields):
-            assert re.fullmatch(r'#[0-9A-F]{'+str(width*2)+'}'+(',' if index+1<len(fields) else ''),clean.pop(0))
+            item = clean.pop(0)
+            if targets:
+                assert item in targets, (name, item)
+            else:
+                assert re.fullmatch(r'#[0-9A-F]{'+str(width*2)+'}'+(',' if index+1<len(fields) else ''),item)
         assert clean.pop(0)=='}'
     assert clean==['assert $ == #'+format(0xDADE+end,'04X'),'endmodule']
+    if targets:
+        # разрешать только начало целой формы, исключая отдельные фазы и числовые адреса
+        lines = (line.partition(';')[0].strip() for line in text.splitlines())
+        text = '\n'.join('#%04X' % targets[line] if line in targets else line for line in lines)
     return parse_records(text,table,0xDADE)
 
 

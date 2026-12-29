@@ -66,7 +66,7 @@ ScrollRows:     CALL Station.SetupGameSettingsText.Entry
                 LD (ScrollState.RenderCall), HL
                 ; установка EndLimit=26 перед вычитанием высоты просмотра и текущего TopRow
                 LD HL, SettingsEditConst.GameLastRow
-                LD (#A235), HL
+                LD (ScrollState.EndLimit), HL
                 ; подготовка отступа 8 и полного TopRow
                 LD A, #08
                 LD HL, #0000

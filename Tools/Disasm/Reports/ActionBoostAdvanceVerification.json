@@ -1,5 +1,6 @@
 {
   "passed": true,
+  "named_operands": 18,
   "total_cases": 69728,
   "paths": {
     "clear_space": 69416,

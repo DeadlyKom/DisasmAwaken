@@ -113,13 +113,23 @@ def inspect():
     assert sha256(disk).hexdigest()==manifest['sha256']
     entries={row['slot']:row for row in manifest['entries']}
     map_bytes=(reports/'SourceMap.json').read_bytes()
-    path='Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin'
-    span=next(row for row in json.loads(map_bytes) if row['path']==path)
-    assert span['slot']==17 and span['offset']==0x9F7F and span['length']==95
+    # Полная область поиска включает открытый байт #FF7F и 94 исходных байта до PolygonScratch.
+    spans=[row for row in json.loads(map_bytes) if row['slot']==17
+           and row['offset']<0x9FDE and row['offset']+row['length']>0x9F7F]
+    assert [(row['offset'],row['length'],row['kind'],row['path']) for row in spans]==[
+        (0x9F7F,1,'unclassified','Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin'),
+        (0x9F80,94,'binary_resource','Source/Action/Resources/InitialVertexDecrementLow.bin')]
+    assert spans[1]['format']=='INITIAL_ACTION_VERTEX_DECREMENT'
+    # Сверка каждого фрагмента по его смещению и всей последовательности с оригинальным TRD.
     position=entries[17]['offset']+0x9F7F
     physical=disk[position:position+95]
-    assert physical==bytes(95)==(ROOT/path).read_bytes()
-    assert sha256(physical).hexdigest()==span['sha256']
+    fragments=[]
+    for span in spans:
+        raw=(ROOT/span['path']).read_bytes()
+        begin=span['offset']-0x9F7F
+        assert raw==physical[begin:begin+span['length']] and sha256(raw).hexdigest()==span['sha256']
+        fragments.append(raw)
+    assert physical==bytes(95)==b''.join(fragments)
     flow_bytes=(reports/'ControlFlow.json').read_bytes();flow=json.loads(flow_bytes)
     target=set(range(0xFF7F,0xFFDE))
     absolute=re.compile(r'LD (?:(A|BC|DE|HL|SP|IX|IY),\(#([0-9A-F]{4})\)|\(#([0-9A-F]{4})\),(A|BC|DE|HL|SP|IX|IY))')
@@ -160,7 +170,7 @@ def inspect():
     face_SP=face_coordinate_SP_domain(flow)
     result=dict(passed=True,source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
-        source_map_sha256=sha256(map_bytes).hexdigest(),resource_path=path,resource_sha256=span['sha256'],
+        source_map_sha256=sha256(map_bytes).hexdigest(),resource_spans=spans,resource_sha256=sha256(physical).hexdigest(),
         slot=17,file_offset=0x9F7F,length=95,loaded_address_interval=[0xFF7F,0xFFDD],
         instructions_physically_checked=checked,absolute_LD_positions_checked=absolute_count,
         absolute_access_overlaps=hits,word_predecessor_and_16bit_wrap_checked=True,

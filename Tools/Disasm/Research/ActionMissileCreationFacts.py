@@ -50,6 +50,7 @@ def name_operands(region,function_address,operation):
         operation=operation.replace('LD HL, #EDA8','LD HL, @ActionMissileCreateConst.ActionSound')
         operation=operation.replace('LD DE, #F248','LD DE, @ActionMissileCreateConst.LostText')
         operation=operation.replace('LD BC, #0190','LD BC, @ActionMissileCreateConst.InitialComp2')
+        operation=operation.replace('LD A, #01','LD A, ActionMissileCreateConst.PlayerLaunch')
         operation=operation.replace('LD A, #0A','LD A, @ActionMissileCreateConst.FallbackParam')
         operation=operation.replace('LD A, #32','LD A, @ActionMissileCreateConst.PreferredParam')
         operation=operation.replace('LD B, #1A','LD B, @ActionMissileCreateConst.PlayerIndex')

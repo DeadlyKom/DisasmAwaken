@@ -36,7 +36,8 @@ SectorCount:    LD B, #00
                 LD D, H
                 LD E, L
                 CALL Action.UnpackResource.Entry
-                ; восстановление порта и CPU-стека из рамки до выбора банка 1.
+                ; адрес порта берётся с прежнего стека, RestoreStack меняет SP уже после чтения BC
+                ; [проверка всех значений слова порта](../../Docs/ArchiveMenuHandoff.md#порты-вне-вызовов-пзу)
                 POP BC
 RestoreStack:   LD SP, #0000
                 LD A, #11

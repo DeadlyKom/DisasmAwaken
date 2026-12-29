@@ -44,7 +44,7 @@
 Entry:          EX DE, HL
                 ; выбор CursorX=0 и CursorY=32 перед списком названий
                 LD HL, TradeTableConst.StartCursor
-                LD (#6320), HL
+                LD (TextWindow.CursorX), HL
                 ; выбор исходного CR-списка товаров и единиц измерения
                 LD HL, TradeTableText.Names
                 ; сохранение полного индекса, выбор названий ниже использует только младший E
@@ -54,7 +54,7 @@ Entry:          EX DE, HL
                 CALL Station.PrintAfterCR.Entry
                 ; возврат Y к первой числовой строке после отдельного прохода названий
                 LD A, TradeTableConst.StartY
-                LD (#6321), A
+                LD (TextWindow.CursorY), A
                 POP HL
                 ; -----------------------------------------
                 ; адреса пар и счётчик начатых строк
@@ -78,7 +78,7 @@ Entry:          EX DE, HL
                 ; -----------------------------------------
                 ; выбор X количества продажи, выполняется даже перед конечным FF
 Row:            LD A, (TextStreamState.Column2X)
-                LD (#6320), A
+                LD (TextWindow.CursorX), A
                 ; проверка целого байта FF до отделения старшего разряда рыночного количества
                 LD A, (DE)
                 INC A
@@ -120,13 +120,13 @@ SaleMark:       LD A, (DE)
 
                 ; выбор фиксированного X=109 для рыночного значка, независимо от Column3X
                 LD A, TradeTableConst.SaleMarkX
-                LD (#6320), A
+                LD (TextWindow.CursorX), A
                 LD A, TradeTableConst.MarkGlyph
                 ; вывод глифа FE, его отказ не проверяется перед ценой
                 CALL Station.DrawGlyph.Entry
                 ; выбор колонки цены продажи
 SalePrice:      LD A, (TextStreamState.Column3X)
-                LD (#6320), A
+                LD (TextWindow.CursorX), A
                 ; чтение полного байта цены, указатель сразу переводится к следующей рыночной паре
                 LD A, (DE)
                 INC DE
@@ -149,7 +149,7 @@ SalePrice:      LD A, (TextStreamState.Column3X)
                 ; -----------------------------------------
                 ; выбор колонки имеющегося количества
 OwnedCount:     LD A, (TextStreamState.Column4X)
-                LD (#6320), A
+                LD (TextWindow.CursorX), A
                 ; выделение семибитового количества до исходной проверки INC, FF здесь превращается в 127
                 LD A, (HL)
                 AND TradeTableConst.QuantityMask
@@ -187,13 +187,13 @@ OwnedMark:      LD A, (HL)
 
                 ; выбор фиксированного X=134 для значка наличия
                 LD A, TradeTableConst.OwnedMarkX
-                LD (#6320), A
+                LD (TextWindow.CursorX), A
                 LD A, TradeTableConst.MarkGlyph
                 ; вывод глифа FE без проверки его статуса
                 CALL Station.DrawGlyph.Entry
                 ; выбор колонки цены имеющегося товара
 OwnedPrice:     LD A, (TextStreamState.Column5X)
-                LD (#6320), A
+                LD (TextWindow.CursorX), A
                 ; чтение полного байта цены, указатель переводится к следующей паре до печати
                 LD C, (HL)
                 LD B, #00
@@ -214,17 +214,17 @@ OwnedPrice:     LD A, (TextStreamState.Column5X)
                 ; принятие следующей строки
                 ; -----------------------------------------
                 ; чтение высоты перед расчётом Y следующей строки
-NextRow:        LD A, (#AEAB)
+NextRow:        LD A, (TextWindow.Height)
                 LD C, A
                 ; расчёт следующего Y с исходным байтовым сложением восьми пикселей
-                LD A, (#6321)
+                LD A, (TextWindow.CursorY)
                 ADD A, ScreenConst.PixelsPerChar
                 ; проверка следующего Y относительно высоты окна
                 CP C
                 RET NC                                                          ; выход, если следующий Y не меньше высоты, текущий CursorY оставить прежним
 
                 ; обновление CursorY только после принятой проверки высоты
-                LD (#6321), A
+                LD (TextWindow.CursorY), A
                 JP Station.DrawTradeNumericColumns.Row
 
                 ; -----------------------------------------

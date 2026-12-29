@@ -46,6 +46,8 @@ Entry:          LD HL, (PreviewSharedSeed.Value.InitialAngle0)
                 LD A, (PreviewSharedSeed.Value.InitialAngle2)
                 LD (PreviewQueueState.AngleThird), A
                 ; чтение старшего байта исходного коэффициента 11
+                ; при [индексе корабля 16](../../Docs/PreviewPrices.md#семь-разделителей-в-командах-d3d) DrawPreviewPrices временно меняет младший байт адреса по #EC35 с #0D на #0A
+                assert $ + 1 == PreviewPricePatch.Coeff11High
                 LD A, (PreviewSceneMatrix.Value.Coeff11+#01)
                 ; проверка запрещённого для семибитного умножителя значения 80
                 CP PreviewQueueBuildConst.CoeffMinBad
@@ -270,6 +272,9 @@ CheckFirst:     CP PreviewQueueBuildConst.FirstHighEnd
                 JP P, D3D.BuildPreviewQueue.ModelPointer                        ; переход, если старший байт не меньше 31, выбрать основной указатель
 
                 ; расчёт смещения соседнего двухбайтового указателя модели
+                ; [при нулевом указателе](../../Docs/PreviewQueueBuild.md#нулевая-модель-после-покупки) первый JR возвращает управление на второй байт ADD
+                ; по #ED34 код #02 выполняется как LD (BC), A при BC=#2FF3, запись в ПЗУ не меняет байт
+                assert $ + 1 == PreviewQueueBuildState.RomLoop
                 ADD A, FPreviewModelPointers.AlternatePtr
                 ; сохранение рабочего смещения с добавкой 2
                 LD (PreviewQueueState.ModelOffset), A
@@ -283,6 +288,7 @@ ModelPointer:   LD H, PreviewQueueBuildConst.ModelPage
                 ; перевод SP на исходный заголовок модели
                 LD SP, HL
                 ; чтение байтового размера и показателя масштаба заголовка
+                ; если SP=0, из ПЗУ приходят C=#F3 и B=#AF, после RES 7 показатель равен 47
                 POP BC
                 ; выделение бита 7 заголовка для выбора ключа очереди
                 ; оба указателя каждой исходной пары каталога ведут к заголовку с нулевым битом 7

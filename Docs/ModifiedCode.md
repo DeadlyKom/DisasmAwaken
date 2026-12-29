@@ -4,6 +4,22 @@
 отдельно доказанные косвенные и межмодульные цели. Они включают сохранение SP, операнды и переключаемые
 ветви. Не перечисляют все косвенные записи и генерируемые области.
 
+При [показе купленного корабля за границей списка](PreviewPrices.md#семь-разделителей-в-командах-d3d)
+найдены семь условных целей в операндах банка 4. В разделе
+conditional_code_writes [отчёта](../Tools/Disasm/Reports/CheckShipTradeLateRow.json)
+зарегистрированы 14 записей с адресами и смещениями в TRD. По #E101
+игра меняет #0D на #0A, по #E10D восстанавливает #0D. Выбор цели
+зависит от числа CR перед выбранной строкой. Изменённые команды
+между этими двумя записями не исполнялись. Проверка требует
+подготовленного момента IM2 и отдельных входов после покупки.
+
+При [возврате из IM2 через начало ПЗУ](PreviewQueueBuild.md#шесть-пар-записей-вместо-вывода-шрифта)
+зафиксированы ещё шесть условных записей в команды D3D. Рисователь
+станции из банка 2 меняет пары по #D1FA, #D2FA и #D3FA банка 4.
+Адреса писателей, исходные команды и физические смещения находятся
+в ship_catalogue.zero_model.conditional_writes того же отчёта.
+Эти записи сохраняются до выхода на #0000.
+
 При [потере границы списка кандидатов](ActionCandidateList.md#поиск-после-потери-маркера)
 адрес писателя ACTION #E9F8 задаёт HL. Для четырёх подготовленных
 кадров с Y=64 в разделе `conditional_code_writes`
@@ -1643,8 +1659,20 @@ UpdateMotionFromControls с 0 на 1 отвергается проверкой. 
 | Station | #CCE3 | #C0F2 | `CALL #C1C0` | [ResetBandMode.asm](../Source/Station/ResetBandMode.asm) |
 | Station | #CCEA | #C13E | `CALL #C1ED` | [ResetBandMode.asm](../Source/Station/ResetBandMode.asm) |
 | Station | #CCEE | #C0F8 | `CALL #C1ED` | [ResetBandMode.asm](../Source/Station/ResetBandMode.asm) |
+| StationBoot | #400F | #9E78 | `LD A,#00` | [InitializeStation.asm](../Source/StationBoot/InitializeStation.asm) |
+| StationBoot | #41B4 | #9CA6 | `LD HL,#F3DE` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
 | StationBoot | #41E6 | #6307 | `LD BC,#02FF` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #41EB | #66CF | `LD D,#00` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #41F0 | #66D1 | `LD A,#00` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #41F5 | #6501 | `LD B,#08` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #41FA | #66CD | `LD E,#01` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #4200 | #6550 | `LD DE,#0000` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #4206 | #64B3 | `LD DE,#0000` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #421A | #6639 | `LD A,#00` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #423B | #65A8 | `LD A,#00` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #423F | #9CAA | `LD A,#00` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
 | StationBoot | #428C | #6304 | `LD DE,#5801` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
+| StationBoot | #42A6 | #9B62 | `CP #00` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
 | StationBoot | #42AC | #6309 | `LD (HL),L` | [StartStation.asm](../Source/StationBoot/StartStation.asm) |
 | Text | #C004 | #C01C | `LD SP,#0000` | [RunMarketScript.asm](../Source/Text/RunMarketScript.asm) |
 | Text | #C009 | #C028 | `LD A,#00` | [RunMarketScript.asm](../Source/Text/RunMarketScript.asm) |
@@ -1862,6 +1890,57 @@ UpdateMotionFromControls с 0 на 1 отвергается проверкой. 
 [ApplyParameterSet](ActionApplyParameters.md) записывает 15 целевых байтов, все они являются доказанными непосредственными операндами. В реестре уточнены физические банки и файловые смещения целей. Поле 01 читается без записи, поле 06 изменяет два операнда. Порядок выбора банка и аппаратная блокировка описаны в [ActionParameterActivation](ActionParameterActivation.md).
 
 [UpdateGlyphIndicators](ControlsGlyphIndicators.md) записывает входной SP в операнд E089 команды LD SP,nn по E088 банка 1. Во время очистки SP направляется в пиксели, затем сохранённый операнд действительно восстанавливает рамку. Проверка охватывает записи операнда, 64 байта очистки и временные возвраты CALL.
+
+## Между загрузчиком и кодом станции
+
+В [16 профилях запуска](StationBootstrap.md#записи-загрузчика-в-операнды-станции)
+проверены 12 межмодульных записей в 15 байтов. Шесть диапазонов
+уже имели других писателей, добавились шесть новых диапазонов и семь
+разных байтов. У всех 12 писателей источник лежит в копии загрузчика
+по #4000. В диапазоне #6322..#7F8B нужен адрес уже перенесённого ядра.
+Верхние 16 Кбайт в этот набор не входят.
+
+## Запись слова на границе команд
+
+В основной таблице показана команда, в которую попадает **первый** байт.
+У 18 записей по 14 адресам второй байт попадает в следующую инструкцию.
+Здесь исходные байты даны в порядке возрастания адресов.
+
+| Приёмник | Адрес | До записи | Что меняется |
+| --- | --- | --- | --- |
+| [Смена вида](../Source/Action/UpdateMotionFromControls.asm) | #6E75, #6E88, #6E9B | 00 00 | [Два варианта](../Source/Action/ToggleViewDirection.asm) каждой пары выбирают NOP NOP или ED 44, то есть NEG |
+| [Коэффициенты матрицы](../Source/Action/ComposeRenderMatrix.asm) | #CB54, #CB8B, #CB6F, #CBD8, #CBBC, #CBEE | 00 CB | [Обмен](../Source/Action/SwapCodePatchWords.asm) захватывает операнд LD A,n и префикс SRA A. Оба слова содержат CB, поэтому при обмене исходных пар сдвиг сохраняется |
+| [Граница заливки](../Source/Controls/PrepareInteriorSpan.asm) | #D600 | 00 30 | Запись #3880 выбирает CP #80 и JR C, запись #308C даёт CP #8C и JR NC. Смещение перехода по #D602 сохраняется |
+| [Чередование строк](../Source/Intro/ScatterTextureToScreen.asm) | #6839 | 00 00 | По #67FF второй NOP может стать INC D |
+| [Рисование знака](../Source/Station/DrawGlyph.asm) | #AED6 | 48 26 | [Пропуск строки](../Source/Station/SkipJustifyRow.asm) дописывает адрес JP с началом по #AED5, затем возвращает LD C,B и код LD H,n |
+| [Левая граница](../Source/Station/DrawSpanRow.asm) | #C17C | 72 2C | По #BF51 восстанавливаются запись D и шаг L. При уходе за левый край #BF67 и #BF6A по одному заменяют их на NOP |
+| [Загрузчик](../Source/StationBoot/RelocateBootstrap.asm) | #6309 | 75 ED | LD (HL),L и префикс LDIR после их исполнения занимают два байта указателя SecondaryPointState.Cursor |
+
+В последней строке [StartStation](../Source/StationBoot/StartStation.asm)
+исполняется из копии в банке 5. До #9A59 [модель с ROM](../Tools/Disasm/Research/CheckStationRelayOrigin.py)
+зафиксировала одну выборку #75 по #6309 и 767 выборок #ED по #630A
+при очистке атрибутов. После этого #42AC записал #3D и #99. Байты
+#6309..#630B стали 3D 99 B0. Повторной выборки прежней команды до
+указанной границы нет. [События переноса](../Tools/Disasm/Reports/StationRelayOriginVerification.json).
+
+[Статическая сверка](../Tools/Disasm/VerifySources.py) берёт из реестра
+смещение команды внутри конкретного файла. Для 1 626 прямых записей
+проверены именованный адрес, ширина регистра и байты назначения в команде.
+Для 13 связей через HL проверены инструкции и перечни известных целей.
+У каждой записи на границе дополнительно сверены следующий адрес, банк
+и два исходных байта. [Итог](../Tools/Disasm/Reports/SourceVerification.json)
+включает 955 физических диапазонов и 1 218 разных байтов. Повторные
+записи по одним адресам учитываются один раз в числе байтов. Полнота
+списка косвенных обращений и выполнение всех записей в игре этим не доказаны.
+
+## Изменяемые переходы проекции ACTION
+
+Записи #D5DB, #D5DE и #D5E1 обновляют смещения JR в банке 0. В подготовленных
+кадрах чтение модели по нечётному индексу позволяет попасть на
+[второй байт SLL L](ActionArchivedFileEnd.md#уменьшение-байтов-через-второй-байт-sll-l)
+либо на [RET с рабочим SP](ActionArchivedFileEnd.md#переход-через-стек-вершин).
+Опкоды переходов остаются #18. Сами три последовательности CB 35 и RET
+не изменяются. У них появляются дополнительные пути входа.
 
 ## Полные слова обмена AD1D
 

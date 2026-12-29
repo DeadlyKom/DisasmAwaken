@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+  "source_map_sha256": "e7c2ba6275d213e40bff96161fc2ca4b84568bb34fbabfca114f1ae9183d875a",
   "ranges": [
     {
       "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
@@ -439,15 +439,15 @@
       "accesses_under_verified_flag_invariant": 0
     },
     {
-      "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+      "path": "Source/Resources/17_ACTION/Unclassified9F7F_9F80.bin",
       "offset": 40831,
-      "length": 95,
+      "length": 1,
       "conservative_candidates": [],
       "accesses_under_verified_flag_invariant": 0
     }
   ],
   "range_count": 41,
-  "bytes_checked": 1871,
+  "bytes_checked": 1777,
   "conservative_distinct_candidate_addresses": [
     64080,
     64816,

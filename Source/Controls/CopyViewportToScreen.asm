@@ -30,16 +30,17 @@
 Entry:          LD HL, #400F
                 ; передача экранного адреса в альтернативный HL и выбор линейного источника
                 EXX
-                LD HL, #8000
+                ; [использование последнего слова при выводе шума](../../Docs/ActionNoiseExit.md#связь-байтов-растра-с-обращениями-пзу)
+                LD HL, FlightViewport.Base
                 ; выбор восьми 256-байтовых страниц для экранных строк 0..63
-                LD A, #08
+                LD A, FlightViewport.UpperPages
                 CALL Controls.CopyScreenRows.Entry
                 ; обновление только H экранного адреса, L=0F после восьми страниц сохраняется
                 EXX
                 LD H, #48
                 EXX
                 ; выбор ещё четырёх страниц для строк 64..95 перед физическим продолжением
-                LD A, #04
+                LD A, FlightViewport.LowerPages
                 ; JP Controls.CopyScreenRows.Entry, продолжение в CopyScreenRows.asm
 
                 endmodule

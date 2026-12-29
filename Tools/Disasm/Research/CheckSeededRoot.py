@@ -92,9 +92,12 @@ def main():
   if number>>8:
    assert (r[16],r[17])==(source[0x2C00+(number>>8)],0xA8 if source[0x2B00+(number>>8)]==255 else 0xA9)
   else:assert r[16:18]==initial[16:18]
+  expected_a = math.isqrt(number) if number < 0xE900 else 261-math.isqrt(number & 0xFF00)
+  assert r[A]==expected_a, (number, r[A], expected_a)
   if r[A]!=math.isqrt(number):mismatches.append(number)
  assert initial_r_values==set(range(256)) and min(costs)==8 and max(costs)==80
- report=dict(passed=True,cases=65536,method='original_seeded_root_against_actual_table_recurrence_and_integer_sqrt',
+ assert mismatches==list(range(0xE900,0x10000))
+ report=dict(passed=True,cases=65536,upper_result_261_minus_root_of_high_word_checked=5888,method='original_seeded_root_against_actual_table_recurrence_and_integer_sqrt',
   integer_sqrt_mismatches=len(mismatches),first_mismatch=mismatches[0] if mismatches else None,
   last_mismatch=mismatches[-1] if mismatches else None,
   mismatch_high_bytes=sorted({n>>8 for n in mismatches}),

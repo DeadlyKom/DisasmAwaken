@@ -28,9 +28,9 @@ Entry:          LD A, (ArchiveStartData.Page.NextVisible)
                 LD (ArchiveStartData.Page.NextVisible), A
 
                 ; проверка Enter перед рисованием
-                LD BC, #BFFE
+                LD BC, KeyboardConst.RowEnterH
                 IN A, (C)
-                BIT 0, A
+                BIT KeyBit.KeyEnter, A
                 JP Z, ArchiveStart.LoadEngine.Entry                             ; переход, если нажат Enter, передать управление загрузчику ENGINE
 
                 ; продвижение фазы фона по трём слоям

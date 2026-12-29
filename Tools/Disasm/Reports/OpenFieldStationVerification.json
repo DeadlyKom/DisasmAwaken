@@ -3,15 +3,14 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_sha256": "3da441a7a85da7df21c4065918bee5f3497739da647bba77a1cd1eb00ee0b1ee",
   "route_sha256": "245a60c2ae28d98c0ac4cb03d182ced33ef2b3b3820f17b29d62cae819bc7eb2",
-  "selection_sha256": "ef51a072f9bf9c927e44cbe762539e3e97c63737d58724f282f805dbee03d9d3",
+  "selection_sha256": "4e497795e143bee2bd3f1523b8096b4d56290162088ae5745bff49de0fa91d84",
   "bytes_by_bank": {
     "0": 46,
-    "2": 77,
-    "1": 96
+    "2": 77
   },
   "controls": {
-    "operations": 2384,
-    "wrong_pages": 1320,
+    "operations": 1616,
+    "wrong_pages": 744,
     "read_and_same_value_write": true,
     "pages": [
       0,
@@ -25,12 +24,10 @@
   "attempt_at_capacity": true,
   "layout_matches_route_monitor": true,
   "other_upper_pages": {
-    "7": 7482,
-    "0": 10,
-    "1": 2549,
-    "3": 2
+    "7": 3354,
+    "1": 2549
   },
-  "all_fields_in_inventory": 80,
+  "all_fields_in_inventory": 76,
   "interrupts": true,
   "unobserved_proves_unused": false,
   "field_role_implied_by_address": false,
@@ -603,36 +600,6 @@
       }
     },
     {
-      "name": "FMapMarkerPhase.UnknownTail0",
-      "bytes": 48,
-      "different_at_start": 0,
-      "read": {
-        "count": 0,
-        "sites": [],
-        "distinct_bytes": 0
-      },
-      "write": {
-        "count": 0,
-        "sites": [],
-        "distinct_bytes": 0
-      }
-    },
-    {
-      "name": "FMapMarkerPhase.UnknownTail1",
-      "bytes": 48,
-      "different_at_start": 0,
-      "read": {
-        "count": 0,
-        "sites": [],
-        "distinct_bytes": 0
-      },
-      "write": {
-        "count": 0,
-        "sites": [],
-        "distinct_bytes": 0
-      }
-    },
-    {
       "name": "FMissionOfferState.UnknownWord04",
       "bytes": 2,
       "different_at_start": 0,
@@ -740,5 +707,5 @@
   ],
   "read_fields": 10,
   "written_fields": 1,
-  "untouched_fields": 24
+  "untouched_fields": 22
 }

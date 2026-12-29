@@ -31,7 +31,7 @@ Entry:          LD L, A
                 ADD HL, HL
                 ADD HL, HL
                 ; расчёт полного адреса выбранной строки без чтения её указателей
-                LD DE, #F000
+                LD DE, IntroLookupConst.PointerRows
                 ADD HL, DE
                 ; обновление двух существующих байтов операнда будущего LD HL, nn
                 LD (IntroScaleState.PointerRow), HL

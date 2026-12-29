@@ -66,6 +66,8 @@ Entry:          LD BC, (PreviewTransformState.ResultThird)
 
                 ; чтение второго ключа существующей головы
 .HeadSecond     LD L, (IX+FPreviewQueueNode.SecondInput)
+                ; при [индексе корабля 17](../../Docs/PreviewPrices.md#семь-разделителей-в-командах-d3d) DrawPreviewPrices временно меняет смещение по #EE54 с #0D на #0A
+                assert $ + 2 == PreviewPricePatch.HeadKeyHigh
                 LD H, (IX+FPreviewQueueNode.SecondInput+#01)
                 ; расчёт обёрнутой разности второго ключа головы и нового узла
                 SBC HL, DE
@@ -100,6 +102,8 @@ Entry:          LD BC, (PreviewTransformState.ResultThird)
 
                 ; чтение второго ключа следующего существующего узла
 .NextSecond     LD L, (IY+FPreviewQueueNode.SecondInput)
+                ; при [индексе корабля 18](../../Docs/PreviewPrices.md#семь-разделителей-в-командах-d3d) DrawPreviewPrices временно меняет смещение по #EE86 с #0D на #0A
+                assert $ + 2 == PreviewPricePatch.NextKeyHigh
                 LD H, (IY+FPreviewQueueNode.SecondInput+#01)
                 ; расчёт обёрнутой разности второго ключа следующего и нового узлов
                 SBC HL, DE

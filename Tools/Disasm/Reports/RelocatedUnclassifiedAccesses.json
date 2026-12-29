@@ -1,16 +1,16 @@
 {
   "passed": true,
-  "source_map_sha256": "1fc6783f975a5b59d9e3f7f33f8b82e1cb6a0c8de117a73eade65b974448a7bd",
+  "source_map_sha256": "7738825355dae655735def591920bf990a39fcec9c09e611b1187ada78027998",
   "profiles": {
     "station": {
       "frame_entries": 8,
-      "watched_addresses": 1448,
+      "watched_addresses": 1398,
       "first": [],
       "accesses": []
     },
     "flight": {
       "frame_entries": 65,
-      "watched_addresses": 1871,
+      "watched_addresses": 1777,
       "first": [],
       "accesses": []
     }

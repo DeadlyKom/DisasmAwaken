@@ -1,7 +1,9 @@
                 module Action
                 module UpdateBodyMotion
+                ; [перекрытие 512 байтов при обходе широких векторов](../../Docs/ActionNewsOrdersAndJumpCost.md#обход-перенесённого-состояния)
                 ; физические поля [локальный контекст](../../Docs/ActionLocalContextPhysicalData.md)
                 ; документация [алгоритм и проверка](../../Docs/ActionWideMotionPrefix.md)
+                ; условный путь [от движения четырнадцатого вектора до записи загрузки](../../Docs/ActionTransferredPlayerFields.md#загрузка-после-изменения-индекса-скиммера)
                 ; документация [сравнение завершающей ветви с SP.C](../../Docs/ActionArchivedBodyContext.md)
                 ; -----------------------------------------
                 ; фазовое обновление рабочего вектора, запросов панели и широких целей
@@ -142,9 +144,10 @@ SubtractMotion: LD HL, (ActionStarPosition.Value.Component0.LowWord)
                 RET Z                                                           ; выход, если байт блокировки равен #FF
 
                 ; вращение фазы пополнения и проверка её младшего бита.
+                assert $ + 1 == ActionBodyMotionState.RefuelPhase
                 LD A, #80
                 RRCA
-                LD (#683C), A
+                LD (ActionBodyMotionState.RefuelPhase), A
                 JP NC, Action.UpdateBodyMotion.MoveWideList                     ; переход, если прежний младший бит фазы пополнения равен нулю
 
                 ; выбор байта и проверка кандидата счётчика относительно лимита.
@@ -160,7 +163,7 @@ SubtractMotion: LD HL, (ActionStarPosition.Value.Component0.LowWord)
                 LD (ActionFlightTonnage.Value.Used), DE
                 LD (HL), C
 .RequestGauge   LD A, #01
-                LD (#665C), A
+                LD (ActionPanelGaugesState.SecondRequest), A
                 JP Action.UpdateBodyMotion.MoveWideList
 
                 ; сброс температуры с запросом перерисовки.
@@ -195,6 +198,11 @@ SubtractMotion: LD HL, (ActionStarPosition.Value.Component0.LowWord)
                 ; проверка длины списка, после переноса ядра она нулевая, BuildParameterTables задаёт от 0 до 6 векторов.
                 ; при шести записях последняя компонента заканчивается в #9B6E, сам цикл длину не ограничивает.
                 ; [источники длины и границы записи](../../Docs/ActionWideMotionPrefix.md#перенос-ядра-и-границы-записей-в-счётчик)
+                ; при длине от 24 X и Y записи 23 меняют награду, от 45 глубина записи 44 меняет маску Right
+                ; [границы в перенесённом состоянии](../../Docs/MissionOffer.md#изменение-награды-и-выбор-кнопки-после-полёта)
+                ; [при длине 44 Y43 изменяет код за последним ключом карты и настройку мыши](../../Docs/AuxiliaryMapPoints.md#одиннадцатый-ключ-после-движения-и-стыковки)
+                ; при 128 записях вектор 125 может сменить StateCode станции с #09 на #08, вектор 126 задаёт номер цели
+                ; [от поворота до освобождения станции](../../Docs/ActionObjectStateDispatch.md#от-поворота-до-освобождения-станции)
                 assert $ + 1 == ControlsParameterTablesState.SeedIndex
 MoveWideList:   LD A, #00
                 OR A
@@ -295,7 +303,7 @@ MoveWideList:   LD A, #00
                 SBC HL, BC
                 LD (IY + FActionWideVector.Component2.Byte2), L
                 LD (IY + FActionWideVector.Component2.Byte3), H
-                LD BC, #000C
+                LD BC, FActionWideVector
                 ADD IY, BC
                 EX AF, AF'
                 DEC A
@@ -328,7 +336,7 @@ MoveWideList:   LD A, #00
                 LD (ActionPanelGaugesState.FifthRequest), A
                 XOR A
                 LD (ActionPanelGaugesState.PlanetProximity), A
-.CompareIndex   LD A, (#9BC5)
+.CompareIndex   LD A, (ActionParameterSeeds.Value.StepControl)
                 CP E
                 RET
 

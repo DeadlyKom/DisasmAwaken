@@ -107,10 +107,14 @@ def compare_unknown_ranges(action, space, demo, space_length, demo_length, known
                          both_old_logical_bytes=len(old_space), old_bytes_equal=sum(a == b for a, b in zip(old_space, old_demo)),
                          matched_old_code_spans={name: max(0, min(end, upper - ORIGIN) - max(start, lower - ORIGIN))
                                                  for name, (lower, upper) in known_spans.items()}))
-    assert len(rows) == 41 and sum(row['length'] for row in rows) == 1871
+    assert len(rows) == 41 and sum(row['length'] for row in rows) == 1777
+    # #FF7F завершает открытые диапазоны. От #FF80 отдельные ресурсы и рабочее слово.
+    assert max(row['file_offset'] + row['length'] for row in rows) == 0x9F80
+    assert any(row['file_offset'] == 0x9F7F and row['length'] == 1 for row in rows)
     totals = {name: {key: sum(row[name][key] for row in rows) for key in ('logical_bytes', 'nonzero_bytes')}
               for name in ('space', 'awaken_d')}
-    assert totals['space']['nonzero_bytes'] == 1578
+    assert totals['space'] == dict(logical_bytes=1662, nonzero_bytes=1578)
+    assert totals['awaken_d'] == dict(logical_bytes=1777, nonzero_bytes=1704)
     return dict(source_map_sha256=sha256(source_map).hexdigest(), ranges=rows, old_file_totals=totals,
                 both_old_logical_bytes=sum(row['both_old_logical_bytes'] for row in rows),
                 old_bytes_equal=sum(row['old_bytes_equal'] for row in rows),

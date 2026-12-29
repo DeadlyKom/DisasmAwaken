@@ -12,12 +12,12 @@ import CheckStationTradeSavedTailMouse as trading
 
 
 LIST_HEAD = 0xF3DE
-OPEN_TAIL = 0xFA58
+OPEN_TAIL = 0xFA8A
 
 
 def inspect():
     original = payload(4)
-    raw_tail = (ROOT / 'Source/Resources/04_STATIONF/Unclassified9A58_A000.bin').read_bytes()
+    raw_tail = (ROOT / 'Source/Resources/04_STATIONF/Unclassified9A8A_A000.bin').read_bytes()
     assert original[OPEN_TAIL - 0x6000:] == raw_tail == bytes(0x10000 - OPEN_TAIL)
     watched = dict.fromkeys(range(LIST_HEAD, 0x10000), 0)
     controls = {}

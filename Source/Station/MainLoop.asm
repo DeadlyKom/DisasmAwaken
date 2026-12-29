@@ -77,7 +77,7 @@ Frame:          LD A, #00
                 ; вызов текущего HoverCallback с подготовленным IX, исходная цель не постоянна
                 CALL Station.EmptyCallback.Entry
                 ; сброс HoverCallback на пустой обработчик после его возможного однократного исполнения
-                LD HL, #9A58
+                LD HL, Station.EmptyCallback.Entry
                 LD (InterfaceState.HoverCallback), HL
                 ; проверка накопленного импульса обновления BCD-счётчика от ISR
 CheckPulse:     LD A, #00

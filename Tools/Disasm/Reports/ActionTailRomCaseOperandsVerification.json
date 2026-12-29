@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "candidate_inventory_sha256": "a5d30091e7ce029c085bb0c2361820385973903a80c602b210efcb3809149aa3",
+  "candidate_inventory_sha256": "7ce6824a5747b361a57117e847b3f283e47740cbd69de7c430c8d13811242a79",
   "pairs": [
     {
       "keyboard_flag_address": 64033,

@@ -48,13 +48,11 @@ def inputs():
     assert inventory['functions_sha256'] == hashes['Functions']
     assert domains['inventory_sha256'] == hashes['PreviewReadSitesInspection']
 
-    # Между двумя редакциями появились только две записи ActionBoot в операнды UpdateFrame.
-    delta = {(0x434C, 0xAA9A), (0x4351, 0xA8BC)}
-    additions = [p for p in modified if p['region'] == 'ActionBoot' and (p['writer'], p['target']) in delta]
-    assert len(additions) == 2 and {(p['writer'], p['target']) for p in additions} == delta
-    assert all((p['target_region'], p['target_slot'], p['target_bank'], p['size']) == ('Action', 17, 2, 1)
-               for p in additions)
-    earlier = [p for p in modified if p not in additions]
+    # Историческая проверка D3D не затрагивает фиксированные окна станции и ACTION.
+    from CheckModifiedCodePaths import before_boot_writers
+    earlier = before_boot_writers(modified)
+    delta = {(p['writer'], p['target']) for p in modified if p not in earlier}
+    assert len(delta) == 14
     legacy = digest((json.dumps(earlier, ensure_ascii=False, indent=2)+'\n').replace('\n', '\r\n').encode())
     assert legacy == inventory['modified_code_sha256']
     for group in (domains['dependency_report_sha256'], modes['reused_writer_proofs'],

@@ -43,46 +43,50 @@
                 ;   [загрузка с восстановлением подготовленного контекста](../../Docs/ActionNewsOrdersAndJumpCost.md#от-файлового-запроса-до-восстановления-контекста)
                 ; -----------------------------------------
                 ; выбор банка 3 с уже загруженным проигрывателем MUZ1
-Entry:          LD A, #13
+Entry:          LD A, StationIrqConst.MusicPage
                 CALL Station.SelectRamBank.Entry
                 ; повторная полная инициализация музыки и обнуление AY, это не кадровый вход
                 CALL Music.Initialize.Entry
                 ; возврат банка 0 перед обращением к диску
-                LD A, #10
+                LD A, StationIrqConst.StationPage
                 CALL Station.SelectRamBank.Entry
                 ; выбор теневого экрана прямым OUT, тень сохраняет (входная CurrentPage AND F8) OR 10
-                LD A, #18
-                LD BC, #7FFD
+                LD A, StationExitConst.ShadowPage
+                LD BC, Hardware.PagingPort
                 OUT (C), A
                 ; подготовка адресов и длины, исходник не выполняет по ним LDIR
-                LD HL, #5000
-                LD DE, #5001
-                LD BC, #02FF
+                ; проверка места, куда из прежнего #8181 попали операнд HL и код следующей команды
+                ; [два переноса до вылета](../../Docs/StationExit.md#как-код-вылета-переживает-установку-im-2)
+                assert $ + 1 == StationExitConst.PixelOperand
+                LD HL, StationExitConst.LowerPixels
+                LD DE, StationExitConst.LowerPixels + 1
+                LD BC, StationExitConst.UnusedCount
                 ; запись только одного нулевого байта по 5000, остальная область не очищается
                 LD (HL), L
                 ; восстановление указателя системных переменных ROM для вызова TR-DOS
-                LD IY, #5C3A
+                LD IY, LoaderConst.SystemIY
                 ; копирование девяти байтов имени и типа ACTION из перенесённой записи
                 LD HL, ActionFileName.Entry
-                LD DE, #5CDD
+                LD DE, TrDosState.Descriptor
                 LD BC, FTrDosFileKey
                 LDIR
                 ; выбор исходного режима A=0 для файлового запроса
                 XOR A
                 ; обнуление системного байта TR-DOS 5CF9 перед запросом
-                LD (#5CF9), A
+                ; [ветвь чтения CODE](../../Docs/ActionNewsOrdersAndJumpCost.md#режим-чтения-code)
+                LD (TrDosState.LoadMode), A
                 ; выбор файловой функции 0E, адрес загрузки задаёт фактический договор TR-DOS
-                LD C, #0E
+                LD C, TrDos.LoadFile
                 CALL TrDos.Dispatch
                 ; запрет прерываний после возврата DOS, явной проверки ошибки нет
 AfterLoad:      DI
                 ; копирование сохранённых 512 байтов контекста в состояние загруженного ACTION
-                LD HL, #4000
-                LD DE, #9BBD
-                LD BC, #0200
+                LD HL, ScreenUpdateConst.BaseScreen
+                LD DE, ActionFlightCounter.Value
+                LD BC, BootstrapMoveConst.StateBytes
                 LDIR
                 ; замена стека исходным значением для входа загрузчика ACTION
-                LD SP, #6000
+                LD SP, ActionBoot.RelocateBootstrap.Entry
                 JP ActionBoot.RelocateBootstrap.Entry
 
                 endmodule

@@ -1,0 +1,291 @@
+{
+  "passed": true,
+  "source_sha256": "7742df777bfd9df0230d5e0a3ff6df1658b98c414c965aa5d8c5baffc95e4554",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ROM_sha256": {
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+    "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+  },
+  "loaded_source": 32448,
+  "destination": 16896,
+  "relocated_prefix": 204,
+  "residual_bytes": 52,
+  "parts": [
+    {
+      "path": "Source/StationExit/LoadAction.asm",
+      "disk_offset": 94060,
+      "source_offset": 8556,
+      "original_entry": 16896,
+      "first_byte_in_file": 0,
+      "destination": 16896,
+      "length": 72
+    },
+    {
+      "path": "Source/StationExit/Data/ActionFileName.asm",
+      "disk_offset": 94132,
+      "source_offset": 8628,
+      "original_entry": 16968,
+      "first_byte_in_file": 0,
+      "destination": 16968,
+      "length": 9
+    },
+    {
+      "path": "Source/Station/DrawLaunchButton.asm",
+      "disk_offset": 94141,
+      "source_offset": 8637,
+      "original_entry": 32529,
+      "first_byte_in_file": 0,
+      "destination": 16977,
+      "length": 6
+    },
+    {
+      "path": "Source/Station/HandleStatusPanelAction.asm",
+      "disk_offset": 94147,
+      "source_offset": 8643,
+      "original_entry": 32535,
+      "first_byte_in_file": 0,
+      "destination": 16983,
+      "length": 25
+    },
+    {
+      "path": "Source/Station/ResumeActionPointer.asm",
+      "disk_offset": 94172,
+      "source_offset": 8668,
+      "original_entry": 32560,
+      "first_byte_in_file": 0,
+      "destination": 17008,
+      "length": 3
+    },
+    {
+      "path": "Source/Station/RestoreActionAF.asm",
+      "disk_offset": 94175,
+      "source_offset": 8671,
+      "original_entry": 32563,
+      "first_byte_in_file": 0,
+      "destination": 17011,
+      "length": 2
+    },
+    {
+      "path": "Source/Station/DrawPlayerStatus.asm",
+      "disk_offset": 94177,
+      "source_offset": 8673,
+      "original_entry": 32565,
+      "first_byte_in_file": 0,
+      "destination": 17013,
+      "length": 87
+    },
+    {
+      "path": "Source/Station/CenterContractMap.asm",
+      "disk_offset": 93580,
+      "source_offset": 8076,
+      "original_entry": 31942,
+      "first_byte_in_file": 26,
+      "destination": 17100,
+      "length": 24
+    },
+    {
+      "path": "Source/Station/DrawContractButton.asm",
+      "disk_offset": 93604,
+      "source_offset": 8100,
+      "original_entry": 31992,
+      "first_byte_in_file": 0,
+      "destination": 17124,
+      "length": 6
+    },
+    {
+      "path": "Source/Station/HandleCurrentMapCenter.asm",
+      "disk_offset": 93610,
+      "source_offset": 8106,
+      "original_entry": 31998,
+      "first_byte_in_file": 0,
+      "destination": 17130,
+      "length": 10
+    },
+    {
+      "path": "Source/Station/CenterCurrentMapPoint.asm",
+      "disk_offset": 93620,
+      "source_offset": 8116,
+      "original_entry": 32008,
+      "first_byte_in_file": 0,
+      "destination": 17140,
+      "length": 12
+    }
+  ],
+  "trdos_calls_substituted": false,
+  "all_departures_verified": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "im2_copy": {
+    "cursor_reads": 768,
+    "cursor_writes": [
+      [
+        "write",
+        17068,
+        25353,
+        61
+      ],
+      [
+        "write",
+        17068,
+        25354,
+        153
+      ]
+    ],
+    "before_jump": "005011",
+    "vector_source_end": 33024,
+    "vector_copy_start": 32084,
+    "vector_copy_end": 32340,
+    "accesses": 782,
+    "initialized_words": [
+      [
+        32154,
+        4
+      ],
+      [
+        32182,
+        5
+      ],
+      [
+        32226,
+        6
+      ],
+      [
+        32282,
+        7
+      ],
+      [
+        32084,
+        16
+      ],
+      [
+        32120,
+        35
+      ]
+    ],
+    "selected": [
+      [
+        16393,
+        32469,
+        "r",
+        1
+      ],
+      [
+        16393,
+        32470,
+        "r",
+        5
+      ],
+      [
+        16393,
+        32471,
+        "r",
+        0
+      ],
+      [
+        16393,
+        33023,
+        "r",
+        195
+      ],
+      [
+        16393,
+        33024,
+        "r",
+        86
+      ],
+      [
+        16393,
+        33153,
+        "r",
+        0
+      ],
+      [
+        16393,
+        32469,
+        "w",
+        0
+      ],
+      [
+        16393,
+        33154,
+        "r",
+        80
+      ],
+      [
+        16393,
+        32470,
+        "w",
+        80
+      ],
+      [
+        16393,
+        33155,
+        "r",
+        17
+      ],
+      [
+        16393,
+        32471,
+        "w",
+        17
+      ],
+      [
+        16804,
+        33023,
+        "w",
+        129
+      ],
+      [
+        16804,
+        33023,
+        "r",
+        129
+      ],
+      [
+        16804,
+        33024,
+        "w",
+        129
+      ],
+      [
+        16809,
+        33153,
+        "w",
+        195
+      ],
+      [
+        16812,
+        33154,
+        "w",
+        234
+      ],
+      [
+        16815,
+        33155,
+        "w",
+        154
+      ]
+    ],
+    "access_sha256": "e17414152d43222ef6d28ecbf94cb2c864f778852fa2ee5f1444739980f35816"
+  },
+  "button": [
+    12,
+    180
+  ],
+  "station_entries": [
+    32346,
+    16896
+  ],
+  "stack_at_action_boot": 24576,
+  "changed_destination": 16978,
+  "item": 8,
+  "position_of_unpatched_copy": 17125,
+  "im2_addresses_checked": 256,
+  "relay_read_limit": 16976,
+  "unused_suffix_in_this_run": 175,
+  "context_accesses": {
+    "0x6026": 512,
+    "0x6040": 256
+  },
+  "station_page_sha256": "1f40caa5daf89136e8136c03cffff05649f2dbe47e67b817941f69cca69905fd"
+}

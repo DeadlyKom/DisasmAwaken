@@ -1,21 +1,21 @@
 {
   "method": "static_source_audit_without_assembly",
   "documentation_link_targets": {
-    "files_checked": 3211,
-    "local_links_checked": 25759,
+    "files_checked": 3222,
+    "local_links_checked": 26664,
     "external_links_skipped": 44,
     "errors": [],
     "anchors_checked": true,
-    "markdown_anchor_links_checked": 2356,
-    "non_markdown_anchor_links_skipped": 0,
+    "markdown_anchor_links_checked": 2644,
+    "non_markdown_anchor_links_skipped": 9,
     "anchor_scope": "project_ATX_headings_with_duplicate_suffixes_and_explicit_HTML_ids_names",
     "scope": "included_asm_inc_and_all_Docs_markdown_simple_inline_links"
   },
   "function_detail_files_checked_for_stale_unknown": 20,
   "relative_build_paths": {
     "include_operands": {
-      "include": 2455,
-      "incbin": 560
+      "include": 2466,
+      "incbin": 707
     },
     "inputs": [
       "Builder/Main.asm",
@@ -43,7 +43,7 @@
     "dynamic_lua_executed": false
   },
   "modified_code_path_errors": [],
-  "modified_code_physical_target_ranges": 1627,
+  "modified_code_physical_target_ranges": 1639,
   "unregistered_object_state_callbacks": [],
   "unregistered_object_state_callback_count": 0,
   "registered_object_state_callbacks": 22,
@@ -67,15 +67,15 @@
     "initialized_frame_probes": 7,
     "all_runtime_clip_states_proved": false
   },
-  "included_text_files": 2456,
-  "included_binary_files": 540,
+  "included_text_files": 2467,
+  "included_binary_files": 539,
   "registered_functions": 1442,
   "unlinked_functions": [],
   "missing_includes_or_resources": [],
   "missing_include_order": [],
-  "global_definitions": 74881,
-  "global_references": 18451,
-  "global_symbol_prefix_lines_checked": 242683,
+  "global_definitions": 75426,
+  "global_references": 20623,
+  "global_symbol_prefix_lines_checked": 244049,
   "local_label_declarations_checked": 1435,
   "local_label_references_checked": 1597,
   "unresolved_global_references": [],
@@ -84,7 +84,9 @@
   "source_files_outside_graph": [
     "Source/D3D/Resources/InitialPreviewContour.bin",
     "Source/Resources/39_BAR/SectorTail.bin",
-    "Source/Station/Resources/LegacyMissionReturnPair.bin"
+    "Source/Station/Resources/LegacyMissionReturnPair.bin",
+    "Source/Station/Resources/LoadSlotLabels.bin",
+    "Source/Station/Resources/SaveSlotLabels.bin"
   ],
   "unknown_fragments": 0,
   "unknown_contract_fragments": 0,
@@ -224,7 +226,7 @@
   "pending_by_region": {},
   "potential_continuations": 168,
   "ordered_fragments": 302,
-  "python_scripts_parsed": 3251,
+  "python_scripts_parsed": 3292,
   "python_duplicate_literal_keys": [],
   "totals": {},
   "numeric_control_contexts": [],
@@ -245,14 +247,14 @@
     "native_execution": false
   },
   "conditional_branch_comment_prefixes_checked": 4714,
-  "right_comment_columns_checked": 59466,
-  "comment_separator_spacing_checked": 135653,
-  "comment_delimiters_checked": 135653,
-  "flag_comment_openings_checked": 33,
-  "comment_case_checked": 135653,
+  "right_comment_columns_checked": 59946,
+  "comment_separator_spacing_checked": 136458,
+  "comment_delimiters_checked": 136458,
+  "flag_comment_openings_checked": 34,
+  "comment_case_checked": 136458,
   "leading_contract_register_lists_checked": 3017,
   "allocation_layout_files_checked": 45,
-  "physical_primitive_structure_fields_alignment_checked": 1590,
+  "physical_primitive_structure_fields_alignment_checked": 1591,
   "structure_fields_with_unresolved_annotations": [
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
@@ -267,7 +269,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 65,
+      "line": 66,
       "structure": "FActionRecord",
       "field": "Unknown11",
       "comment": "таймер State07, порог State02/10, происхождение ракеты и уведомления State08, количество подбора класса 13",
@@ -278,10 +280,10 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 88,
+      "line": 89,
       "structure": "FActionRecord",
       "field": "ReuseByte",
-      "comment": "FF задаёт однократный пропуск поиска, в отдельных контекстах биты 1..0 задают счётчик, бит 2 запрос детей, бит 3 выбирает EffectReserve ракеты, бит 4 допуск эффекта, отдельные роли битов 7..5 не установлены",
+      "comment": "FF задаёт однократный пропуск поиска, в отдельных контекстах биты 1..0 задают счётчик, бит 2 запрещает повторный запрос детей и для класса 8 создание груза в State05, бит 3 выбирает EffectReserve ракеты, бит 4 допуск эффекта, отдельные роли битов 7..5 не установлены",
       "reasons": [
         "unresolved_comment"
       ],
@@ -289,7 +291,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 116,
+      "line": 118,
       "structure": "FActionRecord",
       "field": "Unknown27",
       "comment": "при широком наложении разряды 7..0 координаты, самостоятельная роль хвоста не установлена",
@@ -301,7 +303,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 117,
+      "line": 119,
       "structure": "FActionRecord",
       "field": "Unknown28",
       "comment": "при широком наложении разряды 15..8 координаты, самостоятельная роль хвоста не установлена",
@@ -313,7 +315,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 118,
+      "line": 120,
       "structure": "FActionRecord",
       "field": "Unknown29",
       "comment": "при широком наложении разряды 23..16 координаты, самостоятельная роль хвоста не установлена",
@@ -325,7 +327,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 119,
+      "line": 121,
       "structure": "FActionRecord",
       "field": "Unknown2A",
       "comment": "при широком наложении разряды 31..24 координаты, самостоятельная роль хвоста не установлена",
@@ -337,7 +339,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 120,
+      "line": 122,
       "structure": "FActionRecord",
       "field": "Unknown2B",
       "comment": "при широком наложении разряды 7..0 координаты, самостоятельная роль хвоста не установлена",
@@ -349,7 +351,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 121,
+      "line": 123,
       "structure": "FActionRecord",
       "field": "Unknown2C",
       "comment": "при широком наложении разряды 15..8 координаты, ROM условно читает бит 4 Record24, самостоятельная роль хвоста не установлена",
@@ -361,7 +363,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 122,
+      "line": 124,
       "structure": "FActionRecord",
       "field": "Unknown2D",
       "comment": "при широком наложении разряды 23..16 координаты, самостоятельная роль хвоста не установлена",
@@ -373,7 +375,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 123,
+      "line": 125,
       "structure": "FActionRecord",
       "field": "Unknown2E",
       "comment": "при широком наложении разряды 31..24 координаты, самостоятельная роль хвоста не установлена",
@@ -385,7 +387,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 124,
+      "line": 126,
       "structure": "FActionRecord",
       "field": "Unknown2F",
       "comment": "при широком наложении разряды 7..0 координаты, самостоятельная роль хвоста не установлена",
@@ -397,7 +399,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 125,
+      "line": 127,
       "structure": "FActionRecord",
       "field": "Unknown30",
       "comment": "при широком наложении разряды 15..8 координаты, самостоятельная роль хвоста не установлена",
@@ -409,7 +411,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 126,
+      "line": 128,
       "structure": "FActionRecord",
       "field": "Unknown31",
       "comment": "при широком наложении разряды 23..16 координаты, самостоятельная роль хвоста не установлена",
@@ -421,7 +423,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 127,
+      "line": 129,
       "structure": "FActionRecord",
       "field": "Unknown32",
       "comment": "при широком наложении разряды 31..24 координаты, самостоятельная роль хвоста не установлена",
@@ -433,7 +435,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 128,
+      "line": 130,
       "structure": "FActionRecord",
       "field": "Unknown33",
       "comment": "при широком наложении разряды 7..0 координаты, самостоятельная роль хвоста не установлена",
@@ -445,7 +447,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 129,
+      "line": 131,
       "structure": "FActionRecord",
       "field": "Unknown34",
       "comment": "при широком наложении разряды 15..8 координаты, самостоятельная роль хвоста не установлена",
@@ -457,7 +459,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 130,
+      "line": 132,
       "structure": "FActionRecord",
       "field": "Unknown35",
       "comment": "при широком наложении разряды 23..16 координаты, самостоятельная роль хвоста не установлена",
@@ -469,7 +471,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 131,
+      "line": 133,
       "structure": "FActionRecord",
       "field": "Unknown36",
       "comment": "при широком наложении разряды 31..24 координаты, самостоятельная роль хвоста не установлена",
@@ -481,7 +483,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 132,
+      "line": 134,
       "structure": "FActionRecord",
       "field": "Unknown37",
       "comment": "при широком наложении разряды 7..0 координаты, самостоятельная роль хвоста не установлена",
@@ -493,7 +495,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 133,
+      "line": 135,
       "structure": "FActionRecord",
       "field": "Unknown38",
       "comment": "при широком наложении разряды 15..8 координаты, самостоятельная роль хвоста не установлена",
@@ -505,7 +507,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 134,
+      "line": 136,
       "structure": "FActionRecord",
       "field": "Unknown39",
       "comment": "при широком наложении разряды 23..16 координаты, самостоятельная роль хвоста не установлена",
@@ -517,7 +519,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 135,
+      "line": 137,
       "structure": "FActionRecord",
       "field": "Unknown3A",
       "comment": "при широком наложении разряды 31..24 координаты, самостоятельная роль хвоста не установлена",
@@ -529,7 +531,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 136,
+      "line": 138,
       "structure": "FActionRecord",
       "field": "Unknown3B",
       "comment": "при широком наложении разряды 7..0 координаты, самостоятельная роль хвоста не установлена",
@@ -541,7 +543,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 137,
+      "line": 139,
       "structure": "FActionRecord",
       "field": "Unknown3C",
       "comment": "при широком наложении разряды 15..8 координаты, самостоятельная роль хвоста не установлена",
@@ -553,7 +555,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 138,
+      "line": 140,
       "structure": "FActionRecord",
       "field": "Unknown3D",
       "comment": "при широком наложении разряды 23..16 координаты, самостоятельная роль хвоста не установлена",
@@ -565,7 +567,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 139,
+      "line": 141,
       "structure": "FActionRecord",
       "field": "Unknown3E",
       "comment": "при широком наложении разряды 31..24 координаты, самостоятельная роль хвоста не установлена",
@@ -577,7 +579,7 @@
     },
     {
       "path": "Includes/Structs/ActionObjectRecord.inc",
-      "line": 140,
+      "line": 142,
       "structure": "FActionRecord",
       "field": "Unknown3F",
       "comment": "при широком наложении разряды 7..0 координаты, самостоятельная роль хвоста не установлена",
@@ -648,118 +650,10 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 802,
-      "structure": "FMapMarkerPhase",
-      "field": "UnknownTail0",
-      "comment": "конечный байт фазы, этот рисователь не читает, глобальное назначение неизвестно",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
-      "line": 803,
-      "structure": "FMapMarkerPhase",
-      "field": "UnknownTail1",
-      "comment": "конечный байт фазы, этот рисователь не читает, глобальное назначение неизвестно",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
-      "line": 820,
-      "structure": "FMapMarkerCodes",
-      "field": "Unknown02",
-      "comment": "код Key02, при положительном Unknown10 также младший X одиннадцатого ключа, игровая роль неизвестна",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
-      "line": 821,
-      "structure": "FMapMarkerCodes",
-      "field": "Unknown03",
-      "comment": "код Key03, при положительном Unknown10 также младший Y одиннадцатого ключа, игровая роль неизвестна",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
-      "line": 822,
-      "structure": "FMapMarkerCodes",
-      "field": "Unknown04",
-      "comment": "код Key04, числовое действие описано выше, отдельная игровая роль не установлена",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
-      "line": 823,
-      "structure": "FMapMarkerCodes",
-      "field": "Unknown05",
-      "comment": "код Key05, числовое действие описано выше, отдельная игровая роль не установлена",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
-      "line": 824,
-      "structure": "FMapMarkerCodes",
-      "field": "Unknown06",
-      "comment": "код Key06, числовое действие описано выше, отдельная игровая роль не установлена",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
-      "line": 825,
-      "structure": "FMapMarkerCodes",
-      "field": "Unknown07",
-      "comment": "код Key07, числовое действие описано выше, отдельная игровая роль не установлена",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
-      "line": 826,
-      "structure": "FMapMarkerCodes",
-      "field": "Unknown08",
-      "comment": "код Key08, числовое действие описано выше, отдельная игровая роль не установлена",
-      "reasons": [
-        "unknown_field_name",
-        "unresolved_comment"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/Include.inc",
       "line": 827,
       "structure": "FMapMarkerCodes",
-      "field": "Unknown09",
-      "comment": "код Key09, числовое действие описано выше, отдельная игровая роль не установлена",
+      "field": "Unknown02",
+      "comment": "код Key02, при длинном обходе также младший X ключа 10, игровая роль неизвестна",
       "reasons": [
         "unknown_field_name",
         "unresolved_comment"
@@ -770,8 +664,8 @@
       "path": "Includes/Structs/Include.inc",
       "line": 828,
       "structure": "FMapMarkerCodes",
-      "field": "Unknown10",
-      "comment": "положительный код читает байты ActiveCode..Unknown03 как ключ, отдельная игровая роль не установлена",
+      "field": "Unknown03",
+      "comment": "код Key03, при длинном обходе также младший Y ключа 10, игровая роль неизвестна",
       "reasons": [
         "unknown_field_name",
         "unresolved_comment"
@@ -780,7 +674,91 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 1923,
+      "line": 829,
+      "structure": "FMapMarkerCodes",
+      "field": "Unknown04",
+      "comment": "код Key04, при длинном обходе также старший X ключа 11, игровая роль неизвестна",
+      "reasons": [
+        "unknown_field_name",
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation"
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 830,
+      "structure": "FMapMarkerCodes",
+      "field": "Unknown05",
+      "comment": "код Key05, при длинном обходе также старший Y ключа 11, игровая роль неизвестна",
+      "reasons": [
+        "unknown_field_name",
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation"
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 831,
+      "structure": "FMapMarkerCodes",
+      "field": "Unknown06",
+      "comment": "код Key06, при длинном обходе также младший X ключа 11, игровая роль неизвестна",
+      "reasons": [
+        "unknown_field_name",
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation"
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 832,
+      "structure": "FMapMarkerCodes",
+      "field": "Unknown07",
+      "comment": "код Key07, при длинном обходе также младший Y ключа 11, игровая роль неизвестна",
+      "reasons": [
+        "unknown_field_name",
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation"
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 833,
+      "structure": "FMapMarkerCodes",
+      "field": "Unknown08",
+      "comment": "код Key08, при длинном обходе также старший X ключа 12, игровая роль неизвестна",
+      "reasons": [
+        "unknown_field_name",
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation"
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 834,
+      "structure": "FMapMarkerCodes",
+      "field": "Unknown09",
+      "comment": "код Key09, при длинном обходе также старший Y ключа 12, игровая роль неизвестна",
+      "reasons": [
+        "unknown_field_name",
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation"
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 835,
+      "structure": "FMapMarkerCodes",
+      "field": "Unknown10",
+      "comment": "код ключа 10, при длинном обходе также младший X ключа 12, игровая роль неизвестна",
+      "reasons": [
+        "unknown_field_name",
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation"
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 1941,
       "structure": "FSpawnTemplateEnd",
       "field": "Unknown00",
       "comment": "младший FF слова 80FF, проверенные пути создания не читают, глобальная роль неизвестна",
@@ -792,7 +770,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2312,
+      "line": 2330,
       "structure": "FArchivedEyeState",
       "field": "EyeX",
       "comment": "EYE_X, биты 8..23 второй широкой компоненты при условном обновлении, штатная роль не установлена",
@@ -803,7 +781,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2313,
+      "line": 2331,
       "structure": "FArchivedEyeState",
       "field": "EyeY",
       "comment": "EYE_Y, младший байт получает биты 24..31 второй компоненты, старший биты 0..7 третьей, штатная роль не установлена",
@@ -814,7 +792,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2314,
+      "line": 2332,
       "structure": "FArchivedEyeState",
       "field": "EyeZ",
       "comment": "EYE_Z, биты 8..23 третьей широкой компоненты при условном обновлении, штатная роль не установлена",
@@ -825,7 +803,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2315,
+      "line": 2333,
       "structure": "FArchivedEyeState",
       "field": "StpA",
       "comment": "STPA, при счётчике >=10 получает биты 24..31 третьей компоненты десятого вектора, штатная роль не установлена",
@@ -836,7 +814,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2316,
+      "line": 2334,
       "structure": "FArchivedEyeState",
       "field": "StpB",
       "comment": "STPB, при счётчике >=11 получает биты 0..7 первой компоненты одиннадцатого вектора, штатная роль не установлена",
@@ -847,7 +825,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2317,
+      "line": 2335,
       "structure": "FArchivedEyeState",
       "field": "StpG",
       "comment": "STPG, при счётчике >=11 получает биты 8..15 первой компоненты одиннадцатого вектора, штатная роль не установлена",
@@ -858,7 +836,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2489,
+      "line": 2507,
       "structure": "FActionNewsState",
       "field": "EndHour",
       "comment": "копия FStationNewsTransfer.EndHour, в широком обходе разряды 31..24 Component1 вектора 23, роль в NEWS не установлена",
@@ -869,7 +847,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2490,
+      "line": 2508,
       "structure": "FActionNewsState",
       "field": "SystemWord0",
       "comment": "копия FStationNewsTransfer.SystemWord0, в широком обходе разряды 15..0 Component2 вектора 23, роль в NEWS не установлена",
@@ -880,7 +858,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2491,
+      "line": 2509,
       "structure": "FActionNewsState",
       "field": "SystemWord1",
       "comment": "копия FStationNewsTransfer.SystemWord1, в широком обходе разряды 31..16 Component2 вектора 23, роль в NEWS не установлена",
@@ -891,7 +869,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2492,
+      "line": 2510,
       "structure": "FActionNewsState",
       "field": "PlanetIndex",
       "comment": "копия FStationNewsTransfer.PlanetIndex, в широком обходе разряды 7..0 Component0 вектора 24, роль в NEWS не установлена",
@@ -902,7 +880,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2517,
+      "line": 2535,
       "structure": "FActionOrderRecord",
       "field": "Byte01",
       "comment": "байт тела по смещению 1, игровое назначение не доказано",
@@ -913,7 +891,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2518,
+      "line": 2536,
       "structure": "FActionOrderRecord",
       "field": "Byte02",
       "comment": "байт тела по смещению 2, игровое назначение не доказано",
@@ -924,7 +902,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2519,
+      "line": 2537,
       "structure": "FActionOrderRecord",
       "field": "Byte03",
       "comment": "байт тела по смещению 3, игровое назначение не доказано",
@@ -935,7 +913,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2520,
+      "line": 2538,
       "structure": "FActionOrderRecord",
       "field": "Byte04",
       "comment": "байт тела по смещению 4, игровое назначение не доказано",
@@ -946,7 +924,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2521,
+      "line": 2539,
       "structure": "FActionOrderRecord",
       "field": "Byte05",
       "comment": "байт тела по смещению 5, игровое назначение не доказано",
@@ -957,7 +935,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2522,
+      "line": 2540,
       "structure": "FActionOrderRecord",
       "field": "Byte06",
       "comment": "байт тела по смещению 6, игровое назначение не доказано",
@@ -968,7 +946,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2523,
+      "line": 2541,
       "structure": "FActionOrderRecord",
       "field": "Byte07",
       "comment": "байт тела по смещению 7, игровое назначение не доказано",
@@ -979,7 +957,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2524,
+      "line": 2542,
       "structure": "FActionOrderRecord",
       "field": "Byte08",
       "comment": "байт тела по смещению 8, игровое назначение не доказано",
@@ -990,7 +968,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2525,
+      "line": 2543,
       "structure": "FActionOrderRecord",
       "field": "Byte09",
       "comment": "байт тела по смещению 9, игровое назначение не доказано",
@@ -1001,7 +979,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2526,
+      "line": 2544,
       "structure": "FActionOrderRecord",
       "field": "Byte10",
       "comment": "байт тела по смещению 10, игровое назначение не доказано",
@@ -1012,7 +990,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2527,
+      "line": 2545,
       "structure": "FActionOrderRecord",
       "field": "Byte11",
       "comment": "байт тела по смещению 11, игровое назначение не доказано",
@@ -1023,7 +1001,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2528,
+      "line": 2546,
       "structure": "FActionOrderRecord",
       "field": "Byte12",
       "comment": "байт тела по смещению 12, игровое назначение не доказано",
@@ -1034,7 +1012,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2529,
+      "line": 2547,
       "structure": "FActionOrderRecord",
       "field": "Byte13",
       "comment": "байт тела по смещению 13, игровое назначение не доказано",
@@ -1045,7 +1023,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2530,
+      "line": 2548,
       "structure": "FActionOrderRecord",
       "field": "Byte14",
       "comment": "байт тела по смещению 14, игровое назначение не доказано",
@@ -1056,7 +1034,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2531,
+      "line": 2549,
       "structure": "FActionOrderRecord",
       "field": "Byte15",
       "comment": "байт тела по смещению 15, игровое назначение не доказано",
@@ -1067,7 +1045,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3056,
+      "line": 3074,
       "structure": "FArchivedPlayerPanelWord",
       "field": "Value",
       "comment": "при прямом IX=PLAYER байты задают фазу 0 и фазу 1 с поправкой 128, самостоятельное штатное назначение не установлено",
@@ -1078,7 +1056,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3066,
+      "line": 3084,
       "structure": "FArchivedPlayerPanelType",
       "field": "Byte0",
       "comment": "условная запись через BC либо параметр Unknown11 при обработке PLAYER как груза, штатное назначение неизвестно",
@@ -1089,7 +1067,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3068,
+      "line": 3086,
       "structure": "FArchivedPlayerPanelType",
       "field": "Byte2",
       "comment": "при обработке PLAYER как груза получает EffectReserve=#14, штатное назначение неизвестно",
@@ -1100,23 +1078,12 @@
     },
     {
       "path": "Includes/Structs/ObjectGlyph.inc",
-      "line": 25,
-      "structure": "FObjectGlyphClearPhase",
-      "field": "Unknown02",
-      "comment": "младший байт условного указателя класса 25+3*p, очиститель не читает",
-      "reasons": [
-        "unknown_field_name"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/ObjectGlyph.inc",
       "line": 26,
       "structure": "FObjectGlyphClearPhase",
-      "field": "Unknown03",
-      "comment": "старший байт условного указателя класса 25+3*p, очиститель не читает",
+      "field": "StrideWord0",
+      "comment": "промежуток шага, при классе 25+3*p адрес рисунка, штатный выбор не установлен",
       "reasons": [
-        "unknown_field_name"
+        "unresolved_comment"
       ],
       "unresolved_dimension": "role_bits_or_usage_annotation"
     },
@@ -1124,21 +1091,10 @@
       "path": "Includes/Structs/ObjectGlyph.inc",
       "line": 27,
       "structure": "FObjectGlyphClearPhase",
-      "field": "Unknown04",
-      "comment": "младший байт условного указателя класса 26+3*p, очиститель не читает",
+      "field": "StrideWord1",
+      "comment": "промежуток шага, при классе 26+3*p адрес рисунка, штатный выбор не установлен",
       "reasons": [
-        "unknown_field_name"
-      ],
-      "unresolved_dimension": "role_bits_or_usage_annotation"
-    },
-    {
-      "path": "Includes/Structs/ObjectGlyph.inc",
-      "line": 28,
-      "structure": "FObjectGlyphClearPhase",
-      "field": "Unknown05",
-      "comment": "старший байт условного указателя класса 26+3*p, очиститель не читает",
-      "reasons": [
-        "unknown_field_name"
+        "unresolved_comment"
       ],
       "unresolved_dimension": "role_bits_or_usage_annotation"
     },
@@ -1180,7 +1136,6 @@
     "FActionRecord": 28,
     "FInterfaceItem": 1,
     "FMissionOfferState": 4,
-    "FMapMarkerPhase": 2,
     "FMapMarkerCodes": 9,
     "FSpawnTemplateEnd": 1,
     "FArchivedEyeState": 6,
@@ -1188,12 +1143,12 @@
     "FActionOrderRecord": 15,
     "FArchivedPlayerPanelWord": 1,
     "FArchivedPlayerPanelType": 2,
-    "FObjectGlyphClearPhase": 4,
+    "FObjectGlyphClearPhase": 2,
     "FStationShipTradeRow": 1,
     "FStationSkimmerTradeRow": 2
   },
   "structure_unresolved_annotation_dimensions": {
-    "role_bits_or_usage_annotation": 80
+    "role_bits_or_usage_annotation": 76
   },
   "unresolved_dimension_breakdown_does_not_resolve_fields": true,
   "preview_local_stack_domain_coverage": {

@@ -26,8 +26,8 @@
                 ;   естественная достижимость подготовленного переноса в игре не доказана, исходное изменение IYL сохранено
                 ; -----------------------------------------
                 ; создание 64 копий семибайтового шаблона, результат занимает 7E00..7FBF
-Entry:          LD DE, #7E00
-                LD HL, #6722
+Entry:          LD DE, IntroScrolledConst.ChainEntry
+                LD HL, IntroTemplates.ScrolledSample.Entry
                 LD BC, #4007
                 CALL Intro.RepeatPattern.Entry
                 ; дописывание трёхбайтового JP по 7FC0, после 64 выборок управление перейдёт к следующей строке
@@ -37,8 +37,8 @@ Entry:          LD DE, #7E00
                 LD IXL, #80
                 CALL Intro.ExpandTextureRows.Entry
                 ; подготовка писателя с исходными H и L назначений от 80, выборки указателей начинаются с 80C0 и шага 0100
-                LD IXL, #80
-                LD DE, #80C0
+                LD IXL, IntroAttrConst.ScrollOrigin
+                LD DE, IntroLookupConst.TextureBase + IntroScrolledConst.FirstColumn
                 LD BC, #0100
                 CALL Intro.BuildAttributeWriter.Entry
                 ; передача общему выводу атрибутов с внешним адресом возврата, новый кадр вызова не создаётся

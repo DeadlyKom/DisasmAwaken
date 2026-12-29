@@ -51,6 +51,7 @@ Entry:          LD (IntroScatterState.RecordCursor), HL
                 LD (IntroScatterState.RecordCursor), SP
                 ; двухбайтовая изменяемая вставка, соседняя страница приёмника выбирается инструкцией INC D
                 ; исходная двухбайтовая вставка, рабочие варианты NOP NOP и NOP INC D корректируют только назначение.
+                assert $ == IntroScatterState.AddressPatch
                 NOP
                 NOP
                 ; перенос 32 разрозненных байтов источника в последовательную строку экрана

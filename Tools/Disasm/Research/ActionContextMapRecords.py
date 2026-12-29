@@ -41,6 +41,10 @@ def render(action, station):
                          '(../../../Docs/AuxiliaryMapPoints.md#дисковые-коды-action-и-чтения-по-тем-же-адресам), '
                          'в проверенном полёте сюда возвращаются коды станции')
         lines.append(f'                assert $ == #{ORIGIN + begin:04X}')
+        if name == 'MapAuxiliaryCodes':
+            lines.extend(('                ; первый код списка входит в старшее слово второй компоненты вектора 42, заём может завершить обход карты',
+                          '                ; [проверка пересечения полей](../../../Docs/ActionNewsOrdersAndJumpCost.md#обход-перенесённого-состояния)',
+                          '                ; [перенос Z42, X43 и Y43 в коды карты](../../../Docs/AuxiliaryMapPoints.md#одиннадцатый-ключ-после-движения-и-стыковки)'))
         for index, (station_label, kind, arguments) in enumerate(records(station_source)):
             if position == end:
                 break
@@ -49,6 +53,10 @@ def render(action, station):
                 label = station_label
             elif name == 'PointerKeys':
                 label = 'Pointer' + station_label
+                if label == 'PointerRight':
+                    assert kind == 'FKeyBinding' and ORIGIN + position == 0x9D3E
+                    lines.extend(('                ; при обходе 45 векторов младший байт глубины последнего попадает в KeyMask и возвращается по #99BD',
+                                  '                ; [влияние на опрос клавиатуры](../../../Docs/MissionOffer.md#изменение-награды-и-выбор-кнопки-после-полёта)'))
             elif name == 'ControlOptions':
                 assert station_label == 'MouseOption'
                 label = 'FlightMouse'

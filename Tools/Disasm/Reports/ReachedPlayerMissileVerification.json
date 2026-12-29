@@ -24,7 +24,7 @@
       0
     ]
   },
-  "producer_sha256": "e7c35d4a3168c7e0da9232a96d965c4f9601b97f6361fc50dff61a20d84740a3",
+  "producer_sha256": "11e38399741bf83f747140d0fc1c14c207d8d7853529b10452dd9af6c87e534b",
   "departure_model_sha256": "77557c756578b673d3317600989b9d25bc85f053eeaa4884c7f08d0277671233",
   "stop": "child_released",
   "frame": 42,
@@ -2578,7 +2578,7 @@
   ],
   "input_changes_only_on_original_keyboard_read": true,
   "unclassified_tail": {
-    "source_map_sha256": "dd347438fdf21dcfe2028f09b957c51cfdf1ec6f9d9baa3e02f68bb0ea307080",
+    "source_map_sha256": "abc3086cd751ea157f2c151806066015655816dbad5031b56468fbd769571a03",
     "bank": 0,
     "ranges": [
       [
@@ -2743,10 +2743,10 @@
       ],
       [
         65407,
-        65502
+        65408
       ]
     ],
-    "bytes": 1871,
+    "bytes": 1777,
     "completed_frames": [
       1,
       2,
@@ -2800,19 +2800,19 @@
       "profiles": [
         {
           "upper_bank": 0,
-          "isolated_CPU_operations": 3742,
-          "observed_reads": 1871,
-          "observed_writes": 1871
+          "isolated_CPU_operations": 3554,
+          "observed_reads": 1777,
+          "observed_writes": 1777
         },
         {
           "upper_bank": 1,
-          "isolated_CPU_operations": 3742,
+          "isolated_CPU_operations": 3554,
           "observed_reads": 0,
           "observed_writes": 0
         },
         {
           "upper_bank": 2,
-          "isolated_CPU_operations": 3742,
+          "isolated_CPU_operations": 3554,
           "observed_reads": 0,
           "observed_writes": 0
         }

@@ -39,17 +39,17 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 LD HL, (ActionRenderBasis.C00)
-                LD (#E7AF), HL
+                LD (VoxelBasisState.FirstX0), HL
                 LD HL, (ActionRenderBasis.C01)
-                LD (#E801), HL
+                LD (VoxelBasisState.FirstX1), HL
                 LD HL, (ActionRenderBasis.C02)
-                LD (#E853), HL
+                LD (VoxelBasisState.FirstX2), HL
                 LD HL, (ActionRenderBasis.C10)
-                LD (#E67B), HL
+                LD (VoxelBasisState.FirstY0), HL
                 LD HL, (ActionRenderBasis.C11)
-                LD (#E6CD), HL
+                LD (VoxelBasisState.FirstY1), HL
                 LD HL, (ActionRenderBasis.C12)
-                LD (#E71F), HL
+                LD (VoxelBasisState.FirstY2), HL
                 JP .CheckSecond
 
 
@@ -95,7 +95,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage1V0C0     LD (#E7AF), HL
+.Stage1V0C0     LD (VoxelBasisState.FirstX0), HL
                 EXX
                 PUSH HL
                 EXX
@@ -122,7 +122,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage1V0C1     LD (#E67B), HL
+.Stage1V0C1     LD (VoxelBasisState.FirstY0), HL
                 EXX
                 PUSH DE
                 EXX
@@ -149,7 +149,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage1V1C0     LD (#E801), HL
+.Stage1V1C0     LD (VoxelBasisState.FirstX1), HL
                 EXX
                 PUSH HL
                 EXX
@@ -176,7 +176,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage1V1C1     LD (#E6CD), HL
+.Stage1V1C1     LD (VoxelBasisState.FirstY1), HL
                 EXX
                 PUSH DE
                 EXX
@@ -203,7 +203,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage1V2C0     LD (#E853), HL
+.Stage1V2C0     LD (VoxelBasisState.FirstX2), HL
                 EXX
                 PUSH HL
                 EXX
@@ -230,23 +230,23 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage1V2C1     LD (#E71F), HL
+.Stage1V2C1     LD (VoxelBasisState.FirstY2), HL
 .CheckSecond    LD A, (ActionRenderPhases.Value.Phase0)
                 AND A
                 JP NZ, .RotateSecond                                            ; переход, если второй угол ненулевой, выполнить соответствующее преобразование
 
 
                 LD HL, (ActionRenderBasis.C20)
-                LD (#E7BA), HL
+                LD (VoxelBasisState.SecondZ0), HL
                 LD HL, (ActionRenderBasis.C21)
-                LD (#E80C), HL
+                LD (VoxelBasisState.SecondZ1), HL
                 LD HL, (ActionRenderBasis.C22)
-                LD (#E85E), HL
-                LD HL, (#E67B)
+                LD (VoxelBasisState.SecondZ2), HL
+                LD HL, (VoxelBasisState.FirstY0)
                 LD (ActionRenderBasis.C10), HL
-                LD HL, (#E6CD)
+                LD HL, (VoxelBasisState.FirstY1)
                 LD (ActionRenderBasis.C11), HL
-                LD HL, (#E71F)
+                LD HL, (VoxelBasisState.FirstY2)
                 LD (ActionRenderBasis.C12), HL
                 JP .CheckThird
 
@@ -271,6 +271,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH DE
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.FirstY0
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
@@ -298,7 +299,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH HL
                 EXX
                 POP BC
-                LD HL, (#E67B)
+                LD HL, (VoxelBasisState.FirstY0)
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
                 EXX
@@ -320,11 +321,12 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage2V0C2     LD (#E7BA), HL
+.Stage2V0C2     LD (VoxelBasisState.SecondZ0), HL
                 EXX
                 PUSH DE
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.FirstY1
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
@@ -352,7 +354,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH HL
                 EXX
                 POP BC
-                LD HL, (#E6CD)
+                LD HL, (VoxelBasisState.FirstY1)
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
                 EXX
@@ -374,11 +376,12 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage2V1C2     LD (#E80C), HL
+.Stage2V1C2     LD (VoxelBasisState.SecondZ1), HL
                 EXX
                 PUSH DE
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.FirstY2
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
@@ -406,7 +409,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH HL
                 EXX
                 POP BC
-                LD HL, (#E71F)
+                LD HL, (VoxelBasisState.FirstY2)
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
                 EXX
@@ -428,23 +431,23 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
 
 
                 DEC HL
-.Stage2V2C2     LD (#E85E), HL
+.Stage2V2C2     LD (VoxelBasisState.SecondZ2), HL
 .CheckThird     LD A, (ActionRenderPhases.Value.Phase1)
                 AND A
                 JP NZ, .RotateThird                                             ; переход, если третий угол ненулевой, выполнить соответствующее преобразование
 
 
-                LD HL, (#E7AF)
+                LD HL, (VoxelBasisState.FirstX0)
                 LD (ActionRenderBasis.C00), HL
-                LD HL, (#E801)
+                LD HL, (VoxelBasisState.FirstX1)
                 LD (ActionRenderBasis.C01), HL
-                LD HL, (#E853)
+                LD HL, (VoxelBasisState.FirstX2)
                 LD (ActionRenderBasis.C02), HL
-                LD HL, (#E7BA)
+                LD HL, (VoxelBasisState.SecondZ0)
                 LD (ActionRenderBasis.C20), HL
-                LD HL, (#E80C)
+                LD HL, (VoxelBasisState.SecondZ1)
                 LD (ActionRenderBasis.C21), HL
-                LD HL, (#E85E)
+                LD HL, (VoxelBasisState.SecondZ2)
                 LD (ActionRenderBasis.C22), HL
                 RET
 
@@ -469,6 +472,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH DE
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.FirstX0
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
@@ -476,6 +480,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH HL
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.SecondZ0
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 POP DE
@@ -496,14 +501,14 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH BC
                 EXX
                 POP BC
-                LD HL, (#E7AF)
+                LD HL, (VoxelBasisState.FirstX0)
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
                 EXX
                 PUSH DE
                 EXX
                 POP BC
-                LD HL, (#E7BA)
+                LD HL, (VoxelBasisState.SecondZ0)
                 CALL Voxel.SignedSeededProduct.Entry
                 POP DE
                 ADC HL, DE
@@ -523,6 +528,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH DE
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.FirstX1
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
@@ -530,6 +536,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH HL
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.SecondZ1
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 POP DE
@@ -550,14 +557,14 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH BC
                 EXX
                 POP BC
-                LD HL, (#E801)
+                LD HL, (VoxelBasisState.FirstX1)
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
                 EXX
                 PUSH DE
                 EXX
                 POP BC
-                LD HL, (#E80C)
+                LD HL, (VoxelBasisState.SecondZ1)
                 CALL Voxel.SignedSeededProduct.Entry
                 POP DE
                 ADC HL, DE
@@ -577,6 +584,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH DE
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.FirstX2
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
@@ -584,6 +592,7 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH HL
                 EXX
                 POP BC
+                assert $ + 1 == VoxelBasisState.SecondZ2
                 LD HL, #0000
                 CALL Voxel.SignedSeededProduct.Entry
                 POP DE
@@ -604,14 +613,14 @@ Entry:          LD A, (ActionRenderPhases.Value.Phase2)
                 PUSH BC
                 EXX
                 POP BC
-                LD HL, (#E853)
+                LD HL, (VoxelBasisState.FirstX2)
                 CALL Voxel.SignedSeededProduct.Entry
                 PUSH HL
                 EXX
                 PUSH DE
                 EXX
                 POP BC
-                LD HL, (#E85E)
+                LD HL, (VoxelBasisState.SecondZ2)
                 CALL Voxel.SignedSeededProduct.Entry
                 POP DE
                 ADC HL, DE

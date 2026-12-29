@@ -12,6 +12,7 @@ from VerifySources import main as verify
 from SourcePresentation import format_function
 from ValidateNotes import validate_notes
 import ActionRegionTypeFacts as facts
+from ActionPlacement import location
 
 
 def main(facts=facts, tag='ActionTextDisplay', document='ActionTextDisplay', state_fields=None, allow_named=False, include_blocks=()):
@@ -87,7 +88,7 @@ def main(facts=facts, tag='ActionTextDisplay', document='ActionTextDisplay', sta
         lines = ['                module Action', '                module ' + name,
                  '                ; Документация [алгоритм и проверка](../../Docs/' + document + '.md)',
                  '                ; -----------------------------------------', '                ; ' + description,
-                 '                ; исходная запись ' + str(f['slot']) + ', ' + getattr(facts, 'LOCATION', {}).get(address, 'перенесённое ядро 6000..7F8E') + ', смещения #' + format(f['offset'], '04X') + '..#' + format(f['end_offset'] - 1, '04X')]
+                 '                ; исходная запись ' + str(f['slot']) + ', ' + getattr(facts, 'LOCATION', {}).get(address, location(f)[2]) + ', смещения #' + format(f['offset'], '04X') + '..#' + format(f['end_offset'] - 1, '04X')]
         for heading, values in zip(('In', 'Out', 'Corrupt', 'Note'), facts.CONTRACTS['Action', address]):
             lines += ['                ; ' + heading + ':'] + ['                ;   ' + value for value in values]
         lines += ['                ; -----------------------------------------']

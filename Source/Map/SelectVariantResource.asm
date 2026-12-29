@@ -13,9 +13,9 @@
                 ;   при подсчёте R отсутствуют принятые IRQ и NMI
                 ; Out:
                 ;   HL у одного из четырёх исходных ресурсов, их внутренний формат этой процедурой не читается
-                ;   при совпавшем текущем ключе и текущем варианте HL=MapVariantResources.Current
-                ;   иначе при совпавшем выбранном варианте HL=MapVariantResources.Selected
-                ;   иначе при совпавшей пятибайтовой записи второго списка HL=MapVariantResources.Stored, при конце HL=MapVariantResources.Default
+                ;   при совпавшем текущем ключе и текущем варианте HL=MapVariantSprites.Current.Phase0
+                ;   иначе при совпавшем выбранном варианте HL=MapVariantSprites.Selected.Phase0
+                ;   иначе при совпавшей пятибайтовой записи маршрута HL=MapVariantSprites.Route.Phase0, при конце HL=MapVariantSprites.Default.Phase0
                 ;   BC сохранён, IY и все альтернативные пары сохранены
                 ;   на ранних текущем или выбранном результатах IX сохранён, DE содержит последнее сравниваемое слово текущего ключа
                 ;   на совпадении в списке IX у записи, DE=MapSelection.FirstWord, A искомый вариант, F от успешного CP пятого байта
@@ -28,7 +28,7 @@
                 ; Note:
                 ;   текущий ресурс имеет приоритет над выбранным, выбранный над сохранённым, все проверки выполняются в исходном порядке
                 ;   второй список здесь сканируется до любого отрицательного байта, FF не пропускается в отличие от FindSecondaryMapPoint
-                ;   код читает пять полей записи, но никакие дополнительные значения отрицательных маркеров не интерпретирует
+                ;   первые четыре байта задают два слова ключа, пятый байт Variant читается только при совпадении обоих слов
                 ;   Count и Wanted находятся внутри операндов двух LD A, новый буфер не создаётся
                 ;   счёт M1 зависит от выполненных сравнений текущего ключа и числа проверенных записей второго списка
                 ;   bit7 R сохранён, младшие 7 бит увеличены на число фактически выполненных M1 по модулю 128
@@ -59,7 +59,7 @@ Entry:          LD L, B
                 JR NZ, Map.SelectVariantResource.TestSelected                   ; переход, если текущий вариант отличается от искомого, проверить выбранный
 
                 ; выбор ресурса текущего варианта с высшим приоритетом
-                LD HL, MapVariantResources.Current
+                LD HL, MapVariantSprites.Current.Phase0
                 RET
 
                 ; проверка выбранного варианта после отказа категории текущего
@@ -67,7 +67,7 @@ TestSelected:   LD L, A
                 LD A, (MapSelection.Variant)
                 CP L
                 LD A, L
-                LD HL, MapVariantResources.Selected
+                LD HL, MapVariantSprites.Selected.Phase0
                 RET Z                                                           ; выход, если выбранный вариант равен искомому, HL у выбранного ресурса
 
                 ; сохранение искомого варианта в операнде сравнения второго списка
@@ -79,8 +79,8 @@ TestSelected:   LD L, A
                 LD BC, FStoredMapPoint
                 ; чтение второго слова выбранного ключа перед внешним проходом
 ReloadSecond:   LD DE, (MapSelection.SecondWord)
-                ; поиск следующей записи второго списка
-NextStored:     ADD IX, BC
+                ; поиск следующего пункта маршрута
+NextRoute:      ADD IX, BC
                 ; проверка первого отрицательного байта, в этом поиске FF тоже завершает список
                 LD A, (IX + FStoredMapPoint.FirstWord)
                 OR A
@@ -91,7 +91,7 @@ NextStored:     ADD IX, BC
                 LD H, (IX + FStoredMapPoint.SecondWord + 1)
                 OR A
                 SBC HL, DE
-                JR NZ, Map.SelectVariantResource.NextStored                     ; переход, если вторые слова различаются, проверить следующую запись
+                JR NZ, Map.SelectVariantResource.NextRoute                      ; переход, если вторые слова различаются, проверить следующую запись
 
                 ; сравнение первого слова записи после совпадения второго
                 LD L, A
@@ -106,13 +106,13 @@ NextStored:     ADD IX, BC
                 CP (IX + FStoredMapPoint.Variant)
                 JR NZ, Map.SelectVariantResource.ReloadSecond                   ; переход, если порядковый вариант записи отличается от искомого, продолжить поиск
 
-                ; выбор ресурса варианта, найденного во втором списке
-                LD HL, MapVariantResources.Stored
+                ; выбор квадратной метки планеты, найденной в маршруте
+                LD HL, MapVariantSprites.Route.Phase0
                 POP BC
                 RET
 
                 ; выбор обычного ресурса при первом отрицательном байте второго списка
-UseDefault:     LD HL, MapVariantResources.Default
+UseDefault:     LD HL, MapVariantSprites.Default.Phase0
                 POP BC
                 RET
 

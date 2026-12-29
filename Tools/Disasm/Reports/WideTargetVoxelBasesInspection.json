@@ -2,10 +2,10 @@
   "passed": true,
   "producer_sha256": "05ea81694fb626569986e4d5fef5aad7689972bbca1405f2cd600cf7232c883a",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "indexed_census_sha256": "7687b915224851c3dc670ffc5670121deb3ab9b09bc4c6dc4b6338a96dd09b36",
-  "effect_pool_report_sha256": "ab132da1d5b7b124e7ee471e245413756ddf2fe62ac6fafe70372f0dd3c24d9f",
-  "symbols_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "indexed_census_sha256": "dc87a60ac4f62df23270c37769a3150a8b979f9b91f18c46ef8132740e0475cd",
+  "effect_pool_report_sha256": "fc1b77a125a935237f81b5d53d0b585e944e46f5c189ffd33280b2eb12b80531",
+  "symbols_sha256": "38476988eae3e083919a7929e781932a235ce4a64fa8705848f376be66cb20d4",
   "checked_original_instructions": [
     {
       "phase": "Action",

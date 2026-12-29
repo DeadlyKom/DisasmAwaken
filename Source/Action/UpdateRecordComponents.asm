@@ -81,6 +81,9 @@ LoadBase0:      LD HL, #0000
                 JP PE, Action.RejectRecordUpdate.Entry                          ; переход, если сумма Component0 и разности вызвала знаковое переполнение, отклонить запись
 
                 LD A, H
+                ; [переход через остаток банка 4](../../Docs/ActionRecordScale.md#переход-через-остаток-банка-4)
+                ; при e=#DF младший байт адреса превращается в RET, снимающий возврат в диспетчер по #F863
+                assert $ + 1 == ActionRecordScaleConst.ReturnDirect
                 JP P, Action.UpdateRecordComponents.CheckBound0                 ; переход, если сумма Component0 неотрицательна, сравнить её старший байт без инверсии
 
                 ; преобразование отрицательного старшего байта как FF-H, младший байт в проверке границы не участвует.
@@ -146,6 +149,8 @@ CheckBound2:    CP B
                 ; -----------------------------------------
                 ; CPU-стек и разрешение предупреждения
                 ; восстановление действительного CPU SP из непосредственного операнда SavedCpuSP до первого настоящего CALL.
+                ; при e=#A0 и сохранённом SP=#BFFC эти байты дают CALL M, переход пропускается при сброшенном знаке
+                assert $ + 1 == ActionOffsetState.SavedCpuSP
 RestoreCpuSP:   LD SP, #0000
                 ; проверка ThirdGate, ноль отключает поиск записи класса 12 для предупреждения.
                 LD A, (ActionGlyphIndicatorState.Control.ThirdGate)
@@ -154,6 +159,8 @@ RestoreCpuSP:   LD SP, #0000
 
                 ; поиск первой активной записи TransferClass, это полный код 12, не маска битов.
                 LD D, ActionCloseRecordConst.TransferClass
+                ; при e=#93 вход по последнему байту CALL передаёт управление на #00C8, в HL ещё лежит InitialValue
+                assert $ + 2 == ActionRecordScaleConst.JumpByScale
                 CALL Action.FindRecordByCode.Entry
                 JP Z, Action.RestoreHalvedOffsets.Entry                         ; переход, если поиск класса 12 достиг маркера конца, завершить без предупреждения
 

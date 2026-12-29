@@ -375,240 +375,240 @@
     "offset": 2543,
     "symbol": 115,
     "handler": 50415,
-    "symbol_name": "ScriptTokens.Suffixes.LowerS"
+    "symbol_name": "ScriptTokens.ShipStock.Threshold"
   },
   {
     "offset": 2546,
     "symbol": 110,
     "handler": 50458,
-    "symbol_name": "ScriptTokens.Suffixes.LowerN"
+    "symbol_name": "ScriptTokens.ShipStock.Neighbor"
   },
   {
     "offset": 2549,
     "symbol": 115,
     "handler": 50582,
-    "symbol_name": "ScriptTokens.Suffixes.LowerS2"
+    "symbol_name": "ScriptTokens.SkimmerStock.Threshold"
   },
   {
     "offset": 2552,
     "symbol": 110,
     "handler": 50601,
-    "symbol_name": "ScriptTokens.Suffixes.LowerN2"
+    "symbol_name": "ScriptTokens.SkimmerStock.Neighbor"
   },
   {
     "offset": 2555,
     "symbol": 99,
     "handler": 50391,
-    "symbol_name": "ScriptTokens.Suffixes.LowerC"
+    "symbol_name": "ScriptTokens.ShipGear.Price"
   },
   {
     "offset": 2558,
     "symbol": 118,
     "handler": 50403,
-    "symbol_name": "ScriptTokens.Suffixes.LowerV"
+    "symbol_name": "ScriptTokens.ShipGear.Weight"
   },
   {
     "offset": 2561,
     "symbol": 115,
     "handler": 50520,
-    "symbol_name": "ScriptTokens.Suffixes.LowerS3"
+    "symbol_name": "ScriptTokens.ShipGear.MissingType"
   },
   {
     "offset": 2564,
     "symbol": 107,
     "handler": 50551,
-    "symbol_name": "ScriptTokens.Suffixes.LowerK"
+    "symbol_name": "ScriptTokens.ShipGear.Limit"
   },
   {
     "offset": 2567,
     "symbol": 99,
     "handler": 50570,
-    "symbol_name": "ScriptTokens.Suffixes.LowerC2"
+    "symbol_name": "ScriptTokens.SkimmerGear.Price"
   },
   {
     "offset": 2570,
     "symbol": 118,
     "handler": 50576,
-    "symbol_name": "ScriptTokens.Suffixes.LowerV2"
+    "symbol_name": "ScriptTokens.SkimmerGear.Weight"
   },
   {
     "offset": 2573,
     "symbol": 115,
     "handler": 50610,
-    "symbol_name": "ScriptTokens.Suffixes.LowerS4"
+    "symbol_name": "ScriptTokens.SkimmerGear.MissingType"
   },
   {
     "offset": 2576,
     "symbol": 107,
     "handler": 50619,
-    "symbol_name": "ScriptTokens.Suffixes.LowerK2"
+    "symbol_name": "ScriptTokens.SkimmerGear.Limit"
   },
   {
     "offset": 2579,
     "symbol": 99,
     "handler": 50625,
-    "symbol_name": "ScriptTokens.Suffixes.LowerC3"
+    "symbol_name": "ScriptTokens.Cargo.Price"
   },
   {
     "offset": 2582,
     "symbol": 99,
     "handler": 50631,
-    "symbol_name": "ScriptTokens.Suffixes.LowerC4"
+    "symbol_name": "ScriptTokens.Market.Price"
   },
   {
     "offset": 2585,
     "symbol": 115,
     "handler": 50637,
-    "symbol_name": "ScriptTokens.Suffixes.LowerS5"
+    "symbol_name": "ScriptTokens.Market.LegalSale"
   },
   {
     "offset": 2588,
     "symbol": 109,
     "handler": 50655,
-    "symbol_name": "ScriptTokens.Suffixes.LowerM"
+    "symbol_name": "ScriptTokens.Market.Load"
   },
   {
     "offset": 2591,
     "symbol": 99,
     "handler": 50665,
-    "symbol_name": "ScriptTokens.Suffixes.LowerC5"
+    "symbol_name": "ScriptTokens.Ships.Price"
   },
   {
     "offset": 2594,
     "symbol": 116,
     "handler": 50681,
-    "symbol_name": "ScriptTokens.Suffixes.LowerT"
+    "symbol_name": "ScriptTokens.Ships.Capacity"
   },
   {
     "offset": 2597,
     "symbol": 115,
     "handler": 50697,
-    "symbol_name": "ScriptTokens.Suffixes.LowerS6"
+    "symbol_name": "ScriptTokens.Ships.SaleField"
   },
   {
     "offset": 2600,
     "symbol": 115,
     "handler": 50715,
-    "symbol_name": "ScriptTokens.Suffixes.LowerS7"
+    "symbol_name": "ScriptTokens.KeyParts.Major"
   },
   {
     "offset": 2603,
     "symbol": 99,
     "handler": 50723,
-    "symbol_name": "ScriptTokens.Suffixes.LowerC6"
+    "symbol_name": "ScriptTokens.KeyParts.Minor"
   },
   {
     "offset": 2606,
     "symbol": 117,
     "handler": 50730,
-    "symbol_name": "ScriptTokens.Suffixes.LowerU"
+    "symbol_name": "ScriptTokens.KeyParts.KeySize"
   },
   {
     "offset": 2609,
     "symbol": 112,
     "handler": 50738,
-    "symbol_name": "ScriptTokens.Suffixes.LowerP"
+    "symbol_name": "ScriptTokens.KeyCodes.Fingerprint"
   },
   {
     "offset": 2612,
     "symbol": 103,
     "handler": 50746,
-    "symbol_name": "ScriptTokens.Suffixes.LowerG"
+    "symbol_name": "ScriptTokens.KeyCodes.Region"
   },
   {
     "offset": 2615,
     "symbol": 99,
     "handler": 50703,
-    "symbol_name": "ScriptTokens.Suffixes.LowerC7"
+    "symbol_name": "ScriptTokens.Skimmers.Price"
   },
   {
     "offset": 2618,
     "symbol": 118,
     "handler": 50709,
-    "symbol_name": "ScriptTokens.Suffixes.LowerV3"
+    "symbol_name": "ScriptTokens.Skimmers.LoadAddend"
   },
   {
     "offset": 2621,
     "symbol": 99,
     "handler": 50754,
-    "symbol_name": "ScriptTokens.Suffixes.LowerC8"
+    "symbol_name": "ScriptTokens.Writers.WordC"
   },
   {
     "offset": 2624,
     "symbol": 117,
     "handler": 50775,
-    "symbol_name": "ScriptTokens.Suffixes.LowerU2"
+    "symbol_name": "ScriptTokens.Writers.ByteU"
   },
   {
     "offset": 2627,
     "symbol": 103,
     "handler": 50821,
-    "symbol_name": "ScriptTokens.Suffixes.LowerG2"
+    "symbol_name": "ScriptTokens.Writers.Cargo"
   },
   {
     "offset": 2630,
     "symbol": 71,
     "handler": 50870,
-    "symbol_name": "ScriptTokens.Suffixes.UpperG"
+    "symbol_name": "ScriptTokens.Writers.Market"
   },
   {
     "offset": 2633,
     "symbol": 111,
     "handler": 50876,
-    "symbol_name": "ScriptTokens.Suffixes.LowerO"
+    "symbol_name": "ScriptTokens.Writers.ShipStock"
   },
   {
     "offset": 2636,
     "symbol": 105,
     "handler": 50916,
-    "symbol_name": "ScriptTokens.Suffixes.LowerI"
+    "symbol_name": "ScriptTokens.Writers.SkimmerStock"
   },
   {
     "offset": 2639,
     "symbol": 74,
     "handler": 50798,
-    "symbol_name": "ScriptTokens.Suffixes.UpperJ"
+    "symbol_name": "ScriptTokens.Writers.ByteJ"
   },
   {
     "offset": 2642,
     "symbol": 116,
     "handler": 49422,
-    "symbol_name": "ScriptTokens.Suffixes.LowerT2"
+    "symbol_name": "ScriptTokens.Unary.Resource"
   },
   {
     "offset": 2645,
     "symbol": 112,
     "handler": 49527,
-    "symbol_name": "ScriptTokens.Suffixes.LowerP2"
+    "symbol_name": "ScriptTokens.Unary.ModeP"
   },
   {
     "offset": 2648,
     "symbol": 118,
     "handler": 49537,
-    "symbol_name": "ScriptTokens.Suffixes.LowerV4"
+    "symbol_name": "ScriptTokens.Unary.ModeV"
   },
   {
     "offset": 2651,
     "symbol": 109,
     "handler": 49545,
-    "symbol_name": "ScriptTokens.Suffixes.LowerM2"
+    "symbol_name": "ScriptTokens.Unary.ModeM"
   },
   {
     "offset": 2654,
     "symbol": 101,
     "handler": 49553,
-    "symbol_name": "ScriptTokens.Suffixes.LowerE"
+    "symbol_name": "ScriptTokens.Unary.ModeE"
   },
   {
     "offset": 2657,
     "symbol": 75,
     "handler": 49561,
-    "symbol_name": "ScriptTokens.Suffixes.UpperK"
+    "symbol_name": "ScriptTokens.Unary.SelectShip"
   },
   {
     "offset": 2660,
     "symbol": 82,
     "handler": 49575,
-    "symbol_name": "ScriptTokens.Suffixes.UpperR"
+    "symbol_name": "ScriptTokens.Unary.SelectSkimmer"
   }
 ]

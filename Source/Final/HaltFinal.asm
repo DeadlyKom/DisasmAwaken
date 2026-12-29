@@ -31,18 +31,18 @@
                 ; -----------------------------------------
                 ; остановка финальной сцены с чёрными атрибутами теневого экрана
 Entry:          IM 0
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 LD A, #17
                 OUT (C), A
                 LD A, #3C
                 LD I, A
                 EI
                 LD A, #1F
-                LD BC, #7FFD
+                LD BC, Hardware.PagingPort
                 OUT (C), A
-                LD HL, #D800
-                LD DE, #D801
-                LD BC, #02FF
+                LD HL, ScreenUpdateConst.BankAttributes
+                LD DE, ScreenUpdateConst.BankAttributes + 1
+                LD BC, ScreenUpdateConst.AttributeBytes - 1
                 LD (HL), #00
                 LDIR
                 DI
